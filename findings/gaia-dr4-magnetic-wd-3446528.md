@@ -1,6 +1,6 @@
 ---
 id: gaia-dr4-magnetic-wd-3446528
-name: CSO 1300 (Gaia DR4 1536515444813446528)
+name: "Claire's Star (CSO 1300)"
 short_description: Uncataloged 17.57-min spinning ultra-massive (1.22 Msun) DC_VERYHOT magnetic WD (CSO 1300) across
   16.1 yr
 subtitle: 17.570-min ultra-massive (~1.22 Msun) hot DC magnetic WD merger remnant · Gaia DR4 + ZTF DR23 + PS1 DR2
@@ -957,7 +957,7 @@ known_check:
 reported_to: "not yet"
 ---
 
-# gaia-dr4-magnetic-wd-3446528 — CSO 1300 (Gaia DR4 1536515444813446528)
+# Claire's Star (CSO 1300 / Gaia DR4 1536515444813446528)
 
 ## Headline Discovery & ELT Flux-Calibrator Warning
 **CSO 1300** (`Gaia DR4 1536515444813446528` / `WDJ121856.70+414800.29` / `SDSS J121856.67+414800.0` / `J1218+4148`) is an isolated, ultra-massive (`~1.20–1.26 M☉`, fiducial `~1.22 M☉`), ultra-hot (`T_eff ≈ 25,000–30,000 K`) featureless `DC_VERYHOT` white dwarf on the Q-branch cooling anomaly (`d = 171.2 pc`, `M_G = 12.29`, `BP - RP = -0.26`). **We discover a strictly coherent, previously unreported `P_spin = 17.5700730 ± 0.0000016 min` (`1,054.2044 s`) photometric spin modulation with `2.4–3.4%` semi-amplitude (`~5–7%` peak-to-peak!) phase-locked across `16.07 years` (`480,921` cycles) in Pan-STARRS1 DR2, ESA Gaia DR4, and Palomar ZTF DR23.**

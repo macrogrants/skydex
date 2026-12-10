@@ -1,6 +1,6 @@
 ---
 id: gaia-dr4-rotating-wd-8065408
-name: GALEX J165601.7+464904 (Gaia DR4 1407625194248065408)
+name: "Seagull (GALEX J165601.7+464904)"
 short_description: Uncataloged 35.355-min rapidly rotating cool spotted/magnetic DC white dwarf (122 pc) across
   16.4 yr
 subtitle: 35.355-min rapidly rotating cool (~7,000 K) spotted/magnetic DC white dwarf · Gaia DR4 + ZTF DR23 + PS1
@@ -897,7 +897,7 @@ known_check:
 reported_to: "not yet"
 ---
 
-# gaia-dr4-rotating-wd-8065408 — GALEX J165601.7+464904 (Gaia DR4 1407625194248065408)
+# Seagull (GALEX J165601.7+464904 / Gaia DR4 1407625194248065408)
 
 ## Headline Discovery
 **GALEX J165601.7+464904** (`Gaia DR4 1407625194248065408` / `WDJ165601.73+464904.51` / `SDSS J165601.72+464904.4`) is an isolated, nearby (`d = 122.3 ± 1.8 pc`), cool (`T_eff ≈ 6,821–7,390 K`, `M ≈ 0.57–0.71 M☉`) featureless `DC` white dwarf (`G = 19.01`, `M_G = 13.57`, `BP - RP = +0.61`). **We discover a strictly phase-coherent, previously unreported `P_spin = 35.3547957 ± 0.0000062 min` (`2,121.288 s`) non-sinusoidal photometric modulation (`2.5–3.2%` semi-amplitude; `~5–6%` peak-to-peak) locked across `16.37 years` (`243,472` cycles) in Pan-STARRS1 DR2, ESA Gaia DR4, and Palomar ZTF DR23.**

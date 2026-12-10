@@ -1,6 +1,6 @@
 ---
 id: gaia-dr4-disk-collapse-4153472
-name: Gaia DR4 2010421002384153472
+name: "Egret (Gaia DR4 2010421002384153472)"
 short_description: Synchronized 2017 mid-IR warm-disk collapse (ΔW2=+1.86m, W1-W2→+0.10) & optical dip cessation
   across 4 surveys
 subtitle: Unpublished 2017 NEOWISE-R warm-dust collapse (ΔW1=+1.35m, ΔW2=+1.86m) + 2017.996 rebound & cessation
@@ -862,7 +862,7 @@ known_check:
 reported_to: "not yet"
 ---
 
-# gaia-dr4-disk-collapse-4153472 — Gaia DR4 2010421002384153472
+# Egret (Gaia DR4 2010421002384153472)
 
 ## Core Discovery: Unpublished Synchronized 2017 Mid-IR Warm-Disk Collapse
 We report an **unpublished, synchronized 2017 mid-infrared warm-dust disk collapse** in the Galactic-plane star **Gaia DR4 2010421002384153472** (`AllWISE J231432.72+583158.4`, `2MASS 23143272+5831585`, `RA = 348.636351°`, `Dec = +58.532903°`, `l = 110.56°`, `b = -1.99°`), directly coupled to the abrupt cessation of more than six years of deep optical dipping across four independent time-domain surveys (`2000–2025`):
