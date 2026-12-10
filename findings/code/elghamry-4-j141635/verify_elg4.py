@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone, 100% Offline Verification & Figure Script for Elghamry-4 (ELG-4):
+Standalone, 100% Offline Verification & Figure Script for ELG-4:
   Gaia DR4 1227155036451758208 / WISEA J141635.61+135935.0 (d = 105.86 pc)
 Author: Farouk Elghamry (@pharaouk)
 
@@ -87,7 +87,7 @@ def main():
     spx_w2 = float(spx_pos[(spx_pos["lam_um"] >= 4.25) & (spx_pos["lam_um"] <= 4.95)]["f_mjy"].median())
 
     print("=" * 72)
-    print("ELGHAMRY-4 (ELG-4) — OFFLINE VERIFICATION LEDGER")
+    print("ELG-4 — OFFLINE VERIFICATION LEDGER")
     print("Object: Gaia DR4 1227155036451758208 / WISEA J141635.61+135935.0")
     print("=" * 72)
     print(f"Host Star             : d = {dist_pc:.2f} pc | G = {p2.get('G_mag', 13.41)} | RUWE = {p2.get('ruwe', 0.981)} | RV = {p2.get('rv_kms', 0.49):+.2f} km/s")
@@ -166,7 +166,7 @@ def main():
         sax.set_xlabel(cap, color="#e2e8f0", fontsize=8.2)
 
     fig.suptitle(
-        "Elghamry-4 (Gaia DR4 1227155036451758208 / WISEA J141635.61+135935.0, d = 105.86 pc)\n"
+        "ELG-4 (Gaia DR4 1227155036451758208 / WISEA J141635.61+135935.0, d = 105.86 pc)\n"
         "183 K (f_IR = 1.76%, P_chance = 1 in 10.4M) Mid-IR Excess + Correlated 35% Optical/IR Wave — Farouk Elghamry",
         color="#f8fafc", fontsize=11.0, fontweight="bold", y=0.985,
     )

@@ -1,6 +1,6 @@
 ---
 id: elghamry-3-j115942
-name: Elghamry-3 (SDSS J115942.61+674249.7)
+name: ELG-3 (SDSS J115942.61+674249.7)
 short_description: Giant 110-billion-solar-mass passive elliptical glowing at 30% in mid-IR with zero radio or PAH
   peak
 claim: Candidate giant passive De Vaucouleurs elliptical galaxy at z = 0.11456 (1.1e11 Msun, fracDeV = 1.00, log
@@ -9,7 +9,7 @@ claim: Candidate giant passive De Vaucouleurs elliptical galaxy at z = 0.11456 (
 claim_type: new discovery
 kind: infrared-excess-galaxy
 moving: false
-discoverer: Farouk Elghamry (@pharaouk)
+discoverer: '@pharaouk'
 discovered_date: '2026-12-10'
 viewer: data-plot
 coords:
@@ -17,7 +17,7 @@ coords:
   dec_deg: 67.71381
   epoch_mjd: 61069.0
 identifiers:
-- Elghamry-3
+- ELG-3
 - SDSS J115942.61+674249.7
 - SDSS J115942.56+674249.7
 - WISEA J115942.61+674249.7
@@ -61,7 +61,7 @@ viewer_data:
     - 3.38
     legend_pos: top-right
     series:
-    - label: Elghamry-3 NASA SPHEREx DR1 (rest frame)
+    - label: ELG-3 NASA SPHEREx DR1 (rest frame)
       color: '#34d399'
       style: points
       points:
@@ -431,7 +431,7 @@ reproduce:
     label: 22 NEOWISE-R visits confirming rock-steady IR core
   - path: findings/code/elghamry-3-j115942/summary.json
     label: Frozen archive metadata & literature audit
-  repo: https://github.com/pharaouk/elghamry-discoveries
+  repo: https://github.com/pharaouk/elg-discoveries
   data_inputs: Public SDSS DR18 (SpecObjID 555177813435508736), AllWISE, NEOWISE-R, DECam Legacy DR10, GALEX, NVSS,
     and NASA SPHEREx DR1.
 credit:
@@ -461,7 +461,7 @@ reported_to: not yet
 ---
 
 ## Evidence
-From our complete audit of all **`36,252` strictly spectroscopically passive SDSS DR18 ellipticals**, **`Elghamry-3` (`SDSS J115942.61+674249.7`)** is the second—and `5×` more massive (`1.1 × 10¹¹ M_☉`)—of **only two** smooth, isolated, radio-dead warm-MIR survivors across the entire SDSS footprint:
+From our complete audit of all **`36,252` strictly spectroscopically passive SDSS DR18 ellipticals**, **`ELG-3` (`SDSS J115942.61+674249.7`)** is the second—and `5×` more massive (`1.1 × 10¹¹ M_☉`)—of **only two** smooth, isolated, radio-dead warm-MIR survivors across the entire SDSS footprint:
 - **Pure Passive Giant Elliptical:** SDSS DR18 `galSpecExtra` measures `D_n4000 = 1.98`, `log(M*/M_☉) = 11.05`, `log(sSFR / yr⁻¹) = -12.37`, `Hα EW = -0.81 Å` (pure absorption), `BPT = -1`, `fracDeV = 1.00`, and concentration `C = 3.02`. DECam DR10 imaging shows a smooth symmetric elliptical with zero companions inside `9.5"` (nearest faint NED sources sit at `9.8"` and `10.5"`, outside the `6"` W3 PSF).
 - **Strong Non-Variable Warm Mid-IR Excess:** AllWISE detects both `W3 = 10.688` (`15.2σ`) and `W4 = 7.964` (`6.6σ` catalog / `8.7σ` image), giving `W2 - W3 = +2.393` and `W3 - W4 = +2.724` (`γ_MIR ≈ 30%`) while remaining well below the hot-AGN `W1 - W2 > 0.8` cut (`W1 - W2 = +0.188`). Across `9.95 yr` (`488` NEOWISE-R exposures, `22` visits), the IR core is rock-steady (`σ_W1 = 0.0093 mag`, `σ_W2 = 0.0266 mag`), and NVSS 1.4 GHz is radio-dead (`1.08σ`).
 - **116-Channel 2025–2026 NASA SPHEREx DR1 Spectrum:** Confirms a smooth continuum without a strong starburst `3.29 μm` PAH wing (`+2.1σ` full-spectrum window, `-1.88σ` in focused D4–D6 check; note sparse sampling in the `3.23–3.34 μm` rest-frame gap near the D5/D6 boundary, while `3.12` and `3.36–3.45 μm` channels sit squarely on the flat `1.0×` continuum).
@@ -475,7 +475,7 @@ From our complete audit of all **`36,252` strictly spectroscopically passive SDS
 
 ## Inferred
 - **Luminosity & Mass:** At `z = 0.11456` (`d_L ≈ 530 Mpc`), `M_* ≈ 1.1 × 10¹¹ M_☉` with warm `12–22 μm` re-radiation proxy `γ_MIR ≈ 30%`.
-- **Physical Interpretation:** Leading natural hypotheses include a heavily obscured Compton-thick AGN, dusty residual post-merger torus/circum-nuclear dust, or a UV-upturn dusty giant elliptical (`GALEX NUV = 10.69σ`, consistent with classic giant-elliptical horizontal-branch UV upturn); alternatively, it pairs with `Elghamry-2` as one of only two archival passive-elliptical warm waste-heat candidates in SDSS DR18.
+- **Physical Interpretation:** Leading natural hypotheses include a heavily obscured Compton-thick AGN, dusty residual post-merger torus/circum-nuclear dust, or a UV-upturn dusty giant elliptical (`GALEX NUV = 10.69σ`, consistent with classic giant-elliptical horizontal-branch UV upturn); alternatively, it pairs with `ELG-2` as one of only two archival passive-elliptical warm waste-heat candidates in SDSS DR18.
 
 ## Confidence
 High (computed) for the optical passivity, isolated giant-elliptical morphology, radio silence, 10-year IR steadiness, and `15.2σ W3 / 8.7σ W4` excess. Because `GALEX NUV` is detected at `10.7σ` and the `3.23–3.34 μm` rest-frame peak falls near a SPHEREx detector edge, mid-IR `5–28 μm` spectroscopy is required to settle the dust/AGN vs. smooth-thermal origin.
@@ -488,7 +488,8 @@ SPHEREx pixels with bad/transient/missing quality flags and NEOWISE-R frames wit
 2. **Chandra X-rays / VLA 3 GHz & Deep Optical Spectroscopy (DESI/Keck):** Tests for a buried Compton-thick nucleus and checks whether `GALEX NUV` originates from diffuse old-star UV upturn or weak residual star formation.
 
 ## Reproduce
-Run `python3 findings/code/elghamry-3-j115942/verify_elg3.py` offline against the attached frozen archive tables. Full repository: `https://github.com/pharaouk/elghamry-discoveries`.
+Run `python3 findings/code/elghamry-3-j115942/verify_elg3.py` offline against the attached frozen archive tables. Full repository: `https://github.com/pharaouk/elg-discoveries`.
 
 ## Corrections
 - 2026-12-10: Initial entry prepared by Farouk Elghamry.
+- 2026-12-10: Updated display designation to `ELG-3`, discoverer handle formatting (`@pharaouk`), and companion repository URL (`https://github.com/pharaouk/elg-discoveries`).

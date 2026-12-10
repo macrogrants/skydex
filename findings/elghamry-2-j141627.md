@@ -1,6 +1,6 @@
 ---
 id: elghamry-2-j141627
-name: Elghamry-2 (SDSS J141627.18+355511.0)
+name: ELG-2 (SDSS J141627.18+355511.0)
 short_description: Spectroscopically dead elliptical radiating ~50% in mid-IR with zero DESI emission and no 3.3
   μm PAH
 claim: Candidate spectroscopically passive, radio-dead, UV-quiet isolated elliptical galaxy at z = 0.06701 (1 of
@@ -9,7 +9,7 @@ claim: Candidate spectroscopically passive, radio-dead, UV-quiet isolated ellipt
 claim_type: new discovery
 kind: infrared-excess-galaxy
 moving: false
-discoverer: Farouk Elghamry (@pharaouk)
+discoverer: '@pharaouk'
 discovered_date: '2026-12-10'
 viewer: data-plot
 coords:
@@ -17,7 +17,7 @@ coords:
   dec_deg: 35.91965
   epoch_mjd: 61027.0
 identifiers:
-- Elghamry-2
+- ELG-2
 - SDSS J141627.18+355511.0
 - SDSS J141627.19+355510.7
 - WISEA J141627.18+355511.0
@@ -62,7 +62,7 @@ viewer_data:
     - 3.38
     legend_pos: top-right
     series:
-    - label: Elghamry-2 NASA SPHEREx DR1 (rest frame)
+    - label: ELG-2 NASA SPHEREx DR1 (rest frame)
       color: '#34d399'
       style: points
       points:
@@ -429,7 +429,7 @@ reproduce:
     label: 22 NEOWISE-R visits confirming non-variable IR core
   - path: findings/code/elghamry-2-j141627/summary.json
     label: Frozen archive metadata & literature audit
-  repo: https://github.com/pharaouk/elghamry-discoveries
+  repo: https://github.com/pharaouk/elg-discoveries
   data_inputs: Public SDSS DR18, DESI DR1 (SPARCL targetid 39633001025375132), AllWISE, NEOWISE-R, DECam Legacy
     DR10, GALEX, NVSS, and NASA SPHEREx DR1.
 credit:
@@ -458,7 +458,7 @@ reported_to: not yet
 ---
 
 ## Evidence
-Whereas traditional mid-IR galaxy-wide waste-heat searches (e.g., G-HAT) select dusty starbursts whose `3.3 μm` PAH emission resolves them in NASA SPHEREx DR1, inverting the selection to audit all **`36,252` strictly spectroscopically passive SDSS DR18 ellipticals** (`fracDeV ≥ 0.85`, `C ≥ 2.55`, `BPT = -1`, `log sSFR < -11.3`, `D_n4000 ≥ 1.75`) isolates **only 2 (`0.0055%`)** smooth, isolated, radio-dead warm-MIR ellipticals—led by **`Elghamry-2` (`SDSS J141627.18+355511.0`)**:
+Whereas traditional mid-IR galaxy-wide waste-heat searches (e.g., G-HAT) select dusty starbursts whose `3.3 μm` PAH emission resolves them in NASA SPHEREx DR1, inverting the selection to audit all **`36,252` strictly spectroscopically passive SDSS DR18 ellipticals** (`fracDeV ≥ 0.85`, `C ≥ 2.55`, `BPT = -1`, `log sSFR < -11.3`, `D_n4000 ≥ 1.75`) isolates **only 2 (`0.0055%`)** smooth, isolated, radio-dead warm-MIR ellipticals—led by **`ELG-2` (`SDSS J141627.18+355511.0`)**:
 - **Deep `2,114 s` DESI DR1 Optical Spectrum (`DESI J214.1133+35.9196`, `sep = 0.06"`):** Confirms a textbook dead stellar population with pure **`Hα = -1.17 ± 0.12 Å` (`-9.6σ` absorption)**, **`Hβ = -1.73 ± 0.22 Å` (`-8.0σ` absorption)**, weak **`Hδ = -1.05 ± 0.72 Å`** (ruling out a post-starburst E+A galaxy), and **zero `[O II] 3727`, `[O III] 5007`, `[N II] 6584`, or `[S II] 6716` emission**.
 - **110-Channel 2025–2026 NASA SPHEREx DR1 Spectrum:** Shows a flat rest-frame continuum across `3.10–3.50 μm` with **no `3.29 μm` starburst PAH feature** (`F_PAH = 0.612` vs. continuum `0.923 mJy`, `-5.1σ`, with sampling at `3.15–3.19`, `3.28`, and `3.36–3.40 μm` rest frame ruling out the broad `~1.5×` starburst PAH wing seen across star-forming G-HAT galaxies).
 - **Multi-Wavelength Cleanliness:** Smooth isolated De Vaucouleurs elliptical in DECam DR10 (`fracDeV = 0.966`, `C = 2.79`, `R50 = 1.45"`, nearest NED galaxy `12.2"` away); radio-dead in NVSS (`-0.53σ`), UV-quiet in GALEX NUV (`2.73σ`), non-variable across `22` NEOWISE-R visits (`10.43 yr`, `σ_W1 = 0.0194 mag`), and below the hot-AGN `W1 - W2 > 0.8` box (`W1 - W2 = +0.266`).
@@ -474,7 +474,7 @@ Whereas traditional mid-IR galaxy-wide waste-heat searches (e.g., G-HAT) select 
 - **Physical Interpretation:** The leading natural rival that must be tested first is a **heavily dust-enshrouded (`A_V > 5`) Compton-thick Type-2 Seyfert nucleus or ultra-compact nuclear starburst** whose optical emission lines and NUV light are completely extinguished while `12–22 μm` emission escapes; alternatively, it satisfies archival photometric/spectroscopic criteria for a warm galaxy-scale waste-heat / Kardashev Type III candidate.
 
 ## Confidence
-High (computed) that `Elghamry-2` is an exceptionally rare (`1 of 2` in `36,252` SDSS dead ellipticals), optically passive, radio/UV-quiet, `3.3 μm`-PAH-poor warm-MIR elliptical. Distinguishing a Compton-thick buried AGN from an anomalous smooth thermal emitter requires `5–28 μm` spectroscopy and X-ray/deep-radio imaging.
+High (computed) that `ELG-2` is an exceptionally rare (`1 of 2` in `36,252` SDSS dead ellipticals), optically passive, radio/UV-quiet, `3.3 μm`-PAH-poor warm-MIR elliptical. Distinguishing a Compton-thick buried AGN from an anomalous smooth thermal emitter requires `5–28 μm` spectroscopy and X-ray/deep-radio imaging.
 
 ## Left out
 SPHEREx pixels with bad/transient/missing quality flags and NEOWISE-R frames with `qual_frame = 0` or `saa_sep ≤ 5` were excluded.
@@ -484,7 +484,8 @@ SPHEREx pixels with bad/transient/missing quality flags and NEOWISE-R frames wit
 2. **Chandra / NuSTAR Hard X-rays or VLA 3 GHz (`< 0.1 mJy`):** Directly tests for a Compton-thick AGN core hidden below NVSS's `2.5 mJy` limit.
 
 ## Reproduce
-Run `python3 findings/code/elghamry-2-j141627/verify_elg2.py` offline against the attached frozen archive tables. Full repository: `https://github.com/pharaouk/elghamry-discoveries`.
+Run `python3 findings/code/elghamry-2-j141627/verify_elg2.py` offline against the attached frozen archive tables. Full repository: `https://github.com/pharaouk/elg-discoveries`.
 
 ## Corrections
 - 2026-12-10: Initial entry prepared by Farouk Elghamry.
+- 2026-12-10: Updated display designation to `ELG-2`, discoverer handle formatting (`@pharaouk`), and companion repository URL (`https://github.com/pharaouk/elg-discoveries`).

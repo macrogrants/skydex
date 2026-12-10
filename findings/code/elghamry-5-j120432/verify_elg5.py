@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone, 100% Offline Verification & Figure Script for Elghamry-5 (ELG-5):
+Standalone, 100% Offline Verification & Figure Script for ELG-5:
   Gaia DR4 1692783985883621376 / WISEA J120432.28+763304.8 (d = 133.61 pc, P_rot = 51.34 d)
 Author: Farouk Elghamry (@pharaouk)
 
@@ -95,7 +95,7 @@ def main():
     w2_std = float(nw["w2_med"].std(ddof=1))
 
     print("=" * 72)
-    print("ELGHAMRY-5 (ELG-5) — OFFLINE VERIFICATION LEDGER")
+    print("ELG-5 — OFFLINE VERIFICATION LEDGER")
     print("Object: Gaia DR4 1692783985883621376 / WISEA J120432.28+763304.8")
     print("=" * 72)
     print(f"Host Star             : d = {dist_pc:.2f} pc | G = {p2.get('G_mag', 14.75)} | RUWE = {p2.get('ruwe', 1.066)} | P_rot = 51.34 d (~5 Gyr!)")
@@ -175,7 +175,7 @@ def main():
         sax.set_xlabel(cap, color="#e2e8f0", fontsize=8.2)
 
     fig.suptitle(
-        "Elghamry-5 (Gaia DR4 1692783985883621376 / WISEA J120432.28+763304.8, d = 133.61 pc)\n"
+        "ELG-5 (Gaia DR4 1692783985883621376 / WISEA J120432.28+763304.8, d = 133.61 pc)\n"
         "~5-Gyr Old (P_rot = 51.34 d), 0.44%-Steady M1V Dwarf Hosting a 180 K (f_IR = 1.18%) Mid-IR Excess — Farouk Elghamry",
         color="#f8fafc", fontsize=11.0, fontweight="bold", y=0.985,
     )

@@ -1,6 +1,6 @@
 ---
 id: elghamry-1-j155337
-name: Elghamry-1 (Gaia DR4 1382999264817481088)
+name: ELG-1 (Gaia DR4 1382999264817481088)
 short_description: Isolated 172 pc UV-dead red dwarf with a co-moving 547 K mid-IR excess oscillating 49% over 16
   years
 claim: Candidate isolated, high-velocity (55.4 km/s), UV-quiet M2V dwarf at 171.8 pc hosting an unpublished co-moving
@@ -10,7 +10,7 @@ claim_type: new discovery
 kind: debris-disk
 moving: false
 known_host: true
-discoverer: Farouk Elghamry (@pharaouk)
+discoverer: '@pharaouk'
 discovered_date: '2026-12-10'
 viewer: data-plot
 coords:
@@ -18,7 +18,7 @@ coords:
   dec_deg: 40.47922
   epoch_mjd: 61057.0
 identifiers:
-- Elghamry-1
+- ELG-1
 - Gaia DR4 1382999264817481088
 - Gaia DR3 1382999264817481088
 - WISEA J155337.86+402844.9
@@ -145,7 +145,7 @@ reproduce:
     label: Frozen archive metadata & literature audit
   - path: findings/code/elghamry-1-j155337/allwise_red_controls_neowise.csv
     label: 22 all-sky red point-source control stars
-  repo: https://github.com/pharaouk/elghamry-discoveries
+  repo: https://github.com/pharaouk/elg-discoveries
   data_inputs: Public ESA Gaia DR4, NASA AllWISE, NEOWISE-R, CatWISE2020, ZTF DR24, DECam Legacy DR10, and NASA
     SPHEREx DR1.
 credit:
@@ -212,7 +212,8 @@ NEOWISE-R frames with `qual_frame = 0`, `qi_fact = 0`, or `saa_sep ≤ 5` were e
 2. **Optical Spectroscopy (`Hα`, `Li I 6708 Å`, RV):** Measures radial velocity for full 3D `(U, V, W)` Galactic kinematics and tests for chromospheric accretion or hidden close binarity.
 
 ## Reproduce
-Run `python3 findings/code/elghamry-1-j155337/verify_elg1.py` offline against the attached frozen archive CSVs (no network access required). Full repository: `https://github.com/pharaouk/elghamry-discoveries`.
+Run `python3 findings/code/elghamry-1-j155337/verify_elg1.py` offline against the attached frozen archive CSVs (no network access required). Full repository: `https://github.com/pharaouk/elg-discoveries`.
 
 ## Corrections
 - 2026-12-10: Initial entry prepared by Farouk Elghamry.
+- 2026-12-10: Updated display designation to `ELG-1`, discoverer handle formatting (`@pharaouk`), and companion repository URL (`https://github.com/pharaouk/elg-discoveries`).

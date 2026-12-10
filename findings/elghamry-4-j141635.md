@@ -1,6 +1,6 @@
 ---
 id: elghamry-4-j141635
-name: Elghamry-4 (Gaia DR4 1227155036451758208)
+name: ELG-4 (Gaia DR4 1227155036451758208)
 short_description: Isolated 106 pc orange dwarf with a 183 K mid-IR excess (45σ W3) and a correlated 35% optical/IR
   wave
 claim: Candidate isolated, NUV-quiet K/M dwarf at 105.9 pc (P_chance = 1 in 10.4 million within 0.5") hosting an
@@ -11,7 +11,7 @@ claim_type: new discovery
 kind: debris-disk
 moving: false
 known_host: true
-discoverer: Farouk Elghamry (@pharaouk)
+discoverer: '@pharaouk'
 discovered_date: '2026-12-10'
 viewer: data-plot
 coords:
@@ -19,7 +19,7 @@ coords:
   dec_deg: 13.99301
   epoch_mjd: 61045.0
 identifiers:
-- Elghamry-4
+- ELG-4
 - Gaia DR4 1227155036451758208
 - Gaia DR3 1227155036451758208
 - WISEA J141635.61+135935.0
@@ -212,7 +212,7 @@ reproduce:
     label: 139 ALeRCE ZTF18abdinfj optical alerts (2018-2025)
   - path: findings/code/elghamry-4-j141635/summary.json
     label: Frozen archive metadata & literature audit
-  repo: https://github.com/pharaouk/elghamry-discoveries
+  repo: https://github.com/pharaouk/elg-discoveries
   data_inputs: Public ESA Gaia DR4, NASA AllWISE, NEOWISE-R, CatWISE2020, ZTF/ALeRCE (ZTF18abdinfj), TESS, Pan-STARRS1,
     DECam DR10, and NASA SPHEREx DR1.
 credit:
@@ -276,7 +276,8 @@ NEOWISE-R frames with `qual_frame = 0` or `saa_sep ≤ 5` and flagged SPHEREx pi
 2. **Optical Echelle Spectroscopy (`Li I 6708 Å`, `Hα`):** Pins down precise stellar age and chromospheric/magnetic cycle origin of the `35%` optical wave.
 
 ## Reproduce
-Run `python3 findings/code/elghamry-4-j141635/verify_elg4.py` offline against the attached frozen archive CSVs. Full repository: `https://github.com/pharaouk/elghamry-discoveries`.
+Run `python3 findings/code/elghamry-4-j141635/verify_elg4.py` offline against the attached frozen archive CSVs. Full repository: `https://github.com/pharaouk/elg-discoveries`.
 
 ## Corrections
 - 2026-12-10: Initial entry prepared by Farouk Elghamry.
+- 2026-12-10: Updated display designation to `ELG-4`, discoverer handle formatting (`@pharaouk`), and companion repository URL (`https://github.com/pharaouk/elg-discoveries`).

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone, 100% Offline Verification & Figure Script for Elghamry-2 (ELG-2):
+Standalone, 100% Offline Verification & Figure Script for ELG-2:
   SDSS J141627.18+355511.0 / DESI J214.1133+35.9196 (z = 0.06701)
 Author: Farouk Elghamry (@pharaouk)
 
@@ -66,7 +66,7 @@ def main():
     gamma_k3 = float(sdss.get("gamma_k3", 0.457))
 
     print("=" * 72)
-    print("ELGHAMRY-2 (ELG-2) — OFFLINE VERIFICATION LEDGER")
+    print("ELG-2 — OFFLINE VERIFICATION LEDGER")
     print("Object: SDSS J141627.18+355511.0 / DESI J214.1133+35.9196")
     print("=" * 72)
     print(f"Redshift & Mass       : z = {z:.5f} (d_L ~ 300 Mpc) | log(M*/Msun) = {sdss.get('logM')} | log(sSFR) = {sdss.get('sSFR')}")
@@ -91,7 +91,7 @@ def main():
     l_ref = np.linspace(2.0, 4.7, 250)
     pah_template = 0.95 + 0.55 * np.exp(-0.5 * ((l_ref - 3.29) / 0.045) ** 2)
     ax1.plot(l_ref, pah_template, "--", color="#f87171", lw=1.4, alpha=0.75, label="Typical Starburst 3.29 μm PAH (~1.5×)")
-    ax1.errorbar(sub_spx["lam_rest"], sub_spx["f_rel"], yerr=sub_spx["e_rel"], fmt="o", color="#34d399", ms=4.2, elinewidth=0.9, label=f"Elghamry-2 NASA SPHEREx ({len(sub_spx)} ch; PAH {pah_snr:+.2f}σ)")
+    ax1.errorbar(sub_spx["lam_rest"], sub_spx["f_rel"], yerr=sub_spx["e_rel"], fmt="o", color="#34d399", ms=4.2, elinewidth=0.9, label=f"ELG-2 NASA SPHEREx ({len(sub_spx)} ch; PAH {pah_snr:+.2f}σ)")
     ax1.set_xlim(1.95, 4.75)
     ax1.set_ylim(0.3, 2.2)
     ax1.set_title("A. Rest-Frame NASA SPHEREx Spectrum (Zero 3.29 μm PAH)", color="#f8fafc", fontsize=10.5, fontweight="bold")
@@ -165,7 +165,7 @@ def main():
         sax.set_xlabel(cap, color="#e2e8f0", fontsize=8.2)
 
     fig.suptitle(
-        "Elghamry-2 (SDSS J141627.18+355511.0 / DESI J214.1133+35.9196, z = 0.06701)\n"
+        "ELG-2 (SDSS J141627.18+355511.0 / DESI J214.1133+35.9196, z = 0.06701)\n"
         "Spectroscopically Dead, Radio/UV-Quiet, 3.3 μm-PAH-Free Warm-MIR Elliptical (1 of 2 in 36,252 SDSS Ellipticals) — Farouk Elghamry",
         color="#f8fafc", fontsize=11.0, fontweight="bold", y=0.985,
     )

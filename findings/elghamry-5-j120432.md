@@ -1,6 +1,6 @@
 ---
 id: elghamry-5-j120432
-name: Elghamry-5 (Gaia DR4 1692783985883621376)
+name: ELG-5 (Gaia DR4 1692783985883621376)
 short_description: 5-Gyr-old M1V dwarf (51 d spin) with a rock-steady 180 K mid-IR excess and zero hot dust in SPHEREx
 claim: Candidate ~5-Gyr-old isolated M1V dwarf at 133.6 pc (P_rot = 51.34 d, V = -36.7 km/s, 0.44% W1 stability
   over 9.4 yr) hosting an unpublished 180 K mid-IR excess (f_IR = 1.18%, W3 = 24.3 sigma, W4 = 7.1 sigma) with 111-channel
@@ -9,7 +9,7 @@ claim_type: new discovery
 kind: debris-disk
 moving: false
 known_host: true
-discoverer: Farouk Elghamry (@pharaouk)
+discoverer: '@pharaouk'
 discovered_date: '2026-12-10'
 viewer: data-plot
 coords:
@@ -17,7 +17,7 @@ coords:
   dec_deg: 76.55131
   epoch_mjd: 61147.0
 identifiers:
-- Elghamry-5
+- ELG-5
 - Gaia DR4 1692783985883621376
 - Gaia DR3 1692783985883621376
 - WISEA J120432.28+763304.8
@@ -205,7 +205,7 @@ reproduce:
     label: ZTF DR24 optical photometry
   - path: findings/code/elghamry-5-j120432/summary.json
     label: Frozen archive metadata & literature audit
-  repo: https://github.com/pharaouk/elghamry-discoveries
+  repo: https://github.com/pharaouk/elg-discoveries
   data_inputs: Public ESA Gaia DR4, NASA AllWISE, NEOWISE-R, CatWISE2020, ZTF DR24, Pan-STARRS1, DECam DR10, and
     NASA SPHEREx DR1.
 credit:
@@ -242,7 +242,7 @@ reported_to: not yet
 ---
 
 ## Evidence
-High-latitude (`b = +40.25°`) multi-archive vetting identifies **`Elghamry-5` (`Gaia DR4 1692783985883621376` / `WISEA J120432.28+763304.8`)** as a rare, genuinely mature (`~5 Gyr`) M1V dwarf exhibiting a strong, cool (`180 K`) mid-IR excess with no optical background galaxy in Pan-STARRS1 or DECam DR10:
+High-latitude (`b = +40.25°`) multi-archive vetting identifies **`ELG-5` (`Gaia DR4 1692783985883621376` / `WISEA J120432.28+763304.8`)** as a rare, genuinely mature (`~5 Gyr`) M1V dwarf exhibiting a strong, cool (`180 K`) mid-IR excess with no optical background galaxy in Pan-STARRS1 or DECam DR10:
 - **Unmistakably Mature Host (`~5 Gyr`):** Gaia DR4 rotation modulation measures a slow `P_rot = 51.34 d` spin period paired with mature disk 3D kinematics `(U, V, W) = (-6.6, -36.7, -13.0) km/s` (`RV = -27.91 km/s`) and single-star astrometry (`RUWE = 1.066`), ruling out young `< 100 Myr` primordial or Peter Pan disks.
 - **Extraordinary 9.42-Year Stability:** Across `514` clean NEOWISE-R exposures (`20` visits, `2014–2024`), `W1` holds steady to `σ_W1 = 0.0048 mag` (`0.44%` RMS!) and `W2` to `σ_W2 = 0.0111 mag`, while `ZTF zr` shows `MAD = 0.0145 mag`—ruling out eruptive variables or variable AGN flares.
 - **111-Channel 2025–2026 NASA SPHEREx DR1 Confirmation:** Matches a clean `3,233 K` M1V photosphere across `0.75–5.01 μm` with **zero `3.29 μm` PAH (`-7.01σ`)** and zero hot dust, cleanly isolating the `24.3σ W3` and `7.1σ W4` excess to a `~180 K` (`f_IR = 1.18%`, `R_eq ≈ 0.45 AU`) cool component.
@@ -268,7 +268,8 @@ NEOWISE-R frames with `qual_frame = 0` or `saa_sep ≤ 5` and flagged SPHEREx pi
 1. **JWST MIRI `F1280W` (`0.4"`) or NOEMA `1.3 mm` (`< 0.5"`, northern circumpolar target at `Dec = +76.6°`):** Decisive test distinguishing a bound `180 K` circumstellar source from an optically dark background sub-mm galaxy.
 
 ## Reproduce
-Run `python3 findings/code/elghamry-5-j120432/verify_elg5.py` offline against the attached frozen archive CSVs. Full repository: `https://github.com/pharaouk/elghamry-discoveries`.
+Run `python3 findings/code/elghamry-5-j120432/verify_elg5.py` offline against the attached frozen archive CSVs. Full repository: `https://github.com/pharaouk/elg-discoveries`.
 
 ## Corrections
 - 2026-12-10: Initial entry prepared by Farouk Elghamry.
+- 2026-12-10: Updated display designation to `ELG-5`, discoverer handle formatting (`@pharaouk`), and companion repository URL (`https://github.com/pharaouk/elg-discoveries`).

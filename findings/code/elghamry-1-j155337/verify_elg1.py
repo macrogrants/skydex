@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone, 100% Offline Verification & Figure Script for Elghamry-1 (ELG-1):
+Standalone, 100% Offline Verification & Figure Script for ELG-1:
   Gaia DR4 1382999264817481088 / WISEA J155337.86+402844.9
 Author: Farouk Elghamry (@pharaouk)
 
@@ -110,7 +110,7 @@ def main():
 
     # Print full reproducible verification ledger
     print("=" * 72)
-    print("ELGHAMRY-1 (ELG-1) — OFFLINE VERIFICATION LEDGER")
+    print("ELG-1 — OFFLINE VERIFICATION LEDGER")
     print("Object: Gaia DR4 1382999264817481088 / WISEA J155337.86+402844.9")
     print("=" * 72)
     print(f"Distance / Kinematics : d = {1000.0/float(g['parallax']):.2f} pc | pm_Gaia = ({pmra_g:+.2f}, {pmdec_g:+.2f}) mas/yr | v_tan = 55.4 km/s")
@@ -168,7 +168,7 @@ def main():
     # Panel C: 22 All-Sky Red Control Falsification Histogram + Astrometric Co-Motion Inset
     ax3 = fig.add_subplot(gs[1, 0], facecolor="#111827")
     ax3.hist(ctrl["w2_std"], bins=12, color="#475569", edgecolor="#94a3b8", alpha=0.85, label=f"22 Red Controls (med={ctrl_std_med:.4f}m)")
-    ax3.axvline(w2_std, color="#f59e0b", lw=2.5, ls="-", label=f"Elghamry-1 σ_W2 = {w2_std:.4f}m ({w2_std/ctrl_std_med:.1f}×)")
+    ax3.axvline(w2_std, color="#f59e0b", lw=2.5, ls="-", label=f"ELG-1 σ_W2 = {w2_std:.4f}m ({w2_std/ctrl_std_med:.1f}×)")
     ax3.set_title("C. Red-Control Falsification (10-Yr NEOWISE-R σ_W2)", color="#f8fafc", fontsize=10.5, fontweight="bold")
     ax3.set_xlabel("10-Year Visit-to-Visit W2 Std Dev (mag)", color="#cbd5e1", fontsize=9)
     ax3.set_ylabel("Number of Stars", color="#cbd5e1", fontsize=9)
@@ -197,7 +197,7 @@ def main():
         sax.set_xlabel(cap, color="#e2e8f0", fontsize=8.5)
 
     fig.suptitle(
-        "Elghamry-1 (Gaia DR4 1382999264817481088 / WISEA J155337.86+402844.9)\n"
+        "ELG-1 (Gaia DR4 1382999264817481088 / WISEA J155337.86+402844.9)\n"
         "Co-Moving, Oscillating 547 K (f_IR = 4.59%) Mid-IR Excess Around an Isolated 171.8 pc UV-Dead M2V Dwarf — Farouk Elghamry",
         color="#f8fafc", fontsize=11.5, fontweight="bold", y=0.985,
     )

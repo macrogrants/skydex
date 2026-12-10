@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Standalone, 100% Offline Verification & Figure Script for Elghamry-3 (ELG-3):
+Standalone, 100% Offline Verification & Figure Script for ELG-3:
   SDSS J115942.61+674249.7 / WISEA J115942.61+674249.7 (z = 0.11456, 1.1e11 Msun)
 Author: Farouk Elghamry (@pharaouk)
 
@@ -63,7 +63,7 @@ def main():
     gamma_k3 = float(sdss.get("gamma_k3", 0.30))
 
     print("=" * 72)
-    print("ELGHAMRY-3 (ELG-3) — OFFLINE VERIFICATION LEDGER")
+    print("ELG-3 — OFFLINE VERIFICATION LEDGER")
     print("Object: SDSS J115942.61+674249.7 / WISEA J115942.61+674249.7")
     print("=" * 72)
     print(f"Redshift & Mass       : z = {z:.5f} (d_L ~ 530 Mpc) | log(M*/Msun) = {sdss.get('logM')} (1.1e11 Msun!) | log(sSFR) = {sdss.get('sSFR')}")
@@ -85,7 +85,7 @@ def main():
     l_ref = np.linspace(1.9, 4.5, 250)
     pah_template = 0.95 + 0.55 * np.exp(-0.5 * ((l_ref - 3.29) / 0.045) ** 2)
     ax1.plot(l_ref, pah_template, "--", color="#f87171", lw=1.4, alpha=0.75, label="Typical Starburst 3.29 μm PAH (~1.5×)")
-    ax1.errorbar(sub_spx["lam_rest"], sub_spx["f_rel"], yerr=sub_spx["e_rel"], fmt="o", color="#34d399", ms=4.2, elinewidth=0.9, label=f"Elghamry-3 NASA SPHEREx ({len(sub_spx)} ch; PAH {pah_snr:+.2f}σ)")
+    ax1.errorbar(sub_spx["lam_rest"], sub_spx["f_rel"], yerr=sub_spx["e_rel"], fmt="o", color="#34d399", ms=4.2, elinewidth=0.9, label=f"ELG-3 NASA SPHEREx ({len(sub_spx)} ch; PAH {pah_snr:+.2f}σ)")
     ax1.set_xlim(1.85, 4.55)
     ax1.set_ylim(0.3, 2.2)
     ax1.set_title("A. Rest-Frame NASA SPHEREx Spectrum (Zero 3.29 μm PAH)", color="#f8fafc", fontsize=10.5, fontweight="bold")
@@ -151,7 +151,7 @@ def main():
         sax.set_xlabel(cap, color="#e2e8f0", fontsize=8.2)
 
     fig.suptitle(
-        "Elghamry-3 (SDSS J115942.61+674249.7 / WISEA J115942.61+674249.7, z = 0.11456)\n"
+        "ELG-3 (SDSS J115942.61+674249.7 / WISEA J115942.61+674249.7, z = 0.11456)\n"
         "Giant 1.1×10¹¹ M_☉ Passive, Radio-Dead, 3.3 μm-PAH-Free Warm-MIR Elliptical (2 of 2 in 36,252 SDSS Ellipticals) — Farouk Elghamry",
         color="#f8fafc", fontsize=10.8, fontweight="bold", y=0.985,
     )
