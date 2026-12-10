@@ -1,0 +1,66 @@
+CRITERIA for the K/M-dwarf transit search in one TESS QLP sector.
+Written 2026-12-10 07:54 UTC before any light curve of the sector was downloaded or any output looked at.
+
+SAMPLE  TIC 8.2 stars with Teff < 4500 K and radius < 0.75 Rsun that have a QLP light curve in the chosen sector.
+LIGHT CURVE  QLP SAP_FLUX (KSPSAP if absent), QUALITY == 0; split at gaps > 0.5 d; 0.3 d trimmed at each segment
+  edge; divided by a 1.0 d running median; binned to 10 min.
+SEARCH  Box least squares (astropy, likelihood objective), periods 0.6 d to half the data span, durations
+  0.02, 0.03, 0.045, 0.07, 0.10, 0.15 d, frequency step = 0.25 * 0.02 d / span^2. Same search on the sign-flipped
+  flux = control. Single-transit events are NOT searched in this pass.
+DETECTION (D)  all of:
+  D1  SDE >= 9 (peak minus median of the BLS power, in robust sigma);
+  D2  box depth S/N >= 10;
+  D3  >= 2 distinct transit epochs, each with >= 3 in-box 10-min points;
+  D4  S/N on the real flux >= 1.5 x the best S/N on the sign-flipped flux.
+  The control is the mirror image: the same rule with the roles swapped.
+PLANET-LIKE (P)  all of:
+  P1  depth <= 6 per cent and R_star(TIC) * sqrt(depth) <= 1.6 Jupiter radii;
+  P2  odd and even transit depths differ by < 3 sigma (if both exist);
+  P3  no secondary: deepest same-duration box at phases 0.2-0.8 has S/N < 4, or depth < 10 per cent of the primary;
+  P4  duration between 0.2 and 1.5 times the central circular transit duration
+      T0 = 13 h * (P/365.25 d)^(1/3) * (rho_star/rho_sun)^(-1/3), rho_star from TIC mass and radius;
+  P5  at least 80 per cent of the covered epochs show a dip > 1.5 sigma, and no single epoch carries more than
+      70 per cent of the summed squared S/N;
+  P6  out-of-transit fold is flat: box depth >= 4 x the 5-95 per cent range of the binned out-of-transit fold.
+VETTING of each survivor (V)
+  V1  difference image (TESSCut 15x15, out-of-transit minus in-transit): peak >= 5 x the null scatter and within
+      1.0 pixel of the target;
+  V2  Gaia DR3 neighbours within 42 arcsec: for each, the eclipse depth it would need to produce the signal;
+      the candidate is kept only if the difference image excludes every neighbour that could (needed depth <= 100
+      per cent) and lies more than 1 pixel away; neighbours inside 1 pixel are listed as unexcluded scenarios;
+  V3  the box is present at the same ephemeris, >= 4 sigma and within a factor 2 in depth, in a second reduction
+      (TESS-SPOC / SPOC) or in another QLP sector; if neither exists the star is listed as "single reduction";
+  V4  Gaia DR3 RUWE and any NSS orbit are recorded; RUWE > 1.4 or an NSS orbit is reported as an unexcluded
+      binary scenario, not an automatic rejection.
+BLIND RECOVERY  TOIs and confirmed planets (NASA Exoplanet Archive) around sample stars in the sector with period
+  inside the search range: recovered = passes D1-D4 with period within 1 per cent of the catalogue period or of
+  x0.5 / x2. The count is reported whatever it is.
+NOVELTY  dropped and counted if in: ExoFOP TOI or CTOI, NASA Exoplanet Archive, MAST TCE tables, VSX, SIMBAD
+  (CfA mirror) type or bibliography, Gaia DR3/DR4 variability or NSS, arXiv by TIC, Skydex findings and PRs.
+  A failed lookup is not a non-match.
+Sector chosen 07:58 UTC: 97 (next-newest after 98 with sampled targets at |b| 19-84 deg; claimed in SECTORS_CLAIMED.txt)
+AMENDMENT 08:02 UTC, before any light curve was downloaded (reason: run time measured on synthetic data, 4 s
+  per star per sign at the step above): the BLS runs on a coarse grid, frequency step = 1.0 * 0.045 d / span^2,
+  and the best peak is then refined on a fine grid within +-0.5 per cent of its period (step 0.1 * duration * P /
+  span). SDE is taken from the coarse spectrum; depth, S/N, epoch and all P-criteria from the refined box.
+  Stars are processed in order of increasing TESS magnitude.
+AMENDMENT 08:05 UTC: the sector-97 QLP files turned out to span about 52 days, not 27, which made the coarse
+  grid four times longer (0.5 stars/s on 3 workers; 46 stars had been run, no result had been selected or looked
+  at beyond status, span and length). The coarse frequency step is now 2.0 * 0.045 d / span^2; the refinement and
+  every threshold are unchanged. The 46 results were discarded and the run restarted.
+AMENDMENT 08:07 UTC (post hoc, after the first 135 stars): rule P7 added. The first three "planet-like" signals
+  shared one period (13.3 d) and one epoch, which marks them as spacecraft systematics. P7: a detection is dropped
+  if at least two other stars (real or control) are detected with the same period within 2 per cent and the same
+  epoch within 0.15 d. It only removes signals. Blind recovery now counts transiting planets only (the first
+  version of the list included radial-velocity planets, which photometry cannot recover).
+AMENDMENT 08:09 UTC (post hoc, after 186 stars): systematics mask. The strongest BLS peak of many bright stars was
+  a common 13.3 d signal at fixed epochs (mid-orbit and orbit-start events), which hides real transits. Step 2
+  (02_sysmask.py) now takes 450 pilot stars (Tmag 9-12.5), and per camera marks every 0.05 d bin in which more
+  than 15 per cent of stars, or more than 5 times the typical fraction, have a median residual beyond 1.5 sigma
+  in either direction, padded by one bin; those cadences are removed from every light curve before detrending.
+  The mask is symmetric in sign and is built from many stars, so no single star's transit can create a window,
+  but a real transit that falls in a window is lost (about 4-7 of 52 days in sector 97). The 186 results were
+  discarded and the run restarted. Rule P7 stays.
+NOTE 14:16 UTC: bug fix in 06_novelty.py. A Gaia DR4 classifier row with no class name, printed as "--(nan)", was
+  being counted as a variability class. It is not one. With the fix, TIC 201816114 (sector 97) and TIC 281666777
+  (sector 96, off target) are no longer marked "Gaia variable". No threshold changed.
