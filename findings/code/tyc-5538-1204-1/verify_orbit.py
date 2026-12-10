@@ -47,12 +47,14 @@ def main() -> None:
 
     rv_vals = rv["radial_velocity_kms"]
     rv_ptp = max(rv_vals) - min(rv_vals)
-    rms_ratio = fit["rms_before_mas"] / fit["rms_after_mas"]
+    rms_single = fit["rms_single_star_mas"]
+    rms_orbit = fit["rms_orbit_mas"]
+    rms_ratio = rms_single / rms_orbit
 
     print(f"Object: {data['name']} (Gaia DR4 {data['source_id']})")
     print(f"  Parallax: {plx:.4f} +/- {gs['parallax_error_mas']:.4f} mas (d = {1000.0/plx:.1f} pc)")
     print(f"  Orbit: P = {p_days:.1f} d, e = {e:.3f}, i = {orb['inclination_deg']:.2f} deg, a0 = {a0:.3f} mas")
-    print(f"  Along-scan RMS collapse: {fit['rms_before_mas']:.4f} -> {fit['rms_after_mas']:.4f} mas ({rms_ratio:.1f}x)")
+    print(f"  Along-scan RMS collapse (5-param single-star -> orbit): {rms_single:.4f} -> {rms_orbit:.4f} mas ({rms_ratio:.1f}x; orbital signal RMS = {fit['orbital_signal_rms_mas']:.4f} mas)")
     print(f"  Astrometric mass function f_ast = {f_ast:.4f} M_sun")
     print(f"  Min dark companion mass (M1={m1:.2f} M_sun): M2_min = {m2_min:.2f} M_sun")
     print(f"  Predicted astrometric K1 = {k1_pred:.2f} km/s (2*K1 = {2*k1_pred:.2f} km/s)")
