@@ -1,0 +1,1804 @@
+{
+ "note": "Outputs of the scripts in this folder, rerun from public data on 2026-12-10 with reproduce.command. The known_check entries record the known-object checks.",
+ "object": {
+  "kic": 5808229,
+  "tic": 184561062,
+  "gaia_dr3": "2076809312618262272",
+  "ra_deg": 296.48860068090517,
+  "dec_deg": 41.085650775600875,
+  "kepler_target_pixel_file": "KIC 5808241"
+ },
+ "heartbeat_fit": {
+  "source_id": "2076809312618262272",
+  "kic": 5808229,
+  "model": "Kumar tidal-distortion shape with 1765.5-second exposure integration",
+  "parameter_order": [
+   "eccentricity",
+   "inclination_rad",
+   "omega_rad",
+   "periastron_bkjd",
+   "period_days"
+  ],
+  "parameters": [
+   0.48215840886779493,
+   0.8582460884347097,
+   2.900621971562431,
+   859.1542945448067,
+   29.5024689053186
+  ],
+  "optimizer_success": true,
+  "optimizer_nfev": 7,
+  "training_parameters": [
+   0.4868734516852669,
+   0.8267914332242912,
+   2.8954597042889865,
+   859.114943983973,
+   29.499324904966112
+  ],
+  "training_success": true,
+  "heldout_quarters": [
+   {
+    "quarter": 9,
+    "n": 4397,
+    "fitted_scale": 0.001234717544550209,
+    "delta_chi2": 44861.74789937561,
+    "peak_to_peak": 0.011690458934558924,
+    "residual_rms": 0.0023508602606963935
+   },
+   {
+    "quarter": 10,
+    "n": 4066,
+    "fitted_scale": 0.0014731855571212462,
+    "delta_chi2": 62593.5876886702,
+    "peak_to_peak": 0.013948397396657462,
+    "residual_rms": 0.0028475736306362263
+   },
+   {
+    "quarter": 11,
+    "n": 3854,
+    "fitted_scale": 0.0010161624470020007,
+    "delta_chi2": 34103.15890222043,
+    "peak_to_peak": 0.009621325281647592,
+    "residual_rms": 0.0017156139087144363
+   },
+   {
+    "quarter": 12,
+    "n": 3232,
+    "fitted_scale": 0.0012232838930741786,
+    "delta_chi2": 32152.31100076692,
+    "peak_to_peak": 0.011581486572616727,
+    "residual_rms": 0.0011572862454936998
+   },
+   {
+    "quarter": 13,
+    "n": 3835,
+    "fitted_scale": 0.0009377138993254295,
+    "delta_chi2": 29989.921389193943,
+    "peak_to_peak": 0.008878529996567859,
+    "residual_rms": 0.002379985209397792
+   },
+   {
+    "quarter": 14,
+    "n": 3971,
+    "fitted_scale": 0.001503465117284237,
+    "delta_chi2": 65643.01357080344,
+    "peak_to_peak": 0.014235168927464022,
+    "residual_rms": 0.0028123543401219623
+   },
+   {
+    "quarter": 15,
+    "n": 4180,
+    "fitted_scale": 0.0011108582190061695,
+    "delta_chi2": 56456.34254491589,
+    "peak_to_peak": 0.010517930974973161,
+    "residual_rms": 0.0014662080982512594
+   },
+   {
+    "quarter": 16,
+    "n": 3339,
+    "fitted_scale": 0.0016868544485938823,
+    "delta_chi2": 89246.89593682802,
+    "peak_to_peak": 0.015971519956058125,
+    "residual_rms": 0.0012663833668817204
+   },
+   {
+    "quarter": 17,
+    "n": 1186,
+    "fitted_scale": 0.0012373703565329275,
+    "delta_chi2": 13758.189802242123,
+    "peak_to_peak": 0.011714907846049883,
+    "residual_rms": 0.004734665638121183
+   }
+  ],
+  "preparation": "Original flux, quality zero, finite positive errors, normalised by the quarter median. A cubic continuum and a template scale per quarter, fitted together; no running-median filter, binning, winsorizing or outlier removal.",
+  "objective": "Soft-L1 loss, f_scale=3, on error-scaled residuals; per-quarter linear terms profiled by weighted least squares.",
+  "limits": "Photometric template fit. Reflection, Doppler boosting, blends, correlated noise and stellar variability are not modelled. Chi-square differences are descriptive.",
+  "PSF": {
+   "n": 59723,
+   "quarters": [
+    {
+     "quarter": 1,
+     "n": 1387,
+     "fitted_scale": 0.001318324486460975,
+     "delta_chi2": 17248.00948303698,
+     "peak_to_peak": 0.012608392157247145,
+     "residual_rms": 0.0015964900269701786
+    },
+    {
+     "quarter": 2,
+     "n": 3651,
+     "fitted_scale": 0.0019962875841276003,
+     "delta_chi2": 110104.57123083808,
+     "peak_to_peak": 0.01909342065799633,
+     "residual_rms": 0.025741020867815094
+    },
+    {
+     "quarter": 3,
+     "n": 3937,
+     "fitted_scale": 0.0013312977782076554,
+     "delta_chi2": 84064.02838390369,
+     "peak_to_peak": 0.012733061663639446,
+     "residual_rms": 0.0015077387203556326
+    },
+    {
+     "quarter": 4,
+     "n": 3777,
+     "fitted_scale": 0.0015222800609054545,
+     "delta_chi2": 103221.25776269208,
+     "peak_to_peak": 0.014559757055799333,
+     "residual_rms": 0.001314642798034957
+    },
+    {
+     "quarter": 5,
+     "n": 4130,
+     "fitted_scale": 0.0010698084242928608,
+     "delta_chi2": 36131.928766715726,
+     "peak_to_peak": 0.010232204694504636,
+     "residual_rms": 0.0021564330859540275
+    },
+    {
+     "quarter": 6,
+     "n": 3997,
+     "fitted_scale": 0.0017281319622800798,
+     "delta_chi2": 92119.09291490208,
+     "peak_to_peak": 0.016528634683547875,
+     "residual_rms": 0.0018815714732584408
+    },
+    {
+     "quarter": 7,
+     "n": 3859,
+     "fitted_scale": 0.0012514706581491237,
+     "delta_chi2": 74851.35220385835,
+     "peak_to_peak": 0.011969336874819,
+     "residual_rms": 0.001218121557932854
+    },
+    {
+     "quarter": 8,
+     "n": 2925,
+     "fitted_scale": 0.00138750461514461,
+     "delta_chi2": 79022.17466902728,
+     "peak_to_peak": 0.013270802905205475,
+     "residual_rms": 0.0010493591248244966
+    },
+    {
+     "quarter": 9,
+     "n": 4397,
+     "fitted_scale": 0.0012287247692758705,
+     "delta_chi2": 44543.06736658502,
+     "peak_to_peak": 0.011751640752413717,
+     "residual_rms": 0.002355741617393279
+    },
+    {
+     "quarter": 10,
+     "n": 4066,
+     "fitted_scale": 0.0014791560909831925,
+     "delta_chi2": 63547.05085959386,
+     "peak_to_peak": 0.014147359874449653,
+     "residual_rms": 0.0028318243834554837
+    },
+    {
+     "quarter": 11,
+     "n": 3854,
+     "fitted_scale": 0.001044808151251965,
+     "delta_chi2": 36266.58146683123,
+     "peak_to_peak": 0.009993033795994713,
+     "residual_rms": 0.001682443925029941
+    },
+    {
+     "quarter": 12,
+     "n": 3232,
+     "fitted_scale": 0.0011985146891425895,
+     "delta_chi2": 31707.005073563843,
+     "peak_to_peak": 0.011463057576687603,
+     "residual_rms": 0.0011697194461578143
+    },
+    {
+     "quarter": 13,
+     "n": 3835,
+     "fitted_scale": 0.0009647035433409864,
+     "delta_chi2": 31476.53906235202,
+     "peak_to_peak": 0.009226933719786922,
+     "residual_rms": 0.0023534524981798453
+    },
+    {
+     "quarter": 14,
+     "n": 3971,
+     "fitted_scale": 0.001506691650670872,
+     "delta_chi2": 66683.98248927205,
+     "peak_to_peak": 0.014410621560113936,
+     "residual_rms": 0.0027975512539535866
+    },
+    {
+     "quarter": 15,
+     "n": 4180,
+     "fitted_scale": 0.0011182585187495602,
+     "delta_chi2": 57244.28666315606,
+     "peak_to_peak": 0.010695535655333745,
+     "residual_rms": 0.0014554064028738883
+    },
+    {
+     "quarter": 16,
+     "n": 3339,
+     "fitted_scale": 0.0016952828462216609,
+     "delta_chi2": 92173.74006966894,
+     "peak_to_peak": 0.01621327844024297,
+     "residual_rms": 0.0011912968970132177
+    },
+    {
+     "quarter": 17,
+     "n": 1186,
+     "fitted_scale": 0.0012240772170699172,
+     "delta_chi2": 13710.042021383124,
+     "peak_to_peak": 0.011707590505093849,
+     "residual_rms": 0.004736159418143923
+    }
+   ]
+  },
+  "SAP": {
+   "n": 59723,
+   "quarters": [
+    {
+     "quarter": 1,
+     "n": 1387,
+     "fitted_scale": 0.00011146561036433743,
+     "delta_chi2": 2645.274545688204,
+     "peak_to_peak": 0.00106605175125986,
+     "residual_rms": 0.000765284763761319
+    },
+    {
+     "quarter": 2,
+     "n": 3651,
+     "fitted_scale": 0.00014947659562840172,
+     "delta_chi2": 9828.730320437287,
+     "peak_to_peak": 0.0014296635121865608,
+     "residual_rms": 0.0014155987808682463
+    },
+    {
+     "quarter": 3,
+     "n": 3937,
+     "fitted_scale": 0.00019749261332961739,
+     "delta_chi2": 20776.51744228702,
+     "peak_to_peak": 0.0018888979346340347,
+     "residual_rms": 0.0007508573592194734
+    },
+    {
+     "quarter": 4,
+     "n": 3777,
+     "fitted_scale": 0.0002493345797113733,
+     "delta_chi2": 36301.79308049884,
+     "peak_to_peak": 0.0023847457504292276,
+     "residual_rms": 0.0008578690165236438
+    },
+    {
+     "quarter": 5,
+     "n": 4130,
+     "fitted_scale": 0.00033703691038950627,
+     "delta_chi2": 80473.64347916262,
+     "peak_to_peak": 0.003223596466805144,
+     "residual_rms": 0.0009113604617399807
+    },
+    {
+     "quarter": 6,
+     "n": 3997,
+     "fitted_scale": 0.0001363948185262669,
+     "delta_chi2": 9319.207502147998,
+     "peak_to_peak": 0.0013045416538532244,
+     "residual_rms": 0.001013807130317367
+    },
+    {
+     "quarter": 7,
+     "n": 3859,
+     "fitted_scale": 0.00021509229789071712,
+     "delta_chi2": 25345.790586057148,
+     "peak_to_peak": 0.0020571894002217495,
+     "residual_rms": 0.0009692864661955507
+    },
+    {
+     "quarter": 8,
+     "n": 2925,
+     "fitted_scale": 0.0002063455152163367,
+     "delta_chi2": 20482.389621482347,
+     "peak_to_peak": 0.0019735939130722676,
+     "residual_rms": 0.0004812429020912491
+    },
+    {
+     "quarter": 9,
+     "n": 4397,
+     "fitted_scale": 0.0004404837793358661,
+     "delta_chi2": 201465.06272510346,
+     "peak_to_peak": 0.004212828829902411,
+     "residual_rms": 0.003938019477184156
+    },
+    {
+     "quarter": 10,
+     "n": 4066,
+     "fitted_scale": 0.00021009204969694696,
+     "delta_chi2": 21541.463047820493,
+     "peak_to_peak": 0.0020094213531229297,
+     "residual_rms": 0.0012691508423212231
+    },
+    {
+     "quarter": 11,
+     "n": 3854,
+     "fitted_scale": 7.060936810071625e-05,
+     "delta_chi2": 1882.921966071066,
+     "peak_to_peak": 0.000675341019208919,
+     "residual_rms": 0.0012012130464348484
+    },
+    {
+     "quarter": 12,
+     "n": 3232,
+     "fitted_scale": 0.0001264685569793499,
+     "delta_chi2": 4091.276733498089,
+     "peak_to_peak": 0.0012095941446758599,
+     "residual_rms": 0.0008801629103130275
+    },
+    {
+     "quarter": 13,
+     "n": 3835,
+     "fitted_scale": 0.0006106695353369523,
+     "delta_chi2": 461573.357558541,
+     "peak_to_peak": 0.0058407656591922714,
+     "residual_rms": 0.004037412995360934
+    },
+    {
+     "quarter": 14,
+     "n": 3971,
+     "fitted_scale": 0.0001557359633290444,
+     "delta_chi2": 11910.458095230977,
+     "peak_to_peak": 0.0014895231083515736,
+     "residual_rms": 0.0013936538922835683
+    },
+    {
+     "quarter": 15,
+     "n": 4180,
+     "fitted_scale": 0.00041891850914770984,
+     "delta_chi2": 93331.72514096438,
+     "peak_to_peak": 0.004006728118895762,
+     "residual_rms": 0.0021839391745044185
+    },
+    {
+     "quarter": 16,
+     "n": 3339,
+     "fitted_scale": 0.00018019196689449108,
+     "delta_chi2": 13113.428966779087,
+     "peak_to_peak": 0.0017233127430426654,
+     "residual_rms": 0.0007953738634597162
+    },
+    {
+     "quarter": 17,
+     "n": 1186,
+     "fitted_scale": 0.0002074649150179502,
+     "delta_chi2": 7647.015263553665,
+     "peak_to_peak": 0.001984281902589745,
+     "residual_rms": 0.0007360300971906878
+    }
+   ]
+  }
+ },
+ "quarter_checks": {
+  "source_id": "2076809312618262272",
+  "fits_sha256": "7b2ca2ba7782f1716de23e015872ede316b22a377c8831f750c155b9a35f473f",
+  "quarter_measurements": [
+   {
+    "quarter": 1,
+    "view": "PSF",
+    "n": 1387,
+    "midpoint_bkjd": 147.36982672981296,
+    "signed_peak_to_peak": 0.01263636664117227,
+    "cluster_two_day_se": 0.0004008412647762465,
+    "relative_residual_rms": 0.0015999374822235274,
+    "template_time_shift_days": -0.01754539265973589,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 1,
+    "view": "SAP",
+    "n": 1387,
+    "midpoint_bkjd": 147.36982672981296,
+    "signed_peak_to_peak": 0.0010608501587258997,
+    "cluster_two_day_se": 0.0002470758816511694,
+    "relative_residual_rms": 0.000761528243022216
+   },
+   {
+    "quarter": 1,
+    "view": "NOVA",
+    "n": 1387,
+    "midpoint_bkjd": 147.36982672981296,
+    "signed_peak_to_peak": 0.010158752866050879,
+    "cluster_two_day_se": 0.0015445525660583558,
+    "relative_residual_rms": 0.002986525558873798
+   },
+   {
+    "quarter": 2,
+    "view": "PSF",
+    "n": 3651,
+    "midpoint_bkjd": 214.25037498867496,
+    "signed_peak_to_peak": 0.019004020299208616,
+    "cluster_two_day_se": 0.010156890055978555,
+    "relative_residual_rms": 0.025622048004584223,
+    "template_time_shift_days": 0.2187079256097432,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 2,
+    "view": "SAP",
+    "n": 3651,
+    "midpoint_bkjd": 214.25037498867496,
+    "signed_peak_to_peak": 0.0014301423002348731,
+    "cluster_two_day_se": 0.00048757027322386687,
+    "relative_residual_rms": 0.0014158208547154201
+   },
+   {
+    "quarter": 2,
+    "view": "NOVA",
+    "n": 3651,
+    "midpoint_bkjd": 214.25037498867496,
+    "signed_peak_to_peak": 0.010444196022197474,
+    "cluster_two_day_se": 0.019535687468036293,
+    "relative_residual_rms": 0.03556020621514357
+   },
+   {
+    "quarter": 3,
+    "view": "PSF",
+    "n": 3937,
+    "midpoint_bkjd": 304.67191767549946,
+    "signed_peak_to_peak": 0.012733147819938739,
+    "cluster_two_day_se": 0.000971334955003142,
+    "relative_residual_rms": 0.001507745423476469,
+    "template_time_shift_days": -0.05648480638689376,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 3,
+    "view": "SAP",
+    "n": 3937,
+    "midpoint_bkjd": 304.67191767549946,
+    "signed_peak_to_peak": 0.0018905365814123648,
+    "cluster_two_day_se": 0.0003931317652868189,
+    "relative_residual_rms": 0.0007515409598045179
+   },
+   {
+    "quarter": 3,
+    "view": "NOVA",
+    "n": 3937,
+    "midpoint_bkjd": 304.67191767549946,
+    "signed_peak_to_peak": 0.01243703160222861,
+    "cluster_two_day_se": 0.0016797937329785983,
+    "relative_residual_rms": 0.0023570193601718725
+   },
+   {
+    "quarter": 4,
+    "view": "PSF",
+    "n": 3777,
+    "midpoint_bkjd": 397.3563928178267,
+    "signed_peak_to_peak": 0.014551987847424907,
+    "cluster_two_day_se": 0.0004572797620310343,
+    "relative_residual_rms": 0.0013139391748382327,
+    "template_time_shift_days": -0.013181312245059066,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 4,
+    "view": "SAP",
+    "n": 3777,
+    "midpoint_bkjd": 397.3563928178267,
+    "signed_peak_to_peak": 0.0023823450080944866,
+    "cluster_two_day_se": 0.0006531049171022247,
+    "relative_residual_rms": 0.0008570092558871749
+   },
+   {
+    "quarter": 4,
+    "view": "NOVA",
+    "n": 3777,
+    "midpoint_bkjd": 397.3563928178267,
+    "signed_peak_to_peak": 0.01457134393458765,
+    "cluster_two_day_se": 0.0027826789883760804,
+    "relative_residual_rms": 0.003369633755036736
+   },
+   {
+    "quarter": 5,
+    "view": "PSF",
+    "n": 4130,
+    "midpoint_bkjd": 491.3848540167172,
+    "signed_peak_to_peak": 0.01022336806670932,
+    "cluster_two_day_se": 0.001213247704626005,
+    "relative_residual_rms": 0.002154737877861681,
+    "template_time_shift_days": 0.09208054047427756,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 5,
+    "view": "SAP",
+    "n": 4130,
+    "midpoint_bkjd": 491.3848540167172,
+    "signed_peak_to_peak": 0.003219341320690576,
+    "cluster_two_day_se": 0.0006070356017731053,
+    "relative_residual_rms": 0.0009100887588547206
+   },
+   {
+    "quarter": 5,
+    "view": "NOVA",
+    "n": 4130,
+    "midpoint_bkjd": 491.3848540167172,
+    "signed_peak_to_peak": 0.011502548004389707,
+    "cluster_two_day_se": 0.005012991760279496,
+    "relative_residual_rms": 0.005869196558457914
+   },
+   {
+    "quarter": 6,
+    "view": "PSF",
+    "n": 3997,
+    "midpoint_bkjd": 584.6701669370358,
+    "signed_peak_to_peak": 0.016472875165327576,
+    "cluster_two_day_se": 0.0007308879975979029,
+    "relative_residual_rms": 0.0018753756922505434,
+    "template_time_shift_days": -0.011276585448793971,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 6,
+    "view": "SAP",
+    "n": 3997,
+    "midpoint_bkjd": 584.6701669370358,
+    "signed_peak_to_peak": 0.0013037318702635188,
+    "cluster_two_day_se": 0.0005061445966398633,
+    "relative_residual_rms": 0.0010132598842559127
+   },
+   {
+    "quarter": 6,
+    "view": "NOVA",
+    "n": 3997,
+    "midpoint_bkjd": 584.6701669370358,
+    "signed_peak_to_peak": 0.014273023492092092,
+    "cluster_two_day_se": 0.002763244078063677,
+    "relative_residual_rms": 0.005167039799653949
+   },
+   {
+    "quarter": 7,
+    "view": "PSF",
+    "n": 3859,
+    "midpoint_bkjd": 676.267569423503,
+    "signed_peak_to_peak": 0.011953430834342612,
+    "cluster_two_day_se": 0.0005831985551755794,
+    "relative_residual_rms": 0.0012164579750505405,
+    "template_time_shift_days": -0.03355625348943986,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 7,
+    "view": "SAP",
+    "n": 3859,
+    "midpoint_bkjd": 676.267569423503,
+    "signed_peak_to_peak": 0.002054821574543061,
+    "cluster_two_day_se": 0.0007911933357378029,
+    "relative_residual_rms": 0.000968256887776157
+   },
+   {
+    "quarter": 7,
+    "view": "NOVA",
+    "n": 3859,
+    "midpoint_bkjd": 676.267569423503,
+    "signed_peak_to_peak": 0.012368614857107928,
+    "cluster_two_day_se": 0.0012979724168467126,
+    "relative_residual_rms": 0.002181428169578566
+   },
+   {
+    "quarter": 8,
+    "view": "PSF",
+    "n": 2925,
+    "midpoint_bkjd": 769.4468229453502,
+    "signed_peak_to_peak": 0.01328017047418424,
+    "cluster_two_day_se": 0.000691409286586974,
+    "relative_residual_rms": 0.001050101638316829,
+    "template_time_shift_days": -0.036337753153923485,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 8,
+    "view": "SAP",
+    "n": 2925,
+    "midpoint_bkjd": 769.4468229453502,
+    "signed_peak_to_peak": 0.0019714496721627383,
+    "cluster_two_day_se": 0.00017753979444583791,
+    "relative_residual_rms": 0.00048073353811194374
+   },
+   {
+    "quarter": 8,
+    "view": "NOVA",
+    "n": 2925,
+    "midpoint_bkjd": 769.4468229453502,
+    "signed_peak_to_peak": 0.012567267597910091,
+    "cluster_two_day_se": 0.0012524838819593922,
+    "relative_residual_rms": 0.003145450377282411
+   },
+   {
+    "quarter": 9,
+    "view": "PSF",
+    "n": 4397,
+    "midpoint_bkjd": 856.9467584319262,
+    "signed_peak_to_peak": 0.011747049161698058,
+    "cluster_two_day_se": 0.0015889280989100476,
+    "relative_residual_rms": 0.002354733765429,
+    "template_time_shift_days": -0.034639799034251614,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 9,
+    "view": "SAP",
+    "n": 4397,
+    "midpoint_bkjd": 856.9467584319262,
+    "signed_peak_to_peak": 0.00421414728796119,
+    "cluster_two_day_se": 0.004249908986816303,
+    "relative_residual_rms": 0.0039389296896790126
+   },
+   {
+    "quarter": 9,
+    "view": "NOVA",
+    "n": 4397,
+    "midpoint_bkjd": 856.9467584319262,
+    "signed_peak_to_peak": 0.012272860827918498,
+    "cluster_two_day_se": 0.010643017097155618,
+    "relative_residual_rms": 0.00990317729545224
+   },
+   {
+    "quarter": 10,
+    "view": "PSF",
+    "n": 4066,
+    "midpoint_bkjd": 954.4064745514942,
+    "signed_peak_to_peak": 0.014059404660675534,
+    "cluster_two_day_se": 0.0016040852101644517,
+    "relative_residual_rms": 0.002814125566496542,
+    "template_time_shift_days": -0.024113720447200546,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 10,
+    "view": "SAP",
+    "n": 4066,
+    "midpoint_bkjd": 954.4064745514942,
+    "signed_peak_to_peak": 0.0020111225069445095,
+    "cluster_two_day_se": 0.0004797589952818126,
+    "relative_residual_rms": 0.0012701916509545597
+   },
+   {
+    "quarter": 10,
+    "view": "NOVA",
+    "n": 4066,
+    "midpoint_bkjd": 954.4064745514942,
+    "signed_peak_to_peak": 0.014761505532242758,
+    "cluster_two_day_se": 0.0020081873876765886,
+    "relative_residual_rms": 0.005141093818157906
+   },
+   {
+    "quarter": 11,
+    "view": "PSF",
+    "n": 3854,
+    "midpoint_bkjd": 1049.8433140220686,
+    "signed_peak_to_peak": 0.00998644487981738,
+    "cluster_two_day_se": 0.0010363221430911734,
+    "relative_residual_rms": 0.0016813391637863933,
+    "template_time_shift_days": 0.11267352439811865,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 11,
+    "view": "SAP",
+    "n": 3854,
+    "midpoint_bkjd": 1049.8433140220686,
+    "signed_peak_to_peak": 0.0006740664287200465,
+    "cluster_two_day_se": 0.0005413230031777262,
+    "relative_residual_rms": 0.0011992854653620003
+   },
+   {
+    "quarter": 11,
+    "view": "NOVA",
+    "n": 3854,
+    "midpoint_bkjd": 1049.8433140220686,
+    "signed_peak_to_peak": 0.01178421464325249,
+    "cluster_two_day_se": 0.001762062693723617,
+    "relative_residual_rms": 0.0028322669321122896
+   },
+   {
+    "quarter": 12,
+    "view": "PSF",
+    "n": 3232,
+    "midpoint_bkjd": 1138.8417202503674,
+    "signed_peak_to_peak": 0.011455419861578255,
+    "cluster_two_day_se": 0.0005216754630160075,
+    "relative_residual_rms": 0.0011688464896974836,
+    "template_time_shift_days": -0.05195052586004535,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 12,
+    "view": "SAP",
+    "n": 3232,
+    "midpoint_bkjd": 1138.8417202503674,
+    "signed_peak_to_peak": 0.0012095480082228282,
+    "cluster_two_day_se": 0.0011169258104257143,
+    "relative_residual_rms": 0.0008805276715513292
+   },
+   {
+    "quarter": 12,
+    "view": "NOVA",
+    "n": 3232,
+    "midpoint_bkjd": 1138.8417202503674,
+    "signed_peak_to_peak": 0.011419658777140379,
+    "cluster_two_day_se": 0.004978222735780835,
+    "relative_residual_rms": 0.0032162647805000317
+   },
+   {
+    "quarter": 13,
+    "view": "PSF",
+    "n": 3835,
+    "midpoint_bkjd": 1229.058802096089,
+    "signed_peak_to_peak": 0.00922782323758615,
+    "cluster_two_day_se": 0.001029759856244113,
+    "relative_residual_rms": 0.0023537906330939676,
+    "template_time_shift_days": 0.1262947816156438,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 13,
+    "view": "SAP",
+    "n": 3835,
+    "midpoint_bkjd": 1229.058802096089,
+    "signed_peak_to_peak": 0.00583832695647575,
+    "cluster_two_day_se": 0.0026528090408838734,
+    "relative_residual_rms": 0.004034209210222496
+   },
+   {
+    "quarter": 13,
+    "view": "NOVA",
+    "n": 3835,
+    "midpoint_bkjd": 1229.058802096089,
+    "signed_peak_to_peak": 0.01795283594250311,
+    "cluster_two_day_se": 0.006425907406791097,
+    "relative_residual_rms": 0.009495843922419278
+   },
+   {
+    "quarter": 14,
+    "view": "PSF",
+    "n": 3971,
+    "midpoint_bkjd": 1325.7614909292681,
+    "signed_peak_to_peak": 0.014388492961463373,
+    "cluster_two_day_se": 0.0009242559493334437,
+    "relative_residual_rms": 0.002793365722602648,
+    "template_time_shift_days": -0.009547657875005952,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 14,
+    "view": "SAP",
+    "n": 3971,
+    "midpoint_bkjd": 1325.7614909292681,
+    "signed_peak_to_peak": 0.001489486927436054,
+    "cluster_two_day_se": 0.000569654717760929,
+    "relative_residual_rms": 0.001393469977614395
+   },
+   {
+    "quarter": 14,
+    "view": "NOVA",
+    "n": 3971,
+    "midpoint_bkjd": 1325.7614909292681,
+    "signed_peak_to_peak": 0.012211638402071909,
+    "cluster_two_day_se": 0.002617179648113529,
+    "relative_residual_rms": 0.006280889441986445
+   },
+   {
+    "quarter": 15,
+    "view": "PSF",
+    "n": 4180,
+    "midpoint_bkjd": 1422.9151726032496,
+    "signed_peak_to_peak": 0.010690022087562243,
+    "cluster_two_day_se": 0.0011288740776375,
+    "relative_residual_rms": 0.0014546565986859503,
+    "template_time_shift_days": -0.039208622036793546,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 15,
+    "view": "SAP",
+    "n": 4180,
+    "midpoint_bkjd": 1422.9151726032496,
+    "signed_peak_to_peak": 0.003990072613175019,
+    "cluster_two_day_se": 0.002331888836164446,
+    "relative_residual_rms": 0.0021747430685763332
+   },
+   {
+    "quarter": 15,
+    "view": "NOVA",
+    "n": 4180,
+    "midpoint_bkjd": 1422.9151726032496,
+    "signed_peak_to_peak": 0.012726238577337127,
+    "cluster_two_day_se": 0.0019472405453225647,
+    "relative_residual_rms": 0.00278566082969336
+   },
+   {
+    "quarter": 16,
+    "view": "PSF",
+    "n": 3339,
+    "midpoint_bkjd": 1519.9055958929812,
+    "signed_peak_to_peak": 0.016207514786198227,
+    "cluster_two_day_se": 0.0006362114575477414,
+    "relative_residual_rms": 0.0011907264538686898,
+    "template_time_shift_days": 0.0108948394237184,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 16,
+    "view": "SAP",
+    "n": 3339,
+    "midpoint_bkjd": 1519.9055958929812,
+    "signed_peak_to_peak": 0.0017222350731262068,
+    "cluster_two_day_se": 0.0001943404232842669,
+    "relative_residual_rms": 0.0007948685639818531
+   },
+   {
+    "quarter": 16,
+    "view": "NOVA",
+    "n": 3339,
+    "midpoint_bkjd": 1519.9055958929812,
+    "signed_peak_to_peak": 0.01527520353385718,
+    "cluster_two_day_se": 0.0018574096282979553,
+    "relative_residual_rms": 0.003121555455994281
+   },
+   {
+    "quarter": 17,
+    "view": "PSF",
+    "n": 1186,
+    "midpoint_bkjd": 1573.6449500180322,
+    "signed_peak_to_peak": 0.01170954485490456,
+    "cluster_two_day_se": 0.0008510128502704807,
+    "relative_residual_rms": 0.004734614904744269,
+    "template_time_shift_days": -0.011678630708732887,
+    "time_shift_success": true
+   },
+   {
+    "quarter": 17,
+    "view": "SAP",
+    "n": 1186,
+    "midpoint_bkjd": 1573.6449500180322,
+    "signed_peak_to_peak": 0.001983896656383835,
+    "cluster_two_day_se": 0.00022663464955742008,
+    "relative_residual_rms": 0.0007356889658881832
+   },
+   {
+    "quarter": 17,
+    "view": "NOVA",
+    "n": 1186,
+    "midpoint_bkjd": 1573.6449500180322,
+    "signed_peak_to_peak": 0.012523230325868433,
+    "cluster_two_day_se": 0.0019525285284379312,
+    "relative_residual_rms": 0.01016352151758981
+   }
+  ],
+  "checksum_status": [
+   {
+    "name": "PRIMARY",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_STITCHED",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q1",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q1",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q2",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q2",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q3",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q3",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q4",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q4",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q5",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q5",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q6",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q6",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q7",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q7",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q8",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q8",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q9",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q9",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q10",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q10",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q11",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q11",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q12",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q12",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q13",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q13",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q14",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q14",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q15",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q15",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q16",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q16",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "LIGHTCURVE_Q17",
+    "checksum": 1,
+    "datasum": 1
+   },
+   {
+    "name": "APERTURE_Q17",
+    "checksum": 1,
+    "datasum": 1
+   }
+  ],
+  "limits": "Amplitude errors are clustered in two-day blocks. Timing shifts translate a fixed template with profiled amplitude and cubic continuum; no timing uncertainty is given."
+ },
+ "pixel_check": {
+  "results": [
+   {
+    "quarter": 5,
+    "n_cadences": 4130,
+    "file": "tpf_q5.fits.gz",
+    "target_xy": [
+     1.81715992575581,
+     1.385585827531436
+    ],
+    "neighbour_xy": [
+     2.616174246873954,
+     2.213523967187262
+    ],
+    "checksum_status": [
+     {
+      "name": "PRIMARY",
+      "checksum": 1,
+      "datasum": 2
+     },
+     {
+      "name": "TARGETTABLES",
+      "checksum": 0,
+      "datasum": 2
+     },
+     {
+      "name": "APERTURE",
+      "checksum": 0,
+      "datasum": 2
+     }
+    ],
+    "models": {
+     "cubic": {
+      "free_xy": [
+       1.8702686215848097,
+       1.3848149461768253
+      ],
+      "target_offset_pixels": 0.05311429026843995,
+      "free_chi2": 114.18432364611094,
+      "fixed_target_chi2": 151.11888189259673,
+      "fixed_parent_chi2": 2401.575338062962,
+      "target_scale": 21.136303577338005,
+      "success": true,
+      "n_pixels": 27
+     },
+     "pointing_background": {
+      "free_xy": [
+       1.8782057522513944,
+       1.4051535497261773
+      ],
+      "target_offset_pixels": 0.06410529373163784,
+      "free_chi2": 768.6903104881677,
+      "fixed_target_chi2": 1003.4226218746679,
+      "fixed_parent_chi2": 12167.155276775951,
+      "target_scale": 19.671399725002978,
+      "success": true,
+      "n_pixels": 27
+     }
+    }
+   },
+   {
+    "quarter": 7,
+    "n_cadences": 3859,
+    "file": "tpf_q7.fits.gz",
+    "target_xy": [
+     2.3446797555165477,
+     1.523073760531775
+    ],
+    "neighbour_xy": [
+     3.1440409467920123,
+     2.3511842507088447
+    ],
+    "checksum_status": [
+     {
+      "name": "PRIMARY",
+      "checksum": 1,
+      "datasum": 2
+     },
+     {
+      "name": "TARGETTABLES",
+      "checksum": 0,
+      "datasum": 2
+     },
+     {
+      "name": "APERTURE",
+      "checksum": 0,
+      "datasum": 2
+     }
+    ],
+    "models": {
+     "cubic": {
+      "free_xy": [
+       2.371549512871116,
+       1.5218612676471452
+      ],
+      "target_offset_pixels": 0.02689710020222741,
+      "free_chi2": 27.212294489316648,
+      "fixed_target_chi2": 38.18353932266874,
+      "fixed_parent_chi2": 7196.405121486312,
+      "target_scale": 19.230128376124522,
+      "success": true,
+      "n_pixels": 33
+     },
+     "pointing_background": {
+      "free_xy": [
+       2.3690797764467026,
+       1.5128889006979112
+      ],
+      "target_offset_pixels": 0.026440355353653088,
+      "free_chi2": 35.54830993517771,
+      "fixed_target_chi2": 53.17597640738327,
+      "fixed_parent_chi2": 11767.073143076452,
+      "target_scale": 18.94871325168755,
+      "success": true,
+      "n_pixels": 33
+     }
+    }
+   }
+  ],
+  "limits": "White temporal errors; spatial residuals exceed them. The two nuisance models test sensitivity. POS_CORR columns are spacecraft pointing estimates."
+ },
+ "ztf": {
+  "plan": {
+   "source_id": "2076809312618262272",
+   "frozen_parameters": [
+    0.48215840886779493,
+    0.8582460884347097,
+    2.900621971562431,
+    859.1542945448067,
+    29.5024689053186
+   ],
+   "parameter_sha256": "04ed5cdf61bfc6b5a36053847333b473eb8ca0a12dd478398dafd2739c483f7f",
+   "predicted_magnitude_coefficient": "negative",
+   "models": [
+    "calendar-year offsets",
+    "calendar-year offsets, airmass and limiting magnitude"
+   ],
+   "filter": "catflags == 0 and 0 < magerr < 0.1; no magnitude clipping",
+   "note": "Kepler ephemeris and shape fixed; no phase or period fitted to ZTF. The period is close to a lunar month, so both nuisance models are reported."
+  },
+  "bands": {
+   "g": {
+    "raw_n": 592,
+    "n": 592,
+    "nights": 522,
+    "mjd_range": [
+     58207.5097685,
+     60610.1171065
+    ],
+    "sha256": "a42b9c1110ef114e01f6a508283d3d984f85d88a69e75384b8f05e4a77360199",
+    "models": {
+     "annual": {
+      "coefficient_mag": -0.01096160134461318,
+      "cluster_night_se_mag": 0.007495866857847923,
+      "delta_chi2": 11.203704014786581,
+      "reduced_chi2": 2.408646987630634
+     },
+     "annual_systematics": {
+      "coefficient_mag": -0.013507080142460343,
+      "cluster_night_se_mag": 0.007283971429932352,
+      "delta_chi2": 16.855642493684627,
+      "reduced_chi2": 2.29145422890823
+     }
+    }
+   },
+   "r": {
+    "raw_n": 1026,
+    "n": 1026,
+    "nights": 568,
+    "mjd_range": [
+     58216.503206,
+     60608.1644907
+    ],
+    "sha256": "970361b328c6399ae9d5bd67d96189c988813e0fccee094a53d379a1ce333857",
+    "models": {
+     "annual": {
+      "coefficient_mag": -0.012050790151285184,
+      "cluster_night_se_mag": 0.0030345807655516436,
+      "delta_chi2": 21.454552910082498,
+      "reduced_chi2": 1.0045923233661311
+     },
+     "annual_systematics": {
+      "coefficient_mag": -0.011955692767252725,
+      "cluster_night_se_mag": 0.00295727388235227,
+      "delta_chi2": 21.069812879475762,
+      "reduced_chi2": 0.9829317246030767
+     }
+    }
+   }
+  },
+  "limits": "Fixed-template test with errors clustered by night; correlations between nights are not modelled. Coefficients are signed peak-to-peak template scales."
+ },
+ "ztf_controls": [
+  {
+   "source": {
+    "oid": "728210300063960",
+    "ra": 296.48860068090517,
+    "dec": 41.085650775600875,
+    "separation_arcsec": 0
+   },
+   "full": {
+    "n": 1026,
+    "coefficient_mag": -0.011955692767252725,
+    "cluster_night_se_mag": 0.0029572738823522775
+   },
+   "leave_year_out": {
+    "2018": {
+     "n": 814,
+     "coefficient_mag": -0.012095894240524105,
+     "cluster_night_se_mag": 0.0032795293545958793
+    },
+    "2019": {
+     "n": 641,
+     "coefficient_mag": -0.014402401438938237,
+     "cluster_night_se_mag": 0.00342735152469491
+    },
+    "2020": {
+     "n": 926,
+     "coefficient_mag": -0.010655717843838104,
+     "cluster_night_se_mag": 0.003197701928156598
+    },
+    "2021": {
+     "n": 934,
+     "coefficient_mag": -0.014060319310659774,
+     "cluster_night_se_mag": 0.0031651754011615147
+    },
+    "2022": {
+     "n": 943,
+     "coefficient_mag": -0.010767823671215405,
+     "cluster_night_se_mag": 0.0030490307002512206
+    },
+    "2023": {
+     "n": 943,
+     "coefficient_mag": -0.009309232741764744,
+     "cluster_night_se_mag": 0.002936565783785633
+    },
+    "2024": {
+     "n": 955,
+     "coefficient_mag": -0.012652159157923823,
+     "cluster_night_se_mag": 0.0031887070987448606
+    }
+   },
+   "per_year": {
+    "2018": {
+     "n": 212,
+     "coefficient_mag": -0.009896261126802804,
+     "cluster_night_se_mag": 0.005303758077578741
+    },
+    "2019": {
+     "n": 385,
+     "coefficient_mag": -0.004559682463825809,
+     "cluster_night_se_mag": 0.0038551833084384864
+    },
+    "2020": {
+     "n": 100,
+     "coefficient_mag": -0.019863087334152832,
+     "cluster_night_se_mag": 0.006292403765147365
+    },
+    "2021": {
+     "n": 92,
+     "coefficient_mag": 0.002690785929701166,
+     "cluster_night_se_mag": 0.007672428514438022
+    },
+    "2022": {
+     "n": 83,
+     "coefficient_mag": -0.01955450760009195,
+     "cluster_night_se_mag": 0.008257983275291174
+    },
+    "2023": {
+     "n": 83,
+     "coefficient_mag": -0.030521713809544136,
+     "cluster_night_se_mag": 0.007355712821787936
+    },
+    "2024": {
+     "n": 71,
+     "coefficient_mag": -0.006495634916731993,
+     "cluster_night_se_mag": 0.008293501020485322
+    }
+   }
+  },
+  {
+   "source": {
+    "oid": "728210300051216",
+    "ra": "296.4956158",
+    "dec": "41.0737506",
+    "separation_arcsec": 46.87911380316931
+   },
+   "full": {
+    "n": 1030,
+    "coefficient_mag": -0.0032725305057969157,
+    "cluster_night_se_mag": 0.0021082694470008737
+   }
+  },
+  {
+   "source": {
+    "oid": "728210300020733",
+    "ra": "296.5009275",
+    "dec": "41.1048261",
+    "separation_arcsec": 76.70761784616275
+   },
+   "full": {
+    "n": 1029,
+    "coefficient_mag": 0.0007857603252749331,
+    "cluster_night_se_mag": 0.002287981658642075
+   }
+  },
+  {
+   "source": {
+    "oid": "728210300020620",
+    "ra": "296.5017990",
+    "dec": "41.1068890",
+    "separation_arcsec": 84.42929258550687
+   },
+   "full": {
+    "n": 1029,
+    "coefficient_mag": -0.0016641367765479807,
+    "cluster_night_se_mag": 0.0025568320101080158
+   }
+  },
+  {
+   "source": {
+    "oid": "728210300022732",
+    "ra": "296.5096080",
+    "dec": "41.0657624",
+    "separation_arcsec": 91.51771114310134
+   },
+   "full": {
+    "n": 1030,
+    "coefficient_mag": -0.0020316351546633615,
+    "cluster_night_se_mag": 0.0028166415194248173
+   }
+  }
+ ],
+ "gap_timing": {
+  "cadences": 59723,
+  "baseline_days": 1459.49,
+  "gaps_over_0p5_d": 70,
+  "pulses_in_baseline": 49,
+  "pulses_after_a_gap": 48,
+  "days_since_gap_end_min": 0.21,
+  "days_since_gap_end_max": 36.38,
+  "days_since_gap_end_quartiles": [
+   4.23,
+   10.33,
+   23.6
+  ]
+ },
+ "known_check_2026_09_26": [
+  {
+   "file": "li2024.html",
+   "tables": [
+    {
+     "caption": "Table 1: Basic parameters of the 23 TESS HBSs.",
+     "count": 23,
+     "ids": [
+      "21222483",
+      "58177975",
+      "71410794",
+      "85177749",
+      "118024242",
+      "137810570",
+      "153123772",
+      "153695072",
+      "202007047",
+      "262036561",
+      "265473090",
+      "283917392",
+      "292160826",
+      "353235026",
+      "363674490",
+      "370209445",
+      "370269453",
+      "386138719",
+      "388992242",
+      "411636838",
+      "412342944",
+      "444866141",
+      "452822117"
+     ],
+     "target_match": false,
+     "unique_count": 23
+    },
+    {
+     "caption": "Table 2: Parameters of the K95 + model fitted to the light curves of the 23 TESS HBSs.",
+     "count": 23,
+     "ids": [
+      "21222483",
+      "58177975",
+      "71410794",
+      "85177749",
+      "118024242",
+      "137810570",
+      "153123772",
+      "153695072",
+      "202007047",
+      "262036561",
+      "265473090",
+      "283917392",
+      "292160826",
+      "353235026",
+      "363674490",
+      "370209445",
+      "370269453",
+      "386138719",
+      "388992242",
+      "411636838",
+      "412342944",
+      "444866141",
+      "452822117"
+     ],
+     "target_match": false,
+     "unique_count": 23
+    }
+   ]
+  },
+  {
+   "file": "li2024-five.html",
+   "tables": [
+    {
+     "caption": "Table 1: Basic parameters of the five TESS HBSs.",
+     "count": 5,
+     "ids": [
+      "11619404",
+      "266809405",
+      "266894805",
+      "412881444",
+      "447927324"
+     ],
+     "target_match": false,
+     "unique_count": 5
+    },
+    {
+     "caption": "Table 2: Parameters of the K95 + model fitted to the light curves of the five TESS HBSs.",
+     "count": 5,
+     "ids": [
+      "11619404",
+      "266809405",
+      "266894805",
+      "412881444",
+      "447927324"
+     ],
+     "target_match": false,
+     "unique_count": 5
+    },
+    {
+     "caption": "Table 3: TEO parameters of the five TESS HBSs.",
+     "count": 5,
+     "ids": [
+      "11619404",
+      "266809405",
+      "266894805",
+      "412881444",
+      "447927324"
+     ],
+     "target_match": false,
+     "unique_count": 5
+    }
+   ]
+  },
+  {
+   "file": "li2025.html",
+   "tables": [
+    {
+     "caption": "Table 1: Parameters of the K95 + model fitted to the light curves of the 42 TESS HBSs.",
+     "count": 42,
+     "ids": [
+      "16791467",
+      "21649340",
+      "45494579",
+      "54320598",
+      "60502086",
+      "91915057",
+      "92828790",
+      "99149998",
+      "118196277",
+      "120580114",
+      "132161007",
+      "133664118",
+      "139392663",
+      "139687746",
+      "154909534",
+      "156846634",
+      "179741841",
+      "184413651",
+      "192482706",
+      "218650951",
+      "260711426",
+      "290715298",
+      "298275012",
+      "299848020",
+      "302212509",
+      "326691593",
+      "327328354",
+      "336716262",
+      "342781296",
+      "344963507",
+      "360261802",
+      "362507280",
+      "362877322",
+      "363212626",
+      "366958343",
+      "377943589",
+      "401640445",
+      "445324847",
+      "451764642",
+      "456588338",
+      "464590976",
+      "651236341"
+     ],
+     "target_match": false,
+     "unique_count": 42
+    },
+    {
+     "caption": "Table 3: TEO and phases & \\& mode identification results of the ten TESS HBSs.",
+     "count": 10,
+     "ids": [
+      "54320598",
+      "91915057",
+      "118196277",
+      "139392663",
+      "156846634",
+      "179741841",
+      "184413651",
+      "362507280",
+      "377943589",
+      "464590976"
+     ],
+     "target_match": false,
+     "unique_count": 10
+    }
+   ]
+  },
+  {
+   "file": "callahan2026.html",
+   "tables": [
+    {
+     "caption": "Table 1: Properties of the detected heartbeat stars. We report the orbital period, P P , eccentricity, e e , inclination",
+     "count": 51,
+     "ids": [
+      "8496206",
+      "8501454",
+      "13083990",
+      "17373454",
+      "26412885",
+      "27762545",
+      "29453664",
+      "50606518",
+      "54228807",
+      "72193860",
+      "72692086",
+      "74554192",
+      "80196252",
+      "82355125",
+      "85177749",
+      "136040527",
+      "140810845",
+      "171255871",
+      "172594580",
+      "178739533",
+      "184740151",
+      "229279756",
+      "241344367",
+      "247560986",
+      "256692595",
+      "265615343",
+      "266071175",
+      "269295421",
+      "279060522",
+      "281316097",
+      "308066884",
+      "315583812",
+      "317766125",
+      "321952939",
+      "344186882",
+      "348508349",
+      "354959477",
+      "357371372",
+      "359019914",
+      "372058935",
+      "390661644",
+      "391085159",
+      "399516112",
+      "406749309",
+      "406749309",
+      "418183908",
+      "435905890",
+      "444446485",
+      "445628275",
+      "452366964",
+      "468721314"
+     ],
+     "target_match": false,
+     "unique_count": 50
+    },
+    {
+     "caption": "Table 2: Properties of the RV orbits fit to eight targets. N RV N_{\\rm{RV}} is the number of non-rejected RV epochs. The",
+     "count": 8,
+     "ids": [
+      "29453664",
+      "54228807",
+      "72193860",
+      "172594580",
+      "184740151",
+      "229279756",
+      "321952939",
+      "390661644"
+     ],
+     "target_match": false,
+     "unique_count": 8
+    }
+   ]
+  },
+  {
+   "file": "callahan2025-SBTABLE.full.tex",
+   "count": 112,
+   "matches": []
+  },
+  {
+   "file": "balona-table5.dat",
+   "parsed_rows": 127607,
+   "neighbours": [
+    {
+     "separation_arcsec": 117.21030358356589,
+     "name": "KIC 5893438",
+     "type": "ROT",
+     "line": " 296.5031724  41.1163026 KIC 5893438    ROT               7348  1.26   1  67.5   0.592    [F3V] "
+    }
+   ],
+   "exact_tic_string": false
+  },
+  {
+   "file": "solanki2025.tsv",
+   "count": 180,
+   "unique_count": 180,
+   "matches": []
+  },
+  {
+   "file": "kolaczek2021-TESS_Heartbeat_Stars_sectors_1_16.tex",
+   "table": 1,
+   "count": 20,
+   "matches": []
+  },
+  {
+   "file": "kepler-eb-live.csv",
+   "count": 2920,
+   "matches": [],
+   "revision_date": "2019-08-08",
+   "retrieved_date": "2026-09-26"
+  }
+ ],
+ "known_check_2026_12_09": {
+  "simbad_tap_cfa_mirror": {
+   "cone_arcsec": 60,
+   "nearest": "2MASS J19455751+4105240 (otype *) at 15.89 arcsec",
+   "identifier_matches": {
+    "KIC 5808229": 0,
+    "TIC 184561062": 0,
+    "Gaia DR3 2076809312618262272": 0
+   },
+   "note": "CDS Strasbourg returned HTTP 404 on 2026-12-09; the CfA mirror answered."
+  },
+  "vsx_vizier_B_vsx_cfa_mirror": {
+   "cone_arcsec": 120,
+   "nearest": "KIC 5808236, ROT, P = 20.893 d, 15.93 arcsec"
+  },
+  "gaia_dr4_tap": {
+   "gaia_source_phot_variable_flag": "POSSIBLE",
+   "vari_summary": {
+    "in_vari_eclipsing_binary": false,
+    "in_vari_rotation_modulation": false,
+    "in_vari_short_timescale": false,
+    "in_vari_unsupervised": false
+   },
+   "rows_returned_zero": [
+    "vari_classifier_result",
+    "vari_eclipsing_binary",
+    "vari_compact_companion",
+    "vari_rotation_modulation",
+    "vari_unsupervised",
+    "vari_short_timescale",
+    "nss_two_body_orbit",
+    "nss_multiple_orbits",
+    "rvs_two_body_orbit",
+    "nss_acceleration_astro",
+    "nss_non_linear_spectro"
+   ]
+  },
+  "gaia_dr3_tap": {
+   "parallax_mas": 0.21653009421712846,
+   "parallax_error_mas": 0.02200604,
+   "ruwe": 0.9591865,
+   "phot_g_mean_mag": 15.332504,
+   "bp_rp": 1.4598961,
+   "teff_gspphot_k": 4800.8228,
+   "logg_gspphot": 3.354,
+   "non_single_star": 0,
+   "r_med_geo_pc": 4345.8076,
+   "r_lo_geo_pc": 3906.8633,
+   "r_hi_geo_pc": 4786.208
+  },
+  "arxiv_2611_37910_cnn_tess_heartbeats": {
+   "date": "2026-11-27",
+   "rows": 688,
+   "tic_184561062_present": false,
+   "rows_with_period_28p5_to_30p5_d": [
+    [
+     "394230860",
+     28.965
+    ]
+   ],
+   "note": "TIC 394230860 lies at Dec -74 deg, unrelated."
+  },
+  "figshare_33131078_26_tess_heartbeats": {
+   "date": "2026-10-06",
+   "tic_184561062_present": false
+  },
+  "callahan_2026_ojap_arxiv_2608_12474": "already in the 2026-09-26 table check, no match",
+  "mnras_stag2161_ten_tess_heartbeats": {
+   "date": "2026-11-13",
+   "checked": "abstract only; full table not accessed"
+  },
+  "openalex_fulltext_5808229": 0
+ }
+}
