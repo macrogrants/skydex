@@ -141,11 +141,13 @@ viewer_data:
 reproduce:
   command: "uv run python -m src.refine_sci0000 --manifest data/photometric_manifest_hdu2_71f.csv --substacks 7"
   files:
+    - path: findings/code/decam-deep-kbo0001/KBO0001_W84.psv
+      label: "Validated 7-epoch MPC ADES PSV astrometry (W84, Submission ID 2026-12-10T03:55:07.779_0000COSp)"
     - path: findings/code/decam-deep-kbo0001/KBO0001_mpc80.txt
       label: "7-epoch 80-column MPC astrometry (W84, exposure-midpoint MJD)"
     - path: findings/code/decam-deep-kbo0001/lightcurve_71f.json
       label: "Measured 71-frame epoch flux series (hours vs ADU)"
-  repo: "https://github.com/thedavidwilson/Deep-Shift-and-Stack-for-Faint-KBOs/tree/80d1771"
+  repo: "https://github.com/thedavidwilson/Deep-Shift-and-Stack-for-Faint-KBOs/tree/fdb0f5e"
   data_inputs: "NOIRLab Astro Data Archive public DECam instcal VR exposures, proposal 2019A-0337 (DEEP), HDU 2 (CCD S30), caldat 2022-05-25 (3 dark template frames) and 2022-05-26 (71 consecutive 120 s science frames, 2022-05-26T23:26Z–2022-05-27T02:19Z)."
 
 credit:
@@ -165,7 +167,7 @@ known_check:
     - "Community TNO exclusion registry (rpinho/planet-hunt DISC1 & 2026 GM21; NASA Roman Program 1083)"
   result: "0 matches within 80 arcsec in JPL sb_ident.api (same query returned 3 known objects including V = 25.0 TNO 2015 GT50 at 133.9 arcsec, verifying lookup depth). Clear of all tracked community discoveries."
 
-reported_to: "not yet"
+reported_to: "Minor Planet Center (ADES PSV, 2026-12-10, Submission ID 2026-12-10T03:55:07.779_0000COSp, status valid)"
 ---
 
 ## Evidence
@@ -216,3 +218,4 @@ uv run python -m src.refine_sci0000 --manifest data/photometric_manifest_hdu2_71
 ## Corrections
 
 - 2026-12-09: Initial submission.
+- 2026-12-10: Submitted validated 7-epoch ADES PSV (`KBO0001_W84.psv`, `mode=CCD`, `photCat=Gaia2`, `notes=K`) to the IAU Minor Planet Center (`Submission ID 2026-12-10T03:55:07.779_0000COSp`, final status `valid`, 0 warnings/errors).
