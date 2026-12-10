@@ -153,7 +153,7 @@ def main():
     sp, sv = get_body_barycentric_posvel("sun", Time(EPOCH_JD, format="jd", scale="utc"))
     eh = state_to_elements(x_full[:3] - sp.xyz.to_value("au"), x_full[3:] - sv.xyz.to_value("au/d"), K2)
 
-    print(f"PSDN01 Pure-DECam (W84) 9-Body Fit: {len(rows)} obs, 5 locked oppositions (2019-2025), 1D RMS = {rms:.4f}\"")
+    print(f"PSDN01 Pure-DECam (W84) 9-Body Fit: {len(rows)} obs, 6 locked oppositions (2019-2025), 1D RMS = {rms:.4f}\"")
     print(f"Barycentric  (MJD 60000): a={eb['a']:.2f} AU, e={eb['e']:.5f}, q={eb['q']:.4f} AU, Q={eb['Q']:.1f} AU, i={eb['i']:.5f} deg, node={eb['node']:.4f} deg, peri={eb['peri']:.4f} deg")
     print(f"Heliocentric (MJD 60000): a={eh['a']:.2f} AU, e={eh['e']:.5f}, q={eh['q']:.4f} AU, Q={eh['Q']:.1f} AU, i={eh['i']:.5f} deg")
     for r, dr_i, dd_i in zip(rows, dra, ddec):
