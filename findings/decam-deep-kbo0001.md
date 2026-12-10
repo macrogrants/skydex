@@ -39,8 +39,8 @@ identifiers:
 
 summary_rows:
   - label: "stacked S/N"
-    value: "14.40"
-    dim: "71 frames (clipped 14.03)"
+    value: "14.40 (z_cal 5.54)"
+    dim: "71f raw · 48f disjoint PASS (sigma_emp 2.310)"
   - label: "apparent mag"
     value: "VR = 25.92"
     dim: "DECam VR band"
@@ -53,9 +53,9 @@ summary_rows:
   - label: "blank-sky null"
     value: "-0.93σ"
     dim: "2022-05-26 external check"
-  - label: "inferred distance"
-    value: "~36–39 AU"
-    dim: "circular-orbit rate scaling"
+  - label: "bound-orbit range"
+    value: "26.5–39.4 AU"
+    dim: "elong 151.26° (circ 32.3 AU)"
 
 viewer_data:
   plot:
@@ -147,7 +147,7 @@ reproduce:
       label: "7-epoch 80-column MPC astrometry (W84, exposure-midpoint MJD)"
     - path: findings/code/decam-deep-kbo0001/lightcurve_71f.json
       label: "Measured 71-frame epoch flux series (hours vs ADU)"
-  repo: "https://github.com/thedavidwilson/Deep-Shift-and-Stack-for-Faint-KBOs/tree/fdb0f5e"
+  repo: "https://github.com/thedavidwilson/Deep-Shift-and-Stack-for-Faint-KBOs/tree/f9f851e"
   data_inputs: "NOIRLab Astro Data Archive public DECam instcal VR exposures, proposal 2019A-0337 (DEEP), HDU 2 (CCD S30), caldat 2022-05-25 (3 dark template frames) and 2022-05-26 (71 consecutive 120 s science frames, 2022-05-26T23:26Z–2022-05-27T02:19Z)."
 
 credit:
@@ -173,6 +173,7 @@ reported_to: "Minor Planet Center (ADES PSV, 2026-12-10, Submission ID 2026-12-1
 ## Evidence
 
 - **Independent-template 71-frame detection:** Initially found in a 20-frame (`0.79 hr`) split-half shift-and-stack search of 6 photometric DECam CCDs (`HDU 1–6`, ~$0.17\,\text{deg}^2$, $\beta = +0.61^\circ$), then verified across all **71 consecutive 120 s exposures (`2.89 hr`)** using a completely independent external sky template from the previous night (`2022-05-26 04:33–04:38 UTC`). Full-arc matched-filter significance reaches **`S/N = 14.40`** (`clipped S/N = 14.03`), with **`69/71` positive epochs (`97.2%`)**.
+- **Discovery-disjoint recovery & blank-track covariance calibration (Gates A/B PASS):** Freezing the discovery track across the strictly disjoint `51` unseen frames (`48` valid unmasked exposures) yields raw forced-flux `z_raw = 12.81`. Calibrating against `260` rate-matched blank tracks on `S30` using the identical 3-frame `2022-05-26` template measures empirical `sigma_emp = 2.310` (`median_lag1_rho = 0.204`, `effective_area = 0.03484 deg²`), giving calibrated **`z_cal = 5.54`** and `min_z_lobo_cal = 3.91` (**Gate A PASS**: `z_cal >= 5.0` and `min_z_lobo_cal >= 3.0`). Raw-frame synthetic injections (`1,400` trials) give `61%` completeness at `VR = 25.8` (95% Wilson CI `51.2%–70.0%`).
 - **Blind recovery in 51 unseen exposures:** The initial discovery used only frames `40–59` (`01:05–01:52 UTC`). Extending backward to frames `0–39` (`23:26–01:02 UTC`) and forward to frames `60–70` (`01:54–02:19 UTC`) blindly recovered the object in **all 7/7 independent 10-frame sub-stacks** (`S/N = 3.34, 4.43, 5.67, 4.75, 4.69, 6.86, 9.01`) along a straight `9.28"` (`35.3 px`) track with **`0.199"` empirical astrometric RMS**.
 - **Different-night blank-sky null check:** At the exact `2022-05-27` sky position (`RA = 214.868638°, Dec = -12.445213°`), the `2022-05-26` coadd shows pure blank sky (**`S/N = -0.93σ`**), ruling out any stationary background star or galaxy.
 - **Control and detector-drift checks:** A $180^\circ$-rotated prograde null-velocity control search across all 6 CCDs yielded 1 raw-motion survivor (`HDU 3 / null_0008`), which visual inspection immediately identified as a bright-star halo residual. Telescope pointing drift on `2022-05-27` was `(-6.5, +38.4) pix/hr` (`10.2"/hr`, opposite sign in `vy` to `KBO0001`'s `(-3.56, -11.69) pix/hr`), ruling out fixed detector defects.
@@ -187,8 +188,8 @@ reported_to: "Minor Planet Center (ADES PSV, 2026-12-10, Submission ID 2026-12-1
 
 ## Inferred
 
-- **Heliocentric distance:** `~36–39 AU`, inferred from the sky-plane retrograde rate (`3.213"/hr`) at `29°` past opposition ($\cos 29^\circ = 0.875$) assuming a near-circular ecliptic orbit (inner Classical Kuiper Belt or 3:2 Plutino region).
-- **Diameter:** `~25–45 km`, assuming `VR = 25.92` at `37.5 AU` ($H_{VR} \approx 10.1$) and typical KBO geometric albedos of `4%–12%`.
+- **Bound-orbit distance range:** `26.5–39.4 AU` (circular-orbit estimate `32.3 AU`) from the measured topocentric retrograde rate (`3.213"/hr`) at solar elongation `151.26°` (`cos = 0.8768`); single-night `2.89 hr` arcs leave orbital `(a, e, i)` degenerate.
+- **Indicative diameter:** `~25–45 km`, conditional on `VR = 25.92` at `~32–38 AU` and typical KBO geometric albedos of `4%–12%`.
 
 ## Confidence
 
@@ -218,4 +219,5 @@ uv run python -m src.refine_sci0000 --manifest data/photometric_manifest_hdu2_71
 ## Corrections
 
 - 2026-12-09: Initial submission.
-- 2026-12-10: Submitted validated 7-epoch ADES PSV (`KBO0001_W84.psv`, `mode=CCD`, `photCat=Gaia2`, `notes=K`) to the IAU Minor Planet Center (`Submission ID 2026-12-10T03:55:07.779_0000COSp`, final status `valid`, 0 warnings/errors).
+- 2026-12-10: Submitted validated 7-epoch ADES PSV (`KBO0001_W84.psv`, `mode=CCD`, `photCat=Gaia2`, `notes=K`) to the IAU Minor Planet Center (`Submission ID 2026-12-10T03:55:07.779_0000COSp`, ADES schema status `valid`, 0 warnings/errors).
+- 2026-12-10: Added Gate A/B discovery-disjoint recovery (`z_cal = 5.54`, `min_z_lobo_cal = 3.91`, `PASS`, `sigma_emp = 2.310`), bound-orbit limits (`26.5–39.4 AU`), and Gate C `1,400`-trial completeness (`61%` at `VR = 25.8`).

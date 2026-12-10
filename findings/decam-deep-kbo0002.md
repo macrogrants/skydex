@@ -2,8 +2,8 @@
 id: decam-deep-kbo0002
 name: "DECam DEEP KBO0002"
 batch_count: null
-short_description: "Faint ~35–60 km outer Kuiper Belt Object candidate recovered across 71 DECam exposures"
-claim: "Uncataloged faint (VR = 25.83) outer Kuiper Belt Object candidate moving at 2.295 arcsec/hr across 71 consecutive DECam VR exposures (2.89 hr, S/N = 13.23, 0.398 arcsec RMS)."
+short_description: "Faint KBO-like candidate (VR = 25.83) recovered across 71 DECam exposures (disjoint z_cal = 4.09)"
+claim: "Uncataloged faint (VR = 25.83) KBO-like candidate moving at 2.295 arcsec/hr across 71 consecutive DECam VR exposures (2.89 hr, raw S/N = 13.23, covariance-calibrated disjoint z_cal = 4.09 on 37 valid unseen frames, 0.398 arcsec RMS)."
 claim_type: new discovery
 kind: kuiper belt object candidate
 moving: true
@@ -39,8 +39,8 @@ identifiers:
 
 summary_rows:
   - label: "stacked S/N"
-    value: "13.23"
-    dim: "71 frames (clipped 12.83)"
+    value: "13.23 (z_cal 4.09)"
+    dim: "71f raw · 37f disjoint (sigma_emp 2.035)"
   - label: "apparent mag"
     value: "VR = 25.83"
     dim: "DECam VR band"
@@ -53,9 +53,9 @@ summary_rows:
   - label: "stationary control"
     value: "-0.93σ"
     dim: "71-frame (0,0) vs 13.23σ moving"
-  - label: "inferred distance"
-    value: "~48–52 AU"
-    dim: "circular-orbit rate scaling"
+  - label: "bound-orbit range"
+    value: "38.6–57.4 AU"
+    dim: "elong 151.10° (circ 47.1 AU)"
 
 viewer_data:
   plot:
@@ -147,7 +147,7 @@ reproduce:
       label: "7-epoch 80-column MPC astrometry (W84, exposure-midpoint MJD)"
     - path: findings/code/decam-deep-kbo0002/lightcurve_71f.json
       label: "Measured 71-frame epoch flux series (hours vs ADU)"
-  repo: "https://github.com/thedavidwilson/Deep-Shift-and-Stack-for-Faint-KBOs/tree/4d59e93"
+  repo: "https://github.com/thedavidwilson/Deep-Shift-and-Stack-for-Faint-KBOs/tree/f9f851e"
   data_inputs: "NOIRLab Astro Data Archive public DECam instcal VR exposures, proposal 2019A-0337 (DEEP), HDU 1 (CCD S29), caldat 2022-05-25 (3 dark template frames) and 2022-05-26 (71 consecutive 120 s science frames, 2022-05-26T23:26Z–2022-05-27T02:19Z)."
 
 credit:
@@ -165,15 +165,16 @@ known_check:
   sources:
     - "JPL Small-Body Identification API (sb_ident.api, observatory W84, 2022-05-27 01:05:05 UTC, ±3 arcmin FOV, V <= 28)"
     - "Community TNO exclusion registry (rpinho/planet-hunt DISC1 & 2026 GM21; NASA Roman Program 1083)"
-  result: "0 matches within 62 arcsec and 0 TNOs anywhere in the ±3 arcmin box (same query returned known MBAs 2022 EY10 at 62.7 arcsec and 2007 TM430 at 143.8 arcsec, verifying lookup depth). Clear of all tracked community discoveries."
+  result: "0 matches within 62 arcsec and 0 TNOs anywhere in the ±3 arcmin box (same query returned known MBAs 2022 EY10 at 62.7 arcsec, V = 21.0, and 2007 TM430 at 143.8 arcsec, verifying lookup depth and ruling out 2022 EY10 by both brightness and MBA sky rate vs. KBO0002's 2.295 arcsec/hr). Clear of all tracked community discoveries."
 
-reported_to: "Minor Planet Center (ADES PSV, 2026-12-10, Submission ID 2026-12-10T13:44:05.749_0000COX9, status valid)"
+reported_to: "Minor Planet Center (ADES PSV, 2026-12-10, Submission ID 2026-12-10T13:44:05.749_0000COX9, ADES schema status valid; single-night tracklet awaiting multi-night follow-up)"
 ---
 
 ## Evidence
 
 - **Independent-template 71-frame detection:** Initially flagged as secondary candidate `sci_0003` in the 20-frame (`0.79 hr`) split-half shift-and-stack sweep of 6 photometric DECam CCDs (`HDU 1–6`, ~0.17 deg², β = +0.61°), then verified across all **71 consecutive 120 s exposures (`2.89 hr`)** using an independent external sky template from the previous night (`2022-05-26 04:33–04:38 UTC`). Full-arc matched-filter significance reaches **`S/N = 13.23`** (`clipped S/N = 12.83`), with **`60/71` positive epochs (`84.5%`)**.
 - **On-pixel stationary vs. moving test:** Evaluating the exact 71-frame independent-template stack at stationary velocity `(0, 0)` yields **`-0.93σ`** compared to **`13.23σ`** along the moving track (`+14.16σ` jump), ruling out a stationary background star, galaxy, or static template residual.
+- **Discovery-disjoint recovery & blank-track covariance calibration (Gates A/B):** Freezing the discovery track across the strictly disjoint `51` unseen frames (`37` valid unmasked exposures) yields raw forced-flux `z_raw = 8.31`. Calibrating against `260` rate-matched blank tracks on `S29` using the identical 3-frame `2022-05-26` template measures empirical `sigma_emp = 2.035` (`median_lag1_rho = 0.176`), giving calibrated **`z_cal = 4.09`** and `min_z_lobo_cal = 3.04` (below the strict `5σ` Gate A bar; flagged as an unconfirmed `4.09σ` calibrated candidate pending deeper follow-up).
 - **Blind recovery in 51 unseen exposures:** The initial `20`-frame sweep used only frames `40–59` (`01:05–01:52 UTC`). Extending backward to frames `0–39` and forward to frames `60–70` recovers the source across **7/7 independent 10-frame sub-stacks** along a `6.63"` (`25.2 px`) track with **`0.398"` empirical astrometric RMS**.
 - **Different-night blank-sky null check:** At the `2022-05-27` sky position, the `2022-05-26` external template coadd shows blank sky (**`+1.07σ`**, `max5 = +1.78σ`).
 - **Sibling candidate rejection (`sci_0005`):** The other secondary `HDU 1 / S29` candidate (`sci_0005`) was tested with the exact same external-template procedure and **rejected** because it peaked stronger when stationary (`11.69σ`) than when moving (`9.75σ`), showing vertical residual streaks.
@@ -188,12 +189,12 @@ reported_to: "Minor Planet Center (ADES PSV, 2026-12-10, Submission ID 2026-12-1
 
 ## Inferred
 
-- **Heliocentric distance:** `~48–52 AU`, inferred from the slow retrograde sky-plane rate (`2.295"/hr`) at `29°` past opposition (cos 29° = 0.875) assuming a near-circular ecliptic orbit (outer Classical Kuiper Belt beyond the 47.8 AU Kuiper cliff).
-- **Diameter:** `~35–60 km`, assuming `VR = 25.83` at `50 AU` (H_VR ≈ 8.9) and typical KBO geometric albedos of `4%–12%`.
+- **Bound-orbit distance range:** `38.6–57.4 AU` (circular-orbit estimate `47.1 AU`) from the measured topocentric retrograde rate (`2.295"/hr`) at solar elongation `151.10°` (`cos = 0.8755`); single-night `2.89 hr` arcs leave orbital `(a, e, i)` degenerate.
+- **Indicative diameter:** `~35–60 km`, conditional on `VR = 25.83` at `47–50 AU` and typical KBO geometric albedos of `4%–12%`.
 
 ## Confidence
 
-High confidence (supported by `S/N = 13.23`, `-0.93σ` stationary vs. `13.23σ` moving, `60/71` positive epochs, `7/7` sub-stack detections, `0.398"` RMS, and `+1.07σ` previous-night blank-sky check) that the moving source is astrophysically real. Orbital classification remains tentative (candidate) until a second deep night or opposition is linked.
+Moderate-to-high confidence as a real short-arc moving-source candidate (supported by `13.23σ` raw 71-frame S/N, `-0.93σ` stationary vs. `13.23σ` moving, `+1.07σ` previous-night blank-sky check, and `0.398"` RMS), but **flagged below the strict `5σ` Gate A bar** after shared-template covariance calibration (`z_cal = 4.09`, `60/71 = 84.5%` positive epochs). Deeper or second-night follow-up is required before promoting `KBO0002` from candidate status.
 
 ## Left out
 
@@ -207,14 +208,16 @@ High confidence (supported by `S/N = 13.23`, `-0.93σ` stationary vs. `13.23σ` 
 
 ## Reproduce
 
-Repository pinned to commit `4d59e93` (`https://github.com/thedavidwilson/Deep-Shift-and-Stack-for-Faint-KBOs/tree/4d59e93`):
+Repository pinned to commit `f9f851e` (`https://github.com/thedavidwilson/Deep-Shift-and-Stack-for-Faint-KBOs/tree/f9f851e`):
 
 ```bash
 uv sync
 uv run python -m src.verify_hdu1_candidates
+uv run python -m src.referee_gates
 uv run python -m src.export_ades
 ```
 
 ## Corrections
 
-- 2026-12-10: Initial submission with validated 7-epoch MPC ADES PSV (`KBO0002_W84.psv`, `mode=CCD`, `photCat=Gaia2`, `notes=K`, Submission ID `2026-12-10T13:44:05.749_0000COX9`, final status `valid`, 0 warnings/errors).
+- 2026-12-10: Initial submission with validated 7-epoch MPC ADES PSV (`KBO0002_W84.psv`, `mode=CCD`, `photCat=Gaia2`, `notes=K`, Submission ID `2026-12-10T13:44:05.749_0000COX9`, ADES schema status `valid`, 0 warnings/errors).
+- 2026-12-10: Updated with Gate A/B shared-template blank-track covariance calibration (`z_cal = 4.09`, `sigma_emp = 2.035`), solar elongation (`151.10°`), bound-orbit limits (`38.6–57.4 AU`), and `2022 EY10` rate/magnitude exclusion.
