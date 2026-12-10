@@ -1,0 +1,49 @@
+== 1. Pair geometry (Gaia DR3 positions and proper motions, linear) ==
+  TIC position epoch J2000.0     sep =  6.66 arcsec   PA = 294.6 deg
+  PS1 mid-survey 2012.0          sep =  3.69 arcsec   PA = 303.6 deg
+  Gaia DR3 epoch 2016.0          sep =  2.75 arcsec   PA = 310.7 deg
+  ZTF first epoch 2018-03-27     sep =  2.26 arcsec   PA = 317.3 deg
+  TESS S19 2019-12               sep =  1.91 arcsec   PA = 324.6 deg
+  TESS S43-44 2021-10            sep =  1.58 arcsec   PA = 335.8 deg
+  TESS S71 2023-10               sep =  1.32 arcsec   PA = 353.8 deg
+  ZTF last epoch 2024-11-20      sep =  1.26 arcsec   PA =   5.4 deg
+  ExoFOP speckle 2025-01-20      sep =  1.25 arcsec   PA =   7.4 deg
+  closest approach 1.24 arcsec at 2025.6
+== 2. Depth the neighbour would need ==
+  TESS-band flux ratio neighbour/target = 0.01463 (dT = 4.587 mag, TIC v8.2)
+  neighbour eclipse depth needed = 2.02 +- 0.26 %  (2.78 % if dmag = 4.93 as in the 832 nm speckle entry)
+  g-band flux ratio (PS1 DR2 means) = 0.0400; neighbour share of the ZTF g blend = 0.0385
+  predicted dip in the blended ZTF g light curve for a grey eclipse = 779 ppm (1068 ppm for the speckle dmag)
+== 3. ZTF DR24 g-band blend (target + neighbour in one PSF) ==
+  time check: archive (HJD - JD_start - exptime/2) vs this script's heliocentric correction, max |diff| = 2.9 s
+  833 epochs, 695 with catflags = 0, MJD 58204.1-60634.4, robust scatter 2.04 %
+  P, phase 0 (the TESS dip)                                      depth = +0.42 %  n_in = 13  null sigma = 0.69 %  null >= obs: 0.243  3-sigma UL: blend 2.49 %, neighbour-equivalent 65 %
+  P, phase 0.5 (= second eclipse if true period is P; P/2 fold)  depth = +0.25 %  n_in = 13  null sigma = 0.66 %  null >= obs: 0.310  3-sigma UL: blend 2.24 %, neighbour-equivalent 58 %
+  2P, even cycles                                                depth = +0.94 %  n_in =  6  null sigma = 0.92 %  null >= obs: 0.146  3-sigma UL: blend 3.69 %, neighbour-equivalent 96 %
+  2P, odd cycles                                                 depth = +0.40 %  n_in =  7  null sigma = 0.90 %  null >= obs: 0.313  3-sigma UL: blend 3.11 %, neighbour-equivalent 81 %
+  P, phase 0, window 3x duration                                 depth = +0.19 %  n_in = 42  null sigma = 0.34 %  null >= obs: 0.233  3-sigma UL: blend 1.20 %, neighbour-equivalent 31 %
+== 4. Injection-recovery through the full pipeline (random nearby periods and phases) ==
+  null: 6000 random ephemerides, median -0.002 %, 99.865th percentile 2.74 %
+  injected  0.08 % -> median recovered  0.03 %, above the 3-sigma null threshold in   0 % of 297 trials
+  injected  0.50 % -> median recovered  0.35 %, above the 3-sigma null threshold in   0 % of 294 trials
+  injected  1.00 % -> median recovered  0.89 %, above the 3-sigma null threshold in   0 % of 299 trials
+  injected  1.50 % -> median recovered  1.35 %, above the 3-sigma null threshold in   5 % of 297 trials
+  injected  2.00 % -> median recovered  1.80 %, above the 3-sigma null threshold in  13 % of 295 trials
+  injected  3.00 % -> median recovered  2.82 %, above the 3-sigma null threshold in  57 % of 298 trials
+  injected  5.00 % -> median recovered  4.82 %, above the 3-sigma null threshold in  99 % of 299 trials
+  predicted 779 ppm dip injected at the real ephemeris: recovered +0.48 % (unchanged from the data within noise)
+== 5. Split halves (P, phase 0) ==
+  field 610 only         depth = +0.43 %  n_in = 7
+  field 658 only         depth = +0.97 %  n_in = 6
+  first half in time     depth = +0.98 %  n_in = 6
+  second half in time    depth = +0.39 %  n_in = 7
+== 6. Validation: known ZTF eclipsing binary ZTF J193518.63+340641.6 (EW, P = 0.4029234 d) ==
+  489 good g epochs; primary-eclipse flux loss vs quadrature = 28.7 % (null from 1998 wrong periods: median -0.0 %, max 11.2 %)
+== 7. Pan-STARRS1 DR2 detections of the neighbour (pair resolved, 2009-2014) ==
+  17 detections with positive PSF flux in grizy; expected in the dip window by chance: 0.31; found within the window at phase 0 or 0.5: 0
+    nearest to phase 0: {'band': 'g', 'mjd': 56309.41829, 'phase': -0.0781, 'cycles': -1141, 'rel_flux': 1.0, 'rel_err': 0.0044, 'n_band': 5, 'qf': 0.9973769783973694}
+    nearest to phase 0: {'band': 'y', 'mjd': 56199.54362, 'phase': -0.1005, 'cycles': -1191, 'rel_flux': 1.0, 'rel_err': 0.0038, 'n_band': 1, 'qf': 0.746641993522644}
+    nearest to phase 0: {'band': 'z', 'mjd': 55253.3574, 'phase': 0.141, 'cycles': -1622, 'rel_flux': 0.9728, 'rel_err': 0.0028, 'n_band': 2, 'qf': 0.9794309735298157}
+    nearest to phase 0: {'band': 'z', 'mjd': 55253.36654, 'phase': 0.1451, 'cycles': -1622, 'rel_flux': 1.0272, 'rel_err': 0.0028, 'n_band': 2, 'qf': 0.9931589961051941}
+  earliest cycle number -1658: a period error of 6e-6 d shifts the predicted time by 14 min
+figure: ../../assets/ztf-blend-test/blend.png
