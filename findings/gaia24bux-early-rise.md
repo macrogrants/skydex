@@ -1007,15 +1007,15 @@ credit: {observed_by: Zwicky Transient Facility; NASA WISE/NEOWISE; Pan-STARRS1;
 data: {survey: 'ZTF, NEOWISE-R, Pan-STARRS1, Gaia', release: ZTF DR24; NEOWISE-R single exposure (2014-2024); PS1 DR2; Gaia DR3 and DR4 catalogues, usage_rules: All public archive data. Only catalogue photometry and a public
     PS1 stack cutout are included.}
 known_check:
-  date: '2026-12-09'
+  date: '2026-12-10'
   sources: ['Transient Name Server, CSV cone search 60 arcsec: one object, AT 2024prp = Gaia24bux, reported by GaiaAlerts on 2024-07-13 at G = 16.89 (2024TNSTR2493....1H), no classification', 'AAVSO VSX via VizieR
       B/vsx (Harvard mirror), 30 arcsec: WISEA J230940.36+622858.7, type YSO:, range G 16.8 to 20.8, no period', 'SIMBAD (Harvard mirror), 30 arcsec cone: no object', 'ATel keyword index search, 2022-2026,
       for Gaia24bux, 2024prp and J230940: 0 telegrams. The same search for Gaia23clr returns ATel 16257 (control)', 'VizieR via the Harvard mirror, 5 arcsec: not in Marton et al. 2023 Gaia DR3 YSO candidates
       (J/A+A/674/A21), which does return 2MASS J22572702+6241074 at its own position (control). No rows either in J/MNRAS/487/2522, J/ApJS/254/33, J/ApJ/920/132, I/358/vclassre, J/ApJS/247/44, J/AJ/165/229,
       II/366 or J/ApJS/240/6 (no control run for these)', 'alphaXiv paper search and two web searches for Gaia24bux, AT 2024prp and the WISEA name: no paper', 'Skydex findings at main eb1f24e: no entry with
-      this name or position', 'ALeRCE ZTF broker, 3 arcsec: ZTF22abwvhlu, first alert 2022-11-20, 630 alert detections to 2026-02-05; automatic light-curve classifiers give YSO with probability 0.46 to 0.85, top-level class Stochastic. Automated only; no human report', 'Gaia Science Alerts site (gsaweb.ast.cam.ac.uk): connection timed out on 2026-12-09, so the alert comment and Gaia alert light curve were not read', 'NOT checked: ADS full
+      this name or position', 'ALeRCE ZTF broker, 3 arcsec: ZTF22abwvhlu, first alert 2022-11-20, 630 alert detections to 2026-02-05; automatic light-curve classifiers give YSO with probability 0.46 to 0.85, top-level class Stochastic. Automated only; no human report', 'Gaia Science Alerts site (gsaweb.ast.cam.ac.uk): connection timed out on 2026-12-09, so the alert comment and Gaia alert light curve were not read', 'VizieR via the Harvard mirror, 5 arcsec, checked 2026-12-10: three earlier catalogue entries for this source. Vioque et al. 2020 (J/A+A/638/A21) list it as a pre-main-sequence candidate, pPMS = 0.958. Mei et al. 2023 (J/ApJS/264/38, ID 8200) give NEOWISE photometry from 2014 to July 2021 and class its mid-infrared variability as Irregular (stochastic). Petrosky et al. 2021 (J/MNRAS/503/3975) list it as a WISE variable with amplitude 1.1 mag. All three use data from before the 2022 rise. Chen et al. 2020 (J/ApJS/249/18): no row (the control position returns one)', 'NOT checked: ADS full
       text']
-  result: The outburst itself is known. Gaia alerted it on 2024-07-13, VSX lists the object as a YSO candidate with range G 16.8 to 20.8, and the ZTF alert stream has carried it automatically since 2022-11-20. No source found describes the late-2022 start, the fade by early 2026 or the mid-infrared behaviour.
+  result: The outburst itself is known. Gaia alerted it on 2024-07-13, VSX lists the object as a YSO candidate with range G 16.8 to 20.8, and the ZTF alert stream has carried it automatically since 2022-11-20. The source was already catalogued as a pre-main-sequence candidate (Vioque et al. 2020) and as an irregular mid-infrared variable from 2014 to 2021 data (Mei et al. 2023; Petrosky et al. 2021). No source found describes the late-2022 start, the fade by early 2026 or the mid-infrared behaviour during the rise.
 reported_to: not yet
 ---
 
@@ -1071,4 +1071,4 @@ High that the early rise, the peak and the 2025 dips are real: two ZTF fields, c
 `python3 findings/code/gaia24bux-early-rise/analyze.py` rebuilds `results.json` from the CSV extracts in the same folder, with the Python standard library only. `prep.py` makes those CSVs from the raw query outputs listed in `README.md`.
 
 ## Corrections
-None yet.
+- 2026-12-10: The first known check missed three catalogues. It now lists three earlier entries for this source: Vioque et al. 2020 (pre-main-sequence candidate), Mei et al. 2023 (irregular NEOWISE variable, 2014 to 2021) and Petrosky et al. 2021 (WISE variable). All three use data from before the late-2022 rise, so the claim is unchanged.
