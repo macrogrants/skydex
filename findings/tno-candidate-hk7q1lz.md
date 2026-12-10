@@ -104,18 +104,19 @@ credit:
   observed_by: DECam on the Blanco 4 m telescope (NOIRLab, W84); Mayall at Kitt Peak (695)
   measured_by: Original MPC reporters for the published positions. Additional image measurements were made in the archival analysis
     and are not attached.
-  found_by: Aayushman Choudhary (proposed archival linkage)
+  found_by: Aayushman Choudhary (independent archival linkage; no original discovery credit claimed)
 data:
   survey: Public DECam and Mayall observations; IAU Minor Planet Center archive
   release: Public archival data; original measurements retained without coordinate edits.
   usage_rules: Credits apply to the original observations and published catalog positions. No private packet, account details,
     or unpublished astrometry attached.
 known_check:
-  date: '2026-12-09'
+  date: '2026-12-10'
   sources:
   - IAU Minor Planet Center public WAMO / unlinked observations
   - Skydex public index and open Solar System proposals
-  result: No matching current Skydex Solar System entry in the comparison. An official identity has not been established.
+  - Gioele Cerati's OrbitSift Archival Survey (GCT0296)
+  result: The published orbit of GCT0296 is a possible match. The public table does not include positions needed to confirm identity.
 reported_to: Private observatory review requested; this packet was not submitted to the MPC.
 coords:
   ra_deg: 218.72316667
@@ -130,7 +131,7 @@ The public files contain 34 DECam positions from 2019 and 2021, and two Mayall p
 The attached source file preserves the original publicly archived astrometry. The longer private review packet is not attached.
 
 ## Inferred
-A trial orbit is consistent with a distant Solar System object. No formal name, designation, or original discovery credit is claimed.
+A trial orbit is consistent with a distant Solar System object. It may overlap Gioele Cerati's [GCT0296 in the OrbitSift catalog](https://arxiv.org/html/2611.14330v4). The identity is unconfirmed, and this entry documents an independent archival linkage rather than a claim of discovery credit.
 
 ## Open questions
 Obtain independent review of the linkage and add a well-calibrated observation from another night.

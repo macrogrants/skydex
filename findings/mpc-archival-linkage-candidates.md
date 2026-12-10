@@ -356,18 +356,18 @@ data:
   usage_rules: Credits apply to the original observations and published catalog positions. No private packet, account details,
     or unpublished astrometry attached.
 known_check:
-  date: '2026-12-09'
+  date: '2026-12-10'
   sources:
   - IAU Minor Planet Center public WAMO / unlinked observations
   - Skydex public index and open Solar System proposals
-  result: All three sets are still listed as unlinked and have no designation in the exact public MPC lookup; that is not a determination
-    that they are new objects.
-reported_to: Three separate linkage proposals received by the Minor Planet Center; all remain unlinked on the public record.
+  result: MPC provisionally identified 14 of Case 1's 27 observations as 2026 WP7. Publication is pending. The other 13 and all
+    observations in Cases 2 and 3 remain unlinked at the December 10 check.
+reported_to: Three proposals received by the Minor Planet Center. Case 1 is partly designated as 2026 WP7, pending publication.
 batch_count: 3
 ---
 
 ## Evidence
-- **Case CF2T202:** 27 published observations from eight tracklets. An initial five-night fit predicted nine observations from the two added nights within 0.30 arcseconds before they were added to the orbit fit.
+- **Case CF2T202:** 27 published observations from eight tracklets. MPC assigned the provisional designation **2026 WP7** to 14 observations in four tracklets; publication is pending, and the other 13 observations remain unlinked. An initial five-night fit predicted nine observations from the two added nights within 0.30 arcseconds before they were added to the orbit fit.
 - **Case 9SB5668:** 39 published observations in ten tracklets. This proposal is independent of the other two cases.
 - **Case P108R0o:** 71 published observations in 21 tracklets. This proposal is independent of the other two cases.
 
@@ -375,10 +375,10 @@ batch_count: 3
 The source files contain the original observations in their public 80-column format. The attached catalogue maps each tracklet, original station, date range and count to its own case.
 
 ## Inferred
-These are hypotheses about which previously observed positions belong together. They are not claims of three new discoveries or accepted orbits.
+These are archival linkage proposals, not claims of three new discoveries. MPC's provisional identification covers only the four linked groups in Case 1. It does not assign discovery credit.
 
 ## Open questions
-Resolve each proposed linkage through an independent orbit fit, known-object search, and independent verification. No public MPC designation was present at the last check.
+Check the 13 unlinked observations in Case 1 and follow the two separate proposals that remain unlinked.
 
 ## Reproduce
 The attached machine-readable catalogue and individual astrometry files keep the cases separate.
