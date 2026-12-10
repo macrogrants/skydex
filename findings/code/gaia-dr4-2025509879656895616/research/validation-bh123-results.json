@@ -1,0 +1,1722 @@
+{
+ "status": "run",
+ "run_utc": "2026-12-09T18:22/18:53",
+ "summary": {
+  "BH1": "PASS",
+  "BH2": "PASS",
+  "BH3": "PASS"
+ },
+ "pass_criteria": "blind P within 3 sigma of published; astrometric dark-companion M2 (published M1) within 3 sigma of published; M2 0.135th percentile > 5 Msun. Fixed in commit 9bd296b before data.",
+ "post_hoc_diagnostics": "diagnostics.json",
+ "code": {
+  "eafit.py": {
+   "path": "docs/projects/searches/gaia-dr4-dormant-v1/sprint/rebuild/code/eafit.py",
+   "last_commit": "1e33e9252bef92298706ff1e854d93ef8f5bbf55",
+   "sha256": "ea9e0d36c137dd906bdcc58d699021ec28a2170042a4c7193b4ac031dacae908"
+  },
+  "reproduce.py": {
+   "path": "docs/projects/searches/gaia-dr4-dormant-v1/sprint/hd241325/reproduce.py",
+   "last_commit": "cc6839277a00913430577606327bb29f7b549b2e",
+   "sha256": "a61dac8bbc29622e8fc345fd816a59a04f0937b4909021e226a78945e536c183"
+  },
+  "adaptations": [
+   "reproduce.SID set to the object's source_id (was 180549365585406848).",
+   "reproduce.M1_NAMED replaced by the published M1 (paper) and Gaia's bh_two_body_orbit m1 (the HD 241325 M1 list is meaningless here).",
+   "reproduce.DAY_J2017p5_FROM_2010 set to 2739.375 (reproduce.py still has the pre-5-Dec value 2738.5; eafit.py already uses 2739.375). It only shifts where Gaia's catalogue orbit is evaluated against epoch RV/photometry times; the free RV fit has its own T_p.",
+   "reproduce.tap wrapped: the 'nss_two_body_orbit' query is pointed at gaiadr4.bh_two_body_orbit (Gaia's own black-hole solution, one AstroSpectroSB1 row per object). Reason: main() asserts exactly one nss_two_body_orbit row and needs a K1; BH2 has two rows (SB1 and Orbital) and BH1's only row is astrometry-only 'Orbital' with no K1. The missing column 'original_solution_types' is filled with ''.",
+   "reproduce.tap wrapped: the 30-arcsec neighbour cone query uses the object's coordinates instead of HD 241325's.",
+   "reproduce.main() run with --no-sed --no-figures (the SED/UV block is HD 241325-specific)."
+  ],
+  "nboot": 200,
+  "nmc": 400000
+ },
+ "raw_files": {
+  "EPOCH_ASTROMETRY_4318465066420528000.zip": {
+   "bytes": 57726,
+   "sha256": "bf1939580aa55c1c1de57e2ed8d2a32def82f94a331252b758e5ea2c28025e6f"
+  },
+  "EPOCH_ASTROMETRY_4373465352415301632.zip": {
+   "bytes": 47804,
+   "sha256": "57305f32c0d2bf3e5cb62526864097b115233f3cad5384d7a20e4b4bbc213eea"
+  },
+  "EPOCH_ASTROMETRY_5870569352746779008.zip": {
+   "bytes": 118185,
+   "sha256": "d51c70012d40f6795b2f75a9ebc12c8e7d311c3257b036079e8bc2c8382c75ac"
+  },
+  "EPOCH_PARAMETERS_RVS_SINGLE_4318465066420528000.zip": {
+   "bytes": 2697,
+   "sha256": "7558a46893d9d3fd2ff3ed1ef3cfdc6f8bba8a5477d420dec95b9224c8016912"
+  },
+  "EPOCH_PARAMETERS_RVS_SINGLE_4373465352415301632.zip": {
+   "bytes": 4330,
+   "sha256": "a9af68711e2791a1fe84d7716076ace35bfbd9364c7fe8973c7510c847ed028f"
+  },
+  "EPOCH_PARAMETERS_RVS_SINGLE_5870569352746779008.zip": {
+   "bytes": 3321,
+   "sha256": "ecf1187ffc60bef51cd496da1bceb759ce904f22a1e01bdba466bef94e6e0dae"
+  },
+  "EPOCH_PHOTOMETRY_4318465066420528000.zip": {
+   "bytes": 7324,
+   "sha256": "640dae0366a8205b16c3e0381d9acb65036f7bb931451c4d25f463010804758e"
+  },
+  "EPOCH_PHOTOMETRY_4373465352415301632.zip": {
+   "bytes": 7021,
+   "sha256": "a4da56fd00ae8c4885c89092cddf25fe56b28a049db89107352ed62eb24c4191"
+  },
+  "EPOCH_PHOTOMETRY_5870569352746779008.zip": {
+   "bytes": 14003,
+   "sha256": "eed9015a35a10ea380b7b9445f99e711cd64cc2200f056b8f2cdb70c83e21e02"
+  }
+ },
+ "BH1": {
+  "source_id": "4373465352415301632",
+  "published_reference": "El-Badry et al. 2023, MNRAS 518, 1057 (arXiv:2209.06833), Table 1, 'astrometry + RVs' block",
+  "published": {
+   "P": [
+    185.59,
+    0.05
+   ],
+   "e": [
+    0.451,
+    0.005
+   ],
+   "inc": [
+    126.6,
+    0.4
+   ],
+   "a0": [
+    2.67,
+    0.02
+   ],
+   "plx": [
+    2.09,
+    0.02
+   ],
+   "M1": [
+    0.93,
+    0.05
+   ],
+   "M2": [
+    9.62,
+    0.18
+   ],
+   "K1_rv_only": [
+    66.7,
+    0.6
+   ]
+  },
+  "verdict": "PASS",
+  "criteria": {
+   "blind_P_within_3sigma_of_published": true,
+   "M2_astrometric_within_3sigma_of_published": true,
+   "M2_3sigma_lower_bound_above_5Msun": true
+  },
+  "comparison": {
+   "P": {
+    "ours": 185.28647693891003,
+    "ours_err": 0.2589273889253819,
+    "published": 185.59,
+    "published_err": 0.05,
+    "sigma_vs_published": -1.1509693439588842,
+    "gaia_dr4": 185.4246044954436,
+    "gaia_dr4_err": 0.0020278946,
+    "sigma_vs_gaia_dr4": -0.533444225492316
+   },
+   "e": {
+    "ours": 0.5183585682476249,
+    "ours_err": 0.08117773473012863,
+    "published": 0.451,
+    "published_err": 0.005,
+    "sigma_vs_published": 0.8281970522703572,
+    "gaia_dr4": 0.4322754365332305,
+    "gaia_dr4_err": 6.191634e-05,
+    "sigma_vs_gaia_dr4": 1.0604275539485788
+   },
+   "a0": {
+    "ours": 2.732687041249972,
+    "ours_err": 0.18581027778871187,
+    "published": 2.67,
+    "published_err": 0.02,
+    "sigma_vs_published": 0.3354337124955702,
+    "gaia_dr4": 2.650966648724709,
+    "gaia_dr4_err": 0.02366708,
+    "sigma_vs_gaia_dr4": 0.4362807508914712
+   },
+   "inc": {
+    "ours": 128.88534973496297,
+    "ours_err": 4.279269084490547,
+    "published": 126.6,
+    "published_err": 0.4,
+    "sigma_vs_published": 0.5317334965363215,
+    "gaia_dr4": 124.66399430823763,
+    "gaia_dr4_err": 0.6119143,
+    "sigma_vs_gaia_dr4": 0.976533110003308
+   },
+   "plx_corrected": {
+    "ours": 2.1011163742667693,
+    "ours_err": 0.021970655674349013,
+    "published": 2.09,
+    "published_err": 0.02,
+    "sigma_vs_published": 0.37415728715865887,
+    "gaia_dr4": 2.113511082969347,
+    "gaia_dr4_err": 0.011879962,
+    "sigma_vs_gaia_dr4": -0.49624780523976514
+   },
+   "M2_astrometric": {
+    "ours": 10.181950983850786,
+    "ours_err": 1.8201617585521985,
+    "published": 9.62,
+    "published_err": 0.18,
+    "sigma_vs_published": 0.30723814535988947,
+    "gaia_dr4": 8.687158,
+    "gaia_dr4_err": 0.20091249999999938,
+    "sigma_vs_gaia_dr4": 0.8162840427429489
+   },
+   "M2_rv_plus_i": {
+    "ours": 5.718183055210373,
+    "ours_err": 14.54548869357767,
+    "published": 9.62,
+    "published_err": 0.18,
+    "sigma_vs_published": -0.26822874771352306,
+    "gaia_dr4": 8.687158,
+    "gaia_dr4_err": 0.20091249999999938,
+    "sigma_vs_gaia_dr4": -0.20409707926593246
+   },
+   "K1_rv_free_fit": {
+    "ours": 50.7726807616979,
+    "ours_err": 41.093073205624066,
+    "published": 66.7,
+    "published_err": 0.6,
+    "sigma_vs_published": -0.3875500297477488,
+    "gaia_dr4": 65.41724774895576,
+    "gaia_dr4_err": 0.006960763,
+    "sigma_vs_gaia_dr4": -0.3563755551666812
+   }
+  },
+  "data": {
+   "epoch_astrometry_rows": 67,
+   "transits_used": 64,
+   "transits_dropped_no_used_ccd": 3,
+   "ccd_obs": 670,
+   "ccd_used_by_agis_al": 566,
+   "ccd_dropped": 104,
+   "baseline_d": 1813.8879672174735,
+   "epoch_rv_rows": 31,
+   "epoch_rv_used": 31,
+   "epoch_rv_span_d": 1633.8519683794314,
+   "transit_time_range_jd": [
+    2456949.615501376,
+    2458763.5034685936
+   ]
+  },
+  "blind_fit": {
+   "N_transits": 64.0,
+   "N_ccd": 566.0,
+   "baseline_d": 1813.8879672174735,
+   "plx_ss": 2.359831228681657,
+   "pmra_ss": -7.379408778083201,
+   "pmdec_ss": -25.56605500701836,
+   "jitter_ss": 1.1296449309331054,
+   "chi2r_ss": 1.084737534958014,
+   "P": 185.28647693891003,
+   "e": 0.5183585682476249,
+   "T0_rel_J2017p5": 8.901217612617037,
+   "A": 0.06796368652400338,
+   "B": 2.6823967867120486,
+   "F": 1.7364467261709964,
+   "G": -0.4419733389908517,
+   "a0": 2.732687041249972,
+   "inc": 128.88534973496297,
+   "omega": 14.077846666294848,
+   "Omega": 97.49500033402329,
+   "plx_orb": 2.0472708590220536,
+   "pmra_orb": -7.68073863853096,
+   "pmdec_orb": -25.81898047799363,
+   "jitter_orb": 0.0547522651832222,
+   "dBIC": 327.2080723536155,
+   "d2lnL": 356.3202539371332,
+   "peak_flags": [
+    "~365.25/2",
+    "~62.97d scan",
+    "~365.25/1"
+   ],
+   "alt_peak_d2lnL": 119.0112103116919,
+   "alt_solution": "P=365.27 e=0.035 a0=167.981 i=112.7 d(-2lnL)=119.0"
+  },
+  "blind_fit_peaks": [
+   [
+    184.50701946426926,
+    16576.580561548144
+   ],
+   [
+    62.70722390444339,
+    15275.487249020052
+   ],
+   [
+    367.7643240519121,
+    14725.386903374067
+   ]
+  ],
+  "blind_fit_chi2": {
+   "chi2_with_fitted_jitter": 63.46979447652382,
+   "chi2_formal_errors_only": 164.9454010541985,
+   "dof": 52,
+   "chi2_per_dof_with_jitter": 1.2205729707023811,
+   "chi2_per_dof_formal": 3.1720269433499713,
+   "jitter_mas": 0.0547522651832222
+  },
+  "bootstrap": {
+   "n": 200,
+   "frac_P_within_5pct": 1.0,
+   "std_within_P": {
+    "P": 0.2589273889253819,
+    "a0": 0.18581027778871187,
+    "e": 0.08117773473012863,
+    "inc": 4.279269084490547,
+    "plx": 0.020825698325885846
+   },
+   "P_p16_p84": [
+    185.11038832053805,
+    185.61090784034715
+   ]
+  },
+  "parallax": {
+   "orbit_fit": 2.0472708590220536,
+   "tentative_parallax_bias": -0.05384551524471551,
+   "corrected": 2.1011163742667693
+  },
+  "fMa": {
+   "best": 8.548942026671982,
+   "mc": {
+    "median": 8.538645990229139,
+    "p16": 6.8905306715883174,
+    "p84": 10.453273157449736,
+    "p0.135": 4.242166497424898,
+    "p99.865": 15.153122219831953
+   }
+  },
+  "M2_astrometric_dark": {
+   "M1": [
+    0.93,
+    0.05
+   ],
+   "best": 10.181950983850786,
+   "mc": {
+    "median": 10.171652450238039,
+    "p16": 8.481502254559448,
+    "p84": 12.121825771663845,
+    "p0.135": 5.733878712759148,
+    "p99.865": 16.88074769611535
+   }
+  },
+  "M2_astrometric_dark_at_gaia_m1": {
+   "M1": 0.93059355,
+   "mc": {
+    "median": 10.172377846356238,
+    "p16": 8.484878237020725,
+    "p84": 12.1201213397003,
+    "p0.135": 5.731544080147583,
+    "p99.865": 16.870908968513493
+   }
+  },
+  "M2_rv_plus_inclination": {
+   "M1": [
+    0.93,
+    0.05
+   ],
+   "mc": {
+    "median": 5.718183055210373,
+    "p16": 0.32613872502201796,
+    "p84": 29.41711611217736,
+    "p0.135": 1e-06,
+    "p99.865": 219.04181129926778
+   },
+   "inputs": {
+    "K1": [
+     50.7726807616979,
+     41.093073205624066
+    ],
+    "e": [
+     0.017849906307004542,
+     0.44107156343358095
+    ],
+    "P": [
+     185.7230739335192,
+     2.77018458901025
+    ],
+    "inc": [
+     128.88534973496297,
+     4.279269084490547
+    ]
+   }
+  },
+  "epoch_rv_fit": {
+   "n": 31,
+   "span_days": 1633.8519683794314,
+   "gaia_orbit_rms_kms": 36.832136643324,
+   "gaia_orbit_chi2": 508.99861961608116,
+   "median_error_kms": 8.818011,
+   "free_fit": {
+    "P": 185.7230739335192,
+    "e": 0.017849906307004542,
+    "omega": -81.6401346772052,
+    "Tp_rel_J2017.5": -45.15228486898991,
+    "K1": 50.7726807616979,
+    "gamma": 40.788813074904226
+   },
+   "free_fit_err": {
+    "P": 2.77018458901025,
+    "e": 0.44107156343358095,
+    "omega": 1205.7086541918168,
+    "Tp_rel_J2017.5": 616.2125355248454,
+    "K1": 41.093073205624066,
+    "gamma": 27.704725191139865
+   },
+   "free_fit_chi2": 475.93773348691843,
+   "K1_leave_one_out_range": [
+    38.44886949087021,
+    1426.5675681380496
+   ],
+   "K1_without_two_lowest_rv_epochs_fixed_shape": [
+    64.5142290876867,
+    9.345406464301856
+   ],
+   "two_lowest_epochs_rv": [
+    -175.56248,
+    -14.599718
+   ],
+   "chi2_per_dof_free_fit": 19.03750933947674,
+   "omega_check_with_our_astrometric_shape": {
+    "omega+0": {
+     "K1": 114.656094736978,
+     "gamma": 59.47492440523225,
+     "chi2": 496.53172376784283
+    },
+    "omega+180": {
+     "K1": -114.65609473697803,
+     "gamma": 59.47492440523227,
+     "chi2": 496.5317237678428
+    }
+   },
+   "omega_convention_matching_rvs": "omega+0",
+   "astrometric_omega": 14.077846666294848,
+   "gaia_bh_table_omega": 15.441297988540095
+  },
+  "reproduce_main": {
+   "gaia_orbit_used": {
+    "solution_type": "AstroSpectroSB1",
+    "original_solution_types": "",
+    "period": 185.4246044954436,
+    "period_error": 0.0020278946,
+    "t_periastron": 9.594135429692594,
+    "t_periastron_error": 0.025415754,
+    "eccentricity": 0.4322754365332305,
+    "eccentricity_error": 6.191634e-05,
+    "inclination": 124.66399430823763,
+    "inclination_error": 0.6119143,
+    "arg_periastron": 15.441297988540095,
+    "arg_periastron_error": 0.002810895,
+    "pos_ascending_node": 94.97078437084899,
+    "pos_ascending_node_error": 0.4803492,
+    "semi_major_axis": 2.650966648724709,
+    "semi_major_axis_error": 0.02366708,
+    "parallax": 2.059665567724631,
+    "parallax_error": 0.011879962,
+    "pmra": -7.69834341974828,
+    "pmra_error": 0.008455406,
+    "pmdec": -25.815312163410635,
+    "pmdec_error": 0.007008338,
+    "center_of_mass_velocity": 48.35341918773716,
+    "center_of_mass_velocity_error": 0.0034881886,
+    "semi_amplitude_primary": 65.41724774895576,
+    "semi_amplitude_primary_error": 0.006960763,
+    "significance": 112.01071,
+    "gof": -1.2531002,
+    "obj_func_value": 195720.55,
+    "efficiency": NaN,
+    "bic": NaN,
+    "flags": NaN,
+    "astrometric_n_obs_al": NaN,
+    "astrometric_n_good_obs_al": NaN,
+    "astrometric_jitter": 0.0,
+    "rv_n_obs_primary": NaN,
+    "rv_n_good_obs_primary": NaN,
+    "bit_index": 32767.0,
+    "solution_id": NaN
+   },
+   "distance": {
+    "parallax_orbit": 2.059665567724631,
+    "parallax_error": 0.011879962,
+    "tentative_parallax_bias": -0.05384551524471551,
+    "parallax_corrected": 2.113511082969347,
+    "parallax_error_used": 0.013788890351346044,
+    "distance_pc": 473.14632417023546,
+    "distance_pc_1sig": [
+     470.07944932139054,
+     476.25347939632337
+    ],
+    "A_G_gspphot": 0.8746,
+    "M_G": 4.540791647765832
+   },
+   "mass_function": {
+    "a1_AU": 1.2542951253419838,
+    "P_yr": 0.5076648993715088,
+    "fMa": 7.656758156444966,
+    "fMa_mc": {
+     "median": 7.657123790541332,
+     "p16": 7.4082291607816675,
+     "p84": 7.912755091980716,
+     "p0.135": 6.926238993282288,
+     "p99.865": 8.454753384550743
+    },
+    "K1_pred_dark": 67.1241128919505,
+    "K1_pred_dark_mc": {
+     "median": 67.12027070422829,
+     "p16": 66.23600015001882,
+     "p84": 68.01059535033735,
+     "p0.135": 64.47015192484172,
+     "p99.865": 69.83151292607171
+    },
+    "K1_obs": 65.41724774895576,
+    "K1_obs_err": 0.006960763,
+    "K1_ratio": 0.9745715053882011,
+    "K1_ratio_mc": {
+     "median": 0.9746268011273851,
+     "p16": 0.9618665556913324,
+     "p84": 0.9876393188819685,
+     "p0.135": 0.9367600264134188,
+     "p99.865": 1.0147048589946084
+    },
+    "f_M_spectroscopic": 3.9437803806756153,
+    "f_M_spectroscopic_mc": {
+     "median": 3.943784821098199,
+     "p16": 3.9424706956907722,
+     "p84": 3.9450933196646316,
+     "p0.135": 3.939810621818073,
+     "p99.865": 3.9477353716349053
+    },
+    "M2^3/(M1+M2)^2_from_RV_and_i": {
+     "median": 7.087930285114002,
+     "p16": 6.935162182434821,
+     "p84": 7.247114341242836,
+     "p0.135": 6.647855805839421,
+     "p99.865": 7.592621542647425
+    }
+   },
+   "m2_named_m1": {
+    "published M1": {
+     "m1": [
+      0.93,
+      0.88,
+      0.9800000000000001
+     ],
+     "m2_astrometric_dark": {
+      "median": 9.27033082731389,
+      "p16": 9.003527940768882,
+      "p84": 9.542765878574604,
+      "p0.135": 8.485174528236188,
+      "p99.865": 10.114780349865038
+     },
+     "m2_rv_plus_inclination": {
+      "median": 8.686897868636066,
+      "p16": 8.51297162714941,
+      "p84": 8.867137206987666,
+      "p0.135": 8.176688517389781,
+      "p99.865": 9.248803587840854
+     }
+    },
+    "Gaia bh_two_body_orbit m1": {
+     "m1": [
+      0.93059355,
+      0.8511851,
+      1.0113751
+     ],
+     "m2_astrometric_dark": {
+      "median": 9.271534790875524,
+      "p16": 8.988916781337563,
+      "p84": 9.560760598049916,
+      "p0.135": 8.436593511653141,
+      "p99.865": 10.169548055926215
+     },
+     "m2_rv_plus_inclination": {
+      "median": 8.688562426509598,
+      "p16": 8.490938278823975,
+      "p84": 8.891403805583705,
+      "p0.135": 8.100783066865924,
+      "p99.865": 9.311741307642608
+     }
+    }
+   },
+   "refine_from_gaia_start": {
+    "N_transits": 64,
+    "N_ccd": 566,
+    "P": 185.28647697241877,
+    "e": 0.5183585594456317,
+    "T0_rel_J2017.5": 8.901215556376613,
+    "a0_mas": 2.7326870709565108,
+    "inc": 128.88534884941274,
+    "omega": 14.077841940690117,
+    "Omega": 97.49499851243785,
+    "parallax": 2.0472708612299497,
+    "parallax_corrected": 2.1011163764746654,
+    "jitter_mas": 0.05475226518778261,
+    "dBIC_vs_single_star": 327.20807235361474,
+    "single_star_jitter_mas": 1.1296449309331054,
+    "fMa": 8.548942275431587,
+    "m2_dark_at_m1": {
+     "1.50": 11.031803192901183,
+     "2.05": 11.782529237663043,
+     "3.29": 13.301101553455627
+    },
+    "gaia_orbit_fixed_d2lnL_vs_our_best": 10.395003631414795,
+    "gaia_orbit_fixed_vs_single_star_d2lnL": 345.9252503057176,
+    "gaia_orbit_fixed_convention": "omega+0",
+    "gaia_orbit_fixed_detail": {
+     "omega+0": {
+      "minus2lnL": -148.6013134092642,
+      "jitter": 0.062097350115125786
+     },
+     "omega+180": {
+      "minus2lnL": 285.62149559437717,
+      "jitter": 2.253062571504083
+     }
+    }
+   }
+  },
+  "gaia_nss_two_body_orbit_rows": [
+   {
+    "solution_type": "Orbital",
+    "period": "185.33429525683886",
+    "eccentricity": "0.46579865378271307",
+    "semi_major_axis": "2.6955690087446462",
+    "inclination": "125.58385207117773",
+    "parallax": "2.0584289088645567",
+    "semi_amplitude_primary": "",
+    "significance": "31.326637"
+   }
+  ],
+  "gaia_bh_two_body_orbit": {
+   "gaia_black_hole_name": "Gaia-BH1",
+   "solution_type": "AstroSpectroSB1",
+   "combination_method": "ORBITAL_LIA_M1",
+   "period": "185.4246044954436",
+   "period_error": "0.0020278946",
+   "eccentricity": "0.4322754365332305",
+   "semi_major_axis": "2.650966648724709",
+   "semi_major_axis_error": "0.02366708",
+   "inclination": "124.66399430823763",
+   "parallax": "2.059665567724631",
+   "semi_amplitude_primary": "65.41724774895576",
+   "arg_periastron": "15.441297988540095",
+   "mass_function_astro": "7.6632943",
+   "m1": "0.93059355",
+   "m2": "8.687158",
+   "m2_lower": "8.487028",
+   "m2_upper": "8.888853",
+   "tentative_parallax_bias": "-0.05384551524471551"
+  }
+ },
+ "BH2": {
+  "source_id": "5870569352746779008",
+  "published_reference": "El-Badry et al. 2023, MNRAS 521, 4323 (arXiv:2302.07880), Table 2, 'Gaia + our RVs' block",
+  "published": {
+   "P": [
+    1276.7,
+    0.6
+   ],
+   "e": [
+    0.5176,
+    0.0009
+   ],
+   "inc": [
+    34.87,
+    0.34
+   ],
+   "a0": [
+    3.719,
+    0.014
+   ],
+   "plx": [
+    0.859,
+    0.018
+   ],
+   "K1": [
+    25.23,
+    0.04
+   ],
+   "M1": [
+    1.07,
+    0.19
+   ],
+   "M2": [
+    8.94,
+    0.34
+   ]
+  },
+  "verdict": "PASS",
+  "criteria": {
+   "blind_P_within_3sigma_of_published": true,
+   "M2_astrometric_within_3sigma_of_published": true,
+   "M2_3sigma_lower_bound_above_5Msun": true
+  },
+  "comparison": {
+   "P": {
+    "ours": 1277.6894596073287,
+    "ours_err": 0.7441789635602792,
+    "published": 1276.7,
+    "published_err": 0.6,
+    "sigma_vs_published": 1.0350752858987626,
+    "gaia_dr4": 1276.854336727877,
+    "gaia_dr4_err": 0.22327456,
+    "sigma_vs_gaia_dr4": 1.0748711128060604
+   },
+   "e": {
+    "ours": 0.5180668282431915,
+    "ours_err": 0.002057654359299272,
+    "published": 0.5176,
+    "published_err": 0.0009,
+    "sigma_vs_published": 0.20786056536833195,
+    "gaia_dr4": 0.5174358316025345,
+    "gaia_dr4_err": 0.0007523563,
+    "sigma_vs_gaia_dr4": 0.2880098009161977
+   },
+   "a0": {
+    "ours": 3.6811183798299583,
+    "ours_err": 0.006836882465738697,
+    "published": 3.719,
+    "published_err": 0.014,
+    "sigma_vs_published": -2.431393334842185,
+    "gaia_dr4": 3.683852355656965,
+    "gaia_dr4_err": 0.007219791,
+    "sigma_vs_gaia_dr4": -0.2749577976244397
+   },
+   "inc": {
+    "ours": 34.52515314410388,
+    "ours_err": 0.24393747357593049,
+    "published": 34.87,
+    "published_err": 0.34,
+    "sigma_vs_published": -0.8240933093202955,
+    "gaia_dr4": 34.63374206003118,
+    "gaia_dr4_err": 0.23376393,
+    "sigma_vs_gaia_dr4": -0.3213997330789731
+   },
+   "plx_corrected": {
+    "ours": 0.8444537018552293,
+    "ours_err": 0.00958512132838018,
+    "published": 0.859,
+    "published_err": 0.018,
+    "sigma_vs_published": -0.713298502575156,
+    "gaia_dr4": 0.8481749816344343,
+    "gaia_dr4_err": 0.006834473,
+    "sigma_vs_gaia_dr4": -0.31610755854464323
+   },
+   "M2_astrometric": {
+    "ours": 8.566016429429142,
+    "ours_err": 0.3689335844775137,
+    "published": 8.94,
+    "published_err": 0.34,
+    "sigma_vs_published": -0.7454191957027847,
+    "gaia_dr4": 8.894641,
+    "gaia_dr4_err": 0.1537159999999993,
+    "sigma_vs_gaia_dr4": -0.8222282196303684
+   },
+   "M2_rv_plus_i": {
+    "ours": 8.756584928317425,
+    "ours_err": 1.497676208643783,
+    "published": 8.94,
+    "published_err": 0.34,
+    "sigma_vs_published": -0.11942760970542703,
+    "gaia_dr4": 8.894641,
+    "gaia_dr4_err": 0.1537159999999993,
+    "sigma_vs_gaia_dr4": -0.09169846565016732
+   },
+   "K1_rv_free_fit": {
+    "ours": 25.36012961709743,
+    "ours_err": 1.6581499652591567,
+    "published": 25.23,
+    "published_err": 0.04,
+    "sigma_vs_published": 0.0784559738472802,
+    "gaia_dr4": 25.21363905050304,
+    "gaia_dr4_err": 0.034257,
+    "sigma_vs_gaia_dr4": 0.08832694066477037
+   }
+  },
+  "data": {
+   "epoch_astrometry_rows": 151,
+   "transits_used": 144,
+   "transits_dropped_no_used_ccd": 7,
+   "ccd_obs": 1510,
+   "ccd_used_by_agis_al": 1272,
+   "ccd_dropped": 238,
+   "baseline_d": 1824.8730636418056,
+   "epoch_rv_rows": 22,
+   "epoch_rv_used": 22,
+   "epoch_rv_span_d": 1231.5687588819433,
+   "transit_time_range_jd": [
+    2457027.9456944945,
+    2458852.818758136
+   ]
+  },
+  "blind_fit": {
+   "N_transits": 144.0,
+   "N_ccd": 1272.0,
+   "baseline_d": 1824.8730636418056,
+   "plx_ss": 1.468739666750889,
+   "pmra_ss": -9.592021120171154,
+   "pmdec_ss": -4.602811091312997,
+   "jitter_ss": 1.9530219176756702,
+   "chi2r_ss": 1.0359687041402994,
+   "P": 1277.6894596073287,
+   "e": 0.5180668282431915,
+   "T0_rel_J2017p5": 778.9469493665406,
+   "A": 2.3972200244313564,
+   "B": 2.3049934322908014,
+   "F": -1.8599618103257,
+   "G": 2.8686815552556366,
+   "a0": 3.6811183798299583,
+   "inc": 34.52515314410388,
+   "omega": 310.8448290677721,
+   "Omega": 87.49667190737466,
+   "plx_orb": 0.7840014966212232,
+   "pmra_orb": -10.17449267355394,
+   "pmdec_orb": -4.7725016449331195,
+   "jitter_orb": 0.018060941119569882,
+   "dBIC": 1140.8091852046382,
+   "d2lnL": 1175.5978783016703,
+   "peak_flags": [
+    "",
+    "~365.25/5",
+    ""
+   ],
+   "alt_peak_d2lnL": 1033.7611993590385,
+   "alt_solution": "P=72.05 e=0.211 a0=2.789 i=118.8 d(-2lnL)=1033.8"
+  },
+  "blind_fit_peaks": [
+   [
+    1273.4141298638026,
+    517676.7500478437
+   ],
+   [
+    72.05242526960366,
+    326399.4271057676
+   ],
+   [
+    55.593791667866164,
+    289974.6115095018
+   ]
+  ],
+  "blind_fit_chi2": {
+   "chi2_with_fitted_jitter": 146.27127861304825,
+   "chi2_formal_errors_only": 209.82974723532175,
+   "dof": 132,
+   "chi2_per_dof_with_jitter": 1.1081157470685474,
+   "chi2_per_dof_formal": 1.589619297237286,
+   "jitter_mas": 0.018060941119569882
+  },
+  "bootstrap": {
+   "n": 200,
+   "frac_P_within_5pct": 1.0,
+   "std_within_P": {
+    "P": 0.7441789635602792,
+    "a0": 0.006836882465738697,
+    "e": 0.002057654359299272,
+    "inc": 0.24393747357593049,
+    "plx": 0.006547866131784354
+   },
+   "P_p16_p84": [
+    1277.0186815545342,
+    1278.5194736841102
+   ]
+  },
+  "parallax": {
+   "orbit_fit": 0.7840014966212232,
+   "tentative_parallax_bias": -0.060452205234006046,
+   "corrected": 0.8444537018552293
+  },
+  "fMa": {
+   "best": 6.769267018485297,
+   "mc": {
+    "median": 6.768142626109601,
+    "p16": 6.536630474742946,
+    "p84": 7.011895442136731,
+    "p0.135": 6.09859889031382,
+    "p99.865": 7.534510778630924
+   }
+  },
+  "M2_astrometric_dark": {
+   "M1": [
+    1.07,
+    0.19
+   ],
+   "best": 8.566016429429142,
+   "mc": {
+    "median": 8.56464823579207,
+    "p16": 8.196240294402713,
+    "p84": 8.93410746335774,
+    "p0.135": 7.442384855257493,
+    "p99.865": 9.690369642051536
+   }
+  },
+  "M2_astrometric_dark_at_gaia_m1": {
+   "M1": 0.96510464,
+   "mc": {
+    "median": 8.410542191919923,
+    "p16": 8.171783408829622,
+    "p84": 8.661539441646752,
+    "p0.135": 7.718957006576306,
+    "p99.865": 9.198491920609573
+   }
+  },
+  "M2_rv_plus_inclination": {
+   "M1": [
+    1.07,
+    0.19
+   ],
+   "mc": {
+    "median": 8.756584928317425,
+    "p16": 7.357925099282602,
+    "p84": 10.353277516570168,
+    "p0.135": 5.06978429245106,
+    "p99.865": 14.197971685965612
+   },
+   "inputs": {
+    "K1": [
+     25.36012961709743,
+     1.6581499652591567
+    ],
+    "e": [
+     0.5454825247749242,
+     0.02186102621467858
+    ],
+    "P": [
+     1276.728884917445,
+     30.468307019250265
+    ],
+    "inc": [
+     34.52515314410388,
+     0.24393747357593049
+    ]
+   }
+  },
+  "epoch_rv_fit": {
+   "n": 22,
+   "span_days": 1231.5687588819433,
+   "gaia_orbit_rms_kms": 1.3262548125498215,
+   "gaia_orbit_chi2": 24.614463258201035,
+   "median_error_kms": 1.2773979,
+   "free_fit": {
+    "P": 1276.728884917445,
+    "e": 0.5454825247749242,
+    "omega": 132.49305502520943,
+    "Tp_rel_J2017.5": -492.48954183310923,
+    "K1": 25.36012961709743,
+    "gamma": -4.358324375455023
+   },
+   "free_fit_err": {
+    "P": 30.468307019250265,
+    "e": 0.02186102621467858,
+    "omega": 8.143184747601907,
+    "Tp_rel_J2017.5": 21.464905135915117,
+    "K1": 1.6581499652591567,
+    "gamma": 0.6468280018662023
+   },
+   "free_fit_chi2": 21.542416048779295,
+   "K1_leave_one_out_range": [
+    14.090794504982789,
+    173.78312481790044
+   ],
+   "K1_without_two_lowest_rv_epochs_fixed_shape": [
+    23.786784915109525,
+    1.2509809140653096
+   ],
+   "two_lowest_epochs_rv": [
+    -35.005596,
+    -17.72878
+   ],
+   "chi2_per_dof_free_fit": 1.346401003048706,
+   "omega_check_with_our_astrometric_shape": {
+    "omega+0": {
+     "K1": -24.713342499985757,
+     "gamma": -4.2730309303916245,
+     "chi2": 24.044630676966026
+    },
+    "omega+180": {
+     "K1": 24.713342499985767,
+     "gamma": -4.273030930391624,
+     "chi2": 24.044630676966044
+    }
+   },
+   "omega_convention_matching_rvs": "omega+180",
+   "astrometric_omega": 310.8448290677721,
+   "gaia_bh_table_omega": 130.53944832042586
+  },
+  "reproduce_main": {
+   "gaia_orbit_used": {
+    "solution_type": "AstroSpectroSB1",
+    "original_solution_types": "",
+    "period": 1276.854336727877,
+    "period_error": 0.22327456,
+    "t_periastron": -499.1595089125029,
+    "t_periastron_error": 0.7366029,
+    "eccentricity": 0.5174358316025345,
+    "eccentricity_error": 0.0007523563,
+    "inclination": 34.63374206003118,
+    "inclination_error": 0.23376393,
+    "arg_periastron": 130.53944832042586,
+    "arg_periastron_error": 0.07159916,
+    "pos_ascending_node": 267.5975302295568,
+    "pos_ascending_node_error": 0.1685244,
+    "semi_major_axis": 3.683852355656965,
+    "semi_major_axis_error": 0.007219791,
+    "parallax": 0.7877227764004282,
+    "parallax_error": 0.006834473,
+    "pmra": -10.17709797602777,
+    "pmra_error": 0.0028527747,
+    "pmdec": -4.772510376223023,
+    "pmdec_error": 0.0031392765,
+    "center_of_mass_velocity": -4.278823887264876,
+    "center_of_mass_velocity_error": 0.015495751,
+    "semi_amplitude_primary": 25.21363905050304,
+    "semi_amplitude_primary_error": 0.034257,
+    "significance": 510.24365,
+    "gof": 0.833341,
+    "obj_func_value": 304.372,
+    "efficiency": NaN,
+    "bic": NaN,
+    "flags": NaN,
+    "astrometric_n_obs_al": NaN,
+    "astrometric_n_good_obs_al": NaN,
+    "astrometric_jitter": 0.0,
+    "rv_n_obs_primary": NaN,
+    "rv_n_good_obs_primary": NaN,
+    "bit_index": 32767.0,
+    "solution_id": NaN
+   },
+   "distance": {
+    "parallax_orbit": 0.7877227764004282,
+    "parallax_error": 0.006834473,
+    "tentative_parallax_bias": -0.060452205234006046,
+    "parallax_corrected": 0.8481749816344343,
+    "parallax_error_used": 0.009783149860230548,
+    "distance_pc": 1179.0020003572834,
+    "distance_pc_1sig": [
+     1165.5580421597979,
+     1192.7597122264433
+    ],
+    "A_G_gspphot": 0.7051,
+    "M_G": 1.2361792902862465
+   },
+   "mass_function": {
+    "a1_AU": 4.343269296340452,
+    "P_yr": 3.495836650863455,
+    "fMa": 6.704216196952975,
+    "fMa_mc": {
+     "median": 6.704146917675329,
+     "p16": 6.476078341808111,
+     "p84": 6.943480296440039,
+     "p0.135": 6.045140404994343,
+     "p99.865": 7.460016729149029
+    },
+    "K1_pred_dark": 24.577267352117843,
+    "K1_pred_dark_mc": {
+     "median": 24.577199014010006,
+     "p16": 24.25982379143075,
+     "p84": 24.901599490334892,
+     "p0.135": 23.630317140112016,
+     "p99.865": 25.57262091190446
+    },
+    "K1_obs": 25.21363905050304,
+    "K1_obs_err": 0.034257,
+    "K1_ratio": 1.0258926954436356,
+    "K1_ratio_mc": {
+     "median": 1.0259006136108322,
+     "p16": 1.0124529864096572,
+     "p84": 1.039392505773983,
+     "p0.135": 0.9856417957914094,
+     "p99.865": 1.0672267678646297
+    },
+    "f_M_spectroscopic": 1.3288264726576364,
+    "f_M_spectroscopic_mc": {
+     "median": 1.32884211352666,
+     "p16": 1.3230515863991326,
+     "p84": 1.3346280399371926,
+     "p0.135": 1.3113680079559544,
+     "p99.865": 1.3464053094297432
+    },
+    "M2^3/(M1+M2)^2_from_RV_and_i": {
+     "median": 7.238874836679899,
+     "p16": 7.109403362114495,
+     "p84": 7.371735464186103,
+     "p0.135": 6.857818728923366,
+     "p99.865": 7.650238565876844
+    }
+   },
+   "m2_named_m1": {
+    "published M1": {
+     "m1": [
+      1.07,
+      0.8800000000000001,
+      1.26
+     ],
+     "m2_astrometric_dark": {
+      "median": 8.498835939272983,
+      "p16": 8.132920349247145,
+      "p84": 8.865101086225492,
+      "p0.135": 7.380951861186305,
+      "p99.865": 9.619286589267638
+     },
+     "m2_rv_plus_inclination": {
+      "median": 9.051521652534692,
+      "p16": 8.737160061147726,
+      "p84": 9.359818224101883,
+      "p0.135": 8.068209004530152,
+      "p99.865": 9.966252288155962
+     }
+    },
+    "Gaia bh_two_body_orbit m1": {
+     "m1": [
+      0.96510464,
+      0.9093477,
+      1.020868
+     ],
+     "m2_astrometric_dark": {
+      "median": 8.345005295125354,
+      "p16": 8.094434571240427,
+      "p84": 8.60478320955737,
+      "p0.135": 7.6153091651171865,
+      "p99.865": 9.162622307260632
+     },
+     "m2_rv_plus_inclination": {
+      "median": 8.89487157585135,
+      "p16": 8.737568343136576,
+      "p84": 9.054878158927814,
+      "p0.135": 8.431166878458752,
+      "p99.865": 9.38530907537586
+     }
+    }
+   },
+   "refine_from_gaia_start": {
+    "N_transits": 144,
+    "N_ccd": 1272,
+    "P": 1277.6894640204507,
+    "e": 0.5180668298673672,
+    "T0_rel_J2017.5": 778.9469488190039,
+    "a0_mas": 3.681118389656941,
+    "inc": 34.52515355443191,
+    "omega": 310.8448273032088,
+    "Omega": 87.49667276942164,
+    "parallax": 0.784001484072735,
+    "parallax_corrected": 0.844453689306741,
+    "jitter_mas": 0.018060941368708786,
+    "dBIC_vs_single_star": 1140.8091852045823,
+    "single_star_jitter_mas": 1.9530219176756702,
+    "fMa": 6.769267327708049,
+    "m2_dark_at_m1": {
+     "1.50": 9.166086732244603,
+     "2.05": 9.872413737641736,
+     "3.29": 11.289550188581767
+    },
+    "gaia_orbit_fixed_d2lnL_vs_our_best": 2.899286558510994,
+    "gaia_orbit_fixed_vs_single_star_d2lnL": 1172.6985917431034,
+    "gaia_orbit_fixed_convention": "omega+0",
+    "gaia_orbit_fixed_detail": {
+     "omega+0": {
+      "minus2lnL": -571.2355833900183,
+      "jitter": 0.0186153586189235
+     },
+     "omega+180": {
+      "minus2lnL": 801.1191968077749,
+      "jitter": 3.906731570706733
+     }
+    }
+   }
+  },
+  "gaia_nss_two_body_orbit_rows": [
+   {
+    "solution_type": "Orbital",
+    "period": "1276.858330986178",
+    "eccentricity": "0.5197586534848446",
+    "semi_major_axis": "3.6888729501197166",
+    "inclination": "34.6231538092819",
+    "parallax": "0.7868444460081286",
+    "semi_amplitude_primary": "",
+    "significance": "429.87668"
+   },
+   {
+    "solution_type": "SB1",
+    "period": "1276.4812751913037",
+    "eccentricity": "0.5453274861596016",
+    "semi_major_axis": "",
+    "inclination": "",
+    "parallax": "",
+    "semi_amplitude_primary": "25.33869881878423",
+    "significance": "15.257062"
+   }
+  ],
+  "gaia_bh_two_body_orbit": {
+   "gaia_black_hole_name": "Gaia-BH2",
+   "solution_type": "AstroSpectroSB1",
+   "combination_method": "ORBITAL_SB1_M1",
+   "period": "1276.854336727877",
+   "period_error": "0.22327456",
+   "eccentricity": "0.5174358316025345",
+   "semi_major_axis": "3.683852355656965",
+   "semi_major_axis_error": "0.007219791",
+   "inclination": "34.63374206003118",
+   "parallax": "0.7877227764004282",
+   "semi_amplitude_primary": "25.21363905050304",
+   "arg_periastron": "130.53944832042586",
+   "mass_function_astro": "6.653158",
+   "m1": "0.96510464",
+   "m2": "8.894641",
+   "m2_lower": "8.741115",
+   "m2_upper": "9.048547",
+   "tentative_parallax_bias": "-0.060452205234006046"
+  }
+ },
+ "BH3": {
+  "source_id": "4318465066420528000",
+  "published_reference": "Gaia Collaboration, Panuzzo et al. 2024, A&A 686, L2 (arXiv:2404.10486), Table 2, 'Combined' column",
+  "published": {
+   "P": [
+    4253.1,
+    98.5
+   ],
+   "e": [
+    0.7291,
+    0.0048
+   ],
+   "inc": [
+    110.58,
+    0.095
+   ],
+   "a0": [
+    27.39,
+    0.49
+   ],
+   "plx": [
+    1.6933,
+    0.0164
+   ],
+   "fM": [
+    31.23,
+    0.81
+   ],
+   "M1": [
+    0.76,
+    0.05
+   ],
+   "M2": [
+    32.7,
+    0.82
+   ]
+  },
+  "verdict": "PASS",
+  "criteria": {
+   "blind_P_within_3sigma_of_published": true,
+   "M2_astrometric_within_3sigma_of_published": true,
+   "M2_3sigma_lower_bound_above_5Msun": true
+  },
+  "comparison": {
+   "P": {
+    "ours": 4200.814323089782,
+    "ours_err": 98.40400404971561,
+    "published": 4253.1,
+    "published_err": 98.5,
+    "sigma_vs_published": -0.37552869975228076,
+    "gaia_dr4": 4399.626539833355,
+    "gaia_dr4_err": 29.109474,
+    "sigma_vs_gaia_dr4": -1.937377499872194
+   },
+   "e": {
+    "ours": 0.7290087359866624,
+    "ours_err": 0.004930784125205498,
+    "published": 0.7291,
+    "published_err": 0.0048,
+    "sigma_vs_published": -0.013262564250822277,
+    "gaia_dr4": 0.7392530387003367,
+    "gaia_dr4_err": 0.001603172,
+    "sigma_vs_gaia_dr4": -1.9758101530889505
+   },
+   "a0": {
+    "ours": 27.203047192691145,
+    "ours_err": 0.4914995463079635,
+    "published": 27.39,
+    "published_err": 0.49,
+    "sigma_vs_published": -0.26937443633363206,
+    "gaia_dr4": 28.15269790343058,
+    "gaia_dr4_err": 0.1589314,
+    "sigma_vs_gaia_dr4": -1.8384243373768676
+   },
+   "inc": {
+    "ours": 110.52809913905173,
+    "ours_err": 0.10132908252708574,
+    "published": 110.58,
+    "published_err": 0.095,
+    "sigma_vs_published": -0.3736623784333842,
+    "gaia_dr4": 110.32922766646037,
+    "gaia_dr4_err": 0.0883675,
+    "sigma_vs_gaia_dr4": 1.4791647270779562
+   },
+   "plx_corrected": {
+    "ours": 1.708460242498357,
+    "ours_err": 0.014236360863156806,
+    "published": 1.6933,
+    "published_err": 0.0164,
+    "sigma_vs_published": 0.6980774493861275,
+    "gaia_dr4": 1.7146078314185267,
+    "gaia_dr4_err": 0.012174411,
+    "sigma_vs_gaia_dr4": -0.3281853317805167
+   },
+   "M2_astrometric": {
+    "ours": 31.985171442411016,
+    "ours_err": 0.8459080550884028,
+    "published": 32.7,
+    "published_err": 0.82,
+    "sigma_vs_published": -0.6067549817187039,
+    "gaia_dr4": 31.10715,
+    "gaia_dr4_err": 0.6108455000000017,
+    "sigma_vs_gaia_dr4": 0.8414968102789417
+   },
+   "M2_rv_plus_i": {
+    "ours": 31.999701036312544,
+    "ours_err": 7.123566679905725,
+    "published": 32.7,
+    "published_err": 0.82,
+    "sigma_vs_published": -0.09766244067607148,
+    "gaia_dr4": 31.10715,
+    "gaia_dr4_err": 0.6108455000000017,
+    "sigma_vs_gaia_dr4": 0.12483739883662423
+   },
+   "K1_rv_free_fit": {
+    "ours": 57.604475908756164,
+    "ours_err": 1.373734319628494,
+    "gaia_dr4": 55.93801224231238,
+    "gaia_dr4_err": 0.3854825,
+    "sigma_vs_gaia_dr4": 1.167977299634624
+   }
+  },
+  "data": {
+   "epoch_astrometry_rows": 77,
+   "transits_used": 63,
+   "transits_dropped_no_used_ccd": 14,
+   "ccd_obs": 770,
+   "ccd_used_by_agis_al": 558,
+   "ccd_dropped": 212,
+   "baseline_d": 1861.0065535028816,
+   "epoch_rv_rows": 17,
+   "epoch_rv_used": 17,
+   "epoch_rv_span_d": 1790.5000343339561,
+   "transit_time_range_jd": [
+    2456958.1115200296,
+    2458819.1180735324
+   ]
+  },
+  "blind_fit": {
+   "N_transits": 63.0,
+   "N_ccd": 558.0,
+   "baseline_d": 1861.0065535028816,
+   "plx_ss": 2.088525172689766,
+   "pmra_ss": -30.70224502407912,
+   "pmdec_ss": -148.9359696474749,
+   "jitter_ss": 6.589112114354978,
+   "chi2r_ss": 1.0862073107287302,
+   "P": 4200.814323089782,
+   "e": 0.7290087359866624,
+   "T0_rel_J2017p5": 241.84492478358186,
+   "A": 2.422101228896488,
+   "B": 10.594654879270461,
+   "F": 20.61350131214828,
+   "G": -16.969750908500302,
+   "a0": 27.203047192691145,
+   "inc": 110.52809913905173,
+   "omega": 78.20524761310247,
+   "Omega": 136.3496166173438,
+   "plx_orb": 1.662215877240527,
+   "pmra_orb": -28.333115168346083,
+   "pmdec_orb": -155.1828740492591,
+   "jitter_orb": 0.032233915146921276,
+   "dBIC": 606.509165104745,
+   "d2lnL": 635.5111081894858,
+   "peak_flags": [
+    "",
+    "",
+    ""
+   ],
+   "alt_peak_d2lnL": 539.7488624450258,
+   "alt_solution": "P=48.69 e=0.970 a0=42.763 i=96.5 d(-2lnL)=539.7"
+  },
+  "blind_fit_peaks": [
+   [
+    2938.6762221208196,
+    1007980.2318204996
+   ],
+   [
+    48.68346290552928,
+    669665.272753482
+   ],
+   [
+    25.839876046445887,
+    630944.3651495398
+   ]
+  ],
+  "blind_fit_chi2": {
+   "chi2_with_fitted_jitter": 61.64523475548277,
+   "chi2_formal_errors_only": 156.79969505889596,
+   "dof": 51,
+   "chi2_per_dof_with_jitter": 1.2087300932447602,
+   "chi2_per_dof_formal": 3.0745038246842347,
+   "jitter_mas": 0.032233915146921276
+  },
+  "bootstrap": {
+   "n": 200,
+   "frac_P_within_5pct": 0.785,
+   "std_within_P": {
+    "P": 98.40400404971561,
+    "a0": 0.4914995463079635,
+    "e": 0.004930784125205498,
+    "inc": 0.10132908252708574,
+    "plx": 0.012396530588274399
+   },
+   "P_p16_p84": [
+    4076.7188432008834,
+    4393.700634149621
+   ]
+  },
+  "parallax": {
+   "orbit_fit": 1.662215877240527,
+   "tentative_parallax_bias": -0.046244365257830024,
+   "corrected": 1.708460242498357
+  },
+  "fMa": {
+   "best": 30.517679769606158,
+   "mc": {
+    "median": 30.518573643044718,
+    "p16": 29.693421774798814,
+    "p84": 31.371956476022277,
+    "p0.135": 28.13027665780308,
+    "p99.865": 33.18306746734054
+   }
+  },
+  "M2_astrometric_dark": {
+   "M1": [
+    0.76,
+    0.05
+   ],
+   "best": 31.985171442411016,
+   "mc": {
+    "median": 31.986319438478375,
+    "p16": 31.154087894635634,
+    "p84": 32.84590400481244,
+    "p0.135": 29.575179821653407,
+    "p99.865": 34.667253916730445
+   }
+  },
+  "M2_astrometric_dark_at_gaia_m1": {
+   "M1": 0.8072391,
+   "mc": {
+    "median": 32.07408502051544,
+    "p16": 31.2474253239678,
+    "p84": 32.92895003919354,
+    "p0.135": 29.681201209063833,
+    "p99.865": 34.74297192067456
+   }
+  },
+  "M2_rv_plus_inclination": {
+   "M1": [
+    0.76,
+    0.05
+   ],
+   "mc": {
+    "median": 31.999701036312544,
+    "p16": 25.35422813698066,
+    "p84": 39.60136149679211,
+    "p0.135": 14.51607874748365,
+    "p99.865": 58.19842293762206
+   },
+   "inputs": {
+    "K1": [
+     57.604475908756164,
+     1.373734319628494
+    ],
+    "e": [
+     0.7684574862844453,
+     0.03151961287945993
+    ],
+    "P": [
+     4893.181898797336,
+     642.7856378231969
+    ],
+    "inc": [
+     110.52809913905173,
+     0.10132908252708574
+    ]
+   }
+  },
+  "epoch_rv_fit": {
+   "n": 17,
+   "span_days": 1790.5000343339561,
+   "gaia_orbit_rms_kms": 1.6134653438076556,
+   "gaia_orbit_chi2": 19.12022346258226,
+   "median_error_kms": 1.429615,
+   "free_fit": {
+    "P": 4893.181898797336,
+    "e": 0.7684574862844453,
+    "omega": 74.52380154270628,
+    "Tp_rel_J2017.5": 214.6251347301225,
+    "K1": 57.604475908756164,
+    "gamma": -359.2619720634619
+   },
+   "free_fit_err": {
+    "P": 642.7856378231969,
+    "e": 0.03151961287945993,
+    "omega": 2.7930955620871636,
+    "Tp_rel_J2017.5": 17.932488290737805,
+    "K1": 1.373734319628494,
+    "gamma": 1.5698869332930383
+   },
+   "free_fit_chi2": 13.945046480969605,
+   "K1_leave_one_out_range": [
+    55.74317832998481,
+    60.539753130276885
+   ],
+   "K1_without_two_lowest_rv_epochs_fixed_shape": [
+    56.87517180167394,
+    0.7345041494171992
+   ],
+   "two_lowest_epochs_rv": [
+    -404.7041,
+    -399.65417
+   ],
+   "chi2_per_dof_free_fit": 1.2677314982699641,
+   "omega_check_with_our_astrometric_shape": {
+    "omega+0": {
+     "K1": 56.698746675303234,
+     "gamma": -357.0533024009669,
+     "chi2": 15.870746861687374
+    },
+    "omega+180": {
+     "K1": -56.698746675303134,
+     "gamma": -357.0533024009669,
+     "chi2": 15.870746861687133
+    }
+   },
+   "omega_convention_matching_rvs": "omega+0",
+   "astrometric_omega": 78.20524761310247,
+   "gaia_bh_table_omega": 78.11577268733323
+  },
+  "reproduce_main": {
+   "gaia_orbit_used": {
+    "solution_type": "AstroSpectroSB1",
+    "original_solution_types": "",
+    "period": 4399.626539833355,
+    "period_error": 29.109474,
+    "t_periastron": 240.85834506816275,
+    "t_periastron_error": 0.9192655,
+    "eccentricity": 0.7392530387003367,
+    "eccentricity_error": 0.001603172,
+    "inclination": 110.32922766646037,
+    "inclination_error": 0.0883675,
+    "arg_periastron": 78.11577268733323,
+    "arg_periastron_error": 0.16903177,
+    "pos_ascending_node": 136.436655619176,
+    "pos_ascending_node_error": 0.09983322,
+    "semi_major_axis": 28.15269790343058,
+    "semi_major_axis_error": 0.1589314,
+    "parallax": 1.6683634661606968,
+    "parallax_error": 0.012174411,
+    "pmra": -28.21424864134545,
+    "pmra_error": 0.035099607,
+    "pmdec": -155.36033968751966,
+    "pmdec_error": 0.041940603,
+    "center_of_mass_velocity": -356.9513256753929,
+    "center_of_mass_velocity_error": 0.20744085,
+    "semi_amplitude_primary": 55.93801224231238,
+    "semi_amplitude_primary_error": 0.3854825,
+    "significance": 177.13742,
+    "gof": 0.101594776,
+    "obj_func_value": 67.733475,
+    "efficiency": NaN,
+    "bic": NaN,
+    "flags": NaN,
+    "astrometric_n_obs_al": NaN,
+    "astrometric_n_good_obs_al": NaN,
+    "astrometric_jitter": 0.0,
+    "rv_n_obs_primary": NaN,
+    "rv_n_good_obs_primary": NaN,
+    "bit_index": 32767.0,
+    "solution_id": NaN
+   },
+   "distance": {
+    "parallax_orbit": 1.6683634661606968,
+    "parallax_error": 0.012174411,
+    "tentative_parallax_bias": -0.046244365257830024,
+    "parallax_corrected": 1.7146078314185267,
+    "parallax_error_used": 0.01404337150391319,
+    "distance_pc": 583.2237446230964,
+    "distance_pc_1sig": [
+     578.4856993182952,
+     588.0400440981876
+    ],
+    "A_G_gspphot": 0.527,
+    "M_G": 1.893346015109663
+   },
+   "mass_function": {
+    "a1_AU": 16.41932189248158,
+    "P_yr": 12.045520985170034,
+    "fMa": 30.508051726905748,
+    "fMa_mc": {
+     "median": 30.511597685696227,
+     "p16": 29.53689188721399,
+     "p84": 31.51440938858905,
+     "p0.135": 27.652449852285336,
+     "p99.865": 33.66688601681711
+    },
+    "K1_pred_dark": 56.53394912887578,
+    "K1_pred_dark_mc": {
+     "median": 56.53478940348343,
+     "p16": 55.85298712319376,
+     "p84": 57.227614207930245,
+     "p0.135": 54.48037755778102,
+     "p99.865": 58.657349658171775
+    },
+    "K1_obs": 55.93801224231238,
+    "K1_obs_err": 0.3854825,
+    "K1_ratio": 0.9894587783845616,
+    "K1_ratio_mc": {
+     "median": 0.9894393481044976,
+     "p16": 0.9756894805708856,
+     "p84": 1.0033081155905337,
+     "p0.135": 0.9482860523333413,
+     "p99.865": 1.0320595764574845
+    },
+    "f_M_spectroscopic": 24.368688383822427,
+    "f_M_spectroscopic_mc": {
+     "median": 24.369535273063377,
+     "p16": 23.814540648456568,
+     "p84": 24.932056961263136,
+     "p0.135": 22.716639801873168,
+     "p99.865": 26.09467239847523
+    },
+    "M2^3/(M1+M2)^2_from_RV_and_i": {
+     "median": 29.5550202072681,
+     "p16": 28.880698237985666,
+     "p84": 30.24025762537728,
+     "p0.135": 27.548151785320893,
+     "p99.865": 31.655420370161167
+    }
+   },
+   "m2_named_m1": {
+    "published M1": {
+     "m1": [
+      0.76,
+      0.71,
+      0.81
+     ],
+     "m2_astrometric_dark": {
+      "median": 31.97832496927886,
+      "p16": 30.999595574400605,
+      "p84": 32.989481542507264,
+      "p0.135": 29.09362930957676,
+      "p99.865": 35.14891562678325
+     },
+     "m2_rv_plus_inclination": {
+      "median": 31.02065902055461,
+      "p16": 30.338579425037697,
+      "p84": 31.71402801954794,
+      "p0.135": 28.983895865312846,
+      "p99.865": 33.14051019710953
+     }
+    },
+    "Gaia bh_two_body_orbit m1": {
+     "m1": [
+      0.8072391,
+      0.75330245,
+      0.86197734
+     ],
+     "m2_astrometric_dark": {
+      "median": 32.06783091071273,
+      "p16": 31.08613332029228,
+      "p84": 33.077848656065285,
+      "p0.135": 29.182866132957756,
+      "p99.865": 35.249246811422644
+     },
+     "m2_rv_plus_inclination": {
+      "median": 31.107734077666315,
+      "p16": 30.427588578076943,
+      "p84": 31.80179294413426,
+      "p0.135": 29.07357943922736,
+      "p99.865": 33.235141320950206
+     }
+    }
+   },
+   "refine_from_gaia_start": {
+    "N_transits": 63,
+    "N_ccd": 558,
+    "P": 4198.293049065024,
+    "e": 0.7288150030324849,
+    "T0_rel_J2017.5": 241.84813777160883,
+    "a0_mas": 27.189295901246233,
+    "inc": 110.53191033610116,
+    "omega": 78.20366048441493,
+    "Omega": 136.3475942068589,
+    "parallax": 1.6621857723010407,
+    "parallax_corrected": 1.7084301375588706,
+    "jitter_mas": 0.03221627066295146,
+    "dBIC_vs_single_star": 606.514950268731,
+    "single_star_jitter_mas": 6.589112114354978,
+    "fMa": 30.50964546018688,
+    "m2_dark_at_m1": {
+     "1.50": 33.31856726597656,
+     "2.05": 34.269044729216716,
+     "3.29": 36.29199449912476
+    },
+    "gaia_orbit_fixed_d2lnL_vs_our_best": 11.069837154895339,
+    "gaia_orbit_fixed_vs_single_star_d2lnL": 624.4470561985764,
+    "gaia_orbit_fixed_convention": "omega+0",
+    "gaia_orbit_fixed_detail": {
+     "omega+0": {
+      "minus2lnL": -208.0968162761942,
+      "jitter": 0.03747261666355865
+     },
+     "omega+180": {
+      "minus2lnL": 503.58309181907424,
+      "jitter": 13.167479689162995
+     }
+    }
+   }
+  },
+  "gaia_nss_two_body_orbit_rows": [
+   {
+    "solution_type": "AstroSpectroSB1",
+    "period": "4142.853400251992",
+    "eccentricity": "0.7260316996036409",
+    "semi_major_axis": "26.885075140906128",
+    "inclination": "110.51832603412042",
+    "parallax": "1.6598970710388363",
+    "semi_amplitude_primary": "56.76002553234868",
+    "significance": "54.481304"
+   }
+  ],
+  "gaia_bh_two_body_orbit": {
+   "gaia_black_hole_name": "Gaia-BH3",
+   "solution_type": "AstroSpectroSB1",
+   "combination_method": "ASTROSPECTROSB1_M1",
+   "period": "4399.626539833355",
+   "period_error": "29.109474",
+   "eccentricity": "0.7392530387003367",
+   "semi_major_axis": "28.15269790343058",
+   "semi_major_axis_error": "0.1589314",
+   "inclination": "110.32922766646037",
+   "parallax": "1.6683634661606968",
+   "semi_amplitude_primary": "55.93801224231238",
+   "arg_periastron": "78.11577268733323",
+   "mass_function_astro": "30.039799",
+   "m1": "0.8072391",
+   "m2": "31.10715",
+   "m2_lower": "30.504982",
+   "m2_upper": "31.726673",
+   "tentative_parallax_bias": "-0.046244365257830024"
+  }
+ }
+}
