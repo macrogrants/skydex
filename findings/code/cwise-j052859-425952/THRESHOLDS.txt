@@ -1,0 +1,35 @@
+Selection thresholds, written 2026-12-09 before any candidate list was produced or inspected.
+
+Primaries: Gaia DR3, parallax > 10 mas, parallax_over_error > 10, total PM > 80 mas/yr, 5/6-parameter solution.
+           White dwarfs: Gentile Fusillo+ 2021 main catalogue, Pwd > 0.75.
+Cone:      projected separation <= 10,000 AU at the primary distance, capped at 300 arcsec; >= 6 arcsec from the primary.
+CatWISE:   sigpmra, sigpmdec < 60 mas/yr (query-level); w2snr_pm >= 5; ab_flags == "00";
+           W1 and W2 characters of cc_flags "0" (blank cc_flags accepted, flagged).
+PM zero point: CatWISE2020 motions carry a field-dependent offset (tens of mas/yr). Stage 1 (03_match.py): median PM
+           of cone sources with sigpm < 15 mas/yr (both axes), 8 < W1 < 14.5, 3-sigma-clipped, n >= 8 (fallback
+           sigpm < 30 mas/yr, then pooled over the cones of primaries within 2, 3, 5 deg), with a 25 mas/yr
+           allowance on the tolerances. Stage 2 (05_refine.py): the same statistic from all such sources within
+           0.12 deg of the cone centre; the final cuts below are applied with this zero point.
+PM error:  sigma_axis^2 = (1.5 * sigpm_catwise)^2 + FLOOR^2 + zero-point error^2.
+           FLOOR was first written as 10 mas/yr. Before any refined candidate list existed it was calibrated on the
+           primaries themselves (05b_calibrate.py: CatWISE motion of 900 white-dwarf primaries, zero-point corrected,
+           minus their Gaia DR3 motion). The observed scatter follows (1.4 * sigpm)^2 + (20 mas/yr)^2, so FLOOR = 20
+           mas/yr (robust pull 0.98 / 0.90 in RA / Dec; 80% of primaries inside 2.5 sigma on both axes, i.e. the
+           error distribution has non-Gaussian tails and the motion cut alone loses about 20% of true pairs).
+           A provisional stage-1 list made with the 10 mas/yr floor had been printed once before this change.
+PM match:  |dmu_ra| <= 2.5 sigma_ra AND |dmu_dec| <= 2.5 sigma_dec        (agreement in both components)
+           AND mean(sigma_ra, sigma_dec) <= mu_primary / 4                 (primary motion detectable at >= 4 sigma)
+           AND |dmu| <= 0.35 * mu_primary                                  (fractional agreement)
+WISE phot: M_W2 = W2 + 5 log10(plx_mas/100) at the primary parallax.
+           if W1 detected (w1snr >= 3):  W1-W2 >= 0.17;
+                W1-W2 < 0.8  ->  9.6 <= M_W2 <= 12.8   (late-M / L)
+                W1-W2 >= 0.8 -> 11.5 <= M_W2 <= 15.5   (T)
+           if W1 undetected: 11.5 <= M_W2 <= 15.5
+Gaia veto: no Gaia DR3 source with G < 20.0 within 2.5 arcsec of the CatWISE position (epochs differ by < 1.2 yr;
+           radius widened by PM * dt). Fainter Gaia counterparts are kept and flagged.
+Control:   identical matching, with each primary (its PM, parallax, radius) tested against the CatWISE cone of
+           another primary 1-8 deg away (3 such cones per primary; area-weighted when the cone radii differ).
+           For the white dwarfs also: cones re-queried at Dec +3 deg and -3 deg.
+Follow-up cuts (applied to survivors, each recorded): near-IR/optical colours on the ultracool sequence for the
+           W1-W2 colour and the absolute magnitude; independent motion check (near-IR/optical epoch vs WISE);
+           visual inspection of cutouts.
