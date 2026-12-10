@@ -1,0 +1,22 @@
+{
+ "target": "EUCL J035102.28-604009.7 (RA 57.7595106, Dec -60.6693582)",
+ "date": "2026-12-10",
+ "checks": [
+  {"source": "NED TAP objdir", "query": "cone 120 arcsec", "result": "47 objects, all survey-catalogue entries; nearest WISEA J035102.00-604010.7 (G, no redshift) at 2.3 arcsec; no redshift within 120 arcsec"},
+  {"source": "SIMBAD (CfA mirror TAP; CDS TAP returned 404)", "query": "cone 60 arcsec", "result": "1 object: UCAC2 4964795 (SB*, G = 11.76) 35.2 arcsec south"},
+  {"source": "VizieR all-catalogue cone (CfA mirror)", "query": "15 arcsec", "result": "119 catalogues with a row, all survey photometry, photometric-redshift, star or variable-star tables (the star 35 arcsec south falls in some); no ring, merger, lens or peculiar-galaxy table"},
+  {"source": "HyperLEDA", "query": "direct fG.cgi query", "result": "not reachable (HTTP 403 Forbidden); no PGC row in the VizieR cone"},
+  {"source": "NASA ADS", "query": "API and UI", "result": "not reachable from this session (TLS verification failure through the session proxy); no ADS token"},
+  {"source": "Galaxy Zoo DESI (Zenodo 8360385)", "query": "Zoobot 8.7M catalogue + volunteer core/extended, 5 arcsec", "result": "not in any (the catalogue is r < 19; the ring is r = 19.15 in Legacy Survey DR10)"},
+  {"source": "Euclid Q1 Galaxy Zoo morphology (Zenodo 15106473), GZ Cosmic Dawn (17200992), GZ Cosmic Disco (23321031)", "query": "5 arcsec", "result": "no match (outside Q1/EDF-N; not in Cosmic Disco)"},
+  {"source": "JHMW ring atlas, Jacquart, Hoekstra, Madore+ 2026 MNRAS (Zenodo 22284666; 1,735 objects incl. 698 collisional-ring candidates)", "query": "nearest", "result": "nearest JHMW0908 at 3,253 arcsec"},
+  {"source": "COUGS-DESI polar-structure catalogue (VizieR J/A+A/710/A145, 2,989)", "query": "nearest", "result": "4,320 arcsec"},
+  {"source": "Madore+2009 collisional rings (J/ApJS/181/572), Buta+1995 CSRG (J/ApJS/96/39), Moiseev+2011 SPRC, Dobrycheva+2025 CIPRG, Zhang+2025 DESI DR9 rings (J/ApJS/279/52), Faundez-Abans+1994/1998, ARRAKIS", "query": "full tables, nearest", "result": "none within 60 arcsec (nearest 3,744 arcsec, CSRG)"},
+  {"source": "Euclid Q1 polar-structure catalogue (Zenodo 23850832)", "query": "nearest", "result": "34,248 arcsec"},
+  {"source": "ECLIPSE Euclid DR1 strong-lens catalogue (Zenodo 19654904; 26,662 expert-graded systems incl. 2,580 grade X)", "query": "30 arcsec", "result": "none: never graded as a lens"},
+  {"source": "Skydex (clone, findings and code CSVs)", "query": "60 arcsec", "result": "none. Name collision only: the Skydex lens batch euclid-dr1-lens-candidates has an unrelated 'D128' at RA 41.658, Dec -45.740"},
+  {"source": "OpenAlex full text + search, Zenodo metadata, arXiv metadata", "query": "EUCL J035102.28-604009.7, WISEA J035102.00-604010.7, J0351-6040, J035102.3-604010", "result": "0 hits; positive controls: Cartwheel galaxy 408 OpenAlex / 25 arXiv, AM 0644-741 36 / 2, NGC 4650A 201 / 11"},
+  {"source": "arXiv metadata topic searches", "query": "Euclid + ring/polar/collisional/DR1 morphology (14 queries)", "result": "no Euclid DR1 ring-galaxy paper found"},
+  {"source": "DESI DR1 zpix, SDSS DR17 specobj (Data Lab TAP)", "query": "30 arcsec", "result": "no spectra"}
+ ]
+}
