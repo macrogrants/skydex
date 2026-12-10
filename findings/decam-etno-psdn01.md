@@ -19,7 +19,14 @@ identifiers:
   - PSDN01
 images:
   crosshair: false
+  figure: findings/assets/decam-etno-psdn01/fig_ps1_15yr_precovery.webp
   cutouts:
+    - src: findings/assets/decam-etno-psdn01/f11_ps1_2009_2014_stack.webp
+      label: "Pan-STARRS1 (F51) 2009–2014 · 40-warp griz stack · +4.87 sigma"
+    - src: findings/assets/decam-etno-psdn01/f12_ps1_2009_2012_half1.webp
+      label: "Pan-STARRS1 (F51) 2009–2012 · 26-warp Half 1 · +5.08 sigma"
+    - src: findings/assets/decam-etno-psdn01/f13_ps1_static_null.webp
+      label: "Pan-STARRS1 (F51) · 3.5x deeper static-sky stack null (+1.01 sigma)"
     - src: findings/assets/decam-etno-psdn01/f01_2019_z.webp
       label: "DECam z (120s) · 2019-01-24 · z=22.38 · SNR 5.4"
     - src: findings/assets/decam-etno-psdn01/f09_2019_r_pair.webp
@@ -40,7 +47,7 @@ images:
       label: "DECam r (90s) · 2025-02-16 · r=22.94 · SNR 5.8"
     - src: findings/assets/decam-etno-psdn01/f08_null_2020_i.webp
       label: "DECam i (90s) · 2020-02-06 · off-epoch null (-0.21 sigma at 2020-02-12 coord)"
-  cutout_label: 'DECam (W84) raw archival FITS stamps · 12.0" FOV (N up, E left)'
+  cutout_label: 'Pan-STARRS1 (F51, 2009–2014 stacks) & DECam (W84, 2019–2025) · 12.0" FOV (N up, E left)'
   fov_arcsec: 12.0
   scale_label: '2" (~53,500 km at 36.9 AU)'
 summary_rows:
@@ -68,6 +75,11 @@ viewer_data:
     n: 0.0000499012
     epoch: 2460000.5
   obs_jd:
+    - 2455208.074169
+    - 2455545.086504
+    - 2455924.417410
+    - 2456298.676401
+    - 2456651.478854
     - 2458507.746036
     - 2458509.568946
     - 2458509.596438
@@ -81,6 +93,11 @@ viewer_data:
     - 2460722.629547
     - 2460722.671454
   nights:
+    - [2455208.074169, 1, F51]
+    - [2455545.086504, 1, F51]
+    - [2455924.417410, 1, F51]
+    - [2456298.676401, 1, F51]
+    - [2456651.478854, 1, F51]
     - [2458507.746036, 0, W84]
     - [2458509.568946, 0, W84]
     - [2458509.596438, 0, W84]
@@ -133,9 +150,6 @@ reported_to: "MPC submission ID 2026-12-10T02:19:20.997_0000COS2 (2026-12-10 UTC
 - **Independent second-observatory precovery in Pan-STARRS1 (`F51`, 2009–2014) — extending the arc to 15.134 years / 12 confirmed oppositions:** A multi-archive sweep via CADC SSOIS (834 covering exposures across 1995–2026) uncovered **40 clean `griz` Pan-STARRS1 (`F51`) single-epoch warps** spanning **2009-12-29 to 2014-02-27** (5 consecutive pre-discovery oppositions, 5–9 years before the first DECam image). Measuring 15 proper-motion-propagated Gaia DR3 stars inside the PS1 cutouts ties PS1 PV3 WCS directly to Gaia DR3 ICRS (`ΔRA = +40.0 ± 14.2 mas`, `ΔDec = -72.1 ± 11.5 mas`). Adaptive PSF (`CHIP.SEEING`) + optimal Neyman-Pearson flux-variance shift-and-stacking along the 9-body orbit recovers `PSDN01` at **`+4.87σ`** globally (`Mode A`, static-masked raw warps with zero self-subtraction; **`+4.60σ`** stack-subtracted `Mode B`), peaking at **`+5.08σ`** in Half 1 (`2009–2012`, `N = 26` warps, post-fit offset `(-0.005", +0.093")`):
   - **Coherent across every opposition, filter, and warp:** All 5 consecutive PS1 seasons are independently positive (`2009–10`: `+2.38σ`, `2010–11`: `+1.79σ`, `2011–12`: `+1.03σ`, `2012–13`: `+3.12σ`, `2013–14`: `+1.86σ`, 2D peak `+2.84σ`), all 4 filters are positive (`g`: `+0.89σ`, `r`: `+1.81σ`, `i`: `+4.51σ`, `z`: `+2.48σ`), and **`31 / 36` (`86.1%`)** of individual warps have positive flux (binomial **`p = 1.0 × 10⁻⁵`**; dropping the top 5 warps still yields `+2.52σ`).
   - **Five independent PS1 negative controls passed:** (1) Automated PS1 DR2 catalog veto: **`0 / 40`** warps lie within `2.5"` of any PS1 DR2 catalog source; (2) stacking the 3.5× deeper PS1 static stack (`stk`) at the exact same pixel coordinates collapses to blank sky (`+1.01σ`); (3) on the strongest individual night (`2012-12-23 i`, `90s`, `+3.76σ` Mode A), 8 independent off-epoch `i`-band warps (`2011–2013`) at the exact same sky coordinates combine to `+0.44σ` (`mean = +0.16σ`); (4) only **1 / 200** (`p = 0.005` post-trials) offset-sky Line-of-Variation null scans (`±4.5"`..`±10.5"`) exceeds Mode A; (5) rotating the LOV track 90° collapses the signal to `+1.03σ`. Stacked PS1 flux matches the 2019–2025 DECam `H`-magnitudes (`F_obs / F_pred = 0.66 ± 0.12` in stack-subtracted Mode B, consistent with ~10–15% PS1 stack self-subtraction).
-
-![PSDN01 15.13-year multi-observatory summary](findings/assets/decam-etno-psdn01/fig_ps1_15yr_precovery.webp)
-
 - **Off-epoch blank-sky null controls & static-catalog veto (12/12 `W84` verified moving):** Every one of the 12 locked DECam detections measures blank sky (`-1.45σ` to `+1.82σ`) in an independent off-epoch DECam FITS image at the exact detection coordinate (including `+0.01σ` on `2019-01-24 z 120s` at the new `2019-01-26T01:39 r` coordinate and `-1.45σ` at the `2021-01-22 i` coordinate). Zero Gaia DR3/DR4 sources lie within `4.81"`, and zero multi-detection (`nDet >= 3`) Pan-STARRS1 DR2 sources lie within `3.78"` of any detection coordinate.
 - **Blind hold-out tests (pure `W84` vs `W84 + F51`):** Adding the `2009–2014` Pan-STARRS1 precovery improves blind predictions at **all three** independently held-out DECam epochs simultaneously:
   - *Blind forward (drop all 4 `2025` DECam detections):* `W84`-only blind 2D RMS = `0.398"` (`max = 0.522"`, `a_bary = 734.95 ± 3.61 AU`) → **`W84 + F51` improves to `0.224"`** (`max = 0.342"`, `a_bary = 731.53 ± 1.59 AU`).
