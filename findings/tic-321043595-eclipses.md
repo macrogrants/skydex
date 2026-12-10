@@ -1,0 +1,1037 @@
+---
+id: tic-321043595-eclipses
+name: TYC 7560-765-1
+batch_count: null
+short_description: 'Gaia binary found to eclipse: 14 primary eclipses and a secondary exactly where Gaia''s orbit puts it'
+subtitle: P = 11.09553 d · 0.7% grazing primary + 0.4% secondary in 6 TESS sectors (2018–2026) · Gaia DR4 orbit predicts both eclipse times
+claim: TYC 7560-765-1 (TIC 321043595), a known Gaia DR3/DR4 single-lined spectroscopic binary (P = 11.095 d), is eclipsing. TESS shows 14 primary eclipses (0.85% deep, 2.6 h, V-shaped) on a strict 11.09553-day
+  ephemeris and a 0.40% secondary eclipse at phase 0.677. The Gaia DR4 orbit, fitted without any photometry, predicts the primary within 2 h and the secondary within 54 min.
+claim_type: new discovery
+status: candidate
+kind: eclipsing-binary
+moving: false
+discoverer: minimumnz (@minimumnz)
+discovered_date: '2026-12-11'
+viewer: data-plot
+images:
+  cutout: null
+  cutout_label: Live public cutout centred on TYC 7560-765-1 (G = 11.9)
+  fov_arcsec: 60
+  survey: legacy
+  blink_surveys:
+  - dss2
+  - legacy
+  - unwise
+  scale_label: null
+  figure: null
+  figure_caption: null
+coords:
+  ra_deg: 43.675573
+  dec_deg: -38.827556
+  epoch_mjd: 57388.0
+identifiers:
+- TYC 7560-765-1
+- TIC 321043595
+- Gaia DR3 5045293585782132864
+- Gaia DR4 5045293585782132864
+- 2MASS J02544216-3849393
+summary_rows:
+- label: period
+  value: 11.095532 ± 0.000006 d
+  dim: 14 eclipses timed individually, 2018–2026; all within ±4 min of a straight-line ephemeris (χ² 7.7/12)
+- label: primary eclipse
+  value: 0.85% deep · 2.6 h · V-shaped
+  dim: odd 0.69 ± 0.03% vs even 0.67 ± 0.03% (per-event, 15-min core)
+- label: secondary eclipse
+  value: 0.40 ± 0.02% at phase 0.6768
+  dim: 3.5 h long; Δχ² 1253 vs no eclipse; strongest dip elsewhere in phase has S/N 5.4
+- label: Gaia DR4 orbit
+  value: P 11.0954 ± 0.0006 d · e 0.312 · ω 343°
+  dim: AstroSpectroSB1, K₁ 28.33 km/s, i 91° ± 8°; predicts primary O−C +2.0 h, secondary phase 0.6802
+- label: on the target
+  value: difference images in 4 sectors centre on the star
+  dim: best-fit 1.9–5.6″ from it; every other Gaia star within 60″ is excluded in 3 sectors (Δχ² ≥ 53)
+- label: companion
+  value: ≈ 0.38 M☉ (from Gaia mass function)
+  dim: f(M) = 0.0224 M☉ for M₁ = 1.2 M☉; the shallow V-shaped primary needs a grazing orbit, i ≈ 86.4° (rough)
+viewer_data:
+  plot:
+    mode: timeseries
+    title: Both eclipses of TYC 7560-765-1, folded on P = 11.09553 d (TESS 2018–2026)
+    x_label: Hours from mid-eclipse
+    y_label: Brightness change (%)
+    x_min: -10
+    x_max: 10
+    y_ref: 0
+    legend_pos: bottom-left
+    highlight_x:
+    - -1.285
+    - 1.285
+    highlight_label: PRIMARY (2.6 h)
+    series:
+    - label: 'Primary eclipse: 14 eclipses folded (15-min bins)'
+      color: '#1d4ed8'
+      style: points
+      points:
+      - - -9.875
+        - 0.0475
+        - 0.0295
+      - - -9.625
+        - 0.0558
+        - 0.022
+      - - -9.375
+        - -0.0341
+        - 0.0274
+      - - -9.125
+        - 0.0039
+        - 0.0306
+      - - -8.875
+        - -0.004
+        - 0.0314
+      - - -8.625
+        - 0.0105
+        - 0.0347
+      - - -8.375
+        - -0.0014
+        - 0.031
+      - - -8.125
+        - 0.0803
+        - 0.0397
+      - - -7.875
+        - 0.0338
+        - 0.0275
+      - - -7.625
+        - 0.0073
+        - 0.0242
+      - - -7.375
+        - 0.0528
+        - 0.0177
+      - - -7.125
+        - -0.0247
+        - 0.0403
+      - - -6.875
+        - 0.0249
+        - 0.0283
+      - - -6.625
+        - 0.0046
+        - 0.023
+      - - -6.375
+        - -0.0285
+        - 0.0401
+      - - -6.125
+        - -0.0058
+        - 0.0388
+      - - -5.875
+        - -0.0042
+        - 0.0272
+      - - -5.625
+        - -0.0392
+        - 0.0282
+      - - -5.375
+        - 0.0517
+        - 0.0339
+      - - -5.125
+        - -0.0247
+        - 0.0309
+      - - -4.875
+        - -0.0299
+        - 0.024
+      - - -4.625
+        - 0.0301
+        - 0.0329
+      - - -4.375
+        - -0.0214
+        - 0.0291
+      - - -4.125
+        - 0.0006
+        - 0.0381
+      - - -3.875
+        - -0.0058
+        - 0.0337
+      - - -3.625
+        - -0.0037
+        - 0.0358
+      - - -3.375
+        - 0.008
+        - 0.0267
+      - - -3.125
+        - 0.0324
+        - 0.023
+      - - -2.875
+        - -0.007
+        - 0.0212
+      - - -2.625
+        - 0.0389
+        - 0.0301
+      - - -2.375
+        - 0.0306
+        - 0.0283
+      - - -2.125
+        - 0.0028
+        - 0.0255
+      - - -1.875
+        - 0.0462
+        - 0.0283
+      - - -1.625
+        - -0.0047
+        - 0.0273
+      - - -1.375
+        - 0.034
+        - 0.0325
+      - - -1.125
+        - -0.0657
+        - 0.0363
+      - - -0.875
+        - -0.3089
+        - 0.0307
+      - - -0.625
+        - -0.4466
+        - 0.0303
+      - - -0.375
+        - -0.6464
+        - 0.0248
+      - - -0.125
+        - -0.7419
+        - 0.0323
+      - - 0.125
+        - -0.7081
+        - 0.0372
+      - - 0.375
+        - -0.6719
+        - 0.0346
+      - - 0.625
+        - -0.5055
+        - 0.0417
+      - - 0.875
+        - -0.2418
+        - 0.0403
+      - - 1.125
+        - -0.0335
+        - 0.0153
+      - - 1.375
+        - -0.0337
+        - 0.0267
+      - - 1.625
+        - 0.008
+        - 0.0268
+      - - 1.875
+        - -0.016
+        - 0.0216
+      - - 2.125
+        - 0.0129
+        - 0.0254
+      - - 2.375
+        - 0.0079
+        - 0.0344
+      - - 2.625
+        - 0.0147
+        - 0.0306
+      - - 2.875
+        - -0.0082
+        - 0.0295
+      - - 3.125
+        - 0.0115
+        - 0.0336
+      - - 3.375
+        - 0.0288
+        - 0.0202
+      - - 3.625
+        - 0.0231
+        - 0.0216
+      - - 3.875
+        - 0.0551
+        - 0.0301
+      - - 4.125
+        - 0.0065
+        - 0.0311
+      - - 4.375
+        - -0.0028
+        - 0.0197
+      - - 4.625
+        - 0.0428
+        - 0.0231
+      - - 4.875
+        - -0.0055
+        - 0.0341
+      - - 5.125
+        - -0.0144
+        - 0.0258
+      - - 5.375
+        - -0.032
+        - 0.0279
+      - - 5.625
+        - 0.0345
+        - 0.0256
+      - - 5.875
+        - 0.0026
+        - 0.0228
+      - - 6.125
+        - 0.0201
+        - 0.0296
+      - - 6.375
+        - 0.0092
+        - 0.0241
+      - - 6.625
+        - 0.0151
+        - 0.0296
+      - - 6.875
+        - -0.0004
+        - 0.0393
+      - - 7.125
+        - -0.0316
+        - 0.0198
+      - - 7.375
+        - -0.0343
+        - 0.0273
+      - - 7.625
+        - -0.0161
+        - 0.0358
+      - - 7.875
+        - 0.0161
+        - 0.023
+      - - 8.125
+        - 0.0
+        - 0.0367
+      - - 8.375
+        - -0.0388
+        - 0.0396
+      - - 8.625
+        - -0.0116
+        - 0.0283
+      - - 8.875
+        - -0.0009
+        - 0.0232
+      - - 9.125
+        - 0.0157
+        - 0.026
+      - - 9.375
+        - 0.0009
+        - 0.0231
+      - - 9.625
+        - 0.0055
+        - 0.0263
+      - - 9.875
+        - 0.0391
+        - 0.0269
+    - label: Trapezoid fit to the primary
+      color: '#94a3b8'
+      style: line
+      points:
+      - - -10.0
+        - 0.0
+      - - -9.9
+        - 0.0
+      - - -9.8
+        - 0.0
+      - - -9.7
+        - 0.0
+      - - -9.6
+        - 0.0
+      - - -9.5
+        - 0.0
+      - - -9.4
+        - 0.0
+      - - -9.3
+        - 0.0
+      - - -9.2
+        - 0.0
+      - - -9.1
+        - 0.0
+      - - -9.0
+        - 0.0
+      - - -8.9
+        - 0.0
+      - - -8.8
+        - 0.0
+      - - -8.7
+        - 0.0
+      - - -8.6
+        - 0.0
+      - - -8.5
+        - 0.0
+      - - -8.4
+        - 0.0
+      - - -8.3
+        - 0.0
+      - - -8.2
+        - 0.0
+      - - -8.1
+        - 0.0
+      - - -8.0
+        - 0.0
+      - - -7.9
+        - 0.0
+      - - -7.8
+        - 0.0
+      - - -7.7
+        - 0.0
+      - - -7.6
+        - 0.0
+      - - -7.5
+        - 0.0
+      - - -7.4
+        - 0.0
+      - - -7.3
+        - 0.0
+      - - -7.2
+        - 0.0
+      - - -7.1
+        - 0.0
+      - - -7.0
+        - 0.0
+      - - -6.9
+        - 0.0
+      - - -6.8
+        - 0.0
+      - - -6.7
+        - 0.0
+      - - -6.6
+        - 0.0
+      - - -6.5
+        - 0.0
+      - - -6.4
+        - 0.0
+      - - -6.3
+        - 0.0
+      - - -6.2
+        - 0.0
+      - - -6.1
+        - 0.0
+      - - -6.0
+        - 0.0
+      - - -5.9
+        - 0.0
+      - - -5.8
+        - 0.0
+      - - -5.7
+        - 0.0
+      - - -5.6
+        - 0.0
+      - - -5.5
+        - 0.0
+      - - -5.4
+        - 0.0
+      - - -5.3
+        - 0.0
+      - - -5.2
+        - 0.0
+      - - -5.1
+        - 0.0
+      - - -5.0
+        - 0.0
+      - - -4.9
+        - 0.0
+      - - -4.8
+        - 0.0
+      - - -4.7
+        - 0.0
+      - - -4.6
+        - 0.0
+      - - -4.5
+        - 0.0
+      - - -4.4
+        - 0.0
+      - - -4.3
+        - 0.0
+      - - -4.2
+        - 0.0
+      - - -4.1
+        - 0.0
+      - - -4.0
+        - 0.0
+      - - -3.9
+        - 0.0
+      - - -3.8
+        - 0.0
+      - - -3.7
+        - 0.0
+      - - -3.6
+        - 0.0
+      - - -3.5
+        - 0.0
+      - - -3.4
+        - 0.0
+      - - -3.3
+        - 0.0
+      - - -3.2
+        - 0.0
+      - - -3.1
+        - 0.0
+      - - -3.0
+        - 0.0
+      - - -2.9
+        - 0.0
+      - - -2.8
+        - 0.0
+      - - -2.7
+        - 0.0
+      - - -2.6
+        - 0.0
+      - - -2.5
+        - 0.0
+      - - -2.4
+        - 0.0
+      - - -2.3
+        - 0.0
+      - - -2.2
+        - 0.0
+      - - -2.1
+        - 0.0
+      - - -2.0
+        - 0.0
+      - - -1.9
+        - 0.0
+      - - -1.8
+        - 0.0
+      - - -1.7
+        - 0.0
+      - - -1.6
+        - 0.0
+      - - -1.5
+        - 0.0
+      - - -1.4
+        - 0.0
+      - - -1.3
+        - 0.0
+      - - -1.2
+        - -0.0549
+      - - -1.1
+        - -0.1209
+      - - -1.0
+        - -0.1868
+      - - -0.9
+        - -0.2527
+      - - -0.8
+        - -0.3187
+      - - -0.7
+        - -0.3846
+      - - -0.6
+        - -0.4505
+      - - -0.5
+        - -0.5165
+      - - -0.4
+        - -0.5824
+      - - -0.3
+        - -0.6483
+      - - -0.2
+        - -0.7142
+      - - -0.1
+        - -0.7802
+      - - -0.0
+        - -0.8461
+      - - 0.1
+        - -0.7802
+      - - 0.2
+        - -0.7142
+      - - 0.3
+        - -0.6483
+      - - 0.4
+        - -0.5824
+      - - 0.5
+        - -0.5165
+      - - 0.6
+        - -0.4505
+      - - 0.7
+        - -0.3846
+      - - 0.8
+        - -0.3187
+      - - 0.9
+        - -0.2527
+      - - 1.0
+        - -0.1868
+      - - 1.1
+        - -0.1209
+      - - 1.2
+        - -0.0549
+      - - 1.3
+        - 0.0
+      - - 1.4
+        - 0.0
+      - - 1.5
+        - 0.0
+      - - 1.6
+        - 0.0
+      - - 1.7
+        - 0.0
+      - - 1.8
+        - 0.0
+      - - 1.9
+        - 0.0
+      - - 2.0
+        - 0.0
+      - - 2.1
+        - 0.0
+      - - 2.2
+        - 0.0
+      - - 2.3
+        - 0.0
+      - - 2.4
+        - 0.0
+      - - 2.5
+        - 0.0
+      - - 2.6
+        - 0.0
+      - - 2.7
+        - 0.0
+      - - 2.8
+        - 0.0
+      - - 2.9
+        - 0.0
+      - - 3.0
+        - 0.0
+      - - 3.1
+        - 0.0
+      - - 3.2
+        - 0.0
+      - - 3.3
+        - 0.0
+      - - 3.4
+        - 0.0
+      - - 3.5
+        - 0.0
+      - - 3.6
+        - 0.0
+      - - 3.7
+        - 0.0
+      - - 3.8
+        - 0.0
+      - - 3.9
+        - 0.0
+      - - 4.0
+        - 0.0
+      - - 4.1
+        - 0.0
+      - - 4.2
+        - 0.0
+      - - 4.3
+        - 0.0
+      - - 4.4
+        - 0.0
+      - - 4.5
+        - 0.0
+      - - 4.6
+        - 0.0
+      - - 4.7
+        - 0.0
+      - - 4.8
+        - 0.0
+      - - 4.9
+        - 0.0
+      - - 5.0
+        - 0.0
+      - - 5.1
+        - 0.0
+      - - 5.2
+        - 0.0
+      - - 5.3
+        - 0.0
+      - - 5.4
+        - 0.0
+      - - 5.5
+        - 0.0
+      - - 5.6
+        - 0.0
+      - - 5.7
+        - 0.0
+      - - 5.8
+        - 0.0
+      - - 5.9
+        - 0.0
+      - - 6.0
+        - 0.0
+      - - 6.1
+        - 0.0
+      - - 6.2
+        - 0.0
+      - - 6.3
+        - 0.0
+      - - 6.4
+        - 0.0
+      - - 6.5
+        - 0.0
+      - - 6.6
+        - 0.0
+      - - 6.7
+        - 0.0
+      - - 6.8
+        - 0.0
+      - - 6.9
+        - 0.0
+      - - 7.0
+        - 0.0
+      - - 7.1
+        - 0.0
+      - - 7.2
+        - 0.0
+      - - 7.3
+        - 0.0
+      - - 7.4
+        - 0.0
+      - - 7.5
+        - 0.0
+      - - 7.6
+        - 0.0
+      - - 7.7
+        - 0.0
+      - - 7.8
+        - 0.0
+      - - 7.9
+        - 0.0
+      - - 8.0
+        - 0.0
+      - - 8.1
+        - 0.0
+      - - 8.2
+        - 0.0
+      - - 8.3
+        - 0.0
+      - - 8.4
+        - 0.0
+      - - 8.5
+        - 0.0
+      - - 8.6
+        - 0.0
+      - - 8.7
+        - 0.0
+      - - 8.8
+        - 0.0
+      - - 8.9
+        - 0.0
+      - - 9.0
+        - 0.0
+      - - 9.1
+        - 0.0
+      - - 9.2
+        - 0.0
+      - - 9.3
+        - 0.0
+      - - 9.4
+        - 0.0
+      - - 9.5
+        - 0.0
+      - - 9.6
+        - 0.0
+      - - 9.7
+        - 0.0
+      - - 9.8
+        - 0.0
+      - - 9.9
+        - 0.0
+      - - 10.0
+        - 0.0
+    - label: Secondary eclipse at phase 0.677 (15-min bins)
+      color: '#dc2626'
+      style: points
+      points:
+      - - -9.875
+        - 0.053
+        - 0.0317
+      - - -9.625
+        - 0.0195
+        - 0.0302
+      - - -9.375
+        - -0.0078
+        - 0.0437
+      - - -9.125
+        - 0.0108
+        - 0.0359
+      - - -8.875
+        - -0.0562
+        - 0.0547
+      - - -8.625
+        - -0.0057
+        - 0.0416
+      - - -8.375
+        - -0.0137
+        - 0.0391
+      - - -8.125
+        - -0.0274
+        - 0.0468
+      - - -7.875
+        - 0.0155
+        - 0.0401
+      - - -7.625
+        - 0.0057
+        - 0.0358
+      - - -7.375
+        - -0.032
+        - 0.0524
+      - - -7.125
+        - -0.0138
+        - 0.0442
+      - - -6.875
+        - -0.0227
+        - 0.0412
+      - - -6.625
+        - 0.0024
+        - 0.0507
+      - - -6.375
+        - -0.0196
+        - 0.0438
+      - - -6.125
+        - -0.0177
+        - 0.0316
+      - - -5.875
+        - 0.021
+        - 0.0348
+      - - -5.625
+        - -0.0114
+        - 0.0419
+      - - -5.375
+        - -0.0451
+        - 0.0389
+      - - -5.125
+        - 0.0013
+        - 0.0261
+      - - -4.875
+        - -0.0001
+        - 0.0509
+      - - -4.625
+        - -0.0428
+        - 0.0367
+      - - -4.375
+        - -0.0476
+        - 0.0456
+      - - -4.125
+        - -0.0202
+        - 0.0334
+      - - -3.875
+        - -0.0034
+        - 0.0336
+      - - -3.625
+        - -0.0074
+        - 0.0403
+      - - -3.375
+        - -0.0428
+        - 0.0428
+      - - -3.125
+        - -0.0245
+        - 0.0285
+      - - -2.875
+        - -0.0661
+        - 0.0374
+      - - -2.625
+        - -0.0384
+        - 0.0378
+      - - -2.375
+        - -0.0231
+        - 0.0469
+      - - -2.125
+        - -0.0495
+        - 0.0343
+      - - -1.875
+        - -0.1038
+        - 0.0546
+      - - -1.625
+        - -0.0059
+        - 0.0369
+      - - -1.375
+        - -0.0904
+        - 0.0466
+      - - -1.125
+        - -0.1616
+        - 0.0402
+      - - -0.875
+        - -0.2236
+        - 0.0346
+      - - -0.625
+        - -0.2484
+        - 0.0323
+      - - -0.375
+        - -0.2996
+        - 0.0393
+      - - -0.125
+        - -0.3006
+        - 0.0352
+      - - 0.125
+        - -0.3742
+        - 0.0336
+      - - 0.375
+        - -0.3049
+        - 0.0327
+      - - 0.625
+        - -0.3046
+        - 0.03
+      - - 0.875
+        - -0.1742
+        - 0.0281
+      - - 1.125
+        - -0.1627
+        - 0.0238
+      - - 1.375
+        - -0.0767
+        - 0.0277
+      - - 1.625
+        - 0.034
+        - 0.0306
+      - - 1.875
+        - 0.0191
+        - 0.025
+      - - 2.125
+        - 0.0356
+        - 0.0304
+      - - 2.375
+        - -0.023
+        - 0.0316
+      - - 2.625
+        - 0.0016
+        - 0.0351
+      - - 2.875
+        - 0.0389
+        - 0.0248
+      - - 3.125
+        - -0.0272
+        - 0.0296
+      - - 3.375
+        - -0.0123
+        - 0.0282
+      - - 3.625
+        - 0.0214
+        - 0.0349
+      - - 3.875
+        - 0.0653
+        - 0.033
+      - - 4.125
+        - -0.0039
+        - 0.0462
+      - - 4.375
+        - 0.0159
+        - 0.0287
+      - - 4.625
+        - 0.0035
+        - 0.0302
+      - - 4.875
+        - -0.0049
+        - 0.0246
+      - - 5.125
+        - 0.0063
+        - 0.0369
+      - - 5.375
+        - -0.0128
+        - 0.0294
+      - - 5.625
+        - -0.0374
+        - 0.0346
+      - - 5.875
+        - -0.0028
+        - 0.0353
+      - - 6.125
+        - -0.0122
+        - 0.0343
+      - - 6.375
+        - 0.0138
+        - 0.0294
+      - - 6.625
+        - -0.023
+        - 0.0243
+      - - 6.875
+        - -0.0182
+        - 0.0273
+      - - 7.125
+        - -0.0385
+        - 0.0401
+      - - 7.375
+        - 0.0419
+        - 0.0335
+      - - 7.625
+        - -0.0035
+        - 0.0182
+      - - 7.875
+        - 0.0218
+        - 0.0277
+      - - 8.125
+        - 0.0199
+        - 0.036
+      - - 8.375
+        - -0.0519
+        - 0.0222
+      - - 8.625
+        - -0.0131
+        - 0.0267
+      - - 8.875
+        - 0.0554
+        - 0.0251
+      - - 9.125
+        - 0.0108
+        - 0.042
+      - - 9.375
+        - -0.0016
+        - 0.017
+      - - 9.625
+        - 0.057
+        - 0.0278
+      - - 9.875
+        - 0.0265
+        - 0.0248
+reproduce:
+  command: python3 findings/code/tic-321043595-eclipses/analyze.py
+  files:
+  - path: findings/code/tic-321043595-eclipses/analyze.py
+    label: Light curves, per-eclipse timing, ephemeris, odd/even, secondary search, Gaia DR4 orbit predictions, difference images
+  - path: findings/code/tic-321043595-eclipses/results.json
+    label: Every number quoted on this page, including each eclipse time and the difference-image fits
+  - path: findings/code/tic-321043595-eclipses/plot_points.json
+    label: Plot points (hours from mid-eclipse, % change, error)
+  repo: null
+  data_inputs: MAST (TESS-SPOC and QLP light curves via lightkurve; TESSCut FFI cutouts); Gaia DR3/DR4 via ESA TAP; Gaia DR3 positions via VizieR (CfA mirror)
+credit:
+  observed_by: NASA TESS (FFI; TESS-SPOC and QLP pipelines); ESA Gaia
+  measured_by: minimumnz with Claude (AI-assisted analysis)
+  found_by: minimumnz with Claude (AI-assisted analysis)
+data:
+  survey: TESS FFI; Gaia DR3/DR4
+  release: TESS-SPOC (S3, S4, S30, S31); QLP (S97, S104); TESSCut; Gaia DR3, DR4
+  usage_rules: Public archives
+known_check:
+  date: '2026-12-11'
+  sources:
+  - 'VSX (20″): none [sanity: AT For returned]'
+  - 'ASAS-SN variables II/366/catv2021 (20″): none [sanity: AT For returned]'
+  - 'TESS EB catalogues J/ApJS/258/16, J/ApJ/912/123, J/ApJS/279/50, J/AJ/167/192, J/A+A/652/A120 (30″): none'
+  - 'Gaia DR3 vari_classifier + vari_eclipsing_binary: none. Gaia DR3 nss_two_body_orbit: SB1, P = 11.0924 d (the binary itself is known)'
+  - 'Gaia DR4: phot_variable_flag VARIABLE, but no vari_eclipsing_binary or vari_classifier_result entry [sanity: known EB returned]. nss_two_body_orbit AstroSpectroSB1, P = 11.0954 d, i = 91° ± 8°'
+  - 'SIMBAD (cfa TAP): SB* (from the Gaia DR3 multiplicity paper, 2023A&A...674A..34G); the only other reference is a 2018 open-cluster census (2018A&A...615A..49C). Not a member in J/A+A/615/A49, 618/A93,
+    640/A1 or 673/A114 [sanity: Pleiades members returned]'
+  - 'ExoFOP TOI / CTOI: none'
+  - 'OpenAlex/arXiv (Skydex checker, exact phrase): 0 works for TYC 7560-765-1, TIC 321043595 [sanity: KIC 8462852 returned 423]'
+  - 'Skydex: no existing finding. Open PR #73 (Gaia spectroscopic binaries with TESS eclipses) searched periods only up to 8.0 d and does not list this star; open PR #80 does not list it'
+  result: The binary is in Gaia DR3/DR4 as a spectroscopic orbit, but no eclipses are on record anywhere checked, and no paper mentions the star by name. The eclipses, the precise ephemeris and the secondary eclipse are new.
+reported_to: not yet
+---
+
+## Evidence
+- **14 primary eclipses in six TESS sectors spanning eight years** (S3, S4, S30, S31 with TESS-SPOC; S97, S104 with QLP). Each one is detected on its own (Δχ² 67–618 against a flat line).
+- **Strictly periodic.** The 14 individually fitted mid-times fall on a straight line, P = 11.095532 ± 0.000006 d. Every residual is within ±4 minutes (χ² = 7.7 for 12 degrees of freedom).
+- **Not a blend at twice the period.** Odd and even eclipses have the same depth: 0.69 ± 0.03% versus 0.67 ± 0.03%.
+- **A secondary eclipse.** A scan of every phase finds one significant dip, at phase 0.6768 ± 0.0001, 0.40 ± 0.02% deep and 3.5 h long (Δχ² = 1253). The next strongest dip anywhere else in phase has S/N 5.4.
+- **The Gaia orbit predicts both eclipses.** The Gaia DR4 orbit comes from astrometry plus radial velocities, with no TESS photometry. Its periastron time and ω put the primary eclipse 2.0 h from where TESS sees it (Gaia's periastron time is uncertain by ±2.3 h). It puts the secondary at phase 0.6802, against the observed 0.6768, a difference of 54 minutes. The secondary's phase alone gives e·cos ω ≈ 0.278; the Gaia orbit gives 0.298.
+- **It is this star.** TESSCut difference images are stacked over every eclipse in a sector and fitted with the star's own image placed on each Gaia DR3 star within 60″. In all four sectors tested the best-fit position is 1.9–5.6″ from TYC 7560-765-1, and the implied depth on it is 0.6–0.9%. In S3, S30 and S31 every other star is excluded at Δχ² ≥ 53; S4 has too few in-eclipse cadences to discriminate. Separately, TIC puts only 0.08% of the aperture flux in neighbours, and nothing brighter than G = 19.7 lies within 60″. A 0.7% dip removes as much light as a whole G ≈ 17.3 star, so no neighbour can make it.
+
+## Measured
+- **Ephemeris:** primary mid-eclipse BTJD = 1401.2398(±0.0012) + 11.095532 × E (BTJD = BJD_TDB − 2457000).
+- **Primary:** 0.85% deep at centre and 2.57 h first-to-last contact, V-shaped with no flat bottom (trapezoid ingress 2.4 h).
+- **Secondary:** 0.40 ± 0.02% deep and 3.45 h long, at phase 0.6768, i.e. 7.509 d after each primary.
+- **The star:** G = 11.906, BP−RP = 0.708, Gaia DR4 parallax 2.5051 ± 0.0065 mas (~399 pc). TIC v8.2 gives Teff 6215 K, R 1.20 R☉, M 1.2 M☉, log g 4.36: an F-type dwarf. Gaia DR4 flags it photometrically VARIABLE but has no classification.
+- **Gaia DR4 orbit (AstroSpectroSB1, significance 12.86):** P = 11.09544 ± 0.00062 d, e = 0.3119 ± 0.0152, ω = 342.83° ± 3.99°, i = 90.99° ± 7.8°, K₁ = 28.33 ± 0.54 km/s, γ = 16.62 km/s.
+
+## Inferred
+- **Companion mass ≈ 0.38 M☉:** from the mass function f(M) = 0.0224 M☉, with M₁ = 1.2 M☉ and sin i ≈ 1. That suggests an M dwarf. Gaia sees only one set of spectral lines, consistent with a faint companion.
+- **The eclipses are grazing.** The separation is a ≈ 24.4 R☉. A main-sequence companion of that mass (R ≈ 0.42 R☉) crossing the centre of the 1.20 R☉ star would block about 12%. The observed 0.8% and the V shape need it to just clip the limb. Treating both as uniform disks (no limb darkening) gives i ≈ 86.4°, within Gaia's 91° ± 8° but much tighter; this is a rough estimate.
+- **The secondary is less grazing than the primary.** The eccentric orbit brings the stars closer at secondary eclipse (0.827a) than at primary (0.994a), so the projected miss distance is smaller there. That can explain why the secondary is longer (3.5 h vs 2.6 h), and relatively deep for a cool companion. This is a qualitative argument; no full light-curve model has been fitted.
+
+## Confidence
+- **High (computed):** the eclipses are real and on this star, and the period, the secondary phase and the agreement with Gaia's orbit all hold. The evidence: 14 events over 8 years from two pipelines, an ephemeris good to minutes, pixel-level localisation, and two eclipse times predicted by an independent instrument.
+- **Judgment call:** the companion's nature (an M dwarf of ~0.38 M☉) and the grazing geometry. Both rest on the TIC primary mass and radius; a joint light-curve and RV model would pin them down.
+
+## Left out
+- **QLP data for S3, S4, S30 and S31**, duplicating TESS-SPOC (used only as a cross-check while searching).
+- **Difference images that used a reference 1–3 d from each eclipse.** In S4 and S31 those fits are dominated by pointing drift: χ² ≈ 80–210 for about 47 degrees of freedom whichever star is tried, and the "best" alternative needs a negative or >300% depth. A reference 0.11–0.4 d from each eclipse removes the drift, and those fits are the ones reported.
+
+## Open questions
+- **A joint fit** of the TESS light curve with the Gaia RV orbit would give both radii, the inclination and the temperature ratio. The grazing geometry makes the depth very sensitive to the radii.
+- **Apsidal motion.** With e ≈ 0.31 and an 8-year baseline, slow changes in the secondary's phase are measurable with future TESS sectors.
+
+## Reproduce
+`python3 findings/code/tic-321043595-eclipses/analyze.py` (numpy, scipy, astropy, astroquery, requests, lightkurve). It downloads everything from MAST and the ESA Gaia TAP, and writes `results.json` and `plot_points.json`. Last run 2026-12-11 from a fresh copy.
+
+## Corrections
