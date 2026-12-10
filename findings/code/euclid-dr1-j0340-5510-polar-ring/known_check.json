@@ -1,0 +1,20 @@
+{
+ "target": "EUCL J034025.45-551006.0 (RA 55.1060537, Dec -55.1683437)",
+ "date": "2026-12-10",
+ "prior_catalogue_classification": "Listed as a WARPED edge-on galaxy (predicted_label 1, p_warp = 0.971) in the p >= 0.9 list (not the p >= 0.99 list) of the deep-learning catalogue of Wang & Kang 2026 (Zenodo 21304175; paper arXiv:2511.09518, 'Warped Disk Galaxies: Statistical Properties from DESI Legacy Imaging Surveys DR8'). The paper's source text never mentions polar rings or polar structures. We count this as an earlier machine classification of the shape, not an earlier report of a polar ring.",
+ "checks": [
+  {"source": "NED TAP objdir", "query": "cone 120 arcsec", "result": "66 objects; the galaxy is WISEA J034025.34-551005.7 (G, no redshift); nearest redshift WISEA J034028.60-550844.4 z = 0.0469 (photometric) at 86 arcsec"},
+  {"source": "NED clusters/groups", "query": "15 arcmin", "result": "[TKK2018] 1459 group (z 0.045) 43 arcsec; Abell S0377 (z 0.0425) 3.6 arcmin. Both photo-z estimates of the galaxy (LS 0.105-0.153, Euclid 0.16-0.24) exclude z 0.045"},
+  {"source": "SIMBAD (CfA mirror TAP)", "query": "cone 60 arcsec", "result": "[TKK2018] 1459 (GrG, z 0.045) 43 arcsec; LEDA 412178 57 arcsec; nothing at the galaxy"},
+  {"source": "Galaxy Zoo DESI Zoobot (Zenodo 8360385)", "query": "5 arcsec", "result": "edge-on 0.83, merger 0.04, major disturbance 0.16; no volunteer votes; the decision tree has no ring or polar question"},
+  {"source": "Euclid Q1 GZ, GZ Cosmic Dawn, GZ Cosmic Disco", "query": "5 arcsec", "result": "no match"},
+  {"source": "COUGS-DESI polar structures (J/A+A/710/A145), SPRC, CIPRG, Madore+2009, CSRG, Zhang+2025 rings, Faundez-Abans, ARRAKIS, JHMW ring atlas", "query": "full tables", "result": "none within 60 arcsec (COUGS-DESI nearest 2,999 arcsec; JHMW nearest 1,891 arcsec)"},
+  {"source": "Euclid Q1 polar-structure catalogue (Zenodo 23850832)", "query": "nearest", "result": "15,387 arcsec"},
+  {"source": "ECLIPSE Euclid DR1 lens catalogue", "query": "30 arcsec", "result": "none"},
+  {"source": "OpenAlex full text + search, Zenodo, arXiv", "query": "EUCL J034025.45-551006.0, WISEA J034025.34-551005.7, J0340-5510", "result": "0 hits; positive controls Cartwheel 408/25, NGC 4650A 201/11"},
+  {"source": "DESI DR1, SDSS DR17", "query": "30 arcsec", "result": "no spectra"},
+  {"source": "HSC (CDS MocServer)", "query": "coverage", "result": "no coverage"},
+  {"source": "Skydex", "query": "checker internal dedup", "result": "see check_finding output"},
+  {"source": "NASA ADS / HyperLEDA", "query": "-", "result": "not reachable (TLS failure through proxy / HTTP 403)"}
+ ]
+}
