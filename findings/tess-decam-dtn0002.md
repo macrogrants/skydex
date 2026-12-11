@@ -18,6 +18,7 @@ coords:
 identifiers:
   - DTN0002
   - "MPC submission 2026-12-11T05:24:21.277_0000COd4"
+  - doi:10.5281/zenodo.25084997
 images:
   crosshair: false
   cutouts:
@@ -58,7 +59,7 @@ summary_rows:
     dim: "JPL Small-Body Identification, 2026-12-11"
   - label: reported
     value: "MPC, 2026-12-11, accepted for processing"
-    dim: "submission 2026-12-11T05:24:21.277_0000COd4"
+    dim: "submission 2026-12-11T05:24:21.277_0000COd4 · Zenodo doi:10.5281/zenodo.25084997"
 viewer_data:
   export_pill: "a = 49.6 AU · e = 0.42 · i = 33.9 deg · H_V ~ 6.5"
   el:
@@ -130,7 +131,7 @@ known_check:
     - "Skydex trans-Neptunian entries as of 2026-12-11, including the 407-object DECam archive list"
     - "Gaia DR4 TNO search (J. Gao, 2026): 40 objects, 39 known and one new, which is DTN0001"
   result: "No known body within 3' of the DECam positions, and none within 0.15 deg at the TESS epochs; on 2019-01-25 the nearest known objects are five main-belt asteroids 8' to 38' away. No Skydex entry matches the orbit or any position. At V ~ 21 the object is at or below the faint limit of Gaia's on-board detections."
-reported_to: "IAU Minor Planet Center, 2026-12-11, submission 2026-12-11T05:24:21.277_0000COd4 (accepted for processing); SARC (T. Linder) informed 2026-12-11"
+reported_to: "IAU Minor Planet Center, 2026-12-11, submission 2026-12-11T05:24:21.277_0000COd4 (accepted for processing); SARC (T. Linder) informed 2026-12-11; evidence archived on Zenodo, doi:10.5281/zenodo.25084997 (2026-12-11)"
 ---
 
 ## Evidence
@@ -185,7 +186,8 @@ Claude's estimate is about 99.9% that the object is real. This is a judgment, no
 - An N-body orbit, to check for a mean-motion resonance with Neptune, and colours and a thermal measurement, to pin down the size and the albedo.
 
 ## Reproduce
-DECam: InstCal images from the NOIRLab Astro Data Archive (programs 2018A-0386, 2019A-0305, 2019B-0323, 2021A-0149, 2014B-0404 and 2025A-568024), PSF fits on their own WCS. The astrometry is attached as ADES PSV. TESS: full-frame images of sectors 7, 34, 61 and 89 from MAST; the search code will follow.
+DECam: InstCal images from the NOIRLab Astro Data Archive (programs 2018A-0386, 2019A-0305, 2019B-0323, 2021A-0149, 2014B-0404 and 2025A-568024), PSF fits on their own WCS. The astrometry is attached as ADES PSV. The evidence report, the ADES astrometry and the figures are archived on Zenodo: https://doi.org/10.5281/zenodo.25084997. TESS: full-frame images of sectors 7, 34, 61 and 89 from MAST; the search code will follow.
 
 ## Corrections
 - 2026-12-11: first posting.
+- 2026-12-11: added the Zenodo DOI, doi:10.5281/zenodo.25084997.
