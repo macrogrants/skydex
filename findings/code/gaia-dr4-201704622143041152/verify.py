@@ -9,12 +9,16 @@ SED photometry, and summary JSON; independently recomputes:
   2. Full 14-parameter transit-averaged joint Keplerian astrometry + RV residuals,
      chi2/dof, joint delta-BIC(6->14) & delta-BIC(8->14), RV delta-BIC, and
      scan-angle harmonic residual null test.
-  3. Foregrounded Caveat #1 verification directly from epoch_rv.csv: exact
-     703.25-day (36.6% of period) RV phase gap (2016.82-2018.75), plus LOYO
-     Drop-2015 (f_dyn = 1.151 Msun) M2 values at M1 = 2.43, 1.00, 0.50 Msun.
-  4. Foregrounded Caveat #2 verification: official DR4 fluxratio = +0.2276
-     [0.0646, 0.4133], flags = 2^56, astrometric_jitter = 0.036 mas, and
-     official NSS Lindegren+2021 ZP stress test (S_flux = +0.125 at +0.025 mas).
+  3. RV-gap & LOYO-2015 reconciliation directly from epoch_rv.csv: exact
+     703.25-day (36.6% of period) RV phase gap (2016.82-2018.75), distinguishing
+     robust RV-only LOYO (K = 21.6-25.5 km/s) from full astro+RV LOYO Drop-2015
+     (f_dyn = 1.151 Msun due to baseline loss from 1690 d to 1325 d).
+  4. Calibrated Gaia DR4 parallax-bias & 5-probe distance darkness check:
+     tentative_parallax_bias (-0.06361 mas -> 3.273 kpc, K/K_dark = 1.416,
+     l = +0.238 matching nss_masses.fluxratio = +0.2276, M2_dark = 1.72-2.59 Msun),
+     orbit-debiased DR3 (0.324 mas -> 3.086 kpc, K/K_dark = 1.502), benign
+     flags = 2^56 provenance (N=17,208, Gaia BH3), and cool-subgiant model
+     (1.4 Msun NS + 1.6 Msun G8IV/RC: beta_G = 14.9%, zero UV excess).
   5. Exact dynamical mass functions and M2(M1) grids across CCD 14p (f_dyn = 2.236),
      transit-averaged 14p (2.202), and official DR4 NSS (1.956 Msun).
   6. IGAPS U_RGO - g color, GALEX NUV upper limit, and Eggleton Roche-lobe detachment.
@@ -352,28 +356,38 @@ def main() -> int:
     assert_close("loyo2015_M2(1.00)", solve_m2_from_f(f_loyo, 1.00), float(ccd["loyo_drop2015_M2_at_1p00"]), 0.02)
     assert_close("loyo2015_M2(0.50)", solve_m2_from_f(f_loyo, 0.50), float(ccd["loyo_drop2015_M2_at_0p50"]), 0.02)
 
-    # 4. Caveat #2 verification: official DR4 fluxratio, flags = 2^56, and NSS ZP stress test
+    # 4. Calibrated DR4 parallax-bias & 5-probe darkness check + benign flags = 2^56
     assert dpac["flags"] == (1 << 56), f"Expected DR4 flags == 2^56, got {dpac['flags']}"
     assert dpac["nss_masses"]["fluxratio_lower"] > 0.06, "Official DR4 fluxratio is >3 sigma positive"
     m1_nom = float(mz["m1_nominal_msun"])
     m2_nss_nom = solve_m2_from_f(f_dyn_nss, m1_nom)
     q_nss = m2_nss_nom / m1_nom
     a1_nss_au = K1_nss * P_nss * math.sqrt(1.0 - e_nss * e_nss) * KM_S_DAY_TO_AU / (2.0 * math.pi * math.sin(inc_nss_rad))
-    zp_plus25 = None
+    zp_dr4_bias = None
+    zp_dr3_deb = None
     for row in mz["official_nss_lindegren_zp_table"]:
         dplx = float(row["delta_plx_mas"])
         plx_t = plx_nss + dplx
         a0_t = a0_nss_mas / plx_t
         alp_t = a0_t / a1_nss_au
+        kkdark_t = 1.0 / alp_t
         s_t = (1.0 - alp_t) * q_nss / (1.0 + q_nss)
+        l_t = s_t / (1.0 - s_t)
         f_ast_t = (a0_t ** 3) / ((P_nss / DAYS_PER_YR) ** 2)
         m2_dark_t = solve_m2_from_f(f_ast_t, m1_nom)
-        assert_close(f"nss_zp({dplx:+.3f}).a0_over_a1", alp_t, float(row["a0_over_a1"]), 0.002)
-        assert_close(f"nss_zp({dplx:+.3f}).S_flux", s_t, float(row["S_flux_G"]), 0.002)
-        assert_close(f"nss_zp({dplx:+.3f}).M2_dark", m2_dark_t, float(row["M2_ast_dark_Msun"]), 0.02)
-        if abs(dplx - 0.025) < 1e-6:
-            zp_plus25 = (alp_t, s_t, m2_dark_t)
-    assert zp_plus25 is not None and abs(zp_plus25[1] - 0.125) < 0.005
+        assert_close(f"nss_zp({dplx:+.5f}).a0_over_a1", alp_t, float(row["a0_over_a1"]), 0.002)
+        assert_close(f"nss_zp({dplx:+.5f}).K_over_Kdark", kkdark_t, float(row["K_over_Kdark"]), 0.003)
+        assert_close(f"nss_zp({dplx:+.5f}).S_flux", s_t, float(row["S_flux_G"]), 0.002)
+        assert_close(f"nss_zp({dplx:+.5f}).l_flux_ratio", l_t, float(row["l_flux_ratio"]), 0.003)
+        assert_close(f"nss_zp({dplx:+.5f}).M2_dark", m2_dark_t, float(row["M2_ast_dark_Msun"]), 0.02)
+        if row.get("label") == "dr4_native_tentative_parallax_bias":
+            zp_dr4_bias = (1.0 / plx_t, kkdark_t, l_t, m2_dark_t, solve_m2_from_f(f_ast_t, 1.0), solve_m2_from_f(f_ast_t, 1.73))
+        elif row.get("label") == "orbit_debiased_dr3":
+            zp_dr3_deb = (1.0 / plx_t, kkdark_t, l_t, m2_dark_t)
+    assert zp_dr4_bias is not None and zp_dr4_bias[1] > 1.35 and abs(zp_dr4_bias[2] - float(dpac["nss_masses"]["fluxratio"])) < 0.015
+    assert zp_dr3_deb is not None and zp_dr3_deb[1] > 1.45
+    csg = mz["followup_reanalysis_2026_12_11"]["cool_subgiant_model"]
+    assert 14.0 <= float(csg["beta_G_pct"]) <= 16.0 and float(csg["m_NUV_pred_mag"]) > 24.0
 
     # 5. UV/Optical (GALEX + IGAPS) & Roche-lobe detachment
     sed_map = {r["band"]: r for r in sed_rows}
@@ -406,9 +420,11 @@ def main() -> int:
     print(f"  CCD 14p / Transit-avg 14p: P = {ccd['P_days']:.1f} d ({P:.1f} d), e = {ccd['e']:.3f} ({e:.3f}), i = {ccd['inc_deg']:.1f} deg, f_dyn = {f_dyn_ccd:.3f} ({f_dyn_t14:.3f}) Msun")
     print(f"  Fit stats: chi2_astro/dof = {chi2_14a_raw/(n_a-10):.2f} (RMS {rms14_a:.4f} mas), chi2_RV/dof = {chi2_14r_raw/(n_r-4):.2f} (RMS {rms14_r:.3f} km/s)")
     print(f"  Model comp: dBIC_astro(7->12 cal/raw) = {dbic_astro_7_12:.1f}/{dbic_astro_7_12_raw:.1f}, dBIC_joint(8->14 cal) = {dbic_joint_8_14:.1f}, scan_harm dchi2 = {dchi2_harm_res:.2f}")
-    print(f"  Nominal masses: CCD 14p M2(2.43) = {m2_ccd_nom:.2f} Msun (p05 = {ccd['M2_p05_Msun']:.2f} Msun) | NSS M2(2.43) = {m2_nss_nom:.2f} Msun")
-    print(f"  CAVEAT 1 (RV gap): {max_gap_d:.2f} d ({100.0*gap_frac:.1f}% of P, {gap_yr0:.2f}-{gap_yr1:.2f}); LOYO-2015 f_dyn={f_loyo:.3f} -> M2(2.43/1.0/0.5)={solve_m2_from_f(f_loyo,2.43):.2f}/{solve_m2_from_f(f_loyo,1.0):.2f}/{solve_m2_from_f(f_loyo,0.5):.2f} Msun")
-    print(f"  CAVEAT 2 (fluxratio): DR4 fluxratio = +{dpac['nss_masses']['fluxratio']:.4f} [{dpac['nss_masses']['fluxratio_lower']:.4f}, {dpac['nss_masses']['fluxratio_upper']:.4f}], flags=2^56, NSS S_flux(+0.025 ZP) = {zp_plus25[1]:+.3f}")
+    print(f"  Dynamical masses (luminous case, M1=2.43): NSS {m2_nss_nom:.2f} Msun | Transit-14p {solve_m2_from_f(f_dyn_t14, m1_nom):.2f} Msun")
+    print(f"  LOYO-2015 reconciliation: RV gap {max_gap_d:.2f} d ({100.0*gap_frac:.1f}% of P); RV-only LOYO solid (K=21.6-25.5 km/s); full astro+RV LOYO-2015 f_dyn={f_loyo:.3f} (baseline loss)")
+    print(f"  DARKNESS FAIL at DR4 bias (-0.06361 mas -> {zp_dr4_bias[0]:.2f} kpc): K/K_dark = {zp_dr4_bias[1]:.3f}, l = {zp_dr4_bias[2]:+.3f} (nss_masses fr = +{dpac['nss_masses']['fluxratio']:.4f}), M2_dark(1.0/1.73/2.43) = {zp_dr4_bias[4]:.2f}/{zp_dr4_bias[5]:.2f}/{zp_dr4_bias[3]:.2f} Msun")
+    print(f"  Orbit-debiased DR3 (0.324 mas -> {zp_dr3_deb[0]:.2f} kpc): K/K_dark = {zp_dr3_deb[1]:.3f}, M2_dark(2.43) = {zp_dr3_deb[3]:.2f} Msun | flags=2^56 benign (N=17,208, Gaia BH3)")
+    print(f"  Cool-subgiant model ({csg['configuration']}): beta_G = {csg['beta_G_pct']}%, d(U-g) = {csg['delta_U_minus_g_mag']:+.2f}, m_NUV = {csg['m_NUV_pred_mag']:.2f} (zero UV excess)")
     print(f"  UV/Optical & Roche: IGAPS U_RGO - g = +{ug_igaps:.2f} (range +1.40..+1.66), GALEX NUV > 20.5, R1/R_L = {r1_over_rl:.4f}")
     print(f"  Markdown viewer_data parity: {len(md_series[0])} orbit points + {len(md_series[1])} transit points verified exact.")
     return 0

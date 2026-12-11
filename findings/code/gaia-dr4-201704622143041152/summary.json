@@ -43,9 +43,11 @@
     "gamma_kms": 12.681,
     "parallax_mas": 0.2419,
     "parallax_err_mas": 0.0162,
+    "tentative_parallax_bias_mas": -0.06361,
     "significance": 19.33,
     "gof": 1.172,
     "flags": 72057594037927936,
+    "flags_meaning": "Benign bit 2^56 (TrendSB1, Orbital) long-period provenance flag; N=17,208 AstroSpectroSB1 rows, present on Gaia BH3",
     "astrometric_jitter_mas": 0.0359,
     "fM_rv_msun": 1.9443,
     "f_dyn_msun": 1.9557,
@@ -169,42 +171,104 @@
     },
     "official_nss_lindegren_zp_table": [
       {
+        "label": "raw_nss_deprecated",
         "delta_plx_mas": 0.0,
         "plx_true_mas": 0.2419,
-        "d_kpc": 4.133,
+        "d_kpc": 4.134,
         "a0_au": 3.326,
         "a0_over_a1": 0.892,
+        "K_over_Kdark": 1.121,
         "S_flux_G": 0.071,
+        "l_flux_ratio": 0.076,
         "M2_ast_dark_Msun": 3.76
       },
       {
+        "label": "dr3_l21_plus025",
         "delta_plx_mas": 0.025,
         "plx_true_mas": 0.2669,
-        "d_kpc": 3.746,
-        "a0_au": 3.014,
+        "d_kpc": 3.747,
+        "a0_au": 3.015,
         "a0_over_a1": 0.808,
+        "K_over_Kdark": 1.237,
         "S_flux_G": 0.125,
+        "l_flux_ratio": 0.143,
         "M2_ast_dark_Msun": 3.2
       },
       {
-        "delta_plx_mas": 0.035,
-        "plx_true_mas": 0.2769,
-        "d_kpc": 3.611,
-        "a0_au": 2.905,
-        "a0_over_a1": 0.779,
-        "S_flux_G": 0.144,
-        "M2_ast_dark_Msun": 3.01
-      },
-      {
+        "label": "plus040_stress",
         "delta_plx_mas": 0.04,
         "plx_true_mas": 0.2819,
         "d_kpc": 3.547,
         "a0_au": 2.854,
         "a0_over_a1": 0.765,
+        "K_over_Kdark": 1.307,
         "S_flux_G": 0.153,
+        "l_flux_ratio": 0.181,
         "M2_ast_dark_Msun": 2.93
+      },
+      {
+        "label": "dr4_native_tentative_parallax_bias",
+        "delta_plx_mas": 0.06361,
+        "plx_true_mas": 0.30551,
+        "d_kpc": 3.273,
+        "a0_au": 2.634,
+        "a0_over_a1": 0.706,
+        "K_over_Kdark": 1.416,
+        "S_flux_G": 0.192,
+        "l_flux_ratio": 0.238,
+        "M2_ast_dark_Msun": 2.59
+      },
+      {
+        "label": "orbit_debiased_dr3",
+        "delta_plx_mas": 0.0821,
+        "plx_true_mas": 0.324,
+        "d_kpc": 3.086,
+        "a0_au": 2.483,
+        "a0_over_a1": 0.666,
+        "K_over_Kdark": 1.502,
+        "S_flux_G": 0.218,
+        "l_flux_ratio": 0.279,
+        "M2_ast_dark_Msun": 2.37
       }
-    ]
+    ],
+    "followup_reanalysis_2026_12_11": {
+      "credits": [
+        "@tjayasinghe (PR #448)",
+        "@rpinho (PR #524)"
+      ],
+      "distance_5probe_consensus_kpc": [
+        3.1,
+        3.5
+      ],
+      "local_79star_field_offset_mas": -0.001,
+      "orbit_debiased_dr3_plx_range_mas": [
+        0.324,
+        0.33
+      ],
+      "K_over_Kdark_calibrated_range": [
+        1.3,
+        1.43
+      ],
+      "M2_dark_at_3p1_to_3p5_kpc_Msun": [
+        1.8,
+        2.7
+      ],
+      "loyo_2015_reconciliation": {
+        "rv_only_K_range_kms": [
+          21.6,
+          25.5
+        ],
+        "full_joint_drop2015_fdyn_Msun": 1.151,
+        "cause_of_drop": "Dropping 10 astrometric transits from 2015 shrinks the astrometric baseline from 1690 d to 1325 d"
+      },
+      "cool_subgiant_model": {
+        "configuration": "1.4 Msun NS + 1.6 Msun G8IV/RC",
+        "M2_tot_Msun": 3.0,
+        "beta_G_pct": 14.9,
+        "delta_U_minus_g_mag": -0.01,
+        "m_NUV_pred_mag": 24.48
+      }
+    }
   },
   "extinction": {
     "ebv_true_range": [
@@ -221,7 +285,11 @@
     "logg_err": 0.177,
     "fe_h": -0.375,
     "fe_h_err": 0.106,
-    "M_spec_Msun_range": [
+    "M_spec_Msun_range_at_3p1_to_3p5_kpc": [
+      1.88,
+      2.37
+    ],
+    "M_spec_Msun_range_raw_deprecated": [
       2.24,
       3.21
     ],
@@ -297,7 +365,7 @@
     "nearest_gaia_delta_G": 6.84
   },
   "foregrounded_caveats": {
-    "caveat_1_rv_gap": "703-day (36.6%) RV phase gap (2016.82-2018.75, missing RV max); LOYO Drop-2015 halves f_dyn to 1.151 Msun (M2(2.43)=3.39, M2(1.0)=2.34, M2(0.5)=1.86 Msun). Requires 2-3 new ground RVs.",
-    "caveat_2_fluxratio": "Official DR4 fluxratio = +0.2276 [0.0646, 0.4133] (>3 sigma positive), flags=2^56, astrometric_jitter=0.036 mas, S_flux=+0.125 at +0.025 mas ZP. Requires 1 R>20,000 spectrum to exclude 1.5-1.8 Msun MS+MS pair or cool subgiant at the low-P/low-M1 end."
+    "caveat_1_rv_gap_and_loyo": "703.25-day (36.6%) RV phase gap (2016.82-2018.75); RV-only LOYO is solid (K=21.6-25.5 km/s), while full astro+RV LOYO Drop-2015 drops f_dyn to 1.151 Msun due to astrometric baseline loss (1690 -> 1325 d).",
+    "caveat_2_darkness_failure": "5 independent distance probes (DR4 bias -0.0636 mas, 79 local giants -0.001 mas offset, orbit-debiased DR3 0.324-0.330 mas, 3D dust, GSP-Phot) confirm d=3.1-3.5 kpc, where K/K_dark=1.30-1.43 and fluxratio=+0.2276 fail the dark test (M2_dark=1.8-2.7 Msun). Matches 1.4 Msun NS + 1.6 Msun G8IV/RC (beta_G=14.9%, zero UV excess); flags=2^56 is benign (N=17,208, Gaia BH3). Needs R>20,000 spectrum."
   }
 }
