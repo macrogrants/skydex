@@ -1,0 +1,842 @@
+{
+ "nb_count": {
+  "value": 18,
+  "err": null,
+  "def": "Gaia DR4 sources within 40 arcsec other than the star (neighbours.csv)"
+ },
+ "nb_nearest_sep": {
+  "value": 11.2362,
+  "err": null,
+  "def": "Separation of the nearest other Gaia source, arcsec",
+  "G": 20.12687
+ },
+ "nb_brightest_G": {
+  "value": 16.6839,
+  "err": null,
+  "def": "G of the brightest other source within 40 arcsec",
+  "sep_arcsec": 32.47983
+ },
+ "nb_brightest_within_30": {
+  "value": 17.51082,
+  "err": null,
+  "def": "G of the brightest other source within 30 arcsec",
+  "sep_arcsec": 22.84778,
+  "source_id": "3332449078970941056"
+ },
+ "nb_brightest_within_30_flux_ratio": {
+  "value": 0.09274788182751358,
+  "err": null,
+  "def": "Gaia G flux of that source divided by the star's G flux",
+  "mag_fainter": 2.581739999999998,
+  "bp_rp": 1.44689
+ },
+ "nb_within_20_brighter_than_19": {
+  "value": 0,
+  "err": null,
+  "def": "Other sources within 20 arcsec brighter than G 19"
+ },
+ "star_G": {
+  "value": 14.92908,
+  "err": null,
+  "def": "Gaia DR4 mean G of the star",
+  "bp_rp": -0.47888,
+  "parallax_mas": 6.09453
+ },
+ "star_gaia_dr4_phot_variable_flag": {
+  "value": "VARIABLE",
+  "err": null,
+  "def": "phot_variable_flag of the star in Gaia DR4 (a classifier label; no period or amplitude is given by it)",
+  "ruwe": 0.9095
+ },
+ "star_distance_pc": {
+  "value": 164.08156166267128,
+  "err": null,
+  "def": "1000 / parallax (mas), parsec"
+ },
+ "gaia_n_transits": {
+  "value": 76,
+  "err": null,
+  "def": "Gaia DR4 G transits of the star (time column = BJD_TCB - 2455197.5, so MJD = time + 55197.0)",
+  "usable": 72,
+  "first_date": "2014-09-14",
+  "last_date": "2019-10-11"
+ },
+ "gaia_mean_G": {
+  "value": 14.928461111111112,
+  "err": 0.0013775439626934525,
+  "def": "Mean G of the usable transits",
+  "transit_scatter_mmag": 11.688848128837543
+ },
+ "gaia_120d_bins": {
+  "value": 10,
+  "err": null,
+  "def": "120-day bins with at least 3 usable transits",
+  "max_abs_dev": 0.010638888888887976,
+  "lo": -0.008361111111110375,
+  "hi": 0.010638888888887976
+ },
+ "screen_n": {
+  "value": 301,
+  "err": null,
+  "def": "Number of hot white dwarfs whose ASAS-SN light curves were screened for changes after January 2020 (screened_targets.csv, the target list used by build_tables.py)"
+ },
+ "as_control_stars": {
+  "value": 102,
+  "err": null,
+  "def": "Other screened hot white dwarfs that have a shift on at least one of the five cameras (asassn_blue_controls.csv)"
+ },
+ "as_cameras": {
+  "value": "bC,bG,bk,bo,bs",
+  "err": null,
+  "def": "ASAS-SN g cameras that cover the star in the event season (five units)"
+ },
+ "as_shift_bC": {
+  "value": -0.0661,
+  "err": 0.0144,
+  "def": "Camera bC: median of nightly median g magnitudes in 2022.48-2023.48 minus the same in 2018.0-2022.0; bootstrap error (500 draws)",
+  "n_base": 126,
+  "n_event": 8
+ },
+ "as_shift_bG": {
+  "value": -0.0615,
+  "err": 0.0068,
+  "def": "Camera bG: median of nightly median g magnitudes in 2022.48-2023.48 minus the same in 2018.0-2022.0; bootstrap error (500 draws)",
+  "n_base": 55,
+  "n_event": 29
+ },
+ "as_shift_bk": {
+  "value": -0.0727,
+  "err": 0.0058,
+  "def": "Camera bk: median of nightly median g magnitudes in 2022.48-2023.48 minus the same in 2018.0-2022.0; bootstrap error (500 draws)",
+  "n_base": 90,
+  "n_event": 37
+ },
+ "as_shift_bo": {
+  "value": -0.0581,
+  "err": 0.0145,
+  "def": "Camera bo: median of nightly median g magnitudes in 2022.48-2023.48 minus the same in 2018.0-2022.0; bootstrap error (500 draws)",
+  "n_base": 62,
+  "n_event": 13
+ },
+ "as_shift_bs": {
+  "value": -0.0803,
+  "err": 0.0077,
+  "def": "Camera bs: median of nightly median g magnitudes in 2022.48-2023.48 minus the same in 2018.0-2022.0; bootstrap error (500 draws)",
+  "n_base": 80,
+  "n_event": 22
+ },
+ "as_shift_range": {
+  "value": -0.0581,
+  "err": null,
+  "def": "Smallest-magnitude camera shift (least negative), mag",
+  "most_negative": -0.0803
+ },
+ "as_pct_range": {
+  "value": 5.496973315214548,
+  "err": null,
+  "def": "The same camera shifts as a brightening in flux, percent = 100*(10^(-0.4*shift)-1): smallest",
+  "largest": 7.676269305672756
+ },
+ "as_null_bC": {
+  "value": 0.0016,
+  "err": null,
+  "def": "Camera bC: median shift of the other hot white dwarfs on that camera (at least 8 event nights)",
+  "n": 63,
+  "robust_sd": 0.0072647399999999996,
+  "n_as_bright_as_star": 0,
+  "near_ra_n": 10,
+  "near_ra_median": 0.00295
+ },
+ "as_rel_bC": {
+  "value": -0.06770000000000001,
+  "err": 0.0144,
+  "def": "Camera bC: the star's shift minus the median shift of the other hot white dwarfs"
+ },
+ "as_null_bG": {
+  "value": 0.0019,
+  "err": null,
+  "def": "Camera bG: median shift of the other hot white dwarfs on that camera (at least 8 event nights)",
+  "n": 67,
+  "robust_sd": 0.00785778,
+  "n_as_bright_as_star": 2,
+  "near_ra_n": 11,
+  "near_ra_median": 0.0012
+ },
+ "as_rel_bG": {
+  "value": -0.0634,
+  "err": 0.0068,
+  "def": "Camera bG: the star's shift minus the median shift of the other hot white dwarfs"
+ },
+ "as_null_bk": {
+  "value": -0.0155,
+  "err": null,
+  "def": "Camera bk: median shift of the other hot white dwarfs on that camera (at least 8 event nights)",
+  "n": 65,
+  "robust_sd": 0.0133434,
+  "n_as_bright_as_star": 3,
+  "near_ra_n": 11,
+  "near_ra_median": -0.0269
+ },
+ "as_rel_bk": {
+  "value": -0.0572,
+  "err": 0.0058,
+  "def": "Camera bk: the star's shift minus the median shift of the other hot white dwarfs"
+ },
+ "as_null_bo": {
+  "value": -0.0112,
+  "err": null,
+  "def": "Camera bo: median shift of the other hot white dwarfs on that camera (at least 8 event nights)",
+  "n": 63,
+  "robust_sd": 0.014232959999999998,
+  "n_as_bright_as_star": 4,
+  "near_ra_n": 10,
+  "near_ra_median": -0.0060999999999999995
+ },
+ "as_rel_bo": {
+  "value": -0.0469,
+  "err": 0.0145,
+  "def": "Camera bo: the star's shift minus the median shift of the other hot white dwarfs"
+ },
+ "as_null_bs": {
+  "value": -0.014,
+  "err": null,
+  "def": "Camera bs: median shift of the other hot white dwarfs on that camera (at least 8 event nights)",
+  "n": 71,
+  "robust_sd": 0.0118608,
+  "n_as_bright_as_star": 1,
+  "near_ra_n": 13,
+  "near_ra_median": -0.0158
+ },
+ "as_rel_bs": {
+  "value": -0.0663,
+  "err": 0.0077,
+  "def": "Camera bs: the star's shift minus the median shift of the other hot white dwarfs"
+ },
+ "as_rel_range": {
+  "value": -0.0469,
+  "err": null,
+  "def": "Least negative of the five shifts relative to the null",
+  "most_negative": -0.06770000000000001
+ },
+ "as_neighbour_ctrl_max_abs": {
+  "value": 0.0193,
+  "err": null,
+  "def": "Hot white dwarf Gaia DR4 3348071631670500736, 7.3 deg away, G 13.0, on the same cameras: largest absolute shift",
+  "n_cameras": 5
+ },
+ "as_fw_shift_min": {
+  "value": -0.08349999999999902,
+  "err": null,
+  "def": "Same shift from the flux-weighted nightly means in asassn_nightly.csv: most negative of the five cameras",
+  "least_negative": -0.05569999999999986,
+  "cam_bC": -0.07509999999999906,
+  "cam_bG": -0.05979999999999919,
+  "cam_bk": -0.07305000000000028,
+  "cam_bo": -0.05569999999999986,
+  "cam_bs": -0.08349999999999902
+ },
+ "as_other_seasons_max_abs": {
+  "value": 0.0309500000000007,
+  "err": null,
+  "def": "Largest absolute season shift (median of nightly means against 2018.0-2022.0) of any camera in any other season 2018.48-2026.48 (at least 8 nights)",
+  "n_cells": 32,
+  "cam": "bk",
+  "season": "2024-2025"
+ },
+ "as_other_seasons_over_0p02": {
+  "value": 2,
+  "err": null,
+  "def": "Number of those camera-seasons with an absolute shift above 0.02",
+  "cells": [
+   "bk 2024-2025: +0.031",
+   "bo 2024-2025: +0.029"
+  ]
+ },
+ "as_other_seasons_second_abs": {
+  "value": 0.02880000000000038,
+  "err": null,
+  "def": "Largest absolute season shift once that cell is left out"
+ },
+ "as_last_night": {
+  "value": "2026-11-17",
+  "err": null,
+  "def": "Last ASAS-SN g night in asassn_nightly.csv"
+ },
+ "as_V_last_year": {
+  "value": 2018.9101,
+  "err": null,
+  "def": "Last year of the ASAS-SN V data (camera bc); V is not used for the event"
+ },
+ "ztf_g_shift": {
+  "value": -0.06329999999999991,
+  "err": 0.00403367441639734,
+  "def": "ZTF g: median nightly (star minus comparison ensemble) in 2022.48-2023.48 minus the same in 2018.0-2022.48; bootstrap error (1000 draws)",
+  "n_base": 232,
+  "n_event": 35
+ },
+ "ztf_g_raw_shift": {
+  "value": -0.06080000000000041,
+  "err": null,
+  "def": "ZTF g: the same shift in the star's own magnitudes, no comparison stars"
+ },
+ "ztf_g_ens_shift": {
+  "value": 0.0012,
+  "err": null,
+  "def": "ZTF g: the same shift of the comparison ensemble itself"
+ },
+ "ztf_g_shift_airmass_lt15": {
+  "value": -0.06145000000000067,
+  "err": null,
+  "def": "ZTF g: shift using only nights with airmass below 1.5",
+  "n_base": 191,
+  "n_event": 30
+ },
+ "ztf_g_null_n": {
+  "value": 144,
+  "err": null,
+  "def": "ZTF g: comparison stars (same field 512, CCD 9, quadrant 2, within 1 mag of the star) measured as if each were the target",
+  "sd": 0.004093087809068211,
+  "min": -0.0143,
+  "max": 0.0355,
+  "max_abs": 0.0355,
+  "n_at_least_as_large_as_star": 0,
+  "n_brightened_by_0p027_or_more": 0,
+  "n_abs_over_0p027": 1
+ },
+ "ztf_g_other_seasons": {
+  "value": 0.010499999999998622,
+  "err": null,
+  "def": "ZTF g: largest absolute season shift in the seasons 2018-19 to 2025-26 other than the event (at least 14 nights; season = year.48 to year+1.48; 2025-26 ends with the data on 2025-10-20)",
+  "n_seasons": 7,
+  "lo": -0.005650000000001043,
+  "hi": 0.010499999999998622
+ },
+ "ztf_g_march2018": {
+  "value": -0.04540000000000077,
+  "err": null,
+  "def": "ZTF g: median offset of the nights before 2018.48 (March-April 2018)",
+  "n": 5
+ },
+ "ztf_r_shift": {
+  "value": -0.07950000000000124,
+  "err": 0.002239263606076784,
+  "def": "ZTF r: median nightly (star minus comparison ensemble) in 2022.48-2023.48 minus the same in 2018.0-2022.48; bootstrap error (1000 draws)",
+  "n_base": 256,
+  "n_event": 43
+ },
+ "ztf_r_raw_shift": {
+  "value": -0.07760000000000034,
+  "err": null,
+  "def": "ZTF r: the same shift in the star's own magnitudes, no comparison stars"
+ },
+ "ztf_r_ens_shift": {
+  "value": 0.0019,
+  "err": null,
+  "def": "ZTF r: the same shift of the comparison ensemble itself"
+ },
+ "ztf_r_shift_airmass_lt15": {
+  "value": -0.08035000000000103,
+  "err": null,
+  "def": "ZTF r: shift using only nights with airmass below 1.5",
+  "n_base": 210,
+  "n_event": 33
+ },
+ "ztf_r_null_n": {
+  "value": 391,
+  "err": null,
+  "def": "ZTF r: comparison stars (same field 512, CCD 9, quadrant 2, within 1 mag of the star) measured as if each were the target",
+  "sd": 0.0038227012253988857,
+  "min": -0.0267,
+  "max": 0.0223,
+  "max_abs": 0.0267,
+  "n_at_least_as_large_as_star": 0,
+  "n_brightened_by_0p027_or_more": 0,
+  "n_abs_over_0p027": 0
+ },
+ "ztf_r_other_seasons": {
+  "value": 0.004849999999999355,
+  "err": null,
+  "def": "ZTF r: largest absolute season shift in the seasons 2018-19 to 2025-26 other than the event (at least 14 nights; season = year.48 to year+1.48; 2025-26 ends with the data on 2025-10-20)",
+  "n_seasons": 7,
+  "lo": -0.004450000000000287,
+  "hi": 0.004849999999999355
+ },
+ "ztf_r_march2018": {
+  "value": -0.0052000000000003155,
+  "err": null,
+  "def": "ZTF r: median offset of the nights before 2018.48 (March-April 2018)",
+  "n": 3
+ },
+ "ztf_last_night": {
+  "value": "2025-10-20",
+  "err": null,
+  "def": "Last ZTF night in ztf_nightly.csv"
+ },
+ "ztf_pct_g": {
+  "value": 6.003449977789055,
+  "err": null,
+  "def": "ZTF g shift as a brightening in flux, percent = 100*(10^(-0.4*shift)-1)",
+  "r": 7.596959720768748
+ },
+ "ztf_g_base_air_1p6_2p0": {
+  "value": 0.00569999999999915,
+  "err": null,
+  "def": "ZTF g baseline: median offset of nights at airmass 1.6-2.0 from nights below 1.5",
+  "n": 31
+ },
+ "ztf_g_base_air_gt2": {
+  "value": 0.023050000000001347,
+  "err": null,
+  "def": "ZTF g baseline: median offset of nights at airmass 2.0 or more from nights below 1.5",
+  "n": 6
+ },
+ "ztf_r_minus_g": {
+  "value": -0.016200000000001324,
+  "err": 0.004613548611968711,
+  "def": "ZTF r shift minus g shift (ZTF only; not interpreted in the entry)"
+ },
+ "win_apr_may22_asassn": {
+  "value": -0.03694999999999937,
+  "err": 0.016580959389785443,
+  "def": "WINDOW 2022-04-19 to 2022-05-02 (chosen after looking): ASAS-SN g, mean over all camera-nights of the nightly offset from each camera's own 2018-2022 median; error = standard error of those values",
+  "n_camera_nights": 8
+ },
+ "win_apr_may22_ztf_g": {
+  "value": null,
+  "err": null,
+  "def": "WINDOW 2022-04-19 to 2022-05-02 (chosen after looking): ZTF g, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 0
+ },
+ "win_apr_may22_ztf_r": {
+  "value": null,
+  "err": null,
+  "def": "WINDOW 2022-04-19 to 2022-05-02 (chosen after looking): ZTF r, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 0
+ },
+ "win_aug22_asassn": {
+  "value": -0.05613749999999951,
+  "err": 0.012266645942496553,
+  "def": "WINDOW 2022-08-01 to 2022-08-31 (chosen after looking): ASAS-SN g, mean over all camera-nights of the nightly offset from each camera's own 2018-2022 median; error = standard error of those values",
+  "n_camera_nights": 8
+ },
+ "win_aug22_ztf_g": {
+  "value": null,
+  "err": null,
+  "def": "WINDOW 2022-08-01 to 2022-08-31 (chosen after looking): ZTF g, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 0
+ },
+ "win_aug22_ztf_r": {
+  "value": -0.055575000000000596,
+  "err": 0.004937747058980835,
+  "def": "WINDOW 2022-08-01 to 2022-08-31 (chosen after looking): ZTF r, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 4
+ },
+ "win_winter_asassn": {
+  "value": -0.07228535353535331,
+  "err": 0.0034999827908789513,
+  "def": "WINDOW 2022-09-01 to 2023-04-17 (chosen after looking): ASAS-SN g, mean over all camera-nights of the nightly offset from each camera's own 2018-2022 median; error = standard error of those values",
+  "n_camera_nights": 99
+ },
+ "win_winter_ztf_g": {
+  "value": -0.060645714285714955,
+  "err": 0.002828553443233846,
+  "def": "WINDOW 2022-09-01 to 2023-04-17 (chosen after looking): ZTF g, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 35
+ },
+ "win_winter_ztf_r": {
+  "value": -0.08062307692307791,
+  "err": 0.002618719307183491,
+  "def": "WINDOW 2022-09-01 to 2023-04-17 (chosen after looking): ZTF r, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 39
+ },
+ "win_aug23_asassn": {
+  "value": -0.03320000000000034,
+  "err": 0.015313896194850726,
+  "def": "WINDOW 2023-08-01 to 2023-09-08 (chosen after looking): ASAS-SN g, mean over all camera-nights of the nightly offset from each camera's own 2018-2022 median; error = standard error of those values",
+  "n_camera_nights": 4
+ },
+ "win_aug23_ztf_g": {
+  "value": -0.055200000000001026,
+  "err": null,
+  "def": "WINDOW 2023-08-01 to 2023-09-08 (chosen after looking): ZTF g, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 1
+ },
+ "win_aug23_ztf_r": {
+  "value": -0.055500000000001215,
+  "err": 0.008242009525502005,
+  "def": "WINDOW 2023-08-01 to 2023-09-08 (chosen after looking): ZTF r, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 2
+ },
+ "win_sep23_asassn": {
+  "value": 0.01693333333333295,
+  "err": 0.00990598864884804,
+  "def": "WINDOW 2023-09-09 to 2023-09-25 (chosen after looking): ASAS-SN g, mean over all camera-nights of the nightly offset from each camera's own 2018-2022 median; error = standard error of those values",
+  "n_camera_nights": 3
+ },
+ "win_sep23_ztf_g": {
+  "value": 0.020539999999999024,
+  "err": 0.003731122512794005,
+  "def": "WINDOW 2023-09-09 to 2023-09-25 (chosen after looking): ZTF g, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 5
+ },
+ "win_sep23_ztf_r": {
+  "value": 0.0051599999999989874,
+  "err": 0.010069325747957117,
+  "def": "WINDOW 2023-09-09 to 2023-09-25 (chosen after looking): ZTF r, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 5
+ },
+ "win_oct23_asassn": {
+  "value": -0.03293823529411748,
+  "err": 0.008179440385866954,
+  "def": "WINDOW 2023-10-01 to 2023-10-31 (chosen after looking): ASAS-SN g, mean over all camera-nights of the nightly offset from each camera's own 2018-2022 median; error = standard error of those values",
+  "n_camera_nights": 17
+ },
+ "win_oct23_ztf_g": {
+  "value": -0.024450000000000527,
+  "err": 0.005246239829471712,
+  "def": "WINDOW 2023-10-01 to 2023-10-31 (chosen after looking): ZTF g, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 8
+ },
+ "win_oct23_ztf_r": {
+  "value": -0.053700000000000574,
+  "err": 0.002684761300506173,
+  "def": "WINDOW 2023-10-01 to 2023-10-31 (chosen after looking): ZTF r, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 9
+ },
+ "win_nov23_asassn": {
+  "value": 0.010825806451612886,
+  "err": 0.01081601109838891,
+  "def": "WINDOW 2023-11-03 to 2023-12-31 (chosen after looking): ASAS-SN g, mean over all camera-nights of the nightly offset from each camera's own 2018-2022 median; error = standard error of those values",
+  "n_camera_nights": 31
+ },
+ "win_nov23_ztf_g": {
+  "value": 0.011785714285713464,
+  "err": 0.002650790223861874,
+  "def": "WINDOW 2023-11-03 to 2023-12-31 (chosen after looking): ZTF g, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 7
+ },
+ "win_nov23_ztf_r": {
+  "value": 0.007322222222221342,
+  "err": 0.00514291242186449,
+  "def": "WINDOW 2023-11-03 to 2023-12-31 (chosen after looking): ZTF r, mean nightly offset of the star-minus-ensemble from its 2018-2022.48 median; error = standard error of the nights",
+  "n_nights": 9
+ },
+ "ztf_last_night_before_gap_2022": {
+  "value": "2022-04-18",
+  "err": null,
+  "def": "Last ZTF night in spring 2022, and the last night and offset in each band",
+  "g_date": "2022-04-18",
+  "dm_g": 0.004099999999999326,
+  "r_date": "2022-04-16",
+  "dm_r": 0.0015999999999998238
+ },
+ "ztf_first_night_after_gap_2022": {
+  "value": "2022-08-14",
+  "err": null,
+  "def": "First ZTF night after the 2022 solar gap"
+ },
+ "as_first_night_after_gap_2022": {
+  "value": "2022-08-05",
+  "err": null,
+  "def": "First ASAS-SN g night after the 2022 solar gap"
+ },
+ "ztf_last_bright_night_2023": {
+  "value": "2023-04-17",
+  "err": null,
+  "def": "Last ZTF night in spring 2023 with an offset below -0.04 (in either band)"
+ },
+ "as_last_bright_night_2023_spring": {
+  "value": "2023-05-02",
+  "err": null,
+  "def": "Last ASAS-SN g camera-night in spring 2023 with an offset below -0.04"
+ },
+ "n_nights_ztf_event_season": {
+  "value": 78,
+  "err": null,
+  "def": "ZTF nights (g plus r) in 2022.48-2023.48"
+ },
+ "of_n_comp": {
+  "value": 12,
+  "err": null,
+  "def": "Comparison stars of the star's own ASAS-SN field (asassn_comparison_stars.csv)",
+  "bp_rp_min": 0.8153477,
+  "bp_rp_max": 1.224227,
+  "g_min": 13.845843,
+  "g_max": 14.210098,
+  "sep_deg_max": 0.5638191621432961
+ },
+ "of_event_bC": {
+  "value": -0.0823,
+  "err": 0.0113,
+  "def": "bC: ASAS-SN g, star against the comparison stars of its own field in the same exposures, 2022.48-2023.48 minus 2018.0-2022.0 (error = statistical error and comparison-star scatter in quadrature)",
+  "null_sd": 0.0079,
+  "n_comps_as_large": 0,
+  "comp_max_abs": 0.0114,
+  "camera_nights": 8,
+  "exposures": 21,
+  "ensemble_shift": 0.0068,
+  "no_comparison_shift": -0.0755
+ },
+ "of_event_bG": {
+  "value": -0.0683,
+  "err": 0.0087,
+  "def": "bG: ASAS-SN g, star against the comparison stars of its own field in the same exposures, 2022.48-2023.48 minus 2018.0-2022.0 (error = statistical error and comparison-star scatter in quadrature)",
+  "null_sd": 0.0057,
+  "n_comps_as_large": 0,
+  "comp_max_abs": 0.014,
+  "camera_nights": 29,
+  "exposures": 69,
+  "ensemble_shift": 0.001,
+  "no_comparison_shift": -0.0677
+ },
+ "of_event_bk": {
+  "value": -0.0718,
+  "err": 0.0144,
+  "def": "bk: ASAS-SN g, star against the comparison stars of its own field in the same exposures, 2022.48-2023.48 minus 2018.0-2022.0 (error = statistical error and comparison-star scatter in quadrature)",
+  "null_sd": 0.0137,
+  "n_comps_as_large": 0,
+  "comp_max_abs": 0.0279,
+  "camera_nights": 37,
+  "exposures": 115,
+  "ensemble_shift": -0.0014,
+  "no_comparison_shift": -0.0749
+ },
+ "of_event_bo": {
+  "value": -0.0738,
+  "err": 0.0192,
+  "def": "bo: ASAS-SN g, star against the comparison stars of its own field in the same exposures, 2022.48-2023.48 minus 2018.0-2022.0 (error = statistical error and comparison-star scatter in quadrature)",
+  "null_sd": 0.0144,
+  "n_comps_as_large": 0,
+  "comp_max_abs": 0.0301,
+  "camera_nights": 12,
+  "exposures": 39,
+  "ensemble_shift": 0.005,
+  "no_comparison_shift": -0.069
+ },
+ "of_event_bs": {
+  "value": -0.0817,
+  "err": 0.0189,
+  "def": "bs: ASAS-SN g, star against the comparison stars of its own field in the same exposures, 2022.48-2023.48 minus 2018.0-2022.0 (error = statistical error and comparison-star scatter in quadrature)",
+  "null_sd": 0.0178,
+  "n_comps_as_large": 0,
+  "comp_max_abs": 0.039,
+  "camera_nights": 22,
+  "exposures": 51,
+  "ensemble_shift": 0.0006,
+  "no_comparison_shift": -0.0819
+ },
+ "of_event_combined": {
+  "value": -0.0747,
+  "err": 0.0102,
+  "def": "combined: ASAS-SN g, star against the comparison stars of its own field in the same exposures, 2022.48-2023.48 minus 2018.0-2022.0 (error = statistical error and comparison-star scatter in quadrature)",
+  "null_sd": 0.0097,
+  "n_comps_as_large": 0,
+  "comp_max_abs": 0.0223,
+  "camera_nights": 108,
+  "exposures": 295,
+  "ensemble_shift": 0.001,
+  "no_comparison_shift": -0.0747
+ },
+ "of_comps_as_large_max": {
+  "value": 0,
+  "err": null,
+  "def": "Largest number of the 12 comparison stars, measured as if each were the target, that shift as much as the star (any camera or combined; 0 means none)"
+ },
+ "of_comp_max_combined": {
+  "value": 0.0223,
+  "err": null,
+  "def": "Largest absolute event shift of any of the 12 comparison stars, cameras combined",
+  "per_camera_max": 0.039
+ },
+ "of_ensemble_shift_min": {
+  "value": -0.0014,
+  "err": null,
+  "def": "The comparison ensemble's own level, event minus base, per camera: smallest",
+  "max": 0.0068
+ },
+ "of_after": {
+  "value": 0.0028,
+  "err": 0.0078,
+  "def": "2023.85 onwards minus 2018.0-2022.0, cameras combined, against the comparison stars"
+ },
+ "of_other_seasons_combined_max_abs": {
+  "value": 0.0098,
+  "err": null,
+  "def": "Largest absolute shift of any other combined season 2018-19 to 2025-26 against the comparison stars",
+  "n_seasons": 7,
+  "season": "season 2024-25"
+ },
+ "of_other_seasons_camera_max_abs": {
+  "value": 0.0214,
+  "err": null,
+  "def": "Largest absolute shift of any camera-season with at least 8 nights, other seasons 2018-19 to 2025-26",
+  "n_cells": 32,
+  "cell": "bk season 2024-25"
+ },
+ "of_aprmay2022": {
+  "value": -0.015,
+  "err": 0.0182,
+  "def": "ASAS-SN nights of 2022-04-19 to 05-02 (window chosen after looking) minus 2018.0-2022.0, against the comparison stars, cameras combined",
+  "camera_nights": 8,
+  "cameras": "bG,bk"
+ },
+ "of_win_apr_may22": {
+  "value": -0.015,
+  "err": 0.0182,
+  "def": "WINDOW 2022-04-19 to 2022-05-02 (chosen after looking): ASAS-SN g against the comparison stars, cameras combined, minus 2018.0-2022.0",
+  "n_camera_nights": 8
+ },
+ "of_win_aug22": {
+  "value": -0.0711,
+  "err": 0.0156,
+  "def": "WINDOW 2022-08-01 to 2022-08-31 (chosen after looking): ASAS-SN g against the comparison stars, cameras combined, minus 2018.0-2022.0",
+  "n_camera_nights": 8
+ },
+ "of_win_winter": {
+  "value": -0.075,
+  "err": 0.0104,
+  "def": "WINDOW 2022-09-01 to 2023-04-17 (chosen after looking): ASAS-SN g against the comparison stars, cameras combined, minus 2018.0-2022.0",
+  "n_camera_nights": 98
+ },
+ "of_win_aug23": {
+  "value": -0.0371,
+  "err": 0.0292,
+  "def": "WINDOW 2023-08-01 to 2023-09-08 (chosen after looking): ASAS-SN g against the comparison stars, cameras combined, minus 2018.0-2022.0",
+  "n_camera_nights": 4
+ },
+ "of_win_sep23": {
+  "value": 0.0106,
+  "err": 0.026,
+  "def": "WINDOW 2023-09-09 to 2023-09-25 (chosen after looking): ASAS-SN g against the comparison stars, cameras combined, minus 2018.0-2022.0",
+  "n_camera_nights": 3
+ },
+ "of_win_oct23": {
+  "value": -0.0385,
+  "err": 0.0108,
+  "def": "WINDOW 2023-10-01 to 2023-10-31 (chosen after looking): ASAS-SN g against the comparison stars, cameras combined, minus 2018.0-2022.0",
+  "n_camera_nights": 17
+ },
+ "of_win_nov23": {
+  "value": 0.0031,
+  "err": 0.0114,
+  "def": "WINDOW 2023-11-03 to 2023-12-31 (chosen after looking): ASAS-SN g against the comparison stars, cameras combined, minus 2018.0-2022.0",
+  "n_camera_nights": 30
+ },
+ "of_fine_err_total_min": {
+  "value": 0.0104,
+  "err": null,
+  "def": "Smallest total error among the six fine-structure windows (combined)",
+  "max": 0.0292,
+  "smallest_n_nights": 3
+ },
+ "of_fine_err_total_max_n": {
+  "value": 4,
+  "err": null,
+  "def": "Camera-nights in the window with the largest total error",
+  "second_largest_err_n": 3
+ },
+ "of_fine_max_change": {
+  "value": 0.01496250000000049,
+  "err": null,
+  "def": "Largest absolute difference, over the six fine-structure windows, between the ASAS-SN value against the comparison stars (combined) and the value against each camera's own usual level (section fine structure)"
+ },
+ "nb175_flag": {
+  "value": "VARIABLE",
+  "err": null,
+  "def": "phot_variable_flag of the G 17.5 neighbour in Gaia DR4 (a classifier label)",
+  "source_id": "3332449078970941056",
+  "sep_arcsec": 22.84778,
+  "G": 17.51082,
+  "bp_rp": 1.44689
+ },
+ "nb175_flux_ratio": {
+  "value": 0.09274788182751358,
+  "err": null,
+  "def": "Gaia G flux of the G 17.5 neighbour divided by the star's G flux"
+ },
+ "nb175_factor_needed": {
+  "value": 1.8391467353988542,
+  "err": null,
+  "def": "Factor by which the neighbour must brighten to change the star's blended ASAS-SN flux by the combined event shift, even with all of the neighbour's light in the aperture: 1 + (10^(-0.4*dm) - 1)*(1 + r)/r",
+  "mag": 0.6615409514689923,
+  "dm_used": -0.0747,
+  "at_dm_minus_1sigma": 1.721132764888436,
+  "at_dm_plus_1sigma": 1.9582746178797628
+ },
+ "nb175_factor_check_unity": {
+  "value": 1.0,
+  "err": null,
+  "def": "Check of the formula: no change in the blend needs a factor of 1"
+ },
+ "nb175_factor_check_back": {
+  "value": -0.07470000000000002,
+  "err": null,
+  "def": "Check of the formula: the blend change that factor gives back (equals the combined event shift)",
+  "expected": -0.0747
+ },
+ "nb175_ztf_g_shift": {
+  "value": -0.015460000000000917,
+  "err": 0.010068795034660403,
+  "def": "G 17.5 neighbour, ZTF g: median nightly magnitude in 2022.48-2023.48 minus 2018.0-2022.48 (catflags 0); bootstrap error (1000 draws, seed 3)",
+  "n_base": 228,
+  "n_event": 34
+ },
+ "nb175_ztf_g_season_range": {
+  "value": 0.18871000000000038,
+  "err": null,
+  "def": "G 17.5 neighbour, ZTF g: largest minus smallest season median (seasons split at year + 0.48, at least 10 nights)",
+  "n_seasons": 8,
+  "lo": 18.30469,
+  "hi": 18.4934
+ },
+ "nb175_ztf_r_shift": {
+  "value": -0.0014049999999983243,
+  "err": 0.0067451667737704465,
+  "def": "G 17.5 neighbour, ZTF r: median nightly magnitude in 2022.48-2023.48 minus 2018.0-2022.48 (catflags 0); bootstrap error (1000 draws, seed 3)",
+  "n_base": 252,
+  "n_event": 43
+ },
+ "nb175_ztf_r_season_range": {
+  "value": 0.16131499999999832,
+  "err": null,
+  "def": "G 17.5 neighbour, ZTF r: largest minus smallest season median (seasons split at year + 0.48, at least 10 nights)",
+  "n_seasons": 8,
+  "lo": 17.339365,
+  "hi": 17.50068
+ },
+ "alerts_n": {
+  "value": 43,
+  "err": null,
+  "def": "ZTF alerts at the star's position (ztf_alerts.csv; from the ALeRCE objects ZTF22abpzqpv and ZTF18acxnygw, each alert counted once)",
+  "nights": 32,
+  "n_g": 12,
+  "n_r": 31
+ },
+ "alerts_n_positive": {
+  "value": 43,
+  "err": null,
+  "def": "Alerts brighter than the ZTF reference image (isdiffpos = 1)",
+  "n_negative": 0
+ },
+ "alerts_first": {
+  "value": "2022-09-20",
+  "err": null,
+  "def": "Date of the first alert",
+  "last": "2023-10-24"
+ },
+ "alerts_in_event_window": {
+  "value": 41,
+  "err": null,
+  "def": "Alerts inside 2022.48-2023.48",
+  "after": 2,
+  "dates_after": "2023-08-17 2023-10-24"
+ },
+ "alerts_offset_arcsec": {
+  "value": 1.1733430015648647,
+  "err": null,
+  "def": "Offset of the median alert position from the star's position at the alert dates (Gaia DR4 position and proper motion, epoch 2017.5), arcsec",
+  "east": 0.5183763146018535,
+  "north": -1.0526251924503072,
+  "median_of_single_alert_offsets": 1.149207783614799
+ }
+}

@@ -1,0 +1,49 @@
+# Files for WD 0618+134 (WD J0620+1324, Gaia DR4 3332449083268903296)
+
+The entry text is `../../wd-0618-134.md`. Sign convention everywhere: magnitudes, positive = fainter, so the brightening is negative. Year = 2000.0 + (mjd - 51544.5)/365.25.
+
+Run, in this folder, with no network, in this order:
+
+    uv run --with numpy --with pandas python quoted_numbers.py                 # prints every quoted number, writes numbers.json
+    uv run --with numpy --with pandas --with matplotlib python make_figure.py  # writes ../../assets/wd-0618-134/brightening.png
+
+Both read only the CSV files listed here. `quoted_numbers.py` and `make_figure.py` do not import anything from this folder.
+
+## Windows used
+
+- Baseline: 2018.0 to 2022.0 for ASAS-SN, 2018.0 to 2022.48 for ZTF (ZTF starts in 2018 March). Event: 2022.48 to 2023.48 (about 2022 June to 2023 June).
+- The event window was fixed before the ZTF and comparison-star tests were run, but the star came out of a screen of 301 hot white dwarfs in ASAS-SN, so the ASAS-SN result alone carries a look-elsewhere penalty.
+- The calendar windows in the "fine structure" part of `quoted_numbers.py` (April-May 2022, August 2022, September 2023, October 2023, ...) were chosen after looking at the nightly values and are labelled that way.
+
+## Data tables
+
+- `asassn_nightly.csv`: the star's ASAS-SN nightly means, one row per camera, band and night. Quality-0 rows of the Sky Patrol V3 light curve only; night = floor(MJD); the mean is flux-weighted (weights 1/flux_err^2) and converted back to a magnitude with the zero point of the file's flux column; `mag_err` is the formal error of that mean; `n_exp` is the number of exposures. Bands: g (cameras bC, bG, bk, bo, bs, 2018-04 to 2026-11) and V (camera bc, to 2018-12). Columns: camera, band, night_mjd, mjd, year, mag, mag_err, n_exp.
+- `asassn_blue_controls.csv`: for each of the five g cameras, the shift of the star and of every other screened hot white dwarf that is observed by that camera: median of the nightly median g magnitudes in 2022.48-2023.48 minus the same in 2018.0-2022.0 (at least 10 baseline and 3 event nights), with a bootstrap error (500 draws, seed 1) and the night counts. `is_target` is 1 for the star. This is the null of other hot white dwarfs on the same cameras. Columns: gaia_id (text), ra, dec, gaia_g, bp_rp, camera, shift, err, n_nights_base, n_nights_event, is_target.
+- `ztf_nightly.csv`: the star's ZTF g and r nightly values (field 512, CCD 9, quadrant 2; catflags 0; night = floor(MJD); nightly median magnitude `mag_raw` and median `airmass`) and `ens`, the median over same-quadrant comparison stars of each star's nightly magnitude minus its own median (only nights with at least 10 comparison stars). `dmag` = `mag_raw` - `ens` is the differential magnitude (its zero point is arbitrary; only differences are used). Comparison stars: same field, CCD and quadrant, ZTF median magnitude within 1 mag of the star's, at least 200 epochs, the star itself excluded (144 stars in g, 391 in r).
+- `ztf_comparison_null.csv`: every comparison star measured as if it were the target (against the median of the others), same windows: `shift` = median in 2022.48-2023.48 minus median in 2018.0-2022.48 (at least 50 baseline and 10 event nights). Columns: band, oid (ZTF object id), median_mag, n_nights_base, n_nights_event, shift.
+- `asassn_ownfield_comparison.csv`: the star against the 12 own-field comparison stars, 2022.48-2023.48 minus 2018.0-2022.0, per g camera and cameras combined (inverse-variance weights). Error = statistical error and the sd of the 12 comparison stars (each measured as if it were the target against the other 11) in quadrature. Also: comparison stars as large (of 12), the largest comparison-star shift, camera-nights and exposures, the comparison ensemble's own shift, the star's shift with no comparison stars, the 2023.85-onwards shift, the largest other-season shift, the April-May 2022 shift, and the factor the G 17.5 neighbour would have to brighten by (all of its light assumed in the ASAS-SN aperture).
+- `asassn_ownfield_windows.csv`: the same statistic for every window (`Q1 EVENT`, `Q2 AFTER` = 2023.85 onwards, the seasons 2018-19 to 2026-27 as year+0.48 to year+1.48, and the calendar windows `Q3 ...` chosen after looking), per camera and combined. Columns: window, lo, hi (years), camera, value (mag), err_total, err_stat, null_sd, n_null_as_extreme (comparison stars at least as large in magnitude, of 12), n_nights, n_exp. Seasons with too few nights are absent for a camera. All against 2018.0-2022.0.
+- `asassn_comparison_stars.csv`: the 12 comparison stars (Gaia DR4 id as text, ra, dec, G, BP-RP, separation from the star in degrees). The ASAS-SN light curves of the star and of these 12 are what `asassn_ownfield.py` needs.
+- `ztf_neighbour_nightly.csv`: ZTF g and r nightly median magnitudes of the G 17.5 neighbour (Gaia DR4 3332449078970941056, 22.8 arcsec away; ZTF object ids 512109200002520 in g and 512209200003945 in r), catflags 0, night = floor(MJD + 0.5). Columns: band, night_mjd, year (from the mean MJD of the night's exposures), mag, n_exp. No shipped script writes it; it is those nightly medians taken from the ZTF light curves of the same quadrant (`comp_lc.parquet`, see `build_tables.py --ztf-raw`).
+- `ztf_alerts.csv`: the 43 ZTF alerts at the star's position, from the public ALeRCE broker (objects ZTF22abpzqpv and ZTF18acxnygw; an alert listed under both is one row). Columns: candid (alert id, text), mjd, date, band, isdiffpos (1 = brighter than the reference image), magpsf and sigmapsf (magnitude of the difference flux and its error), ra, dec (alert position), rb (real/bogus score), alerce_objects. Retrieved 2026-12-10. Listed for completeness; the alerts are not used as evidence (see the entry, "Left out").
+- `gaia_dr4_epoch.csv`: the 76 Gaia DR4 G transits of the star (time_tcb_d = BJD_TCB - 2455197.5, so MJD = time + 55197.0; G, BP, RP magnitudes; flux/error; number of CCD transits; field of view; `g_ok` = 1 for the 72 usable transits under the project's quality rule). Read as text: source_id, transit_id.
+- `neighbours.csv`: the star and the 18 other Gaia DR4 sources within 40 arcsec (position, G, BP-RP, parallax, proper motion, RUWE, variability flag, separation). Read the ids as text.
+- `screened_targets.csv`: the 301 hot white dwarfs (Gaia BP-RP -0.60 to -0.30) whose ASAS-SN light curves were screened, the star among them; the `--pilot-targets` input of `build_tables.py`. Columns: gid (Gaia id, text), WDJ_name, ra, dec, phot_g_mean_mag, bp_rp.
+- `numbers.json`: every quoted quantity with its value, error and definition (made by `quoted_numbers.py`).
+
+## Scripts
+
+- `quoted_numbers.py`: see above.
+- `make_figure.py`: the figure. Each series is an offset from its own usual level (ZTF g and r from the median nightly differential 2018.0-2022.48; each ASAS-SN camera from the median of its nightly means 2018.0-2022.0). Top panel: ZTF 30-day means (at least 3 nights), ASAS-SN 60-day means of all camera-nights (at least 4), with standard errors. Bottom panel: ZTF nights, ASAS-SN 15-day means (at least 2); grey bands are stretches of more than 45 days with no night from either survey.
+- `asassn_ownfield.py`: regenerates `asassn_ownfield_comparison.csv` and `asassn_ownfield_windows.csv` from the 13 raw Sky Patrol V3 csv light curves (`--lc-dir`, files named `<gaia id>.csv`; `--stars asassn_comparison_stars.csv`). It needs raw light curves that are not shipped, so it cannot be run from this folder alone; its docstring states the statistic. Run with `uv run --with numpy --with pandas python asassn_ownfield.py --lc-dir LC --stars asassn_comparison_stars.csv`. Bootstrap seeded; the shipped tables were reproduced from it (values to 0.0001 mag).
+- `build_tables.py`: how the tables were made from the public light curves. It needs the raw files, which are not shipped: the 301 ASAS-SN Sky Patrol V3 light curves, the ZTF light curves, and the project's copy of the Gaia DR4 epoch photometry (loader `wdsweep.dr4io`). Its docstring lists the inputs and arguments.
+
+## How the light curves were obtained
+
+- ASAS-SN: Sky Patrol V3 (https://asassn-v3.ifa.hawaii.edu), light curves by Gaia id, downloaded on 2026-12-10, release 85548276addd484b. Quality-0 rows only. Citation requested in the file header: Shappee et al. 2014, ApJ, 788, 48; Kochanek et al. 2017, PASP, 129, 104502; Shappee et al., in prep. (the Sky Patrol V3 paper); give the release number. ASAS-SN is supported by the Gordon and Betty Moore Foundation, the Alfred P. Sloan Foundation and the U.S. National Science Foundation (see the acknowledgement line in the light-curve header). The 12 comparison stars of the star's own ASAS-SN field (BP-RP 0.8 to 1.2, G 13.8 to 14.2, within 0.6 degrees) were downloaded the same way, quality-0 rows only, and measured in the same exposures; their light curves are not shipped either. The ASAS-SN null therefore has two parts: those 12 stars (same field, same exposures) and other hot white dwarfs on the same cameras (`asassn_blue_controls.csv`).
+- ZTF: public data release light curves from the NASA/IPAC Infrared Science Archive (IRSA), retrieved 2026-12-10: the star's own light curve (g, r) by position, and the light curves of the stars of the same field, CCD and quadrant. ZTF is described in Bellm et al. 2019 (PASP, 131, 018002) and Masci et al. 2019 (PASP, 131, 018003).
+- Gaia DR4 epoch photometry: read from the public Gaia file server. Neighbours: a cone query of `gaiadr4.gaia_source`.
+
+## Not included
+
+No raw light curves. No ZTF alert image cutouts (the alerts are listed in `ztf_alerts.csv` but not used as evidence; their offset from the star and their size are not understood). No TESS data (the star is too crowded in TESS to test a change of this size).
