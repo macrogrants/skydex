@@ -1,0 +1,177 @@
+PROPER-MOTION SEARCH: RULES FIXED BEFORE ANY DISPLACEMENT WAS COMPUTED
+Written 2026-12-11 (UTC evening). At the time of writing the only things looked at were: the S/N-magnitude table of one
+Roman F158 exposure catalogue, the self-calibration residuals of the Roman master catalogue (3.3 mas per detection for bright
+point sources), three sample rows and the column list of the ACS catalogue, the MAST list of ACS observation dates, and the
+Skydex index listing for the COSMOS field. No Roman-minus-earlier-epoch displacement had been computed.
+Implementation: code/pm/ (constants in 04_pm_match.py). Amendments go at the bottom with date and reason.
+
+FIELD A (primary): COSMOS, Roman program 1049 (F062, F158; 2026-10-24, 11-12, 12-08) against the HST ACS F814W catalogue
+(Leauthaud et al. 2007, IRSA table acs_iphot_sep07; observations 2003-10 to 2005-11; epoch of each source = date of its ACS
+pointing from MAST). Baseline about 22 yr. The two epochs are in DIFFERENT bands (F814W against F062/F158).
+Other fields (Euclid, ground-based first epochs) use the same rules with the first-epoch catalogue's own star/galaxy
+classifier; the band mapping and class boundaries for each are to be written here as an amendment before that field's
+displacements are inspected.
+
+1. ROMAN MASTER CATALOGUE (03_roman_master.py)
+   Per-exposure catalogue rows with psf_flux/psf_flux_err >= 5; friends-of-friends link 0.15"; per (exposure, detector) linear
+   self-calibration on bright point sources; weighted mean PSF-fit position (weights saturate at S/N 100).
+   Used objects: detected in >= 2 exposures AND in >= 2 Roman epochs (where the position was observed in >= 2 epochs),
+   never more than one row per exposure (n == nexp), median distance from a detector edge >= 15 px.
+   "Point-like in Roman": fraction of rows flagged is_extended <= 0.5 AND median sharpness and median FWHM inside the 1st-99th
+   percentile range of Gaia DR3 stars that have Gaia proper motions, measured in the same master catalogue.
+
+2. FRAME TIE
+   Reference objects: ACS mu_class = 1 (galaxy), SExtractor flags = 0, 20 <= mag_auto <= 24.5, flux_radius below the median of
+   that set ("compact"), matched one-to-one to a Roman object (>= 4 exposures) within 0.3" after removal of the field-median
+   offset. For every target: the nearest up-to-60 reference galaxies from the SAME ACS pointing within 60" (>= 15 required,
+   the target itself excluded), 3-sigma-clipped mean of (Roman - ACS) is the local frame offset; its standard error is carried.
+   Proper motion = (Roman - ACS - local offset) / (t_Roman - t_ACS); it is relative to galaxies, i.e. absolute.
+
+3. NOISE FLOOR AND SIGNIFICANCE
+   sigma_1D(mag) = robust (MAD) per-axis scatter of the leave-one-out displacement of the compact reference galaxies in
+   0.5-mag bins of F814W, interpolated. (This overestimates the noise of point sources and is used for them on purpose.)
+   Significance S = |displacement| / sqrt(sigma_1D(mag)^2 + tie_error^2). "Significant" means S >= 5.
+
+4. MATCHING
+   Default channel: Roman object and ACS source are mutual nearest neighbours within 1.0" (after the field-median offset).
+   Wide channel (motions that break the default radius): Roman point-like objects with NO ACS source of any class within 1.0",
+   paired with ACS sources (mu_class = 2, or mag_auto > 24.5 with flux_radius below the reference-galaxy median) that have NO
+   Roman object within 1.0", separation 1.0"-8.0" (45-360 mas/yr), pairing unique within 8" on both sides, colour
+   -1 <= F814W - F158 <= 6 (or the same range in F814W - F062 if F158 is missing). Each such pairing is a hypothesis; it
+   counts as a candidate only if the number found exceeds the mean of the shifted-catalogue control (rule 6b) and an
+   intermediate-epoch position (HSC / UltraVISTA / COSMOS2020 / JWST) falls on the track.
+
+5. REJECTION RULES (each counted separately)
+   R1 blend / close pair: another ACS source (any class) within 1.5" of the ACS position, or another Roman object within 1.5"
+      of the Roman position, or ACS SExtractor flags != 0.
+   R2 saturation: ACS flag bit 4, or brighter than the magnitude at which Gaia stars leave the unit-slope relation in the
+      positive control (to be read off the Gaia control plot, bright end only, and written here before the survivors are listed).
+   R3 edges: Roman median edge distance < 15 px; ACS source within 100 ACS pixels (3") of the extreme x/y of its pointing's sources.
+   R4 bright-star vicinity (spikes, halos, persistence of saturated stars): within 60"/25"/10"/4" of a Gaia star with
+      G < 12 / 12-14 / 14-16 / 16-18 (the star itself excepted).
+   R5 Solar System: not applicable by construction (>= 2 Roman epochs at one position within 0.15"); objects seen in one
+      Roman epoch only are not used.
+   R6 wavelength-dependent centroid: proper motions from the F062-only and F158-only Roman positions must agree within
+      3 sigma (per-axis, using sigma_1D of each); objects seen in one filter only are kept but labelled.
+   R7 Roman-internal consistency: the displacement between the first and last Roman epoch must not exceed 4 sigma of the
+      Roman epoch-position scatter after subtracting the long-baseline motion (0.12 yr x proper motion).
+
+6. CONTROLS
+   a. Galaxies: rules 3-5 applied to ACS mu_class = 1 objects (compact reference set, leave-one-out). Report the number with
+      S >= 5 next to the number of stars.
+   b. Chance pairings: the ACS catalogue shifted by 20" to N, S, E, W; default and wide channels rerun; counts reported.
+   c. Positive control: Gaia DR3 stars with proper motions (RUWE < 1.4, 5-parameter or 6-parameter solutions): slope, offset,
+      scatter of recovered against Gaia motion per axis, and outliers (> 5 sigma of the combined errors), listed.
+   d. Null control: objects classed as quasars (Gaia DSC quasar probability > 0.9, or SIMBAD QSO/AGN point sources) must show
+      no significant motion.
+
+7. CANDIDATE CLASSES (stars: Roman point-like AND ACS mu_class = 2 in the default channel; S >= 5; survive R1-R7)
+   Colour c = F814W(mag_auto, AB) - F158(PSF, AB). Reduced proper motion H = F814W + 5 log10(mu / arcsec/yr) + 5.
+   Main-sequence reference M_F814W(c), solar metallicity, piecewise linear (approximate, from standard dwarf tables):
+     c:        -0.14  0.12  0.57  0.89  1.02  1.30  1.57  1.97  2.22  2.60  3.30  4.00
+     M_F814W:   4.5   5.4   6.5   7.6   8.5  10.4  11.4  12.6  13.7  14.5  15.6  17.5
+   HPM  high proper motion: mu >= 100 mas/yr, any colour.
+   WD   white-dwarf candidate: c < 2.0 and H > M_F814W(c) + 12.0 (a main-sequence star 1.5 mag below the solar sequence would
+        need a tangential velocity above 600 km/s).
+   FAST fast halo-star-or-white-dwarf: c < 2.0 and M_F814W(c) + 10.1 < H <= M_F814W(c) + 12.0 (solar-sequence tangential
+        velocity above 500 km/s). Listed, not individually vetted unless few.
+   UCD  ultracool-dwarf candidate: c >= 2.8 (about M8 and later). Significant motion separates these from compact red galaxies.
+   Objects in none of these classes are ordinary stars with measured motions; they go to the proper-motion table only.
+   All candidates are then checked against Gaia DR3, SIMBAD, CatWISE2020 (motions), known brown-dwarf / white-dwarf catalogues
+   and the Skydex index (including the COSMOS-Web brown-dwarf entry cosmos2025-665004), and verified with an intermediate epoch.
+
+8. INJECTION
+   Real point sources of the star sample get their ACS position displaced by a known vector (0-360 mas/yr x baseline, random
+   direction) inside the real ACS catalogue (the source is moved; everything else stays); matching, tie, rejection and
+   selection are rerun. Efficiency is reported against motion and magnitude, including motions beyond the 1.0" default radius.
+
+AMENDMENTS
+[A1, 2026-12-11, before any displacement was computed] Rule 1 "point-like in Roman" is changed to: fraction of rows flagged
+  is_extended <= 0.5 AND 0.5 <= median sharpness <= 1.1. The FWHM criterion is dropped. Reason: a morphology-only table of
+  ACS-classified stars (no positions compared) showed the catalogue FWHM of stars falling steadily with magnitude (0.44 at
+  F814W 18 to 0.21 at F814W 25), so the 1st-99th percentile range of Gaia stars (all brighter than G 21) would have removed
+  nearly every star fainter than F814W 21. With the new rule 96-100% of ACS stars and 3-50% of compact ACS galaxies pass.
+[A2, 2026-12-11, before any displacement was computed] Rule R6 is implemented with the Roman-internal errors of the two
+  per-filter positions (scatter over exposures / sqrt(n), floor 2 mas), not sigma_1D of the galaxy noise model, because the
+  ACS position and the tie are common to both filters and cancel in the difference. Rule R3 "ACS edge" is implemented as
+  distance < 100 ACS pixels from the convex hull of the pointing's sources (the data edge of an unrotated tile is not its
+  pixel extreme). ACS pointings whose epoch could not be assigned unambiguously (no MAST F814W observation within 60" of the
+  pointing centre, or observations spread over more than 30 d) are flagged and their objects not used (rule "E").
+[A3, 2026-12-11, after the first run; only the cut-flow counts, the noise table and the Gaia control table had been seen, no
+  individual object] R2 saturation limit: F814W(mag_auto) < 16.5 is treated as saturated in ACS. In the Gaia control the
+  per-axis scatter of (recovered - Gaia) motion is 0.35-0.6 mas/yr for G 16-20 and rises to 1.1 (G 15), 1.8 (G 14) and
+  5.8 mas/yr (G 13) along x. The ACS SExtractor saturation bit is never set in this catalogue, so the magnitude is the rule.
+[A4, same time] Noise model beyond the reference range. Rule 3 as written would extrapolate sigma_1D flat beyond F814W 24.5
+  and understate the noise of the faintest objects. The table is extended to F814W 26.5 with compact galaxies (same
+  flux_radius limit, flags = 0, matched within 0.3", rule-1 objects) that are too faint to be reference galaxies.
+[A5, same time] Roman-side noise term. A blue star is fainter in F158 than a galaxy of the same F814W, so the galaxy table can
+  understate its Roman centroid noise. sigma_1D for every object now also includes, in quadrature, the Roman per-epoch
+  position error at the object's Roman magnitude (empirical first-to-last-epoch scatter of point sources / sqrt(2), no
+  reduction for the number of epochs). This double-counts Roman noise for typical galaxies and is conservative.
+[A6, same time] Null control 6d uses the Chandra COSMOS Legacy counterpart table (IRSA cosmos_chandraxid) objects with a
+  spectroscopic redshift > 0.1, split into ACS point-like (mu_class = 2) and others, because Gaia has too few quasars here.
+[A7, 2026-12-11, after the first wide-channel run; only its counts had been seen (41 real pairings against 13-19 in six
+  shifted controls, 1 against 0 with an ACS star-class partner), no individual pairing] Wide channel redefined. As written,
+  rule 4 admitted every compact ACS source fainter than 24.5 as a partner: 752,892 "ACS orphans", about 7 inside each 8"
+  circle, so the uniqueness requirement made the channel almost blind. New rule: the ACS partner must be star class
+  (mu_class = 2; 12,490 orphans); uniqueness within 8" is with respect to star-class ACS orphans and Roman point-like
+  orphans; photometric consistency replaces the broad colour window: with both Roman filters, F814W must lie within 0.5 mag
+  of the stellar-locus prediction from (F062 - F158) (median relation of clean default-channel stars, MAD 0.05-0.09 mag);
+  with F158 only, 0.3 <= F814W - F158 <= 6; with F062 only, -1 <= F062 - F814W <= 1.5. Controls: the ACS orphan list
+  shifted by 20" in six directions. Roman orphans in bright-star vicinity (R4) or with a Roman neighbour within 1.5" are
+  excluded before pairing.
+[A8, 2026-12-11, written before any Euclid-Roman displacement was computed] FIELD B: Roman program 1062 (RA 58.9, Dec -49.4;
+  F062 F087 F106 F129 F158 F184; 2026-09-29 and 2026-10-11) against the Euclid Q1 MER catalogue (IRSA euclid_q1_mer_catalogue;
+  one Euclid visit, date per MER tile from the VIS frames listed in the Q1 tile association table). Baseline about 2.1 yr.
+  Bands differ (Euclid VIS 0.55-0.90 um detection positions against Roman six-filter mean positions).
+  Same rules 1-6 with these substitutions:
+  - first-epoch position: MER ra, dec; magnitude m1 = 23.9 - 2.5 log10(flux_detection_total / uJy);
+  - star class: point_like_prob >= 0.7; galaxy class: point_like_prob <= 0.1; flags bad: spurious_flag != 0 or
+    det_quality_flag != 0 or deblended_flag != 0 (the flag frequencies are checked first; if a flag removes more than half of
+    Gaia stars it is dropped and that is recorded here); reference galaxies 20 <= m1 <= 24.0, "compact" = MER fwhm below the
+    median of that set; tie within the same MER tile;
+  - Roman point-like as in A1; Roman rule 1 with both Roman epochs (12 days apart);
+  - R2 saturation limit read from the Gaia control as in A3; R3 uses the Roman edge only; R6 compares the mean position in
+    filters bluer than 1.2 um (F062, F087, F106) with that in the redder ones (F129, F158, F184); R7 is not applied (12 days);
+  - default channel only (1.0" corresponds to about 470 mas/yr); faster motions are not searched;
+  - noise term A5 is kept.
+  Candidate classes (S >= 5, clean, no Gaia DR3 proper motion): HPM mu >= 100 mas/yr; BLUE m1 - F158 < 0.5 (white-dwarf
+  like); RED m1 - F158 >= 3.0 (ultracool like). Every candidate must pass a third-epoch test before being listed as a
+  candidate: an earlier ground-based position (DES DR2 / Legacy Surveys DR10 / NSC DR2, mean epochs 2014-2019) displaced
+  from the Euclid position against the direction of motion by an amount consistent with the motion.
+  Control 6b uses the orphan-shift estimate (09_cosmos_chance_default.py logic); the null control 6d uses galaxies only
+  (no spectroscopic quasar list was assembled for this field).
+[A9, 2026-12-11, AFTER the COSMOS survivor lists had been seen] Listing rule for COSMOS candidates tightened; nothing is
+  added, objects are only removed. Reason: the galaxy control puts 147 of 11,287 clean compact galaxies in the "WD" class
+  at S >= 5 (non-Gaussian tails of galaxy centroids), so S alone does not protect faint slow objects whose ACS star class
+  may be wrong. From now on an object is listed as a candidate only if it also passes one independent epoch test:
+  (i) COSMOS2020 position on the track (needs a displacement >= 0.3 arcsec, i.e. >= 13 mas/yr), or
+  (ii) a Hubble Source Catalog v3 detection taken more than 1 yr from the COSMOS ACS epoch whose HST-only motion agrees
+       with the long-baseline motion within 4 mas/yr.
+  Objects that pass neither stay in the tables with the flag "unverified". The white-dwarf class is also split (seen in
+  the colour distribution of the class, before individual objects were inspected): tier A = F814W-F158 < 0.3, or
+  g-i < 1.0 with a subdwarf interpretation needing > 1200 km/s; tier B = redder, where a halo subdwarf is not excluded.
+  Tier B is tabulated but not listed as candidates.
+[A8a, 2026-12-11, after the flag-frequency and morphology tables of the Euclid catalogue, before any displacement]
+  - Euclid observation dates: IRSA's plane table carries no times; dates read from VIS frame headers: all 12 observations
+    feeding the 13 MER tiles were taken on 2024-09-05/06 (MJD 60558.68 to 60559.74). Baseline to Roman 2.07-2.10 yr.
+  - det_quality_flag != 0 holds for 77% of Gaia stars and deblended_flag != 0 for 69%: both are dropped as rejection flags,
+    as the rule in A8 prescribes. spurious_flag (0% of Gaia stars, 6% of all sources) is kept.
+  - The MER "fwhm" column is 1.27-1.30 for every source (not a size); "compact" for reference galaxies is redefined as
+    mumax_minus_mag below the median of the 20 <= m1 <= 24 galaxy set.
+  - point_like_prob is empty for 174,010 of 624,594 sources (all fainter than about m1 = 25): the star sample ends there.
+[A8b, 2026-12-11, after the first pass of field B: noise table, Gaia table and cut-flow counts seen, no object inspected]
+  - R2 saturation limit for field B: m1 < 17.0. The Gaia table shows no loss of accuracy down to G 17 (per-axis scatter of
+    the motion difference 4.1-4.6 mas/yr in every bin from G 17 to 20) and no star-class Gaia star brighter than G 17 survives.
+  - Seen in the counts and recorded, rule unchanged: the galaxy scatter (15-32 mas per axis, i.e. 7-15 mas/yr over 2.08 yr)
+    is 2-4 times the stellar scatter (4.1 mas/yr against Gaia), so S >= 5 against the galaxy scatter corresponds to roughly
+    40-75 mas/yr; and the galaxy control gives 28 of 3,217 clean galaxies at S >= 5 against 15 of the clean stars without
+    a Gaia motion, so the third-epoch test of A8 decides, as written.
+  - Data Lab (DES DR2, NSC DR2, Legacy Surveys DR10 tables) returned database connection errors on 2026-12-11; the
+    third-epoch position is taken from the Legacy Surveys DR10 catalogue served by the Legacy Surveys viewer, if reachable.
+[A8c, 2026-12-11, written into 22_euclid_third_epoch.py before that test was run; copied here afterwards]
+  Third-epoch criterion for field B: Legacy Surveys DR10 position at the mean of mjd_min and mjd_max; "on track" if it is
+  nearer to the position predicted from the Euclid-Roman motion than to the Euclid position and within
+  max(0.10 arcsec, 0.35 x expected displacement) of the prediction; informative only if the expected displacement is
+  >= 0.15 arcsec. Controls run with the same criterion: S >= 5 Gaia stars (positive) and S >= 5 compact galaxies (negative).
+  Not done in field B: injections, the wide channel, and a blind recovery of catalogued non-Gaia objects.
