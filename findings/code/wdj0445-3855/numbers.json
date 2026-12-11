@@ -1,0 +1,1171 @@
+{
+ "_readme": "Sign: offset in mag, positive = fainter. Each instrument is relative to its own pre-fade level. Epoch = decimal year. Every value is computed from the CSV files in this folder by quoted_numbers.py.",
+ "gaia_dr4": {
+  "n_transits": 89,
+  "n_transits_usable_G": 89,
+  "n_visits": 55,
+  "first_transit": "2014-09-19",
+  "last_transit": "2020-01-03",
+  "phot_variable_flag_dr4": {
+   "value": "VARIABLE",
+   "err": null,
+   "def": "phot_variable_flag of the star in the Gaia DR4 source table (gaia_dr4_source.csv)"
+  },
+  "gaia_refocus": {
+   "value": "2017-07-11",
+   "err": null,
+   "def": "Date of the Gaia refocus (constant taken from the Gaia mission record; not derived from these files)"
+  },
+  "baseline": {
+   "mag": {
+    "value": 16.789,
+    "err": 0.01,
+    "def": "Mean of the visit G magnitudes of all visits before decimal year 2017.5",
+    "n_visits": 27,
+    "first_visit": "2014-09-19",
+    "last_visit": "2017-06-27",
+    "definition_of_err": "visit-to-visit standard deviation"
+   },
+   "single_visit_offset_err": {
+    "value": 0.01,
+    "err": null,
+    "def": "Error used for a single visit offset: visit-to-visit sd and the error of the baseline mean in quadrature"
+   }
+  },
+  "last_normal_visit": {
+   "value": "2017-06-27",
+   "err": null,
+   "def": "Date of the last transit of the last visit before the onset",
+   "offset": -0.001,
+   "offset_err": 0.01
+  },
+  "first_faint_visit": {
+   "value": "2017-08-06",
+   "err": null,
+   "def": "Date of the first transit of the first visit after the gap",
+   "offset": 0.071,
+   "offset_err": 0.01
+  },
+  "gap_days": {
+   "value": 39.6,
+   "err": null,
+   "def": "Days between the last transit of the last normal visit and the first transit of the first faint visit; the refocus lies inside"
+  },
+  "deepest_visit": {
+   "value": 0.11,
+   "err": 0.01,
+   "def": "Largest single visit offset",
+   "visit_date": "2018-08-18"
+  },
+  "visits_at_least_0_10": {
+   "value": 5,
+   "err": null,
+   "def": "Number of visits with offset >= 0.10 mag",
+   "first": "2018-06-21",
+   "last": "2018-11-29",
+   "offset_min": 0.102,
+   "offset_max": 0.11
+  },
+  "last_visit": {
+   "value": 0.062,
+   "err": 0.01,
+   "def": "Offset of the last Gaia DR4 visit",
+   "visit_date": "2020-01-03"
+  },
+  "last_three_visits_mean": {
+   "value": 0.063,
+   "err": 0.006,
+   "def": "Mean offset of the last three visits",
+   "first": "2019-11-08",
+   "last": "2020-01-03"
+  },
+  "visit_offsets": [
+   [
+    "2017-08-06",
+    0.071
+   ],
+   [
+    "2017-09-04",
+    0.085
+   ],
+   [
+    "2017-10-05",
+    0.087
+   ],
+   [
+    "2017-11-15",
+    0.088
+   ],
+   [
+    "2017-12-10",
+    0.089
+   ],
+   [
+    "2018-01-17",
+    0.084
+   ],
+   [
+    "2018-03-15",
+    0.076
+   ],
+   [
+    "2018-04-23",
+    0.071
+   ],
+   [
+    "2018-05-10",
+    0.092
+   ],
+   [
+    "2018-06-21",
+    0.104
+   ],
+   [
+    "2018-07-11",
+    0.107
+   ],
+   [
+    "2018-08-18",
+    0.11
+   ],
+   [
+    "2018-09-18",
+    0.108
+   ],
+   [
+    "2018-10-17",
+    0.095
+   ],
+   [
+    "2018-11-29",
+    0.102
+   ],
+   [
+    "2018-12-24",
+    0.097
+   ],
+   [
+    "2019-01-29",
+    0.092
+   ],
+   [
+    "2019-03-03",
+    0.09
+   ],
+   [
+    "2019-03-26",
+    0.088
+   ],
+   [
+    "2019-05-06",
+    0.086
+   ],
+   [
+    "2019-05-21",
+    0.084
+   ],
+   [
+    "2019-07-03",
+    0.08
+   ],
+   [
+    "2019-08-02",
+    0.069
+   ],
+   [
+    "2019-09-06",
+    0.066
+   ],
+   [
+    "2019-09-29",
+    0.068
+   ],
+   [
+    "2019-11-08",
+    0.062
+   ],
+   [
+    "2019-11-24",
+    0.065
+   ],
+   [
+    "2020-01-03",
+    0.062
+   ]
+  ],
+  "depth_by_fov_and_band": {
+   "G": {
+    "value": 0.0889,
+    "err": 0.0038,
+    "def": "Median of the transit magnitudes after 2017.55 minus the median before, bootstrap standard deviation (4000 resamples, seed 1) (G transits)",
+    "n_before": 46,
+    "n_after": 43
+   },
+   "BP": {
+    "value": 0.0853,
+    "err": 0.0114,
+    "def": "Median of the transit magnitudes after 2017.55 minus the median before, bootstrap standard deviation (4000 resamples, seed 1) (BP transits)",
+    "n_before": 34,
+    "n_after": 30
+   },
+   "RP": {
+    "value": 0.0862,
+    "err": 0.0185,
+    "def": "Median of the transit magnitudes after 2017.55 minus the median before, bootstrap standard deviation (4000 resamples, seed 1) (RP transits)",
+    "n_before": 31,
+    "n_after": 28
+   },
+   "FoV1": {
+    "value": 0.0846,
+    "err": 0.0045,
+    "def": "Median of the transit magnitudes after 2017.55 minus the median before, bootstrap standard deviation (4000 resamples, seed 1); G transits of field of view 1",
+    "n_before": 22,
+    "n_after": 22
+   },
+   "FoV2": {
+    "value": 0.0911,
+    "err": 0.0053,
+    "def": "Median of the transit magnitudes after 2017.55 minus the median before, bootstrap standard deviation (4000 resamples, seed 1); G transits of field of view 2",
+    "n_before": 24,
+    "n_after": 21
+   }
+  }
+ },
+ "decam": {
+  "_definition": {
+   "value": null,
+   "err": null,
+   "def": "Offset of the target in each exposure from its mean level in the same band before 2017.5, from aperture photometry against comparison stars of the same exposure (iterative ensemble solution, six configurations: 1.2, 1.6, 2.2 arcsec apertures, with or without a BP-RP colour term). Depth of a band = mean offset of the exposures after the onset minus the mean of the exposures before, median over the six configurations. Error = sqrt(stat^2 + sys^2): stat = s x sqrt(1/n_before + 1/n_after) with s = the larger of the target's baseline scatter (median over configurations) and the single-exposure scatter of the comparison (check) stars; sys = half the range of the depth over the configurations."
+  },
+  "g": {
+   "depth": {
+    "value": 0.093,
+    "err": 0.017,
+    "def": "Depth of the band: see _definition",
+    "range_over_configurations": [
+     0.078,
+     0.098
+    ],
+    "n_exposures_before": 5,
+    "n_exposures_after": 3,
+    "target_baseline_scatter": 0.018,
+    "check_star_exposure_scatter": 0.004,
+    "after_exposure_dates": [
+     "2018-01-24",
+     "2018-02-13",
+     "2018-12-05"
+    ],
+    "after_ccds": [
+     9,
+     11,
+     25
+    ],
+    "before_ccds": [
+     7,
+     8,
+     23,
+     45,
+     46
+    ]
+   }
+  },
+  "r": {
+   "depth": {
+    "value": 0.082,
+    "err": 0.014,
+    "def": "Depth of the band: see _definition",
+    "range_over_configurations": [
+     0.075,
+     0.084
+    ],
+    "n_exposures_before": 5,
+    "n_exposures_after": 2,
+    "target_baseline_scatter": 0.016,
+    "check_star_exposure_scatter": 0.01,
+    "after_exposure_dates": [
+     "2017-12-11",
+     "2018-02-13"
+    ],
+    "after_ccds": [
+     9,
+     25
+    ],
+    "before_ccds": [
+     7,
+     8,
+     23,
+     45,
+     46
+    ]
+   }
+  },
+  "i": {
+   "depth": {
+    "value": 0.084,
+    "err": 0.014,
+    "def": "Depth of the band: see _definition",
+    "range_over_configurations": [
+     0.07,
+     0.096
+    ],
+    "n_exposures_before": 5,
+    "n_exposures_after": 3,
+    "target_baseline_scatter": 0.009,
+    "check_star_exposure_scatter": 0.008,
+    "after_exposure_dates": [
+     "2017-11-26",
+     "2018-02-05",
+     "2018-12-08"
+    ],
+    "after_ccds": [
+     9,
+     11,
+     25
+    ],
+    "before_ccds": [
+     7,
+     8,
+     23,
+     45,
+     46
+    ]
+   }
+  },
+  "z": {
+   "depth": {
+    "value": 0.088,
+    "err": 0.01,
+    "def": "Depth of the band: see _definition",
+    "range_over_configurations": [
+     0.082,
+     0.096
+    ],
+    "n_exposures_before": 3,
+    "n_exposures_after": 3,
+    "target_baseline_scatter": 0.003,
+    "check_star_exposure_scatter": 0.008,
+    "after_exposure_dates": [
+     "2017-12-10",
+     "2018-02-05",
+     "2018-12-08"
+    ],
+    "after_ccds": [
+     9,
+     11,
+     25
+    ],
+    "before_ccds": [
+     7,
+     8,
+     23,
+     45,
+     46
+    ]
+   }
+  },
+  "Y": {
+   "depth": {
+    "value": 0.093,
+    "err": 0.034,
+    "def": "Depth of the band: see _definition",
+    "range_over_configurations": [
+     0.087,
+     0.103
+    ],
+    "n_exposures_before": 4,
+    "n_exposures_after": 1,
+    "target_baseline_scatter": 0.03,
+    "check_star_exposure_scatter": 0.006,
+    "after_exposure_dates": [
+     "2018-12-12"
+    ],
+    "after_ccds": [
+     9
+    ],
+    "before_ccds": [
+     7,
+     8,
+     23,
+     45
+    ]
+   }
+  },
+  "griz_mean": {
+   "value": 0.087,
+   "err": 0.007,
+   "def": "Inverse-variance weighted mean of the g, r, i and z depths (errors treated as independent)"
+  },
+  "g_minus_z": {
+   "value": 0.006,
+   "err": 0.02,
+   "def": "Depth in g minus depth in z (zero = grey)"
+  },
+  "check_star_depth_scatter": {
+   "g": {
+    "value": 0.01,
+    "err": null,
+    "def": "Standard deviation over the comparison stars of the change they show between the same two windows, band g (1.6 arcsec, grey)",
+    "n_stars": 14,
+    "max_abs": 0.026
+   },
+   "r": {
+    "value": 0.01,
+    "err": null,
+    "def": "Standard deviation over the comparison stars of the change they show between the same two windows, band r (1.6 arcsec, grey)",
+    "n_stars": 11,
+    "max_abs": 0.025
+   },
+   "i": {
+    "value": 0.01,
+    "err": null,
+    "def": "Standard deviation over the comparison stars of the change they show between the same two windows, band i (1.6 arcsec, grey)",
+    "n_stars": 9,
+    "max_abs": 0.019
+   },
+   "z": {
+    "value": 0.007,
+    "err": null,
+    "def": "Standard deviation over the comparison stars of the change they show between the same two windows, band z (1.6 arcsec, grey)",
+    "n_stars": 8,
+    "max_abs": 0.011
+   }
+  },
+  "onset_bracket": {
+   "value": [
+    "2017-02-09",
+    "2017-11-26"
+   ],
+   "err": null,
+   "def": "Dates of the last exposure before and the first exposure after the onset (all bands): the DECam bracket of the onset"
+  },
+  "before_window": {
+   "value": [
+    "2013-12-24",
+    "2017-02-09"
+   ],
+   "err": null,
+   "def": "First and last exposure date of the before window (all bands); n_exposures counts exposures with a measurement",
+   "n_exposures": 22
+  },
+  "after_window": {
+   "value": [
+    "2017-11-26",
+    "2018-12-12"
+   ],
+   "err": null,
+   "def": "First and last exposure date of the after window (all bands)",
+   "n_exposures": 12
+  },
+  "after_epochs": {
+   "value": 3,
+   "err": null,
+   "def": "Number of groups of after-onset exposures separated by more than 30 days",
+   "group_first_dates": [
+    "2017-11-26",
+    "2018-01-24",
+    "2018-12-05"
+   ]
+  },
+  "ccds_overlap": {
+   "value": false,
+   "err": null,
+   "def": "True if any CCD number occurs both before and after (False: the two windows use different CCDs)",
+   "before": [
+    7,
+    8,
+    23,
+    45,
+    46
+   ],
+   "after": [
+    9,
+    11,
+    25
+   ]
+  },
+  "colour": {
+   "value": -0.49,
+   "err": null,
+   "def": "Gaia DR4 BP-RP of the target",
+   "comparison_min": 0.71,
+   "comparison_max": 2.98,
+   "n_comparison_stars": 16,
+   "comparison_definition": "Gaia BP-RP of the comparison stars (decam_checkstars.csv)"
+  }
+ },
+ "controls": {
+  "n_stars_with_window_shift": {
+   "value": 12647,
+   "err": null,
+   "def": "Stars of the white-dwarf sample (G < 17.5) with at least 5 visits on each side of the window start (the target included)"
+  },
+  "window_start": {
+   "value": 2017.55,
+   "err": null,
+   "def": "Decimal year after which a star's visits count as inside the window (the target's onset); applied unchanged to every control"
+  },
+  "n_matched": {
+   "value": 891,
+   "err": null,
+   "def": "Control stars with G within 0.5 mag and BP-RP within 0.15 of the target (target excluded)"
+  },
+  "matched_max_shift": {
+   "value": 0.032,
+   "err": 0.009,
+   "def": "Largest window shift among the matched controls (median G after the window start minus median G before)"
+  },
+  "matched_at_least_target": {
+   "value": 0,
+   "err": null,
+   "def": "Matched controls whose shift is at least the target's"
+  },
+  "matched_median_shift": {
+   "value": -0.0004,
+   "err": null,
+   "def": "Median window shift of the matched controls (zero = no step across the window start, which lies just after the Gaia refocus)"
+  },
+  "matched_robust_sd": {
+   "value": 0.0025,
+   "err": null,
+   "def": "Robust standard deviation (1.4826 x MAD) of the window shift of the matched controls"
+  },
+  "other_median_shift": {
+   "value": -0.0001,
+   "err": null,
+   "def": "Median window shift of all other stars"
+  },
+  "other_robust_sd": {
+   "value": 0.002,
+   "err": null,
+   "def": "Robust standard deviation (1.4826 x MAD) of the window shift of all other stars"
+  },
+  "target_window_shift": {
+   "value": 0.089,
+   "err": 0.004,
+   "def": "The target's own shift in the same window (a table row; not quoted in the entry text)"
+  }
+ },
+ "asassn": {
+  "_definition": {
+   "value": null,
+   "err": null,
+   "def": "Differential magnitude of the target against the median of 12 comparison stars (ensemble) in ASAS-SN Sky Patrol V3 forced photometry; each window is compared with ITS OWN reference window of the same light curve, not with the Gaia scale. Window mean = unweighted mean of the per-exposure flux ratios, error = max(bootstrap over nights combined with the comparison-star excess scatter, bootstrap error x pull factor). Positive = fainter. Details in asassn_photometry.py."
+  },
+  "seasons_vs_2018_19": {
+   "2017-18": {
+    "value": -0.0363,
+    "err": 0.0105,
+    "def": "g, cameras combined (4: bi, bj, bm, bn), season 2017-18 (split at x.42) against the season 2018-19 of the same light curve; positive = fainter",
+    "n_exposures": 514,
+    "comparison_min": -0.0175,
+    "comparison_max": 0.0193,
+    "n_cameras": 4
+   },
+   "2019-20": {
+    "value": -0.0402,
+    "err": 0.0101,
+    "def": "g, cameras combined (6: bE, bF, bi, bj, bm, bn), season 2019-20 (split at x.42) against the season 2018-19 of the same light curve; positive = fainter",
+    "n_exposures": 913,
+    "comparison_min": -0.0192,
+    "comparison_max": 0.0129,
+    "n_cameras": 6
+   },
+   "2020-21": {
+    "value": -0.1002,
+    "err": 0.0088,
+    "def": "g, cameras combined (6: bE, bF, bi, bj, bm, bn), season 2020-21 (split at x.42) against the season 2018-19 of the same light curve; positive = fainter",
+    "n_exposures": 911,
+    "comparison_min": -0.0212,
+    "comparison_max": 0.0055,
+    "n_cameras": 6
+   },
+   "2021-22": {
+    "value": -0.1188,
+    "err": 0.0116,
+    "def": "g, cameras combined (6: bE, bF, bi, bj, bm, bn), season 2021-22 (split at x.42) against the season 2018-19 of the same light curve; positive = fainter",
+    "n_exposures": 1101,
+    "comparison_min": -0.0235,
+    "comparison_max": 0.0103,
+    "n_cameras": 6
+   },
+   "2022-23": {
+    "value": -0.1266,
+    "err": 0.0087,
+    "def": "g, cameras combined (6: bE, bF, bi, bj, bm, bn), season 2022-23 (split at x.42) against the season 2018-19 of the same light curve; positive = fainter",
+    "n_exposures": 1043,
+    "comparison_min": -0.0198,
+    "comparison_max": 0.0091,
+    "n_cameras": 6
+   },
+   "2023-24": {
+    "value": -0.1091,
+    "err": 0.0099,
+    "def": "g, cameras combined (6: bE, bF, bi, bj, bm, bn), season 2023-24 (split at x.42) against the season 2018-19 of the same light curve; positive = fainter",
+    "n_exposures": 764,
+    "comparison_min": -0.0176,
+    "comparison_max": 0.0097,
+    "n_cameras": 6
+   },
+   "2024-25": {
+    "value": 0.0077,
+    "err": 0.011,
+    "def": "g, cameras combined (6: bE, bF, bi, bj, bm, bn), season 2024-25 (split at x.42) against the season 2018-19 of the same light curve; positive = fainter",
+    "n_exposures": 935,
+    "comparison_min": -0.0159,
+    "comparison_max": 0.0129,
+    "n_cameras": 6
+   },
+   "2025-26": {
+    "value": -0.0073,
+    "err": 0.0105,
+    "def": "g, cameras combined (6: bE, bF, bi, bj, bm, bn), season 2025-26 (split at x.42) against the season 2018-19 of the same light curve; positive = fainter",
+    "n_exposures": 964,
+    "comparison_min": -0.0181,
+    "comparison_max": 0.011,
+    "n_cameras": 6
+   }
+  },
+  "four_seasons_vs_2018_19": {
+   "value": -0.1142,
+   "err": 0.0075,
+   "def": "g, the four seasons 2020-21 to 2023-24 together against the season 2018-19",
+   "n_exposures": 3819,
+   "per_camera_dm_err_nexp": {
+    "bi": [
+     -0.1313,
+     0.0127,
+     910
+    ],
+    "bj": [
+     -0.1123,
+     0.0239,
+     852
+    ],
+    "bm": [
+     -0.1038,
+     0.032,
+     244
+    ],
+    "bn": [
+     -0.1217,
+     0.0253,
+     268
+    ],
+    "bE": [
+     -0.0948,
+     0.0136,
+     747
+    ],
+    "bF": [
+     -0.1161,
+     0.0175,
+     798
+    ]
+   },
+   "comparison_min": -0.0124,
+   "comparison_max": 0.007,
+   "n_comp_as_large": 0
+  },
+  "drop_2024_vs_four_seasons": {
+   "value": 0.1137,
+   "err": 0.0058,
+   "def": "g, seasons 2024-25 and 2025-26 together against the four seasons 2020-21 to 2023-24 (positive = fainter)",
+   "n_exposures": 1899,
+   "per_camera_dm_err_nexp": {
+    "bi": [
+     0.1124,
+     0.0114,
+     403
+    ],
+    "bj": [
+     0.1182,
+     0.014,
+     358
+    ],
+    "bm": [
+     0.1046,
+     0.0333,
+     146
+    ],
+    "bn": [
+     0.0843,
+     0.0249,
+     125
+    ],
+    "bE": [
+     0.1164,
+     0.012,
+     498
+    ],
+    "bF": [
+     0.1229,
+     0.014,
+     369
+    ]
+   },
+   "comparison_min": -0.0044,
+   "comparison_max": 0.0081,
+   "n_comp_as_large": 0
+  },
+  "drop_bracket": {
+   "last_bright": {
+    "value": -0.1141,
+    "err": 0.0236,
+    "def": "g, the last well-sampled bin before the 2024 gap (ending 2024-04-20) against the season 2018-19",
+    "n_exposures": 77,
+    "last_date": "2024-04-20"
+   },
+   "first_faint": {
+    "value": 0.0156,
+    "err": 0.0209,
+    "def": "g, the first well-sampled bin after the 2024 gap (from 2024-08-08) against the season 2018-19",
+    "n_exposures": 59,
+    "first_date": "2024-08-08"
+   }
+  },
+  "comparison_star_max_abs": {
+   "value": 0.0235,
+   "err": null,
+   "def": "Largest absolute value, over the seasons 2017-18 to 2025-26 and the comparison stars, of the same season statistic computed with each comparison star as the target (12 comparison stars; 10 on some cameras); the entry says 'within about 0.025 mag'",
+   "n_comparison_stars": 12,
+   "per_season_range": {
+    "2017-18": [
+     -0.0175,
+     0.0193
+    ],
+    "2019-20": [
+     -0.0192,
+     0.0129
+    ],
+    "2020-21": [
+     -0.0212,
+     0.0055
+    ],
+    "2021-22": [
+     -0.0235,
+     0.0103
+    ],
+    "2022-23": [
+     -0.0198,
+     0.0091
+    ],
+    "2023-24": [
+     -0.0176,
+     0.0097
+    ],
+    "2024-25": [
+     -0.0159,
+     0.0129
+    ],
+    "2025-26": [
+     -0.0181,
+     0.011
+    ]
+   }
+  },
+  "V_after_vs_before_2017_5": {
+   "all": {
+    "value": 0.098,
+    "err": 0.024,
+    "def": "V band, cameras be and bf combined, after 2017.55 (to 2018.73) against before 2017.45 (from 2014.35); positive = fainter",
+    "n_exposures": 299,
+    "n_exposures_reference": 956,
+    "note": "size depends on image cuts: 0.07 to 0.17"
+   },
+   "be": {
+    "value": 0.0855,
+    "err": 0.0329,
+    "def": "V band, camera be, after 2017.55 (to 2018.73) against before 2017.45 (from 2014.35); positive = fainter",
+    "n_exposures": 142,
+    "n_exposures_reference": 498,
+    "note": "size depends on image cuts: 0.07 to 0.17"
+   },
+   "bf": {
+    "value": 0.1096,
+    "err": 0.0326,
+    "def": "V band, camera bf, after 2017.55 (to 2018.73) against before 2017.45 (from 2014.35); positive = fainter",
+    "n_exposures": 157,
+    "n_exposures_reference": 458,
+    "note": "size depends on image cuts: 0.07 to 0.17"
+   }
+  },
+  "partial_season_2026_27": {
+   "value": -0.0596,
+   "err": 0.0136,
+   "def": "g, the partial season 2026-27 (from 2026.42; partial season (to 2026-11-17); not quoted) against the season 2018-19; not quoted as a result",
+   "n_exposures": 298,
+   "comparison_min": -0.0222,
+   "comparison_max": 0.0179,
+   "n_comp_as_large": 0,
+   "per_camera_dm_err_nexp": {
+    "bi": [
+     -0.0648,
+     0.0291,
+     79
+    ],
+    "bj": [
+     -0.0749,
+     0.0405,
+     37
+    ],
+    "bm": [
+     -0.0645,
+     0.0372,
+     64
+    ],
+    "bn": [
+     -0.08,
+     0.0312,
+     60
+    ],
+    "bE": [
+     -0.0368,
+     0.0304,
+     50
+    ],
+    "bF": [
+     0.0344,
+     0.0608,
+     8
+    ]
+   }
+  },
+  "sparse_bin_july_2024": {
+   "value": 0.0025,
+   "err": 0.1011,
+   "def": "g, the sparse bin 2024.50-2024.60 inside the 2024 bracket (first weeks after the 2024 gap; too few nights to tell) against the season 2018-19",
+   "n_exposures": 37,
+   "comparison_min": -0.0368,
+   "comparison_max": 0.1611
+  },
+  "pixel_arcsec": {
+   "value": 8.0,
+   "err": null,
+   "def": "ASAS-SN pixel size in arcsec (constant from the Sky Patrol V3 documentation, data-stars page; the star's light curve uses the default aperture of radius 1 pixel)"
+  }
+ },
+ "gaia_in_asassn_seasons": {
+  "2017-18": {
+   "value": -0.0303,
+   "err": 0.0113,
+   "def": "Gaia DR4 G, mean of the visits with decimal year in [2017.42, 2018.42) minus the same for [2018.42, 2019.42); positive = fainter",
+   "n_visits": 11,
+   "n_visits_before_2017_5": 2,
+   "n_visits_after_2017_5": 9,
+   "first_visit": "2017-06-10",
+   "last_visit": "2018-05-10",
+   "mean_g": 16.8559,
+   "visit_sd": 0.0362,
+   "mean_g_after_2017_5": 16.8718,
+   "asassn_g": -0.0363,
+   "asassn_err": 0.0105,
+   "gaia_minus_asassn": 0.006,
+   "gaia_minus_asassn_err": 0.0154
+  },
+  "2018-19": {
+   "value": 0.0,
+   "err": 0.0,
+   "def": "Gaia DR4 G, mean of the visits with decimal year in [2018.42, 2019.42) minus the same for [2018.42, 2019.42); positive = fainter",
+   "n_visits": 12,
+   "n_visits_before_2017_5": 0,
+   "n_visits_after_2017_5": 12,
+   "first_visit": "2018-06-21",
+   "last_visit": "2019-05-21",
+   "mean_g": 16.8862,
+   "visit_sd": 0.0091,
+   "mean_g_after_2017_5": 16.8862,
+   "asassn_g": 0.0,
+   "asassn_err": 0.0086,
+   "gaia_minus_asassn": 0.0,
+   "gaia_minus_asassn_err": 0.0086
+  },
+  "2019-20": {
+   "value": -0.0295,
+   "err": 0.0047,
+   "def": "Gaia DR4 G, mean of the visits with decimal year in [2019.42, 2020.42) minus the same for [2018.42, 2019.42); positive = fainter",
+   "n_visits": 7,
+   "n_visits_before_2017_5": 0,
+   "n_visits_after_2017_5": 7,
+   "first_visit": "2019-07-03",
+   "last_visit": "2020-01-03",
+   "mean_g": 16.8567,
+   "visit_sd": 0.006,
+   "mean_g_after_2017_5": 16.8567,
+   "asassn_g": -0.0402,
+   "asassn_err": 0.0101,
+   "gaia_minus_asassn": 0.0107,
+   "gaia_minus_asassn_err": 0.0111
+  },
+  "season_2018_19_offset_from_before_2017_5": {
+   "value": 0.0969,
+   "err": 0.0034,
+   "def": "Gaia DR4 G, mean of the visits of [2018.42, 2019.42) minus the mean of the visits before 2017.5",
+   "n_baseline_visits": 27,
+   "baseline_mean_g": 16.7893
+  },
+  "_error_definition": {
+   "value": null,
+   "err": null,
+   "def": "Error of a window mean = max(baseline visit-to-visit sd, the window's own visit sd) / sqrt(n visits); error of a difference = the two window errors in quadrature; Gaia-minus-ASAS-SN error = Gaia error and ASAS-SN error in quadrature. The pre-2017.5 baseline mean error = baseline sd / sqrt(n)."
+  },
+  "gaia_last_transit": {
+   "value": "2020-01-03",
+   "err": null,
+   "def": "Date of the last Gaia DR4 transit; the window [2019.42, 2020.42) is covered only to this date",
+   "decimal_year": 2020.004
+  }
+ },
+ "neighbour": {
+  "seasons_vs_2018_19": {
+   "2017-18": {
+    "value": 0.0193,
+    "err": 0.0136,
+    "def": "neighbour, g, six cameras combined, season 2017-18 against the season 2018-19; positive = fainter",
+    "n_exposures": 515,
+    "comparison_min": -0.0177,
+    "comparison_max": 0.0194
+   },
+   "2019-20": {
+    "value": -0.0024,
+    "err": 0.011,
+    "def": "neighbour, g, six cameras combined, season 2019-20 against the season 2018-19; positive = fainter",
+    "n_exposures": 911,
+    "comparison_min": -0.0173,
+    "comparison_max": 0.013
+   },
+   "2020-21": {
+    "value": -0.0098,
+    "err": 0.0105,
+    "def": "neighbour, g, six cameras combined, season 2020-21 against the season 2018-19; positive = fainter",
+    "n_exposures": 915,
+    "comparison_min": -0.0206,
+    "comparison_max": 0.0052
+   },
+   "2021-22": {
+    "value": -0.0273,
+    "err": 0.0157,
+    "def": "neighbour, g, six cameras combined, season 2021-22 against the season 2018-19; positive = fainter",
+    "n_exposures": 1106,
+    "comparison_min": -0.0207,
+    "comparison_max": 0.0106
+   },
+   "2022-23": {
+    "value": -0.0177,
+    "err": 0.0113,
+    "def": "neighbour, g, six cameras combined, season 2022-23 against the season 2018-19; positive = fainter",
+    "n_exposures": 1043,
+    "comparison_min": -0.0197,
+    "comparison_max": 0.0083
+   },
+   "2023-24": {
+    "value": -0.0035,
+    "err": 0.0121,
+    "def": "neighbour, g, six cameras combined, season 2023-24 against the season 2018-19; positive = fainter",
+    "n_exposures": 768,
+    "comparison_min": -0.018,
+    "comparison_max": 0.0107
+   },
+   "2024-25": {
+    "value": -0.0038,
+    "err": 0.0121,
+    "def": "neighbour, g, six cameras combined, season 2024-25 against the season 2018-19; positive = fainter",
+    "n_exposures": 934,
+    "comparison_min": -0.0147,
+    "comparison_max": 0.0129
+   },
+   "2025-26": {
+    "value": -0.0055,
+    "err": 0.0126,
+    "def": "neighbour, g, six cameras combined, season 2025-26 against the season 2018-19; positive = fainter",
+    "n_exposures": 967,
+    "comparison_min": -0.0174,
+    "comparison_max": 0.0097
+   }
+  },
+  "largest_abs_season": {
+   "season": "2021-22",
+   "value": -0.0273,
+   "err": 0.0157,
+   "def": "neighbour, g, six cameras combined, season 2021-22 against the season 2018-19; positive = fainter",
+   "n_exposures": 1106,
+   "comparison_min": -0.0207,
+   "comparison_max": 0.0106
+  },
+  "block_2020_24_vs_2018_19": {
+   "value": -0.0201,
+   "err": 0.0089,
+   "def": "neighbour, g, the four seasons 2020-21 to 2023-24 together against the season 2018-19",
+   "n_exposures": 3832,
+   "comparison_min": -0.0126,
+   "comparison_max": 0.0072
+  },
+  "block_2024_26_vs_2020_24": {
+   "value": 0.0144,
+   "err": 0.0073,
+   "def": "neighbour, g, seasons 2024-25 and 2025-26 together against the four seasons 2020-21 to 2023-24",
+   "n_exposures": 1901,
+   "comparison_min": -0.0045,
+   "comparison_max": 0.0078
+  },
+  "gaia_dr4": {
+   "value": 0.0013,
+   "err": 0.0012,
+   "def": "neighbour, Gaia DR4 G, mean of the usable transits after 2017.5 minus the mean before (positive = fainter)",
+   "n_epochs": 87,
+   "g_std": 0.0053,
+   "n_after": 42,
+   "n_before": 45
+  }
+ },
+ "skymapper": {
+  "u_all_2020_21_vs_2018_19": {
+   "value": -0.0987,
+   "err": 0.0293,
+   "def": "SkyMapper u, all images, mean differential mag of the 2020-21 images minus that of the 2018-19 images (calendar 2018 and 2019); positive = fainter",
+   "n_images_2018_19": 6,
+   "n_images_2020_21": 2,
+   "n_nights_2020_21": 2,
+   "dates_2018_19": "2018-02-15 2018-10-25 2018-11-17 2018-12-04 2019-12-11",
+   "dates_2020_21": "2020-10-15 2020-10-16",
+   "n_comp_null": 8,
+   "n_comp_as_large": 0,
+   "phot_err": 0.012
+  },
+  "u_ms_2020_21_vs_2018_19": {
+   "value": -0.1367,
+   "err": 0.0312,
+   "def": "SkyMapper u, main-survey images only, mean differential mag of the 2020-21 images minus that of the 2018-19 images (calendar 2018 and 2019); positive = fainter",
+   "n_images_2018_19": 3,
+   "n_images_2020_21": 2,
+   "n_nights_2020_21": 2,
+   "dates_2018_19": "2018-11-17 2018-12-04",
+   "dates_2020_21": "2020-10-15 2020-10-16",
+   "n_comp_null": 4,
+   "n_comp_as_large": 0,
+   "phot_err": 0.0121
+  },
+  "v_all_2020_21_vs_2018_19": {
+   "value": -0.1106,
+   "err": 0.0218,
+   "def": "SkyMapper v, all images, mean differential mag of the 2020-21 images minus that of the 2018-19 images (calendar 2018 and 2019); positive = fainter",
+   "n_images_2018_19": 5,
+   "n_images_2020_21": 2,
+   "n_nights_2020_21": 2,
+   "dates_2018_19": "2018-02-15 2018-11-17 2018-12-04 2019-12-11",
+   "dates_2020_21": "2020-10-15 2020-10-16",
+   "n_comp_null": 9,
+   "n_comp_as_large": 0,
+   "phot_err": 0.0184
+  },
+  "v_ms_2020_21_vs_2018_19": {
+   "value": -0.1203,
+   "err": 0.0226,
+   "def": "SkyMapper v, main-survey images only, mean differential mag of the 2020-21 images minus that of the 2018-19 images (calendar 2018 and 2019); positive = fainter",
+   "n_images_2018_19": 3,
+   "n_images_2020_21": 2,
+   "n_nights_2020_21": 2,
+   "dates_2018_19": "2018-11-17 2018-12-04",
+   "dates_2020_21": "2020-10-15 2020-10-16",
+   "n_comp_null": 4,
+   "n_comp_as_large": 0,
+   "phot_err": 0.0149
+  },
+  "i_all_2020_21_vs_2018_19": {
+   "value": -0.1028,
+   "err": 0.0404,
+   "def": "SkyMapper i, all images, mean differential mag of the 2020-21 images minus that of the 2018-19 images (calendar 2018 and 2019); positive = fainter",
+   "n_images_2018_19": 3,
+   "n_images_2020_21": 3,
+   "n_nights_2020_21": 3,
+   "dates_2018_19": "2018-12-04 2019-08-15 2019-12-11",
+   "dates_2020_21": "2020-08-29 2020-10-06 2021-07-25",
+   "n_comp_null": 77,
+   "n_comp_as_large": 0,
+   "phot_err": 0.0236
+  },
+  "i_ms_2020_21_vs_2018_19": {
+   "value": -0.0956,
+   "err": 0.035,
+   "def": "SkyMapper i, main-survey images only, mean differential mag of the 2020-21 images minus that of the 2018-19 images (calendar 2018 and 2019); positive = fainter",
+   "n_images_2018_19": 2,
+   "n_images_2020_21": 2,
+   "n_nights_2020_21": 2,
+   "dates_2018_19": "2018-12-04 2019-08-15",
+   "dates_2020_21": "2020-08-29 2021-07-25",
+   "n_comp_null": 16,
+   "n_comp_as_large": 0,
+   "phot_err": 0.0233
+  },
+  "images_before_2017_5_used": {
+   "value": {
+    "u": 3,
+    "v": 3,
+    "g": 3,
+    "r": 2,
+    "i": 2,
+    "z": 3
+   },
+   "err": null,
+   "def": "Number of usable SkyMapper images of the target per band before 2017.5 (none fall between 2017.5 and 2018.0)"
+  },
+  "hot_controls_2020_21_vs_2018_19": {
+   "value": {
+    "control_18482199 u all": 0.0089,
+    "control_18482199 u ms": 0.0089,
+    "control_18482199 v all": -0.0006,
+    "control_18482199 v ms": -0.0006,
+    "control_18490248 u all": 0.0039,
+    "control_18490248 u ms": 0.024,
+    "control_18490248 v all": -0.0061,
+    "control_18490248 v ms": 0.0048,
+    "control_18467829 u all": -0.043,
+    "control_18467829 u ms": -0.03,
+    "control_18467829 v all": 0.0504,
+    "control_18467829 v ms": 0.0504
+   },
+   "err": null,
+   "def": "The same statistic for three hot comparison stars (u and v; all images and main-survey only)"
+  }
+ },
+ "other": {
+  "sdss_v_spectrum": {
+   "value": "2024-11-28",
+   "err": null,
+   "def": "Date of the SDSS-V spectrum (SDSS-V BOSS, LCO, program mwm_wd, DR20 (spAll-lite allepoch v6_2_1)); from sdss_spectrum.csv",
+   "mjd": 60642,
+   "decimal_year": 2024.908,
+   "asassn_season": "2024-25"
+  },
+  "neighbour_gaia_dr3": {
+   "value": 4818044770206932608,
+   "err": null,
+   "def": "Brightest Gaia DR3 star within 60 arcsec of the target (gaia_dr3_neighbours_60arcsec.csv)",
+   "g": 15.76,
+   "bp_rp": 1.65,
+   "sep_arcsec": 35.3,
+   "target_g_dr3": 16.76,
+   "others": [
+    [
+     4818044667127098624,
+     20.9,
+     26.1
+    ],
+    [
+     4818044667128204544,
+     19.4,
+     30.2
+    ],
+    [
+     4818044976364143104,
+     20.4,
+     53.5
+    ],
+    [
+     4818044972068912512,
+     19.6,
+     56.3
+    ]
+   ]
+  }
+ }
+}
