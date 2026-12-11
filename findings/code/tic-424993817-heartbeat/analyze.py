@@ -14,6 +14,8 @@ Steps
  5. Which star? Gaia DR4 neighbours within 60"; TESSCut difference image (S32) of periastron-dip minus shoulder phases,
     fitted with the out-of-dip image shifted to each Gaia star.
  6. Context: how many of the 180 TESS heartbeat binaries in Solanki et al. (2025, J/ApJS/276/17) have P < 3 d and e > 0.2.
+ 7. Prior identification: the CNN heartbeat catalogue of Kalapotharakou et al. (arXiv:2611.37910, Nov 2026) lists this star.
+    Its row is read from the catalogue CSV inside the arXiv source tarball and compared with the Gaia orbit.
 Writes results.json and plot_points.json next to this script. Requires numpy scipy astropy astroquery requests pandas.
 """
 import io, json, os, tempfile, time
@@ -263,6 +265,24 @@ def main():
     except Exception as ex:
         ctx = dict(error=str(ex)[:120])
 
+    # 7. CNN heartbeat catalogue (arXiv:2611.37910): photometric-only parameters for this star
+    cnn = {}
+    try:
+        import tarfile
+        tb = get("https://arxiv.org/e-print/2611.37910", headers={"User-Agent": "skydex-analysis-script"}).content
+        tf = tarfile.open(fileobj=io.BytesIO(tb), mode="r:*")
+        name = [n for n in tf.getnames() if n.endswith("heartbeat_full_catalog.csv")][0]
+        cat = pd.read_csv(tf.extractfile(name))
+        row = cat[cat.tic_id == TIC]
+        cnn = dict(n_catalogue=int(len(cat)), listed=bool(len(row)))
+        if len(row):
+            x = row.iloc[0]
+            cnn.update(sector=int(x.sector), P_d=round(float(x.P_days), 5), e=round(float(x.e), 4), e_minus=round(float(x["e_minus_68.27"]), 4), e_plus=round(float(x["e_plus_68.27"]), 4),
+                       omega_deg=round(float(x.omega_deg), 2), incl_deg=round(float(x.i_deg), 1), M1_msun=round(float(x.M1_Msun), 3), M2_msun=round(float(x.M2_Msun), 3),
+                       q_photometric=round(float(x.M2_Msun / x.M1_Msun), 3), q_gaia_rv=round(K1 / K2, 3))
+    except Exception as ex:
+        cnn = dict(error=str(ex)[:120])
+
     res = dict(
         target=dict(tic=TIC, gaia=GAIA, ra=RA, dec=DEC, G=round(float(src.phot_g_mean_mag), 3), bp_rp=round(float(src.bp_rp), 3),
                     parallax_mas=round(float(src.parallax), 4), parallax_err=round(float(src.parallax_error), 4), gaia_dr4_phot_variable_flag=str(src.phot_variable_flag),
@@ -289,7 +309,7 @@ def main():
         third_body_if_dark=third, conjunctions=conj, eclipse_geometry=graze,
         neighbours=dict(n_within_60=int(len(nb) - 1), brightest_other_G=round(float(oth.phot_g_mean_mag), 2), brightest_other_sep=round(float(oth.sep), 1),
                         amplitude_needed_on_it_pct=round(amp_pp * 100 * 10 ** (0.4 * (float(oth.phot_g_mean_mag) - float(src.phot_g_mean_mag))), 1)),
-        difference_images=di, solanki2025_context=ctx)
+        difference_images=di, solanki2025_context=ctx, cnn_catalogue_2611_37910=cnn)
     json.dump(res, open(os.path.join(HERE, "results.json"), "w"), indent=1)
 
     # plot points: phase-folded (hours from periastron), 20-min bins, SPOC and QLP separately; model curve

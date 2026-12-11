@@ -2,12 +2,13 @@
 id: tic-424993817-heartbeat
 name: TYC 5927-537-1
 batch_count: null
-short_description: 'Heartbeat binary: TESS sees a tidal flash at each periastron of a 2.1-day Gaia binary and recovers its orbit'
-subtitle: P = 2.125788 d · 0.8% periastron dip-and-hump in 4 TESS sectors (2018–2025) · TESS-only e = 0.261, ω = 86.9° vs Gaia DR4 e = 0.266, ω = 84.5°
-claim: TYC 5927-537-1 (TIC 424993817), a Gaia DR4 double-lined spectroscopic binary (P = 2.125789 d, e = 0.266), is a heartbeat star. TESS shows a 0.8% peak-to-peak tidal brightness change at every periastron
-  passage in four sectors (2018–2025). Fitting the standard equilibrium-tide model to TESS alone gives P = 2.1257884 d, e = 0.2607 ± 0.003, ω = 86.89° (mod 180°) and a periastron time 1.5 min from Gaia's,
-  all matching the Gaia radial-velocity orbit within 2σ. Gaia DR4 also lists a 1162-day astrometric orbit for the star, pointing to a third body.
-claim_type: new discovery
+short_description: 'Heartbeat binary confirmed by its Gaia DR4 orbit: TESS e and ω match the RVs; twin stars, likely a third body'
+subtitle: P = 2.125788 d · heartbeat first listed by a 2026 CNN search · TESS (4 sectors) e = 0.261, ω = 86.9° vs Gaia DR4 RV orbit e = 0.266, ω = 84.5° · K₁/K₂ = 0.99
+claim: 'TYC 5927-537-1 (TIC 424993817) was listed as a heartbeat-binary candidate from one TESS sector by Kalapotharakou et al. (arXiv:2611.37910, November 2026). Its Gaia DR4 double-lined orbit (P = 2.125789
+  d, e = 0.266) confirms it independently: a fit of the equilibrium-tide model to four TESS sectors (2018–2025) gives e = 0.2607 ± 0.003, ω = 86.89° (mod 180°) and a periastron time 1.5 min from Gaia''s,
+  all within 2σ of the radial-velocity orbit. The radial velocities show two near-equal stars (K₁/K₂ = 0.99), not the 0.279 M☉ companion (q = 0.203) inferred from photometry alone. Gaia DR4 also lists a
+  1162-day astrometric orbit for the star, pointing to a third body.'
+claim_type: confirmation
 status: candidate
 kind: heartbeat-binary
 moving: false
@@ -38,6 +39,9 @@ identifiers:
 - 2MASS J05271904-2051135
 - RAVE J052719.1-205114
 summary_rows:
+- label: first identified
+  value: Kalapotharakou et al. 2026 (arXiv:2611.37910)
+  dim: 'CNN heartbeat catalogue, TESS S32 only: e = 0.2629, ω = 87.19°, i = 48.2°, M₂ = 0.279 M☉'
 - label: period
   value: 2.1257884 ± 0.0000013 d (TESS)
   dim: 'Gaia DR4 SB2: 2.125789 ± 0.000017 d (0.04σ apart). A TESS-only periodogram finds the same period and no unrelated one'
@@ -56,6 +60,9 @@ summary_rows:
 - label: on the target
   value: difference images centre on the star
   dim: 'S32: best fit 0.0″ from it; the nearest other star (G 17.65, 10.0″) excluded at Δχ² 117.5'
+- label: mass ratio
+  value: 'K₁/K₂ = 0.99 (Gaia RVs): twin stars'
+  dim: M₁ sin³i = 0.921, M₂ sin³i = 0.912 M☉; the photometry-only CNN fit gave q = 0.203
 - label: third body?
   value: Gaia DR4 astrometric orbit, P = 1162 ± 5 d, e = 0.727
   dim: significance 50.21; if the third star is dark, about 0.65–0.74 M☉ at ~3.2–3.42 AU
@@ -1637,6 +1644,9 @@ known_check:
   date: '2026-12-11'
   sources:
   - 'VSX, ASAS-SN variables (II/366), GCVS (120″): none [sanity: AT For returned]'
+  - 'Heartbeat CNN catalogue, Kalapotharakou+2026 (arXiv:2611.37910, 688 stars): LISTED, TESS S32, e = 0.2629, ω = 87.19° [found after first posting; see Corrections]'
+  - 'Other TESS heartbeat papers, sources searched for TIC/Gaia/HD names: arXiv 2506.14869 (Gaia+TESS), 2608.12474 (APOGEE+TESS), 2508.01156 (42 stars), 2407.18621 (23 stars), 2408.01019 (5 stars), 2012.11559
+    (massive), 2407.14421: not listed. Not checked: the MAST-only lists of 26 and 10 TESS heartbeat stars (doi:10.17909/98h8-sm80, 10.17909/h94b-2h72)'
   - 'Heartbeat catalogues: Solanki+2025 TESS (J/ApJS/276/17, 180 stars, also checked by TIC), Li+2023 Kepler (J/ApJS/266/28), Wrona+2022 OGLE (J/ApJS/259/16), Shporer+2016 (J/ApJ/829/34) (60″): none [sanity:
     catalogue row recovered by its own position]'
   - 'TESS EB and multiply-eclipsing catalogues J/ApJS/258/16, J/ApJ/912/123, J/ApJS/279/50, J/AJ/167/192, J/A+A/652/A120, J/ApJS/259/66, J/A+A/664/A96 (30″): none'
@@ -1645,8 +1655,8 @@ known_check:
   - 'SIMBAD (cfa TAP): plain star (*); 4 references (APASS photometry, RAVE DR4–6), none about variability or binarity'
   - 'ExoFOP TOI / CTOI: none'
   - 'Skydex: no existing finding or open PR mentions TIC 424993817 or Gaia 2968089724602883968'
-  result: The double-lined orbit is in Gaia DR4, but nothing on record identifies the star as variable, as a heartbeat star, or as a triple. The heartbeat signal and its independent recovery of the orbit
-    are new.
+  result: 'The heartbeat was first listed by Kalapotharakou et al. (arXiv:2611.37910) from one TESS sector; the double-lined orbit and the astrometric orbit are in Gaia DR4. New here: the multi-sector TESS
+    fit, its independent agreement with the Gaia radial-velocity orbit, the twin mass ratio, and the link to the third-body orbit.'
 reported_to: not yet
 ---
 
@@ -1668,10 +1678,11 @@ reported_to: not yet
 ## Inferred
 - **A moderately inclined orbit, too tilted to eclipse.** With each star 1.3–1.6 M☉ (typical for this Teff), the Gaia M sin³i values imply i ≈ 56.2–62.9°. That fits the heartbeat fit's 52.0–60.9°. Grazing eclipses would need i ≳ 63.4–66.5° (radii of 1.5 R☉ each, or 1.57 R☉ from splitting Gaia's FLAME radius between two equal stars), and none are seen.
 - **Likely a hierarchical triple.** The 1162-day astrometric orbit cannot be the 2.1-day pair. If the third star is dark, its mass is about 0.65–0.74 M☉ on a ~3.2–3.42 AU orbit (computed for inner-pair masses of 2.6–3.2 M☉). A third body may help keep the inner orbit eccentric; this is a possibility, not a result.
+- **Photometry alone got the mass ratio wrong.** The CNN catalogue's one-sector model gives e = 0.2629 and ω = 87.19°, close to both the TESS fit here and Gaia, but a companion of 0.279 M☉ (q = 0.203). The double-lined Gaia orbit gives K₁/K₂ = 0.99: the two stars have nearly equal masses. Heartbeat light curves constrain e and ω well but masses poorly, which is why an RV orbit matters.
 - **Typical of the TESS heartbeat population.** Of the 180 TESS heartbeat binaries in Solanki et al. (2025), 41 have P < 3 d, and all 41 of those have e > 0.2. This star is not in that catalogue. What sets it apart is a complete, independent double-lined RV orbit to check the photometric e and ω against.
 
 ## Confidence
-- **High (computed):** the signal is real, periodic, on this star, and is the tidal signature of the Gaia DR4 orbit. Two instruments measure the same e, ω, period and periastron time, from photometry and from radial velocities respectively.
+- **High (computed):** the signal is real, periodic, on this star, and is the tidal signature of the Gaia DR4 orbit (the heartbeat itself was first reported by Kalapotharakou et al. 2026). Two instruments measure the same e, ω, period and periastron time, from photometry and from radial velocities respectively.
 - **Judgment call:** the inclination (the simple model's sin²i trades off against amplitude and the harmonic terms) and the third body's nature. The third-body mass assumes it is dark.
 
 ## Left out
@@ -1687,3 +1698,4 @@ reported_to: not yet
 `python3 findings/code/tic-424993817-heartbeat/analyze.py` (numpy, scipy, astropy, astroquery, requests, pandas). It downloads everything from MAST, the ESA Gaia TAP and VizieR, and writes `results.json` and `plot_points.json`. Last run 2026-12-11 from a fresh copy.
 
 ## Corrections
+- 2026-12-11: After first posting, found that Kalapotharakou et al. (arXiv:2611.37910, posted 2026-11-27) already list this star as a heartbeat binary in their CNN catalogue. Changed `claim_type` from "new discovery" to "confirmation", rewrote the claim to credit them, added their parameters (read by `analyze.py` from the arXiv source) and the mass-ratio comparison, and widened the known-check to the other TESS heartbeat papers. The measurements are unchanged.
