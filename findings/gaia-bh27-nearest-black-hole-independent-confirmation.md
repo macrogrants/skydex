@@ -1,6 +1,6 @@
 ---
 id: gaia-bh27-nearest-black-hole-independent-confirmation
-name: Gaia BH27
+name: 'Gaia BH27: the nearest known black hole, independently confirmed'
 short_description: The nearest known black hole, 425 light-years away, independently confirmed from public data
 subtitle: White dwarf + unseen 9.2 solar-mass companion · 16.9-yr orbit · 130 pc · 25 years of archival positions on one orbit
 claim: 'Gaia BH27, reported by El-Badry (2026), is independently confirmed from public survey data alone: Gaia DR4 epoch astrometry and ZTF spin timing give a 9.19 (+0.53/-0.49) solar-mass dark companion at 130.4 +- 1.1 pc, and with no timing at all, self-calibrated SDSS, Pan-STARRS1, DECam and ZTF positions (2000-2025) trace the same orbit and require more than 6.3 solar masses at 3 sigma: too heavy to be anything but a black hole.'
