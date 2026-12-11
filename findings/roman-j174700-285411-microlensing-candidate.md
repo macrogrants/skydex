@@ -346,6 +346,10 @@ reproduce:
     label: Two-date selection counts, real and split-night controls
   - path: findings/code/roman-j174700-285411-microlensing-candidate/tierA_pspl_screen.csv
     label: Point-lens screen of the 126 sources that passed vetting
+  - path: findings/code/roman-j174700-285411-microlensing-candidate/tns_mirror_cone.txt
+    label: Transient Name Server check through the Fink mirror, with the control
+  - path: findings/code/roman-j174700-285411-microlensing-candidate/tns_mirror.py
+    label: Cone search of the Fink copy of the Transient Name Server catalogue
   - path: findings/code/roman-j174700-285411-microlensing-candidate/cutouts.json
     label: Metadata of the cutouts on this page
   - path: findings/code/roman-j174700-285411-microlensing-candidate/run_s00200.sh
@@ -404,9 +408,10 @@ known_check:
   - 'Chandra CSC 2.1: no source within 9.5 arcsec. 4XMM-DR13: nothing within 10 arcsec. Swift 2SXPS J174700.9-285414 lies 4.0 arcsec away (90% error 5.6 arcsec, poor-detection flag); association cannot
     be excluded on position alone'
   - 'Skydex position index (commit aa1cdf0, 376 findings): no entry within 60 arcsec; the nearest bulge entry is a microlensing candidate 0.48 degrees away listed in roman-wfi-blazar-1043-hendrik'
+  - 'Transient Name Server, through the public copy held by the Fink broker (82,360 objects of 2024 to 2026, latest discovery 2026-12-10; the control AT 2026amvp is returned): nothing within 60 arcsec,
+    nearest AT 2024rzs at 777 arcsec. The Transient Name Server itself refuses scripted requests and was not queried directly'
   - 'NED (run by the Skydex checker): two 2MASS point sources at 4.1 and 5.9 arcsec; these are neighbouring stars in this crowded field, not the target'
-  - 'NOT CHECKED: MOA 2026 and PRIME alert pages (host timed out), Gaia Science Alerts (connection timeout), Transient Name Server (scripted access refused), Muno 2006 and 1SXPS X-ray catalogues (control
-    query returned nothing)'
+  - 'NOT CHECKED: MOA 2026 and PRIME alert pages (host timed out), Gaia Science Alerts (connection timeout), Muno 2006 and 1SXPS X-ray catalogues (control query returned nothing)'
   - 'Weak check: the ESO VVV variable table has no entry within 157 arcsec, but coverage at this position was not demonstrated'
   result: No catalogued variable, transient or microlensing event at this position in the sources that could be queried. Several microlensing alert lists could not be reached, so an existing alert is not
     excluded.
@@ -468,4 +473,4 @@ reported_to: not yet
 Scripts, tables and logs are under `findings/code/roman-j174700-285411-microlensing-candidate/`. `run_s00200.sh` lists the commands in order; they read the public Roman bucket anonymously and query public archives. The steps were run one by one on 2026-12-11; the sequence has not been re-executed end to end from a clean copy. Python 3.12 with numpy, scipy, pandas, pyarrow, asdf, gwcs, roman_datamodels, astropy and pillow.
 
 ## Corrections
-None yet.
+- 2026-12-11: added a Transient Name Server check through the Fink broker's public copy of its catalogue (no object within 60 arcsec), which had been listed as not checked. No measurement or conclusion changed.

@@ -46,6 +46,7 @@ files = [('lightcurve.csv', 'Pixel-level photometry per date and filter, with no
          ('archives.json', 'Archive and catalogue queries with times, radii and control results'),
          ('twoepoch_cutflow.csv', 'Two-date selection counts, real and split-night controls'),
          ('tierA_pspl_screen.csv', 'Point-lens screen of the 126 sources that passed vetting'),
+         ('tns_mirror_cone.txt', 'Transient Name Server check through the Fink mirror, with the control'), ('tns_mirror.py', 'Cone search of the Fink copy of the Transient Name Server catalogue'),
          ('cutouts.json', 'Metadata of the cutouts on this page'),
          ('run_s00200.sh', 'Command sequence'), ('make_entry.py', 'Assembles this entry and its plot from the tables'),
          ('common.py', 'Shared helpers'), ('lcproc.py', 'Light-curve helpers'),
@@ -68,8 +69,9 @@ front['known_check'] = dict(date='2026-12-11', sources=[
     'VVV VIRAC2: source 13530075010182 at 0.05 arcsec is the same star (0.025 arcsec after aligning frames on 90 stars); constant from 2010 to 2019',
     'Chandra CSC 2.1: no source within 9.5 arcsec. 4XMM-DR13: nothing within 10 arcsec. Swift 2SXPS J174700.9-285414 lies 4.0 arcsec away (90% error 5.6 arcsec, poor-detection flag); association cannot be excluded on position alone',
     'Skydex position index (commit aa1cdf0, 376 findings): no entry within 60 arcsec; the nearest bulge entry is a microlensing candidate 0.48 degrees away listed in roman-wfi-blazar-1043-hendrik',
+    'Transient Name Server, through the public copy held by the Fink broker (82,360 objects of 2024 to 2026, latest discovery 2026-12-10; the control AT 2026amvp is returned): nothing within 60 arcsec, nearest AT 2024rzs at 777 arcsec. The Transient Name Server itself refuses scripted requests and was not queried directly',
     'NED (run by the Skydex checker): two 2MASS point sources at 4.1 and 5.9 arcsec; these are neighbouring stars in this crowded field, not the target',
-    'NOT CHECKED: MOA 2026 and PRIME alert pages (host timed out), Gaia Science Alerts (connection timeout), Transient Name Server (scripted access refused), Muno 2006 and 1SXPS X-ray catalogues (control query returned nothing)',
+    'NOT CHECKED: MOA 2026 and PRIME alert pages (host timed out), Gaia Science Alerts (connection timeout), Muno 2006 and 1SXPS X-ray catalogues (control query returned nothing)',
     'Weak check: the ESO VVV variable table has no entry within 157 arcsec, but coverage at this position was not demonstrated'],
     result='No catalogued variable, transient or microlensing event at this position in the sources that could be queried. Several microlensing alert lists could not be reached, so an existing alert is not excluded.')
 front['reported_to'] = 'not yet'
