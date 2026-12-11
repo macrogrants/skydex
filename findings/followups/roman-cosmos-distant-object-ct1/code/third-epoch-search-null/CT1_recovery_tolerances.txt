@@ -1,0 +1,124 @@
+CT1 recovery search in the 2026-10-24 (E1) and 2026-11-12 (E2) program-1049 exposures.
+Tolerances and definitions written on 2026-12-11 BEFORE any earlier-epoch detection list or tracklet list was produced.
+(Anything changed after results were seen is recorded at the bottom under AMENDMENTS.)
+
+O. Orbit family (from the 2026-12-08 detection only)
+   O1 topocentric distance Delta: 2 to 100 au, logarithmic grid, 1 per cent steps; line-of-sight velocity: uniform grid across the
+      whole range that keeps the HELIOCENTRIC orbit bound (energy < 0); unbound samples are not searched, only counted.
+   O2 measured 12-08 position fixed; rate sampled within +-3 sigma (sigma = 0.055 arcsec/h per axis) around (-0.703,-0.754) arcsec/h.
+   O3 propagation: heliocentric two-body, light-time corrected, observer = Roman (metadata ephemeris + Horizons Sun vector).
+      Two-body error over 45 d is estimated <~0.1 arcsec beyond ~15 au and up to several arcsec at 3-5 au.
+C. Coverage: a predicted position counts as covered at an epoch if it lies inside the detector footprints (>=1.5 arcsec from the
+   edge) of >=3 exposures of that epoch including >=1 F062 and >=1 F158.
+D. Detections: per-exposure L4 catalogue rows with psf S/N >= 5, any flags (jump flags are expected on moving sources).
+   D1 stationary-source removal: a detection is dropped if any catalogue row (any S/N) of ANOTHER epoch lies within 0.30 arcsec.
+T. Tracklets (within one epoch): >=3 detections in >=3 different exposures, at least one in F062 and one in F158, time span
+   >= 5 minutes, all detections within 0.12 arcsec of a common linear motion, |rate| <= 40 arcsec/h.
+   T1 brightness: median psf flux within a factor 3 of CT1 on 12-08 in each filter (F062 551 nJy -> 184..1653; F158 950 -> 317..2850).
+M. Orbit match (the test): there must be ONE orbit of the family (bound, Delta 2-100 au, 12-08 rate within 3 sigma per axis) that
+   reproduces the tracklet's mean position within tol_pos = max(1.0, 30/Delta_au^2) arcsec AND its rate vector within
+   tol_rate = 3 * sqrt(sigma_tracklet^2 + 0.10^2) arcsec/h per axis (sigma_tracklet from the linear fit, 0.03 arcsec floor per point).
+V. Verification of any match: forced photometry and cutouts on the L2 images (as for CT1), absence at the other epochs.
+K. Controls, identical code: (a) tracklet positions mirrored through CT1's 12-08 position (180 deg), rotated by +90 and -90 deg
+   about it (the family does not predict those regions), and (b) true positions with the tracklet rate sign flipped.
+   Positive controls: the tracklet finder run on the 12-08 exposures must return CT1 and the known asteroids; the orbit-family
+   + match test applied to a known object using only its 12-08 position and rate must accept its true earlier position
+   (JPL Horizons from 500@-211), and the object must be recovered in the catalogues if Horizons places it inside an exposure.
+
+AMENDMENTS:
+IMPL1 (2026-12-11, written after the 12-08 control run of the tracklet finder, before any E1/E2 tracklet or match was seen):
+   the tracklet finder returns ~30,000 tracklets at 12-08, mostly chance alignments of 3 unmatched detections. Rules unchanged.
+   For speed, rule M is evaluated only for tracklets passing a generous prefilter: some family grid sample within 150 arcsec
+   whose predicted rate agrees within tol_rate + 0.5 arcsec/h per axis (grid spacing of the family is <~50 arcsec in position).
+   The number passing the prefilter is reported for the real case and every control.
+IMPL2 a sixth control was added (mirror 180 deg AND rate sign flipped).
+IMPL3 tracklet rate uncertainty sigma_tracklet uses per-detection error max(catalogue error, 0.03 arcsec).
+
+LINKAGE TEST against known short-arc objects (rules written 2026-12-11 before any joint fit was run)
+L1 data: published MPC astrometry of the object (get-obs API) + CT1's 12-08 Roman normal point: mean position (sigma 0.05 arcsec
+   per axis, dominated by an assumed absolute-astrometry systematic) and rate (sigma as measured, 0.055 arcsec/h per axis),
+   i.e. 4 numbers derived from the eight Roman positions.
+L2 weights of the object's own observations: one sigma per object = rms of its own-arc best fit (floor 0.03 arcsec).
+L3 model: barycentric N-body (Sun + 8 planets), light-time; validated against Horizons before use.
+L4 statistic: Dchi2 = chi2(joint fit: own observations + 4 CT1 terms) - chi2(own observations alone, best fit).
+   consistent (linkage candidate) : Dchi2 <= 13.8 and bound heliocentric orbit
+   excluded                       : Dchi2 >= 30
+   undetermined                   : otherwise
+L5 a "recovery of <designation>" statement additionally requires the guard test (CT1 position displaced by 3 and 5 arcmin in
+   16 directions, same rate) to give Dchi2 >= 30 in at least 90 per cent of the displaced trials; otherwise "cannot tell".
+IMPL4 (2026-12-11) BUG FOUND BY THE POSITIVE CONTROL, fixed before any E1/E2 result was used: the first implementation of rule M
+   solved for the orbit with an unconstrained least squares that could drift to an unbound orbit and then reject the tracklet,
+   although a bound orbit fitted equally well (the true ephemeris of 535021 (2014 WL509) was rejected this way). The solver now
+   works inside the family by construction (bounded parameters: Delta 2-100 au, line-of-sight velocity within the bound range,
+   12-08 rate within 3 sigma). Tolerances of rule M unchanged. The one E2 result obtained with the old solver (28 prefilter
+   passes, 0 matches) is discarded and the search rerun.
+
+AMENDMENTS AFTER RESULTS WERE SEEN (2026-12-11)
+POST1 The rule-M box is loose: at E2 the real case has 1 orbit match and the five controls 2,2,1,3,5, so the COUNT shows no excess.
+   The one real match (tracklet row 1401) differs from the control matches in quantities that were not part of the pre-declared
+   rule: detections in 4 of 4 covering exposures, fluxes within 7 per cent of the 12-08 values in both filters, and a small
+   best-orbit cost = (dpos/0.3)^2 + (dE/s)^2 + (dN/s)^2 + kE^2 + kN^2. This statistic was DEFINED AFTER seeing the result; to
+   calibrate it, 16 more control realisations (rotations by 30,60,120,150,210,240,300,330 deg, each with both rate signs) were
+   run with the same code (29_ct1_search.py --rot-controls) and the distribution of the cost among control matches is reported.
+POST2 Linkage with the census objects using the two-epoch orbit (34_ct1_orbit.py): verdict thresholds chosen when that test was
+   written, after the E2 match was known: excluded if the joint fit leaves rms > 1 arcsec in the object's astrometry or raises
+   the candidate's chi2 by > 30; labelled "local fit only" when the object's positions are within 5 sampling steps of the
+   candidate's orbit family (family too coarsely sampled for a global statement).
+POST3 The identification of one Rubin alert (found by the archive-coverage agent) with the candidate was tested by adding it to
+   the fit with sigma 0.15 arcsec; products with it are kept separate (tag _withX05).
+
+THIRD-EPOCH SEARCH (rules written 2026-12-11, after the two-epoch orbit and the single 12-08 Rubin alert were known, BEFORE any other
+Roman exposure outside program 1049 was located and BEFORE any Rubin alert on another night was listed or looked at. What had
+already been seen: the archive agent's alert list within 1200 arcsec and +-5 d of the 12-08 epoch (one alert on the track, none
+of the other 887 within 5 arcsec of the Roman-only prediction at its own time), and one 30-arcsec probe query at that alert.)
+Families used everywhere: bound orbits with Dchi2 <= 9 of CT1_orbit_family.npz ("Roman-only") and CT1_withX05_orbit_family.npz
+("with-alert"); N-body model of orbfit.py; observer = Roman state from each exposure's metadata, or MPC site X05 for Rubin.
+
+A. Other Roman exposures
+A1 census: every visit of every program in the release (L2 *_wcs.asdf listing); first and last exposure header of each visit.
+   A visit is examined further if a header reference position is within 2.0 deg of any family position at that exposure time.
+A2 coverage: for the examined visits every exposure x detector footprint (s_region of the wcs file); an exposure covers the
+   candidate if at least one family orbit lies inside a detector footprint by >= 1.5 arcsec. Reported per family, with the covered
+   fraction of each family. Dark exposures are listed but have no sky. Grism/prism exposures are reported as covered-but-not-
+   searched (no direct-image catalogue).
+A3 search of covered imaging exposures: the per-exposure catalogues, S/N >= 5 (rule D), no catalogue row at the same position at
+   another date in the same program within 0.30 arcsec when such data exist; a detection counts if a family orbit reproduces its
+   position within 0.3 arcsec (and, when >= 2 exposures cover it, positions in all covering exposures, i.e. position AND rate,
+   rule M unchanged), and the flux in a filter measured before is within a factor 3 of the earlier value (rule T1).
+   Then forced photometry at the predicted track on the L2 images (rule V). Controls: the same search with the catalogue mirrored
+   180 deg and rotated +-90 deg about the family centre at that time, and with the rate sign flipped (rule K unchanged).
+A4 if no exposure covers any family orbit this is reported as "no further Roman coverage" with the nearest exposure and its distance.
+
+B. Rubin (LSST) alerts through the public ALeRCE API (read-only; api-lsst.alerce.online)
+B1 nights: 2026-09-01 .. 2026-12-11 with the Roman-only family (independent of the 12-08 alert); 2025-12-01 .. 2026-05-31 with the
+   with-alert family only (the Roman-only family is tens of arcmin across there; that part is CONDITIONAL on the 12-08 alert).
+   data: objects first seen (firstmjd) in a night within 1500 arcsec of the best-fit predicted X05 position, single-night objects
+   only (lastmjd - firstmjd < 0.5 d); detection records fetched for every object within 20 arcsec of a family sample (Dchi2 <= 11.8)
+   at its time, for the real track and for every control track alike.
+B2 single detection "on track": positive difference flux; psfFlux < 3 x the flux predicted in that band; and the joint fit of the 12
+   Roman positions + this detection (sigma per axis = hypot(reported error, 0.10 arcsec)) has Dchi2 = chi2(joint) - chi2(Roman only)
+   <= 9.21 (99 per cent, 2 d.o.f.) on a BOUND heliocentric orbit (solver confined to bound orbits by construction, cf. IMPL4).
+   Predicted magnitudes (ASSUMED colours, typical of distant bodies): g 25.2, r 24.5, i 24.2, z 24.05, y 24.0 AB; u not expected.
+B3 linkage: a set of k >= 2 on-track detections on different nights (>= 0.5 d apart) is "linked" if the joint fit of the 12 Roman
+   positions + all k detections has Dchi2 <= the 99 per cent point of chi-square with 2k d.o.f. (13.28, 16.81, 20.09, ...) on a
+   bound orbit. Sets are grown greedily from linked pairs. Single on-track detections are counted but claim nothing.
+B4 controls (25 tracks): the family displaced by +-5, +-10, +-15, +-20 arcmin perpendicular to the season's net motion (8), the
+   same parallel to it (8), the time-reversed track (alert at time t tested against the prediction for t_a + t_b - t) alone (1) and
+   combined with the 8 perpendicular displacements (8). Implemented by shifting the alert positions, same code path.
+   CLAIM RULE: additional epoch(s) are claimed only if the real track has a linked set of k >= 2 nights and at most 1 of the 25
+   control tracks has a linked set of the same or larger k. Otherwise the result is reported as null / not significant.
+B5 expected detections: visits and noise at the predicted position from the forced photometry of the nearest long-lived alert
+   object (n_forced >= 100, within 180 arcsec); 5-sigma depth = 5 x psfFluxErr; P(alert in a visit) = P(N(F_pred/sigma, 1) >= 5).
+   Chip gaps and the real-bogus selection are not modelled (stated as unknown).
+B6 Rubin's own linking: ssObjectId on every detection record fetched; X05 observations in the MPC isolated-tracklet file and in the
+   cached get-obs replies near the track since 2026-09 (file dates noted).
+C. Any accepted additional position goes into a separately tagged fit (_third); the Roman-only solution is not overwritten.
+B5a (2026-12-11, AMENDMENT AFTER the autumn search result was seen: 1 on-track detection, the known 12-08 alert; 0 in 25 controls).
+   Rule B5 as declared (smallest psfFluxErr among the reference objects) overestimates the noise: in the visit of the 12-08 alert
+   the alert's own psfFluxErr is 199 nJy while the five reference objects (scienceFlux 13,000-39,000 nJy) have 228-282 nJy, rising
+   with their brightness (their own photon noise). 44_ct1_rubin_depth.py therefore fits psfFluxErr^2 = sigma_sky^2 + k*scienceFlux
+   per band, uses sigma_sky per visit, validates it against the psfFluxErr of faint single-night alerts in the same visits, and
+   reports the expected number for the assumed magnitudes and for shifts of -0.3..+0.9 mag. Both versions of the table are kept.
+B6a (2026-12-11) a probe showed that alerts of KNOWN solar-system objects are not in the ALeRCE cone-searchable object table (no
+   object along the path of 393433 (2001 SF292), V 21.6, on the 12-08 night), so "ssObjectId = 0 on the alerts fetched" does not
+   test Rubin's own linking, and the detection efficiency could not be calibrated on known faint asteroids as hoped.

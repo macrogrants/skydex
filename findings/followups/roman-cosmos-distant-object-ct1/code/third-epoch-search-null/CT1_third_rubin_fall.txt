@@ -1,0 +1,26 @@
+orbit family CT1: 4057 bound samples (Dchi2<=60), 2665 with Dchi2<=9; search window 2026-09-01 .. 2026-12-11; observer X05; sample spacing in normalised (ln rho, rho_dot) 0.0094
+nights queried: 102; nights with alert objects first seen within 1500 arcsec of the prediction: 6; single-night objects: 1405 (density 3.31e-05 per arcsec2 per night with data)
+family extent (Dchi2<=9) over the window: 2 .. 1598 arcsec (median 280); largest offset of a family orbit from the best fit 836 arcsec
+net motion of the best-fit prediction over the window: 6227 arcsec toward PA 127 deg; 25 control tracks
+objects within 300 arcsec of the best-fit position of each track (exposure to alerts): real 64; controls 53 91 57 73 46 44 62 49 37 95 44 57 41 49 70 42 3 4 6 6 4 7 2 3 1
+object-level prefilter (within 20 arcsec of a family sample with Dchi2<=11.8 at its time): real track 1 objects; control tracks 0 0 0 0 0 0 0 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+detection records fetched: 2 objects, 3 detections; with ssObjectId != 0: 0; bands {'z': 1, 'r': 1, 'i': 1}; flux rule passed by 1
+single detections on track (geometry only): real 1; controls median 0, range 0..0
+single detections on track (geometry + flux rule B2): real 1 on 1 nights; controls median 0, range 0..0 (nights: median 0, range 0..0)
+               oid          mjd band   psfFlux  psfFluxErr     snr        ra      dec      sig        g  dchi2_family       rho   rhodot  ssObjectId  reliability
+171312769488912588 61382.297308    i 1116.1128   199.35449 5.45473 150.21031 2.378197 0.141415 1.694858      0.105208 36.767142 -0.01452           0     0.560667
+linked sets (>= 2 nights), interpolated statistic: real track 0 sets, largest k = 0; control tracks: sets 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 ; largest k 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+exact N-body reference fit (12 Roman positions): chi2 4.23
+exact N-body fits (Dchi2 relative to the reference fit):
+  kind track  k               oids        mjds  g_interp  dchi2_exact  threshold resid_arcsec       a     e    q   inc    rho  linked_exact
+single  real  1 171312769488912588 61382.29731      1.69         1.69       9.21  -0.09,-0.15 -7328.3 1.003 21.3 25.05 36.767          True
+CLAIM RULE (B4): real track largest exactly-linked set k = 0; control tracks with a linked set of the same or larger k (k>=2): 0 of 25 -> no claim (null or not significant)
+nights with alert data near the prediction, visits at the predicted position (from forced photometry of nearby long-lived alert objects; 5-sigma depth = 5 x smallest psfFluxErr per visit), expected alerts for the ASSUMED magnitudes {'g': 25.2, 'r': 24.5, 'i': 24.2, 'z': 24.05, 'y': 24.0}:
+ night       date  n_visits  n_ref_objects  ref_sep_arcsec  expected_alerts  p_at_least_one  n_u  depth5_u  n_g  depth5_g  n_r  depth5_r  n_i  depth5_i  n_z  depth5_z  n_y  depth5_y  on_track_real
+ 61355 2026-11-11         7              1            23.6             0.00           0.000    6     22.67    1     23.66    0       NaN    0       NaN    0       NaN    0       NaN              0
+ 61357 2026-11-13         9              1            80.5             0.00           0.001    7     23.09    1     23.97    0       NaN    1     23.18    0       NaN    0       NaN              0
+ 61380 2026-12-06        63              2            76.2             0.29           0.252   15     22.96    8     23.78   32     23.72    8     23.17    0       NaN    0       NaN              0
+ 61381 2026-12-07       151              2            53.1             0.48           0.384   12     23.02    6     24.02   18     23.64   91     23.32   24     22.70    0       NaN              0
+ 61382 2026-12-08       121              3            29.9             1.62           0.813    8     23.70    3     24.42   17     24.06   52     23.47   41     22.87    0       NaN              1
+ 61383 2026-12-09        12              3            10.5             0.12           0.113    8     23.68    2     24.30    0       NaN    2     23.78    0       NaN    0       NaN              0
+total expected alerts 2.5; observed on-track detections (real track, incl. chance) 1
