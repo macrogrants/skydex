@@ -1,0 +1,85 @@
+{
+ "written": "2026-12-11 (before any real survivor list was produced; only noise widths of the pilot tile 32_22 and per-unit quality numbers had been looked at)",
+ "notation": "r_f,e = residual magnitude of a star in filter f at epoch e relative to its reference magnitude (04_tiles.py). D_f(e1,e2) = r_f,e2 - r_f,e1 (negative = brighter at e2). sigma = 1.4826*MAD of D among all sample stars of the same tile and 0.5-mag bin of the filter's reference magnitude (floor 0.01; tile-wide value if the bin has < 50 stars). z = D/sigma.",
+ "epochs": {
+  "E1": "2026-09-15/16 (smeared; 0.4 arcsec aperture fluxes)",
+  "E2": "2026-09-29/30",
+  "E3": "2026-10-07/08",
+  "E5": "2026-10-19/20"
+ },
+ "sample": {
+  "ref_F213_min": 14.5,
+  "ref_F213_max": 19.5,
+  "nn_d_min_arcsec": 0.2
+ },
+ "tiers": {
+  "T1": 0.3,
+  "T2": 0.2,
+  "T2_as_first_written": 0.1
+ },
+ "classA": {
+  "what": "same change E3 -> E5 in F213 and F184 (and F062 when measured); whole mosaic",
+  "A0": "sample; F213 and F184 measured at E3 and E5 (n >= 1 each)",
+  "A1": "|D_F213| >= T and |z_F213| >= 5; D_F184 same sign, |z_F184| >= 4, |D_F184| >= 0.5 T",
+  "A2": "|D_F184 - D_F213| <= max(3*hypot(sigma_F213, sigma_F184), 0.20*|D_F213|)",
+  "A3": "if F062 measured at E3 and E5: |D_F062 - D_F213| <= max(3*hypot(sigma_F213, sigma_F062), 0.30*|D_F213|); not measured = pass (flagged)",
+  "A4": "0.4-arcsec aperture change in F213 has the same sign as D_F213 and |D_ap| >= 0.25*|D_F213| (rejects deblending flips)",
+  "A5": "if both halves of E3 exist in F213: |r_a - r_b| <= 0.5*|D_F213|",
+  "A6": "n_F213_E3 >= max(1, c_F213_E3 - 1) (detected in all but at most one covering exposure)"
+ },
+ "classA_controls": {
+  "C1_split": "E3a -> E3b (even/odd exposures of 10-07/08) in place of E3 -> E5 in every filter; cuts A0-A4 (A5, A6 do not apply)",
+  "C2_inverted": "sign of D_F184 and D_F062 flipped (A1-A3 then ask for opposite changes)",
+  "C3_scrambled": "D_F184 and D_F062 (with their sigma) permuted among sample stars of the same tile and 0.5-mag bin (seed 20261211)"
+ },
+ "classB": {
+  "what": "F213 only, GBTDS fields: 09-29/30 differs from both October dates in the same direction (no second filter spans these dates)",
+  "B0": "sample; n_F213_E2 >= 2, n_F213_E3 >= 1, n_F213_E5 >= 1",
+  "B1": "D(E2,E3) and D(E2,E5) have the same sign, each |D| >= T and |z| >= 5",
+  "B2": "aperture change same sign and >= 0.25*|D| for both pairs",
+  "B3": "halves of E2: |r_a - r_b| <= 0.5*min(|D(E2,E3)|, |D(E2,E5)|)",
+  "B4": "n_F213_E2 >= c_F213_E2 - 1",
+  "control_date_shuffled": "same cuts with the roles of the dates permuted: E3 as the odd date (differs from E2 and E5), E5 as the odd date (differs from E2 and E3). If E2-odd greatly outnumbers the others, pointing-dependent systematics dominate class B."
+ },
+ "classC": {
+  "what": "large change 09-15 -> 09-29/30 in F146 confirmed by F213 (both use the smeared first night)",
+  "C0": "sample; F146 measured at E1 and E2, F213 measured at E1 and E2",
+  "C1": "|D_F146(E1,E2)| >= 0.5 and |z| >= 5; D_F213(E1,E2) same sign and |z| >= 3; |D_F213 - D_F146| <= max(3*hypot(sigmas), 0.30*|D_F146|)",
+  "control": "inverted sign of D_F213; scrambled D_F213"
+ },
+ "after_selection": {
+  "S2_known_variables": "match within 1.0 arcsec to VSX, VIVACE, OGLE Mira, Gaia DR3 LPV lists: flagged and counted, not candidates",
+  "S3_vvv": "VIRAC2 source within 0.7 arcsec. Quiet baseline: robust Ks scatter (p84-p16)/2 <= 2.0 x the median of the same quantity for VIRAC2 neighbours within 0.5 mag in the same 20 arcsec box (>= 8 neighbours, else box enlarged). Lensing-like excursion: with offset = median(F213_ref - ks_p50) of matched neighbours and sigma_cal their robust scatter, the star must be brighter than its VVV median by >= max(0.20 mag, 3 sigma_cal) at one Roman date or more, and never fainter than it by more than 3 sigma_cal. Stars without a VIRAC2 match are kept only in tier T1 and labelled 'no baseline'.",
+  "S4_pixels": "forced aperture photometry on the cal images (06_forced.py): the change of the defining date pair must be recovered with the same sign and >= 50% of the catalogue amplitude in F213, and in F184 for class A.",
+  "volume_rule": "if more than 3000 stars reach S3 in a tier, T2 is raised in steps 0.15, 0.20 until fewer do; any such change is recorded under amendments with the count that triggered it."
+ },
+ "positive_controls": "OGLE EWS and KMTNet 2026 events (work/bulge2/known_events.csv) and S00200 are looked up only after the survivor lists are frozen; 'recovered blind' = in the frozen class A/B/C list before S2-S4.",
+ "amendments": [
+  {
+   "when": "2026-12-11, after the pilot cut-flow on 10 tiles (controls and counts only; no real survivor inspected)",
+   "why": "the split-date control (same night, two dithers) passed as many stars as the real 12-day pair (class A, T1 after A4: 41 control vs 40 real per 237k stars). Inspection of the CONTROL survivors in the per-exposure catalogues showed saturated stars, failed PSF fits on blends (large psf_gof), distorted shapes and detector edges, identical in F213 and F184 because both filters use the same pointing.",
+   "change_1": "measurement-quality mask applied in 04_tiles.py before any combination (not on E1): not saturated (image_flags bit 2), >= 30 px from the detector edge, |roundness1| <= 0.6, sharpness within 0.15 of the unit median, psf_gof/psf_flux <= 1e-3 (F213, F184) or <= 10 x unit median per 1-mag bin (F062, F087). Tuned on within-night F213/F184 exposure pairs of one pointing: removes 22% of measurements and 94% of |dm|>0.2 within-night outliers. OTHER_BAD_PIXEL-type flags (4096, 2^30) were measured to be neutral and are NOT rejected.",
+   "change_2": "A4 and B2 tightened: aperture change must have the same sign and satisfy |D_ap - D_psf| <= max(0.10, 0.35*|D_psf|) (was: same sign and >= 25%). In the same test this removed a further factor 9 of within-night outliers."
+  },
+  {
+   "when": "2026-12-11 14:26, after the full cut-flow (counts of real and control survivors only; no survivor inspected, positive controls not yet looked up)",
+   "why": "pre-registered volume rule: with T2 = 0.10 the lower tier held 9277 (class A) + 1612 (class B) stars; with 0.15, 2963 + 565 = 3528 (> 3000); with 0.20, 1056 + 212 = 1268.",
+   "change": "T2 raised from 0.10 to 0.20 mag. Changes of 0.10-0.20 mag are therefore not searched. Control counts at each threshold are in work/bulge2/select/threshold_ladder.txt."
+  },
+  {
+   "when": "2026-12-11 14:31, AFTER unblinding (positive controls looked up; frozen list select/survivors_frozen_20261211.csv unchanged)",
+   "why": "S00200 was not recovered blind: (i) its three F213 detections of 10-08 (AB 15.31-15.34, mutually consistent) carry the saturated image flag and were masked, (ii) a flux-less duplicate master entry 0.14 arcsec away failed the isolation cut. The mask leaves only 22% of F213 15-16 mag stars and none brighter than 15 in the sample.",
+   "change": "amendment 3, 'bright channel', a second selection run in addition to the frozen one: tiles recomputed with saturated-flag measurements kept (04_tiles.py BULGE2_SATOK=1 -> tiles_sat), sample F213 reference 13.5-16.5, isolation cut ignores neighbours without measured F213 flux (07_select.py BULGE2_CHANNEL=bright -> select_bright). Cuts A/B/C and tiers unchanged; controls recomputed for this channel. Anything found only here is NOT a blind result and is labelled 'bright channel'."
+  },
+  {
+   "when": "2026-12-11 14:34, before the VVV stage was run (survivor list already frozen, positive controls already looked up)",
+   "why": "S3 as first written did not say how the smeared 09-15/16 date enters the baseline comparison.",
+   "change": "amendment 4: in S3 the 09-15/16 F213 point counts as 'brighter than the VVV baseline' only beyond max(0.20, 3 sigma_cal, 0.45 mag) and is not used for the 'never fainter' test. S4 implementation detail fixed at the same time: pixel changes are measured in the 0.2 arcsec aperture (0.4 arcsec when the 09-15/16 date is involved). Null samples added: 300 random magnitude-matched stars through S3 (select/s3_null_table.csv) and 40 through the pixel stage (select/s4_null_targets.csv)."
+  },
+  {
+   "when": "2026-12-11 15:45, AFTER unblinding",
+   "why": "125 objects pass S4 (107 main channel, 18 bright channel); two dates in two filters cannot separate lensing from other brightenings, so the evidence is ordered by a descriptive grade.",
+   "change": "amendment 5: grade rules as in the header of 20_grade.py (A: VVV baseline exists, VIRAC2 Ks light curve quiet in 30-day bins, peak excess over baseline >= 0.4 mag and >= 4 sigma_cal, achromatic in the pixel photometry, point-lens fit not rejected, not catalogued; B: same but smaller amplitude or rejected fit; C: baseline exists but VVV light curve not quiet / chromatic / catalogued; U: no usable VVV baseline). A third date (10-12) is estimated from the F158 colour relation of comparison stars (19_e4.py); it assumes an achromatic change. Fits use the 0.2 arcsec aperture, a 0.02 mag error floor, and leave out F087 of 09-15/16. The grade is not a pre-registered cut."
+  }
+ ]
+}
