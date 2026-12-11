@@ -8,7 +8,7 @@ claim_type: new discovery
 status: candidate
 kind: exoplanet-transit-candidate
 moving: false
-discoverer: "Your Name (@your-github-handle)"
+discoverer: "Charles Palmer (@palmhvn)"
 discovered_date: "2026-12-09"
 viewer: data-plot
 images:
@@ -74,8 +74,8 @@ reproduce:
   data_inputs: "Public NASA MAST TESS-SPOC HLSP light curves and target pixel files (sectors 14, 19, 21, 26, 40, 41, 47, 53, 59, 60, 73, 74, 79) and MIT QLP HLSP light curves (sectors 14, 40)"
 credit:
   observed_by: "NASA TESS (TESS-SPOC and QLP pipelines, via MAST)"
-  measured_by: "Your Name, with Claude (Anthropic) as AI research agent"
-  found_by: "Your Name (@your-github-handle)"
+  measured_by: "Charles Palmer, with Claude (Anthropic) as AI research agent"
+  found_by: "Charles Palmer (@palmhvn)"
 data:
   survey: NASA TESS
   release: "TESS-SPOC full-frame-image light curves, sectors 14 (2019) and 40 (2021); MIT QLP light curves"
