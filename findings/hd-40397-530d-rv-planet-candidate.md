@@ -13,10 +13,10 @@ discovered_date: "2026-12-11"
 viewer: data-plot
 images:
   cutout: null
-  fov_arcsec: 60
-  survey: auto
+  fov_arcsec: 180
+  survey: dss2
   blink_surveys: []
-  scale_label: '10" (~240 AU at 24 pc); HD 40397 B is 2.2" NE'
+  scale_label: '30" (~720 AU at 24 pc); HD 40397 B, 2.2" NE, is lost in the glare'
   figure: null
 coords:
   ra_deg: 89.590098
