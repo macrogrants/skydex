@@ -1,9 +1,9 @@
 ---
 id: gaia-dr4-sextuple-and-new-quintuples
-name: Gaia DR4 sextuple candidate 5616018941846823424 + 19 new quintuples
-batch_count: 23
-short_description: New 6-star system (two triples, 144 pc) and 19 new 5-star systems from Gaia DR4 (corrected 11 Dec, was 23)
-claim: A blind Gaia DR4 search (5.36 M stars within 200 pc) finds a new robust six-star system around Gaia DR4 5616018941846823424 (two co-moving triples 27,800 AU apart at 144 pc), 19 new robust five-star systems, one more (HD 156312) found independently of an earlier listing, and upgrades of MSC 05297-0048 and of a published quadruple (TYC 6468-534-1) to five stars; every system passes a whole-system chance test (at most 2 of 1000 field shuffles give even one matching companion) and every hidden companion pair is dynamically stable.
+name: Gaia DR4 sextuple candidate 5616018941846823424 + 18 new quintuples
+batch_count: 22
+short_description: New 6-star system (two triples, 144 pc) and 18 new 5-star systems from Gaia DR4 (corrected 11-12 Dec, was 23)
+claim: A blind Gaia DR4 search (5.36 M stars within 200 pc) finds a new robust six-star system around Gaia DR4 5616018941846823424 (two co-moving triples 27,800 AU apart at 144 pc), 18 new robust five-star systems, one more (HD 156312) found independently of an earlier listing, and upgrades of MSC 05297-0048 and of a published quadruple (TYC 6468-534-1) to five stars; every system passes a whole-system chance test (at most 2 of 1000 field shuffles give even one matching companion) and every hidden companion pair is dynamically stable.
 claim_type: new discovery
 status: candidate
 kind: hierarchical-multiple-star
@@ -30,7 +30,6 @@ identifiers:
 - Gaia DR4 6009769139682178176
 - Gaia DR4 341080842082916864
 - Gaia DR4 459340365699412992
-- Gaia DR4 1114978698362637312
 - Gaia DR4 1609405545248504576
 - Gaia DR4 2248077073472155008
 - Gaia DR4 6024816059387932416
@@ -54,14 +53,14 @@ summary_rows:
   value: Gaia DR4 5616018941846823424 · 6 robust stars
   dim: A+Ab(accel 30σ)+D 1,690 AU · B+E 0.90" + C 18" · 27,800 AU apart · 144 pc
 - label: new quintuples
-  value: 19 robust 5-star systems
+  value: 18 robust 5-star systems
   dim: not in MSC, Skydex, Zenodo or arXiv as 5-star; 6 not in WDS; + HD 156312 found independently
 - label: upgrades
   value: 'MSC 05297-0048 and TYC 6468-534-1: 4 → 5'
   dim: 'SB1 0.888 d on A; third resolved star (quadruple: Rabtsevich, Zenodo 2026-12-04)'
 - label: correction (11 Dec)
-  value: 2 withdrawn, 2 reclassified
-  dim: BD-17 5510 and HD 28374 pair drop to 4 secure stars; see Corrections
+  value: 3 withdrawn, 2 reclassified
+  dim: BD-17 5510, HD 28374 pair and TYC 4370-513-1 drop to 4 secure stars; see Corrections
 - label: chance tests
   value: ≤ 2/1000 shuffles per system
   dim: max link R_chance 9e-4; lead system 4.8e-5 and 0/1000
@@ -69,7 +68,7 @@ summary_rows:
   value: all Gaia orbit pairs P_out/P_in > 5
   dim: Mardling-Aarseth; same-star pairs closer than that merged
 viewer_data:
-  export_pill: 1 sextuple · 19 new quintuples · 1 found independently · 2 upgrades · ≤ 2/1000 shuffles each
+  export_pill: 1 sextuple · 18 new quintuples · 1 found independently · 2 upgrades · ≤ 2/1000 shuffles each
   plot:
     mode: scatter
     title: Distance vs widest projected separation
@@ -87,7 +86,7 @@ viewer_data:
       points:
       - - 4.44092481708748
         - 143.8
-    - label: new 5-star (19)
+    - label: new 5-star (18)
       color: '#2563eb'
       style: points
       points:
@@ -99,8 +98,6 @@ viewer_data:
         - 182.5
       - - 3.1024337056813365
         - 186.7
-      - - 3.334252642334231
-        - 142.9
       - - 4.611776396997311
         - 82.5
       - - 4.570998010109707
@@ -178,6 +175,10 @@ reproduce:
     label: BD-17 5510 A per-transit RVs (24 epochs)
   - path: findings/code/gaia-dr4-sextuple-and-new-quintuples/rv_278601785327428480.txt
     label: 278601785327428480 per-transit RVs (32 epochs)
+  - path: findings/code/gaia-dr4-sextuple-and-new-quintuples/rvreflex_gen.py
+    label: General outer-reflex test (12 Dec epoch tests)
+  - path: findings/code/gaia-dr4-sextuple-and-new-quintuples/rv_epoch_tests_2026-12-12.txt
+    label: Per-transit RVs of the eight stars tested on 12 Dec
   - path: findings/code/gaia-dr4-sextuple-and-new-quintuples/priorart.py
     label: Zenodo + arXiv search by source_id and catalogue name
   repo: null
@@ -198,14 +199,14 @@ known_check:
   - All Skydex findings and their code tables (source_id match), incl. gaia-dr4-exotic-multiples, nss-tess-eclipses, gaia-dr4-three-eclipsing-nss-systems, tyc-4192-01243-1
   - 'Zenodo (added 11 Dec after a missed record): records API for every member source_id, SIMBAD name and WDS code (157 terms), plus the files of every Dec 2026 Gaia DR4 multiplicity record (Rabtsevich 24843857/24843286, Wallner 25025610/25026675, Pinho 25075218, slopdealer 24980823, Kupferberg 24962853) searched for the same ids'
   - arXiv API (title/abstract/comments) for the same 157 terms
-  result: 'Lead system and 19 new quintuples are in neither the MSC, Skydex, Zenodo nor arXiv as five-star systems. Earlier listings: HD 156312 as a five-star system (Rabtsevich, Zenodo 2026-12-04; found independently, credited); TYC 6468-534-1 as a quadruple (Rabtsevich); BD-17 5510 as a five-body candidate (Wallner, Zenodo 2026-12-09; withdrawn here); two quintuples as wide triples in tyc-4192-01243-1 (credited). Five systems appear only in unclaimed intermediate tables (Wallner pairs5.csv: 139080, 314456, 1829543; Pinho expanded_candidates_tierA.csv: 101448, 1829543). Skydex''s checker: SIMBAD lists the lead star as CD-26 4169 with no multiplicity type; one member''s 15.7 d SB1 (Gaia DR3/DR4 1114978698362637312, system 314456) was already in Gaia DR3 NSS, its higher multiplicity is new; the NED match is the lead star''s own WISE source. SIMBAD identifiers for all members came from the Harvard mirror (CDS down); SB9 and a SIMBAD bibliography pass are not yet done.'
+  result: 'Lead system and 18 new quintuples are in neither the MSC, Skydex, Zenodo nor arXiv as five-star systems. Earlier listings: HD 156312 as a five-star system (Rabtsevich, Zenodo 2026-12-04; found independently, credited); TYC 6468-534-1 as a quadruple (Rabtsevich); BD-17 5510 as a five-body candidate (Wallner, Zenodo 2026-12-09; withdrawn here); two quintuples as wide triples in tyc-4192-01243-1 (credited). Five systems appear only in unclaimed intermediate tables (Wallner pairs5.csv: 139080, 314456, 1829543; Pinho expanded_candidates_tierA.csv: 101448, 1829543). Skydex''s checker: SIMBAD lists the lead star as CD-26 4169 with no multiplicity type; one member''s 15.7 d SB1 (Gaia DR3/DR4 1114978698362637312, system 314456) was already in Gaia DR3 NSS, its higher multiplicity is new; the NED match is the lead star''s own WISE source. SIMBAD identifiers for all members came from the Harvard mirror (CDS down); SB9 and a SIMBAD bibliography pass are not yet done.'
 reported_to: not yet
 ---
 
 ## Evidence
 - **Selection** (pre-registered, `PREREG.md`): resolved members are Gaia DR4 stars linked by parallax agreement, tangential-velocity difference below 1.5 v_orb + 2σ, and projected separation < 50,000 AU; each link's chance probability R comes from the local density of stars with matching parallax and proper motion. A member counts as robust only if it reaches the brightest member through links with R < 1e-3.
 - **Hidden stars** come only from Gaia DR4 non-single-star solutions: orbital solutions with significance ≥ 10, SB1/SB2/AstroSpectroSB1, multiple-orbit solutions with stable period ratios, and accelerations ≥ 10σ that resolved members cannot explain. Scan-angle-alias periods, alternative fits and solutions on stars with a neighbour within 5" (astrometry) or 2" (spectra) are only candidates. RUWE or multi-peak flags alone never count.
-- **Whole-system chance test:** each system's parallax and proper motion are moved to 1000 random positions 0.5–2° away; field stars give even one matching companion in at most 0.2% of trials for every system (0% for 20 of 23) (`shuffle.json`).
+- **Whole-system chance test:** each system's parallax and proper motion are moved to 1000 random positions 0.5–2° away; field stars give even one matching companion in at most 0.2% of trials for every system (0% for 19 of 22) (`shuffle.json`).
 - **Stability:** two Gaia orbits on one star count as two companions only if P_out/P_in > 5 (Mardling–Aarseth 2001 for q≈1, moderate e). Ten candidate systems in an earlier pass were reduced by this rule.
 - **Lead system, Gaia DR4 5616018941846823424 (144 pc):** triple 1 is A (G 9.65, F-type, ~1.2 M☉) with an unseen companion Ab (Jerk solution, 30σ, |a| = 0.182 mas yr⁻²; the resolved star D at 1,690 AU explains < 0.1% of it) plus D (G 17.5, M dwarf, 11.7"). Triple 2, 192" (27,800 AU) away, is B (G 12.8) with a close companion E (Gaia DR4 5616019422887371776, G 15.65, 0.90", parallax 6.86 ± 0.08 vs 6.97 ± 0.01 mas, Δv_t 1.4 km/s < v_orb 2.9 km/s) plus C (G 16.2, 18" from B). Gaia RVs of A and B agree (15.23 ± 0.20 and 14.87 ± 0.95 km/s). Mardling–Aarseth ratios (projected separations, e = 0.3): 17 (A-Ab-D), 3.7 (B-E-C), 1.8 (outer) — all stable.
 - **MSC 05297-0048:** Gaia DR4 gives an SB1TrendSB1 solution with P = 0.888 d (K 27 km/s) on A in addition to the known 1699 d astrometric orbit, so the system has five robust stars against four in the MSC.
@@ -224,7 +225,7 @@ Computed: chance-alignment probabilities and shuffles. Judgement: that Gaia DR4 
 - Systems whose brightest member is fainter than G = 13 (dominated by globular-cluster and crowded-field artefacts), clusters and groups larger than 30 sources.
 - Systems already in the MSC or Skydex, except the one MSC upgrade.
 - BD-17 5510 (Gaia DR4 4087682008126083200 + 4087682008126081408) and the HD 28374 pair (278601888406641408 + 278601785327428480): four secure stars each, the fifth not confirmed in Gaia's epoch velocities (see Corrections).
-- Epoch-velocity tests of the other systems. Only the two systems above were tested; other systems where a long astrometric orbit and a spectroscopic orbit sit on one star (1380958, and the A stars of 1635103 and 314456) carry the same untested risk.
+- Epoch-velocity tests are complete for every system where a long astrometric orbit and a spectroscopic orbit sit on one star, and for every counted SB1 below significance 17 (see Corrections, 12 Dec). Stronger SB1/SB2 solutions and astrometric-only orbits were not epoch-tested. For the two double-lined stars (1380958 A, 1635103 A) our single-template velocities are blended and only coarse.
 
 ## Open questions
 - Radial-velocity monitoring of A in the lead system would give Ab's orbit (expected period decades).
@@ -244,3 +245,8 @@ Scripts in this folder (`groups.py` → `systems.py` → `close.py` → `verify.
 - **TYC 6468-534-1 (system 1380958) reclassified as an upgrade.** Rabtsevich listed it as a quadruple (same record); the fifth star, a third resolved member at G 17.2, is added here.
 - **Headline:** 23 new quintuples → 19 new, plus 1 found independently and 2 upgrades; batch 25 → 23 systems. The lead sextuple is unchanged.
 - **Prior-art sources:** Zenodo and arXiv added (see `known_check`, `priorart.py`). The original check covered only the MSC, WDS and Skydex.
+
+**2026-12-12: epoch-velocity tests of the remaining at-risk systems.**
+- **TYC 4370-513-1 (system 314456) withdrawn.** Its fifth star was the 16.52 d SB1 (significance 6.3, K 5.8 km/s) on the G 13.3 member Gaia DR4 1114978702659123328. Its 49 epoch spectra give K 1.5 ± 1.0 km/s, F-test p 0.42, periodogram rank 1586 (`rv_inner_test.py`). Gaia's amplitude would show at about 5σ. The same star's 2,059 d astrometric orbit (e 0.90) is also short of its reflex: −1.6 ± 2.0 km/s against at least 5.5 km/s at Gaia's ω (`rvreflex_gen.py`). The partner's 15.7 d AstroSpectroSB1 is recovered (K 25.7 vs 29.0 km/s). Four secure stars.
+- **Passed:** TYC 6468-534-1 A (1380958) shows an outer reflex at Gaia's ω (57° vs 58°), K 11 ± 3 km/s against at least 1.1. HD 156312 A's (1635103) outer orbit is in Gaia's own SB2SB1 velocities (K 4.7 km/s against at least 4.15). HD 156312 B's 235 d SB1 (significance 6.4) is recovered at K 1.63 ± 0.22 km/s against Gaia's 1.94 (p 5e-7). The weakest other counted SB1s are recovered too: 1711470 (2.45 d, K 3.9 ± 0.4 vs 4.25), 637515 (1,512 d, 2.7 ± 0.3 vs 3.3) and 1688231 (1.52 d, 71 ± 5 vs 73).
+- **Headline:** 19 → 18 new quintuples; batch 23 → 22 systems. Lead sextuple unchanged.
