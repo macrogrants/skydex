@@ -180,6 +180,8 @@ reproduce:
     label: Euclid host photometry and limits at the position
   - path: findings/code/roman-j035439-492257-transient/t03_decam_forced_photometry.csv
     label: Limits from public DECam exposures after the event
+  - path: findings/code/roman-j035439-492257-transient/nsc_dr2_near_position.csv
+    label: NOIRLab Source Catalog DR2 entries within 10 arcsec
   - path: findings/code/roman-j035439-492257-transient/t03_lsst_alert_nights.csv
     label: Rubin alert coverage near the position
   - path: findings/code/roman-j035439-492257-transient/archive_summary_T03.csv
@@ -242,7 +244,9 @@ known_check:
   - 'SIMBAD (5 arcsec): none. NED: 7 WISE sources within 30 arcsec, nearest 10.5 arcsec, none at the position. Gaia DR3: none'
   - 'Legacy Surveys DR10 and DES DR2: only the host galaxy, 1.37 arcsec away. CatWISE: nearest source 4.3 arcsec'
   - 'Rubin alerts (ALeRCE, Fink): none within 5 arcsec; no alert coverage near the event date, alerts resume 2026-10-30'
-  - 'ZTF alerts (ALeRCE, Fink): none within 5 arcsec'
+  - 'ZTF: does not observe this declination (the ALeRCE query run by the Skydex checker returns nothing within 15 arcsec, as expected)'
+  - 'NOIRLab Source Catalog DR2 (6 arcsec): three single-exposure entries from 2013-12-13 and 2014-01-23 at 1.0, 2.9 and 5.7 arcsec (r 22.9, g 22.5, z 22.6), each 0.24 to 0.31 arcsec wide; none of 1,175
+    repeatedly detected sources within 4.8 arcmin is narrower than 0.5 arcsec, so they are read as detector artefacts or cosmic rays, not sources'
   - 'X-ray (HEASARC pointings, Chandra CSC, 4XMM, eROSITA-DE DR1, 2RXS): no source'
   - 'Solar System: JPL SB-ident (geocentric) nearest known object 1883 arcsec away; the source is stationary over 3.3 hours in any case'
   - 'Other Roman programs: a sky-cell search of all 53 programs finds no coverage of the position other than program 1062 on these two dates'
@@ -291,6 +295,7 @@ Forced aperture photometry, means over the exposures of each date (AB magnitudes
 - The search that found it is incomplete: it recovered 1 of 5 transients others have reported in a different Roman field and missed AT 2026ahmo in this one, because a pipeline image flag carried by about 13 percent of catalogue rows is rejected by its quality cuts.
 - The forced-photometry confirmation was added on the day of the search, after the candidate list existed; it was applied identically to the control candidates. Two implementation changes were made because of this source: the minimum distance from the detector edge was relaxed from 40 to 20 pixels, since it lies at x = 4062 on WFI10 in the second visit, and apertures touching one bad pixel are kept, since one unstable pixel sits at the aperture edge there. Neither changes a cut value; the first visit on WFI01 is unaffected and gives the same fluxes.
 - Ten of the 20 catalogue detections carry a non-zero pipeline image flag. The forced photometry does not use the catalogue flags; it rejects exposures by the data-quality array at the aperture.
+- The DECam survey images of 2013 to 2020 at this position (8 g, 8 r, 4 i and 24 z exposures in the Legacy Surveys) were not inspected by eye; the catalogues built from them show only the host and the three narrow single-exposure entries described under Corrections.
 - Six Roman prism exposures cover the position on the detection night. They have not been examined.
 - Deeper ground-based images exist on about twenty nights after the event (DECam g/r/i/z, VST g/r/i) but are proprietary until 2027 to 2029.
 - The RAPID pipeline reported three other transients from the same Roman visit to the Transient Name Server (the nearest, AT 2026amqv, is 374 arcsec away). This source is not among them.
@@ -304,4 +309,4 @@ Forced aperture photometry, means over the exposures of each date (AB magnitudes
 Scripts, tables and logs are under `findings/code/roman-j035439-492257-transient/`. `run_t03.sh` lists the commands in order; they read the public Roman bucket anonymously and query public archives. The steps were run one by one on 2026-12-11; the sequence has not been re-executed end to end from a clean copy. Python 3.12 with numpy, scipy, pandas, pyarrow, asdf, gwcs, roman_datamodels, astropy and pillow.
 
 ## Corrections
-None yet.
+- 2026-12-11, same day as publication: the catalogue check wrongly listed ZTF alerts as searched; ZTF does not observe this declination. Added the NOIRLab Source Catalog DR2, which has three single-exposure entries from 2013-2014 within 6 arcsec of the position. They are a fifth as wide as real sources in the same catalogue (0.24 to 0.31 arcsec against a median of 1.5) and are read as artefacts; that three fall this close together is not explained (0.04 expected by chance), and a detector defect repeating at the same survey pointing is a guess. No measurement changed.
