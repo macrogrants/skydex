@@ -6,7 +6,7 @@ from scipy.ndimage import map_coordinates
 from PIL import Image
 from alerce.core import Alerce
 ID='rubin-alerce-cap25a'; A=f'submission/skydex/findings/assets/{ID}'; os.makedirs(A,exist_ok=True); os.makedirs('data/stamps',exist_ok=True)
-P=pd.read_pickle('data/skydex_prep.pkl'); D=pd.read_csv('data/skydex_det_full.csv'); BAND='ugrizy'; FOV=6.0
+P=pd.read_pickle('data/skydex_prep.pkl'); D=pd.read_csv('data/skydex_det_full.csv'); BAND='ugrizy'; FOV=4.0   # largest north-up square fully inside a rotated 6 arcsec stamp is 6/sqrt(2) = 4.24 arcsec
 def stamps(name,rows):
     f=f'data/stamps/{name}.pkl'; S=pickle.load(open(f,'rb')) if os.path.exists(f) else {}
     a=Alerce()

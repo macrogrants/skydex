@@ -25,8 +25,8 @@ images:
     - src: findings/assets/rubin-alerce-cap25a/sci_2026-07-14_r.webp
       label: "Rubin r-band science stamp · 2026-07-14 05:17 UTC"
       crosshair: [0.50, 0.50]
-  cutout_label: "Vera C. Rubin (X05) alert stamps · 6\" FOV (N up, E left)"
-  fov_arcsec: 6
+  cutout_label: "Vera C. Rubin (X05) alert stamps · 4\" FOV (N up, E left)"
+  fov_arcsec: 4
   scale_label: '1" (~17,600 km at 24.2 AU)'
 coords:
   ra_deg: 314.180512587
