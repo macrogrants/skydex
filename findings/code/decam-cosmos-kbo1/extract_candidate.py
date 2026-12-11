@@ -18,7 +18,7 @@ Pure CPU (0% GPU). Zero hardcoded machine paths.
 
 Usage:
   python3 findings/code/decam-cosmos-kbo1/extract_candidate.py --data-dir /path/to/decam_mef
-  python3 findings/code/decam-cosmos-kbo1/extract_candidate.py --data-dir /path/to/decam_mef --run-controls --build-cutouts-dir findings/assets/decam-cosmos-kbo1
+  python3 findings/code/decam-cosmos-kbo1/extract_candidate.py --data-dir /path/to/decam_mef --run-controls --build-cutouts-dir replay/cutouts
 """
 
 from __future__ import annotations
@@ -1439,7 +1439,7 @@ def write_mpc80(measurements: list[dict], out_path: Path, trk_sub: str = "CKB130
 def main() -> None:
     ap = argparse.ArgumentParser(description="Extract and calibrate CKB1301 directly from archival DECam InstCal MEFs.")
     ap.add_argument("--data-dir", type=Path, default=Path("data/decam_mef"), help="Directory containing cosmos_20130209_z, cosmos_20130210_i, cosmos_20130211_r, cosmos_20130212_i")
-    ap.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parent, help="Output directory for CSV/ADES/MPC80/JSON files")
+    ap.add_argument("--out-dir", type=Path, default=Path("replay/decam"), help="Output directory for CSV/ADES/MPC80/JSON files")
     ap.add_argument("--gaia-cache", type=Path, default=None, help="Optional CSV cache for ESA Gaia DR3 reference stars")
     ap.add_argument("--run-controls", action="store_true", help="Run full decoupled-template, null-velocity, scrambled-time, blank-patch, and synthetic-injection controls")
     ap.add_argument("--build-cutouts-dir", type=Path, default=None, help="If provided, build the 5 synchronized 512x512 WebP cutouts in this directory")

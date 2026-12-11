@@ -1,75 +1,73 @@
-# Reproducing DECam COSMOS KBO1 (CKB1301)
+# DECam COSMOS KBO1 (CKB1301)
 
-This directory contains all scripts, derived tables, and astrometry needed to verify the orbit analysis offline and to reproduce the candidate detection directly from public NOIRLab CTIO DECam `InstCal` archival images.
+## Check the orbit
 
-## Files in This Package
+Run these commands from this directory with Python 3.11. Astropy downloads JPL DE440s on first use unless the kernel is already cached.
 
-| File | Purpose |
+```sh
+python -m pip install -r requirements.txt
+python verify_7yr_recovery.py
+```
+
+The inputs are [21 DECam positions](astrometry.psv), [eight Subaru positions](astrometry_T09_subaru_2019_2020.psv) and the [Subaru source table](hsc_observations.csv). The verifier checks the ADES positions, source selection, fit and predictions against [the reference report](results_7yr_recovery.json). Use `--output new-fit.json` to save a separate calculation.
+
+| Test | Result |
 |---|---|
-| `astrometry.psv` | 21-observation IAU MPC ADES PSV (`v2022`, `W84`) generated directly from unrounded `float64` Gaia-DR3-anchored centroids with calibrated per-observation uncertainties |
-| `astrometry_mpc80.txt` | Legacy 80-column MPC astrometry block derived from the same measurements (`0.01s` RA / `0.1"` Dec quantization) |
-| `measurements.csv` | Full-precision pixel centroids (`x_pix_ccd`, `y_pix_ccd`), Gaia DR3 per-CCD zero-point biases/scatters, full ICRS coordinates, matched-filter and aperture SNRs, seeing, photometry, uncertainties, and quality flags |
-| `exposure_manifest.csv` | Complete inventory of all 38 archival DECam InstCal MEFs (plus 1 corroborating `nsc_dr2` `g`-band cutout): exact filenames, MD5 checksums, `EXPNUM`, `PROPID`, `OBSERVER` headers, pipeline versions, `PHOTREF`, `WCSCAL`, CCD coverage, and inclusion/exclusion reasons |
-| `astrometric_residuals.csv` | Per-observation Observed-minus-Calculated (`O-C`) RA, Dec, radial, and normalized weighted residuals from the 6-body TDB DOP853 cross-check |
-| `orbit_clones.csv` | 242 reproducible orbital clones (`seed=20261211`) spanning both the bound admissible region without KBO population priors (`115` clones) and the KBO-prior-conditioned ensemble (`127` clones), with likelihood weights and 2014/2026 ephemerides |
-| `results.json` | Single machine-readable source of truth from which all statistics and image captions in `findings/decam-cosmos-kbo1.md` are drawn |
-| `verify_orbit.py` | Self-contained weighted TDB orbit verification, 2D `(Delta, v_r)` admissible-region scan, 6-body DOP853 cross-check, Leave-One-Night-Out validation, and clone generator |
-| `extract_candidate.py` | Candidate-specific image-level extraction, Gaia DR3 anchoring, negative/injection controls, and WebP cutout builder starting directly from NOIRLab `.fits.fz` MEFs |
-| `catalogue_checks.md` | Reproducible log of all external/offline catalogue and ITF searches performed on 2026-12-11 |
-| `requirements.txt` | Exact tested Python dependency versions (CPU-only, 0% GPU) |
+| All 29 single exposures | 2,545.298 days, χ² 54.87 for 52 degrees of freedom |
+| DECam plus 1, 3 and 22 January 2020 | The other five Subaru positions differ from predictions by 0.012″–0.102″ |
+| Omit one Subaru night at a time | Eight offsets of 0.023″–0.123″ |
 
-## 1. Quick Offline Orbit & Admissible-Region Verification (~20 s, CPU-only)
+The six-parameter fit uses topocentric positions, UTC converted to TDB, light time, the Sun and eight planets. Weights come from the ADES coordinate errors. At JD 2456335.451209 TDB, the barycentric elements in the J2000 ecliptic frame are
 
-From the repository root:
+| Element | Estimate | Formal 1σ |
+|---|---:|---:|
+| Semimajor axis | 46.809 AU | 0.008 AU |
+| Perihelion distance | 35.2600 AU | 0.0007 AU |
+| Eccentricity | 0.24673 | 0.00012 |
+| Inclination | 29.4814° | 0.0002° |
 
-```bash
-pip install -r findings/code/decam-cosmos-kbo1/requirements.txt
-python3 findings/code/decam-cosmos-kbo1/verify_orbit.py
+The state and covariance use barycentric ICRF axes, AU and AU/day. Formal covariance is scaled by reduced χ². Shared calibration errors and blending can increase uncertainty. The viewer uses heliocentric elements, which give a perihelion distance of 35.27 AU.
+
+**Follow-up example.** At CTIO (W84) on 15 March 2027 at 06:00 UTC, the prediction is RA 176.745105°, Dec +5.686510°. The formal 1σ ellipse has semiaxes 10.67″ and 0.087″ at 82.6° east of north. The 24-position fit has a 29.36″ major semiaxis. Allow a wider field and recompute for the actual site and time.
+
+## How the link was tested
+
+DECam revealed the source in a search that combined exposures along trial motions. On 12 February 2013, 5 of 64 alternative motions, 2 of 25 shuffled time sequences and 0 of 25 blank fields passed the initial cuts. None reached the candidate’s score. These local controls give no survey-wide false-alarm probability. The [exposure log](exposure_manifest.csv) explains every inclusion and rejection. The first z image stacks three frames, two of which supply positions.
+
+Five ESO UltraVISTA Y stacks narrowed the search field. Their positions were selected from a search over distance and position and some nightly signals were weak. They carry no weight in either fit. A retrospective catalogue search on 22, 26 and 30 January found competing matches. The original search log is incomplete. This package tests the reported measurements and does not repeat the discovery search.
+
+For the separate five-night test, require HSC `extendedness=0` and `parent_id=0`. This keeps only 1, 3 and 22 January. The test reuses selected detections. In particular, it omits 30 January, when the difference-image centroid is 0.162″ from the catalogue position.
+
+Of 14 Subaru dates examined, eight supplied astrometry. A 28 December 2019 source was unconfirmed. Coverage or rejection records are incomplete for 28–29 November, 31 December, 19 January and 28 January. Four early visits on 2 January near a galaxy were excluded. These omissions cannot be treated as clean non-detections.
+
+**Other epochs.** CFHT in February 2013 gave marginal support. March 2014 DECam images were shallow. The predicted positions in VST r on 15 February 2019 and HSC g on 7 April 2019 showed little signal despite useful sensitivity. A nearby peak selected in the February moving stack has a possible April counterpart in a saturated star’s halo. An independent g reference for visit 173736, CCD 102, could resolve it. Shallower checks on 23 February and 8 April 2019 and 25 February 2023 used an exploratory orbit including VISTA. None of these epochs enters the fit.
+
+## Recheck the images
+
+```sh
+python -m pip install matplotlib Pillow
+python verify_hsc_images.py --fits-dir /path/to/cutouts --out-dir replay/hsc
 ```
 
-This reads `astrometry.psv` and reproduces:
-- The joint 2D `(Delta, v_r)` admissible-region scan without assuming a KBO prior,
-- The full 6-parameter Jacobian conditioning diagnostic,
-- The 6-body TDB DOP853 alternative-integrator cross-check (`astrometric_residuals.csv`),
-- The 4-fold Leave-One-Night-Out (L1NO) astrometric cross-validation test, and
-- Both orbital-clone ensembles (`orbit_clones.csv`) and `results.json`.
+[Subaru source and image checks](hsc_observations.csv) lists visit, detector, SRC and CORR filenames, native magnitudes, Gaia offsets, image scores and hashes. Read source IDs as exact integers. [PDR3](https://hsc-release.mtk.nao.ac.jp/doc/index.php/processing__pdr3/) uses PS1 DR2. The Gaia DR3 tie uses median offsets of pointlike reference stars per detector. Gaia stars within 0.48° of (164.16°, +3.55°), with G 15–20.5 and RUWE < 1.4, were propagated to J2020.04 and matched within 0.5″ to HSC sources with no children, PSF S/N > 30 and magnitudes 16.5–21.
 
-### Note on WebP Cutout Display Scaling
-All five `512×512` WebP cutouts under `findings/assets/decam-cosmos-kbo1/` are unannotated (`20" × 20"`, North up, East left, `σ = 1.5 px` Gaussian matched filter) as required by the SkyDex viewer, which overlays crosshairs and scale labels dynamically. Each epoch uses a display stretch tailored to its SNR (`vmin = -2.0σ`; `vmax = 6.5σ` for Feb 10 `z`, `8.5σ` for Feb 11 `i` and blank-sky null, `15.0σ` for Feb 12 `r`, and `9.5σ` for Feb 13 `i`), so visual brightness should not be compared directly across epochs without referring to the reported SNR values in `results.json`.
+Use the midpoint of MJD-STR and MJD-END. Combine detector centroid errors at 0.168″/pixel, the respective robust tie scatter and 0.015″ in quadrature, with a floor of 0.035″ per axis.
 
-## 2. Full Image-Level Reproduction from Public NOIRLab Archival MEFs
+1. For the eight science exposures and two off-date references, crop 141 × 141 pixels from the listed zero-based origins in CORR extensions 1–3. Preserve the primary header, mask definitions, image, mask and variance. Subtract the crop origin from CRPIX1/2 and retain SIP coefficients.
+2. For the other six references use the [PDR3 cutout service](https://hsc-release.mtk.nao.ac.jp/das_cutout/pdr3/cgi-bin/cutout) with the listed query coordinates and coadd filter, `rerun=pdr3_wide`, `type=coadd`, `sw=12asec`, `sh=12asec` and image, mask and variance enabled. Use the science and template filenames from the CSV. Add `--check-hashes` only for byte-identical copies.
+3. Compare the output with the [eight-night figure](../../assets/decam-cosmos-kbo1/subaru_8night_heldout_diff_qa.webp). Each column omits that night from the orbit. The raw filter uses diagonal variance weights. The local score subtracts the median of 300 nearby offsets and divides by 1.4826 times their median absolute deviation. Controls overlap. Six coadds share science-frame noise. Neither score is a Gaussian significance.
 
-### Step A — Download the Public DECam InstCal MEFs
-All 38 calibrated Multi-Extension FITS (`.fits.fz`) files listed in `exposure_manifest.csv` are publicly available via the NSF NOIRLab Astro Data Archive (`https://astroarchive.noirlab.edu/api/retrieve/<md5>/`) under:
-- **NOIRLab Proposal `2013A-0351`** (PI: Arjun Dey, COSMOS field; 30 science exposures across `caldat` `2013-02-09` through `2013-02-12`), and
-- **NOIRLab Proposal `2012B-0003`** (PI: Joshua Frieman; 8 Full Moon non-detection exposures on `caldat` `2013-02-22`).
+**DECam.** For the original extraction obtain the 38 MEFs with MD5 values in the exposure log from the [NOIRLab archive](https://astroarchive.noirlab.edu/) at `/api/retrieve/<md5>/`. Keep the filenames under `cosmos_20130209_z`, `cosmos_20130210_i`, `cosmos_20130211_r`, `cosmos_20130212_i` and `cosmos_20130222_i`. The separate g cutout is corroborative only. Keep `--run-controls` to reproduce the calibrated weights. The DECam extraction script also requires `requests` (and can query Gaia live if its cache is absent).
 
-Place each night's downloaded `.fits.fz` files into four subdirectories under a local data directory (e.g., `./decam_mef/`):
-- `decam_mef/cosmos_20130209_z/` (4 files from `2013-02-10 UTC`)
-- `decam_mef/cosmos_20130210_i/` (6 files from `2013-02-11 UTC`)
-- `decam_mef/cosmos_20130211_r/` (12 files from `2013-02-12 UTC`)
-- `decam_mef/cosmos_20130212_i/` (8 files from `2013-02-13 UTC`)
-- Optional: `decam_mef/cosmos_20130222_i/` (8 Full Moon non-detection files from `2013-02-23 UTC`)
-
-Verify file integrity against the `md5` column in `exposure_manifest.csv`.
-
-### Step B — Run Candidate Extraction, Gaia DR3 Anchoring, and Controls
-
-```bash
-python3 findings/code/decam-cosmos-kbo1/extract_candidate.py \
-  --data-dir ./decam_mef \
-  --out-dir ./repro_out \
-  --run-controls \
-  --build-cutouts-dir ./repro_cutouts
+```sh
+python extract_candidate.py --data-dir /path/to/decam_mef --gaia-cache replay/gaia.csv --run-controls --out-dir replay/decam
+python verify_orbit.py --psv replay/decam/astrometry.psv --out-dir replay/decam
 ```
 
-This runs entirely on CPU (`0%` GPU), queries ESA Gaia DR3 TAP for public field stars around `(150.00°, +2.045°)` for per-CCD astrometric anchoring, reproduces `exposure_manifest.csv`, `measurements.csv`, `astrometry.psv`, `astrometry_mpc80.txt`, the 5 synchronized `512×512` WebP cutouts, decoupled-template checks, 64 null-velocity controls, 25 scrambled-timestamp permutations, 25 random blank-sky patches, and 50 raw-pixel synthetic PSF injections.
+`results.json`, `astrometric_residuals.csv`, `orbit_clones.csv` and the legacy MPC80 file describe the four-night record. See [catalogue checks](catalogue_checks.md) for identification limits. The ADES tables are verification copies. Observer, program and photometric conventions await archival coordination before any MPC submission.
 
-## 3. IAU MPC Archival Reporting Procedure for W84 (DECam)
+## Credits
 
-Before submitting `astrometry.psv` to the IAU Minor Planet Center:
-1. Per MPC **Singletons and Archival Observations Committee (SARC)** policy (`https://docs.minorplanetcenter.net/mpc-ops-docs/data-and-services/sarc/`), third-party archival submissions from **DECam (`W84`)** should first be coordinated with the designated SARC point-of-contact for `W84` (**Tyler Linder**).
-2. Confirm with SARC/MPC:
-   - Whether a dedicated archival `W84` program code should be assigned (per MPC's evolving post-August-2025 program-code policy), and
-   - How `# observers` should be formatted for `2013A-0351` (FITS headers record `OBSERVER = 'Dey, Atlee, Smith'` on 2013-02-10/11 and `'Dey, Atlee'` on 2013-02-12/13; verified individuals include `A. Dey` and `D. W. Atlee`, while `Smith`'s full initial is not specified in the FITS header).
-3. Validate `astrometry.psv` against MPC's official PSV validator (`https://minorplanetcenter.net/submit_psv_test`) immediately prior to official submission.
+CTIO Blanco/DECam data were obtained through NSF NOIRLab, operated by AURA for NSF (2013A-0351, PI A. Dey and 2012B-0003, PI J. Frieman). We acknowledge Subaru/HSC (o19426, PI S. Miyazaki), the HSC-SSP partners in Japan, Taiwan and at Princeton, NAOJ’s archive, ADC and CfCA, and Rubin Observatory software. We recognize the cultural significance of Maunakea to Native Hawaiians. See the [HSC collaboration and funding credits](https://hsc-release.mtk.nao.ac.jp/doc/index.php/acknowledging-hsc__pdr3/).
+
+Other data and services include ESO UltraVISTA (179.A-2005, PI J. Dunlop), VST OmegaCAM, CFHT via CADC, ESA Gaia and DPAC, Pan-STARRS1, MPC, IMCCE and JPL.

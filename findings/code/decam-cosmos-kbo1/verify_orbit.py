@@ -244,8 +244,8 @@ def residual_metrics(omc_ra: np.ndarray, omc_dec: np.ndarray, sig_ra: np.ndarray
 def main() -> None:
     ap = argparse.ArgumentParser(description="Weighted TDB orbit & admissible-region verification for CKB1301.")
     ap.add_argument("--psv", type=Path, default=Path(__file__).resolve().parent / "astrometry.psv")
-    ap.add_argument("--out-dir", type=Path, default=Path(__file__).resolve().parent)
-    ap.add_argument("--n-mc-free", type=int, default=300, help="Prior-free bound admissible-region MC samples")
+    ap.add_argument("--out-dir", type=Path, default=Path("replay/decam"))
+    ap.add_argument("--n-mc-free", type=int, default=300, help="Bound admissible-region samples without KBO population priors")
     ap.add_argument("--n-mc-kbo", type=int, default=500, help="KBO-prior-conditioned MC samples")
     ap.add_argument("--seed", type=int, default=20261211)
     args = ap.parse_args()
@@ -810,7 +810,7 @@ def main() -> None:
         ext_data = {}
 
     unified = {
-        "schema_note": "Single machine-readable source of truth for DECam COSMOS KBO1 (CKB1301) markdown statistics and captions.",
+        "schema_note": "Four-night DECam results (v2.1). For the two-opposition reference orbit use results_7yr_recovery.json.",
         "environment": {
             "python": platform.python_version(),
             "numpy": np.__version__,
@@ -881,7 +881,7 @@ def main() -> None:
     }
     res_json_path = out_dir / "results.json"
     res_json_path.write_text(json.dumps(unified, indent=2), encoding="utf-8")
-    print(f"\nWrote authoritative results file: {res_json_path.name} ({res_json_path.stat().st_size/1024:.1f} KB)")
+    print(f"\nWrote four-night results to {res_json_path} ({res_json_path.stat().st_size/1024:.1f} KB)")
 
 
 if __name__ == "__main__":
