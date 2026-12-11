@@ -1,0 +1,38 @@
+astrometry of CT1 (12 positions, E2: 4, E3: 8):
+epoch                       exp filt  det      mjd_utc         ra      dec   ra_err  dec_err        flux  flux_err  image_flags  gaia_n  gaia_dE  gaia_dN  gaia_scatter
+   E2 r0104902002001001002_0001 f062    5 61356.043670 150.192405 2.556318 0.009132 0.009052  532.153076 47.407722            0      16   0.0003  -0.0007        0.0086
+   E2 r0104902002001001002_0004 f062    5 61356.047469 150.192430 2.556279 0.005303 0.005387  684.245850 52.649651            0      23   0.0017  -0.0022        0.0073
+   E2 r0104902002001002001_0001 f158    5 61356.053554 150.192476 2.556231 0.007764 0.007987 1034.676392 76.815147            0      15  -0.0007   0.0002        0.0086
+   E2 r0104902002001002001_0004 f158    5 61356.057354 150.192502 2.556193 0.007070 0.007202  931.434387 76.875839            0      21   0.0009  -0.0011        0.0081
+   E3 r0104903003001001002_0001 f062    2 61382.120856 150.221377 2.372799 0.009656 0.009289  570.073900 50.894176            0      10   0.0013  -0.0032        0.0072
+   E3 r0104903003001001002_0002 f062    2 61382.122033 150.221367 2.372798 0.007435 0.009120  615.776500 50.821224            0       4  -0.0033   0.0017        0.0046
+   E3 r0104903003001001002_0003 f062    3 61382.123245 150.221361 2.372789 0.007065 0.007303  543.937560 45.766632            0       4   0.0013  -0.0036        0.0016
+   E3 r0104903003001001002_0004 f062    3 61382.124459 150.221359 2.372781 0.006773 0.007831  573.292050 47.783527            0       9  -0.0005  -0.0032        0.0088
+   E3 r0104903003001002001_0001 f158    2 61382.126243 150.221351 2.372776 0.007478 0.007924 1054.466200 79.710620            4       8   0.0002  -0.0051        0.0072
+   E3 r0104903003001002001_0002 f158    2 61382.127420 150.221343 2.372767 0.008651 0.008953  909.415800 73.812000            0       3  -0.0039   0.0064        0.0138
+   E3 r0104903003001002001_0003 f158    3 61382.128632 150.221339 2.372761 0.007005 0.006842 1029.248000 73.120280            0       3  -0.0026  -0.0045        0.0037
+   E3 r0104903003001002001_0004 f158    3 61382.129844 150.221331 2.372757 0.006836 0.006912  966.057740 73.844475            0       6  -0.0009   0.0029        0.0080
+frame check E2: median catalogue-minus-Gaia offset over its exposures: dE +0.0006 dN -0.0009 arcsec (per-exposure medians scatter 0.0010, 0.0010; stars per exposure 15-23)
+frame check E3: median catalogue-minus-Gaia offset over its exposures: dE -0.0007 dN -0.0032 arcsec (per-exposure medians scatter 0.0020, 0.0042; stars per exposure 3-10)
+adopted error per position: hypot(catalogue error, 0.015 arcsec); no frame correction applied
+extra position: station X05, MJD 61382.2973084245 UTC, RA 150.210310 Dec 2.378197, sigma 0.15 arcsec (X05)
+ranging, coarse grid (rho 3-200 au, 2 per cent steps, bound orbits): chi2 min 9.2 at rho 36.55 au; rho range with Dchi2<60: 36.55..37.29 au
+best fit (6 parameters, 26 values): chi2 5.75; rms residual 0.0357 arcsec; residuals per epoch (mean dE, dN, rms):
+   E2: -0.0001 -0.0005  rms 0.0082 arcsec (n=4)
+   E3: +0.0000 +0.0001  rms 0.0065 arcsec (n=8)
+   X05: -0.0913 -0.1536  rms 0.1263 arcsec (n=1)
+orbit (heliocentric osculating elements at MJD 61382.1261 TDB, ecliptic J2000). best fit, then the range over BOUND grid orbits (heliocentric e<1, an assumption) with Dchi2<=1 and with Dchi2<=9:
+   distance from Roman (au)       36.768   [36.652, 36.885]   [36.419, 37.118]
+   heliocentric distance (au)     37.021   [36.905, 37.138]   [36.672, 37.371]
+   semi-major axis (au)           301.54   [40.93, 334.76]   [39.62, 398.47]
+   eccentricity                   0.927   [0.101, 0.938]   [0.078, 0.947]
+   perihelion distance (au)       22.10   [20.24, 37.07]   [19.71, 37.31]
+   aphelion distance (au)         581.0   [45.1, 648.8]   [42.7, 775.7]
+   inclination (deg)              25.086   [24.929, 26.227]   [24.625, 26.542]
+   ascending node (deg)           309.92   [309.77, 310.96]   [309.46, 311.24]
+   argument of perihelion (deg)   121.3   [120.7, 287.5]   [119.6, 289.3]
+   grid: 5740 bound orbits, 870 with Dchi2<=1, 2722 with Dchi2<=9 (plus 0 unbound grid orbits with Dchi2<=9, not used); the grid covers rho 36.19..37.66 au; the allowed set reaches the bound-orbit limit (e>0.97): False
+   among bound grid orbits with Dchi2<=9: smallest semi-major axis 39.6 au; fraction with a > 30.07 au (Neptune) 1.000; fraction with perihelion inside 30.07 au 0.629; smallest heliocentric distance now 36.7 au
+prediction for E1 (2026-10-24): best-fit position RA 149.99229 Dec 2.74640, rate 2.16 -1.69 arcsec/h, distance 37.41 au; extent of the Dchi2<=11.8 family 20 arcsec; exposures whose footprint contains the best-fit position: 0 of 16; exposures containing any family orbit: 0; catalogue rows within 1 arcsec of a family position: 0
+sb_ident from Roman, E2 (2026-11-12T01:17:07.072 UTC), +-0.15 deg around the candidate: 5 known objects; nearest: 410636 (2008 RY51) at 23 arcsec (V 22.9, rate 21.6 -10.9); 882639 (2016 CS102) at 152 arcsec (V 23.5, rate 20.7 -17.8); (2024 OS23) at 196 arcsec (V 23.5, rate 33.6 -21.2); candidate rate 1.07 -1.36 arcsec/h
+sb_ident from Roman, E3 (2026-12-08T03:01:47.418 UTC), +-0.15 deg around the candidate: 6 known objects; nearest: 876088 (2007 RJ2) at 268 arcsec (V 22.8, rate 2.2 -18.2); 393433 (2001 SF292) at 291 arcsec (V 21.6, rate 14.4 -14.3); (2019 SE91) at 431 arcsec (V 22.9, rate 10.8 -13.5); candidate rate -0.76 -0.70 arcsec/h
