@@ -1,0 +1,74 @@
+D14 THRESHOLDS — Gaia DR4 new wide comovers lacking a DR3 parallax
+Written 2026-12-10 ~17:55 EST, BEFORE any candidate list was produced.
+
+Data: Gaia DR4 (gaiadr4.gaia_source), Gaia DR3 (gaiadr3.gaia_source), DR4<->DR3 table gaiadr4.dr3_neighbourhood
+(ESA archive TAP). Positive control of the crossmatch: DR4 2634959451095193344 -> DR3 2634959451094300544,
+probable_match=true, DR3 parallax NULL (2-parameter) -- verified 17:50 EST.
+
+1. Primaries (DR4): parallax_over_error > 10 and
+   shell A: parallax > 20 mas (<= 50 pc); shell B (if time): 10 < parallax <= 20 mas.
+   No other cuts on primaries.
+2. Companion pool (DR4): parallax_over_error >= 3, parallax >= 10 (shell A) / >= 5 (shell B),
+   AND no DR3 parallax: no dr3_neighbourhood row with probable_match = true whose DR3 source has a parallax
+   (i.e. counterpart missing or 2-parameter). Survivors are re-checked with a 2" DR3 cone at the DR3 epoch
+   (positions propagated with DR4 motion): any DR3 5/6-parameter source within 1" and |dG| < 1 mag => drop.
+3. Pair match (each companion vs each primary):
+   a. angular separation 2" <= rho <= min(10 * parallax_p [arcsec] (=10,000 AU), 300");
+   b. |plx_c - plx_p| <= 3 * sqrt(sig_c^2 + sig_p^2);
+   c. |dmu| <= dmu_orb + 3 * sig_dmu, where dmu_orb = sqrt(2 G M / s) with M = 2.5 Msun, s = rho/plx_p (AU),
+      converted with mu[mas/yr] = v[km/s] * plx_p[mas] / 4.74; sig_dmu = quadrature sum of both pm errors
+      projected on the dmu direction (use sqrt of summed variances, conservative).
+   d. companion must be fainter than the primary in G (companion-to-the-primary convention); the brighter
+      member is the primary. A companion that is itself a primary of another pair is reported once.
+4. Control (can fail): 5 realisations; each primary position shifted by a random 1-8 deg offset (random
+   direction), keeping its parallax/pm; counted at each step (3a, 3a+b, 3a+b+c). Real vs mean control reported.
+5. Classification (DR4 G, BP-RP; 2MASS / VHS / UKIDSS / CatWISE / unWISE via IRSA/VSA where available):
+   - white dwarf: M_G > 3.25 (BP-RP) + 9.625 (El-Badry+2021 boundary) or, without BP-RP, M_G > 10 with blue G-J < 1.5;
+   - ultracool (late-M/L/T): M_G >= 15 or G - J >= 3.8 or (BP-RP >= 3.3 with M_G >= 13);
+   - otherwise M dwarf (or other).
+   Priority: ultracool and white dwarfs.
+6. Staging requirements (all): visual cutout check (point source, on predicted motion track across >=2 non-Gaia
+   epochs or Gaia DR4 + one independent epoch); DR4 RUWE < 1.4 OR independent multi-epoch motion confirming;
+   visibility_periods_used >= 8; if unreliable_astrometry = true the motion must be confirmed by independent epochs
+   (2MASS/PS1/DES/VHS/WISE) -- flag stated on the page; chance-alignment probability < 1e-3 from local density
+   of DR4 sources with matching pm/plx; novelty clean with positive controls (SIMBAD, VizieR named tables,
+   arXiv DR4 comover lists, Skydex repo + PRs).
+7. Exclusions: objects already handled (CWISE J225942.22-061001.2, CWISE J052859.23+425952.5, J060802-314819 pair,
+   J020245-335953, J134239.87-341836.4, anything in skydex staged/_new/* or LOG.md).
+Any later amendment will be appended below with a timestamp.
+
+AMENDMENT 1 — 2026-12-10 17:53 EST. Made AFTER a debug run of 02_match.py on ~15% of the sky (115/768 primary
+chunks, 36/768 pool chunks; 32 real vs 10 control pairs) — disclosed. Reason: the debug list was dominated by the M31 field
+(source_id 3033...), where G~20-21 "primaries" with plx 28-85 mas and plx/err>10 are spurious. Changes (applied to
+real AND control alike):
+ (i) primaries and companions within 3 deg of M31 (10.685,+41.269), 1.5 deg of M33 (23.462,+30.660), 9 deg of the LMC
+     (80.894,-69.756), 4 deg of the SMC (13.187,-72.829) are dropped;
+ (ii) results are additionally reported in quality tiers for the companion: T1 = ruwe < 1.4 AND visibility_periods_used >= 10
+     AND unreliable_astrometry not true; T2 = everything else. Selection itself is unchanged (no tier cut);
+ (iii) known risk not modelled by the offset control: spurious DR4 sources in the halo of a bright primary move with it.
+     These are handled in vetting (independent-survey detection at the propagated position with a sensible colour).
+
+AMENDMENT 2 — 2026-12-10 18:16 EST. Made after the primary scan finished and BEFORE the full match was run
+(only the 15% debug run of Amendment 1 had been seen). The DR4 primary query (plx>10, plx/err>10) returns 1,864,796
+sources with median G = 21.0; 1,551,959 carry unreliable_astrometry = true (1,512,000 of the 1,537,967 with G>19), i.e.
+mostly spurious faint high-parallax solutions, versus ~0.3 M expected within 100 pc. Change: primaries must have
+unreliable_astrometry NOT true (false or null) -> ~313k primaries. The positive-control primary (DR4 2634960172649114880)
+has the flag null and is kept. Companions are NOT cut on this flag (the positive-control companion has it true);
+they are tiered as in Amendment 1 (ii).
+
+AMENDMENT 3 — 2026-12-10 18:33 EST. After running the step-2 re-check (07_dr3check.py) on 8 partial-run pairs:
+dr3_neighbourhood.probable_match is false for several same-object DR3 counterparts that DO have a DR3 parallax
+(e.g. DR4 1420008173373996672 <-> DR3 1420008173372460672 at 0.33", plx 23.4, dG 1.15; DR4 1540496471477290368 <-> the
+same DR3 id, DR3 G null). The |dG|<1 condition let them through. New re-check rule (stricter): veto if ANY DR3 source with
+a parallax lies within 1.0" of the companion's DR4 position propagated to 2016.0, whatever its G. Applied to real and
+control pairs alike.
+
+AMENDMENT 4 — 2026-12-10 19:45 EST. Vetting priority (not a selection change): the per-object steps (DR3 re-check,
+DR4 pair tables, SIMBAD, photometry, images) are run, in both shells (shell A grew to ~3k pairs once dense Galactic-plane pool chunks arrived; shell B
+~18k), only on pairs whose companion is T1 OR has parallax_over_error >= 10 ("Q" subset). Real and control counted the same way.
+Pairs outside this subset are reported as unvetted counts.
+
+AMENDMENT 5 — 2026-12-10 19:53 EST. Post hoc (after seeing the Q-subset survivor lists), applied to real and control
+alike: vetting shortlist = Q pairs passing the DR3 re-check and absent from gaiadr4.gbms_multiples / nss_resolved_pair, with
+primary G <= 17, companion parallax_over_error >= 10, and <= 2 such companions per primary. Partial-pool counts at the time
+of writing: shell A 22 real vs 1.0 control (per realisation), shell B 113 vs 6.0.
