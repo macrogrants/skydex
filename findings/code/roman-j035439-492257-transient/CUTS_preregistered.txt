@@ -1,0 +1,79 @@
+PRE-REGISTERED SELECTION CUTS  (written 2026-12-11, before any candidate list was produced or inspected;
+only catalogue-wide quality statistics of 3 exposures had been looked at: flag-bit frequencies, sharpness percentiles, depth)
+The authoritative implementation is code/transients/tlib.py; any later change is listed at the bottom under AMENDMENTS.
+
+Input: L4 per-exposure source catalogues (one per detector per exposure), fluxes in nJy.
+
+D. "Good detection" (one catalogue row):
+  D1  psf_flux/psf_flux_err >= 10  and  aper02_flux/aper02_flux_err >= 5        (aper02 = 0.2" radius)
+  D2  image_flags has no bit set other than JUMP_DET(4), WARM(4096), LOW_QE(8192)
+  D3  warning_flags == 0 and psf_flags in {0,1}
+  D4  0.15 <= sharpness <= 1.50      (S/N>20 point sources: 0.5-99.5 pct = -0.1..1.25; cosmic rays are sharper)
+  D5  15 <= x_psf,y_psf <= 4072 (detector pixels)
+
+P. "Present in exposure set S" (one filter): >=2 good detections whose psf positions agree within 0.10",
+   coming from >=2 different *pixel sets* (pixel set = exposures with identical pointing+roll; two undithered exposures
+   of one visit count as ONE pixel set, because a detector defect repeats at the same sky position in both).
+
+A. "Absent in exposure set R" (same filter): position lies >=5" inside the s_region footprint of detector-exposures of R
+   belonging to >=2 different pixel sets, AND no catalogue row of any quality in any R exposure within 0.30"
+   (centroid or psf position).  Class A = nearest R row > 1.0" ("isolated");  class B = nearest R row 0.3"-1.0"
+   ("has neighbour": possible host, or deblending artefact).
+
+V. Bright-star veto: candidate within 30"/12"/4" of a Gaia DR3 star with G<12 / 12<=G<15 / 15<=G<18 is vetoed
+   (ghost/spike/halo region). Counted and listed, not silently dropped.
+
+T. Transient channel ("appeared": S = later epoch, R = earlier epoch; "disappeared": the reverse):  P(S) and A(R).
+   Tier 1 = satisfied independently in >=2 filters at positions within 0.15";  Tier 2 = one filter only.
+
+F. Flux-change channel (source present at both epochs): P(S) and P(R) clusters within 0.10" of each other.
+   f = inverse-variance weighted mean aper04 flux (0.4" radius) over the good detections of each set,
+   sigma^2 = (formal error of the mean)^2 + (0.03*f)^2  [3% systematic floor];
+   select |f_S - f_R| / sqrt(sigma_S^2+sigma_R^2) >= 8  and  |2.5 log10(f_S/f_R)| >= 0.20 mag,
+   and the aper02 flux must change in the same direction at >= 3 sigma (same error model).
+   Tier 1 = >=2 filters with same sign;  Tier 2 = one filter.
+
+C. Controls (identical code path, only the exposure-set definition changes):
+   C1 scrambled-epoch: S and R each contain half of the pixel sets of BOTH epochs (a real transient cannot pass).
+   C2 same-epoch split: S = one visit/dither-half, R = the other, minutes to hours apart (pixel-set rule P relaxed to
+      ">=2 exposures" when a half has only one pixel set; relaxation stated in the output).
+   C3 appeared vs disappeared counts side by side.
+
+Survivors of T/F tier 1 (and tier 2 if the count is manageable) go to pixel-level verification, moving-object check,
+catalogue cross-matches and host-offset measurement.
+
+AMENDMENTS (anything added after first looking at candidate lists goes here, with date/time and reason):
+[2026-12-11, AFTER the first candidate list for field hltds1062 was inspected]
+  Observation that motivated the amendments: real tier-1 T candidates clustered (i) 12-20" from G=12-14 Gaia stars, just outside
+  veto V, and (ii) inside the nearby galaxy LEDA 14125 (shredded into many catalogue rows). Because the telescope roll differs
+  between the two epochs (115.7/120.3 deg vs 125.2/130.2 deg) but is interleaved in the scrambled control, roll-dependent
+  masking/deblending artefacts are epoch-correlated and are UNDER-estimated by control C1.
+  AM1  Bright-star veto radii enlarged: G<12: 60";  12<=G<14: 25";  14<=G<16: 10";  16<=G<18: 4".
+  AM2  Large-object veto: within 45" of any Roman catalogue row (F158, any exposure) with kron_flux >= 3e5 nJy,
+       is_extended and fwhm >= 1.5" (shredded nearby galaxies, saturated-star halos).
+  AM3  Forced-photometry confirmation on the L2 cal images (code/transients/06_forced.py): at the candidate position the
+       0.2"-radius aperture flux (local annulus background) averaged over the R exposures must be < 50% of that over the
+       S exposures, and the S-R difference must be >= 5 sigma (empirical scatter of sky apertures), in >=2 filters.
+       The same test is applied to the control (scrambled) candidates.
+
+[2026-12-11, later the same day; implementation changes made AFTER candidates had been seen - none of them changes a cut value]
+  IC1  Pixel-set definition: grouping by rounded pointing strings split identical pointings in program 1084; replaced by
+       friends-of-friends grouping (pointing within 2", roll within 0.02 deg). The hltds1062 partition is identical before and
+       after (8 pixel sets per filter), so hltds1062 counts are unaffected; cosmos1049 was run with the new grouping.
+  IC2  Forced photometry (06_forced.py): minimum distance from the detector edge relaxed from 40 px to 20 px (cutouts padded),
+       because T03 falls at x=4062 on WFI10 in the second visit of epoch 2 and that visit was being skipped.
+  IC3  Forced-photometry summary (08_forced_summary.py): measurements whose 0.2" aperture touches ONE do-not-use pixel are now
+       kept (first version required zero); again motivated by T03's second visit (one telegraph pixel at the aperture edge).
+       Both versions give the same AM3 verdict for T03 (first version: pass in 4 filters; current: pass in 6).
+  IC4  Catalogue loader reads only the columns used by the cuts (speed). No effect on selection.
+  IC5  pfac1084: because of run time on the shared machine only three epoch pairs (E1-E3, E0-E4, E1-E4) and only channel T
+       were run; channel F was NOT run on this field.
+  AM4  Flux-change confirmation (17_fluxchange_confirm.py), added after the F tier-1 list existed: forced 0.2" aperture flux
+       must change by >= 5 sigma and >= 0.2 mag in >= 2 filters with the same sign, after removing the per-filter epoch
+       zero-point offset measured from bright point sources (10_zpcheck.py; F062 offset is -0.17 mag between the epochs).
+  AM5  pfac1084 only, added after its AM3 results were seen: candidates that pass AM3 are labelled "diffraction spike" (and
+       rejected) if they lie within 8" of a Gaia DR3 star of ANY G magnitude with RP<17.5 (or G<18) and their forced flux is
+       present only at the epochs of one telescope roll (21_spike_diag.py). Reason: red stars with G=18.2-18.4 (RP~17) saturate
+       in F158/F184 and their spikes were not covered by veto V/AM1 (G<18); three were checked in cutouts (P02, P14, P17).
+  IC6  P01 light curve uses, in addition to the search epochs, every other program-1084 exposure covering the position
+       (field definition pfac1084lc, at most 6 exposures per date and filter). These exposures were NOT part of the search.
