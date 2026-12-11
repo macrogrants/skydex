@@ -1,0 +1,104 @@
+Vetting rules for the two-visit object in stare field r141 (program 1020; 2026-10-24 and 2026-11-01)
+Written 2026-12-11 22:18 UT, before any of the checks below was run.
+Already known when this was written (from the main search, work/movers): the two single-visit tracks (1020_1024_r141_S5_000, n=21;
+1020_1101_r141_S5_003, n=15), their forced photometry along the track (>=3 sigma in 23 of 24 and 16 of 18 non-F213 exposures),
+the unmasked displaced-track control (10-24: 29.1 against a maximum of 3.7; 11-01: 26 of 119 displaced stacks above the on-track
+stack, attributed to two bright galaxies 1.5-2 arcsec away), the attributable-based cross-visit link (both directions) and the
+mirror control (1 match forward, 0 reverse, neither for this pair), and that JPL sb_ident, the ITF and the Skydex index showed no
+match. NOT yet seen: any pixel of one visit at the other visit's positions, any masked displaced control, any joint fit of the 36
+positions, any displaced mis-link control, the published list at these positions.
+Labels: visit 1 = 2026-10-24, visit 2 = 2026-11-01. F213 exposures are excluded from every stack and count (shallow for this
+object, as in the main search); they are still measured and listed.
+
+(a) Displaced-track control with the static sky masked
+  Cut-outs (129x129 px, L2 calibrated images streamed, not kept) of every exposure of both visits centred on
+     'track' = the position of the linear single-visit track at that exposure, and
+     'ref'   = in the OTHER visit, the same sky positions: exposure k of the other visit is centred on the sky position that the
+               track has at exposure k of its own visit (same exposure sequence and filter order in both visits).
+  Displaced set: 216 fixed sky offsets (9 rings of radius 8, 12, 16, 20, 24, 30, 36, 42, 48 px x 0.11 arcsec, 24 angles each); the
+  same sky offset in every exposure is a track with the same motion displaced on the sky; sky offsets are converted to pixels with
+  the local WCS Jacobian of each exposure. Aperture: 2 px radius sum on the median-subtracted cut-out (as 14_displaced.py).
+  Static-sky mask: an offset is CLEAN if the stack of the 'ref' cut-outs (other visit, object absent) in the same aperture at the
+  same sky offset has |S/N| < 3 (per-exposure normalisation by the median and robust scatter of the 216 offsets, stack = sum/sqrt(N)).
+  On the 'track' cut-outs the per-exposure median and robust scatter come from the clean offsets only.
+  PASS for a visit if all hold: at least 100 clean offsets; the on-track position is itself clean (ref stack at zero offset < 3);
+  on-track stack S/N >= 5; no clean displaced stack >= the on-track stack.
+  Also reported, not pass/fail: the unmasked numbers recomputed with the 216 offsets; a catalogue-based mask (offsets farther than
+  max(1.0 arcsec, 3 x FWHM) from every catalogue source of S/N >= 10 seen in >= 3 exposures of the other visit); the number of
+  masked offsets. The 10-24 visit, which passed unmasked, is the check that masking does not change a clean case.
+
+(b) Reference photometry at the other visit
+  Forced photometry exactly as 06_vet_pixels.py (0.2 arcsec aperture, annulus sky, aperture correction from stars of the same
+  detector-exposure, noise from random apertures) at the 'ref' positions.
+  PASS for a visit's positions if, in the non-F213 exposures of the other visit: no measurement >= 5 sigma, fewer than 15 per cent
+  >= 3 sigma, and the stacked S/N (sum of S/N / sqrt(N)) < 3. Coverage of the ref positions (number of exposures) is reported; if
+  fewer than 6 non-F213 exposures cover them the check is 'not possible'.
+
+(c) Joint orbit fit of the 36 catalogue positions (21 + 15)
+  Times: mid-exposure UTC (mean of exposure start and end), converted to TDB.
+  Observer: JPL Horizons vectors of the spacecraft (-211) relative to the Sun's centre at each mid-exposure time (no metadata
+  position, so no time-tag or barycentre-convention issue); the model's own Sun position is added to place it in the model frame.
+  Model: barycentric N-body (Sun + 8 planets, light-time), orbfit.py. Errors: the per-detection errors used in the search
+  (hypot(6 mas, 2 x catalogue error)), not rescaled. Frame: an offset of visit 2 relative to visit 1 in each axis is a nuisance
+  parameter with a Gaussian prior whose width is the measured visit-to-visit offset of stars near the object (not less than 5 mas).
+  Ranges: over a grid in distance and radial velocity (bound heliocentric orbits only, an assumption), the other parameters fitted at
+  every node; quoted for delta chi2 <= 1, <= 9 (as the CT1 entry) and <= 11.8. Grid refined until at least 200 nodes have
+  delta chi2 <= 9, and the result is reported as 'at the grid edge' if the allowed set touches the bound-orbit limit.
+  The link is ACCEPTED if chi2_min <= 2 x (72 - 6) and the mean residual of each visit in each axis is below 10 mas.
+  Classes (as 15_fullfit.py): main belt 2.0<a<3.5, e<0.4, i<40; Hilda 3.7<=a<=4.2, e<0.35; Jupiter Trojan 4.9<a<5.5, e<0.3;
+  Centaur 5.5<a<30 with q>5.2; trans-Neptunian a>=30 with q>25, e<0.6, i<60; other bound. A class REMAINS if any grid node with
+  delta chi2 <= 11.8 falls in it. Also reported: the same fit with the metadata observer vector (propagated to mid-exposure), with
+  errors rescaled to chi2/dof = 1 if chi2/dof < 1 (labelled as such, not the headline), and a heliocentric two-body fit.
+
+(d) Mis-link control
+  Link test: the cross-visit test of 07_orbits.py unchanged (bound-orbit family of the first-visit track propagated to the second
+  visit; a second-visit tracklet matches if a bound orbit reproduces its position within 1 arcsec and its rate within 3 sigma).
+  Populations: first-visit tracks = all survivors of that stare (grade A and B); second-visit tracks = all tracklets passing rules
+  T and M with n >= 3 (as in the search), and the subset with n >= 8.
+  Null: 200 realisations in which every second-visit tracklet is translated on the sky by one random vector per realisation
+  (uniform direction, length 60 to 600 arcsec, fixed seed), rates unchanged; plus the mirrored set. Translation keeps the common
+  reflex motion of distant objects, so it is the null for 'two unrelated distant objects of the same field'.
+  Reported: false links per realisation (all; with second-visit n >= 8; involving the track of this object), in both directions
+  (10-24 -> 11-01 and 11-01 -> 10-24), and the real count for comparison. Every false link with second-visit n >= 8 is put through
+  the joint fit of (c) and its chi2 compared with the real pair.
+  PASS if the mean number of false links with second-visit n >= 8 per realisation, summed over all first-visit survivors, is <= 0.05
+  in each direction, and no false link involving this object's track has a joint-fit chi2 as low as the real pair.
+
+(e) Known objects and earlier reports
+  JPL sb_ident with Roman as observer (Horizons-consistent heliocentric state) at the mid-time of each visit, box +-0.25 deg centred
+  on the object: MATCH if an object lies within 600 arcsec with a rate within 0.5 arcsec/h. Path control: the same call on visit 1
+  must return an object known to be in the stare box from the earlier +-0.75 deg query.
+  MPC orbit file of distant objects (Distant.txt; fetched if reachable) propagated (two-body) to both visits as seen from Roman:
+  MATCH if within 120 arcsec on both dates. Path control: known objects of the program-1020 stares recovered earlier (131696,
+  523730) must be predicted within 60 arcsec of their detected positions. If the file cannot be fetched: 'not checked'.
+  ITF (2026 observations near the searched stares, fetched 2026-12-11 20:17 UT): any observation within +-120 d lying within
+  120 arcsec + the spread of the allowed orbits (delta chi2 <= 11.8, geocentric) of the predicted position is listed.
+  Published program-1020 list (skydex_repo/findings/code/roman-1020-kbo-candidates, all csv files, read-only): LISTED if any
+  published track or detection lies within 5 arcsec of the joint-orbit position at its own epoch, or within 30 arcsec of either
+  single-visit position on the same date.
+  Skydex index refreshed, 60 arcsec radius at both positions. TNS through the Fink mirror with its control.
+
+(f) An entry is drafted only if (a) passes for both visits or fails only through 'fewer than 100 clean offsets', (b) passes or is
+  'not possible' for at most one visit, (c) is accepted, (d) passes, and (e) finds no match. Otherwise the failure is reported and
+  nothing is drafted.
+
+AMENDMENTS
+R1 (22:34 UT, before any mis-link result was seen): rule (d) says every false link with second-visit n >= 8 is put through the joint
+   fit. The detections of a tracklet are stored only for survivors, so the joint fit is run for false links whose second-visit track
+   is a survivor; for the others the attributable-link chi2 is reported.
+R2 (22:34 UT): rule (e) gains an IMCCE SkyBoT cone search (geocentric, 600 arcsec) at both visits with a control on 131696; an extra
+   catalogue path, not a replacement. The ITF comparison uses every 2026 ITF observation within 3 deg, not only +-120 d (the last
+   one near this field is from 2026-03-18).
+R3 (22:34 UT): the release-wide visit index holds only the first and last exposure header of a visit, so the 'metadata observer' variant
+   of rule (c) reads the ephemeris record of each exposure from its public L2 wcs file. The headline fit (Horizons vectors) is unaffected.
+R4 (22:34 UT, AFTER the first joint fit was seen): the unconstrained six-parameter optimum of the first fit lies marginally beyond the
+   bound-orbit limit (e = 1.003) at the same chi2 as the best bound node, so 'best' values are quoted from the best bound grid node.
+   The ranges were always defined over bound nodes; nothing else changes.
+R5 (22:43 UT, for computing time; the running logs of the n >= 8 runs had shown total link counts of 4 and 5, real and false not
+   separated, and no translated-realisation count had been seen): the full population of second-visit tracklets
+   (about 9000 passing T and M) with 200 realisations is too slow (about 0.3 s per bounded solve). Rule (d) is run as:
+   (i) all first-visit survivors against the second-visit tracklets with n >= 8, 200 realisations + mirror, both directions (this is
+   the pass/fail quantity); (ii) this object's own track against ALL second-visit tracklets (n >= 3), 10 realisations + mirror, both
+   directions (reported, not pass/fail).
+R6 (22:43 UT, after the masked control and reference photometry were seen): a pixel-level 'moving versus static' test within each
+   visit was added to 22_r141_displaced.py (aperture at the position the track occupies at the far end of the visit). Reported, not pass/fail.
