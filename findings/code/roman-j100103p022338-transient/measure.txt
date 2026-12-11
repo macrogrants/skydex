@@ -1,0 +1,35 @@
+C1049_T08  RA 150.264663 Dec +2.394148; forced 0.2 arcsec aperture photometry, aperture-corrected to total with stars, nJy; errors from random apertures in each cutout
+epoch 1: 2026-10-24T10:48:28 to 11:02:24 UT, 8 detector-exposures (detectors [np.int64(2)]; pixel positions [(2, 1200, 780), (2, 1200, 2720), (2, 3080, 760), (2, 3080, 2700)])
+epoch 2: 2026-11-12T01:02:21 to 01:22:03 UT, 8 detector-exposures (detectors [np.int64(2)]; pixel positions [(2, 1420, 700), (2, 1420, 2640), (2, 3300, 680), (2, 3300, 2620)])
+epoch 3: 2026-12-08T02:53:30 to 03:06:26 UT, 8 detector-exposures (detectors [np.int64(2)]; pixel positions [(2, 1700, 560), (2, 1700, 2500), (2, 3580, 540), (2, 3580, 2480)])
+intervals: epoch 1 to 2 18.58 d, epoch 2 to 3 26.06 d; span of epoch 3 0.22 h
+exposures set aside (flag inside the 0.2 arcsec aperture): none
+
+per filter and epoch (flux/err: mean of the exposures used; flux_all: all exposures; lim3: 3 sigma limit, AB):
+filt      epoch  n  n_used    flux    err   chi2  dof     sn     ab  ab_err  lim3_ab   flux04  err04  flux_all  err_all  chi2_all
+f062 2026-10-24  4       4  12.630 37.000  2.243    3  0.341    NaN     NaN   26.287   53.326 68.126    12.630   37.000     2.243
+f062 2026-11-12  4       4  36.750 29.853  9.596    3  1.231    NaN     NaN   26.520  138.601 63.874    36.750   29.853     9.596
+f062 2026-12-08  4       4 851.539 26.030 11.108    3 32.714 24.074   0.033   26.669  933.690 53.045   851.539   26.030    11.108
+f158 2026-10-24  4       4 247.558 54.266  2.464    3  4.562 25.416   0.238   25.871  764.382 88.725   247.558   54.266     2.464
+f158 2026-11-12  4       4 102.098 43.326  4.464    3  2.356    NaN     NaN   26.115  601.750 77.969   102.098   43.326     4.464
+f158 2026-12-08  4       4 733.138 40.729  4.004    3 18.000 24.237   0.060   26.182 1240.413 67.085   733.138   40.729     4.004
+
+gained flux = 2026-12-08 minus the mean of 2026-10-24 and 2026-11-12, same aperture (02 = 0.2 arcsec, 04 = 0.4 arcsec; both corrected to total for a point source):
+filt   pre02  pre02_err  post02  post02_err  gain02  gain02_err  pre_chi2  pre_dof  pre_lim3_ab   pre04  pre04_err   post04  post04_err  gain04  gain04_err  gain_sn  gain_ab  gain_ab_err  ratio_04_02  ratio_err
+f062  27.239     23.234 851.539      26.030 824.300      34.891    12.097        7       26.792  98.708     46.596  933.690      53.045 834.982      70.604   23.625   24.110        0.046        1.013      0.096
+f158 158.726     33.858 733.138      40.729 574.412      52.965    11.316        7       26.383 672.615     58.568 1240.413      67.085 567.798      89.054   10.845   24.502        0.100        0.988      0.180
+colour of the gained flux: F062 - F158 = -0.39 +- 0.11 AB
+0.4/0.2 arcsec ratio of the gained flux (1 for a point source): f062 1.01+-0.10 f158 0.99+-0.18 ; weighted mean 1.01 +- 0.08
+
+centroid offsets from the nominal position (arcsec east, north; exposures with S/N > 4):
+  f062 2026-12-08: n 4, dE -0.002 +- 0.005, dN -0.002 +- 0.004
+  f158 2026-12-08: n 4, dE -0.016 +- 0.003, dN +0.028 +- 0.005
+motion on 2026-12-08 (weighted linear fit of the centroids; position error 0.106/SN arcsec with a 0.005 arcsec floor, errors scaled up if chi2 > dof):
+  both filters: n 8 over 0.22 h (02:53-03:06 UT): rate east -0.080 +- 0.052, north +0.181 +- 0.056 arcsec/h; total 0.198, 2 sigma upper limit 0.306 arcsec/h
+  f062 only: n 4 over 0.09 h (02:53-02:58 UT): rate east +0.042 +- 0.178, north +0.064 +- 0.174 arcsec/h; total 0.077, 2 sigma upper limit 0.429 arcsec/h
+  f158 only: n 4 over 0.09 h (03:01-03:06 UT): rate east -0.080 +- 0.193, north +0.030 +- 0.193 arcsec/h; total 0.085, 2 sigma upper limit 0.472 arcsec/h
+  F158 mean minus F062 mean: dE -0.014 +- 0.005, dN +0.031 +- 0.007 arcsec over 0.13 h
+
+ecliptic latitude -9.14 deg, longitude 151.48 deg; Galactic l 236.73 b 42.35; solar elongation on 2026-12-08 104.0 deg (geocentric)
+name: Roman J100103.52+022338.9
+  sexagesimal: 10:01:03.519 +02:23:38.933

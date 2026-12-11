@@ -1,0 +1,116 @@
+SECOND TRANSIENT SEARCH (transients2): SELECTION CUTS, VERSION 2
+Frozen 2026-12-11T20:43Z, before any real-comparison candidate list of any field was read except at the positions of known
+transients (work/transients2/known/known_transients.csv). Machine-readable copy: CUTS_v2_2026-12-11.json.
+Tuned on: program 1062 scrambled-epoch and same-epoch-split controls (run tag trial_loose), and the catalogue rows of known transients
+in programs 1062 and 1084. Scripts: 05_search.py (engine), 07_post.py (cuts below), 06b/06c (scans that produced the numbers quoted).
+
+DEFINITIONS
+ epoch      exposures of a field separated by >= 0.5 d from the previous one.
+ pixel set  exposures of one epoch at the same pointing (2 arcsec) and roll (0.02 deg): they put a sky position on the same pixels.
+ good row   L4 per-exposure catalogue row with psf S/N >= 5, 0.2-arcsec-aperture S/N >= 3, not SATURATED, >= 8 px from the detector
+            edge. No other data-quality bit rejects a row (see FLAG COSTS).
+ object     good rows associated within 0.10 arcsec.
+ comparison ordered pair of exposure sets (S, R). Real: S = one epoch, R = another (both directions = appear / disappear).
+            Fields with > 4 epochs in a filter: every epoch against the first and the last epoch of that filter, plus adjacent epochs.
+ controls   scrambled epoch: S = half of epoch a + half of epoch b, R = the other halves (halves = alternate pixel sets within a
+            tile of pointings); a source present at one epoch only is in both S and R and cannot pass. Same-epoch split: S, R = the
+            two halves of one epoch (pixel-set rule relaxed to 1; measures single-pixel-set artefacts).
+
+T CHANNEL (appear / disappear)
+ T0 >= 2 good rows of the object in S on >= 2 pixel sets; NO row of any quality within 0.30 arcsec (psf or centroid position) in R;
+    >= 2 R exposures cover the position (5 arcsec inside the footprint) in which the S flux would have S/N >= 6.
+ T1 minimum psf S/N of the S rows >= 6
+ T2 S flux / noise of the 2nd-deepest covering R exposure >= 7
+ T3 at most 5 other T0 rows (same comparison, any filter, > 1.5 arcsec away) within 30 arcsec        [shredded objects, star halos]
+ T4 good rows in >= 75% of the S exposures that cover the position
+ T5 fwhm < 0.45 (catalogue units) if median S/N < 30, < 0.75 otherwise
+ T6 0.0 <= sharpness <= 2.0
+ T7 scatter of the S positions < 0.04 arcsec in each coordinate
+ T8 not within 60/25/10/4 arcsec of a Gaia DR3 star with G < 12 / 12-14 / 14-16 / 16-18 (radii of amendment AM1 of the first search)
+ tier 1: T0-T8 in >= 2 filters of the same comparison within 0.15 arcsec.
+ tier 2: one filter only, with min S/N >= 8, T2 >= 10, good rows in ALL covering S exposures, extended fraction <= 0.5.
+ tier 3: the rest (counted, not vetted).
+ class A / B: fraction of S rows flagged is_extended <= 0.5 / > 0.5. A LABEL, NOT A VETO: no cut uses proximity to a galaxy or to a
+ large object. (Cost of an extended-fraction veto on the scrambled control: tier-1 41 -> 11; on known transients: none lost.)
+
+F CHANNEL (flux change of an object catalogued in both sets)
+ F0 >= 2 good rows in S and in R; weighted-mean aperture flux (0.2 or 0.4 arcsec aperture, per detector-exposure zero-point
+    normalisation on bright compact sources) differs by >= 5 sigma (2% systematic floor) and >= 0.10 mag; every S exposure is on the
+    same side of every R exposure; the next larger aperture changes in the same sense by >= 2 sigma.
+ F1 0.2 and 0.4 arcsec apertures both >= 5 sigma, same sign
+ F2 difference is point-like: 0.3 <= d(f02)/d(f04) <= 1.1 and |d(f08) - 1.1 d(f04)| <= 3 sigma(f08)
+ F3 class P2: >= 2 pixel sets in S and in R.
+    class P1 (one pixel set on either side): additionally no HOT/WARM/OTHER_BAD_PIXEL bit in any S row, aperture fluxes positive and
+    growing with radius at both epochs, both apertures >= 8 sigma, gap between the sets >= 2 single-exposure sigma in both apertures.
+ F4 bright-star veto as T8.
+ tier 1: P2 in >= 2 filters (same pair, same sign, 0.15 arcsec).
+ tier 2: P1 in >= 3 filters; or P2 in one filter with both apertures >= 8 sigma and gap >= 1 sigma.
+ tier 3: the rest (counted, not vetted).
+ Objects matched within 0.5 arcsec to a Gaia DR3 source with proper motion or parallax > 5 sigma are labelled "star" (variable-star
+ list), not supernova candidates.
+
+NUMBERS BEHIND THE CHOICES (program 1062, 6 filters, 2 epochs; control totals; the real pair corresponds to 2 scrambled comparisons of
+4 for T, 1 of 2 for F)
+ T: positions in >= 2 filters, 4 scrambled comparisons: T0 399; +T1,T2 (S/N 6, 7) about 250; +T3 137; +T5-T7 (trial values) 64;
+    +T4 41; (+ extended veto 11, not applied). Expected false tier-1 in the real pair of 1062: about 20 before the star veto.
+    Same-epoch split (pixel-set rule off): 49,562 at T0 -> 1,300 after T3-T7: single-pixel-set artefacts; the >= 2 pixel-set rule is
+    what removes them, at the price of area (1062: 0.23 deg2 with 2 pixel sets at both epochs, 0.54 deg2 with 2 exposures).
+ F: positions in >= 2 filters, 2 scrambled comparisons: F0 3,641; F0+F1 821; + point-like difference 312; requiring >= 2 pixel sets
+    on both sides instead: 362 at F0, 64 with F1, 20 with F1+F2 (tier 1; about 10 expected in the real pair). Class P1 as defined:
+    36 in >= 2 filters, 19 in >= 3 filters (tier 2; about 10 expected).
+ Significance of the gap between sets alone does not help (693 remain at gap >= 3): the false F rows are sources that land on a
+ detector defect in one pixel set, identically in every filter.
+
+FLAG COSTS (why no data-quality bit other than SATURATED is used for rejection)
+ Share of S/N>10 catalogue rows carrying each bit (1062): JUMP_DET 24-35%, WARM 23-25%, HOT 10-12%, OTHER_BAD_PIXEL 10-14%,
+ NO_GAIN_VALUE 1.5-5%, GW_AFFECTED 1.3-1.6%, SATURATED 1%.  Rows of known transients (1062, 79 rows): OTHER_BAD_PIXEL 34%, JUMP_DET
+ 10%, LOW_QE 10%, WARM 2.5%; (1084, 1,559 rows): JUMP 13.9%, WARM 5.4%, OBP 4.7%, GW 2.8%, HOT 1.3%.
+ Effect of rejecting an object when ANY S row has the bit, on scrambled tier-1 (399) and on known transients:
+   HOT 373, OTHER_BAD_PIXEL 363 (loses H-B), JUMP_DET 253, WARM 331 (loses two of T03's four filters), GW 381, NO_GAIN 396,
+   warning_flags 393, psf_flags<=1 388.  None buys a useful reduction; two cost known transients.
+ F channel: a clean-flags requirement (no HOT/WARM/OBP) loses AT2026amra and H-B; it is therefore used only in class P1.
+
+KNOWN TRANSIENTS AT THESE CUTS IN THE TUNING DATA (1062; the frozen-cut run is the reported number)
+ T03: T tier 1 (4 filters). H-B: T one filter + F three filters (P2). AT2026ahmo: F two filters (P2). AT2026amqv: F six filters, class
+ P1 (single pixel set). AT2026amra: F0 in four filters but on a galaxy with one pixel set; fails P1. AT2026amqt, amqw, amqx, amqz,
+ amrb: no catalogue row within 0.3 arcsec at either epoch (nearest row = host centroid at 0.5-0.65 arcsec): invisible to a
+ catalogue-level search; a pixel-level difference search (diff_*.py, own cuts file) is added for program 1062 for this reason.
+ AT2026amrc: one pixel set at the on epoch, row in one filter only.
+
+AMENDMENTS (dated, with reason) are appended below this line.
+
+AM1-AM3, 2026-12-11T20:58Z. Reason: first inspection of the unblinded tier-1 lists of program 1062 (16 T, 23 F positions; scrambled expectation
+11.5 and 8) through catalogue rows only (09_cand_rows.py), before any pixel was read and before any other field was unblinded.
+ AM1 (T) hot-pixel coincidences. Six of the 16 T tier-1 positions are single-pixel spikes (sharpness 1.20-1.24, fwhm 0.18-0.22 in
+     every row, HOT bit in most, the same count rate in all six filters) on two pixel sets: two hot pixels that fall on the same sky
+     position after the dither. The scrambled control cannot contain them (its S set holds one pixel set of each epoch).
+     Veto: median sharpness >= 1.15 and median fwhm <= 0.22 over the passing rows.
+ AM2 (T) the reference epoch must be empty in every filter. Seven of the 16 are sources present at both epochs in other filters at the
+     same magnitude (faint galaxies near the detection threshold, changing deblending). Veto: >= 2 reference exposures, any filter,
+     with a catalogue row of any quality within 0.30 arcsec.
+ AM3 (F) cross-filter consistency class C: per filter the 0.4-arcsec aperture change from all good rows within 0.15 arcsec; nopp = 0
+     filters changing the other way at >= 2 sigma and nsame >= min(3, filters measured) changing in the candidate's sense by >= 0.10
+     mag and >= 2 sigma. Class C positions are vetted at pixel level; the rest are counted.
+ All three are computed by 07b_amend.py for real, scrambled and split comparisons alike; real versus control counts before and after
+ are in <field>/<tag>/amend_counts.csv. Cost on known transients and on real point sources is reported with the results.
+
+AM4, 2026-12-11T21:06Z. Reason: in programs 1062 and 1020 the scrambled control gives as many cross-filter-consistent F positions (class C) as
+the real pairs within a factor 2-3; comparing all-row with clean-row fluxes at those positions (catalogue only, no pixels) shows the
+false ones come from rows whose aperture contains flagged pixels: the change vanishes when only rows without bad-pixel bits are used.
+ AM4 (F) clean-row class from rows without DO_NOT_USE, JUMP_DET, HOT, WARM, LOW_QE, NO_GAIN_VALUE, OTHER_BAD_PIXEL bits:
+     C1 = the change (>= 0.10 mag, >= 2 sigma, candidate's sense) is seen in >= 2 filters and no filter changes the other way;
+     C0 = fewer than 2 filters have clean rows in both sets (untestable at catalogue level; H-B is of this kind);
+     X  = tested in >= 2 filters and not confirmed.
+ C1 and C0 go to pixel-level verification; X is counted only. Flags are used here to choose which rows measure the flux, not to
+ reject sources. Control counts per class are in amend_counts.csv of each field.
+
+AM5, 2026-12-11T21:20Z. Reason: cut-flow COUNTS of program 1089 (30 and 15 exposures per epoch in most filters): T0 holds 35,583 real and 18,960
+scrambled rows, sources near the detection threshold found in 2 of 15-30 exposures of one set and none of the other; the density cut T3,
+counted on T0 rows, then removes 92% of everything (28,862 -> 2,285) and with T4 leaves 2 rows, the same as the scramble. No individual
+survivor was looked at.  Change: the density of T3 is counted among rows that already pass T1, T2 and T4, and T3 is applied after T4.
+Applied to all fields, including the two already unblinded (1062, 1020: lists regenerated; differences reported).
+
+AM1b, 2026-12-11T21:28Z. Reason: in COSMOS (program 1049) three T positions that passed AM1 are hot-pixel pairs (two of them at different sky
+positions land on the SAME two detector pixels, wfi01 2332,3285 and 2325,1389); their median fwhm is 0.23, above the 0.22 of AM1.
+Change: AM1 veto is median sharpness >= 1.15 alone. Expected loss of real point sources: about 7% of single rows of real faint stars
+have sharpness >= 1.15, so a median over >= 2 rows in >= 2 filters exceeds it in at most 1-2% of cases (T03: 0.85-0.98).
