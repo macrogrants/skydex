@@ -1,0 +1,48 @@
+# Files for KUV 21168+7338 (WD J2116+7350, Gaia DR4 2274129833990167680)
+
+The entry text is `../../kuv-21168-7338.md`. Sign convention everywhere: offset in magnitudes (or millimagnitudes where labelled), positive = fainter. Gaia offsets are against the star's own mean in 2015.55-2017.95. ZTF has no data before 2018 March, so ZTF offsets are between two windows (2018.20-2018.45 and 2018.55-2018.90); ZTF is put on Gaia's scale only for the figure and for the "recovered by 2022" statement, with a straight line fitted to the Gaia-ZTF overlap.
+
+The ASAS-SN part (Sky Patrol V3, see below) is also in magnitudes, positive = fainter, but only within one ASAS-SN camera.
+
+Run, in this folder, with no network (in this order):
+
+    uv run --with numpy --with pandas python quoted_numbers.py                      # prints every quoted number, writes numbers.json
+    uv run --with numpy --with pandas --with matplotlib python make_figure.py       # writes ../../assets/kuv-21168-7338/dimming.png
+
+## Data tables (read by the two scripts above)
+
+- `gaia_dr4_epoch.csv`: the 81 Gaia DR4 transits of the star (time in days since 2010-01-01 TCB, G, BP and RP magnitudes and flux/error as in the archive, number of CCD transits `g_n_obs`, field of view, and the usable-transit columns `qmask` and `g_ok`; the rule is in `visit_metrics.py`; 80 transits are usable). BP and RP values the rule rejects are blank. Made by `build_tables.py` from the project's local copy of the archive files with `wdsweep.dr4io.load` (flags_dir given); `fetch_gaia_dr4.py` makes the same table from the public file server.
+- `gaia_dr4_source.csv`: the star's row in the Gaia DR4 source table (position, parallax, mean magnitudes, RUWE, `phot_variable_flag`; from a query of `gaiadr4.gaia_source` on 2026-12-10) plus `dr3_phot_variable_flag`, the Gaia DR3 flag of the same star.
+- `ztf_target_exposures.csv`: ZTF g and r, one row per exposure (603 r, 508 g): MJD, night, airmass, `T` (the star's colour-corrected magnitude minus its own median), `ens` (the median of the same quantity over the comparison stars of the exposure) and `dT` = `T` minus `ens`. The comparison stars are Gaia sources in the same ZTF field (867) and CCD quadrant (9) with median magnitude 13.8-16.1; the colour term uses each object's own g-r.
+- `ztf_comp_summary.csv`: one row per comparison star and band (35 in g, 66 in r) plus one row for the star: g-r, median magnitude, number of exposures, airmass slope, and the step each comparison star shows between the two windows, measured as if it were the target against the others, without and with its airmass correction. These steps are what the star's step is compared with.
+- `gaia_controls_hot.csv`: the star and 635 hot white dwarfs (BP-RP at most -0.3, G 13.5-16.5) of the same Gaia DR4 epoch-photometry sample, one row per star: visit counts in the baseline and two windows, the baseline visit scatter, and the window differences, with the same rule and windows as the star.
+- `ztf_hot_population.csv`: the same ZTF step for light curves of white dwarfs with ZTF g-r < -0.3 and G < 17.5 in other fields (426 rows, 212 per band; the star's two rows included and marked by its source_id).
+- `asassn_nightly_offsets.csv`: ASAS-SN Sky Patrol V3 forced photometry, one row per camera-night (887 rows; cameras br, bb, bB, cB; band g for br, bB, cB and V for bb; site inferred from the UT of the exposures): MJD, number of exposures, and the nightly mean of dm = -2.5 log10(f_star / sum f_refs) for the star (reference: the sum of the 8 comparison stars) and for each comparison star (reference: the other 7). Only exposures with all 9 stars at quality 0 are used; a night is the exposures of one camera with gaps below 0.3 d. These are differential values, not calibrated magnitudes. Made by `asassn_photometry.py`.
+- `asassn_stars.csv`: the star and its 8 comparison stars (Gaia source id, position, `gaia_g` and `gaia_bp_rp` as in the star list used to select them; the comparison stars are 1.0 to 1.3 in BP-RP, the star -0.49). Their ASAS-SN light curves were fetched by Gaia id.
+- `numbers.json`: every quoted quantity with value, uncertainty and definition (made by `quoted_numbers.py`). The entry quotes them rounded; `numbers.json` keeps more digits (offsets to 0.1 mmag). Bootstrap errors use fixed seeds.
+
+## Scripts
+
+- `quoted_numbers.py`, `make_figure.py`: as above.
+- `visit_metrics.py`: the shared usable-transit rule, visit grouping (0.5 day) and date helpers.
+- `fetch_gaia_dr4.py`: downloads the star's DR4 epoch photometry from the public Gaia file server (or reads parquet files already downloaded, `--raw`) and writes the same table. Run on 2026-12-10 against the server and against the local copy: both give the same 81 rows and the same `g_ok`; values agree to the rounding of the CSV. The field of view is decoded from the transit identifier (DR4 data model).
+- `asassn_photometry.py`: rebuilds `asassn_nightly_offsets.csv` from a folder of Sky Patrol V3 light-curve files, `uv run --with numpy --with pandas python asassn_photometry.py --lc <folder> [--out FILE]` (needs network only to obtain the light curves, not to run). The light curves were downloaded on 2026-12-11 from Sky Patrol V3 (https://asassn-v3.ifa.hawaii.edu) by Gaia id, release 85548276addd484b, quality-0 rows; they are not attached. Run on the 9 downloaded files it reproduced the shipped table byte for byte (887 rows, 2325 exposures with all 9 stars).
+- `build_tables.py`: how each table was made from the project's local copies (Gaia DR4 epoch parts, a white-dwarf sample table, the SNAD copies of the ZTF light curves of the star and its comparison stars, cached ZTF light curves of hot white dwarfs). It cannot be run without those copies; it is here so that every step can be read. The two windows, the comparison-star selection and the airmass fit are defined there.
+
+## Not included
+
+No raw light curves, FITS files or Parquet files; in particular not the ASAS-SN Sky Patrol V3 light curves (fetch them by Gaia id, see `asassn_photometry.py`).
+
+## ASAS-SN conventions and limits
+
+- The `asassn` block of `numbers.json` (made by `quoted_numbers.py` from `asassn_nightly_offsets.csv` alone) holds: the change of the star between 2017-10-01 to 2018-07-12 and 2018-07-17 to 2018-12-31 in camera br (g) and camera bb (V); the largest change of any of the 8 comparison stars between the same windows; a one-step fit date; and half-year levels in camera br. Window level = unweighted mean of the nightly means; errors = bootstrap over nights (4000 resamples, fixed seed; the last digit of an error can change with the seed). The half-year errors are standard errors of the nightly means and leave out the error of the pre-drop level. Its part `after_2021` (which also reads `ztf_target_exposures.csv`) holds the numbers of the entry's "ASAS-SN after 2021" line: the star's offsets between cameras in the same half-year, camera br against ZTF g by half-year, and the late-2026 shift found after looking.
+- The one-step fit uses the star's nightly values of cameras br and bb for MJD 58200-58450: a separate constant per camera, one common step at date t0 (daily grid), weights from the per-camera night scatter scaled by 1/n_exp (two passes). The 2-sigma range is the dates with chi2 within 4 of the minimum. The profile it gives agrees with the one the measurement was first made with to 0.04 in chi2 at every date (the table's values are rounded to 4 decimals).
+- The ASAS-SN g cameras differ from each other by 0.04 to 0.08 mag on this very blue star, so only changes within one camera mean anything; each camera is always compared with its own earlier level.
+- From late 2022 camera br reads the star 0.02 to 0.05 mag brighter than ZTF g does (probably a camera effect), so camera br is used here only to the end of 2021 (half-year levels and figure).
+- Citation requested in the light-curve header: Shappee et al. 2014, ApJ, 788, 48; Kochanek et al. 2017, PASP, 129, 104502; Shappee et al., in prep. (Sky Patrol V3 paper); release 85548276addd484b.
+
+## Figure caption (dimming.png)
+
+Upper panel: brightness of the star against time, fainter downwards. Black: Gaia DR4 G, one point per visit (mean of the visit's transits), against the mean of the visits 2015.55-2017.95; bars are the star's own visit-to-visit scatter in that period (0.005 mag). Orange and blue: ZTF r and g, 60-day means (at least 4 nights) of the nightly offset of the star from the comparison stars after the airmass correction, with the standard error of the mean; small dots are single nights in r. ZTF has no data before 2018 March, so each ZTF series is put on Gaia's scale with a line fitted to the Gaia visits that have ZTF nights within 15 days (r: slope 1.01, offset +0.007 mag; g: slope 0.77, offset +0.011 mag; `numbers.json`, `ztf.r.gaia_vs_ztf` and `ztf.g.gaia_vs_ztf`). Shaded: the Gaia gap that holds the drop (2018-05-18 to 2018-07-22). Dotted line: end of the Gaia DR4 data.
+
+Lower panel, same time axis: ASAS-SN Sky Patrol V3, each camera against its own level up to 2018-07-12, in 60-day bins (at least 3 nights; mean of the nightly offsets of the star from the sum of the 8 comparison stars, with the standard error of the nightly means). Blue circles: camera br (g), from 2017-10 to the end of 2021 only (from late 2022 this camera reads the star 0.02 to 0.05 mag brighter than ZTF g). Green squares: camera bb (V), 2014 to the end of 2018. Grey band: plus and minus the rms of the comparison stars' own binned levels relative to their own pre-drop levels (0.012 mag for br, 0.010 for bb). The two cameras (V and g) read this star differently, so each has its own zero. Same shaded gap as above. Values: `numbers.json`, block `asassn`.
