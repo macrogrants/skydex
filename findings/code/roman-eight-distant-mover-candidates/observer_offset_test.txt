@@ -1,0 +1,54 @@
+OBSERVER-POSITION OFFSET TEST (written 2026-12-11 21:28 UT; script code/movers/17_observer_offset.py; log work/movers/observer_offset_test.log;
+tables work/movers/observer_offset/). Horizons queried the same hour (targets -211, 399 and the 29 asteroids; centre 500@0 and 500@-211).
+
+1. THE 29-ASTEROID CONTROL WITH BOTH OBSERVER VECTORS (program 1049, 2026-12-08, the eight exposures of CT1; detected minus
+   predicted, arcsec; error = 1.25 * 1.48 * MAD / sqrt(n))
+     observer                                   median dE          median dN          dE negative
+     metadata vector used with DE441 (ours)     -0.066 +- 0.007    +0.019 +- 0.008    28 of 29
+     Horizons -211                              -0.020 +- 0.005    +0.012 +- 0.008    22 of 29
+     original control file (sb_ident, ours)     -0.050 +- 0.010    +0.030 +- 0.007    24 of 29
+   22 asteroids with exposure-to-exposure scatter < 0.05": ours dE -0.066, dN +0.021; Horizons dE -0.024, dN +0.015.
+   The parallax of the offset at these asteroids (1.57-3.35 au) is -0.050" in E and +0.006" in N (median).
+   Method: predictions from Horizons observer tables (centre 500@-211, astrometric, EXTRA_PREC) at each mid-exposure; the
+   metadata-observer residual is the Horizons-observer residual plus the parallax of the offset vector (d_perp / range).
+   This reconstruction differs from the original sb_ident control by -0.018" (median dE; rms 0.05" per asteroid), within the
+   rounding of sb_ident positions (0.01 s of time).
+   RESULT: the east-west bias shrinks by 0.046" (from -0.066 to -0.020); it does not double. Horizons is right; our chain
+   (metadata barycentric vector minus DE441 Sun or Earth) carries the offset. A residual dE of -0.020 +- 0.005" remains with the
+   Horizons observer; when a time-tag term is fitted as well (residual = dt * rate + constant, 20 asteroids) it is
+   dt = -3.8 +- 3.8 s, constant dE -0.008 +- 0.013", dN +0.004 +- 0.014": not significant, not explained.
+
+2. WHAT THE OFFSET IS
+   metadata (roman.meta.ephemeris, propagated to the comparison time with its own velocity) minus Horizons -211, both relative
+   to the Solar System barycentre, on 14 exposures of six dates from 2026-09-15 to 2026-12-08:
+     d = (+105.7, +47.3, +9.0) km, |d| = 116.1 km, constant to 0.6 km in every component; velocity difference 0.00 m/s.
+   Not a time tag: Roman's barycentric velocity is 30 km/s, so a time-tag error would lie along that velocity and rotate with
+   it; the component of d along the barycentric velocity goes from +61 km (09-15) to -91 km (12-08), i.e. an "implied" time
+   error drifting from +2.0 s to -3.0 s, and the angle between d and the velocity goes from 59 to 142 deg (34 to 141 deg for the
+   velocity relative to Earth). A fixed vector in ICRF with identical velocities is a change of origin.
+   It is the barycentre convention: Earth relative to the barycentre in the older JPL kernels minus the same in DE441 is
+     DE421 (+105.4, +46.5, +8.8) km; DE430 (+105.6, +46.8, +8.7) km; DE438 (+105.5, +46.6, +8.7) km; DE440 (0, 0, 0)
+   (constant to 0.2 km over the six dates). The DE440/441 barycentre includes the Kuiper-belt masses and is displaced by this
+   amount from the DE430-family barycentre. metadata minus DE430 Earth equals Horizons' geocentric Roman vector to
+   (0.1, 0.5, 0.3) km. So the metadata vector is "barycentric" with respect to a DE430-family (pre-DE440) barycentre, and the
+   spacecraft trajectory itself agrees with Horizons to better than 1 km. Which kernel the Roman ground system uses was not
+   looked up (DE421, DE430 and DE438 are indistinguishable here); the statement rests on the 0.6 km agreement.
+   Time tag of the metadata position: roman.meta.ephemeris.time is a whole UTC minute, the minute in which the exposure starts
+   (example r0104903003001002001_0001: tag 03:01:00.000, start 03:01:15.793, end 03:02:19.043); mid-exposure minus tag is
+   3-57 s in the 14 exposures. It is neither the start nor the middle of the exposure; the position must be propagated with
+   the metadata velocity (both chains do this). Unpropagated it would be wrong by up to 57 s * 30 km/s = 1700 km barycentric.
+   CORRECT USE: geocentric or heliocentric Roman = metadata vector minus Earth or Sun from a DE430-family kernel; or, with
+   DE440/441 bodies, subtract (105.7, 47.3, 9.0) km = (7.07e-7, 3.16e-7, 6.0e-8) au from the metadata vector first; or use
+   Horizons -211.
+
+3. EFFECT ON THE RESULTS OF THE MOVING-OBJECT SEARCH (work/movers)
+   This search used the same chain (metadata vector minus Horizons/DE441 Sun) and therefore carries the offset. Sizes:
+   - candidates at 30-50 au: 0.003-0.005", the same at every exposure: rates, directions, orbit ranges and the CT1 two-date
+     link are unchanged (the offset is constant, the velocity is identical);
+   - known-object predictions (JPL sb_ident): 0.05-0.10" for main-belt asteroids at 1.6-3 au, up to 0.3" at 0.5 au; the match
+     tolerance was 2" and 0.5"/h, so no match or non-match changes. The quoted prediction offsets of recovered objects
+     (0.05-0.28") include it;
+   - Trojan geometry (degrees) and injection efficiencies: no change.
+   - the columns roman_bary_x/y/z_au of work/movers/candidates/*_astrometry.csv are the metadata values, i.e. relative to the
+     DE430-family barycentre; they were NOT corrected. Subtract (7.07e-7, 3.16e-7, 6.0e-8) au to use them with DE440/441.
+   No number in the search results was recomputed with the Horizons vectors; the statement of no change rests on the sizes above.

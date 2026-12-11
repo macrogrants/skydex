@@ -1,0 +1,223 @@
+Slow-mover search of Roman per-exposure L4 catalogues: rules, thresholds and controls
+Written 2026-12-11 (about 19:30 UT by the machine clock; the first search run is logged at 19:33:09 UT) BEFORE any tracklet list of real data was produced or looked at.
+Only inputs used to choose the numbers below: (a) exposure timelines; (b) the positional scatter of STATIC point sources between
+exposures of program 1049 (0.028 arcsec per axis at S/N 5-7, 0.009 at S/N 10-20; inter-exposure / inter-detector zero-point
+offsets <= 0.005 arcsec, so no astrometric re-alignment is applied); (c) the general description of CT1 in the task (AB ~24.5,
+~1 arcsec/h). No real tracklet, survivor list or CT1 detection row was consulted.
+
+UNIT OF SEARCH ("stare"): all imaging exposures of one program that share a field (pointing centres within 0.6 deg,
+friends-of-friends) and are chained by gaps < 3 h. All 18 detectors, all filters. Positions = ra_psf, dec_psf of the catalogue,
+projected on a tangent plane at the stare centre (xi east, eta north, arcsec); time = mid-exposure UTC.
+
+D  DETECTION.  Catalogue row with finite ra_psf/dec_psf and psf_flux/psf_flux_err >= SN_MIN.
+   Two tiers, run separately: tier S5 (SN_MIN = 5.0) and tier S35 (SN_MIN = 3.5).
+   No cut on image_flags, psf_flags, sharpness or is_extended (they are recorded and used only in vetting).
+   Position error used everywhere: sigma_i = hypot(0.006", 2.0 x mean(ra_psf_err, dec_psf_err)) per axis.
+
+S  STATIONARY-SOURCE VETO (applied per detection, before linking).
+   S-x (stares shorter than 2.4 h whose field was also observed by the same program on another date, i.e. program 1049):
+       the detection is dropped if any catalogue row (PSF position or centroid position, any S/N) of an exposure taken more than
+       12 h earlier or later lies within 0.30"; a detection is eligible only where at least 2 such other-date exposures cover its
+       position (footprint polygon, 2" margin).
+   S-i (stares of 2.4 h or longer): the detection is dropped if a catalogue row (PSF or centroid position, any S/N) of another
+       exposure of the same stare with |dt| >= 1.2 h lies within 0.12".
+   Stares shorter than 2.4 h without another date are not searched (listed in the field table with the reason).
+
+L  LINKING.  Seeds: every pair of surviving detections from two different exposures with dt >= max(2 min, span/20) and
+   separation <= VMAX x dt + 0.1", VMAX = 6 arcsec/h. Each seed predicts a position in every other exposure; the nearest
+   surviving detection within r_k = min(0.5", 0.08" + 0.10" x |t_k - t_seedmid| / dt_seed) is added. Linear least-squares fit
+   (xi, eta versus t) of all members, weights 1/sigma_i^2; the member with the largest residual is removed while any residual
+   exceeds tol_i = sqrt(0.04^2 + (3 sigma_i)^2) arcsec; at most one detection per exposure.
+
+T  TRACKLET.  n_exp >= 3 distinct exposures after clipping (the operative NMIN is set by rule N); time span >= 5 min;
+   |rate| <= 6 arcsec/h; chi2/dof <= 4 (dof = 2 n - 4);
+   flux consistency within each filter: max/min of psf_flux among same-filter members <= 3, OR all within 3 sigma of their
+   weighted mean.  No cross-filter flux rule.
+   Duplicates: of tracklets sharing >= 2 detections only the one with most members (then smallest chi2/dof) is kept.
+
+M  MOTION.  rate / sigma_rate >= 5 (sigma from the weighted fit), displacement over the tracklet's own span >= 0.20",
+   rate >= 0.2 arcsec/h. (Tracklets failing M are stationary single-date sources: counted, not followed here.)
+
+B  BRIGHT-STAR VETO.  Tracklet dropped if a Gaia DR3 star with G < 17 lies within r(G) = 4" x 10^(0.2 (17 - G)) (max 60") of
+   its mean position. (Diffraction spikes rotate with the roll angle between dates, so the cross-date veto S-x does not remove them.)
+
+C  CONTROLS (same code path, run before real survivors are listed; counts reported at each of T, M, B, N).
+   SHUF x3 : mid-exposure times permuted among the exposures of the stare (random permutations with |Spearman rho| < 0.3 to the
+             true order; for program 1049 the permutation is within each pointing, so coverage is preserved). Keeps residual
+             static sources and their centroid jitter; destroys linear motion. A SHUF tracklet sharing >= 2 detections with a
+             real tracklet of >= 5 exposures that passes T and M is an "echo of a real mover" and is counted separately.
+   DISP x3 : after the veto, the surviving detections of exposure k are displaced by a random vector (20"-60", independent per
+             exposure). Destroys every real association; measures chance alignments of unrelated detections.
+   MIRR x1 : detections of every second exposure (in time order) are reflected through the stare centre (xi,eta -> -xi,-eta).
+   REV     : for the "distant-consistent" classification K only: the same test with the rate vector reversed.
+
+N  NUMBER OF EXPOSURES.  For each stare and tier, NMIN = the smallest n >= 3 such that the mean number of control tracklets
+   (over the 7 control realisations, echoes excluded) passing T, M, B with n_exp >= n is <= 0.2. Real tracklets with
+   n_exp >= NMIN passing T, M, B are the SURVIVORS. If no n satisfies this the stare/tier is reported as not searchable.
+   The tier S35 survivors are reported only for stares where S35 has a valid NMIN; a survivor found in both tiers counts once.
+   (The 0.2 figure, the control set and this rule are fixed now; NMIN values are computed by the code and logged before the real
+   tracklet table is printed.)
+
+K  CLASSIFICATION (not a cut).  "distant-consistent": the rate vector lies within 3 sigma_rate + 0.05 arcsec/h of the apparent
+   motion, seen from Roman at that place and time, of some bound heliocentric orbit at observer distance >= 4.5 au (grid over
+   distance, radial velocity fraction and transverse direction). Control REV.  For each survivor the fraction of a synthetic
+   main-belt population (a 2.1-3.3 au, Rayleigh e and sin i) at that sky position and time that has a rate within the
+   survivor's 3 sigma box is reported (stationary-point confusion).
+
+I  INJECTION (catalogue level).  Synthetic movers: rate log-uniform 0.2-6 arcsec/h, direction uniform, AB magnitude uniform
+   22.5-27 (same AB magnitude in every filter), position uniform over the stare's bounding box. In each exposure whose detector
+   footprint contains the position (4-pixel edge margin) the detection probability is the empirical probability, measured on
+   static point sources of the same stare by leave-one-out, as a function of expected S/N (source flux / median flux error of
+   faint point sources on that detector and exposure); S/N reduced for trailing by (1 + (L/0.14")^2)^(-1/4), L = rate x exptime;
+   a detection is lost if a real catalogue row of that exposure lies within 0.25" (blend). Measured flux and position are
+   scattered by the errors. Synthetic detections are added to the real lists BEFORE rule S; efficiency = fraction with a
+   tracklet passing T, M, B, N made of >= NMIN of its own detections. Pixel-level effects (detection of trailed images, cosmic-ray
+   flagging, catalogue deblending) are NOT tested by this injection.
+
+P  POSITIVE CONTROLS.  (1) CT1 must be among the survivors on 2026-11-12 and 2026-12-08 without any special treatment.
+   (2) Known objects from JPL sb_ident with Roman as observer (rates <= 6 arcsec/h inside the footprints): recovered = survivor
+   within 2" and 0.5 arcsec/h; reported per magnitude bin. (3) In program-1020 fields already searched by others
+   (Skydex roman-1020-kbo-candidates) their published tracks serve as an external list: recovered fraction reported. Such
+   objects are not claimed.
+
+V  VETTING OF SURVIVORS (after unblinding; any change of the rules above is recorded below with date and reason).
+   Per-exposure L2 pixel cut-outs along the track; second filter; detector position of each detection (same pixel in different
+   exposures = persistence/defect; edge); image_flags; sharpness/FWHM versus point sources; flux consistency; distance to bright
+   stars; known-object check from Roman's position (sb_ident), MPC isolated-tracklet file where available, Skydex index;
+   where the field has other dates, the bound-orbit family is propagated to them and searched.
+
+AMENDMENTS
+(none at the time of writing)
+
+AMENDMENT A1 (2026-12-11 about 19:38 UT; after the control and real COUNT tables of the three program-1049 stares were seen, before any
+real tracklet/survivor row was looked at).  Echo removal also applies to MIRR.  Reason: reflecting every second exposure keeps
+exposures of the same parity registered, so a real mover with >= 3 detections in one parity class reappears in MIRR as a pair
+of half-tracklets with opposite directions (seen in the control table of 1049_1112: two MIRR tracklets of 1.36 arcsec/h at PA
+143 and 323). MIRR is therefore not a null for real movers unless echoes are removed, exactly as for SHUF.
+
+AMENDMENT A2 (same time, same state of knowledge).  GRADE B list.  Rule N gave NMIN = 5 for all three program-1049 stares
+(mean control count at n_exp >= 4: 0.6-2.9 per stare, above the 0.2 limit), while the real count at n_exp >= 4 is 22 and 11 on
+two dates against 0-6 in the controls. Tracklets with exactly NMIN - 1 exposures (and at least 4) are kept as a separate, lower
+grade, with a quality rule Q chosen on CONTROL tracklets only:
+   Q1  median catalogue fwhm of the members <= 0.45" + rate x exposure time   (static point sources: 97% below 0.43")
+   Q2  fraction of members with image_flags bits other than JUMP_DET (bit value 4) <= 0.5   (static point sources carry such
+       bits in 11% of rows; the detector-1 artefact tracklets of the controls carry them in 100%)
+   Q3  chi2/dof <= 2
+Measured on the 21 control realisations of program 1049 (echoes removed) this leaves 2 tracklets (0.10 per stare) of the 23 with
+n_exp >= 4. JUMP_DET itself is not used (a moving source can trigger it). Grade B = real tracklets with n_exp = NMIN - 1 >= 4
+passing T, M, B, Q. The expected number of false grade-B tracklets per stare is the mean control count under the same rules and
+is reported next to every grade-B count. Grade B entries are candidates only if the pixel-level vetting V confirms them.
+Disclosure: the wish to have such a list was prompted by knowing, from the earlier CT1 files, that CT1 has only 4 catalogue
+detections on 2026-11-12; the Q thresholds were set on control tracklets and static-source statistics, not on CT1's rows.
+Q is also evaluated (recorded, not applied) for grade A survivors.
+
+AMENDMENT A3 (2026-12-11 about 19:42 UT; made for computing time when the first program-1020 stare was started, before any 1020
+tracklet existed).  (a) Seeds (rule L) are limited to exposure pairs with dt <= 2.67 h (VMAX x dt <= 16"). Roughly 25,000
+non-repeating catalogue rows per exposure (91% carry image flags, 71% JUMP_DET: mostly cosmic-ray residuals) survive rule S, and
+seeding over 7.65 h would need ~1e9 neighbour queries per run. Any tracklet with detections in two visits less than 2.67 h apart
+is still seeded, and all exposures are still searched for members; stares shorter than 2.67 h are unaffected.
+(b) Tier S35 is run only for program 1049; program 1020 and later fields use tier S5 only.
+
+NOTE (19:46 UT): the clock times first typed into this file were guesses and were wrong by more than an hour; they have been
+replaced by times consistent with the machine clock and the search logs (work/movers/search/*.log carry UTC stamps). The order
+of events is unchanged: rules -> first run (counts only) -> A1, A2 -> re-run -> survivors of program 1049 looked at -> A3.
+
+AMENDMENT A3(c) (2026-12-11 19:58 UT; computing time, before any program-1020 tracklet table existed: the first test run was
+stopped during its controls and its outputs were not read beyond the counts line "pass T 60518, +M 47779, +B 35187").
+For program 1020 and later fields the linker enumerates only tracklets with >= 4 exposures (option --linkmin 4): about 35,000
+three-exposure tracklets per run pass T, M, B in real data and controls alike (14 exposures over 7.65 h), so NMIN = 3 is
+excluded anyway and fitting them takes most of the run time. Rule N then starts at n = 4. Program 1049 keeps the full n >= 3 enumeration.
+
+AMENDMENT A4 (2026-12-11 20:02 UT). TIME BLOCKS. Found from the COUNT lines of the first program-1020 runs (real 6304 tracklets
+with n >= 4 passing T, M, B against 123-572 in SHUF; no tracklet row was read) and from the exposure timeline: exposures come in
+blocks (program 1020: one filter per visit, 2 or 4 exposures within minutes, visits ~1 h apart; program 1049: 4 F062 then 4 F158
+exposures per pointing). A STATIC source whose catalogue position differs between two filters (blend of two components of
+different colour, or a galaxy) and that escapes rule S gives two tight clusters of detections at two times, which ALWAYS fit a
+straight line. Shuffling individual exposure times (SHUF as first written) destroys that pattern, so SHUF did not measure this
+false-positive mode. Changes:
+ (a) Blocks = groups of exposures separated by gaps < 10 min. Where a stare has >= 3 blocks, rule T additionally requires
+     detections in >= 3 distinct blocks, and SHUF permutes the block times (exposures keep their offsets within the block;
+     |Spearman rho| < 0.3 between true and permuted block order). Applies to every program-1020 stare. All program-1020 runs
+     started before this amendment were stopped and their outputs deleted.
+ (b) Program 1049 has only 2 blocks per pointing, so (a) cannot be applied and no time-shuffle control can test the two-cluster
+     mode there. For every 1049 survivor two extra measurements are reported instead (vetting, not cuts fixed in advance):
+     B1 "within-block motion": chi2 of the linear-motion fit versus chi2 of a model with one fixed position per block (both 4
+        parameters); a real mover must not be fitted better by two fixed positions;
+     B2 "static reference": in other-date images, the largest forced-aperture S/N anywhere within 1" of the track (a static
+        two-component source bright enough to be catalogued on this date should be visible on the other dates).
+     The program-1049 control counts already reported (SHUF, exposure-level) therefore understate this particular false-positive
+     mode; the grade-B list in particular must be read with B1/B2.
+
+AMENDMENT A5 (2026-12-11 20:10 UT). RULE X, DETECTOR-FIXED SOURCES. Found from aggregate statistics of the real tracklets of the
+test stare 1020_1129_r325 after A4 (real 6302 tracklets passing T, M, B against 140-220 in block-permuted SHUF and 6266 in MIRR;
+only distributions were examined, no tracklet row was read): 86% of the real tracklets have all members within 1 pixel of ONE
+detector position (median spread 0.15 px), median catalogue fwhm 0.18", image_flags set in all members, rates 0.2-0.4"/h. They are
+detector defects (hot/warm pixels): the telescope pointing of the repeated visits drifts by ~2" over 7.6 h, so a detector-fixed
+defect traces a straight line on the sky and escapes rule S. MIRR reproduces them (same-parity exposures stay registered), SHUF does
+not. Rule X (applied to stares with >= 3 time blocks, i.e. program 1020; before linking, real data and all controls alike):
+  a detection is removed if the same detector has, in an exposure of a DIFFERENT time block, a catalogue row (S/N >= 3.5) within
+  0.5 pixel in detector coordinates (x_psf, y_psf) whose sky position differs from it by more than 0.12".
+Cost for real movers: a mover is removed only if it moves with the pointing drift to within 0.5 px (0.055") between two blocks,
+i.e. a disc of radius <= 0.064"/h (blocks >= 0.86 h apart) around the drift-rate vector of that stare; chance alignment with an
+unrelated catalogue row is ~2e-4 per exposure pair. Synthetic (catalogue-level) injections are not subjected to rule X; the excluded
+disc is reported instead. For program 1049 (2 blocks; already unblinded) rule X is NOT applied as a cut; the detector-coordinate
+spread of every survivor's members is reported as a vetting measurement.
+
+AMENDMENT A5(b) (2026-12-11 20:14 UT). The 28-exposure program-1020 stares (7 filters x 4 dithers in 2.5-2.8 h without a gap of
+10 min) form a single time block, so rule X as worded in A5 would not act there, although the same detector defects are present.
+Before any of those runs finished (they were stopped; no count or row had been produced) rule X is reworded: the counterpart
+exposure must be separated by >= 10 min in time (for the 14-exposure stares this is identical to "different time block"), and
+rule X applies to every program-1020 stare. A4(a) (>= 3 blocks; block-permuting SHUF) still applies only where there are >= 3
+blocks; in single-block stares SHUF permutes exposure times within each pointing group as first written.
+
+AMENDMENT A6 (2026-12-11 20:30 UT). CLASS U, "NO STANDARD ORBIT". Made AFTER reading the survivor list of stare 1020_1024_r156
+(a field already searched and published by others; used here as a control field). That list has two populations: 16 tracklets at
+2.2-2.9"/h, all at position angle 108-112 deg (the reflex-motion direction of distant objects in that field), and about 40
+tracklets at 0.20-0.45"/h with position angles spread over the whole circle, n = 6-10 of 28 exposures, S/N ~ 6. The second group
+is not reproduced by the time-shuffle controls (0 control tracklets at n >= 7). Interpretation (not proven here): static faint
+sources detected only in filters observed within < 1.2 h (so rule S-i cannot veto them) whose centroid differs slightly from
+filter to filter; because the filters are taken one after the other, the centroid offsets are ordered in time and can pass as slow
+linear motion, and shuffling the exposure times destroys that order, so SHUF does not measure this mode.
+Rule added for every stare (post hoc for 1020_1024_r156 and for program 1049, a priori for all stares whose survivors had not
+been read at this time: all program-1020 stares except 1020_1129_r325 and 1020_1024_r156):
+  every survivor is classified by ranging (12_trojans.py classify; class definitions written at 20:17 UT for the Trojan request,
+  before this list was read): Class U = no bound orbit compatible with the tracklet (rate within +-2 sigma) falls in any of the
+  classes main belt, Hilda, planetary Trojan, Centaur, trans-Neptunian. Class-U survivors are counted and listed but not vetted
+  at pixel level and not reported as candidates. A real object on an unusual orbit (retrograde, e > 0.6, interstellar) would be
+  lost in class U; this is a stated limitation.
+Consequence for sensitivity: in a field at elongation ~56-90 deg a trans-Neptunian object moving slower than ~0.5"/h would have
+to be beyond ~150 au; such an object is NOT class U if its direction matches the reflex direction, so the search remains open to
+it, but the false-positive rate for that corner is not measured by any control here.
+  A6 detail (same time): so that very distant bodies are not lost in class U, the ranging grid of the classification is extended
+  from 120 au to 2000 au and one more kept class is added: "detached/distant" = bound, perihelion > 25 au, inclination < 60 deg,
+  any eccentricity < 1. (This only enlarges the set of survivors that are kept.)
+
+AMENDMENT A7 (2026-12-11 20:50 UT). COMPUTING TIME. Stares 1020_0915_r240 and 1020_1025_r248 (28 exposures, 450-650 thousand
+detections after rules S and X) need ~10 min per linking run, 90 min for the real run plus seven controls. For these two stares
+the controls are reduced to one SHUF, one DISP and MIRR (three realisations instead of seven); the real-data tracklet table
+already written by the interrupted run is reused unchanged. Rule N is applied to the three realisations (mean <= 0.2, i.e. zero
+control tracklets at n >= NMIN in all three). Decided while their control runs were in progress; no count beyond the first
+SHUF line of 1020_0915_r240 and no survivor row of either stare had been seen. Stares 1020_1025_r305 and 1020_1025_r337 (both
+already searched and published by others) are NOT run, for the same reason.
+  A7 addendum (20:54 UT): the sb_ident lists show that 1020_1025_r337 (elongation 124.5 deg, ecliptic latitude +1.0, a field
+  already searched by others) contains 25 known objects slower than 6"/h with >= 3 covering exposures, i.e. main-belt asteroids
+  near their stationary points. It is therefore run after all, with the reduced controls of A7, as the known-object and
+  main-belt-confusion control field. 1020_1025_r305 stays not run.
+
+AMENDMENT A8 (2026-12-11 21:07 UT). POST HOC, made after reading the survivor lists of the 28-exposure stares.
+(a) Slow survivors (rate < 0.6"/h) of the 28-exposure, 2.5-2.8 h stares (0915_r229, 0915_r240, 1024_r155, 1024_r156, 1024_r141,
+    1101_r141, 1024_r229, 1025_r248, 1025_r337) are not vetted one by one and none is called a candidate. Reason: there are
+    several hundred of them, their position angles are isotropic (test: number within +-30 deg of the mean non-U direction
+    against the number outside, and a KS test against a uniform distribution), their catalogue fwhm is 0.3-0.7" (confirmed
+    fast movers: 0.24"), and class U (A6) removes only the ones whose direction has no orbit. The search therefore has no
+    demonstrated sensitivity below 0.6"/h in these stares; this is reported as such. Five slow survivors of 1025_r248 are
+    examined in pixels as an illustration only.
+(b) In 1025_r248 (ecliptic latitude +79 deg) class U is ineffective: for any slow direction there is a formal bound orbit
+    0.3-0.8 au from Roman with a, e, i inside the Mars-Trojan box (an object co-moving with the spacecraft), so all 83
+    survivors are formally "non-U, Mars-L5-consistent". The field is 72 deg from Mars L5 on the sky; these flags are
+    reported as a property of the criterion at high ecliptic latitude, not as Trojan-consistent movers.
+(c) Fast (>= 0.6"/h) non-U survivors absent from the published list are vetted in pixels in every stare.
+  A8 addendum (21:17 UT): the pixel illustration of slow 1025_r248 survivors named in A8(a) was stopped for lack of time before
+  any result was read; only the two fast survivors of that stare (S5_053, S5_057) are examined in pixels.
+  A7 addendum 2 (21:21 UT): 1020_1025_r305 (already searched and published by others) is run after all, with the reduced
+  controls of A7, because the Trojan geometry puts it at the centre of Neptune's L5 cloud (dphi -0.5 deg, lat -10 deg).
