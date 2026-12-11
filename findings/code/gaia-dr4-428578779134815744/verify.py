@@ -12,12 +12,14 @@ orbit curve, UV-optical-IR SED photometry, and summary JSON; independently recom
   3. APOGEE DR17 3-visit 30.94-day RV acceleration slope vs Gaia orbital prediction.
   4. Exact dynamical mass function f_dyn and M2(M1) sensitivity grids across
      CCD 14p (f_dyn = 1.385 Msun), transit-averaged 14p (1.329 Msun), and
-     official DR4 NSS (1.187 Msun) solutions, plus strict clearance above the
-     ~2.2 Msun NS TOV and ~2.8 Msun DWD ceilings.
-  5. Official DR4 NSS Lindegren+2021 parallax zero-point stress test across
-     delta_plx in {0.000, +0.025, +0.035, +0.040} mas (S_flux and M2_ast_dark).
-  6. IGAPS U_RGO - g color & GALEX NUV upper-limit checks and Eggleton Roche-lobe
-     detachment check.
+     official DR4 NSS (1.187 Msun) solutions (M1 = 1.50-2.75 Msun).
+  5. Calibrated Gaia DR4 parallax-bias and distance-probe stress test including
+     tentative_parallax_bias (-0.05992 mas -> 4.474 kpc, K/K_dark = 1.178,
+     l = +0.094 matching nss_masses.fluxratio = +0.0948), 77-star local field
+     offset (+0.014 mas -> 4.773 kpc), and orbit-debiased DR3 (0.2044 mas ->
+     4.892 kpc, K/K_dark = 1.077).
+  6. 34-star same-field IGAPS U_RGO - g F+F exclusion, GALEX NUV upper limit,
+     and Eggleton Roche-lobe detachment check.
   7. Exact point-for-point parity with viewer_data.plot in the finding Markdown.
 """
 from __future__ import annotations
@@ -347,38 +349,51 @@ def main() -> int:
             got_m2 = solve_m2_from_f(f_val, m1_val)
             assert_close(f"{label}.{key}", got_m2, float(exp_m2), 0.003)
 
-    # Strict clearance above both 2.2 Msun NS TOV and 2.8 Msun DWD ceilings across M1 >= 2.0 Msun
-    assert solve_m2_from_f(f_dyn_nss, 2.00) > 3.0
-    assert solve_m2_from_f(f_dyn_ccd, 2.00) > 3.0
+    # Dynamical mass checks across M1 = 1.50..2.75 Msun
+    assert solve_m2_from_f(f_dyn_nss, 1.50) > 2.75
+    assert solve_m2_from_f(f_dyn_nss, 2.00) > 3.10
+    assert solve_m2_from_f(f_dyn_ccd, 2.00) > 3.40
 
-    # 5. Official DR4 NSS Lindegren+2021 parallax zero-point stress test
+    # 5. Calibrated Gaia DR4 parallax-bias & distance-probe darkness test
     m1_nom = float(mz["m1_nominal_msun"])
     m2_nss_nom = solve_m2_from_f(f_dyn_nss, m1_nom)
     q_nss = m2_nss_nom / m1_nom
     a1_nss_au = K1_nss * P_nss * math.sqrt(1.0 - e_nss * e_nss) * KM_S_DAY_TO_AU / (2.0 * math.pi * math.sin(inc_nss_rad))
-    zp_plus25 = None
+    zp_dr4_bias = None
+    zp_dr3_deb = None
     for row in mz["official_nss_lindegren_zp_table"]:
         dplx = float(row["delta_plx_mas"])
         plx_t = plx_nss + dplx
         a0_t = a0_nss_mas / plx_t
         alp_t = a0_t / a1_nss_au
+        kkdark_t = 1.0 / alp_t
         s_t = (1.0 - alp_t) * q_nss / (1.0 + q_nss)
+        l_t = s_t / (1.0 - s_t)
         f_ast_t = (a0_t ** 3) / ((P_nss / DAYS_PER_YR) ** 2)
         m2_dark_t = solve_m2_from_f(f_ast_t, m1_nom)
-        assert_close(f"nss_zp({dplx:+.3f}).a0_over_a1", alp_t, float(row["a0_over_a1"]), 0.002)
-        assert_close(f"nss_zp({dplx:+.3f}).S_flux", s_t, float(row["S_flux_G"]), 0.002)
-        assert_close(f"nss_zp({dplx:+.3f}).M2_dark", m2_dark_t, float(row["M2_ast_dark_Msun"]), 0.02)
-        if abs(dplx - 0.025) < 1e-6:
-            zp_plus25 = (alp_t, s_t, m2_dark_t)
-    assert zp_plus25 is not None and abs(zp_plus25[1]) < 0.01 and zp_plus25[2] > 3.5
+        assert_close(f"nss_zp({dplx:+.5f}).a0_over_a1", alp_t, float(row["a0_over_a1"]), 0.002)
+        assert_close(f"nss_zp({dplx:+.5f}).K_over_Kdark", kkdark_t, float(row["K_over_Kdark"]), 0.003)
+        assert_close(f"nss_zp({dplx:+.5f}).S_flux", s_t, float(row["S_flux_G"]), 0.002)
+        assert_close(f"nss_zp({dplx:+.5f}).l_flux_ratio", l_t, float(row["l_flux_ratio"]), 0.003)
+        assert_close(f"nss_zp({dplx:+.5f}).M2_dark", m2_dark_t, float(row["M2_ast_dark_Msun"]), 0.02)
+        if row.get("label") == "dr4_native_tentative_parallax_bias":
+            zp_dr4_bias = (1.0 / plx_t, kkdark_t, l_t, m2_dark_t)
+        elif row.get("label") == "orbit_debiased_dr3":
+            zp_dr3_deb = (1.0 / plx_t, kkdark_t, l_t, m2_dark_t)
+    assert zp_dr4_bias is not None and abs(zp_dr4_bias[2] - float(dpac["nss_masses"]["fluxratio"])) < 0.005
+    assert zp_dr3_deb is not None and 1.06 < zp_dr3_deb[1] < 1.10
 
-    # 6. IGAPS U_RGO - g, GALEX NUV upper limit, and Roche-lobe detachment
+    # 6. 34-star IGAPS U_RGO - g F+F exclusion, GALEX NUV upper limit, and Roche-lobe detachment
     sed_map = {r["band"]: r for r in sed_rows}
     assert sed_map["GALEX_NUV"]["is_upper_limit"].lower() == "true" and float(sed_map["GALEX_NUV"]["mag"]) >= 21.0
+    igaps = summary["uv_optical_exclusion"]["igaps_v165"]
     ug_igaps = float(sed_map["U_RGO_igaps"]["mag"]) - float(sed_map["g_igaps"]["mag"])
-    assert_close("IGAPS U_RGO - g", ug_igaps, float(summary["uv_optical_exclusion"]["igaps_v165"]["U_minus_g"]), 0.005)
+    assert_close("IGAPS U_RGO - g", ug_igaps, float(igaps["U_minus_g"]), 0.005)
+    assert_close("IGAPS local 34-star residual", ug_igaps - float(igaps["local_34star_locus_U_minus_g"]), float(igaps["target_residual_mag"]), 0.002)
+    assert float(igaps["ff_exclusion_sigma_zams"]["1.4+1.4_F3V"]) >= 3.5
+    assert float(igaps["ff_exclusion_sigma_zams"]["1.5+1.5_F0V"]) >= 6.0
     r_ha = float(sed_map["r_igaps"]["mag"]) - float(sed_map["Ha_igaps"]["mag"])
-    assert_close("IGAPS r - Ha", r_ha, float(summary["uv_optical_exclusion"]["igaps_v165"]["r_minus_Ha"]), 0.005)
+    assert_close("IGAPS r - Ha", r_ha, float(igaps["r_minus_Ha"]), 0.005)
 
     ccd = summary["ccd_14p_orbit"]
     m2_ccd_nom = solve_m2_from_f(f_dyn_ccd, m1_nom)
@@ -407,9 +422,10 @@ def main() -> int:
     print(f"  Fit stats: chi2_astro/dof = {chi2_14a_raw/(n_a-10):.2f} (RMS {rms14_a:.4f} mas), chi2_RV/dof = {chi2_14r_raw/(n_r-4):.2f} (RMS {rms14_r:.3f} km/s)")
     print(f"  Model comp: dBIC_astro(7->12 cal/raw) = {dbic_astro_7_12:.1f}/{dbic_astro_7_12_raw:.1f}, dBIC_joint(8->14 cal) = {dbic_joint_8_14:.1f}, scan_harm dchi2 = {dchi2_harm_res:.2f}")
     print(f"  APOGEE DR17 slope: {ap_slope:+.5f} +/- {ap_slope_err:.5f} km/s/d over {ap_span:.2f} d vs Gaia {gaia_pred_slope:+.5f} km/s/d (<1 sigma)")
-    print(f"  Masses (M1=2.00..2.75 Msun): NSS {solve_m2_from_f(f_dyn_nss, 2.0):.2f}-{m2_nss_nom:.2f} Msun | CCD 14p {solve_m2_from_f(f_dyn_ccd, 2.0):.2f}-{m2_ccd_nom:.2f} Msun (strictly > 2.8 Msun DWD ceiling)")
-    print(f"  Official NSS Lindegren ZP(+0.025 mas): a0/a1 = {zp_plus25[0]:.3f}, S_flux = {zp_plus25[1]:+.3f}, M2_ast_dark = {zp_plus25[2]:.2f} Msun")
-    print(f"  UV/Optical & Roche: IGAPS U_RGO - g = +{ug_igaps:.2f}, GALEX NUV > 21.0, R1/R_L = {r1_over_rl:.4f}")
+    print(f"  Masses (M1=1.50..2.75 Msun): NSS {solve_m2_from_f(f_dyn_nss, 1.5):.2f}-{m2_nss_nom:.2f} Msun | Transit-14p {solve_m2_from_f(f_dyn_t14, 1.5):.2f}-{solve_m2_from_f(f_dyn_t14, m1_nom):.2f} Msun (M2 < 2.8 open at low P/M1)")
+    print(f"  DR4 bias (-0.05992 mas -> {zp_dr4_bias[0]:.2f} kpc): K/K_dark = {zp_dr4_bias[1]:.3f}, l = {zp_dr4_bias[2]:+.3f} (nss_masses fr = +{dpac['nss_masses']['fluxratio']:.4f}), M2_dark(2.75) = {zp_dr4_bias[3]:.2f} Msun")
+    print(f"  Orbit-debiased DR3 (0.2044 mas -> {zp_dr3_deb[0]:.2f} kpc): K/K_dark = {zp_dr3_deb[1]:.3f}, l = {zp_dr3_deb[2]:+.3f}, M2_dark(2.75) = {zp_dr3_deb[3]:.2f} Msun")
+    print(f"  UV/Optical & Roche: IGAPS U_RGO - g = +{ug_igaps:.2f} (+0.096 mag vs 34-star locus +2.714; excludes 1.4-1.5 F+F at 3.5-6.0/6-10 sigma), GALEX NUV > 21.0, R1/R_L = {r1_over_rl:.4f}")
     print(f"  Markdown viewer_data parity: {len(md_series[0])} orbit points + {len(md_series[1])} transit points verified exact.")
     return 0
 

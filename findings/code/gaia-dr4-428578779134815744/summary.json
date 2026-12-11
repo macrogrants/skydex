@@ -44,6 +44,7 @@
     "gamma_kms": -76.092,
     "parallax_mas": 0.1636,
     "parallax_err_mas": 0.0084,
+    "tentative_parallax_bias_mas": -0.05992,
     "significance": 13.32,
     "gof": -0.3507,
     "flags": 0,
@@ -171,42 +172,98 @@
     },
     "official_nss_lindegren_zp_table": [
       {
+        "label": "raw_nss_deprecated",
         "delta_plx_mas": 0.0,
         "plx_true_mas": 0.1636,
-        "d_kpc": 6.113,
-        "a0_au": 4.657,
+        "d_kpc": 6.112,
+        "a0_au": 4.656,
         "a0_over_a1": 1.16,
+        "K_over_Kdark": 0.862,
         "S_flux_G": -0.091,
+        "l_flux_ratio": -0.084,
         "M2_ast_dark_Msun": 4.68
       },
       {
+        "label": "dr3_l21_plus025",
         "delta_plx_mas": 0.025,
         "plx_true_mas": 0.1886,
-        "d_kpc": 5.303,
-        "a0_au": 4.04,
+        "d_kpc": 5.302,
+        "a0_au": 4.039,
         "a0_over_a1": 1.006,
+        "K_over_Kdark": 0.994,
         "S_flux_G": -0.004,
+        "l_flux_ratio": -0.004,
         "M2_ast_dark_Msun": 3.69
       },
       {
-        "delta_plx_mas": 0.035,
-        "plx_true_mas": 0.1986,
-        "d_kpc": 5.036,
-        "a0_au": 3.836,
-        "a0_over_a1": 0.956,
-        "S_flux_G": 0.025,
-        "M2_ast_dark_Msun": 3.4
+        "label": "orbit_debiased_dr3",
+        "delta_plx_mas": 0.0408,
+        "plx_true_mas": 0.2044,
+        "d_kpc": 4.892,
+        "a0_au": 3.727,
+        "a0_over_a1": 0.929,
+        "K_over_Kdark": 1.077,
+        "S_flux_G": 0.041,
+        "l_flux_ratio": 0.042,
+        "M2_ast_dark_Msun": 3.25
       },
       {
-        "delta_plx_mas": 0.04,
-        "plx_true_mas": 0.2036,
-        "d_kpc": 4.912,
-        "a0_au": 3.742,
-        "a0_over_a1": 0.932,
-        "S_flux_G": 0.039,
-        "M2_ast_dark_Msun": 3.27
+        "label": "dr4_bias_minus_77star_field_014",
+        "delta_plx_mas": 0.04592,
+        "plx_true_mas": 0.20952,
+        "d_kpc": 4.773,
+        "a0_au": 3.636,
+        "a0_over_a1": 0.906,
+        "K_over_Kdark": 1.104,
+        "S_flux_G": 0.054,
+        "l_flux_ratio": 0.057,
+        "M2_ast_dark_Msun": 3.12
+      },
+      {
+        "label": "dr4_native_tentative_parallax_bias",
+        "delta_plx_mas": 0.05992,
+        "plx_true_mas": 0.22352,
+        "d_kpc": 4.474,
+        "a0_au": 3.408,
+        "a0_over_a1": 0.849,
+        "K_over_Kdark": 1.178,
+        "S_flux_G": 0.086,
+        "l_flux_ratio": 0.094,
+        "M2_ast_dark_Msun": 2.83
       }
-    ]
+    ],
+    "followup_reanalysis_2026_12_11": {
+      "credits": [
+        "@tjayasinghe (PR #505)",
+        "@rpinho (PR #524)"
+      ],
+      "distance_calibrated_kpc_range": [
+        4.47,
+        4.89
+      ],
+      "local_77star_field_offset_mas": 0.014,
+      "orbit_debiased_dr3_plx_mas": 0.2044,
+      "K_over_Kdark_calibrated_range": [
+        1.07,
+        1.19
+      ],
+      "period_profile_2dlnL_le4_d_gaia": [
+        2320,
+        3450
+      ],
+      "period_profile_2dlnL_le4_d_apogee": [
+        2320,
+        3400
+      ],
+      "M2_calibrated_range_Msun": [
+        2.6,
+        4.0
+      ],
+      "M2_68pct_M1_1p5_to_2p0_Msun": [
+        2.4,
+        3.7
+      ]
+    }
   },
   "extinction": {
     "ebv_apogee_true": 0.734,
@@ -230,13 +287,17 @@
     "c_n": -0.338,
     "cn_caveat": "log g = 1.635 lies below Martig+2016 log g >= 1.8 floor (~1.4-1.8 Msun from [C/N] alone)",
     "M_spec_Msun_range": [
-      2.98,
-      3.97
+      1.94,
+      2.67
     ],
-    "M_spec_worst_case_floor_Msun": 2.25,
+    "M_spec_2mass_ks_range": [
+      2.25,
+      2.67
+    ],
+    "M_spec_conservative_cn_floor_Msun": 1.5,
     "R1_Rsun_range": [
-      43.5,
-      50.2
+      37.8,
+      41.2
     ],
     "snr": 277.8,
     "nvisits": 3,
@@ -265,9 +326,26 @@
       "i": 12.72,
       "Ha": 13.29,
       "r_minus_Ha": 0.48,
-      "U_minus_g": 2.81
+      "U_minus_g": 2.81,
+      "local_34star_locus_U_minus_g": 2.714,
+      "local_34star_locus_mad": 0.118,
+      "target_residual_mag": 0.096,
+      "sigma_tot_mag": 0.128,
+      "ff_exclusion_sigma_zams": {
+        "1.2+1.2_F7V": 1.7,
+        "1.3+1.3_F5V": 2.5,
+        "1.4+1.4_F3V": 3.5,
+        "1.5+1.5_F0V": 6.0,
+        "1.94+1.94_A5V": 6.1
+      },
+      "ff_exclusion_sigma_coeval_1p5Gyr": {
+        "1.2+1.2_F7V": 2.0,
+        "1.3+1.3_F5V": 3.3,
+        "1.4+1.4_F3V": 6.0,
+        "1.5+1.5_F0V": 10.0
+      }
     },
-    "igaps_exclusion": "U_RGO - g = +2.81 +/- 0.02 (18.37 - 15.56; +2.82 unrounded catalog) sits on local IGAPS K-giant locus, ruling out 1.94+1.94 Msun A5V+A5V (f_U=0.86-1.15, d(U-g)=-0.55..-0.70)"
+    "igaps_exclusion": "U_RGO - g = +2.81 +/- 0.02 sits +0.096 mag (+0.81 sigma) redder than the 34-star same-field IGAPS red-giant locus (+2.714 +/- 0.118), excluding 1.4-1.5 Msun F+F pairs at 3.5-6.0 sigma (ZAMS) to 6-10 sigma (coeval 1.5 Gyr) and A5V+A5V at 6.1 sigma; 1.2-1.3 Msun ZAMS F+F (1.7-2.5 sigma) remains open pending blue spectroscopy."
   },
   "photometry_eb_free": {
     "gaia_dr4": {
