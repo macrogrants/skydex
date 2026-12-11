@@ -1157,6 +1157,14 @@ def main() -> int:
         elif repro.get("repo") or repro.get("external_repo"):
             repo_url = str(repro.get("repo") or repro.get("external_repo")).strip()
             repro_check = ("Code & calculations", "CLEAR", f"external repo linked (`{repo_url}`)")
+        elif repro.get("command") or repro.get("data_inputs"):
+            repro_check = ("Code & calculations", "CLEAR", "reproduction steps/inputs documented")
+        else:
+            repro_check = (
+                "Code & calculations",
+                "ADVISORY",
+                "no `reproduce:` block — consider attaching scripts under `findings/code/<id>/` or linking `reproduce.repo`",
+            )
 
         if viewer:
             if viewer not in VIEWER_REQUIRED_FIELDS:
