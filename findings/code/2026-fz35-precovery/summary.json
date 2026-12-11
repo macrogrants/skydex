@@ -1,0 +1,650 @@
+{
+  "slug": "2026-fz35-precovery",
+  "designation": "2026 FZ35",
+  "packed": "K26F35Z",
+  "claim_type": "link",
+  "status": "candidate",
+  "zenodo_doi": "10.5281/zenodo.25108796",
+  "n_obs_mpc": 22,
+  "n_obs_decam_precovery": 5,
+  "n_obs_itf_linked_in_fit": 0,
+  "n_obs_total": 27,
+  "oppositions_years": [
+    2015,
+    2018,
+    2019,
+    2026
+  ],
+  "n_oppositions": 4,
+  "arc_days": 4073.086,
+  "arc_years": 11.152,
+  "pre_discovery_mpc": {
+    "n_opp": 1,
+    "U": "7",
+    "arc": "84 days",
+    "arc_days": 84,
+    "n_obs": 22,
+    "first_date": "2026-03-16.29",
+    "last_date": "2026-06-08.09",
+    "obscodes": {
+      "X05": 22
+    },
+    "epoch_packed": "K2669",
+    "mpc_rms_as": 0.13,
+    "a_au": 55.2514,
+    "e": 0.05404,
+    "q_au": 52.266,
+    "Q_au": 58.237,
+    "inc_deg": 29.022
+  },
+  "fit_quality": {
+    "rms_1d_as": 0.0716,
+    "rms_2d_as": 0.1013,
+    "rms_ra_as": 0.0693,
+    "rms_dec_as": 0.0739,
+    "max_err_as": 0.2046,
+    "dual_engine_max_diff_as": 0.0,
+    "dual_engine_med_diff_as": 0.0
+  },
+  "barycentric_elements": {
+    "epoch_tdb_mjd": 60489.466727,
+    "epoch_tdb_jd": 2460489.966727,
+    "a_au": 55.40432,
+    "e": 0.08546,
+    "inc_deg": 29.0681,
+    "node_deg": 321.8922,
+    "peri_deg": 155.7894,
+    "M_deg": 69.8666,
+    "q_au": 50.66949,
+    "Q_au": 60.139,
+    "r_epoch_au": 54.14592,
+    "n_deg_per_day": 0.0023915519,
+    "period_yr": 412.13
+  },
+  "barycentric_element_sigmas_1sig": {
+    "a_au": 0.002211,
+    "e": 4.1e-05,
+    "q_au": 0.002508,
+    "Q_au": 0.003849,
+    "inc_deg": 5.1e-05,
+    "node_deg": 0.000115,
+    "peri_deg": 0.020303
+  },
+  "prior_mpc_nbody_fit": null,
+  "photometry": {
+    "H_mpc": 5.62,
+    "H_V_est_range": [
+      5.7,
+      5.85
+    ],
+    "D_km_H_mpc_p08_p12": [
+      288.4,
+      353.2
+    ],
+    "D_km_H_mpc_p04_p20": [
+      223,
+      499
+    ],
+    "D_km_H_V_mid_p04_p20": [
+      208,
+      465
+    ],
+    "D_km_H_V_range_p08_p12": [
+      259,
+      340
+    ],
+    "iau_hg_G": 0.15,
+    "iau_hg_per_band": {
+      "VR": {
+        "n": 3,
+        "median": 5.844,
+        "std": 0.168
+      },
+      "r": {
+        "n": 1,
+        "median": 5.435,
+        "std": 0.0
+      },
+      "g": {
+        "n": 1,
+        "median": 6.102,
+        "std": 0.0
+      },
+      "MPC_i": {
+        "n": 15,
+        "median": 5.303,
+        "std": 0.125
+      },
+      "MPC_z": {
+        "n": 1,
+        "median": 4.989,
+        "std": 0.0
+      },
+      "MPC_r": {
+        "n": 6,
+        "median": 5.502,
+        "std": 0.136
+      }
+    }
+  },
+  "looo_holdouts": [
+    {
+      "held_year": 2015,
+      "n_held": 3,
+      "cold_start": true,
+      "max_blind_err_as": 0.195,
+      "med_blind_err_as": 0.16,
+      "errs_as": [
+        0.16,
+        0.195,
+        0.152
+      ]
+    },
+    {
+      "held_year": 2018,
+      "n_held": 1,
+      "cold_start": true,
+      "max_blind_err_as": 0.057,
+      "med_blind_err_as": 0.057,
+      "errs_as": [
+        0.057
+      ]
+    },
+    {
+      "held_year": 2019,
+      "n_held": 1,
+      "cold_start": true,
+      "max_blind_err_as": 0.032,
+      "med_blind_err_as": 0.032,
+      "errs_as": [
+        0.032
+      ]
+    }
+  ],
+  "controls": {
+    "equalized_dr10_null": {
+      "fp": 3,
+      "tested": 292,
+      "method": "equalized SNR>=3.8 strictly inside DR10 cutout footprint"
+    },
+    "min_gaia_sep_across_all_as": 29.82,
+    "max_dr10_independent_band_snr": 0.83,
+    "nearest_407_gct": {
+      "id": "GCT0159",
+      "pole_deg": 2.193,
+      "a_gct": 83.45,
+      "H_gct": "7.5",
+      "da_frac": 0.506
+    },
+    "skybot_checks": [
+      {
+        "status": "OK",
+        "http": 204,
+        "radius_as": 125.0,
+        "n_objs": 0,
+        "objs": [],
+        "note": "HTTP 204 No Content (0 Solar System objects in cone)",
+        "expnum": 432554,
+        "utc_date": "2015-04-14",
+        "mjd_mid": 57126.001256,
+        "ra_gaia": 175.1858897,
+        "dec_gaia": -20.9551362,
+        "n_unrelated": 0
+      },
+      {
+        "status": "OK",
+        "http": 204,
+        "radius_as": 125.0,
+        "n_objs": 0,
+        "objs": [],
+        "note": "HTTP 204 No Content (0 Solar System objects in cone)",
+        "expnum": 432573,
+        "utc_date": "2015-04-14",
+        "mjd_mid": 57126.109771,
+        "ra_gaia": 175.1843129,
+        "dec_gaia": -20.9543055,
+        "n_unrelated": 0
+      },
+      {
+        "status": "OK",
+        "http": 204,
+        "radius_as": 125.0,
+        "n_objs": 0,
+        "objs": [],
+        "note": "HTTP 204 No Content (0 Solar System objects in cone)",
+        "expnum": 432584,
+        "utc_date": "2015-04-14",
+        "mjd_mid": 57126.180094,
+        "ra_gaia": 175.1832896,
+        "dec_gaia": -20.9538477,
+        "n_unrelated": 0
+      },
+      {
+        "status": "OK",
+        "http": 200,
+        "radius_as": 125.0,
+        "n_objs": 1,
+        "objs": [
+          {
+            "num": "-",
+            "name": "2026 FZ35",
+            "ra": "11 48 18.0641",
+            "dec": "-22 50 25.280",
+            "class": "KBO>Resonant>5:2",
+            "mv": "22.7",
+            "err_as": "0.000",
+            "dist_as": "103.329"
+          }
+        ],
+        "expnum": 742580,
+        "utc_date": "2018-05-05",
+        "mjd_mid": 58243.132937,
+        "ra_gaia": 177.0538174,
+        "dec_gaia": -22.8195471,
+        "n_unrelated": 0
+      },
+      {
+        "status": "OK",
+        "http": 200,
+        "radius_as": 125.0,
+        "n_objs": 1,
+        "objs": [
+          {
+            "num": "-",
+            "name": "2026 FZ35",
+            "ra": "11 55 6.2653",
+            "dec": "-23 53 53.648",
+            "class": "KBO>Resonant>5:2",
+            "mv": "22.7",
+            "err_as": "0.000",
+            "dist_as": "66.682"
+          }
+        ],
+        "expnum": 828874,
+        "utc_date": "2019-03-01",
+        "mjd_mid": 58543.313542,
+        "ra_gaia": 178.7632179,
+        "dec_gaia": -23.8839435,
+        "n_unrelated": 0
+      }
+    ]
+  },
+  "precovery_detections": [
+    {
+      "idx": 1,
+      "expnum": 432554,
+      "caldat": "2015-04-14",
+      "utc_date": "2015-04-14",
+      "obsTime_ades": "2015-04-14T00:01:48.52Z",
+      "mjd_obs": 57125.998478,
+      "mjd_mid": 57126.001256,
+      "exptime": 480.0,
+      "filter": "VR",
+      "extname": "S19",
+      "fits_observer": "S.Scheppard, C.Trujillo",
+      "fits_propid": "2015A-0351",
+      "fits_photref": "PS1",
+      "photCat": "PS1_DR1",
+      "ra_raw": 175.1859503,
+      "dec_raw": -20.9551126,
+      "ra_gaia": 175.1858897,
+      "dec_gaia": -20.9551362,
+      "cx": 1934.82,
+      "cy": 2525.69,
+      "mag": 23.192,
+      "snr_ap": 27.06,
+      "snr_mf": 22.17,
+      "fwhm_px": 4.22,
+      "fwhm_fit": 4.22,
+      "fwhm_ccd": 4.47,
+      "ref_label": "DR10 Static (r-band)",
+      "gaia_n": 56,
+      "gaia_dra_mas": -203.8,
+      "gaia_ddec_mas": -85.0,
+      "gaia_sig_ra_mas": 39.0,
+      "gaia_sig_dec_mas": 25.8,
+      "min_gaia_sep_as": 30.77,
+      "dr10_all_bands": {
+        "r": {
+          "snr_ap": -0.66,
+          "snr_pk": 1.58
+        },
+        "i": {
+          "snr_ap": -0.2,
+          "snr_pk": 1.16
+        }
+      },
+      "dr10_ref_band": "r",
+      "dr10_ap": -0.66,
+      "dr10_pk": 1.58,
+      "null_fp": 1,
+      "null_tested": 59,
+      "rms_ra_as": 0.05,
+      "rms_dec_as": 0.05,
+      "rms_mag": 0.05,
+      "same_band_cross_night": null,
+      "dra_gaia_as": 0.0112,
+      "ddec_gaia_as": -0.0532,
+      "tot_gaia_as": 0.0544,
+      "r_hel_au": 53.5045,
+      "delta_au": 52.6186,
+      "alpha_deg": 0.507,
+      "phase_mag": 0.101,
+      "H_band": 5.844,
+      "md5": "95a5f3f617c847faca5302deb8c81074",
+      "hdu": 17,
+      "utc_iso": "2015-04-14T00:01:48.52Z"
+    },
+    {
+      "idx": 2,
+      "expnum": 432573,
+      "caldat": "2015-04-14",
+      "utc_date": "2015-04-14",
+      "obsTime_ades": "2015-04-14T02:38:04.21Z",
+      "mjd_obs": 57126.107456,
+      "mjd_mid": 57126.109771,
+      "exptime": 400.0,
+      "filter": "VR",
+      "extname": "S19",
+      "fits_observer": "S.Scheppard, C.Trujillo",
+      "fits_propid": "2015A-0351",
+      "fits_photref": "PS1",
+      "photCat": "PS1_DR1",
+      "ra_raw": 175.1843548,
+      "dec_raw": -20.9542882,
+      "ra_gaia": 175.1843129,
+      "dec_gaia": -20.9543055,
+      "cx": 1916.74,
+      "cy": 2488.72,
+      "mag": 23.306,
+      "snr_ap": 20.99,
+      "snr_mf": 23.09,
+      "fwhm_px": 4.27,
+      "fwhm_fit": 4.27,
+      "fwhm_ccd": 4.42,
+      "ref_label": "DR10 Static (r-band)",
+      "gaia_n": 58,
+      "gaia_dra_mas": -141.1,
+      "gaia_ddec_mas": -62.3,
+      "gaia_sig_ra_mas": 32.0,
+      "gaia_sig_dec_mas": 22.0,
+      "min_gaia_sep_as": 29.82,
+      "dr10_all_bands": {
+        "r": {
+          "snr_ap": -2.07,
+          "snr_pk": 0.7
+        },
+        "i": {
+          "snr_ap": 0.01,
+          "snr_pk": 1.54
+        }
+      },
+      "dr10_ref_band": "r",
+      "dr10_ap": -2.07,
+      "dr10_pk": 0.7,
+      "null_fp": 0,
+      "null_tested": 56,
+      "rms_ra_as": 0.05,
+      "rms_dec_as": 0.05,
+      "rms_mag": 0.05,
+      "same_band_cross_night": null,
+      "dra_gaia_as": 0.006,
+      "ddec_gaia_as": -0.1023,
+      "tot_gaia_as": 0.1025,
+      "r_hel_au": 53.5045,
+      "delta_au": 52.6192,
+      "alpha_deg": 0.509,
+      "phase_mag": 0.101,
+      "H_band": 5.957,
+      "md5": "76647392b8d07eafd9f483681a1cb502",
+      "hdu": 17,
+      "utc_iso": "2015-04-14T02:38:04.21Z"
+    },
+    {
+      "idx": 3,
+      "expnum": 432584,
+      "caldat": "2015-04-14",
+      "utc_date": "2015-04-14",
+      "obsTime_ades": "2015-04-14T04:19:20.12Z",
+      "mjd_obs": 57126.176333,
+      "mjd_mid": 57126.180094,
+      "exptime": 650.0,
+      "filter": "VR",
+      "extname": "S19",
+      "fits_observer": "S.Scheppard, C.Trujillo",
+      "fits_propid": "2015A-0351",
+      "fits_photref": "PS1",
+      "photCat": "PS1_DR1",
+      "ra_raw": 175.1833343,
+      "dec_raw": -20.9538308,
+      "ra_gaia": 175.1832896,
+      "dec_gaia": -20.9538477,
+      "cx": 1909.46,
+      "cy": 2473.5,
+      "mag": 22.906,
+      "snr_ap": 8.07,
+      "snr_mf": 6.07,
+      "fwhm_px": 5.54,
+      "fwhm_fit": 5.54,
+      "fwhm_ccd": 4.9,
+      "ref_label": "DR10 Static (r-band)",
+      "gaia_n": 64,
+      "gaia_dra_mas": -150.4,
+      "gaia_ddec_mas": -60.9,
+      "gaia_sig_ra_mas": 38.7,
+      "gaia_sig_dec_mas": 24.9,
+      "min_gaia_sep_as": 30.08,
+      "dr10_all_bands": {
+        "r": {
+          "snr_ap": -1.73,
+          "snr_pk": 1.12
+        },
+        "i": {
+          "snr_ap": 0.35,
+          "snr_pk": 2.0
+        }
+      },
+      "dr10_ref_band": "r",
+      "dr10_ap": -1.73,
+      "dr10_pk": 1.12,
+      "null_fp": 2,
+      "null_tested": 59,
+      "rms_ra_as": 0.09,
+      "rms_dec_as": 0.08,
+      "rms_mag": 0.13,
+      "same_band_cross_night": null,
+      "dra_gaia_as": 0.0051,
+      "ddec_gaia_as": 0.1696,
+      "tot_gaia_as": 0.1697,
+      "r_hel_au": 53.5045,
+      "delta_au": 52.6195,
+      "alpha_deg": 0.509,
+      "phase_mag": 0.101,
+      "H_band": 5.557,
+      "md5": "398c3b6ecc63f32ed6ac6c62b9b94a00",
+      "hdu": 17,
+      "utc_iso": "2015-04-14T04:19:20.12Z"
+    },
+    {
+      "idx": 4,
+      "expnum": 742580,
+      "caldat": "2018-05-05",
+      "utc_date": "2018-05-05",
+      "obsTime_ades": "2018-05-05T03:11:25.76Z",
+      "mjd_obs": 58243.132243,
+      "mjd_mid": 58243.132937,
+      "exptime": 120.0,
+      "filter": "r",
+      "extname": "S4",
+      "fits_observer": "F. Foster",
+      "fits_propid": "2018A-0911",
+      "fits_photref": "PS1",
+      "photCat": "PS1_DR1",
+      "ra_raw": 177.0537895,
+      "dec_raw": -22.8195492,
+      "ra_gaia": 177.0538174,
+      "dec_gaia": -22.8195471,
+      "cx": 971.38,
+      "cy": 3429.95,
+      "mag": 22.832,
+      "snr_ap": 11.48,
+      "snr_mf": 10.89,
+      "fwhm_px": 4.59,
+      "fwhm_fit": 4.59,
+      "fwhm_ccd": 3.61,
+      "ref_label": "DR10 Static (r-band)",
+      "gaia_n": 61,
+      "gaia_dra_mas": 92.7,
+      "gaia_ddec_mas": 7.5,
+      "gaia_sig_ra_mas": 10.0,
+      "gaia_sig_dec_mas": 7.2,
+      "min_gaia_sep_as": 45.04,
+      "dr10_all_bands": {
+        "r": {
+          "snr_ap": 0.83,
+          "snr_pk": 1.27
+        },
+        "i": {
+          "snr_ap": 0.26,
+          "snr_pk": 1.65
+        }
+      },
+      "dr10_ref_band": "r",
+      "dr10_ap": 0.83,
+      "dr10_pk": 1.27,
+      "null_fp": 0,
+      "null_tested": 60,
+      "rms_ra_as": 0.05,
+      "rms_dec_as": 0.05,
+      "rms_mag": 0.09,
+      "same_band_cross_night": null,
+      "dra_gaia_as": -0.0413,
+      "ddec_gaia_as": -0.0209,
+      "tot_gaia_as": 0.0463,
+      "r_hel_au": 53.7144,
+      "delta_au": 52.968,
+      "alpha_deg": 0.729,
+      "phase_mag": 0.126,
+      "H_band": 5.435,
+      "md5": "b7899ea8e2d7435ade6d256288859ff8",
+      "hdu": 28,
+      "utc_iso": "2018-05-05T03:11:25.76Z"
+    },
+    {
+      "idx": 5,
+      "expnum": 828874,
+      "caldat": "2019-03-01",
+      "utc_date": "2019-03-01",
+      "obsTime_ades": "2019-03-01T07:31:30.03Z",
+      "mjd_obs": 58543.313021,
+      "mjd_mid": 58543.313542,
+      "exptime": 90.0,
+      "filter": "g",
+      "extname": "S18",
+      "fits_observer": "Andrew Pace/Jeff Carlin",
+      "fits_propid": "2019A-0305",
+      "fits_photref": "PS1",
+      "photCat": "PS1_DR1",
+      "ra_raw": 178.7632227,
+      "dec_raw": -23.883941,
+      "ra_gaia": 178.7632179,
+      "dec_gaia": -23.8839435,
+      "cx": 67.65,
+      "cy": 2839.99,
+      "mag": 23.488,
+      "snr_ap": 12.83,
+      "snr_mf": 11.96,
+      "fwhm_px": 3.57,
+      "fwhm_fit": 3.57,
+      "fwhm_ccd": 3.22,
+      "ref_label": "DR10 Static (r-band)",
+      "gaia_n": 61,
+      "gaia_dra_mas": -15.6,
+      "gaia_ddec_mas": -9.0,
+      "gaia_sig_ra_mas": 11.8,
+      "gaia_sig_dec_mas": 10.7,
+      "min_gaia_sep_as": 57.5,
+      "dr10_all_bands": {
+        "g": {
+          "snr_ap": 13.21,
+          "snr_pk": 6.48
+        },
+        "r": {
+          "snr_ap": -0.13,
+          "snr_pk": 0.4
+        },
+        "i": {
+          "snr_ap": -2.4,
+          "snr_pk": 0.78
+        }
+      },
+      "dr10_ref_band": "r",
+      "dr10_ap": -0.13,
+      "dr10_pk": 0.4,
+      "null_fp": 0,
+      "null_tested": 58,
+      "rms_ra_as": 0.05,
+      "rms_dec_as": 0.05,
+      "rms_mag": 0.08,
+      "same_band_cross_night": null,
+      "dra_gaia_as": 0.0126,
+      "ddec_gaia_as": 0.0018,
+      "tot_gaia_as": 0.0127,
+      "r_hel_au": 53.7698,
+      "delta_au": 52.9628,
+      "alpha_deg": 0.617,
+      "phase_mag": 0.114,
+      "H_band": 6.102,
+      "md5": "5a24b574bb514389932ee55a8eaef46c",
+      "hdu": 17,
+      "utc_iso": "2019-03-01T07:31:30.03Z"
+    }
+  ],
+  "obs_jd_sorted": [
+    2457126.501256,
+    2457126.609771,
+    2457126.680094,
+    2458243.632937,
+    2458543.813542,
+    2461115.786799,
+    2461115.78764,
+    2461115.788475,
+    2461115.791826,
+    2461115.794336,
+    2461115.794752,
+    2461116.784463,
+    2461116.785307,
+    2461116.78824,
+    2461116.78909,
+    2461130.762185,
+    2461141.522026,
+    2461141.545146,
+    2461142.749849,
+    2461151.729941,
+    2461151.755682,
+    2461152.707074,
+    2461162.65079,
+    2461172.646896,
+    2461172.672597,
+    2461179.621854,
+    2461199.5875
+  ],
+  "files": {
+    "blinker_webp": "findings/assets/2026-fz35-precovery/2026_FZ35_blinker.webp",
+    "ades2022_psv": "findings/code/2026-fz35-precovery/2026_FZ35_precovery_ades2022.psv",
+    "mpc80_txt": "findings/code/2026-fz35-precovery/2026_FZ35_precovery_mpc80.txt",
+    "residuals_csv": "findings/code/2026-fz35-precovery/2026_FZ35_nbody_residuals.csv",
+    "linkage_mpc80_txt": "findings/code/2026-fz35-precovery/2026_FZ35_itf_linkage_mpc80.txt"
+  },
+  "itf_linkage": {
+    "tracklet_id": "RL00k8R",
+    "obscode": "W84",
+    "utc_date": "2015-04-14",
+    "n_obs": 3,
+    "wamo_status": "I",
+    "iau_desig": null,
+    "zero_double_counting": true,
+    "note": "The 3 Gaia-DR3 re-measurements on 2015-04-14 VR replace the un-Gaia'd ITF tracklet RL00k8R in the 27-obs orbit fit; 2026_FZ35_itf_linkage_mpc80.txt pairs verbatim RL00k8R with 2018/2019 DECam precoveries for MPC ITF linkage.",
+    "linkage_mpc80_txt": "findings/code/2026-fz35-precovery/2026_FZ35_itf_linkage_mpc80.txt"
+  }
+}
