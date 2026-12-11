@@ -1,0 +1,1689 @@
+---
+id: tic-424993817-heartbeat
+name: TYC 5927-537-1
+batch_count: null
+short_description: 'Heartbeat binary: TESS sees a tidal flash at each periastron of a 2.1-day Gaia binary and recovers its orbit'
+subtitle: P = 2.125788 d · 0.8% periastron dip-and-hump in 4 TESS sectors (2018–2025) · TESS-only e = 0.261, ω = 86.9° vs Gaia DR4 e = 0.266, ω = 84.5°
+claim: TYC 5927-537-1 (TIC 424993817), a Gaia DR4 double-lined spectroscopic binary (P = 2.125789 d, e = 0.266), is a heartbeat star. TESS shows a 0.8% peak-to-peak tidal brightness change at every periastron
+  passage in four sectors (2018–2025). Fitting the standard equilibrium-tide model to TESS alone gives P = 2.1257884 d, e = 0.2607 ± 0.003, ω = 86.89° (mod 180°) and a periastron time 1.5 min from Gaia's,
+  all matching the Gaia radial-velocity orbit within 2σ. Gaia DR4 also lists a 1162-day astrometric orbit for the star, pointing to a third body.
+claim_type: new discovery
+status: candidate
+kind: heartbeat-binary
+moving: false
+discoverer: minimumnz (@minimumnz)
+discovered_date: '2026-12-11'
+viewer: data-plot
+images:
+  cutout: null
+  cutout_label: Live public cutout centred on TYC 5927-537-1 (G = 11.0)
+  fov_arcsec: 60
+  survey: legacy
+  blink_surveys:
+  - dss2
+  - legacy
+  - unwise
+  scale_label: null
+  figure: null
+  figure_caption: null
+coords:
+  ra_deg: 81.82935
+  dec_deg: -20.853744
+  epoch_mjd: 57388.0
+identifiers:
+- TYC 5927-537-1
+- TIC 424993817
+- Gaia DR3 2968089724602883968
+- Gaia DR4 2968089724602883968
+- 2MASS J05271904-2051135
+- RAVE J052719.1-205114
+summary_rows:
+- label: period
+  value: 2.1257884 ± 0.0000013 d (TESS)
+  dim: 'Gaia DR4 SB2: 2.125789 ± 0.000017 d (0.04σ apart). A TESS-only periodogram finds the same period and no unrelated one'
+- label: heartbeat signal
+  value: 0.8% peak to peak, once per orbit
+  dim: a dip at periastron flanked by two brightenings; flat for the rest of the orbit; same shape in S5, S6, S32 (TESS-SPOC) and S98 (QLP)
+- label: eccentricity
+  value: TESS 0.2607 ± 0.003 · Gaia 0.266 ± 0.0131
+  dim: 0.4σ apart; leave-one-sector-out fits give 0.2583–0.2622
+- label: periastron angle ω
+  value: TESS 86.89° · Gaia 84.5° ± 1.22°
+  dim: mod 180° (the tidal light curve cannot tell the stars apart); 1.78σ apart
+- label: periastron time
+  value: TESS and Gaia agree to 1.5 min
+  dim: Gaia's own uncertainty is ±8.5 min; TESS ±3.2 min
+- label: on the target
+  value: difference images centre on the star
+  dim: 'S32: best fit 0.0″ from it; the nearest other star (G 17.65, 10.0″) excluded at Δχ² 117.5'
+- label: third body?
+  value: Gaia DR4 astrometric orbit, P = 1162 ± 5 d, e = 0.727
+  dim: significance 50.21; if the third star is dark, about 0.65–0.74 M☉ at ~3.2–3.42 AU
+viewer_data:
+  plot:
+    mode: timeseries
+    title: 'TYC 5927-537-1 folded on P = 2.125788 d: the tidal flash at periastron (TESS 2018–2025)'
+    x_label: Hours from periastron
+    y_label: Brightness change (%)
+    x_min: -25.5
+    x_max: 25.5
+    y_ref: 0
+    legend_pos: bottom-left
+    series:
+    - label: TESS-SPOC S5, S6, S32 (20-min bins)
+      color: '#1d4ed8'
+      style: points
+      points:
+      - - -25.333
+        - -0.0886
+        - 0.011
+      - - -25.0
+        - -0.1044
+        - 0.015
+      - - -24.667
+        - -0.0876
+        - 0.0075
+      - - -24.333
+        - -0.0807
+        - 0.0128
+      - - -24.0
+        - -0.0978
+        - 0.0123
+      - - -23.667
+        - -0.0852
+        - 0.0107
+      - - -23.333
+        - -0.0948
+        - 0.012
+      - - -23.0
+        - -0.1195
+        - 0.0136
+      - - -22.667
+        - -0.0785
+        - 0.0085
+      - - -22.333
+        - -0.0992
+        - 0.0119
+      - - -22.0
+        - -0.1048
+        - 0.0119
+      - - -21.667
+        - -0.0905
+        - 0.012
+      - - -21.333
+        - -0.0931
+        - 0.0093
+      - - -21.0
+        - -0.1074
+        - 0.0099
+      - - -20.667
+        - -0.0864
+        - 0.0131
+      - - -20.333
+        - -0.095
+        - 0.0128
+      - - -20.0
+        - -0.07
+        - 0.0136
+      - - -19.667
+        - -0.0542
+        - 0.0111
+      - - -19.333
+        - -0.0839
+        - 0.0154
+      - - -19.0
+        - -0.0729
+        - 0.0132
+      - - -18.667
+        - -0.0467
+        - 0.0103
+      - - -18.333
+        - -0.0859
+        - 0.0112
+      - - -18.0
+        - -0.042
+        - 0.0104
+      - - -17.667
+        - -0.0612
+        - 0.009
+      - - -17.333
+        - -0.0532
+        - 0.0092
+      - - -17.0
+        - -0.0351
+        - 0.0167
+      - - -16.667
+        - -0.0386
+        - 0.0148
+      - - -16.333
+        - -0.0339
+        - 0.0098
+      - - -16.0
+        - -0.0127
+        - 0.0148
+      - - -15.667
+        - -0.0151
+        - 0.0116
+      - - -15.333
+        - -0.0129
+        - 0.0105
+      - - -15.0
+        - 0.0119
+        - 0.0124
+      - - -14.667
+        - -0.0061
+        - 0.011
+      - - -14.333
+        - 0.039
+        - 0.0089
+      - - -14.0
+        - 0.0393
+        - 0.015
+      - - -13.667
+        - 0.0073
+        - 0.0132
+      - - -13.333
+        - 0.0338
+        - 0.0133
+      - - -13.0
+        - 0.0571
+        - 0.0138
+      - - -12.667
+        - 0.0911
+        - 0.0108
+      - - -12.333
+        - 0.0852
+        - 0.0104
+      - - -12.0
+        - 0.1042
+        - 0.0133
+      - - -11.667
+        - 0.1003
+        - 0.0169
+      - - -11.333
+        - 0.1337
+        - 0.0119
+      - - -11.0
+        - 0.1709
+        - 0.011
+      - - -10.667
+        - 0.1721
+        - 0.012
+      - - -10.333
+        - 0.178
+        - 0.0155
+      - - -10.0
+        - 0.1962
+        - 0.0136
+      - - -9.667
+        - 0.2073
+        - 0.012
+      - - -9.333
+        - 0.2356
+        - 0.0134
+      - - -9.0
+        - 0.2249
+        - 0.0144
+      - - -8.667
+        - 0.2664
+        - 0.014
+      - - -8.333
+        - 0.2622
+        - 0.0106
+      - - -8.0
+        - 0.2783
+        - 0.0165
+      - - -7.667
+        - 0.2912
+        - 0.0169
+      - - -7.333
+        - 0.2864
+        - 0.0129
+      - - -7.0
+        - 0.295
+        - 0.0154
+      - - -6.667
+        - 0.3006
+        - 0.0137
+      - - -6.333
+        - 0.2961
+        - 0.0113
+      - - -6.0
+        - 0.2848
+        - 0.0131
+      - - -5.667
+        - 0.259
+        - 0.0091
+      - - -5.333
+        - 0.266
+        - 0.0099
+      - - -5.0
+        - 0.2196
+        - 0.0119
+      - - -4.667
+        - 0.1716
+        - 0.016
+      - - -4.333
+        - 0.1276
+        - 0.0152
+      - - -4.0
+        - 0.0875
+        - 0.0208
+      - - -3.667
+        - 0.0308
+        - 0.013
+      - - -3.333
+        - -0.0332
+        - 0.0118
+      - - -3.0
+        - -0.0822
+        - 0.0162
+      - - -2.667
+        - -0.1411
+        - 0.0118
+      - - -2.333
+        - -0.2167
+        - 0.0126
+      - - -2.0
+        - -0.2752
+        - 0.012
+      - - -1.667
+        - -0.334
+        - 0.0174
+      - - -1.333
+        - -0.3564
+        - 0.014
+      - - -1.0
+        - -0.4198
+        - 0.0114
+      - - -0.667
+        - -0.4459
+        - 0.0096
+      - - -0.333
+        - -0.4824
+        - 0.0147
+      - - -0.0
+        - -0.4875
+        - 0.0125
+      - - 0.333
+        - -0.4903
+        - 0.0132
+      - - 0.667
+        - -0.4929
+        - 0.0142
+      - - 1.0
+        - -0.463
+        - 0.0083
+      - - 1.333
+        - -0.414
+        - 0.0125
+      - - 1.667
+        - -0.3522
+        - 0.0147
+      - - 2.0
+        - -0.3222
+        - 0.0081
+      - - 2.333
+        - -0.2733
+        - 0.0127
+      - - 2.667
+        - -0.1914
+        - 0.0106
+      - - 3.0
+        - -0.1698
+        - 0.0105
+      - - 3.333
+        - -0.0802
+        - 0.015
+      - - 3.667
+        - -0.0354
+        - 0.0127
+      - - 4.0
+        - 0.0115
+        - 0.013
+      - - 4.333
+        - 0.0786
+        - 0.0149
+      - - 4.667
+        - 0.0967
+        - 0.0123
+      - - 5.0
+        - 0.1454
+        - 0.0089
+      - - 5.333
+        - 0.2033
+        - 0.0104
+      - - 5.667
+        - 0.2023
+        - 0.0105
+      - - 6.0
+        - 0.2351
+        - 0.0109
+      - - 6.333
+        - 0.2554
+        - 0.0118
+      - - 6.667
+        - 0.2621
+        - 0.0121
+      - - 7.0
+        - 0.2738
+        - 0.0119
+      - - 7.333
+        - 0.2641
+        - 0.0125
+      - - 7.667
+        - 0.2681
+        - 0.013
+      - - 8.0
+        - 0.2967
+        - 0.0086
+      - - 8.333
+        - 0.2457
+        - 0.0207
+      - - 8.667
+        - 0.2675
+        - 0.016
+      - - 9.0
+        - 0.2436
+        - 0.0077
+      - - 9.333
+        - 0.2415
+        - 0.0145
+      - - 9.667
+        - 0.245
+        - 0.0135
+      - - 10.0
+        - 0.2418
+        - 0.009
+      - - 10.333
+        - 0.228
+        - 0.0119
+      - - 10.667
+        - 0.2108
+        - 0.0154
+      - - 11.0
+        - 0.191
+        - 0.0107
+      - - 11.333
+        - 0.1861
+        - 0.009
+      - - 11.667
+        - 0.1542
+        - 0.0112
+      - - 12.0
+        - 0.1456
+        - 0.0125
+      - - 12.333
+        - 0.1347
+        - 0.0153
+      - - 12.667
+        - 0.1136
+        - 0.016
+      - - 13.0
+        - 0.1022
+        - 0.0101
+      - - 13.333
+        - 0.0958
+        - 0.0099
+      - - 13.667
+        - 0.0867
+        - 0.0099
+      - - 14.0
+        - 0.0957
+        - 0.0144
+      - - 14.333
+        - 0.0681
+        - 0.0128
+      - - 14.667
+        - 0.0469
+        - 0.014
+      - - 15.0
+        - 0.0283
+        - 0.0122
+      - - 15.333
+        - 0.0424
+        - 0.0089
+      - - 15.667
+        - 0.0201
+        - 0.0109
+      - - 16.0
+        - 0.0045
+        - 0.0119
+      - - 16.333
+        - 0.0084
+        - 0.0117
+      - - 16.667
+        - 0.0185
+        - 0.0127
+      - - 17.0
+        - -0.0003
+        - 0.0086
+      - - 17.333
+        - -0.0142
+        - 0.0074
+      - - 17.667
+        - -0.03
+        - 0.0086
+      - - 18.0
+        - -0.036
+        - 0.0086
+      - - 18.333
+        - -0.0448
+        - 0.0111
+      - - 18.667
+        - -0.0262
+        - 0.0098
+      - - 19.0
+        - -0.0295
+        - 0.0079
+      - - 19.333
+        - -0.0499
+        - 0.0145
+      - - 19.667
+        - -0.0693
+        - 0.0111
+      - - 20.0
+        - -0.0836
+        - 0.0148
+      - - 20.333
+        - -0.0662
+        - 0.0147
+      - - 20.667
+        - -0.062
+        - 0.0122
+      - - 21.0
+        - -0.0763
+        - 0.0115
+      - - 21.333
+        - -0.0798
+        - 0.0089
+      - - 21.667
+        - -0.0702
+        - 0.011
+      - - 22.0
+        - -0.0625
+        - 0.0083
+      - - 22.333
+        - -0.0971
+        - 0.0138
+      - - 22.667
+        - -0.0786
+        - 0.0094
+      - - 23.0
+        - -0.0739
+        - 0.0092
+      - - 23.333
+        - -0.0741
+        - 0.0106
+      - - 23.667
+        - -0.0939
+        - 0.0148
+      - - 24.0
+        - -0.1056
+        - 0.0134
+      - - 24.333
+        - -0.0944
+        - 0.0114
+      - - 24.667
+        - -0.1178
+        - 0.008
+      - - 25.0
+        - -0.0928
+        - 0.0128
+      - - 25.333
+        - -0.1076
+        - 0.0125
+    - label: QLP S98 (20-min bins)
+      color: '#f59e0b'
+      style: points
+      points:
+      - - -25.333
+        - -0.1328
+        - 0.021
+      - - -25.0
+        - -0.0985
+        - 0.0237
+      - - -24.667
+        - -0.135
+        - 0.023
+      - - -24.333
+        - -0.146
+        - 0.0196
+      - - -24.0
+        - -0.1459
+        - 0.02
+      - - -23.667
+        - -0.1356
+        - 0.0194
+      - - -23.333
+        - -0.1273
+        - 0.0184
+      - - -23.0
+        - -0.1151
+        - 0.0151
+      - - -22.667
+        - -0.1037
+        - 0.0252
+      - - -22.333
+        - -0.1198
+        - 0.0221
+      - - -22.0
+        - -0.0911
+        - 0.0204
+      - - -21.667
+        - -0.1012
+        - 0.0229
+      - - -21.333
+        - -0.0491
+        - 0.0175
+      - - -21.0
+        - -0.059
+        - 0.0212
+      - - -20.667
+        - -0.0878
+        - 0.016
+      - - -20.333
+        - -0.0784
+        - 0.0183
+      - - -20.0
+        - -0.086
+        - 0.02
+      - - -19.667
+        - -0.0679
+        - 0.0194
+      - - -19.333
+        - -0.0834
+        - 0.0193
+      - - -19.0
+        - -0.0595
+        - 0.017
+      - - -18.667
+        - -0.0591
+        - 0.0184
+      - - -18.333
+        - -0.041
+        - 0.0159
+      - - -18.0
+        - -0.0694
+        - 0.0217
+      - - -17.667
+        - -0.0605
+        - 0.0216
+      - - -17.333
+        - -0.0144
+        - 0.0194
+      - - -17.0
+        - -0.0381
+        - 0.0198
+      - - -16.667
+        - -0.0038
+        - 0.0159
+      - - -16.333
+        - -0.0353
+        - 0.0171
+      - - -16.0
+        - 0.0056
+        - 0.0191
+      - - -15.667
+        - 0.0022
+        - 0.0163
+      - - -15.333
+        - -0.0053
+        - 0.0223
+      - - -15.0
+        - 0.0105
+        - 0.0189
+      - - -14.667
+        - 0.0184
+        - 0.0155
+      - - -14.333
+        - 0.0243
+        - 0.0243
+      - - -14.0
+        - 0.0439
+        - 0.0194
+      - - -13.667
+        - 0.0161
+        - 0.0163
+      - - -13.333
+        - 0.0624
+        - 0.0238
+      - - -13.0
+        - 0.0439
+        - 0.0264
+      - - -12.667
+        - 0.0866
+        - 0.0204
+      - - -12.333
+        - 0.1088
+        - 0.0211
+      - - -12.0
+        - 0.0913
+        - 0.0227
+      - - -11.667
+        - 0.0832
+        - 0.0178
+      - - -11.333
+        - 0.1627
+        - 0.0188
+      - - -11.0
+        - 0.1316
+        - 0.022
+      - - -10.667
+        - 0.1602
+        - 0.0186
+      - - -10.333
+        - 0.1525
+        - 0.018
+      - - -10.0
+        - 0.1721
+        - 0.0187
+      - - -9.667
+        - 0.1821
+        - 0.0172
+      - - -9.333
+        - 0.2258
+        - 0.0168
+      - - -9.0
+        - 0.2098
+        - 0.0185
+      - - -8.667
+        - 0.2357
+        - 0.0215
+      - - -8.333
+        - 0.2259
+        - 0.0215
+      - - -8.0
+        - 0.2175
+        - 0.021
+      - - -7.667
+        - 0.2561
+        - 0.0176
+      - - -7.333
+        - 0.2866
+        - 0.0239
+      - - -7.0
+        - 0.2776
+        - 0.0236
+      - - -6.667
+        - 0.2345
+        - 0.0222
+      - - -6.333
+        - 0.2496
+        - 0.0225
+      - - -6.0
+        - 0.2577
+        - 0.0208
+      - - -5.667
+        - 0.2124
+        - 0.0226
+      - - -5.333
+        - 0.1945
+        - 0.0176
+      - - -5.0
+        - 0.1956
+        - 0.02
+      - - -4.667
+        - 0.1506
+        - 0.02
+      - - -4.333
+        - 0.1225
+        - 0.0243
+      - - -4.0
+        - 0.0879
+        - 0.0229
+      - - -3.667
+        - 0.0631
+        - 0.027
+      - - -3.333
+        - 0.0182
+        - 0.026
+      - - -3.0
+        - -0.0667
+        - 0.0235
+      - - -2.667
+        - -0.097
+        - 0.0216
+      - - -2.333
+        - -0.1563
+        - 0.0253
+      - - -2.0
+        - -0.2188
+        - 0.0224
+      - - -1.667
+        - -0.2716
+        - 0.022
+      - - -1.333
+        - -0.2908
+        - 0.0217
+      - - -1.0
+        - -0.3479
+        - 0.0228
+      - - -0.667
+        - -0.4068
+        - 0.024
+      - - -0.333
+        - -0.3915
+        - 0.0207
+      - - -0.0
+        - -0.4643
+        - 0.0223
+      - - 0.333
+        - -0.4347
+        - 0.0256
+      - - 0.667
+        - -0.4102
+        - 0.0221
+      - - 1.0
+        - -0.4074
+        - 0.0183
+      - - 1.333
+        - -0.3951
+        - 0.0248
+      - - 1.667
+        - -0.3755
+        - 0.0215
+      - - 2.0
+        - -0.3419
+        - 0.0216
+      - - 2.333
+        - -0.2658
+        - 0.0251
+      - - 2.667
+        - -0.2003
+        - 0.0252
+      - - 3.0
+        - -0.1638
+        - 0.0235
+      - - 3.333
+        - -0.0764
+        - 0.0177
+      - - 3.667
+        - -0.0679
+        - 0.0208
+      - - 4.0
+        - -0.0143
+        - 0.0246
+      - - 4.333
+        - 0.0636
+        - 0.0196
+      - - 4.667
+        - 0.096
+        - 0.0273
+      - - 5.0
+        - 0.1223
+        - 0.0203
+      - - 5.333
+        - 0.1584
+        - 0.0191
+      - - 5.667
+        - 0.1792
+        - 0.0217
+      - - 6.0
+        - 0.1833
+        - 0.0271
+      - - 6.333
+        - 0.2116
+        - 0.0227
+      - - 6.667
+        - 0.2272
+        - 0.0204
+      - - 7.0
+        - 0.2357
+        - 0.0242
+      - - 7.333
+        - 0.1969
+        - 0.0198
+      - - 7.667
+        - 0.2108
+        - 0.0208
+      - - 8.0
+        - 0.2278
+        - 0.0223
+      - - 8.333
+        - 0.2154
+        - 0.0187
+      - - 8.667
+        - 0.2209
+        - 0.0195
+      - - 9.0
+        - 0.2131
+        - 0.0192
+      - - 9.333
+        - 0.1969
+        - 0.0181
+      - - 9.667
+        - 0.1616
+        - 0.0238
+      - - 10.0
+        - 0.1641
+        - 0.0244
+      - - 10.333
+        - 0.1583
+        - 0.0213
+      - - 10.667
+        - 0.1733
+        - 0.0209
+      - - 11.0
+        - 0.1515
+        - 0.0199
+      - - 11.333
+        - 0.1135
+        - 0.0163
+      - - 11.667
+        - 0.0849
+        - 0.021
+      - - 12.0
+        - 0.0961
+        - 0.0236
+      - - 12.333
+        - 0.0919
+        - 0.0208
+      - - 12.667
+        - 0.0434
+        - 0.0155
+      - - 13.0
+        - 0.0736
+        - 0.0197
+      - - 13.333
+        - 0.0716
+        - 0.0188
+      - - 13.667
+        - 0.0691
+        - 0.0216
+      - - 14.0
+        - 0.0131
+        - 0.0165
+      - - 14.333
+        - 0.0444
+        - 0.0142
+      - - 14.667
+        - 0.0213
+        - 0.0182
+      - - 15.0
+        - 0.0009
+        - 0.0196
+      - - 15.333
+        - -0.0032
+        - 0.02
+      - - 15.667
+        - 0.0141
+        - 0.0197
+      - - 16.0
+        - -0.0088
+        - 0.0162
+      - - 16.333
+        - -0.0507
+        - 0.0207
+      - - 16.667
+        - -0.0125
+        - 0.0186
+      - - 17.0
+        - -0.0276
+        - 0.0202
+      - - 17.333
+        - -0.0205
+        - 0.0184
+      - - 17.667
+        - -0.0393
+        - 0.0175
+      - - 18.0
+        - -0.0
+        - 0.0212
+      - - 18.333
+        - -0.0663
+        - 0.0189
+      - - 18.667
+        - -0.0479
+        - 0.0167
+      - - 19.0
+        - -0.0427
+        - 0.0174
+      - - 19.333
+        - -0.074
+        - 0.0211
+      - - 19.667
+        - -0.089
+        - 0.0199
+      - - 20.0
+        - -0.0893
+        - 0.0224
+      - - 20.333
+        - -0.0557
+        - 0.0213
+      - - 20.667
+        - -0.0904
+        - 0.0185
+      - - 21.0
+        - -0.0631
+        - 0.0209
+      - - 21.333
+        - -0.0991
+        - 0.0216
+      - - 21.667
+        - -0.1153
+        - 0.021
+      - - 22.0
+        - -0.1321
+        - 0.0178
+      - - 22.333
+        - -0.0895
+        - 0.019
+      - - 22.667
+        - -0.0971
+        - 0.0243
+      - - 23.0
+        - -0.0839
+        - 0.0194
+      - - 23.333
+        - -0.0805
+        - 0.0205
+      - - 23.667
+        - -0.0924
+        - 0.0204
+      - - 24.0
+        - -0.1239
+        - 0.0193
+      - - 24.333
+        - -0.1149
+        - 0.0174
+      - - 24.667
+        - -0.1025
+        - 0.0197
+      - - 25.0
+        - -0.1223
+        - 0.0207
+      - - 25.333
+        - -0.1303
+        - 0.0258
+    - label: Heartbeat model fitted to TESS alone
+      color: '#94a3b8'
+      style: line
+      points:
+      - - -25.5
+        - -0.0929
+      - - -25.333
+        - -0.0931
+      - - -25.167
+        - -0.0933
+      - - -25.0
+        - -0.0935
+      - - -24.833
+        - -0.0936
+      - - -24.667
+        - -0.0937
+      - - -24.5
+        - -0.0937
+      - - -24.333
+        - -0.0936
+      - - -24.167
+        - -0.0935
+      - - -24.0
+        - -0.0934
+      - - -23.833
+        - -0.0932
+      - - -23.667
+        - -0.093
+      - - -23.5
+        - -0.0927
+      - - -23.333
+        - -0.0923
+      - - -23.167
+        - -0.0919
+      - - -23.0
+        - -0.0915
+      - - -22.833
+        - -0.091
+      - - -22.667
+        - -0.0904
+      - - -22.5
+        - -0.0898
+      - - -22.333
+        - -0.0891
+      - - -22.167
+        - -0.0884
+      - - -22.0
+        - -0.0876
+      - - -21.833
+        - -0.0867
+      - - -21.667
+        - -0.0858
+      - - -21.5
+        - -0.0848
+      - - -21.333
+        - -0.0838
+      - - -21.167
+        - -0.0827
+      - - -21.0
+        - -0.0815
+      - - -20.833
+        - -0.0803
+      - - -20.667
+        - -0.079
+      - - -20.5
+        - -0.0776
+      - - -20.333
+        - -0.0762
+      - - -20.167
+        - -0.0747
+      - - -20.0
+        - -0.0731
+      - - -19.833
+        - -0.0714
+      - - -19.667
+        - -0.0697
+      - - -19.5
+        - -0.0679
+      - - -19.333
+        - -0.066
+      - - -19.167
+        - -0.064
+      - - -19.0
+        - -0.062
+      - - -18.833
+        - -0.0598
+      - - -18.667
+        - -0.0576
+      - - -18.5
+        - -0.0553
+      - - -18.333
+        - -0.0529
+      - - -18.167
+        - -0.0503
+      - - -18.0
+        - -0.0477
+      - - -17.833
+        - -0.045
+      - - -17.667
+        - -0.0422
+      - - -17.5
+        - -0.0393
+      - - -17.333
+        - -0.0363
+      - - -17.167
+        - -0.0332
+      - - -17.0
+        - -0.03
+      - - -16.833
+        - -0.0267
+      - - -16.667
+        - -0.0232
+      - - -16.5
+        - -0.0197
+      - - -16.333
+        - -0.016
+      - - -16.167
+        - -0.0122
+      - - -16.0
+        - -0.0082
+      - - -15.833
+        - -0.0042
+      - - -15.667
+        - 0.0
+      - - -15.5
+        - 0.0043
+      - - -15.333
+        - 0.0088
+      - - -15.167
+        - 0.0133
+      - - -15.0
+        - 0.0181
+      - - -14.833
+        - 0.0229
+      - - -14.667
+        - 0.0279
+      - - -14.5
+        - 0.033
+      - - -14.333
+        - 0.0383
+      - - -14.167
+        - 0.0438
+      - - -14.0
+        - 0.0493
+      - - -13.833
+        - 0.055
+      - - -13.667
+        - 0.0609
+      - - -13.5
+        - 0.0669
+      - - -13.333
+        - 0.0731
+      - - -13.167
+        - 0.0794
+      - - -13.0
+        - 0.0858
+      - - -12.833
+        - 0.0924
+      - - -12.667
+        - 0.0992
+      - - -12.5
+        - 0.106
+      - - -12.333
+        - 0.113
+      - - -12.167
+        - 0.1202
+      - - -12.0
+        - 0.1274
+      - - -11.833
+        - 0.1348
+      - - -11.667
+        - 0.1423
+      - - -11.5
+        - 0.1499
+      - - -11.333
+        - 0.1576
+      - - -11.167
+        - 0.1654
+      - - -11.0
+        - 0.1732
+      - - -10.833
+        - 0.1811
+      - - -10.667
+        - 0.1891
+      - - -10.5
+        - 0.197
+      - - -10.333
+        - 0.205
+      - - -10.167
+        - 0.213
+      - - -10.0
+        - 0.221
+      - - -9.833
+        - 0.2289
+      - - -9.667
+        - 0.2367
+      - - -9.5
+        - 0.2444
+      - - -9.333
+        - 0.2519
+      - - -9.167
+        - 0.2593
+      - - -9.0
+        - 0.2665
+      - - -8.833
+        - 0.2734
+      - - -8.667
+        - 0.2801
+      - - -8.5
+        - 0.2864
+      - - -8.333
+        - 0.2923
+      - - -8.167
+        - 0.2978
+      - - -8.0
+        - 0.3028
+      - - -7.833
+        - 0.3073
+      - - -7.667
+        - 0.3111
+      - - -7.5
+        - 0.3143
+      - - -7.333
+        - 0.3168
+      - - -7.167
+        - 0.3185
+      - - -7.0
+        - 0.3194
+      - - -6.833
+        - 0.3193
+      - - -6.667
+        - 0.3183
+      - - -6.5
+        - 0.3161
+      - - -6.333
+        - 0.3129
+      - - -6.167
+        - 0.3085
+      - - -6.0
+        - 0.3027
+      - - -5.833
+        - 0.2957
+      - - -5.667
+        - 0.2873
+      - - -5.5
+        - 0.2775
+      - - -5.333
+        - 0.2661
+      - - -5.167
+        - 0.2532
+      - - -5.0
+        - 0.2388
+      - - -4.833
+        - 0.2228
+      - - -4.667
+        - 0.2052
+      - - -4.5
+        - 0.186
+      - - -4.333
+        - 0.1652
+      - - -4.167
+        - 0.1429
+      - - -4.0
+        - 0.119
+      - - -3.833
+        - 0.0938
+      - - -3.667
+        - 0.0672
+      - - -3.5
+        - 0.0393
+      - - -3.333
+        - 0.0104
+      - - -3.167
+        - -0.0196
+      - - -3.0
+        - -0.0503
+      - - -2.833
+        - -0.0816
+      - - -2.667
+        - -0.1134
+      - - -2.5
+        - -0.1454
+      - - -2.333
+        - -0.1773
+      - - -2.167
+        - -0.2089
+      - - -2.0
+        - -0.24
+      - - -1.833
+        - -0.2703
+      - - -1.667
+        - -0.2995
+      - - -1.5
+        - -0.3273
+      - - -1.333
+        - -0.3535
+      - - -1.167
+        - -0.3779
+      - - -1.0
+        - -0.4001
+      - - -0.833
+        - -0.42
+      - - -0.667
+        - -0.4373
+      - - -0.5
+        - -0.4519
+      - - -0.333
+        - -0.4637
+      - - -0.167
+        - -0.4724
+      - - 0.0
+        - -0.4781
+      - - 0.167
+        - -0.4807
+      - - 0.333
+        - -0.4801
+      - - 0.5
+        - -0.4763
+      - - 0.667
+        - -0.4695
+      - - 0.833
+        - -0.4598
+      - - 1.0
+        - -0.4471
+      - - 1.167
+        - -0.4318
+      - - 1.333
+        - -0.4139
+      - - 1.5
+        - -0.3937
+      - - 1.667
+        - -0.3713
+      - - 1.833
+        - -0.3471
+      - - 2.0
+        - -0.3213
+      - - 2.167
+        - -0.2941
+      - - 2.333
+        - -0.2657
+      - - 2.5
+        - -0.2365
+      - - 2.667
+        - -0.2067
+      - - 2.833
+        - -0.1765
+      - - 3.0
+        - -0.1462
+      - - 3.167
+        - -0.116
+      - - 3.333
+        - -0.086
+      - - 3.5
+        - -0.0566
+      - - 3.667
+        - -0.0278
+      - - 3.833
+        - 0.0002
+      - - 4.0
+        - 0.0272
+      - - 4.167
+        - 0.0531
+      - - 4.333
+        - 0.0779
+      - - 4.5
+        - 0.1014
+      - - 4.667
+        - 0.1236
+      - - 4.833
+        - 0.1444
+      - - 5.0
+        - 0.1638
+      - - 5.167
+        - 0.1817
+      - - 5.333
+        - 0.1983
+      - - 5.5
+        - 0.2134
+      - - 5.667
+        - 0.2271
+      - - 5.833
+        - 0.2393
+      - - 6.0
+        - 0.2503
+      - - 6.167
+        - 0.2599
+      - - 6.333
+        - 0.2682
+      - - 6.5
+        - 0.2753
+      - - 6.667
+        - 0.2813
+      - - 6.833
+        - 0.2861
+      - - 7.0
+        - 0.2898
+      - - 7.167
+        - 0.2926
+      - - 7.333
+        - 0.2943
+      - - 7.5
+        - 0.2953
+      - - 7.667
+        - 0.2953
+      - - 7.833
+        - 0.2946
+      - - 8.0
+        - 0.2932
+      - - 8.167
+        - 0.2912
+      - - 8.333
+        - 0.2885
+      - - 8.5
+        - 0.2853
+      - - 8.667
+        - 0.2816
+      - - 8.833
+        - 0.2774
+      - - 9.0
+        - 0.2728
+      - - 9.167
+        - 0.2678
+      - - 9.333
+        - 0.2625
+      - - 9.5
+        - 0.2569
+      - - 9.667
+        - 0.2511
+      - - 9.833
+        - 0.245
+      - - 10.0
+        - 0.2388
+      - - 10.167
+        - 0.2323
+      - - 10.333
+        - 0.2258
+      - - 10.5
+        - 0.2191
+      - - 10.667
+        - 0.2124
+      - - 10.833
+        - 0.2056
+      - - 11.0
+        - 0.1987
+      - - 11.167
+        - 0.1918
+      - - 11.333
+        - 0.1849
+      - - 11.5
+        - 0.178
+      - - 11.667
+        - 0.1712
+      - - 11.833
+        - 0.1643
+      - - 12.0
+        - 0.1575
+      - - 12.167
+        - 0.1508
+      - - 12.333
+        - 0.1441
+      - - 12.5
+        - 0.1375
+      - - 12.667
+        - 0.131
+      - - 12.833
+        - 0.1245
+      - - 13.0
+        - 0.1182
+      - - 13.167
+        - 0.1119
+      - - 13.333
+        - 0.1057
+      - - 13.5
+        - 0.0996
+      - - 13.667
+        - 0.0937
+      - - 13.833
+        - 0.0878
+      - - 14.0
+        - 0.0821
+      - - 14.167
+        - 0.0764
+      - - 14.333
+        - 0.0709
+      - - 14.5
+        - 0.0655
+      - - 14.667
+        - 0.0602
+      - - 14.833
+        - 0.055
+      - - 15.0
+        - 0.0499
+      - - 15.167
+        - 0.045
+      - - 15.333
+        - 0.0401
+      - - 15.5
+        - 0.0354
+      - - 15.667
+        - 0.0308
+      - - 15.833
+        - 0.0263
+      - - 16.0
+        - 0.0219
+      - - 16.167
+        - 0.0176
+      - - 16.333
+        - 0.0134
+      - - 16.5
+        - 0.0094
+      - - 16.667
+        - 0.0054
+      - - 16.833
+        - 0.0015
+      - - 17.0
+        - -0.0022
+      - - 17.167
+        - -0.0059
+      - - 17.333
+        - -0.0095
+      - - 17.5
+        - -0.0129
+      - - 17.667
+        - -0.0163
+      - - 17.833
+        - -0.0196
+      - - 18.0
+        - -0.0228
+      - - 18.167
+        - -0.0259
+      - - 18.333
+        - -0.0289
+      - - 18.5
+        - -0.0318
+      - - 18.667
+        - -0.0346
+      - - 18.833
+        - -0.0374
+      - - 19.0
+        - -0.04
+      - - 19.167
+        - -0.0426
+      - - 19.333
+        - -0.0451
+      - - 19.5
+        - -0.0476
+      - - 19.667
+        - -0.0499
+      - - 19.833
+        - -0.0522
+      - - 20.0
+        - -0.0544
+      - - 20.167
+        - -0.0565
+      - - 20.333
+        - -0.0586
+      - - 20.5
+        - -0.0606
+      - - 20.667
+        - -0.0625
+      - - 20.833
+        - -0.0644
+      - - 21.0
+        - -0.0661
+      - - 21.167
+        - -0.0679
+      - - 21.333
+        - -0.0695
+      - - 21.5
+        - -0.0711
+      - - 21.667
+        - -0.0727
+      - - 21.833
+        - -0.0741
+      - - 22.0
+        - -0.0756
+      - - 22.167
+        - -0.0769
+      - - 22.333
+        - -0.0782
+      - - 22.5
+        - -0.0795
+      - - 22.667
+        - -0.0807
+      - - 22.833
+        - -0.0818
+      - - 23.0
+        - -0.0829
+      - - 23.167
+        - -0.0839
+      - - 23.333
+        - -0.0849
+      - - 23.5
+        - -0.0858
+      - - 23.667
+        - -0.0867
+      - - 23.833
+        - -0.0875
+      - - 24.0
+        - -0.0882
+      - - 24.167
+        - -0.0889
+      - - 24.333
+        - -0.0896
+      - - 24.5
+        - -0.0902
+      - - 24.667
+        - -0.0908
+      - - 24.833
+        - -0.0913
+      - - 25.0
+        - -0.0918
+      - - 25.167
+        - -0.0922
+      - - 25.333
+        - -0.0925
+      - - 25.5
+        - -0.0928
+reproduce:
+  command: python3 findings/code/tic-424993817-heartbeat/analyze.py
+  files:
+  - path: findings/code/tic-424993817-heartbeat/analyze.py
+    label: Light curves, TESS-only period, heartbeat-model fits (with leave-one-sector-out), Gaia DR4 comparison, masses, eclipse limits, third-body mass, difference images, catalogue context
+  - path: findings/code/tic-424993817-heartbeat/results.json
+    label: Every number quoted on this page
+  - path: findings/code/tic-424993817-heartbeat/plot_points.json
+    label: Plot points (hours from periastron, % change, error)
+  repo: null
+  data_inputs: MAST HLSP (TESS-SPOC and QLP light curves; TESSCut FFI cutouts); Gaia DR3/DR4 via ESA TAP; Solanki et al. (2025) catalogue via VizieR (CfA mirror)
+credit:
+  observed_by: NASA TESS (FFI; TESS-SPOC and QLP pipelines); ESA Gaia
+  measured_by: minimumnz with Claude (AI-assisted analysis)
+  found_by: minimumnz with Claude (AI-assisted analysis)
+data:
+  survey: TESS FFI; Gaia DR3/DR4
+  release: TESS-SPOC (S5, S6, S32); QLP (S98); TESSCut; Gaia DR3, DR4
+  usage_rules: Public archives
+known_check:
+  date: '2026-12-11'
+  sources:
+  - 'VSX, ASAS-SN variables (II/366), GCVS (120″): none [sanity: AT For returned]'
+  - 'Heartbeat catalogues: Solanki+2025 TESS (J/ApJS/276/17, 180 stars, also checked by TIC), Li+2023 Kepler (J/ApJS/266/28), Wrona+2022 OGLE (J/ApJS/259/16), Shporer+2016 (J/ApJ/829/34) (60″): none [sanity:
+    catalogue row recovered by its own position]'
+  - 'TESS EB and multiply-eclipsing catalogues J/ApJS/258/16, J/ApJ/912/123, J/ApJS/279/50, J/AJ/167/192, J/A+A/652/A120, J/ApJS/259/66, J/A+A/664/A96 (30″): none'
+  - 'Gaia DR3: no vari_classifier or vari_eclipsing_binary entry, no nss_two_body_orbit (RUWE 2.47, non_single_star = 1)'
+  - 'Gaia DR4: phot_variable_flag POSSIBLE; no vari_eclipsing_binary or vari_classifier_result entry. nss_two_body_orbit: SB2 (P 2.1258 d) and Orbital (P 1162 d), i.e. the binary is known from Gaia'
+  - 'SIMBAD (cfa TAP): plain star (*); 4 references (APASS photometry, RAVE DR4–6), none about variability or binarity'
+  - 'ExoFOP TOI / CTOI: none'
+  - 'Skydex: no existing finding or open PR mentions TIC 424993817 or Gaia 2968089724602883968'
+  result: The double-lined orbit is in Gaia DR4, but nothing on record identifies the star as variable, as a heartbeat star, or as a triple. The heartbeat signal and its independent recovery of the orbit
+    are new.
+reported_to: not yet
+---
+
+## Evidence
+- **A periodic signal that is the Gaia orbit.** A TESS-only periodogram (6-harmonic Lomb–Scargle, 0.3–20 d) peaks at 2.12578 d; every other strong peak is a simple alias of it. The heartbeat fit gives P = 2.1257884 ± 0.0000013 d. Gaia's radial-velocity period is 2.125789 ± 0.000017 d.
+- **The shape is a tidal heartbeat, not an eclipse.** Each orbit has one 0.8%-peak-to-peak feature: a broad dip flanked by two brightenings, lasting about half the orbit, then a flat stretch. An eclipse would cover a much smaller fraction of the orbit and would not have the brightenings. The feature is the same in S5, S6, S32 (TESS-SPOC) and S98 (QLP), seven years apart.
+- **TESS alone recovers the orbit's shape.** The Kumar et al. (1995) equilibrium-tide model, fitted to TESS with no Gaia input, gives e = 0.2607 ± 0.0016 and ω = 86.89° ± 0.5° (modulo 180°). Gaia DR4's double-lined orbit, from 41 radial-velocity epochs and no photometry, has e = 0.266 ± 0.0131 and ω = 84.5° ± 1.22°. They differ by 0.4σ in e and 1.78σ in ω.
+- **Periastron falls exactly where Gaia says.** The TESS periastron time, carried back to the Gaia epoch, is 1.5 min from Gaia's (Gaia's uncertainty: ±8.5 min).
+- **Robust to the data used.** Dropping any one sector leaves e in 0.2583–0.2622 and ω in 85.99°–87.5°. Adding a first orbital harmonic (for reflection or Doppler beaming) gives e = 0.2673 and ω = 86.39°.
+- **It is this star.** TESSCut difference images (bright-shoulder phases minus periastron-dip phases) are fitted with the star's own image placed on each Gaia star within 60″. The best-fit position is 0.0″ (S32), 2.0″ (S5) and 4.0″ (S6) from TYC 5927-537-1. The nearest other star (G 17.65, 10.0″) is excluded at Δχ² = 117.5, 39.3 and 11.4, and would need a 216% amplitude. The brightest other star within 60″ is G = 15.9; it would need a 75% amplitude. Above all, the signal keeps time with this star's own radial-velocity orbit.
+
+## Measured
+- **TESS heartbeat fit (TESS only):** P = 2.1257884 ± 0.0000013 d; periastron BTJD 937.79948 ± 0.0022 (BTJD = BJD_TDB − 2457000); e = 0.2607 ± 0.0016 (sector-to-sector spread 0.0027); ω = 86.89° ± 0.5° (mod 180°); sin²i = 0.621 (i ≈ 52.0°; 60.9° with the harmonic term). Reduced χ² = 2.61: the simple model does not capture every detail.
+- **Gaia DR4 SB2 orbit (significance 57.95):** P = 2.125789 ± 0.000017 d, e = 0.266 ± 0.0131, ω = 84.5° ± 1.22°, K₁ = 104.62 ± 1.81 km/s, K₂ = 105.62 ± 1.74 km/s, γ = 32.31 km/s. So M₁ sin³i = 0.921 M☉, M₂ sin³i = 0.912 M☉, a sin i = 8.51 R☉: two near-equal stars.
+- **Gaia DR4 astrometric orbit of the same source:** P = 1161.73 ± 5.16 d, e = 0.727 ± 0.021, i = 155.0°, photocentre semi-major axis 1.196 mas (significance 50.21).
+- **The star:** G = 10.973, BP−RP = 0.569, Gaia DR4 parallax 1.8698 ± 0.0105 mas. Gaia DR3 gives Teff 6663 K and log g 3.91 for the combined light: F-type stars. Gaia DR3 RUWE is 2.47.
+- **No eclipses.** After subtracting the model, the mean flux within ±1 h of the two conjunctions is +0.013 ± 0.006% and -0.043 ± 0.007%. The same 2-h average has a scatter of 0.014% across the orbit, from model imperfection.
+
+## Inferred
+- **A moderately inclined orbit, too tilted to eclipse.** With each star 1.3–1.6 M☉ (typical for this Teff), the Gaia M sin³i values imply i ≈ 56.2–62.9°. That fits the heartbeat fit's 52.0–60.9°. Grazing eclipses would need i ≳ 63.4–66.5° (radii of 1.5 R☉ each, or 1.57 R☉ from splitting Gaia's FLAME radius between two equal stars), and none are seen.
+- **Likely a hierarchical triple.** The 1162-day astrometric orbit cannot be the 2.1-day pair. If the third star is dark, its mass is about 0.65–0.74 M☉ on a ~3.2–3.42 AU orbit (computed for inner-pair masses of 2.6–3.2 M☉). A third body may help keep the inner orbit eccentric; this is a possibility, not a result.
+- **Typical of the TESS heartbeat population.** Of the 180 TESS heartbeat binaries in Solanki et al. (2025), 41 have P < 3 d, and all 41 of those have e > 0.2. This star is not in that catalogue. What sets it apart is a complete, independent double-lined RV orbit to check the photometric e and ω against.
+
+## Confidence
+- **High (computed):** the signal is real, periodic, on this star, and is the tidal signature of the Gaia DR4 orbit. Two instruments measure the same e, ω, period and periastron time, from photometry and from radial velocities respectively.
+- **Judgment call:** the inclination (the simple model's sin²i trades off against amplitude and the harmonic terms) and the third body's nature. The third-body mass assumes it is dark.
+
+## Left out
+- **Detrending.** None is applied: the signal fills the whole orbit and any running filter would distort it. Instead the fit has a per-sector offset, slope and amplitude scale (QLP's amplitude comes out 0.856× SPOC's, as expected from different apertures and dilution corrections).
+- **Tidally excited oscillations** (pulsations at exact orbital harmonics) were not searched for.
+
+## Open questions
+- **Mutual inclination.** Gaia's outer orbit has i = 155.0°; the inner pair has i ≈ 52–63° (or its mirror value). Their node angles are unknown, so the triple's geometry remains open.
+- **A joint fit** of the TESS light curve and the Gaia RV curves (with Doppler beaming and reflection) would give masses, radii and the inclination.
+- **The deepest residual** anywhere in the orbit (-0.044%) sits at a conjunction. It is three times the residual scatter, so a very shallow grazing eclipse is not excluded. It is not claimed here.
+
+## Reproduce
+`python3 findings/code/tic-424993817-heartbeat/analyze.py` (numpy, scipy, astropy, astroquery, requests, pandas). It downloads everything from MAST, the ESA Gaia TAP and VizieR, and writes `results.json` and `plot_points.json`. Last run 2026-12-11 from a fresh copy.
+
+## Corrections
