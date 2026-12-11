@@ -1,0 +1,35 @@
+C1049_T07  RA 149.940998 Dec +2.395029; forced 0.2 arcsec aperture photometry, aperture-corrected to total with stars, nJy; errors from random apertures in each cutout
+epoch 1: 2026-10-24T10:42:23 to 11:06:27 UT, 2 detector-exposures (detectors [np.int64(7)]; pixel positions [(7, 1720, 1180)])
+epoch 2: 2026-11-12T00:54:40 to 01:59:02 UT, 8 detector-exposures (detectors [np.int64(4), np.int64(7), np.int64(8)]; pixel positions [(4, 4040, 2800), (4, 4060, 900), (7, 1500, 640), (8, 1440, 3640)])
+epoch 3: 2026-12-08T02:46:13 to 03:13:44 UT, 6 detector-exposures (detectors [np.int64(4), np.int64(8)]; pixel positions [(4, 3720, 260), (4, 3720, 2160), (8, 1100, 3000)])
+intervals: epoch 1 to 2 18.58 d, epoch 2 to 3 26.03 d; span of epoch 3 0.46 h
+exposures set aside (flag inside the 0.2 arcsec aperture): 2026-10-24T10:42:23 f062 WFI07 x=1721 y=1181 flux 108+-74 nJy (do-not-use pixel); 2026-10-24T11:06:27 f158 WFI07 x=1721 y=1180 flux -72+-115 nJy (do-not-use pixel); 2026-11-12T01:59:02 f158 WFI04 x=4052 y=898 flux 791+-80 nJy (jump flag)
+
+per filter and epoch (flux/err: mean of the exposures used; flux_all: all exposures; lim3: 3 sigma limit, AB):
+filt      epoch  n  n_used     flux    err  chi2  dof     sn     ab  ab_err  lim3_ab   flux04  err04  flux_all  err_all  chi2_all
+f062 2026-10-24  1       0      NaN    NaN   NaN    0    NaN    NaN     NaN      NaN      NaN    NaN   107.829   73.674     0.000
+f062 2026-11-12  4       4   70.688 31.521 5.364    3  2.243    NaN     NaN   26.461  124.381 59.847    70.688   31.521     5.364
+f062 2026-12-08  3       3 1134.123 35.297 3.045    2 32.131 23.763   0.034   26.338 1209.234 70.572  1134.123   35.297     3.045
+f158 2026-10-24  1       0      NaN    NaN   NaN    0    NaN    NaN     NaN      NaN      NaN    NaN   -71.895  114.943     0.000
+f158 2026-11-12  4       3  124.098 47.187 0.789    2  2.630    NaN     NaN   26.023  195.205 94.064   296.909   40.614    52.537
+f158 2026-12-08  3       3  607.878 49.140 0.440    2 12.370 24.440   0.088   25.979  615.844 88.097   607.878   49.140     0.440
+
+gained flux = 2026-12-08 minus the mean of 2026-10-24 and 2026-11-12, same aperture (02 = 0.2 arcsec, 04 = 0.4 arcsec; both corrected to total for a point source):
+filt   pre02  pre02_err   post02  post02_err   gain02  gain02_err  pre_chi2  pre_dof  pre_lim3_ab   pre04  pre04_err   post04  post04_err   gain04  gain04_err  gain_sn  gain_ab  gain_ab_err  ratio_04_02  ratio_err
+f062  70.688     31.521 1134.123      35.297 1063.435      47.323     5.364        3       26.461 124.381     59.847 1209.234      70.572 1084.853      92.531   22.472   23.833        0.048        1.020      0.098
+f158 124.098     47.187  607.878      49.140  483.780      68.127     0.789        2       26.023 195.205     94.064  615.844      88.097  420.640     128.877    7.101   24.688        0.153        0.869      0.293
+colour of the gained flux: F062 - F158 = -0.86 +- 0.16 AB
+0.4/0.2 arcsec ratio of the gained flux (1 for a point source): f062 1.02+-0.10 f158 0.87+-0.29 ; weighted mean 1.00 +- 0.09
+
+centroid offsets from the nominal position (arcsec east, north; exposures with S/N > 4):
+  f062 2026-12-08: n 3, dE +0.002 +- 0.004, dN -0.004 +- 0.006
+  f158 2026-12-08: n 3, dE +0.001 +- 0.012, dN -0.008 +- 0.014
+motion on 2026-12-08 (weighted linear fit of the centroids; position error 0.106/SN arcsec with a 0.005 arcsec floor, errors scaled up if chi2 > dof):
+  both filters: n 6 over 0.46 h (02:46-03:13 UT): rate east -0.002 +- 0.032, north -0.002 +- 0.038 arcsec/h; total 0.003, 2 sigma upper limit 0.073 arcsec/h
+  f062 only: n 3 over 0.09 h (02:46-02:51 UT): rate east +0.007 +- 0.176, north +0.126 +- 0.196 arcsec/h; total 0.127, 2 sigma upper limit 0.499 arcsec/h
+  f158 only: n 3 over 0.09 h (03:08-03:13 UT): rate east +0.485 +- 0.249, north +0.329 +- 0.434 arcsec/h; total 0.587, 2 sigma upper limit 1.294 arcsec/h
+  F158 mean minus F062 mean: dE -0.001 +- 0.013, dN -0.004 +- 0.015 arcsec over 0.37 h
+
+ecliptic latitude -9.25 deg, longitude 151.18 deg; Galactic l 236.48 b 42.09; solar elongation on 2026-12-08 104.3 deg (geocentric)
+name: Roman J095945.84+022342.1
+  sexagesimal: 09:59:45.840 +02:23:42.104
