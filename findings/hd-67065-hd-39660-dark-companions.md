@@ -1,7 +1,6 @@
 ---
 id: hd-67065-hd-39660-dark-companions
 name: HD 67065 & HD 39660
-batch_count: 2
 short_description: Two bright F0 subgiants with ~1.8-Sun invisible companions, above the white-dwarf limit
 subtitle: Gaia DR4 dark-companion candidates · equal-mass twin binaries ruled out at 3.5σ / 3.4σ · the SPHEREx infrared rise is a detector seam
 claim: HD 67065 (HIP 39785) and HD 39660 (HIP 28054) are dark-companion candidates — not detections — each
