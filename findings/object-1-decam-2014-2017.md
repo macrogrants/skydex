@@ -1,6 +1,6 @@
 ---
 id: object-1-decam-2014-2017
-name: "Object 1 (candidate scattered-disc object)"
+name: "MFTNO1 (candidate scattered-disc object)"
 short_description: "Candidate new scattered-disc object on a 124 AU, very eccentric orbit, seen in archival DECam images over three years"
 claim: "A candidate new trans-Neptunian object, found blind in archival CTIO DECam images and seen at three oppositions (2014, 2016, 2017), follows one scattered-disc orbit (a about 124 AU, e 0.72, q 34 AU, i 22 degrees) fitting every position to 0.11 arcsec rms, and matches no object in the MPC's catalogues."
 claim_type: new discovery
