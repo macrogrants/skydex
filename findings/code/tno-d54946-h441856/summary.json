@@ -1,0 +1,330 @@
+{
+  "id": "tno-d54946-h441856",
+  "designation": "D54946+H441856",
+  "lead_tracklet": "D54946",
+  "classification": "Hot Classical TNO (5-opposition 12.05-year arc across W84 and T09)",
+  "discoverer": "Nikhil Vinay Sharma (@nnnvs)",
+  "orcid": "0009-0007-9457-0096",
+  "affiliation": "Independent researcher, USA",
+  "discovered_date": "2026-12-11",
+  "arc": {
+    "n_oppositions": 5,
+    "oppositions": [
+      2013,
+      2015,
+      2017,
+      2024,
+      2025
+    ],
+    "n_obs_itf_included": 12,
+    "n_obs_itf_excluded_contaminated": 1,
+    "n_obs_archival_decam": 3,
+    "n_obs_total": 15,
+    "surveys": [
+      "W84",
+      "T09"
+    ],
+    "arc_days": 4400.01,
+    "arc_years": 12.05,
+    "first_obs_utc": "2013-09-13 03:58:35",
+    "last_obs_utc": "2025-09-30 04:14:58"
+  },
+  "itf_tracklets": [
+    {
+      "trkSub": "D54946",
+      "stn": "W84",
+      "dates": "2013-09-13 to 2013-11-23 (clean 8-obs subset; 9th ITF row 2014-10-22 excluded due to background galaxy blend)",
+      "n_obs_included": 8,
+      "n_obs_wamo_total": 9,
+      "astCat": "UNK",
+      "bands": [
+        "r",
+        "i",
+        "z"
+      ],
+      "wamo_status": "9 rows status='I', iau_desig=null"
+    },
+    {
+      "trkSub": "H441856",
+      "stn": "T09",
+      "dates": "2015-11-06",
+      "n_obs_included": 4,
+      "astCat": "PS1_DR1",
+      "bands": [
+        "z"
+      ],
+      "wamo_status": "4 rows status='I', iau_desig=null"
+    }
+  ],
+  "excluded_observations": {
+    "d54946_itf_row9_2014_10_22": {
+      "mpc80": "     D54946  7C2014 10 22.13827522 49 45.12 +02 03 16.1          23.2 g      W84",
+      "omc_ra_arcsec": 1.121,
+      "omc_dec_arcsec": 0.622,
+      "omc_total_arcsec": 1.282,
+      "reason": "Direct spatial blend with bright static background galaxy in Legacy Survey DR10 (r=16.7 sigma, g=10.0 sigma, z=6.9 sigma), contaminating both centroid and g-band flux; flagged for MPC."
+    },
+    "decam_2024_08_24_i_borderline": {
+      "date_utc": "2024-08-24 08:01:46",
+      "ccd": "S31",
+      "reason": "Borderline single-frame detection (ap_snr ~ 2.7-3.6, broadened FWHM); excluded from astrometric fit. A WCS-aligned 3x90s (270s) co-add on 2024-08-24 yields S/N = 4.0 and is retained only as supplementary visual confirmation."
+    }
+  },
+  "archival_decam_precoveries": [
+    {
+      "date_utc": "2017-09-22 00:09:52",
+      "expnum": 680060,
+      "ccd": "S28",
+      "filter": "z",
+      "exptime_s": 250.0,
+      "ra_icrf_deg": 345.4251385,
+      "dec_icrf_deg": 3.7756118,
+      "ap_snr": 5.1,
+      "mag": 22.8,
+      "omc_total_arcsec": 0.024,
+      "gaia_wcs_n_stars": 71,
+      "gaia_wcs_shift_arcsec": [
+        -0.046,
+        0.036
+      ],
+      "ls_dr10_static_snr": {
+        "r": 1.7,
+        "g": -2.94,
+        "z": -0.19
+      },
+      "cutout": "findings/assets/tno-d54946-h441856/decam-2017-09-22-z-680060-s28.webp"
+    },
+    {
+      "date_utc": "2024-08-26 05:13:36",
+      "expnum": 1321749,
+      "ccd": "S15",
+      "filter": "i",
+      "exptime_s": 90.0,
+      "ra_icrf_deg": 351.9598825,
+      "dec_icrf_deg": 7.4533372,
+      "ap_snr": 7.25,
+      "mag": 23.33,
+      "omc_total_arcsec": 0.0559,
+      "gaia_wcs_n_stars": 48,
+      "gaia_wcs_shift_arcsec": [
+        0.007,
+        0.026
+      ],
+      "ls_dr10_static_snr": {
+        "r": -3.04,
+        "g": -0.68,
+        "z": -0.11
+      },
+      "cutout": "findings/assets/tno-d54946-h441856/decam-2024-08-26-i-1321749-s15.webp",
+      "dr10_reference": "findings/assets/tno-d54946-h441856/dr10-ref-2024-08-26.webp"
+    },
+    {
+      "date_utc": "2025-09-30 04:14:58",
+      "expnum": 1421504,
+      "ccd": "S12",
+      "filter": "i",
+      "exptime_s": 90.0,
+      "ra_icrf_deg": 352.2741525,
+      "dec_icrf_deg": 7.728605,
+      "ap_snr": 6.94,
+      "mag": 23.08,
+      "omc_total_arcsec": 0.0662,
+      "gaia_wcs_n_stars": 64,
+      "gaia_wcs_shift_arcsec": [
+        -0.018,
+        0.017
+      ],
+      "ls_dr10_static_snr": {
+        "r": 0.28,
+        "g": 1.48,
+        "z": 0.8
+      },
+      "cutout": "findings/assets/tno-d54946-h441856/decam-2025-09-30-i-1421504-s12.webp"
+    }
+  ],
+  "orbit_barycentric_j2000_ecliptic": {
+    "epoch_tdb_mjd": 57427.876942,
+    "epoch_tdb_jd": 2457428.376942,
+    "a_au": 43.5896,
+    "sigma_a_au": 0.0061,
+    "e": 0.125567,
+    "sigma_e": 0.000113,
+    "inc_deg": 11.627,
+    "sigma_inc_deg": 0.00014,
+    "node_deg": 297.6563,
+    "peri_deg": 236.8509,
+    "M_deg": 170.7885,
+    "n_deg_per_day": 0.0034270539,
+    "q_au": 38.11616,
+    "Q_au": 49.06303,
+    "period_yr": 287.6,
+    "r_vec_icrs_au": [
+      47.12745328629757,
+      -13.213513449662779,
+      2.4732796145850657
+    ],
+    "v_vec_icrs_aud": [
+      0.0005190378352866014,
+      0.001915417447059147,
+      0.0011647042244651614
+    ]
+  },
+  "orbit_heliocentric_j2000_ecliptic": {
+    "epoch_tdb_mjd": 57427.876942,
+    "epoch_tdb_jd": 2457428.376942,
+    "a_au": 43.42937,
+    "e": 0.129672,
+    "inc_deg": 11.6399,
+    "node_deg": 297.7225,
+    "peri_deg": 236.7237,
+    "M_deg": 170.793,
+    "n_deg_per_day": 0.003443727,
+    "q_au": 37.79778,
+    "Q_au": 49.06096,
+    "period_yr": 286.21
+  },
+  "fit_quality": {
+    "residual_convention": "standard MPC (O - C) in arcseconds",
+    "integrator": "8-planet + Sun Barycentric ICRS DOP853 (rtol=1e-12, atol=1e-13), UTC->TDB, MPC ObsCodes topocentric parallax, 2-pass light-time",
+    "nbody_rms_1d_arcsec": 0.0768,
+    "nbody_rms_2d_arcsec": 0.1086,
+    "nbody_rms_ra_arcsec": 0.0675,
+    "nbody_rms_dec_arcsec": 0.0851,
+    "nbody_max_err_arcsec": 0.1957,
+    "cold_start_holdouts": {
+      "2013": {
+        "n_test": 8,
+        "med_err_as": 0.162,
+        "mean_err_as": 0.154,
+        "max_err_as": 0.222
+      },
+      "2015": {
+        "n_test": 4,
+        "med_err_as": 0.158,
+        "mean_err_as": 0.163,
+        "max_err_as": 0.221
+      },
+      "2017": {
+        "n_test": 1,
+        "med_err_as": 0.053,
+        "mean_err_as": 0.053,
+        "max_err_as": 0.053
+      },
+      "2024": {
+        "n_test": 1,
+        "med_err_as": 0.114,
+        "mean_err_as": 0.114,
+        "max_err_as": 0.114
+      },
+      "2025": {
+        "n_test": 1,
+        "med_err_as": 0.167,
+        "mean_err_as": 0.167,
+        "max_err_as": 0.167
+      }
+    },
+    "photometry_hg_G0p15": {
+      "G": 0.15,
+      "H_median": 6.044,
+      "H_mean": 6.034,
+      "H_std": 0.326,
+      "per_band_median_std": {
+        "i": {
+          "n": 5,
+          "H_median": 6.044,
+          "H_std": 0.198
+        },
+        "r": {
+          "n": 3,
+          "H_median": 6.145,
+          "H_std": 0.42
+        },
+        "z": {
+          "n": 7,
+          "H_median": 5.969,
+          "H_std": 0.324
+        }
+      },
+      "est_diameter_km_pV_0p20_to_0p04": [
+        183.7,
+        410.8
+      ]
+    }
+  },
+  "controls_and_validation": {
+    "nbody_vs_jpl_horizons_11yr_rms_arcsec": {
+      "2017_HT119": 0.00163,
+      "2015_NT61": 0.00186
+    },
+    "shifted_orbit_null_control": {
+      "false_positives": 0,
+      "trials": 36
+    }
+  },
+  "novelty_gate_2026_12_11": {
+    "mpc_wamo": "PASS: D54946 W84 (9 rows 'I', iau_desig=null); H441856 T09 (4 rows 'I', iau_desig=null)",
+    "imcce_skybot_180arcsec": "PASS: 0 matching TNOs across 2013, 2015, 2018, 2024, 2025",
+    "gaia_dr3_5arcsec": "PASS: 0 background stars across all archival DECam epochs",
+    "mpc_mpcorb_1598841": "PASS: 0 matches within 15 arcmin across all epochs",
+    "mpc_cometels_983": "PASS: 0 matches",
+    "orbitsift_407_gct": "PASS: 0 matches",
+    "zenodo_and_arxiv": "PASS: 0 matches",
+    "skydex_catalog": "PASS: 0 matches across all published SkyDex findings"
+  },
+  "recovery_ephemeris_2026_2028_geocentric_500": [
+    {
+      "date_utc": "2026-09-15",
+      "ra_deg": 353.40355,
+      "dec_deg": 8.33124,
+      "r_au": 49.053,
+      "delta_au": 48.067,
+      "phase_deg": 0.24,
+      "V_est_hg": 22.97
+    },
+    {
+      "date_utc": "2026-10-15",
+      "ra_deg": 352.93126,
+      "dec_deg": 8.11431,
+      "r_au": 49.052,
+      "delta_au": 48.158,
+      "phase_deg": 0.52,
+      "V_est_hg": 23.01
+    },
+    {
+      "date_utc": "2026-11-15",
+      "ra_deg": 352.59615,
+      "dec_deg": 7.89875,
+      "r_au": 49.052,
+      "delta_au": 48.499,
+      "phase_deg": 0.96,
+      "V_est_hg": 23.08
+    },
+    {
+      "date_utc": "2027-09-15",
+      "ra_deg": 354.28746,
+      "dec_deg": 8.82493,
+      "r_au": 49.044,
+      "delta_au": 48.061,
+      "phase_deg": 0.25,
+      "V_est_hg": 22.97
+    },
+    {
+      "date_utc": "2027-10-15",
+      "ra_deg": 353.81178,
+      "dec_deg": 8.60838,
+      "r_au": 49.043,
+      "delta_au": 48.14,
+      "phase_deg": 0.5,
+      "V_est_hg": 23.01
+    },
+    {
+      "date_utc": "2028-09-15",
+      "ra_deg": 355.15701,
+      "dec_deg": 9.30988,
+      "r_au": 49.033,
+      "delta_au": 48.051,
+      "phase_deg": 0.26,
+      "V_est_hg": 22.97
+    }
+  ]
+}
