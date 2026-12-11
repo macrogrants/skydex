@@ -1,0 +1,21 @@
+difference fluxes (nJy): f062 1748+-21 f087 1413+-25 f106 1085+-25 f129 761+-27 f158 506+-30 f184 362+-43 f213 229+-73
+power law f_nu ~ lambda^(-1.06 +- 0.03) (weighted, filters with gained flux above 2 sigma: f062,f087,f106,f129,f158,f184,f213)
+blackbody at z=0.00: T = 13500 K (chi2 10.3 for 5 dof; delta chi2 < 4: 11500-16000 K)
+blackbody at z=0.47: T = 19500 K (chi2 10.3 for 5 dof; delta chi2 < 4: 17000-23500 K)
+z = 0.370 (modulus 41.49, flat LCDM H0 70 Om 0.3): gained F062 flux 23.29 AB -> M = -17.85 at rest wavelength 0.45 um (K term 2.5 log(1+z) = 0.34 included); 1 arcsec = 5.12 kpc
+z = 0.467 (modulus 42.08, flat LCDM H0 70 Om 0.3): gained F062 flux 23.29 AB -> M = -18.37 at rest wavelength 0.42 um (K term 2.5 log(1+z) = 0.42 included); 1 arcsec = 5.88 kpc
+z = 0.560 (modulus 42.56, flat LCDM H0 70 Om 0.3): gained F062 flux 23.29 AB -> M = -18.78 at rest wavelength 0.40 um (K term 2.5 log(1+z) = 0.48 included); 1 arcsec = 6.47 kpc
+
+supernova templates against the 7 gained fluxes (amplitude, phase, redshift and shape/host dust free; 'ok' = peak M_B inside the class range):
+  Ia   best any luminosity: chi2 0.6 (n=7) salt3-nir z=0.20 phase -8 d M_B(peak) -17.5
+       best with class luminosity: chi2 1.4 (n=7) salt3-nir z=0.47 phase -9 d M_B(peak) -19.8 {'x1': np.float64(-2.0), 'c': np.float64(-0.2)}; acceptable (p>0.05 for n-3 dof) at z = [np.float64(0.3), np.float64(0.37), np.float64(0.47), np.float64(0.56), np.float64(0.65), np.float64(0.8)], phases -13 to -4 d
+       at the host photometric redshift (0.37, 0.47, 0.56): best chi2 1.4 (n=7) salt3-nir z=0.47 phase -9 d M_B(peak) -19.8; with class luminosity and p>0.05: z [np.float64(0.37), np.float64(0.47), np.float64(0.56)], phases -13 to -4 d, M_B -20.4 to -18.6
+  II   best any luminosity: chi2 9.3 (n=7) nugent-sn2p z=0.02 phase +1 d M_B(peak) -18.0
+       best with class luminosity: chi2 9.3 (n=7) nugent-sn2p z=0.02 phase +1 d M_B(peak) -18.0 {'hostebv': np.float64(0.15)}; acceptable (p>0.05 for n-3 dof) at z = [np.float64(0.02)], phases +1 to +1 d
+       at the host photometric redshift (0.37, 0.47, 0.56): best chi2 11.8 (n=7) nugent-sn2p z=0.56 phase +0 d M_B(peak) -44.4; with class luminosity and p>0.05: none (best with class luminosity: chi2 159.4)
+  IIn  best any luminosity: chi2 9.2 (n=7) nugent-sn2n z=0.02 phase +3 d M_B(peak) -15.1
+       best with class luminosity: chi2 9.2 (n=7) nugent-sn2n z=0.02 phase +2 d M_B(peak) -16.1 {'hostebv': np.float64(0.15)}; acceptable (p>0.05 for n-3 dof) at z = [np.float64(0.02), np.float64(0.05)], phases +1 to +2 d
+       at the host photometric redshift (0.37, 0.47, 0.56): best chi2 10.1 (n=7) nugent-sn2n z=0.56 phase +6 d M_B(peak) -19.3; with class luminosity and p>0.05: none (best with class luminosity: chi2 10.1)
+  SE   best any luminosity: chi2 11.7 (n=7) nugent-sn1bc z=0.15 phase +16 d M_B(peak) -16.6
+       best with class luminosity: chi2 11.7 (n=7) nugent-sn1bc z=0.15 phase +16 d M_B(peak) -16.6 {'hostebv': np.float64(0.0)}; acceptable (p>0.05 for n-3 dof) at z = none, phases -
+       at the host photometric redshift (0.37, 0.47, 0.56): best chi2 32.5 (n=7) nugent-sn1bc z=0.37 phase +11 d M_B(peak) -18.3; with class luminosity and p>0.05: none (best with class luminosity: chi2 32.5)
