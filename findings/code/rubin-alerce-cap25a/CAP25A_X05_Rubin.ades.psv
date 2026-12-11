@@ -1,0 +1,35 @@
+# version=2022
+# observatory
+! mpcCode X05
+! name Vera C. Rubin Observatory
+# submitter
+! name A. C. Yazici
+# observers
+! name Vera C. Rubin Observatory LSST Operations Team
+# measurers
+! name Vera C. Rubin Observatory Alert Production Pipeline
+# telescope
+! name Simonyi Survey Telescope
+! design Reflector
+! aperture 8.4
+! fRatio 1.23
+! detector CCD
+# comment
+! line Public Rubin DIA alert detections served by the ALeRCE TAP service, linked as CAP25A.
+! line obsSubID is the Rubin diaSource id (ALeRCE measurement_id).
+! line Times are UTC, converted from the alert TAI midpoint (-37 s).
+! line ra, dec are the alert values to 9 decimals.
+! line rmsRA = raErr*cos(dec), rmsDec = decErr, from the alert, in arcsec.
+! line mag = 31.4 - 2.5 log10(psfFlux/nJy); rmsMag = 1.0857*psfFluxErr/psfFlux.
+! line logSNR is log10 of the alert snr.
+! line Posted for Skydex review only. Not submitted to the MPC.
+
+permID |provID |trkSub  |obsSubID           |mode|stn |obsTime                 |ra           |dec          |rmsRA |rmsDec|astCat |mag   |rmsMag|band|photCat |logSNR|notes
+       |       |CAP25A  |170591507890307674 | CCD|X05 |2026-06-27T06:26:48.900Z|314.180512587|-17.191569626|0.0225|0.0242|Gaia3  |22.316| 0.064|  Lz|LSST2502| 1.201|     
+       |       |CAP25A  |170591514869629152 | CCD|X05 |2026-06-27T07:07:31.059Z|314.179862232|-17.191764408|0.0331|0.0301|Gaia3  |22.405| 0.063|  Li|LSST2502| 1.228|     
+       |       |CAP25A  |170635502303052131 | CCD|X05 |2026-07-07T07:47:38.346Z|313.927655539|-17.271918386|0.0369|0.0380|Gaia3  |22.291| 0.062|  Li|LSST2502| 1.236|     
+       |       |CAP25A  |170635502531641800 | CCD|X05 |2026-07-07T07:48:58.293Z|313.927637360|-17.271947506|0.0295|0.0304|Gaia3  |22.372| 0.054|  Li|LSST2502| 1.299|     
+       |       |CAP25A  |170635509282374016 | CCD|X05 |2026-07-07T08:24:51.602Z|313.926962628|-17.272138649|0.0415|0.0408|Gaia3  |22.177| 0.071|  Lz|LSST2502| 1.169|     
+       |       |CAP25A  |170635509510963573 | CCD|X05 |2026-07-07T08:26:15.287Z|313.926918130|-17.272158958|0.0509|0.0555|Gaia3  |22.210| 0.079|  Lz|LSST2502| 1.130|     
+       |       |CAP25A  |170666254205976590 | CCD|X05 |2026-07-14T05:17:40.511Z|313.734996315|-17.332180089|0.0451|0.0399|Gaia3  |22.822| 0.066|  Lr|LSST2502| 1.215|     
+       |       |CAP25A  |170666261185298454 | CCD|X05 |2026-07-14T05:54:57.669Z|313.734212757|-17.332422117|0.0325|0.0348|Gaia3  |22.283| 0.060|  Li|LSST2502| 1.259|     
