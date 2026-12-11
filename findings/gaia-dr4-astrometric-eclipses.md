@@ -891,7 +891,7 @@ All 139 new systems, by Gaia period. Depth × n is the median depth and number o
 - **Next eclipses.** The TESS ephemerides in `results.json` predict future eclipses for ground-based follow-up.
 
 ## Reproduce
-`python3 findings/code/gaia-dr4-astrometric-eclipses/analyze.py` (numpy, scipy, astropy, astroquery, requests, pandas, matplotlib). It downloads everything from MAST, the ESA Gaia TAP, VizieR, SIMBAD and ExoFOP (about 1.3 GB of light curves; set `ECL_CACHE` to keep them) and writes `results.json`, `eclipses.csv`, `catalog.csv`, `plot_points.json` and `eclipses.png`. The search stage that chose the 328 inputs is documented in `search_stage/README.md`.
+`python3 findings/code/gaia-dr4-astrometric-eclipses/analyze.py` (numpy, scipy, astropy, astroquery, requests, pandas, matplotlib). It downloads everything from MAST, the ESA Gaia TAP, VizieR, SIMBAD and ExoFOP (about 1.3 GB of light curves; set `ECL_CACHE` to keep them) and writes `results.json`, `eclipses.csv`, `catalog.csv`, `plot_points.json` and `eclipses.png` (the figure above is that PNG as WebP). The search stage that chose the 328 inputs is documented in `search_stage/README.md`.
 
 ## Corrections
 None yet.
