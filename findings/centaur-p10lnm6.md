@@ -22,6 +22,7 @@ identifiers:
   - "P10JgAJ F51"
   - "P116nWW F51"
   - "C07YYP5 V00"
+  - "doi:10.5281/zenodo.25095864"
 images:
   fov_arcsec: 25.2
   scale_label: '25.2" DECam single-epoch stamps (North up, East left, 0.262"/px) vs. matched Legacy DR10 deep stack'
@@ -98,7 +99,7 @@ reproduce:
       label: "8-planet DOP853 N-body astrometric residuals in standard MPC (O - C) convention with H-G photometry"
     - path: findings/code/centaur-p10lnm6/summary.json
       label: "Machine-readable orbital elements, holdout tests, DECam confirmation receipts, novelty gate, and 2026-2028 ephemeris"
-  repo: null
+  repo: "https://github.com/nnnvs/planet-hunt/tree/5890fe5"
   data_inputs: "Public MPC Isolated Tracklet File (itf.txt.gz, 8,882,954 parsed ground observations), MPCORB.DAT.gz (1,598,841 orbits), Distant.txt (9,551 orbits), CometEls.txt (983 comets), ObsCodes.html, and public Legacy Survey DR10 DECam single-epoch exposure panels and deep stacks."
 credit:
   observed_by: "Original survey observers at Pan-STARRS 1 (F51), Bok 90\" Telescope / Spacewatch (V00), and CTIO Blanco 4 m / DECam (W84)"
@@ -118,7 +119,7 @@ known_check:
     - "OrbitSift catalog (arXiv:2611.14330v4, all 407 GCT orbits)"
     - "Zenodo, arXiv, and Skydex catalog full-repository scan"
   result: "No match in any catalog or literature source on 2026-12-11. All 19/19 ITF observations remain unlinked (status='I', iau_desig=null) in live MPC WAMO; 0 IMCCE SkyBoT hits across all 4 oppositions (180\"); 0 Gaia DR3 background stars across all 8 epochs (5\"); 0 hits in MPCORB, Distant, CometEls, OrbitSift, Zenodo, arXiv, and Skydex."
-reported_to: "not yet"
+reported_to: "Zenodo preprint doi:10.5281/zenodo.25095864 (2026-12-11)"
 ---
 
 ## Evidence
@@ -212,6 +213,9 @@ High (quantitative controls plus independent out-of-sample visual confirmation).
 
 Run `python3 findings/code/centaur-p10lnm6/verify.py` (Python 3 standard library only). The script parses `WHOLE_ITF_CEN01_mpc80.txt`, `WHOLE_ITF_CEN01_ades.psv`, `nbody_residuals.csv`, `summary.json`, and `findings/centaur-p10lnm6.md` directly and checks 19/19 MPC-80 ↔ ADES coordinate and `astCat` parity, recomputes `(O - C)` RMS (`0.1821"`) and max residual (`0.2898"`), verifies Keplerian element consistency (`a, e, q, Q, n, P`), recomputes `H = 12.50 ± 0.23` (median `12.45`), and checks exact parity of `viewer_data.el` and `viewer_data.obs_jd`.
 
+- **Preprint & Code:** Zenodo preprint [https://doi.org/10.5281/zenodo.25095864](https://doi.org/10.5281/zenodo.25095864) · Pinned code repository [https://github.com/nnnvs/planet-hunt/tree/5890fe5](https://github.com/nnnvs/planet-hunt/tree/5890fe5).
+
 ## Corrections
 
 - `2026-12-11`: Initial Skydex submission.
+- `2026-12-11`: linked published Zenodo preprint (`doi:10.5281/zenodo.25095864`) and pinned repository commit (`5890fe5`).
