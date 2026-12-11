@@ -55,6 +55,9 @@ summary_rows:
   - label: independent confirmation
     value: "none"
     dim: "archival velocities are neutral; imaging cannot reach it"
+  - label: system context
+    value: "water ice in the outer ring (JWST, 2025)"
+    dim: "found earlier, beyond about 90 au, 28 times farther out; no link to the candidate is claimed"
 
 viewer_data: {}
 
