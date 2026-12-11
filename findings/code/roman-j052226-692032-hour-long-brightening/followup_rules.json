@@ -1,0 +1,93 @@
+{
+ "_status": "DECLARED 2026-12-11T18:28Z, before any follow-up test was run. Already seen at that time (from the search and first vetting): catalogue PSF / 0.2 arcsec aperture light curves, 25x25 pixel difference stacks (event / out of event), a two-halves difference-centroid statistic (0.305 pix, 95th percentile of its null), program-1006 catalogue magnitudes. Nothing below had been computed.",
+ "targets": {
+  "c46793": {
+   "det": "wfi04",
+   "date": 1,
+   "sid": 46793,
+   "ra": 80.61218233006753,
+   "dec": -69.34243333972438,
+   "tasks": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ]
+  },
+  "c8186": {
+   "det": "wfi09",
+   "date": 1,
+   "sid": 8186,
+   "ra": 80.38931032214948,
+   "dec": -69.15781562177874,
+   "tasks": [
+    1,
+    2,
+    3
+   ]
+  },
+  "c11128": {
+   "det": "wfi18",
+   "date": 1,
+   "sid": 11128,
+   "ra": 79.61746750179762,
+   "dec": -69.88102738731322,
+   "tasks": [
+    1,
+    2,
+    3
+   ]
+  }
+ },
+ "controls": "Control stars: catalogued stars in the same 121x121 pixel cutout (same exposures, same detector region), |F146 - F146_target| <= 0.5 mag (widened to 1.0 if fewer than 3), at least 20 pixels from the cutout edge, nearest catalogued neighbour >= 0.5 arcsec, not blind-flagged variable; the 4 closest in magnitude are used. Chosen by this rule in code, not by eye.",
+ "T1_mover": {
+  "window": "event window W = 1.5 x FWHM of the search fit, centred on the fitted peak; 6 equal time bins",
+  "reference": "difference images against out-of-event exposures (|t - t0| > 4.5 h for hourly stacks, model excess < 10% of peak otherwise) with the same dither step, integer shifts only",
+  "a_centroid_drift": "Position of the difference light in each bin from a 2-D Gaussian fit (fixed width measured on bright stars) to the bin's mean difference image, relative to the star's registered position. Straight lines x(t), y(t) fitted to the 6 bins, errors from bootstrap over exposures. D = fitted displacement across W. MOVER-LIKE if D >= 0.10 arcsec and D >= 3 sigma_D. STATIONARY if D < 3 sigma_D. DECISIVE against a mover only if D + 3 sigma_D < 0.5 x D_needed, where D_needed is the displacement of the synthetic mover whose rate reproduces the observed duration, and only if the synthetic mover is itself flagged MOVER-LIKE in every control star and the synthetic stationary brightening is flagged STATIONARY in every control star.",
+  "b_aperture_growth": "Difference-flux light curves in circular apertures of radius 0.1, 0.2, 0.4, 0.8 arcsec (my pixel photometry) and catalogue PSF flux; each fitted with a symmetric generalised Gaussian a*exp(-|t-t0|^p / w^p) (p free in 1.5-10) on a flat baseline; FWHM = 2 w (ln 2)^(1/p), errors from bootstrap. MOVER-LIKE if FWHM(0.8)/FWHM(0.1) >= 1.5 at >= 3 sigma. SAME-SHAPE (as expected for a brightening of the star) if every FWHM ratio to the 0.2 arcsec aperture is within 3 sigma of 1 and the 0.4/0.2 and 0.8/0.2 ratios are < 1.25. Otherwise INCONCLUSIVE.",
+  "c_hourly_stacks": "Eight 1-hour difference stacks from t0-4 h to t0+4 h in the 121-pixel (13.3 arcsec) cutout; PSF-matched significance map; peaks >= 5 sigma listed. MOVER-LIKE if at least two of the six bins not containing the event show a >= 5 sigma positive point source farther than 0.25 arcsec from the star whose positions are consistent (residual < 0.2 arcsec) with one straight constant-rate track passing within 0.3 arcsec of the star at t0. Sources at catalogued star positions (variable neighbours) are listed but do not count unless they move.",
+  "d_injection": "Synthetic mover: point source built from a bright isolated star of the same cutout and exposure, total flux equal to the measured peak difference flux of the event corrected to total, moving on a straight line through the control star (impact 0 and 0.1 arcsec) at the rate for which its flux measured in the PSF-like 0.1 arcsec aperture has the event's FWHM. Synthetic stationary brightening: same source at the control star position with the fitted time profile of the event. Both run through tests a, b, c.",
+  "verdict": "(a) moving object is EXCLUDED at the needed rate if a is DECISIVE and b is SAME-SHAPE and c is not MOVER-LIKE; SUPPORTED if a or b is MOVER-LIKE and the synthetic stationary brightening is not; otherwise UNDETERMINED. The largest rate excluded at 3 sigma is (D + 3 sigma_D) / W.",
+  "addendum_2026-12-11T18:50Z": "Added before any test result was computed or viewed (only the pointing table had been printed). Reason: a reference image that is mis-registered by delta pixels biases the first moment of a difference image by (F_star/dF)*delta, about 8.5*delta here, so (1) every reference image is a weighted combination of out-of-event exposures (integer shifts) with weights constrained so that the mean sub-pixel offset from the target exposure is zero in x and y (cancels the first-order dipole); (2) an additional test a2_direct_centroid is run: Gaussian-fit centroid of the star in the DIRECT image of each exposure minus the same weighted combination of the centroids of its reference exposures, binned and line-fitted exactly as in a; a point source of flux dF at offset s pulls this centroid by about s*dF/(F+dF). a2 uses the same MOVER-LIKE / STATIONARY / DECISIVE rules with D and D_needed measured on the direct-image centroid. (3) the catalogue PSF-fit position offsets (dx, dy of the search matrices) are reported in the same bins as a third version, a3; a3 cannot be injection-tested and is descriptive only. The verdict rule uses a decisive result from a OR a2 (both are reported); if a and a2 disagree the result is UNDETERMINED."
+ },
+ "T2_source": {
+  "forced_photometry": "Aperture (r = 0.22 arcsec = 2 pix) forced photometry at the locally registered position in every exposure of every Roman program and filter covering it; zero point per exposure from catalogued stars in the same cutout; per-filter weighted mean with the standard error from the exposure-to-exposure scatter; a band counts as DETECTED if mean/error >= 5, otherwise the 3-sigma upper limit is quoted. The same measurement at the positions of the control stars and at 8 empty positions validates the errors.",
+  "sed_fit": "Models: (i) LMC star at distance modulus 18.5 with free A_V: intrinsic colours taken from the median locus of the field stars in Roman's own bands at the de-reddened F146, extinction curve fixed (Cardelli-like, R_V = 3.1, evaluated at band pivot wavelengths); (ii) foreground dwarf: template colours M0-T8 (synthetic Roman photometry of standard spectra if they can be obtained, otherwise published JHK-type colour relations and said so), free distance. Error floor 0.05 mag per band. A model is EXCLUDED if its chi2 exceeds the best model's by >= 25 and its reduced chi2 is > 3; otherwise ALLOWED.",
+  "extended": "Concentration c = flux(r<=1 pix)/flux(r<=3 pix) on the F146 stack compared with the distribution for control stars: POINT-LIKE if within 3 robust sigma; a galaxy is then excluded only above the half-light radius at which a synthetic broadened source fails the same test.",
+  "proper_motion": "Offsets of the catalogued position from the 1018 date-B reference position after local re-registration with stars within 40 arcsec, per Roman epoch group; external earlier-epoch position if any detection exists. Motion is DETECTED if >= 3 sigma. A foreground dwarf is not excluded by a null unless the 3-sigma upper limit is below 10 mas/yr."
+ },
+ "T3_repeat": {
+  "series": "1018 date A and date B at pixel level; every exposure of other programs from the forced photometry",
+  "scatter": "ANOMALOUS if the robust rms of the target in a series is above the 97.5th percentile of the control stars (similar magnitude, same exposures); else NORMAL.",
+  "other_pulse": "continuous series: matched filter with the event's fitted profile, a second pulse is CLAIMED at S/N >= 5; sparse series: any exposure with excess >= 4 sigma (sigma = control-star scatter in that filter) and >= 50% of the event amplitude.",
+  "period_exclusion": "A period P is EXCLUDED if for some integer n != 0 the pulse centre t0 + n P falls where the event profile would have given >= 5 sigma in a continuous series, or >= 4 sigma in at least one sparse exposure. Reported as excluded fraction of periods per decade from 0.05 to 1000 days."
+ },
+ "T4_models": "Limb-darkened finite-source point lens (linear limb darkening, coefficient prior uniform 0-0.7), free blend fraction in (0,1], sampled by MCMC; generic symmetric pulses (generalised Gaussian, trapezoid). Two models are called INDISTINGUISHABLE if their chi2 differ by < 9 for equal numbers of parameters (or delta BIC < 10 otherwise).",
+ "T5_instrument": "For exposures inside the event window versus outside: background, pointing offsets and rotation terms of the frame registration, PSF-width proxy, guide-star quantities if present in the image metadata, jump-flag fraction. FLAGGED if the in-event mean differs from the out-of-event mean by > 3 standard errors AND by more than the 5th-95th percentile range of 1-hour running means elsewhere in the night. Neighbours within 5 arcsec and every star on the detector brighter than F146 = 19: FLAGGED if the event profile is present with |S/N| >= 5.",
+ "final_verdict_options": [
+  "moving object",
+  "instrumental",
+  "real event on a foreground dwarf",
+  "real event on an LMC star",
+  "undetermined"
+ ],
+ "controls_addendum": "Implementation detail fixed before running: control stars must also be at least 15 pixels from the target.",
+ "addenda_2": {
+  "utc": "2026-12-11T19:04:40Z",
+  "context": "Written after the first complete run of 13_fu_mover.py on c46793 had been seen (tests a, a2, b, c on target and controls). Changes below are therefore post hoc and are reported as such.",
+  "implementation_fixes": [
+   "Pixels flagged DO_NOT_USE/saturated/dead/other-bad (and NaN pixels) are masked in target and reference images before differencing: the >=5 sigma peaks of the first hourly stacks were flagged hot pixels following the dither.",
+   "Aperture sums on control stars were all NaN in the first run (masked cutout border multiplied by zero weight); fixed. An aperture sum is now accepted when the masked pixels carry < 5% of the aperture weight and none lies within 1.5 pixels of the centre (masked difference pixels count as zero).",
+   "Control stars: if fewer than 3 stars within 1.0 mag exist in the cutout the magnitude half-width is widened to 1.5, then 2.5 mag (recorded per target).",
+   "Empirical PSF star for injections may be as faint as F146 = 20.8 (the c46793 cutout has no isolated star brighter than 20)."
+  ],
+  "T1_c2": {
+   "reason": "Test c as declared flagged the NULL control stars as MOVER-LIKE (dozens of residual peaks pair up into chance tracks), so it cannot discriminate. c2 replaces the pairing by a shift-and-stack and is fixed here before it is computed on anything.",
+   "statistic": "Difference images against references farther than 4.5 h from t0. For straight tracks through the star at t0 (impact parameter -0.1, 0, +0.1 arcsec; direction every 10 deg; rate 0.5, 0.71, 1, 1.41, 2 x the needed rate) the PSF-matched flux is read at the predicted position in every exposure with 0.75 W < |t - t0| <= 4 h; F = median over exposures, sigma = 1.2533 x 1.4826 x MAD / sqrt(n).",
+   "rule": "MOVER-LIKE if any track has F/sigma >= 5 and F >= 0.5 x the event's peak excess flux. VALID if every synthetic mover is MOVER-LIKE and no null control and no stationary injection is. If valid and the target is not MOVER-LIKE, c2 EXCLUDES a constant-brightness mover of >= 50% of the event flux at 0.5-2 x the needed rate.",
+   "overall": "Overall T1 verdict as declared (a decisive, b SAME-SHAPE, c not MOVER-LIKE) is reported unchanged; a second line reports the verdict with c2 in place of c."
+  }
+ }
+}

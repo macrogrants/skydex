@@ -1,0 +1,48 @@
+{
+ "target": "wfi04 sid 46793",
+ "ra": 80.61218233006753,
+ "dec": -69.34243333972438,
+ "field_of_view_arcsec": 9.0,
+ "pixels": 512,
+ "arcsec_per_output_pixel": 0.017578125,
+ "orientation": "north up, east left",
+ "filter": "F146",
+ "program": 1018,
+ "detector_pa_note": "resampled from the detector frame with a cubic spline; native pixel 0.11 arcsec",
+ "event_centre_utc": "2026-11-30T11:07:54.181",
+ "event_fwhm_h": 0.8780008459113513,
+ "images": [
+  {
+   "file": "direct_baseline.webp",
+   "bytes": 10434,
+   "quality": 90,
+   "stretch_min_nJy_per_pix": -19.0584774017334,
+   "stretch_max_nJy_per_pix": 1065.17236328125,
+   "description": "mean of 557 out-of-event exposures (baseline direct image); own linear stretch"
+  },
+  {
+   "file": "diff_in_event.webp",
+   "bytes": 19290,
+   "quality": 90,
+   "stretch_min_nJy_per_pix": -9.941047511131778,
+   "stretch_max_nJy_per_pix": 33.13682503710592,
+   "description": "mean difference image of the 27 exposures within +-FWHM/2 of the event centre; references: out-of-event exposures at matched dither phase"
+  },
+  {
+   "file": "diff_out_of_event.webp",
+   "bytes": 19876,
+   "quality": 90,
+   "stretch_min_nJy_per_pix": -9.941047511131778,
+   "stretch_max_nJy_per_pix": 33.13682503710592,
+   "description": "mean difference image of 27 exposures centred 3.0 h after the event (same number, same reference construction, same stretch as the in-event difference)"
+  }
+ ],
+ "lightcurve": {
+  "file": "lightcurve.csv",
+  "n": 648,
+  "psf": "catalogue PSF flux / common-mode term / out-of-event median",
+  "aperture": "pixel-level aperture r = 2 pix (0.22 arcsec) on the cutouts / common-mode / out-of-event median",
+  "psf_err_empirical": "robust scatter of the out-of-event ratios",
+  "plot_series": "plot_series.json: [hours since first exposure (2026-11-29T23:23 UTC), flux excess = ratio - 1, error]"
+ }
+}
