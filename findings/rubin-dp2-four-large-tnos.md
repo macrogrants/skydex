@@ -14,7 +14,45 @@ discovered_date: '2026-11-14'
 viewer: solar-orbit
 coords: {ra_deg: 353.8639, dec_deg: -19.0665, epoch_mjd: 61002.06947}
 identifiers: [DP2-V001, JW3575, AP3575, GCT0335, RG01, DP2-V004, JW3578, AP3243, DP2-U001, JWU001, AP3612, Rubin-C, JWLCK, AP3260, RL00k8M, GCT0069]
-images: {cutout: null, fov_arcsec: 60, survey: auto}
+images:
+  cutouts:
+  - src: findings/assets/rubin-dp2-four-large-tnos/v001-2014-07-03-r.webp
+    label: "DP2-V001 · DECam r · 2014-07-03"
+    crosshair: [0.499, 0.498]
+  - src: findings/assets/rubin-dp2-four-large-tnos/v001-2015-08-19-r.webp
+    label: "DP2-V001 · DECam r · 2015-08-19"
+    crosshair: [0.498, 0.501]
+  - src: findings/assets/rubin-dp2-four-large-tnos/v001-2015-08-24-r.webp
+    label: "DP2-V001 · DECam r · 2015-08-24"
+    crosshair: [0.499, 0.500]
+  - src: findings/assets/rubin-dp2-four-large-tnos/rg01-2006-09-19-gri.webp
+    label: "RG01 · SDSS g+r+i · 2006-09-19"
+    crosshair: [0.503, 0.507]
+  - src: findings/assets/rubin-dp2-four-large-tnos/rg01-2018-08-09-r.webp
+    label: "RG01 · DECam r · 2018-08-09"
+    crosshair: [0.499, 0.498]
+  - src: findings/assets/rubin-dp2-four-large-tnos/rg01-2020-11-13-vr.webp
+    label: "RG01 · DECam VR · 2020-11-13"
+    crosshair: [0.498, 0.500]
+  - src: findings/assets/rubin-dp2-four-large-tnos/u001-2019-02-01-vr.webp
+    label: "DP2-U001 · DECam VR · 2019-02-01"
+    crosshair: [0.500, 0.501]
+  - src: findings/assets/rubin-dp2-four-large-tnos/u001-2021-01-21-r.webp
+    label: "DP2-U001 · DECam r · 2021-01-21"
+    crosshair: [0.500, 0.501]
+  - src: findings/assets/rubin-dp2-four-large-tnos/u001-2023-12-24-i.webp
+    label: "DP2-U001 · DECam i · 2023-12-24"
+    crosshair: [0.499, 0.500]
+  - src: findings/assets/rubin-dp2-four-large-tnos/rubin-c-2008-08-06-r.webp
+    label: "Rubin-C · CFHT MegaCam r · 2008-08-06"
+    crosshair: [0.505, 0.505]
+  - src: findings/assets/rubin-dp2-four-large-tnos/rubin-c-2008-08-08-r.webp
+    label: "Rubin-C · CFHT MegaCam r · 2008-08-08"
+    crosshair: [0.505, 0.501]
+  - src: findings/assets/rubin-dp2-four-large-tnos/rubin-c-2018-09-07-r.webp
+    label: "Rubin-C · DECam r · 2018-09-07"
+    crosshair: [0.503, 0.500]
+  fov_arcsec: 40
 summary_rows:
 - {label: objects, value: '4 TNO candidates, 52–60 AU', dim: 'Rubin DP2 plus DECam, Pan-STARRS1, SDSS, VST and CFHT archives'}
 - {label: sizes, value: ~426 · 390 · 390 · 309 km, dim: '68%: 327–562 · 294–532 · 296–531 · 242–429 km'}
@@ -87,10 +125,11 @@ reproduce:
   - {path: findings/code/rubin-dp2-four-large-tnos/archival_astrometry.csv, label: 'All public archival positions used (DECam, Pan-STARRS1, SDSS, VST, CFHT) with fit residuals'}
   - {path: findings/code/rubin-dp2-four-large-tnos/rubin_dp2_detection_ids.csv, label: 'Rubin DP2 detections used: epoch, band and source id only (DP2 is proprietary)'}
   - {path: findings/code/rubin-dp2-four-large-tnos/known_check_2026-12-11.json, label: Known-object screens of 2026-12-11 with controls}
+  - {path: findings/code/rubin-dp2-four-large-tnos/cutouts.csv, label: 'Source frame, program, detection S/N and offset for each cutout'}
   repo: null
   data_inputs: Rubin DP2 dp2.Source and dp2.DiaSource (data-rights holders); NOIRLab Source Catalog DR2 and DECam InstCal images; Pan-STARRS1 DR2; SDSS DR18; VST ATLAS DR4; CFHT MegaCam (CADC)
 credit: {observed_by: NSF-DOE Vera C. Rubin Observatory; DECam on the Blanco 4 m (NOIRLab/CTIO); Pan-STARRS1; SDSS; ESO VST (ATLAS); CFHT MegaCam, measured_by: 'Rubin LSST Science Pipelines (X05); NOIRLab Source Catalog DR2, Pan-STARRS1 DR2, SDSS DR18 and VST ATLAS DR4 catalogues; Joshua Wolk, Will DePue, Luke Farritor (DECam and CFHT image positions)', found_by: 'Joshua Wolk, Will DePue, Luke Farritor (Macrogrants)'}
-data: {survey: Rubin DP2 + DECam + Pan-STARRS1 + SDSS + VST ATLAS + CFHT, release: 'DP2 (data-rights holders); public NOIRLab, MAST, SDSS, ESO and CADC archives', usage_rules: 'DP2 is proprietary: no Rubin pixels and no per-detection Rubin astrometry are shown, only epochs, source ids and derived quantities. All archival positions are from public data.'}
+data: {survey: Rubin DP2 + DECam + Pan-STARRS1 + SDSS + VST ATLAS + CFHT, release: 'DP2 (data-rights holders); public NOIRLab, MAST, SDSS, ESO and CADC archives', usage_rules: 'DP2 is proprietary: no Rubin pixels and no per-detection Rubin astrometry are shown, only epochs, source ids and derived quantities. All archival positions are from public data, and the cutouts are public DECam, CFHT and SDSS images.'}
 known_check:
   date: '2026-12-11'
   sources: ['MPC Distant.txt of 2026-12-11 (9,554 orbits)', 'Live MPC orbit table via Rubin ppdb.mpc_orbits (8,520 orbits with q > 12 au)', 'MPC ITF of 2026-12-11 (8,953,532 observations)', JPL sb_ident, MPC WAMO, IMCCE SkyBoT (Skydex check), Skydex findings and catalogues]
@@ -117,6 +156,8 @@ Each object was linked in Rubin Data Preview 2 (DP2) and then found in public ar
 - DP2-V001 matches GCT0335 in Gioele Cerati's `gct-archive-407-tnos` catalogue (posted 2026-12-10; the entry gives 2026-10-30 as its discovery date). That row has 16 observations on 12 nights, 2014 to 2025. a, e and i agree to the digits quoted (58.41 AU, 0.4024, 14.986°); the node and argument of perihelion differ by 0.2° and 0.4°, about what heliocentric against barycentric elements gives. Its astrometry is not among the published files, so the match rests on the orbit.
 - Rubin-C is RL00k8M as linked by Advait Paliwal through eight DECam detections of 2014 to 2024 (`rl00k8m`, dated 2026-12-02, posted 2026-12-09 and withdrawn by its author the same day pending MPC clearance), and GCT0069 in the Cerati catalogue.
 - Our own dates: Rubin-C's archival positions went to the MPC on 2026-11-05; DP2-V001 was linked and traced to 2014 on 2026-11-14 and sent on 2026-11-17.
+
+**Cutouts.** The 12 cutouts are single public exposures, 40 arcsec across, north up and east left, centred on the measured position (three per object; the SDSS one is the sum of the g, r and i frames). Each has a source within 0.3 arcsec of that position, at S/N 7 to 49. The CFHT frames' header coordinates were about 17 arcsec off and were refit to Gaia DR3 stars (rms 0.06 to 0.08 arcsec) before cutting; the source is at each night's position (S/N 9 and 10) and absent from the other night's position, 91 arcsec away (S/N 2). Programs: DECam 2014A-0157, 2014B-0404, 2015B-0191, 2018B-0122, 2019A-0305, 2020B-0241 and 2020B-0300; CFHT 08BC04; SDSS run 6372. Frames, PIs and measurements are in `cutouts.csv`.
 
 We found no match for RG01 or DP2-U001 among 386 findings, 652 catalogue orbits and 5,367 published observation rows on Skydex.
 
@@ -158,6 +199,7 @@ High that each is one real body: three to eight oppositions on one orbit, with p
 
 ## Open questions
 - **MPC status.** We sent 43 positions for these four between 2026-11-05 and 2026-11-20 (52 rows: the nine CFHT positions went twice, under 568 and then T14 as the MPC asked). Submissions: `2026-11-05T08:04:12.871_0000CIqt`, `2026-11-17T11:55:43.172_0000CKy2`, `2026-11-17T11:55:56.907_0000CKy3`, `2026-11-20T15:37:15.631_0000CLUO`, `2026-11-20T22:31:33.721_0000CLVs`. On 2026-12-11 the MPC's WAMO service lists every row as deleted; the same query returns our rows for 2017 HT119 and 2022 TW58 as published. On their own, the Rubin rows of DP2-V001, RG01 and DP2-U001 fail Rubin's archival-linkage rules (`rubin-sarc-check` v0.13.0), and the archival rows were sent without a program code.
+- DP2-V001's orbit has not been refit with mid-exposure DECam times (see Corrections); the change is expected to be small.
 - A second modern opposition. As of 2026-12-11 Rubin's public alert database has no difference imaging on DP2-V001's 2026 path.
 - Measured colours and albedos; all four sizes rest on assumed colours.
 - Whether DP2-U001 is resonant: in 60 clones of the 2015 to 2026 orbit integrated for 50 Myr, none librates in the 2:1. This has not been checked independently.
@@ -169,3 +211,5 @@ Known-object check, 2026-12-11. In MPC Distant.txt the nearest orbit on any obse
 
 ## Corrections
 - 2026-12-11: first posting.
+- 2026-12-11: added 12 detection cutouts from public DECam, CFHT and SDSS images. Until now the page showed one automatic sky image at DP2-V001's 2025 position, which does not show the object. No measurement changed.
+- 2026-12-11: the 43 DECam times of DP2-V001 in `archival_astrometry.csv` are exposure start times, as given by the NOIRLab Source Catalog, 45 to 80 s before mid-exposure; each row now says so. The DECam and CFHT times we measured ourselves for the other three objects are mid-exposure (checked against the headers of eleven frames); DP2-U001's one catalogue row, of 2013-03-11, has not been checked. For DP2-V001 this shifts the positions by at most about 0.05 arcsec along its track, against a fit rms of 0.11 arcsec. Its orbit has not been refit.
