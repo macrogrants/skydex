@@ -1,0 +1,16 @@
+difference fluxes (nJy): f062 843+-35 f087 864+-48 f106 798+-39 f129 671+-72 f158 488+-98 f184 446+-123 f213 465+-153
+power law f_nu ~ lambda^-0.29 (weighted, 0.62-2.1 um)
+blackbody at z=0.0036: T = 7000 K (chi2 0.8 for 5 dof; delta chi2 < 1: 6500-7250 K; delta chi2 < 4: 6250-7750 K); line emission (H-alpha lies in F062) is not modelled
+distance 8.0 Mpc (modulus 29.52): M(F062) = -5.43 from the difference flux (-5.39 from the direct flux); projected distance from the nucleus (147.3 arcsec) 5.7 kpc
+distance 14.5 Mpc (modulus 30.81): M(F062) = -6.72 from the difference flux (-6.68 from the direct flux); projected distance from the nucleus (147.3 arcsec) 10.4 kpc
+distance 18.6 Mpc (modulus 31.35): M(F062) = -7.26 from the difference flux (-7.22 from the direct flux); projected distance from the nucleus (147.3 arcsec) 13.3 kpc
+
+supernova templates against the 7 difference fluxes (amplitude, phase, redshift and shape/host dust free; 'ok' = peak M_B inside the class range):
+  Ia   best any luminosity: chi2 2.7 (n=7) salt3-nir z=0.80 phase -11 d M_B(peak) -20.8
+       best with class luminosity: chi2 3.8 (n=7) salt3-nir z=0.65 phase -7 d M_B(peak) -19.2 {'x1': np.float64(0.0), 'c': np.float64(0.0)}; acceptable (p>0.05 for n-3 dof) at z = [np.float64(0.2), np.float64(0.3), np.float64(0.4), np.float64(0.5), np.float64(0.65), np.float64(0.8)], phases -16 to -4 d
+  II   best any luminosity: chi2 0.2 (n=6) v19-2013ej-corr z=0.95 phase -7 d M_B(peak) -19.5
+       best with class luminosity: chi2 1.7 (n=7) nugent-sn2l z=0.10 phase +15 d M_B(peak) -14.5 {'hostebv': np.float64(0.0)}; acceptable (p>0.05 for n-3 dof) at z = [np.float64(0.02), np.float64(0.05), np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.3), np.float64(0.4), np.float64(0.5), np.float64(0.8), np.float64(0.95)], phases -17 to +18 d
+  IIn  best any luminosity: chi2 0.5 (n=5) v19-2010al-corr z=0.80 phase -3 d M_B(peak) -19.6
+       best with class luminosity: chi2 0.5 (n=5) v19-2010al-corr z=0.80 phase -3 d M_B(peak) -19.6 {'hostebv': np.float64(0.0)}; acceptable (p>0.05 for n-3 dof) at z = [np.float64(0.05), np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.3), np.float64(0.4), np.float64(0.5), np.float64(0.65), np.float64(0.8), np.float64(0.95), np.float64(1.1), np.float64(1.25), np.float64(1.4)], phases -9 to +19 d
+  SE   best any luminosity: chi2 0.9 (n=5) v19-1993j-corr z=0.80 phase -2 d M_B(peak) -22.1
+       best with class luminosity: chi2 2.6 (n=7) nugent-hyper z=0.30 phase +1 d M_B(peak) -19.1 {'hostebv': np.float64(0.15)}; acceptable (p>0.05 for n-3 dof) at z = [np.float64(0.05), np.float64(0.1), np.float64(0.15), np.float64(0.2), np.float64(0.3), np.float64(0.4), np.float64(0.5), np.float64(0.8)], phases -17 to +7 d
