@@ -36,7 +36,7 @@ images:
   - src: findings/assets/euclid-dr1-interacting-galaxy-candidates/g373.webp
     label: g373 · galaxy with a long faint tidal tail (partly over a masked strip) · Euclid H/Y/VIS · 12" field
   - src: findings/assets/euclid-dr1-interacting-galaxy-candidates/g460.webp
-    label: 'g460 · three red nuclei in one envelope: multiple merger · Euclid H/Y/VIS · 12" field'
+    label: 'g460 "the Croissant" · three red nuclei in one envelope: multiple merger · Euclid H/Y/VIS · 12" field'
   cutout_label: Euclid DR1 MER H/Y/VIS colour, PSF-matched, asinh stretch (N up, E left)
   fov_arcsec: 17.400000000000002
   scale_label: field width in each label
@@ -56,6 +56,7 @@ identifiers:
 - Euclid DR1 J033917.633-564455.70
 - Euclid DR1 J034643.624-481104.51
 - Euclid DR1 J035919.939-482405.19
+- the Croissant (nickname for g460, Euclid DR1 J035919.939-482405.19)
 summary_rows:
 - label: candidates
   value: 11 interacting / merging galaxies
@@ -3231,3 +3232,5 @@ specific new candidates and the method, not a rare class of object.
 
 ## Corrections
 - 2026-12-10: first posted.
+- 2026-12-11: added the informal nickname "the Croissant" for g460 (Euclid DR1 J035919.939-482405.19), after its
+  crescent shape. No data or claims changed.
