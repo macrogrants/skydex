@@ -8,7 +8,7 @@ claim_type: new discovery
 status: candidate
 kind: variable-star-candidates
 moving: false
-discoverer: "Ruturaj Bhosale (@RUTURAJROCks) with Claude (Anthropic)"
+discoverer: "Ruturaj Bhosale (@RUTURAJROCks)"
 discovered_date: "2026-12-12"
 viewer: data-plot
 
@@ -120,7 +120,7 @@ reproduce:
 credit:
   observed_by: "NASA Roman Space Telescope (WFI), commissioning program 1054, PI T. Barclay"
   measured_by: "STScI Roman pipeline L4 source catalogs (PSF photometry); pixel checks by the submitter"
-  found_by: "Ruturaj Bhosale with a Claude (Anthropic) agent pipeline"
+  found_by: "Ruturaj Bhosale"
 
 data:
   survey: "Roman Space Telescope WFI"
@@ -188,5 +188,7 @@ Nothing physical is claimed. A 5-hour window cannot pin down periods longer than
 
 ## Reproduce
 `python3 findings/code/roman-1054-bulge-ir-variables/recompute.py` recomputes the statistics and both controls from `lightcurves.csv`. The full pipeline (catalog download, cross-match, controls, canaried known-object checks, pixel stamps) is in the submitter's `roman-agent` code.
+
+**Full dataset:** https://huggingface.co/datasets/RUTURAJROCks/roman-1054-bulge-ir-variables holds what is too large to attach here: variability statistics for all 15,781 stars that passed the quality cuts and their 693,338 per-exposure measurements (CC-BY-4.0), so the search, controls and false-positive estimate can be re-run on the whole field.
 
 ## Corrections
