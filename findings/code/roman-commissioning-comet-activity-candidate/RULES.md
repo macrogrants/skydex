@@ -204,7 +204,7 @@ the test is still run on the first detection exposure.
   staged limits <=95 files, <4 MB total, <=500 KB/file, <=150 KB/image,
   short_description <=120 chars. Credit defaults per AGENTS_COMMON:
   discoverer "@pmcao, Anna Cao, Alex Cao"; found_by "@pmcao, Anna Cao
-  and Alex Cao, with Claude (AI agents)"; measured_by "@pmcao, Anna
+  and Alex Cao, with Muse Ember 1.1 (AI agent)"; measured_by "@pmcao, Anna
   Cao and Alex Cao, with the analysis carried out by Claude (AI
   agents) on the public products".
 

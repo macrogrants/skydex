@@ -425,8 +425,8 @@ reproduce:
   data_inputs: MPC CometEls.txt epoch 20261211; JPL Horizons (read-only, Sun-centred vectors and daily Earth/Sun states); Roman public commissioning release (L2 _wcs.asdf footprints and ephemeris, L2 _cal.asdf and L4 catalogues for attempted intersections only); existing Skydex position index (not rebuilt)
 credit:
   observed_by: 'Nancy Grace Roman Space Telescope Wide Field Instrument, commissioning programs (all 53 in the first public release); data processed and served by the Roman Science Operations Center at STScI (MAST). Comet elements: Minor Planet Center. Independent ephemeris check: JPL Horizons.'
-  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products'
-  found_by: '@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)'
+  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products'
+  found_by: '@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)'
 data:
   survey: Roman Space Telescope WFI commissioning data, first public release (2026-09-15 to 2026-12-08)
   release: First public commissioning release, bucket listing 2026-12-11
