@@ -1,0 +1,196 @@
+ULTRACOOL-DWARF SEARCH IN THE ROMAN COMMISSIONING RELEASE: RULES FIXED BEFORE ANY CANDIDATE WAS LISTED
+Written 2026-12-12 01:10 UTC (2026-12-11 19:10 local). Machine-readable thresholds: RULES.json. Code: code/ucd/.
+What had been looked at when this was written: the release-wide visit index (which fields have which filters); the column list,
+row counts, flag frequencies and the magnitude at S/N 5 of three per-exposure catalogues of program 1062 (F062, F129, F184);
+the log of the master-catalogue build of program 1062 (object counts only); the synthetic colours of the templates
+(work/ucd/synth/, see below); the published synthetic Roman photometry of Sanghi et al. 2024; file lists and counts of the
+known-object catalogues. No colour-selected object, no cutout and no Roman-minus-Euclid displacement had been looked at.
+The known T7 dwarf WISEA J035231.80-491059.4 had NOT been looked up in the Roman catalogue; it is a blind control.
+Amendments go at the bottom with time and reason, and say whether they came after seeing results.
+
+0. SCOPE
+   Target: T and Y dwarfs (methane-bearing: about T4 and later), which have a colour signature in the Roman filters that no
+   contaminant template reproduces. Late-L and early-T dwarfs (L5-T3) are NOT selected by these rules: their Roman colours
+   (F129-F158 = +0.2..+0.55, F106-F129 = 0.4..0.65, F087-F106 = 1.4..1.8 AB) are shared by reddened stars and by compact red
+   galaxies at z = 1-3, so a colour search would rest on proper motion, which the 2-year Euclid baseline gives only for
+   objects bright enough to be in the Euclid Q1 ultracool catalogues already. If time allows, a separate late-L branch is
+   defined in an amendment before it is run.
+   Fields (all with F087 or F062 on the blue side and F106, F129, F158, F184 across the water/methane bands):
+     edfs1062    program 1062, six filters, 16 exposures of 307 s (F184 408 s) per filter on two dates; inside Euclid Deep Field South
+     s1020_p00..p08   program 1020 stares, seven filters, 4 exposures of 307 s per filter (p04: 8), |b| = 31-58 deg
+     s1020_p09..p18   program 1020, seven filters, 2 exposures of 120 s per filter, b = -33..-50 deg
+     n1089_p00   program 1089 (NGC 1433 field), seven filters, 60 s exposures
+     p1084_p00   program 1084 (deep field at RA 264.4, Dec +73.1), F087/F106/F129/F158/F184, 294 s exposures
+   Not searched: COSMOS program 1049 (F062 and F158 only: no Roman colour selection possible; used only as a pixel-level
+   control if time allows), the LMC, M13, bulge, Orion and Galactic-plane programs (crowded or reddened), programs with
+   single exposures of 66 s or less in fewer than five filters, program 1023 and 1007/1043 (no catalogues cached; low
+   Galactic latitude for 1007/1043).
+
+1. TEMPLATE COLOURS (computed before the rules; work/ucd/synth/)
+   Filter curves: Roman WFI effective areas, mean of the 18 detectors (Roman_effarea_v8_SCAnn_20240301.ecsv,
+   RomanSpaceTelescope/roman-technical-information on GitHub); other filters from the SVO Filter Profile Service.
+   Dwarfs: 1864 SpeX Prism Library spectra, M5-T8 plus the 30 standards M0-T9 (as distributed with SPLAT, GitHub); ATMO 2020
+   models 200-2000 K (SVO theory server) for the Y regime and for F062, WISE and IRAC; BT-Settl CIFIST for warm dwarfs.
+   Cross-check: median colours per type agree with the published Roman synthetic photometry of Sanghi et al. 2024
+   (Zenodo 10.5281/zenodo.11199779) within 0.13 mag (F106-F129 is 0.03-0.13 bluer here; other colours within 0.12).
+   Median AB colours used for the thresholds (SpeX; F087-F106, F106-F129, F129-F158, F158-F184, F129-F184):
+     M5-M9   0.82..1.18   0.29..0.40   +0.11..+0.18   -0.06..-0.01   +0.05..+0.19
+     L0-L9   1.25..1.49   0.45..0.66   +0.22..+0.56   -0.01..+0.16   +0.21..+0.74
+     T0-T3   1.57..1.84   0.38..0.47   +0.39..+0.04   -0.11..-0.42   +0.30..-0.46
+     T4      2.07         0.46         -0.18          -0.46          -0.62
+     T5-T8   2.07..2.44   0.49..0.56   -0.36..-0.48   -0.58..-1.02   -0.93..-1.51
+     ATMO 2020 350-600 K (Y and latest T): 1.2..2.8, 0.08..0.87, -0.27..-1.06, -1.6..-3.7; F062-F087 > 4 for every T and Y model
+   Contaminant templates (same filters): M dwarfs (SpeX), reddened stars (M0/M3/M6 standards, BT-Settl 3000-4000 K and
+   5000/10000 K blackbodies behind A_V = 0-14, Fitzpatrick 1999 law), galaxies (the 12 EAZY FSPS templates
+   tweak_fsps_QSF_12_v3 at z = 0-9 in steps of 0.05, extra A_V = 0-3, Madau 1995 IGM with a full Gunn-Peterson trough at
+   z >= 6), quasars (Selsing et al. 2016 composite at z = 4.5-9, A_V = 0-1).
+
+2. STAGE A: CATALOGUE SELECTION (11_select.py; master catalogue = L4 per-exposure catalogue rows linked within 0.15 arcsec)
+   P1 catalogue detection in each of F106, F129 and F158
+   P2 detections at >= 2 distinct detector positions (different detector, or more than 16 pixels apart)
+   P3 combined PSF-flux S/N in F129 >= 10
+   P4 never two catalogue rows in one exposure (no unresolved pair / duplicate)
+   P5 every detection >= 10 pixels from a detector edge
+   K1 F129 - F158 < -0.10                (T4 and later; M and L dwarfs are > +0.1)
+   K2 0.0 < F106 - F129 < 1.2
+   V1 reject if detected in F087 with F087 - F106 < 1.4
+   V2 reject if detected in F062 with F062 - F106 < 3.5
+   V3 reject if detected in F184 with F129 - F184 > -0.25
+   C1 the position must have been observed in F087 and in F184 (so that a missing detection means something)
+   No cut on the pipeline's image flags (a past search here lost known objects to the OTHER_BAD_PIXEL flag); the flag
+   fraction is recorded. No star/galaxy class is required at this stage.
+
+3. STAGE B: PIXELS (20_forced.py, 21_assess.py) for every stage-A survivor
+   Forced aperture photometry (r = 0.2 and 0.4 arcsec) at the master position in every exposure of every filter covering it,
+   on the L2 images, scaled per image to the catalogue PSF-flux scale with catalogue stars; noise from the local sky annulus.
+   Per filter: inverse-variance mean over exposures. The same at 8 displaced blank positions per candidate (control d).
+   B1 forced S/N(F129) >= 8
+   B2 >= 2 single exposures with forced S/N >= 3 in F106, F129 or F158, at distinct detector positions, in >= 2 filters
+   B3 forced S/N(F062) < 3 where F062 was observed
+   B4 SED fit in flux space to all Roman filters (5% error floor): the best template overall is of class T/Y (SpeX T0-T9 or an
+      ATMO 2020 model at <= 1300 K) and its reduced chi-square is <= 3
+   B5 chi-square of the best template outside the T/Y class (M and L dwarfs, reddened stars, galaxies, quasars) exceeds that
+      of the best T/Y template by >= 9
+   B6 point-like where it can be told: the flux ratio (r = 0.2 arcsec)/(r = 0.4 arcsec), combined over F106, F129 and F158, is
+      not below the value for stars in the same images by more than max(3 sigma, 0.10). The tolerance grows with the
+      measurement error, so a faint dwarf is never rejected for lacking a star class (the proper-motion search lost the
+      known T7 dwarf by demanding a Euclid star class that does not exist for objects faint in VIS); an object whose
+      ratio error exceeds 0.10 is kept and labelled "morphology undetermined".
+   B7 cutouts in every filter and exposure looked at: rejected if the signal is a cosmic ray, a persistence image, a
+      diffraction spike, a ghost, a detector-edge or bad-pixel feature, or a blend; the reason is recorded. Solar System
+      objects: the position must agree within 0.15 arcsec across all exposures (they span 2-3 hours per date and, in
+      program 1062, two dates 12 days apart).
+   Type: range of SpeX T types (or ATMO temperatures) with chi-square within 4 of the minimum. Distance: from the F129 flux and
+   the absolute F129 magnitude of that type range (Sanghi et al. 2024 synthetic photometry with parallaxes, field objects).
+
+4. SECOND EVIDENCE
+   a. Proper motion (program 1062, Euclid Q1 MER catalogue, epoch 2024-09-06/07, baseline 2.07-2.10 yr): nearest Euclid source
+      within 1.0 arcsec; local frame from up to 40 Roman-extended, Euclid-matched (0.3 arcsec) galaxies within 90 arcsec
+      (>= 10), 3-sigma-clipped mean; error = scatter of those galaxies' residuals in the same Euclid detection class and
+      flux bin, plus the tie error. Reported for every candidate with a counterpart; called significant at >= 3 sigma. Other
+      fields: Legacy Surveys DR10, VHS, CatWISE/unWISE where the candidate is bright enough, same rule.
+   b. SED over Roman plus external bands (Euclid Y/J/H, VISTA, DECam z, W1/W2) refitted with the same templates.
+   c. Variability between Roman dates is not used as evidence.
+
+5. CONTROLS
+   a. Known ultracool dwarfs in the footprints (SIMBAD, UltracoolSheet v2.0, Zerjal+ 2026 Euclid Q1 list, dal Ponte+ 2023 and
+      Carnero Rosell+ 2019 DES lists): recovered or missed by stage A and stage B, with reasons.
+   b. Noise control: objects passing P1-P5 but failing the colour/veto cuts, perturbed by their catalogue errors; expected
+      number scattered into the selection.
+   c. Known contaminants through the same cuts: Gaia/Euclid stars, late-M and L dwarfs of the Zerjal+ list, SIMBAD galaxies
+      and quasars.
+   d. Displaced positions: stage B at 8 blank positions per candidate.
+   e. Completeness: point sources with template T-dwarf colours added to the forced photometry at the displaced positions
+      (aperture photometry is linear, so adding a known flux to a blank-sky measurement equals injecting a scaled star),
+      catalogue detection emulated with the detection probability against forced S/N measured on real objects in the same
+      images; stage A and stage B applied; completeness against F129 magnitude and type.
+   f. Expected number from a published local space density and an exponential disc, calculation shown.
+
+6. NOVELTY CHECKS for survivors: SIMBAD, Gaia DR3, CatWISE2020, UltracoolSheet, the Euclid Q1 ultracool catalogues, DES lists,
+   the Skydex index (refreshed), the proper-motion agent's lists. An object in a Euclid Q1 ultracool catalogue is a
+   confirmation, not a discovery.
+
+AMENDMENTS
+
+1. 2026-12-12 01:25 UTC. AFTER SEEING RESULTS (catalogue-level only; no cutout or individual faint candidate had been inspected).
+   What was seen: stage A as written above gave 300 objects in edfs1062, and control (b) said 289.5 +/- 16.2 of that number are
+   expected from photometric noise alone (objects near the K1 boundary scattered across it). 190 of the 300 are fainter than
+   F129 = 26.3, with a median colour significance of 0.3 sigma. Also seen at this point: the known T7 dwarf is in the list
+   (the brightest entry, 2.2 arcsec from its WISE-epoch catalogue position), and the 12 brightest rows of the list (names,
+   magnitudes, detection counts) were printed.
+   Change: new stage-A rule K1s: the colour F129-F158 must be below the K1 threshold (-0.10) by at least 2 times its own
+   catalogue error. Thresholds of all other rules unchanged. The original list is kept as stageA_candidates_prereg.csv /
+   stageA_cutflow_prereg.txt. Reason: purity, and the cost of pixel work (each image is a 70 MB download).
+   Cost: completeness falls at the faint end; it is measured by the injection test, which applies K1s.
+
+2. 2026-12-12 02:00 UTC. AFTER SEEING RESULTS (a positive control, in a code test on the first tenth of the forced photometry).
+   What was seen: the known T7 dwarf (F129 = 19.4) is itself detected in F062 (33.9 +/- 7.4 nJy in two exposures; the catalogue
+   has a row for it in one F062 exposure), 7.2 mag fainter than in F106. Rule B3 as written ("forced S/N(F062) < 3") rejects it:
+   the rule wrongly assumed a T dwarf can never be detected in F062, which is false for a bright one.
+   Change: B3 now rejects only an object whose F062 flux exceeds, by 3 sigma or more, the F062 flux of an object with
+   F062-F106 = 3.5 (the same colour threshold as stage-A rule V2). For objects fainter than about F106 = 24 this is the same
+   as the original rule. No other rule changed. Nothing else in the partial output was used.
+   Also at this point (not a rule change): displaced control positions that coincide with a catalogued object are excluded
+   from control (d) and counted separately; and the per-candidate displaced positions were changed from 8 to 16 (9-14 arcsec)
+   to serve as noise realisations for the completeness test.
+   Technical change, 01:45 UTC: only the detector rows around each target are downloaded instead of whole images, and the flux
+   scale uses the catalogue's own aperture fluxes (checked against whole-image results on 85 images: my r = 0.2 arcsec sums
+   are 0.985 of the catalogue's, scatter 2 per cent). Reason: download volume.
+
+3. 2026-12-12 02:50 UTC. AFTER SEEING RESULTS (the full stage-B table of edfs1062 had been printed; no cutout of a faint candidate
+   had been looked at).
+   What was seen: 36 of 59 stage-A candidates pass B1-B6; 0 of 908 displaced blank positions do. The known T7 dwarf fails B4:
+   reduced chi-square 5.6 against its best template, of which about 20 of the chi-square of 27.9 comes from F062, where it is
+   detected at 5.7 sigma (27.6 mag, F062-F106 = 7.7) while the SpeX templates were given zero F062 flux (the spectra stop at
+   0.65 micron) and the best ATMO model predicts a quarter of the observed flux.
+   Change: in the SED fit, a T/Y or L5-and-later template is allowed any F062 flux between zero and the flux of an object with
+   F062-F106 = 6.0 (1.7 mag bluer than the one T dwarf measured here); only an F062 flux outside that range adds to
+   chi-square. Contaminant templates are unchanged. The table before the change is kept as stageB_b1_before_amendment3.csv and
+   the objects whose outcome changed are listed in the report.
+
+4. 2026-12-12 03:15 UTC. Cost limits on the pixel stage, decided BEFORE any stage-B measurement of the two fields concerned
+   (their stage-A counts and noise controls had been seen: n1089_p00 118 candidates against 25.1 +/- 6.0 expected from noise;
+   p1084_p00 435 against about 518).
+   n1089_p00 has 285 exposures (5,011 detector images holding a candidate, about 55 MB each over a link of about 11 MB/s).
+   Its pixel stage uses a subset: per filter, the earliest exposure at each distinct pointing, first 5 pointings in time order
+   (35 exposures). Rules B1-B6 are applied unchanged to this subset, so B1 (forced S/N(F129) >= 8) is met only by candidates
+   about 2 to 3 times brighter than the stage-A limit of that field; candidates failing B1 there are "not verified", not
+   rejected. The injection test of that field uses the same subset and therefore describes the pixel stage, not the catalogue.
+   p1084_p00 (no F062; stage A consistent with noise alone) gets no pixel stage; its stage-A list is reported as such.
+
+NOTE on the completeness emulation, 2026-12-12 04:40 UTC (not a selection rule; no candidate's outcome depends on it).
+Seen first: the injection test of s1020_p10 (six stage-A candidates) gave half completeness at F129 = 22.5, two
+magnitudes brighter than s1020_p09 with the same exposures. Cause: the probability that the L4 catalogue has a row for an
+object, as a function of forced S/N, is measured per field on calibration objects near the stage-A candidates; with six
+candidates the curve had no bins at low S/N (P = 0.5 at S/N 47 instead of 4.9 to 5.6 in every other field).
+Change: for a filter whose own curve has fewer than 8 bins below S/N 12, 22_completeness.py uses the curve pooled over
+the other fields (median per S/N bin). Fields already run with their own curve are not rerun unless they meet this
+condition (nep_p00 does, for F129, and was rerun). The tables made before the change are kept as
+s1020_p10/completeness_b1_before_pooling.csv and nep_p00/completeness_b1_before_pooling.csv.
+
+AMENDMENT 5, 2026-12-12 04:45 UTC (cost limit; decided before any stage-B table of the fields concerned was made).
+The machine ceiling was lowered twice during the run (workers start only while the 1-minute load is below 28, then 27),
+and the forced photometry of the remaining fields is waiting at that gate. Rule: the fields whose pixel stage (forced
+photometry, assessment, visual check, latent test, catalogue checks) is not complete when the draft is otherwise ready
+are reported as stage A only: their candidates are "not verified", not rejected, and nothing is claimed from them.
+Fields concerned at the time of writing: s1020_p12 to s1020_p18 and n1089_p00 (no stage-B table exists for any of them).
+Rules B1 to B7 are unchanged.
+
+AMENDMENT 6, 2026-12-12 04:45 UTC (new required test, added AFTER the stage-B lists of 15 fields had been seen; it can
+only remove candidates). Reason: a rule issued for all searches of this project at 04:30 UTC: a star that saturates a
+detector pixel leaves a latent image there in the following exposures, and with equal dither steps such latents fall on
+one sky position at two detector positions in every filter of a visit, so rule B2 does not exclude them.
+Rule B8 (37_latent.py): for every exposure and detector in which a kept candidate was measured, the up to four
+exposures taken before it on the telescope (any program, filter or target, started less than 120 min earlier) are
+examined on the same detector; a pair is flagged if a catalogue source or a Gaia DR3 star lies within 8 px of the
+candidate's pixel and its predicted latent (star AB + 9.8 mag one exposure later, + 1.8 mag for each further exposure;
+Gaia stars taken as AB = G - 2) is brighter than the candidate's F129 magnitude + 2.5. A candidate is kept only if its
+single-exposure detections (forced S/N >= 3) with no flagged and no uncheckable predecessor satisfy rule B2 by
+themselves (two exposures, two different detector cells, two filters). Candidates failing B8 are listed as rejected
+with the reason. The thresholds were written here before the test was run on any field except s1020_p10 (two
+candidates, code test, nothing flagged).
+
+AMENDMENT 5 APPLIED, 2026-12-12 05:01 UTC. In the 35 minutes after the ceiling was lowered the load gate opened for
+only a few workers. The forced photometry of s1020_p13 (queued, not started) and of s1020_p14 to s1020_p18 and n1089_p00
+(not queued) was cancelled; no image of these fields was read for stage B and no stage-B table exists for them. They
+are reported as stage A only. s1020_p12 had finished its forced photometry at 04:53 UTC and stays in the pixel stage.

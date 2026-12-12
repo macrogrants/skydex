@@ -1,0 +1,159 @@
+Minor files of this entry, concatenated to stay under the Skydex file-count limit. Each file follows a line '### <original name>'.
+
+### gate.sh
+#!/bin/sh
+# Start one single-threaded worker under the machine rules of 2026-12-12 (ceiling of 32 cores, set about 04:45 UTC):
+#   * only while the 1-minute load is below 27 (nothing is started at or above that; the test is repeated every 30 s),
+#   * only while fewer than 6 of this search's python workers are running,
+#   * one start at a time: a lock directory serialises the gates and is held for 20 s after the test, so that several
+#     gates launched together cannot all pass on the same load reading.
+# Earlier versions of this gate: load below 50 and at most 10 workers (until 03:45 UTC), load below 28 and at most 10
+# workers (03:45 to about 04:45 UTC).
+# The worker runs under nice -n 19 ionice -c3; its numeric libraries are single-threaded (set in ucdlib.py before numpy).
+# usage: sh code/ucd/gate.sh <logfile> <command...>
+log="$1"; shift
+lock="$(dirname "$log")/.gate_lock"
+while :; do
+  if mkdir "$lock" 2>/dev/null; then
+    while :; do
+      l=$(cut -d' ' -f1 /proc/loadavg | cut -d. -f1)
+      n=$(ps -u "$(id -u)" -o args= | grep -c '^[^ ]*python[^ ]* code/ucd/')
+      [ "$l" -lt 27 ] && [ "$n" -lt 6 ] && break
+      touch "$lock"; sleep 30
+    done
+    ( sleep 20; rmdir "$lock" 2>/dev/null ) &
+    break
+  fi
+  # a lock left by a killed gate is removed after 15 minutes without a touch
+  [ -n "$(find "$lock" -maxdepth 0 -mmin +15 2>/dev/null)" ] && rmdir "$lock" 2>/dev/null
+  sleep 7
+done
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 exec nice -n 19 ionice -c3 "$@" > "$log" 2>&1
+
+### 10_batch.sh
+#!/bin/sh
+# Build master catalogues for a list of fields one after another (one worker). usage: sh 10_batch.sh <field> [<field> ...]
+# A field name must have a list work/ucd/lists/<field>.txt (from 09_pointings.py). Waits for the 1-minute load to be below 50.
+cd "$(dirname "$0")/../.." || exit 1
+for f in "$@"; do
+  while [ "$(cut -d' ' -f1 /proc/loadavg | cut -d. -f1)" -ge 50 ]; do sleep 60; done
+  nice -n 19 ionice -c3 .venv/bin/python code/ucd/10_master.py "$f" --list "work/ucd/lists/$f.txt" $EXTRA > "work/ucd/logs/10_master_$f.log" 2>&1
+done
+
+### 11_batch.sh
+#!/bin/sh
+# Stage A selection for a list of fields, one after another (one worker), each start gated on the machine load.
+# usage: sh code/ucd/11_batch.sh <field> [<field> ...]
+cd "$(dirname "$0")/../.." || exit 1
+for f in "$@"; do
+  [ -f "work/ucd/$f/master.parquet" ] || { echo "no master for $f"; continue; }
+  sh code/ucd/gate.sh "work/ucd/logs/11_select_$f.log" .venv/bin/python code/ucd/11_select.py "$f" --noise-mc 20
+done
+
+### 20_launch.sh
+#!/bin/sh
+# Launch forced-photometry workers (one process each, each start gated on the machine load).
+# usage: sh code/ucd/20_launch.sh <field> <candidates.csv> <tag> <n_workers> <worker_index> [<worker_index> ...]
+cd "$(dirname "$0")/../.." || exit 1
+f="$1"; c="$2"; t="$3"; nw="$4"; shift 4
+for k in "$@"; do
+  nohup sh code/ucd/gate.sh "work/ucd/logs/20_forced_${f}_${t}_$k.log" .venv/bin/python code/ucd/20_forced.py "$f" "$c" "$t" "$k" "$nw" > /dev/null 2>&1 &
+done
+
+### 20_fields.sh
+#!/bin/sh
+# Stage B forced photometry for a list of fields, one field after another, 5 workers per field (2 connections each to the
+# public bucket: 10 concurrent requests in all). Each worker start is gated on the machine load (gate.sh).
+# usage: sh code/ucd/20_fields.sh <tag> <field> [<field> ...]
+cd "$(dirname "$0")/../.." || exit 1
+t="$1"; shift
+for f in "$@"; do
+  c="work/ucd/$f/stageA_candidates.csv"
+  [ -f "$c" ] && [ "$(wc -l < "$c")" -gt 1 ] || { echo "$f: no candidates"; continue; }
+  for k in 0 1 2 3 4; do
+    sh code/ucd/gate.sh "work/ucd/logs/20_forced_${f}_${t}_$k.log" .venv/bin/python code/ucd/20_forced.py "$f" "$c" "$t" "$k" 5 &
+  done
+  wait
+  echo "$f done: $(grep -h '^done' work/ucd/logs/20_forced_${f}_${t}_*.log | tr '\n' ' ')"
+done
+
+### 20_chain.sh
+#!/bin/sh
+# Wait for the program-1062 forced photometry to finish, then run stage B for the other fields in order of depth.
+cd "$(dirname "$0")/../.." || exit 1
+until [ "$(grep -l '^done' work/ucd/logs/20_forced_edfs1062_b1_?.log 2>/dev/null | wc -l)" -ge 5 ]; do sleep 30; done
+sh code/ucd/20_fields.sh b1 s1020_p04 s1020_p06 s1020_p08 s1020_p00 s1020_p01 s1020_p02 s1020_p03 s1020_p05 s1020_p07 nep_p00 nep_p01 \
+   s1020_p09 s1020_p10 s1020_p11 s1020_p12 s1020_p13 s1020_p14 s1020_p15 s1020_p16 s1020_p17 s1020_p18 > work/ucd/logs/20_chain.log 2>&1
+
+### 20_chain2.sh
+#!/bin/sh
+# After the first chain (PID given) has ended, run stage B forced photometry for the program-1089 pointing on the
+# pointing subset of amendment 4 (5 pointings per filter), 5 workers.
+cd "$(dirname "$0")/../.." || exit 1
+while kill -0 "$1" 2>/dev/null; do sleep 30; done
+f=n1089_p00; c=work/ucd/$f/stageA_candidates.csv
+for k in 0 1 2 3 4; do
+  sh code/ucd/gate.sh "work/ucd/logs/20_forced_${f}_b1_$k.log" .venv/bin/python code/ucd/20_forced.py "$f" "$c" b1 "$k" 5 --pointings 5 &
+done
+wait
+echo "$f done: $(grep -h '^done' work/ucd/logs/20_forced_${f}_b1_*.log | tr '\n' ' ')" > work/ucd/logs/20_chain2.log
+
+### 21_field.sh
+#!/bin/sh
+# Stage B assessment and visual-check pages for one or more fields (tag b1), one field at a time. Both are short single
+# steps (seconds to a minute, one process, nice 19), which the machine rules exempt from the load gate; before 2026-12-12
+# 04:26 UTC they were started through gate.sh like the workers.
+cd "$(dirname "$0")/../.." || exit 1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+for f in "$@"; do
+  [ "$(grep -l '^done' work/ucd/logs/20_forced_${f}_b1_?.log 2>/dev/null | wc -l)" -ge 5 ] || { echo "$f: forced photometry not finished"; continue; }
+  nice -n 19 ionice -c3 .venv/bin/python code/ucd/21_assess.py $f b1 > work/ucd/logs/21_assess_$f.log 2>&1
+  nice -n 19 ionice -c3 .venv/bin/python code/ucd/24_montage.py $f b1 > work/ucd/logs/24_montage_$f.log 2>&1
+  cat work/ucd/$f/stageB_b1_summary.txt; tail -1 work/ucd/logs/24_montage_$f.log
+done
+
+### 21_follow.sh
+#!/bin/sh
+# Assess each field as soon as its five forced-photometry logs report "done" (21_field.sh: stage B table and montage pages,
+# started through gate.sh), then start its completeness run (22_fields.sh, also gated). One field at a time.
+# usage: sh code/ucd/21_follow.sh <field> [<field> ...]      log: work/ucd/logs/21_follow.log
+cd "$(dirname "$0")/../.." || exit 1
+for f in "$@"; do
+  [ -f "work/ucd/$f/stageA_candidates.csv" ] && [ "$(wc -l < "work/ucd/$f/stageA_candidates.csv")" -gt 1 ] || { echo "$f: no candidates"; continue; }
+  until [ "$(cat work/ucd/logs/20_forced_${f}_b1_?.log 2>/dev/null | grep -c '^done')" -ge 5 ]; do sleep 15; done
+  sh code/ucd/21_field.sh "$f" 2>&1 | grep "candidates measured\|after B6\|all of B1\|pages\|not finished"
+  sh code/ucd/22_fields.sh "$f"
+  echo "$f assessed $(date -u +%T)"
+done
+echo "all assessed"
+
+### 22_fields.sh
+#!/bin/sh
+# Injection completeness for several fields in parallel (one single-threaded process each, each start gated on the load).
+# usage: sh code/ucd/22_fields.sh <field> [<field> ...]      (at most 5 at a time while forced-photometry workers run)
+cd "$(dirname "$0")/../.." || exit 1
+for f in "$@"; do
+  nohup sh code/ucd/gate.sh "work/ucd/logs/22_completeness_$f.log" .venv/bin/python code/ucd/22_completeness.py "$f" b1 300 > /dev/null 2>&1 &
+done
+
+### 90_final_build.sh
+#!/bin/sh
+# Final tables and draft entry from the finished per-field outputs. Every step is one short single-threaded process at
+# nice 19 (no image is read except for the cutouts); run from the project root after the catalogue checks were merged.
+# usage: sh code/ucd/90_final_build.sh [n_panels]
+set -e
+cd "$(dirname "$0")/../.."
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+PY="nice -n 19 ionice -c3 .venv/bin/python"; L=work/ucd/logs; D=skydex/ucd/roman-wfi-t-dwarf-candidates
+$PY code/ucd/31_characterise.py b1 final > $L/31_final.log 2>&1; grep "latent test" $L/31_final.log
+$PY code/ucd/35_catwise_motion.py b1 > $L/35_catwise.log 2>&1
+$PY code/ucd/38_exposure_consistency.py b1 > $L/38_consistency.log 2>&1; head -1 $L/38_consistency.log
+$PY code/ucd/41_overlap.py > $L/41_overlap.log 2>&1
+$PY code/ucd/60_products.py b1 > $L/60_products.log 2>&1
+$PY code/ucd/40_expected.py --comp work/ucd/final/completeness_all.csv > $L/40_expected.log 2>&1
+$PY code/ucd/60_products.py b1 > $L/60_products.log 2>&1; grep "kept\|latent\|injection" $L/60_products.log
+$PY code/ucd/36_external_list.py highz_dwarf_like work/highz/sel/dwarf_like.csv highz_reversed_controls work/highz/sel/controls_reversed_inspected.csv > $L/36_external.log 2>&1
+$PY $D/entry_numbers.py > $L/entry_numbers.log 2>&1
+$PY $D/make_assets.py "${1:-10}" > $L/make_assets.log 2>&1; grep "MISSING\|OVER\|webp:" $L/make_assets.log || true
+$PY $D/entry_numbers.py > $L/entry_numbers.log 2>&1
+$PY $D/make_entry.py | tail -3
