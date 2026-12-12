@@ -1,0 +1,39 @@
+{
+ "target": "M13 program 1055, wfi15 star 6072 (2026-11-04) = wfi12 star 1850 (2026-10-02)",
+ "ra": 250.32229,
+ "dec": 36.600407,
+ "field_of_view_arcsec": 8.0,
+ "pixels": 512,
+ "arcsec_per_output_pixel": 0.015625,
+ "orientation": "north up, east left",
+ "filter": "F146",
+ "program": 1055,
+ "native_pixel_arcsec": 0.10544565577310787,
+ "note": "resampled from the detector frame with a cubic spline using a local affine fit to the catalogue positions; staring visit of 2026-11-04/05, no dither",
+ "images": [
+  {
+   "file": "direct_out_of_transit.webp",
+   "bytes": 3148,
+   "quality": 90,
+   "stretch_min_nJy_per_pix": -22.726810913085938,
+   "stretch_max_nJy_per_pix": 757.5603637695312,
+   "description": "mean of 39 exposures outside the event within 1.5 h of it"
+  },
+  {
+   "file": "direct_in_transit.webp",
+   "bytes": 3368,
+   "quality": 90,
+   "stretch_min_nJy_per_pix": -22.726810913085938,
+   "stretch_max_nJy_per_pix": 757.5603637695312,
+   "description": "mean of 24 exposures within 0.4 x the event duration of mid-event; same stretch"
+  },
+  {
+   "file": "difference_out_minus_in.webp",
+   "bytes": 8768,
+   "quality": 90,
+   "stretch_min_nJy_per_pix": -72.97420845031739,
+   "stretch_max_nJy_per_pix": 72.97420845031739,
+   "description": "out-of-event mean minus in-event mean; white = light missing during the event; mid-grey = zero"
+  }
+ ]
+}
