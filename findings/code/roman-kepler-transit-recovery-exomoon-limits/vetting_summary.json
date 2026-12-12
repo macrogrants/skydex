@@ -1,0 +1,92 @@
+{
+  "koi217_17yr_ephemeris": {
+    "n_kepler_transits": 326,
+    "kepler_t0_mjd": 54965.9154944,
+    "kepler_t0_err_d": 5.72e-05,
+    "kepler_per_d": 3.90508589,
+    "kepler_per_err_d": 3e-07,
+    "kepler_ttv_rms_min": 4.71,
+    "kepler_median_depth_ppm": 19223.9,
+    "n_orbits_kepler_to_roman": 1637,
+    "roman_f213_mid_bjd_mjd": 61358.5671,
+    "pred_tc_from_kepler_mjd": 61358.541092,
+    "pred_tc_from_kepler_err_min": 0.72,
+    "pred_tc_from_tess_mjd": 61358.569159,
+    "roman_f213_minus_kepler_pred_min": 37.45,
+    "roman_f213_minus_tess_pred_min": -2.96
+  },
+  "koi217_l2_pixel_verification": {
+    "raw_target_ratio": 0.9859,
+    "ctrl_ratio": 1.00405,
+    "n_ctrl_stars": 3,
+    "pix_diff_depth_ppm": 18079.1,
+    "cent_shift_px": 0.0156,
+    "cent_shift_mas": 1.72
+  },
+  "channelB_trigger_vetting": {
+    "Kepler-9 b": {
+      "trigger": "dip_trigger (SNR_red=22.4)",
+      "max_true_oc_hr": 16.23,
+      "n_epochs_gt_4p3hr": 51,
+      "verdict": "REJECTED_KNOWN_RESONANT_TTV_DISPLACED_PLANET_TRANSIT",
+      "cause": "Holman et al. (2010) 2:1 MMR between Kepler-9 b and c causes +/-10 hr TTVs, displacing Kepler-9 b's own transit into the Hill-sphere wing."
+    },
+    "Kepler-858 b": {
+      "n_timed": 12,
+      "sy_pnum": 1,
+      "n_kois": 1,
+      "quad_lag_deg": 79.8,
+      "ttv_rms_min": 11.65,
+      "ttv_mad_min": 7.41,
+      "ttv_max_min": 26.43,
+      "tdv_rms_min": 6.57,
+      "tdv_mad_min": 6.13,
+      "tdv_max_min": 13.6,
+      "ttv_best_p_d": 287.6,
+      "fap_ttv": 0.22139914495762233,
+      "tdv_best_p_d": 264.1,
+      "fap_tdv": 0.00018674003946639922,
+      "fap_tdv_at_ttv_freq": 0.062392635469670506,
+      "common_fap_pass": false,
+      "verdict": "REJECTED_NO_COMMON_PERIOD_TDV_FAP_FAIL"
+    },
+    "Kepler-562 b": {
+      "n_timed": 70,
+      "sy_pnum": 1,
+      "n_kois": 1,
+      "quad_lag_deg": 84.1,
+      "ttv_rms_min": 4.55,
+      "ttv_mad_min": 3.71,
+      "ttv_max_min": 26.27,
+      "tdv_rms_min": 9.44,
+      "tdv_mad_min": 5.81,
+      "tdv_max_min": 37.31,
+      "ttv_best_p_d": 71.0,
+      "fap_ttv": 0.8044002477352131,
+      "tdv_best_p_d": 351.4,
+      "fap_tdv": 0.09570714436141517,
+      "fap_tdv_at_ttv_freq": 1.0,
+      "common_fap_pass": false,
+      "verdict": "REJECTED_NO_COMMON_PERIOD_TDV_FAP_FAIL"
+    },
+    "Kepler-11 e": {
+      "n_timed": 34,
+      "sy_pnum": 6,
+      "n_kois": 6,
+      "quad_lag_deg": 80.8,
+      "ttv_rms_min": 11.82,
+      "ttv_mad_min": 7.66,
+      "ttv_max_min": 33.26,
+      "tdv_rms_min": 28.0,
+      "tdv_mad_min": 16.27,
+      "tdv_max_min": 90.0,
+      "ttv_best_p_d": 77.8,
+      "fap_ttv": 0.0011245749726376936,
+      "tdv_best_p_d": 73.7,
+      "fap_tdv": 0.9196500530540926,
+      "fap_tdv_at_ttv_freq": 0.9999999999999999,
+      "common_fap_pass": false,
+      "verdict": "REJECTED_NO_COMMON_PERIOD_TDV_FAP_FAIL_AND_MULTIPLANET_TTV"
+    }
+  }
+}
