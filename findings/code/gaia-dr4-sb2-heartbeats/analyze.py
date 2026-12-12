@@ -1,6 +1,6 @@
 """Heartbeat binaries whose TESS light curves independently recover their Gaia DR4 double-lined (SB2) orbits.
 
-For each star in STARS (13 new + 10 previously published heartbeat or eccentric variables used as a validation set):
+For each star in STARS (11 new + 12 previously published heartbeat or eccentric variables used as a validation set):
  1. Gaia DR4: nss_two_body_orbit (SB2 solution: P, e, omega, T_periastron, K1, K2 and errors) and gaia_source (G, parallax).
     Neighbours in gaia_source within 63" (3 TESS pixels): summed flux relative to the target (dilution / blend risk).
  2. TESS: list sectors from the TESSCut sector service; download TESS-SPOC FFI light curves (PDCSAP) or, if none, QLP (SAP)
@@ -38,14 +38,12 @@ REF_BTJD = 936.875                       # Gaia DR4 reference epoch J2017.5 as B
 STARS = [
     (412390907, 5619457527024075520, "CD-22 4422", None),
     (313129381, 210392791223166208, "HD 38848", None),
-    (304173956, 5246696181528642304, "HD 82126", None),
     (65062000, 3055682043550500992, "HD 59378", None),
     (444059873, 1594585292441090944, "HD 137407", None),
     (294624997, 6229281413474875136, "TYC 6752-239-1", None),
     (371741633, 2013220500734511104, "TYC 3997-882-1", None),
     (270054166, 138773313912417536, "TYC 2347-583-1", None),
     (26766810, 292304861302115072, "HD 10308", None),
-    (181354846, 5525265836198300800, "CD-40 4552", None),
     (165882767, 717258271418870784, "HD 74226", None),
     (287676188, 6137442437022831232, "HD 114948", None),
     (98149548, 1835361300810421248, "HD 339939", None),
@@ -60,7 +58,20 @@ STARS = [
     (260711426, 6384430784850313984, "CPD-71 2740", "Li+2025 arXiv:2508.01156"),
     (317766125, 3135914227361906816, "HD 57452", "Astronomical Cardiology II (arXiv:2608.12474)"),
     (24588623, 4821916597325270272, "HD 37177", "Prsa+2022 TESS-EBs (J/ApJS/258/16)"),
+    (304173956, 5246696181528642304, "HD 82126", "Zenodo doi:10.5281/zenodo.24597044 (2026-11-27): heartbeat candidate (HB:)"),   # found after first posting
+    (181354846, 5525265836198300800, "CD-40 4552", "Zenodo doi:10.5281/zenodo.24698348 (2026-11-30): two-sector heartbeat candidate (HB32)"),   # found after first posting
 ]
+
+# Earlier variability listings of new stars WITHOUT a heartbeat interpretation (found 2026-12-13 in a check of TESS-variability and
+# pulsator catalogues: Fetherolf+2023 J/ApJS/268/4, Skarka+2022 J/A+A/666/A142, J/MNRAS/510/5743, J/ApJS/263/34, J/A+A/686/A164 and the
+# compiled gamma Dor / delta Sct catalogues of Zhou, Zenodo doi:10.5281/zenodo.23609657). The TESS variability of these stars was known;
+# its identification as a heartbeat matching the Gaia orbit is what is new. Fetherolf's periods are about half the orbital period.
+PRIOR_VARIABILITY = {
+    26766810: "double-sinusoidal TESS variable, P1 = 2.219 d (Fetherolf+2023, J/ApJS/268/4); gamma Dor in Zhou's compiled catalogue (source tag Balona); TESS radio-star sample (Wang+2024, J/A+A/686/A164)",
+    313129381: "gamma Dor (Zhou 2024, RNAAS 8, 81) and delta Sct (Gootkin+2024, ApJ 972, 137) in Zhou's compiled catalogues",
+    65062000: "double-sinusoidal TESS variable, P1 = 3.937 d (Fetherolf+2023, J/ApJS/268/4)",
+    165882767: "double-sinusoidal TESS variable, P1 = 1.119 d (Fetherolf+2023, J/ApJS/268/4)",
+}
 
 def get(url, tries=4, ok404=False, **kw):
     for k in range(tries):
@@ -154,9 +165,11 @@ def wrap90(x): return (x + 90) % 180 - 90
 def analyse(star, orb, cache, dr3):
     fn = os.path.join(cache, f"result_{star[0]}.json")
     if os.path.exists(fn) and "gaia_dr3_orbit" in json.load(open(fn)):
-        out = json.load(open(fn)); out.update(name=star[2], previously_published=star[3]); return out
-    out = _analyse(star, orb, cache, dr3)
-    json.dump(out, open(fn, "w")); return out
+        out = json.load(open(fn)); out.update(name=star[2], previously_published=star[3])
+    else:
+        out = _analyse(star, orb, cache, dr3)
+        json.dump(out, open(fn, "w"))
+    out["prior_variability"] = PRIOR_VARIABILITY.get(star[0]); return out
 
 def _analyse(star, orb, cache, dr3=None):
     tic, sid, name, ref = star
@@ -270,7 +283,7 @@ def main():
     for r in new + val:
         t, g, m, nb = r["tess"], r["gaia"], r["match"], r["neighbours_63as"]
         rows.append(dict(name=r["name"], tic=r["tic"], gaia_dr4=r["gaia_dr4"], ra=r["ra"], dec=r["dec"], G=r["G"], status="new" if r in new else "previously published",
-                         reference=r["previously_published"] or "", sectors=" ".join(r["sectors_used"]), P_d=g["P_d"],
+                         reference=r["previously_published"] or "", prior_variability=r.get("prior_variability") or "", sectors=" ".join(r["sectors_used"]), P_d=g["P_d"],
                          e_tess=t["e"], e_tess_err=t["e_err"], e_gaia=g["e"], e_gaia_err=g["e_err"],
                          omega_tess_mod180=t["omega_mod180"], omega_tess_err=t["omega_err"], omega_gaia_mod180=g["omega_mod180"], omega_gaia_err=g["omega_err"],
                          Tp_tess_btjd=t["Tp_btjd"], Tp_gaia_btjd=g["Tp_btjd"], dTp_min=m["dTp_min"], amp_ppt=t["amp_ppt"],

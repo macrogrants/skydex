@@ -1,13 +1,13 @@
 ---
 id: gaia-dr4-sb2-heartbeats
-name: CD-40 4552
-batch_count: 13
-short_description: '13 new heartbeat binaries: TESS light curves alone recover the eccentric orbits Gaia DR4 measured from radial velocities'
-subtitle: Gaia DR4 double-lined binaries · P = 2.2–8.9 d · e = 0.11–0.42 · TESS-only e within 0.0288 of Gaia, ω within 8°, periastron within 0.026 of an orbit · method checked on 10 published heartbeats
-claim: '13 Gaia DR4 double-lined spectroscopic binaries (P = 2.2–8.9 d, e = 0.11–0.42, G = 6.1–11.0) are heartbeat binaries: their TESS light curves show a 1.2–16 ppt tidal brightness change once per orbit.
-  Fitting the equilibrium-tide model to TESS alone recovers each Gaia orbit: eccentricity within 0.0288, argument of periastron within 8.4° (mod 180°) and periastron time within 0.026 of an orbit. None
-  has a variability class or a heartbeat listing in the catalogues and papers checked (Gaia flags three as variable, without a class). The same method recovers 10 published heartbeat or eccentric variables
-  to the same accuracy.'
+name: CD-22 4422
+batch_count: 11
+short_description: '11 new heartbeat binaries: TESS light curves alone recover the eccentric orbits Gaia DR4 measured from radial velocities'
+subtitle: Gaia DR4 double-lined binaries · P = 2.2–8.9 d · e = 0.11–0.42 · TESS-only e within 0.0233 of Gaia, ω within 8°, periastron within 0.026 of an orbit · method checked on 12 published heartbeats
+claim: '11 Gaia DR4 double-lined spectroscopic binaries (P = 2.2–8.9 d, e = 0.11–0.42, G = 6.1–11.0) are heartbeat binaries: their TESS light curves show a 1.2–16 ppt tidal brightness change once per orbit.
+  Fitting the equilibrium-tide model to TESS alone recovers each Gaia orbit: eccentricity within 0.0233, argument of periastron within 8.4° (mod 180°) and periastron time within 0.026 of an orbit. None
+  is listed as a heartbeat in the catalogues and papers checked. The TESS variability of 4 (HD 38848, HD 59378, HD 10308, HD 74226) was catalogued earlier without that interpretation, as periodic variables
+  at about half the orbital period or as γ Dor / δ Sct pulsators. The same method recovers 12 published heartbeat or eccentric variables to the same accuracy.'
 claim_type: new discovery
 status: candidate
 kind: heartbeat-binary
@@ -17,7 +17,7 @@ discovered_date: '2026-12-11'
 viewer: data-plot
 images:
   cutout: null
-  cutout_label: Live public cutout centred on the lead star CD-40 4552 (G = 10.55)
+  cutout_label: Live public cutout centred on the lead star CD-22 4422 (G = 9.66)
   fov_arcsec: 60
   survey: auto
   blink_surveys:
@@ -26,10 +26,10 @@ images:
   - unwise
   scale_label: null
   figure: findings/assets/gaia-dr4-sb2-heartbeats/folds.webp
-  figure_caption: 'The 13 new heartbeat binaries: TESS flux folded on the Gaia period from the TESS-fitted periastron (blue, 50 bins), with the equilibrium-tide model fitted to TESS alone (grey).'
+  figure_caption: 'The 11 new heartbeat binaries: TESS flux folded on the Gaia period from the TESS-fitted periastron (blue, 50 bins), with the equilibrium-tide model fitted to TESS alone (grey).'
 coords:
-  ra_deg: 130.963728
-  dec_deg: -41.200311
+  ra_deg: 110.671845
+  dec_deg: -22.653863
   epoch_mjd: 57388.0
 identifiers:
 - CD-22 4422
@@ -38,9 +38,6 @@ identifiers:
 - HD 38848
 - TIC 313129381
 - Gaia DR4 210392791223166208
-- HD 82126
-- TIC 304173956
-- Gaia DR4 5246696181528642304
 - HD 59378
 - TIC 65062000
 - Gaia DR4 3055682043550500992
@@ -59,9 +56,6 @@ identifiers:
 - HD 10308
 - TIC 26766810
 - Gaia DR4 292304861302115072
-- CD-40 4552
-- TIC 181354846
-- Gaia DR4 5525265836198300800
 - HD 74226
 - TIC 165882767
 - Gaia DR4 717258271418870784
@@ -73,26 +67,27 @@ identifiers:
 - Gaia DR4 1835361300810421248
 summary_rows:
 - label: sample
-  value: 13 new heartbeat binaries
+  value: 11 new heartbeat binaries
   dim: all Gaia DR4 SB2 orbits; G 6.11–11.03; P 2.24–8.90 d; e 0.113–0.416; TESS amplitude 1.17–15.9 ppt
 - label: lead star
-  value: CD-40 4552 · P = 7.048357 d · e = 0.3943
-  dim: TESS e = 0.3999 ± 0.0082, ω = 4.24° vs Gaia 3.71°; periastron +11 min from Gaia's (±17 min)
+  value: CD-22 4422 · P = 3.030463 d · e = 0.1715
+  dim: TESS e = 0.1679 ± 0.0062, ω = 42.49° vs Gaia 48.01°; periastron -30 min from Gaia's (±12 min)
 - label: orbit match
-  value: median |Δe| = 0.009, |Δω| = 2.67°
-  dim: 'worst: |Δe| 0.0288, |Δω| 8.37°, |ΔT_peri| 0.0256 P (128 min)'
+  value: median |Δe| = 0.009, |Δω| = 4.05°
+  dim: 'worst: |Δe| 0.0233, |Δω| 8.37°, |ΔT_peri| 0.0256 P (128 min)'
 - label: false positives
   value: 0.028 expected by chance
   dim: an unrelated periodic signal passes all three orbit cuts with probability 0.00044; 64 stars were fitted
 - label: validation
-  value: 10 published heartbeats recovered
-  dim: median |Δe| = 0.0094, |Δω| = 3.55°; e.g. TYC 5927-537-1, HD 62811, CPD-71 2740 and six from the 2026 CNN catalogue
+  value: 12 published heartbeats recovered
+  dim: median |Δe| = 0.0094, |Δω| = 2.91°; e.g. TYC 5927-537-1, HD 62811, CPD-71 2740 and six from the 2026 CNN catalogue
 - label: mass ratios
   value: K₁/K₂ = 0.773–0.992
   dim: 'from the Gaia double-lined orbits: near-equal stars, as expected for binaries Gaia can resolve as SB2'
 - label: known check
-  value: 0 of 13 classified as variable or heartbeat
-  dim: VSX, ASAS-SN, GCVS (TIC-matched), Gaia DR3/DR4 variability, TESS EB and heartbeat catalogues, 25 recent TESS heartbeat papers incl. the 688-star CNN catalogue, SIMBAD, 2026-12-11
+  value: 0 of 11 listed as heartbeats; 4 with earlier variability listings
+  dim: VSX, ASAS-SN, GCVS (TIC-matched), Gaia DR3/DR4 variability, TESS EB, heartbeat, variability and pulsator catalogues, 25 recent TESS heartbeat papers incl. the 688-star CNN catalogue, Zenodo records,
+    SIMBAD, 2026-12-13
 viewer_data:
   plot:
     mode: scatter
@@ -104,7 +99,7 @@ viewer_data:
     y_min: 0.08
     y_max: 0.47
     series:
-    - label: 13 new heartbeat binaries
+    - label: 11 new heartbeat binaries
       color: '#1d4ed8'
       style: points
       points:
@@ -114,9 +109,6 @@ viewer_data:
       - - 0.2159
         - 0.1926
         - 0.0013
-      - - 0.2402
-        - 0.2691
-        - 0.0031
       - - 0.3102
         - 0.3152
         - 0.0033
@@ -135,9 +127,6 @@ viewer_data:
       - - 0.1439
         - 0.1534
         - 0.0085
-      - - 0.3943
-        - 0.3999
-        - 0.0082
       - - 0.1199
         - 0.1165
         - 0.0027
@@ -147,7 +136,7 @@ viewer_data:
       - - 0.1949
         - 0.1864
         - 0.004
-    - label: 10 previously published (validation)
+    - label: 12 previously published (validation)
       color: '#f59e0b'
       style: points
       points:
@@ -181,6 +170,12 @@ viewer_data:
       - - 0.1595
         - 0.1633
         - 0.0009
+      - - 0.2402
+        - 0.2691
+        - 0.0031
+      - - 0.3943
+        - 0.3999
+        - 0.0082
     - label: '1:1'
       color: '#94a3b8'
       style: line
@@ -195,7 +190,7 @@ reproduce:
   - path: findings/code/gaia-dr4-sb2-heartbeats/analyze.py
     label: Gaia DR4 orbits, TESS light curves, TESS-only heartbeat fits with leave-one-sector-out errors, orbit comparison, false-positive rate, neighbours, catalogue, figure
   - path: findings/code/gaia-dr4-sb2-heartbeats/catalog.csv
-    label: 'Catalogue: 13 new + 10 validation stars with TESS and Gaia parameters'
+    label: 'Catalogue: 11 new + 12 validation stars with TESS and Gaia parameters'
   - path: findings/code/gaia-dr4-sb2-heartbeats/results.json
     label: Every number quoted on this page, plus folded profiles
   - path: findings/code/gaia-dr4-sb2-heartbeats/plot_points.json
@@ -215,48 +210,57 @@ data:
   release: TESS-SPOC and QLP (sectors 1–98); Gaia DR4 nss_two_body_orbit (SB2)
   usage_rules: Public archives
 known_check:
-  date: '2026-12-11'
+  date: '2026-12-13'
   sources:
-  - 'VSX, GCVS, ASAS-SN variables (II/366) via VizieR CfA mirror, same TIC or within 10″ (sanity: AT For recovered): none of the 13'
+  - 'VSX, GCVS, ASAS-SN variables (II/366) via VizieR CfA mirror, same TIC or within 10″ (sanity: AT For recovered): none of the 11'
   - 'Gaia DR3 vari_classifier_result / vari_eclipsing_binary: none. Gaia DR4 vari_eclipsing_binary, vari_classifier_result, NSS Eclipsing* solutions: none (HD 38848, HD 137407 and TYC 6752-239-1 carry phot_variable_flag
     VARIABLE with no class)'
-  - 'Gaia DR3 nss_two_body_orbit: already gave orbits for 6 of the 13 (CD-22 4422 (SB2, P = 3.030518 d), HD 82126 (SB2, P = 3.600825 d), HD 59378 (SB2, P = 7.67285 d), TYC 3997-882-1 (SB2C, P = 3.321845
-    d), CD-40 4552 (SB2, P = 7.048413 d), HD 339939 (SB2, P = 2.402412 d)); the others first appear in DR4. Neither release classifies any of them as variable'
+  - 'Gaia DR3 nss_two_body_orbit: already gave orbits for 4 of the 11 (CD-22 4422 (SB2, P = 3.030518 d), HD 59378 (SB2, P = 7.67285 d), TYC 3997-882-1 (SB2C, P = 3.321845 d), HD 339939 (SB2, P = 2.402412
+    d)); the others first appear in DR4. Neither release classifies any of them as variable'
   - 'TESS EB, multiple-eclipse and heartbeat catalogues, result tables only, same TIC: Prša+2022 (J/ApJS/258/16), J/ApJ/912/123, Kostov+2025 T10K EBs (J/ApJS/279/50 tables 3-4), J/AJ/167/192, IJspeert+2021
     EBs (J/A+A/652/A120), Kostov+2022 quadruples (J/ApJS/259/66), J/A+A/664/A96, Solanki+2025 heartbeats (J/ApJS/276/17); by position (10″): J/A+A/659/A8, J/A+A/702/A234, Li+2023 Kepler heartbeats (J/ApJS/266/28):
-    none of the 13 [sanity: HD 37177 recovered from Prša+2022, TIC 454140642 from Kostov+2022]. An earlier 30″ any-table match had wrongly flagged HD 74226, HD 114948 and HD 339939 (a neighbour''s row,
-    a target-list row, a G 17 ZTF variable); checked by TIC and reference titles, they are not catalogued'
+    none of the new stars [sanity: HD 37177 recovered from Prša+2022, TIC 454140642 from Kostov+2022]. An earlier 30″ any-table match had wrongly flagged HD 74226, HD 114948 and HD 339939 (a neighbour''s
+    row, a target-list row, a G 17 ZTF variable); checked by TIC and reference titles, they are not catalogued'
   - 'Recent arXiv TESS heartbeat papers, LaTeX source and ancillary tables searched for TIC, Gaia and HD/CD/TYC names of all 24 orbit-matched stars (25 papers for ''heartbeat AND TESS'', incl. the 688-star
-    CNN catalogue arXiv:2611.37910, 2506.14869, 2608.12474, 2508.01156, 2407.18621, 2408.01019, 2012.11559, 2407.14421): none of the 13 [8 of the 10 validation stars are found there]'
-  - 'Not checked (no readable star list): MAST-only datasets for 26 and 10 TESS heartbeat stars (doi:10.17909/98h8-sm80, 10.17909/h94b-2h72); the per-star tables of Wang+2024 (A&A 686, A164), a TESS flare
-    census of radio stars that includes HD 10308 (CDS unreachable)'
-  - 'SIMBAD (cfa TAP), every reference title of all 13: orbit, photometry, spectroscopy and astrometry catalogues only; no light-curve or variability paper except Wang+2024 above'
+    CNN catalogue arXiv:2611.37910, 2506.14869, 2608.12474, 2508.01156, 2407.18621, 2408.01019, 2012.11559, 2407.14421): none of the new stars [8 of the 10 heartbeats published in papers are found there;
+    HD 82126 is in a Zenodo record, below]'
+  - 'Not checked (no readable star list): MAST-only datasets for 26 and 10 TESS heartbeat stars (doi:10.17909/98h8-sm80, 10.17909/h94b-2h72); an all-catalogue VizieR cone search (every mirror timed out
+    or failed on 2026-12-13; the catalogues above and below were queried one by one)'
+  - 'SIMBAD (cfa TAP), every reference title of all 11: orbit, photometry, spectroscopy and astrometry catalogues only; no light-curve or variability paper except Wang+2024 above'
+  - 'TESS-variability and pulsator catalogues (added 2026-12-13), within 10″, each sanity-checked on one of its own rows: Fetherolf+2023 TESS 2-min variables (J/ApJS/268/4), Skarka+2022 A–F classification
+    (J/A+A/666/A142), J/MNRAS/510/5743, J/ApJS/263/34, Wang+2024 TESS radio stars (J/A+A/686/A164), and Zhou''s compiled γ Dor and δ Sct catalogues (doi:10.5281/zenodo.23609657, by TIC): HD 38848: gamma
+    Dor (Zhou 2024, RNAAS 8, 81) and delta Sct (Gootkin+2024, ApJ 972, 137) in Zhou''s compiled catalogues; HD 59378: double-sinusoidal TESS variable, P1 = 3.937 d (Fetherolf+2023, J/ApJS/268/4); HD 10308:
+    double-sinusoidal TESS variable, P1 = 2.219 d (Fetherolf+2023, J/ApJS/268/4); gamma Dor in Zhou''s compiled catalogue (source tag Balona); TESS radio-star sample (Wang+2024, J/A+A/686/A164); HD 74226:
+    double-sinusoidal TESS variable, P1 = 1.119 d (Fetherolf+2023, J/ApJS/268/4). None of these interprets the signal as a heartbeat; the three Fetherolf periods are about half the Gaia orbital period'
   - 'ExoFOP TOI / CTOI: none'
-  - 'Skydex: no finding on main or in the 31 open PRs mentions any of the 13 (TIC, Gaia ID or name)'
-  result: The Gaia double-lined orbits are published (DR4, and DR3 for 6); the photometric heartbeat signals and their independent recovery of those orbits are new for these 13 stars.
+  - 'Zenodo (added 2026-12-12, redone 2026-12-13): API sweep of records published since 2025-06 for Gaia/TESS binary, eclipsing-binary, heartbeat and variable-star catalogues (8 AND-queries, all versions,
+    2617 records), every CSV/TXT/JSON/TeX table and zip member searched for all TIC and Gaia IDs (sanity: the two records below are found). Two stars of this sample were listed, and both are now in the
+    validation set: HD 82126 as a heartbeat candidate (HB:, P = 3.6008 d) in doi:10.5281/zenodo.24597044 (2026-11-27), and CD-40 4552 as a two-sector heartbeat (HB32) in doi:10.5281/zenodo.24698348 (2026-11-30).
+    Other hits are target lists, orbit tables and the γ Dor / δ Sct compilations above'
+  - 'Skydex: no finding on main or in open PRs mentions any of the 11 (TIC, Gaia ID or name); re-checked 2026-12-13'
+  result: The Gaia double-lined orbits are published (DR4, and DR3 for 4); the photometric heartbeat signals and their independent recovery of those orbits are new for these 11 stars (4 had their TESS variability
+    catalogued earlier without a heartbeat interpretation).
 reported_to: not yet
 ---
 
 ## Evidence
-- **13 stars, one test.** For each Gaia DR4 double-lined binary, the TESS light curves (every available sector, 2–9 per star) are fitted with the Kumar et al. (1995) equilibrium-tide model. The period is held near Gaia's, but the eccentricity (0–0.9), argument of periastron and periastron time (anywhere in the orbit) are free, from 27 starting points. The TESS fit never sees Gaia's e, ω or periastron time.
-- **The light curves recover the radial-velocity orbits.** Across the 13, the median difference from Gaia is 0.009 in e and 2.67° in ω. The largest are 0.0288 in e, 8.37° in ω and 0.0256 of an orbit (128 min) in periastron time.
+- **11 stars, one test.** For each Gaia DR4 double-lined binary, the TESS light curves (every available sector, 2–6 per star) are fitted with the Kumar et al. (1995) equilibrium-tide model. The period is held near Gaia's, but the eccentricity (0–0.9), argument of periastron and periastron time (anywhere in the orbit) are free, from 27 starting points. The TESS fit never sees Gaia's e, ω or periastron time.
+- **The light curves recover the radial-velocity orbits.** Across the 11, the median difference from Gaia is 0.009 in e and 4.05° in ω. The largest are 0.0233 in e, 8.37° in ω and 0.0256 of an orbit (128 min) in periastron time.
 - **Not a coincidence.** A periodic signal unrelated to the orbit (uniform e, ω and phase) would pass the three orbit-match cuts (|Δe| < 0.03, |Δω| < 10°, |ΔT| < 0.03 P) with probability 0.00044. The search fitted 64 stars, so about 0.028 chance matches are expected. Per star, `p_chance` in the table below uses that star's actual differences.
-- **The method works on known heartbeats.** The same script, run on 10 Gaia SB2 binaries already published as heartbeat or eccentric variables, gives a median |Δe| of 0.0094 and |Δω| of 3.55°. Those are the same accuracies as for the new stars.
-- **It is the binary, not a neighbour.** The signal keeps time with each star's own radial-velocity orbit: its periastron lands where Gaia's spectra put it. A contaminating star could not do that. Summed Gaia flux within 63″ (3 TESS pixels) is below 10% of the target's for 10 of the 13; TYC 3997-882-1 (56%), CD-40 4552 (20%), HD 339939 (56%) are diluted, so their amplitudes are lower limits.
+- **The method works on known heartbeats.** The same script, run on 12 Gaia SB2 binaries already published as heartbeat or eccentric variables, gives a median |Δe| of 0.0094 and |Δω| of 2.91°. Those are the same accuracies as for the new stars.
+- **It is the binary, not a neighbour.** The signal keeps time with each star's own radial-velocity orbit: its periastron lands where Gaia's spectra put it. A contaminating star could not do that. Summed Gaia flux within 63″ (3 TESS pixels) is below 10% of the target's for 9 of the 11; TYC 3997-882-1 (56%), HD 339939 (56%) are diluted, so their amplitudes are lower limits.
 
 ## Measured
 | star | TIC | G | P (d, Gaia) | TESS sectors | amplitude (ppt) | e TESS | e Gaia | ω TESS / Gaia (° mod 180) | ΔT_peri (min) | K₁/K₂ | p_chance |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | CD-22 4422 | 412390907 | 9.66 | 3.0305 | 5 | 11.0 | 0.168 ± 0.006 | 0.172 ± 0.018 | 42.5 / 48.0 | -30 (-0.007 P) | 0.992 | 7e-06 |
 | HD 38848 | 313129381 | 7.97 | 3.5129 | 3 | 15.0 | 0.193 ± 0.001 | 0.216 ± 0.005 | 67.9 / 68.8 | -26 (-0.005 P) | 0.786 | 5e-06 |
-| HD 82126 | 304173956 | 8.26 | 3.6009 | 9 | 3.8 | 0.269 ± 0.003 | 0.240 ± 0.007 | 51.3 / 51.9 | +35 (+0.007 P) | 0.91 | 6e-06 |
 | HD 59378 | 65062000 | 8.36 | 7.6738 | 2 | 5.0 | 0.315 ± 0.003 | 0.310 ± 0.003 | 46.6 / 49.3 | +48 (+0.004 P) | 0.986 | 3e-06 |
 | HD 137407 | 444059873 | 8.78 | 4.2363 | 6 | 2.2 | 0.133 ± 0.004 | 0.136 ± 0.005 | 133.5 / 132.7 | -17 (-0.003 P) | 0.971 | 3e-07 |
 | TYC 6752-239-1 | 294624997 | 11.01 | 3.4798 | 3 | 4.9 | 0.187 ± 0.018 | 0.168 ± 0.007 | 26.1 / 18.6 | +128 (+0.026 P) | 0.936 | 2e-04 |
 | TYC 3997-882-1 | 371741633 | 11.03 | 5.1719 | 5 | 1.2 | 0.103 ± 0.013 | 0.113 ± 0.007 | 141.0 / 132.7 | +127 (+0.017 P) | 0.966 | 7e-05 |
 | TYC 2347-583-1 | 270054166 | 10.06 | 8.9038 | 3 | 1.9 | 0.407 ± 0.021 | 0.416 ± 0.005 | 90.8 / 94.9 | -103 (-0.008 P) | 0.773 | 1e-05 |
 | HD 10308 | 26766810 | 6.11 | 4.4345 | 3 | 1.4 | 0.153 ± 0.009 | 0.144 ± 0.001 | 73.2 / 80.0 | +46 (+0.007 P) | 0.922 | 2e-05 |
-| CD-40 4552 | 181354846 | 10.55 | 7.0484 | 6 | 4.2 | 0.400 ± 0.008 | 0.394 ± 0.013 | 4.2 / 3.7 | +11 (+0.001 P) | 0.957 | 2e-07 |
 | HD 74226 | 165882767 | 8.39 | 2.2366 | 2 | 4.1 | 0.117 ± 0.003 | 0.120 ± 0.009 | 43.1 / 43.8 | +55 (+0.017 P) | 0.992 | 2e-06 |
 | HD 114948 | 287676188 | 8.01 | 3.3619 | 4 | 5.4 | 0.253 ± 0.007 | 0.237 ± 0.003 | 64.8 / 65.8 | -17 (-0.004 P) | 0.992 | 3e-06 |
 | HD 339939 | 98149548 | 10.29 | 2.4026 | 6 | 15.9 | 0.186 ± 0.004 | 0.195 ± 0.020 | 65.1 / 60.1 | +58 (+0.017 P) | 0.986 | 4e-05 |
@@ -277,8 +281,12 @@ reported_to: not yet
 | CPD-71 2740 | 260711426 | 10.57 | 2.9706 | 10 | 3.3 | 0.206 ± 0.005 | 0.193 ± 0.015 | 97.5 / 89.5 | +69 (+0.016 P) | 0.972 | 8e-05 |
 | HD 57452 | 317766125 | 9.57 | 6.3543 | 3 | 2.5 | 0.199 ± 0.018 | 0.189 ± 0.011 | 27.5 / 30.4 | -229 (-0.025 P) | 0.7 | 4e-05 |
 | HD 37177 | 24588623 | 8.22 | 2.7403 | 6 | 7.1 | 0.163 ± 0.001 | 0.160 ± 0.002 | 123.9 / 121.0 | +28 (+0.007 P) | 0.995 | 4e-06 |
+| HD 82126 | 304173956 | 8.26 | 3.6009 | 9 | 3.8 | 0.269 ± 0.003 | 0.240 ± 0.007 | 51.3 / 51.9 | +35 (+0.007 P) | 0.91 | 6e-06 |
+| CD-40 4552 | 181354846 | 10.55 | 7.0484 | 6 | 4.2 | 0.400 ± 0.008 | 0.394 ± 0.013 | 4.2 / 3.7 | +11 (+0.001 P) | 0.957 | 2e-07 |
 
-References for the validation set: BD-10 2610: Kalapotharakou+2026 arXiv:2611.37910; CPD-71 2740: Li+2025 arXiv:2508.01156; HD 37177: Prsa+2022 TESS-EBs (J/ApJS/258/16); HD 57452: Astronomical Cardiology II (arXiv:2608.12474); HD 62811: Li+2024 arXiv:2408.01019; TYC 3569-825-1: Kalapotharakou+2026 arXiv:2611.37910; TYC 5927-537-1: Kalapotharakou+2026 arXiv:2611.37910; TYC 7620-1150-1: Kalapotharakou+2026 arXiv:2611.37910; TYC 7788-113-1: Kalapotharakou+2026 arXiv:2611.37910; Callahan+2025 arXiv:2506.14869; TYC 9207-2042-1: Kalapotharakou+2026 arXiv:2611.37910.
+References for the validation set: BD-10 2610: Kalapotharakou+2026 arXiv:2611.37910; CD-40 4552: Zenodo doi:10.5281/zenodo.24698348 (2026-11-30): two-sector heartbeat candidate (HB32); CPD-71 2740: Li+2025 arXiv:2508.01156; HD 37177: Prsa+2022 TESS-EBs (J/ApJS/258/16); HD 57452: Astronomical Cardiology II (arXiv:2608.12474); HD 62811: Li+2024 arXiv:2408.01019; HD 82126: Zenodo doi:10.5281/zenodo.24597044 (2026-11-27): heartbeat candidate (HB:); TYC 3569-825-1: Kalapotharakou+2026 arXiv:2611.37910; TYC 5927-537-1: Kalapotharakou+2026 arXiv:2611.37910; TYC 7620-1150-1: Kalapotharakou+2026 arXiv:2611.37910; TYC 7788-113-1: Kalapotharakou+2026 arXiv:2611.37910; Callahan+2025 arXiv:2506.14869; TYC 9207-2042-1: Kalapotharakou+2026 arXiv:2611.37910.
+
+Earlier variability listings of new stars, none of them as a heartbeat: HD 38848: gamma Dor (Zhou 2024, RNAAS 8, 81) and delta Sct (Gootkin+2024, ApJ 972, 137) in Zhou's compiled catalogues; HD 59378: double-sinusoidal TESS variable, P1 = 3.937 d (Fetherolf+2023, J/ApJS/268/4); HD 10308: double-sinusoidal TESS variable, P1 = 2.219 d (Fetherolf+2023, J/ApJS/268/4); gamma Dor in Zhou's compiled catalogue (source tag Balona); TESS radio-star sample (Wang+2024, J/A+A/686/A164); HD 74226: double-sinusoidal TESS variable, P1 = 1.119 d (Fetherolf+2023, J/ApJS/268/4).
 
 ## Inferred
 - **Heartbeat binaries, by the usual definition.** Each signal is the tidal distortion of the stars changing with separation around an eccentric orbit. For CD-22 4422, HD 137407, TYC 6752-239-1, TYC 3997-882-1, HD 10308, HD 74226 (e < 0.18) it looks closer to a lopsided ellipsoidal variation than to a sharp periastron flash; the physics is the same.
@@ -289,7 +297,7 @@ References for the validation set: BD-10 2610: Kalapotharakou+2026 arXiv:2611.37
 
 ## Confidence
 - **High (computed):** each signal is tied to its Gaia orbit (e, ω and periastron time all match; expected chance matches 0.028).
-- **Judgment call:** "new" rests on the catalogues and papers listed in the known check. Two MAST-only heartbeat datasets and one flare census table could not be read.
+- **Judgment call:** "new" rests on the catalogues and papers listed in the known check. Two MAST-only heartbeat datasets could not be read, and VizieR's all-catalogue search was unavailable.
 - **Formal errors are too small for the brightest stars.** HD 62811 (4.7σ in e), HD 38848 (4.12σ in e), HD 82126 (3.58σ in e) differ from Gaia by more than 3σ in e although |Δe| < 0.03. The simple model (no reflection, beaming or pulsation terms) dominates the error there. The validation stars behave the same way.
 
 ## Left out
@@ -304,7 +312,7 @@ References for the validation set: BD-10 2610: Kalapotharakou+2026 arXiv:2611.37
 - **The 26- and 10-star TESS heartbeat lists** on MAST should be checked against these stars when their tables become readable.
 
 ## Reproduce
-`python3 findings/code/gaia-dr4-sb2-heartbeats/analyze.py` (numpy, scipy, astropy, requests, pandas, matplotlib; about 40 min on 6 cores). It downloads everything from MAST and the ESA Gaia TAP and writes `results.json`, `catalog.csv`, `plot_points.json` and `folds.png`. The search stage (the 64 stars and the orbit-match flag) is in `search_stage_fits.csv` and is not re-run. Last run 2026-12-11 from a fresh copy.
+`python3 findings/code/gaia-dr4-sb2-heartbeats/analyze.py` (numpy, scipy, astropy, requests, pandas, matplotlib; about 40 min on 6 cores). It downloads everything from MAST and the ESA Gaia TAP and writes `results.json`, `catalog.csv`, `plot_points.json` and `folds.png`. The search stage (the 64 stars and the orbit-match flag) is in `search_stage_fits.csv` and is not re-run. Last run 2026-12-12 from a fresh copy.
 
 ## Corrections
-None yet.
+- 2026-12-13: After first posting, @4Jackle4 pointed out (follow-up `earlier-listing-hd-82126`) that HD 82126 was already listed as a heartbeat candidate (HB:, P = 3.6008 d) in their Zenodo catalogue doi:10.5281/zenodo.24597044, posted 2026-11-27 and now on Skydex as `gaia-dr3-sb-tess-98-catalogue`. Our checks had not covered Zenodo. A sweep of the Zenodo API (all record versions) then found the lead star CD-40 4552 listed as a two-sector heartbeat (HB32) in doi:10.5281/zenodo.24698348, posted 2026-11-30. Both move to the previously published validation set: the count is now 11 (was 13) and the lead star is CD-22 4422. A new check of TESS-variability and pulsator catalogues showed that the TESS variability of 4 of the remaining stars was catalogued earlier without a heartbeat interpretation (HD 38848, HD 59378, HD 10308, HD 74226; details in the known check). The claim now says so; the first version's "none has a variability class" was wrong. The fit of every star is unchanged; the summary statistics were recomputed from a fresh run. The earlier listings of HD 82126 and CD-40 4552 agree with this entry's orbit matches.
