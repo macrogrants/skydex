@@ -1,0 +1,550 @@
+{
+ "rules": "C4: choose the control stars by fixed rules, before any control is analysed.\n\nPositives the checks must flag: the 15 faintest white dwarfs of Kilic et al.\n2019 (MNRAS 482, 965), who selected halo white dwarfs by tangential velocity\nabove 200 km/s in Gaia DR2. Faintest first, because our targets are faint.\n\nNegatives the checks must not flag: 15 ordinary disc white dwarfs from the\nGentile Fusillo et al. 2021 Gaia EDR3 catalogue that look like our targets in\nevery way except speed: probability of being a white dwarf >= 0.9, G >= 20.3,\nparallax >= 8 mas known to better than 12.5 %, proper motion >= 150 mas/yr,\n|b| > 15 deg, and a DR3 tangential velocity below 120 km/s. They are taken in\nthe order of their Gaia ID read backwards, which is as good as random and can\nbe repeated.\n\nEach control is then located in Gaia DR4 by position and proper motion.",
+ "notes": {
+  "kilic2019_rows": 142,
+  "gf21_rows_passing_rule": 217
+ },
+ "controls": [
+  {
+   "name": "Kilic19 J153719.34+223720.8",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "1217609832414369536",
+    "sptype": "x",
+    "plx_dr2": 7.210058245,
+    "plx_snr_dr2": 8.313996,
+    "pmra": -138.5213762,
+    "pmdec": -608.184922,
+    "G": 20.67164,
+    "vtan_dr2_kms": 410.1
+   },
+   "source_id": "1217609832414369536",
+   "dr4_match_sep_arcsec": 0.003,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J223707.28+063611.2",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "2709539840202060800",
+    "sptype": "x",
+    "plx_dr2": 12.13101037,
+    "plx_snr_dr2": 13.53678,
+    "pmra": 520.788533,
+    "pmdec": -298.514896,
+    "G": 20.504227,
+    "vtan_dr2_kms": 234.6
+   },
+   "source_id": "2709539840202060800",
+   "dr4_match_sep_arcsec": 0.004,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J171529.75-732353.0",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "5802598780807649920",
+    "sptype": "x",
+    "plx_dr2": 10.41488057,
+    "plx_snr_dr2": 18.87944,
+    "pmra": -332.1458971,
+    "pmdec": -310.6328823,
+    "G": 20.356808,
+    "vtan_dr2_kms": 207.0
+   },
+   "source_id": "5802598780807649920",
+   "dr4_match_sep_arcsec": 0.001,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J150629.55-402631.0",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "6005344601801730944",
+    "sptype": "x",
+    "plx_dr2": 8.772616973,
+    "plx_snr_dr2": 9.059222,
+    "pmra": -502.9675998,
+    "pmdec": -405.937861,
+    "G": 20.28141,
+    "vtan_dr2_kms": 349.3
+   },
+   "source_id": "6005344601801730944",
+   "dr4_match_sep_arcsec": 0.006,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J171315.03+520618.7",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "1415765359864865408",
+    "sptype": "x",
+    "plx_dr2": 5.298465985,
+    "plx_snr_dr2": 10.350058,
+    "pmra": -411.2826015,
+    "pmdec": -241.1334943,
+    "G": 20.279985,
+    "vtan_dr2_kms": 426.5
+   },
+   "source_id": "1415765359864865408",
+   "dr4_match_sep_arcsec": 0.003,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J220324.15+342044.5",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "1900335355590892800",
+    "sptype": "x",
+    "plx_dr2": 6.719021678,
+    "plx_snr_dr2": 9.382344,
+    "pmra": 555.7709922,
+    "pmdec": 161.4269947,
+    "G": 20.236122,
+    "vtan_dr2_kms": 408.3
+   },
+   "source_id": "1900335355590892800",
+   "dr4_match_sep_arcsec": 0.002,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J150301.98+550942.7",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "1612339420228653440",
+    "sptype": "x",
+    "plx_dr2": 13.38615626,
+    "plx_snr_dr2": 28.642447,
+    "pmra": -901.2914459,
+    "pmdec": 70.53396111,
+    "G": 20.1301,
+    "vtan_dr2_kms": 320.2
+   },
+   "source_id": "1612339420228653440",
+   "dr4_match_sep_arcsec": 0.003,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J132019.90-200652.6",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "3506524103476001408",
+    "sptype": "x",
+    "plx_dr2": 8.91117482,
+    "plx_snr_dr2": 10.856752,
+    "pmra": -501.9789813,
+    "pmdec": -265.8661849,
+    "G": 20.115622,
+    "vtan_dr2_kms": 302.2
+   },
+   "source_id": "3506524103476001408",
+   "dr4_match_sep_arcsec": 0.001,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J205256.12+070929.5",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "1737588947276271744",
+    "sptype": "x",
+    "plx_dr2": 15.22031467,
+    "plx_snr_dr2": 17.245531,
+    "pmra": -172.0836038,
+    "pmdec": -894.226554,
+    "G": 20.002293,
+    "vtan_dr2_kms": 283.6
+   },
+   "source_id": "1737588947276271744",
+   "dr4_match_sep_arcsec": 0.004,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J035228.87-412657.8",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "4842764024980525184",
+    "sptype": "x",
+    "plx_dr2": 7.443322124,
+    "plx_snr_dr2": 15.787165,
+    "pmra": 525.4310219,
+    "pmdec": 87.54272035,
+    "G": 19.969503,
+    "vtan_dr2_kms": 339.2
+   },
+   "source_id": "4842764024980525184",
+   "dr4_match_sep_arcsec": 0.001,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J195039.59-585334.3",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "6447232101594309632",
+    "sptype": "x",
+    "plx_dr2": 9.047354973,
+    "plx_snr_dr2": 15.014086,
+    "pmra": 94.5358251,
+    "pmdec": -500.7835106,
+    "G": 19.962198,
+    "vtan_dr2_kms": 267.0
+   },
+   "source_id": "6447232101594309632",
+   "dr4_match_sep_arcsec": 0.002,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J110114.85+633345.8",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "1055533400343235456",
+    "sptype": "x",
+    "plx_dr2": 12.07332701,
+    "plx_snr_dr2": 24.613369,
+    "pmra": -139.9539186,
+    "pmdec": -577.0220122,
+    "G": 19.933552,
+    "vtan_dr2_kms": 233.1
+   },
+   "source_id": "1055533400343235456",
+   "dr4_match_sep_arcsec": 0.0,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J100514.02+025416.9",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "3836593100382315904",
+    "sptype": "x",
+    "plx_dr2": 12.00377986,
+    "plx_snr_dr2": 12.076613,
+    "pmra": -704.4122481,
+    "pmdec": -4.43909193,
+    "G": 19.875053,
+    "vtan_dr2_kms": 278.2
+   },
+   "source_id": "3836593100382315904",
+   "dr4_match_sep_arcsec": 0.002,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J034532.94-361113.1",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "4857106909354185344",
+    "sptype": "DC",
+    "plx_dr2": 12.73340303,
+    "plx_snr_dr2": 31.815237,
+    "pmra": 152.6570069,
+    "pmdec": -581.560172,
+    "G": 19.85331,
+    "vtan_dr2_kms": 223.8
+   },
+   "source_id": "4857106909354185344",
+   "dr4_match_sep_arcsec": 0.005,
+   "status": "ok"
+  },
+  {
+   "name": "Kilic19 J171740.66+442805.1",
+   "role": "halo_positive",
+   "catalogue_epoch": 2015.5,
+   "lit": {
+    "gaia_dr2": "1361280852152630272",
+    "sptype": "x",
+    "plx_dr2": 9.906377064,
+    "plx_snr_dr2": 23.340876,
+    "pmra": -452.3071429,
+    "pmdec": 191.7321094,
+    "G": 19.846443,
+    "vtan_dr2_kms": 235.1
+   },
+   "source_id": "1361280852152630272",
+   "dr4_match_sep_arcsec": 0.0,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ050539.71-223340.64",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "2961028214245331200",
+    "plx_dr3": 15.6479,
+    "plx_err_dr3": 0.9525,
+    "pmra": -3.269,
+    "pmdec": -239.196,
+    "G": 20.7525,
+    "Pwd": 1.0,
+    "vtan_dr3_kms": 72.5
+   },
+   "source_id": "2961028214245331200",
+   "dr4_match_sep_arcsec": 0.0,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ003848.77+004428.76",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "2543378511984771200",
+    "plx_dr3": 11.1337,
+    "plx_err_dr3": 0.8174,
+    "pmra": -30.029,
+    "pmdec": -153.161,
+    "G": 20.3114,
+    "Pwd": 0.999977,
+    "vtan_dr3_kms": 66.5
+   },
+   "source_id": "2543378511984771200",
+   "dr4_match_sep_arcsec": 0.0,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ011954.00-762735.85",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "4637604398008003200",
+    "plx_dr3": 8.1172,
+    "plx_err_dr3": 0.8587,
+    "pmra": 143.647,
+    "pmdec": -83.335,
+    "G": 20.7577,
+    "Pwd": 0.919605,
+    "vtan_dr3_kms": 97.0
+   },
+   "source_id": "4637604398008003200",
+   "dr4_match_sep_arcsec": 0.004,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ214313.14-120702.16",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "6844527988202387200",
+    "plx_dr3": 9.662,
+    "plx_err_dr3": 0.8486,
+    "pmra": -10.887,
+    "pmdec": -217.656,
+    "G": 20.5468,
+    "Pwd": 0.990716,
+    "vtan_dr3_kms": 106.9
+   },
+   "source_id": "6844527988202387200",
+   "dr4_match_sep_arcsec": 0.001,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ203929.84-122717.37",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "6900376921127587200",
+    "plx_dr3": 9.6005,
+    "plx_err_dr3": 0.6469,
+    "pmra": -136.742,
+    "pmdec": -95.647,
+    "G": 20.3625,
+    "Pwd": 0.999933,
+    "vtan_dr3_kms": 82.4
+   },
+   "source_id": "6900376921127587200",
+   "dr4_match_sep_arcsec": 0.001,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ204422.98-054951.58",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "6913408818269910400",
+    "plx_dr3": 12.0288,
+    "plx_err_dr3": 0.7754,
+    "pmra": -153.276,
+    "pmdec": -161.983,
+    "G": 20.5593,
+    "Pwd": 1.0,
+    "vtan_dr3_kms": 87.9
+   },
+   "source_id": "6913408818269910400",
+   "dr4_match_sep_arcsec": 0.0,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ025919.06-073735.99",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "5179684933538681600",
+    "plx_dr3": 8.3779,
+    "plx_err_dr3": 0.8018,
+    "pmra": 131.279,
+    "pmdec": -135.862,
+    "G": 20.4316,
+    "Pwd": 0.983879,
+    "vtan_dr3_kms": 106.9
+   },
+   "source_id": "5179684933538681600",
+   "dr4_match_sep_arcsec": 0.003,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ155554.67+233130.24",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "1218652375595353600",
+    "plx_dr3": 8.2872,
+    "plx_err_dr3": 0.8688,
+    "pmra": -146.852,
+    "pmdec": 68.216,
+    "G": 20.601,
+    "Pwd": 0.98069,
+    "vtan_dr3_kms": 92.6
+   },
+   "source_id": "1218652375595353600",
+   "dr4_match_sep_arcsec": 0.001,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ014400.94-375747.68",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "4962262861402489600",
+    "plx_dr3": 9.3693,
+    "plx_err_dr3": 0.5389,
+    "pmra": 126.685,
+    "pmdec": -136.48,
+    "G": 20.3634,
+    "Pwd": 0.999684,
+    "vtan_dr3_kms": 94.2
+   },
+   "source_id": "4962262861402489600",
+   "dr4_match_sep_arcsec": 0.002,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ000224.02-365257.88",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "2307796463419564800",
+    "plx_dr3": 8.7081,
+    "plx_err_dr3": 0.8146,
+    "pmra": 24.935,
+    "pmdec": -154.726,
+    "G": 20.3675,
+    "Pwd": 0.999182,
+    "vtan_dr3_kms": 85.3
+   },
+   "source_id": "2307796463419564800",
+   "dr4_match_sep_arcsec": 0.001,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ131307.73+291412.26",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "1462578613605084800",
+    "plx_dr3": 9.4276,
+    "plx_err_dr3": 0.5889,
+    "pmra": -173.2,
+    "pmdec": 22.16,
+    "G": 20.3716,
+    "Pwd": 0.945409,
+    "vtan_dr3_kms": 87.8
+   },
+   "source_id": "1462578613605084800",
+   "dr4_match_sep_arcsec": 0.001,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ061216.62+614423.73",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "1006208312290357120",
+    "plx_dr3": 10.6621,
+    "plx_err_dr3": 0.6726,
+    "pmra": 76.331,
+    "pmdec": -163.581,
+    "G": 20.3527,
+    "Pwd": 0.999989,
+    "vtan_dr3_kms": 80.3
+   },
+   "source_id": "1006208312290357120",
+   "dr4_match_sep_arcsec": 0.001,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ085047.12-075641.11",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "5750994057254949120",
+    "plx_dr3": 9.7958,
+    "plx_err_dr3": 0.9798,
+    "pmra": -101.455,
+    "pmdec": -171.153,
+    "G": 20.5976,
+    "Pwd": 0.999967,
+    "vtan_dr3_kms": 96.3
+   },
+   "source_id": "5750994057254949120",
+   "dr4_match_sep_arcsec": 0.003,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ145134.58+095546.81",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "1174164172335048320",
+    "plx_dr3": 9.8906,
+    "plx_err_dr3": 0.8323,
+    "pmra": -44.046,
+    "pmdec": -163.208,
+    "G": 20.3638,
+    "Pwd": 0.999576,
+    "vtan_dr3_kms": 81.0
+   },
+   "source_id": "1174164172335048320",
+   "dr4_match_sep_arcsec": 0.002,
+   "status": "ok"
+  },
+  {
+   "name": "GF21 WDJ104322.20-163022.82",
+   "role": "disc_negative",
+   "catalogue_epoch": 2016.0,
+   "lit": {
+    "gaia_dr3": "3557131192023371520",
+    "plx_dr3": 8.8216,
+    "plx_err_dr3": 1.0832,
+    "pmra": -138.82,
+    "pmdec": -57.543,
+    "G": 20.4955,
+    "Pwd": 0.981404,
+    "vtan_dr3_kms": 80.8
+   },
+   "source_id": "3557131192023371520",
+   "dr4_match_sep_arcsec": 0.004,
+   "status": "ok"
+  }
+ ],
+ "not_matched": []
+}
