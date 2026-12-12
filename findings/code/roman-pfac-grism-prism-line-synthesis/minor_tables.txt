@@ -1,0 +1,105 @@
+known-pair sanity sep(004661,001139)=788.3 arcsec (expect ~790 from components); cross-wave cid position agreement for 18: max sep=0.0000 arcsec
+
+Provenance: work/muse_grism/final_passers_table.csv md5=0ac3e1de21ba4990f531166a1fc72d69, work/muse_prism/confirmation18.csv md5=657a21a96dbec04e580b95cd836eafd3, work/muse_prism/search_passers_vetted.csv md5=f69f155105af3e1c0c6a88bd51482b06, work/muse_grism/candidates_all_merged.csv md5=991b6ceb696dec1f30d550c04f6bee3e
+
+Joint verdict counts (32 objects):
+  CONFIRMED-CLEAN: 4
+  CONTAMINATED-NOLINE: 4
+  CONTAMINATED-LINED: 4
+  SINGLE-MODE-PRISM/GRISM-UNTESTED: 4
+  SINGLE-MODE-PRISM/GRISM-BELOW-CUTS: 3
+  CONFIRMED-DISCREPANT: 3
+  JOINT-EXCLUDED-PIXEL-REJECT: 2
+  JOINT-EXCLUDED-CONTROL-SAMPLE: 2
+  INDETERMINATE-MARGINAL: 1
+  CONTRADICTED: 1
+  JOINT-EXCLUDED-KNOWN-SIMBAD: 1
+  INDETERMINATE-NO-COVERAGE: 1
+  KNOWN-FLAGGED: 1
+  JOINT-REJECTED-ARTEFACT: 1
+
+Wave-1 18 changes vs PR726 'new candidate' status: 4 CONFIRMED-CLEAN, 3 CONFIRMED-DISCREPANT, 1 CONTRADICTED, 2 INDETERMINATE, 4 CONTAMINATED-LINED, 4 CONTAMINATED-NOLINE
+
+Per-object (18):
+  pfac_004661 prism=CONFIRMED -> CONFIRMED-CLEAN lam_off=-3.0 tol=31.9 ratio=0.6479585989973077 id=undetermined (single line)
+  pfac_018176 prism=CONTAMINATED -> CONTAMINATED-NOLINE lam_off=-28.0 tol=40.4 ratio=0.0586469937222071 id=undetermined (single line)
+  pfac_007237 prism=INDETERMINATE -> INDETERMINATE-MARGINAL lam_off=-28.0 tol=42.7 ratio=0.0365305446943718 id=undetermined (single line)
+  pfac_026233 prism=REFUTED -> CONTRADICTED lam_off=38.0 tol=38.1 ratio=0.0060157241444232 id=TENTATIVE-[OIII]5007 (WITHDRAWN jointly)
+  pfac_010943 prism=CONTAMINATED -> CONTAMINATED-NOLINE lam_off=-20.0 tol=33.2 ratio=0.1682136925679829 id=undetermined (single line)
+  pfac_030258 prism=CONTAMINATED -> CONTAMINATED-NOLINE lam_off=-22.0 tol=22.8 ratio=0.0096393777361098 id=undetermined (not retained)
+  pfac_019373 prism=CONTAMINATED -> CONTAMINATED-LINED lam_off=8.0 tol=33.2 ratio=1.2417554482537974 id=undetermined (single line)
+  pfac_001786 prism=CONFIRMED -> CONFIRMED-DISCREPANT lam_off=-36.0 tol=36.5 ratio=7.998869162421747 id=undetermined (single line)
+  pfac_032769 prism=CONFIRMED -> CONFIRMED-CLEAN lam_off=-2.0 tol=43.4 ratio=1.1150198374853388 id=TENTATIVE-Halpha
+  pfac_001507 prism=CONFIRMED -> CONFIRMED-DISCREPANT lam_off=12.0 tol=38.6 ratio=9.369097711237613 id=undetermined (single line)
+  pfac_012527 prism=CONTAMINATED -> CONTAMINATED-LINED lam_off=-18.0 tol=27.8 ratio=1.215668404446817 id=undetermined (single line)
+  pfac_035670 prism=CONTAMINATED -> CONTAMINATED-NOLINE lam_off=-23.0 tol=53.2 ratio=-0.7851973670591182 id=undetermined (single line)
+  pfac_026848 prism=CONTAMINATED -> CONTAMINATED-LINED lam_off=-1.0 tol=29.8 ratio=0.92823326194502 id=undetermined (single line)
+  pfac_005605 prism=CONFIRMED -> CONFIRMED-CLEAN lam_off=-22.0 tol=29.5 ratio=0.6145852824909709 id=undetermined (single line)
+  pfac_037719 prism=CONFIRMED -> CONFIRMED-CLEAN lam_off=3.0 tol=34.7 ratio=1.445143866104432 id=undetermined (single line)
+  pfac_000014 prism=INDETERMINATE -> INDETERMINATE-NO-COVERAGE lam_off=nan tol=53.21067872306524 ratio=nan id=undetermined (single line)
+  pfac_001139 prism=CONFIRMED -> CONFIRMED-DISCREPANT lam_off=18.0 tol=28.5 ratio=4.271753623380425 id=undetermined (single line)
+  pfac_021166 prism=CONTAMINATED -> CONTAMINATED-LINED lam_off=-27.0 tol=41.4 ratio=0.7040426692515162 id=undetermined (single line)
+
+Prism-new 7 grism assessment:
+  pfac_030798: SINGLE-MODE-PRISM/GRISM-BELOW-CUTS | grism stack exists (n=5, max_sn=4.4 at 1739nm, cmag=22.52888870239257, fnu=0.80, h1=1.6 h2=4.8); grism SN at prism lam +-10nm=0.70 (peak 1695nm), +-tol max=2.0@1648nm; lam offset grismpeak-prism=+54nm (tol 43nm)
+  pfac_032485: SINGLE-MODE-PRISM/GRISM-BELOW-CUTS | grism stack exists (n=17, max_sn=24.4 at 1605nm, cmag=17.90041732788086, fnu=79.52, h1=2.6 h2=16.6); grism SN at prism lam +-10nm=-0.58 (peak 1693nm), +-tol max=16.1@1738nm; lam offset grismpeak-prism=-93nm (tol 43nm)
+  pfac_033626: SINGLE-MODE-PRISM/GRISM-BELOW-CUTS | grism stack exists (n=6, max_sn=9.7 at 1750nm, cmag=23.513050079345703, fnu=-0.93, h1=23.9 h2=5.3); grism SN at prism lam +-10nm=3.03 (peak 1776nm), +-tol max=9.7@1750nm; lam offset grismpeak-prism=-19nm (tol 39nm)
+  prism_022898: SINGLE-MODE-PRISM/GRISM-UNTESTED | no wave-1 grism stack (pfac-id pfac_006764 by position sep=0.00arcsec; not in >=8-frame sample/coverage_cand_all rows=0, usable-det rows=0); no cached-frame grism measurement exists in tables
+  prism_043865: SINGLE-MODE-PRISM/GRISM-UNTESTED | no wave-1 grism stack (pfac-id pfac_016935 by position sep=0.00arcsec; not in >=8-frame sample/coverage_cand_all rows=0, usable-det rows=0); no cached-frame grism measurement exists in tables
+  prism_065465: SINGLE-MODE-PRISM/GRISM-UNTESTED | no wave-1 grism stack (pfac-id pfac_027382 by position sep=0.00arcsec; not in >=8-frame sample/coverage_cand_all rows=0, usable-det rows=0); no cached-frame grism measurement exists in tables
+  prism_079687: SINGLE-MODE-PRISM/GRISM-UNTESTED | no wave-1 grism stack (pfac-id pfac_034233 by position sep=0.00arcsec; not in >=8-frame sample/coverage_cand_all rows=1, usable-det rows=0); no cached-frame grism measurement exists in tables
+
+Excluded/flagged:
+  pfac_036296: JOINT-EXCLUDED-PIXEL-REJECT | prism search row (fails frozen P5 cuts, not in vetted passers): lam=851 max_sn=619.7 cmag_at=16.38687515258789 fnu=295.0
+  pfac_004970: JOINT-EXCLUDED-PIXEL-REJECT | prism search row: lam=1299nm max_sn=100.3 loc=0.08 knot=0px cmag_at=22.39481735229492 fnu=1.12
+  pfac_003398: JOINT-EXCLUDED-KNOWN-SIMBAD | prism search row: lam=1137nm max_sn=129.6 loc=0.10 knot=0px cmag_at=24.15257453918457 fnu=0.97
+  pfac_011820: JOINT-EXCLUDED-CONTROL-SAMPLE | prism search row: lam=1647nm max_sn=8.6 loc=0.01 knot=0px cmag_at=24.2556381225586 fnu=1.59
+  pfac_011833: JOINT-EXCLUDED-CONTROL-SAMPLE | prism search row: lam=1655nm max_sn=15.8 loc=-0.00 knot=0px cmag_at=24.363563537597656 fnu=1.02
+  prism_021570: KNOWN-FLAGGED | loc=0.53 knot=0px; SIMBAD X-ray 1RXS J174235.2+731705
+  prism_052727: JOINT-REJECTED-ARTEFACT | loc=0.89 knot=-1px; wave-2: bright neighbouring trace ends at peak rows (cut inspection); cmag_knot=14.9
+
+Latent flags:
+  pfac_004661: grism[run 46 pairs 0 hits PASS] prism[run 22 pairs 0 hits PASS]
+  pfac_018176: grism[run 52 pairs 0 hits PASS] prism[run 24 pairs 0 hits PASS]
+  pfac_007237: grism[run 20 pairs 0 hits PASS] prism[run 8 pairs 0 hits PASS]
+  pfac_026233: grism[run 30 pairs 0 hits PASS] prism[run 10 pairs 0 hits PASS]
+  pfac_010943: grism[run 22 pairs 0 hits PASS] prism[run 12 pairs 0 hits PASS]
+  pfac_030258: grism[run 32 pairs 0 hits PASS] prism[run 16 pairs 0 hits PASS]
+  pfac_019373: grism[run 34 pairs 0 hits PASS] prism[run 8 pairs 0 hits PASS]
+  pfac_001786: grism[run 20 pairs 0 hits PASS] prism[run 8 pairs 0 hits PASS]
+  pfac_032769: grism[run 30 pairs 0 hits PASS] prism[run 4 pairs 0 hits PASS]
+  pfac_001507: grism[run 20 pairs 0 hits PASS] prism[run 8 pairs 0 hits PASS]
+  pfac_012527: grism[run 36 pairs 0 hits PASS] prism[run 24 pairs 0 hits PASS]
+  pfac_035670: grism[run 56 pairs 0 hits PASS] prism[run 24 pairs 0 hits PASS]
+  pfac_026848: grism[run 20 pairs 0 hits PASS] prism[run 12 pairs 0 hits PASS]
+  pfac_005605: grism[run 54 pairs 0 hits PASS] prism[run 16 pairs 0 hits PASS]
+  pfac_037719: grism[run 20 pairs 0 hits PASS] prism[run 8 pairs 0 hits PASS]
+  pfac_000014: grism[run 20 pairs 0 hits PASS] prism[run 8 pairs 0 hits PASS]
+  pfac_001139: grism[run 34 pairs 0 hits PASS] prism[run 12 pairs 0 hits PASS]
+  pfac_021166: grism[run 36 pairs 0 hits PASS] prism[run 34 pairs 0 hits PASS]
+  pfac_036296: grism[NOT-RUN (not in wave-1 18)] prism[NOT-RUN (not in wave-2 18/new8); no claim rests on it]
+  pfac_004970: grism[NOT-RUN (not in wave-1 18)] prism[NOT-RUN (not in wave-2 18/new8); no claim rests on it]
+  pfac_003398: grism[NOT-RUN (not in wave-1 18)] prism[NOT-RUN (not in wave-2 18/new8); no claim rests on it]
+  pfac_011820: grism[NOT-RUN (not in wave-1 18)] prism[NOT-RUN (not in wave-2 18/new8); no claim rests on it]
+  pfac_011833: grism[NOT-RUN (not in wave-1 18)] prism[NOT-RUN (not in wave-2 18/new8); no claim rests on it]
+  pfac_030798: grism[NOT-RUN (no grism claim)] prism[run 12 pairs 0 hits PASS]
+  pfac_032485: grism[NOT-RUN (no grism claim)] prism[run 12 pairs 0 hits PASS]
+  pfac_033626: grism[NOT-RUN (no grism claim)] prism[run 12 pairs 0 hits PASS]
+  prism_022898: grism[NOT-RUN (no grism claim)] prism[run 12 pairs 0 hits PASS]
+  prism_043865: grism[NOT-RUN (no grism claim)] prism[run 8 pairs 0 hits PASS]
+  prism_065465: grism[NOT-RUN (no grism claim)] prism[run 12 pairs 0 hits PASS]
+  prism_079687: grism[NOT-RUN (no grism claim)] prism[run 8 pairs 0 hits PASS]
+  prism_021570: grism[NOT-RUN (no grism claim)] prism[run 12 pairs 0 hits PASS]
+  prism_052727: grism[NOT-RUN (no grism claim)] prism[NOT-RUN (rejected before latent stage; no claim rests on it)]
+
+### catalogue_052727.csv
+cid,ra,dec,simbad_status,simbad,desi,desi_status,note
+prism_052727,264.76380116031163,73.42825256035768,"checked, no match within 10 arcsec",,,checked vs wave-1 DESI list (objects_desi.csv),SIMBAD Harvard TAP queried 2026-12-12 by muse_linesynth (object lacked checks in waves 1-2); control NGC 6543 returned.
+
+### skydex_matches summary
+finding_id
+roman-commissioning-grism-emission-line-candidates    42
+roman-commissioning-prism-test-grism-candidates       33
+roman-pfac-t-dwarf-candidates                          1
+queries with no match: prism_052727
+sep=0 rows: 57 of 76
