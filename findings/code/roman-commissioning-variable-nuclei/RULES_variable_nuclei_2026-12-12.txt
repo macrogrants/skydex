@@ -1,0 +1,59 @@
+Variable galaxy nuclei (candidate active nuclei selected by variability) in the Roman commissioning fields with three or more dates
+Written 2026-12-12 04:00 UTC, BEFORE any list made by these rules has been produced or looked at.
+This is a separate product from the tidal-disruption search.  Nothing here is a tidal disruption event claim.
+
+What has been seen already (from the tidal-disruption search, same photometry): the objects of cosmos1049 and pfac1084 that reached the
+tier-1/2 thresholds of that search (19 and 55 objects), their classification, and the aggregate AGN-recovery numbers
+(cosmos1049: 27 of 1,328 flagged galaxies at |z| >= 5 in some pair against 112 of 57,155 unflagged; pfac1084: 22 of 671 against 594 of 48,180).
+The pfac1084 number shows that a single pair at 5 sigma is not enough there (1.2% of unflagged galaxies), which is why V3 asks for a second,
+independent comparison.  No list of 5-sigma objects below the tier thresholds has been looked at.  nep1042 has not been measured yet.
+
+Fields: cosmos1049 (F062, F158: 3 dates each), pfac1084 (F129: 4 dates; F087: 2 dates), nep1042 (F146 and F062: up to 13 and 10 dates),
+        the last only if its photometry passes the same calibration checks as the others.
+Photometry: the 0.3-arcsec nuclear aperture fluxes, zero points, noise model and cross-date floor of the tidal-disruption search, unchanged
+        (pairs.parquet and rows.parquet of each field; z = flux difference between two dates / its error).
+
+Selection, per object (the same rules are applied to the real comparisons, to the scrambled-date comparisons and to the same-night halves):
+  V0  galaxy (extended in >= half of its catalogue rows), outside the bright-star mask.
+  V1  a "good row" is a (filter, date pair) comparison that passes the frozen cuts S2 to S7 of RULES_tde_2026-12-12.json (fractional change
+      >= 5%, dates separated, each date internally consistent, change concentrated like a point source, single-pixel-set dates clean, no
+      displaced-aperture change) -- the same cuts as the transient search except the significance threshold.
+  V2  PRIMARY: at least one good row with |z| >= 5.
+  V3  CONFIRMATION by an independent comparison, either
+        (a) a second good row with |z| >= 3 in the OTHER filter with the same sign for a pair of dates that overlaps the primary pair in time
+            (same pair in cosmos1049 and nep1042; in pfac1084, where the filters never share dates, F087 2026-10-14 -> 12-06 counts as
+            overlapping any F129 pair that ends on 2026-12-01), or
+        (b) a second good row with |z| >= 3 in the SAME filter that shares at most one date with the primary pair
+            (so at least three dates are involved).
+      The scrambled and same-night controls are run through V2 and V3 in the same way; their count is the false-positive estimate.
+  V4  no catalogued active nucleus: none of the field-wide X-ray, Milliquas, radio and WISE-colour (W1-W2 >= 0.8 Vega, Stern et al. 2012)
+      flags of sample_agn.parquet.  Objects WITH a flag that pass V0-V3 are counted as the positive control (recovery fraction of known
+      active nuclei) and are listed separately, not as new candidates.
+  V5  not already classified in the tidal-disruption search as a transient, artefact, moving object or known transient
+      (those verdicts stand); objects it classified as nuclear variables stay in.
+  V6  detector-artefact tests of 23_pixtest.py for objects whose primary row has a single detector position on both dates.
+Description (not a cut): variability amplitude (largest |frac| among good rows), whether both signs occur, the colour of the change where two
+  filters share dates, host photometric redshift and stellar mass where a catalogue gives them (COSMOS2020 in cosmos1049; elsewhere the
+  Legacy Surveys DR8 photometric redshift and the luminosity nu L_nu in the reddest Roman filter at that redshift).
+  LOW-MASS HOST flag: catalogue stellar mass < 10^9.5 solar masses; where no mass exists, M_AB in the reddest Roman filter fainter than -19.0
+  at the photometric redshift (labelled as a luminosity proxy, not a mass).
+Claim allowed: "variability-selected candidate active nucleus".  A supernova or other transient at the nucleus is the main alternative for
+  objects seen to change only once (one sign, one step); those are labelled "single brightening/fading: transient not excluded".
+A list is published only if the control rate is well below the real rate (stated with both numbers) and the known-AGN recovery fraction
+is clearly above the rate among unflagged galaxies.
+Changes after this point are appended below with time and reason.
+  [V-1] 2026-12-12 04:40 UTC, AFTER seeing the first lists of cosmos1049 and pfac1084 (description only, no rule changed).  Two columns added:
+        "amplitude_gt_1" (the change exceeds the low-state flux: a new or vanished source, listed apart as a probable transient) and
+        "catwise_agn_colour" (CatWISE W1-W2 >= 0.8 at the object's position; the field-wide flag of V4 used AllWISE, which is shallower, so a
+        few listed objects turn out to have the WISE colour of an active nucleus; they stay in the list and are marked).
+        Seen at that point: 17 unflagged objects (1 in cosmos1049, 16 in pfac1084), every one a single-sign change.  With a 0.3-arcsec
+        aperture a supernova anywhere in the central 0.3 arcsec gives the same signature, so single-sign objects are not called candidate
+        active nuclei on that evidence alone; the entry must say so.
+  [V-2] recorded 2026-12-12 06:05 UTC by the agent that resumed the work; the changes themselves were made between 04:40 and 05:30 UTC,
+        AFTER the lists of cosmos1049 and pfac1084 had been seen.  (a) Code fix to V6: 31_var_list.py looked for the text "detector
+        artefact" in the pixel-test verdict, which begins "ARTEFACT", so V6 never removed anything; fixed 05:30 UTC.  No object listed at
+        that time had such a verdict, so the list did not change.  (b) Two description columns, no cut: catwise_sep_arcsec (distance to the
+        CatWISE source used for catwise_agn_colour) and simbad_ned_within_2arcsec.  (c) V6 widened: the pixel test (and the latent-image
+        test of AGENTS_COMMON.md, 2026-12-12 04:30 UTC) is run on EVERY listed object, not only on those whose primary row has a single
+        detector position on both dates; an object is removed by V6 when the test says ARTEFACT, and objects not yet tested are labelled
+        "pixel test not run" rather than counted as clean.  Seen when (c) was decided: the 17 unflagged objects of [V-1]; nep1042 not measured.
