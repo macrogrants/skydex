@@ -12,7 +12,7 @@ discoverer: Alhwyn Geonzon (@Alhwyn) with Grok Bot
 github:
 - Alhwyn
 discovered_date: '2026-12-11'
-viewer: data-plot
+viewer: solar-orbit
 images:
   cutouts:
   - src: findings/assets/roman-1083-deep-stack-tno-candidates/RD-wfi11-001_stack.webp
@@ -171,56 +171,68 @@ summary_rows:
   dim: ecliptic latitude about 0 deg; 2026-09-30 16:25 to 2026-10-01 06:11 UTC
 viewer_data:
   export_pill: 20 faint TNO candidates in one 14 h Roman stare
-  plot:
-    mode: scatter
-    x_label: Sky motion (arcsec per hour)
-    y_label: Stack AB magnitude (F146)
-    invert_y: true
-    series:
-    - label: Grade A (20)
-      color: '#d97706'
-      style: points
-      points:
-      - - 0.8
-        - 27.6
-      - - 0.89
-        - 27.76
-      - - 0.89
-        - 27.8
-      - - 0.8
-        - 27.86
-      - - 0.91
-        - 27.86
-      - - 0.85
-        - 27.93
-      - - 0.8
-        - 27.93
-      - - 0.97
-        - 27.88
-      - - 0.91
-        - 27.9
-      - - 0.86
-        - 27.93
-      - - 0.82
-        - 28.01
-      - - 0.77
-        - 28.01
-      - - 0.74
-        - 27.69
-      - - 0.89
-        - 27.99
-      - - 1.03
-        - 28.02
-      - - 0.95
-        - 28.07
-      - - 0.91
-        - 28.11
-      - - 0.8
-        - 28.2
-      - - 0.95
-        - 28.07
-      - - 0.97
-        - 28.21
+  default_r_au: 45
+  dots:
+  - - 303.05983
+    - -19.76183
+    - 45.6
+  - - 303.05469
+    - -19.83046
+    - 40.3
+  - - 303.47045
+    - -19.92508
+    - 38.9
+  - - 302.97639
+    - -19.74026
+    - 45.6
+  - - 303.51539
+    - -20.06598
+    - 41.2
+  - - 303.33882
+    - -19.92256
+    - 42.1
+  - - 302.79226
+    - -20.03825
+    - 45.6
+  - - 303.38016
+    - -19.83485
+    - 37.6
+  - - 303.49337
+    - -20.11370
+    - 38.0
+  - - 303.46651
+    - -20.08861
+    - 40.3
+  - - 303.46855
+    - -19.96079
+    - 43.1
+  - - 303.34654
+    - -19.70340
+    - 49.4
+  - - 303.19795
+    - -19.67809
+    - 54.1
+  - - 302.69082
+    - -19.98070
+    - 40.3
+  - - 303.03815
+    - -19.74640
+    - 37.2
+  - - 303.04757
+    - -19.94837
+    - 36.8
+  - - 303.39265
+    - -19.89614
+    - 41.2
+  - - 302.77634
+    - -19.90493
+    - 45.6
+  - - 303.22177
+    - -19.93266
+    - 39.3
+  - - 303.02553
+    - -19.80382
+    - 39.3
 reproduce:
   command: python3 findings/code/roman-1083-deep-stack-tno-candidates/skydex_crossmatch.py --repo .
   files:
