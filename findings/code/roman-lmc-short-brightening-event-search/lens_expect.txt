@@ -1,0 +1,72 @@
+Step 9 (LMC): expected number of events in this search for stated lens populations (INFERRED from models,
+not measured).  Inputs: the efficiency table eff_E_star_hours.csv (catalogue-level efficiency, u0 uniform in
+[0, 1]) and, if present, the image-level correction factor (imginj_summary.json).
+
+Populations and assumptions, each from a paper that was opened (see LITERATURE.txt in the entry):
+  H   Milky Way dark halo made of compact objects of one mass M, fraction f of the halo.
+      Model S of Alcock et al. 2000 (ApJ 542, 281; astro-ph/0001272): rho(r) = rho0 (R0^2 + a^2) / (r^2 + a^2),
+      rho0 = 0.0079 Msun/pc3, R0 = 8.5 kpc, a = 5 kpc, isotropic Maxwellian velocities of 155 km/s (1-D rms).
+      Source at 50 kpc towards l = 280.5, b = -32.9.  Motion of the observer and of the source is neglected.
+      Checks against the literature: the optical depth must come out near 4.7e-7 (Alcock et al. 2000; Tisserand
+      et al. 2007, A&A 469, 387, eq. 2) and the mean Einstein-diameter crossing time near 130 sqrt(M/Msun) days
+      (Alcock et al. 1998, ApJ 499, L9, eq. 1, quoting Griest 1991).
+  S   Known stellar lenses (Milky Way disc and the LMC itself): measured optical depth (0.121 +- 0.037)e-7 and
+      event rate (0.74 +- 0.25)e-7 per star per year (Mroz et al. 2024, ApJS 273, 4; arXiv:2403.02398); their
+      events last tens to hundreds of days, far outside the window of this search, so the number is given as an
+      upper bound at efficiency 1.
+For H: dGamma = (f rho / M) 2 rE v_perp Ds dx, rE^2 = 4 G M Ds x (1 - x) / c^2 (Tisserand et al. 2007, eq. 1 and
+the text above it), v_perp from the two-dimensional Maxwellian, tE = rE / v_perp; the expected number is
+sum over (x, v) of dGamma x efficiency(tE) x searched star-hours.  The efficiency is interpolated in log tE
+between the bin centres of the measured table and is zero outside 0.02 to 30 h.
+Finite source: rho_s = R_star x / rE (source radius projected on the lens plane over the Einstein radius); the
+point-source efficiency is used where rho_s <= 1 and set to ZERO where rho_s > 1 (conservative), for an assumed
+source radius of 1.5 solar radii (and 1.0, 3.0 for comparison).
+
+raw exposure 4.022e+07 star-hours = 4588 star-years; efficiency: multiplied by the image-level / catalogue-level factor 0.741 (selection and pixel vetting, 8769 paired events)
+CHECK optical depth of model S towards the LMC computed here: 4.72e-07 (literature 4.7e-7)
+CHECK mean Einstein-diameter crossing time computed here: 139 sqrt(M/Msun) days (literature about 130)
+
+Population H, halo entirely of objects of mass M (f = 1): expected events in this search, and the halo fraction excluded at 95 percent (3.0 events) IF the search is a null:
+  M_Msun  M_Mearth  rate_per_star_per_yr_f1  mean_tE_h  mean_that_over_sqrtM_days  frac_rate_rho_below_1_R1p5  N_point_source_f1  N_finite_cut_R1p5_f1  N_finite_cut_R1_f1  N_finite_cut_R3_f1  f_95_point_source  f_95_finite_cut_R1p5
+   1e-11  3.33e-06                      0.5    0.00527                        139                           0              0.124                     0            5.39e-11                   0               24.2                   inf
+1.78e-11  5.92e-06                    0.375    0.00703                        139                    2.72e-05               0.22              1.02e-10            1.02e-10                   0               13.7              2.95e+10
+3.16e-11  1.05e-05                    0.281    0.00937                        139                    2.72e-05              0.388              1.22e-10            3.53e-09                   0               7.74              2.46e+10
+5.62e-11  1.87e-05                    0.211     0.0125                        139                    7.42e-05               0.68              4.68e-09            3.24e-08                   0               4.41               6.4e+08
+   1e-10  3.33e-05                    0.158     0.0167                        139                    0.000135               1.18              2.46e-08            4.74e-07            1.17e-09               2.54              1.22e+08
+1.78e-10  5.92e-05                    0.119     0.0222                        139                    0.000378               2.02              3.51e-07            3.59e-06            1.38e-09               1.48              8.55e+06
+3.16e-10  0.000105                   0.0889     0.0296                        139                    0.000937               3.37              3.87e-06            4.01e-05            7.47e-08               0.89              7.75e+05
+5.62e-10  0.000187                   0.0667     0.0395                        139                     0.00213               5.41              3.53e-05            0.000378            6.39e-07              0.555              8.49e+04
+   1e-09  0.000333                     0.05     0.0527                        139                     0.00487               8.25              0.000325             0.00356            4.69e-06              0.363              9.24e+03
+1.78e-09  0.000592                   0.0375     0.0703                        139                      0.0117               11.8               0.00317              0.0313            5.45e-05              0.254                   946
+3.16e-09   0.00105                   0.0281     0.0937                        139                      0.0269               15.6                0.0269               0.231            0.000491              0.192                   112
+5.62e-09   0.00187                   0.0211      0.125                        139                      0.0618               18.7                 0.195                1.27             0.00472              0.161                  15.4
+   1e-08   0.00333                   0.0158      0.167                        139                       0.135               19.9                  1.04                4.43              0.0359              0.151                  2.89
+1.78e-08   0.00592                   0.0119      0.222                        139                        0.27                 19                  3.46                8.92               0.217              0.158                 0.867
+3.16e-08    0.0105                  0.00889      0.296                        139                       0.461               16.8                  6.78                11.7               0.906              0.179                 0.443
+5.62e-08    0.0187                  0.00667      0.395                        139                       0.656               13.9                  8.82                11.7                2.31              0.215                  0.34
+   1e-07    0.0333                    0.005      0.527                        139                       0.806                 11                  8.82                10.2                3.94              0.272                  0.34
+1.78e-07    0.0592                  0.00375      0.703                        139                         0.9               8.39                  7.54                8.09                4.85              0.358                 0.398
+3.16e-07     0.105                  0.00281      0.937                        139                       0.952               6.18                  5.88                6.08                4.68              0.485                  0.51
+5.62e-07     0.187                  0.00211       1.25                        139                       0.978               4.42                  4.32                4.39                3.85              0.678                 0.694
+   1e-06     0.333                  0.00158       1.67                        139                        0.99               3.08                  3.04                3.06                2.87              0.975                 0.986
+1.78e-06     0.592                  0.00119       2.22                        139                       0.996               2.07                  2.06                2.07                   2               1.45                  1.46
+3.16e-06      1.05                 0.000889       2.96                        139                       0.998               1.34                  1.34                1.34                1.32               2.23                  2.24
+5.62e-06      1.87                 0.000667       3.95                        139                       0.999               0.83                 0.829                0.83               0.823               3.61                  3.62
+   1e-05      3.33                   0.0005       5.27                        139                           1              0.485                 0.485               0.485               0.483               6.19                  6.19
+1.78e-05      5.92                 0.000375       7.03                        139                           1              0.267                 0.267               0.267               0.266               11.2                  11.2
+3.16e-05      10.5                 0.000281       9.37                        139                           1               0.14                  0.14                0.14               0.139               21.5                  21.5
+5.62e-05      18.7                 0.000211       12.5                        139                           1               0.07                  0.07                0.07                0.07               42.8                  42.8
+  0.0001      33.3                 0.000158       16.7                        139                           1             0.0339                0.0339              0.0339              0.0339               88.6                  88.6
+0.000178      59.2                 0.000119       22.2                        139                           1              0.016                 0.016               0.016               0.016                188                   188
+0.000316       105                 8.89e-05       29.6                        139                           1            0.00725               0.00725             0.00725             0.00725                414                   414
+0.000562       187                 6.67e-05       39.5                        139                           1            0.00304               0.00304             0.00304             0.00304                988                   988
+   0.001       333                    5e-05       52.7                        139                           1            0.00112               0.00112             0.00112             0.00112           2.69e+03              2.69e+03
+ 0.00178       592                 3.75e-05       70.3                        139                           1           0.000365              0.000365            0.000365            0.000365           8.22e+03              8.22e+03
+ 0.00316  1.05e+03                 2.81e-05       93.7                        139                           1           0.000114              0.000114            0.000114            0.000114           2.62e+04              2.62e+04
+ 0.00562  1.87e+03                 2.11e-05        125                        139                           1           3.55e-05              3.55e-05            3.55e-05            3.55e-05           8.45e+04              8.45e+04
+    0.01  3.33e+03                 1.58e-05        167                        139                           1           1.11e-05              1.11e-05            1.11e-05            1.11e-05           2.71e+05              2.71e+05
+
+best mass: 1e-07 Msun with 8.82 expected events (finite-source cut, 1.5 Rsun); point source 19.87 at 1e-08 Msun
+
+Population S, known stellar lenses: rate 7.40e-08 +- 2.5e-08 per star per year x 4588 star-years = 3.4e-04 events even at efficiency 1; their Einstein times (tens to hundreds of days) are outside the search window, so the expected number is below this bound.
+for scale: Moon 3.69e-08 Msun, Earth 3.00e-06 Msun, Jupiter 9.54e-04 Msun
