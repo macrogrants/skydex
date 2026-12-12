@@ -1,0 +1,539 @@
+Minor tables and logs of the LMC short-brightening search, concatenated. Each part starts with a line '### <original file name>'.
+
+### survivors_Escr_scr.csv
+chi2,i0,tE,u0,a,b,e_i0,e_ltE,e_u0,e_a,e_b,ndata,fit_ok,chi2_const,dchi2,hwhm,n_in,n_before,n_after,chi2_in_red,mad_out,base_step,base_step_abs,n_run,bin_w,n_pts2,dchi2_drop2,dchi2_lin,dchi2_dropphase,asym,asym_res,dchi2_skew,skew_best,chi2_flare,flare_a,flare_i1,flare_tau,dchi2_flare_minus_pspl,S_res_pos,S_res_neg,S_res_sim,chi2_poly4,chi2_poly6,chi2_block,beta_red,ap_snr,ap_ratio,cdx,cdx_sig,cdy,cdy_sig,sid,mode,k_hw,k_u0,k_i0,det,date,ra,dec,x,y,mag,sigma,sig_eff,dil,pri,sec,has_sec,nvalid,nn,S_pos,S_neg,S_scr,S_flr,S_rev,S_fscr,eta,iso_frac,beta12,slope_snr,ls_f1,ls_p1,jump_frac,sat_frac,obp_frac,ref_iflag,ref_pflag,is_ext,pass_E,asym_only,t0_h,peak_frac,fwhm_h
+
+### eff_E_tE_mag_dateA.csv
+,F146 15.5-19,F146 19-20,F146 20-21,F146 21-22,F146 22-25,all mags,err,n_inj
+0.02-0.05 h,0.0,0.0,0.0,0.0,0.0,0.0,1.827924038744622e-05,8297
+0.05-0.1 h,0.04217458455777673,0.025128448480423456,0.017712117801301865,0.024149030033659143,0.026138193061910443,0.02581587035100061,0.0033776462722277033,6206
+0.1-0.2 h,0.29307200667618266,0.3036130272364539,0.3490488361971606,0.32581525378188697,0.3164870239130237,0.3217351173468952,0.009869871512289673,6142
+0.2-0.5 h,0.5642077489343158,0.5926927241343314,0.5697537654342387,0.5412413204224276,0.5349942536238351,0.5470924550791937,0.009116047606621798,8280
+0.5-1 h,0.48514608842325946,0.4708658080706569,0.41140579107159425,0.45320718990216285,0.44645549188780886,0.4486503406050475,0.010630096683462336,6251
+1-2 h,0.2564524688605548,0.22006177196144988,0.20709635663449194,0.22626497624230896,0.22334460240912185,0.2251019054766287,0.008818077826656244,6207
+2-4 h,0.08629678381548665,0.07075646885614571,0.05041696131640128,0.07558901361359528,0.06745572796979184,0.07004868795993813,0.005383365736054271,6246
+4-8 h,0.020280325376535787,0.03230002426922551,0.022194391507832163,0.024838907640966593,0.023593629448850705,0.02400014840758032,0.003255133065328157,6263
+8-16 h,0.009008627734000796,0.010519188136016365,0.008037091183223495,0.007785194916420313,0.00672623831939018,0.007669055129047925,0.0018399557563613788,6313
+16-30 h,0.0017787468025325709,0.0010272875672053667,0.001832063850800187,0.00192062341177967,0.001477635015238407,0.001699972827561303,0.0009310664814428366,5564
+
+### eff_E_tE_mag_dateB.csv
+,F146 15.5-19,F146 19-20,F146 20-21,F146 21-22,F146 22-25,all mags,err,n_inj
+0.02-0.05 h,0.0,0.0,0.0,0.0,0.0,0.0,1.6899283899639195e-05,10362
+0.05-0.1 h,0.03533146942636647,0.017510874692232812,0.018276377755575533,0.02988918405509586,0.01970601296787289,0.02446473752651285,0.0030705315050868435,7665
+0.1-0.2 h,0.4164756844053533,0.46082233981938486,0.4311577813848192,0.463795268720889,0.46503456919968567,0.4563157334148811,0.00983490407178426,7757
+0.2-0.5 h,0.7480608480084466,0.698918281520487,0.7401551422741693,0.7113442461337144,0.7410126414076744,0.7287199368812651,0.0076964913987588295,10175
+0.5-1 h,0.756894666142703,0.8147349271682587,0.7730772439675179,0.7789375086303273,0.7749432809689262,0.7761626991726128,0.008197902592090859,7777
+1-2 h,0.7193426025522126,0.7151350679638254,0.6582006652952095,0.7398116956054003,0.7049154380212171,0.712558196163119,0.008941053475587872,7674
+2-4 h,0.5366964613417275,0.5298507199221576,0.4884811820117963,0.5549419799564994,0.5451619069687343,0.5404168911703262,0.009744587707844008,7885
+4-8 h,0.23680150212536505,0.22970550696582662,0.21204159535107822,0.20601259640168523,0.22589939687668625,0.21751501385361693,0.008141660953772617,7677
+8-16 h,0.06372630811419593,0.06562967048277565,0.06896248458770841,0.06862918906333552,0.056363267387607795,0.06347728266294517,0.004783861818504002,7800
+16-30 h,0.020438005650649373,0.028584972654375044,0.030870882632164795,0.020010173314981755,0.024378005503280478,0.023197438582027566,0.003141978948125278,7008
+
+### eff_E_fwhm_snr_dateA.csv
+,peak/sigma 0-3,peak/sigma 3-6,peak/sigma 6-12,peak/sigma 12-25,peak/sigma 25-50,peak/sigma 50-100,peak/sigma 100-1e+09
+0.03-0.06 h,,,0.0,0.0,0.0,0.0,0.0
+0.06-0.1 h,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+0.1-0.17 h,0.0,0.0,0.07007361005405775,0.06871249958566691,0.12377263009146064,0.12558598757162473,0.15095168865753644
+0.17-0.33 h,0.001963898102180111,0.19743165039032384,0.6173971473366698,0.700329492928608,0.7062676723263007,0.6864065701586992,0.6392167413300935
+0.33-0.67 h,0.006274786383556024,0.4154963792360085,0.5680801541495284,0.6322424768778525,0.6193382444412691,0.6461813806685628,0.5178025429606682
+0.67-1.33 h,0.004137749017151682,0.2885456312156985,0.4894338748278054,0.44464594266041874,0.45338814264517047,0.4484295201671877,0.27205762962024543
+1.33-2.67 h,0.0,0.03366855018779086,0.09221559664103483,0.10456067687424783,0.1209430875806592,0.12368804808048466,0.04064701327969785
+2.67-5.33 h,0.0,0.0,0.0,0.0,0.0031106905203743926,0.0007874198602859622,0.00012920121158145143
+5.33-10.7 h,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+10.7-60 h,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+
+### eff_E_fwhm_snr_dateB.csv
+,peak/sigma 0-3,peak/sigma 3-6,peak/sigma 6-12,peak/sigma 12-25,peak/sigma 25-50,peak/sigma 50-100,peak/sigma 100-1e+09
+0.03-0.06 h,,,0.0,0.0,0.0,0.0,0.0
+0.06-0.1 h,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+0.1-0.17 h,0.0,0.030631612160569126,0.14751737251027086,0.09782160196975904,0.133445100687176,0.14485704670184638,0.22835312141603523
+0.17-0.33 h,0.0049636143310213,0.4303752478405596,0.7923647058062561,0.9086368767921204,0.8725384180951367,0.8807876691711026,0.8750583217067743
+0.33-0.67 h,0.031043454897332755,0.7606172634351797,0.8747462004910312,0.8815800824994012,0.8842519338088554,0.8442952347488452,0.8371831917203928
+0.67-1.33 h,0.03922003869938578,0.7566533144190329,0.8083132303789449,0.8011918906183845,0.8106071560274087,0.8152751051809006,0.7566909013429814
+1.33-2.67 h,0.011313955015417106,0.5613197661078191,0.7180353923977831,0.6745118189301027,0.7083842272625535,0.6434719707373391,0.5945274943471565
+2.67-5.33 h,0.0,0.2598322859523028,0.5155573903799182,0.5331342463119849,0.5143158661173121,0.49729821482206243,0.30423367059696466
+5.33-10.7 h,0.0,0.010605453601314312,0.09817559885242094,0.09902690257121752,0.11598083011023781,0.06891726768082822,0.01815785879496155
+10.7-60 h,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+
+### imginj_eff_date0.csv
+tE_h,n,eff_catalogue,eff_image,both,only_catalogue,only_image,ratio,n_vetted,vet_pass,V4,V4b,V2,V7,eff_image_vetted,ratio_vetted
+0.02-0.05,529,0.0,0.0,0.0,0.0,0.0,,,,,,,,,
+0.05-0.1,439,0.0,0.0,0.0,0.0,0.0,,,,,,,,,
+0.1-0.2,393,0.3697560576477065,0.33597388157713803,0.33597388157713803,0.03378217607056849,0.0,0.9086365851975974,45.0,0.8999805732609198,1.0,0.8999805732609198,1.0,1.0,0.3023699665424891,0.8177552748319784
+0.2-0.5,535,0.5110144503432545,0.4691675996179964,0.4691675996179964,0.04184685072525812,0.0,0.9181102399410641,113.0,0.8193412912877639,0.9893262937951423,0.8329713487943072,0.9863699424934566,1.0,0.3844083869013898,0.7522456295378303
+0.5-1,379,0.4190996877506743,0.393551350127171,0.393551350127171,0.02554833762350328,0.0,0.9390399507080945,105.0,0.8160261231747654,0.9676272045034471,0.8259074865352756,1.0,0.99011863663949,0.3211481825144701,0.7662811304825492
+1-2,408,0.2603303787734907,0.22126881551676753,0.22126881551676753,0.039061563256723164,0.0,0.8499538799860542,104.0,0.85274294961004,0.9954361781007436,0.8583434160530516,1.0,0.9943995335569884,0.18868542240048813,0.7247921786518058
+2-4,378,0.07014014915355592,0.04682128603425852,0.04682128603425852,0.023318863119297394,0.0,0.6675390143775423,49.0,0.8668509427627004,1.0,0.8668509427627004,1.0,1.0,0.040587075940159055,0.5786568239440563
+4-8,424,0.0281889676563859,0.013174062148784138,0.013174062148784138,0.015014905507601761,0.0,0.46734815937112545,26.0,0.9820879149257096,1.0,0.9820879149257096,1.0,1.0,0.012938087226801127,0.45897697938115684
+8-16,410,0.00958884585552761,0.0016326661239108042,0.0016326661239108042,0.007956179731616804,0.0,0.170267219695646,5.0,0.8318282351960109,0.8318282351960109,0.8318282351960109,1.0,1.0,0.001358097780517036,0.1416330808711607
+16-30,328,0.0018269961872357937,0.00019163059227644448,0.00019163059227644448,0.0016353655949593493,0.0,0.10488833726926244,,,,,,,,
+
+### imginj_eff_date1.csv
+tE_h,n,eff_catalogue,eff_image,both,only_catalogue,only_image,ratio,n_vetted,vet_pass,V4,V4b,V2,V7,eff_image_vetted,ratio_vetted
+0.02-0.05,569,0.0,0.0,0.0,0.0,0.0,,,,,,,,,
+0.05-0.1,445,0.04180885696841452,0.03110501640280617,0.03110501640280617,0.010703840565608351,0.0,0.7439815067488016,,,,,,,,
+0.1-0.2,397,0.43928694144713565,0.39828251035702156,0.3947969036162344,0.044490037830901275,0.003485606740787184,0.9066568403899422,28.0,0.8745183737231548,1.0,0.8745183737231548,1.0,1.0,0.34830537323979804,0.7928880655827862
+0.2-0.5,572,0.7365898994067911,0.6636082472807464,0.6636082472807464,0.07298165212604468,0.0,0.9009195589230587,107.0,0.8385994719932198,1.0,0.8385994719932198,0.9831055693179215,1.0,0.55650152577998,0.7555106664212415
+0.5-1,432,0.7590014871658134,0.6631971009353611,0.6623814367933085,0.09662005037250487,0.0008156641420525856,0.8737757595334953,127.0,0.7981858150308755,0.9977564749178013,0.8171118940922502,0.9810739209386253,1.0,0.529354518536205,0.6974354167774652
+1-2,463,0.6723976049133454,0.5895098527779169,0.5895098527779169,0.08288775213542854,0.0,0.8767280675455252,135.0,0.8498664445409637,0.9773440738842862,0.8706077242180628,0.9792587203229007,1.0,0.5010046426022352,0.7451017655941854
+2-4,407,0.5786641866638959,0.5176812339295385,0.5176812339295385,0.06098295273435739,0.0,0.8946142613629933,110.0,0.839033684465837,0.9302290746563878,0.839033684465837,1.0,1.0,0.43435199308272154,0.7506114998870755
+4-8,404,0.1996118677291263,0.17122304563727164,0.1682473015814115,0.03136456614771482,0.0029757440558601522,0.8577798884664596,73.0,0.8461595884822054,0.9923942101165736,0.8461595884822054,1.0,1.0,0.14488202183510365,0.7258186774330915
+8-16,434,0.057016686446507536,0.036631143089277986,0.036631143089277986,0.02038554335722955,0.0,0.6424635553601479,33.0,0.9654081462738262,0.9931761998112069,0.9654081462738262,1.0,1.0,0.03536400394571114,0.620239550028732
+16-30,423,0.01891879167746123,0.005296101212665318,0.005296101212665318,0.013622690464795913,0.0,0.2799386611447702,9.0,1.0,1.0,1.0,1.0,1.0,0.005296101212665318,0.2799386611447702
+
+### imginj_summary.json
+{
+ "n_events": 8769,
+ "image_over_catalogue_selection_only": 0.8811332758901245,
+ "image_over_catalogue_including_vetting": 0.7407785665422193,
+ "n_vetted": 1402,
+ "vet_pass_all": 0.8202567760342369,
+ "V4": 0.9843081312410842,
+ "V4b": 0.833095577746077,
+ "V2": 0.9871611982881597,
+ "V7": 0.9978601997146933,
+ "events_with_saturated_exposure": null,
+ "disagree_fraction": 0.07013342456380431,
+ "V6_n": 1375,
+ "V6_frozen_pass": 0.9512727272727273,
+ "V6_half_shift_part_pass": 0.9890909090909091,
+ "V6_stack_part_pass": 0.9621818181818181
+}
+
+### xmatch_summary.csv
+name,ra,dec,query_utc,OGLE_OCVS_local,OGLE_LMC_ulens_events_local,Skydex,TNS,SIMBAD,Gaia_DR3_source,VSX,GaiaDR3_vclass,GaiaDR3_varisum,MACHO_var,EROS2_periodic,OGLE3_LMC_ulens,OGLE2_LMC_ulens,MACHO_LMC_ulens,EROS2_ulens,OGLE4_LMC_ulens
+wfi04_d1_46793,80.61218233006753,-69.34243333972438,2026-12-12T09:52:26Z,no match,"no match within 5"" (nearest OGLE-LMC-18 at 9.4')","roman-j052226-692032-hour-long-brightening (primary, 0.00"")",not queried by this script: see the Fink-mirror check,no match,"no source within 1""",no match within 2 arcsec (nearest catalogue row at 20.1 arcsec),no match within 2 arcsec (nearest catalogue row at 20.1 arcsec),no match within 2 arcsec (nearest catalogue row at 20.1 arcsec),no match within 2 arcsec (nearest catalogue row at 44.3 arcsec),no match within 2 arcsec (nearest catalogue row at 15.0 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi02_d1_89779,80.19864814701965,-69.48965529346133,2026-12-12T09:52:58Z,no match,"no match within 5"" (nearest OGLE-LMC-07 at 5.6')","roman-j052226-692032-hour-long-brightening (table, 0.00""); roman-lmc-short-period-variable-candidates (table, 0.00"")",not queried by this script: see the Fink-mirror check,no match,"no source within 1""",no match within 2 arcsec (nearest catalogue row at 14.2 arcsec),no match within 2 arcsec (nearest catalogue row at 14.2 arcsec),no match within 2 arcsec (nearest catalogue row at 14.2 arcsec),no match within 2 arcsec (nearest catalogue row at 14.6 arcsec),no match within 2 arcsec (nearest catalogue row at 70.0 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi14_d1_78706,79.91983962622933,-69.70187711471084,2026-12-12T09:53:12Z,no match,"no match within 5"" (nearest OGLE-LMC-07 at 10.5')","roman-j052226-692032-hour-long-brightening (table, 0.00"")",not queried by this script: see the Fink-mirror check,no match,"no source within 1""",no match within 2 arcsec (nearest catalogue row at 26.2 arcsec),no match within 2 arcsec (nearest catalogue row at 26.2 arcsec),no match within 2 arcsec (nearest catalogue row at 26.2 arcsec),no match within 2 arcsec (nearest catalogue row at 25.9 arcsec),no match within 2 arcsec (nearest catalogue row at 26.6 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi03_d1_17201,79.67860962833198,-69.4759061841845,2026-12-12T09:53:19Z,no match,"no match within 5"" (nearest OGLE-LMC-07 at 14.1')","roman-j052226-692032-hour-long-brightening (table, 0.00"")",not queried by this script: see the Fink-mirror check,no match,"4658172957816426496 (G=19.19, var=NOT_AVAILABLE, 0.03""); 4658172962097158912 (G=18.73, var=NOT_AVAILABLE, 0.99"")",no match within 2 arcsec (nearest catalogue row at 16.9 arcsec),no match within 2 arcsec (nearest catalogue row at 16.9 arcsec),no match within 2 arcsec (nearest catalogue row at 16.9 arcsec),no match within 2 arcsec (nearest catalogue row at 77.5 arcsec),no match within 2 arcsec (nearest catalogue row at 16.7 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi16_d1_70277,80.30764275522088,-69.91693267231454,2026-12-12T09:53:26Z,no match,"no match within 5"" (nearest OGLE-LMC-07 at 20.3')",no match within 5 arcsec (nearest indexed position 9 arcsec; skydex commit: aa97817368e04fc9bb6e85a77446d53c5ead7490 2026-12-12T09:35:06Z),not queried by this script: see the Fink-mirror check,no match,"no source within 1""",no match within 2 arcsec (nearest catalogue row at 5.7 arcsec),no match within 2 arcsec (nearest catalogue row at 5.7 arcsec),no match within 2 arcsec (nearest catalogue row at 5.7 arcsec),no match within 2 arcsec (nearest catalogue row at 16.5 arcsec),no match within 2 arcsec (nearest catalogue row at 23.3 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi13_d1_87661,80.44379864253192,-69.72506969958798,2026-12-12T09:53:33Z,no match,"no match within 5"" (nearest OGLE-LMC-07 at 9.4')","roman-lmc-short-period-variable-candidates (table, 2.24""); roman-lmc-short-period-variable-candidates (table, 4.66"")",not queried by this script: see the Fink-mirror check,no match,"no source within 1""",no match within 2 arcsec (nearest catalogue row at 11.6 arcsec),no match within 2 arcsec (nearest catalogue row at 11.5 arcsec),no match within 2 arcsec (nearest catalogue row at 11.5 arcsec),no match within 2 arcsec (nearest catalogue row at 72.2 arcsec),no match within 2 arcsec (nearest catalogue row at 11.4 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi12_d1_57478,79.67263583784,-69.53396431232443,2026-12-12T09:53:38Z,no match,"no match within 5"" (nearest OGLE-LMC-07 at 13.1')","roman-j052226-692032-hour-long-brightening (table, 0.00""); roman-lmc-short-period-variable-candidates (table, 1.90"")",not queried by this script: see the Fink-mirror check,no match,"no source within 1""",no match within 2 arcsec (nearest catalogue row at 14.4 arcsec),no match within 2 arcsec (nearest catalogue row at 14.4 arcsec),no match within 2 arcsec (nearest catalogue row at 14.4 arcsec),no match within 2 arcsec (nearest catalogue row at 34.1 arcsec),no match within 2 arcsec (nearest catalogue row at 24.2 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi06_d1_23364,79.8606975929397,-69.31944378518635,2026-12-12T09:53:49Z,no match,"no match within 5"" (nearest OGLE-LMC-18 at 12.2')","roman-j052226-692032-hour-long-brightening (table, 0.00"")",not queried by this script: see the Fink-mirror check,no match,"4658180929237873280 (G=18.99, var=NOT_AVAILABLE, 0.76"")",no match within 2 arcsec (nearest catalogue row at 5.6 arcsec),no match within 2 arcsec (nearest catalogue row at 5.6 arcsec),no match within 2 arcsec (nearest catalogue row at 5.6 arcsec),no match within 2 arcsec (nearest catalogue row at 42.8 arcsec),no match within 2 arcsec (nearest catalogue row at 32.6 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi08_d1_58548,80.48553704765341,-69.25254845046926,2026-12-12T09:53:55Z,no match,"no match within 5"" (nearest OGLE-LMC-18 at 3.6')","roman-lmc-short-period-variable-candidates (table, 0.00""); roman-lmc-short-period-variable-candidates (table, 4.26"")",not queried by this script: see the Fink-mirror check,no match,"no source within 1""",no match within 2 arcsec (nearest catalogue row at 15.2 arcsec),no match within 2 arcsec (nearest catalogue row at 15.2 arcsec),no match within 2 arcsec (nearest catalogue row at 15.2 arcsec),no match within 2 arcsec (nearest catalogue row at 31.5 arcsec),no match within 2 arcsec (nearest catalogue row at 22.9 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi18_d1_11128,79.61746750179762,-69.88102738731322,2026-12-12T09:54:03Z,no match,"no match within 5"" (nearest OGLE-LMC-07 at 22.7')","roman-j052226-692032-hour-long-brightening (table, 0.00""); roman-lmc-short-period-variable-candidates (table, 0.00"")",not queried by this script: see the Fink-mirror check,no match,"no source within 1""",no match within 2 arcsec (nearest catalogue row at 24.5 arcsec),no match within 2 arcsec (nearest catalogue row at 24.5 arcsec),no match within 2 arcsec (nearest catalogue row at 24.5 arcsec),no match within 2 arcsec (nearest catalogue row at 36.7 arcsec),no match within 2 arcsec (nearest catalogue row at 36.5 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi04_d0_72396,80.5527635061652,-69.35793376442281,2026-12-12T09:54:10Z,no match,"no match within 5"" (nearest OGLE-LMC-18 at 9.5')","roman-lmc-short-period-variable-candidates (table, 4.42"")",not queried by this script: see the Fink-mirror check,no match,"4658084313993489792 (G=20.41, var=NOT_AVAILABLE, 0.71""); 4658084309651269760 (G=19.76, var=NOT_AVAILABLE, 0.80"")",no match within 2 arcsec (nearest catalogue row at 10.7 arcsec),no match within 2 arcsec (nearest catalogue row at 10.7 arcsec),no match within 2 arcsec (nearest catalogue row at 10.7 arcsec),no match within 2 arcsec (nearest catalogue row at 10.1 arcsec),no match within 2 arcsec (nearest catalogue row at 10.7 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi09_d1_8186,80.38931032214948,-69.15781562177874,2026-12-12T09:54:17Z,no match,"no match within 5"" (nearest OGLE-LMC-18 at 3.5')","roman-j052226-692032-hour-long-brightening (table, 0.00"")",not queried by this script: see the Fink-mirror check,no match,"no source within 1""",no match within 2 arcsec (nearest catalogue row at 12.9 arcsec),no match within 2 arcsec (nearest catalogue row at 12.9 arcsec),no match within 2 arcsec (nearest catalogue row at 12.9 arcsec),no match within 2 arcsec (nearest catalogue row at 12.2 arcsec),no match within 2 arcsec (nearest catalogue row at 11.7 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi07_d0_4414,80.8096124877384,-69.27133481866196,2026-12-12T09:54:24Z,no match,"no match within 5"" (nearest OGLE-LMC-18 at 10.2')",no match within 5 arcsec (nearest indexed position 8 arcsec; skydex commit: aa97817368e04fc9bb6e85a77446d53c5ead7490 2026-12-12T09:35:06Z),not queried by this script: see the Fink-mirror check,no match,"4658090357036736128 (G=18.92, var=NOT_AVAILABLE, 0.04"")",no match within 2 arcsec (nearest catalogue row at 19.4 arcsec),no match within 2 arcsec (nearest catalogue row at 19.5 arcsec),no match within 2 arcsec (nearest catalogue row at 19.5 arcsec),no match within 2 arcsec (nearest catalogue row at 25.4 arcsec),no match within 2 arcsec (nearest catalogue row at 25.6 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+wfi04_d0_546,80.68633493048317,-69.36775262818549,2026-12-12T09:54:42Z,no match,"no match within 5"" (nearest OGLE-LMC-18 at 11.5')","roman-lmc-short-period-variable-candidates (table, 1.73"")",not queried by this script: see the Fink-mirror check,no match,"4658083420640590976 (G=18.20, var=NOT_AVAILABLE, 0.04"")",no match within 2 arcsec (nearest catalogue row at 13.8 arcsec),no match within 2 arcsec (nearest catalogue row at 13.8 arcsec),no match within 2 arcsec (nearest catalogue row at 13.8 arcsec),no match within 2 arcsec (nearest catalogue row at 41.1 arcsec),no match within 2 arcsec (nearest catalogue row at 13.6 arcsec),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed),NOT CHECKED: catalogue not reachable on any VizieR mirror (positive control failed)
+
+### xmatch_querylog.csv
+utc,name,service,status,n_match,detail
+2026-12-12T09:49:00Z,control,SIMBAD,OK,1,known object 2MASS J05215972-6930051
+2026-12-12T09:49:08Z,control,Gaia_DR3_source,OK,2,known source 4657988106693195648
+2026-12-12T09:49:09Z,control,VSX,OK,1,"known row at 80.49895,-69.50148 (wide search returned 5)"
+2026-12-12T09:49:10Z,control,GaiaDR3_vclass,OK,1,"known row at 80.49897,-69.50148 (wide search returned 5)"
+2026-12-12T09:49:13Z,control,GaiaDR3_varisum,OK,1,"known row at 80.49897,-69.50148 (wide search returned 5)"
+2026-12-12T09:49:15Z,control,MACHO_var,OK,1,"known row at 80.51100,-69.51780 (wide search returned 5)"
+2026-12-12T09:49:15Z,control,EROS2_periodic,OK,1,"known row at 80.52990,-69.52903 (wide search returned 5)"
+2026-12-12T09:49:53Z,control,OGLE3_LMC_ulens,CONTROL FAILED (FAILED: vizier.cds.unistra.fr: HTTP 404 / non-TSV page; vizier.cfa.harvard.edu: catalogue database error; vizier.cds.unistra.fr unreachable; wide search rows=0),0,
+2026-12-12T09:50:31Z,control,OGLE2_LMC_ulens,CONTROL FAILED (FAILED: vizier.cfa.harvard.edu: catalogue database error; vizier.cds.unistra.fr unreachable; wide search rows=0),0,
+2026-12-12T09:51:09Z,control,MACHO_LMC_ulens,CONTROL FAILED (FAILED: vizier.cfa.harvard.edu: catalogue database error; vizier.cds.unistra.fr unreachable; wide search rows=0),0,
+2026-12-12T09:51:46Z,control,EROS2_ulens,CONTROL FAILED (FAILED: vizier.cfa.harvard.edu: catalogue database error; vizier.cds.unistra.fr unreachable; wide search rows=0),0,
+2026-12-12T09:52:23Z,control,OGLE4_LMC_ulens,CONTROL FAILED (FAILED: vizier.cfa.harvard.edu: catalogue database error; vizier.cds.unistra.fr unreachable; wide search rows=0),0,
+2026-12-12T09:52:25Z,control,SIMBAD_ulens(Lev),OK,9,"e.g. OGLE LMC-7, OGLE LMC-9, OGLE LMC-10, OGLE LMC-13"
+2026-12-12T09:52:25Z,control,Skydex_index,OK,2,skydex commit: aa97817368e04fc9bb6e85a77446d53c5ead7490 2026-12-12T09:35:06Z
+2026-12-12T09:52:25Z,control,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:52:26Z,wfi04_d1_46793,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:52:26Z,wfi04_d1_46793,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-18 at 9.4')"
+2026-12-12T09:52:26Z,wfi04_d1_46793,Skydex_index,OK,1,"roman-j052226-692032-hour-long-brightening (primary, 0.00"")"
+2026-12-12T09:52:26Z,wfi04_d1_46793,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:52:26Z,wfi04_d1_46793,SIMBAD,OK,0,no match
+2026-12-12T09:52:28Z,wfi04_d1_46793,Gaia_DR3_source,OK,0,"no source within 1"""
+2026-12-12T09:52:37Z,wfi04_d1_46793,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 20.1 arcsec)
+2026-12-12T09:52:42Z,wfi04_d1_46793,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 20.1 arcsec)
+2026-12-12T09:52:57Z,wfi04_d1_46793,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 20.1 arcsec)
+2026-12-12T09:52:57Z,wfi04_d1_46793,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 44.3 arcsec)
+2026-12-12T09:52:58Z,wfi04_d1_46793,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 15.0 arcsec)
+2026-12-12T09:52:58Z,wfi04_d1_46793,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:52:58Z,wfi04_d1_46793,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:52:58Z,wfi04_d1_46793,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:52:58Z,wfi04_d1_46793,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:52:58Z,wfi04_d1_46793,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:52:58Z,wfi02_d1_89779,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:52:58Z,wfi02_d1_89779,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-07 at 5.6')"
+2026-12-12T09:52:58Z,wfi02_d1_89779,Skydex_index,OK,2,"roman-j052226-692032-hour-long-brightening (table, 0.00""); roman-lmc-short-period-variable-candidates (table, 0.00"")"
+2026-12-12T09:52:58Z,wfi02_d1_89779,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:52:58Z,wfi02_d1_89779,SIMBAD,OK,0,no match
+2026-12-12T09:53:02Z,wfi02_d1_89779,Gaia_DR3_source,OK,0,"no source within 1"""
+2026-12-12T09:53:03Z,wfi02_d1_89779,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 14.2 arcsec)
+2026-12-12T09:53:04Z,wfi02_d1_89779,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 14.2 arcsec)
+2026-12-12T09:53:10Z,wfi02_d1_89779,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 14.2 arcsec)
+2026-12-12T09:53:12Z,wfi02_d1_89779,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 14.6 arcsec)
+2026-12-12T09:53:12Z,wfi02_d1_89779,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 70.0 arcsec)
+2026-12-12T09:53:12Z,wfi02_d1_89779,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:12Z,wfi02_d1_89779,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:12Z,wfi02_d1_89779,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:12Z,wfi02_d1_89779,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:12Z,wfi02_d1_89779,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:12Z,wfi14_d1_78706,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:53:12Z,wfi14_d1_78706,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-07 at 10.5')"
+2026-12-12T09:53:13Z,wfi14_d1_78706,Skydex_index,OK,1,"roman-j052226-692032-hour-long-brightening (table, 0.00"")"
+2026-12-12T09:53:13Z,wfi14_d1_78706,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:53:13Z,wfi14_d1_78706,SIMBAD,OK,0,no match
+2026-12-12T09:53:15Z,wfi14_d1_78706,Gaia_DR3_source,OK,0,"no source within 1"""
+2026-12-12T09:53:15Z,wfi14_d1_78706,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 26.2 arcsec)
+2026-12-12T09:53:16Z,wfi14_d1_78706,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 26.2 arcsec)
+2026-12-12T09:53:18Z,wfi14_d1_78706,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 26.2 arcsec)
+2026-12-12T09:53:19Z,wfi14_d1_78706,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 25.9 arcsec)
+2026-12-12T09:53:19Z,wfi14_d1_78706,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 26.6 arcsec)
+2026-12-12T09:53:19Z,wfi14_d1_78706,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:19Z,wfi14_d1_78706,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:19Z,wfi14_d1_78706,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:19Z,wfi14_d1_78706,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:19Z,wfi14_d1_78706,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:19Z,wfi03_d1_17201,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:53:19Z,wfi03_d1_17201,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-07 at 14.1')"
+2026-12-12T09:53:19Z,wfi03_d1_17201,Skydex_index,OK,1,"roman-j052226-692032-hour-long-brightening (table, 0.00"")"
+2026-12-12T09:53:19Z,wfi03_d1_17201,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:53:19Z,wfi03_d1_17201,SIMBAD,OK,0,no match
+2026-12-12T09:53:23Z,wfi03_d1_17201,Gaia_DR3_source,OK,2,"4658172957816426496 (G=19.19, var=NOT_AVAILABLE, 0.03""); 4658172962097158912 (G=18.73, var=NOT_AVAILABLE, 0.99"")"
+2026-12-12T09:53:23Z,wfi03_d1_17201,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 16.9 arcsec)
+2026-12-12T09:53:23Z,wfi03_d1_17201,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 16.9 arcsec)
+2026-12-12T09:53:26Z,wfi03_d1_17201,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 16.9 arcsec)
+2026-12-12T09:53:26Z,wfi03_d1_17201,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 77.5 arcsec)
+2026-12-12T09:53:26Z,wfi03_d1_17201,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 16.7 arcsec)
+2026-12-12T09:53:26Z,wfi03_d1_17201,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:26Z,wfi03_d1_17201,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:26Z,wfi03_d1_17201,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:26Z,wfi03_d1_17201,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:26Z,wfi03_d1_17201,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:26Z,wfi16_d1_70277,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:53:26Z,wfi16_d1_70277,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-07 at 20.3')"
+2026-12-12T09:53:26Z,wfi16_d1_70277,Skydex_index,OK,0,no match within 5 arcsec (nearest indexed position 9 arcsec; skydex commit: aa97817368e04fc9bb6e85a77446d53c5ead7490 2026-12-12T09:35:06Z)
+2026-12-12T09:53:26Z,wfi16_d1_70277,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:53:26Z,wfi16_d1_70277,SIMBAD,OK,0,no match
+2026-12-12T09:53:29Z,wfi16_d1_70277,Gaia_DR3_source,OK,0,"no source within 1"""
+2026-12-12T09:53:30Z,wfi16_d1_70277,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 5.7 arcsec)
+2026-12-12T09:53:31Z,wfi16_d1_70277,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 5.7 arcsec)
+2026-12-12T09:53:32Z,wfi16_d1_70277,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 5.7 arcsec)
+2026-12-12T09:53:32Z,wfi16_d1_70277,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 16.5 arcsec)
+2026-12-12T09:53:33Z,wfi16_d1_70277,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 23.3 arcsec)
+2026-12-12T09:53:33Z,wfi16_d1_70277,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:33Z,wfi16_d1_70277,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:33Z,wfi16_d1_70277,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:33Z,wfi16_d1_70277,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:33Z,wfi16_d1_70277,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:33Z,wfi13_d1_87661,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:53:33Z,wfi13_d1_87661,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-07 at 9.4')"
+2026-12-12T09:53:33Z,wfi13_d1_87661,Skydex_index,OK,2,"roman-lmc-short-period-variable-candidates (table, 2.24""); roman-lmc-short-period-variable-candidates (table, 4.66"")"
+2026-12-12T09:53:33Z,wfi13_d1_87661,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:53:33Z,wfi13_d1_87661,SIMBAD,OK,0,no match
+2026-12-12T09:53:35Z,wfi13_d1_87661,Gaia_DR3_source,OK,0,"no source within 1"""
+2026-12-12T09:53:35Z,wfi13_d1_87661,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 11.6 arcsec)
+2026-12-12T09:53:35Z,wfi13_d1_87661,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 11.5 arcsec)
+2026-12-12T09:53:37Z,wfi13_d1_87661,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 11.5 arcsec)
+2026-12-12T09:53:37Z,wfi13_d1_87661,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 72.2 arcsec)
+2026-12-12T09:53:38Z,wfi13_d1_87661,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 11.4 arcsec)
+2026-12-12T09:53:38Z,wfi13_d1_87661,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:38Z,wfi13_d1_87661,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:38Z,wfi13_d1_87661,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:38Z,wfi13_d1_87661,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:38Z,wfi13_d1_87661,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:38Z,wfi12_d1_57478,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:53:38Z,wfi12_d1_57478,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-07 at 13.1')"
+2026-12-12T09:53:38Z,wfi12_d1_57478,Skydex_index,OK,2,"roman-j052226-692032-hour-long-brightening (table, 0.00""); roman-lmc-short-period-variable-candidates (table, 1.90"")"
+2026-12-12T09:53:38Z,wfi12_d1_57478,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:53:38Z,wfi12_d1_57478,SIMBAD,OK,0,no match
+2026-12-12T09:53:40Z,wfi12_d1_57478,Gaia_DR3_source,OK,0,"no source within 1"""
+2026-12-12T09:53:41Z,wfi12_d1_57478,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 14.4 arcsec)
+2026-12-12T09:53:41Z,wfi12_d1_57478,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 14.4 arcsec)
+2026-12-12T09:53:43Z,wfi12_d1_57478,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 14.4 arcsec)
+2026-12-12T09:53:47Z,wfi12_d1_57478,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 34.1 arcsec)
+2026-12-12T09:53:49Z,wfi12_d1_57478,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 24.2 arcsec)
+2026-12-12T09:53:49Z,wfi12_d1_57478,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:49Z,wfi12_d1_57478,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:49Z,wfi12_d1_57478,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:49Z,wfi12_d1_57478,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:49Z,wfi12_d1_57478,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:49Z,wfi06_d1_23364,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:53:49Z,wfi06_d1_23364,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-18 at 12.2')"
+2026-12-12T09:53:49Z,wfi06_d1_23364,Skydex_index,OK,1,"roman-j052226-692032-hour-long-brightening (table, 0.00"")"
+2026-12-12T09:53:49Z,wfi06_d1_23364,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:53:49Z,wfi06_d1_23364,SIMBAD,OK,0,no match
+2026-12-12T09:53:52Z,wfi06_d1_23364,Gaia_DR3_source,OK,1,"4658180929237873280 (G=18.99, var=NOT_AVAILABLE, 0.76"")"
+2026-12-12T09:53:52Z,wfi06_d1_23364,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 5.6 arcsec)
+2026-12-12T09:53:52Z,wfi06_d1_23364,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 5.6 arcsec)
+2026-12-12T09:53:55Z,wfi06_d1_23364,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 5.6 arcsec)
+2026-12-12T09:53:55Z,wfi06_d1_23364,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 42.8 arcsec)
+2026-12-12T09:53:55Z,wfi06_d1_23364,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 32.6 arcsec)
+2026-12-12T09:53:55Z,wfi06_d1_23364,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:55Z,wfi06_d1_23364,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:55Z,wfi06_d1_23364,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:55Z,wfi06_d1_23364,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:55Z,wfi06_d1_23364,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:53:55Z,wfi08_d1_58548,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:53:55Z,wfi08_d1_58548,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-18 at 3.6')"
+2026-12-12T09:53:55Z,wfi08_d1_58548,Skydex_index,OK,2,"roman-lmc-short-period-variable-candidates (table, 0.00""); roman-lmc-short-period-variable-candidates (table, 4.26"")"
+2026-12-12T09:53:55Z,wfi08_d1_58548,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:53:56Z,wfi08_d1_58548,SIMBAD,OK,0,no match
+2026-12-12T09:53:58Z,wfi08_d1_58548,Gaia_DR3_source,OK,0,"no source within 1"""
+2026-12-12T09:53:59Z,wfi08_d1_58548,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 15.2 arcsec)
+2026-12-12T09:54:00Z,wfi08_d1_58548,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 15.2 arcsec)
+2026-12-12T09:54:02Z,wfi08_d1_58548,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 15.2 arcsec)
+2026-12-12T09:54:02Z,wfi08_d1_58548,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 31.5 arcsec)
+2026-12-12T09:54:03Z,wfi08_d1_58548,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 22.9 arcsec)
+2026-12-12T09:54:03Z,wfi08_d1_58548,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:03Z,wfi08_d1_58548,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:03Z,wfi08_d1_58548,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:03Z,wfi08_d1_58548,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:03Z,wfi08_d1_58548,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:03Z,wfi18_d1_11128,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:54:03Z,wfi18_d1_11128,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-07 at 22.7')"
+2026-12-12T09:54:03Z,wfi18_d1_11128,Skydex_index,OK,2,"roman-j052226-692032-hour-long-brightening (table, 0.00""); roman-lmc-short-period-variable-candidates (table, 0.00"")"
+2026-12-12T09:54:03Z,wfi18_d1_11128,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:54:03Z,wfi18_d1_11128,SIMBAD,OK,0,no match
+2026-12-12T09:54:05Z,wfi18_d1_11128,Gaia_DR3_source,OK,0,"no source within 1"""
+2026-12-12T09:54:05Z,wfi18_d1_11128,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 24.5 arcsec)
+2026-12-12T09:54:05Z,wfi18_d1_11128,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 24.5 arcsec)
+2026-12-12T09:54:08Z,wfi18_d1_11128,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 24.5 arcsec)
+2026-12-12T09:54:09Z,wfi18_d1_11128,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 36.7 arcsec)
+2026-12-12T09:54:10Z,wfi18_d1_11128,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 36.5 arcsec)
+2026-12-12T09:54:10Z,wfi18_d1_11128,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:10Z,wfi18_d1_11128,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:10Z,wfi18_d1_11128,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:10Z,wfi18_d1_11128,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:10Z,wfi18_d1_11128,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:10Z,wfi04_d0_72396,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:54:10Z,wfi04_d0_72396,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-18 at 9.5')"
+2026-12-12T09:54:10Z,wfi04_d0_72396,Skydex_index,OK,1,"roman-lmc-short-period-variable-candidates (table, 4.42"")"
+2026-12-12T09:54:10Z,wfi04_d0_72396,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:54:10Z,wfi04_d0_72396,SIMBAD,OK,0,no match
+2026-12-12T09:54:12Z,wfi04_d0_72396,Gaia_DR3_source,OK,2,"4658084313993489792 (G=20.41, var=NOT_AVAILABLE, 0.71""); 4658084309651269760 (G=19.76, var=NOT_AVAILABLE, 0.80"")"
+2026-12-12T09:54:13Z,wfi04_d0_72396,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 10.7 arcsec)
+2026-12-12T09:54:14Z,wfi04_d0_72396,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 10.7 arcsec)
+2026-12-12T09:54:17Z,wfi04_d0_72396,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 10.7 arcsec)
+2026-12-12T09:54:17Z,wfi04_d0_72396,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 10.1 arcsec)
+2026-12-12T09:54:17Z,wfi04_d0_72396,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 10.7 arcsec)
+2026-12-12T09:54:17Z,wfi04_d0_72396,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:17Z,wfi04_d0_72396,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:17Z,wfi04_d0_72396,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:17Z,wfi04_d0_72396,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:17Z,wfi04_d0_72396,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:17Z,wfi09_d1_8186,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:54:17Z,wfi09_d1_8186,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-18 at 3.5')"
+2026-12-12T09:54:17Z,wfi09_d1_8186,Skydex_index,OK,1,"roman-j052226-692032-hour-long-brightening (table, 0.00"")"
+2026-12-12T09:54:17Z,wfi09_d1_8186,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:54:18Z,wfi09_d1_8186,SIMBAD,OK,0,no match
+2026-12-12T09:54:22Z,wfi09_d1_8186,Gaia_DR3_source,OK,0,"no source within 1"""
+2026-12-12T09:54:22Z,wfi09_d1_8186,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 12.9 arcsec)
+2026-12-12T09:54:22Z,wfi09_d1_8186,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 12.9 arcsec)
+2026-12-12T09:54:24Z,wfi09_d1_8186,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 12.9 arcsec)
+2026-12-12T09:54:24Z,wfi09_d1_8186,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 12.2 arcsec)
+2026-12-12T09:54:24Z,wfi09_d1_8186,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 11.7 arcsec)
+2026-12-12T09:54:24Z,wfi09_d1_8186,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:24Z,wfi09_d1_8186,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:24Z,wfi09_d1_8186,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:24Z,wfi09_d1_8186,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:24Z,wfi09_d1_8186,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:24Z,wfi07_d0_4414,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:54:24Z,wfi07_d0_4414,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-18 at 10.2')"
+2026-12-12T09:54:24Z,wfi07_d0_4414,Skydex_index,OK,0,no match within 5 arcsec (nearest indexed position 8 arcsec; skydex commit: aa97817368e04fc9bb6e85a77446d53c5ead7490 2026-12-12T09:35:06Z)
+2026-12-12T09:54:24Z,wfi07_d0_4414,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:54:25Z,wfi07_d0_4414,SIMBAD,OK,0,no match
+2026-12-12T09:54:27Z,wfi07_d0_4414,Gaia_DR3_source,OK,1,"4658090357036736128 (G=18.92, var=NOT_AVAILABLE, 0.04"")"
+2026-12-12T09:54:31Z,wfi07_d0_4414,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 19.4 arcsec)
+2026-12-12T09:54:38Z,wfi07_d0_4414,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 19.5 arcsec)
+2026-12-12T09:54:41Z,wfi07_d0_4414,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 19.5 arcsec)
+2026-12-12T09:54:41Z,wfi07_d0_4414,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 25.4 arcsec)
+2026-12-12T09:54:42Z,wfi07_d0_4414,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 25.6 arcsec)
+2026-12-12T09:54:42Z,wfi07_d0_4414,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:42Z,wfi07_d0_4414,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:42Z,wfi07_d0_4414,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:42Z,wfi07_d0_4414,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:42Z,wfi07_d0_4414,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:42Z,wfi04_d0_546,OGLE_OCVS_local,OK,0,files downloaded Fri Dec 11 13:13:46 UTC 2026
+2026-12-12T09:54:42Z,wfi04_d0_546,OGLE_ulens_local,OK,0,"no match within 5"" (nearest OGLE-LMC-18 at 11.5')"
+2026-12-12T09:54:42Z,wfi04_d0_546,Skydex_index,OK,1,"roman-lmc-short-period-variable-candidates (table, 1.73"")"
+2026-12-12T09:54:42Z,wfi04_d0_546,TNS,not queried by this script: see the Fink-mirror check,0,
+2026-12-12T09:54:42Z,wfi04_d0_546,SIMBAD,OK,0,no match
+2026-12-12T09:54:46Z,wfi04_d0_546,Gaia_DR3_source,OK,1,"4658083420640590976 (G=18.20, var=NOT_AVAILABLE, 0.04"")"
+2026-12-12T09:54:49Z,wfi04_d0_546,VSX,OK,0,no match within 2 arcsec (nearest catalogue row at 13.8 arcsec)
+2026-12-12T09:54:50Z,wfi04_d0_546,GaiaDR3_vclass,OK,0,no match within 2 arcsec (nearest catalogue row at 13.8 arcsec)
+2026-12-12T09:54:54Z,wfi04_d0_546,GaiaDR3_varisum,OK,0,no match within 2 arcsec (nearest catalogue row at 13.8 arcsec)
+2026-12-12T09:54:55Z,wfi04_d0_546,MACHO_var,OK,0,no match within 2 arcsec (nearest catalogue row at 41.1 arcsec)
+2026-12-12T09:54:55Z,wfi04_d0_546,EROS2_periodic,OK,0,no match within 2 arcsec (nearest catalogue row at 13.6 arcsec)
+2026-12-12T09:54:55Z,wfi04_d0_546,OGLE3_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:55Z,wfi04_d0_546,OGLE2_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:55Z,wfi04_d0_546,MACHO_LMC_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:55Z,wfi04_d0_546,EROS2_ulens,SKIPPED (control failed),0,
+2026-12-12T09:54:55Z,wfi04_d0_546,OGLE4_LMC_ulens,SKIPPED (control failed),0,
+
+### xmatch_controls.json
+{
+ "SIMBAD": true,
+ "Gaia": true,
+ "VSX": true,
+ "GaiaDR3_vclass": true,
+ "GaiaDR3_varisum": true,
+ "MACHO_var": true,
+ "EROS2_periodic": true,
+ "OGLE3_LMC_ulens": false,
+ "OGLE2_LMC_ulens": false,
+ "MACHO_LMC_ulens": false,
+ "EROS2_ulens": false,
+ "OGLE4_LMC_ulens": false,
+ "SIMBAD_microlensing_objects": true,
+ "OGLE_ulens_local": true,
+ "Skydex_index": true,
+ "TNS": false
+}
+
+### xmatch_input_event_lists.txt
+event-list check run 2026-12-12T09:54:56Z for 14 positions, radius 5.0 arcsec
+  SIMBAD objects typed as lensing events, within 4 deg of the LMC centre: 10 events with coordinates, 4 inside the Roman field; matches within 5.0 arcsec: none
+  SIMBAD identifiers of MACHO LMC events (MACHO LMC % / MACHO %-LMC-%; object types {'*': 41, 'SN*': 1, 'V*': 1, 'Q?': 1}): 44 events with coordinates, 4 inside the Roman field; matches within 5.0 arcsec: none
+  SIMBAD identifiers of EROS LMC events (EROS%LMC%; object types {'*': 7}): 7 events with coordinates, 0 inside the Roman field; matches within 5.0 arcsec: none
+  SIMBAD identifiers of OGLE LMC events (OGLE LMC-% / OGLE %-LMC-%; object types {'Lev': 12}): 12 events with coordinates, 4 inside the Roman field; matches within 5.0 arcsec: none
+  SIMBAD identifiers of MOA LMC events (MOA%LMC%; object types {'*': 1}): 1 events with coordinates, 0 inside the Roman field; matches within 5.0 arcsec: none
+  OGLE-III+IV LMC events (Mroz et al. 2024, local copy of the OGLE archive table): 16 events with coordinates, 3 inside the Roman field; matches within 5.0 arcsec: none
+  VizieR J/ApJ/542/281 (MACHO 5.7 yr LMC events (Alcock et al. 2000)): not found on the CfA VizieR mirror: Table or Catalog not found: J/ApJ/542/281
+  VizieR J/A+A/469/387 (EROS-2 Magellanic candidates (Tisserand et al. 2007)): not found on the CfA VizieR mirror: Table or Catalog not found: J/A+A/469/387
+  VizieR J/MNRAS/397/1228 (OGLE-II LMC (Wyrzykowski et al. 2009)): not found on the CfA VizieR mirror: Table or Catalog not found: J/MNRAS/397/1228
+  VizieR J/MNRAS/413/493 (OGLE-III LMC (Wyrzykowski et al. 2011)): not found on the CfA VizieR mirror: Table or Catalog not found: J/MNRAS/413/493
+  VizieR J/ApJS/273/4 (OGLE-III+IV LMC (Mroz et al. 2024)): not found on the CfA VizieR mirror: Table or Catalog not found: J/ApJS/273/4
+
+### xmatch_input_event_lists.csv
+list,status,n_events,n_in_roman_field,nearest_arcsec_wfi04_d1_46793,nearest_arcsec_wfi02_d1_89779,nearest_arcsec_wfi14_d1_78706,nearest_arcsec_wfi03_d1_17201,nearest_arcsec_wfi16_d1_70277,nearest_arcsec_wfi13_d1_87661,nearest_arcsec_wfi12_d1_57478,nearest_arcsec_wfi06_d1_23364,nearest_arcsec_wfi08_d1_58548,nearest_arcsec_wfi18_d1_11128,nearest_arcsec_wfi04_d0_72396,nearest_arcsec_wfi09_d1_8186,nearest_arcsec_wfi07_d0_4414,nearest_arcsec_wfi04_d0_546,matches
+"SIMBAD objects typed as lensing events, within 4 deg of the LMC centre",OK (simbad.cfa.harvard.edu) 2026-12-12T09:54:57Z,10.0,4.0,562.43,338.99,632.01,847.32,1216.28,562.68,783.92,732.2,213.8,1362.9,571.76,211.13,613.26,691.42,none
+"SIMBAD identifiers of MACHO LMC events (MACHO LMC % / MACHO %-LMC-%; object types {'*': 41, 'SN*': 1, 'V*': 1, 'Q?': 1})",OK (simbad.cfa.harvard.edu) 2026-12-12T09:54:57Z,44.0,4.0,742.88,862.84,1627.81,925.3,1286.26,1087.07,1091.72,371.03,511.34,2091.35,703.45,520.18,926.1,867.38,none
+SIMBAD identifiers of EROS LMC events (EROS%LMC%; object types {'*': 7}),OK (simbad.cfa.harvard.edu) 2026-12-12T09:54:57Z,7.0,0.0,5979.92,5608.79,5024.61,5900.19,4112.19,4701.55,5711.53,6336.37,6332.85,4632.92,5942.36,6694.88,6182.77,5870.54,none
+SIMBAD identifiers of OGLE LMC events (OGLE LMC-% / OGLE %-LMC-%; object types {'Lev': 12}),OK (simbad.cfa.harvard.edu) 2026-12-12T09:54:57Z,12.0,4.0,562.43,338.99,632.01,847.32,1216.28,562.68,783.92,732.2,213.8,1362.9,571.76,211.13,613.26,691.42,none
+SIMBAD identifiers of MOA LMC events (MOA%LMC%; object types {'*': 1}),OK (simbad.cfa.harvard.edu) 2026-12-12T09:54:57Z,1.0,0.0,3430.82,3877.4,4243.97,4537.19,3948.42,3613.35,4531.82,4390.4,3671.44,4719.95,3493.6,3902.59,3252.02,3319.19,none
+"OGLE-III+IV LMC events (Mroz et al. 2024, local copy of the OGLE archive table)","ok (local file, downloaded Fri Dec 11 14:30:09 UTC 2026)",16.0,3.0,562.43,338.99,632.01,847.32,1216.28,562.68,783.92,732.2,213.8,1362.9,571.76,211.13,613.26,691.42,none
+VizieR J/ApJ/542/281 (MACHO 5.7 yr LMC events (Alcock et al. 2000)),not found on the CfA VizieR mirror: Table or Catalog not found: J/ApJ/542/281,,,,,,,,,,,,,,,,,
+VizieR J/A+A/469/387 (EROS-2 Magellanic candidates (Tisserand et al. 2007)),not found on the CfA VizieR mirror: Table or Catalog not found: J/A+A/469/387,,,,,,,,,,,,,,,,,
+VizieR J/MNRAS/397/1228 (OGLE-II LMC (Wyrzykowski et al. 2009)),not found on the CfA VizieR mirror: Table or Catalog not found: J/MNRAS/397/1228,,,,,,,,,,,,,,,,,
+VizieR J/MNRAS/413/493 (OGLE-III LMC (Wyrzykowski et al. 2011)),not found on the CfA VizieR mirror: Table or Catalog not found: J/MNRAS/413/493,,,,,,,,,,,,,,,,,
+VizieR J/ApJS/273/4 (OGLE-III+IV LMC (Mroz et al. 2024)),not found on the CfA VizieR mirror: Table or Catalog not found: J/ApJS/273/4,,,,,,,,,,,,,,,,,
+
+### tns_mirror_check.txt
+control (must return AT 2026amvp):
+# TNS mirror (Fink): 82360 objects from tns_2024.csv,tns_2025.csv,tns_2026.csv; latest discovery 2026-12-10 13:35:18.004; files written 2026-12-12T03:49Z
+263.039810 73.055400: 1 within 10 arcsec; nearest AT 2026amvp at 0.0 arcsec
+   fullname internalname type           discoverydate         ra  declination  sep_arcsec
+AT 2026amvp   PFAC-SN-R1  NaN 2026-12-01 03:32:15.000 263.039825    73.055394        0.03
+
+survivor positions, 5 arcsec:
+# TNS mirror (Fink): 82360 objects from tns_2024.csv,tns_2025.csv,tns_2026.csv; latest discovery 2026-12-10 13:35:18.004; files written 2026-12-12T03:49Z
+wfi04_d1_46793 80.612182 -69.342433: 0 within 5 arcsec; nearest AT 2024pds at 2717.6 arcsec
+wfi02_d1_89779 80.198648 -69.489655: 0 within 5 arcsec; nearest AT 2024pds at 2106.6 arcsec
+wfi14_d1_78706 79.919840 -69.701877: 0 within 5 arcsec; nearest AT 2024pds at 1347.7 arcsec
+wfi03_d1_17201 79.678610 -69.475906: 0 within 5 arcsec; nearest AT 2024pds at 2202.1 arcsec
+wfi16_d1_70277 80.307643 -69.916933: 0 within 5 arcsec; nearest AT 2024pds at 637.1 arcsec
+wfi13_d1_87661 80.443799 -69.725070: 0 within 5 arcsec; nearest AT 2024pds at 1337.8 arcsec
+wfi12_d1_57478 79.672636 -69.533964: 0 within 5 arcsec; nearest AT 2024pds at 2000.3 arcsec
+wfi06_d1_23364 79.860698 -69.319444: 0 within 5 arcsec; nearest AT 2024iib at 2158.7 arcsec
+wfi08_d1_58548 80.485537 -69.252548: 0 within 5 arcsec; nearest AT 2024iib at 2485.9 arcsec
+wfi18_d1_11128 79.617468 -69.881027: 0 within 5 arcsec; nearest AT 2024pds at 883.1 arcsec
+wfi04_d0_72396 80.552764 -69.357934: 0 within 5 arcsec; nearest AT 2024pds at 2645.5 arcsec
+wfi09_d1_8186 80.389310 -69.157816: 0 within 5 arcsec; nearest AT 2024iib at 2178.1 arcsec
+wfi07_d0_4414 80.809612 -69.271335: 0 within 5 arcsec; nearest AT 2024iib at 2852.6 arcsec
+wfi04_d0_546 80.686335 -69.367753: 0 within 5 arcsec; nearest AT 2024pds at 2655.0 arcsec
+
+### positive_control.txt
+positive control named before unblinding: wfi04 date B star 46793 (Roman J052226.92-692032.8)
+recovered by the frozen selection E: yes; trigger S/N 31.2, width at half maximum 0.875 h, peak 11.7 percent
+verdict by the vetting rules as frozen: rejected (V6 mover)
+verdict with the V6 amendment: candidate (nan)
+V6 note: half shift of 0.78 pix is not seen in the catalogue centroid: predicted 0.075 pix, measured +0.0049 +- 0.0055 and +0.0094 +- 0.0080; attributed to frame-to-reference displacement
+
+### search_sets.txt
+wfi01_d0.log: wfi01_d0: finished, 479s
+wfi01_d1.log: wfi01_d1: finished, 1914s
+wfi02_d0.log: wfi02_d0: finished, 507s
+wfi02_d1.log: wfi02_d1: finished, 1933s
+wfi03_d0.log: wfi03_d0: finished, 500s
+wfi03_d1.log: wfi03_d1: finished, 1902s
+wfi04_d0.log: wfi04_d0: finished, 570s
+wfi04_d1.log: wfi04_d1: finished, 1853s
+wfi05_d0.log: wfi05_d0: finished, 488s
+wfi05_d1.log: wfi05_d1: finished, 1934s
+wfi06_d0.log: wfi06_d0: finished, 491s
+wfi06_d1.log: wfi06_d1: finished, 1460s
+wfi07_d0.log: wfi07_d0: finished, 661s
+wfi07_d1.log: wfi07_d1: finished, 1383s
+wfi08_d0.log: wfi08_d0: finished, 470s
+wfi08_d1.log: wfi08_d1: finished, 1214s
+wfi09_d0.log: wfi09_d0: finished, 906s
+wfi09_d1.log: wfi09_d1: finished, 1252s
+wfi10_d0.log: wfi10_d0: finished, 829s
+wfi10_d1.log: wfi10_d1: finished, 1594s
+wfi11_d0.log: wfi11_d0: finished, 849s
+wfi11_d1.log: wfi11_d1: finished, 1561s
+wfi12_d0.log: wfi12_d0: finished, 493s
+wfi12_d1.log: wfi12_d1: finished, 1372s
+wfi13_d0.log: wfi13_d0: finished, 475s
+wfi13_d1.log: wfi13_d1: finished, 1312s
+wfi14_d0.log: wfi14_d0: finished, 458s
+wfi14_d1.log: wfi14_d1: finished, 1535s
+wfi15_d0.log: wfi15_d0: finished, 517s
+wfi15_d1.log: wfi15_d1: finished, 1399s
+wfi16_d0.log: wfi16_d0: finished, 523s
+wfi16_d1.log: wfi16_d1: finished, 1376s
+wfi17_d0.log: wfi17_d0: finished, 573s
+wfi17_d1.log: wfi17_d1: finished, 1217s
+wfi18_d0.log: wfi18_d0: finished, 643s
+wfi18_d1.log: wfi18_d1: finished, 1227s
+
+### latent_E.txt
+latent-image test, 14 targets (E); latent fractions 1.2e-4 (one exposure back) and 0.19 of that (two back); aperture 3.6 pixels
+verdicts: {'latent excluded': 14}
+
+          name   det  date   sid  f146  window_first  window_last  step2_max_in_window_pix  reach_pix  nearest_bright_pix  nearest_bright_ab  latent_bound_nJy  limit_nJy  n_cached_exposures  min_dist_saturated_pixel_pix  pix_pred_latent_max_nJy
+wfi02_d1_89779 wfi02     1 89779 22.24           358          497                     5.57      11.17               17.78              21.63              0.64      43.74                 648                           NaN                     0.64
+wfi03_d1_17201 wfi03     1 17201 20.39           262          407                     5.81      11.41               40.96              17.09              3.01      80.13                 648                          8.24                     3.01
+wfi04_d0_72396 wfi04     0 72396 22.31            76          118                     5.70      11.30               12.44              22.99              1.42      24.05                 216                           NaN                     1.42
+  wfi04_d0_546 wfi04     0   546 17.54           125          145                     5.58      11.18               13.94              22.11            100.13     365.25                 216                          0.03                    41.32
+wfi04_d1_46793 wfi04     1 46793 22.16           343          373                     5.48      11.08               36.52              23.18              0.78      58.30                 221                           NaN                     0.78
+wfi06_d1_23364 wfi06     1 23364 21.12           226          380                     5.76      11.36                6.57              22.55              1.80      50.88                 648                           NaN                     1.80
+ wfi07_d0_4414 wfi07     0  4414 18.52            62           78                     5.64      11.24               28.39              23.27             16.89     364.84                 216                          0.08                    16.89
+wfi08_d1_58548 wfi08     1 58548 22.08           370          447                     5.50      11.10                3.81              23.18              0.82      43.03                 648                           NaN                     0.82
+ wfi09_d1_8186 wfi09     1  8186 19.88           588          600                     5.43      11.03               15.37              22.25              4.94      66.77                 164                           NaN                     4.94
+wfi12_d1_57478 wfi12     1 57478 21.90           201          434                     5.87      11.47               26.48              21.91              0.83      61.88                 648                          8.74                     0.83
+wfi13_d1_87661 wfi13     1 87661 22.09           274          443                     5.73      11.33               36.60              22.43              0.72      48.45                 648                           NaN                     0.72
+wfi14_d1_78706 wfi14     1 78706 22.40           216          381                     5.82      11.42               15.10              22.87              0.50      40.37                 648                           NaN                     0.50
+wfi16_d1_70277 wfi16     1 70277 22.02           210          380                     5.77      11.37               12.08              22.86              0.63      43.81                 648                           NaN                     0.63
+wfi18_d1_11128 wfi18     1 11128 20.43            77          113                     5.97      11.57               11.73              21.84              2.65      56.99                 227                          7.72                     2.65
+
+          name   det  date   sid                                                                                                                               verdict
+wfi02_d1_89779 wfi02     1 89779                                   latent excluded: no saturated or bright star and no saturated pixel within the reach of 11.2 pixels
+wfi03_d1_17201 wfi03     1 17201    latent excluded by amount: a saturated or bright star is within the reach, but the bound of 3.0 nJy is below the limit of 80.1 nJy
+wfi04_d0_72396 wfi04     0 72396                                   latent excluded: no saturated or bright star and no saturated pixel within the reach of 11.3 pixels
+  wfi04_d0_546 wfi04     0   546 latent excluded by amount: a saturated or bright star is within the reach, but the bound of 100.1 nJy is below the limit of 365.3 nJy
+wfi04_d1_46793 wfi04     1 46793                                   latent excluded: no saturated or bright star and no saturated pixel within the reach of 11.1 pixels
+wfi06_d1_23364 wfi06     1 23364    latent excluded by amount: a saturated or bright star is within the reach, but the bound of 1.8 nJy is below the limit of 50.9 nJy
+ wfi07_d0_4414 wfi07     0  4414  latent excluded by amount: a saturated or bright star is within the reach, but the bound of 16.9 nJy is below the limit of 364.8 nJy
+wfi08_d1_58548 wfi08     1 58548    latent excluded by amount: a saturated or bright star is within the reach, but the bound of 0.8 nJy is below the limit of 43.0 nJy
+ wfi09_d1_8186 wfi09     1  8186                                   latent excluded: no saturated or bright star and no saturated pixel within the reach of 11.0 pixels
+wfi12_d1_57478 wfi12     1 57478    latent excluded by amount: a saturated or bright star is within the reach, but the bound of 0.8 nJy is below the limit of 61.9 nJy
+wfi13_d1_87661 wfi13     1 87661                                   latent excluded: no saturated or bright star and no saturated pixel within the reach of 11.3 pixels
+wfi14_d1_78706 wfi14     1 78706                                   latent excluded: no saturated or bright star and no saturated pixel within the reach of 11.4 pixels
+wfi16_d1_70277 wfi16     1 70277                                   latent excluded: no saturated or bright star and no saturated pixel within the reach of 11.4 pixels
+wfi18_d1_11128 wfi18     1 11128    latent excluded by amount: a saturated or bright star is within the reach, but the bound of 2.7 nJy is below the limit of 57.0 nJy
+
+### v6_halfshift_diagnostic.txt
+wfi04 date 1 star 46793: 27 in-event exposures 345 to 371, centre 357.6, half-width 13.5
+pointing (detector position of the star) in the first half: x 2931.42 to 2935.69, y 952.30 to 955.86; second half: x 2931.31 to 2935.61, y 952.21 to 956.12
+centroid of the mean difference image, r <= 3.5 pix (as in V6a): first half (-0.442, -0.004), second half (+0.326, +0.151); shift 0.783 pix
+centroid of the mean difference image, r <= 2 pix: first half (-0.363, +0.015), second half (+0.297, +0.076); shift 0.662 pix
+centroid of the mean difference image, r <= 6 pix: first half (-0.522, -0.116), second half (-0.123, +0.277); shift 0.561 pix
+odd against even in-event exposures: shift 0.151 pix
+control: 9 out-of-event windows of the same length with the event's mean difference image added: half shift median 0.135, 90th percentile 0.397, largest 0.468 pix
+catalogue centroid dx: first half -0.0038, second half +0.0012, out of event +0.0030 +- 0.0116 per exposure
+catalogue centroid dy: first half -0.0031, second half +0.0064, out of event -0.0015 +- 0.0173 per exposure
+displacement between the halves from the pixels (second minus first half projected on the image gradient), noise 4.2 nJy/pixel:
+   target: dx +0.1212 +- 0.0050, dy +0.0126 +- 0.0049 pix
+   neighbour 34397 at (+8.1, +0.5) pix, flux 1.6 x target: dx +0.1162 +- 0.0030, dy -0.0259 +- 0.0032 pix
+   registration from 1 neighbours: dx +0.1162 +- 0.0030, dy -0.0259 +- 0.0032 pix; target minus registration: dx +0.0050 +- 0.0058, dy +0.0385 +- 0.0058 pix
+   a displacement d of the whole star image moves the centroid of the positive difference by about d x (star flux / event flux) = d x 8.6: the registration alone gives 1.00 pix in x; measured half shift in x 0.77 pix
+difference flux, first half 445 nJy, second half 431 nJy
+
+### v6_check_inv.csv
+det,date,sid,half_shift_pix,half_shift_percentile,excess_over_star,predicted_catalogue_shift_pix,cat_dx_shift,cat_dx_err,cat_dy_shift,cat_dy_err,V6_stack_part_ok,V6_half_shift_part_ok,V6_amended,V6_note
+wfi04,0,43870,0.3337130087881673,44.0,0.04484563303207617,0.015668222486017,0.0019388198852539062,0.00961178766099986,-0.0016584396362304688,0.010046153125622136,,True,,half shift passes; shift-and-stack not run for dimmings
+wfi03,0,84973,0.1714201116118314,59.0,0.1322696718974109,0.026129871441849452,-0.01396942138671875,0.012350750909365075,-0.01324462890625,0.04341240319638244,,True,,half shift passes; shift-and-stack not run for dimmings
+wfi06,0,49899,0.079136176213149,27.0,0.2159492237093517,0.02179628709942242,-0.00157928466796875,0.004556660655560289,-0.005015373229980469,0.009301440329010681,,True,,half shift passes; shift-and-stack not run for dimmings
+wfi12,1,30036,,,,,,,,,,,,no half-shift measurement
+wfi15,1,55126,0.0606410886348912,8.0,0.07068965505167887,0.004612772967460215,0.00125885009765625,0.003457962087162377,0.0060482025146484375,0.004722296815295025,,True,,half shift passes; shift-and-stack not run for dimmings
+wfi17,1,29394,0.0480162243809219,11.0,0.13518738199738597,0.007505889174522043,0.00424957275390625,0.0027850928461343833,0.00115203857421875,0.002768190731761349,,True,,half shift passes; shift-and-stack not run for dimmings
