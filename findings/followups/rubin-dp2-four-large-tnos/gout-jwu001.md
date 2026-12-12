@@ -6,7 +6,6 @@ kind: follow-up
 author: "Jean-François Gout (@jfgout)"
 date: 2026-12-12
 summary: "Independent telescopic recovery of DP2-U001 at W05, with two new astrometric measurements submitted to the MPC."
-
 images:
   crosshair: false
   cutouts:
@@ -14,25 +13,13 @@ images:
       label: "2026-12-12 04:59:55 UTC - W05"
     - src: findings/followups/rubin-dp2-four-large-tnos/assets/gout-jwu001/JWU001_2026-12-12_02.webp
       label: "2026-12-12 07:27:28 UTC - W05"
-
-
-
 ---
-
-# Independent recovery of TNO candidate DP2-U001 with a 28 cm telescope
-
-**Author:** Jean-François Gout  
-**Date:** December 12, 2026  
-**Observatory:** W05 — Starkville, Mississippi, USA  
-**Result:** Positive observational follow-up
 
 ## Summary
 
-I successfully recovered the trans-Neptunian object candidate DP2-U001 (also known as JWU001 and AP3612) on December 12, 2026, using a 28 cm amateur telescope.
+I successfully recovered the trans-Neptunian object candidate DP2-U001 (also known as JWU001 and AP3612) on December 12, 2026, using a 28 cm amateur telescope at observatory W05 in Starkville, Mississippi, USA.
 
-The target was selected using the publicly available archival astrometry and orbital solution published by Joshua Wolk, Will DePue and Luke Farritor in their Skydex report:
-
-[Four large trans-Neptunian objects from Rubin DP2](https://skydex.org/rubin-dp2-four-large-tnos)
+The target was selected using the publicly available archival astrometry and orbital solution published by Joshua Wolk, Will DePue and Luke Farritor in their [original Skydex report](https://skydex.org/rubin-dp2-four-large-tnos).
 
 The object was detected in two separate image stacks, with a signal-to-noise ratio of approximately 10 in each stack. Its measured displacement over approximately 2.46 hours is consistent with the expected slow apparent motion of a distant Solar System object.
 
@@ -62,14 +49,7 @@ The measured angular displacement is approximately 5.87 arcsec, corresponding to
 
 ## Detection images
 
-
-![First observation](assets/gout-jwu001/epoch1.webp)
-
-![Second observation](assets/gout-jwu001/epoch2.webp)
-
-
-
-*Animated comparison of the two independently acquired image stacks. The images are centered on the moving object, marked by the red crosshair. The displacement of the background stars relative to the candidate illustrates its apparent motion between the two observing epochs.*
+The accompanying animated comparison shows the two independently acquired image stacks. The images are centered on the moving object, marked by the red crosshair. The displacement of the background stars relative to the candidate illustrates its apparent motion between the two observing epochs.
 
 ## MPC submission
 
@@ -83,10 +63,7 @@ The ADES submission explicitly acknowledges the original researchers and referen
 
 ## Full ADES astrometry
 
-The following ADES 2022 report was submitted to the Minor Planet Center
-on December 12, 2026.
-
-Submission ID: `2026-12-12T12:54:08.327_0000COqr`
+The following ADES 2022 report was submitted to the Minor Planet Center on December 12, 2026.
 
 ```text
 # version=2022
@@ -115,8 +92,6 @@ permID |provID     |trkSub  |mode|stn |obsTime                |ra         |dec  
        |           |  JWU001| CMO|W05 |2026-12-12T04:59:55Z   |112.49468  |+13.27305  |0.42 |0.41  |0.59  |  Gaia3E|20.0 |0.13  |   G|  Gaia3E| 7.5  |1.02  |8160|    K|
        |           |  JWU001| CMO|W05 |2026-12-12T07:27:28Z   |112.49301  |+13.27292  |0.43 |0.42  |0.60  |  Gaia3E|20.4 |0.13  |   G|  Gaia3E| 7.5  |1.00  |7920|    K|
 ```
-
-[Download the original ADES report (PSV)](JWU001_2026-12-12.psv)
 
 ## Conclusion
 
