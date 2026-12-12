@@ -4,22 +4,26 @@ ELG-37 (Gaia DR4 1485978179549964288 + Host 1485978183845369856 / TIC 1000902652
 100% Offline Reproducible Verification & 6-Panel Publication Plate Generator
 
 Verifies:
-  1. Exact 2D proper-motion lock (dpm = 0.0813 mas/yr, chi2 = 0.62, p = 0.73) & 3D halo kinematics
+  1. Exact 2D proper-motion lock (dpm = 0.0813 mas/yr, chi2 = 0.474, p = 0.789) & 3D halo kinematics
      between the metal-poor halo G-subdwarf inner dark binary (1485978183845369856, P = 1,765.7 d,
-     a_0 = 1.235 mas, [M/H] = -1.04, b = +69.2 deg, v_tan = 250 km/s) and its 5.048" (11,399 AU)
-     comoving K4V halo subdwarf tertiary ELG-37 (1485978179549964288).
+     a_0 = 1.235 mas, [M/H] = -1.04, b = +69.2 deg, v_tan = 250 km/s; inner host previously listed
+     as one row in Sean Russell Zenodo 25017586 dr4_fgk_61_clean_lower_mass_gap.csv, not discussed
+     in prose) and its newly discovered 5.048" (11,399 AU) comoving K4V halo subdwarf tertiary ELG-37
+     (1485978179549964288).
   2. External DR3-vs-DR4 Orbital Reflex Proper-Motion Vector Proof: propagates the DR4 4.83-yr
      Keplerian orbit into the exact Gaia DR3 window (J2014.563-J2017.405), matching the observed
-     DR3 linear proper-motion drag relative to the quiet tertiary (-0.600, -0.661 mas/yr) to 8.0 deg
+     DR3 linear proper-motion drag relative to the quiet tertiary (-0.600, -0.661 mas/yr) to 3.6 deg
      and 0.05 mas/yr, and predicting DR3 excess noise (0.272 vs 0.239 mas observed).
   3. Direct 30,000-draw Keplerian companion-mass Monte Carlo BOTH with raw parallax and with
-     official DPAC tentative_parallax_bias (-0.0550 mas), yielding m_2 = 1.844 [1.384, 2.536] M_sun
-     (P(>1.38 M_sun) = 84.3% NS / 15.7% ultra-massive WD) plus quantitative 1-MS & MS+MS luminous kill.
-  4. Empirical 3.0-deg (43,847-star) field & 50,000 shifted-cone proof (0/43,847 within dpm<=0.0813,
-     P_chance = 2.17e-8 = 1 in 46,167,512; 0/50,000 shifted cones; flat radial annuli).
+     official DPAC tentative_parallax_bias (-0.0550 mas), yielding m_2 = 1.852 [1.391, 2.573] M_sun
+     (P(>1.38 M_sun) = 84.9% NS / 15.1% ultra-massive WD; dark inner WD+WD pair also viable) plus
+     quantitative 1-MS & MS+MS luminous kill.
+  4. Empirical 3.0-deg (43,845-star) field & 50,000 shifted-cone proof (0/43,845 within dpm<=0.0813,
+     P_chance = 2.17e-8 = 1 in 46,152,356; 0/50,000 shifted cones; flat radial annuli).
   5. 10-band SDSS DR18 (ugriz) + Pan-STARRS1 (grizy) + Gaia SED isochrone lock & 2,224-epoch ZTF flatness.
-  6. 100,000-trial isotropic natal-kick survival Monte Carlo at 11,399 AU (v_kick < 0.74 km/s at 90% CL,
-     < 0.86 km/s at 95% CL, 0.0% survival >= 3 km/s), compared against ELG-36 (Gaia-BH7 B) & V404 Cygni.
+  6. 100,000-trial isotropic natal-kick survival Monte Carlo at 11,399 AU assuming a_init ~ a_now
+     (v_kick < 0.96 km/s at 90% CL, < 1.13 km/s at 95% CL, 0.0% survival >= 3 km/s), compared
+     against ELG-36 (Gaia-BH7 B) & V404 Cygni.
   7. Regenerates 6-panel publication verification plate (PNG + optional WebP export).
 
 Author: Farouk Elghamry (@pharaouk)
