@@ -177,8 +177,8 @@ reproduce:
 {repro_txt}
   data_inputs: Roman WFI L4 per-exposure catalogues via sister-search light-curve matrices (programs 1018, 1055, 1092) and L4-derived bulge units (1054 night 2) from the public bucket s3://stpubdata/roman/public/ (anonymous), as rebuilt by the scripts; L2 calibrated images read by HTTP range request for vetting; SIMBAD (Harvard mirror TAP), local OGLE-IV ident tables; Gaia DR3 and VSX queries attempted and recorded as failed in the tables
 credit:
-  found_by: '@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)'
-  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products'
+  found_by: '@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)'
+  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products'
   observed_by: 'Nancy Grace Roman Space Telescope, programs 1018, 1055, 1092 and 1054 (public commissioning release)'
 reported_to: not yet
 ---
