@@ -1,0 +1,72 @@
+MUSE_CLUSTERPAIRS SUMMARY (2026-12-12) - PFAC 1084 primary, P21 deduped headline
+== P21 ==
+CORE: N=83 pairs=31 pairs/gal=0.373+/-0.067 involved_frac=0.506 C1env=31.0+/-0.00 excess=0.0 sigma=nan C1glob=30.9 C2a=2.7 excess95up=9.2
+NEAR: N=320 pairs=56 pairs/gal=0.175+/-0.023 involved_frac=0.259 C1env=55.7+/-0.56 excess=0.3 sigma=0.5446926098874174 C1glob=55.8 C2a=28.5 excess95up=12.6
+MID: N=1136 pairs=134 pairs/gal=0.118+/-0.010 involved_frac=0.190 C1env=135.3+/-0.86 excess=-1.3 sigma=-1.517726309544963 C1glob=135.3 C2a=78.7 excess95up=19.1
+FIELD: N=728 pairs=129 pairs/gal=0.177+/-0.016 involved_frac=0.277 C1env=128.5+/-0.74 excess=0.5 sigma=0.6319180715623647 C1glob=128.4 C2a=60.4 excess95up=19.2
+RAW core-field pairs/gal diff=0.196+/-0.069 (2.9 sigma Poisson only; density+shared-z driven, C1env excess is the z test)
+== P22 ==
+CORE: N=205 pairs=113 pairs/gal=0.551+/-0.052 involved_frac=0.610 C1env=113.5+/-1.23 excess=-0.5 sigma=-0.4303565332866416 C1glob=114.3 C2a=24.9 excess95up=17.6
+NEAR: N=911 pairs=312 pairs/gal=0.342+/-0.019 involved_frac=0.475 C1env=310.4+/-1.65 excess=1.6 sigma=0.951828392289744 C1glob=311.1 C2a=220.8 excess95up=30.8
+MID: N=3898 pairs=1297 pairs/gal=0.333+/-0.009 involved_frac=0.443 C1env=1296.7+/-2.90 excess=0.3 sigma=0.1156914014138206 C1glob=1296.6 C2a=864.8 excess95up=59.8
+FIELD: N=2209 pairs=888 pairs/gal=0.402+/-0.013 involved_frac=0.492 C1env=886.7+/-2.58 excess=1.3 sigma=0.5017540399593626 C1glob=885.9 C2a=529.9 excess95up=50.5
+RAW core-field pairs/gal diff=0.149+/-0.054 (2.8 sigma Poisson only; density+shared-z driven, C1env excess is the z test)
+== per-env diagnostics P21 ==
+     env  Ngal    z_med    z_q25    z_q75    z_min    z_max  spatial_lt40_pairs  spatial_per_gal  primary_pairs  spatial_1p5_20
+    CORE    83 0.290424 0.227889 0.315656 0.167186 0.367792                  70         0.843373             31              31
+    NEAR   320 0.292974 0.241971 0.320477 0.124343 0.437499                 184         0.575000             56              56
+     MID  1136 0.294258 0.254234 0.320525 0.107392 0.463256                 451         0.397007            134             136
+   FIELD   728 0.291618 0.250431 0.317707 0.105486 0.450658                 397         0.545330            129             129
+CORE_cl0    27 0.304589      NaN      NaN 0.256329 0.367792                  21         0.777778             12              12
+CORE_cl1    30 0.253658      NaN      NaN 0.167186 0.362084                  31         1.033333             10              10
+CORE_cl2    26 0.250234      NaN      NaN 0.179150 0.349905                  18         0.692308              9               9
+== offset apertures P21 (retained, Ngal>0) ==
+tier  cluster      dx      dy         ra       dec  retained  Ngal  pairs
+ P21        0     0.0  1800.0 262.041977 73.286560      True    12      0
+ P21        1 -1800.0     0.0 262.288269 72.636560      True    22      6
+ P21        1     0.0  1800.0 263.963693 73.136560      True    12      1
+ P21        2 -1800.0     0.0 264.391303 73.694893      True     9      0
+ P21        2     0.0 -1800.0 266.172232 73.194893      True    14      2
+pooled offset pairs/gal=9/69=0.130 (apertures include off-footprint empty discs dropped from pooled; one aperture lies ~610as from cluster0 centre, see text)
+planted pairs recovered 200/200
+== Secondary B 1061 angular-only (projection only) ==
+{
+ "CORE_r600": {
+  "Ngal": 11844,
+  "pairs_1p5_20": 140747,
+  "pairs_per_gal": 11.88340087808173,
+  "pairs_err": 0.03167533193189545
+ },
+ "FIELD_gt780": {
+  "Ngal": 32286,
+  "pairs_1p5_20": 203239,
+  "pairs_per_gal": 6.294957566747197,
+  "pairs_err": 0.013963339011886611
+ },
+ "off_3600_0": {
+  "dist_to_centre": 3600.0000000000023,
+  "Ngal": 0,
+  "pairs_1p5_20": 0,
+  "pairs_per_gal": NaN
+ },
+ "off_-3600_0": {
+  "dist_to_centre": 3600.0000000000023,
+  "Ngal": 0,
+  "pairs_1p5_20": 0,
+  "pairs_per_gal": NaN
+ },
+ "off_0_3600": {
+  "dist_to_centre": 3600.0,
+  "Ngal": 0,
+  "pairs_1p5_20": 0,
+  "pairs_per_gal": NaN
+ },
+ "off_0_-3600": {
+  "dist_to_centre": 3600.0,
+  "Ngal": 0,
+  "pairs_1p5_20": 0,
+  "pairs_per_gal": NaN
+ }
+}
+1061 offsets at +/-3600as contain 0 galaxies: footprint extent ~4460x3640 arcsec, offset control infeasible; core vs field is within-footprint radial only.
+KEY CAVEAT: in P21 every spatial 1.5-20as pair passes the dz+rproj cuts in CORE/NEAR/FIELD (31/31,56/56,129/129) and 134/136 in MID; z_phot medians per env are 0.290-0.294 (IQR ~0.25-0.32) vs tolerance dz<=0.22. Permuting z therefore almost never changes pass/fail (C1 sd 0-0.9). The photo-z pair test has essentially no discriminating power in this field/tier; raw env differences are spatial-density differences.
