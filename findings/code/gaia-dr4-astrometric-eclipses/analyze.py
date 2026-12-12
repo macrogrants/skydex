@@ -27,11 +27,11 @@ For each star in candidates.csv (Gaia DR4 source_id, solution_type, TIC; produce
  5. Neighbours: Gaia DR4 sources within 42" (2 TESS pixels). If an eclipse is deeper than all neighbour light combined could
     produce, it must be on the target.
  6. Prior reports (see prior_reports): ExoFOP TOI/CTOI, Gaia DR4 eclipsing-binary table and classifier, SIMBAD type and
-    reference titles, VizieR variable-star / eclipsing-binary catalogues within 10".
+    reference titles, VizieR variable-star / eclipsing-binary catalogues within 10", Zenodo records in ZENODO_PRIOR.
     A 'confirmed' star with any prior report is listed as previously reported, not new.
 Writes results.json, eclipses.csv (every timed eclipse), catalog.csv, plot_points.json and eclipses.png.
 Requires numpy scipy astropy astroquery requests pandas matplotlib.
-Set ECL_CACHE=<dir> to keep downloads between runs.
+Set ECL_CACHE=<dir> to keep downloads (and a checkpoint of the per-star analysis) between runs.
 """
 import glob, io, json, os, tempfile, time, warnings, concurrent.futures as cf
 import numpy as np, pandas as pd, requests
@@ -109,6 +109,7 @@ def baseline_resid(t, f):
     """Per continuous segment (split at gaps > 1 d): cubic baseline with iterative clipping of low points."""
     r = np.empty_like(f); cuts = np.r_[0, np.flatnonzero(np.diff(t) > 1.0) + 1, len(t)]
     for a, b in zip(cuts[:-1], cuts[1:]):
+        if b - a < 2: r[a:b] = np.nan; continue    # a lone point after a gap cannot carry a baseline; dropped by the caller
         tt, ff = t[a:b], f[a:b]; x = (tt - tt.mean()) / max(np.ptp(tt), 1e-3); keep = np.ones(len(tt), bool)
         for _ in range(8):
             c = np.polyfit(x[keep], ff[keep], 3 if len(tt) > 50 else 1); base = np.polyval(c, x); res = ff / base - 1
@@ -217,7 +218,7 @@ def analyse(row, cache):
     dips, bumps, n_shape_rej = [], 0, 0
     lcs = {}
     for s, kind, t, f in secs:
-        r = baseline_resid(t, f); lcs[s] = (t, r)
+        r = baseline_resid(t, f); ok = np.isfinite(r); t, r = t[ok], r[ok]; lcs[s] = (t, r)
         for tc, D, z, dep in box_events(t, r):
             fit = refine(t, r, tc, D)
             if fit and fit["side_cov"] >= SIDE_COV_MIN and fit["side_asym"] < SIDE_ASYM_MAX: dips.append(dict(sector=s, z=round(float(z), 1), **fit))
@@ -336,8 +337,17 @@ VIZIER_CATS = {"VSX": "B/vsx/vsx", "GCVS": "B/gcvs/gcvs_cat", "ASAS-SN variables
                "WISE variables (Chen+2018)": "J/ApJS/237/28", "ASAS-SN EBs (Rowan+2022)": "J/MNRAS/517/2190",
                "TESS EBs (Prsa+2022)": "J/ApJS/258/16", "TESS EBs (Kostov+2022)": "J/ApJS/259/66", "TESS EBs J/ApJ/912/123": "J/ApJ/912/123",
                "TESS EBs J/ApJS/279/50": "J/ApJS/279/50", "TESS EBs J/AJ/167/192": "J/AJ/167/192", "TESS EBs J/ApJS/276/17": "J/ApJS/276/17",
-               "OBA EBs (IJspeert+2021)": "J/A+A/652/A120"}
-VIZIER_SKIP_TABLES = {"J/ApJS/279/50/table2", "J/A+A/652/A120/oba-cat"}   # input target lists, not results
+               "OBA EBs (IJspeert+2021)": "J/A+A/652/A120", "TESS OBAF EBs (IJspeert+2024)": "J/A+A/691/A242",
+               "TESS periodic variables (Fetherolf+2023)": "J/ApJS/268/4"}
+VIZIER_SKIP_TABLES = {"J/ApJS/279/50/table2", "J/A+A/652/A120/oba-cat", "J/A+A/691/A242/tessobaf"}   # input target lists, not results
+
+def retry(fn, tries=6, wait=120):
+    """Call fn(); on a remote error wait and retry (the VizieR CfA mirror has short outages). Re-raises after the last try."""
+    for k in range(tries):
+        try: return fn()
+        except Exception as e:
+            if k == tries - 1: raise
+            print(f"remote error ({str(e)[:80]}); retry {k + 1}/{tries - 1} in {wait} s", flush=True); time.sleep(wait)
 
 def vizier_prior(ra, dec, add, keys):
     """Any row within 10" in the catalogues above (conservative: a neighbour's entry also counts). ATLAS 'dubious' = not variable."""
@@ -347,24 +357,92 @@ def vizier_prior(ra, dec, add, keys):
     C = SkyCoord(np.array(ra) * u.deg, np.array(dec) * u.deg)
     V = Vizier(vizier_server="vizier.cfa.harvard.edu", row_limit=-1, columns=["_RAJ2000", "_DEJ2000", "*"])
     for name, cat in VIZIER_CATS.items():
-        one = Vizier(vizier_server="vizier.cfa.harvard.edu", row_limit=1, columns=["_RAJ2000", "_DEJ2000"]).get_catalogs(cat)[0]
+        res = lambda tl: [t for t in tl if t.meta.get("name") not in VIZIER_SKIP_TABLES]     # result tables only
+        one = res(retry(lambda: Vizier(vizier_server="vizier.cfa.harvard.edu", row_limit=1, columns=["_RAJ2000", "_DEJ2000"]).get_catalogs(cat)))[0]
         sc = SkyCoord(one["_RAJ2000"][0] * u.deg, one["_DEJ2000"][0] * u.deg)
-        assert sum(len(t) for t in V.query_region(sc, radius=5 * u.arcsec, catalog=cat)) > 0, f"VizieR sanity failed for {cat}"
+        assert sum(len(t) for t in res(retry(lambda: V.query_region(sc, radius=5 * u.arcsec, catalog=cat)))) > 0, f"VizieR sanity failed for {cat}"
         for i in range(0, len(C), 50):
-            for t in V.query_region(C[i:i + 50], radius=10 * u.arcsec, catalog=cat):
+            for t in retry(lambda: V.query_region(C[i:i + 50], radius=10 * u.arcsec, catalog=cat)):
                 if t.meta.get("name") in VIZIER_SKIP_TABLES: continue
                 if "Class" in t.colnames and cat == "J/AJ/156/241": t = t[np.array([str(c).strip() != "dubious" for c in t["Class"]])]
                 if not len(t): continue
                 j, sep, _ = SkyCoord(np.array(t["_RAJ2000"]) * u.deg, np.array(t["_DEJ2000"]) * u.deg).match_to_catalog_sky(C[i:i + 50])
                 for jj in set(j[sep < 10 * u.arcsec]): add(keys[i + jj], f"VizieR: {name} ({t.meta.get('name')})")
 
+# Zenodo data records that list eclipsing binaries or eclipse candidates (Gaia DR3 source_ids are identical to DR4 for these stars).
+# Found by an API sweep of Gaia/TESS binary and variable-star records published since 2025-06 (scripts/zenodo_sweep.py in the search
+# stage: all versions, 8 queries, 2617 records, every csv/txt/json/tex table and zip member read; 2026-12-13), after a follow-up pointed
+# out the first one. Only result tables count (input target lists, prediction lists and rejected rows do not).
+# (record, file, member inside a zip or None, Gaia source_id column, TIC column, row filter, rows kept = sanity check)
+# 'TEXT' = 'TIC <n> , name, <gaia id>, ..., class' text catalogues; the filter is then a regex on the class field.
+_SB1, _EDGE, _EXO = "gaia_tess_eclipsing_sb1_survey_v2.0.0", "gaia-dr3-edge-on-orbits-tess-eclipses-v1.5.0", "Exo-Spectra-exo-spectra-02322aa/catalogs"
+ZENODO_PRIOR = [
+    (24677051, "lp_keeps.csv", None, "source_id", None, None, 736),             # long-period Gaia DR3 orbits, eclipses in ASAS-SN/ZTF
+    (24597044, "keeps.csv", None, "source_id", "TIC", None, 98),                 # 98 Gaia DR3 SBs tied to TESS by orbital phase
+    (24547891, "tess_gaia_dr3_predictions_v1.zip", "tess_gaia_dr3_predictions_v1/eclipsing_systems.csv", "Gaia_DR3", "TIC", None, 127),
+    (24881307, "paper5_bh_audits_ebs_zenodo_24881307.zip", "tables/table_dark_ebs_full.csv", "gaia_dr4_source_id", "tic_id", None, 69),
+    (24094643, "prizmic_tess_ebs_zenodo_v1.zip", "tables/table1_new_ebs.csv", None, "tic", None, 24),
+    (24874720, "new_eclipsing_binaries_53.csv", None, "gaia_dr4_source_id", "tic", None, 53),     # Gaia DR4 edge-on orbits x TESS, v1-v5
+    (24876885, "new_eclipsing_binaries_confirmed.csv", None, "gaia_dr4_source_id", "tic", None, 156),
+    (24876885, "eclipsing_binary_candidates_flagged.csv", None, "gaia_dr4_source_id", "tic", None, 26),
+    (24890386, "stage7e_vetting64.csv", None, "gaia_dr4_source_id", "tic", ("class", ("confirmed", "flagged")), 60),
+    (24923266, "stage8_vetting.csv", None, "gaia_dr4_source_id", "tic", ("class", ("confirmed", "flagged")), 292),
+    (23986126, f"{_SB1}.zip", f"{_SB1}/paper/products/table2_systems.csv", "source", "tic", None, 90),   # Gaia DR3 SB1 x TESS
+    (23986126, f"{_SB1}.zip", f"{_SB1}/online/P2_online_unconfirmed_candidates.csv", "source", "tic", None, 115),
+    (24025988, f"{_EDGE}.zip", f"{_EDGE}/rule_results/classification.csv", "source_id", None, ("classification", ("established", "candidate")), 8),
+    (23351697, "eclipses-by-appointment-2026-10-14-paper-2.zip", "paper/tables/objects.csv", None, "TIC", None, 140),
+    (24842129, "objects.csv", None, "gaia_dr3_source_id", "tic", None, 33),
+    (19057921, "NewVar_AF50w_R4.csv", None, "TEXT", "TEXT", ("text", r"(^|[_+*])(EA|EB|EW|KEB)"), 5953),   # TESS A-F variables, EB classes
+    (23609657, "EB_Pul_Catalogz_Full.csv", None, "TEXT", "TEXT", None, 3955),     # EBs with pulsating components
+    (23609657, "GDOR_Catalogz_V13.csv", None, "TEXT", "TEXT", None, 67292),        # compiled gamma Dor stars (literature)
+    (23609657, "DSCT_Catalogz_V13.csv", None, "TEXT", "TEXT", None, 153321),       # compiled delta Sct stars (literature)
+    (20481440, "NEW_ONLY_eb_candidates_v8.csv", None, None, "ticid", None, 983),
+    (24445815, "Exo-Spectra/exo-spectra-exo-spectra-v2.0.zip", f"{_EXO}/new-eclipsing-binaries-2026/eclipsing_binaries.csv", "gaia_dr3", "tic", None, 9),
+    (24445815, "Exo-Spectra/exo-spectra-exo-spectra-v2.0.zip", f"{_EXO}/eb-deep-band-2026/eb_catalog.csv", None, "tic", ("status", ("retained",)), 20),
+    (24440416, "occulta_candidates.csv", None, None, "id", ("class", ("eclipsing-binary candidate",)), 249),
+]
+
+def zenodo_table(raw, sid, tic, keep):
+    """-> (Gaia source_ids, TICs, number of rows kept) of one table."""
+    import re
+    if sid == "TEXT":
+        rows = [l for l in raw.decode("utf8", "replace").splitlines() if re.match(r"\s*TIC\s*\d+", l)]
+        if keep: rows = [l for l in rows if re.search(keep[1], l.rsplit(",", 1)[-1].strip())]
+        g = {int(m) for l in rows for m in re.findall(r"(?<![\d.])\d{15,19}(?![\d.])", l)}
+        return g, {int(re.match(r"\s*TIC\s*(\d+)", l).group(1)) for l in rows}, len(rows)
+    t = pd.read_csv(io.BytesIO(raw))
+    if keep: t = t[t[keep[0]].isin(keep[1])]
+    num = lambda c: set(pd.to_numeric(t[c], errors="coerce").dropna().astype("int64")) if c else set()
+    return num(sid), num(tic), len(t)
+
+def zenodo_prior(sids, tics, add):
+    import zipfile
+    cache = os.environ.get("ECL_CACHE")
+    meta = {}
+    for rid, fn, member, col, tcol, keep, nrows in ZENODO_PRIOR:
+        if rid not in meta: meta[rid] = get(f"https://zenodo.org/api/records/{rid}").json()
+        m = meta[rid]
+        path = os.path.join(cache, f"zenodo_{rid}_{fn.replace('/', '_')}") if cache else None
+        if path and os.path.exists(path): raw = open(path, "rb").read()
+        else:
+            raw = get([x for x in m["files"] if x["key"] == fn][0]["links"]["self"]).content
+            if path: open(path, "wb").write(raw)
+        if member: raw = zipfile.ZipFile(io.BytesIO(raw)).read(member)
+        g, T, n = zenodo_table(raw, col, tcol, keep)
+        assert n == nrows and (g or T), f"Zenodo {rid} {member or fn}: {n} rows kept, expected {nrows}"
+        who = m["metadata"]["creators"][0]["name"].split(",")[0]
+        lab = f"Zenodo: {who}, doi:10.5281/zenodo.{rid} ({m['metadata']['publication_date']})"
+        for sid in sorted(set(sids) & g): add(sid, lab)
+        for tic in sorted(set(tics) & T): add(("tic", tic), lab)
+
 def prior_reports(tics, sids, ra, dec):
     """Earlier reports of variability/eclipses/transits: ExoFOP TOI/CTOI, Gaia DR4 vari_eclipsing_binary and classifier ECL,
-    SIMBAD object types and reference titles, VizieR variable-star and eclipsing-binary catalogues. Each source is
+    SIMBAD object types and reference titles, VizieR variable-star and eclipsing-binary catalogues, Zenodo data records. Each source is
     sanity-checked on a known object first."""
     out = {}
     add = lambda k, v: out.setdefault(k, []).append(v)
     vizier_prior(ra, dec, add, sids)
+    zenodo_prior(sids, tics, add)
     toi = get("https://exofop.ipac.caltech.edu/tess/download_toi.php?sort=toi&output=pipe").text
     ctoi = get("https://exofop.ipac.caltech.edu/tess/download_ctoi.php?sort=ctoi&output=pipe").text
     toi_t = {int(l.split("|")[0]) for l in toi.splitlines()[1:] if l.split("|")[0].strip().isdigit()}
@@ -435,10 +513,19 @@ def main():
     assert len(orb) == len(cand), f"{len(cand)} candidates but {len(orb)} astrometric orbits"
     with cf.ThreadPoolExecutor(4) as ex:
         list(ex.map(lambda r: download(int(r.tic), float(r.ra), float(r.dec), cache), orb.itertuples()))
-    with cf.ProcessPoolExecutor(6) as ex:
-        res = list(ex.map(analyse, [r._asdict() for r in orb.itertuples(index=False)], [cache] * len(orb)))
-    with cf.ThreadPoolExecutor(4) as ex:
-        nb = list(ex.map(lambda r: neighbours(int(r["gaia_dr4"]), r["G"], r["ra"], r["dec"]), res))
+    # Checkpoint of the per-star analysis in the cache, keyed by the analysis code (this file up to the prior-report section) and
+    # the inputs, so that a remote outage in the prior-report step does not cost the whole run.
+    import hashlib, pickle
+    src = open(__file__).read(); src = src[:src.index("SIMBAD_TAP = ")]
+    key = hashlib.sha256((src + open(os.path.join(HERE, "candidates.csv")).read()).encode()).hexdigest()[:16]
+    ckpt = os.path.join(cache, f"analysis_{key}.pkl")
+    if os.path.exists(ckpt): res, nb = pickle.load(open(ckpt, "rb"))
+    else:
+        with cf.ProcessPoolExecutor(6) as ex:
+            res = list(ex.map(analyse, [r._asdict() for r in orb.itertuples(index=False)], [cache] * len(orb)))
+        with cf.ThreadPoolExecutor(4) as ex:
+            nb = list(ex.map(lambda r: neighbours(int(r["gaia_dr4"]), r["G"], r["ra"], r["dec"]), res))
+        pickle.dump((res, nb), open(ckpt, "wb"))
     for r, x in zip(res, nb):
         r["neighbour_flux_ratio_42as"] = x
         dmax = max([v["depth"] for k, v in r.get("tests", {}).items() if k in ("A", "B")] or [0])
@@ -447,7 +534,7 @@ def main():
     prior, names = prior_reports([r["tic"] for r in res], [int(r["gaia_dr4"]) for r in res], [r["ra"] for r in res], [r["dec"] for r in res])
     for r in res:
         r["simbad_name"] = names.get(int(r["gaia_dr4"]))
-        r["prior_reports"] = prior.get(int(r["gaia_dr4"]), []) + prior.get(("tic", r["tic"]), [])
+        r["prior_reports"] = list(dict.fromkeys(prior.get(int(r["gaia_dr4"]), []) + prior.get(("tic", r["tic"]), [])))   # one entry per source
         r["new"] = r["status"] == "confirmed" and not r["prior_reports"]
     st = pd.Series([r["status"] for r in res]).value_counts().to_dict()
     conf = [r for r in res if r["new"]]
