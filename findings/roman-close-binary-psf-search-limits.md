@@ -54,8 +54,8 @@ summary_rows:
   dim: 'frozen Poisson formula; optimistic — pixel stage covered a ranked subset only'
 credit:
   observed_by: 'Nancy Grace Roman Space Telescope Wide Field Instrument, commissioning programs 1054, 1018, 1055 and 1049; data processed and served by the Roman Science Operations Center at STScI (MAST). Known-object positions: Gaia DR3 and SIMBAD (Harvard mirror TAP).'
-  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products'
-  found_by: '@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)'
+  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products'
+  found_by: '@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)'
 data:
   survey: Roman Space Telescope WFI commissioning data, programs 1054, 1018, 1055, 1049
   release: First public commissioning release (bucket listing of 2026-12-09)

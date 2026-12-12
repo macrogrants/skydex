@@ -147,8 +147,8 @@ test proven by a planted bad file; dry-run into a scratch skydex_repo copy; offl
 validator (.venv/bin/python ... --offline). Limits: <=95 files, <4 MB total,
 <=500 KB/file, <=150 KB/image, short_description <=120 chars, no local paths.
 Credit: discoverer "@pmcao, Anna Cao, Alex Cao";
-found_by "@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)";
-measured_by "@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products".
+found_by "@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)";
+measured_by "@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products".
 Latent test outcome stated in the entry if single-date/visit based.
 
 ## Amendments
