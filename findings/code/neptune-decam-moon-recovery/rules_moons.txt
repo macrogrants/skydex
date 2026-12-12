@@ -1,0 +1,128 @@
+Part B pilot (objects moving with Neptune in DECam VR stares of 2025-10-11 and 2025-10-13): rules fixed 2026-12-11 ~21:45 UTC,
+before any exposure was reduced (one primary header had been read).
+
+Data: NOIRLab archive, proposal 2025B-213846 ('Deep Survey of Neptunes Irregular Satellites', PI Pandey), 167 x 120 s VR on caldat 2025-10-11 and
+159 x 120 s on 2025-10-13, field centre 0.15 deg from Neptune, public since 2026-10-06/08. This is another team's dedicated moon survey:
+anything found here is presumably known to them, whether or not announced.
+Reduction: per CCD, pipeline-calibrated images, sky subtracted, binned 2x2, header zero-points, WCS alignment, median static-sky template
+subtracted, static sources masked, > 5 sigma single-frame outliers masked (so objects brighter than the single-frame limit, about VR 23.3,
+are lost on purpose; they are single-frame detections).
+Rates. Neptune's topocentric track (JPL Horizons, Cerro Tololo W84) plus linear offsets. Bound orbits: the relative speed is below the escape
+speed at the projected distance s, i.e. below 0.23, 0.16, 0.12, 0.08, 0.07 arcsec/h at s = 0.1, 0.2, 0.4, 0.8, 1.2 deg (GM = 6.8365e6 km^3/s^2,
+distance 28.94 au). Search grid 'bound': offsets (-0.11, 0, +0.11)^2 arcsec/h, 9 stacks; worst-case mismatch 0.08 arcsec/h = 0.27 arcsec at the ends
+of a 7 h night, for seeing of 1.2 arcsec. Controls: 'mirror' (minus Neptune's displacement, same 9 offsets; nothing real is expected) and 'off'
+(Neptune + 0.6 arcsec/h in 4 directions; trans-Neptunian objects may appear here, bound moons cannot).
+Detection: local maxima of the matched-filter S/N map (Gaussian of the median seeing) with at least half of the total weight.
+Half-night test: S/N >= 3.0 within 2 binned pixels in each half-night stack, half fluxes within a factor 2.5.
+Threshold T: the smallest value in steps of 0.25, not below 6.0, at which the 'mirror' stacks of all searched CCDs together give at most one
+peak passing the half-night test. Peaks are merged across rate vectors within 4 binned pixels (2.1 arcsec), keeping the highest.
+Positive control: Neptune's known irregular moons in the field (JPL Horizons positions for the mid-time), matched within 3 arcsec; found blind.
+Efficiency: 150 synthetic point sources per CCD (VR 23-27, random bound rate offsets up to 0.16 arcsec/h) added to the difference frames;
+recovered = S/N >= T and half-night test; the 50% magnitude is quoted per CCD and overall.
+An unknown object passing T and the half-night test is a single-night candidate. To be called a two-night candidate it must be found again
+on 2025-10-13 within 10 arcsec of the position carried by Neptune's motion (48 h x 0.2 arcsec/h), at S/N >= 5 and within 0.5 mag.
+It must also be absent from JPL's small-body identification for the field and time and from the Skydex index, and be inspected by eye.
+
+AMENDMENT B1, 2026-12-11 23:51 UTC (no detection list has been looked at; only the first CCD's log line with its peak counts has been seen).
+Reading one CCD out of the 167 compressed exposures takes 11 minutes at idle disk priority, so the whole mosaic would take about 5 hours
+within the 3-process cap. The pilot is therefore limited to the first 18 CCDs of the fixed order list (work/satellite/B4/ccd_order_2025-10-11.txt):
+the 7 CCDs that hold known moons (S4 N3 N16 N10 N19 N11 N18) and the 11 nearest to Neptune after them (N4 S3 S10 N9 S11 S9 S16 N5 S5 N2 S2).
+The other 43 CCDs are not searched. The threshold T is set from the mirror stacks of these 18 CCDs.
+First log line: CCD S4 has 5945 peaks above S/N 5 (mirror 2895, bound 2090, off 960): the difference frames are far from Gaussian
+(residuals of static sources), so T will be well above 6 and the depth correspondingly worse than the noise model predicted.
+
+AMENDMENT B2, 2026-12-11 23:53 UTC. Seen so far: the collector's output for the first three CCDs (S4, N3, N16), i.e. the counts in the three
+rate sets and the blind matches to four known moons (Nereid, Halimede, Psamathe, Sao; all four matched). With the rule as written T comes
+out at 13.0, because the mirror stacks have thousands of peaks: 97% of the mirror peaks above S/N 7 lie within 15 binned pixels of a CCD
+edge, where only part of the night contributes (coverage 0.5-0.7) and the two half-nights are unequal. With a margin of 20 binned pixels
+the mirror set of these three CCDs has no peak above S/N 7.7.
+Change: peaks closer than 20 binned pixels (10.5 arcsec) to any CCD edge are discarded in all three rate sets, and injected sources there
+are not counted (5.8% of the area of each CCD is lost). Everything else stands: T is still the smallest value (>= 6.0, steps of 0.25) at
+which the mirror set of all 18 CCDs keeps at most one peak passing the half-night test. For injected sources the half-flux ratio is
+approximated by the ratio of the half-night S/N values (the half fluxes were not stored).
+The 'off' set (Neptune + 0.6 arcsec/h) is not a clean control: bright known moons appear in it, smeared by 4 arcsec over the night.
+
+AMENDMENT B3, 2026-12-11 23:55 UTC. Seen: the survivor list of the first three CCDs with the edge margin (T = 7.5 for three CCDs; 36 'bound'
+survivors: 4 matched to known moons, 30 unmatched in two clumps 1.6 to 3.8 arcmin from Neptune at the ends of CCDs S4 and N3 that face the
+planet, 2 isolated at 10.6 and 20.7 arcmin). The clumps are Neptune's scattered light: it moves with the planet, so the static template
+does not remove it and the mirror control cannot show it. Sources in the 'off' stacks sit at the same places, but so do the known moons
+(a rate offset of 0.6 arcsec/h smears a point source by only 4 arcsec over the night), so an 'off' counterpart does not separate glare
+from point sources and is not used.
+Change: a glare zone of radius 5 arcmin around Neptune's position at the reference time (0.054 Hill radii, 6.3 million km) is excluded from
+the search; survivors inside it are counted and listed but not treated as candidates, and injected sources inside it are not counted.
+Survivors outside the zone that match no known moon are single-night survivors; each is checked against JPL's small-body identification
+for the field, the Skydex index, and by eye in the stack and the two half-night stacks.
+
+NOTE B4, 2026-12-12 00:05 UTC. Processing fault, not a rule change: an edit to B4_stack.py made while the queue was running (fixed random
+seed for the injected sources) broke the injection step; CCDs N18, N4, S3 crashed after their stacks and S10, N9 were stopped. The line was
+repaired and these five CCDs are run again from the start with the same list of 18. The first six CCDs (S4 N3 N16 N10 N19 N11) used an
+unseeded random generator for the injected sources; their detection lists are unaffected. From the third batch on, the S/N maps at
+Neptune's own rate are also written (for inspection).
+
+AMENDMENT B5, 2026-12-12 00:33 UTC. Seen: the collector's output for all 18 CCDs (T = 11.25; 35 'bound' survivors: 6 known moons, 20 in the
+glare zone, 9 others) and the JPL match, which shows that one of the 9 (CCD S2) lies 0.3 arcsec from the known trans-Neptunian object
+2021 RX237 (V 24.4), whose rate differs from Neptune's by 1.03 arcsec/h: a bright passing body smeared over 7 arcsec still passes T and
+the half-night test, because that test only asks for S/N >= 3 within 2 binned pixels in each half.
+Five of the 9 lie on one detector column of CCD N4 at Neptune's declination (to 4 arcsec), continuing the glare-zone survivors of that
+CCD out to 7.3 arcmin: the bleed/spike of Neptune. They are classed as glare (the 5 arcmin circle was too small along that line).
+Added check, fixed before it is run (B8_halves.py): for every survivor outside the glare zone the centroid of the source is measured
+separately in the first-half and second-half S/N maps at Neptune's own rate. The displacement divided by the time between the half-night
+mid-points is its rate relative to Neptune. A survivor is 'co-moving' only if that relative rate is below the escape-speed rate at its
+projected distance (0.23, 0.16, 0.12, 0.08, 0.07 arcsec/h at 0.1, 0.2, 0.4, 0.8, 1.2 deg) plus twice the measurement error, the error
+being taken from the scatter of the same measurement on the known moons (not below 0.05 arcsec/h). Otherwise it is a passing body.
+Positive controls of this check: the known moons must come out co-moving, and 2021 RX237 must come out at about 1.0 arcsec/h.
+
+RESULT OF B5 CHECK ON 18 CCDs, 2026-12-12 00:35 UTC (B8_halves.py; maps for N16 and N19 not yet written): known moons Halimede, Laomedeia, Sao
+come out at 0.09-0.105 arcsec/h (error taken as 0.096; the method is coarse). 2021 RX237 comes out at 0.65 arcsec/h in the right
+direction against 1.03 expected: the centroid of a smeared source underestimates the rate by about a third. None of the four unmatched
+survivors away from Neptune's bleed column is co-moving (0.95, 0.53, 0.82 arcsec/h; 2021 RX237 0.65).
+
+AMENDMENT B6, 2026-12-12 00:36 UTC. The coordinator raised the worker cap to 6 processes (load-gated). The 43 CCDs left out by amendment B1
+for lack of time are now reduced as well, with the rules unchanged: edge margin 20 px, glare zone 5 arcmin plus Neptune's bleed column,
+T from the mirror set of all CCDs searched (<= 1 survivor), half-night test, JPL match, half-night displacement check. Both sets of numbers
+(18 CCDs and all 61) are reported. T may rise when the mirror set grows; that is the rule working, not a choice.
+
+NOTE B7, 2026-12-12 01:07 UTC. The machine load is at the ceiling set by the coordinator (50), so new CCDs start slowly: 33 of 61 are done.
+Stopping rule fixed now, before any result beyond the first 18 CCDs has been looked at: the run is stopped at 01:45 UTC if it has not ended;
+CCDs still running then are allowed to finish, none is started, and the search set is whatever is complete, in the fixed order of the list.
+
+RESULT FOR ALL 61 CCDs BY THE RULES AS WRITTEN, 2026-12-12 01:52 UTC: T = 18.75; 50% depth VR 25.5 (injection); known moons above T with the
+half-night test: Nereid, Halimede, Neso; detected below T: Psamathe 17.3, Laomedeia 15.7, Sao 14.4, S/2002 N5 10.3; S/2021 N1 not seen.
+15 'bound' survivors: 3 moons, 4 in the glare zone, 8 others (5 of them in one clump on CCD N25).
+The threshold is set by clumps of mirror peaks on a few outer CCDs (S27 22, S26 20, N25 20, S7 8 peaks above 11.25), all with partial
+coverage (0.5-0.84), i.e. next to masked bright stars or within about 100 binned pixels of a CCD edge.
+
+AMENDMENT B8 (POST HOC, labelled as such wherever it is quoted), 2026-12-12 01:53 UTC. A second pass with one change, made after seeing the
+result above: peaks and injected sources are kept only where at least 90% of the night's weight contributes (coverage >= 0.9 instead of
+0.5). T is recomputed by the same mirror rule; everything else is unchanged. The numbers by the rules as written (18 CCDs: T 11.25;
+61 CCDs: T 18.75) remain the pre-declared result; this pass is reported next to them as exploratory.
+
+FINAL STATE, 2026-12-12 02:00 UTC.
+ Post-hoc pass (amendment B8, coverage >= 0.9): T = 12.75, 50% depth VR 26.0 over the area kept, but a third of the area is lost (plateau
+ efficiency 0.67) and Neso and Nereid fall in the lost part. It does not improve on the pre-declared results and is not used.
+ All 61 CCDs, rules as written (T = 18.75): 8 survivors outside the glare zone that match no moon:
+   N25 x954 y1200 = 2025 TW77 (0.34 arcsec; JPL V 23.9) and N20 x285 y1236 = 2021 TK192 (0.24 arcsec; V 24.0): known trans-Neptunian
+     objects, relative rates 0.76 and 0.81 arcsec/h by the half-night check (1.02 and 1.10 expected).
+   N17 x64 y1744 (RA 0.85238, Dec -1.63347, S/N 20.3): clean, elongated, halves displaced; relative rate 0.88 arcsec/h (+0.80 E, +0.36 N),
+     no known body within 196 arcsec: an unmatched passing slow mover, not co-moving, single night.
+   S7 x834 y1386: on a broad bright band (detector or bright-star artefact). Rejected by eye.
+   N25 x904-934 y255-305 (four peaks, S/N 19-21): a clump next to a masked bright star where the mirror control has peaks up to S/N 18.7
+     within 16 arcsec. One of the four passes the co-motion check formally (0.18 arcsec/h). Rejected by eye as artefacts.
+ Inner 18 CCDs (T = 11.25), as recorded above: besides the glare and the bleed column, 2021 RX237 (known), S16 x316 y1730 (RA 0.54108,
+   Dec -0.84600, S/N 11.7; clean point source, relative rate 0.53 arcsec/h in the direction usual for classical trans-Neptunian objects,
+   no known body within 460 arcsec), and two artefacts at mask edges on N10.
+ No unknown object co-moving with Neptune survives. Not run: the second night (2025-10-13), the Minor Planet Center isolated-tracklet file.
+
+NOTE B9, 2026-12-12 02:15 UTC. Known-object check of the two unmatched slow movers (B10), asked for by the coordinator; descriptive, no rule was
+fixed beforehand. Control: 2021 RX237, 2025 TW77, 2021 TK192, which the search found 0.2-0.3 arcsec from their JPL positions; a
+dedicated small-field sb_ident query (two-pass, +-0.05 deg) at the control position returns 2021 RX237 at 0 arcsec. The same query
+at the two sources returns only a main-belt asteroid 196 arcsec from the N17 source and nothing at the S16 source: neither source is
+at the nominal place of a known body. The field list holds 64 known distant bodies, most with arcs of 2019-2022 only. JPL Horizons
+3-sigma uncertainties at the epoch: the N17 source lies 888 arcsec from 2020 UJ74 (V 24.9, 8 observations 2020-2021), whose 3-sigma
+uncertainty is 1728 x 1216 arcsec (offset 2.0 sigma, axes taken separately) and whose rate relative to Neptune (+0.86 E, +0.53 N
+arcsec/h) is like the measured one (+0.80, +0.36; the measure returned 0.75 of the true rate for the controls): the source may be
+this known object away from its nominal place. For the S16 source no known body with a quoted uncertainty reaches it; 2021 RD270
+(V 25.7, 6 observations over 32 days, no uncertainty given by Horizons, 1786 arcsec away, relative rate +0.58, +0.36 against the
+measured +0.50, +0.20) and 2019 QB135 (V 26.5, 992 arcsec, no uncertainty given) cannot be excluded. Horizons gave no uncertainty
+for 2019 QZ134, 2019 QA135, 2021 RP270, 2019 QB135, 2021 RD270: recorded as not checked for those.
+Minor Planet Center MPChecker and isolated-tracklet file: not queried.
