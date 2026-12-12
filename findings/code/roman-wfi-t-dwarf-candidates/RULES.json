@@ -1,0 +1,49 @@
+{
+ "written": "2026-12-12T01:10Z (2026-12-11 19:10 local), before any candidate list was produced",
+ "stageA": {
+  "sn129_min": 10.0,
+  "ndpos_min": 2,
+  "edge_min": 10.0,
+  "c_129_158_max": -0.1,
+  "c_106_129_min": 0.0,
+  "c_106_129_max": 1.2,
+  "c_087_106_min": 1.4,
+  "c_062_106_min": 3.5,
+  "c_129_184_max": -0.25,
+  "k1_nsig": 2.0
+ },
+ "stageB": {
+  "sn129_min": 8.0,
+  "sn_exp_min": 3.0,
+  "n_exp_min": 2,
+  "sn062_max": 3.0,
+  "sys_floor": 0.05,
+  "chi2red_max": 3.0,
+  "dchi2_min": 9.0,
+  "conc_nsigma": 3.0,
+  "conc_floor": 0.1,
+  "c_062_106_min": 3.5,
+  "f062_cmin_free": 6.0,
+  "b8_latent_rad_px": 8.0,
+  "b8_latent_first_mag": 9.8,
+  "b8_latent_step_mag": 1.8,
+  "b8_latent_margin_mag": 2.5,
+  "b8_max_back": 4,
+  "b8_max_minutes": 120,
+  "b8_gaia_ab_offset": -2.0
+ },
+ "pm": {
+  "match_radius": 1.0,
+  "tie_radius": 90.0,
+  "tie_nmax": 40,
+  "tie_nmin": 10,
+  "tie_match": 0.3,
+  "sig_min": 3.0
+ },
+ "amendments": [
+  "1: stageA.k1_nsig = 2.0 added 2026-12-12T01:25Z after seeing the stage-A count and noise control in edfs1062 (no images or individual candidates inspected)",
+  "2: stageB B3 changed from \"forced S/N(F062) < 3\" to \"F062 flux not above the flux of an object with F062-F106 = 3.5 by 3 sigma or more\", 2026-12-12T02:02Z, after the known T7 control (itself detected in F062 at F062-F106 = 7.2) failed the original B3 in a code test on partial data",
+  "3: SED fit: F062 flux of T/Y and L5+ templates free between zero and the flux at F062-F106 = 6.0; 2026-12-12T02:50Z, after the known T7 control failed B4 (reduced chi-square 5.6) because of its 5.7-sigma F062 detection",
+  "4: cost limits 2026-12-12T03:15Z, before any stage-B data of the fields concerned: n1089_p00 pixel stage on 5 pointings per filter (35 of 285 exposures); p1084_p00 stage A only"
+ ]
+}
