@@ -22,3 +22,13 @@ python3 scripts/check_finding.py findings/<your-id>.md
 # Offline only (hygiene + viewer schema + internal dedup, no network):
 python3 scripts/check_finding.py --offline findings/<your-id>.md
 ```
+
+## License
+
+This repository is dual-licensed (see [LICENSE](LICENSE)):
+
+- **Findings, follow-ups, data tables, and figures:** [CC BY 4.0](LICENSE-CONTENT)
+- **Scripts, analysis code, and tooling:** [MIT License](LICENSE-CODE)
+
+By submitting a pull request, you agree to license your contributed content under CC BY 4.0 and your contributed code under the MIT License while retaining copyright to your work.
+
