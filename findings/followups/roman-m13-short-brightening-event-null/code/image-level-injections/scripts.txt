@@ -1,0 +1,1185 @@
+The scripts of the image-level injections, one after the other; each starts with a line ### <original name>. They use common.py, lcsearch.py and pixlib.py attached to the parent entry.
+
+### imginj.py
+#!/usr/bin/env python
+"""Image-level injections on a strip of detector rows (see strip.py).  The same file serves program 1018
+(code/lmcshort) and program 1055 (code/m13); it takes program, paths and detrending from the `common` and
+`lcsearch` modules next to it.
+
+What "image level" means here.  The catalogue pipeline cannot be re-run, so the event is put into the
+calibrated pixels and measured with estimators that stand in for the catalogue's:
+  * the event flux F_star x (A(t) - 1) x ePSF is placed at the star's mean position in every exposure
+    (ePSF: empirical, pixel-integrated, 4x oversampled, built from isolated stars of the same strip and
+    normalised so that 0.2 arcsec holds the catalogue's encircled-energy fraction);
+  * the 0.2 and 0.4 arcsec aperture sums and a PSF-weighted flux (5x5 pixel box) are taken at the
+    catalogue's own per-exposure centroid of the target and of every catalogue star within 1.1 arcsec.
+    These estimators are linear in the pixels, so measuring the image with and without the event differs
+    exactly by the measurement of the added stamp (the sky annulus median moves by less than 1e-3 of the
+    event flux and is ignored);
+  * an exposure whose brightest pixel under the star would exceed the saturation ceiling of the strip
+    (99.99th percentile of the pixels that carry no saturation flag) is marked invalid;
+  * the differences are added to the catalogue light curves of the target (and kept for the neighbours),
+    which then go through the unchanged search (03_search.py --injfile);
+  * for events that pass the selection, the pixel-level vetting statistics are computed on the strip pixels
+    with the event added (mode `vet`).
+Not covered: the catalogue's own deblending and source detection (a real event may change how the catalogue
+splits a blend).  The `response` mode measures that empirically: amplitude of real periodic variables in the
+catalogue fluxes against the amplitude in pixel aperture photometry of the same strip.
+
+  imginj.py psf      --det D --date K [--row0 1900]       ePSF and its checks
+  imginj.py prepare  --det D --date K --n 3000            draw events, compute image-level responses -> npz
+  imginj.py vet      --det D --date K --evaluated F       pixel vetting of image-level events that passed E
+  imginj.py response --det D --date K --list F            real variables: catalogue against pixel amplitude
+"""
+import os
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_k] = "1"
+import sys, json, argparse, warnings
+import numpy as np, pandas as pd
+warnings.simplefilter("ignore")
+sys.path.insert(0, os.path.dirname(__file__))
+from lcsearch import *
+import strip as SP
+
+OS = 4; RPSF = 6.0; NG = int(2 * RPSF * OS) + 1          # ePSF grid: +-6 pixels at 0.25 pixel
+PIX = 0.11; R02 = 0.2 / PIX; R04 = 0.4 / PIX
+MARGIN = 14                                                # rows kept clear at the strip edges
+OUTD = os.path.join(WORK, "imginj")
+
+
+def in_ram(data, dq):
+    """Read the strip into memory in one sequential pass (4 to 5 GB): the event loops read small boxes in every exposure, which
+    on a busy shared disk is far slower as scattered reads of the memory-mapped file."""
+    # np.array copies; np.ascontiguousarray would hand back the memory map itself (it is already contiguous) and
+    # leave every box read as a page fault (corrected 2026-12-12T05:40Z: the first runs were slowed by exactly that)
+    return np.array(data), np.array(dq)
+
+
+def positions(S, rows, use_cat=False):
+    """Mean position (affine prediction + median catalogue offset) of reference rows in every exposure;
+    with use_cat the catalogue's per-exposure centroid where it exists."""
+    ref, inf = S["ref"], S["inf"]
+    X, Y = star_xy(ref, inf, rows)
+    dx = np.array(S["dx"][np.sort(rows)], "f8")[np.argsort(np.argsort(rows))] if len(rows) else np.zeros((0, len(inf)))
+    dy = np.array(S["dy"][np.sort(rows)], "f8")[np.argsort(np.argsort(rows))] if len(rows) else np.zeros((0, len(inf)))
+    mdx = np.nan_to_num(np.nanmedian(dx, axis=1)); mdy = np.nan_to_num(np.nanmedian(dy, axis=1))
+    Xm = X + mdx[:, None]; Ym = Y + mdy[:, None]
+    if not use_cat: return Xm, Ym
+    ok = np.isfinite(dx) & np.isfinite(dy) & (np.hypot(dx - mdx[:, None], dy - mdy[:, None]) < 0.5)
+    return Xm, Ym, np.where(ok, X + dx, Xm), np.where(ok, Y + dy, Ym)
+
+
+def strip_rows(S, J, extra=0):
+    """Reference rows whose position stays inside the strip (with margin) in every exposure."""
+    ref, inf = S["ref"], S["inf"]
+    y = ref.y_psf.values; x = ref.x_psf.values
+    pad = MARGIN + extra + float(np.ptp(inf.sy.values)) / 2 + 2
+    yc = y + float(np.median(inf.sy.values))
+    return np.where((yc > J["row0"] + pad) & (yc < J["row0"] + J["nrows"] - pad) & (x > 25) & (x < 4088 - 25))[0]
+
+
+def stamps(data, row0, xc, yc, i, half):
+    """(n, 2h+1, 2h+1) stamps of exposure i centred on integer pixels (xc, yc)."""
+    o = np.arange(-half, half + 1)
+    yy = (yc[:, None, None] - row0 + o[None, :, None]); xx = xc[:, None, None] + o[None, None, :]
+    yy = np.clip(yy, 0, data.shape[1] - 1); xx = np.clip(xx, 0, 4087)
+    return np.asarray(data[i])[yy, xx]
+
+
+def build_epsf(det, date, row0, nstar=400, nexp=48):
+    data, dq, J = SP.open_strip(det, date, row0); data, dq = in_ram(data, dq)
+    S = load_set(det, date, names=("psf", "dx", "dy", "iflag"))
+    ref = S["ref"]; ne = J["n_exp"]
+    rows = strip_rows(S, J)
+    with np.errstate(all="ignore"):
+        mag = ab_mag(np.nanmedian(np.array(S["psf"][np.sort(rows)], "f4"), axis=1))
+    rows = np.sort(rows)
+    sat = ((np.asarray(S["iflag"][rows]) >> 1) & 1).mean(1)
+    # isolation: the widest nearest-neighbour limit (arcsec) that still leaves 60 stars (1.5 in M13; about 1.0 in the LMC)
+    for nnmin in (1.5, 1.2, 1.0, 0.8):
+        good = (mag > 18.3) & (mag < 20.3) & (ref.nn_distance.values[rows] > nnmin) & (sat == 0)
+        if good.sum() >= 60: break
+    rows = rows[good][:nstar]
+    X, Y = positions(S, rows)
+    sel = np.round(np.linspace(0, ne - 1, nexp)).astype(int)
+    sel = [i for i in sel if str(i) not in J["failed"]]
+    h = int(RPSF) + 2
+    yy, xx = np.mgrid[-h:h + 1, -h:h + 1]
+    acc = [np.zeros((NG, NG)), np.zeros((NG, NG))]; sums = np.zeros((NG, NG)); sq = np.zeros((NG, NG)); cnt = np.zeros((NG, NG))
+    samples = []
+    for i in sel:
+        xc = np.round(X[:, i]).astype(int); yc = np.round(Y[:, i]).astype(int)
+        st = stamps(data, row0, xc, yc, i, h).astype("f8")
+        bq = stamps(dq, row0, xc, yc, i, h)
+        fx = X[:, i] - xc; fy = Y[:, i] - yc
+        for t in range(len(rows)):
+            im = st[t]
+            if (bq[t] & 3).any() or not np.isfinite(im).all(): continue
+            rr = np.hypot(xx - fx[t], yy - fy[t])
+            sky = np.median(im[(rr > 6.5) & (rr < 8.2)])
+            w = ap_w(xx - fx[t], yy - fy[t], R02)
+            f = ((im - sky) * w).sum() / EE["ap02"]
+            if not f > 0: continue
+            m = rr <= RPSF
+            samples.append(np.c_[(xx - fx[t])[m], (yy - fy[t])[m], ((im - sky) / f)[m]])
+    sm = np.concatenate(samples)
+    gi = np.round((sm[:, 0] + RPSF) * OS).astype(int); gj = np.round((sm[:, 1] + RPSF) * OS).astype(int)
+    ok = (gi >= 0) & (gi < NG) & (gj >= 0) & (gj < NG); gi, gj, v = gi[ok], gj[ok], sm[ok, 2]
+    P = np.zeros((NG, NG)); keep = np.ones(len(v), bool)
+    for it in range(3):                                     # clipped mean per oversampled bin (neighbours are outliers)
+        s1 = np.zeros((NG, NG)); s2 = np.zeros((NG, NG)); n = np.zeros((NG, NG))
+        np.add.at(s1, (gj[keep], gi[keep]), v[keep]); np.add.at(s2, (gj[keep], gi[keep]), v[keep] ** 2); np.add.at(n, (gj[keep], gi[keep]), 1)
+        P = s1 / np.maximum(n, 1); sd = np.sqrt(np.maximum(s2 / np.maximum(n, 1) - P ** 2, 0))
+        keep = np.abs(v - P[gj, gi]) <= 2.5 * np.maximum(sd[gj, gi], 1e-5)
+    g = (np.arange(NG) / OS - RPSF)
+    GX, GY = np.meshgrid(g, g)
+    P[np.hypot(GX, GY) > RPSF] = 0.0
+    # normalise: the catalogue's encircled energy within 0.2 arcsec (the smaller aperture is the one least affected by
+    # neighbours; in the LMC the catalogue's own 0.4 arcsec / PSF flux ratio of isolated stars is 0.89, not 0.83)
+    e02 = epsf_ap(P, 0.0, 0.0, 0.0, 0.0, R02)
+    P *= EE["ap02"] / e02
+    chk = dict(n_stars=int(len(rows)), nn_min_arcsec=float(nnmin), n_exposures=len(sel), n_samples=int(len(v)), ee02_model=float(epsf_ap(P, 0, 0, 0, 0, R02)), ee02_catalogue=EE["ap02"],
+               ee04_model=float(epsf_ap(P, 0, 0, 0, 0, R04)), ee04_catalogue_constant=EE["ap04"], peak_pixel_fraction_centred=float(epsf_eval(P, np.zeros(1), np.zeros(1))[0]),
+               sum_within_6pix=float(sum(epsf_eval(P, a_.ravel(), b_.ravel()).sum() for a_, b_ in [np.mgrid[-6:7, -6:7]])))
+    os.makedirs(OUTD, exist_ok=True)
+    np.save(os.path.join(OUTD, f"epsf_{det}_d{date}.npy"), P)
+    json.dump(chk, open(os.path.join(OUTD, f"epsf_{det}_d{date}.json"), "w"), indent=1)
+    print("ePSF", det, date, chk, flush=True)
+    return P
+
+
+def ap_w(dx, dy, r, sub=5):
+    """fraction of each pixel (centres at offsets dx, dy from the aperture centre) inside radius r."""
+    o = (np.arange(sub) + 0.5) / sub - 0.5
+    w = np.zeros(np.broadcast(dx, dy).shape)
+    for a in o:
+        for b in o:
+            w += ((dx + a) ** 2 + (dy + b) ** 2) <= r * r
+    return w / sub ** 2
+
+
+def epsf_eval(P, dx, dy):
+    """ePSF value (fraction of the total flux in a pixel whose centre is at offset dx, dy from the star)."""
+    gx = (np.asarray(dx, "f8") + RPSF) * OS; gy = (np.asarray(dy, "f8") + RPSF) * OS
+    gx, gy = np.broadcast_arrays(gx, gy)
+    out = np.zeros(gx.shape)
+    ok = (gx >= 0) & (gx <= NG - 1.001) & (gy >= 0) & (gy <= NG - 1.001)
+    x0 = np.floor(gx[ok]).astype(int); y0 = np.floor(gy[ok]).astype(int); fx = gx[ok] - x0; fy = gy[ok] - y0
+    out[ok] = (P[y0, x0] * (1 - fx) * (1 - fy) + P[y0, x0 + 1] * fx * (1 - fy) + P[y0 + 1, x0] * (1 - fx) * fy + P[y0 + 1, x0 + 1] * fx * fy)
+    return out
+
+
+def epsf_ap(P, sx, sy, cx, cy, r, half=6):
+    """aperture sum (radius r, centre cx, cy) of a unit source at sx, sy, on the pixel grid."""
+    yy, xx = np.mgrid[-half:half + 1, -half:half + 1].astype("f8")
+    return float((epsf_eval(P, xx - sx, yy - sy) * ap_w(xx - cx, yy - cy, r)).sum())
+
+
+def response(P, sx, sy, cx, cy, half=7):
+    """Response of the three estimators centred at (cx, cy) [arrays over exposures, pixel coordinates relative
+    to a common integer origin] to a unit source at (sx, sy): returns r_psf, r_ap02, r_ap04 (arrays).
+    PSF-weighted flux: sum(P_c * image) / sum(P_c^2) over a 5x5 pixel box around the estimator centre."""
+    ne = len(sx)
+    o = np.arange(-half, half + 1, dtype="f8")
+    xx = o[None, None, :]; yy = o[None, :, None]
+    ix = np.round(cx)[:, None, None]; iy = np.round(cy)[:, None, None]
+    px = xx + ix; py = yy + iy                                         # pixel centres
+    src = epsf_eval(P, px - sx[:, None, None], py - sy[:, None, None])
+    dxc = px - cx[:, None, None]; dyc = py - cy[:, None, None]
+    r02 = (src * ap_w(dxc, dyc, R02)).sum((1, 2)); r04 = (src * ap_w(dxc, dyc, R04)).sum((1, 2))
+    Pc = epsf_eval(P, dxc, dyc) * ((np.abs(px - ix) <= 2) & (np.abs(py - iy) <= 2))
+    rp = (Pc * src).sum((1, 2)) / np.maximum((Pc * Pc).sum((1, 2)), 1e-12)
+    return rp, r02, r04, src
+
+
+def prepare(det, date, row0, n, seed, stars_file):
+    """Draw n events on searched stars of the strip and compute their image-level responses."""
+    data, dq, J = SP.open_strip(det, date, row0); data, dq = in_ram(data, dq)
+    S = load_set(det, date, names=("psf", "dx", "dy", "iflag"))
+    ref, inf, t = S["ref"], S["inf"], S["t"]; ne = len(t)
+    P = np.load(os.path.join(OUTD, f"epsf_{det}_d{date}.npy"))
+    st = pd.read_parquet(stars_file)
+    rows_all = strip_rows(S, J)
+    q = st.qual.values[rows_all]
+    cand = rows_all[q]
+    rng = np.random.default_rng(seed)
+    ids = np.sort(rng.choice(cand, min(n, len(cand)), replace=False)); n = len(ids)
+    tE = 10 ** rng.uniform(np.log10(0.02), np.log10(30.0), n)
+    u0 = 10 ** rng.uniform(np.log10(0.01), np.log10(4.0), n)
+    t0 = rng.uniform(t.min(), t.max(), n)
+    u0e = np.maximum(u0, 1e-3)
+    ex = pspl_excess(t[None, :], t0[:, None], tE[:, None], u0e[:, None]).astype("f4")
+    fstar = st.fstar.values[ids]
+    # saturation ceiling of the strip: 99.99th percentile of pixels without a saturation flag (sampled)
+    samp = np.asarray(data[:: max(1, ne // 12)]); sq = np.asarray(dq[:: max(1, ne // 12)])
+    ceil = float(np.nanpercentile(samp[(sq & 3) == 0][::7], 99.99))
+    Xm, Ym, Xc, Yc = positions(S, ids, use_cat=True)
+    resp = {k: np.zeros((n, ne), "f4") for k in ("psf", "ap02", "ap04")}
+    satur = np.zeros((n, ne), bool); peakadd = np.zeros((n, ne), "f4")
+    # neighbours within 1.1 arcsec (10 pixels): their responses, stored as a ragged list
+    xr = ref.x_psf.values; yr = ref.y_psf.values
+    nb_rows = []; nb_resp = []
+    order = np.argsort(xr); xs = xr[order]
+    for j, r in enumerate(ids):
+        sx = Xm[j] - np.round(Xm[j, 0]); sy = Ym[j] - np.round(Ym[j, 0])            # coordinates relative to a fixed integer origin
+        cx = Xc[j] - np.round(Xm[j, 0]); cy = Yc[j] - np.round(Ym[j, 0])
+        act = ex[j] > 1e-4 * max(ex[j].max(), 1e-9)
+        if act.any():
+            rp, r2, r4, src = response(P, sx[act], sy[act], cx[act], cy[act])
+            resp["psf"][j, act] = rp; resp["ap02"][j, act] = r2; resp["ap04"][j, act] = r4
+            add = src.max((1, 2)) * ex[j, act] * fstar[j]
+            peakadd[j, act] = add
+            # brightest real pixel under the star in those exposures
+            ii = np.where(act)[0]
+            xi = np.round(Xm[j, ii]).astype(int); yi = np.round(Ym[j, ii]).astype(int) - row0
+            pk = np.array([np.nanmax(np.asarray(data[i, max(0, y - 1):y + 2, max(0, x - 1):x + 2])) for i, x, y in zip(ii, xi, yi)])
+            satur[j, ii] = (pk + add) > ceil
+        lo, hi = np.searchsorted(xs, [xr[r] - 10, xr[r] + 10])
+        nb = order[lo:hi]; nb = nb[(np.hypot(xr[nb] - xr[r], yr[nb] - yr[r]) < 10) & (nb != r)]
+        rr_ = []
+        if len(nb) and act.any():
+            Xn, Yn, Xnc, Ync = positions(S, nb, use_cat=True)
+            for k in range(len(nb)):
+                rp, r2, r4, _ = response(P, sx[act], sy[act], Xnc[k, act] - np.round(Xm[j, 0]), Ync[k, act] - np.round(Ym[j, 0]))
+                full = np.zeros((3, ne), "f4"); full[0, act] = rp; full[1, act] = r2; full[2, act] = r4
+                rr_.append(full)
+        nb_rows.append(ref.sid.values[nb] if len(rr_) else np.zeros(0, int)); nb_resp.append(np.array(rr_, "f4") if rr_ else np.zeros((0, 3, ne), "f4"))
+        if j % 500 == 0: print("prepare", det, date, j, "of", n, flush=True)
+    out = os.path.join(OUTD, f"inj_{det}_d{date}.npz")
+    np.savez_compressed(out, sid=ref.sid.values[ids], row=ids, tE_h=tE, u0_inj=u0, t0_h=t0, ex=ex, fstar=fstar, r_psf=resp["psf"], r_ap02=resp["ap02"], r_ap04=resp["ap04"],
+                        satur=satur, ceil=ceil, peakadd=peakadd, nb_sid=np.array(nb_rows, dtype=object), nb_resp=np.array(nb_resp, dtype=object), row0=row0)
+    act = ex > 1e-4 * np.maximum(ex.max(1, keepdims=True), 1e-9)
+    wsum = lambda a: float((a * ex)[act].sum() / ex[act].sum())
+    print(f"prepared {n} events on {det} date {date}: flux-weighted mean response psf {wsum(resp['psf']):.4f}, ap02 {wsum(resp['ap02']):.4f} (catalogue EE {EE['ap02']}), "
+          f"ap04 {wsum(resp['ap04']):.4f} (catalogue EE {EE['ap04']}); events with a saturated exposure: {int(satur.any(1).sum())}; ceiling {ceil:.0f} nJy/pixel", flush=True)
+    return out
+
+
+# ----------------------------------------------------------------------------- pixel vetting on the strip
+def diff_phase_matched(cube, bad, px, py, cm, okexp, refmask, r_ap=3.0, tol=0.15, nref=8):
+    """Aperture and difference photometry of one star from a cube (ne, S, S) of cutouts in nJy/pixel whose
+    star position inside each cutout is (px, py).  Reference for frame i: median of up to `nref` reference
+    frames whose sub-pixel phase agrees within `tol` pixel, shifted by whole pixels (method of the first LMC
+    search, code/lmc/07_vet.py).  Returns F_ap, dF (nJy), D (difference cube re-centred on the star), nref."""
+    ne, S, _ = cube.shape; c0 = S // 2
+    yy, xx = np.mgrid[0:S, 0:S]
+    fx = px - np.round(px); fy = py - np.round(py)
+    F = np.full(ne, np.nan); dF = np.full(ne, np.nan); D = np.full((ne, S, S), np.nan, "f4"); nr = np.zeros(ne, int)
+    okf = okexp & np.isfinite(cube).reshape(ne, -1).all(1)
+    for i in np.where(okf)[0]:
+        rr = np.hypot(xx - px[i], yy - py[i])
+        w = ap_w(xx - px[i], yy - py[i], r_ap)
+        if bad[i][w > 0].any(): continue
+        F[i] = ((cube[i] / cm[i] - np.median(cube[i][(rr > 7) & (rr < 11.5)]) / cm[i]) * w).sum()
+    pool = np.where(refmask & np.isfinite(F))[0]
+
+    def shift(im, sx, sy):
+        out = np.full((S, S), np.nan, "f4")
+        ys = slice(max(0, sy), min(S, S + sy)); yd = slice(max(0, -sy), min(S, S - sy))
+        xs = slice(max(0, sx), min(S, S + sx)); xd = slice(max(0, -sx), min(S, S - sx))
+        out[yd, xd] = im[ys, xs]
+        return out
+    for i in np.where(np.isfinite(F))[0]:
+        dd = np.hypot(((fx[pool] - fx[i] + 0.5) % 1) - 0.5, ((fy[pool] - fy[i] + 0.5) % 1) - 0.5)
+        m = (dd < tol) & (pool != i)
+        cand = pool[m][np.argsort(dd[m])][:nref]
+        if len(cand) < 3: continue
+        refim = np.nanmedian(np.array([shift(cube[j] / cm[j], int(np.round(px[j] - px[i])), int(np.round(py[j] - py[i]))) for j in cand]), axis=0)
+        d = shift(cube[i] / cm[i] - refim, int(np.round(px[i])) - c0, int(np.round(py[i])) - c0)
+        D[i] = d; nr[i] = len(cand)
+        rr = np.hypot(xx - c0, yy - c0)
+        w = ap_w(xx - (c0 + fx[i]), yy - (c0 + fy[i]), r_ap)
+        v = (d - np.nanmedian(d[(rr > 6) & (rr < 11)])) * w
+        if np.isfinite(v[w > 0]).all(): dF[i] = v.sum()
+    return dict(F_ap=F, dF=dF, D=D, nref=nr, fx=fx, fy=fy)
+
+
+def centroid(im, r=3.5, sign=1.0):
+    S = im.shape[0]; c0 = S // 2
+    yy, xx = np.mgrid[0:S, 0:S]
+    v = np.where((np.hypot(xx - c0, yy - c0) <= r) & np.isfinite(im), sign * im, 0.0)
+    v = np.clip(v, 0, None); s = v.sum()
+    if s <= 0: return np.nan, np.nan, np.nan
+    return float((v * xx).sum() / s - c0), float((v * yy).sum() / s - c0), float(v.max() / s)
+
+
+def shape_fit(y, shape, good):
+    g = good & np.isfinite(y)
+    if g.sum() < 10: return np.nan, np.nan, np.nan
+    A = np.c_[np.ones(g.sum()), shape[g]]
+    c, *_ = np.linalg.lstsq(A, y[g], rcond=None)
+    res = y[g] - A @ c
+    s = 1.4826 * np.median(np.abs(res - np.median(res)))
+    cov = np.linalg.inv(A.T @ A) * s * s
+    return float(c[1]), float(np.sqrt(cov[1, 1])), float(c[0])
+
+
+def pixel_stats(cube, bad, px, py, cm, okexp, shape, a_cat, sign=1, k_ap=0.80, origin=None):
+    """The pixel-level vetting statistics shared by real survivors and injected events:
+    V4 (difference flux of the event shape: S/N >= 5 and 0.5 <= pixel / catalogue <= 2) and
+    V4b (stacked in-event difference image centred within 0.5 pixel of the star, not single-pixel) and, when
+    the detector coordinates of the cutout origins are given, V7 (fixed-detector-pixel test: the in-event
+    difference images stacked in DETECTOR coordinates; a defect stays on one detector pixel while the star
+    moves over it: fail if the brightest pixel holds more than 60 percent of that stack and more than 1.5 times
+    the fraction it holds in the star-centred stack)."""
+    inev = shape >= 0.5; base = shape < 0.1
+    P = diff_phase_matched(cube, bad, px, py, cm, okexp, base)
+    gd = np.isfinite(P["dF"]); gp = np.isfinite(P["F_ap"])
+    a_p, e_p, b_p = shape_fit(sign * P["F_ap"], shape, gp)
+    a_d, e_d, _ = shape_fit(sign * P["dF"], shape, gd)
+    out = dict(dF_pixap_nJy=a_p / k_ap, e_dF_pixap=e_p / k_ap, pixap_base_nJy=b_p / k_ap, dF_diff_nJy=a_d / k_ap, e_dF_diff=e_d / k_ap,
+               n_diff_in_event=int((gd & inev).sum()), n_diff=int(gd.sum()))
+    out["V4_pixel_confirms"] = bool(np.isfinite(a_d) and e_d > 0 and a_d / e_d >= 5 and a_cat and np.isfinite(a_cat) and 0.5 <= (a_d / k_ap) / a_cat <= 2.0)
+    win = gd & inev
+    S = cube.shape[1]
+    wts = np.where(win, shape, 0.0)
+    Din = np.nansum(P["D"] * wts[:, None, None], axis=0) / max(wts.sum(), 1e-9) if win.any() else np.full((S, S), np.nan)
+    gb = gp & base
+    direct = None
+    if gb.any():
+        c0 = S // 2; st = []
+        for i in np.where(gb)[0][:: max(1, gb.sum() // 40)]:
+            sx = int(np.round(px[i])) - c0; sy = int(np.round(py[i])) - c0
+            im = np.full((S, S), np.nan, "f4")
+            ys = slice(max(0, sy), min(S, S + sy)); yd = slice(max(0, -sy), min(S, S - sy)); xs = slice(max(0, sx), min(S, S + sx)); xd = slice(max(0, -sx), min(S, S - sx))
+            im[yd, xd] = cube[i][ys, xs]; st.append(im)
+        direct = np.nanmedian(np.array(st), axis=0)
+    cx_, cy_, pk = centroid(Din, sign=sign)
+    sxc, syc, spk = centroid(direct - np.nanmedian(direct)) if direct is not None else (np.nan, np.nan, np.nan)
+    out.update(diff_cx=cx_, diff_cy=cy_, diff_peakfrac=pk, star_cx=sxc, star_cy=syc, star_peakfrac=spk,
+               diff_offset_pix=float(np.hypot(cx_ - sxc, cy_ - syc)) if np.isfinite(cx_) and np.isfinite(sxc) else np.nan)
+    out["V4b_on_star"] = bool(np.isfinite(out["diff_offset_pix"]) and out["diff_offset_pix"] < 0.5 and pk < max(0.6, 1.5 * spk))
+    if origin is not None:
+        x0, y0 = origin; c0 = S // 2
+        ds = np.zeros((S + 24, S + 24)); dw = np.zeros_like(ds)
+        mx = int(np.nanmedian(x0)); my = int(np.nanmedian(y0))
+        for i in np.where(win)[0]:
+            ox = int(np.round(px[i])) - c0 + int(x0[i]) - mx; oy = int(np.round(py[i])) - c0 + int(y0[i]) - my
+            if abs(ox) > 12 or abs(oy) > 12: continue
+            ds[12 + oy:12 + oy + S, 12 + ox:12 + ox + S] += np.nan_to_num(P["D"][i]) * shape[i]; dw[12 + oy:12 + oy + S, 12 + ox:12 + ox + S] += np.isfinite(P["D"][i]) * shape[i]
+        yy_, xx_ = np.mgrid[0:S + 24, 0:S + 24]
+        with np.errstate(all="ignore"):
+            dimg = np.where((dw > 0) & (np.hypot(xx_ - 12 - c0, yy_ - 12 - c0) <= 9), ds / dw, 0.0) * sign
+        posd = np.clip(dimg, 0, None)
+        out["detframe_peakfrac"] = float(posd.max() / posd.sum()) if posd.sum() > 0 else np.nan
+        out["star_motion_in_event_pix"] = float(np.hypot(np.ptp((x0 + px)[inev]), np.ptp((y0 + py)[inev]))) if inev.any() else np.nan
+        out["V7_not_fixed_pixel"] = bool(not (out["detframe_peakfrac"] > 0.6 and out["detframe_peakfrac"] > 1.5 * pk))
+    return out, P, Din, direct
+
+
+def mover_stats(D, shape, gd, ic, hw, a_d, Din, sign=1):
+    """The moving-object statistics of 07_vet.py (V6), copied line for line so that they can be run on injected
+    events, which do not move: (a) drift of the per-exposure difference-image centroid across the event and the
+    shift between the mean difference images of the first and second half of the in-event exposures, with its
+    percentile among 200 random splits of the same exposures; (b) shift-and-stack along straight tracks through
+    the star.  D: difference images (ne, S, S); gd: usable exposures; ic, hw: centre and half-width (exposures)."""
+    ne = len(shape); ti = np.arange(ne, dtype="f8"); out = {}
+    inev = shape >= 0.5; base = shape < 0.1
+    win = gd & inev; wout = gd & base
+    Sx = D.shape[1]; c0 = Sx // 2
+    idx = np.where(win)[0]
+    cxs, cys, ws = [], [], []
+    for i in idx:
+        q = centroid(D[i], sign=sign)
+        if np.isfinite(q[0]): cxs.append(q[0]); cys.append(q[1]); ws.append(max(shape[i], 1e-3));
+    out["n_centroids"] = len(cxs)
+    if len(cxs) >= 4:
+        tt = ti[idx][:len(cxs)] if len(cxs) == len(idx) else np.array([ti[i] for i in idx if np.isfinite(centroid(D[i], sign=sign)[0])])
+        for nmc, v in (("x", np.array(cxs)), ("y", np.array(cys))):
+            A = np.c_[np.ones(len(tt)), tt - tt.mean()]; W = np.array(ws)
+            cf, *_ = np.linalg.lstsq(A * W[:, None], v * W, rcond=None)
+            res = v - A @ cf; s_ = 1.4826 * np.median(np.abs(res - np.median(res))) + 1e-6
+            es = s_ / np.sqrt(((tt - tt.mean()) ** 2 * W ** 2).sum() / max((W ** 2).mean(), 1e-9))
+            out[f"drift_{nmc}_pix_per_exp"] = float(cf[1]); out[f"drift_{nmc}_sig"] = float(cf[1] / es)
+        out["drift_total_pix"] = float(np.hypot(out["drift_x_pix_per_exp"], out["drift_y_pix_per_exp"]) * (tt.max() - tt.min()))
+        h = len(idx) // 2
+        c1 = centroid(np.nanmean(D[idx[:h]], axis=0), sign=sign); c2 = centroid(np.nanmean(D[idx[h:]], axis=0), sign=sign)
+        out["half_shift_pix"] = float(np.hypot(c2[0] - c1[0], c2[1] - c1[1]))
+        out["half1_cx"], out["half1_cy"], out["half2_cx"], out["half2_cy"] = float(c1[0]), float(c1[1]), float(c2[0]), float(c2[1])
+        rng = np.random.default_rng(4242); nul = []
+        for _ in range(200):
+            pp = rng.permutation(idx)
+            q1 = centroid(np.nanmean(D[pp[:h]], axis=0), sign=sign); q2 = centroid(np.nanmean(D[pp[h:]], axis=0), sign=sign); nul.append(np.hypot(q2[0] - q1[0], q2[1] - q1[1]))
+        nul = np.array(nul); nul = nul[np.isfinite(nul)]
+        if len(nul) > 20: out["half_shift_percentile"] = float(100 * np.mean(nul < out["half_shift_pix"])); out["half_shift_null_median_pix"] = float(np.median(nul))
+    span = int(max(12, 6 * hw)); lo = max(0, int(ic) - span); hi = min(ne - 1, int(ic) + span)
+    fr = [i for i in range(lo, hi + 1) if gd[i]]
+    best = (0.0, 0.0, 0.0, 0)
+    if sign > 0 and len(fr) >= 6 and np.isfinite(a_d):
+        yy, xx = np.mgrid[0:Sx, 0:Sx]
+        vmax = min(2.0, (c0 - 3.5) / max(span, 1) * 2)
+        vs = np.linspace(-vmax, vmax, 21)
+        noise = 1.4826 * np.nanmedian(np.abs(D[wout] - np.nanmedian(D[wout]))) if wout.any() else np.nan
+        apn = (np.hypot(xx - c0, yy - c0) <= 1.5)
+        for vx in vs:
+            for vy in vs:
+                if np.hypot(vx, vy) < 0.05: continue
+                acc = 0.0; npx = 0; nfr = 0
+                for i in fr:
+                    ox, oy = vx * (i - ic), vy * (i - ic)
+                    if np.hypot(ox, oy) < 2.5 or abs(ox) > c0 - 2.5 or abs(oy) > c0 - 2.5: continue
+                    m_ = np.hypot(xx - (c0 + ox), yy - (c0 + oy)) <= 1.5
+                    v_ = D[i][m_]
+                    if np.isfinite(v_).all(): acc += v_.sum(); npx += m_.sum(); nfr += 1
+                if nfr >= 4:
+                    snr = acc / (noise * np.sqrt(npx))
+                    if snr > best[0]: best = (float(snr), float(vx), float(vy), nfr, float(acc / nfr))
+        out["mover_best_snr"] = best[0]; out["mover_vx"] = best[1]; out["mover_vy"] = best[2]; out["mover_nframes"] = best[3]
+        pkflux = float(np.nansum(np.where(apn, Din, 0.0)))
+        out["mover_flux_ratio"] = float(best[4] / pkflux) if len(best) > 4 and pkflux > 0 else np.nan
+        out["V6_stack_part_ok"] = bool(not (best[0] >= 6 and out["mover_flux_ratio"] >= 0.3))
+        out["V6_half_shift_part_ok"] = bool(out.get("half_shift_percentile", 0) <= 97.5)
+        out["V6_not_mover"] = bool(out["V6_stack_part_ok"] and out["V6_half_shift_part_ok"])
+    else:
+        out["V6_not_mover"] = None
+    return out
+
+
+def strip_cube(data, dq, row0, X, Y, half=12):
+    """cutouts (ne, S, S) of one star from the strip, with its position inside each cutout."""
+    ne = data.shape[0]; S_ = 2 * half + 1
+    xc = np.round(X).astype(int); yc = np.round(Y).astype(int)
+    cube = np.full((ne, S_, S_), np.nan, "f4"); bad = np.ones((ne, S_, S_), bool)
+    for i in range(ne):
+        y0 = yc[i] - half - row0; x0 = xc[i] - half
+        if y0 < 0 or y0 + S_ > data.shape[1] or x0 < 0 or x0 + S_ > 4088: continue
+        cube[i] = data[i, y0:y0 + S_, x0:x0 + S_]; bad[i] = (dq[i, y0:y0 + S_, x0:x0 + S_] & 3) != 0
+    return cube, bad, X - (xc - half), Y - (yc - half), (xc - half, yc - half)
+
+
+def vet(det, date, row0, evaluated, search_dir, nmax, seed=5):
+    """Pixel vetting of image-level injected events that passed selection E (file `evaluated`: parquet written by
+    03_search.py --injfile with columns kind == 'img', pass_E, sid, and the fit i0, tE, u0, a ...)."""
+    data, dq, J = SP.open_strip(det, date, row0); data, dq = in_ram(data, dq)
+    S = load_set(det, date, names=("psf", "ap02", "ap04", "dx", "dy", "iflag", "pflag"))
+    ref, inf, t = S["ref"], S["inf"], S["t"]; ne = len(t); ti = np.arange(ne, dtype="f8")
+    P = np.load(os.path.join(OUTD, f"epsf_{det}_d{date}.npy"))
+    Z = np.load(os.path.join(OUTD, f"inj_{det}_d{date}.npz"), allow_pickle=True)
+    ep = pd.read_csv(os.path.join(search_dir, f"{det}_d{date}_epochs.csv")); okexp = ~ep.bad.values
+    st = pd.read_parquet(os.path.join(search_dir, f"{det}_d{date}_stars.parquet"))
+    ev = pd.read_parquet(evaluated)
+    ev = ev[ev.pass_E].reset_index(drop=True)
+    if len(ev) > nmax: ev = ev.sample(nmax, random_state=seed).reset_index(drop=True)
+    pos = pd.Series(np.arange(len(ref)), index=ref.sid.values)
+    rows = []
+    for e in ev.itertuples():
+        j = int(e.inj_index); r = int(Z["row"][j]); me = st.iloc[r]
+        nm = FLUXES[int(me.pri)]; cm = 1 + ep[f"cm_{nm}"].values; cm_psf = 1 + ep["cm_psf"].values
+        shape = pspl_excess(ti, e.i0, e.tE, e.u0) / (pspl_A(e.u0) - 1)
+        inev = shape >= 0.5; base = shape < 0.1
+        Xm, Ym = positions(S, np.array([r]))
+        cube, bad, px, py, org = strip_cube(data, dq, row0, Xm[0], Ym[0])
+        # add the event to the pixels
+        S_ = cube.shape[1]; yy, xx = np.mgrid[0:S_, 0:S_].astype("f8")
+        dfl = Z["ex"][j].astype("f8") * float(Z["fstar"][j])
+        for i in np.where(dfl > 0)[0]:
+            cube[i] += (dfl[i] * epsf_eval(P, xx - px[i], yy - py[i])).astype("f4")
+        # catalogue amplitude of the image-level light curve in the primary flux type
+        Fc = np.array(S[nm][r], "f8") + Z["r_" + nm][j] * dfl
+        g = np.isfinite(Fc) & okexp & ~Z["satur"][j]
+        a_cat, e_cat, _ = shape_fit(Fc / cm, shape, g); a_cat /= EE[nm]
+        # as for real survivors (07_vet.py): on date B only the exposures within max(110, 8 half-widths) of the peak are used
+        hw_ = float(getattr(e, "hwhm", np.nan)); hw_ = hw_ if np.isfinite(hw_) else float(inev.sum()) / 2
+        W_ = int(max(110, 8 * hw_)); lo_, hi_ = max(0, int(e.i0) - W_), min(ne, int(e.i0) + W_ + 1)
+        if date == 1 and (hi_ - lo_) < 0.8 * ne and os.path.basename(os.path.dirname(os.path.abspath(__file__))) == "lmcshort":
+            cube[:lo_] = np.nan; cube[hi_:] = np.nan
+        o, PD, Din, direct = pixel_stats(cube, bad, px, py, cm, okexp & ~Z["satur"][j], shape, a_cat, origin=org)
+        # the moving-object statistics of V6 on an event that does not move (added 2026-12-12T05:10Z)
+        try:
+            o.update(mover_stats(PD["D"].astype("f8"), shape, np.isfinite(PD["dF"]) & okexp & ~Z["satur"][j], float(e.i0), hw_, o["dF_diff_nJy"] * 0.80, Din))
+        except Exception as ex_:      # noqa
+            o["mover_error"] = repr(ex_)[:100]
+        # V2 neighbours within 3 arcsec: catalogue PSF flux of each neighbour plus its image-level response
+        d = np.hypot(ref.x_psf.values - ref.x_psf.values[r], ref.y_psf.values - ref.y_psf.values[r])
+        nb = np.where((d < 3.0 / PIX) & (d > 0))[0]
+        nbs = dict(zip([int(s) for s in Z["nb_sid"][j]], range(len(Z["nb_sid"][j]))))
+        worst = 0.0; fail = False; rmax = 0.0
+        for k in nb:
+            Fj = np.array(S["psf"][k], "f8")
+            kk = nbs.get(int(ref.sid.values[k]))
+            if kk is not None:
+                Fj = Fj + Z["nb_resp"][j][kk][0] * dfl; rmax = max(rmax, float(np.nanmax(Z["nb_resp"][j][kk][0])))
+            gj = np.isfinite(Fj) & okexp
+            aj, eaj, _ = shape_fit(Fj / cm_psf, shape, gj)
+            if np.isfinite(aj) and eaj > 0:
+                if abs(aj / eaj) > abs(worst): worst = aj / eaj
+                if abs(aj / eaj) >= 5 and abs(aj) >= 0.3 * abs(a_cat): fail = True
+        o.update(inj_index=j, sid=int(Z["sid"][j]), mag=float(me.mag), nn=float(me.nn), tE_h=float(Z["tE_h"][j]), u0_inj=float(Z["u0_inj"][j]), dF_cat_nJy=a_cat,
+                 dF_true_nJy=float(Z["fstar"][j]) * float(pspl_A(max(Z["u0_inj"][j], 1e-3)) - 1), n_neighbours_3as=int(len(nb)), nb_max_snr=float(worst), nb_max_response=rmax,
+                 V2_neighbours_ok=not fail)
+        rows.append(o)
+        if len(rows) % 25 == 0: print("vet", det, date, len(rows), "of", len(ev), flush=True)
+    V = pd.DataFrame(rows)
+    V.to_csv(os.path.join(OUTD, f"vet_img_{det}_d{date}.csv"), index=False)
+    if len(V):
+        print(f"{det} date {date}: {len(V)} image-level events that pass E: pixel-confirmed (V4) {V.V4_pixel_confirms.mean():.3f}, on star (V4b) {V.V4b_on_star.mean():.3f}, "
+              f"neighbours ok (V2) {V.V2_neighbours_ok.mean():.3f}, not a fixed pixel (V7) {V.V7_not_fixed_pixel.mean():.3f}, "
+              f"all four {(V.V4_pixel_confirms & V.V4b_on_star & V.V2_neighbours_ok & V.V7_not_fixed_pixel).mean():.3f}", flush=True)
+        if "V6_not_mover" in V and V.V6_not_mover.notna().any():
+            v6 = V[V.V6_not_mover.notna()]
+            print(f"{det} date {date}: moving-object test V6 on {len(v6)} injected events, which do not move: pass {v6.V6_not_mover.astype(bool).mean():.3f} "
+                  f"(shift-and-stack part {v6.V6_stack_part_ok.astype(bool).mean():.3f}, half-shift part {v6.V6_half_shift_part_ok.astype(bool).mean():.3f})", flush=True)
+    return V
+
+
+def var_response(det, date, row0, listfile, search_dir):
+    """Real periodic variables inside the strip: amplitude at the known period in the three catalogue flux types
+    and in pixel aperture photometry (r = 3 pixels) of the strip.  listfile: CSV with ra, dec, period_h (or
+    period_min / freq_cpd)."""
+    data, dq, J = SP.open_strip(det, date, row0); data, dq = in_ram(data, dq)
+    S = load_set(det, date, names=("psf", "ap02", "ap04", "dx", "dy", "iflag", "pflag"))
+    ref, inf, t = S["ref"], S["inf"], S["t"]; ne = len(t)
+    ep = pd.read_csv(os.path.join(search_dir, f"{det}_d{date}_epochs.csv")); okexp = ~ep.bad.values
+    L = pd.read_csv(listfile)
+    if "period_h" not in L:
+        L["period_h"] = L["period_min"] / 60.0 if "period_min" in L else 24.0 / L["freq_cpd"]
+    rows_in = strip_rows(S, J)
+    cd = np.cos(np.radians(ref.dec.values[rows_in].mean()))
+    out = []
+    for v in L.itertuples():
+        d = np.hypot((ref.ra.values[rows_in] - v.ra) * cd, ref.dec.values[rows_in] - v.dec) * 3600
+        if not len(d) or d.min() > 0.15: continue
+        r = int(rows_in[np.argmin(d)])
+        w_ = 2 * np.pi * t / v.period_h
+        B = np.c_[np.ones(ne), np.sin(w_), np.cos(w_), np.sin(2 * w_), np.cos(2 * w_)]
+        def amp(y, g):
+            g = g & np.isfinite(y)
+            if g.sum() < 0.5 * ne: return np.nan, np.nan
+            c, *_ = np.linalg.lstsq(B[g], y[g], rcond=None); res = y[g] - B[g] @ c
+            m = B @ c
+            return float(m.max() - m.min()), float(1.4826 * np.median(np.abs(res - np.median(res))))
+        o = dict(ra=v.ra, dec=v.dec, period_h=v.period_h, sid=int(ref.sid.values[r]), nn=float(ref.nn_distance.values[r]))
+        for nm in FLUXES:
+            F = np.array(S[nm][r], "f8") / (1 + ep[f"cm_{nm}"].values)
+            g = okexp & ((np.asarray(S["iflag"][r]) & 1) == 0)
+            if nm == "psf": g &= (np.asarray(S["pflag"][r]) & BAD_PFLAG) == 0
+            a_, s_ = amp(F, g); o[f"amp_{nm}_nJy"] = a_ / EE[nm]; o[f"rms_{nm}_nJy"] = s_ / EE[nm]; o[f"med_{nm}_nJy"] = float(np.nanmedian(F)) / EE[nm]
+        Xm, Ym = positions(S, np.array([r]))
+        cube, bad, px, py, _ = strip_cube(data, dq, row0, Xm[0], Ym[0])
+        S_ = cube.shape[1]; yy, xx = np.mgrid[0:S_, 0:S_]
+        Fp = np.full(ne, np.nan)
+        for i in np.where(okexp)[0]:
+            if not np.isfinite(cube[i]).all(): continue
+            rr = np.hypot(xx - px[i], yy - py[i]); w = ap_w(xx - px[i], yy - py[i], 3.0)
+            if bad[i][w > 0].any(): continue
+            Fp[i] = ((cube[i] - np.median(cube[i][(rr > 7) & (rr < 11.5)])) * w).sum() / (1 + ep["cm_ap04"].values[i])
+        a_, s_ = amp(Fp, okexp); o["amp_pix_nJy"] = a_ / 0.80; o["rms_pix_nJy"] = s_ / 0.80; o["med_pix_nJy"] = float(np.nanmedian(Fp)) / 0.80
+        out.append(o)
+    R = pd.DataFrame(out)
+    R.to_csv(os.path.join(OUTD, f"var_response_{det}_d{date}.csv"), index=False)
+    print(f"{det} date {date}: {len(R)} listed variables inside the strip", flush=True)
+    return R
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("mode"); ap.add_argument("--det", required=True); ap.add_argument("--date", type=int, required=True)
+    ap.add_argument("--row0", type=int, default=1900); ap.add_argument("--n", type=int, default=3000); ap.add_argument("--seed", type=int, default=31)
+    ap.add_argument("--search", default=os.path.join(WORK, "search")); ap.add_argument("--evaluated", default=""); ap.add_argument("--list", default="")
+    ap.add_argument("--nmax", type=int, default=400)
+    a = ap.parse_args()
+    os.makedirs(OUTD, exist_ok=True)
+    if a.mode == "psf": build_epsf(a.det, a.date, a.row0)
+    elif a.mode == "prepare": prepare(a.det, a.date, a.row0, a.n, a.seed + 100 * a.date + int(a.det[3:]), os.path.join(a.search, f"{a.det}_d{a.date}_stars.parquet"))
+    elif a.mode == "vet": vet(a.det, a.date, a.row0, a.evaluated, a.search, a.nmax)
+    elif a.mode == "response": var_response(a.det, a.date, a.row0, a.list, a.search)
+
+### 06_imgeff.py
+#!/usr/bin/env python
+"""Image-level against catalogue-level efficiency of selection E for the SAME events on the SAME stars
+(03_search --injfile writes {tag}_imgc.parquet and {tag}_imgi.parquet), then the pixel vetting of the
+image-level events that pass (imginj.py vet).  The same file serves code/lmcshort and code/m13.
+
+  06_imgeff.py select --dir <injection search dir>     pass/fail tables, writes {tag}_imgi_eval.parquet for the vetting
+  06_imgeff.py summary --dir <injection search dir>    paired efficiencies, vetting pass rates, imginj_summary.json
+"""
+import os, sys, glob, json, importlib
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_v] = "1"   # 2026-12-12 successor: before numpy
+import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(__file__))
+mode, d = sys.argv[1], sys.argv[sys.argv.index("--dir") + 1]
+os.environ["LMCSHORT_SEARCH"] = d
+sel = importlib.import_module("04_select")
+from common import *
+RES = os.path.join(WORK, "results"); OUTD = os.path.join(WORK, "imginj")
+C = sel.CUTS
+TE = np.array([0.02, 0.05, 0.1, 0.2, 0.5, 1, 2, 4, 8, 16, 30])
+lab = [f"{TE[i]:g}-{TE[i + 1]:g}" for i in range(len(TE) - 1)]
+
+
+def load(kind):
+    only = sys.argv[sys.argv.index("--only") + 1] if "--only" in sys.argv else "*"          # one set, e.g. wfi08_d1 (select step while other sets are still being written)
+    fs = sorted(glob.glob(os.path.join(d, f"{only}_{kind}.parquet")))
+    df = pd.concat([pd.read_parquet(f) for f in fs], ignore_index=True)
+    raw = df.copy()
+    df["mag"] = df.mag0; df["iso_frac"] = df.iso_frac_inj
+    df = sel.need(df, sel.ECOLS)
+    df["searched"] = sel.quality(raw.assign(mag=raw.mag0), C)
+    _, m = sel.flow(sel.sel_E(df, "S_inj", ref="none"))
+    ep = {}
+    t_fit = np.full(len(df), np.nan)
+    for (det, date), g in df.groupby(["det", "date"]):
+        t = pd.read_csv(os.path.join(d, f"{det}_d{date}_epochs.csv")).t_h.values
+        t_fit[df.index.get_indexer(g.index)] = np.interp(g.i0.fillna(0).values, np.arange(len(t)), t)
+    df["pass_E"] = m & (np.abs(t_fit - df.t0_h) <= np.maximum(0.07, 2 * df.hwhm.fillna(0) * CADENCE_S / 3600))
+    return df
+
+
+c = load("imgc"); i = load("imgi")
+assert len(c) == len(i) and (c.inj_index.values == i.inj_index.values).all() and (c.det.values == i.det.values).all()
+if mode == "select":
+    for (det, date), g in i.groupby(["det", "date"]):
+        g.to_parquet(os.path.join(d, f"{det}_d{date}_imgi_eval.parquet"))
+        print(det, date, "image-level events passing E:", int(g.pass_E.sum()), "of", len(g), "; catalogue-level:", int(c.pass_E[g.index].sum()))
+    sys.exit(0)
+out = []
+def say(*a):
+    s = " ".join(str(x) for x in a); print(s, flush=True); out.append(s)
+pd.set_option("display.width", 250)
+# vetting results (image-level events that passed E; possibly a random subset per set)
+V = []
+for f in sorted(glob.glob(os.path.join(OUTD, "vet_img_*.csv"))):
+    v = pd.read_csv(f); tag = os.path.basename(f)[8:-4]; v["det"] = tag.split("_d")[0]; v["date"] = int(tag.split("_d")[1]); V.append(v)
+V = pd.concat(V, ignore_index=True) if V else pd.DataFrame()
+if len(V): V["vet_ok"] = V.V4_pixel_confirms & V.V4b_on_star & V.V2_neighbours_ok & V.V7_not_fixed_pixel
+summ = {}
+for date in sorted(c.date.unique()):
+    for det in ["all"] + sorted(c.det[c.date == date].unique()):
+        m = (c.date == date).values & c.searched.values & (c.u0_inj <= 1).values
+        if det != "all": m &= (c.det == det).values
+        rows = []
+        for k in range(len(TE) - 1):
+            b = m & (c.tE_h >= TE[k]).values & (c.tE_h < TE[k + 1]).values
+            w = c.u0_inj.values[b]
+            if b.sum() < 10: rows.append(dict(tE_h=lab[k], n=int(b.sum()))); continue
+            pc = np.average(c.pass_E.values[b], weights=w); pi = np.average(i.pass_E.values[b], weights=w)
+            both = np.average(c.pass_E.values[b] & i.pass_E.values[b], weights=w)
+            r = dict(tE_h=lab[k], n=int(b.sum()), eff_catalogue=pc, eff_image=pi, both=both, only_catalogue=pc - both, only_image=pi - both, ratio=pi / pc if pc > 0 else np.nan)
+            if len(V):
+                vv = V[(V.date == date) & ((V.det == det) if det != "all" else True)]
+                ii = i[b & i.pass_E.values]
+                vv = vv.merge(ii[["det", "date", "inj_index", "u0_inj"]].rename(columns={"u0_inj": "u0w"}), on=["det", "date", "inj_index"])
+                if len(vv) >= 5:
+                    fv = np.average(vv.vet_ok, weights=vv.u0w)
+                    r.update(n_vetted=len(vv), vet_pass=fv, V4=np.average(vv.V4_pixel_confirms, weights=vv.u0w), V4b=np.average(vv.V4b_on_star, weights=vv.u0w),
+                             V2=np.average(vv.V2_neighbours_ok, weights=vv.u0w), V7=np.average(vv.V7_not_fixed_pixel, weights=vv.u0w), eff_image_vetted=pi * fv, ratio_vetted=pi * fv / pc if pc > 0 else np.nan)
+            rows.append(r)
+        Tt = pd.DataFrame(rows)
+        say(f"\n===== date {date}, {det}: paired efficiency of selection E, catalogue level against image level (impact parameter uniform in [0,1]) =====")
+        say(Tt.round(3).to_string(index=False))
+        if det == "all":
+            Tt.to_csv(os.path.join(RES, f"imginj_eff_date{date}.csv"), index=False)
+            summ[int(date)] = Tt
+# one number: sum over Einstein-time bins of efficiency (equal weight per log bin where both are measured), image / catalogue
+tot_c = tot_i = tot_iv = 0.0; n = 0
+for date, Tt in summ.items():
+    g = Tt.dropna(subset=["eff_catalogue"]) if "eff_catalogue" in Tt else Tt.iloc[:0]
+    tot_c += g.eff_catalogue.sum(); tot_i += g.eff_image.sum(); n += int(g.n.sum())
+    tot_iv += (g.eff_image_vetted.fillna(g.eff_image * (np.average(V.vet_ok) if len(V) else 1.0))).sum() if "eff_image_vetted" in g else g.eff_image.sum()
+J = dict(n_events=n, image_over_catalogue_selection_only=tot_i / tot_c if tot_c > 0 else None, image_over_catalogue_including_vetting=tot_iv / tot_c if tot_c > 0 else None,
+         n_vetted=int(len(V)), vet_pass_all=float(V.vet_ok.mean()) if len(V) else None, V4=float(V.V4_pixel_confirms.mean()) if len(V) else None,
+         V4b=float(V.V4b_on_star.mean()) if len(V) else None, V2=float(V.V2_neighbours_ok.mean()) if len(V) else None, V7=float(V.V7_not_fixed_pixel.mean()) if len(V) else None,
+         events_with_saturated_exposure=None, disagree_fraction=float((c.pass_E != i.pass_E)[c.searched & (c.u0_inj <= 1)].mean()))
+# moving-object test V6 on injected events, which do not move (imginj.mover_stats; added 2026-12-12 with the V6 amendment)
+if len(V) and "V6_not_mover" in V and V.V6_not_mover.notna().any():
+    v6 = V[V.V6_not_mover.notna()].copy(); tf = lambda x: x.astype(str) == "True"
+    v6["short"] = v6.n_diff_in_event < 36
+    J.update(V6_n=int(len(v6)), V6_frozen_pass=float(tf(v6.V6_not_mover).mean()), V6_half_shift_part_pass=float(tf(v6.V6_half_shift_part_ok).mean()), V6_stack_part_pass=float(tf(v6.V6_stack_part_ok).mean()))
+    say("\n===== moving-object test V6 as frozen, applied to injected events (they do not move) =====")
+    for (date, short), g in v6.groupby(["date", "short"]):
+        say(f"date {date}, {'fewer than 36' if short else '36 or more'} in-event exposures: {len(g)} events; pass V6 {tf(g.V6_not_mover).mean():.3f}; half-shift part {tf(g.V6_half_shift_part_ok).mean():.3f}; shift-and-stack part {tf(g.V6_stack_part_ok).mean():.3f}; "
+            f"median half shift {g.half_shift_pix.median():.3f} pix")
+    fr = (v6.dF_true_nJy / (10 ** ((31.4 - v6.mag) / 2.5))).clip(upper=10)
+    for lo_, hi_ in ((0, 0.05), (0.05, 0.15), (0.15, 0.5), (0.5, 11)):
+        g = v6[(fr >= lo_) & (fr < hi_)]
+        if len(g) >= 5: say(f"peak excess {lo_:g} to {hi_:g} of the star's flux: {len(g)} events; half-shift part passes {tf(g.V6_half_shift_part_ok).mean():.3f}")
+say("\nsummary:", json.dumps(J, indent=1))
+json.dump(J, open(os.path.join(RES, "imginj_summary.json"), "w"), indent=1)
+open(os.path.join(RES, "imginj_efficiency.txt"), "w").write("\n".join(out) + "\n")
+
+### 03b_search_imginj.py
+#!/usr/bin/env python
+"""Image-level injection variant of 03_search.py (identical detrending, trigger and cut metrics; the periodogram,
+the real and control samples and the standard injections can be switched off; --injfile runs the events of
+imginj.py prepare at catalogue level (imgc) and at image level (imgi)).
+
+Original header:
+Step 3: detrend, trigger, periodogram and cut metrics for one (detector, date) set of the M13
+time series; real light curves, controls (flux-inverted, time-scrambled, time-reversed) and injected
+samples (point-lens events, flares, sinusoids, eclipses), all through the same chain.
+
+  03_search.py --det wfi02 --date 0
+
+Photometry: three catalogue flux types (PSF, 0.2" and 0.4" apertures) are detrended independently;
+each star is searched in the type with the lowest absolute noise per unit encircled energy
+("primary"), and the next best type is the confirmation channel.
+Detrending: median normalisation, per-exposure common mode (magnitude bin x 4x4 cells), then on the
+dithered date the per-star median at each of the 72 dither positions is removed (date 1: nothing).
+
+Outputs (work/m13/search/):
+  {tag}_stars.parquet    one row per reference star (flux type, sigma, triggers, periodogram peaks ...)
+  {tag}_epochs.csv       per-exposure noise scale / rejected exposures
+  {tag}_{mode}.parquet   cut metrics of every quality star with a pre-trigger; mode =
+                         real | inv (flux-inverted) | scr (time-scrambled)       [PSPL matched filter]
+                         flr | rev (time-reversed) | fscr (scrambled)            [flare matched filter]
+  {tag}_inj.parquet / _flare.parquet / _sin.parquet / _ecl.parquet    injections and what was recovered
+  {tag}_lc.npz           detrended primary light curves of all quality stars
+"""
+import os
+for _v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_v] = "1"
+import sys, time, argparse, json, warnings
+import numpy as np, pandas as pd
+warnings.simplefilter("ignore")
+sys.path.insert(0, os.path.dirname(__file__))
+from lcsearch import *
+
+OUT = os.path.join(WORK, "search")
+S_PRE = 7.0          # PSPL matched-filter S/N at which the full fit is run (final threshold in cuts.json, >= this)
+F_PRE = 7.0          # flare matched-filter S/N at which the full fit is run
+QUAL_FRAC = 0.9
+FMIN, FMAX = 2.0, 420.0      # periodogram range, cycles/day (Nyquist of the 82.1 s cadence: 526 c/d)
+_G = {}
+
+
+def _eval(job):
+    mode, i, k, i_on = job
+    z = _G["z"][i]; za = _G["za"][i]; dx = _G["dx"][i]; dy = _G["dy"][i]
+    if mode == "inv":
+        z = -z; za = -za
+    elif mode in ("scr", "fscr"):
+        p = np.random.default_rng(_G["seed"] + int(_G["sid"][i])).permutation(len(z))
+        z = z[p]; za = za[p]; dx = dx[p]; dy = dy[p]
+    elif mode == "rev":
+        z = z[::-1]; za = za[::-1]; dx = dx[::-1]; dy = dy[::-1]
+    # per-exposure noise scales of the primary and confirmation flux types of this star, ordered like z
+    sx = _G["sx"][int(_G["pt"][i])]; sxa = _G["sx"][int(_G["st"][i])] if int(_G["st"][i]) >= 0 else np.ones(len(z))
+    if mode in ("scr", "fscr"): sx = sx[p]; sxa = sxa[p]
+    elif mode == "rev": sx = sx[::-1]; sxa = sxa[::-1]
+    aux = dict(z_ap=za, sig=_G["sig"][i], sig_ap=_G["siga"][i], med=_G["med"][i], med_ap=_G["meda"][i], dx=dx, dy=dy,
+               k=_G["kk"][i], k_ap=_G["kka"][i])
+    o = evaluate_star(z, (sx, sxa), _G["ti"], _G["T"], _G["Ttab"], _G["FB"], k, aux)
+    if i_on is not None:
+        o.update(evaluate_flare(z, _G["ti"], _G["FB"], int(i_on), aux, s_exp_w=(sx, sxa)))
+    o["sid"] = int(_G["sid"][i]); o["mode"] = mode
+    o["k_hw"], o["k_u0"], o["k_i0"] = [float(v) for v in _G["Ttab"][k]]
+    return o
+
+
+def run_eval(jobs, nproc):
+    import multiprocessing as mp
+    if not jobs: return pd.DataFrame()
+    if nproc > 1:
+        with mp.get_context("fork").Pool(nproc) as p:
+            rows = p.map(_eval, jobs, chunksize=20)
+    else:
+        rows = [_eval(j) for j in jobs]
+    return pd.DataFrame(rows)
+
+
+def von_neumann(z):
+    d = np.diff(z, axis=1)
+    return np.nanmean(d * d, axis=1) / np.nanvar(z, axis=1)
+
+
+def scramble(z, sid, seed=777):
+    zs = np.full_like(z, np.nan)
+    for i in range(len(z)):
+        zs[i] = z[i][np.random.default_rng(seed + int(sid[i])).permutation(z.shape[1])]
+    return zs
+
+
+def flare_k(Ttab, i_on, tau_idx):
+    """PSPL-bank template used to initialise the fit of a flare trigger."""
+    tau = FLARE_TAUS[tau_idx]
+    uh = np.unique(Ttab[:, 0]); out = np.zeros(len(i_on), int)
+    for j in range(len(i_on)):
+        h = uh[np.argmin(np.abs(uh - max(1.5, 0.7 * tau[j])))]
+        c = np.where((Ttab[:, 0] == h) & (Ttab[:, 1] == 1.0))[0]
+        out[j] = c[np.argmin(np.abs(Ttab[c, 2] - (i_on[j] + 0.5 * tau[j])))]
+    return out
+
+
+# ----------------------------------------------------------------------------- injections
+def draw_pspl(t, rng, cand, n):
+    ids = np.sort(rng.choice(cand, min(n, len(cand)), replace=False)); n = len(ids)
+    tE = 10 ** rng.uniform(np.log10(0.02), np.log10(30.0), n)        # Einstein time, hours
+    u0 = 10 ** rng.uniform(np.log10(0.01), np.log10(4.0), n)         # A0-1 from ~99 down to 0.006
+    t0 = rng.uniform(t.min(), t.max(), n)
+    u0e = np.maximum(u0, 1e-3)
+    tab = pd.DataFrame(dict(sid_idx=ids, tE_h=tE, u0_inj=u0, t0_h=t0, A0=pspl_A(u0e),
+                            fwhm_h=[2 * hwhm_over_tE(u) * te for u, te in zip(u0e, tE)]))
+    ex = pspl_excess(t[None, :], t0[:, None], tE[:, None], u0e[:, None]).astype("f4")
+    return tab, ex
+
+
+def draw_flares(t, rng, cand, n):
+    ids = np.sort(rng.choice(cand, min(n, len(cand)), replace=False)); n = len(ids)
+    tau = 10 ** rng.uniform(np.log10(1.0 / 60), np.log10(3.0), n)       # decay e-folding time, hours (1 min - 3 h)
+    amp = 10 ** rng.uniform(np.log10(0.01), np.log10(10.0), n)          # peak fractional excess (1% - x11)
+    t1 = rng.uniform(t.min(), t.max(), n)
+    rise = 0.15 * tau
+    dt = t[None, :] - t1[:, None]
+    ex = (amp[:, None] * np.where(dt >= 0, np.exp(-np.maximum(dt, 0) / tau[:, None]), np.exp(np.minimum(dt, 0) / rise[:, None]))).astype("f4")
+    return pd.DataFrame(dict(sid_idx=ids, tau_h=tau, amp_inj=amp, t1_h=t1)), ex
+
+
+def draw_sin(t, rng, cand, n):
+    ids = np.sort(rng.choice(cand, min(n, len(cand)), replace=False)); n = len(ids)
+    per = 10 ** rng.uniform(np.log10(5.0 / 60), np.log10(24.0), n)      # hours (5 min - 24 h)
+    amp = 10 ** rng.uniform(np.log10(0.001), np.log10(0.3), n)          # semi-amplitude, fraction of the star's flux
+    ph = rng.uniform(0, 2 * np.pi, n)
+    ex = (amp[:, None] * np.sin(2 * np.pi * t[None, :] / per[:, None] + ph[:, None])).astype("f4")
+    return pd.DataFrame(dict(sid_idx=ids, per_h=per, amp_inj=amp, phase=ph)), ex
+
+
+def draw_ecl(t, rng, cand, n):
+    """Eclipse-like dips: trapezoid (ingress = 20% of the duration), depth 1-60%, duration 0.2-4 h,
+    period 2-48 h (often a single eclipse in the window), plus a secondary of random relative depth."""
+    ids = np.sort(rng.choice(cand, min(n, len(cand)), replace=False)); n = len(ids)
+    per = 10 ** rng.uniform(np.log10(2.0), np.log10(48.0), n)
+    dur = np.minimum(10 ** rng.uniform(np.log10(0.2), np.log10(4.0), n), 0.2 * per)
+    depth = 10 ** rng.uniform(np.log10(0.01), np.log10(0.6), n)
+    sec = rng.uniform(0, 1, n)
+    t0 = rng.uniform(0, 1, n) * per
+    ex = np.zeros((n, len(t)), "f4")
+    for j in range(n):
+        for off, d in ((0.0, depth[j]), (0.5, depth[j] * sec[j])):
+            ph = ((t - t0[j]) / per[j] - off + 0.5) % 1.0 - 0.5
+            x = np.abs(ph) * per[j] / (0.5 * dur[j])                 # 0 at mid-eclipse, 1 at first contact
+            ex[j] -= (d * np.clip((1 - x) / 0.4, 0, 1)).astype("f4")
+    nin = (ex < -0.5 * depth[:, None]).sum(1)
+    return pd.DataFrame(dict(sid_idx=ids, per_h=per, dur_h=dur, depth_inj=depth, sec_ratio=sec, t0_h=t0, n_in_primary=nin)), ex
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--det", required=True); ap.add_argument("--date", type=int, required=True)
+    ap.add_argument("--ninj", type=int, default=12000); ap.add_argument("--nflare", type=int, default=6000)
+    ap.add_argument("--nsin", type=int, default=0); ap.add_argument("--necl", type=int, default=0)
+    ap.add_argument("--ls", action="store_true", help="also compute periodograms (off: columns are NaN)")
+    ap.add_argument("--nomodes", action="store_true", help="injection-only runs: evaluate no real or control sample")
+    ap.add_argument("--injfile", default="", help="image-level injection file of imginj.py prepare")
+    ap.add_argument("--nproc", type=int, default=3)
+    ap.add_argument("--outdir", default=""); ap.add_argument("--force", action="store_true")
+    a = ap.parse_args()
+    global OUT
+    if a.outdir: OUT = a.outdir
+    os.makedirs(OUT, exist_ok=True)
+    tag = f"{a.det}_d{a.date}"
+    donef = os.path.join(OUT, f"{tag}.done")
+    if os.path.exists(donef) and not a.force: print(tag, "done"); return
+    t_start = time.time()
+    S = load_set(a.det, a.date)
+    ref, inf, t = S["ref"], S["inf"], S["t"]
+    ne = len(t); ti = np.arange(ne, dtype="f8"); n = len(ref)
+    decor = DECOR[a.date]
+    # ---------------- detrend the three flux types
+    Fs, Ps, Ds = {}, {}, {}
+    for nm in FLUXES:
+        Fs[nm] = valid_flux(S, nm)
+        Ps[nm] = prep(Fs[nm], ref)
+        Ds[nm] = finish(Ps[nm]["r"], ref, inf, good=Ps[nm]["good"], cm_med=Ps[nm]["cm_med"], decor=decor)
+        Ds[nm]["sigma"][~Ps[nm]["usable"]] = np.nan
+        del Ps[nm]["r"]
+    bad_exp = np.zeros(ne, bool)
+    for nm in FLUXES: bad_exp |= Ds[nm]["bad_exp"]
+    nexp_ok = int((~bad_exp).sum())
+    for nm in FLUXES:
+        Ds[nm]["z"][:, bad_exp] = np.nan; Ds[nm]["r"][:, bad_exp] = np.nan
+        Ds[nm]["nvalid"] = np.isfinite(Ds[nm]["z"]).sum(1)
+    # ---------------- primary / secondary flux type per star
+    medpsf = Ps["psf"]["med"]
+    fstar = np.where(np.isfinite(medpsf) & (medpsf > 0), medpsf, Ps["ap04"]["med"] / EE["ap04"])       # the star's flux (nJy)
+    N = np.full((len(FLUXES), n), np.inf)
+    for j, nm in enumerate(FLUXES):
+        ok = Ps[nm]["usable"] & (Ds[nm]["nvalid"] >= QUAL_FRAC * nexp_ok) & np.isfinite(Ds[nm]["sigma"]) & (Ds[nm]["sigma"] > 0)
+        N[j, ok] = (Ds[nm]["sigma"] * Ps[nm]["med"] / EE[nm])[ok]
+    order = np.argsort(N, axis=0)
+    pri = order[0]; sec = order[1]
+    qual = np.isfinite(N[pri, np.arange(n)]) & np.isfinite(fstar) & (fstar > 0)
+    has_sec = np.isfinite(N[sec, np.arange(n)])
+    sec = np.where(has_sec, sec, pri)
+
+    def pick(key, which, src=None):
+        out = np.empty((n,) + (Ds[FLUXES[0]][key].shape[1:] if src is None else ()), "f4")
+        for j, nm in enumerate(FLUXES):
+            m = which == j
+            out[m] = (Ds[nm][key] if src is None else src[nm][key])[m]
+        return out
+    z = pick("z", pri); r = pick("r", pri); za = pick("z", sec)
+    sig = pick("sigma", pri); siga = pick("sigma", sec)
+    med = pick("med", pri, Ps); meda = pick("med", sec, Ps)
+    kk = np.array([EE[nm] for nm in FLUXES])[pri]; kka = np.array([EE[nm] for nm in FLUXES])[sec]
+    dil = kk * fstar / med                      # fractional amplitude in the primary flux per unit true fractional change
+    sig_eff = sig / dil                         # noise per exposure relative to the star's own flux
+    mag = ab_mag(np.where(qual, fstar, np.nan))
+    z[~qual] = np.nan
+    print(f"{tag}: detrended {n} stars, quality {qual.sum()}, primary type counts "
+          f"{ {nm: int((qual & (pri == j)).sum()) for j, nm in enumerate(FLUXES)} }, bad exposures {int(bad_exp.sum())}, {time.time() - t_start:.0f}s", flush=True)
+    # ---------------- triggers
+    T, Ttab = template_bank(ne, bad_exp); FB = flare_bank(ne)
+    sid = ref.sid.values
+    Sp, kp, Sn, kn = trigger(z, T)
+    zs = scramble(z, sid)
+    Ss, ks, _, _ = trigger(zs, T)
+    Sf, kf, i_f, Sr, kr, i_r = flare_trigger(z)
+    Sfs, kfs, i_fs, _, _, _ = flare_trigger(zs)
+    eta = von_neumann(z)
+    iso = iso_outlier_frac(z)
+    # slow trend (linear slope in sigma per hour and its S/N) and red-noise factor (12-exposure bins)
+    wv = np.isfinite(z); zz0 = np.nan_to_num(z); nv = np.maximum(wv.sum(1), 1)
+    tc = t[None, :] - (wv * t[None, :]).sum(1, keepdims=True) / nv[:, None]
+    stt = (wv * tc * tc).sum(1)
+    slope_z = (zz0 * tc).sum(1) / np.maximum(stt, 1e-9); slope_snr = slope_z * np.sqrt(stt)
+    nb12 = ne // 12
+    with np.errstate(all="ignore"):
+        zb = np.nanmean(z[:, :nb12 * 12].reshape(n, nb12, 12), axis=2)
+        beta12 = (1.4826 * np.nanmedian(np.abs(zb - np.nanmedian(zb, axis=1, keepdims=True)), axis=1) * np.sqrt(12)).astype("f4")
+    del wv, zz0, tc
+    # ---------------- periodograms (real and scrambled)
+    td = t / 24.0
+    if a.ls:
+        fgrid, pf, pp = ls_batch(z, td, FMIN, FMAX)
+        _, pfs, pps = ls_batch(zs, td, FMIN, FMAX, ntop=1)
+    else:
+        pf = np.full((n, 3), np.nan, "f4"); pp = pf.copy(); pfs = np.full((n, 1), np.nan, "f4"); pps = pfs.copy()
+    del zs
+    print(f"{tag}: triggers and periodograms, {time.time() - t_start:.0f}s", flush=True)
+    dxa = np.asarray(S["dx"]); dya = np.asarray(S["dy"]); ifl = np.asarray(S["iflag"])
+    stars = pd.DataFrame(dict(sid=sid, ra=ref.ra.values, dec=ref.dec.values, x=ref.x_psf.values, y=ref.y_psf.values,
+                              mag=mag, fstar=fstar, med=med, sigma=sig, sig_eff=sig_eff, dil=dil, pri=pri, sec=sec, has_sec=has_sec,
+                              nvalid=np.isfinite(z).sum(1), qual=qual, S_pos=Sp, S_neg=Sn, S_scr=Ss, S_flr=Sf, S_rev=Sr, S_fscr=Sfs,
+                              flr_tau=FLARE_TAUS[kf], flr_i=i_f, eta=eta, iso_frac=iso, slope_frac_h=slope_z * sig / dil, slope_snr=slope_snr, beta12=beta12,
+                              ls_f1=pf[:, 0], ls_p1=pp[:, 0], ls_f2=pf[:, 1], ls_p2=pp[:, 1], ls_f3=pf[:, 2], ls_p3=pp[:, 2],
+                              ls_fs=pfs[:, 0], ls_ps=pps[:, 0],
+                              sig_psf=Ds["psf"]["sigma"], sig_ap02=Ds["ap02"]["sigma"], sig_ap04=Ds["ap04"]["sigma"],
+                              med_psf=Ps["psf"]["med"], med_ap02=Ps["ap02"]["med"], med_ap04=Ps["ap04"]["med"],
+                              dith_amp=pick("phase_amp", pri),
+                              nn=ref.nn_distance.values, ref_iflag=ref.image_flags.values, ref_pflag=ref.psf_flags.values,
+                              is_ext=ref.is_extended.values, sharp=ref.sharpness.values, fwhm=ref.fwhm.values,
+                              jump_frac=((ifl >> 2) & 1).mean(1).astype("f4"), sat_frac=((ifl >> 1) & 1).mean(1).astype("f4"),
+                              obp_frac=((ifl >> 15) & 1).mean(1).astype("f4")))
+    stars["det"] = a.det; stars["date"] = a.date
+    stars.to_parquet(os.path.join(OUT, f"{tag}_stars.parquet"))
+    pd.DataFrame(dict(t_h=t, mjd=inf.mjd_mid.values, bad=bad_exp, **{f"s_exp_{nm}": Ds[nm]["s_exp"] for nm in FLUXES},
+                      **{f"cm_{nm}": Ps[nm]["cm_med"] for nm in FLUXES})).to_csv(os.path.join(OUT, f"{tag}_epochs.csv"), index=False)
+    qi = np.where(qual)[0]
+    np.savez(os.path.join(OUT, f"{tag}_lc.npz"), sid=sid[qi], r=r[qi], pri=pri[qi], dil=dil[qi], sigma=sig[qi], t=t, mjd=inf.mjd_mid.values, bad=bad_exp)
+    # ---------------- evaluate pre-triggers
+    _G.update(ti=ti, T=T, Ttab=Ttab, FB=FB, seed=777, sx=np.array([np.where(bad_exp, 1.0, Ds[nm]["s_exp"]) for nm in FLUXES], "f8"))
+    cols = ["sid", "ra", "dec", "x", "y", "mag", "sigma", "sig_eff", "dil", "pri", "sec", "has_sec", "nvalid", "nn", "S_pos", "S_neg", "S_scr",
+            "S_flr", "S_rev", "S_fscr", "eta", "iso_frac", "beta12", "slope_snr", "ls_f1", "ls_p1", "jump_frac", "sat_frac", "obp_frac", "ref_iflag", "ref_pflag", "is_ext"]
+
+    def set_globals(idx):
+        _G.update(z=z[idx], za=za[idx], dx=dxa[idx], dy=dya[idx], sig=sig[idx], siga=siga[idx], med=med[idx], meda=meda[idx],
+                  sid=sid[idx], kk=kk[idx], kka=kka[idx], pt=pri[idx], st=sec[idx])
+    modes = (("real", Sp, kp, S_PRE, None), ("inv", Sn, kn, S_PRE, None), ("scr", Ss, ks, S_PRE, None),
+             ("flr", Sf, flare_k(Ttab, i_f, kf), F_PRE, i_f), ("rev", Sr, flare_k(Ttab, i_r, kr), F_PRE, i_r),
+             ("fscr", Sfs, flare_k(Ttab, i_fs, kfs), F_PRE, i_fs))
+    if a.nomodes: modes = ()
+    for mode, Sarr, karr, thr, ion in modes:
+        idx = qi[Sarr[qi] >= thr]
+        set_globals(idx)
+        ev = run_eval([(mode, j, int(karr[i]), None if ion is None else int(ion[i])) for j, i in enumerate(idx)], a.nproc)
+        ev["det"] = a.det; ev["date"] = a.date
+        if len(ev): ev = ev.merge(stars[cols], on="sid", how="left")
+        ev.to_parquet(os.path.join(OUT, f"{tag}_{mode}.parquet"))
+        print(f"{tag}: mode {mode}: {len(idx)} pre-triggers evaluated, {time.time() - t_start:.0f}s", flush=True)
+    # ---------------- injections
+    seed0 = 100 * a.date + int(a.det[3:])
+    tasks = [("inj", draw_pspl, a.ninj), ("flare", draw_flares, a.nflare), ("sin", draw_sin, a.nsin), ("ecl", draw_ecl, a.necl)]
+    ZI = None
+    if a.injfile:
+        ZI = np.load(a.injfile, allow_pickle=True)
+        assert np.array_equal(sid[ZI["row"]], ZI["sid"]), "injection file does not match this set"
+        tasks += [("imgc", None, len(ZI["row"])), ("imgi", None, len(ZI["row"]))]
+    for kind, draw, nwant in tasks:
+        if nwant <= 0: continue
+        resp = None; satur = None
+        if kind in ("imgc", "imgi"):
+            u0e = np.maximum(ZI["u0_inj"], 1e-3)
+            inj = pd.DataFrame(dict(sid_idx=ZI["row"], tE_h=ZI["tE_h"], u0_inj=ZI["u0_inj"], t0_h=ZI["t0_h"], A0=pspl_A(u0e),
+                                    fwhm_h=[2 * hwhm_over_tE(u) * te for u, te in zip(u0e, ZI["tE_h"])], inj_index=np.arange(len(ZI["row"]))))
+            ex = ZI["ex"]
+            if kind == "imgi": resp = {nm: ZI["r_" + nm] for nm in FLUXES}; satur = ZI["satur"]
+        else:
+            rng = np.random.default_rng({"inj": 1000, "flare": 5000, "sin": 7000, "ecl": 9000}[kind] + seed0)
+            inj, ex = draw(t, rng, qi, nwant)
+        ids = inj.sid_idx.values; m = len(ids)
+        zi = np.empty((m, ne), "f4"); zai = np.empty((m, ne), "f4"); sgi = np.empty(m, "f4"); sgai = np.empty(m, "f4")
+        medi = np.empty(m, "f4"); medai = np.empty(m, "f4")
+        for which, zz, ss, mm in ((pri, zi, sgi, medi), (sec, zai, sgai, medai)):
+            for j, nm in enumerate(FLUXES):
+                sel = np.where(which[ids] == j)[0]
+                if not len(sel): continue
+                gain = EE[nm] if resp is None else resp[nm][sel]
+                Fi = Fs[nm][ids[sel]] + gain * ex[sel] * fstar[ids[sel], None]
+                if satur is not None: Fi[satur[sel]] = np.nan
+                Fi[Fi <= 0] = np.nan
+                Di = detrend_subset(Fi, ids[sel], Ps[nm], dict(s_exp=Ds[nm]["s_exp"], bad_exp=bad_exp), ref, inf, decor=decor)
+                zz[sel] = Di["z"]; ss[sel] = Di["sigma"]; mm[sel] = Di["med"]
+        quali = (np.isfinite(zi).sum(1) >= QUAL_FRAC * nexp_ok) & np.isfinite(sgi) & (sgi > 0)
+        zi[~quali] = np.nan
+        Spi, kpi, Sni, kni = trigger(zi, T)
+        Sfi, kfi, ifi, _, _, _ = flare_trigger(zi)
+        if a.ls: _, pfi, ppi = ls_batch(zi, td, FMIN, FMAX)
+        else: pfi = np.full((m, 3), np.nan, "f4"); ppi = pfi.copy()
+        inj["sid"] = sid[ids]; inj["qual_inj"] = quali; inj["S_inj"] = Spi; inj["S_neg_inj"] = Sni; inj["S_flr_inj"] = Sfi
+        inj["flr_i_inj"] = ifi; inj["flr_tau_inj"] = FLARE_TAUS[kfi]
+        for q_ in range(3): inj[f"ls_f{q_ + 1}_inj"] = pfi[:, q_]; inj[f"ls_p{q_ + 1}_inj"] = ppi[:, q_]
+        inj["mag0"] = mag[ids]; inj["sigma0"] = sig[ids]; inj["sig_eff0"] = sig_eff[ids]; inj["dil0"] = dil[ids]; inj["sigma_inj"] = sgi
+        inj["S_pos0"] = Sp[ids]; inj["S_neg0"] = Sn[ids]; inj["S_flr0"] = Sf[ids]; inj["ls_p10"] = pp[ids, 0]; inj["ls_f10"] = pf[ids, 0]
+        for c in ("x", "y", "ra", "dec", "sat_frac", "pri", "sec", "has_sec", "nn", "eta", "iso_frac"): inj[c] = stars[c].values[ids]
+        inj["iso_frac_inj"] = iso_outlier_frac(zi)
+        # full evaluation: the PSPL-triggered (inj: positive; ecl: inverted) and the flare-triggered
+        if kind == "ecl":
+            sets = (("inv", np.where(quali & (Sni >= S_PRE))[0], kni, "", None),)
+        elif kind == "sin":
+            sets = ()
+        else:
+            sets = (("real", np.where(quali & (Spi >= S_PRE))[0], kpi, "", None),)
+        for mode, tr, karr, pre, ion in sets:
+            if not len(tr): continue
+            _G.update(z=zi[tr], za=zai[tr], dx=dxa[ids[tr]], dy=dya[ids[tr]], sig=sgi[tr], siga=sgai[tr], med=medi[tr], meda=medai[tr],
+                      sid=np.arange(len(tr)), kk=kk[ids[tr]], kka=kka[ids[tr]], pt=pri[ids[tr]], st=sec[ids[tr]])
+            ev = run_eval([(mode, j, int(karr[i]), None if ion is None else int(ion[i])) for j, i in enumerate(tr)], a.nproc)
+            ev = ev.drop(columns=["mode"]).rename(columns={"sid": "_row"})
+            ev["_row"] = tr[ev["_row"].values]
+            ev = ev.set_index("_row").add_prefix(pre)
+            inj = inj.join(ev, how="left")
+        inj["det"] = a.det; inj["date"] = a.date
+        inj.to_parquet(os.path.join(OUT, f"{tag}_{kind}.parquet"))
+        print(f"{tag}: {kind}: {len(inj)} injected, {time.time() - t_start:.0f}s", flush=True)
+    json.dump(dict(tag=tag, nstar=int(n), nqual=int(qual.sum()), nexp=ne, nexp_ok=nexp_ok, seconds=time.time() - t_start), open(donef, "w"))
+    print(f"{tag}: finished, {time.time() - t_start:.0f}s", flush=True)
+
+
+if __name__ == "__main__":
+    main()
+
+### strip.py
+#!/usr/bin/env python
+"""A strip of detector rows of every exposure of one (detector, date) set, read from the calibrated (L2)
+images with HTTP range requests (only the 4 MiB chunks that hold the rows, plus the data-quality block),
+for the image-level injection test.  The same file is used for program 1018 (code/lmcshort) and for
+program 1055 (code/m13): it takes its program from the `common` module next to it.
+
+  strip.py --det wfi08 --date 1 --row0 1900 --nrows 300 [--threads 6]
+
+Output (work/<dir>/strip/): strip_{det}_d{date}_r{row0}.f4   float32 memmap (n_exp, nrows, 4088), nJy per pixel
+                            strip_{det}_d{date}_r{row0}.dq   uint8 memmap, bit0 DO_NOT_USE, bit1 SATURATED, bit2 any other flag
+                            strip_{det}_d{date}_r{row0}.json exposures, zero points, failures
+"""
+import os
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_k] = "1"
+import re, sys, json, argparse
+import numpy as np
+sys.path.insert(0, os.path.dirname(__file__))
+from common import *
+from calcut import _block_header, _read_chunks, _read_block_all, NX, CHUNK
+
+STRIP = os.path.join(WORK, "strip")
+
+
+def fetch_rows(key, r0, r1):
+    """rows r0..r1-1 of the science array (DN/s) and of the DQ array, and nJy per DN/s."""
+    head = http_range(key, 0, 120000)
+    i = head.find(b"\xd3BLK"); tail = None
+    if i < 0:
+        tail = http_range(key, suffix=4096)
+        j0 = tail.find(b"#ASDF BLOCK INDEX"); first = int(re.findall(rb"\n- (\d+)", tail[j0:])[0])
+        head = http_range(key, 0, first + 3); i = first
+    yaml = head[:i].decode("utf8", "replace")
+    src = {}
+    for m in re.finditer(r"\n  (\w+): !core/ndarray-[\d.]+\s*\n?\s*\{?([^\n]*(?:\n    [^\n]*){0,6})", yaml):
+        s = re.search(r"source: (\d+)", m.group(2))
+        if s: src[m.group(1)] = int(s.group(1))
+    conv = float(re.search(r"conversion_megajanskys: ([-\d.eE+]+)", yaml).group(1))
+    parea = float(re.search(r"pixel_area: ([-\d.eE+]+)", yaml).group(1))
+    if tail is None: tail = http_range(key, suffix=4096)
+    j = tail.find(b"#ASDF BLOCK INDEX")
+    offs = [int(v) for v in re.findall(rb"\n- (\d+)", tail[j:])]
+    start, comp, used, datasz = _block_header(key, offs[src["data"]])
+    RB = NX * 4; b0, b1 = r0 * RB, r1 * RB
+    if comp[:3] == b"lz4":
+        k0, k1 = b0 // CHUNK, (b1 - 1) // CHUNK
+        raw = _read_chunks(key, start, used, datasz, k0, k1); off = b0 - k0 * CHUNK
+    else:
+        raw = http_range(key, start + b0, start + b1 - 1); off = 0
+    data = np.frombuffer(raw, "<f4", count=(r1 - r0) * NX, offset=off).reshape(r1 - r0, NX)
+    dq = np.frombuffer(_read_block_all(key, offs[src["dq"]]), "<u4").reshape(NX, NX)[r0:r1]
+    return data, dq, conv * parea * 1e15
+
+
+def paths(det, date, row0):
+    b = os.path.join(STRIP, f"strip_{det}_d{date}_r{row0}")
+    return b + ".f4", b + ".dq", b + ".json"
+
+
+def open_strip(det, date, row0):
+    f4, fdq, fj = paths(det, date, row0)
+    J = json.load(open(fj)); shape = (J["n_exp"], J["nrows"], NX)
+    return np.memmap(f4, "f4", "r", shape=shape), np.memmap(fdq, "u1", "r", shape=shape), J
+
+
+def main():
+    from concurrent.futures import ThreadPoolExecutor
+    from lcsearch import load_set
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--det", required=True); ap.add_argument("--date", type=int, required=True)
+    ap.add_argument("--row0", type=int, default=1900); ap.add_argument("--nrows", type=int, default=300); ap.add_argument("--threads", type=int, default=6)
+    a = ap.parse_args()
+    os.makedirs(STRIP, exist_ok=True)
+    f4, fdq, fj = paths(a.det, a.date, a.row0)
+    if os.path.exists(fj): print("done", fj); return
+    inf = load_set(a.det, a.date, names=())["inf"]; ne = len(inf)
+    D = np.lib.format.open_memmap if False else None
+    data = np.memmap(f4, "f4", "w+", shape=(ne, a.nrows, NX)); dq = np.memmap(fdq, "u1", "w+", shape=(ne, a.nrows, NX))
+    zp = np.full(ne, np.nan); fail = {}
+
+    def one(i):
+        try:
+            d, q, z = fetch_rows(cal_key(inf.exp.values[i], a.det), a.row0, a.row0 + a.nrows)
+            return i, d, q, z, ""
+        except Exception as e:      # noqa
+            return i, None, None, np.nan, repr(e)[:200]
+    with ThreadPoolExecutor(a.threads) as p:
+        for i, d, q, z, e in p.map(one, range(ne)):
+            if d is None:
+                fail[int(i)] = e; data[i] = np.nan; dq[i] = 1; continue
+            data[i] = d * z; zp[i] = z
+            dq[i] = ((q & 1) != 0) * 1 + ((q & 2) != 0) * 2 + ((q & ~np.uint32(3)) != 0) * 4
+            if i % 50 == 0: print(a.det, a.date, i, flush=True)
+    data.flush(); dq.flush()
+    json.dump(dict(det=a.det, date=a.date, row0=a.row0, nrows=a.nrows, n_exp=ne, zp=[float(v) for v in zp], failed=fail, exp=list(inf.exp.values)), open(fj, "w"))
+    print("finished", a.det, a.date, "failed exposures:", len(fail), flush=True)
+
+
+if __name__ == "__main__":
+    main()
+
+### run_imginj.sh
+#!/bin/sh
+# Image-level injections for one strip: run_imginj.sh <code dir: lmcshort|m13> <det> <date> <row0> [n events]
+# Needs: the strip (strip.py), and the stars table of the set from the main search.
+set -e
+cd "$(dirname "$0")/../.."
+D=$1; DET=$2; DATE=$3; ROW0=$4; N=${5:-3000}
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+PY=".venv/bin/python -W ignore"
+SEARCH=work/$D/search; OUT=work/$D/imginj; mkdir -p $OUT/search
+DRIVER=03_search.py; [ "$D" = m13 ] && DRIVER=03b_search_imginj.py
+$PY code/$D/imginj.py psf --det $DET --date $DATE --row0 $ROW0
+$PY code/$D/imginj.py prepare --det $DET --date $DATE --row0 $ROW0 --n $N --search $SEARCH
+$PY code/$D/$DRIVER --det $DET --date $DATE --injfile $OUT/inj_${DET}_d${DATE}.npz --nomodes --ninj 0 --nflare 0 --outdir $OUT/search
+
+### run_imgvet.sh
+#!/bin/sh
+# After run_imginj.sh for one strip: frozen selection on its paired injections, then the pixel vetting of the image-level
+# events that pass.  run_imgvet.sh <code dir: lmcshort|m13> <det> <date> <row0>
+set -e
+cd "$(dirname "$0")/../.."
+D=$1; DET=$2; DATE=$3; ROW0=$4
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1
+PY=".venv/bin/python -W ignore"; OUT=work/$D/imginj
+$PY code/$D/06_imgeff.py select --dir $OUT/search --only ${DET}_d${DATE}
+$PY code/$D/imginj.py vet --det $DET --date $DATE --row0 $ROW0 --evaluated $OUT/search/${DET}_d${DATE}_imgi_eval.parquet --search $OUT/search
