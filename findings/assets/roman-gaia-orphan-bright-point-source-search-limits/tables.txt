@@ -1,0 +1,292 @@
+### match_stats.csv (real vs +-60arcsec shifted)
+prog,shift,n,matched_prop1,orphan_clean,extended_cat5,matched_cat1,med_d_prop
+1049,real,3372,2488,831,53,2508,0.19522336156042452
+1049,E60,3372,6,3287,79,6,27.01539509806592
+1049,W60,3372,4,3291,77,4,27.035111041592735
+1049,N60,3372,3,3302,67,3,26.974264889125706
+1049,S60,3372,6,3289,77,6,26.773444567889335
+1062,real,2902,2391,472,39,2410,0.17621449449418783
+1062,E60,2902,4,2819,79,5,25.708120763108347
+1062,W60,2902,3,2807,92,4,25.741339606791964
+1062,N60,2902,3,2830,69,3,26.307123817395002
+1062,S60,2902,3,2829,70,3,25.910424731048384
+1084,real,14100,11209,2717,174,11243,0.1330351762577074
+1084,E60,14100,38,13476,586,36,20.19127550061859
+1084,W60,14100,32,13495,573,31,20.320186250623273
+1084,N60,14100,27,13519,554,29,20.368163346787476
+1084,S60,14100,28,13542,530,28,20.575140513689743
+
+
+### gaia_query_log.txt (ESA TAP, controls)
+CONTROL1 Sirius-field cone 0.1deg via https://gea.esac.esa.int/tap-server/tap/sync: 5 rows (>0 required) :: 2947046102841766016,101.34841219906451,-16.79677720187373,20.619703
+CONTROL2 2arcsec cone on returned source 2947046102841766016 via https://gea.esac.esa.int/tap-server/tap/sync: 1 rows
+CONTROLS PASS
+1049 dec[1.2,1.7) via https://gea.esac.esa.int/tap-server/tap/sync: 4894 rows
+CONTROL1 Sirius-field cone 0.1deg via https://gea.esac.esa.int/tap-server/tap/sync: 5 rows (>0 required) :: 2947046412082780288,101.287884371769,-16.81242609468241,17.8636
+CONTROL2 2arcsec cone on returned source 2947046412082780288 via https://gea.esac.esa.int/tap-server/tap/sync: 1 rows
+CONTROLS PASS
+1049 dec[1.2,1.7) via https://gea.esac.esa.int/tap-server/tap/sync: 4894 rows
+1049 dec[1.7,2.2) via https://gea.esac.esa.int/tap-server/tap/sync: 4859 rows
+1049 dec[2.2,2.7) via https://gea.esac.esa.int/tap-server/tap/sync: 4949 rows
+1049 dec[2.7,3.2) via https://gea.esac.esa.int/tap-server/tap/sync: 4719 rows
+1049 TOTAL unique Gaia rows 19421 (G<21: 18561)
+1062 dec[-50.8,-50.3) via https://gea.esac.esa.int/tap-server/tap/sync: 6181 rows
+1062 dec[-50.3,-49.8) via https://gea.esac.esa.int/tap-server/tap/sync: 6088 rows
+1062 dec[-49.8,-49.3) via https://gea.esac.esa.int/tap-server/tap/sync: 6250 rows
+1062 dec[-49.3,-48.8) via https://gea.esac.esa.int/tap-server/tap/sync: 6217 rows
+1062 dec[-48.8,-48.3) via https://gea.esac.esa.int/tap-server/tap/sync: 6323 rows
+1062 TOTAL unique Gaia rows 31059 (G<21: 28216)
+1084 dec[71.5,72.0) via https://gea.esac.esa.int/tap-server/tap/sync: 7517 rows
+1084 dec[72.0,72.5) via https://gea.esac.esa.int/tap-server/tap/sync: 7222 rows
+1084 dec[72.5,73.0) via https://gea.esac.esa.int/tap-server/tap/sync: 7290 rows
+1084 dec[73.0,73.5) via https://gea.esac.esa.int/tap-server/tap/sync: 6883 rows
+1084 dec[73.5,74.0) via https://gea.esac.esa.int/tap-server/tap/sync: 6811 rows
+1084 dec[74.0,74.5) via https://gea.esac.esa.int/tap-server/tap/sync: 6595 rows
+1084 TOTAL unique Gaia rows 42318 (G<21: 39893)
+GAIA QUERY DONE
+A1 strip ra266.5-267.5 dec71.5-74.5 via ESA TAP: 48861 total unique
+
+
+### latent_summary.csv (1049/1062 top single-visit subset)
+prog,rid,npairs,nfailed,hits6,brightest6_ab,verdict
+1049,166523,4,0,0,,pass
+1049,308728,2,0,0,,pass
+1049,337970,2,0,0,,pass
+1049,347768,2,0,0,,pass
+1049,512852,4,0,0,,pass
+1049,539641,2,0,0,,pass
+1049,612310,2,0,0,,pass
+1049,618566,2,0,0,,pass
+1049,651921,2,0,0,,pass
+1049,666228,2,0,0,,pass
+1049,841459,4,0,0,,pass
+1049,928423,2,0,0,,pass
+1062,148777,24,0,13,18.54,pass
+1062,374703,2,0,0,,pass
+1062,502849,24,0,12,19.02,pass
+1062,677942,45,0,24,18.83,pass
+1062,697514,21,0,12,18.98,pass
+1062,735909,48,0,24,19.07,pass
+1062,902367,24,0,12,18.98,pass
+
+
+### pixel_log.csv (top subset stamps)
+prog,rid,status,cell,npanels,peakfrac_c,file
+1049,18724,OK,149p03x35y36,4.0,1.0,(omitted)
+1049,20373,OK,149p03x30y37,4.0,0.9540524184703827,(omitted)
+1049,41510,OK,149p03x33y37,4.0,0.990153968334198,(omitted)
+1049,89851,OK,149p03x30y44,4.0,0.962831974029541,(omitted)
+1049,95268,OK,149p03x32y46,4.0,1.0,(omitted)
+1049,96855,OK,149p03x32y45,4.0,1.0,(omitted)
+1049,101693,OK,149p03x33y46,4.0,0.8279336988925934,(omitted)
+1049,109810,OK,149p03x27y42,4.0,1.0,(omitted)
+1049,166523,OK,149p03x31y49,2.0,0.9617604315280914,(omitted)
+1049,308728,NO_PANEL,149p03x35y38,,,
+1049,337970,OK,149p03x37y41,1.0,-0.030583247542381287,(omitted)
+1049,347768,OK,149p03x30y35,4.0,0.05718778632581234,(omitted)
+1049,512852,OK,149p03x30y49,2.0,0.8916376233100891,(omitted)
+1049,539641,OK,149p03x31y41,4.0,0.0696120373904705,(omitted)
+1049,612310,NO_PANEL,152p03x74y38,,,
+1049,618566,NO_PANEL,149p03x37y41,,,
+1049,651921,OK,149p03x32y36,1.0,0.0006104500498622656,(omitted)
+1049,666228,OK,149p03x36y42,1.0,0.9766915440559387,(omitted)
+1049,841459,NO_PANEL,152p03x71y39,,,
+1049,928423,NO_PANEL,149p03x28y42,,,
+1062,172,OK,057m50x38y53,4.0,1.0,(omitted)
+1062,33623,OK,057m50x39y56,4.0,0.9174649119377136,(omitted)
+1062,71395,OK,057m50x38y49,4.0,0.999017745256424,(omitted)
+1062,89585,OK,057m50x36y48,4.0,1.0,(omitted)
+1062,137938,OK,057m50x35y56,4.0,0.9315946698188782,(omitted)
+1062,148637,OK,057m50x34y59,4.0,0.9505195021629333,(omitted)
+1062,148777,OK,057m50x34y61,2.0,0.947255551815033,(omitted)
+1062,154266,OK,057m50x36y58,4.0,0.9706349074840546,(omitted)
+1062,179470,OK,061m50x68y54,4.0,0.9235270321369171,(omitted)
+1062,374703,NO_PANEL,057m50x41y50,,,
+1062,502849,OK,061m50x66y53,2.0,0.9384147226810455,(omitted)
+1062,677942,OK,057m50x40y57,4.0,0.9736354053020477,(omitted)
+1062,697514,OK,057m50x39y47,2.0,0.8269074857234955,(omitted)
+1062,735909,OK,061m50x66y51,4.0,0.9903680980205536,(omitted)
+1062,902367,OK,057m50x42y56,2.0,0.9445812404155731,(omitted)
+1084,833,OK,270p72x68y69,1.0,0.9760311841964722,(omitted)
+1084,1552,OK,261p72x33y67,1.0,0.9924688339233398,(omitted)
+1084,2753,OK,261p72x34y68,2.0,0.9767600297927856,(omitted)
+1084,5881,OK,261p72x37y68,2.0,0.7565930485725403,(omitted)
+1084,9763,OK,261p72x41y67,2.0,0.8039810955524445,(omitted)
+1084,10023,OK,261p72x41y71,2.0,0.10649796947836876,(omitted)
+1084,16921,OK,261p72x49y67,1.0,0.9810124635696411,(omitted)
+1084,17409,NO_PANEL,261p72x42y61,,,
+1084,17878,OK,261p72x34y64,2.0,-0.01062248577363789,(omitted)
+1084,17903,OK,261p72x46y65,2.0,-0.01855999743565917,(omitted)
+1084,18118,OK,261p72x44y66,1.0,-0.13201795518398285,(omitted)
+1084,18165,NO_PANEL,261p72x39y66,,,
+1084,18261,NO_PANEL,261p72x32y66,,,
+1084,18336,NO_PANEL,261p72x39y67,,,
+1084,18724,OK,270p72x68y69,1.0,0.0,(omitted)
+1084,18733,OK,270p72x68y69,2.0,0.0,(omitted)
+1084,18867,OK,261p72x34y70,1.0,0.0,(omitted)
+1084,18878,NO_PANEL,261p72x32y70,,,
+1084,18946,NO_PANEL,261p72x38y71,,,
+1084,18967,NO_PANEL,261p72x34y71,,,
+1084,19074,NO_PANEL,261p72x36y72,,,
+
+
+### 1049_triage_counts
+tri_class
+unexplained                       365
+faint-below-Gaia                  245
+artefact-spike-single-exposure    193
+transient-like-single-visit        26
+known-pm-mover                      2
+
+### 1049_brightest_orphans
+    rid      ra   dec  mag_f158  colour  pred_G  rom_disp_arcsec                      tri_class pm_list
+ 337970 149.779 2.294 16.021999     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 651921 150.134 1.934 16.486000     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 666228 149.905 2.373 16.531000     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 612310 150.558 2.058 16.583000     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 308728 149.912 2.070 16.615999     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 347768 150.302 1.820 16.879000     NaN     NaN              0.0    transient-like-single-visit        
+ 928423 150.434 2.325 16.900999     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 539641 150.251 2.270 16.903000     NaN     NaN              0.0    transient-like-single-visit        
+ 272115 150.625 2.271 17.021999     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 661658 150.105 2.311 17.101000     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 981481 150.720 2.257 17.136999     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 337022 149.918 2.377 17.264999     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 533177 150.268 2.796 17.299000     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 337024 149.887 2.281 17.354000     NaN     NaN              0.0 artefact-spike-single-exposure        
+1026575 149.981 1.790 17.362000     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 912069 150.376 2.081 17.386000     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 963192 150.391 2.512 17.420000     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 355774 149.913 2.413 17.443001     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 310885 150.045 2.293 17.443001     NaN     NaN              0.0 artefact-spike-single-exposure        
+ 357781 150.177 2.181 17.450001     NaN     NaN              0.0 artefact-spike-single-exposure        
+
+### 1049_brightest_unexplained
+   rid      ra   dec  mag_f158  colour  pred_G  rom_disp_arcsec   tri_class pm_list
+101693 150.124 2.676 18.330999   3.622  21.216            0.005 unexplained        
+ 41510 150.108 1.980 18.391001   3.574  21.241            0.002 unexplained        
+ 89851 150.280 2.526 18.466000   3.085  20.960            0.002 unexplained        
+109810 150.537 2.345 18.535999   2.731  20.772            0.003 unexplained        
+ 20373 150.279 1.980 18.556999   3.315  21.218            0.004 unexplained        
+ 96855 150.134 2.539 18.576000   2.558  20.686            0.005 unexplained        
+106787 150.276 2.280 18.620001   3.027  21.071            0.005 unexplained        
+ 20353 150.231 2.086 18.663000   2.912  21.031            0.002 unexplained        
+146876 150.341 2.723 18.667999   3.049  21.136            0.002 unexplained        
+104860 150.467 2.455 18.676001   2.940  21.064            0.002 unexplained        
+ 69072 150.370 1.895 18.695999   2.835  21.009            0.001 unexplained        
+  7106 149.880 2.168 18.698999   3.251  21.314            0.006 unexplained        
+114676 150.645 2.255 18.702999   2.894  21.058            0.005 unexplained        
+ 98506 150.085 2.402 18.757999   2.619  20.913            0.003 unexplained        
+155002 150.516 2.238 18.780001   2.597  20.919            0.007 unexplained        
+ 50705 150.129 2.280 18.782000   2.721  21.011            0.002 unexplained        
+153684 150.613 2.384 18.799000   2.561  20.912            0.003 unexplained        
+108378 150.258 2.224 18.813000   2.730  21.049            0.002 unexplained        
+ 17163 150.018 1.962 18.857000   3.086  21.351            0.004 unexplained        
+103381 149.980 2.576 18.862000   2.531  20.952            0.003 unexplained        
+
+### 1062_triage_counts
+tri_class
+unexplained                       198
+faint-below-Gaia                  166
+transient-like-single-visit       100
+known-pm-mover                      7
+artefact-spike-single-exposure      1
+
+### 1062_brightest_orphans
+   rid     ra     dec  mag_f158  colour  pred_G  rom_disp_arcsec                   tri_class    pm_list
+148777 59.009 -48.790 18.537001   4.723  22.109            0.000 transient-like-single-visit           
+127789 58.800 -49.220 18.629000   3.384  21.310            0.002              known-pm-mover edfs_final
+ 89585 58.818 -49.720 18.638000   3.842  21.625            0.001            faint-below-Gaia           
+   172 58.583 -49.391 18.660000   3.621  21.499            0.002                 unexplained           
+179470 59.351 -49.296 18.695999   3.056  21.159            0.002                 unexplained           
+ 71395 58.625 -49.679 18.698999   3.155  21.228            0.005                 unexplained           
+137938 58.928 -49.102 18.698999   3.521  21.472            0.001                 unexplained           
+154266 58.867 -48.969 18.709000   3.173  21.251            0.001                 unexplained           
+148637 59.043 -48.873 18.742001   3.283  21.356            0.002                 unexplained           
+ 89549 58.852 -49.775 18.768000   3.104  21.264            0.001                 unexplained           
+469971 58.476 -49.668 18.783001   3.550  21.575            0.000              known-pm-mover edfs_final
+677942 58.379 -49.044 18.795000   2.936  21.179            0.000 transient-like-single-visit           
+ 33623 58.556 -49.108 18.822001   4.114  21.989            0.002            faint-below-Gaia           
+ 94844 58.675 -49.815 18.836000   3.115  21.339            0.003              known-pm-mover edfs_final
+  6907 58.496 -49.491 18.849001   2.804  21.145            0.003                 unexplained           
+ 39287 58.353 -49.170 18.850000   3.068  21.321            0.002                 unexplained           
+ 22747 58.392 -49.351 18.858999   2.860  21.192            0.001                 unexplained           
+450933 58.278 -49.429 18.860001   2.767  21.132            0.003                 unexplained           
+ 71401 58.636 -49.651 18.865999   2.944  21.256            0.003                 unexplained           
+   361 58.527 -49.337 18.900999   4.475  22.308            0.003            faint-below-Gaia           
+
+### 1062_brightest_unexplained
+   rid     ra     dec  mag_f158  colour  pred_G  rom_disp_arcsec   tri_class pm_list
+   172 58.583 -49.391 18.660000   3.621  21.499            0.002 unexplained        
+179470 59.351 -49.296 18.695999   3.056  21.159            0.002 unexplained        
+ 71395 58.625 -49.679 18.698999   3.155  21.228            0.005 unexplained        
+137938 58.928 -49.102 18.698999   3.521  21.472            0.001 unexplained        
+154266 58.867 -48.969 18.709000   3.173  21.251            0.001 unexplained        
+148637 59.043 -48.873 18.742001   3.283  21.356            0.002 unexplained        
+ 89549 58.852 -49.775 18.768000   3.104  21.264            0.001 unexplained        
+  6907 58.496 -49.491 18.849001   2.804  21.145            0.003 unexplained        
+ 39287 58.353 -49.170 18.850000   3.068  21.321            0.002 unexplained        
+ 22747 58.392 -49.351 18.858999   2.860  21.192            0.001 unexplained        
+450933 58.278 -49.429 18.860001   2.767  21.132            0.003 unexplained        
+ 71401 58.636 -49.651 18.865999   2.944  21.256            0.003 unexplained        
+ 44195 58.184 -49.179 18.902000   2.747  21.161            0.002 unexplained        
+122562 59.007 -49.152 18.931000   2.748  21.190            0.003 unexplained        
+ 83977 59.009 -49.619 18.957001   2.813  21.259            0.001 unexplained        
+ 17330 58.559 -49.231 18.959999   2.863  21.295            0.001 unexplained        
+190323 59.064 -49.541 18.961000   2.631  21.142            0.004 unexplained        
+163958 59.232 -49.295 18.968000   3.156  21.498            0.002 unexplained        
+174920 58.908 -49.353 18.976999   2.550  21.108            0.001 unexplained        
+ 28041 58.213 -49.401 19.024000   2.710  21.257            0.003 unexplained        
+
+### 1084_triage_counts
+tri_class
+unexplained                       1034
+artefact-spike-single-exposure     917
+transient-like-single-visit        763
+likely-high-PM                       3
+
+### 1084_brightest_orphans
+  rid      ra    dec  mag_f158  colour  pred_G  rom_disp_arcsec                      tri_class pm_list
+ 9763 263.278 73.139 14.502000     NaN     NaN            0.000 artefact-spike-single-exposure        
+  833 265.453 73.252 14.740000     NaN     NaN            0.000    transient-like-single-visit        
+ 5881 264.364 73.236 14.742000     NaN     NaN            0.000 artefact-spike-single-exposure        
+ 2753 265.030 73.194 14.829000     NaN     NaN            0.000 artefact-spike-single-exposure        
+16921 261.343 73.211 14.866000     NaN     NaN            0.000 artefact-spike-single-exposure        
+ 1552 265.335 73.149 15.110000     NaN     NaN            0.000 artefact-spike-single-exposure        
+10023 263.270 73.427 15.451000     NaN     NaN            0.000 artefact-spike-single-exposure        
+  602 265.516 72.943 16.256001     NaN     NaN            0.000 artefact-spike-single-exposure        
+18165 263.782 73.103 16.461000     NaN     NaN            0.000    transient-like-single-visit        
+18611 262.259 73.327 16.718000     NaN     NaN            0.000 artefact-spike-single-exposure        
+18041 264.509 72.997 16.759001     NaN     NaN            0.000 artefact-spike-single-exposure        
+ 4991 264.609 73.440 16.819000     NaN     NaN            0.000 artefact-spike-single-exposure        
+ 9082 263.693 73.436 16.834999     NaN     NaN            0.000 artefact-spike-single-exposure        
+18336 263.796 73.166 16.844999   2.325  16.354            0.000    transient-like-single-visit        
+17409 263.033 72.736 16.851999     NaN     NaN            0.059                    unexplained        
+18118 262.472 73.085 16.855000     NaN     NaN            0.065                    unexplained        
+17878 265.064 72.895 16.952999     NaN     NaN            0.038                    unexplained        
+18261 265.576 73.038 17.125999   1.454  17.519            0.016                    unexplained        
+18946 264.157 73.423 17.165001   0.933  18.085            0.000    transient-like-single-visit        
+17577 264.914 72.773 17.201000     NaN     NaN            0.000 artefact-spike-single-exposure        
+
+### 1084_brightest_unexplained
+  rid      ra    dec  mag_f158  colour  pred_G  rom_disp_arcsec   tri_class pm_list
+17409 263.033 72.736 16.851999     NaN     NaN            0.059 unexplained        
+18118 262.472 73.085 16.855000     NaN     NaN            0.065 unexplained        
+17878 265.064 72.895 16.952999     NaN     NaN            0.038 unexplained        
+18261 265.576 73.038 17.125999   1.454  17.519            0.016 unexplained        
+18878 265.519 73.317 17.372999   1.714  17.502            0.006 unexplained        
+18967 265.106 73.413 17.681000   0.789  18.747            0.252 unexplained        
+18720 265.364 73.306 17.773001     NaN     NaN            0.209 unexplained        
+18459 262.750 73.273 18.021000     NaN     NaN            0.136 unexplained        
+18856 264.501 73.407 18.259001   1.896  18.203            0.013 unexplained        
+18865 265.099 73.340 18.260000     NaN     NaN            0.285 unexplained        
+ 7295 264.082 73.642 18.285000     NaN     NaN            0.002 unexplained        
+ 4397 264.409 72.717 18.438999     NaN     NaN            0.218 unexplained        
+ 4721 264.610 73.063 18.443001   0.527  19.832            0.029 unexplained        
+  767 265.631 73.156 18.563000   0.408  20.009            0.060 unexplained        
+ 6989 264.037 73.312 18.618000   0.373  20.057            0.088 unexplained        
+ 5507 264.285 72.799 18.729000   0.376  20.171            0.052 unexplained        
+ 4480 264.422 72.814 18.732000   0.405  20.180            0.019 unexplained        
+ 5265 264.266 72.584 18.740000     NaN     NaN            0.028 unexplained        
+17521 263.014 72.793 18.754999   0.718  19.892            0.075 unexplained        
+ 8618 263.467 72.947 18.778999   0.296  20.104            0.040 unexplained        
