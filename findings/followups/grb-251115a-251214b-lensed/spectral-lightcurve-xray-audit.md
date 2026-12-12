@@ -187,3 +187,6 @@ evidence:
   - an absorption or emission redshift above z = 0.70 for the afterglow or the blue component;
   - HST imaging of the predicted counter-image.
 - Status: still a candidate, and a better-supported one than I expected. Not confirmed.
+- **Update (paper):** The full analysis is now a paper: Mathur 2026, "Candidate Lensed GRB Pair 251115A/251214B Survives Independent Tests at About 3–4σ", https://doi.org/10.5281/zenodo.25126070.
+- **Revisions vs this note:** with Fisher's method and without the p_global factor, the significance is 2.7–4.1σ (up to 4.6σ with the delay factor), so "about 3–4σ" replaces "about 3–5.5σ". With the XRT team's corrected rate, Source 4 agrees with the entry's flux ratio and is only moderately fainter than ours. GRB 251115A prefers a Band spectrum, and the Band shared-shape fit shows no tension (p = 0.34).
+- **Status unchanged:** a serious candidate, not confirmed. The decisive tests are MASTER's T0+80 s coverage, a redshift, and HST/JWST imaging of the counter-image. Credit for the candidate goes to C. Buccellato.
