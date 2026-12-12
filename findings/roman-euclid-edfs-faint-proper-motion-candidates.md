@@ -1,0 +1,1921 @@
+---
+id: roman-euclid-edfs-faint-proper-motion-candidates
+name: 'Faint moving stars in Euclid Deep Field South: Euclid 2024 to Roman 2026'
+batch_count: 10
+short_description: 10 faint stars moving 41 to 73 mas/yr between Euclid 2024 and Roman 2026, each also displaced in 2012-2019 images
+claim: Comparing Roman positions of 2026 with Euclid Q1 positions of 2024 in Euclid Deep Field South (0.62 deg2, a baseline of only 2.08 years, floor 7 to 15 mas/yr per axis) finds 10 stars without a Gaia
+  proper motion that move at 41 to 73 mas/yr. Each is displaced by the predicted amount in DECam images of about 2016 to 2019, and the 8 red ones also in VISTA images of 2012. Two are white-dwarf candidates
+  (VIS 22.1 and 22.7), three are either halo subdwarfs or cool white dwarfs, and five are M dwarfs. Motions below about 40 mas/yr are not detectable with this baseline.
+claim_type: new discovery
+status: candidate
+kind: proper-motion-catalog
+moving: false
+discoverer: '@pmcao, Anna Cao, Alex Cao'
+discovered_date: '2026-12-11'
+viewer: data-plot
+images:
+  cutouts:
+  - src: findings/assets/roman-euclid-edfs-faint-proper-motion-candidates/lead_decam_griz_2016.webp
+    label: Lead white-dwarf candidate · DECam g+r+i+z coadd (Legacy Surveys DR10) · about 2016 · the star is north-east of the cross-hair
+  - src: findings/assets/roman-euclid-edfs-faint-proper-motion-candidates/lead_euclid_vis_2024.webp
+    label: Lead white-dwarf candidate · Euclid VIS · 2024-09
+  - src: findings/assets/roman-euclid-edfs-faint-proper-motion-candidates/lead_roman_f106_2026.webp
+    label: Lead white-dwarf candidate · Roman WFI F106 · median of 3 exposures, 2026-09/10 · the star is in the cross-hair
+  cutout_label: 'Roman J035529.39-492212.9 · N up, E left, 8 arcsec across · cyan cross-hair: position in 2026 in every panel · orange ticks: DR10 catalogue position'
+  crosshair: false
+  fov_arcsec: 8.0
+  scale_label: 0.77" moved in about 10 yr
+coords:
+  ra_deg: 58.872464
+  dec_deg: -49.370254
+  epoch_mjd: 61318.5
+identifiers:
+- Roman J035529.39-492212.9 (lead object, white-dwarf candidate)
+- Roman J035605.09-492712.5 (second white-dwarf candidate)
+- Euclid Deep Field South, Roman program 1062
+summary_rows:
+- label: baseline
+  value: 2.08 yr
+  dim: Euclid VIS 2024-09-05/06 to Roman 2026-09-29 and 10-11
+- label: noise floor
+  value: 7 to 15 mas/yr
+  dim: per axis, from galaxies; 5 sigma needs 42 to 76 mas/yr
+- label: Gaia control
+  value: slope 0.98 and 1.00, scatter 3.9 mas/yr
+  dim: 1,074 stars
+- label: recovered at 60 to 400 mas/yr
+  value: 0.87 to 0.95
+  dim: injections into clean stars; 0.38 at 40 to 50 mas/yr
+- label: candidates
+  value: 2 white dwarfs, 3 ambiguous, 5 M dwarfs
+  dim: each on track in DECam pixels; 8 also in VISTA VHS 2012
+- label: lead white-dwarf candidate
+  value: 72.7 ± 5.0 mas/yr
+  dim: VIS 22.09; 5,100 K blackbody; about 310 pc if 0.6 solar masses
+viewer_data:
+  export_pill: 10 faint moving stars · Euclid 2024 to Roman 2026
+  plot:
+    mode: scatter
+    x_label: VIS − F158 (AB)
+    y_label: Reduced proper motion H = VIS + 5 log μ + 5
+    invert_y: true
+    legend_pos: bottom-left
+    series:
+    - label: Gaia stars in the field, from their Gaia motions (807)
+      style: points
+      color: '#cbd5e1'
+      points:
+      - - 0.64
+        - 14.48
+      - - -0.16
+        - 12.69
+      - - 1.3
+        - 15.98
+      - - -0.1
+        - 13.88
+      - - 0.38
+        - 13.2
+      - - 0.92
+        - 14.07
+      - - 0.18
+        - 14.13
+      - - 0.78
+        - 17.88
+      - - 0.54
+        - 14.05
+      - - 1.14
+        - 14.07
+      - - 1.38
+        - 14.62
+      - - 0.44
+        - 12.5
+      - - 0.25
+        - 12.83
+      - - 1.3
+        - 15.64
+      - - 1.24
+        - 14.64
+      - - 0.92
+        - 12.19
+      - - 0.55
+        - 13.11
+      - - 0.47
+        - 13.8
+      - - 0.27
+        - 14.4
+      - - 1.23
+        - 15.32
+      - - -0.17
+        - 13.17
+      - - 0.71
+        - 14.35
+      - - 0.9
+        - 14.48
+      - - 1.23
+        - 13.07
+      - - 1.01
+        - 14.68
+      - - 1.21
+        - 16.12
+      - - 1.24
+        - 14.81
+      - - 1.42
+        - 13.11
+      - - 0.73
+        - 17.99
+      - - 1.0
+        - 14.23
+      - - 1.39
+        - 16.38
+      - - 0.86
+        - 15.35
+      - - -0.08
+        - 14.89
+      - - 0.24
+        - 12.26
+      - - 1.24
+        - 15.65
+      - - 0.64
+        - 15.02
+      - - 0.7
+        - 12.48
+      - - 1.04
+        - 12.49
+      - - 0.4
+        - 13.54
+      - - 1.45
+        - 12.97
+      - - 0.2
+        - 14.17
+      - - 0.87
+        - 15.53
+      - - 1.37
+        - 15.34
+      - - 0.73
+        - 13.53
+      - - 1.23
+        - 15.7
+      - - 0.46
+        - 15.58
+      - - 1.46
+        - 16.11
+      - - 1.27
+        - 15.82
+      - - 1.81
+        - 17.32
+      - - 0.64
+        - 15.52
+      - - 1.63
+        - 15.89
+      - - 1.87
+        - 16.76
+      - - 1.41
+        - 15.41
+      - - 0.84
+        - 16.12
+      - - 1.49
+        - 14.62
+      - - 2.02
+        - 16.21
+      - - 0.18
+        - 13.18
+      - - 1.49
+        - 13.98
+      - - 1.66
+        - 16.62
+      - - 0.47
+        - 13.79
+      - - -0.19
+        - 12.25
+      - - 0.19
+        - 12.0
+      - - 1.16
+        - 12.19
+      - - 0.6
+        - 13.94
+      - - -0.15
+        - 13.61
+      - - 0.88
+        - 13.46
+      - - 1.56
+        - 13.54
+      - - 1.31
+        - 13.71
+      - - 1.26
+        - 15.04
+      - - 1.31
+        - 14.98
+      - - 0.41
+        - 14.27
+      - - 1.29
+        - 15.0
+      - - 0.94
+        - 17.81
+      - - 0.79
+        - 13.42
+      - - 0.55
+        - 12.3
+      - - 1.56
+        - 17.01
+      - - 0.99
+        - 13.28
+      - - 0.07
+        - 11.92
+      - - 0.2
+        - 12.44
+      - - 1.02
+        - 12.23
+      - - 1.1
+        - 14.18
+      - - 0.76
+        - 15.33
+      - - 1.17
+        - 15.65
+      - - 1.44
+        - 12.57
+      - - 0.92
+        - 13.76
+      - - 0.2
+        - 14.17
+      - - -0.22
+        - 13.13
+      - - 1.64
+        - 13.72
+      - - 0.74
+        - 16.19
+      - - 0.34
+        - 13.64
+      - - 1.38
+        - 13.56
+      - - 1.13
+        - 15.2
+      - - 1.58
+        - 15.05
+      - - 1.63
+        - 15.07
+      - - 0.27
+        - 15.26
+      - - 0.66
+        - 15.7
+      - - 1.74
+        - 15.87
+      - - -0.18
+        - 14.74
+      - - 1.49
+        - 15.71
+      - - 0.97
+        - 12.61
+      - - -0.24
+        - 14.33
+      - - 1.38
+        - 11.75
+      - - 1.02
+        - 13.4
+      - - 0.96
+        - 11.57
+      - - 1.38
+        - 14.9
+      - - 1.44
+        - 14.16
+      - - 1.49
+        - 15.1
+      - - 1.49
+        - 14.8
+      - - 1.94
+        - 17.64
+      - - 1.42
+        - 15.18
+      - - 0.71
+        - 13.37
+      - - 1.33
+        - 15.24
+      - - 0.85
+        - 15.89
+      - - 1.48
+        - 17.2
+      - - 1.24
+        - 15.36
+      - - 1.45
+        - 14.75
+      - - 0.68
+        - 12.3
+      - - 1.01
+        - 13.83
+      - - 0.91
+        - 13.75
+      - - 0.13
+        - 12.24
+      - - 1.34
+        - 14.29
+      - - 1.39
+        - 14.5
+      - - -0.27
+        - 12.01
+      - - 1.22
+        - 13.19
+      - - 0.63
+        - 13.74
+      - - 2.19
+        - 18.98
+      - - 1.47
+        - 16.3
+      - - 0.95
+        - 13.62
+      - - 1.59
+        - 13.94
+      - - 1.85
+        - 17.46
+      - - 1.46
+        - 16.18
+      - - 1.69
+        - 15.66
+      - - 1.87
+        - 18.17
+      - - 1.39
+        - 14.3
+      - - -0.02
+        - 15.6
+      - - 1.52
+        - 16.68
+      - - 1.73
+        - 16.07
+      - - 1.31
+        - 14.38
+      - - 1.38
+        - 14.83
+      - - 1.9
+        - 17.18
+      - - 0.98
+        - 14.38
+      - - 1.86
+        - 17.73
+      - - 0.78
+        - 12.5
+      - - 0.16
+        - 15.63
+      - - 1.21
+        - 13.69
+      - - 0.27
+        - 12.91
+      - - 1.55
+        - 16.51
+      - - 1.74
+        - 16.75
+      - - 0.59
+        - 12.75
+      - - 0.14
+        - 14.11
+      - - 1.8
+        - 15.2
+      - - 1.37
+        - 16.03
+      - - 1.35
+        - 15.23
+      - - 0.18
+        - 14.5
+      - - 0.33
+        - 14.45
+      - - 0.74
+        - 15.88
+      - - 1.12
+        - 16.02
+      - - 1.03
+        - 15.28
+      - - 1.31
+        - 15.8
+      - - 1.44
+        - 15.35
+      - - 1.59
+        - 15.59
+      - - 1.1
+        - 16.51
+      - - 1.39
+        - 14.78
+      - - 1.57
+        - 13.8
+      - - -0.14
+        - 13.22
+      - - 0.12
+        - 12.64
+      - - 1.54
+        - 13.95
+      - - 0.37
+        - 14.19
+      - - 0.06
+        - 11.33
+      - - 1.2
+        - 14.56
+      - - 1.63
+        - 15.51
+      - - 0.67
+        - 15.19
+      - - 0.76
+        - 14.05
+      - - 1.41
+        - 16.88
+      - - 0.74
+        - 11.01
+      - - 1.12
+        - 12.51
+      - - 0.05
+        - 11.75
+      - - 0.42
+        - 14.55
+      - - 1.27
+        - 12.83
+      - - 1.23
+        - 14.0
+      - - 0.71
+        - 13.87
+      - - 0.44
+        - 15.73
+      - - 1.57
+        - 15.32
+      - - 0.59
+        - 13.24
+      - - 1.05
+        - 16.02
+      - - 0.5
+        - 15.3
+      - - 1.57
+        - 15.05
+      - - 0.96
+        - 15.0
+      - - 1.45
+        - 14.3
+      - - 1.26
+        - 15.07
+      - - 1.52
+        - 14.16
+      - - -0.19
+        - 11.96
+      - - 0.4
+        - 13.53
+      - - 1.5
+        - 14.82
+      - - 1.01
+        - 12.64
+      - - 1.67
+        - 12.58
+      - - -0.01
+        - 12.76
+      - - 0.22
+        - 11.78
+      - - 0.08
+        - 12.03
+      - - -0.14
+        - 11.83
+      - - 1.57
+        - 14.72
+      - - 0.28
+        - 13.37
+      - - 1.1
+        - 15.7
+      - - -0.06
+        - 14.43
+      - - 0.63
+        - 15.13
+      - - 1.42
+        - 15.12
+      - - 1.93
+        - 17.91
+      - - 1.54
+        - 16.37
+      - - 1.23
+        - 14.22
+      - - 1.11
+        - 14.65
+      - - 1.38
+        - 14.53
+      - - -0.16
+        - 14.5
+      - - 0.97
+        - 12.41
+      - - 1.2
+        - 12.63
+      - - 1.21
+        - 14.21
+      - - 0.51
+        - 12.39
+      - - 0.99
+        - 14.1
+      - - 1.12
+        - 16.03
+      - - 1.48
+        - 11.89
+      - - -0.13
+        - 13.28
+      - - 0.59
+        - 12.84
+      - - -0.13
+        - 13.84
+      - - 1.08
+        - 14.3
+      - - 1.42
+        - 15.13
+      - - 0.79
+        - 13.28
+      - - 1.31
+        - 15.86
+      - - 0.46
+        - 15.24
+      - - 1.59
+        - 14.94
+      - - 1.31
+        - 13.58
+      - - 1.22
+        - 15.32
+      - - 1.49
+        - 16.66
+      - - 1.72
+        - 15.76
+      - - 1.43
+        - 15.51
+      - - 1.27
+        - 14.29
+      - - 0.85
+        - 16.19
+      - - 1.35
+        - 15.09
+      - - 0.97
+        - 12.67
+      - - -0.19
+        - 12.05
+      - - 1.62
+        - 15.15
+      - - 0.17
+        - 13.64
+      - - 0.81
+        - 13.9
+      - - 1.47
+        - 16.4
+      - - 0.91
+        - 13.8
+      - - 1.59
+        - 14.76
+      - - 1.34
+        - 15.58
+      - - 1.68
+        - 15.83
+      - - 0.59
+        - 15.84
+      - - 0.84
+        - 17.84
+      - - 1.79
+        - 16.69
+      - - 1.58
+        - 13.78
+      - - 1.41
+        - 17.04
+      - - 1.19
+        - 16.31
+      - - 1.71
+        - 18.64
+      - - 1.37
+        - 13.92
+      - - 0.66
+        - 15.27
+      - - 1.64
+        - 17.78
+      - - 1.31
+        - 13.1
+      - - 1.44
+        - 16.27
+      - - 0.65
+        - 11.92
+      - - 0.03
+        - 15.19
+      - - -0.25
+        - 11.15
+      - - 1.06
+        - 14.52
+      - - 1.26
+        - 14.58
+      - - 1.24
+        - 11.71
+      - - 0.6
+        - 12.69
+      - - 0.21
+        - 13.51
+      - - 0.21
+        - 12.9
+      - - 0.16
+        - 15.05
+      - - 1.48
+        - 15.6
+      - - 1.41
+        - 15.18
+      - - 0.99
+        - 14.06
+      - - 1.22
+        - 16.52
+      - - 1.47
+        - 15.16
+      - - 1.89
+        - 17.91
+      - - 0.83
+        - 17.18
+      - - 1.42
+        - 14.45
+      - - 0.17
+        - 13.77
+      - - 1.2
+        - 14.15
+      - - 0.07
+        - 14.27
+      - - 1.15
+        - 14.49
+      - - 0.17
+        - 14.23
+      - - 0.06
+        - 15.48
+      - - 1.07
+        - 13.96
+      - - 0.95
+        - 12.91
+      - - 0.18
+        - 11.74
+      - - 1.02
+        - 12.23
+      - - 1.31
+        - 14.75
+      - - 0.52
+        - 13.51
+      - - -0.01
+        - 14.14
+      - - -0.09
+        - 13.8
+      - - 1.44
+        - 16.33
+      - - 1.32
+        - 14.31
+      - - 1.58
+        - 13.49
+      - - 1.52
+        - 15.08
+      - - 0.92
+        - 14.29
+      - - 1.68
+        - 16.32
+      - - 0.9
+        - 11.95
+      - - 0.91
+        - 13.68
+      - - 1.14
+        - 13.33
+      - - 1.39
+        - 13.78
+      - - 1.36
+        - 13.05
+      - - 1.44
+        - 13.5
+      - - 1.28
+        - 13.55
+      - - 0.89
+        - 13.56
+      - - -0.12
+        - 11.85
+      - - -0.22
+        - 12.7
+      - - 1.33
+        - 17.53
+      - - 0.16
+        - 15.04
+      - - 1.06
+        - 15.08
+      - - 1.13
+        - 13.26
+      - - 1.59
+        - 18.33
+      - - 1.78
+        - 17.05
+      - - -0.11
+        - 13.23
+      - - 1.26
+        - 13.25
+      - - 1.88
+        - 16.48
+      - - 1.14
+        - 13.05
+      - - 0.43
+        - 12.41
+      - - 1.11
+        - 14.33
+      - - 1.29
+        - 13.81
+      - - 0.7
+        - 13.73
+      - - 0.99
+        - 12.36
+      - - 0.35
+        - 14.34
+      - - 1.1
+        - 14.46
+      - - 1.22
+        - 14.89
+      - - 0.89
+        - 14.16
+      - - 1.21
+        - 13.23
+      - - 1.51
+        - 15.3
+      - - 0.78
+        - 17.45
+      - - 1.34
+        - 16.02
+      - - 1.52
+        - 16.21
+      - - 1.06
+        - 15.43
+      - - 1.51
+        - 16.67
+      - - 0.39
+        - 12.28
+      - - -0.26
+        - 12.38
+      - - -0.24
+        - 12.1
+      - - 1.24
+        - 12.33
+      - - 0.15
+        - 14.06
+      - - 0.93
+        - 11.95
+      - - -0.19
+        - 13.89
+      - - 1.35
+        - 15.17
+      - - 0.7
+        - 11.33
+      - - 1.22
+        - 14.78
+      - - 1.16
+        - 13.85
+      - - 1.3
+        - 16.9
+      - - 0.92
+        - 13.08
+      - - 1.57
+        - 15.86
+      - - 1.49
+        - 15.29
+      - - 0.55
+        - 15.03
+      - - 1.1
+        - 14.7
+      - - 0.79
+        - 13.76
+      - - 1.24
+        - 14.41
+      - - 0.71
+        - 14.23
+      - - 0.8
+        - 12.77
+      - - 0.32
+        - 12.34
+      - - 1.16
+        - 13.49
+      - - -0.08
+        - 14.39
+      - - 1.08
+        - 12.97
+      - - 1.61
+        - 17.61
+      - - 0.89
+        - 13.82
+      - - 1.25
+        - 12.85
+      - - -0.06
+        - 15.01
+      - - 1.75
+        - 13.06
+      - - 1.36
+        - 16.29
+      - - 0.73
+        - 14.78
+      - - 0.09
+        - 14.89
+      - - 1.2
+        - 14.06
+      - - 2.14
+        - 14.96
+      - - -0.22
+        - 12.57
+      - - 0.07
+        - 12.1
+      - - 1.11
+        - 14.16
+      - - 1.33
+        - 17.5
+      - - 1.32
+        - 15.11
+      - - 0.83
+        - 13.98
+      - - 1.09
+        - 11.95
+      - - 0.44
+        - 13.19
+      - - 1.3
+        - 14.09
+      - - 1.55
+        - 14.6
+      - - 1.53
+        - 14.1
+      - - 1.38
+        - 14.87
+      - - 0.59
+        - 13.53
+      - - 1.02
+        - 15.84
+      - - 1.94
+        - 16.73
+      - - 1.34
+        - 16.7
+      - - 1.31
+        - 14.24
+      - - 0.28
+        - 12.45
+      - - 1.32
+        - 13.01
+      - - 0.26
+        - 13.28
+      - - 1.53
+        - 15.77
+      - - 0.67
+        - 13.86
+      - - -0.2
+        - 13.31
+      - - 1.3
+        - 15.28
+      - - 1.78
+        - 16.98
+      - - 1.34
+        - 15.35
+      - - 0.98
+        - 13.56
+      - - 1.58
+        - 13.62
+      - - 0.47
+        - 13.95
+      - - 1.01
+        - 13.15
+      - - 1.89
+        - 13.66
+      - - 1.4
+        - 13.89
+      - - 0.48
+        - 13.77
+      - - 0.65
+        - 13.77
+      - - 1.41
+        - 14.32
+      - - 1.53
+        - 15.44
+      - - 0.55
+        - 13.05
+      - - 0.18
+        - 13.42
+      - - 1.28
+        - 13.72
+      - - -0.11
+        - 14.28
+      - - 0.73
+        - 13.91
+      - - 1.24
+        - 16.2
+      - - 0.1
+        - 14.43
+      - - 0.6
+        - 15.21
+      - - -0.17
+        - 11.91
+      - - 0.1
+        - 12.81
+      - - -0.27
+        - 13.13
+      - - 1.39
+        - 15.84
+      - - 1.39
+        - 14.69
+      - - 1.57
+        - 13.05
+      - - 0.86
+        - 13.81
+      - - 1.61
+        - 14.04
+      - - -0.07
+        - 12.76
+      - - 1.01
+        - 11.04
+      - - 1.36
+        - 13.53
+      - - 1.41
+        - 16.48
+      - - 1.06
+        - 14.61
+      - - 1.25
+        - 15.68
+      - - 1.38
+        - 14.76
+      - - 1.06
+        - 16.7
+      - - 1.44
+        - 13.94
+      - - 1.9
+        - 18.23
+      - - 1.65
+        - 17.22
+      - - -0.08
+        - 12.58
+      - - 1.52
+        - 14.53
+      - - 1.43
+        - 15.7
+      - - 0.18
+        - 12.93
+      - - -0.09
+        - 13.7
+      - - 1.11
+        - 12.82
+      - - 1.05
+        - 13.42
+      - - 1.03
+        - 15.6
+      - - 1.31
+        - 14.64
+      - - 1.28
+        - 13.91
+      - - 1.28
+        - 14.57
+      - - -0.23
+        - 13.37
+      - - 1.21
+        - 15.76
+      - - 1.44
+        - 15.24
+      - - 1.1
+        - 15.59
+      - - 1.92
+        - 16.79
+      - - 1.17
+        - 15.67
+      - - 1.54
+        - 13.92
+      - - 1.52
+        - 16.2
+      - - 0.49
+        - 12.81
+      - - 0.87
+        - 13.54
+      - - 1.64
+        - 14.93
+      - - 0.93
+        - 16.52
+      - - 0.46
+        - 15.66
+      - - 0.14
+        - 14.0
+      - - 1.39
+        - 14.97
+      - - 0.4
+        - 16.17
+      - - 1.49
+        - 15.95
+      - - 1.28
+        - 14.51
+      - - 1.45
+        - 15.08
+      - - 1.08
+        - 14.48
+      - - 1.58
+        - 13.43
+      - - 1.64
+        - 15.63
+      - - 0.83
+        - 16.92
+      - - 1.56
+        - 15.04
+      - - 1.65
+        - 16.58
+      - - -0.1
+        - 13.58
+      - - 0.92
+        - 13.34
+      - - 0.29
+        - 11.69
+      - - 0.94
+        - 12.46
+      - - -0.02
+        - 12.66
+      - - 0.83
+        - 12.9
+      - - -0.36
+        - 12.13
+      - - -0.0
+        - 14.68
+      - - 1.79
+        - 13.96
+      - - 0.87
+        - 14.15
+      - - 1.76
+        - 12.99
+      - - 0.64
+        - 16.53
+      - - 1.1
+        - 14.56
+      - - 1.54
+        - 14.45
+      - - 1.61
+        - 15.8
+      - - 1.26
+        - 16.15
+      - - 0.78
+        - 12.95
+      - - 0.31
+        - 13.46
+      - - 0.2
+        - 11.49
+      - - 0.61
+        - 12.92
+      - - 1.15
+        - 14.71
+      - - 0.42
+        - 13.05
+      - - 1.51
+        - 14.75
+      - - 1.3
+        - 13.38
+      - - 1.07
+        - 13.34
+      - - 0.22
+        - 15.04
+      - - 1.05
+        - 14.86
+      - - 0.42
+        - 13.9
+      - - 1.2
+        - 15.12
+      - - 1.26
+        - 15.77
+      - - 1.64
+        - 14.86
+      - - 1.29
+        - 14.98
+      - - 0.84
+        - 18.33
+      - - 1.06
+        - 15.15
+      - - 1.6
+        - 15.62
+      - - 1.7
+        - 16.23
+      - - 0.92
+        - 15.69
+      - - 1.0
+        - 11.92
+      - - 0.19
+        - 14.13
+      - - -0.01
+        - 12.93
+      - - -0.02
+        - 13.96
+      - - 0.31
+        - 15.53
+      - - 0.66
+        - 13.51
+      - - 1.25
+        - 13.8
+      - - 1.2
+        - 16.85
+      - - 1.47
+        - 13.55
+      - - 1.0
+        - 13.97
+      - - 0.74
+        - 16.94
+      - - 1.69
+        - 14.51
+      - - 1.54
+        - 14.67
+      - - 0.89
+        - 15.4
+      - - 1.06
+        - 16.55
+      - - 0.24
+        - 15.34
+      - - 1.38
+        - 15.71
+      - - 1.71
+        - 15.37
+      - - 0.6
+        - 12.3
+      - - -0.12
+        - 14.27
+      - - 1.56
+        - 15.58
+      - - 0.07
+        - 11.43
+      - - 1.13
+        - 13.47
+      - - -0.11
+        - 12.68
+      - - 0.76
+        - 11.83
+      - - 1.31
+        - 13.5
+      - - 0.73
+        - 13.64
+      - - 1.45
+        - 14.58
+      - - 1.27
+        - 14.8
+      - - 1.73
+        - 16.65
+      - - 0.57
+        - 15.33
+      - - 1.14
+        - 14.6
+      - - 1.16
+        - 15.66
+      - - 1.39
+        - 15.9
+      - - 2.01
+        - 17.24
+      - - 1.03
+        - 13.41
+      - - 0.77
+        - 11.55
+      - - 0.93
+        - 13.6
+      - - 0.18
+        - 12.83
+      - - 0.69
+        - 11.55
+      - - -0.03
+        - 13.82
+      - - 1.22
+        - 15.31
+      - - 2.15
+        - 15.73
+      - - 1.39
+        - 15.72
+      - - 1.49
+        - 15.49
+      - - 1.43
+        - 16.4
+      - - 0.96
+        - 15.61
+      - - 1.64
+        - 15.71
+      - - 1.75
+        - 16.99
+      - - 1.7
+        - 13.18
+      - - -0.16
+        - 12.94
+      - - 1.55
+        - 17.21
+      - - 0.02
+        - 13.67
+      - - 1.36
+        - 14.03
+      - - 1.41
+        - 16.51
+      - - 1.12
+        - 13.58
+      - - 0.9
+        - 13.89
+      - - 1.29
+        - 13.99
+      - - 1.6
+        - 13.42
+      - - 1.19
+        - 13.7
+      - - 1.56
+        - 15.23
+      - - 1.88
+        - 16.16
+      - - 1.3
+        - 14.32
+      - - 1.71
+        - 16.66
+      - - 1.53
+        - 15.02
+      - - 0.51
+        - 10.79
+      - - 1.23
+        - 13.44
+      - - 0.72
+        - 13.09
+      - - 0.92
+        - 12.8
+      - - -0.09
+        - 14.31
+      - - 0.85
+        - 12.61
+      - - 1.04
+        - 12.4
+      - - 0.71
+        - 16.21
+      - - -0.14
+        - 13.21
+      - - 0.68
+        - 12.53
+      - - 1.08
+        - 14.04
+      - - 1.01
+        - 12.36
+      - - 1.19
+        - 12.78
+      - - 0.4
+        - 14.24
+      - - 1.2
+        - 13.98
+      - - 1.42
+        - 14.81
+      - - 1.22
+        - 15.99
+      - - 0.91
+        - 13.88
+      - - 0.52
+        - 15.83
+      - - 0.41
+        - 14.41
+      - - 1.7
+        - 15.28
+      - - 1.69
+        - 15.18
+      - - 1.6
+        - 14.29
+      - - 0.79
+        - 14.21
+      - - 1.03
+        - 14.94
+      - - 1.72
+        - 14.67
+      - - 0.5
+        - 14.85
+      - - 1.12
+        - 16.07
+      - - 1.09
+        - 15.42
+      - - 1.28
+        - 16.49
+      - - 2.04
+        - 15.05
+      - - 1.64
+        - 18.63
+      - - 1.22
+        - 16.29
+      - - -0.06
+        - 14.7
+      - - 0.92
+        - 13.65
+      - - 1.15
+        - 14.15
+      - - 0.54
+        - 12.9
+      - - 1.36
+        - 15.18
+      - - 1.34
+        - 13.27
+      - - 1.28
+        - 13.01
+      - - 0.86
+        - 13.38
+      - - 0.82
+        - 13.83
+      - - 0.51
+        - 14.87
+      - - 1.34
+        - 14.9
+      - - -0.01
+        - 14.02
+      - - 1.49
+        - 19.67
+      - - 1.15
+        - 12.95
+      - - 1.67
+        - 16.18
+      - - 1.58
+        - 13.58
+      - - 0.32
+        - 13.84
+      - - 1.35
+        - 15.35
+      - - 1.64
+        - 15.3
+      - - 0.62
+        - 14.94
+      - - 1.45
+        - 14.56
+      - - 1.11
+        - 13.05
+      - - 0.09
+        - 13.64
+      - - -0.02
+        - 11.39
+      - - 0.76
+        - 14.0
+      - - 1.3
+        - 15.95
+      - - 1.15
+        - 11.21
+      - - 0.2
+        - 12.63
+      - - 1.48
+        - 15.39
+      - - 0.05
+        - 12.44
+      - - 0.49
+        - 13.03
+      - - 1.1
+        - 14.86
+      - - 0.68
+        - 14.76
+      - - 0.74
+        - 13.14
+      - - 1.82
+        - 14.37
+      - - 0.98
+        - 14.28
+      - - 1.06
+        - 15.72
+      - - 1.14
+        - 16.46
+      - - 0.92
+        - 14.18
+      - - 0.08
+        - 14.37
+      - - 0.9
+        - 14.5
+      - - 1.11
+        - 16.33
+      - - 1.29
+        - 15.81
+      - - 1.48
+        - 15.2
+      - - 1.15
+        - 16.07
+      - - 0.71
+        - 15.61
+      - - 0.26
+        - 14.96
+      - - 0.6
+        - 15.6
+      - - 1.72
+        - 15.67
+      - - 1.12
+        - 13.12
+      - - 0.1
+        - 12.55
+      - - -0.23
+        - 12.37
+      - - 1.32
+        - 13.55
+      - - 1.48
+        - 13.23
+      - - -0.1
+        - 13.75
+      - - -0.19
+        - 12.12
+      - - 1.46
+        - 14.56
+      - - 1.23
+        - 14.81
+      - - 1.44
+        - 14.14
+      - - 1.48
+        - 16.09
+      - - 0.99
+        - 14.34
+      - - -0.05
+        - 14.45
+      - - 1.05
+        - 18.14
+      - - 1.1
+        - 19.7
+      - - 0.02
+        - 13.62
+      - - 0.7
+        - 15.21
+      - - 0.64
+        - 15.89
+      - - -0.14
+        - 12.86
+      - - -0.24
+        - 15.03
+      - - -1.42
+        - 17.66
+      - - 0.7
+        - 14.29
+      - - 1.6
+        - 15.3
+      - - 1.28
+        - 13.94
+      - - -0.01
+        - 13.99
+      - - 1.42
+        - 16.07
+      - - 1.85
+        - 16.04
+      - - 1.28
+        - 12.23
+      - - 1.02
+        - 15.56
+      - - 1.13
+        - 14.39
+      - - 0.37
+        - 15.26
+      - - -0.01
+        - 14.31
+      - - 0.91
+        - 13.23
+      - - 1.63
+        - 14.26
+      - - 1.15
+        - 12.06
+      - - 0.12
+        - 11.83
+      - - 1.65
+        - 13.75
+      - - 0.8
+        - 14.09
+      - - 1.64
+        - 16.29
+      - - 0.48
+        - 13.88
+      - - 1.33
+        - 13.45
+      - - 1.34
+        - 13.5
+      - - 0.01
+        - 12.34
+      - - 1.07
+        - 13.49
+      - - 0.78
+        - 13.48
+      - - 0.48
+        - 15.01
+      - - 1.54
+        - 14.98
+      - - 0.87
+        - 12.86
+      - - 0.21
+        - 13.46
+      - - -0.07
+        - 14.07
+      - - 1.22
+        - 16.67
+      - - -0.29
+        - 12.98
+      - - 1.35
+        - 15.07
+      - - 1.45
+        - 14.56
+      - - 0.97
+        - 13.97
+      - - 0.98
+        - 15.2
+      - - 0.53
+        - 15.48
+      - - -0.33
+        - 20.95
+      - - 1.12
+        - 14.26
+      - - 1.25
+        - 14.56
+      - - 1.0
+        - 13.36
+      - - -0.12
+        - 13.77
+      - - 0.83
+        - 14.24
+      - - 1.27
+        - 14.84
+      - - 1.23
+        - 15.49
+      - - 1.0
+        - 15.92
+      - - 1.21
+        - 15.35
+      - - 0.44
+        - 11.69
+      - - 0.88
+        - 12.85
+      - - 0.55
+        - 15.56
+      - - 1.65
+        - 16.1
+      - - 1.03
+        - 14.51
+      - - 0.94
+        - 13.31
+      - - 0.95
+        - 11.69
+      - - 1.54
+        - 15.37
+      - - 1.34
+        - 16.78
+      - - 1.67
+        - 16.31
+      - - 1.56
+        - 17.18
+      - - 0.59
+        - 12.55
+      - - 0.41
+        - 12.52
+      - - 1.17
+        - 14.1
+      - - 1.14
+        - 12.11
+      - - -0.16
+        - 12.27
+      - - 1.4
+        - 14.38
+      - - 1.28
+        - 15.1
+      - - 1.21
+        - 14.46
+      - - 0.63
+        - 12.0
+      - - 0.1
+        - 12.86
+      - - 1.46
+        - 16.25
+      - - -0.09
+        - 15.05
+      - - 1.63
+        - 18.43
+      - - 1.52
+        - 13.64
+      - - 0.9
+        - 11.95
+      - - -0.25
+        - 13.54
+      - - 1.68
+        - 13.31
+      - - 0.85
+        - 12.94
+      - - 0.79
+        - 13.19
+      - - 0.37
+        - 11.41
+      - - 0.42
+        - 12.76
+      - - 1.43
+        - 13.84
+      - - 0.75
+        - 13.42
+      - - 1.65
+        - 15.55
+      - - 1.36
+        - 14.54
+      - - 0.36
+        - 13.62
+      - - 1.35
+        - 14.62
+      - - 0.51
+        - 12.91
+      - - 0.21
+        - 12.99
+      - - -0.01
+        - 12.93
+      - - 1.49
+        - 15.51
+      - - -0.04
+        - 13.94
+      - - 0.76
+        - 11.95
+      - - 1.18
+        - 15.68
+      - - 1.53
+        - 15.02
+      - - 1.52
+        - 15.18
+      - - 1.37
+        - 15.29
+      - - 0.81
+        - 11.9
+      - - 1.19
+        - 13.77
+      - - 1.18
+        - 11.15
+      - - 0.6
+        - 15.41
+      - - 0.8
+        - 13.57
+      - - 0.12
+        - 14.33
+      - - 1.45
+        - 13.77
+      - - 1.13
+        - 13.94
+      - - 1.34
+        - 18.51
+      - - 1.4
+        - 15.31
+      - - 0.95
+        - 12.84
+      - - 0.87
+        - 14.58
+      - - 1.24
+        - 12.28
+      - - 0.34
+        - 12.75
+      - - 2.01
+        - 15.82
+      - - 0.97
+        - 12.8
+      - - 0.13
+        - 12.85
+      - - 0.52
+        - 13.11
+      - - 0.69
+        - 13.44
+      - - 0.11
+        - 15.54
+      - - 1.29
+        - 13.29
+      - - 0.21
+        - 14.2
+      - - 1.06
+        - 13.23
+      - - 1.06
+        - 14.8
+      - - 1.38
+        - 15.57
+      - - 1.72
+        - 15.46
+      - - 0.01
+        - 12.65
+      - - 1.42
+        - 12.83
+      - - 1.66
+        - 13.83
+      - - 1.27
+        - 14.14
+      - - 1.06
+        - 14.73
+      - - 1.52
+        - 15.06
+      - - 0.36
+        - 12.5
+      - - -0.2
+        - 13.79
+      - - 0.79
+        - 12.83
+      - - 0.71
+        - 12.88
+      - - 1.35
+        - 13.49
+      - - 1.02
+        - 19.16
+      - - -0.07
+        - 12.03
+      - - -0.03
+        - 13.54
+      - - 1.48
+        - 14.38
+      - - 1.63
+        - 14.14
+    - label: White-dwarf candidates (2)
+      style: points
+      color: '#2563eb'
+      points:
+      - - 0.04
+        - 21.4
+      - - 0.06
+        - 21.76
+    - label: Halo subdwarf or cool white dwarf (3)
+      style: points
+      color: '#f59e0b'
+      points:
+      - - 0.84
+        - 19.58
+      - - 1.02
+        - 19.64
+      - - 1.23
+        - 19.27
+    - label: M dwarfs (5)
+      style: points
+      color: '#dc2626'
+      points:
+      - - 1.74
+        - 20.15
+      - - 1.71
+        - 19.8
+      - - 2.06
+        - 19.42
+      - - 2.24
+        - 18.84
+      - - 2.46
+        - 19.32
+    - label: Movers outside the pre-registered list (2)
+      style: points
+      color: '#111827'
+      points:
+      - - 1.67
+        - 20.57
+      - - 2.23
+        - 19.04
+reproduce:
+  command: sh findings/code/roman-euclid-edfs-faint-proper-motion-candidates/run_all.sh
+  files:
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/edfs_candidates.csv
+    label: 'The 10 candidates, 2 further movers outside the pre-registered list and 3 rejected objects: positions, the motion from each pair of epochs, photometry, tests, inferred distances'
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/edfs_epochs.csv
+    label: Position of each object at each epoch, relative to its Roman position
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/final_summary.txt
+    label: Final table as text, with counts
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/RULES_preregistered_2026-12-11.txt
+    label: 'Rules written before any displacement was computed, with dated amendments (field B: A8 to A10d)'
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/summary.txt
+    label: Baseline, galaxy scatter, Gaia control, thresholds
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/cutflow.txt
+    label: 'Cut flow: stars and galaxy control'
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/noise_model.csv
+    label: Galaxy displacement scatter against magnitude
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/injection_efficiency.txt
+    label: 'Injection through the matching: recovered fraction against motion and magnitude'
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/recovery.txt
+    label: Blind recovery of Gaia stars above threshold and of SIMBAD objects
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/gaia_recovery.csv
+    label: The 102 Gaia stars above threshold, one row each
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/simbad_recovery.csv
+    label: SIMBAD objects in the field, one row each
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/band_test.txt
+    label: 'Band test: motions with Roman positions from one filter group'
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/nisp_epoch.txt
+    label: Same-band test with Euclid NISP
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/third_epoch.txt
+    label: DR10 catalogue test
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/third_epoch_null.txt
+    label: DR10 catalogue test, enlarged galaxy control
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/decam_pixel.txt
+    label: DECam pixel test, with the Gaia and galaxy controls
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/decam_pixel_null.txt
+    label: DECam pixel test, enlarged galaxy control
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/epochs_fit_candidates.txt
+    label: All epochs and a straight-line fit for the 10
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/epochs_fit_others.txt
+    label: The same for the 5 other objects
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/vhs_gaia_control.txt
+    label: VISTA VHS epoch tested on 12 Gaia stars
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/cand_known.csv
+    label: SIMBAD, CatWISE, Gaia and Skydex checks for the 10 (first run)
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/cand_known_controls.txt
+    label: Controls of that run
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/final_known.csv
+    label: The same checks repeated for 12 objects (SIMBAD did not answer)
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/final_known_controls.txt
+    label: Controls of the repeat
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/ten_vizier.txt
+    label: VizieR mirror checks (unreliable answers; treated as not checked)
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/run_all.sh
+    label: Command sequence (field B part)
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/make_tables.py
+    label: Tables of this page
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/make_entry.py
+    label: Assembles this entry
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/pmlib.py
+    label: Shared helpers
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/pmcore.py
+    label: Frame tie, noise model, significance
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/euclid_first.py
+    label: First-epoch catalogue from Euclid Q1
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/02_fetch_gaia.py
+    label: Gaia DR3
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/03_roman_master.py
+    label: Roman master catalogue
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/20_fetch_euclid_q1.py
+    label: Euclid Q1 MER catalogue
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/20b_euclid_dates.py
+    label: Euclid observation dates
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/21_euclid_pm.py
+    label: Measurement, cut flow, controls
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/22_euclid_third_epoch.py
+    label: DR10 catalogue test
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/25_euclid_products.py
+    label: First candidate table
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/26_euclid_inject.py
+    label: Injections
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/27_euclid_recovery.py
+    label: Blind recovery
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/28_euclid_band.py
+    label: Band test
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/29_euclid_epochs.py
+    label: VHS, DR10, Gaia, CatWISE epochs and fit
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/30_decam_cutouts.py
+    label: DECam, Euclid and Roman cutouts
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/31_decam_cutout_batch.sh
+    label: Cutout commands
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/32_decam_pixel_epoch.py
+    label: DECam pixel test
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/33_euclid_vizier.py
+    label: VizieR mirror checks
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/34_euclid_null_control.py
+    label: Enlarged zero-motion control
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/35_nisp_epoch.py
+    label: NISP same-band test
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/36_euclid_final.py
+    label: Final table
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/37_vhs_control.py
+    label: VHS control on Gaia stars
+  - path: findings/code/roman-euclid-edfs-faint-proper-motion-candidates/12_known_checks.py
+    label: Known-object checks
+  repo: null
+  data_inputs: Roman WFI program 1062 L4 per-exposure catalogues and L2 calibrated images (STScI public bucket, stpubdata/roman/public/1062); Euclid Q1 MER catalogue and VIS and NISP mosaics (IRSA); Legacy
+    Surveys DR10 catalogue and coadd cutouts (Legacy Surveys viewer); VISTA VHS (ESO catalogue service); Gaia DR3 (ESA); CatWISE2020 (IRSA); SIMBAD
+credit:
+  observed_by: 'Nancy Grace Roman Space Telescope Wide Field Instrument, commissioning program 1062 ''CAR-915: Early Demonstration of HLTDS observation strategy and performance'' (PI Rebekah Hounsell),
+    data processed and served by the Roman Science Operations Center at STScI (MAST); ESA Euclid Quick Release Q1 (VIS and NISP), via IRSA; DECam imaging (Dark Energy Survey and others) as processed by
+    the DESI Legacy Imaging Surveys DR10; VISTA Hemisphere Survey (ESO); Gaia DR3 (ESA)'
+  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products'
+  found_by: '@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)'
+data:
+  survey: Roman Space Telescope WFI commissioning data, program 1062 (Euclid Deep Field South), with Euclid Q1 as the first epoch
+  release: First public Roman commissioning release; bucket listing of 2026-12-11
+  usage_rules: Public, non-proprietary data. Cutouts are derived from the public Roman L2 images, the public Euclid Q1 mosaics and the public Legacy Surveys DR10 coadds.
+known_check:
+  date: '2026-12-12'
+  sources:
+  - 'SIMBAD (Harvard mirror), 2026-12-11 22:56 UTC: cone of 6 to 7 arcsec around each of the 10 (control position returned rows): no object'
+  - 'SIMBAD field query of all proper-motion stars, white dwarfs, brown dwarfs and low-mass stars (26 objects, 12 in the footprint): none is one of the 10; the recoveries are described under Evidence'
+  - 'Gaia DR3 (ESA archive, control returned a row): 9 of the 10 have no source; Roman J035632.75-485409.6 has source 4831328141979312640 (G 20.95) without a proper motion or parallax'
+  - 'CatWISE2020 (IRSA, control returned a row): 8 of the 10 have a source within the search radius (not the two white-dwarf candidates); the CatWISE motions have errors of 23 to 129 mas/yr and decide nothing'
+  - 'Hubble Source Catalog v3 (MAST): no detections within 3.6 arcsec of any of the 10'
+  - 'Skydex position index (commit 1be0beb, 463 findings, refreshed 2026-12-12 00:12 UTC): none of the 10, nor of the two further movers, within 30 arcsec of an entry. Entries in this field (roman-j035439-492257-transient,
+    roman-pfac-sn149014, roman-wfi-lens-candidates-hendrik, roman-wfi-transients-hendrik, roman-dark-remnant-4829970416919005824) are other objects. The entry euclid-roman-edfn-white-dwarf-candidates is
+    in the northern deep field; its method is compared in the text'
+  - 'NOT CHECKED: the NOIRLab Data Lab tables (NOIRLab Source Catalog DR2, DELVE DR2, DES DR2) returned database connection errors; VizieR at CDS returned ''Page unavailable'' and its CfA mirror gave inconsistent
+    answers between repeats (DES DR2 rows once, for one object, agreeing with the DR10 position to 12 mas; white-dwarf and ultracool-dwarf catalogue cones returned no rows but their control cones were not
+    stable), so no VizieR result is claimed; a repeat of the SIMBAD cones at 23:55 UTC, extended to the two further movers, timed out; the Montreal White Dwarf Database; published lists not indexed by SIMBAD;
+    the Transient Name Server (refuses scripted requests; not relevant to stars with decade-long detections)'
+  result: None of the 10 is in SIMBAD, and none has a Gaia DR3 proper motion. One has a Gaia DR3 position. Literature not indexed by SIMBAD was not searched.
+reported_to: not yet
+---
+
+## Evidence
+- **What was done.** Positions of point sources in 96 Roman exposures of Euclid Deep Field South (program 1062; six filters F062 to F184; 2026-09-29 and 2026-10-11) were compared with the Euclid Q1 catalogue positions measured in the VIS band on 2024-09-05/06. The baseline is 2.080 years and the area with both Roman dates is 0.62 deg2. The two catalogues were tied to one frame with 20,434 compact galaxies (local tie from the nearest 60 in the same Euclid tile), so motions are relative to galaxies. Rules were written to a dated file before any Euclid-Roman displacement was computed; the amendments (A8 to A10d) are dated and say what had been seen when each was written.
+- **The baseline is short and the floor is high.** The per-axis scatter of galaxy displacements is 15 to 16 mas at VIS 20 to 21.5, 19 to 21 mas at 22 to 23 and 24 to 32 mas at 23 to 25: 7 to 15 mas/yr over 2.08 years. A 5 sigma detection needs 42 mas/yr at VIS 18 to 21, 52 at 22, 64 at 23 and 76 at 24. For comparison, the same method in COSMOS (HST 2004 to Roman 2026) has a floor of 0.3 to 1.4 mas/yr. This entry therefore lists only the fast tail.
+- **Gaia control.** 1,074 clean Gaia DR3 stars (G 17.2 to 20.9): slope 0.980 ± 0.012 in RA and 1.000 ± 0.010 in Dec, offsets +0.15 ± 0.15 and +0.55 ± 0.12 mas/yr, scatter 3.9 mas/yr per axis.
+- **Injections through the matching.** Synthetic motions given to 3,113 clean stars (24,904 trials). Recovered fraction (same pair, all cleaning rules, 5 sigma, motion within 30%): 0.02 at 20 to 30 mas/yr, 0.10 at 30 to 40, 0.38 at 40 to 50, 0.63 at 50 to 60, 0.87 at 60 to 80, 0.95 at 80 to 120, 0.94 at 120 to 200, 0.90 at 200 to 300, 0.87 at 300 to 400, 0.81 at 400 to 480, and 0.01 beyond 480 mas/yr, where the motion leaves the 1 arcsec pairing radius. By magnitude at 50 to 60 mas/yr: 0.88 (VIS 17 to 20), 0.89 (20 to 21.5), 0.72 (21.5 to 23), 0.14 (23 to 25). These fractions are for stars in the clean sample, which is 52% of the matched star-class point sources (the rule against neighbours within 1.5 arcsec removes most of the rest). None of 5,438 trials with an injected motion below 15 mas/yr reached 5 sigma.
+- **False positives at the final thresholds.** Two-epoch stage: 3 of 958 clean Gaia stars whose Gaia motion is below half their threshold reach 5 sigma (0.3%); 28 of 3,217 clean compact galaxies (0.9%); 52 of 2,830 galaxy-class objects of any size (1.8%). After the earlier-epoch tests below: 0 of these 83 false two-epoch movers pass (95% upper limit 3.5%). With about 7 false two-epoch movers expected among the 2,183 clean stars without a Gaia motion, fewer than 0.25 false entries are expected in the list (95% limit).
+- **Blind recovery of Gaia stars.** 102 Gaia DR3 stars inside the footprint have a Gaia motion above 5 times the galaxy scatter (39 mas/yr or more). 45 are brighter than G 17 and saturate in Euclid VIS. Of the 57 at G 17 or fainter, 51 are paired, 36 pass the cleaning rules and 24 are recovered at 5 sigma (0.42; 15 of 30 at G 19 or fainter). The 12 clean stars not recovered have Gaia motions of 39 to 48 mas/yr and reach 4.0 to 4.9 sigma. For the 24 recovered: difference from Gaia 5.7 mas/yr (median), 9.6 (90th percentile), 12.2 (largest); ratio of sizes 1.005.
+- **Blind recovery of SIMBAD objects.** 12 proper-motion stars, white dwarfs or brown dwarfs lie in the footprint. Four Tycho stars saturate. LEHPM 3568: (+27.6, -179.9) mas/yr here against (+32.9, -179.5). SIPS J0354-4902: (+71.2, +80.5) against (+75.2, +75.6). Gaia white-dwarf candidate Gaia DR3 4829996835261265280: (+90.9, +70.2) against (+88.3, +70.0). A second one (4830012228424129792) is measured at (-71.0, -60.9) against (-76.2, -59.4) but removed by the neighbour rule; a third (4829771641536469248, 80 mas/yr) has no local frame tie and is not measured; two GALEX white-dwarf candidates move too slowly to detect. The T7 dwarf WISEA J035231.80-491059.4 is measured at (+124.9, +39.7) ± 15 mas/yr (CatWISE: (+165, +20) ± 27) but is **not selected**: at VIS 24.3 Euclid does not classify it as a point source, and it has a neighbour within 1.5 arcsec. A search defined this way misses T dwarfs.
+- **Band test.** The first epoch is Euclid VIS and the Roman position is a six-filter mean. Redoing the whole tie with Roman positions from F062 and F087 only (inside the VIS band) changes the motions of clean stars by a median of 0.6 mas/yr with a scatter of 2.2 mas/yr per axis; the median shift is at most 1.4 mas/yr per axis in every colour bin from VIS-F158 = -1 to 4. The ten candidates change by 0.6 to 5.3 mas/yr (at most 6.5 mas/yr in any of four filter groupings, 14% of the motion).
+- **Same-band test with Euclid NISP.** NISP was observed with VIS, so it adds no date, but a centroid on the NISP Y+J+H mosaic against the Roman position gives a near-infrared to near-infrared motion. For the 27 real movers among Gaia stars it returns 1.00 of the Gaia motion (median; scatter against Gaia 6.4 and 4.4 mas/yr per axis over all 30); for the 3 Gaia stars whose VIS-Roman motion is false it returns 9 mas/yr against 64. All ten candidates keep their motion (differences 3 to 15 mas/yr; formal errors 5 to 6).
+- **Earlier epoch 1: DECam, about 2016 (Legacy Surveys DR10).** Catalogue test, written beforehand: the DR10 position must lie on the backward track. 10 of the 15 stars pass; 0 of 80 false movers among galaxies pass. The DR10 catalogue holds Gaia stars at their Gaia positions, so its result for Gaia stars is not independent; the test was therefore repeated on the pixels of the DECam coadd (Gaussian-windowed centroids, tied locally to the Roman frame). In pixels, 27 of 30 Gaia stars with 5 sigma motions are on track, and the 3 that are not are exactly the 3 with small Gaia motions; 0 of 80 galaxies are on track; all ten candidates are on track, displaced by 0.33 to 0.77 arcsec, 0.83 to 1.16 of the predicted amount.
+- **Earlier epoch 2: VISTA VHS, 2011.8 to 2012.0.** The 8 red candidates are detected (J 17.3 to 19.4, Vega). Their VHS-to-Roman motions over 14.7 to 15.0 years have errors of 2.1 to 5.6 mas/yr and differ from the two-year motions by 1.7 to 13.5 mas/yr (two-year errors are 8 to 9 mas/yr per axis). Control: for 12 Gaia stars the VHS-to-Roman motion matches Gaia to 1.8 mas/yr (median; largest 7.6), including the 3 false two-epoch movers, which come out near zero. The two white-dwarf candidates are too faint for VHS; their earlier epoch is DECam only.
+- **Gaia position.** One candidate (Roman J035632.75-485409.6) has a Gaia DR3 source without a Gaia motion (G 20.95). Its Gaia position of 2016.0 against the Roman position gives (+23.7, +39.3) mas/yr; VHS gives (+23.6, +39.1) ± 2.1; the two-year measurement is (+28.6, +37.3) ± 8.4.
+- **Two Roman dates.** They are 13 days apart; the Roman-only motion has an error of 164 mas/yr per axis and decides nothing.
+- **Pixels looked at.** For the two white-dwarf candidates and the three ambiguous objects, DECam, Euclid VIS and Roman cutouts on one grid show a single compact source, displaced in DECam in the predicted direction, with nearby galaxies in place. The lead object's three panels are shown here; the others are in the assets folder (`B57_*`, `B2_*`, `B10_*`, `B17_*`).
+
+## Measured
+- 6,285 matched star-class point sources, 3,269 after the cleaning rules, 45 with motions significant at 5 sigma: 30 with Gaia motions and 15 without.
+- **10 candidates** pass every test (table attached, with positions at each epoch, the motion from each pair of epochs, photometry and test results). Combined motions are inverse-variance means of the independent motions ending at the Roman position:
+
+| Object | VIS | VIS-F158 | motion E, N (mas/yr) | ± | total | earlier epochs | class |
+|---|---|---|---|---|---|---|---|
+| Roman J035529.39-492212.9 | 22.09 | 0.04 | -36.5, -62.9 | 5.0 | 72.7 | DECam | white-dwarf candidate |
+| Roman J035605.09-492712.5 | 22.74 | 0.06 | +23.6, +59.0 | 5.4 | 63.6 | DECam | white-dwarf candidate |
+| Roman J035338.86-492854.2 | 21.22 | 0.84 | +45.9, -10.3 | 3.0 | 47.0 | DECam, VHS | halo subdwarf or cool white dwarf |
+| Roman J035403.36-490331.8 | 21.31 | 1.02 | +17.5, -42.9 | 3.4 | 46.4 | DECam, VHS | halo subdwarf or cool white dwarf |
+| Roman J035409.23-493703.0 | 21.15 | 1.23 | +40.5, -11.2 | 2.5 | 42.0 | DECam, VHS | halo subdwarf or cool white dwarf |
+| Roman J035445.78-494200.3 | 21.37 | 1.74 | +55.5, -13.4 | 2.4 | 57.1 | DECam, VHS | M dwarf |
+| Roman J035556.40-493032.0 | 21.02 | 1.71 | +36.0, +44.2 | 2.1 | 57.0 | DECam, VHS | M dwarf |
+| Roman J035442.04-494852.8 | 20.89 | 2.06 | +45.4, +22.5 | 2.0 | 50.7 | DECam, VHS | M dwarf |
+| Roman J035632.75-485409.6 | 20.54 | 2.24 | +23.7, +39.2 | 0.3 | 45.9 | DECam, VHS, Gaia position | M dwarf |
+| Roman J035354.31-494005.0 | 21.24 | 2.46 | +17.9, +37.3 | 1.9 | 41.3 | DECam, VHS | M dwarf |
+
+- The two-year (Euclid to Roman) motions alone are 41 to 71 mas/yr with errors of 8 to 11 mas/yr per axis (5.3 to 7.4 sigma). The combined errors are formal; the DECam coadd has no single date (effective epoch 2016.3 or 2019.2 depending on the image span, measured from Gaia stars, uncertain by about 0.7 yr), which is included.
+- The six Roman magnitudes of the two white-dwarf candidates follow blackbodies of 5,100 K (5,050 to 5,175) and 4,950 K (4,875 to 5,000) to 0.03 mag.
+
+## Inferred
+- **White-dwarf candidates (2).** At their colour (Euclid VIS-J 0.24 and 0.39) a main-sequence star or subdwarf moving this fast would be unbound: staying below 600 km/s at the 3 sigma lower limit of the motion requires an absolute VIS magnitude fainter than 10.4 and 10.6. With the radius of a 0.6 solar-mass white dwarf assumed (0.0127 solar radii) the blackbody fits give 310 and 400 pc and tangential velocities of 107 and 120 km/s; about 20% farther for 0.4 and 30% nearer for 0.9 solar masses. No parallax, no spectrum.
+- **Halo subdwarf or cool white dwarf (3).** On a solar-metallicity colour-magnitude relation (absolute r from r-z, ± 1 mag) these would be at 2.1 to 3.9 kpc with 410 to 870 km/s. One magnitude fainter (metal-poor subdwarfs) gives 260 to 550 km/s; two magnitudes, 165 to 350 km/s. As cool white dwarfs (3,350 to 3,750 K blackbodies) they would be at 70 to 100 pc with 14 to 22 km/s. The data do not decide.
+- **M dwarfs (5).** r-z 2.4 to 3.2; 280 to 800 pc and 55 to 220 km/s on the same relation; the two fastest (about 190 and 220 km/s) have thick-disc or halo speeds if the relation applies.
+
+## Confidence
+That the ten move is supported for each by at least two data sets beyond the detection pair (DECam catalogue and pixels for all; NISP for all; VHS for eight; a Gaia position for one), with controls showing that the same tests reject every false two-epoch mover examined. The sizes of the motions are good to the quoted errors for the eight with VHS; for the two white-dwarf candidates they rest on Euclid, Roman and an undated DECam coadd. The classes are photometric and the weakest part: the white-dwarf argument is kinematic, and the three ambiguous objects are left ambiguous.
+
+## Left out
+- **Two more movers, not counted.** Roman J035318.39-491711.0 (61.6 mas/yr) and Roman J035511.91-491313.0 (43.3 mas/yr) failed the DR10 catalogue test as written, but pass the DECam pixel test, the NISP test and the VHS test (VHS-to-Roman (+12.5, -60.9) ± 3.0 and (+37.6, +22.2) ± 2.2 mas/yr). The catalogue test assumed the DR10 position refers to the middle of the image dates; for images spanning 7 years the Gaia stars show the effective epoch is 1.9 years later, and both objects are in that group. The rule was not changed after the fact; they are in the table with their own status.
+- **Three rejected.** Roman J035728.30-492742.5 (104 mas/yr in two epochs; static in DECam, VHS and Gaia), Roman J035335.97-491054.2 (96; static in DECam and NISP) and Roman J035419.67-485849.8 (244; no DECam or VHS source, NISP motion near zero).
+- Motions below about 40 mas/yr; motions above 480 mas/yr (no wide-radius channel was run in this field); stars brighter than VIS 17; stars within 1.5 arcsec of a neighbour (1,208 of 4,622); stars without a local galaxy tie or with an ambiguous Euclid date (8%); objects Euclid does not classify as point sources, which includes VIS-faint brown dwarfs such as the known T7.
+- CatWISE positions and motions are listed but not used (errors of 23 to 129 mas/yr; one CatWISE match is another source 2 arcsec away).
+
+## Relation to the Euclid Deep Field North entry
+`euclid-roman-edfn-white-dwarf-candidates` (another contributor) is in a different field and is not comparable number for number. It fits position, motion and parallax to 26 Euclid DR1 epochs (2023-09 to 2025-05) plus Roman, with per-object errors near 4 mas/yr and a 5 sigma threshold near 17 to 25 mas/yr; this entry has one Euclid epoch (Q1) and Roman, errors of 8 to 15 mas/yr and a threshold of 42 to 76 mas/yr, set against the galaxy scatter (at the bright end that is about 10 times the scatter of stars against Gaia, so "5 sigma" means different things in the two entries). That entry selects point_like_prob > 0.5 and excludes neighbours within 1 arcsec; this one uses 0.7 and 1.5 arcsec. Its white-dwarf tier is VIS-J < 0.5, which both white-dwarf candidates here also satisfy (0.24, 0.39); their reduced proper motions (21.4 and 21.8) fall in its range (19.0 to 22.0). It has a stacked parallax; this entry has none. Both use a Legacy Surveys catalogue position as the earlier epoch with the middle of the image dates as its epoch; in this field that assumption is wrong by 1.9 years for part of the area (measured on Gaia stars in the DECam pixels). Whether the same applies to the northern survey used there was not tested.
+
+## Open questions
+- Spectra or parallaxes for the two white-dwarf candidates and the three ambiguous objects.
+- Single-exposure DECam positions (NOIRLab Source Catalog) would give dated epochs between 2013 and 2019; the NOIRLab database did not answer when this was written.
+- Euclid DR1 epochs of this field, when public, would allow the multi-epoch fit used in the northern field.
+
+## Reproduce
+Scripts in `findings/code/roman-euclid-edfs-faint-proper-motion-candidates/`, run in order by the field B part of `run_all.sh`; rules and amendments in `RULES_preregistered_2026-12-11.txt`. Inputs: Roman program 1062 L4 per-exposure catalogues and L2 images (STScI public bucket); Euclid Q1 MER catalogue and VIS and NISP mosaics (IRSA); Legacy Surveys DR10 catalogue and coadd cutouts (Legacy Surveys viewer); VISTA VHS (ESO catalogue service); Gaia DR3 (ESA); CatWISE2020 (IRSA); SIMBAD.
+
+## Corrections
+None.
