@@ -45,6 +45,12 @@ OBS_LOCS = {
     "568": EarthLocation.from_geodetic(-155.46888 * u.deg, 19.82525 * u.deg, 4204.0 * u.m),   # CFHT (Maunakea)
     "F51": EarthLocation.from_geodetic(-156.25750 * u.deg, 20.70750 * u.deg, 3055.0 * u.m),   # Pan-STARRS 1
     "X05": EarthLocation.from_geodetic(-70.74942 * u.deg, -30.24463 * u.deg, 2647.0 * u.m),   # Vera C. Rubin Obs.
+    # ESO Paranal VST (published MPC parallax constants: lon=289.59604 deg, rho*cos(phi')=0.909953, rho*sin(phi')=-0.414324)
+    "X11": EarthLocation.from_geocentric(
+        6378137.0 * 0.909953 * math.cos(math.radians(289.59604)) * u.m,
+        6378137.0 * 0.909953 * math.sin(math.radians(289.59604)) * u.m,
+        -6378137.0 * 0.414324 * u.m,
+    ),
 }
 
 
