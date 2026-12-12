@@ -1,0 +1,229 @@
+{
+ "selection_mirror_recovery": {
+  "sector": 99,
+  "n_light_curves_looked_up": 2149786,
+  "tic_selection": {
+   "not_dwarf": 1513306,
+   "low_lat": 313818,
+   "no_radius": 240285,
+   "dwarf": 81713,
+   "header_failed": 664
+  },
+  "search_status": {
+   "ok": 81685,
+   "download_failed": 26,
+   "short": 2
+  },
+  "n_dwarfs_searched": 81685,
+  "rule_T": {
+   "real": 54,
+   "mirrored": 29,
+   "both": 2
+  },
+  "rule_T_without_depth_ceiling": {
+   "real": 129,
+   "mirrored": 53
+  },
+  "rule_S": {
+   "real": 48,
+   "mirrored": 250
+  },
+  "T_kept": 52,
+  "S_kept": 47,
+  "toi_recovery": {
+   "toi_rows_in_table": 8183,
+   "tois_on_searched_dwarfs": 74,
+   "period_0p6_8p9_all": {
+    "n": 50,
+    "period_recovered_any_sde": 30,
+    "period_recovered_sde_ge_9": 29,
+    "pass_rule_T_no_depth_ceiling_and_period": 20,
+    "pass_rule_T_and_period": 11,
+    "shallow_under_1pct": 35,
+    "shallow_pass_rule_T_and_period": 8
+   },
+   "period_0p6_8p9_not_false_positive": {
+    "n": 42,
+    "period_recovered_any_sde": 27,
+    "period_recovered_sde_ge_9": 26,
+    "pass_rule_T_no_depth_ceiling_and_period": 19,
+    "pass_rule_T_and_period": 11,
+    "shallow_under_1pct": 29,
+    "shallow_pass_rule_T_and_period": 8
+   },
+   "dispositions": {
+    "PC": 27,
+    "CP": 9,
+    "FP": 7,
+    "KP": 4,
+    "APC": 2,
+    "FA": 1
+   }
+  }
+ },
+ "rule_E": {
+  "periodic_before": 52,
+  "dropped": 0,
+  "mirrored_T_dropped_by_same_rule": 0,
+  "mirrored_T_total": 29
+ },
+ "triage": {
+  "ecl": {
+   "queue": 23,
+   "known_target": 9,
+   "known_neighbour_period_wide": 7,
+   "known_kostov2025_list": 6,
+   "known_kostov2025_neighbour": 4,
+   "excluded_nss": 2,
+   "known_neighbour_period": 1
+  },
+  "ls": {}
+ },
+ "vetting": {
+  "n_queue": 23,
+  "n_vetted": 23,
+  "n_clean": 1,
+  "fail_reasons": {
+   "V7_other_sector": 4,
+   "V2_off_target": 14,
+   "V4_neighbour_closer": 11,
+   "V7_skipped": 9,
+   "V3_halves": 5,
+   "V5_unresolved_neighbour": 9,
+   "clean": 1,
+   "V6_aperture": 2
+  }
+ },
+ "official_run": "proc_sector.sh 99 s0099 via p99_run.sh, 2026-12-11 19:50-20:03 EST: six VizieR positive controls passed before and after, kostov.csv written, 0 lookup errors",
+ "clean": [
+  "121288508"
+ ],
+ "tois_ctois_in_queue": {
+  "168281028": "TOI 6269.01 / CTOI",
+  "396794358": "TOI 3412.01",
+  "121338379": "TOI 498.01",
+  "270457662": "TOI 3434.01",
+  "290487717": "CTOI 290487717.01"
+ },
+ "all_sector_check_unlisted_leads": [
+  {
+   "tic": "121288508",
+   "qlp_sectors": "61 88 99",
+   "P": "3.027081694406192",
+   "depth": "0.011948354606591716",
+   "depth_snr": "24.1119570920389",
+   "odd_even_sigma": "1.0505086763631677",
+   "secondary_sigma": "3.0707874265800754",
+   "secondary_phase": "0.3800000000000002",
+   "per_sector": "61:13.39+-0.85 88:11.16+-0.95 99:11.06+-0.60",
+   "rp_rjup": "1.6764508634082778",
+   "ruwe": "0.90531814",
+   "grade": "not staged: radius 1.7 Rjup",
+   "trap_T14_d": "0.09000000000000001",
+   "trap_flat_fraction": "0.1",
+   "pixel_verdict": "clean",
+   "nearest_capable_sep": "27.66"
+  },
+  {
+   "tic": "53673305",
+   "qlp_sectors": "63 89 90 99 100",
+   "P": "0.9748900022065505",
+   "depth": "0.0048531233212635305",
+   "depth_snr": "58.92149553633771",
+   "odd_even_sigma": "11.241764328506871",
+   "secondary_sigma": "2.164435011108588",
+   "secondary_phase": "0.3500000000000002",
+   "per_sector": "63:5.15+-0.19 89:4.70+-0.17 90:4.98+-0.18 99:4.63+-0.17 100:4.68+-0.19",
+   "rp_rjup": "0.5878981208181947",
+   "ruwe": "2.3320553",
+   "grade": "not staged: odd/even 11.2 sigma; RUWE 2.3",
+   "trap_T14_d": "0.05",
+   "trap_flat_fraction": "0.2",
+   "pixel_verdict": "V7_other_sector",
+   "nearest_capable_sep": "15.21"
+  },
+  {
+   "tic": "60727141",
+   "qlp_sectors": "62 99",
+   "P": "2.886864409522008",
+   "depth": "0.0020312379411271397",
+   "depth_snr": "17.001650357007115",
+   "odd_even_sigma": "1.5153195028994757",
+   "secondary_sigma": "2.374745119750927",
+   "secondary_phase": "0.8300000000000006",
+   "per_sector": "62:2.08+-0.17 99:1.95+-0.16",
+   "rp_rjup": "0.7075560284539973",
+   "ruwe": "1.2187355",
+   "grade": "planet-candidate grade",
+   "trap_T14_d": "0.05",
+   "trap_flat_fraction": "0.1",
+   "pixel_verdict": "V5_unresolved_neighbour",
+   "nearest_capable_sep": "3.37"
+  },
+  {
+   "tic": "448535938",
+   "qlp_sectors": "63 90 99 100",
+   "P": "0.9418393067241531",
+   "depth": "0.010843597958270612",
+   "depth_snr": "81.0116804707148",
+   "odd_even_sigma": "0.667786273897006",
+   "secondary_sigma": "81.16126429461943",
+   "secondary_phase": "0.3300000000000002",
+   "per_sector": "63:12.11+-0.29 90:10.27+-0.25 99:10.55+-0.24 100:10.26+-0.24",
+   "rp_rjup": "1.392118732815265",
+   "ruwe": "0.9305003",
+   "grade": "not staged: secondary 81.2 sigma at phase 0.33",
+   "trap_T14_d": "0.11",
+   "trap_flat_fraction": "0.30000000000000004",
+   "pixel_verdict": "V5_unresolved_neighbour",
+   "nearest_capable_sep": "8.4"
+  }
+ ],
+ "centroid_method_control_known_TOIs_s99": {
+  "13349647": {
+   "east": 2.12,
+   "north": -1.31,
+   "err_east": 0.42,
+   "err_north": 0.4,
+   "star_east": -0.06,
+   "star_north": -0.14,
+   "events": 9
+  },
+  "158588995": {
+   "east": -3.99,
+   "north": 2.87,
+   "err_east": 0.27,
+   "err_north": 0.48,
+   "star_east": -2.61,
+   "star_north": -0.06,
+   "events": 9
+  },
+  "286099128": {
+   "east": 0.16,
+   "north": 1.78,
+   "err_east": 0.72,
+   "err_north": 0.21,
+   "star_east": -0.12,
+   "star_north": -0.22,
+   "events": 3
+  },
+  "448589187": {
+   "east": -2.24,
+   "north": -0.98,
+   "err_east": 0.78,
+   "err_north": 0.74,
+   "star_east": -0.39,
+   "star_north": 0.1,
+   "events": 5
+  },
+  "49043968": {
+   "east": -6.87,
+   "north": -15.41,
+   "err_east": 1.31,
+   "err_north": 7.53,
+   "star_east": -0.78,
+   "star_north": 0.02,
+   "events": 3
+  }
+ }
+}
