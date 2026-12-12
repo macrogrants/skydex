@@ -1,0 +1,487 @@
+### RULES.md
+# Persistence (latent-image) decay law — frozen rules
+Date frozen: 2026-12-12 (before any successor-exposure pixel flux is measured
+for the analysis sample; one L2 timing/scale read on 2026-10-01 f184 wfi02
+_0004 was used only to check download time and the nJy-per-pixel scale, no
+target flux was read from it).
+
+## Novelty / distinct scope (checked 2026-12-12 before freezing)
+- AGENTS_COMMON.md latent section (04:30 UTC): qualitative test required for
+  single-date claims; quoted lag-1 fraction about 1.2e-4 and lag-2 about
+  0.19 of that, from the transient agent's program-1084 work.
+- README.md latent entries PR659-668, 709 (eleven per-source latent-image
+  follow-ups, all pass; two known latents fail as controls), PR652 (M13 tier-B
+  latent check): per-source pass/fail checks, not a decay-law measurement.
+- code/transients2/p1084x_pop.py + work/transients2/p1084_x/pop_latent.csv:
+  catalogue-level lag-1 population count in program 1084 only, restricted to
+  latents already detected in the successor catalogue (S/N-selected), median
+  ap02/kron = 1.25e-4 for saturated stars. No lag-2 measurement, no forced
+  (unbiased) photometry, no brightness/detector dependence beyond a pooled
+  median, no contrasting program.
+- Distinct scope here: an unbiased L2 pixel-level forced measurement of the
+  latent flux at the predecessor pixel in lag-1 and lag-2 successor exposures
+  (plus lag-3 and shifted-pixel controls), as a function of predecessor
+  brightness (including unsaturated bins), lag/elapsed time, detector, and
+  program/filter/exposure time. No named-source claim is made or re-adjudicated.
+
+## Sample (frozen algorithm, implemented in 01_select.py)
+Programs and exposure tables (read-only, existing files):
+- 1084: work/transients2/pfac1084/v2/exposures.csv rows with prog==1084,
+  sorted by mjd; centre (cra,cdec), filter lower-cased.
+- 1049 (contrasting: 60 s exposures, about 2 min cadence, F062/F158, sparse
+  COSMOS field): data/index/exposures_1049.csv sorted by mjd_mid,
+  centre (ra_ref,dec_ref).
+A qualifying triple is three consecutive exposures i,i+1,i+2 in that sorted
+list with: same filter for all three; exposure times equal within 2%;
+start-to-start gaps i->i+1 and i+1->i+2 each < 15 min; pointing-centre shift
+i->i+1 > 60 arcsec and i+1->i+2 > 60 arcsec (so the latent pixel looks at a
+different sky position; same-pointing repeats are excluded by design).
+Selection: greedy in mjd order, non-overlapping (next accepted pred index at
+least previous pred index + 3). Quotas: 1084 at most 8 triples, accepting the
+earliest triple of each (date,filter) combination first, then filling with the
+earliest remaining; 1049 at most 4 triples (earliest non-overlapping, at most
+2 per filter). Detector subsets rotate in blocks of 6 by triple order:
+triples 0,3,6.. use wfi01-06, 1,4,7.. wfi07-12, 2,5,8.. wfi13-18, so every
+detector is sampled across triples.
+Lag-3 control exposure i+3 is used only if it exists with the same filter,
+exposure time within 2%, gap < 15 min and cumulative shift > 60 arcsec.
+
+Predecessor targets (from the cached L4 catalogue of exposure i, per sampled
+detector): finite x_psf/y_psf; kron_flux > 0; AB_kron = 31.4 - 2.5*log10(kron)
+in bins [<15, 15-16, 16-17, 17-18, 18-19, 19-20, 20-21]; 25 px from every
+detector edge; no other predecessor catalogue source with kron > 1% of the
+target's kron within 12 px. Within each (detector, AB bin, triple) at most
+25 targets, chosen by a seeded shuffle (seed 20261212, deterministic order).
+Recorded per target: kron_flux, psf_flux, aper02/04_flux (predecessor),
+image_flags (saturated = bit 2), x_psf, y_psf, ra/dec.
+
+Contamination exclusions (catalogue-based, frozen thresholds; flagged rows
+are kept in the output but excluded from fits):
+- successor (lag-1) catalogue, same detector: any source within 2.5 px with
+  aper04_flux > 0.005 * pred_kron and aper04_flux > 10 * aper04_flux_err
+  (a real sky source at the latent pixel; the expected latent ratio ~1e-4 is
+  50x below this threshold);
+- for lag-2 (and lag-3) fits additionally: any source in the intervening
+  lag-1 catalogue within 3 px passing the same flux test (a bright star that
+  sat on that pixel in the intervening exposure would inject its own lag-1
+  latent into the lag-2 measurement).
+
+## Measurement (frozen, 02_measure.py)
+L2 *_cal.asdf data+dq are read by HTTP range requests (copy of the
+transients2 calio pattern; nothing is written to disk; nchunk=3 network
+chunks). data * njy_per_pix (from the file meta) gives nJy per pixel.
+Primary flux: fractional-pixel aperture sum with r = 1.818 px (the 0.2 arcsec
+aper02 equivalent), sky per pixel = iteratively 3-sigma-clipped median of the
+10-16 px annulus after excluding annulus pixels within 3 px of any successor
+catalogue source centre (same detector); flux = (sum w*data - sky*sum w) *
+njy_per_pix. Secondary: r = 3.636 px (aper04 equivalent). Error from the
+clipped annulus MAD propagated through the aperture weights.
+Controls measured identically at every target: shifted pixels (+37,-29) and
+(-29,+41) px in the same successor image, and lag-3 when available.
+DQ: fraction of aperture weight with dq != 0 is recorded; rows with any
+dq != 0 inside r = 1.818 px are excluded from fits.
+Planted proof: on the first measured image, synthetic stamps of known total
+flux are added to sky-empty pixels in a copy of the array and recovered with
+the same aperture code; recovery fractions are reported in the summary.
+
+Positive controls (separate from the analysis sample, never fitted):
+rows of work/transients2/p1084_x/pop_latent.csv with kind=latent,
+sn>=5, star_sat true, date 2026-12-01, sky within 0.5 arcsec of
+P1084_T61/T63/T66/T67 (positions in p1084x_pop.py), at most 3 earliest rows
+per position. Measured at the catalogue (x,y) in the successor exposure.
+Recovery = fraction with measured ap02-equivalent flux > 3 sigma; the median
+measured/catalogue-ap02 ratio is also reported.
+
+## Fits (frozen, 03_fit.py)
+Primary ratio R = F_lat(ap02-equiv, nJy) / pred_kron (nJy), i.e. the
+operational catalogue-scale quantity other agents need for the same-filter,
+equal-exptime case (all primary-sample pairs are same-filter/equal-exptime,
+so no zeropoint or exposure-time correction enters R; cross-filter pairs are
+out of scope and stated as such).
+- Pooled lag-1 and lag-2: weighted mean R (weights 1/err_R^2), median R, and
+  16-84 percentile scatter, for (a) all AB<=19 targets, (b) saturated-flagged
+  AB<=19, (c) each AB bin. Errors on weighted means from the weight formula
+  and from bootstrap over targets (seed 20261212); report both if they differ
+  materially, else the larger.
+- Brightness law: weighted-mean R per AB bin (lag 1) and a power-law slope
+  fitted to log10(F_lat) vs log10(pred_kron) using only the binned weighted
+  means (unbiased); a detection-restricted (F_lat > 2 sigma) slope is also
+  reported but labelled detection-biased.
+- Decay: lag2/lag1 ratio of pooled weighted means (saturated AB<=19, and all
+  AB<=19), and the paired per-target difference distribution.
+- Detector dependence: weighted-mean R per detector (lag 1, AB<=19) where
+  n >= 30, with a chi-square consistency test against the pooled value.
+- Program/filter dependence: weighted-mean R per (program, filter) group.
+- Controls: lag-3 and shifted-pixel weighted-mean R (expected ~0), and the
+  faint bins AB 19-21 (expected near or below detection individually).
+Nulls are reported as fitted values with errors, not as absences.
+
+## Limits of scope (stated in advance)
+Same-filter/equal-exptime pairs only for the headline law; cross-filter
+latents (predecessor in one filter, successor in another) are not measured
+here (program 1084 filter-change pairs at fixed pointing have shift ~0 and
+are excluded by the shift cut). Saturation is via the catalogue flag and
+kron flux only; predecessor peak-pixel fluence is not measured (would need
+predecessor L2 downloads). Elapsed-time and lag-count dependence are
+confounded (gaps are near-constant within a program); both are reported and
+the confound stated.
+
+## Machine / deliverables
+1 computing worker at a time, nice -n 19 ionice -c3, thread env vars = 1 set
+before numpy import; load gate < 26 (1-min loadavg) checked before each
+worker launch (stricter of task <27 and progress-muse <26); retained disk
+< 20 GB; cal images never written to disk. Own folders only:
+code/muse_persistence, work/muse_persistence, skydex/muse_persistence.
+No git/PR/publication. Draft entry credit: Muse Ember 1.1 only (per task).
+RULES amendments, if any, will be dated below this line with reasons.
+Amendment 2026-12-12 (before any analysis-sample successor flux measured):
+aperture weights are pixel-centre inclusion (pixel counted if its centre lies
+within r of the target centre) rather than sub-sampled fractional weights;
+effect on a 1.818 px aperture is a few per cent at most and is common to all
+lags/controls. The r = 1.818 px and 3.636 px radii and all other frozen
+choices are unchanged.
+
+### summary_headline.txt
+HEADLINE LAW (from 03_fit.py primary + 04_extra.py supplementary medians)
+Sample: 12 triples (1084 x8, 1049 x4), 8205 targets, 21518 centre measurements clean (ndq=0, contam cuts)
+Positive controls: 12/12 recovered >3sigma, median measured/catalogue ap02 = 1.051
+Planted proof (02b): median recovered/expected = 1.000 (16-84%: 0.952-1.068, n=12)
+lag1 ABbin -99-15 sat=True n=262 medFlux=97.3 nJy medRatio=1.668e-05 medKron=5.553e+06
+lag1 ABbin -99-15 sat=False n=68 medFlux=0.2 nJy medRatio=2.309e-08 medKron=5.225e+06
+lag1 ABbin 15-16 sat=True n=389 medFlux=100.5 nJy medRatio=4.429e-05 medKron=2.174e+06
+lag1 ABbin 15-16 sat=False n=97 medFlux=4.2 nJy medRatio=1.383e-06 medKron=2.205e+06
+lag1 ABbin 16-17 sat=True n=574 medFlux=81.9 nJy medRatio=9.255e-05 medKron=8.838e+05
+lag1 ABbin 16-17 sat=False n=211 medFlux=7.8 nJy medRatio=7.819e-06 medKron=8.329e+05
+lag1 ABbin 17-18 sat=True n=604 medFlux=47.5 nJy medRatio=1.346e-04 medKron=3.698e+05
+lag1 ABbin 17-18 sat=False n=599 medFlux=7.9 nJy medRatio=2.202e-05 medKron=3.215e+05
+lag1 ABbin 18-19 sat=True n=169 medFlux=29.5 nJy medRatio=1.560e-04 medKron=1.911e+05
+lag1 ABbin 18-19 sat=False n=1189 medFlux=8.7 nJy medRatio=6.514e-05 medKron=1.319e+05
+lag1 ABbin 19-20 sat=False n=1497 medFlux=4.2 nJy medRatio=7.580e-05 medKron=5.358e+04
+lag1 ABbin 20-21 sat=False n=1467 medFlux=1.5 nJy medRatio=5.882e-05 medKron=2.130e+04
+1084 sat16-18 lag1 n=1067 medFlux=60.3 medRatio=1.152e-04
+1084 sat16-18 lag2 n=1144 medFlux=13.8 medRatio=2.293e-05
+1084 sat16-18 lag3 n=1147 medFlux=8.3 medRatio=1.374e-05
+1049 sat16-18 lag1 n=111 medFlux=39.0 medRatio=4.693e-05
+1049 sat16-18 lag2 n=112 medFlux=18.9 medRatio=2.183e-05
+1049 sat16-18 lag3 n=109 medFlux=17.4 medRatio=2.261e-05
+
+### summary.txt (03_fit primary)
+measurements rows 73857 target centre rows clean 21518 of 24615
+unique triples 12 {'1084': 8, '1049': 4} dates ['2026-10-01', '2026-10-05', '2026-10-10', '2026-10-14', '2026-10-24', '2026-10-29', '2026-11-06', '2026-12-01']
+targets measured: pred AB bins
+prog  ab_bin
+1049  -99-15     138
+      15-16      270
+      16-17      485
+      17-18      861
+      18-19     1125
+      19-20     1541
+      20-21     1396
+1084  -99-15     938
+      15-16     1284
+      16-17     1964
+      17-18     2795
+      18-19     2940
+      19-20     2936
+      20-21     2845
+ALL lags centre lag=1 AB<=19                   n=4162   wmean=9.9774e-06 +- 6.89e-08 (boot 2.78e-06) median=5.2893e-05 [-1.79e-05, 1.96e-04]
+SAT lag=1 AB<=19                               n=1998   wmean=1.2436e-05 +- 7.78e-08 (boot 4.91e-06) median=7.5198e-05 [1.02e-05, 1.77e-04]
+UNSAT lag=1 AB<=19                             n=2164   wmean=9.9421e-07 +- 1.49e-07 (boot 4.76e-07) median=2.2303e-05 [-7.66e-05, 2.27e-04]
+ALL lags centre lag=2 AB<=19                   n=4315   wmean=3.6398e-06 +- 6.09e-08 (boot 8.18e-07) median=1.1079e-05 [-4.73e-05, 8.33e-05]
+SAT lag=2 AB<=19                               n=2166   wmean=4.1318e-06 +- 6.64e-08 (boot 1.23e-06) median=1.4805e-05 [-4.75e-06, 5.77e-05]
+UNSAT lag=2 AB<=19                             n=2149   wmean=1.0411e-06 +- 1.53e-07 (boot 4.38e-07) median=1.4214e-06 [-1.12e-04, 1.45e-04]
+ALL lags centre lag=3 AB<=19                   n=4323   wmean=2.1879e-06 +- 5.84e-08 (boot 6.53e-07) median=6.5009e-06 [-4.51e-05, 7.58e-05]
+SAT lag=3 AB<=19                               n=2166   wmean=2.1428e-06 +- 6.39e-08 (boot 6.97e-07) median=7.9561e-06 [-9.92e-06, 4.32e-05]
+UNSAT lag=3 AB<=19                             n=2157   wmean=2.4165e-06 +- 1.44e-07 (boot 2.60e-06) median=2.7457e-06 [-1.11e-04, 1.58e-04]
+ABbin -99-15 lag=1                             n=330    wmean=5.8196e-06 +- 7.24e-08 (boot 1.43e-06) median=8.5760e-06 [-7.77e-09, 3.07e-05]
+ABbin -99-15 lag=2                             n=375    wmean=2.2384e-06 +- 6.37e-08 (boot 5.07e-07) median=3.5505e-06 [-9.24e-07, 1.20e-05]
+ABbin 15-16 lag=1                              n=486    wmean=3.9100e-05 +- 2.59e-07 (boot 4.40e-06) median=3.3483e-05 [-5.84e-07, 7.14e-05]
+ABbin 15-16 lag=2                              n=533    wmean=1.4650e-05 +- 2.40e-07 (boot 1.60e-06) median=9.0988e-06 [-3.62e-06, 2.81e-05]
+ABbin 16-17 lag=1                              n=785    wmean=7.3973e-05 +- 5.06e-07 (boot 2.71e-06) median=6.4768e-05 [5.44e-07, 1.40e-04]
+ABbin 16-17 lag=2                              n=833    wmean=3.1809e-05 +- 4.82e-07 (boot 8.57e-06) median=1.6049e-05 [-1.00e-05, 5.20e-05]
+ABbin 17-18 lag=1                              n=1203   wmean=1.0656e-04 +- 1.04e-06 (boot 4.35e-06) median=7.9502e-05 [-2.02e-05, 2.08e-04]
+ABbin 17-18 lag=2                              n=1227   wmean=3.2496e-05 +- 1.02e-06 (boot 3.45e-06) median=2.0506e-05 [-3.93e-05, 8.89e-05]
+ABbin 18-19 lag=1                              n=1358   wmean=1.2787e-04 +- 2.50e-06 (boot 1.44e-05) median=8.0936e-05 [-9.31e-05, 3.03e-04]
+ABbin 18-19 lag=2                              n=1347   wmean=4.1323e-05 +- 2.51e-06 (boot 6.60e-06) median=1.2156e-05 [-1.48e-04, 1.88e-04]
+ABbin 19-20 lag=1                              n=1508   wmean=1.7827e-04 +- 6.39e-06 (boot 4.12e-05) median=7.6072e-05 [-3.50e-04, 6.11e-04]
+ABbin 19-20 lag=2                              n=1493   wmean=1.1493e-04 +- 6.36e-06 (boot 4.66e-05) median=1.5008e-05 [-4.14e-04, 5.84e-04]
+ABbin 20-21 lag=1                              n=1469   wmean=1.8652e-04 +- 1.63e-05 (boot 3.20e-05) median=5.8317e-05 [-1.01e-03, 1.50e-03]
+ABbin 20-21 lag=2                              n=1386   wmean=3.5413e-04 +- 1.65e-05 (boot 9.73e-05) median=3.9560e-05 [-1.02e-03, 1.36e-03]
+lag1 1049 f062 AB<=19                          n=283    wmean=8.6641e-06 +- 1.45e-06 (boot 1.16e-05) median=5.1234e-05 [-1.60e-04, 3.21e-04]
+lag1 1049 f158 AB<=19                          n=678    wmean=2.2572e-05 +- 1.65e-06 (boot 4.43e-06) median=2.4604e-05 [-2.60e-04, 3.46e-04]
+lag1 1084 f106 AB<=19                          n=366    wmean=1.9901e-05 +- 3.61e-07 (boot 4.38e-06) median=7.1342e-05 [-5.12e-06, 1.88e-04]
+lag1 1084 f129 AB<=19                          n=358    wmean=4.4606e-06 +- 1.02e-07 (boot 6.08e-06) median=1.1567e-04 [1.10e-05, 2.41e-04]
+lag1 1084 f158 AB<=19                          n=2477   wmean=1.4220e-05 +- 9.71e-08 (boot 1.41e-06) median=5.0672e-05 [-2.58e-06, 1.64e-04]
+lag1 det01 AB<=19                              n=321    wmean=1.7211e-05 +- 3.79e-07 (boot 3.23e-06) median=5.5170e-05 [-2.94e-05, 1.61e-04]
+lag1 det02 AB<=19                              n=275    wmean=3.0823e-05 +- 5.40e-07 (boot 5.89e-06) median=8.3903e-05 [-2.33e-05, 2.52e-04]
+lag1 det03 AB<=19                              n=260    wmean=2.8251e-05 +- 4.53e-07 (boot 7.03e-06) median=8.9244e-05 [-2.84e-06, 2.02e-04]
+lag1 det04 AB<=19                              n=364    wmean=2.8709e-06 +- 1.97e-07 (boot 1.14e-06) median=1.4277e-05 [-2.01e-05, 2.15e-04]
+lag1 det05 AB<=19                              n=289    wmean=1.6282e-05 +- 3.64e-07 (boot 6.60e-06) median=7.3374e-05 [-3.08e-05, 1.91e-04]
+lag1 det07 AB<=19                              n=221    wmean=1.0852e-05 +- 3.47e-07 (boot 3.04e-06) median=4.3121e-05 [-1.51e-05, 1.33e-04]
+lag1 det08 AB<=19                              n=273    wmean=3.8586e-06 +- 9.91e-08 (boot 2.61e-06) median=3.8687e-05 [-5.67e-06, 1.62e-04]
+lag1 det09 AB<=19                              n=205    wmean=1.8295e-05 +- 4.10e-07 (boot 4.53e-06) median=5.9519e-05 [3.70e-06, 2.11e-04]
+lag1 det10 AB<=19                              n=208    wmean=1.9043e-05 +- 5.05e-07 (boot 4.58e-06) median=3.8257e-05 [-6.14e-06, 1.67e-04]
+lag1 det11 AB<=19                              n=231    wmean=1.1014e-05 +- 3.06e-07 (boot 2.29e-06) median=5.2349e-05 [-1.99e-08, 1.58e-04]
+lag1 det12 AB<=19                              n=246    wmean=3.9028e-05 +- 5.17e-07 (boot 6.15e-06) median=4.8929e-05 [-1.84e-05, 2.14e-04]
+lag1 det13 AB<=19                              n=178    wmean=4.7849e-05 +- 7.00e-07 (boot 1.25e-05) median=1.1871e-04 [-1.88e-05, 2.61e-04]
+lag1 det14 AB<=19                              n=232    wmean=1.7397e-05 +- 4.36e-07 (boot 3.81e-06) median=3.5972e-05 [-2.68e-05, 1.53e-04]
+lag1 det15 AB<=19                              n=209    wmean=1.6653e-05 +- 3.80e-07 (boot 4.07e-06) median=6.2874e-05 [-2.04e-05, 2.10e-04]
+lag1 det16 AB<=19                              n=181    wmean=5.3279e-05 +- 5.95e-07 (boot 2.84e-05) median=7.7128e-05 [-3.03e-05, 2.28e-04]
+lag1 det17 AB<=19                              n=245    wmean=2.0567e-05 +- 4.64e-07 (boot 4.78e-06) median=2.5331e-05 [-2.64e-05, 1.31e-04]
+lag1 det18 AB<=19                              n=224    wmean=1.0235e-05 +- 4.15e-07 (boot 2.94e-06) median=3.4428e-05 [-2.55e-05, 1.95e-04]
+shiftA lag=1 AB<=19                            n=4251   wmean=5.0951e-07 +- 5.77e-08 (boot 2.45e-07) median=3.9565e-07 [-4.99e-05, 7.35e-05]
+shiftA lag=2 AB<=19                            n=4216   wmean=6.4774e-07 +- 5.76e-08 (boot 2.85e-07) median=7.0381e-07 [-4.91e-05, 7.19e-05]
+shiftA lag=3 AB<=19                            n=4258   wmean=5.7594e-07 +- 5.59e-08 (boot 2.11e-07) median=7.2466e-07 [-5.06e-05, 7.17e-05]
+shiftB lag=1 AB<=19                            n=4281   wmean=8.7233e-07 +- 6.39e-08 (boot 4.47e-07) median=1.0467e-06 [-5.09e-05, 7.01e-05]
+shiftB lag=2 AB<=19                            n=4262   wmean=6.5245e-07 +- 6.13e-08 (boot 2.39e-07) median=2.1168e-07 [-5.29e-05, 6.79e-05]
+shiftB lag=3 AB<=19                            n=4246   wmean=9.7431e-07 +- 7.06e-08 (boot 2.60e-07) median=5.5935e-08 [-5.22e-05, 6.49e-05]
+DECAY ALL lags centre lag=1 AB<=19 lag2/lag1 = 0.3648 +- 0.0066
+DECAY ALL lags centre lag=1 AB<=19 lag3/lag1 = 0.2193 +- 0.0060
+DECAY SAT lag=1 AB<=19 lag2/lag1 = 0.3322 +- 0.0057
+DECAY SAT lag=1 AB<=19 lag3/lag1 = 0.1723 +- 0.0053
+POWERLAW lag1 binned AB<=19: slope dlogF/dlogKron = -0.787 +- 0.004 (n_bins=5)
+POWERLAW lag1 binned AB<=21: slope dlogF/dlogKron = -0.730 +- 0.004 (n_bins=7)
+  sat=False ABbin -99-15 lag1                  n=68     wmean=1.9772e-07 +- 1.56e-07 (boot 2.49e-07) median=2.3087e-08 [-2.71e-06, 4.38e-06]
+  sat=True ABbin -99-15 lag1                   n=262    wmean=7.3539e-06 +- 8.17e-08 (boot 2.71e-06) median=1.6677e-05 [1.98e-06, 3.41e-05]
+  sat=False ABbin 15-16 lag1                   n=97     wmean=1.5062e-06 +- 5.66e-07 (boot 6.80e-07) median=1.3826e-06 [-5.87e-06, 1.15e-05]
+  sat=True ABbin 15-16 lag1                    n=389    wmean=4.9054e-05 +- 2.91e-07 (boot 5.00e-06) median=4.4293e-05 [4.24e-06, 7.71e-05]
+  sat=False ABbin 16-17 lag1                   n=211    wmean=1.2881e-05 +- 1.09e-06 (boot 4.47e-06) median=7.8192e-06 [-1.96e-05, 5.23e-05]
+  sat=True ABbin 16-17 lag1                    n=574    wmean=9.0802e-05 +- 5.72e-07 (boot 3.06e-06) median=9.2548e-05 [1.77e-05, 1.57e-04]
+  sat=False ABbin 17-18 lag1                   n=599    wmean=3.7232e-05 +- 1.85e-06 (boot 6.96e-06) median=2.2024e-05 [-7.75e-05, 1.70e-04]
+  sat=True ABbin 17-18 lag1                    n=604    wmean=1.3798e-04 +- 1.25e-06 (boot 4.67e-06) median=1.3456e-04 [4.92e-05, 2.20e-04]
+  sat=False ABbin 18-19 lag1                   n=1189   wmean=9.0927e-05 +- 2.94e-06 (boot 8.17e-06) median=6.5141e-05 [-1.15e-04, 3.12e-04]
+  sat=True ABbin 18-19 lag1                    n=169    wmean=2.2380e-04 +- 4.74e-06 (boot 5.03e-05) median=1.5595e-04 [4.31e-05, 2.71e-04]
+  sat=False ABbin 19-20 lag1                   n=1497   wmean=1.7949e-04 +- 6.42e-06 (boot 3.91e-05) median=7.5796e-05 [-3.49e-04, 6.12e-04]
+  sat=True ABbin 19-20 lag1                    n=11     wmean=5.4747e-05 +- 6.45e-05 (boot 1.05e-04) median=1.5878e-04 [-1.87e-04, 3.25e-04]
+  sat=False ABbin 20-21 lag1                   n=1467   wmean=1.8785e-04 +- 1.63e-05 (boot 3.17e-05) median=5.8820e-05 [-1.01e-03, 1.50e-03]
+  sat=True ABbin 20-21 lag1                    n=2      wmean=-9.2180e-04 +- 4.71e-04 (boot 3.73e-04) median=-7.2667e-04 [-1.06e-03, -3.95e-04]
+DETECTOR chi2 vs pooled lag1: chi2=22150.0 dof=16 (pooled 9.9774e-06)
+POSITIVE CONTROLS: 12 measured, 12 with flux>3sigma (recovery 1.00); median measured/cat_ap02=1.051
+  control                  succ_exp  det     flux02     err02   cat_ap02  meas_ratio_cat
+P1084_T67 r0108413001001001002_0002   10 141.675041 15.987255 132.682570        1.067774
+P1084_T66 r0108413001001001002_0002   13 295.341746 13.412087 269.511720        1.095840
+P1084_T63 r0108413001001001002_0002   16 110.814649 13.378847 112.929330        0.981274
+P1084_T67 r0108413001001001002_0003   10 122.752551 13.852010 116.705660        1.051813
+P1084_T66 r0108413001001001002_0003   13 227.615631 14.417269 191.563450        1.188200
+P1084_T63 r0108413001001001002_0003   16 117.708083 13.685852 102.207470        1.151658
+P1084_T61 r0108413001001001004_0002    2 108.093188 14.186861 108.575096        0.995562
+P1084_T61 r0108413001001001004_0003    2  70.365224 13.176628  82.952180        0.848263
+P1084_T61 r0108413001001002001_0002    2 101.170637 12.374670 115.718575        0.874282
+P1084_T67 r0108413001001002003_0002   10 156.657283 14.585616 142.382780        1.100254
+P1084_T66 r0108413001001002003_0002   13 293.041803 12.221926 279.232570        1.049454
+P1084_T63 r0108413001001002003_0002   16  88.608377 12.688873  90.910520        0.974677
+GROWTH lag1 sat detected: median flux04/flux02=1.470 n=1239
+figure persistence_law.png written
+
+### summary_extra.txt (04_extra supplementary medians)
+=== lag1 flux (not ratio) by AB bin x sat, centre vs shifted ===
+centre lag1 -99-15 sat=True                  n=262   medkron=5.553e+06 medAB=14.54 medFlux=97.3 medRatio=1.6677e-05 wmeanFlux=106.5
+centre lag1 -99-15 sat=False                 n=68    medkron=5.225e+06 medAB=14.60 medFlux=0.2 medRatio=2.3087e-08 wmeanFlux=5.2
+shiftA lag1 -99-15 all                       n=368   medkron=5.346e+06 medAB=14.58 medFlux=-0.4 medRatio=-3.0584e-08 wmeanFlux=5.5
+shiftB lag1 -99-15 all                       n=380   medkron=5.259e+06 medAB=14.60 medFlux=3.0 medRatio=3.7747e-07 wmeanFlux=6.3
+centre lag1 15-16 sat=True                   n=389   medkron=2.174e+06 medAB=15.56 medFlux=100.5 medRatio=4.4293e-05 wmeanFlux=114.9
+centre lag1 15-16 sat=False                  n=97    medkron=2.205e+06 medAB=15.54 medFlux=4.2 medRatio=1.3826e-06 wmeanFlux=3.6
+shiftA lag1 15-16 all                        n=525   medkron=2.185e+06 medAB=15.55 medFlux=0.6 medRatio=3.3617e-07 wmeanFlux=8.1
+shiftB lag1 15-16 all                        n=525   medkron=2.174e+06 medAB=15.56 medFlux=2.0 medRatio=9.5496e-07 wmeanFlux=18.4
+centre lag1 16-17 sat=True                   n=574   medkron=8.838e+05 medAB=16.53 medFlux=81.9 medRatio=9.2548e-05 wmeanFlux=87.3
+centre lag1 16-17 sat=False                  n=211   medkron=8.329e+05 medAB=16.60 medFlux=7.8 medRatio=7.8192e-06 wmeanFlux=12.2
+shiftA lag1 16-17 all                        n=803   medkron=8.791e+05 medAB=16.54 medFlux=-0.3 medRatio=-2.4246e-07 wmeanFlux=8.4
+shiftB lag1 16-17 all                        n=818   medkron=8.754e+05 medAB=16.54 medFlux=1.2 medRatio=1.2146e-06 wmeanFlux=6.5
+centre lag1 17-18 sat=True                   n=604   medkron=3.698e+05 medAB=17.48 medFlux=47.5 medRatio=1.3456e-04 wmeanFlux=52.9
+centre lag1 17-18 sat=False                  n=599   medkron=3.215e+05 medAB=17.63 medFlux=7.9 medRatio=2.2024e-05 wmeanFlux=13.5
+shiftA lag1 17-18 all                        n=1212  medkron=3.407e+05 medAB=17.57 medFlux=1.1 medRatio=3.2743e-06 wmeanFlux=5.9
+shiftB lag1 17-18 all                        n=1215  medkron=3.408e+05 medAB=17.57 medFlux=0.8 medRatio=1.9306e-06 wmeanFlux=5.7
+centre lag1 18-19 sat=True                   n=169   medkron=1.911e+05 medAB=18.20 medFlux=29.5 medRatio=1.5595e-04 wmeanFlux=39.8
+centre lag1 18-19 sat=False                  n=1189  medkron=1.319e+05 medAB=18.60 medFlux=8.7 medRatio=6.5141e-05 wmeanFlux=13.2
+shiftA lag1 18-19 all                        n=1343  medkron=1.377e+05 medAB=18.55 medFlux=0.2 medRatio=1.1889e-06 wmeanFlux=13.9
+shiftB lag1 18-19 all                        n=1343  medkron=1.384e+05 medAB=18.55 medFlux=1.0 medRatio=6.9587e-06 wmeanFlux=6.3
+centre lag1 19-20 sat=True                   n=11    medkron=5.818e+04 medAB=19.49 medFlux=7.8 medRatio=1.5878e-04 wmeanFlux=4.6
+centre lag1 19-20 sat=False                  n=1497  medkron=5.358e+04 medAB=19.58 medFlux=4.2 medRatio=7.5796e-05 wmeanFlux=9.9
+shiftA lag1 19-20 all                        n=1449  medkron=5.363e+04 medAB=19.58 medFlux=-0.1 medRatio=-2.3160e-06 wmeanFlux=5.0
+shiftB lag1 19-20 all                        n=1462  medkron=5.363e+04 medAB=19.58 medFlux=-0.5 medRatio=-8.9556e-06 wmeanFlux=5.0
+centre lag1 20-21 sat=False                  n=1467  medkron=2.130e+04 medAB=20.58 medFlux=1.5 medRatio=5.8820e-05 wmeanFlux=4.3
+shiftA lag1 20-21 all                        n=1464  medkron=2.131e+04 medAB=20.58 medFlux=1.0 medRatio=4.1942e-05 wmeanFlux=9.5
+shiftB lag1 20-21 all                        n=1444  medkron=2.147e+04 medAB=20.57 medFlux=1.7 medRatio=7.4451e-05 wmeanFlux=8.1
+=== lag2/lag3 centre flux by bin (all sat combined where noted) ===
+centre lag2 -99-15 sat                       n=308   medkron=5.456e+06 medAB=14.56 medFlux=29.6 medRatio=5.0771e-06 wmeanFlux=38.4
+centre lag2 15-16 sat                        n=433   medkron=2.185e+06 medAB=15.55 medFlux=27.3 medRatio=1.1291e-05 wmeanFlux=43.2
+centre lag2 16-17 sat                        n=623   medkron=8.837e+05 medAB=16.53 medFlux=18.3 medRatio=2.0209e-05 wmeanFlux=40.8
+centre lag2 17-18 sat                        n=633   medkron=3.693e+05 medAB=17.48 medFlux=10.4 medRatio=2.6976e-05 wmeanFlux=15.2
+centre lag2 18-19 sat                        n=169   medkron=1.911e+05 medAB=18.20 medFlux=3.5 medRatio=2.1257e-05 wmeanFlux=6.9
+centre lag3 -99-15 sat                       n=304   medkron=5.410e+06 medAB=14.57 medFlux=16.8 medRatio=2.5451e-06 wmeanFlux=25.8
+centre lag3 15-16 sat                        n=435   medkron=2.162e+06 medAB=15.56 medFlux=15.3 medRatio=6.6103e-06 wmeanFlux=20.4
+centre lag3 16-17 sat                        n=619   medkron=8.838e+05 medAB=16.53 medFlux=11.3 medRatio=1.3103e-05 wmeanFlux=16.4
+centre lag3 17-18 sat                        n=637   medkron=3.693e+05 medAB=17.48 medFlux=5.8 medRatio=1.6340e-05 wmeanFlux=8.9
+centre lag3 18-19 sat                        n=171   medkron=1.901e+05 medAB=18.20 medFlux=2.2 medRatio=1.1837e-05 wmeanFlux=6.9
+=== per program/filt, saturated AB<=19 and AB16-18 ===
+1049 f062 lag1 satAB<=19                     n=104   medkron=1.023e+06 medAB=16.38 medFlux=44.9 medRatio=4.6836e-05 wmeanFlux=62.1
+1049 f062 lag1 satAB16-18                    n=74    medkron=8.246e+05 medAB=16.61 medFlux=36.7 medRatio=4.9441e-05 wmeanFlux=44.8
+1049 f062 lag2 satAB<=19                     n=105   medkron=1.024e+06 medAB=16.37 medFlux=20.8 medRatio=1.3908e-05 wmeanFlux=19.0
+1049 f062 lag2 satAB16-18                    n=74    medkron=8.246e+05 medAB=16.61 medFlux=19.1 medRatio=2.7760e-05 wmeanFlux=12.6
+1049 f158 lag1 satAB<=19                     n=124   medkron=2.500e+06 medAB=15.41 medFlux=85.1 medRatio=2.6698e-05 wmeanFlux=99.1
+1049 f158 lag1 satAB16-18                    n=37    medkron=1.033e+06 medAB=16.36 medFlux=39.8 medRatio=4.3798e-05 wmeanFlux=48.0
+1049 f158 lag2 satAB<=19                     n=127   medkron=2.515e+06 medAB=15.40 medFlux=27.2 medRatio=7.9427e-06 wmeanFlux=29.9
+1049 f158 lag2 satAB16-18                    n=38    medkron=1.028e+06 medAB=16.37 medFlux=14.1 medRatio=1.4871e-05 wmeanFlux=28.3
+1084 f106 lag1 satAB<=19                     n=209   medkron=6.284e+05 medAB=16.90 medFlux=62.4 medRatio=1.0842e-04 wmeanFlux=79.2
+1084 f106 lag1 satAB16-18                    n=125   medkron=4.993e+05 medAB=17.15 medFlux=70.2 medRatio=1.3473e-04 wmeanFlux=76.9
+1084 f106 lag2 satAB<=19                     n=224   medkron=6.911e+05 medAB=16.80 medFlux=14.7 medRatio=1.6861e-05 wmeanFlux=21.6
+1084 f106 lag2 satAB16-18                    n=129   medkron=5.019e+05 medAB=17.15 medFlux=14.4 medRatio=2.3541e-05 wmeanFlux=16.3
+1084 f129 lag1 satAB<=19                     n=232   medkron=5.233e+05 medAB=17.10 medFlux=72.6 medRatio=1.2845e-04 wmeanFlux=87.3
+1084 f129 lag1 satAB16-18                    n=139   medkron=4.677e+05 medAB=17.23 medFlux=72.9 medRatio=1.3670e-04 wmeanFlux=84.8
+1084 f129 lag2 satAB<=19                     n=274   medkron=6.377e+05 medAB=16.89 medFlux=18.6 medRatio=2.2013e-05 wmeanFlux=49.6
+1084 f129 lag2 satAB16-18                    n=162   medkron=5.112e+05 medAB=17.13 medFlux=16.1 medRatio=3.0454e-05 wmeanFlux=61.4
+1084 f158 lag1 satAB<=19                     n=1329  medkron=7.462e+05 medAB=16.72 medFlux=60.6 medRatio=7.0836e-05 wmeanFlux=75.5
+1084 f158 lag1 satAB16-18                    n=803   medkron=5.291e+05 medAB=17.09 medFlux=54.6 medRatio=1.0692e-04 wmeanFlux=64.3
+1084 f158 lag2 satAB<=19                     n=1436  medkron=7.699e+05 medAB=16.68 medFlux=16.1 medRatio=1.3970e-05 wmeanFlux=26.6
+1084 f158 lag2 satAB16-18                    n=853   medkron=5.346e+05 medAB=17.08 medFlux=13.5 medRatio=2.2216e-05 wmeanFlux=21.6
+=== per detector lag1 sat AB16-18 (cleaner subset) ===
+det01 lag1 sat16-18                          n=83    medkron=4.999e+05 medAB=17.15 medFlux=49.1 medRatio=8.7348e-05 wmeanFlux=60.1
+det02 lag1 sat16-18                          n=90    medkron=5.535e+05 medAB=17.04 medFlux=86.9 medRatio=1.7072e-04 wmeanFlux=90.4
+det03 lag1 sat16-18                          n=67    medkron=5.320e+05 medAB=17.09 medFlux=76.5 medRatio=1.4067e-04 wmeanFlux=81.5
+det04 lag1 sat16-18                          n=57    medkron=5.370e+05 medAB=17.08 medFlux=78.4 medRatio=1.9635e-04 wmeanFlux=106.3
+det05 lag1 sat16-18                          n=94    medkron=5.713e+05 medAB=17.01 medFlux=70.2 medRatio=1.1662e-04 wmeanFlux=70.1
+det07 lag1 sat16-18                          n=89    medkron=5.200e+05 medAB=17.11 medFlux=30.7 medRatio=5.8446e-05 wmeanFlux=38.8
+det08 lag1 sat16-18                          n=78    medkron=6.389e+05 medAB=16.89 medFlux=57.3 medRatio=9.5482e-05 wmeanFlux=57.7
+det09 lag1 sat16-18                          n=80    medkron=5.001e+05 medAB=17.15 medFlux=37.5 medRatio=8.5291e-05 wmeanFlux=53.6
+det10 lag1 sat16-18                          n=78    medkron=6.255e+05 medAB=16.91 medFlux=49.5 medRatio=9.9426e-05 wmeanFlux=63.4
+det11 lag1 sat16-18                          n=77    medkron=5.240e+05 medAB=17.10 medFlux=42.7 medRatio=7.5304e-05 wmeanFlux=46.0
+det12 lag1 sat16-18                          n=86    medkron=5.731e+05 medAB=17.00 medFlux=58.3 medRatio=1.0480e-04 wmeanFlux=79.3
+det13 lag1 sat16-18                          n=49    medkron=5.300e+05 medAB=17.09 medFlux=90.2 medRatio=1.5598e-04 wmeanFlux=97.2
+det14 lag1 sat16-18                          n=49    medkron=6.555e+05 medAB=16.86 medFlux=57.5 medRatio=1.0361e-04 wmeanFlux=64.5
+det15 lag1 sat16-18                          n=56    medkron=5.537e+05 medAB=17.04 medFlux=61.3 medRatio=1.0178e-04 wmeanFlux=70.5
+det16 lag1 sat16-18                          n=49    medkron=4.439e+05 medAB=17.28 medFlux=61.1 medRatio=1.4256e-04 wmeanFlux=75.6
+det17 lag1 sat16-18                          n=44    medkron=7.490e+05 medAB=16.71 medFlux=54.5 medRatio=9.0959e-05 wmeanFlux=64.3
+det18 lag1 sat16-18                          n=52    medkron=5.169e+05 medAB=17.12 medFlux=66.7 medRatio=1.4563e-04 wmeanFlux=75.8
+=== paired lag2/lag1 and lag3/lag1 fluxes ===
+sat AB<=19 paired n=1916 medianF1=64.6 medianF2=15.1 ratio_of_medians=0.234 median_paired_ratio(detF1>30,n=1413)=0.213
+sat AB<=19 lag3/lag1 ratio_of_medians=0.131 (n=1838)
+sat AB16-18 paired n=1133 medianF1=59.9 medianF2=13.4 ratio_of_medians=0.223 median_paired_ratio(detF1>30,n=851)=0.195
+sat AB16-18 lag3/lag1 ratio_of_medians=0.134 (n=1092)
+all AB<=19 paired n=3989 medianF1=26.3 medianF2=7.8 ratio_of_medians=0.296 median_paired_ratio(detF1>30,n=1876)=0.190
+all AB<=19 lag3/lag1 ratio_of_medians=0.187 (n=3839)
+unsat AB17-19 paired n=1714 medianF1=8.4 medianF2=1.5 ratio_of_medians=0.173 median_paired_ratio(detF1>30,n=404)=0.009
+unsat AB17-19 lag3/lag1 ratio_of_medians=0.184 (n=1655)
+=== alternative denominator: pred psf_flux and aper04 (lag1 sat <=19 median flux/denom) ===
+kron median F_lat/kron = 7.5198e-05
+psf_flux median F_lat/psf_flux = 8.7270e-05
+pred_aper04 median F_lat/pred_aper04 = 9.4257e-05
+=== kron/psf ratio by AB bin (saturated denominator sanity) ===
+-99-15 median kron/psf=1.297 median kron/aper04=2.433 n=330
+15-16 median kron/psf=1.058 median kron/aper04=1.179 n=486
+16-17 median kron/psf=1.032 median kron/aper04=1.158 n=785
+17-18 median kron/psf=1.016 median kron/aper04=1.145 n=1203
+18-19 median kron/psf=3.213 median kron/aper04=2.222 n=1358
+19-20 median kron/psf=3.859 median kron/aper04=2.380 n=1508
+20-21 median kron/psf=4.782 median kron/aper04=2.446 n=1469
+
+### triples.csv
+prog,triple_id,pred_idx,pred_exp,succ1_exp,succ2_exp,succ3_exp,filt,exptime,date,t_pred,dt1_min,dt2_min,dc1,dc2,dets
+1084,1084_t0,24,r0108402003001001001_0001,r0108402003001001001_0002,r0108402003001001001_0003,r0108402003001001001_0004,f158,297.2720001591369,2026-10-01,2026-10-01T10:58:01.214,5.53345,11.066916666666668,205.08386862836292,205.233228492807,"1,2,3,4,5"
+1084,1084_t1,79,r0108404003001008001_0001,r0108404003001008001_0002,r0108404003001008001_0003,r0108404003001008001_0004,f158,297.2730003297329,2026-10-05,2026-10-05T16:52:00.438,14.53665,20.854566666666667,205.08638913461266,205.237375346078,"7,8,9,10,11,12"
+1084,1084_t2,166,r0108406002001001001_0012,r0108406003001001001_0001,r0108406003001001001_0002,r0108406003001001001_0003,f158,297.2720001591369,2026-10-10,2026-10-10T15:27:44.561,5.5334666666666665,11.066916666666668,205.10727420989582,205.21760555058182,"13,14,15,16,17,18"
+1084,1084_t3,210,r0108408002001001001_0012,r0108408003001001001_0001,r0108408003001001001_0002,r0108408003001001001_0003,f158,297.2719995304942,2026-10-14,2026-10-14T07:48:16.711,5.5334666666666665,11.066916666666668,205.10916697389538,205.2188356542969,"1,2,3,4,5"
+1084,1084_t4,251,r0108409003001001001_0001,r0108409003001001001_0002,r0108409003001001001_0003,r0108409003001001001_0004,f158,297.2720001591369,2026-10-29,2026-10-29T15:21:51.952,6.20995,12.055616666666667,205.218405183429,205.18192271191998,"7,8,9,10,11,12"
+1084,1084_t5,287,r0108410002001001001_0001,r0108410002001001001_0002,r0108410002001001001_0003,r0108410002001001001_0004,f158,297.2719995304942,2026-11-06,2026-11-06T05:04:42.155,5.793633333333333,11.535250000000001,205.1966176892852,205.16593255609195,"13,14,15,16,17,18"
+1084,1084_t6,329,r0108413001001001001_0001,r0108413001001001001_0002,r0108413001001001001_0003,r0108413001001001002_0001,f106,297.2720001591369,2026-12-01,2026-12-01T02:37:11.504,5.7416,11.431166666666666,236.74495882829441,236.7474625108502,"1,2,3,4,5"
+1084,1084_t7,341,r0108413001001002001_0001,r0108413001001002001_0002,r0108413001001002001_0003,r0108413001001002002_0001,f129,297.2719995304942,2026-12-01,2026-12-01T03:46:59.240,5.689566666666667,11.379133333333334,236.73591824192124,236.73512756811814,"7,8,9,10,11,12"
+1049,1049_t0,0,r0104901001001001001_0001,r0104901001001001001_0002,r0104901001001001001_0003,r0104901001001001001_0004,f062,60.08694,2026-10-24,2026-10-24T10:40:17.024,2.101383333333333,3.994633333333333,205.20498563105028,205.19529152706536,"1,2,3,4,5"
+1049,1049_t1,3,r0104901001001001001_0004,r0104901001001001002_0001,r0104901001001001002_0002,r0104901001001001002_0003,f062,60.08694,2026-10-24,2026-10-24T10:46:10.297,2.30955,4.2028,1307.8526699508907,205.19776327075627,"7,8,9,10,11,12"
+1049,1049_t2,8,r0104901001001002001_0001,r0104901001001002001_0002,r0104901001001002001_0003,r0104901001001002001_0004,f158,60.08694,2026-10-24,2026-10-24T10:56:43.838,1.8412166666666667,3.8385333333333334,205.2017400023292,205.1956597213454,"13,14,15,16,17,18"
+1049,1049_t3,11,r0104901001001002001_0004,r0104901001001002002_0001,r0104901001001002002_0002,r0104901001001002002_0003,f158,60.08694,2026-10-24,2026-10-24T11:02:24.623,2.2614,4.050566666666667,1718.373818174905,205.1961121021412,"1,2,3,4,5"
+
+### fit_bins.csv
+label,n,wmean,werr,boot,median,p16,p84
+ALL lags centre lag=1 AB<=19,4162,9.977422399937318e-06,6.891922538430822e-08,2.7763310855148673e-06,5.289294572452852e-05,-1.7888152904101987e-05,0.0001956747523273592
+SAT lag=1 AB<=19,1998,1.2436268992951734e-05,7.778156139109323e-08,4.913018757639296e-06,7.519835543210331e-05,1.0200264095635178e-05,0.00017731224883459824
+UNSAT lag=1 AB<=19,2164,9.942123586809786e-07,1.486711555720916e-07,4.7550985966901904e-07,2.2302821646022105e-05,-7.661440852595224e-05,0.00022665117782260752
+ALL lags centre lag=2 AB<=19,4315,3.639799941289066e-06,6.091350621964968e-08,8.179841265451318e-07,1.1078906742188667e-05,-4.728520571043413e-05,8.332010490453762e-05
+SAT lag=2 AB<=19,2166,4.131774516910393e-06,6.642973176008786e-08,1.2250076540020546e-06,1.4805299615509748e-05,-4.745398581954774e-06,5.7677291384161954e-05
+UNSAT lag=2 AB<=19,2149,1.041125030851915e-06,1.526747247214462e-07,4.383434791553154e-07,1.4214445390559452e-06,-0.00011195393930867048,0.000145456922290757
+ALL lags centre lag=3 AB<=19,4323,2.1878640475334596e-06,5.842485043744503e-08,6.531981986520608e-07,6.500928314805405e-06,-4.5125919890788514e-05,7.577948979906884e-05
+SAT lag=3 AB<=19,2166,2.142787298011728e-06,6.392481867888151e-08,6.966540253332479e-07,7.956059796057647e-06,-9.92104621074929e-06,4.322474686750724e-05
+UNSAT lag=3 AB<=19,2157,2.4165212202623367e-06,1.4397451482219826e-07,2.5959802548203963e-06,2.7457312626360624e-06,-0.00011103698425545817,0.00015785136452472023
+ABbin -99-15 lag=1,330,5.819568611868403e-06,7.242659289687154e-08,1.4273617486055665e-06,8.575954534503954e-06,-7.77237461418321e-09,3.067793062595882e-05
+ABbin -99-15 lag=2,375,2.2383580767817813e-06,6.365904740111143e-08,5.071224499332649e-07,3.5505273005812286e-06,-9.243561001942909e-07,1.1991379593225992e-05
+ABbin 15-16 lag=1,486,3.909976295567153e-05,2.590362957500202e-07,4.402190858315028e-06,3.348329144829698e-05,-5.837365930258832e-07,7.140225699386884e-05
+ABbin 15-16 lag=2,533,1.4650230337587247e-05,2.403269723453345e-07,1.6009773501806279e-06,9.098780288169986e-06,-3.6160617424750236e-06,2.8061944350978883e-05
+ABbin 16-17 lag=1,785,7.397339457140408e-05,5.06319675359471e-07,2.7084611348114443e-06,6.476779882741219e-05,5.436780457227952e-07,0.00014040120164980722
+ABbin 16-17 lag=2,833,3.1808605060123164e-05,4.820842659949778e-07,8.573443492864348e-06,1.6048742469364255e-05,-1.004977708656383e-05,5.1959805702466775e-05
+ABbin 17-18 lag=1,1203,0.00010656230541593789,1.0353895955310548e-06,4.350752029798899e-06,7.950190329228568e-05,-2.0152958660430288e-05,0.00020783029385989773
+ABbin 17-18 lag=2,1227,3.249643984026792e-05,1.0151250358413694e-06,3.448345803413502e-06,2.0506090766083587e-05,-3.925644962526167e-05,8.890237619717082e-05
+ABbin 18-19 lag=1,1358,0.00012786987670637836,2.4981548953302184e-06,1.4407567096822892e-05,8.093577731492136e-05,-9.314997478544172e-05,0.00030278084072757696
+ABbin 18-19 lag=2,1347,4.132309151302216e-05,2.509965814833081e-06,6.604007137841953e-06,1.2155635691547673e-05,-0.00014821116986152297,0.00018847845872560788
+ABbin 19-20 lag=1,1508,0.0001782653463801925,6.388966616842643e-06,4.117823033495011e-05,7.607240680259232e-05,-0.0003500143106609953,0.0006113788429374234
+ABbin 19-20 lag=2,1493,0.00011493251290569207,6.355906378262334e-06,4.6621048236137245e-05,1.5007664624558946e-05,-0.000414415910674532,0.0005838465168360945
+ABbin 20-21 lag=1,1469,0.00018651900139489874,1.630675772921729e-05,3.198499293937797e-05,5.8317024376338266e-05,-0.0010084341243838486,0.001502788545379225
+ABbin 20-21 lag=2,1386,0.00035413051227743073,1.646193809672765e-05,9.734106116026231e-05,3.955970296389958e-05,-0.0010196466755355914,0.0013575133436213324
+lag1 1049 f062 AB<=19,283,8.664138454968843e-06,1.4513247411523383e-06,1.1619581830390784e-05,5.1234026799653165e-05,-0.00015980620849424408,0.0003208578131805334
+lag1 1049 f158 AB<=19,678,2.25721403590463e-05,1.6472834412493583e-06,4.427119532061481e-06,2.4604291213385163e-05,-0.0002597533542031655,0.00034593074105683963
+lag1 1084 f106 AB<=19,366,1.99010865903476e-05,3.6092943959614795e-07,4.378275248374872e-06,7.134175867633473e-05,-5.1192637177129636e-06,0.00018779094767166322
+lag1 1084 f129 AB<=19,358,4.46057199691305e-06,1.0204542884990815e-07,6.084155928895424e-06,0.00011567379321890696,1.104196946291473e-05,0.00024123291214690057
+lag1 1084 f158 AB<=19,2477,1.4219620403248024e-05,9.713702643482477e-08,1.4089388197855848e-06,5.067181132108639e-05,-2.5815650486514897e-06,0.00016365518138880167
+lag1 det01 AB<=19,321,1.7210984930026826e-05,3.791494615912351e-07,3.2286868078478806e-06,5.517026579732792e-05,-2.9367862406471748e-05,0.0001613553793381217
+lag1 det02 AB<=19,275,3.0823210832805634e-05,5.395293271157887e-07,5.8942618009436175e-06,8.390348305283884e-05,-2.3266538852508126e-05,0.0002522013586158889
+lag1 det03 AB<=19,260,2.825062492067687e-05,4.525327616257328e-07,7.031162465295684e-06,8.924415625086793e-05,-2.8405315443481426e-06,0.0002022367823528888
+lag1 det04 AB<=19,364,2.8709415231113495e-06,1.9725526939975754e-07,1.1361008368617161e-06,1.4276963060118126e-05,-2.0143567373324345e-05,0.00021527898381401225
+lag1 det05 AB<=19,289,1.628196833702151e-05,3.636813092509201e-07,6.602051841553311e-06,7.33737527398751e-05,-3.081068812100333e-05,0.0001914810663558241
+lag1 det07 AB<=19,221,1.0852408360510004e-05,3.468379371942797e-07,3.0431008669587944e-06,4.3121147598652006e-05,-1.510600654066191e-05,0.00013294225977415462
+lag1 det08 AB<=19,273,3.858589312732992e-06,9.905404310917799e-08,2.6051609817113432e-06,3.868705980020984e-05,-5.674826047581787e-06,0.00016157220302789933
+lag1 det09 AB<=19,205,1.8294862131979787e-05,4.0999342512843726e-07,4.5262189681045045e-06,5.951924051014144e-05,3.7034182927112543e-06,0.00021104770346434771
+lag1 det10 AB<=19,208,1.9043299502525866e-05,5.051431165739176e-07,4.576846045169873e-06,3.8257295242823966e-05,-6.141221577692388e-06,0.00016688894441926503
+lag1 det11 AB<=19,231,1.1013725584431054e-05,3.063793946419696e-07,2.291696640377672e-06,5.234941699233014e-05,-1.9852827047579902e-08,0.00015845501732796488
+lag1 det12 AB<=19,246,3.902848916321167e-05,5.169218203532382e-07,6.148503953663264e-06,4.8928985805251994e-05,-1.8387948924945943e-05,0.00021399787944985125
+lag1 det13 AB<=19,178,4.78489128045082e-05,7.000041174623617e-07,1.2501819081453688e-05,0.00011871089856024607,-1.8755161732968905e-05,0.00026065931204341335
+lag1 det14 AB<=19,232,1.7396529361275166e-05,4.360347458679455e-07,3.806759081097801e-06,3.5972369153688406e-05,-2.6754883827334726e-05,0.00015259941142734782
+lag1 det15 AB<=19,209,1.6652552318106753e-05,3.8007740224906554e-07,4.074602573123551e-06,6.28744269767348e-05,-2.036278341822447e-05,0.00020973920519274793
+lag1 det16 AB<=19,181,5.32788685230989e-05,5.952116129429481e-07,2.8378710326275215e-05,7.712788944735666e-05,-3.0250753749472827e-05,0.00022843228046795408
+lag1 det17 AB<=19,245,2.0567103090415285e-05,4.6414040915974467e-07,4.7764441594489185e-06,2.5331287872670446e-05,-2.6399381260947075e-05,0.0001305445618973223
+lag1 det18 AB<=19,224,1.0234568730740197e-05,4.1474227684140464e-07,2.9432222907911396e-06,3.4427785373841666e-05,-2.5514775392914014e-05,0.000195291678534083
+shiftA lag=1 AB<=19,4251,5.095103859903291e-07,5.7719607281628026e-08,2.4484282949319415e-07,3.956485195050692e-07,-4.98969436900656e-05,7.353734024697901e-05
+shiftA lag=2 AB<=19,4216,6.477365629885477e-07,5.763002376058204e-08,2.8461087978162307e-07,7.038114942236655e-07,-4.905952420694216e-05,7.187928749760384e-05
+shiftA lag=3 AB<=19,4258,5.759411670868555e-07,5.5887529745741706e-08,2.1086813148231555e-07,7.246576635703889e-07,-5.056706115258415e-05,7.171044967244831e-05
+shiftB lag=1 AB<=19,4281,8.723268397295025e-07,6.385442738267385e-08,4.466703998837317e-07,1.0466547549123882e-06,-5.0864096732643345e-05,7.008113091131564e-05
+shiftB lag=2 AB<=19,4262,6.52448295542247e-07,6.131828871524688e-08,2.390065421374983e-07,2.1168437362971336e-07,-5.289410466359529e-05,6.788626394985037e-05
+shiftB lag=3 AB<=19,4246,9.743127225100916e-07,7.055323362451825e-08,2.596057999314412e-07,5.5934599328757686e-08,-5.215853244987244e-05,6.493239892281033e-05
+
+### controls_measured.csv
+prog,succ_exp,filt,det,kind,target_row,lag,shift,x,y,njy_per_pix,flux02,err02,npix02,flux04,err04,npix04,ndq,edge,sky,nsig_pix,control,prog_c,pred_exp,succ_exp_c,filt_c,det_c,x_c,y_c,ra,dec,cat_ap02,star_kron,cat_sn,meas_ratio_cat
+1084,r0108413001001001002_0002,f106,10,control,9,1,centre,1411.533935546875,1759.5595703125,171.86853240070064,141.67504056213582,15.987254710416856,12,175.58426952902104,31.649097289405702,44.0,0,0,37.059864780425336,4.555183700221339,P1084_T67,1084,r0108413001001001002_0001,r0108413001001001002_0002,f106,10,1411.533935546875,1759.5595703125,265.4895745306308,73.01861886958973,132.68257,1211103.5,10.394616,1.0677743170194534
+1084,r0108413001001001002_0002,f106,13,control,6,1,centre,21.550825119018555,2103.401611328125,172.58280318030515,295.34174582750256,13.4120872482138,12,454.52342822182834,25.83940005791825,42.0,0,0,36.35902884351379,3.824613815524597,P1084_T66,1084,r0108413001001001002_0001,r0108413001001001002_0002,f106,13,21.550825119018555,2103.401611328125,265.02246420475456,72.8988268424003,269.51172,1586816.0,18.840961,1.0958400837911706
+1084,r0108413001001001002_0002,f106,16,control,3,1,centre,511.6858215332031,3970.343017578125,164.55628136125168,110.81464945310462,13.378846554274007,12,118.74021478597172,25.4382169281588,41.0,0,0,36.194020111620574,3.8154191706412495,P1084_T63,1084,r0108413001001001002_0001,r0108413001001001002_0002,f106,16,511.6858215332031,3970.343017578125,264.8704120143763,72.73310677036686,112.92933,1246843.0,8.82395,0.9812743018408471
+1084,r0108413001001001002_0003,f106,10,control,10,1,centre,2926.5185546875,208.5336151123047,171.86853240070064,122.752550572071,13.852009580022097,12,116.3032533532563,27.3962544898662,44.0,0,0,37.21020811399824,3.948324546053914,P1084_T67,1084,r0108413001001001002_0002,r0108413001001001002_0003,f106,10,2926.5185546875,208.5336151123047,265.48956635774044,73.01862636446708,116.70566,1205922.8,9.117771,1.0518131731749
+1084,r0108413001001001002_0003,f106,13,control,7,1,centre,1532.579833984375,565.5048828125,172.58280318030515,227.61563057215952,14.417268826791258,12,423.18963740494127,28.501351677038397,44.0,1,0,36.287899916912345,4.110204303580817,P1084_T66,1084,r0108413001001001002_0002,r0108413001001001002_0003,f106,13,1532.579833984375,565.5048828125,265.0224760727335,72.89883017082666,191.56345,1605088.5,14.157197,1.1881996830405777
+1084,r0108413001001001002_0003,f106,16,control,4,1,centre,2027.58544921875,2448.455810546875,164.55628136125168,117.7080829575018,13.685852235202685,12,121.32816174265388,27.03201226712569,44.0,0,0,35.1420975481016,3.903068132573303,P1084_T63,1084,r0108413001001001002_0002,r0108413001001001002_0003,f106,16,2027.58544921875,2448.455810546875,264.8703936002109,72.73308881701679,102.20747,1267463.2,8.307975,1.1516583177090853
+1084,r0108413001001001004_0002,f106,2,control,0,1,centre,1148.5401611328125,3301.630615234375,159.36892992864193,108.09318784398135,14.186861110384948,12,98.19125834427555,26.98054178853285,41.0,0,0,35.11446637887092,4.045448342299409,P1084_T61,1084,r0108413001001001004_0001,r0108413001001001004_0002,f106,2,1148.5401611328125,3301.630615234375,262.67853896397787,73.11188428305992,108.575096,594869.75,8.633612,0.9955615221743055
+1084,r0108413001001001004_0003,f106,2,control,1,1,centre,2681.75732421875,1716.588623046875,159.36892992864193,70.36522387805547,13.176628401984692,11,80.4634457429712,26.535071552345,42.0,0,0,35.88551538525988,3.92886941297072,P1084_T61,1084,r0108413001001001004_0002,r0108413001001001004_0003,f106,2,2681.75732421875,1716.588623046875,262.67857809970224,73.11188960899742,82.95218,593932.3,6.8837047,0.8482625035057002
+1084,r0108413001001002001_0002,f129,2,control,2,1,centre,1149.2520751953125,3301.65478515625,157.122746414685,101.17063746566843,12.374669661675762,11,135.56896873576537,24.60975645133986,41.0,0,0,32.51329934126114,3.68907211007637,P1084_T61,1084,r0108413001001002001_0001,r0108413001001002001_0002,f129,2,1149.2520751953125,3301.65478515625,262.6785896440577,73.11188653470478,115.718575,615300.0,9.892669,0.8742817431485691
+1084,r0108413001001002003_0002,f129,10,control,11,1,centre,1411.304443359375,1759.5653076171875,167.41523457398165,156.65728277954682,14.585616488098252,12,205.1642021441472,28.118461687808107,42.0,2,0,33.45650899303459,4.158089836692235,P1084_T67,1084,r0108413001001002003_0001,r0108413001001002003_0002,f129,10,1411.304443359375,1759.5653076171875,265.4895841877038,73.01862235939643,142.38278,1238024.5,12.102008,1.1002544182628462
+1084,r0108413001001002003_0002,f129,13,control,8,1,centre,21.53165626525879,2103.427978515625,168.49051627304232,293.04180343635664,12.221926264647394,12,428.5766563338056,24.149312536415035,44.0,0,0,33.69890090537811,3.485050542545044,P1084_T66,1084,r0108413001001002003_0001,r0108413001001002003_0002,f129,13,21.53165626525879,2103.427978515625,265.0224882828253,72.8988397191338,279.23257,1543587.2,20.826054,1.0494542360740964
+1084,r0108413001001002003_0002,f129,16,control,5,1,centre,510.5062561035156,3971.489013671875,161.24551404444696,88.60837745751026,12.688873163972977,12,104.7398454048535,25.06582682599357,44.0,0,0,33.28262499980607,3.618560986127521,P1084_T63,1084,r0108413001001002003_0001,r0108413001001002003_0002,f129,16,510.5062561035156,3971.489013671875,264.87037844641486,72.73309761937286,90.91052,1321062.4,7.9678993,0.9746768301128435
+
+### planted_proof2.csv
+trial,x,y,scale,expected_nJy,measured_nJy,err_nJy,ratio
+0,2041.1345581623762,2446.7454830494826,0.14016461172072237,147.18873588065915,156.7169606639006,15.312799673301116,1.0647347415971216
+1,646.9707036033451,3743.1413391067463,0.19858880661587558,342.8782041573038,369.0391391332034,14.496749794991379,1.0762980401165938
+2,3822.9673026617634,2527.634096216047,0.6165903732217073,78.341111240688,72.88251268634612,15.762853196080918,0.9303226815666249
+3,3186.9411109918397,2719.990797718656,0.8173352388764246,2056.4883222184058,2022.0960099651334,15.10869436639483,0.9832761937514082
+4,2238.7306668762644,3952.265320731708,0.38631324586206284,18.8152012875614,15.742891048082884,16.853371394329535,0.836711274435868
+5,993.6752872569596,3243.1402492330226,1.3142669725793805,179.36488057141847,171.89413495879765,17.274888251367642,0.9583488942271162
+6,2731.901833670814,862.3931982629354,1.3620035101634478,106.32211368801384,105.29649461201882,16.229926939654632,0.9903536617132674
+7,921.6442854367198,191.24035951363703,0.381076535825707,657.9567120474322,695.8197394969937,17.458467676295665,1.0575463807212167
+8,2802.046387952837,276.9228676424932,0.14767039052585265,33.80390030623784,34.178951883821725,13.92743011243841,1.0110949202366057
+9,3254.7796078901433,814.5946263780562,0.23006199029116597,37.525223494946324,57.85904823311818,14.536623713140356,1.5418708496409168
+10,1222.525065903957,2945.179400120251,0.7904505314113637,69.86423030103259,67.40058171026784,15.922290054853612,0.9647366244478852
+11,1310.6451406651368,1084.3029001590066,1.4696215922399039,174691.63963642227,176329.53182789698,18.401802726193267,1.0093759048508766
+
+### planted_proof.csv (v1 failed harness, kept as record)
+x,y,expected_nJy,measured_nJy,err_nJy
+1251.0598185277424,3526.2600713323673,,0.0,63.15769807319787
+695.7213503479272,2490.557149755386,,0.0,80.99821463300825
+1909.9055084907473,3699.321724029238,,0.0,73.78165226268206
+672.9015696517934,1121.8340405091008,,0.0,67.76656847429584
+1341.808221952564,655.992524951553,,0.0,65.48532580718773
+1565.6424087116397,3943.6716053437276,,0.0,61.66925589763659
+1657.113246876599,443.7218447211666,,0.0,62.90794045681079
+913.136020228132,2725.564165241579,,0.0,64.18976334387183
+2320.645578705612,637.185096523358,,0.0,68.65967294620155
+2605.7565263228034,2320.54688111207,,0.0,66.61677636088906
