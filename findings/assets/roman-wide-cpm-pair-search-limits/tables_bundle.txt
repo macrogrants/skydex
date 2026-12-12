@@ -1,0 +1,362 @@
+### pair_counts_primary.txt (real vs scrambled/jitter/cross counts per vetted sample at frozen cuts)
+COSMOS_final [primary]: n_stars=76 geometric_10-200arcsec=44 REAL_pass=7 scramble_x20 mean=3.50 sd=1.76 counts=[2, 2, 6, 2, 5, 4, 4, 5, 4, 6, 7, 1, 3, 4, 2, 1, 3, 4, 4, 1] jitter300-600arcsec_x10=[1, 1, 1, 1, 1, 5, 4, 2, 3, 2] (mean 2.10) cross_dec_displaced(+300,-300,+600,-600,raw~2x)=[6, 6, 3, 3] excess_over_scramble_mean=3.50 (1.99 sd_of_scramble)
+EDFS [primary]: n_stars=10 geometric_10-200arcsec=0 REAL_pass=0 scramble_x20 mean=0.00 sd=0.00 counts=[0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0] jitter300-600arcsec_x10=[0, 0, 0, 0, 1, 0, 0, 0, 0, 0] (mean 0.10) cross_dec_displaced(+300,-300,+600,-600,raw~2x)=[1, 1, 0, 0] excess_over_scramble_mean=0.00 (nan sd_of_scramble)
+Kepler772 [primary]: n_stars=772 geometric_10-200arcsec=33 REAL_pass=2 scramble_x20 mean=5.70 sd=1.72 counts=[5, 7, 3, 6, 5, 6, 7, 9, 5, 7, 6, 3, 8, 6, 7, 7, 6, 3, 5, 3] jitter300-600arcsec_x10=[5, 3, 4, 3, 7, 4, 1, 4, 2, 2] (mean 3.50) cross_dec_displaced(+300,-300,+600,-600,raw~2x)=[5, 5, 6, 6] excess_over_scramble_mean=-3.70 (-2.15 sd_of_scramble)
+
+
+### pair_counts_bulk.txt (bulk diagnostic counts (context only, never candidates))
+COSMOS_pmstars_BULK [bulk]: n_stars=3812 geometric_10-200arcsec=92260 REAL_pass=29367 scramble_x5 mean=29388.60 sd=107.56 counts=[29440, 29292, 29451, 29257, 29503] jitter300-600arcsec_x10=[23739, 24227, 23232, 23411, 23478, 23441, 23502, 23676, 23587, 23912] (mean 23620.50) cross_dec_displaced(+300,-300,+600,-600,raw~2x)=[54645, 54643, 46825, 46823] excess_over_scramble_mean=-21.60 (-0.20 sd_of_scramble)
+Kepler8342_BULK [bulk]: n_stars=8342 geometric_10-200arcsec=3905 REAL_pass=1320 scramble_x5 mean=1338.60 sd=29.90 counts=[1367, 1328, 1359, 1347, 1292] jitter300-600arcsec_x10=[1131, 1106, 1162, 1109, 1159, 1126, 1113, 1119, 1090, 1157] (mean 1127.20) cross_dec_displaced(+300,-300,+600,-600,raw~2x)=[2343, 2340, 2253, 2249] excess_over_scramble_mean=-18.60 (-0.62 sd_of_scramble)
+
+
+### pairs_with_gaia.csv (all 9 pairs passing frozen cuts with per-pair separation, dmu, sigma, threshold, photometric distances, Gaia tier)
+sample,pool_mode,tier,name_a,ra_a,dec_a,t_a,pmra_a,pmdec_a,err_a_ra,err_a_dec,mag_band,mag_a,cls_a,status_a,comp_flag_a,dist_pm_a,name_b,ra_b,dec_b,t_b,pmra_b,pmdec_b,err_b_ra,err_b_dec,mag_b,cls_b,status_b,comp_flag_b,dist_pm_b,sep_arcsec,dmu_masyr,sigma_vec,threshold,mu_mean,dmag,gaia_tier,gaia_note,plx_snr_a,plx_snr_b,gaia_id_a,gaia_id_b,plx_a,plx_b,plx_err_a,plx_err_b,gaia_G_a,gaia_G_b
+COSMOS_final,primary,primary,J100212.02+020326.3,150.550071,2.057314,2026.873231,-12.438051,-11.164424,1.141031,1.141031,F158,22.575485,UCD,candidate,,1048.479636,J100205.00+020217.5,150.520838,2.038204,2026.882059,-8.248096,-14.791561,1.174071,1.174071,24.82457,WD,candidate,,1463.752864,125.67,5.54,2.32,6.95,16.8,2.25,unchecked,no Gaia match for either component within 2 arcsec propagated,nan,nan,,,,,,,,
+COSMOS_final,primary,downtier,J100205.00+020217.5,150.520838,2.038204,2026.882059,-8.248096,-14.791561,1.174071,1.174071,F158,24.82457,WD,candidate,,1463.752864,J100154.43+020021.5,150.47678,2.005977,2026.871375,-6.636046,-8.043163,1.281177,1.281177,24.982672,WD,unverified,cosmos_unverified,1341.132231,196.43,6.94,2.46,7.37,13.7,0.16,unchecked,no Gaia match for either component within 2 arcsec propagated,nan,nan,,,,,,,,
+COSMOS_final,primary,primary,J100043.19+015325.9,150.179966,1.890538,2026.899821,-15.518911,-10.177977,0.949838,0.949838,F158,24.41457,WD,candidate,,1259.517824,J100052.39+015115.8,150.218291,1.85438,2026.921897,-11.562024,-6.609138,1.260129,1.260129,24.892885,WD,candidate,,1036.234101,189.63,5.33,2.23,6.69,15.9,0.48,unchecked,no Gaia match for either component within 2 arcsec propagated,nan,nan,,,,,,,,
+COSMOS_final,primary,downtier,J100054.01+020658.4,150.225039,2.116227,2026.874401,3.500386,-9.336434,0.90346,0.90346,F158,24.18397,WD,unverified,cosmos_unverified,1210.199165,J100045.04+020512.4,150.187658,2.086778,2026.858513,-0.562349,-6.713139,0.472084,0.472084,21.80965,WD,candidate,,437.274347,171.24,4.84,1.44,6.0,8.4,2.37,unchecked,no Gaia match for either component within 2 arcsec propagated,nan,nan,,,,,,,,
+COSMOS_final,primary,downtier,J095959.62+020809.6,149.998412,2.136002,2026.878452,-9.179876,-5.810577,0.859861,0.859861,F158,23.936817,WD,candidate,,799.685571,J095949.56+021010.4,149.956504,2.169565,2026.878691,-3.65647,-6.99985,0.959321,0.959321,24.56892,WD,unverified,cosmos_unverified,1701.712204,193.21,5.65,1.82,6.0,9.4,0.63,unchecked,no Gaia match for either component within 2 arcsec propagated,nan,nan,,,,,,,,
+COSMOS_final,primary,downtier,J100007.85+021036.8,150.032711,2.176896,2026.886553,-9.297006,-6.802661,0.784346,0.784346,F158,23.791082,WD,unverified,cosmos_unverified,1066.180512,J095959.62+020809.6,149.998412,2.136002,2026.878452,-9.179876,-5.810577,0.859861,0.859861,23.936817,WD,candidate,,799.685571,192.09,1.0,1.65,6.0,11.2,0.15,unchecked,no Gaia match for either component within 2 arcsec propagated,nan,nan,,,,,,,,
+COSMOS_final,primary,downtier,J100021.58+023822.0,150.089909,2.639439,2026.844963,-7.531845,-2.361508,0.581782,0.581782,F158,22.897207,WD,unverified,cosmos_unverified,746.913588,J100027.59+024049.0,150.114967,2.68029,2026.876426,-4.550006,-2.393952,0.902938,0.902938,24.357433,WD,unverified,cosmos_unverified,944.036187,172.48,2.98,1.52,6.0,6.5,1.46,unchecked,no Gaia match for either component within 2 arcsec propagated,nan,nan,,,,,,,,
+Kepler772,primary,primary,Roman J191827.62+411631.9,289.6151035,41.2755199,2026.8395,-16.756,-37.474,2.208,2.209,F146,19.983,halo subdwarf candidate,confirmed,,2611.666,Roman J191834.84+411757.6,289.6451464,41.2993196,2026.8395,-7.007,-29.278,2.208,2.209,20.169,white dwarf or extreme subdwarf candidate,confirmed,,6963.96,118.09,12.74,4.42,13.25,35.6,0.19,gaia_consistent,Gaia match(es) present but no parallax SNR>=3 (snr_a=nan snr_b=nan); no contradiction,nan,nan,,2101464795708324480,,nan,,nan,,20.996624
+Kepler772,primary,primary,Roman J195137.31+495717.9,297.9054377,49.9549754,2026.8408,-20.665,-58.477,4.178,4.193,F146,19.181,ultracool dwarf candidate,confirmed,,235.359,Roman J195136.66+495702.9,297.9027618,49.9507993,2026.8408,-22.829,-55.809,7.884,7.907,19.474,ultracool dwarf candidate,confirmed,,55.299,16.26,3.44,12.64,37.91,61.2,0.29,unchecked,no Gaia match for either component within 2 arcsec propagated,nan,nan,,,,,,,,
+
+
+### gaia_components.csv (Gaia DR3 per-component query results (propagated to 2016.0, 2 arcsec))
+name,sample,ra,dec,pmra,pmdec,match,note,ra16,dec16,source_id,sep_arcsec,parallax,plx_err,g_pmra,g_pmdec,g_pmra_err,g_pmdec_err,G
+J100212.02+020326.3,COSMOS_final,150.550071,2.057314,-12.438051,-11.164424,False,no Gaia source within 2 arcsec of propagated position,150.55010859139793,2.0573477203780928,,,,,,,,,
+J100205.00+020217.5,COSMOS_final,150.520838,2.038204,-8.248096,-14.791561,False,no Gaia source within 2 arcsec of propagated position,150.52086294808026,2.0382487118443064,,,,,,,,,
+J100154.43+020021.5,COSMOS_final,150.47678,2.005977,-6.636046,-8.043163,False,no Gaia source within 2 arcsec of propagated position,150.47680005199507,2.006001288955878,,,,,,,,,
+J100043.19+015325.9,COSMOS_final,150.179966,1.890538,-15.518911,-10.177977,False,no Gaia source within 2 arcsec of propagated position,150.18001301263226,1.8905688161465117,,,,,,,,,
+J100052.39+015115.8,COSMOS_final,150.218291,1.85438,-11.562024,-6.609138,False,no Gaia source within 2 arcsec of propagated position,150.21832609594514,1.8544000512012484,,,,,,,,,
+J100054.01+020658.4,COSMOS_final,150.225039,2.116227,3.500386,-9.336434,False,no Gaia source within 2 arcsec of propagated position,150.22502841928343,2.1162552022575625,,,,,,,,,
+J100045.04+020512.4,COSMOS_final,150.187658,2.086778,-0.562349,-6.713139,False,no Gaia source within 2 arcsec of propagated position,150.18765969731282,2.0867982485297505,,,,,,,,,
+J095959.62+020809.6,COSMOS_final,149.998412,2.136002,-9.179876,-5.810577,False,no Gaia source within 2 arcsec of propagated position,149.99843975896562,2.1360195583563852,,,,,,,,,
+J095949.56+021010.4,COSMOS_final,149.956504,2.169565,-3.65647,-6.99985,False,no Gaia source within 2 arcsec of propagated position,149.95651505726156,2.169586152556999,,,,,,,,,
+J100007.85+021036.8,COSMOS_final,150.032711,2.176896,-9.297006,-6.802661,False,no Gaia source within 2 arcsec of propagated position,150.03273913484577,2.176916571535977,,,,,,,,,
+J100021.58+023822.0,COSMOS_final,150.089909,2.639439,-7.531845,-2.361508,False,no Gaia source within 2 arcsec of propagated position,150.08993171370244,2.639446114018579,,,,,,,,,
+J100027.59+024049.0,COSMOS_final,150.114967,2.68029,-4.550006,-2.393952,False,no Gaia source within 2 arcsec of propagated position,150.11498076166708,2.680297232678271,,,,,,,,,
+Roman J191827.62+411631.9,Kepler772,289.6151035,41.2755199,-16.756,-37.474,False,no Gaia source within 2 arcsec of propagated position,289.6151706307502,41.275632733173055,,,,,,,,,
+Roman J191834.84+411757.6,Kepler772,289.6451464,41.2993196,-7.007,-29.278,True,,289.64517448288234,41.29940775524472,2101464795708324480,0.011239050608543485,nan,nan,nan,nan,nan,nan,20.996624
+Roman J195137.31+495717.9,Kepler772,297.9054377,49.9549754,-20.665,-58.477,False,no Gaia source within 2 arcsec of propagated position,297.90553442090385,49.955151493739336,,,,,,,,,
+Roman J195136.66+495702.9,Kepler772,297.9027618,49.9507993,-22.829,-55.809,False,no Gaia source within 2 arcsec of propagated position,297.90286864007,49.950967359502,,,,,,,,,
+
+
+### simbad_components.csv (SIMBAD cone results (15 arcsec, Harvard TAP; control 2MASS Tabby star returned))
+name,sample,ra,dec,simbad
+J100212.02+020326.3,COSMOS_final,150.550071,2.057314,"""COSMOS2015 494875"",""G"",150.55161525,2.05365721,,, | ""COSMOS2020 Classic  660357"",""G"",150.55073283,2.0539185,,, | ""COSMOS2020 Classic  660560"",""G"",150.54941927,2.05411413,,, | ""COSMOS2015 495659"",""G"",150.55293843,2.0548246100000003,,, | ""COSMOS2020 Classic  661627"",""G"",150.5481774,2.05501388,,, | ""COSMOS2015 495578"",""G"",150.55005668,2.05469706,,, | ""COSMOS2020 Classic  662911"",""G"",150.54709289,2.05637543,,, | ""COSMOS2015 496639"",""G"",150.54639918,2.0562801800000003,,, | ""COSMOS2020 Classic  66346"
+J100205.00+020217.5,COSMOS_final,150.520838,2.038204,"""COSMOS2015 487284"",""G"",150.51883333333333,2.040027777777778,,, | ""COSMOS2015 488287"",""G"",150.520125,2.041611111111111,,, | ""COSMOS2015 484564"",""G"",150.52141,2.03679,,, | ""COSMOS2015 485274"",""G"",150.52091666666664,2.038333333333333,,, | ""COSMOS2015 483853"",""G"",150.52158333333333,2.0356666666666663,,, | ""COSMOS2015 485448"",""G"",150.51958333333334,2.038333333333333,,, | ""COSMOS2015 483366"",""G"",150.51890926,2.03575396,,, | ""COSMOS2020 Classic  640773"",""G"",150.51852459,2.03611075,,, | ""COSMOS2015 485"
+J100154.43+020021.5,COSMOS_final,150.47678,2.005977,"""COSMOS2015 466677"",""G"",150.47387500000002,2.008,,, | ""COSMOS J100154.48+020019.5"",""G"",150.47700000000003,2.0054166666666666,,, | ""COSMOS2020 Classic  605781"",""G"",150.47665493,2.00312144,,, | ""COSMOS2015 463164"",""G"",150.4775159,2.0032212000000005,,, | ""COSMOS2015 463363"",""G"",150.47770085,2.00373368,,, | ""COSMOS2020 Classic  606731"",""G"",150.47892657,2.00419982,,, | ""COSMOS2015 463716"",""G"",150.47319811,2.00430852,,, | ""COSMOS2020 Classic  607212"",""G"",150.47862489,2.00459037,,, | ""COSMOS2020 Classi"
+J100043.19+015325.9,COSMOS_final,150.179966,1.890538,"""COSMOS2015 393256"",""G"",150.18008333333333,1.890638888888889,,, | ""COSMOS2015 390707"",""G"",150.18049136,1.88692416,,, | ""COSMOS2020 Classic  485455"",""G"",150.17803832,1.8877804999999999,,, | ""COSMOS2015 391533"",""G"",150.17981135,1.8883155800000002,,, | ""COSMOS2020 Classic  486244"",""G"",150.18280476,1.8885952000000001,,, | ""COSMOS2020 Classic  486391"",""G"",150.18199264,1.8887199200000004,,, | ""COSMOS2020 Classic  486638"",""G"",150.17654569,1.88833245,,, | ""COSMOS2020 Classic  486729"",""G"",150.18175138,1."
+J100052.39+015115.8,COSMOS_final,150.218291,1.85438,"""COSMOS2015 370063"",""G"",150.21833333333336,1.8544444444444446,,, | ""COSMOS2015 370468"",""G"",150.21608333333333,1.852,,, | ""COSMOS2020 Classic  447682"",""G"",150.21872175,1.8512179199999999,,, | ""COSMOS2015 367516"",""G"",150.21695492,1.8508907500000005,,, | ""COSMOS2015 367633"",""G"",150.21730941,1.85107869,,, | ""COSMOS2020 Classic  448469"",""G"",150.22087637,1.8520211599999998,,, | ""COSMOS2020 Classic  448813"",""G"",150.22151939,1.85232945,,, | ""COSMOS2020 Classic  449123"",""G"",150.21755017,1.852654390000000"
+J100054.01+020658.4,COSMOS_final,150.225039,2.116227,"""COSMOS2015 535340"",""G"",150.22500000000002,2.116277777777778,,, | ""COSMOS J100054.25+020648.7"",""G"",150.22604166666667,2.1135277777777777,,, | ""COSMOS2020 Classic  721213"",""G"",150.22453487,2.1127657300000005,,, | ""COSMOS2020 Classic  721536"",""G"",150.22292957,2.11306801,,, | ""COSMOS2020 Classic  721678"",""G"",150.22411406,2.11311515,,, | ""COSMOS2020 Classic  722206"",""G"",150.22264461,2.1137124700000003,,, | ""COSMOS2015 533443"",""G"",150.22325202,2.1138834399999995,,, | ""COSMOS2015 533799"",""G"",150.22130"
+J100045.04+020512.4,COSMOS_final,150.187658,2.086778,"""SDSS J100045.03+020512.5"",""G"",150.18766666666664,2.086833333333334,,, | ""COSMOS2015 516670"",""G"",150.18621666666667,2.084480555555556,,, | ""COSMOS2015 514454"",""G"",150.18593711,2.08351323,,, | ""COSMOS2015 514561"",""G"",150.18726443,2.08360958,,, | ""COSMOS2020 Classic  692467"",""G"",150.18710973,2.0841854999999994,,, | ""COSMOS2015 515480"",""G"",150.19127929,2.08503339,,, | ""COSMOS2020 Classic  694296"",""G"",150.19001302,2.0859849000000006,,, | ""COSMOS2015 516309"",""G"",150.19159921,2.0864190300000005,,, | """
+J095959.62+020809.6,COSMOS_final,149.998412,2.136002,"""COSMOS2015 549983"",""G"",149.99645833333332,2.1381944444444443,,, | ""COSMOS2015 548725"",""G"",149.99849999999998,2.136083333333333,,, | ""COSMOS2015 549924"",""G"",149.9958333333333,2.1379166666666665,,, | ""COSMOS2015 551390"",""G"",149.99817,2.14008,,, | ""COSMOS2020 Classic  743387"",""G"",149.99817654,2.1330610399999994,,, | ""COSMOS2015 546559"",""G"",149.99681289,2.13344275,,, | ""COSMOS2015 546634"",""G"",150.00159932,2.1335133900000005,,, | ""COSMOS2015 546720"",""G"",149.99740639,2.13366182,,, | ""COSMOS2020 Class"
+J095949.56+021010.4,COSMOS_final,149.956504,2.169565,"""COSMOSVLADP J095949.15+021020.7"",""Rad"",149.95481666666666,2.1724222222222225,,, | ""COSMOS2015 571350"",""G"",149.95654166666665,2.1696388888888887,,, | ""COSMOS2015 568900"",""G"",149.9584394,2.16669135,,, | ""COSMOS2015 569236"",""G"",149.95496059,2.1671737100000006,,, | ""COSMOS2020 Classic  780959"",""G"",149.95575081,2.16749924,,, | ""COSMOS2015 569504"",""G"",149.95900392,2.16754264,,, | ""COSMOS2020 Classic  781610"",""G"",149.95344937,2.1680781,,, | ""COSMOS2015 570001"",""G"",149.95379933,2.16823454,,, | ""COSMOS2"
+J100007.85+021036.8,COSMOS_final,150.032711,2.176896,"""COSMOS2015 575504"",""G"",150.03033333333332,2.1755555555555555,,, | ""COSMOS2015 575011"",""G"",150.0338287,2.1751013,,, | ""ZFOURGE COSMOS   219"",""G"",150.0336761,2.1789382,,, | ""COSMOS2015 576960"",""G"",150.03279166666664,2.176972222222222,,, | ""COSMOS2015 575327"",""G"",150.03596,2.17544,,, | ""COSMOS2015 576456"",""G"",150.0320282,2.1777723,,, | ""COSMOS2015 576122"",""G"",150.03316666666666,2.1758888888888888,,, | ""COSMOS2015 576176"",""G"",150.02992,2.17678,,, | ""COSMOS2015 576390"",""G"",150.03324999999998,2.17636"
+J100021.58+023822.0,COSMOS_final,150.089909,2.639439,"""COSMOS2015 883023"",""G"",150.08995833333333,2.6395,,, | ""COSMOS2015 880384"",""G"",150.08842,2.63589,,, | ""COSMOS2015 882047"",""G"",150.09116666666665,2.6377777777777776,,, | ""COSMOS2015 883231"",""G"",150.08854166666666,2.639777777777778,,, | ""COSMOS2015 884644"",""G"",150.08994,2.64244,,, | ""COSMOS2015 885107"",""G"",150.088375,2.642472222222222,,, | ""COSMOS2015 884961"",""G"",150.08770833333332,2.6429722222222223,,, | ""COSMOS2015 885499"",""G"",150.089,2.6425833333333335,,, | ""COSMOS2015 886701"",""G"",150.088708333"
+J100027.59+024049.0,COSMOS_final,150.114967,2.68029,"""COSMOS2015 907667"",""G"",150.11383333333333,2.679,,, | ""COSMOS J100028.22+024043.5"",""G"",150.11758333333333,2.67875,,, | ""COSMOS2015 908731"",""G"",150.11733333333333,2.6783888888888887,,, | ""COSMOS J100028.16+024039.5"",""G"",150.11733333333333,2.6776388888888887,,, | ""COSMOS2015 912192"",""G"",150.11366,2.68372,,, | ""COSMOS2015 911920"",""G"",150.1122083333333,2.683305555555555,,, | ""COSMOS2015 906843"",""G"",150.11683333333332,2.676638888888889,,, | ""COSMOS2015 907192"",""G"",150.11239,2.67862,,, | ""COSMOS2015 9"
+Roman J191827.62+411631.9,Kepler772,289.6151035,41.2755199,no rows within 15 arcsec
+Roman J191834.84+411757.6,Kepler772,289.6451464,41.2993196,no rows within 15 arcsec
+Roman J195137.31+495717.9,Kepler772,297.9054377,49.9549754,no rows within 15 arcsec
+Roman J195136.66+495702.9,Kepler772,297.9027618,49.9507993,no rows within 15 arcsec
+
+
+### skydex_matches.csv (Skydex index cone matches (10 arcsec) for components and midpoints)
+query,sep_arcsec,finding_id,origin,label,kind,discoverer,date,reported_to,source_file
+pair0_a,0.0,roman-hst-cosmos-faint-proper-motion-candidates,table,J100212.02+020326.3,proper-motion-catalog,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+pair0_b,0.0,roman-hst-cosmos-faint-proper-motion-candidates,table,J100205.00+020217.5,proper-motion-catalog,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+pair1_a,0.0,roman-hst-cosmos-faint-proper-motion-candidates,table,J100205.00+020217.5,proper-motion-catalog,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+pair2_a,0.0,roman-hst-cosmos-faint-proper-motion-candidates,table,J100043.19+015325.9,proper-motion-catalog,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+pair2_b,0.0,roman-hst-cosmos-faint-proper-motion-candidates,table,J100052.39+015115.8,proper-motion-catalog,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+pair3_b,0.0,roman-hst-cosmos-faint-proper-motion-candidates,table,J100045.04+020512.4,proper-motion-catalog,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+pair4_a,0.0,roman-hst-cosmos-faint-proper-motion-candidates,table,J095959.62+020809.6,proper-motion-catalog,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+pair5_b,0.0,roman-hst-cosmos-faint-proper-motion-candidates,table,J095959.62+020809.6,proper-motion-catalog,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+
+
+### skydex_pair_text_hits.txt (index text search for pair/binary findings)
+findings rows 546; pair/binary text hits 8
+{'id': 'gaia-dr4-light-curves-lensed-quasars-vs-look-alike-pairs', 'name': "First Test: Gaia's Light Curves Can Tell Gravitationally Lensed Quasars From Look-Alikes", 'kind': 'lensed-quasar-classification-test', 'claim_type': 'new measurement (method calibration against controls)', 'moving': 'False', 'discoverer': 'Varun Mathur (@twobitapps)', 'discovered_date': '2026-12-11', 'withdrawn': 'False', 'batch_count': '', 'reported_to': 'Zenodo preprint doi:10.5281/zenodo.25104103', 'identifiers': 'Gaia DR4 GravLens; doi:10.5281/zenodo.25104103', 'ra_deg': '', 'dec_deg': '', 'n_positions': '0', 'roman_programs': ''}
+{'id': 'gaia-dr4-mass-gap-bh-pair', 'name': 'Gaia DR4 5270815309109405696', 'kind': 'dark-companion', 'claim_type': 'new discovery', 'moving': 'False', 'discoverer': 'Nolan Andrews (@hybridnoise)', 'discovered_date': '2026-12-08', 'withdrawn': 'False', 'batch_count': '2', 'reported_to': 'RNAAS manuscript packaged (Paper 17, 2026-12-10)', 'identifiers': 'Gaia DR4 5270815309109405696; Gaia DR4 65932871892708480', 'ra_deg': '120.15965601085503', 'dec_deg': '-68.68217343716537', 'n_positions': '2', 'roman_programs': ''}
+{'id': 'gaia-dr4-paper17-mass-gap-bh-pair', 'name': '', 'kind': 'compact_object', 'claim_type': '', 'moving': '', 'discoverer': 'Nolan Andrews', 'discovered_date': '', 'withdrawn': 'False', 'batch_count': '2', 'reported_to': '', 'identifiers': '', 'ra_deg': '', 'dec_deg': '', 'n_positions': '2', 'roman_programs': ''}
+{'id': 'periodic-quasar-black-hole-binary-claims-tested', 'name': '222 Claims of Supermassive Black-Hole Pairs Repeat No Better Than Ordinary Quasars', 'kind': 'supermassive-black-hole-binary-candidate-audit', 'claim_type': 'independent test of published candidates', 'moving': 'False', 'discoverer': 'Varun Mathur (@twobitapps)', 'discovered_date': '2026-12-11', 'withdrawn': 'False', 'batch_count': '', 'reported_to': 'Zenodo preprint doi:10.5281/zenodo.25104000', 'identifiers': 'UM 269; PG 1302-102; doi:10.5281/zenodo.25104000', 'ra_deg': '', 'dec_deg': '', 'n_positions': '0', 'roman_programs': ''}
+{'id': 'roman-close-binary-psf-search-limits', 'name': 'Roman commissioning images: close-binary search from PSF shapes, and its limits', 'kind': 'close-binary-psf-search-limits', 'claim_type': 'null-result', 'moving': 'False', 'discoverer': '@pmcao, Anna Cao, Alex Cao', 'discovered_date': '2026-12-12', 'withdrawn': 'False', 'batch_count': '', 'reported_to': '', 'identifiers': 'Roman WFI program 1054; Roman WFI program 1018; Roman WFI program 1055; Roman WFI program 1049', 'ra_deg': '', 'dec_deg': '', 'n_positions': '2', 'roman_programs': '1018 1049 1054 1055'}
+{'id': 'roman-commissioning-close-quasar-pair-search-null', 'name': 'Roman commissioning fields: close quasar pair search', 'kind': 'close-quasar-pair-search-null-result', 'claim_type': 'null-result', 'moving': 'False', 'discoverer': '@pmcao, Anna Cao, Alex Cao', 'discovered_date': '2026-12-12', 'withdrawn': 'False', 'batch_count': '', 'reported_to': 'not yet', 'identifiers': '', 'ra_deg': '', 'dec_deg': '', 'n_positions': '3499', 'roman_programs': '1009 1012 1013 1015 1016 1020 1023 1028 1033 1034 1042 1049 1060 1093 1096'}
+{'id': 'roman-wd-m6-binary-1440791069146031104', 'name': 'Gaia DR4 1440791069146031104 A+B', 'kind': 'white-dwarf-binary', 'claim_type': 'new discovery', 'moving': 'False', 'discoverer': 'Marce Coll (@MarceColl)', 'discovered_date': '2026-12-11', 'withdrawn': 'False', 'batch_count': '', 'reported_to': '', 'identifiers': 'Gaia DR4 1440791069146031104; Gaia DR3 1440791069146031104; GALEX J175656.2+650623; PSO J269.2339+65.1067; Euclid Q1 2692339999651068569', 'ra_deg': '269.2337612', 'dec_deg': '65.1067294', 'n_positions': '2', 'roman_programs': ''}
+{'id': 'white-dwarf-pairs-gw-decay-factor-21-correction', 'name': 'A Missing Factor of 21: Seven White-Dwarf Pairs Should Spiral In 21× Faster Than Tabulated', 'kind': 'double-white-dwarf-orbital-decay', 'claim_type': 'correction', 'moving': 'False', 'discoverer': 'Varun Mathur (@twobitapps)', 'discovered_date': '2026-12-11', 'withdrawn': 'False', 'batch_count': '7', 'reported_to': 'Zenodo preprint doi:10.5281/zenodo.25104028', 'identifiers': 'ZTF J0720+6439; Gaia DR4 1101298609049180672; ZTF J0221+1710; ZTF J0238+0933; ZTF J1110+7445; ZTF J1356+5705; ZTF J1758+7642; ZTF J2249+0117; doi:10.5281/zenodo.25104028', 'ra_deg': '110.0125', 'dec_deg': '64.66317', 'n_positions': '1', 'roman_programs': ''}
+
+
+### gaia_control.txt (Gaia must-return control output)
+source_id,ra,dec,parallax
+3836231734719278976,149.93041960273106,1.9988840139453719,2.431949194022396
+3836044714663766912,150.0981263780884,1.9904682328858903,3.0515886299518975
+3836043546432658048,149.97717055543674,1.9406674648403457,2.7222025743108365
+3836232941605172096,149.96326374392513,2.0334225277180575,4.375123514445699
+3836043512072918144,149.96544586532545,1.9255228779517923,2.6138187168088165
+
+
+### simbad_control.txt (SIMBAD must-return control output)
+"2MASS J19224321+4454542","*",290.68008755014,44.91504916111,7.508,-14.182,1.0006 | "UCAC4 675-071970","*",290.67975673036,44.90826278297,-0.445,-4.043,0.6918 | "2MASS J19224200+4454491","*",290.67503148546996,44.91365407967,-0.979,2.99,0.7832
+
+### gaia_propagation_validation.txt (Gaia propagated-position validation on a known COSMOS pmstar)
+validation star J095952.90+021157.9 pm gaia_id=3836239671818956288 propagated (149.970488,2.199441) query returned:
+source_id,ra,dec,parallax,pmra,pmdec
+3836239671818955776,149.97048655145113,2.199439443670084,1.4093674588377443,-20.579748405917993,-9.673564271497275
+
+
+### PROVENANCE.txt
+Copied read-only from work/pm (no pm files edited). Read 2026-12-12.
+work/pm/cosmos/products/cosmos_candidates_final.csv rows=76 sha256[:16]=9704093e63e3eb69
+work/pm/edfs1062/products/edfs_candidates.csv rows=15 sha256[:16]=cbe9a94eeb14f79f
+work/pm/kepler_p1/products/kepler_candidates.csv rows=772 sha256[:16]=0b830960ce97f1e4
+work/pm/cosmos/products/cosmos_pm_stars.csv rows=3812 sha256[:16]=e40acb2579894df9
+work/pm/kepler_p1/products/kepler_confirmed_all.csv rows=8342 sha256[:16]=2e1e45f63b070b03
+Primary: COSMOS_final status all 76 (47 candidate/22 unverified flagged/7 known-object flagged); EDFS status=candidate 10; Kepler772 second pass 772.
+Secondary: EDFS outside-list 2. Bulk context only: COSMOS_pmstars + Kepler8342.
+
+### RULES.md (frozen 2026-12-12 11:35 UTC, Amendments A1-A2)
+# muse_widepairs RULES — frozen 2026-12-12 11:35 UTC, BEFORE any 10–200 arcsec pair matching by this agent
+
+Search: wide (10–200 arcsec) co-moving binary pairs from the Roman proper-motion
+products (COSMOS / EDFS / Kepler tile) with Gaia distance support.
+Wave-2 doubled set, new search. This agent reads/copies pm outputs from
+`work/pm/` only — never edits them — and never re-claims individual movers
+(PR 532 / 533 / 564 already published those stars). The claim here, if any,
+is the *pairing*, not the individual motions.
+
+Prior exposure (declared): I read `AGENTS_COMMON.md`, `progress.md` §§2,3,7
+and §4a pm paragraph, `progress-muse.md`, `work/pm/HANDOFF.md`, and the
+wave-1 runaway RULES/HANDOFF (class–distance pitfalls, vetted-list lesson A2).
+Before freezing I inspected only file inventories, column headers, row
+counts, status counts and error-column ranges (no pair separations, no
+motion differences between distinct stars, no Gaia query for any pair
+component). One inherited prior result is on record in `work/pm/HANDOFF.md`
+/ `work/pm/kepler_p1/cpm_pairs.txt`: a Kepler *confirmed+Gaia bulk* CPM
+search at 2–20 arcsec found 134 pairs vs 77.5 displaced-control. That is a
+different sample (bulk, 8,342 + 46,485 Gaia stars, 2–20 arcsec) and is used
+here only as a caution that bulk-sample chance rates are high; it is not a
+result of this search and no 10–20 arcsec vetted-list pair had been looked
+at when these rules were frozen. `work/pm/cosmos/products/cosmos_wide_pairs.csv`
+is the wide *motion channel* table (ACS–Roman pairings of single stars,
+49 rows, attached to PR 532), NOT a binary-pair table; it is not used as a
+pair list.
+
+Machine: cap **1 computing worker** for this agent; start a worker only
+while 1-min load < 26 (re-checked before each launch); `nice -n 19 ionice -c3`;
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1`
+set in the shell AND in every script before numpy/scipy import.
+Folders only: `code/muse_widepairs/`, `work/muse_widepairs/`,
+`skydex/muse_widepairs/`. No git/PRs/submissions. Outside queries read-only,
+generic UA `muse-widepairs/1.0`, ≤4 concurrent per host.
+
+## 1. Source lists (provenance copied in script 01; hashes recorded)
+
+PRIMARY vetted lists (pair candidates may only come from these):
+- COSMOS (Roman prog 1049): `work/pm/cosmos/products/cosmos_candidates_final.csv`,
+  76 rows (status: 47 `candidate`, 22 `unverified`, 7 `known object`).
+  Columns used: `name, ra, dec` (Roman epoch), `pmra, pmdec` mas/yr,
+  `pm_err` (scalar per-axis mas/yr), `cls`, `d_pc`, `vtan`, `dist_note`,
+  `F158, F062`, `known`, `status`. Rows with status `unverified` or
+  `known object` remain in the primary *matching* pool (per brief: COSMOS
+  final 76) but any pair involving them is labelled down-tier (see §3).
+- EDFS (Roman prog 1062): `work/pm/edfs1062/products/edfs_candidates.csv`,
+  15 rows. PRIMARY subset = `status == "candidate"` (10 rows).
+  SECONDARY subset = the 2 rows `mover outside the pre-registered list`
+  (flagged in every table; pairs from the secondary subset are reported
+  separately and are not primary draft candidates). 3 `rejected` rows are
+  excluded from all matching.
+  Columns: `name, ra_roman, dec_roman, comb_pmx, comb_pmy, comb_err`
+  (per-axis mas/yr), `comb_pm`, `cls`, `dist_pc`, `vtan_kms`, `status`, `F158`.
+- Kepler tile (Roman prog 1087), second pass ONLY:
+  `work/pm/kepler_p1/products/kepler_candidates.csv`, 772 rows, all
+  `status == confirmed` (pm's third-epoch/band-tested list). Coverage
+  234/314 PS1 cones, 91.7% of tile area (pm HANDOFF); the full-tile final
+  run has no finished candidate table and is NOT used or rerun.
+  Columns: `name, rra, rdec` (Roman epoch), `pmE, pmN`, `sE, sN` (per-axis
+  mas/yr), `mu`, `class`, `channel`, `d_ms`, `mag` (F146), `g_id` where set.
+  Inherited caveat (progress.md §4a, pm HANDOFF pitfall a): this search is
+  blind to white dwarfs hotter than ~10,000 K (magnitude window; only
+  332/2,191 SIMBAD WDs in the clean sample). Any null here does not cover
+  hot WDs. Kepler class distances are photometric and class-dependent
+  (runaway A1/A3: WD/UCD rows carry MS-locus `d_ms`, an upper-bound
+  distance); class/distance in this search is used only as a *comparison*
+  diagnostic (§5), never as a pairing cut, and never to claim a velocity.
+
+BULK lists (bulk/limits context ONLY, never primary pair candidates;
+wave-1 runaway lesson A2: bulk tails are dominated by class/distance
+errors and chance alignments):
+- COSMOS `cosmos_pm_stars.csv` (3,812 rows, motions ≥5σ, not a vetted
+  mover list; includes FAST/WD rows whose `d_ms` is not class-appropriate).
+- Kepler `kepler_confirmed_all.csv` (8,342 confirmed ≥20 mas/yr, no
+  per-row distances).
+Bulk pair counts at the same frozen cuts are computed in script 02b purely
+as a sensitivity/chance-rate diagnostic and are labelled BULK throughout.
+A bulk-only pair is never drafted as a candidate under these rules.
+
+## 2. Pair matching (frozen cuts)
+
+Within each sample separately (never across fields). All unordered pairs
+i<j of primary-pool rows with:
+- Angular separation (great-circle, computed from unit vectors):
+  **10 ≤ sep ≤ 200 arcsec** (inclusive).
+- Common motion. Let dmu_vec = (Δpmra, Δpmdec) in mas/yr (all pm tables
+  give pmra ≡ pmra·cos(dec), pmdec; EDFS `comb_pmx/pmy` and Kepler
+  `pmE/pmN` are the same east/north components), dmu = |dmu_vec|.
+  Per-star per-axis errors: COSMOS `pm_err`; EDFS `comb_err`; Kepler
+  `sE, sN` separately. If any error is missing/non-finite, substitute the
+  sample median per-axis error (stated in output; none expected — header
+  check showed 0 missing in all three primary lists).
+  sigma_vec = sqrt( Σ over both stars and both axes of per-axis err² )
+  (the RMS expected dmu under the null of identical motion).
+  **Pass: dmu ≤ max(3·sigma_vec, 6 mas/yr).**
+  Rationale frozen now: orbital proper-motion differences at 10–200 arcsec
+  are ≪1 mas/yr for any plausible distance, so the tolerance is purely
+  measurement-driven; the 6 mas/yr floor covers the small formal errors of
+  the COSMOS/EDFS bright movers and cross-epoch frame systematics at the
+  level pm itself reports (COSMOS HST-vs-long-baseline scatter 0.6–0.7
+  mas/yr per axis; Kepler Gaia-recovery scatter 0.76 mas/yr). No relative
+  (fraction-of-mu) term: pm errors already scale with the faintness that
+  drives any proportional systematics in these lists.
+- No magnitude or colour cut for passing (unequal binaries are legitimate
+  wide pairs). Recorded diagnostics per pair: Δmag in the sample's common
+  band (COSMOS F158, EDFS F158, Kepler `mag`=F146), and class of each
+  component. Δmag > 5 is flagged `large_delta_mag` as a note only.
+
+## 3. Candidate tiers (frozen, before Gaia; Gaia refines in §5)
+
+- **Primary pair candidate**: passes §2, both components in the primary
+  pool, neither component COSMOS-`unverified`, pair not already published
+  as a pair (checked §6), and real count exceeds controls (§4) — if the
+  sample shows no excess over controls, pairs are still listed with
+  per-pair evidence but the draft claim is scoped to limits + candidates
+  without a population claim (coordinator decides; see §7).
+- **Down-tier pair**: passes §2 but involves a COSMOS `unverified` /
+  `known object` component, or an EDFS secondary (outside-list) component.
+  Listed separately, never in the primary draft table as confirmed.
+- A component being an already-published *individual mover* (PR 532/533/564)
+  does NOT remove the pair; it is flagged per component and the pair claim
+  (if any) is explicitly only about the pairing.
+
+## 4. Chance-alignment controls (frozen, computed before Gaia checks)
+
+Per sample, at the identical §2 cuts:
+- (a) **Scrambled positions ×20 seeds**: pm vectors, errors, mags and
+  classes stay attached to their star; sky positions are randomly permuted
+  among the pool's rows (preserves footprint and density exactly, destroys
+  any true pairing). Self-pairs excluded as in the real search.
+- (b) **Shifted-position trials ×4**: all positions shifted in declination
+  by +300, −300, +600, −600 arcsec (ra unchanged, cos-dec factor applied),
+  pm attached to stars; pairs counted with the same code.
+Report per sample: real count, scramble mean ± sd (and all 20 counts),
+shift counts, and the Poisson-ish significance of real vs scramble mean.
+Same controls for the BULK diagnostic (§1), labelled as such.
+
+## 5. Gaia DR3 confirmation tier (frozen)
+
+For every unique component star of every §2-passing primary/down-tier pair:
+- Query Gaia DR3 TAP (ESA `gea.esac.esa.int/tap-server/tap/sync`, read-only,
+  UA `muse-widepairs/1.0`, sequential) for the source nearest the position
+  propagated from the Roman epoch back to Gaia epoch 2016.0 with the Roman
+  pm: ra_2016 = ra − (pmra/cos(dec))·Δt/3.6e6 deg, dec_2016 = dec −
+  pmdec·Δt/3.6e6 deg, Δt = t_roman − 2016.0 (t_roman per table row;
+  COSMOS 2026.87, EDFS 2026.76, Kepler `tR` per row). Match radius 2 arcsec.
+  Record source_id, parallax ± err, pmra/pmdec ± err, G mag, and the
+  propagated separation.
+- **Must-return control first** (same script, before any component query):
+  a cone/box query in the COSMOS field requiring parallax > 10 mas must
+  return rows; if the control fails, all Gaia results are recorded
+  `unchecked — control failed` and no tier above `unchecked` is assigned.
+- Tiers per pair:
+  - `gaia_confirmed`: BOTH components matched, both parallax SNR ≥ 3,
+    parallaxes consistent: |plx1−plx2| ≤ 3·sqrt(err1²+err2²), and (where
+    Gaia pm exists for a component) Gaia pm consistent with Roman pm
+    within 5σ per axis combined (see below) — i.e. the Gaia source is the
+    same star, at a common distance.
+  - `gaia_consistent`: at least one component has parallax SNR ≥ 3 and no
+    component contradicts it (other missing, SNR < 3, or consistent), and
+    no Gaia-pm/Roman-pm contradiction as below.
+  - `gaia_refuted`: both parallaxes SNR ≥ 3 and inconsistent at > 3σ —
+    OR a matched Gaia component whose pm differs from the Roman pm by
+    > 5σ_vec AND > 20 mas/yr (wrong-counterpart match; the pair's Gaia
+    evidence is then void for that component and the pair is refuted as
+    Gaia-supported — recorded explicitly which condition fired).
+  - `unchecked`: no Gaia match within 2 arcsec for either component, or
+    control/query failure.
+- Photometric-distance comparison (diagnostic only, never a cut): where
+  both components carry pm photometric distances, record their ratio and
+  note class-appropriateness per runaway A1/A3 (Kepler WD/UCD `d_ms` is an
+  upper bound; COSMOS M/subdwarf `d_pc` is an upper limit if metal-poor).
+  A photometric-distance mismatch does NOT refute a pair (class errors
+  dominate); only Gaia parallaxes refute.
+
+## 6. Other checks (frozen)
+
+- Skydex index: `.venv/bin/python code/skydex/match.py` cones (existing
+  index at `work/skydex_index/`; do not rebuild concurrently) for every
+  pair midpoint and every §2-passing component; plus a text search of the
+  index for `pair`/`binary` findings in these fields. Any prior pair entry
+  covering a candidate is flagged `already_published_pair` and removed
+  from primary draft claims (coordinator/coordinator-decided follow-up).
+- SIMBAD cones (Harvard TAP `simbad.harvard.edu/simbad/sim-tap/sync`,
+  must-return control on a known star first, per progress.md §10 note that
+  CDS SIMBAD was unreliable) for pair components where the pm tables'
+  own known-object flags are absent/ambiguous; failures recorded
+  `not checked` with reason.
+- Pixel/catalogue sanity: both components are, by construction, vetted
+  multi-epoch point-source movers in the pm products (clean-sample,
+  sharpness/class flags applied by pm). A Roman cutout download is
+  triggered ONLY if a §2-passing component's pm class/flags are ambiguous
+  (extended/galaxy-like flag, or class `unclassified`) or its Gaia match
+  is refuted-as-wrong-counterpart. Downloads limited to the few needed
+  cells/exposures, deleted/reduced after measurement, ≤4/host.
+- **Latent-image test: not applicable** — stated explicitly. Every source
+  here is multi-epoch by construction (the pm lists require detections at
+  epochs years apart, with third-epoch/band tests); no claim rests on a
+  single date or single visit set, so the predecessor-exposure latent test
+  required by AGENTS_COMMON for single-date sources does not apply.
+
+## 7. Deliverable rule (frozen)
+
+- If ≥1 primary pair passes §2 with tier `gaia_confirmed` or
+  `gaia_consistent` (and no `already_published_pair` flag): draft in
+  `skydex/muse_widepairs/` for those pairs (claim tiers honestly:
+  Gaia-confirmed vs photometric candidates), with staging script:
+  ≤95 files, <4 MB total, ≤500 KB/file, ≤150 KB/cutout,
+  short_description ≤120 chars, no local paths; leftover-path test written
+  `if grep ...; then exit 1; fi` and proven with a planted bad file in a
+  scratch dry-run; offline validator run. Default credit:
+  discoverer "@pmcao, Anna Cao, Alex Cao";
+  found_by "@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)";
+  measured_by "@pmcao, Anna Cao and Alex Cao, with the analysis carried out
+  by Claude (AI agents) on the public products".
+- If no pair passes, or all passing pairs are `gaia_refuted`/`unchecked`
+  with no control excess: scoped limits entry (coordinator decides),
+  stating per-sample real vs control counts, the vetted-list-only
+  limitation, the Kepler hot-WD blindness caveat, and the bulk diagnostic.
+- `work/muse_widepairs/HANDOFF.md` kept current throughout.
+
+## Amendments
+- A1, 2026-12-12 ~11:50 UTC (implementation correction to §4b only; cuts in §2
+  unchanged; made after seeing primary real/scramble counts but before any
+  Gaia query or candidate use): a uniform declination shift of the whole
+  catalogue is a rigid translation and therefore leaves all internal
+  separations and motion differences invariant — the first implementation
+  of the §4b shifted trials returned counts identical to real by
+  construction, which tests nothing. The shifted-position trials are
+  therefore implemented as (b1) per-star random displacements of length
+  300–600 arcsec in random directions (×10 seeds; preserves density and
+  footprint to edge effects, destroys true pairs, unordered counting
+  unchanged) and (b2) pm-style cross-catalogue trials (companion copy
+  displaced ±300/±600 arcsec in dec, pairs counted original×displaced,
+  same star excluded; raw counts reported, with the note that cross
+  counting has ~2× the unordered-pair expectation). The ×20 position
+  permutations of §4a are unchanged and remain the primary control.
+- A2, 2026-12-12 ~12:05 UTC (control correction only; §5 tiers unchanged):
+  the first must-return control (COSMOS box, parallax > 10 mas) returned
+  header-only on both ESA and IRSA TAP, correctly voiding the first Gaia
+  pass. Diagnosis: the endpoint works (an unfiltered parallax query and a
+  0.1° COSMOS cone with parallax > 2 both return rows); there is simply no
+  <100 pc star in that small box, so the control as written could never
+  pass. The control is corrected to parallax > 2 in a 0.1° cone at
+  (150, 2), verified by hand to return 5 rows. All component tiers from
+  the voided pass are discarded and recomputed.
