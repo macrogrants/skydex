@@ -2,10 +2,10 @@
 id: ztf-auriga-five-new-variables
 name: ZTF J052543.67+495505.2
 batch_count: 5
-short_description: Five uncatalogued variable stars in Auriga, led by a 0.753-day eclipsing binary
+short_description: First periods for five Gaia-flagged variable stars in Auriga, led by a 0.753-day eclipsing binary
 subtitle: "ZTF DR23/DR24 · 15,006 stars searched · 2 eclipsing binaries + 3 periodic variables · blind 2023+ and DR24 predictions"
-claim: Candidate discovery of five periodic variable stars (G = 15.7-17.1) absent from VSX, SIMBAD, Gaia DR3/DR4 variability tables and 10 VizieR variable-star keyword cones, found in a search of all 15,006 well-sampled stars in a 1°-radius ZTF field in Auriga and led by ZTF J052543.67+495505.2, a detached eclipsing binary with P = 0.7530531 ± 0.0000014 d and r-band eclipse depths of 0.096 and 0.045 mag; every period predicted unseen 2023-2024 data and later DR24-only epochs better than 500 random-period models.
-claim_type: new discovery
+claim: Candidate first periods and light-curve types for five variable stars (G = 15.7-17.1) that Gaia DR4's all-source classifier flags as variable without giving a period, and that are absent from VSX, SIMBAD, Gaia DR3 variability tables and 10 VizieR variable-star keyword cones, found in a search of all 15,006 well-sampled stars in a 1°-radius ZTF field in Auriga and led by ZTF J052543.67+495505.2, a detached eclipsing binary with P = 0.7530531 ± 0.0000014 d and r-band eclipse depths of 0.096 and 0.045 mag; every period predicted unseen 2023-2024 data and later DR24-only epochs better than 500 random-period models.
+claim_type: new photometric periods (variability already flagged by the Gaia DR4 classifier, no period published)
 status: candidate
 kind: variable-star-candidates
 moving: false
@@ -39,11 +39,11 @@ summary_rows:
   value: "5 / 5 pass both"
   dim: "2023-24 hold-out and DR24-only epochs, each vs 500 random-period models"
 - label: search
-  value: "15,006 stars → 5 new"
+  value: "15,006 stars → 5 first periods"
   dim: "167 periodic → 38 uncatalogued → 12 hold-out → 7 DR24 → 2 found published"
 - label: catalogs
-  value: "0 variability entries"
-  dim: "VSX, SIMBAD, Gaia DR3/DR4 vari, ATLAS, ZTF (Chen+2020), 10 VizieR keyword cones"
+  value: "0 published periods"
+  dim: "Gaia DR4 classifier flags all 5 as variable; none in VSX, SIMBAD, Gaia DR3 vari, ATLAS, Chen+2020, 10 VizieR keyword cones"
 viewer_data:
   export_pill: "P = 0.7530531 d · eclipsing binary + 4 more · ZTF DR24"
   plot:
@@ -104,13 +104,13 @@ known_check:
   - "AAVSO VSX API, 5 arcsec cone (Algol control returned): 0 matches"
   - "SIMBAD (Harvard TAP mirror), 5 arcsec (Algol control returned): 0 objects"
   - "Gaia DR3: phot_variable_flag NOT_AVAILABLE for all five; no row in any vari_* table"
-  - "Gaia DR4: none in vari_eclipsing_binary, vari_rotation_modulation, vari_short_timescale, LPV, RR Lyrae, YSO or planetary-transit tables; the all-source classifier labels two (ECL p=0.56; S p=0.52) without a period"
+  - "Gaia DR4: all five are in vari_classifier_result, i.e. flagged as variable by the all-source classifier, which gives a best class for two (ECL p=0.56; S p=0.52) and no period for any; none is in vari_eclipsing_binary, vari_rotation_modulation, vari_short_timescale, LPV, RR Lyrae, YSO or planetary-transit tables"
   - "ATLAS variable stars (Heinze+2018, J/AJ/156/241) and ZTF periodic variables (Chen+2020, J/ApJS/249/18), 3 arcsec, field-level controls returned rows: 0 matches"
   - "VizieR (Harvard mirror) 3 arcsec cones restricted to 10 Astronomy keywords incl. Stars:variable, Binaries:eclipsing, Asteroseismology; controls returned Kostov+2025 (J/ApJS/279/50) and J/A+A/703/A240 at known stars: only Gaia DR3 source, TIC 8.2 and APASS rows"
   - "ALeRCE: alert objects for 4 of 5 with a handful of detections and no light-curve class"
   - "ASAS-SN Variable Stars Database, 0.5 arcmin cones (bet Per control returned; 37 ASAS-SN variables within 1 deg of the field centre): 0 matches"
   - "VizieR all-catalogue cone (no keyword): not completed for these five; the Harvard mirror returned connection errors and CDS VizieR was unavailable on 2026-12-10"
-  result: "No variability entry for any of the five. Two other stars that passed every test were found already published and are excluded (see Left out)."
+  result: "No published period for any of the five; Gaia DR4's classifier flags all five as variable. Two other stars that passed every test were found already published and are excluded (see Left out)."
 reported_to: "not yet"
 ---
 
@@ -188,7 +188,7 @@ objectid 1782207400011434, power 0.46).
 ## Confidence
 
 That each star varies with the stated period: high, computed (two out-of-sample predictions each beating 500
-random-period models, PDM agreement, split halves). That they are unpublished: moderate, a judgment; the checks
+random-period models, PDM agreement, split halves). That no period has been published for them: moderate, a judgment (Gaia DR4 already flags all five as variable, without periods); the checks
 above cover the major catalogues, but the VizieR all-catalogue cone could not be completed on the check date, and
 that cone is what caught the two published stars. Types other than the two eclipsing binaries: low.
 
@@ -218,4 +218,8 @@ are described above.
 
 ## Corrections
 
-(none yet)
+- 2026-12-12: Gaia DR4's `vari_classifier_result` lists all five stars as variable sources (best class ECL p = 0.56 and
+  S p = 0.52 for two, none for three), with no period for any. The first version said the five were absent from
+  Gaia DR4 variability tables and called the claim a new discovery. The short description, claim, claim type,
+  summary rows, known check and confidence now say what is new: the periods and light-curve types. The entry id
+  keeps its original wording so links stay valid. Periods, tests and all measured values are unchanged.
