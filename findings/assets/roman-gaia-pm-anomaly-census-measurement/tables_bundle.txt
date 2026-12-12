@@ -1,0 +1,307 @@
+### audit_fields.csv
+program,pm_name,extra_hits,master_path,master_exists,master_rows,pm_path,pm_exists,pm_rows,gaia_path,gaia_exists,gaia_rows,in_scope
+1049,cosmos,,work/pm/cosmos/roman_master.parquet,True,1076260,work/pm/cosmos/pm_all.parquet,True,130026,work/pm/ext/gaia_cosmos.csv,True,6662,True
+1062,edfs1062,,work/pm/edfs1062/roman_master.parquet,True,1121310,work/pm/edfs1062/pm_all.parquet,True,277610,work/pm/ext/gaia_edfs1062.csv,True,6105,True
+1084,pfac1084,,,False,,,False,,,False,,False
+1061,abell3128_1061,,,False,,,False,,,False,,False
+1089,pfac1089,,,False,,,False,,,False,,False
+1020,kbo1020,,,False,,,False,,,False,,False
+
+### rates.csv
+field,sample,threshold,N,k,expected_gauss,excess,excess_err,rate_per1000,lo_per1000,hi_per1000
+1049_cosmos,ALL,S>=5 & |A|>=2,1229,10,0.0045800567484846864,9.995419943251516,3.163001747825708,8.136696501220504,4.425595045347282,14.913142388561502
+1049_cosmos,ALL,S>=4 & |A|>=2,1229,18,0.41228356969218705,17.587716430307815,4.290953689996221,14.646053702196909,9.284085201356001,23.032799627968377
+1049_cosmos,ALL,S>=5 & |A|>=3,1229,6,0.0045800567484846864,5.995419943251515,2.4504244646078126,4.882017900732302,2.239305130660605,10.610358605540378
+1049_cosmos,ALL,S>=5 & |A|>=5,1229,3,0.0045800567484846864,2.995419943251515,1.733372451825771,2.441008950366151,0.8304879643894443,7.152370498530691
+1049_cosmos,ALL,|A|>=3 (any S),1229,22,3.5343752066155645,18.465624793384436,5.053154975519311,17.90073230268511,11.850636340686506,26.95532218634567
+1049_cosmos,ALL,|A|>=5 (any S),1229,3,0.001075819734835113,2.9989241802651647,1.7323613421381912,2.441008950366151,0.8304879643894443,7.152370498530691
+1049_cosmos,CLEAN,S>=5 & |A|>=2,261,3,0.0009726564779125331,2.9990273435220876,1.7323315665535604,11.494252873563218,3.916568259100506,33.243757007020825
+1049_cosmos,CLEAN,S>=4 & |A|>=2,261,4,0.08755574588255559,3.9124442541174442,2.0217704483651344,15.32567049808429,5.97547629605668,38.73653269346762
+1049_cosmos,CLEAN,S>=5 & |A|>=3,261,1,0.0009726564779125331,0.9990273435220874,1.0004862100388552,3.8314176245210727,0.6766423574106956,21.3803154619047
+1049_cosmos,CLEAN,S>=5 & |A|>=5,261,1,0.0009726564779125331,0.9990273435220874,1.0004862100388552,3.8314176245210727,0.6766423574106956,21.3803154619047
+1049_cosmos,CLEAN,|A|>=3 (any S),261,3,0.6206279647923816,2.379372035207618,1.902794777371533,11.494252873563218,3.916568259100506,33.243757007020825
+1049_cosmos,CLEAN,|A|>=5 (any S),261,1,0.00018890882248596107,0.999811091177514,1.0000944499508464,3.8314176245210727,0.6766423574106956,21.3803154619047
+1062_edfs,ALL,S>=5 & |A|>=2,972,8,0.0036223068832604683,7.99637769311674,2.8290673917182074,8.23045267489712,4.176237619393632,16.156570492086757
+1062_edfs,ALL,S>=4 & |A|>=2,972,10,0.3260696743212415,9.673930325678759,3.213420245520533,10.2880658436214,5.597684065160411,18.834149953803323
+1062_edfs,ALL,S>=5 & |A|>=3,972,5,0.0036223068832604683,4.99637769311674,2.2368778032971,5.1440329218107,2.199132655822607,11.985136594432763
+1062_edfs,ALL,S>=5 & |A|>=5,972,3,0.0036223068832604683,2.9963776931167394,1.7330961620415817,3.0864197530864197,1.0501853946522595,9.035057948119764
+1062_edfs,ALL,|A|>=3 (any S),972,5,0.026368481265192912,4.973631518734807,2.241956395933068,5.1440329218107,2.199132655822607,11.985136594432763
+1062_edfs,ALL,|A|>=5 (any S),972,3,1.1565920752978035e-09,2.999999998843408,1.7320508079027568,3.0864197530864197,1.0501853946522595,9.035057948119764
+1062_edfs,CLEAN,S>=5 & |A|>=2,347,2,0.001293148650711299,1.9987068513492887,1.4146706855840023,5.763688760806916,1.5820038645166432,20.768823403401413
+1062_edfs,CLEAN,S>=4 & |A|>=2,347,2,0.1164055318821716,1.8835944681178285,1.4547871087833337,5.763688760806916,1.5820038645166432,20.768823403401413
+1062_edfs,CLEAN,S>=5 & |A|>=3,347,2,0.001293148650711299,1.9987068513492887,1.4146706855840023,5.763688760806916,1.5820038645166432,20.768823403401413
+1062_edfs,CLEAN,S>=5 & |A|>=5,347,0,0.001293148650711299,-0.001293148650711299,0.03596037612027019,0.0,8.578644125496408e-16,10.94967073459932
+1062_edfs,CLEAN,|A|>=3 (any S),347,2,0.008208370201756075,1.9917916297982439,1.4171126878980924,5.763688760806916,1.5820038645166432,20.768823403401413
+1062_edfs,CLEAN,|A|>=5 (any S),347,0,3.6004105925248427e-10,-3.6004105925248427e-10,1.8974747936467675e-05,0.0,8.578644125496408e-16,10.94967073459932
+
+### methodB_rates.csv
+field,method,threshold,N,k,expected_gauss,sig_median
+1049_cosmos,B_pm_all_minus_Gaia,S>=5 & |A|>=2,1830,41,0.006819775304903968,0.6073841395083668
+1049_cosmos,B_pm_all_minus_Gaia,S>=4 & |A|>=2,1830,58,0.6138966090615967,0.6073841395083668
+1049_cosmos,B_pm_all_minus_Gaia,S>=5 & |A|>=3,1830,33,0.006819775304903968,0.6073841395083668
+1049_cosmos,B_pm_all_minus_Gaia,S>=5 & |A|>=5,1830,20,0.006819775304903968,0.6073841395083668
+1062_edfs,B_pm_all_minus_Gaia,S>=5 & |A|>=2,1792,46,0.006678162484364978,4.21003284206229
+1062_edfs,B_pm_all_minus_Gaia,S>=4 & |A|>=2,1792,63,0.6011490292013012,4.21003284206229
+1062_edfs,B_pm_all_minus_Gaia,S>=5 & |A|>=3,1792,46,0.006678162484364978,4.21003284206229
+1062_edfs,B_pm_all_minus_Gaia,S>=5 & |A|>=5,1792,46,0.006678162484364978,4.21003284206229
+
+### splits.csv
+field,split,bin,N,k,rate_per1000
+1049_cosmos,G,16-18,10,0,0.0
+1049_cosmos,G,18-19,61,0,0.0
+1049_cosmos,G,19-20.5,190,3,15.789473684210526
+1049_cosmos,roman_nn,1.5-3,138,2,14.492753623188406
+1049_cosmos,roman_nn,>3,123,1,8.130081300813009
+1049_cosmos,ruwe,<1.0,105,0,0.0
+1049_cosmos,ruwe,1.0-1.4,154,3,19.48051948051948
+1049_cosmos,ruwe,>1.4,2,0,0.0
+1049_cosmos,parallax,<1,188,3,15.957446808510639
+1049_cosmos,parallax,1-3,68,0,0.0
+1049_cosmos,parallax,>3,4,0,0.0
+1049_cosmos,roman_mag,sat+0-1,160,2,12.5
+1049_cosmos,roman_mag,sat+1-2,76,1,13.157894736842104
+1049_cosmos,roman_mag,sat+2+,25,0,0.0
+1049_cosmos,gaia_nn25,0,1208,8,6.622516556291391
+1049_cosmos,gaia_nn25,1,21,2,95.23809523809524
+1062_edfs,G,18-19,52,1,19.23076923076923
+1062_edfs,G,19-20.5,295,1,3.389830508474576
+1062_edfs,roman_nn,1.5-3,160,2,12.5
+1062_edfs,roman_nn,>3,187,0,0.0
+1062_edfs,ruwe,<1.0,117,0,0.0
+1062_edfs,ruwe,1.0-1.4,229,2,8.733624454148472
+1062_edfs,ruwe,>1.4,1,0,0.0
+1062_edfs,parallax,<1,278,1,3.597122302158273
+1062_edfs,parallax,1-3,68,1,14.705882352941176
+1062_edfs,roman_mag,sat+0-1,226,2,8.849557522123893
+1062_edfs,roman_mag,sat+1-2,100,0,0.0
+1062_edfs,roman_mag,sat+2+,21,0,0.0
+1062_edfs,gaia_nn25,0,960,7,7.291666666666667
+1062_edfs,gaia_nn25,1,12,1,83.33333333333333
+
+### shifted.csv
+field,shift,n_input,n_matched,frac,k_tail
+1049_cosmos,shift_+30Dec,4973,1,0.00020108586366378444,1
+1049_cosmos,shift_-30Dec,4973,1,0.00020108586366378444,1
+1049_cosmos,shift_+30RA,4973,0,,0
+1062_edfs,shift_+30Dec,4513,0,,0
+1062_edfs,shift_-30Dec,4513,0,,0
+1062_edfs,shift_+30RA,4513,3,0.0006647462884998893,3
+
+### injection.csv
+field,amp_mas_yr,n_injected,n_recovered_headline,efficiency
+1049_cosmos,2.0,14,2,0.14285714285714285
+1049_cosmos,5.0,8,8,1.0
+1049_cosmos,10.0,16,16,1.0
+1062_edfs,2.0,17,9,0.5294117647058824
+1062_edfs,5.0,13,13,1.0
+1062_edfs,10.0,24,24,1.0
+
+### agreement_tail.csv
+field,source_id,clean,Ax,Ay,S_A,Bx,By,S_B
+1049_cosmos,3836080929827804032,False,-2.4331535197889647,2.6949857829973194,6.698776157652413,-2.498725688040334,3.032761150787213,6.464832052956176
+1049_cosmos,3836031696617309824,True,3.019382779889602,-5.11739711822467,5.950419899061455,,,
+1049_cosmos,3836256954767403776,True,-2.46634489347821,1.4304774061238605,5.640631902331642,-1.89117322802392,1.661615498037806,4.140451682172647
+1049_cosmos,3836291009562948608,True,-2.517984501700597,0.31646608425047035,5.272585169168094,-1.3697636669978408,1.2136456731901744,3.0099669446086232
+1049_cosmos,3836078730804535040,False,4.905442561938562,-1.6302776017072427,5.242294180453267,-0.3181129981070794,0.642874113917594,1.5936791851517138
+1049_cosmos,3836267060825350528,False,-2.5616651735480716,-1.596664393241129,9.742336554379257,,,
+1049_cosmos,3836267060825007360,False,2.2475558871549595,0.7500878706210531,7.982907389114155,2.0037652996334074,0.4150862402243365,4.4675761423569345
+1049_cosmos,3836276131796485248,False,-14.371544142151375,-26.173379051794956,52.00354575147242,,,
+1049_cosmos,3836383196741247488,False,4.180331192545413,1.3230622935236274,14.803710327668508,,,
+1049_cosmos,3836285786882421760,False,-2.065172928736293,-1.6143542172096415,5.0396978413883655,,,
+1062_edfs,4830006151045862784,False,-4.334977858455982,7.143203598869833,11.82306146037341,,,
+1062_edfs,4829770885622136960,True,-2.0829206639910054,2.7508219923578103,14.71917149120581,-10.721243105145165,10.469735181034425,3.610060192244412
+1062_edfs,4829780098327999488,False,-1.7202509682552025,-1.3706788442028668,6.111250056389301,-4.8804798846809385,4.061892429953899,1.533358706968886
+1062_edfs,4829977112771366016,False,-1.3596784077548645,1.6199084684395382,5.621190832432851,,,
+1062_edfs,4829782331711046528,False,-4.424606241375038,42.56510749123523,190.13068841980046,,,
+1062_edfs,4829981137157349632,False,2.2330160159514865,0.9964020772861163,7.109627006791174,,,
+1062_edfs,4829772053853193088,True,0.9106448281991927,-3.9158574772011647,5.262027480177969,-8.825752063030148,3.0894636987101434,2.180830620314846
+1062_edfs,4829984779289981952,False,30.866999669738686,13.145762054825747,97.78541988073282,,,
+
+### tail_inspect.csv
+field,source_id,rid,clean,G,roman_mag,Ax,Ay,Aabs,S_A,S_formal,gaia_nn25,roman_nn,ruwe,parallax,match_dist,nfilt_ge2,Bx,By,S_B,B_verdict,multiplicity_ok,ra_r,dec_r
+1049_cosmos,3836276131796485248,5408,False,19.912388,18.84433364868164,-14.371544142151375,-26.173379051794956,29.859454985293095,52.00354575147242,42.898210383536686,0,0.4139401316642761,0.9271099,0.9885490779304006,0.32525225112845524,2,,,,no_B_clean_match,False,149.94830040791365,2.3177160973508397
+1049_cosmos,3836383196741247488,143638,False,18.894522,17.588783264160156,4.180331192545413,1.3230622935236274,4.384707825147778,14.803710327668508,5.867865994488272,0,2.489272117614746,2.5341344,0.6098811028113573,0.04854925783804382,2,,,,no_B_clean_match,False,150.3918746162661,2.640228949448026
+1049_cosmos,3836267060825350528,106709,False,18.438354,18.313732147216797,-2.5616651735480716,-1.596664393241129,3.01852043988659,9.742336554379257,7.886034154270527,1,1.2801512479782104,1.9249033,0.2320975811454566,0.033381002959872584,2,,,,no_B_clean_match,False,150.329664363826,2.289750156016352
+1049_cosmos,3836267060825007360,106710,False,18.501947,18.29047393798828,2.2475558871549595,0.7500878706210531,2.3694174979386267,7.982907389114155,6.666074555019543,1,1.2801573276519775,1.0598967,-0.6595232807645124,0.0247762884451201,2,2.0037652996334074,0.4150862402243365,4.4675761423569345,agrees_or_uninformative,False,150.32942716829177,2.2900270390954196
+1049_cosmos,3836080929827804032,151498,False,19.529552,19.688859939575195,-2.4331535197889647,2.6949857829973194,3.630865519599852,6.698776157652413,4.646656489443513,0,1.0541118383407593,1.0202966,-0.0725837943052403,0.04115733808429093,2,-2.498725688040334,3.032761150787213,6.464832052956176,agrees_or_uninformative,False,150.42009798165728,2.312001061231194
+1049_cosmos,3836031696617309824,45842,True,20.251072,18.561504364013672,3.019382779889602,-5.11739711822467,5.941752741162158,5.950419899061455,3.6894698005602584,0,3.035231351852417,1.0157393,0.4320532591176861,0.06261265559104319,2,,,,no_B_clean_match,True,150.0682043717902,1.7629142315158342
+1049_cosmos,3836256954767403776,13526,True,19.723623,18.144588470458984,-2.46634489347821,1.4304774061238605,2.8511616479983894,5.640631902331642,4.716374960575387,0,2.998490810394287,1.1951321,-0.3749266184380123,0.0293933816914385,2,-1.89117322802392,1.661615498037806,4.140451682172647,agrees_or_uninformative,True,149.71847052673564,2.31994116922933
+1049_cosmos,3836291009562948608,101597,True,19.89599,17.75636100769043,-2.517984501700597,0.31646608425047035,2.537793674293722,5.272585169168094,2.893368154458627,0,2.8949499130249023,1.207385,0.3329927333594673,0.027931210720180042,2,-1.3697636669978408,1.2136456731901744,3.0099669446086232,agrees_or_uninformative,True,150.0933212087713,2.5912306828296994
+1049_cosmos,3836078730804535040,106728,False,20.16927,20.062408447265625,4.905442561938562,-1.6302776017072427,5.169252536596242,5.242294180453267,3.197152129159568,0,1.2576375007629395,1.6381893,0.1376493903744328,0.05512043790758655,2,-0.3181129981070794,0.642874113917594,1.5936791851517138,uninformative,False,150.32862332426487,2.2408352299887073
+1049_cosmos,3836285786882421760,96821,False,19.846851,17.97327423095703,-2.065172928736293,-1.6143542172096415,2.621274263446653,5.0396978413883655,1.9743448946437694,0,1.6218105554580688,1.5573568,0.5597267740454613,0.027735526111058787,2,,,,no_B_clean_match,False,150.1239777481699,2.48820061916063
+1062_edfs,4829782331711046528,307344,False,18.599695,18.69072723388672,-4.424606241375038,42.56510749123523,42.79445660516821,190.13068841980046,49.4400376319556,0,0.49110138416290283,7.8644814,2.086410291715844,0.46189463076421333,2,,,,no_B_clean_match,False,58.35610770653288,-49.67664817392897
+1062_edfs,4829984779289981952,22687,False,19.3757,18.82394027709961,30.866999669738686,13.145762054825747,33.5497053431732,97.78541988073282,68.22016052193874,0,0.4120609164237976,1.7171342,1.931002210352924,0.35889557336313427,3,,,,no_B_clean_match,False,58.284207033807625,-49.2861623897353
+1062_edfs,4829770885622136960,471424,True,18.919333,18.005817413330078,-2.0829206639910054,2.7508219923578103,3.4504463662141056,14.71917149120581,3.298302970388185,0,2.6882290840148926,1.0209522,0.7185983198661539,0.039209161150766794,6,-10.721243105145165,10.469735181034425,3.610060192244412,agrees_or_uninformative,True,59.028246545614564,-49.72281634507916
+1062_edfs,4830006151045862784,17258,False,20.256756,18.61808967590332,-4.334977858455982,7.143203598869833,8.355680145159372,11.82306146037341,8.32034126079249,0,1.709158182144165,1.4904671,1.9644446779188565,0.08912010999328937,6,,,,no_B_clean_match,False,58.55258155944093,-49.252069803391215
+1062_edfs,4829981137157349632,78,False,19.731174,18.798995971679688,2.2330160159514865,0.9964020772861163,2.4452356997058455,7.109627006791174,4.115042699642333,1,0.976250946521759,1.196103,1.2079443922325,0.025118165694810384,6,,,,no_B_clean_match,False,58.51889991029818,-49.36911117912966
+1062_edfs,4829780098327999488,468725,False,19.272022,18.20919418334961,-1.7202509682552025,-1.3706788442028668,2.199550837723072,6.111250056389301,8.643146277546782,0,0.7680324912071228,1.006755,0.2055221713983326,0.02218870469198253,6,-4.8804798846809385,4.061892429953899,1.533358706968886,uninformative,False,58.60493591321029,-49.675536507182635
+1062_edfs,4829977112771366016,672218,False,19.862381,19.128320693969727,-1.3596784077548645,1.6199084684395382,2.1149063380294018,5.621190832432851,4.256115345064839,0,2.476428747177124,0.9715822,0.3555475655996264,0.021999612817227853,6,,,,no_B_clean_match,False,58.30837923195139,-49.422563791205995
+1062_edfs,4829772053853193088,89474,True,20.289719,18.630584716796875,0.9106448281991927,-3.9158574772011647,4.020349958010895,5.262027480177969,4.623251941029387,0,2.5715062618255615,1.1450638,1.4598684976518637,0.042725839369151204,6,-8.825752063030148,3.0894636987101434,2.180830620314846,uninformative,True,58.873078422209026,-49.7555959568809
+
+### pixel_verdicts.csv
+field,source_id,rid,filter,det,exp,mjd,sn,peak_dist_arcsec,peak_val,second_peak_ratio,second_peak_dist_from_roman,verdict,stamp,gaia_minus_roman_arcsec
+1049_cosmos,3836031696617309824,45842,f158,15,r0104902002001002002_0002_f158,61356.08050895833,254.8649444580078,0.09356526782260156,159.1748215320628,0.05571831729909521,0.2610452969339168,PASS,1049_cosmos_3836031696617309824_roman_f158.webp,0.06232108417807782
+1049_cosmos,3836256954767403776,13526,f158,9,r0104903003001002002_0002_f158,61382.13251797453,339.75592041015625,0.02569413607921177,303.24062568492525,0.026687784841828103,0.3279037703299979,PASS,1049_cosmos_3836256954767403776_roman_f158.webp,0.029409595953386228
+1049_cosmos,3836291009562948608,101597,f158,9,r0104903003001002001_0001_f158,61382.12624326389,404.8251953125,0.014782916519425093,345.4112005108149,0.04879472957011772,0.3632196860547445,PASS,1049_cosmos_3836291009562948608_roman_f158.webp,0.027921208311289938
+1062_edfs,4829770885622136960,471424,f106,16,r0106201002001002002_0002_f106,61312.25829942708,510.4586486816406,0.03843062186937422,374.1006267651789,0.017051715405056997,0.32537218420118763,PASS,1062_edfs_4829770885622136960_roman_f106.webp,0.03942673211001385
+1062_edfs,4829772053853193088,89474,f106,17,r0106202001001002002_0002_f106,61324.74658276042,564.50927734375,0.011211536726562096,177.715093047995,0.1328729810663022,0.3623453067298061,FAIL,1062_edfs_4829772053853193088_roman_f106.webp,0.04254105569965137
+
+### canary.txt
+synthetic dec0=2.0: dec-pair hav=10.0000 tan=10.0000 (expect 10.0000); ra-pair hav=10.0000 (expect 10.0000)
+synthetic dec0=-49.0: dec-pair hav=10.0000 tan=10.0000 (expect 10.0000); ra-pair hav=10.0000 (expect 10.0000)
+real canary pair Gaia 3836040316616954368 (G=17.80) / 3836040316616955392 (G=18.77)
+ sep Gaia2016 haversine=11.4981 arcsec; Gaia propagated to 2026.8 haversine=11.4325; Roman xi/eta=11.4267; Roman ra/dec haversine=11.4264
+ Roman rids 21984, 21993 (pm_all footprint by construction)
+ tolerance=0.2287 arcsec; CANARY PASS
+
+### controls_summary.txt
+1049_cosmos gaia_rows=6662 gaia_5_6param_Gle20.5=4973 roman_cuts=4998 matched_ALL=1229 clean=261 dt_med=10.871 sig_bins={17: (np.float64(0.264555795290779), np.float64(0.21884650488219237), 56), 18: (np.float64(0.2902210656251079), np.float64(0.3871994959829314), 217), 19: (np.float64(0.4798474604513028), np.float64(0.6156564000528393), 620), 20: (np.float64(0.9841763013913756), np.float64(1.0036946725023226), 336)}
+1049_cosmos MethodB_clean_sample=1830 RA slope=0.9911 offset=0.089 MAD=0.644
+1049_cosmos MethodB_clean_sample=1830 Dec slope=0.9942 offset=-0.037 MAD=0.539
+1049_cosmos C5_top30_Gaia_pm_tail=0/30 gpm_range=20.6-51.5
+1062_edfs gaia_rows=6105 gaia_5_6param_Gle20.5=4513 roman_cuts=4145 matched_ALL=972 clean=347 dt_med=10.760 sig_bins={18: (np.float64(0.2545935734781645), np.float64(0.2248140322914121), 129), 19: (np.float64(0.3332910633118407), np.float64(0.4188868479245503), 480), 20: (np.float64(0.5800748575742134), np.float64(0.7796796955062588), 363)}
+1062_edfs MethodB_clean_sample=1792 RA slope=0.9965 offset=0.086 MAD=4.365
+1062_edfs MethodB_clean_sample=1792 Dec slope=0.9995 offset=0.568 MAD=4.237
+1062_edfs C5_top30_Gaia_pm_tail=0/30 gpm_range=17.9-86.3
+
+### RULES.md
+# muse_astrompm RULES — written 2026-12-12 BEFORE Method-A residuals were computed
+Date frozen: 2026-12-12 (UTC). Task: Roman-Gaia proper-motion anomaly census
+(measurement, not a new PM-candidate list).
+
+## Novelty (checked first, stop-if-duplicate)
+Searched 2026-12-12 on kurn: README.md pm rows, progress-muse.md, skydex/*.md
+for "proper motion anomaly / astrometric anomaly / PM anomaly" and the known
+boundaries: roman-wide-cpm-pair-search-limits (PR737, wide co-moving pairs from
+pm lists), roman-faint-pm-runaway-search-limits (PR698, >=250 km/s tail of pm
+lists), roman-gaia-orphan-bright-point-source-search-limits (PR825, bright
+Roman sources with NO Gaia counterpart). No standalone Roman-Gaia PM-difference
+(anomaly-rate) census for bright Gaia stars was found. The pm search itself
+published a Gaia positive control (work/pm/cosmos/gaia_control.txt: 25 of 1260
+clean stars >5 sigma at a fixed 0.35 mas/yr Roman-ACS term, Method B below);
+that aggregate control is seen prior art, not this census. If a dedicated
+anomaly census entry is found later, STOP and report duplicate.
+
+Seen before freezing (declared): schema/count inventory of work/pm products;
+the cosmos gaia_control.txt aggregate above. NOT seen: any Method-A
+(Gaia-propagated-to-Roman-epoch) residual, tail count, or candidate list.
+
+## Field audit and final scope (script 01_audit.py, run before analysis)
+Audit programs 1049/1062/1084/1061/1089/1020 for, in work/pm/: a roman_master
+parquet, a pm_all parquet, and a Gaia DR3 table with 5/6-param solutions.
+Expected on disk (to be verified by 01): 1049=COSMOS (work/pm/cosmos/,
+work/pm/ext/gaia_cosmos.csv) and 1062=EDFS (work/pm/edfs1062/,
+work/pm/ext/gaia_edfs1062.csv) have all three. 1084/1061/1089/1020 have no
+work/pm field folder (README 2026-12-11: 1084, 1089, 1020, NEP not run by pm).
+Final scope = fields passing all three availability checks. Kepler 1087 pm
+products exist but are outside the audited program list; excluded, stated.
+
+## Known-pair canary (MANDATORY, script 02_canary.py, runs before 03)
+Units lesson from AGENTS_COMMON.md. (a) Synthetic pair exactly 10.000 arcsec
+apart in Dec and in RA at Dec=+2 deg and Dec=-49 deg: tangent-plane and
+haversine separations must return 10.000 +/- 0.010 arcsec.
+(b) A real pair: two Gaia DR3 sources in gaia_cosmos.csv with G<17 each,
+separation 10-30 arcsec (chosen by script by a frozen rule: smallest source_id
+pair meeting the cuts in a 1-deg2 pilot box RA 149.5-150.5, Dec 1.5-2.5).
+Haversine separation from Gaia ra/dec and tangent-plane separation from the
+matched Roman master xi/eta must agree within max(2%, 0.05 arcsec) after
+allowing for each star motion between Gaia and Roman epochs (computed with
+Gaia pm). FAIL = stop, fix units, do not proceed.
+
+## Sample (Method A, primary)
+Gaia DR3: astrometric_params_solved in {31,95} (5- or 6-parameter), finite
+pmra/pmdec and errors, phot_g_mean_mag <= 20.5.
+Roman: work/pm roman_master rows with ext<0.5 (mean is_extended), median
+sharpness 0.3-1.7, nexp>=4, edge_med>30 px, psfflag_max<=1.
+Epoch propagation (stated): linear tangent-plane propagation about the field
+centre (master ra0/dec0). Gaia position at ref_epoch 2016.0 plus
+(pmra, pmdec)*dt, pmra is the Gaia pm_ra* (cos-dec included), dt = (Roman
+object weighted-mean mjd converted to Julian year) - 2016.0. Parallax is NOT
+applied in the propagation; parallax is recorded and anomaly rates are split
+by parallax (<1, 1-3, >3 mas). Radial velocity assumed 0 (perspective
+acceleration negligible for the distant bright sample; stated limit).
+Match: nearest Roman master object within 0.5 arcsec of the propagated Gaia
+position; uniqueness required both ways (no other Gaia source propagates
+within 0.5 arcsec of the same Roman object, no other Roman object within
+0.5 arcsec of the Gaia position).
+Saturation proxy (frozen, removal only): Roman primary-filter magnitude
+(cosmos mag_f158, edfs mag_f106) must be >= 17.5 (1049) / >= 18.0 (1062) and
+<= 22.0, and magstd in that filter < 0.5 mag where available.
+Two samples reported: ALL (above cuts) and CLEAN (ALL plus: no other Gaia
+source within 2.5 arcsec of the propagated position, Roman nn>2.5 arcsec).
+Headline rates are CLEAN; ALL is the crowding comparison. RUWE is NOT a cut
+(it is a split, below), because astrometric binaries can have high RUWE.
+
+## Local frame and anomaly definition
+For each matched star: local offset = median (Roman xi/eta - Gaia-propagated
+xi/eta) of the 60 nearest reference stars (primary sample, G<19.5, target
+excluded, within 10 arcmin; if <20 neighbours use the field median offset and
+flag nloc<20). Anomaly_A (mas/yr, per axis) = (offset - local_offset)/dt.
+Empirical sigma: per field x 1-mag G bin, sigma = 1.4826*MAD of anomaly_A in
+that bin (ALL sample of that field/bin). Frozen tail definition (predeclared
+grid, all reported, no threshold shopping): S_A>=5 AND |A|>=2 mas/yr is the
+headline tail; the table also reports S_A>=4, S_A>=5 with |A|>=3 and >=5
+mas/yr, and |A|>=3 mas/yr regardless of S. Expected Gaussian count at S>=5
+for a 2-D vector is N*exp(-12.5). Excess = observed - expected, errors =
+sqrt(observed + expected) (Poisson). Rates per 1000 CLEAN stars with Wilson
+intervals. Formal per-star sigma (Gaia position+pm errors propagated, plus
+Roman xstd/ystd/sqrt(nexp)) is tabulated for candidates but headline S uses
+the empirical per-bin sigma (stated; captures frame/centroid systematics).
+
+## Controls (frozen)
+C1 Shifted match: Gaia propagated positions shifted by +30 arcsec Dec, -30
+arcsec Dec, +30 arcsec RA (three shifts); rematch within 0.5 arcsec, same
+Roman cuts; report matched fraction per input star and, among matched, the
+tail fraction. This measures chance-match contamination, not the anomaly rate.
+C2 Splits (no data-driven bins): anomaly rate by G bin (14-16,16-18,18-19,
+19-20.5), Roman mag bin (2-mag), crowding (Roman nn <1.5, 1.5-3, >3 arcsec;
+Gaia neighbours within 2.5 arcsec: 0,1,>=2 in ALL), RUWE (<1.0,1.0-1.4,>1.4),
+parallax (<1,1-3,>3 mas), and saturation-proxy proximity (primary mag within
+1 mag of the bright cut vs fainter).
+C3 Method B cross-check: from work/pm pm_all (tied to galaxies), stars with
+finite g_pmra/g_pmdec, notie=False, E=False, used=True; anomaly_B =
+(pmx-g_pmra, pmy-g_pmdec); per-field x G-bin empirical MAD sigma; same
+S>=5 and |A|>=2 tail. For Method-A tail stars, report whether B agrees
+(|B-A| < 3 sigma_B per axis, or sigma_B > |A| i.e. uninformative, expected
+for EDFS where sigma_B~8 mas/yr) or contradicts (B significant and
+inconsistent). COSMOS B baseline is long (ACS->Roman), EDFS B is short
+(Euclid->Roman ~2 yr): stated in every table.
+C4 Catalogue-level injection: random 5% of CLEAN stars (seed 20261212),
+inject anomaly amplitudes 2, 5, 10 mas/yr at random position angles into the
+Gaia-propagated positions (i.e. subtract from Roman offset), rerun local
+frame + tail detection; recovery = fraction of injected stars in the
+headline tail, by amplitude and field. This tests the detector, not Roman
+pixel centroids (stated limit).
+C5 Positive control: slope/offset of anomaly_A vs Gaia pm is zero by
+construction; instead report Method-B recovered-vs-Gaia slope (as in
+gaia_control.txt) per field for the clean control sample, and Method-A
+residual scatter for the 30 highest-|Gaia-pm| CLEAN stars (they must NOT be
+anomalies merely for moving fast; rate among them reported).
+
+## Individual follow-up notes (not claims)
+At most 6 per field: highest S_A CLEAN tail stars passing catalogue
+multiplicity (no Gaia neighbour <2.5 arcsec, Roman nn>2.5 arcsec, >=2 filters
+with n>=2 exposures each in roman_master, not saturated by proxy, pointlike)
+and not contradicted by Method B as in C3. Pixel check (script 05): Roman L2
+cal cutouts (best-S/N exposure(s), adapted from code/pm/14_cutouts.py Roman
+part only) inspected for a companion/blend within 2 arcsec or extended/
+double morphology; PASS only if a single point source sits at the Roman
+position with no detected neighbour >10% of its flux within 2 arcsec.
+Latent test: candidates rest on >=4 exposures in >=2 filters from the master
+catalogue (multi-date/multi-filter), so the single-date latent rule does not
+apply; the pixel exposures used and their filter/epoch are recorded.
+Passers are listed as follow-up notes only. Bug/feature claims: NONE.
+
+## Deliverable
+Anomaly-rate measurement table (per field x sample x threshold, observed vs
+Gaussian-expected vs shifted-match, with Poisson errors), split tables,
+injection recovery, Method A/B agreement, follow-up notes with pixel
+verdicts, and implications for pm candidate searches (contamination tail
+that bright-star PM lists must expect / vet). Draft Skydex measurement
+entry under skydex/muse_astrompm/ with house credit, staged <=95 files,
+<4 MB, planted-file staging test, validator offline. No git/PR/publishing.
+
+### RULES_AMENDMENT_canary_2026-12-12.txt
+Amendment 2026-12-12 before main analysis: first canary pair (smallest source_id in pilot box) was G=12.76/13.54, both absent/saturated in Roman master (nearest master match >1100 arcsec), so Roman separation undefined. Synthetic 10 arcsec tests passed (haversine and tangent plane, Dec +2 and -49). Selection amended: G between 16 and 19 (still <17 rule replaced by unsaturated range), same smallest-source_id-pair rule, same tolerance, same pilot box. No Method-A residual had been computed.
+Amendment 2, 2026-12-12, before main analysis: canary pair members chosen from the pilot box were outside the Roman mosaic footprint (nearest master object >1100 arcsec) even at G 16-19. Selection amended again: both members must appear in work/pm/cosmos/pm_all.parquet (in footprint by construction), G 16-19, separation 10-30 arcsec, smallest source_id pair; Roman separation from pm_all r_ra/r_dec and master xi/eta via rid. Synthetic tests unchanged. No Method-A residual computed yet.
+
