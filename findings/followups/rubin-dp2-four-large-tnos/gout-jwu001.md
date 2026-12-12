@@ -10,9 +10,9 @@ summary: "Independent telescopic recovery of DP2-U001 at W05, with two new astro
 images:
   crosshair: false
   cutouts:
-    - src: findings/followups/rubin-dp2-four-large-tnos/assets/gout-jwu001/epoch1.webp
+    - src: findings/followups/rubin-dp2-four-large-tnos/assets/gout-jwu001/JWU001_2026-12-12_01.webp
       label: "2026-12-12 04:59:55 UTC - W05"
-    - src: findings/followups/rubin-dp2-four-large-tnos/assets/gout-jwu001/epoch2.webp
+    - src: findings/followups/rubin-dp2-four-large-tnos/assets/gout-jwu001/JWU001_2026-12-12_02.webp
       label: "2026-12-12 07:27:28 UTC - W05"
 
 
