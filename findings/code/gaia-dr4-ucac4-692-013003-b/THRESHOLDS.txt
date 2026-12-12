@@ -1,0 +1,65 @@
+D15 THRESHOLDS — Gaia DR4 new wide comovers, primaries at 100-200 pc (DR4 parallax 5-10 mas)
+Written 2026-12-11 06:19 EST (file mtime), BEFORE any candidate list was produced. Only two COUNT(*) sizing queries on one
+HEALPix level-3 pixel (300) had been run (primaries 2,371; pool 1,186 rows) -- no source lists seen.
+
+Inherited from D14 (work/d14/THRESHOLDS.txt, incl. its Amendments 1-5), adopted here up front, scaled to the shell:
+
+1. Primaries (DR4 gaiadr4.gaia_source): 5 < parallax <= 10 mas, parallax_over_error > 10,
+   unreliable_astrometry NOT true (D14 Amendment 2). Sky masks of D14 Amendment 1 (M31 3 deg, M33 1.5 deg,
+   LMC 9 deg, SMC 4 deg) for primaries and companions.
+2. Companion pool (DR4): 3.5 <= parallax <= 14 mas, parallax_over_error >= 3, AND no DR3 parallax (no
+   dr3_neighbourhood row with probable_match = true whose DR3 source has a parallax).
+   Scaling note: the lower limit 3.5 = 5 - 3 x 0.5 (the largest primary parallax error allowed by plx/err > 10 at
+   plx = 5); companions below 3.5 mas are not searched (declared truncation; it can only lose pairs where both
+   errors are large). Upper limit 14 = 10 + 3 x (14/10) i.e. a companion at the plx/err >= 10 shortlist limit.
+3. Pair match (unchanged in physical units):
+   a. 2" <= rho <= min(10 x parallax_p [arcsec], 300") (= projected 10,000 AU; 50-100" in this shell);
+   b. |plx_c - plx_p| <= 3 sqrt(sig_c^2 + sig_p^2);
+   c. |dmu| <= dmu_orb + 3 sig_dmu, dmu_orb = sqrt(2 G 2.5 Msun / s) converted with plx_p; sig_dmu = sqrt of summed
+      pm variances (both objects, both axes);
+   d. companion fainter than the primary in G.
+4. Control: 5 realisations, each primary shifted by a random 1-8 deg great-circle offset (same rng seed scheme as D14,
+   seed 15), keeping its parallax/pm; counted at every step, real vs mean control reported per realisation.
+5. Quality tiers (D14 Amendment 1): T1 = companion ruwe < 1.4 AND visibility_periods_used >= 10 AND
+   unreliable_astrometry not true. Q subset (D14 Amendment 4) = companion T1 OR parallax_over_error >= 10.
+6. Post-match per-object steps on Q (D14 08b_post_bulk, applied to real and control alike):
+   DR3 re-check (D14 Amendment 3): veto if ANY DR3 source with a parallax lies within 1.0" (dr3_neighbourhood rows);
+   drop pairs present in gaiadr4.gbms_multiples (as a pair) or with either member in gaiadr4.nss_resolved_pair.
+7. Shortlist (D14 Amendment 5): primary G <= 17, companion parallax_over_error >= 10, <= 2 such companions per primary.
+8. Classes (Gaia-only, M_G with the primary parallax): WD if M_G > 3.25 (BP-RP) + 9.625; UCD if M_G >= 15 or
+   (BP-RP >= 3.3 and M_G >= 13); UCD? if no BP-RP and M_G >= 15; else M/other.
+   SCOPE for vetting/staging in this shell: WD, UCD, UCD? only. M/other shortlisted pairs are counted, not vetted.
+   Expectation stated in advance: at 100-200 pc Gaia (G <~ 21) reaches only M_G <~ 14.5-16, i.e. ~M6-M9 at best;
+   L dwarfs are essentially out of reach. White dwarfs (M_G 11-15.5) are reachable but most already had DR3
+   parallaxes, so the yield is expected to be small.
+9. Vetting / staging requirements (D14 step 6 + D14v lesson), all required to stage:
+   (i) primary-system check: Gaia DR4 cone 30" around the primary; any co-distant source (parallax consistent
+       within 3 sigma) brighter than the primary becomes the host (geometry, dmu and novelty recomputed against it);
+       RUWE and nss tables of the host recorded;
+   (ii) companion photometry from 2MASS/CatWISE/PS1 or DES/VHS/SkyMapper consistent with the Gaia class
+        (WD: blue/neutral optical-IR; UCD: red z-y, J-Ks, G-J >~ 3.5);
+   (iii) cutout vetting sheet: a point source on the predicted motion track in >= 1 non-Gaia epoch, not a halo/spike
+        artefact; if unreliable_astrometry = true or RUWE >= 1.4, motion confirmed by independent (non-Gaia) epochs;
+   (iv) visibility_periods_used >= 8;
+   (v) chance-alignment probability < 1e-3 (D14 05_chance.py: local density of DR4 sources with matching pm/plx);
+   (vi) novelty clean with a positive control run in the same session (SIMBAD CfA, WDS CfA VizieR with the 61 Cyg
+        control immediately before each cone -- an empty reply is a FAILED lookup, El-Badry+2021, Kervella+2022,
+        UltracoolSheet/Kirkpatrick lists, gbms_multiples/nss_resolved_pair, Skydex main + PRs). A known primary pair
+        with a new third body is credited as known.
+10. Exclusions: anything in skydex staged/_new/* or LOG.md (D14/D14v findings and their primaries).
+Framing: "comoving candidate"; "bound orbit allowed but not shown" unless dmu <= v_esc is shown.
+Any later amendment is appended below with a timestamp.
+
+AMENDMENT 1 — 2026-12-11 08:37 EST. Made BEFORE any match on the real scan data (only the 06:43 code smoke test on
+11+27 chunks, counts only, lists deleted unread). Reason: the dense Galactic-plane HEALPix pixels are too slow to fetch under
+the 4-query limit (08:37: primaries 72.8%, pool 78.9% of the sky after 2h15m; ~0.6 pixel/min). Change: scans are stopped at
+~09:00 EST; the match uses only primaries in level-3 pixels FULLY covered by both scans, and a pair (real or control) counts
+only if its (shifted) primary position also lies in such a pixel (02_match.py covered()). Real and control are treated
+identically; uncovered/partial pixels are listed as coverage gaps (cov_final.json). Pairs straddling a pixel border into an
+uncovered pixel (separation <= 100") are lost in real and control alike.
+
+AMENDMENT 2 — 2026-12-11 09:31 EST. POST HOC (made after seeing the 2MASS/PS1 photometry of the 40 in-scope companions).
+The Gaia-only "UCD" class (BP-RP >= 3.3 and M_G >= 13) admits mid-M dwarfs at this distance: five confirmed comovers have
+M_J = 9.0-9.3 and PS1 i-z 0.9-1.0 (~M5-M6). Staging as an ultracool candidate now additionally requires a photometric type of
+about M7 or later (M_J >~ 9.8 or PS1 i-z >~ 1.2 / z-y >~ 0.6); M5-M6 comovers are counted and listed, not staged. White dwarfs
+are unaffected. This narrows (never widens) what is staged; it is applied to all in-scope pairs alike.
