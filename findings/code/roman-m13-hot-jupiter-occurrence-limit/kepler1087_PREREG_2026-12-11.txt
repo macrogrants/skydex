@@ -1,0 +1,160 @@
+PRE-REGISTERED RULES: recovery of known Kepler transits/eclipses in Roman program 1087 (F146, 28 s)
+Written 2026-12-11, after the exposure index, the known-object tables, the star matching and the noise analysis on
+ordinary stars (06_noise.py, 06c_noise_epochs.py) and BEFORE 09_classify.py, 10_testA.py or 11_testB.py were run,
+i.e. before any photometry of a known object at a predicted event time was looked at.  This is a recovery test,
+not a discovery search.
+
+0. What was already known when this was written (inputs to the rules, none of it uses event photometry)
+ - 988 exposures (494 two-exposure dither visits; exposures of a visit 1.4-1.9 min apart), 17784 detector images,
+   two epochs: 2026-10-09T12:00 to 10-10T06:25 UT (354 exposures, 9 tiles) and 2026-11-03T06:53 to 23:40 UT
+   (634 exposures, 14 tiles).  143.6 deg2 covered; 9.7 deg2 at both epochs; 32% of the covered sky has 1 exposure,
+   56% has 2, 12% has 3 or more.  Most stars therefore have ONE dither pair, both points at the same phase.
+ - is_extended is set for 85% of catalogue stars and is not used.  JUMP_DET is set for 98-99% of stars and is not used.
+ - Photometric quality (local-ensemble differential photometry, aper08 flux, ordinary stars, per point):
+     epoch 2: 1.0-1.1% for AB 16.5-19 and 0.5-0.7% for unwarned stars AB 15.4-16.4; 3-7% of pairs differ by >5%, 1-4% by >10%.
+     epoch 1: 8-9% for all magnitudes, about 65% of pairs differ by >5% (PSF concentration varies from exposure to
+              exposure; these exposures are photometrically poor).   cross-epoch pairs: 5-6% per point.
+   PSF-fit fluxes are 3 times worse than aperture fluxes and are not used.
+ - Saturation: the SATURATED flag is set for half of the stars at AB(aper08) 16.8 and nearly all brighter than 16.4;
+   catalogue warning flags (and gross flux loss) affect 4% at 16.6, 22% at 16.4, 43% at 16.1, 60% at 15.5; unwarned
+   detections stay good to AB(aper08) 15.4 and fail brighter than 15.25.  Annulus (0.8-1.6 arcsec) photometry of
+   saturated stars has a 1.3-1.6% core but 12-30% of pairs discrepant by >5% and is not used.
+ - Kepler EB catalogue: bjd0_err is a proxy proportional to the eclipse width (median 0.19 x width); against the KOI
+   table the actual T0 agreement for 1349 common eclipses is 0.05 x bjd0_err (median |dT0| 1.7 min).
+
+1. Ephemerides
+ - Sources: NASA Exoplanet Archive `cumulative` KOI table (all dispositions; T0 = koi_time0bk + 2454833 BJD_TDB),
+   best `ps` row per confirmed planet (smallest propagated error; BJD/HJD/UTC differences < 70 s ignored),
+   Kepler Eclipsing Binary Catalog third revision (Villanova; primary at BJD0, secondary at BJD0 + sep x P).
+ - Formal timing error at the Roman epoch: sigma_T = sqrt(sigma_T0^2 + (N sigma_P)^2), N = (2461335.5 - T0)/P.
+   For the EB catalogue sigma_P = 5e-8 d where the catalogue prints 0.0000000, and the ADOPTED sigma_T0 is
+   0.1 x bjd0_err (twice the measured median ratio; see item 0); the formal value with the full bjd0_err is also
+   recorded.  Events without both uncertainties are not used.
+ - An event is usable if adopted sigma_T <= 0.25 x T14 (T14 = full event duration) and, when the same eclipse is in
+   both the KOI table and the EB catalogue (periods within 1e-3), the two predicted mid-times at 2026 agree within
+   0.1 x min(T14); otherwise both entries are dropped as inconsistent.
+ - Caveat stated in advance: transit timing variations, apsidal motion, mass transfer and third bodies make the
+   true error larger than the formal one, especially for contact binaries over the 13-17 yr baseline.
+ - Times: mid-exposure UTC from the catalogue metadata -> TDB; Roemer delay computed from Roman's own barycentric
+   position (meta.ephemeris, DEFINITIVE) and the target direction; Roman is 1.42-1.47e6 km from Earth, the
+   difference from a geocentric BJD is 0.5-1.4 s.  Shapiro delay and the site-dependent part of TDB (< 2 ms) ignored.
+
+2. Event model
+ - Trapezoid: depth, T14, flat part T23.  KOI: T14 = koi_duration, T23 = T14 sqrt(((1-k)^2-b^2)/((1+k)^2-b^2)) from
+   koi_ror, koi_impact (0 if grazing or missing).  EB catalogue: T14 = width x P, T23 = 0.4 T14, depth = catalogue
+   depth in units of maximum light (checked on four polyfit models: catalogue width = width at the base, FWHM = 0.7 width).
+ - Eclipse depths are Kepler-band depths.  F146 (0.93-2.0 um) depths of binaries with unequal temperatures differ
+   (primary shallower, secondary deeper in the infrared), so measured/predicted is expected to scatter around 1 for
+   EBs even with perfect recovery; planets are nearly achromatic.
+
+3. Classification of a Roman detection with respect to an event (dt = time from predicted mid-event)
+ - in-event:    |dt| + 2 sigma_T <= (T14 + T23)/4   (inside the half-depth core of the trapezoid allowing for timing error)
+   flat subset: |dt| + 2 sigma_T <= T23/2            (reported separately)
+ - out-of-event with respect to that event: |dt| - 3 sigma_T >= 0.6 T14
+ - a detection is CLEAR if it is out-of-event for every catalogued event of that star with depth >= 0.2%
+   (all such events must be usable); everything else is ambiguous and is not used.
+ - predicted dimming of an in-event detection = trapezoid value at dt (between 50% and 100% of the depth).
+ - if several catalogue entries put the same detection in-event, the entry with the smallest adopted sigma_T is used.
+ - Known objects are matched to Roman stars within 1.0 arcsec (separation formula checked on KOI-97 vs Gaia: 0.29 arcsec).
+
+4. Photometry and noise model
+ - Flux: aper08_flux (0.8 arcsec radius) from the per-exposure L4 catalogues.  A detection is usable if the flux is
+   finite, warning_flags == 0 and 15.4 <= AB(aper08) <= 19.6.  SATURATED, JUMP_DET, OTHER_BAD_PIXEL and is_extended
+   are NOT rejection criteria.  Both epochs are used; the noise is measured locally so poor exposures get low weight.
+ - Test A (Roman-only): for a pair of detections of the same star in images A and B,
+   delta = (m_A - m_B)_target - median over comparison stars of (m_A - m_B), comparison stars = unwarned stars in both
+   images (same two detectors, same two exposures), not in the KOI/EB lists, within +-1 mag of the target (all
+   magnitudes if fewer than 10; at least 5 required), |m_A - m_B| < 0.5.  Noise of the pair = 1.4826 MAD of the
+   comparison stars' own differences in that image pair.
+ - Test B (external reference; needed because of the one-dither-pair structure): Roman magnitude minus Gaia DR3 G,
+   compared with the value predicted by a quadratic in BP-RP (plus a linear term in G - (J+H)/2 when the target and
+   >= 25 comparison stars have 2MASS J,H errors < 0.05) fitted with 3.5-sigma clipping to ordinary stars in the SAME
+   image within +-1 mag (Roman) and +-1.0 in BP-RP (at least 25).  Ordinary = unwarned, Gaia match < 0.3 arcsec at
+   the Roman epoch, no second Gaia source within 1 arcsec, RUWE < 1.4, not flagged VARIABLE by Gaia, not in the
+   KOI/EB lists.  Noise = robust scatter of those comparison stars about the fit (local).  The Gaia mean is taken as
+   the mean-light level: predicted dimming relative to mean light = (pred - <d>)/(1 - <d>), <d> = time-averaged
+   trapezoid dimming of all catalogued events of the star.  Gaia/2MASS are used only in test B, and only because the
+   leave-one-out scatter on ordinary stars (2.5-4% in a trial image) is below the depth of many eclipses.
+
+5. Tests and statistics
+ - Test A sample: star-events with >= 1 in-event and >= 1 CLEAR usable detection of the same star, predicted dimming
+   >= 1%.  Measurement = mean over in-event detections of the mean over CLEAR partners of the flux deficit;
+   error = rms pair noise / sqrt(min(n_in, n_out)).
+ - Test B sample: star-events with >= 1 usable in-event detection, predicted dimming relative to mean light >= 3%.
+   Measurement = mean over the in-event detections; error = local scatter (not reduced by averaging).
+ - Stacked statistic for both: R = sum(w m/p)/sum(w), w = (p/err)^2 (p predicted, m measured); R = 1 for perfect
+   recovery, 0 for none.  Also reported: epoch-2-only, flat-part-only, KOI versus EB catalogue, primary versus
+   secondary, detached (morph < 0.5) versus not, with and without the saturation flag, and the planet subset
+   (CONFIRMED/CANDIDATE dispositions, no depth threshold, test A only).
+ - Control (a): the same procedure with ephemerides shifted by 0.5 P (KOI, PS) or by 0.25 P and 0.75 P (EB catalogue),
+   keeping only detections that are CLEAR of every real event; the "predicted" dimming is that of the shifted event.
+ - Control (b): the same images, with each target replaced by a randomly chosen ordinary star within +-0.5 mag
+   (same image pair for A, same image for B), assigned the target's predicted dimming and error; 2000 realisations
+   (seed 1087).  The rms of R over the realisations is the empirical uncertainty of R (it includes the non-Gaussian
+   tails of the photometry).
+ - Significance of recovery = (R_real - mean R_b)/rms R_b.  "Recovered" means this is >= 3 and control (a) is within
+   2 of its own uncertainty of 0.  An individual event counts as individually detected if measured/err >= 3.
+ - Pixel-level checks (cutouts) only for the two or three most significant individual events.
+
+6. Amendments (dated, with reasons)
+ A1, 2026-12-11 21:08 UTC.  After 09_classify.py and the first run of 10_testA.py (result: ZERO real star-events
+     eligible for test A, so no real statistic had been seen; test B not yet run).  The single control-(a) event that
+     10_testA.py produced was KIC 4999357 (Kp 12.0), catalogued at AB(aper08) 15.7 with warning_flags = 0 but with
+     aper04/aper08 = 0.36: a core-saturated star whose truncated flux falls inside the allowed magnitude range.
+     warning_flags == 0 therefore does not exclude saturated stars.  Added usability criteria for targets AND
+     comparison stars: aper04_flux/aper08_flux >= 0.80 and aper16_flux/aper08_flux <= 1.15 (unsaturated point
+     sources have 0.89 and 1.066; 10th percentile of aper04/aper08 for ordinary epoch-2 stars at AB 16.5-17.5 is
+     0.857; core-saturated stars have 0.2-0.4 and > 1.4).  Everything else unchanged.
+ A2, 2026-12-11 21:17 UTC (POST HOC: written after the pre-registered tests had been run and seen).
+     Results seen: test A has no eligible star-event.  Test B as registered gives R = 0.868 +- 0.041 (8 star-events),
+     control (b) 0.008 +- 0.067, but control (a) gives R = 1.01, 1.22, 1.03 (3, 5, 6 star-events) where 0 is required.
+     By the registered criterion ("control (a) within 2 sigma of 0") test B FAILS and is not counted as a recovery.
+     Diagnosis: all test-B targets have Kp 14.9-15.8, the bright edge of the usable range, where only 27% of Kepler
+     targets pass the catalogue usability rules and the Kepler target list (magnitude-limited, 2794 covered objects
+     at Kp 15-16 against 136 at 16-17) is dominated by stars brighter than the limit.  Selecting on Roman-measured
+     quantities then favours detections whose flux is low (partly saturated cores, or real dimming); field stars
+     of the same measured magnitude (control b) do not share that bias, shifted-ephemeris Kepler targets (control a) do.
+     Added control (c), "same population out of event": the test-B residual of usable CLEAR detections of other
+     KOI/EB stars (random 450 of the 938 images that contain one; seed 1087), matched to each target within 0.3 mag in
+     Gaia G and in the same epoch, assigned the target's predicted dimming; 2000 realisations.  The bias-corrected
+     recovery is R_real - mean R_c with uncertainty rms R_c.  This is labelled post hoc everywhere it is reported.
+     Also reported: the selection-safe subsample (Gaia-predicted F146 magnitude >= 16.6, where >= 96% of stars are
+     unwarned), whatever its size.
+ Note, 2026-12-11 21:23 UTC (clerical).  The clock times of A1 and A2 were first written as estimates (21:25 and 21:45 UTC)
+     and have been corrected to the times in the session log: this file first written 21:06:02 UTC; 09_classify.py first
+     run 21:06:05; 10_testA.py first run 21:07; A1 recorded 21:08:38; 11_testB.py run 21:13:25; A2 recorded 21:16:43.
+     The order of events is unchanged: rules before 09/10/11, A1 before any test-B number, A2 after.
+ A3, 2026-12-11 21:36 UTC (POST HOC additions, none of which changes the registered statistic or its verdict).
+     (i)  15_polyfit_pred.py: for the test-B stars (real and control a) the dimming expected at the observed phase is
+          also taken from the Kepler EB catalogue phased light curve ("polyfit"), because the trapezoid model with a
+          mean-light correction is a poor description of contact binaries (6 of the 8 real star-events have morph >= 0.77).
+     (ii) 11b_testB_popctrl.py also reports an epoch-2-only variant (epoch 1 has 8-9% repeatability and trailed
+          exposures; this was known before registration but epoch 1 was not excluded in the registered rules) and a
+          |G - Kp| <= 0.15 variant (crude blend screen).
+     (iii) 06d_saturation_gaia.py: measured minus Gaia-predicted F146 against the PREDICTED magnitude for ordinary stars
+          (the saturation limit in absolute terms); 14b_epoch1_pixels.py: pixel-level look at epoch-1 exposures.
+     Observation recorded here, not used for any cut: the star that carries 92-100% of the weight of each control-(a)
+     stack, KIC 6058875 (KOI-3616), has a second Gaia source at 1.2 arcsec and phot_bp_rp_excess_factor = 1.67
+     (other test-B stars 1.20-1.24), i.e. its Gaia colour is contaminated; the `clean` rule only requires no second
+     Gaia source within 1.0 arcsec.
+     (iv) [21:41 UTC] Accounting of the registered test-B sample: 14 star-events have a catalogue-usable in-event
+          detection with trapezoid dimming >= 3%; 8 were measured.  Dropped by registered rules: 4 with fewer than 25
+          comparison stars (KIC 9995981 s, KIC 10128961 p, KOI-7382.01, KIC 11190836 s; 10-21 available), 1 with a
+          second Gaia source at 0.8 arcsec (KIC 2570289 p), 1 below 3% after the mean-light correction and with
+          BP-RP outside the comparison range (KIC 7335517 s).  A variant with "at least 10" comparison stars
+          (11_testB.py run 10, files *_nmin10*) is reported, labelled post hoc; it also lets the 2MASS term be used
+          more often, so the values of the 8 registered star-events change slightly in that variant.
+ A4, 2026-12-11 21:51 UTC (POST HOC; results of the controls added in A2/A3, and one more control).
+     Control (c), 434 usable out-of-event detections of 354 KOI/EB stars in 450 images, matched in Gaia G (+-0.3) and
+     epoch: R_c = 0.078 +- 0.135; R_real - mean R_c = 0.79 +- 0.14; 0.55% of realisations reach R_real.
+     The A2 diagnosis holds only at the saturation edge: epoch-2 out-of-event Kepler targets have median apparent
+     dimming +1%, robust scatter 2.3% and 0-3% of values >= 8% at Gaia-predicted F146 >= 15.5, but median +12%
+     (55% >= 8%, 1 of 11 >= 30%) at predicted 15.2-15.4.  The cut "measured AB >= 15.4" on a quantity that saturation
+     and eclipses both change truncates the sample: a star predicted at 15.2-15.4 can only pass with a positive
+     apparent dimming.  The three star-events that carry 99% of the weight of the real stack are in that range
+     (Gaia-predicted mean-light F146 15.34, 15.23, 15.36).
+     Added control (c2): control stars matched within +-0.1 mag in Gaia-predicted mean-light F146 and in epoch
+     (>= 5 required; KIC 5791886 s has 3 and K06055.01 none, so 6 star-events remain): R_real = 0.846,
+     R_c2 = 0.234 +- 0.330 (median 0.090); R_real - mean R_c2 = 0.61 +- 0.33; 8.2% of realisations reach R_real.
+     Control (a) without the two stars with contaminated Gaia photometry (KIC 6058875, KIC 5649836) is still
+     1.05 +- 0.22 (0.25 P) and 1.11 +- 0.23 (0.75 P): the registered verdict (control a not consistent with 0) stands.
