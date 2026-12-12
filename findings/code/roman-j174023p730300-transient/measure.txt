@@ -1,0 +1,66 @@
+P1084_T57  RA 265.096375 Dec +73.050169; forced 0.2 arcsec aperture photometry on the calibrated images, aperture-corrected with stars of each image, nJy
+53 detector-exposures, 2026-10-01T07:49:32 to 2026-12-07T00:55:19 UT; programs ['1028', '1084', '1088']; detectors [np.int64(1), np.int64(4), np.int64(5), np.int64(7), np.int64(8), np.int64(9), np.int64(11), np.int64(13), np.int64(14)]; exposure times [np.float64(47.0), np.float64(60.0), np.float64(294.0), np.float64(601.0)] s
+exposures with a do-not-use pixel in the 0.2 arcsec aperture: 2 of 53; with any flagged pixel: 4; flag values seen: [np.int64(0), np.int64(4), np.int64(32769)]; smallest distance to a detector edge: 63 px
+
+reference level per filter (all exposures before 2026-10-29; lim3 = 3 sigma limit, bound = max(flux, 0) + 3 sigma):
+filt  lam_um  n_exp  n_dates                                                  dates  ref_nJy  ref_err   chi2  dof  lim3_ab  bound_ab
+f087   0.869      2        1                                             2026-10-14   11.659   11.159  0.177    1   27.588    27.264
+f106   1.060      5        2                                  2026-10-10 2026-10-17   23.212    8.511 13.278    4   27.882    27.180
+f129   1.293      4        2                                  2026-10-03 2026-10-07   17.178    9.203  1.520    3   27.797    27.272
+f146   1.464      2        1                                             2026-10-05   49.949   20.303  0.253    1   26.938    26.288
+f158   1.577     10        5 2026-10-01 2026-10-05 2026-10-07 2026-10-10 2026-10-14   14.902    4.829  4.552    9   28.498    27.730
+f184   1.842     10        5 2026-10-01 2026-10-03 2026-10-07 2026-10-10 2026-10-14   17.248    9.160  6.026    9   27.802    27.274
+
+per filter and date (gained = flux minus the reference mean of that filter):
+      date          utc_mid filt  n_exposures   detectors  n_pixel_positions  flux_nJy  err_nJy     sn  chi2  dof     ab  ab_err  ab_3sig_limit  gained_nJy  gained_err  gained_sn  gained_ab  gained_ab_err
+2026-10-14 2026-10-14 05:09 f087            2       WFI04                  2    11.659   11.159  1.045 0.177    1    NaN     NaN         27.588       0.000      15.782      0.000        NaN            NaN
+2026-12-06 2026-12-06 20:25 f087            2       WFI01                  2    17.567   10.026  1.752 1.000    1    NaN     NaN         27.704       5.908      15.002      0.394        NaN            NaN
+2026-10-10 2026-10-10 13:03 f106            2       WFI05                  2    -4.529   11.968 -0.378 1.502    1    NaN     NaN         27.512     -27.741      14.685     -1.889        NaN            NaN
+2026-10-17 2026-10-17 14:50 f106            3 WFI04 WFI07                  3    51.600   12.107  4.262 0.905    2 27.118   0.255         27.500      28.388      14.799      1.918        NaN            NaN
+2026-12-01 2026-12-01 03:05 f106            2 WFI11 WFI14                  2   119.803   11.053 10.839 1.632    1 26.204   0.100         27.599      96.591      13.950      6.924     26.438          0.157
+2026-10-03 2026-10-03 22:20 f129            2       WFI09                  2    22.209   12.945  1.716 0.367    1    NaN     NaN         27.427       5.031      15.883      0.317        NaN            NaN
+2026-10-07 2026-10-07 01:14 f129            2       WFI09                  2    12.037   13.087  0.920 0.848    1    NaN     NaN         27.415      -5.141      15.999     -0.321        NaN            NaN
+2026-11-06 2026-11-06 03:21 f129            2       WFI04                  2   151.321    9.968 15.181 0.771    1 25.950   0.072         27.711     134.143      13.567      9.888     26.081          0.110
+2026-12-01 2026-12-01 04:33 f129            2 WFI11 WFI14                  2   199.738   12.029 16.605 0.355    1 25.649   0.065         27.507     182.560      15.146     12.053     25.746          0.090
+2026-10-05 2026-10-05 14:08 f146            2       WFI05                  1    49.949   20.303  2.460 0.253    1    NaN     NaN         26.938       0.000      28.713      0.000        NaN            NaN
+2026-10-01 2026-10-01 09:13 f158            2 WFI05 WFI08                  2    12.212    9.334  1.308 0.554    1    NaN     NaN         27.782      -2.690      10.509     -0.256        NaN            NaN
+2026-10-05 2026-10-05 17:18 f158            2       WFI09                  2    26.064   12.612  2.067 0.673    1    NaN     NaN         27.455      11.162      13.505      0.826        NaN            NaN
+2026-10-07 2026-10-07 04:03 f158            2       WFI09                  2    10.734    8.852  1.213 0.505    1    NaN     NaN         27.840      -4.168      10.084     -0.413        NaN            NaN
+2026-10-10 2026-10-10 15:11 f158            2       WFI05                  2    21.335   12.387  1.722 0.596    1    NaN     NaN         27.475       6.433      13.295      0.484        NaN            NaN
+2026-10-14 2026-10-14 07:16 f158            2       WFI04                  2    10.103   13.085  0.772 0.731    1    NaN     NaN         27.415      -4.799      13.948     -0.344        NaN            NaN
+2026-10-29 2026-10-29 13:13 f158            2       WFI04                  2    97.492   13.073  7.457 0.310    1 26.428   0.146         27.416      82.590      13.937      5.926     26.608          0.183
+2026-11-06 2026-11-06 05:39 f158            2       WFI13                  2   162.723   13.152 12.373 0.094    1 25.871   0.088         27.410     147.821      14.010     10.551     25.976          0.103
+2026-12-07 2026-12-07 00:52 f158            2       WFI01                  2   176.472   13.898 12.698 6.545    1 25.783   0.086         27.350     161.570      14.713     10.981     25.879          0.099
+2026-10-01 2026-10-01 07:59 f184            2 WFI05 WFI08                  2    -2.114   18.757 -0.113 0.300    1    NaN     NaN         27.024     -19.362      20.874     -0.928        NaN            NaN
+2026-10-03 2026-10-03 23:24 f184            2       WFI09                  2     9.112   20.580  0.443 0.009    1    NaN     NaN         26.924      -8.136      22.526     -0.361        NaN            NaN
+2026-10-07 2026-10-07 02:18 f184            2       WFI09                  2     6.256   21.342  0.293 1.347    1    NaN     NaN         26.884     -10.992      23.225     -0.473        NaN            NaN
+2026-10-10 2026-10-10 14:08 f184            2       WFI05                  2    44.930   20.999  2.140 0.514    1    NaN     NaN         26.902      27.681      22.910      1.208        NaN            NaN
+2026-10-14 2026-10-14 06:13 f184            2       WFI04                  2    33.059   21.074  1.569 0.068    1    NaN     NaN         26.898      15.811      22.978      0.688        NaN            NaN
+2026-10-29 2026-10-29 14:18 f184            2       WFI04                  2    91.879   20.859  4.405 1.007    1 26.492   0.246         26.909      74.631      22.782      3.276     26.718          0.331
+2026-11-06 2026-11-06 04:26 f184            2       WFI04                  2   157.348   20.543  7.659 0.242    1 25.908   0.142         26.926     140.100      22.493      6.229     26.034          0.174
+2026-12-01 2026-12-01 05:25 f184            2 WFI11 WFI14                  2   231.656   18.450 12.556 4.214    1 25.488   0.086         27.042     214.408      20.598     10.409     25.572          0.104
+
+detection dates, per exposure (flux in nJy; detector; pixel position):
+  2026-12-06 f087: 28 +- 15 (WFI01 x 2954 y 1771); 8 +- 14 (WFI01 x 2275 y 615)
+  2026-12-01 f106: 134 +- 16 (WFI14 x 3086 y 2972); 106 +- 16 (WFI11 x 147 y 2287)
+  2026-11-06 f129: 142 +- 14 (WFI04 x 3216 y 2973); 160 +- 14 (WFI04 x 3222 y 1077)
+  2026-12-01 f129: 193 +- 17 (WFI14 x 3086 y 2972); 207 +- 17 (WFI11 x 147 y 2287)
+  2026-10-29 f158: 105 +- 19 (WFI04 x 3216 y 2973); 90 +- 18 (WFI04 x 3222 y 1077)
+  2026-11-06 f158: 159 +- 19 (WFI13 x 3655 y 2990); 167 +- 18 (WFI13 x 3631 y 1097)
+  2026-12-07 f158: 141 +- 20 (WFI01 x 2955 y 1771); 212 +- 20 (WFI01 x 2275 y 615)
+  2026-10-29 f184: 71 +- 30 (WFI04 x 3217 y 2973); 113 +- 29 (WFI04 x 3222 y 1078)
+  2026-11-06 f184: 168 +- 29 (WFI04 x 3217 y 2973); 147 +- 29 (WFI04 x 3222 y 1077)
+  2026-12-01 f184: 270 +- 26 (WFI14 x 3086 y 2972); 194 +- 26 (WFI11 x 147 y 2287)
+pairs of exposures on detection dates: 10; difference in units of its error: rms 1.27, largest 2.6; chi2 16.2 for 10
+detectors with a detection-date exposure above 4 sigma: [np.int64(1), np.int64(4), np.int64(11), np.int64(13), np.int64(14)]
+ratio of the gained flux in the 0.4 and 0.2 arcsec apertures (both corrected to total with stars; 1 for a point source): 0.928 +- 0.069 from 8 filter-dates
+
+position and motion: 15 exposures with S/N > 5 and a centroid, 2026-10-29T12:46:40 to 2026-12-07T00:55:19 UT (38.5 d), detectors [np.int64(1), np.int64(4), np.int64(11), np.int64(13), np.int64(14)]
+  dE: mean offset from the quoted position +0.007 +- 0.005 arcsec; rate -0.00049 +- 0.00037 arcsec/day (errors scaled by 1.22); rms 0.022 arcsec
+  dN: mean offset from the quoted position -0.002 +- 0.004 arcsec; rate -0.00013 +- 0.00030 arcsec/day (errors scaled by 1.00); rms 0.011 arcsec
+  total rate 0.00051 arcsec/day; 2 sigma upper bound 0.00147 arcsec/day = 0.000061 arcsec/h over 38.5 days
+  within 2026-11-06: 6 exposures over 2.83 h; first-to-last centroid shift 0.008 +- 0.030 arcsec; 2 sigma bound 0.024 arcsec/h
+  within 2026-12-01: 6 exposures over 2.43 h; first-to-last centroid shift 0.034 +- 0.033 arcsec; 2 sigma bound 0.041 arcsec/h
+  within 2026-12-07: 2 exposures over 0.18 h; first-to-last centroid shift 0.034 +- 0.032 arcsec; 2 sigma bound 0.545 arcsec/h
+
+ecliptic latitude +83.3 deg; Galactic l 104.0 b +31.0 deg

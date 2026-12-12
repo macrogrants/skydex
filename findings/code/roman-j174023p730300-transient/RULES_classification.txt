@@ -1,0 +1,214 @@
+RULES FOR LIGHT-CURVE CLASSIFICATION (task 7)                                   written 2026-12-11, version 1
+====================================================================================================
+Written before any fit of T03 (RA 58.663320, Dec -49.382620) or of any new candidate.  At the time of writing the fitter
+(code/transients2/cls_fit.py) had been run only on the already published light curve of AT 2026amvp (= P01, a known object
+used as a control) to debug it.  Thresholds below come from the statistics stated next to them and from that control; a
+simulation check (code/transients2/cls_sim.py) is appended as a dated amendment before T03 is fitted.  Scope as amended by the
+coordinator on 2026-12-11: every object is tested against supernovae of every type, not only Type Ia.
+
+R0  Data.  Forced photometry from cls_lightcurve.py: 0.2 arcsec aperture corrected to total, per-date weighted means per filter,
+    errors from blank-sky apertures in the same cutouts.  All measurements enter the fit as fluxes, non-detections included
+    (no magnitude limits are used in chi-square).  A 5 per cent flux term is added in quadrature to every error (calibration,
+    template scatter).  If the source sits on a galaxy and a pre-/post-event epoch exists, difference fluxes relative to the
+    stated reference date are fitted; if no clean reference exists, one free constant per filter is added ("baseline").
+    "multi-epoch"  = >3 sigma detections on at least two dates more than 5 days apart;  otherwise "single-epoch".
+
+R1  Classes and models.
+      Ia    SALT3-NIR, -3 <= x1 <= 3, -0.3 <= c <= 0.6, t0 free
+      II    IIP and IIL templates (nugent-sn2p, nugent-sn2l, s11-2005lc, s11-2006jl, v19-1999em, v19-2004et, v19-2013ej)
+      IIn   nugent-sn2n, v19-2009ip, v19-2010al
+      SE    stripped envelope Ib, Ic, IIb, Ic-BL (nugent-sn1bc, nugent-hyper, s11-2005hl, s11-2006fo, v19-iptf13bvn, v19-2007gr,
+            v19-1994i, v19-2011dh, v19-1993j, v19-1998bw)
+      SLSN  no superluminous template set is available here; a hot blackbody (6000-25000 K, constant) with a Bazin time
+            profile (rest-frame e-folding rise 3-40 d, decline 15-200 d) stands in.  It is a stand-in, not a template: an
+            "allowed" SLSN verdict means "a hot, luminous, smoothly evolving source is not ruled out".
+    II, IIn, SE: free host extinction 0 <= E(B-V) <= 1 (CCM89, R_V = 3.1).  Milky Way extinction fixed (F99) at the SFD/S&F
+    value for the field.  Templates are used at a redshift only if every filter with a >3 sigma detection lies inside the
+    template's rest-frame wavelength range, so that all classes are judged on the same data.
+    Luminosity (hard, flat ranges on the peak rest-frame B absolute magnitude, AB, dust-free model, H0 = 70, Om = 0.3):
+      Ia    standardised M_B + 0.14 x1 - 3.1 c within -19.25 +- 0.6
+      II    -13.5 .. -19.3        IIn  -15.5 .. -21.0        SE  -15.0 .. -20.0        SLSN  -20.3 .. -23.0
+    The chi-square with the luminosity left free ("shape only") and the luminosity it would need are reported alongside.
+
+R2  Redshift.  Every class is fitted twice:
+      "free z"  : redshift grid 0.1 .. 2.5, no host information (15 values: 0.1 0.2 0.3 0.4 0.5 0.65 0.8 0.95 1.1 1.25 1.4 1.6 1.9
+                  2.2 2.5);
+      "host z"  : spectroscopic redshift fixed; or photometric redshift as a split-normal penalty added to chi-square, grid
+                  within +-3 sigma.  Only run when a host is identified AND has a redshift.
+    The class verdict is given for both; the host association and the redshift evidence are kept in their own columns and a
+    verdict that changes between the two modes is reported as host-dependent.
+
+R3  Verdict per class and mode.  dchi2 = chi2(class) - min over classes of chi2 (prior penalty included in host mode);
+    p = chi-square probability of the class's own best fit (dof = points - [t0, amplitude, shape parameters, baselines, z if
+    free]).
+      "excluded"     dchi2 >= 11.8 (3 sigma for two parameters) AND p < 0.01 (the class itself does not fit)
+      "disfavoured"  dchi2 >= 6.2 (2 sigma for two parameters) but not excluded
+      "allowed"      dchi2 < 6.2
+      "poor fit"     dchi2 < 6.2 but p < 0.001: nothing in the library describes the data; no class statement is made
+      "not tested"   no template of the class covers the detected filters at any grid redshift
+    With dof <= 0 no p exists and "excluded" needs dchi2 >= 11.8 alone.  The models are not nested, so dchi2 is a ranking
+    statistic; the false-exclusion rate at these thresholds is measured by simulation (amendment below), not assumed.
+
+R4  Labels.
+      "Type Ia candidate"       requires ALL of: multi-epoch data with at least 8 points in at least 2 filters; Ia "allowed"
+                                in both modes; II, IIn, SE and SLSN all "excluded" in host mode and none "allowed" in free
+                                mode; fitted x1 and c inside (not at) the R1 bounds and |x1| <= 3, -0.3 <= c <= 0.3; a host
+                                redshift exists and the free-z Ia redshift agrees with it within 2 sigma (or 0.15).
+      "Ia-compatible"           Ia allowed, at least one other class also allowed or only disfavoured (name them).
+      "non-Ia candidate"        Ia excluded in both modes and at least one other class allowed (name them).
+      "core-collapse candidate" as above with only II/IIn/SE allowed.
+      "unclassified"            everything else, including every single-epoch object: a single epoch can at most be
+                                "compatible with" a class.
+    Confidence (one word): high = label holds in both redshift modes with every competing class excluded; medium = holds
+    with competitors only disfavoured or in one mode only; low = two or more classes allowed; none = single epoch or poor fit.
+
+R5  Known objects stay marked as known.  A class statement for a known transient is a follow-up measurement, not a discovery.
+    Classifications or redshifts on the Transient Name Server are looked up only through the local Fink mirror
+    (code/skydex/tns_mirror.py; described as "checked through the Fink mirror"), with its positive control run each time.
+
+R6  Brightness-change verdict for forced photometry on two dates (used for the RAPID objects in program 1062):
+    D = sum over filters of (f2 - f1)/var / sum(1/var), with its error; "brightened" if D > +5 sigma, "faded" if D < -5 sigma,
+    "constant" otherwise (stated with the 3 sigma limit on the change).  "On a galaxy": an extended Roman catalogue source on
+    the earlier date within 1.5 arcsec or within twice its semi-major axis; the offset to the nearest such source is given.
+
+====================================================================================================
+AMENDMENT 1                                                                   written 2026-12-11, 15:22 local (21:22 UTC)
+Written before any fit of T03 or of a new candidate.  State at this time: T03's photometry had been re-measured (not
+fitted); the fitter had been run on the earlier light curve of AT 2026amvp (control) and on simulations only.
+
+A1  Simulation check of version 1 (code/transients2/cls_sim.py; work/transients2/cls/sim_A.csv, sim_C.csv).  Simulated Type Ia
+    (SALT3-NIR) and core-collapse supernovae from Vincenzi et al. (2019) templates that are NOT in the fitting library, at
+    redshift 0.85-1.5, with a photometric host prior of sigma 0.12 whose centre is scattered by the same amount.
+    Set A (13 objects): sampling and noise of the T03 data (two dates 12 d apart, six filters), any phase, >5 sigma in at
+      least three filters on the second date.
+        true class allowed: 11 of 13 (host z), 11 of 13 (free z); true class excluded: 1 of 13 (a Type IIn; the library has
+        three IIn templates).  Type Ia truths: Ia allowed 4 of 4; all other classes excluded for 3 of 4.
+        Core-collapse truths with Ia allowed: 3 of 9 (host z), 5 of 9 (free z).
+        Label "Type Ia candidate": 3 of 4 Type Ia, 0 of 9 core-collapse.
+    Set C (12 objects; T03-like): as A, but only objects >8 sigma in at least four filters on the second date and undetected
+      (<5 sigma combined) on the first; phases -18..+3 d.  No Type IIn draw satisfied this in 3000 tries per object (the two
+      simulated IIn templates rise too slowly), so set C has 4 Ia, 4 II (all from one template), 4 stripped-envelope.
+        true class allowed: 11 of 12 (host z), 12 of 12 (free z); true class excluded: 0 of 12.
+        Type Ia truths: Ia allowed 4 of 4; a second class (II or SE) also allowed for 2 of 4.
+        Core-collapse truths with Ia allowed: 3 of 8 with host z (all three stripped-envelope; 3 of 4 SE), 4 of 8 with free z.
+        Type II truths: Ia excluded for 3 of 4 (host z), not tested for 1 (redshift beyond the SALT3-NIR range, see A3).
+    The sets are small; the rates are rough (one object = 8 per cent).
+
+A2  Consequences.  No threshold of version 1 is changed.  How the verdicts are to be read:
+      - "excluded" is a statement about the templates in the library.  For Type IIn it is the least reliable (three
+        templates; one of three simulated IIn was wrongly excluded).  Type Ia was never wrongly excluded (0 of 8).
+      - With one detection date and a non-detection 12 days earlier, a stripped-envelope supernova passes as Ia-compatible
+        about three times in four and a Type Ia leaves a second class allowed about half the time: such an object cannot be
+        labelled beyond "compatible with", as R4 already states.
+
+A3  Clarifications and implementation changes made after version 1 (all before the first T03 fit):
+      - R0, flux mode: free baseline per filter when an extended Roman catalogue source lies within 1.0 arcsec or within
+        twice its semi-major axis; raw fluxes otherwise.  With a baseline, detection dates are counted on the flux above the
+        faintest date of each filter (so an object on a galaxy with one brightening between two dates is single-epoch).
+      - R2, host: a galaxy is adopted as host when dA = separation / semi-major axis < 4 (code/transients2/cls_host.py); the
+        host-z mode is run only for adopted hosts with a redshift.  Redshift source priority: spectroscopic (NED, SIMBAD, DESI
+        DR1 with zwarn = 0) > Euclid DR1 deep photo-z > Euclid DR1 wide > Legacy Surveys DR10 > DR9 > Euclid Q1.  Euclid grism
+        redshifts are listed, not adopted (they disagree between releases for the same galaxy).  Photo-z half-widths are
+        floored at 0.05; the host grid is the prior centre and +-0.7, +-1.5, +-2.5 sigma (version 1 said +-3 sigma).
+        Exception, flagged wherever used: T03.  Its nearest galaxy has dA = 6.4 and is NOT adopted by this rule, but it is
+        the only redshift information and the task asks for the test with that prior; it is run and marked "host
+        association not secure".
+      - R1, wavelength coverage: SALT3-NIR starts at 2000 A rest, so with a detection in F062 a Type Ia cannot be tested
+        above z = 1.30 ("not tested").  For fixed redshifts above that, a variant without F062 (for all classes) is run and
+        labelled as such.
+      - Fitter speed: Nelder-Mead refinement from the best grid start only (two for Ia and the SLSN stand-in), and no
+        refinement at a redshift whose grid chi-square exceeds twice the class's best so far plus 40.  On the AT 2026amvp
+        control the class minima changed by at most 1.4 in chi-square.
+      - Photometry: pixels flagged HOT or DEAD are treated as bad like DO_NOT_USE (a HOT pixel without DO_NOT_USE carried
+        -280 nJy per pixel next to T03 on 2026-10-11); a measurement is dropped when a bad pixel lies within 1.3 pixels of
+        the position.  T03's fluxes changed by less than 0.5 nJy.
+
+====================================================================================================
+AMENDMENT 2  (optimiser fault, no rule or threshold changed)                  written 2026-12-11, 15:32 local (21:32 UTC)
+T03 was fitted once at 15:22-15:29 under version 1 + amendment 1.  That run exposed a fault in the fitter, not in the rules:
+with the speed-up of amendment 1 (no refinement where the coarse-grid chi-square was far above the class's best), the
+SALT3-NIR fit at z = 1.17 returned chi-square 45.6 in one run and 3.8 in another run of the same model on nearly the same
+data, because the coarse grid had only four (x1, c) starting points.  A too-high chi-square can only make a class look worse
+than it is, so the fault could produce false "disfavoured"/"excluded" verdicts.
+Fix (code/transients2/cls_fit.py): SALT3-NIR and the SLSN stand-in are always refined (never pruned); SALT3-NIR starts from
+12 (x1, c) points and is refined from the best three; the template classes start from four host-extinction values and are
+refined from the best one; pruning for template classes only above three times the class's best plus 60.
+Thresholds, classes, luminosity ranges and labels are unchanged.  The first T03 run is kept for the record in
+work/transients2/cls/fits_T03_first_run_pruning_bug/ and is not used.  Simulation set C is re-run with the fixed fitter
+(same seed, same objects) before T03 is fitted again; set A (run with the faulty speed-up, 13 objects) is kept as
+sim_A_before_optimiser_fix.csv and its exclusion counts are upper limits on what the fixed fitter would exclude.
+Addendum to amendment 2, 16:02 local: simulation set C re-run with the fixed fitter (work/transients2/cls/sim_C.csv; the
+earlier run is sim_C_before_optimiser_fix.csv).  12 objects (4 Ia, 4 II, 4 stripped-envelope; no IIn passed the selection):
+true class allowed 12 of 12 in both redshift modes; Type Ia truths: Ia allowed 4 of 4, a second class (II and SE) also
+allowed for 2 of 4, and for the other two II and SE are disfavoured or excluded; core-collapse truths with Ia allowed: 3 of
+8 with host z (three of the four SE), 4 of 8 with free z; Type II truths: Ia disfavoured or excluded for 3 of 4, not tested
+for 1.  The reading in A2 stands.  T03 is fitted again after this line.
+
+====================================================================================================
+AMENDMENT 3  (model fault, no rule or threshold changed)                      written 2026-12-11, 16:18 local (22:18 UTC)
+The second T03 run (16:02-16:16, fixed optimiser) was inspected in its figure and showed a second fault: sncosmo holds a
+template's first-phase flux constant at all earlier times, so several core-collapse templates carried a constant non-zero
+flux BEFORE their first phase.  The best stripped-envelope fit to T03 used exactly that plateau to match the weak positive
+fluxes of 2026-09-29.  A supernova does not shine before the template starts; this gave the template classes (and the
+simulated core-collapse objects, drawn with the same function) an unphysical freedom.
+Fix (cls_fit.bandflux_any): the model flux is zero at phases before the first phase of the source, for every class.
+Thresholds, classes, luminosity ranges and labels are unchanged.  The second T03 run is kept in
+work/transients2/cls/fits_T03_second_run_preexplosion_flux_bug/ and is not used.  Simulation set C is drawn and fitted again
+with the fix (same seed) before T03 is fitted a third time; its result is appended below when it exists.
+
+====================================================================================================================================================================================================
+AMENDMENT 4  (flux mode; host identification detail)                          written 2026-12-11, 16:37 local (22:37 UTC)
+Rule added, as a safeguard: a free baseline per filter is also used when the faintest date of each filter (filters with at
+least two dates), combined over filters, is above 5 sigma, i.e. when there is light in the aperture on every date, whether
+or not a catalogued galaxy explains it.  The fit then uses only changes of flux.
+  Motivation and what it changed: the earlier light curve of control AT 2026amvp showed 10-40 nJy before the event; in the
+  new photometry (blank-sky zero level subtracted) its faintest dates combine to 0.9 sigma, so this control did NOT need
+  the rule and is fitted with raw fluxes.  Among the controls the rule changes only AT 2026ahmo (already 23.3 mag on its
+  first date, 2.3 arcsec from a spiral): raw -> baseline, which reduces it to one difference epoch.  T03: 4.1 sigma formal
+  (about 2 sigma against the scatter of equivalent positions) -> raw fluxes, as before.
+Host identification detail fixed on the controls at the same time (code/transients2/cls_host.py): only exposures of quiet
+dates are used when the light curve has them, and an unresolved source at the position on those dates is adopted (flagged)
+when no resolved galaxy has dA < 4.
+
+ADDENDUM to amendments 3 and 4                                                written 2026-12-11, 16:48 local (22:48 UTC)
+Simulation set C drawn and fitted again with the pre-explosion fix (work/transients2/cls/sim_C.csv; the earlier run is
+sim_C_before_preexplosion_fix.csv).  16 T03-like objects (4 each of Ia, II, IIn, SE from templates not in the fit library;
+6 filters on one date, non-detection 12 days earlier; host photo-z prior as for T03):
+  true class excluded: 0 of 16 (both redshift modes); true class not "allowed": 1 of 16 (host z), 0 of 16 (free z)
+  Type Ia truths: another class also allowed in 4 of 4 (SE 4/4, II 3/4, IIn 0/4 with host z)
+  core-collapse truths with Ia allowed: 5 of 12 (host z: II 3/4, SE 2/4, IIn 0/4), 8 of 12 (free z: II 4/4, SE 4/4, IIn 0/4)
+  IIn truths: Ia disfavoured or excluded 4 of 4; SLSN stand-in excluded 16 of 16 with host z
+  every object labelled "unclassified (single epoch)", as rule R4 requires
+Consequence, fixed before the third T03 fit: with this sampling a statement "class X allowed" carries almost no weight for
+Ia against II and SE; only exclusions are informative, and the numbers above are from 4 objects per class.
+No threshold, class range or label rule is changed by amendments 2-4.  T03 is fitted next (third run).
+
+NOTE on a control (no rule changed)                                           written 2026-12-11, 17:18 local (23:18 UTC)
+Control AT 2026amvp (P01), fitted three ways with the frozen fitter: new light curve with raw fluxes as the rules prescribe
+(Ia chi2 50.0/24 at z 0.80), the same light curve with a free baseline per filter (Ia 20.2/18 at z 1.25), and the earlier
+228-measurement light curve with a baseline (Ia 13.8/16 at z 1.90).  Type Ia is the best class in all three and II, SE and
+SLSN are excluded in all three (IIn excluded twice, disfavoured once), but the fitted redshift moves from 0.8 to 1.9: the
+light curve does not fix the redshift.  The baseline improves chi2 by 30 for 6 parameters, so there is light under the
+aperture that the amendment-4 statistic (faintest date per filter, which is biased low) did not flag.  The rule is NOT
+changed at this point because the new candidates are about to be fitted; instead every object that the rules fit with raw
+fluxes (AT 2026amvp, H-E, T03) is also reported with the baseline variant (for T03 the equivalent is the fit to the
+detection date alone), and the table names the variant.  The new candidates listed by the coordinator at 16:27 (G1089_T01,
+C1020_T14, S1009_F01, H1062_F18, C1020_T16) and the known AT 2026akgk and AT 2026ajoc are fitted next, with the rules as
+they stand; all of them come out in baseline mode under rule R0/A1/A4.
+
+====================================================================================================
+AMENDMENT 5  (guard for fits without degrees of freedom)                      written 2026-12-11, 17:27 local (23:27 UTC)
+Written AFTER the new candidates and the two extra known transients were fitted (17:18-17:26); it is therefore a post-hoc
+guard and is stated as such.  Three objects have fewer data points than free parameters once a baseline per filter is
+fitted (dof <= 0 for the best class): the known AT 2026akgk and AT 2026ajoc (2 filters x 3 dates) and the new H1062_F18
+(3 filters x 2 dates).  Rule R4 as written gave AT 2026akgk "core-collapse candidate (IIn), medium" and AT 2026ajoc
+"non-Ia candidate (SLSN), medium" from fits with zero or negative dof.  That is not a test.  Guard: when the best class has
+dof <= 0 the label is "unclassified (too few points for the free parameters)", confidence none; the per-class verdicts
+are still listed, "allowed" then carries no weight and "excluded" means the class cannot reproduce the points at all.
+Effect: the two known objects lose their class label; H1062_F18 stays unclassified (wording only).  The guard also applies to
+the known AT 2026amqz (its best class is the stand-in with dof 0), likewise wording only.  No other label and no
+threshold changes.  Implemented in cls_classify.py (future runs) and cls_table.py (applied to the stored fits).
+Also noted, not changed: the superluminous stand-in (blackbody with exponential rise and decline tails) can place an event
+arbitrarily long before maximum, so with a free baseline it can match any small brightening at any redshift, including
+z = 0.0036 for G1089_T01 (it would then be 16 mag below a peak of M_B = -23, about two months before maximum).  An "SLSN
+allowed" verdict from two dates is therefore not evidence of anything; the table note for G1089_T01 says so.
