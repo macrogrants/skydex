@@ -1,9 +1,9 @@
 ---
 id: gct-archive-407-tnos
 name: "GCT survey (lead: GCT0136)"
-batch_count: 424
-short_description: "424 distant Solar System objects found by one amateur in public telescope archives"
-claim: "424 trans-Neptunian objects and Centaurs, each with an orbit from at least two oppositions, found in public archival images (mainly DECam, plus CFHT MegaCam and Subaru HSC) and not identified with any known object at registration; 198 have been submitted to the MPC and 2 are now designated (2026 WM7, 2026 XB1)."
+batch_count: 426
+short_description: "426 distant Solar System objects found by one amateur in public telescope archives"
+claim: "426 trans-Neptunian objects and Centaurs, each with an orbit from at least two oppositions, found in public archival images (mainly DECam, plus CFHT MegaCam and Subaru HSC) and not identified with any known object at registration; 198 have been submitted to the MPC and 2 are now designated (2026 WM7, 2026 XB1)."
 claim_type: new discovery
 status: candidate
 kind: trans-neptunian-object-candidates
@@ -16,22 +16,22 @@ identifiers:
   - "arXiv:2611.14330"
 summary_rows:
   - label: objects
-    value: "424 with orbits from ≥ 2 oppositions"
+    value: "426 with orbits from ≥ 2 oppositions"
     dim: "median arc 4.3 yr · 3–76 nights each"
   - label: classes
-    value: "128 hot classical · 69 scattered disk · 57 plutinos · 43 cold classical"
+    value: "129 hot classical · 70 scattered disk · 57 plutinos · 43 cold classical"
     dim: "34 scattering · 27 detached · 25 other resonant · 11 Centaurs · 7 extreme TNOs · 6 Neptune Trojans · 2 retrograde"
   - label: lead object
     value: "GCT0136: retrograde, i 110°, a ≈ 208 AU (barycentric), q 22.8 AU"
     dim: "Find_Orb, 38 positions 2015–2023, rms 0.10″"
   - label: MPC
-    value: "198 of 424 submitted (Oct–Dec 2026)"
+    value: "200 of 426 submitted (Oct–Dec 2026)"
     dim: "2 designated: 2026 WM7, 2026 XB1 · others pending"
   - label: overlap
     value: "13 also posted here by others"
     dim: "listed in catalog.csv, column also_reported_by"
 viewer_data:
-  export_pill: "424 TNOs and Centaurs · archival DECam, CFHT, HSC · lead GCT0136 retrograde"
+  export_pill: "426 TNOs and Centaurs · archival DECam, CFHT, HSC · lead GCT0136 retrograde"
   orbits_file: findings/code/gct-archive-407-tnos/catalog.csv
   el:
     a: 214.669879
@@ -99,7 +99,7 @@ reproduce:
   command: null
   files:
     - path: findings/code/gct-archive-407-tnos/catalog.csv
-      label: "Catalog of the 424 objects: class, a, e, i, q, Q, node, argument of perihelion, H, arc, nights, MPC status, overlaps"
+      label: "Catalog of the 426 objects: class, a, e, i, q, Q, node, argument of perihelion, H, arc, nights, MPC status, overlaps"
     - path: findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part2_part1.psv
       label: "ADES (PSV) as sent to the MPC, submission 2026-12-10T20:12:25.155_0000COa5: 5 objects (GCT0049, GCT0052, GCT0053, GCT0118, GCT0208)"
     - path: findings/code/gct-archive-407-tnos/mpc_all_20261210_wave2_part1_part1.psv
@@ -182,10 +182,14 @@ reproduce:
       label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:13.271_0000COlr: 1 objects (GCT0510)"
     - path: findings/code/gct-archive-407-tnos/GCT0511.psv
       label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T00:22:14.500_0000COls: 1 objects (GCT0511)"
+    - path: findings/code/gct-archive-407-tnos/mpc_gct0512_20261212_part1.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T10:20:33.836_0000COpg: 1 objects (GCT0512) (rows sent inside a merged file with other objects; this is its block, byte-identical)"
+    - path: findings/code/gct-archive-407-tnos/mpc_cfhtv_031_20261212_part1.psv
+      label: "ADES (PSV) as sent to the MPC, submission 2026-12-12T13:49:37.196_0000COrH: 1 objects (GCT0513)"
   repo: "https://github.com/gioelecerati/OrbitSift/tree/v0.1.0"
   data_inputs: "NOIRLab Astro Data Archive (DECam images, NSC DR2), CADC (CFHT MegaCam), SMOKA and HSC-SSP PDR (Subaru HSC); Rubin public alerts for a few arc extensions"
 credit:
-  observed_by: "Archival public programs: DECam/Blanco (W84, 372 objects), CFHT MegaCam (568, 84), Subaru HSC (T09, 35)"
+  observed_by: "Archival public programs: DECam/Blanco (W84, 372 objects), CFHT MegaCam (568, 86), Subaru HSC (T09, 35)"
   measured_by: "Gioele Cerati"
   found_by: "Gioele Cerati (@gioelecerati)"
 data:
@@ -196,7 +200,7 @@ known_check:
   date: "2026-12-10"
   sources: ["MPCORB.DAT and Distant.txt (MPC), MPC comet list, checked per object at registration (Oct–Dec 2026) with orbit fits counted", "Skydex findings (orbit and same-exposure position match, 2026-12-10)"]
   result: "No identification with known numbered or designated objects at registration. 13 objects match candidates later or independently posted on Skydex by others (see catalog.csv)."
-reported_to: "MPC: 198 of 424 submitted (2 designated: 2026 WM7, 2026 XB1; the rest pending). The other 226: not yet."
+reported_to: "MPC: 200 of 426 submitted (2 designated: 2026 WM7, 2026 XB1; the rest pending). The other 226: not yet."
 ---
 
 ## Evidence
@@ -249,3 +253,4 @@ AI disclosure: the search, the fits and the checks were run with AI agents (Clau
 - 2026-12-11: credited the eight objects found independently by P. Barbaste, N. Louissi and M. Coll (section Confidence).
 - 2026-12-12: +17 objects GCT0495–GCT0511 (archival CFHT MegaCam 2004–2016, ≥ 2 oppositions each), total 424. Added the ADES files of 18 accepted MPC submissions (GCT0296: 2026-12-11T12:40:57.339_0000COgI; GCT0495–GCT0511: 2026-12-12T00:21:54.500_0000COlc to 2026-12-12T00:22:14.500_0000COls). GCT0296 row updated (arc 2013–2023, 21 nights, class resonant 9:4). MPC count updated to 198 of 424.
 - 2026-12-12: H_V and diameters recomputed for all objects with one convention: H_V is now the Find_Orb value (orbit from the object's own positions, H-G phase law with G = 0.15, Find_Orb's band-to-V shifts) instead of the median r magnitude + 0.25 at the discovery distance (new values lower by 0.3 mag on median). CFHT MegaCam gri magnitudes are calibrated on Pan-STARRS r and are now treated as r (as w they came out 0.3-0.4 mag too bright). GCT0495-GCT0511 now have H_V and diameters. Same day: our DECam magnitudes measured on the images had been calibrated on Gaia G for every filter and labelled with the exposure's filter (g about 0.8 mag too bright, i and z about 0.5 too faint); they are now recalibrated in the band of each exposure (Gaia G/BP/RP colour terms, the same stars) and H_V and diameters are recomputed from them.
+- 2026-12-12: +2 objects GCT0512 and GCT0513 (archival CFHT MegaCam 2010–2013, 2 oppositions each; H_V from the CFHT catalogue magnitudes of the same exposures), total 426. Added the ADES files of their accepted MPC submissions (GCT0512: 2026-12-12T10:20:33.836_0000COpg; GCT0513: 2026-12-12T13:49:37.196_0000COrH). MPC count updated to 200 of 426.
