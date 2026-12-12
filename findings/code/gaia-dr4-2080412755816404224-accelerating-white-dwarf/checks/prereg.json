@@ -1,0 +1,18 @@
+{
+ "source": "pre_registered_predictions.json (generated 2026-12-10T06:31:20Z, before any Gaia DR4 epoch astrometry was fetched; copied here unchanged)",
+ "roman_offset_mas": {"ra": 12.56, "dec": -23.88, "epoch_jyear": 2026.77229},
+ "a_pred_mas_yr2": {"ra": 0.301, "dec": -0.57229, "total": 0.64662, "pa_deg": 152.26},
+ "lever_note": "a_pred = offset / 41.7273 yr^2, from 0.5 (dt^2 - T^2/12) with dt = 9.2723 yr and a nominal Gaia time span T = 5.5 yr; the file says the exact lever is to be recomputed from the actual epochs once fetched",
+ "criteria": {
+  "prediction_held": "Gaia DR4 epochs alone show significant curvature (2-dof Delta_chi2 >= 9.21, p < 0.01, OR >= 2.5 sigma positive projection onto PA_pred) AND agree with a_pred within < 2.0 sigma",
+  "prediction_refuted_const_accel": "sensitivity |a_pred|/sigma_a_proj >= 3.0 AND a_pred ruled out at >= 3.0 sigma",
+  "mildly_disfavored_inconclusive": "tension between a_Gaia and a_pred between 2.0 and 3.0 sigma, OR sensitivity in [2.0, 3.0) with non-detection in Gaia",
+  "uninformative_below_gaia_sensitivity": "|a_pred| / sigma_a_proj < 2.0"
+ },
+ "choices_fixed_on_2026-12-11_before_comparison_stars_were_fitted": [
+  "Uncertainties are clustered by transit, then multiplied by k = the robust spread (1.4826 x median absolute deviation) of the comparison white dwarfs' whitened accelerations if k > 1.",
+  "'Delta_chi2 >= 9.21' is applied to the Wald statistic a^T C^-1 a with that calibrated covariance, which is stricter than the raw chi-square drop.",
+  "'Agree within 2 sigma' is applied as the two-dimensional distance between a_Gaia and a_pred, using the sum of both covariances, below 6.18 (the 2-sigma contour in two dimensions).",
+  "The target's Gaia-only acceleration had already been fitted once (2026-12-11, with three neighbours) before the comparison sample was drawn; the comparison cuts in gaia_controls_bulk.py do not depend on it."
+ ]
+}

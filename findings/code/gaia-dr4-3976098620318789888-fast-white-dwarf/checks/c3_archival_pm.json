@@ -1,0 +1,2570 @@
+{
+ "method": "C3: measure each star's proper motion from ground-based survey positions, with no Gaia input.\n\nPositions come from single-exposure detections in Pan-STARRS1 DR2 (2009-2014,\nfrom MAST) and the NOIRLab Source Catalog DR2 (DECam, 2012-2019, from Astro\nData Lab), plus survey mean positions with dated epochs: SDSS DR16, VHS DR5,\nSkyMapper DR4.\n\nGaia is used only to say where on the sky to look (the centre of a search\ncircle wide enough to hold several years of motion). Inside the circle the\nscript looks for straight-line tracks blind: every pair of detections at\nleast a year apart defines a trial track, the track collecting the most\ndetections wins, its detections are removed, and the search repeats. A\nstationary star or galaxy gives a track with zero motion; the moving star\ngives one with a large motion. The winning moving track is then refitted by\nweighted least squares and only afterwards compared with Gaia DR4.\n\nControls: the same search on an empty field 90 arcsec away (must find no\nmoving track) and on control stars from controls.json (must return their Gaia\nproper motions).",
+ "inlier_radius_arcsec": 0.3,
+ "min_detections": 6,
+ "stars": {
+  "3757501346346401664": {
+   "name": "WD1",
+   "sources": {
+    "Pan-STARRS1 DR2 detections": "ok, 35 usable detections in a 4.2 arcsec circle",
+    "NSC DR2 (DECam) detections": "ok, 7 usable detections in a 4.2 arcsec circle",
+    "SkyMapper DR4": "ok, 1 rows",
+    "VHS DR5": "ok, 1 rows",
+    "SDSS DR16": "ok, 0 rows"
+   },
+   "search_radius_arcsec": 4.25,
+   "tracks_found_blind": [
+    {
+     "n_detections": 38,
+     "n_nights": 20,
+     "epoch_span": [
+      2010.108,
+      2019.426
+     ],
+     "pmra_masyr": -26.64,
+     "pmdec_masyr": -377.47,
+     "pm_err_formal_masyr": 4.31,
+     "pmra_err_bootstrap_masyr": 6.14,
+     "pmdec_err_bootstrap_masyr": 4.23,
+     "chi2": 99.8,
+     "dof": 72,
+     "rms_arcsec": 0.106,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.006,
+      0.02
+     ]
+    }
+   ],
+   "n_moving_tracks": 1,
+   "single_exposure_fit": {
+    "n_detections": 38,
+    "n_nights": 20,
+    "epoch_span": [
+     2010.108,
+     2019.426
+    ],
+    "pmra_masyr": -26.64,
+    "pmdec_masyr": -377.47,
+    "pm_err_formal_masyr": 4.31,
+    "pmra_err_bootstrap_masyr": 6.14,
+    "pmdec_err_bootstrap_masyr": 4.23,
+    "chi2": 99.8,
+    "dof": 72,
+    "rms_arcsec": 0.106,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.006,
+     0.02
+    ],
+    "surveys": [
+     "NSC",
+     "PS1"
+    ]
+   },
+   "ps1_photometry_ab": {
+    "g": {
+     "mag": 21.7,
+     "err": 0.077,
+     "n": 5
+    },
+    "r": {
+     "mag": 20.714,
+     "err": 0.036,
+     "n": 10
+    },
+    "i": {
+     "mag": 20.321,
+     "err": 0.031,
+     "n": 7
+    },
+    "z": {
+     "mag": 20.079,
+     "err": 0.033,
+     "n": 5
+    },
+    "y": {
+     "mag": 19.743,
+     "err": 0.077,
+     "n": 4
+    }
+   },
+   "per_survey_fits": {
+    "PS1": {
+     "n_detections": 31,
+     "n_nights": 17,
+     "epoch_span": [
+      2010.108,
+      2014.19
+     ],
+     "pmra_masyr": -31.36,
+     "pmdec_masyr": -373.52,
+     "pm_err_formal_masyr": 8.57,
+     "pmra_err_bootstrap_masyr": 13.63,
+     "pmdec_err_bootstrap_masyr": 9.33,
+     "chi2": 93.9,
+     "dof": 58,
+     "rms_arcsec": 0.111,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.033,
+      0.041
+     ]
+    },
+    "NSC": {
+     "n_detections": 7,
+     "n_nights": 3,
+     "epoch_span": [
+      2014.227,
+      2019.426
+     ],
+     "pmra_masyr": -28.06,
+     "pmdec_masyr": -379.72,
+     "pm_err_formal_masyr": 7.13,
+     "pmra_err_bootstrap_masyr": 0.28,
+     "pmdec_err_bootstrap_masyr": 3.6,
+     "chi2": 4.3,
+     "dof": 10,
+     "rms_arcsec": 0.056,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.003,
+      0.014
+     ]
+    }
+   },
+   "mean_position_points_on_track": [
+    {
+     "survey": "SkyMapper",
+     "epoch": 2017.174,
+     "sep_from_ground_track_arcsec": 0.089
+    },
+    {
+     "survey": "VHS",
+     "epoch": 2011.405,
+     "sep_from_ground_track_arcsec": 0.104
+    }
+   ],
+   "all_surveys_fit": {
+    "n_detections": 40,
+    "n_nights": 22,
+    "epoch_span": [
+     2010.108,
+     2019.426
+    ],
+    "pmra_masyr": -26.31,
+    "pmdec_masyr": -377.9,
+    "pm_err_formal_masyr": 4.17,
+    "pmra_err_bootstrap_masyr": 5.85,
+    "pmdec_err_bootstrap_masyr": 3.76,
+    "chi2": 101.5,
+    "dof": 76,
+    "rms_arcsec": 0.105,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.004,
+     0.018
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SkyMapper",
+     "VHS"
+    ]
+   },
+   "before_2015.5_fit": {
+    "n_detections": 35,
+    "n_nights": 19,
+    "epoch_span": [
+     2010.108,
+     2014.228
+    ],
+    "pmra_masyr": -29.11,
+    "pmdec_masyr": -374.43,
+    "pm_err_formal_masyr": 7.4,
+    "pmra_err_bootstrap_masyr": 12.38,
+    "pmdec_err_bootstrap_masyr": 7.76,
+    "chi2": 95.8,
+    "dof": 66,
+    "rms_arcsec": 0.107,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.018,
+     0.036
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "VHS"
+    ]
+   },
+   "ground_based_pm_masyr": {
+    "pmra": -26.31,
+    "pmra_err": 5.85,
+    "pmdec": -377.9,
+    "pmdec_err": 4.17
+   },
+   "gaia_dr4_pm_masyr": {
+    "pmra": -29.78,
+    "pmdec": -386.85
+   },
+   "ground_minus_gaia": {
+    "dpmra_masyr": 3.47,
+    "dpmdec_masyr": 8.95,
+    "dpmra_in_sigma": 0.59,
+    "dpmdec_in_sigma": 2.15,
+    "total_pm_ratio": 0.9763
+   },
+   "status": "ok"
+  },
+  "3976098620318789888": {
+   "name": "WD2",
+   "sources": {
+    "Pan-STARRS1 DR2 detections": "ok, 59 usable detections in a 6.3 arcsec circle",
+    "NSC DR2 (DECam) detections": "ok, 18 usable detections in a 6.3 arcsec circle",
+    "SkyMapper DR4": "ok, 0 rows",
+    "VHS DR5": "ok, 0 rows",
+    "SDSS DR16": "ok, 1 rows"
+   },
+   "search_radius_arcsec": 6.3,
+   "tracks_found_blind": [
+    {
+     "n_detections": 67,
+     "n_nights": 29,
+     "epoch_span": [
+      2010.195,
+      2019.175
+     ],
+     "pmra_masyr": 200.49,
+     "pmdec_masyr": -809.37,
+     "pm_err_formal_masyr": 3.95,
+     "pmra_err_bootstrap_masyr": 4.68,
+     "pmdec_err_bootstrap_masyr": 6.65,
+     "chi2": 317.2,
+     "dof": 130,
+     "rms_arcsec": 0.12,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.08,
+      0.044
+     ]
+    }
+   ],
+   "n_moving_tracks": 1,
+   "single_exposure_fit": {
+    "n_detections": 67,
+    "n_nights": 29,
+    "epoch_span": [
+     2010.195,
+     2019.175
+    ],
+    "pmra_masyr": 200.49,
+    "pmdec_masyr": -809.37,
+    "pm_err_formal_masyr": 3.95,
+    "pmra_err_bootstrap_masyr": 4.68,
+    "pmdec_err_bootstrap_masyr": 6.65,
+    "chi2": 317.2,
+    "dof": 130,
+    "rms_arcsec": 0.12,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.08,
+     0.044
+    ],
+    "surveys": [
+     "NSC",
+     "PS1"
+    ]
+   },
+   "ps1_photometry_ab": {
+    "g": {
+     "mag": 21.443,
+     "err": 0.081,
+     "n": 9
+    },
+    "r": {
+     "mag": 20.693,
+     "err": 0.024,
+     "n": 11
+    },
+    "i": {
+     "mag": 20.339,
+     "err": 0.03,
+     "n": 17
+    },
+    "z": {
+     "mag": 20.181,
+     "err": 0.037,
+     "n": 13
+    },
+    "y": {
+     "mag": 20.001,
+     "err": 0.134,
+     "n": 1
+    }
+   },
+   "per_survey_fits": {
+    "PS1": {
+     "n_detections": 51,
+     "n_nights": 21,
+     "epoch_span": [
+      2010.195,
+      2015.075
+     ],
+     "pmra_masyr": 190.05,
+     "pmdec_masyr": -813.34,
+     "pm_err_formal_masyr": 5.7,
+     "pmra_err_bootstrap_masyr": 7.91,
+     "pmdec_err_bootstrap_masyr": 6.13,
+     "chi2": 172.3,
+     "dof": 98,
+     "rms_arcsec": 0.111,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.024,
+      0.034
+     ]
+    },
+    "NSC": {
+     "n_detections": 16,
+     "n_nights": 8,
+     "epoch_span": [
+      2015.238,
+      2019.175
+     ],
+     "pmra_masyr": 193.07,
+     "pmdec_masyr": -724.98,
+     "pm_err_formal_masyr": 11.05,
+     "pmra_err_bootstrap_masyr": 11.6,
+     "pmdec_err_bootstrap_masyr": 13.29,
+     "chi2": 40.8,
+     "dof": 28,
+     "rms_arcsec": 0.085,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.098,
+      0.074
+     ]
+    }
+   },
+   "mean_position_points_on_track": [
+    {
+     "survey": "SDSS",
+     "epoch": 2005.355,
+     "sep_from_ground_track_arcsec": 0.25
+    }
+   ],
+   "all_surveys_fit": {
+    "n_detections": 68,
+    "n_nights": 30,
+    "epoch_span": [
+     2005.355,
+     2019.175
+    ],
+    "pmra_masyr": 198.63,
+    "pmdec_masyr": -811.71,
+    "pm_err_formal_masyr": 3.8,
+    "pmra_err_bootstrap_masyr": 5.03,
+    "pmdec_err_bootstrap_masyr": 6.93,
+    "chi2": 331.2,
+    "dof": 132,
+    "rms_arcsec": 0.122,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.075,
+     0.037
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SDSS"
+    ]
+   },
+   "before_2015.5_fit": {
+    "n_detections": 58,
+    "n_nights": 25,
+    "epoch_span": [
+     2005.355,
+     2015.276
+    ],
+    "pmra_masyr": 191.69,
+    "pmdec_masyr": -827.53,
+    "pm_err_formal_masyr": 5.16,
+    "pmra_err_bootstrap_masyr": 6.24,
+    "pmdec_err_bootstrap_masyr": 7.18,
+    "chi2": 242.7,
+    "dof": 112,
+    "rms_arcsec": 0.117,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.037,
+     -0.044
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SDSS"
+    ]
+   },
+   "ground_based_pm_masyr": {
+    "pmra": 198.63,
+    "pmra_err": 5.03,
+    "pmdec": -811.71,
+    "pmdec_err": 6.93
+   },
+   "gaia_dr4_pm_masyr": {
+    "pmra": 183.77,
+    "pmdec": -823.44
+   },
+   "ground_minus_gaia": {
+    "dpmra_masyr": 14.86,
+    "dpmdec_masyr": 11.73,
+    "dpmra_in_sigma": 2.95,
+    "dpmdec_in_sigma": 1.69,
+    "total_pm_ratio": 0.9905
+   },
+   "status": "ok"
+  },
+  "5175101619318967424": {
+   "name": "WD3",
+   "sources": {
+    "Pan-STARRS1 DR2 detections": "ok, 61 usable detections in a 4.3 arcsec circle",
+    "NSC DR2 (DECam) detections": "ok, 38 usable detections in a 4.3 arcsec circle",
+    "SkyMapper DR4": "ok, 1 rows",
+    "VHS DR5": "ok, 1 rows",
+    "SDSS DR16": "ok, 0 rows"
+   },
+   "search_radius_arcsec": 4.33,
+   "tracks_found_blind": [
+    {
+     "n_detections": 95,
+     "n_nights": 60,
+     "epoch_span": [
+      2010.623,
+      2018.871
+     ],
+     "pmra_masyr": 53.13,
+     "pmdec_masyr": -396.7,
+     "pm_err_formal_masyr": 2.14,
+     "pmra_err_bootstrap_masyr": 1.95,
+     "pmdec_err_bootstrap_masyr": 1.45,
+     "chi2": 217.2,
+     "dof": 186,
+     "rms_arcsec": 0.086,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.009,
+      0.005
+     ]
+    }
+   ],
+   "n_moving_tracks": 1,
+   "single_exposure_fit": {
+    "n_detections": 95,
+    "n_nights": 60,
+    "epoch_span": [
+     2010.623,
+     2018.871
+    ],
+    "pmra_masyr": 53.13,
+    "pmdec_masyr": -396.7,
+    "pm_err_formal_masyr": 2.14,
+    "pmra_err_bootstrap_masyr": 1.95,
+    "pmdec_err_bootstrap_masyr": 1.45,
+    "chi2": 217.2,
+    "dof": 186,
+    "rms_arcsec": 0.086,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.009,
+     0.005
+    ],
+    "surveys": [
+     "NSC",
+     "PS1"
+    ]
+   },
+   "ps1_photometry_ab": {
+    "g": {
+     "mag": 21.106,
+     "err": 0.029,
+     "n": 10
+    },
+    "r": {
+     "mag": 20.543,
+     "err": 0.034,
+     "n": 4
+    },
+    "i": {
+     "mag": 20.214,
+     "err": 0.021,
+     "n": 24
+    },
+    "z": {
+     "mag": 20.091,
+     "err": 0.034,
+     "n": 14
+    },
+    "y": {
+     "mag": 20.067,
+     "err": 0.203,
+     "n": 5
+    }
+   },
+   "per_survey_fits": {
+    "PS1": {
+     "n_detections": 57,
+     "n_nights": 29,
+     "epoch_span": [
+      2010.623,
+      2014.929
+     ],
+     "pmra_masyr": 58.93,
+     "pmdec_masyr": -404.38,
+     "pm_err_formal_masyr": 5.7,
+     "pmra_err_bootstrap_masyr": 5.09,
+     "pmdec_err_bootstrap_masyr": 4.51,
+     "chi2": 191.7,
+     "dof": 110,
+     "rms_arcsec": 0.104,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.023,
+      -0.036
+     ]
+    },
+    "NSC": {
+     "n_detections": 38,
+     "n_nights": 31,
+     "epoch_span": [
+      2013.954,
+      2018.871
+     ],
+     "pmra_masyr": 57.82,
+     "pmdec_masyr": -399.51,
+     "pm_err_formal_masyr": 5.37,
+     "pmra_err_bootstrap_masyr": 2.75,
+     "pmdec_err_bootstrap_masyr": 2.79,
+     "chi2": 16.6,
+     "dof": 72,
+     "rms_arcsec": 0.041,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.012,
+      0.01
+     ]
+    }
+   },
+   "mean_position_points_on_track": [
+    {
+     "survey": "SkyMapper",
+     "epoch": 2015.91,
+     "sep_from_ground_track_arcsec": 0.056
+    },
+    {
+     "survey": "VHS",
+     "epoch": 2012.982,
+     "sep_from_ground_track_arcsec": 0.167
+    }
+   ],
+   "all_surveys_fit": {
+    "n_detections": 97,
+    "n_nights": 62,
+    "epoch_span": [
+     2010.623,
+     2018.871
+    ],
+    "pmra_masyr": 53.2,
+    "pmdec_masyr": -396.69,
+    "pm_err_formal_masyr": 2.12,
+    "pmra_err_bootstrap_masyr": 1.93,
+    "pmdec_err_bootstrap_masyr": 1.38,
+    "chi2": 219.3,
+    "dof": 190,
+    "rms_arcsec": 0.087,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.009,
+     0.005
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SkyMapper",
+     "VHS"
+    ]
+   },
+   "before_2015.5_fit": {
+    "n_detections": 68,
+    "n_nights": 40,
+    "epoch_span": [
+     2010.623,
+     2015.019
+    ],
+    "pmra_masyr": 55.32,
+    "pmdec_masyr": -400.04,
+    "pm_err_formal_masyr": 4.67,
+    "pmra_err_bootstrap_masyr": 3.91,
+    "pmdec_err_bootstrap_masyr": 3.88,
+    "chi2": 203.1,
+    "dof": 132,
+    "rms_arcsec": 0.101,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.002,
+     -0.011
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "VHS"
+    ]
+   },
+   "ground_based_pm_masyr": {
+    "pmra": 53.2,
+    "pmra_err": 2.12,
+    "pmdec": -396.69,
+    "pmdec_err": 2.12
+   },
+   "gaia_dr4_pm_masyr": {
+    "pmra": 56.21,
+    "pmdec": -402.22
+   },
+   "ground_minus_gaia": {
+    "dpmra_masyr": -3.01,
+    "dpmdec_masyr": 5.53,
+    "dpmra_in_sigma": -1.42,
+    "dpmdec_in_sigma": 2.61,
+    "total_pm_ratio": 0.9855
+   },
+   "status": "ok"
+  },
+  "6225158760266652416": {
+   "name": "WD4",
+   "sources": {
+    "Pan-STARRS1 DR2 detections": "ok, 39 usable detections in a 4.4 arcsec circle",
+    "NSC DR2 (DECam) detections": "ok, 20 usable detections in a 4.4 arcsec circle",
+    "SkyMapper DR4": "ok, 1 rows",
+    "VHS DR5": "ok, 1 rows",
+    "SDSS DR16": "ok, 0 rows"
+   },
+   "search_radius_arcsec": 4.43,
+   "tracks_found_blind": [
+    {
+     "n_detections": 57,
+     "n_nights": 30,
+     "epoch_span": [
+      2010.158,
+      2019.43
+     ],
+     "pmra_masyr": -426.08,
+     "pmdec_masyr": -75.72,
+     "pm_err_formal_masyr": 3.11,
+     "pmra_err_bootstrap_masyr": 2.21,
+     "pmdec_err_bootstrap_masyr": 3.2,
+     "chi2": 147.7,
+     "dof": 110,
+     "rms_arcsec": 0.115,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.001,
+      -0.007
+     ]
+    }
+   ],
+   "n_moving_tracks": 1,
+   "single_exposure_fit": {
+    "n_detections": 57,
+    "n_nights": 30,
+    "epoch_span": [
+     2010.158,
+     2019.43
+    ],
+    "pmra_masyr": -426.08,
+    "pmdec_masyr": -75.72,
+    "pm_err_formal_masyr": 3.11,
+    "pmra_err_bootstrap_masyr": 2.21,
+    "pmdec_err_bootstrap_masyr": 3.2,
+    "chi2": 147.7,
+    "dof": 110,
+    "rms_arcsec": 0.115,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.001,
+     -0.007
+    ],
+    "surveys": [
+     "NSC",
+     "PS1"
+    ]
+   },
+   "ps1_photometry_ab": {
+    "g": {
+     "mag": 21.482,
+     "err": 0.063,
+     "n": 6
+    },
+    "r": {
+     "mag": 20.637,
+     "err": 0.044,
+     "n": 7
+    },
+    "i": {
+     "mag": 20.319,
+     "err": 0.031,
+     "n": 10
+    },
+    "z": {
+     "mag": 20.158,
+     "err": 0.036,
+     "n": 11
+    },
+    "y": {
+     "mag": 20.043,
+     "err": 0.111,
+     "n": 3
+    }
+   },
+   "per_survey_fits": {
+    "PS1": {
+     "n_detections": 37,
+     "n_nights": 18,
+     "epoch_span": [
+      2010.158,
+      2014.193
+     ],
+     "pmra_masyr": -428.69,
+     "pmdec_masyr": -92.64,
+     "pm_err_formal_masyr": 9.59,
+     "pmra_err_bootstrap_masyr": 8.27,
+     "pmdec_err_bootstrap_masyr": 12.83,
+     "chi2": 124.1,
+     "dof": 70,
+     "rms_arcsec": 0.134,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.02,
+      -0.1
+     ]
+    },
+    "NSC": {
+     "n_detections": 20,
+     "n_nights": 12,
+     "epoch_span": [
+      2013.341,
+      2019.43
+     ],
+     "pmra_masyr": -431.76,
+     "pmdec_masyr": -78.4,
+     "pm_err_formal_masyr": 4.9,
+     "pmra_err_bootstrap_masyr": 3.01,
+     "pmdec_err_bootstrap_masyr": 3.64,
+     "chi2": 12.8,
+     "dof": 36,
+     "rms_arcsec": 0.043,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.001,
+      0.002
+     ]
+    }
+   },
+   "mean_position_points_on_track": [
+    {
+     "survey": "SkyMapper",
+     "epoch": 2017.307,
+     "sep_from_ground_track_arcsec": 0.228
+    },
+    {
+     "survey": "VHS",
+     "epoch": 2015.126,
+     "sep_from_ground_track_arcsec": 0.048
+    }
+   ],
+   "all_surveys_fit": {
+    "n_detections": 59,
+    "n_nights": 32,
+    "epoch_span": [
+     2010.158,
+     2019.43
+    ],
+    "pmra_masyr": -425.78,
+    "pmdec_masyr": -75.51,
+    "pm_err_formal_masyr": 3.09,
+    "pmra_err_bootstrap_masyr": 2.43,
+    "pmdec_err_bootstrap_masyr": 3.3,
+    "chi2": 152.0,
+    "dof": 114,
+    "rms_arcsec": 0.117,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.001,
+     -0.006
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SkyMapper",
+     "VHS"
+    ]
+   },
+   "before_2015.5_fit": {
+    "n_detections": 46,
+    "n_nights": 25,
+    "epoch_span": [
+     2010.158,
+     2015.385
+    ],
+    "pmra_masyr": -423.45,
+    "pmdec_masyr": -82.49,
+    "pm_err_formal_masyr": 7.48,
+    "pmra_err_bootstrap_masyr": 6.47,
+    "pmdec_err_bootstrap_masyr": 8.88,
+    "chi2": 137.0,
+    "dof": 88,
+    "rms_arcsec": 0.125,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.012,
+     -0.04
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "VHS"
+    ]
+   },
+   "ground_based_pm_masyr": {
+    "pmra": -425.78,
+    "pmra_err": 3.09,
+    "pmdec": -75.51,
+    "pmdec_err": 3.3
+   },
+   "gaia_dr4_pm_masyr": {
+    "pmra": -422.28,
+    "pmdec": -75.93
+   },
+   "ground_minus_gaia": {
+    "dpmra_masyr": -3.5,
+    "dpmdec_masyr": 0.42,
+    "dpmra_in_sigma": -1.13,
+    "dpmdec_in_sigma": 0.13,
+    "total_pm_ratio": 1.0079
+   },
+   "status": "ok"
+  },
+  "5042336140021918464": {
+   "name": "WD5",
+   "sources": {
+    "Pan-STARRS1 DR2 detections": "ok, 43 usable detections in a 4.1 arcsec circle",
+    "NSC DR2 (DECam) detections": "ok, 41 usable detections in a 4.1 arcsec circle",
+    "SkyMapper DR4": "ok, 1 rows",
+    "VHS DR5": "ok, 1 rows",
+    "SDSS DR16": "ok, 0 rows"
+   },
+   "search_radius_arcsec": 4.1,
+   "tracks_found_blind": [
+    {
+     "n_detections": 80,
+     "n_nights": 53,
+     "epoch_span": [
+      2010.582,
+      2018.873
+     ],
+     "pmra_masyr": 330.61,
+     "pmdec_masyr": -126.03,
+     "pm_err_formal_masyr": 2.99,
+     "pmra_err_bootstrap_masyr": 3.16,
+     "pmdec_err_bootstrap_masyr": 4.71,
+     "chi2": 224.2,
+     "dof": 156,
+     "rms_arcsec": 0.109,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.002,
+      0.017
+     ]
+    }
+   ],
+   "n_moving_tracks": 1,
+   "single_exposure_fit": {
+    "n_detections": 80,
+    "n_nights": 53,
+    "epoch_span": [
+     2010.582,
+     2018.873
+    ],
+    "pmra_masyr": 330.61,
+    "pmdec_masyr": -126.03,
+    "pm_err_formal_masyr": 2.99,
+    "pmra_err_bootstrap_masyr": 3.16,
+    "pmdec_err_bootstrap_masyr": 4.71,
+    "chi2": 224.2,
+    "dof": 156,
+    "rms_arcsec": 0.109,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.002,
+     0.017
+    ],
+    "surveys": [
+     "NSC",
+     "PS1"
+    ]
+   },
+   "ps1_photometry_ab": {
+    "g": {
+     "mag": 21.73,
+     "err": 0.065,
+     "n": 5
+    },
+    "r": {
+     "mag": 20.857,
+     "err": 0.04,
+     "n": 8
+    },
+    "i": {
+     "mag": 20.431,
+     "err": 0.033,
+     "n": 16
+    },
+    "z": {
+     "mag": 20.288,
+     "err": 0.045,
+     "n": 10
+    },
+    "y": {
+     "mag": 19.906,
+     "err": 0.211,
+     "n": 1
+    }
+   },
+   "per_survey_fits": {
+    "PS1": {
+     "n_detections": 40,
+     "n_nights": 23,
+     "epoch_span": [
+      2010.582,
+      2014.855
+     ],
+     "pmra_masyr": 312.99,
+     "pmdec_masyr": -116.88,
+     "pm_err_formal_masyr": 10.7,
+     "pmra_err_bootstrap_masyr": 10.34,
+     "pmdec_err_bootstrap_masyr": 13.78,
+     "chi2": 189.0,
+     "dof": 76,
+     "rms_arcsec": 0.141,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.095,
+      0.067
+     ]
+    },
+    "NSC": {
+     "n_detections": 40,
+     "n_nights": 30,
+     "epoch_span": [
+      2014.68,
+      2018.873
+     ],
+     "pmra_masyr": 336.63,
+     "pmdec_masyr": -129.97,
+     "pm_err_formal_masyr": 7.0,
+     "pmra_err_bootstrap_masyr": 4.41,
+     "pmdec_err_bootstrap_masyr": 4.46,
+     "chi2": 24.9,
+     "dof": 76,
+     "rms_arcsec": 0.053,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.012,
+      0.011
+     ]
+    }
+   },
+   "mean_position_points_on_track": [
+    {
+     "survey": "SkyMapper",
+     "epoch": 2019.759,
+     "sep_from_ground_track_arcsec": 0.215
+    },
+    {
+     "survey": "VHS",
+     "epoch": 2016.82,
+     "sep_from_ground_track_arcsec": 0.249
+    }
+   ],
+   "all_surveys_fit": {
+    "n_detections": 82,
+    "n_nights": 55,
+    "epoch_span": [
+     2010.582,
+     2019.759
+    ],
+    "pmra_masyr": 329.67,
+    "pmdec_masyr": -126.18,
+    "pm_err_formal_masyr": 2.98,
+    "pmra_err_bootstrap_masyr": 3.43,
+    "pmdec_err_bootstrap_masyr": 4.62,
+    "chi2": 234.3,
+    "dof": 160,
+    "rms_arcsec": 0.113,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.001,
+     0.017
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SkyMapper",
+     "VHS"
+    ]
+   },
+   "before_2015.5_fit": {
+    "n_detections": 47,
+    "n_nights": 30,
+    "epoch_span": [
+     2010.582,
+     2015.068
+    ],
+    "pmra_masyr": 320.46,
+    "pmdec_masyr": -124.5,
+    "pm_err_formal_masyr": 7.88,
+    "pmra_err_bootstrap_masyr": 6.41,
+    "pmdec_err_bootstrap_masyr": 10.21,
+    "chi2": 202.0,
+    "dof": 90,
+    "rms_arcsec": 0.137,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.051,
+     0.022
+    ],
+    "surveys": [
+     "NSC",
+     "PS1"
+    ]
+   },
+   "ground_based_pm_masyr": {
+    "pmra": 329.67,
+    "pmra_err": 3.43,
+    "pmdec": -126.18,
+    "pmdec_err": 4.62
+   },
+   "gaia_dr4_pm_masyr": {
+    "pmra": 329.44,
+    "pmdec": -134.94
+   },
+   "ground_minus_gaia": {
+    "dpmra_masyr": 0.23,
+    "dpmdec_masyr": 8.76,
+    "dpmra_in_sigma": 0.07,
+    "dpmdec_in_sigma": 1.9,
+    "total_pm_ratio": 0.9915
+   },
+   "status": "ok"
+  }
+ },
+ "empty_field_nulls": {
+  "3757501346346401664": {
+   "n_fields": 8,
+   "n_fields_searched": 8,
+   "n_moving_tracks_total": 0,
+   "fields": [
+    {
+     "position_angle_deg": 0,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.2 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.2 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 45,
+     "status": "no moving track found",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 1,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 48 usable detections in a 4.2 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 8 usable detections in a 4.2 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 90,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.2 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.2 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 135,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.2 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.2 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 180,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.2 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.2 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 225,
+     "status": "no track possible: only 5 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.2 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 5 usable detections in a 4.2 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 270,
+     "status": "no track possible: only 1 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 1 usable detections in a 4.2 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.2 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 315,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.2 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.2 arcsec circle"
+     }
+    }
+   ]
+  },
+  "3976098620318789888": {
+   "n_fields": 8,
+   "n_fields_searched": 8,
+   "n_moving_tracks_total": 0,
+   "fields": [
+    {
+     "position_angle_deg": 0,
+     "status": "no moving track found",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 1,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 54 usable detections in a 6.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 10 usable detections in a 6.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 45,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 6.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 6.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 90,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 6.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 6.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 135,
+     "status": "no track possible: only 1 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 1 usable detections in a 6.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 6.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 180,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 6.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 6.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 225,
+     "status": "no moving track found",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 1,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 3 usable detections in a 6.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 15 usable detections in a 6.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 270,
+     "status": "no track possible: only 1 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 1 usable detections in a 6.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 6.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 315,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 6.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 6.3 arcsec circle"
+     }
+    }
+   ]
+  },
+  "5175101619318967424": {
+   "n_fields": 8,
+   "n_fields_searched": 8,
+   "n_moving_tracks_total": 0,
+   "fields": [
+    {
+     "position_angle_deg": 0,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 45,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 90,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 135,
+     "status": "no track possible: only 3 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 3 usable detections in a 4.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 180,
+     "status": "no moving track found",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 1,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 4 usable detections in a 4.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 20 usable detections in a 4.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 225,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 270,
+     "status": "no track possible: only 1 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 1 usable detections in a 4.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.3 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 315,
+     "status": "no track possible: only 1 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.3 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 1 usable detections in a 4.3 arcsec circle"
+     }
+    }
+   ]
+  },
+  "6225158760266652416": {
+   "n_fields": 8,
+   "n_fields_searched": 8,
+   "n_moving_tracks_total": 0,
+   "fields": [
+    {
+     "position_angle_deg": 0,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.4 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.4 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 45,
+     "status": "no track possible: only 3 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 1 usable detections in a 4.4 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 2 usable detections in a 4.4 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 90,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.4 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.4 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 135,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.4 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.4 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 180,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.4 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.4 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 225,
+     "status": "no track possible: only 1 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 1 usable detections in a 4.4 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.4 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 270,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.4 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.4 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 315,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.4 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.4 arcsec circle"
+     }
+    }
+   ]
+  },
+  "5042336140021918464": {
+   "n_fields": 8,
+   "n_fields_searched": 8,
+   "n_moving_tracks_total": 0,
+   "fields": [
+    {
+     "position_angle_deg": 0,
+     "status": "no track possible: only 1 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.1 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 1 usable detections in a 4.1 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 45,
+     "status": "no moving track found",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 1,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.1 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 34 usable detections in a 4.1 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 90,
+     "status": "no moving track found",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 1,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 1 usable detections in a 4.1 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 7 usable detections in a 4.1 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 135,
+     "status": "no track possible: only 1 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 1 usable detections in a 4.1 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.1 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 180,
+     "status": "no track possible: only 1 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 1 usable detections in a 4.1 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.1 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 225,
+     "status": "no track possible: only 2 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 2 usable detections in a 4.1 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.1 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 270,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.1 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.1 arcsec circle"
+     }
+    },
+    {
+     "position_angle_deg": 315,
+     "status": "no track possible: only 0 single-exposure detections in the circle",
+     "n_moving_tracks": 0,
+     "n_tracks_any": 0,
+     "sources": {
+      "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.1 arcsec circle",
+      "NSC DR2 (DECam) detections": "ok, 0 usable detections in a 4.1 arcsec circle"
+     }
+    }
+   ]
+  }
+ },
+ "controls": {
+  "1217609832414369536": {
+   "name": "Kilic19 J153719.34+223720.8",
+   "role": "halo_positive",
+   "sources": {
+    "Pan-STARRS1 DR2 detections": "ok, 72 usable detections in a 5.3 arcsec circle",
+    "NSC DR2 (DECam) detections": "ok, 9 usable detections in a 5.3 arcsec circle",
+    "SkyMapper DR4": "ok, 0 rows",
+    "VHS DR5": "ok, 0 rows",
+    "SDSS DR16": "ok, 1 rows"
+   },
+   "search_radius_arcsec": 5.31,
+   "tracks_found_blind": [
+    {
+     "n_detections": 77,
+     "n_nights": 37,
+     "epoch_span": [
+      2010.373,
+      2018.152
+     ],
+     "pmra_masyr": -145.2,
+     "pmdec_masyr": -612.29,
+     "pm_err_formal_masyr": 4.26,
+     "pmra_err_bootstrap_masyr": 5.97,
+     "pmdec_err_bootstrap_masyr": 2.88,
+     "chi2": 294.3,
+     "dof": 150,
+     "rms_arcsec": 0.113,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.077,
+      -0.008
+     ]
+    }
+   ],
+   "n_moving_tracks": 1,
+   "single_exposure_fit": {
+    "n_detections": 77,
+    "n_nights": 37,
+    "epoch_span": [
+     2010.373,
+     2018.152
+    ],
+    "pmra_masyr": -145.2,
+    "pmdec_masyr": -612.29,
+    "pm_err_formal_masyr": 4.26,
+    "pmra_err_bootstrap_masyr": 5.97,
+    "pmdec_err_bootstrap_masyr": 2.88,
+    "chi2": 294.3,
+    "dof": 150,
+    "rms_arcsec": 0.113,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.077,
+     -0.008
+    ],
+    "surveys": [
+     "NSC",
+     "PS1"
+    ]
+   },
+   "ps1_photometry_ab": {
+    "g": {
+     "mag": 21.365,
+     "err": 0.034,
+     "n": 12
+    },
+    "r": {
+     "mag": 20.532,
+     "err": 0.03,
+     "n": 13
+    },
+    "i": {
+     "mag": 20.226,
+     "err": 0.019,
+     "n": 27
+    },
+    "z": {
+     "mag": 20.027,
+     "err": 0.043,
+     "n": 11
+    },
+    "y": {
+     "mag": 19.925,
+     "err": 0.07,
+     "n": 5
+    }
+   },
+   "per_survey_fits": {
+    "PS1": {
+     "n_detections": 68,
+     "n_nights": 30,
+     "epoch_span": [
+      2010.373,
+      2014.71
+     ],
+     "pmra_masyr": -132.08,
+     "pmdec_masyr": -611.91,
+     "pm_err_formal_masyr": 5.94,
+     "pmra_err_bootstrap_masyr": 7.65,
+     "pmdec_err_bootstrap_masyr": 4.54,
+     "chi2": 259.8,
+     "dof": 132,
+     "rms_arcsec": 0.117,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.011,
+      -0.006
+     ]
+    },
+    "NSC": {
+     "n_detections": 9,
+     "n_nights": 7,
+     "epoch_span": [
+      2015.268,
+      2018.152
+     ],
+     "pmra_masyr": -199.88,
+     "pmdec_masyr": -607.22,
+     "pm_err_formal_masyr": 17.33,
+     "pmra_err_bootstrap_masyr": 17.37,
+     "pmdec_err_bootstrap_masyr": 13.97,
+     "chi2": 8.7,
+     "dof": 14,
+     "rms_arcsec": 0.054,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.154,
+      -0.007
+     ]
+    }
+   },
+   "mean_position_points_on_track": [
+    {
+     "survey": "SDSS",
+     "epoch": 2004.366,
+     "sep_from_ground_track_arcsec": 0.053
+    }
+   ],
+   "all_surveys_fit": {
+    "n_detections": 78,
+    "n_nights": 38,
+    "epoch_span": [
+     2004.366,
+     2018.152
+    ],
+    "pmra_masyr": -145.28,
+    "pmdec_masyr": -613.22,
+    "pm_err_formal_masyr": 3.89,
+    "pmra_err_bootstrap_masyr": 5.64,
+    "pmdec_err_bootstrap_masyr": 2.57,
+    "chi2": 294.9,
+    "dof": 152,
+    "rms_arcsec": 0.113,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.077,
+     -0.011
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SDSS"
+    ]
+   },
+   "before_2015.5_fit": {
+    "n_detections": 72,
+    "n_nights": 33,
+    "epoch_span": [
+     2004.366,
+     2015.271
+    ],
+    "pmra_masyr": -134.61,
+    "pmdec_masyr": -613.41,
+    "pm_err_formal_masyr": 4.89,
+    "pmra_err_bootstrap_masyr": 6.14,
+    "pmdec_err_bootstrap_masyr": 3.37,
+    "chi2": 266.4,
+    "dof": 140,
+    "rms_arcsec": 0.115,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.021,
+     -0.012
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SDSS"
+    ]
+   },
+   "ground_based_pm_masyr": {
+    "pmra": -145.28,
+    "pmra_err": 5.64,
+    "pmdec": -613.22,
+    "pmdec_err": 3.89
+   },
+   "gaia_dr4_pm_masyr": {
+    "pmra": -138.8,
+    "pmdec": -609.9
+   },
+   "ground_minus_gaia": {
+    "dpmra_masyr": -6.48,
+    "dpmdec_masyr": -3.32,
+    "dpmra_in_sigma": -1.15,
+    "dpmdec_in_sigma": -0.85,
+    "total_pm_ratio": 1.0075
+   },
+   "status": "ok"
+  },
+  "2709539840202060800": {
+   "name": "Kilic19 J223707.28+063611.2",
+   "role": "halo_positive",
+   "sources": {
+    "Pan-STARRS1 DR2 detections": "ok, 61 usable detections in a 5.2 arcsec circle",
+    "NSC DR2 (DECam) detections": "ok, 6 usable detections in a 5.2 arcsec circle",
+    "SkyMapper DR4": "ok, 0 rows",
+    "VHS DR5": "ok, 0 rows",
+    "SDSS DR16": "ok, 1 rows"
+   },
+   "search_radius_arcsec": 5.21,
+   "tracks_found_blind": [
+    {
+     "n_detections": 65,
+     "n_nights": 33,
+     "epoch_span": [
+      2009.716,
+      2017.71
+     ],
+     "pmra_masyr": 521.5,
+     "pmdec_masyr": -296.23,
+     "pm_err_formal_masyr": 3.21,
+     "pmra_err_bootstrap_masyr": 3.27,
+     "pmdec_err_bootstrap_masyr": 2.7,
+     "chi2": 200.3,
+     "dof": 126,
+     "rms_arcsec": 0.1,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.004,
+      0.001
+     ]
+    }
+   ],
+   "n_moving_tracks": 1,
+   "single_exposure_fit": {
+    "n_detections": 65,
+    "n_nights": 33,
+    "epoch_span": [
+     2009.716,
+     2017.71
+    ],
+    "pmra_masyr": 521.5,
+    "pmdec_masyr": -296.23,
+    "pm_err_formal_masyr": 3.21,
+    "pmra_err_bootstrap_masyr": 3.27,
+    "pmdec_err_bootstrap_masyr": 2.7,
+    "chi2": 200.3,
+    "dof": 126,
+    "rms_arcsec": 0.1,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.004,
+     0.001
+    ],
+    "surveys": [
+     "NSC",
+     "PS1"
+    ]
+   },
+   "ps1_photometry_ab": {
+    "g": {
+     "mag": 21.495,
+     "err": 0.039,
+     "n": 11
+    },
+    "r": {
+     "mag": 20.463,
+     "err": 0.034,
+     "n": 11
+    },
+    "i": {
+     "mag": 19.977,
+     "err": 0.014,
+     "n": 21
+    },
+    "z": {
+     "mag": 19.713,
+     "err": 0.046,
+     "n": 8
+    },
+    "y": {
+     "mag": 19.603,
+     "err": 0.091,
+     "n": 8
+    }
+   },
+   "per_survey_fits": {
+    "PS1": {
+     "n_detections": 59,
+     "n_nights": 27,
+     "epoch_span": [
+      2009.716,
+      2014.822
+     ],
+     "pmra_masyr": 521.18,
+     "pmdec_masyr": -298.94,
+     "pm_err_formal_masyr": 4.24,
+     "pmra_err_bootstrap_masyr": 5.21,
+     "pmdec_err_bootstrap_masyr": 3.98,
+     "chi2": 193.6,
+     "dof": 114,
+     "rms_arcsec": 0.104,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.002,
+      -0.013
+     ]
+    },
+    "NSC": {
+     "n_detections": 6,
+     "n_nights": 6,
+     "epoch_span": [
+      2014.62,
+      2017.71
+     ],
+     "pmra_masyr": 524.85,
+     "pmdec_masyr": -302.21,
+     "pm_err_formal_masyr": 15.63,
+     "pmra_err_bootstrap_masyr": 12.47,
+     "pmdec_err_bootstrap_masyr": 11.14,
+     "chi2": 4.4,
+     "dof": 8,
+     "rms_arcsec": 0.034,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.007,
+      0.015
+     ]
+    }
+   },
+   "mean_position_points_on_track": [
+    {
+     "survey": "SDSS",
+     "epoch": 2005.735,
+     "sep_from_ground_track_arcsec": 0.006
+    }
+   ],
+   "all_surveys_fit": {
+    "n_detections": 66,
+    "n_nights": 34,
+    "epoch_span": [
+     2005.735,
+     2017.71
+    ],
+    "pmra_masyr": 521.47,
+    "pmdec_masyr": -296.17,
+    "pm_err_formal_masyr": 3.05,
+    "pmra_err_bootstrap_masyr": 2.9,
+    "pmdec_err_bootstrap_masyr": 2.49,
+    "chi2": 200.3,
+    "dof": 128,
+    "rms_arcsec": 0.099,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.004,
+     0.002
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SDSS"
+    ]
+   },
+   "before_2015.5_fit": {
+    "n_detections": 61,
+    "n_nights": 29,
+    "epoch_span": [
+     2005.735,
+     2014.822
+    ],
+    "pmra_masyr": 521.02,
+    "pmdec_masyr": -298.19,
+    "pm_err_formal_masyr": 3.89,
+    "pmra_err_bootstrap_masyr": 4.13,
+    "pmdec_err_bootstrap_masyr": 3.25,
+    "chi2": 195.0,
+    "dof": 118,
+    "rms_arcsec": 0.103,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.001,
+     -0.009
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SDSS"
+    ]
+   },
+   "ground_based_pm_masyr": {
+    "pmra": 521.47,
+    "pmra_err": 3.05,
+    "pmdec": -296.17,
+    "pmdec_err": 3.05
+   },
+   "gaia_dr4_pm_masyr": {
+    "pmra": 522.64,
+    "pmdec": -297.6
+   },
+   "ground_minus_gaia": {
+    "dpmra_masyr": -1.17,
+    "dpmdec_masyr": 1.43,
+    "dpmra_in_sigma": -0.38,
+    "dpmdec_in_sigma": 0.47,
+    "total_pm_ratio": 0.9971
+   },
+   "status": "ok"
+  },
+  "5802598780807649920": {
+   "name": "Kilic19 J171529.75-732353.0",
+   "role": "halo_positive",
+   "sources": {
+    "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 4.6 arcsec circle",
+    "NSC DR2 (DECam) detections": "ok, 10 usable detections in a 4.6 arcsec circle",
+    "SkyMapper DR4": "ok, 1 rows",
+    "VHS DR5": "ok, 1 rows",
+    "SDSS DR16": "ok, 0 rows"
+   },
+   "search_radius_arcsec": 4.55,
+   "tracks_found_blind": [
+    {
+     "n_detections": 10,
+     "n_nights": 8,
+     "epoch_span": [
+      2013.169,
+      2019.607
+     ],
+     "pmra_masyr": -333.77,
+     "pmdec_masyr": -314.43,
+     "pm_err_formal_masyr": 9.23,
+     "pmra_err_bootstrap_masyr": 9.23,
+     "pmdec_err_bootstrap_masyr": 8.18,
+     "chi2": 6.8,
+     "dof": 16,
+     "rms_arcsec": 0.041,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.016,
+      -0.013
+     ]
+    }
+   ],
+   "n_moving_tracks": 1,
+   "single_exposure_fit": {
+    "n_detections": 10,
+    "n_nights": 8,
+    "epoch_span": [
+     2013.169,
+     2019.607
+    ],
+    "pmra_masyr": -333.77,
+    "pmdec_masyr": -314.43,
+    "pm_err_formal_masyr": 9.23,
+    "pmra_err_bootstrap_masyr": 9.23,
+    "pmdec_err_bootstrap_masyr": 8.18,
+    "chi2": 6.8,
+    "dof": 16,
+    "rms_arcsec": 0.041,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.016,
+     -0.013
+    ],
+    "surveys": [
+     "NSC"
+    ]
+   },
+   "ps1_photometry_ab": {},
+   "per_survey_fits": {
+    "NSC": {
+     "n_detections": 10,
+     "n_nights": 8,
+     "epoch_span": [
+      2013.169,
+      2019.607
+     ],
+     "pmra_masyr": -333.77,
+     "pmdec_masyr": -314.43,
+     "pm_err_formal_masyr": 9.23,
+     "pmra_err_bootstrap_masyr": 9.81,
+     "pmdec_err_bootstrap_masyr": 7.99,
+     "chi2": 6.8,
+     "dof": 16,
+     "rms_arcsec": 0.041,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.016,
+      -0.013
+     ]
+    }
+   },
+   "mean_position_points_on_track": [
+    {
+     "survey": "SkyMapper",
+     "epoch": 2018.366,
+     "sep_from_ground_track_arcsec": 0.142
+    },
+    {
+     "survey": "VHS",
+     "epoch": 2016.298,
+     "sep_from_ground_track_arcsec": 0.053
+    }
+   ],
+   "all_surveys_fit": {
+    "n_detections": 12,
+    "n_nights": 10,
+    "epoch_span": [
+     2013.169,
+     2019.607
+    ],
+    "pmra_masyr": -335.23,
+    "pmdec_masyr": -311.61,
+    "pm_err_formal_masyr": 9.0,
+    "pmra_err_bootstrap_masyr": 7.75,
+    "pmdec_err_bootstrap_masyr": 8.37,
+    "chi2": 9.4,
+    "dof": 20,
+    "rms_arcsec": 0.056,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.012,
+     -0.006
+    ],
+    "surveys": [
+     "NSC",
+     "SkyMapper",
+     "VHS"
+    ]
+   },
+   "ground_based_pm_masyr": {
+    "pmra": -335.23,
+    "pmra_err": 9.0,
+    "pmdec": -311.61,
+    "pmdec_err": 9.0
+   },
+   "gaia_dr4_pm_masyr": {
+    "pmra": -332.73,
+    "pmdec": -311.17
+   },
+   "ground_minus_gaia": {
+    "dpmra_masyr": -2.5,
+    "dpmdec_masyr": -0.44,
+    "dpmra_in_sigma": -0.28,
+    "dpmdec_in_sigma": -0.05,
+    "total_pm_ratio": 1.0047
+   },
+   "status": "ok"
+  },
+  "2961028214245331200": {
+   "name": "GF21 WDJ050539.71-223340.64",
+   "role": "disc_negative",
+   "sources": {
+    "Pan-STARRS1 DR2 detections": "ok, 55 usable detections in a 3.6 arcsec circle",
+    "NSC DR2 (DECam) detections": "ok, 48 usable detections in a 3.6 arcsec circle",
+    "SkyMapper DR4": "ok, 0 rows",
+    "VHS DR5": "ok, 1 rows",
+    "SDSS DR16": "ok, 0 rows"
+   },
+   "search_radius_arcsec": 3.58,
+   "tracks_found_blind": [
+    {
+     "n_detections": 95,
+     "n_nights": 50,
+     "epoch_span": [
+      2010.151,
+      2018.115
+     ],
+     "pmra_masyr": -8.57,
+     "pmdec_masyr": -238.78,
+     "pm_err_formal_masyr": 2.72,
+     "pmra_err_bootstrap_masyr": 2.44,
+     "pmdec_err_bootstrap_masyr": 1.93,
+     "chi2": 237.1,
+     "dof": 186,
+     "rms_arcsec": 0.098,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.01,
+      -0.008
+     ]
+    }
+   ],
+   "n_moving_tracks": 1,
+   "single_exposure_fit": {
+    "n_detections": 95,
+    "n_nights": 50,
+    "epoch_span": [
+     2010.151,
+     2018.115
+    ],
+    "pmra_masyr": -8.57,
+    "pmdec_masyr": -238.78,
+    "pm_err_formal_masyr": 2.72,
+    "pmra_err_bootstrap_masyr": 2.44,
+    "pmdec_err_bootstrap_masyr": 1.93,
+    "chi2": 237.1,
+    "dof": 186,
+    "rms_arcsec": 0.098,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.01,
+     -0.008
+    ],
+    "surveys": [
+     "NSC",
+     "PS1"
+    ]
+   },
+   "ps1_photometry_ab": {
+    "g": {
+     "mag": 21.346,
+     "err": 0.047,
+     "n": 10
+    },
+    "r": {
+     "mag": 20.736,
+     "err": 0.029,
+     "n": 10
+    },
+    "i": {
+     "mag": 20.464,
+     "err": 0.025,
+     "n": 21
+    },
+    "z": {
+     "mag": 20.482,
+     "err": 0.05,
+     "n": 8
+    }
+   },
+   "per_survey_fits": {
+    "PS1": {
+     "n_detections": 49,
+     "n_nights": 23,
+     "epoch_span": [
+      2010.151,
+      2015.001
+     ],
+     "pmra_masyr": -13.6,
+     "pmdec_masyr": -242.26,
+     "pm_err_formal_masyr": 8.39,
+     "pmra_err_bootstrap_masyr": 5.5,
+     "pmdec_err_bootstrap_masyr": 8.02,
+     "chi2": 186.2,
+     "dof": 94,
+     "rms_arcsec": 0.126,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.032,
+      -0.024
+     ]
+    },
+    "NSC": {
+     "n_detections": 46,
+     "n_nights": 27,
+     "epoch_span": [
+      2014.888,
+      2018.115
+     ],
+     "pmra_masyr": -1.95,
+     "pmdec_masyr": -235.93,
+     "pm_err_formal_masyr": 5.56,
+     "pmra_err_bootstrap_masyr": 4.5,
+     "pmdec_err_bootstrap_masyr": 3.65,
+     "chi2": 48.1,
+     "dof": 88,
+     "rms_arcsec": 0.056,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.005,
+      -0.005
+     ]
+    }
+   },
+   "mean_position_points_on_track": [
+    {
+     "survey": "VHS",
+     "epoch": 2016.139,
+     "sep_from_ground_track_arcsec": 0.278
+    }
+   ],
+   "all_surveys_fit": {
+    "n_detections": 96,
+    "n_nights": 51,
+    "epoch_span": [
+     2010.151,
+     2018.115
+    ],
+    "pmra_masyr": -8.55,
+    "pmdec_masyr": -238.66,
+    "pm_err_formal_masyr": 2.74,
+    "pmra_err_bootstrap_masyr": 2.39,
+    "pmdec_err_bootstrap_masyr": 1.92,
+    "chi2": 242.4,
+    "dof": 188,
+    "rms_arcsec": 0.102,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.01,
+     -0.007
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "VHS"
+    ]
+   },
+   "before_2015.5_fit": {
+    "n_detections": 63,
+    "n_nights": 34,
+    "epoch_span": [
+     2010.151,
+     2015.123
+    ],
+    "pmra_masyr": -14.69,
+    "pmdec_masyr": -240.11,
+    "pm_err_formal_masyr": 5.84,
+    "pmra_err_bootstrap_masyr": 4.35,
+    "pmdec_err_bootstrap_masyr": 3.75,
+    "chi2": 197.0,
+    "dof": 122,
+    "rms_arcsec": 0.114,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.037,
+     -0.012
+    ],
+    "surveys": [
+     "NSC",
+     "PS1"
+    ]
+   },
+   "ground_based_pm_masyr": {
+    "pmra": -8.55,
+    "pmra_err": 2.74,
+    "pmdec": -238.66,
+    "pmdec_err": 2.74
+   },
+   "gaia_dr4_pm_masyr": {
+    "pmra": -3.61,
+    "pmdec": -239.18
+   },
+   "ground_minus_gaia": {
+    "dpmra_masyr": -4.94,
+    "dpmdec_masyr": 0.52,
+    "dpmra_in_sigma": -1.8,
+    "dpmdec_in_sigma": 0.19,
+    "total_pm_ratio": 0.9983
+   },
+   "status": "ok"
+  },
+  "2543378511984771200": {
+   "name": "GF21 WDJ003848.77+004428.76",
+   "role": "disc_negative",
+   "sources": {
+    "Pan-STARRS1 DR2 detections": "ok, 63 usable detections in a 3.2 arcsec circle",
+    "NSC DR2 (DECam) detections": "ok, 58 usable detections in a 3.2 arcsec circle",
+    "SkyMapper DR4": "ok, 1 rows",
+    "VHS DR5": "ok, 1 rows",
+    "SDSS DR16": "ok, 1 rows"
+   },
+   "search_radius_arcsec": 3.2,
+   "tracks_found_blind": [
+    {
+     "n_detections": 117,
+     "n_nights": 56,
+     "epoch_span": [
+      2009.703,
+      2018.794
+     ],
+     "pmra_masyr": -33.33,
+     "pmdec_masyr": -153.45,
+     "pm_err_formal_masyr": 1.6,
+     "pmra_err_bootstrap_masyr": 1.52,
+     "pmdec_err_bootstrap_masyr": 2.43,
+     "chi2": 269.4,
+     "dof": 230,
+     "rms_arcsec": 0.073,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.005,
+      -0.01
+     ]
+    }
+   ],
+   "n_moving_tracks": 1,
+   "single_exposure_fit": {
+    "n_detections": 117,
+    "n_nights": 56,
+    "epoch_span": [
+     2009.703,
+     2018.794
+    ],
+    "pmra_masyr": -33.33,
+    "pmdec_masyr": -153.45,
+    "pm_err_formal_masyr": 1.6,
+    "pmra_err_bootstrap_masyr": 1.52,
+    "pmdec_err_bootstrap_masyr": 2.43,
+    "chi2": 269.4,
+    "dof": 230,
+    "rms_arcsec": 0.073,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.005,
+     -0.01
+    ],
+    "surveys": [
+     "NSC",
+     "PS1"
+    ]
+   },
+   "ps1_photometry_ab": {
+    "g": {
+     "mag": 20.884,
+     "err": 0.027,
+     "n": 10
+    },
+    "r": {
+     "mag": 20.24,
+     "err": 0.014,
+     "n": 22
+    },
+    "i": {
+     "mag": 20.003,
+     "err": 0.018,
+     "n": 14
+    },
+    "z": {
+     "mag": 19.934,
+     "err": 0.029,
+     "n": 9
+    },
+    "y": {
+     "mag": 19.912,
+     "err": 0.071,
+     "n": 4
+    }
+   },
+   "per_survey_fits": {
+    "PS1": {
+     "n_detections": 59,
+     "n_nights": 29,
+     "epoch_span": [
+      2009.703,
+      2014.779
+     ],
+     "pmra_masyr": -28.2,
+     "pmdec_masyr": -160.58,
+     "pm_err_formal_masyr": 4.66,
+     "pmra_err_bootstrap_masyr": 5.65,
+     "pmdec_err_bootstrap_masyr": 5.74,
+     "chi2": 225.2,
+     "dof": 114,
+     "rms_arcsec": 0.091,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.029,
+      -0.05
+     ]
+    },
+    "NSC": {
+     "n_detections": 58,
+     "n_nights": 27,
+     "epoch_span": [
+      2013.67,
+      2018.794
+     ],
+     "pmra_masyr": -28.53,
+     "pmdec_masyr": -145.97,
+     "pm_err_formal_masyr": 3.44,
+     "pmra_err_bootstrap_masyr": 2.23,
+     "pmdec_err_bootstrap_masyr": 2.02,
+     "chi2": 27.8,
+     "dof": 112,
+     "rms_arcsec": 0.044,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      -0.004,
+      0.002
+     ]
+    }
+   },
+   "mean_position_points_on_track": [
+    {
+     "survey": "SkyMapper",
+     "epoch": 2015.821,
+     "sep_from_ground_track_arcsec": 0.134
+    },
+    {
+     "survey": "VHS",
+     "epoch": 2009.861,
+     "sep_from_ground_track_arcsec": 0.161
+    },
+    {
+     "survey": "SDSS",
+     "epoch": 2003.734,
+     "sep_from_ground_track_arcsec": 0.099
+    }
+   ],
+   "all_surveys_fit": {
+    "n_detections": 120,
+    "n_nights": 59,
+    "epoch_span": [
+     2003.734,
+     2018.794
+    ],
+    "pmra_masyr": -32.82,
+    "pmdec_masyr": -153.73,
+    "pm_err_formal_masyr": 1.55,
+    "pmra_err_bootstrap_masyr": 1.49,
+    "pmdec_err_bootstrap_masyr": 2.25,
+    "chi2": 275.2,
+    "dof": 236,
+    "rms_arcsec": 0.075,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.004,
+     -0.011
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SDSS",
+     "SkyMapper",
+     "VHS"
+    ]
+   },
+   "before_2015.5_fit": {
+    "n_detections": 96,
+    "n_nights": 43,
+    "epoch_span": [
+     2003.734,
+     2014.876
+    ],
+    "pmra_masyr": -33.12,
+    "pmdec_masyr": -159.02,
+    "pm_err_formal_masyr": 2.5,
+    "pmra_err_bootstrap_masyr": 3.46,
+    "pmdec_err_bootstrap_masyr": 3.65,
+    "chi2": 253.2,
+    "dof": 188,
+    "rms_arcsec": 0.081,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     -0.005,
+     -0.04
+    ],
+    "surveys": [
+     "NSC",
+     "PS1",
+     "SDSS",
+     "VHS"
+    ]
+   },
+   "ground_based_pm_masyr": {
+    "pmra": -32.82,
+    "pmra_err": 1.55,
+    "pmdec": -153.73,
+    "pmdec_err": 2.25
+   },
+   "gaia_dr4_pm_masyr": {
+    "pmra": -29.59,
+    "pmdec": -152.87
+   },
+   "ground_minus_gaia": {
+    "dpmra_masyr": -3.23,
+    "dpmdec_masyr": -0.86,
+    "dpmra_in_sigma": -2.09,
+    "dpmdec_in_sigma": -0.38,
+    "total_pm_ratio": 1.0096
+   },
+   "status": "ok"
+  },
+  "4637604398008003200": {
+   "name": "GF21 WDJ011954.00-762735.85",
+   "role": "disc_negative",
+   "sources": {
+    "Pan-STARRS1 DR2 detections": "ok, 0 usable detections in a 3.3 arcsec circle",
+    "NSC DR2 (DECam) detections": "ok, 13 usable detections in a 3.3 arcsec circle",
+    "SkyMapper DR4": "ok, 1 rows",
+    "VHS DR5": "ok, 1 rows",
+    "SDSS DR16": "ok, 0 rows"
+   },
+   "search_radius_arcsec": 3.25,
+   "tracks_found_blind": [
+    {
+     "n_detections": 13,
+     "n_nights": 4,
+     "epoch_span": [
+      2017.588,
+      2019.862
+     ],
+     "pmra_masyr": 133.9,
+     "pmdec_masyr": -79.07,
+     "pm_err_formal_masyr": 18.06,
+     "pmra_err_bootstrap_masyr": 4.42,
+     "pmdec_err_bootstrap_masyr": 12.16,
+     "chi2": 6.3,
+     "dof": 22,
+     "rms_arcsec": 0.051,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.015,
+      -0.027
+     ]
+    }
+   ],
+   "n_moving_tracks": 1,
+   "single_exposure_fit": {
+    "n_detections": 13,
+    "n_nights": 4,
+    "epoch_span": [
+     2017.588,
+     2019.862
+    ],
+    "pmra_masyr": 133.9,
+    "pmdec_masyr": -79.07,
+    "pm_err_formal_masyr": 18.06,
+    "pmra_err_bootstrap_masyr": 4.42,
+    "pmdec_err_bootstrap_masyr": 12.16,
+    "chi2": 6.3,
+    "dof": 22,
+    "rms_arcsec": 0.051,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.015,
+     -0.027
+    ],
+    "surveys": [
+     "NSC"
+    ]
+   },
+   "ps1_photometry_ab": {},
+   "per_survey_fits": {
+    "NSC": {
+     "n_detections": 13,
+     "n_nights": 4,
+     "epoch_span": [
+      2017.588,
+      2019.862
+     ],
+     "pmra_masyr": 133.9,
+     "pmdec_masyr": -79.07,
+     "pm_err_formal_masyr": 18.06,
+     "pmra_err_bootstrap_masyr": 4.32,
+     "pmdec_err_bootstrap_masyr": 11.94,
+     "chi2": 6.3,
+     "dof": 22,
+     "rms_arcsec": 0.051,
+     "offset_at_2017.5_from_gaia_arcsec": [
+      0.015,
+      -0.027
+     ]
+    }
+   },
+   "mean_position_points_on_track": [
+    {
+     "survey": "SkyMapper",
+     "epoch": 2016.851,
+     "sep_from_ground_track_arcsec": 0.082
+    },
+    {
+     "survey": "VHS",
+     "epoch": 2015.78,
+     "sep_from_ground_track_arcsec": 0.205
+    }
+   ],
+   "all_surveys_fit": {
+    "n_detections": 15,
+    "n_nights": 6,
+    "epoch_span": [
+     2015.78,
+     2019.862
+    ],
+    "pmra_masyr": 143.93,
+    "pmdec_masyr": -83.86,
+    "pm_err_formal_masyr": 16.48,
+    "pmra_err_bootstrap_masyr": 24.85,
+    "pmdec_err_bootstrap_masyr": 10.64,
+    "chi2": 9.5,
+    "dof": 26,
+    "rms_arcsec": 0.069,
+    "offset_at_2017.5_from_gaia_arcsec": [
+     0.005,
+     -0.021
+    ],
+    "surveys": [
+     "NSC",
+     "SkyMapper",
+     "VHS"
+    ]
+   },
+   "ground_based_pm_masyr": {
+    "pmra": 143.93,
+    "pmra_err": 24.85,
+    "pmdec": -83.86,
+    "pmdec_err": 16.48
+   },
+   "gaia_dr4_pm_masyr": {
+    "pmra": 144.04,
+    "pmdec": -85.75
+   },
+   "ground_minus_gaia": {
+    "dpmra_masyr": -0.11,
+    "dpmdec_masyr": 1.89,
+    "dpmra_in_sigma": -0.0,
+    "dpmdec_in_sigma": 0.11,
+    "total_pm_ratio": 0.9937
+   },
+   "status": "ok"
+  }
+ }
+}
