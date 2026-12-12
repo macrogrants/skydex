@@ -6,6 +6,15 @@ kind: follow-up
 author: "Jean-François Gout (@jfgout)"
 date: 2026-12-12
 summary: "Independent telescopic recovery of DP2-U001 at W05, with two new astrometric measurements submitted to the MPC."
+
+images:
+  crosshair: false
+  cutouts:
+    - src: findings/followups/rubin-dp2-four-large-tnos/assets/gout-jwu001/epoch1.webp
+      label: "2026-12-12 04:59:55 UTC - W05"
+    - src: findings/followups/rubin-dp2-four-large-tnos/assets/gout-jwu001/epoch2.webp
+      label: "2026-12-12 07:27:28 UTC - W05"
+
 ---
 
 # Independent recovery of TNO candidate DP2-U001 with a 28 cm telescope
@@ -51,7 +60,9 @@ The measured angular displacement is approximately 5.87 arcsec, corresponding to
 
 ## Detection images
 
-![Animated comparison of the two detection stacks](JWU001_2026-12-12.gif)
+![First observation](assets/gout-jwu001/epoch1.webp)
+
+![Second observation](assets/gout-jwu001/epoch2.webp)
 
 *Animated comparison of the two independently acquired image stacks. The images are centered on the moving object, marked by the red crosshair. The displacement of the background stars relative to the candidate illustrates its apparent motion between the two observing epochs.*
 
