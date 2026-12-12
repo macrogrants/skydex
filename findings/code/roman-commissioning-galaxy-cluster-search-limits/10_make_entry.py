@@ -89,8 +89,8 @@ summary_rows:
   dim: catalogue-level injections only; 0-9% at 20 excess members; compact (sigma 30 arcsec) recovered better than diffuse (60 arcsec)
 credit:
   observed_by: 'Nancy Grace Roman Space Telescope Wide Field Instrument, commissioning programs 1049, 1061, 1062 and 1084; data processed and served by the Roman Science Operations Center at STScI (MAST). Known-cluster positions: SIMBAD (Harvard mirror TAP).'
-  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products'
-  found_by: '@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)'
+  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products'
+  found_by: '@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)'
 data:
   survey: Roman Space Telescope WFI commissioning data, programs 1049, 1061, 1062, 1084
   release: First public commissioning release (bucket listing of 2026-12-09)
