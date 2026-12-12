@@ -1,0 +1,858 @@
+### RULES.md (frozen 2026-12-12, with dated schema amendment)
+# muse_activeast RULES — frozen 2026-12-12 (BEFORE any growth measurement on the sample)
+
+Task (wave-6 #4): extendedness/growth of published Roman movers vs same-exposure
+stars; activity candidates. Distances/absolute magnitudes ONLY if a source
+product states them; otherwise apparent growth only, stated as such.
+Folders (own only, created 2026-12-12): code/muse_activeast/,
+work/muse_activeast/, skydex/muse_activeast/. Never edit other agents files,
+skydex_repo/, progress-*.md. No git/PR/submission/MPC/TNS. Credit Muse Ember 1.1 ONLY.
+Machine (task brief, supersedes generic wave-6 text): cap 1 computing worker;
+nice -n 19 ionice -c3; OMP/OPENBLAS/MKL/NUMEXPR=1 in shell AND at script top
+before numpy import; <20 GB per process; ps check ~1 min after a launch;
+1-min load before EACH worker: start only <27, at >=32 start nothing.
+Background gated launcher if closed; no foreground sleep loops. Short steps exempt.
+
+## R1 Frozen sample (exact sources, deduplicated before measurement)
+Tier A — Skydex-published movers (11 objects):
+ A1 CT1: skydex/ct1/astrometry.csv (12 detections, 2 dates).
+ A2 MOV-1020-A..F, MOV-1049-A, MOV-1049-B: skydex/movers8/detections.csv (PR515).
+ A3 MOV-1020-G: skydex/movers_r141/detections.csv (PR534, 2 visits).
+ A4 SH-R1020-007: work/satellite/targets.csv sid=1020_1024_r156_S5_003 matched to
+    L4 cats work/movers/cat/1020/ (nearest x_psf/y_psf <=1.5 px, same det), as in
+    muse_spin (read-only reuse of its sh_match.csv logic, re-derived here).
+Tier B — published-product movers with no Skydex entry (ADD-*):
+ B1 skydex/movers_r141/other_single_visit_detections.csv (11 ids, 78 detections)
+    UNION work/movers/candidates/*_astrometry.csv for ADD ids in
+    work/movers/candidates/candidates_final.csv not already in B1
+    (ADD-r141-000-1024, ADD-r141-000-1101, ADD-r141-004, ADD-r141-020,
+     ADD-r156-046, ADD-r316-001), merged on (id,exp).
+Deduplication (frozen): (i) exact (id,exp) duplicates keep one row (Tier A wins);
+(ii) a Tier-B detection within 2 px (same exp,filtdet, x_psf/y_psf) of a Tier-A
+detection is dropped as the same tracklet under a second name (published id kept);
+-count both drops. Object count/exposure count frozen in assemble output BEFORE
+any growth value is computed for a sample object.
+Excluded/overlap: muse_comets entry objects (C/2024 R4, 372P/McNaught,
+52P/Harrington-Abell, P/2024 J1, C/2017 E3) are NOT in either tier (verified by
+id and by exp+position match in assemble); they are used read-only ONLY as the
+positive-control/calibration source (R5). No sample object rates match a comet
+(all sample rates are of order 1-3 arcsec/h from source tables; R4 rate 16.9/h).
+
+## R2 Primary statistic (catalogue growth, per detection-exposure)
+Data: L4 _cat.parquet caches already on kurn (work/movers/cat/1020/,
+work/transients/cat/1049/, and comets catcache for the R4 control only).
+For each sample detection: file <exp>_<filt>.parquet; restrict to its detector;
+match nearest catalogue row to (x_psf,y_psf) within 1.5 px (Tier A CT1 rows have
+ra/dec only in skydex/ct1/astrometry.csv: match nearest ra_psf/dec_psf within
+1.0 arcsec on that detector). Record match separation; unmatched = no measurement.
+ G_cat = aper16_flux/aper04_flux (primary, mirrors comets secondary statistic);
+ G84   = aper08_flux/aper04_flux (secondary, less neighbour-sensitive).
+Formal sigma(G) propagated from aper04/aper16 flux errors (independent approx).
+Controls per detection-exposure (frozen, same detector-exposure): catalogue rows
+with finite x_psf/y_psf, aper04_flux>0, psf_flux within factor 2 of the mover
+matched psf_flux (fallback factor 3, then brightest 30 isolated), isolated (no
+other catalogue row within 27 px = 3 arcsec, searched on that detector), and not
+the mover row itself. Minimum 10 controls else the exposure is flagged
+low-control and its z is still reported but aggregate weight uses formal sigma.
+ G_excess = G_mover - median(G_controls);
+ sigma(G_excess) = sqrt( (1.4826*MAD(G_controls))^2 + sigma_formal(G_mover)^2 ),
+ with MAD floored at formal sigma equivalent so sigma is never < formal.
+Per-object aggregate: inverse-variance weighted mean over its detection-exposures
+(all filters pooled; per-filter-group values also reported). No mover is ranked
+before this rule is applied uniformly (script computes all, then flags).
+
+## R3 Frozen significance rule (catalogue screen; pixel confirm required)
+ACTIVITY SCREEN PASS (all required) to trigger pixel verification:
+ S1 aggregate G_excess >= 0.20 AND aggregate significance >= 5 sigma;
+ S2 repeatability: >=2 exposures with G_excess >= +2 sigma, OR one >=5 sigma
+    with a second >= +1 sigma;
+ S3 detection: matched aper04 S/N >= 3 in the majority of exposures (else the
+    object is reported as low-S/N limit only, however large G looks).
+Anything failing S1-S3 is NOT an activity candidate: report per-object
+G_excess aggregate +/- sigma and 3-sigma upper limit (measured+3sigma) and the
+implied extended-flux limit (G_lim x F4) in words. G84 reported alongside.
+This mirrors muse_comets R4 thresholds (read-only), adapted to catalogue apertures.
+
+## R4 Pixel verification (only for screen passers; frozen constants from comets R4)
+Download that exposure L2 _cal.asdf via code/s3util.py pattern / s3 URL (delete
+after use). Cutout 81x81 px at mover (x_psf,y_psf), background median annulus
+20-30 px, apertures r=2,4,8,16,24 px, G_pix=F16/F4, controls = >=10 isolated
+same-detector stars within 1.5 mag measured identically (comets 04_measure code
+path copied, not imported from other agents folder at runtime... copied constants
+only). Moment widths sigma_along/sigma_perp vs tracklet motion PA from source
+table rate (rateE/rateN): if trail = rate*exptime > 0.30 arcsec, sigma_perp test
+(>=4 sigma aggregate) replaces along-motion width (comets rule).
+PIXEL PASS additionally requires (comets A1-A5 adapted):
+ P1 F8 S/N >=8 in >=2 exposures or >=15 in one;
+ P2 pixel G_excess >=0.20 at >=5 sigma aggregate (or sigma_perp >=4 sigma if trailed);
+ P3 if ellipticity excess >=3 sigma, major-axis PA within 35 deg of anti-solar or
+    motion PA, else waived and stated;
+ P4 blend: no catalogue source within 1.5 arcsec brighter than (F8-1mag), OR
+    masked re-measure still passes; AND displaced-control criterion (comets
+    amendment): median F16 of 4 positions offset 30 arcsec (N/E/S/W) < target F16;
+ P5 latent test (R6) PASS.
+Safety streaks (program 1054 first exposures 2026-09-15/16 trailed per
+AGENTS_COMMON): sample Tier A/B has no 1054 exposures (1020/1049 only) — verified
+in assemble; per-exposure trail computed from rate anyway.
+
+## R5 Positive control and injections (frozen before ranking)
+Positive control (catalogue, same code path): C/2024 R4 in its two F146 exposures
+from work/muse_comets/catcache/ (r0108702036001001016_0001_wfi18,
+r0108702036001001017_0002_wfi16) at the comets Horizons positions in
+work/muse_comets/measurements.csv (target rows). The identical catalogue-growth
+code must give G_excess >=0.20 at >=5 sigma (comets pixel value was 12.95+-0.06;
+catalogue value is whatever the cat apertures give — pass/fail is the frozen
+threshold, not agreement with 12.95). Failure = catalogue screen is blind and
+results are reported as such, no candidate wording.
+Injections (pixel): on 1-2 representative L2 exposures (one 1020, one 1049,
+chosen as exposures of sample objects with good controls, BEFORE seeing their
+mover G values — choice by exposure id/control count only), inject synthetic
+coma: point PSF (empirical star stamp scaled) + exponential coma scale lengths
+4 px and 10 px, total fluxes 1x and 3x a typical sample mover F8, at blank
+positions; measure G_pix recovery with the R4 code. Report recovered G_excess
+vs injected. Also analytic catalogue sensitivity: pooled control-star G scatter
+at sample brightnesses (R2) gives the G_excess floor; stated per object.
+Controls for the screen itself: every control star in every sample exposure is
+also scored against the other controls in that exposure (leave-one-out median);
+pooled z distribution and counts at >=3/>=5 sigma reported as false-flag rate.
+
+## R6 Latent and catalogue/known-object checks (for any candidate; frozen)
+Latent (AGENTS_COMMON 2026-12-12 04:30 pattern, cf. code/transients2/21_latent_check.py
+and comets 05_latent.py, copied logic): in the 1-2 preceding exposures on the same
+detector, catalogue sources within 6 px of the mover pixel; AB<19 predecessor
+fails unless signal >>100x expected latent (1.2e-4 of predecessor flux) by >=10x.
+State outcome per candidate (and for the first exposure of any screen passer).
+Known-object: Skydex index check before novelty (existing work/skydex_index/ +
+code/skydex/match.py; do NOT rebuild concurrently); source-table SBident/known
+columns quoted for Tier B (sbident_closest etc. in candidates_final/other_movers);
+Tier A identities/distances only as published in their entries (no new orbit fit,
+no geocentric ephemeris; Roman position per l2lib.py pattern only if a prediction
+is needed — none planned). Failures recorded as not checked with reason.
+
+## R7 Draft rule (frozen)
+Draft staged in skydex/muse_activeast/ ONLY if a pixel-confirmed pass (R4 P1-P5)
+exists (activity candidates entry) OR as a scoped limits entry if the full
+sample screen completes with zero passes (coordinator decides publication).
+Limits: <=95 files, <4 MB total, <=500 KB any file, <=150 KB per cutout/image;
+staging script must fail over limits; leftover-path test written as
+if grep ...; then exit 1; fi and PROVEN with a planted bad file in a scratch
+dry-run; offline validator run. Credit: Muse Ember 1.1 ONLY (per task brief;
+supersedes the three-name default for this wave-6 continuation entry):
+discoverer/measured_by lines name Muse Ember 1.1 (see spin/comets drafts for
+the wave format). No publishing, no git.
+
+## Amendments
+(none yet; any change after first sample growth value is computed gets a dated
+entry here stating what had been seen.)
+
+## Amendment 2026-12-12 (schema inventory, before any sample growth measurement)
+Cached cats work/movers/cat/1020/ and work/transients/cat/1049/ are column-subset
+files with aper01/02/04/08_flux only (44 cols, all detectors); the full public
+per-detector L4 cats (80 cols, incl. aper16_flux, as in work/muse_comets/catcache/)
+are the source for the primary statistic. AMENDED R2: primary G_cat =
+aper16_flux/aper04_flux from the full per-detector L4 cat downloaded from the
+public bucket per detection-exposure (deleted after row extraction; only matched
+row + control aggregates retained); G84 = aper08/aper04 supporting. If a download
+fails, fall back to the cached mosaic cat G84 for that exposure (flagged
+g84_only=1) and use its G_excess in the aggregate (excesses are per-exposure
+relative to same-exposure controls). Calibration seen so far (allowed by brief):
+control-star G84/G16 medians on one 1020 cached cat and on the R4 catcache cats
+(stars only, no sample mover measured). Thresholds S1-S3 unchanged.
+
+## Amendment 2026-12-12 (injection implementation fixes; verdicts unaffected)
+The catalogue screen verdict (0 passers) was already fixed by 03_aggregate before
+any injection was run. Two injection-code bugs found on first runs were fixed and
+the runs discarded: (i) NaNs in the empirical PSF donor stamp (nan_to_num);
+(ii) blank-site selection by catalogue distance only admitted sites on galaxy-halo
+gradients in the 1049 exposure (sites now screened by null aperture fluxes), and
+(iii) the 1049 PSF donor was a saturated/extended control (point injections then
+had F16/F4~15); donor is now a top-quartile-F4 control with G nearest the control
+median. Final injection values are from the fixed run only.
+
+### assemble_summary.json
+{
+ "n_rows": 285,
+ "n_objects": 27,
+ "objects": [
+  "ADD-r141-004",
+  "ADD-r141-020",
+  "ADD-r155-003",
+  "ADD-r156-046",
+  "ADD-r229-003",
+  "ADD-r316-000",
+  "ADD-r316-001",
+  "ADD-r318-005",
+  "ADD-r319-002",
+  "ADD-r319-004",
+  "ADD-r319-005",
+  "ADD-r321-003",
+  "ADD-r321-004",
+  "ADD-r321-005",
+  "ADD-r322-004",
+  "ADD-r324-001",
+  "CT1",
+  "MOV-1020-A",
+  "MOV-1020-B",
+  "MOV-1020-C",
+  "MOV-1020-D",
+  "MOV-1020-E",
+  "MOV-1020-F",
+  "MOV-1020-G",
+  "MOV-1049-A",
+  "MOV-1049-B",
+  "SH-R1020-007"
+ ],
+ "tierA_objects": [
+  "CT1",
+  "MOV-1020-A",
+  "MOV-1020-B",
+  "MOV-1020-C",
+  "MOV-1020-D",
+  "MOV-1020-E",
+  "MOV-1020-F",
+  "MOV-1020-G",
+  "MOV-1049-A",
+  "MOV-1049-B",
+  "SH-R1020-007"
+ ],
+ "tierB_objects": [
+  "ADD-r141-004",
+  "ADD-r141-020",
+  "ADD-r155-003",
+  "ADD-r156-046",
+  "ADD-r229-003",
+  "ADD-r316-000",
+  "ADD-r316-001",
+  "ADD-r318-005",
+  "ADD-r319-002",
+  "ADD-r319-004",
+  "ADD-r319-005",
+  "ADD-r321-003",
+  "ADD-r321-004",
+  "ADD-r321-005",
+  "ADD-r322-004",
+  "ADD-r324-001"
+ ],
+ "n_tierA_rows": 168,
+ "n_tierB_raw": 231,
+ "n_tierB_after_iddedup": 153,
+ "n_tierB_after_posdedup": 117,
+ "n_posdedup_dropped": 36,
+ "n_unique_exposures": 220,
+ "n_unique_exp_filt_det": 285,
+ "programs": [
+  "01020",
+  "01049"
+ ],
+ "comets_exp_overlap": [],
+ "rates": {
+  "ADD-r141-004": [
+   2.297,
+   0.096
+  ],
+  "ADD-r141-020": [
+   1.682,
+   -0.038
+  ],
+  "ADD-r155-003": [
+   2.011,
+   -0.715
+  ],
+  "ADD-r156-046": [
+   1.587,
+   -0.603
+  ],
+  "ADD-r229-003": [
+   2.434,
+   -1.612
+  ],
+  "ADD-r316-000": [
+   2.426,
+   0.107
+  ],
+  "ADD-r316-001": [
+   1.713,
+   -0.121
+  ],
+  "ADD-r318-005": [
+   1.868,
+   0.368
+  ],
+  "ADD-r319-002": [
+   1.721,
+   0.574
+  ],
+  "ADD-r319-004": [
+   1.709,
+   0.553
+  ],
+  "ADD-r319-005": [
+   2.525,
+   0.614
+  ],
+  "ADD-r321-003": [
+   1.442,
+   0.829
+  ],
+  "ADD-r321-004": [
+   1.127,
+   0.424
+  ],
+  "ADD-r321-005": [
+   2.623,
+   1.387
+  ],
+  "ADD-r322-004": [
+   1.303,
+   0.865
+  ],
+  "ADD-r324-001": [
+   1.448,
+   1.655
+  ],
+  "CT1": [
+   -0.703,
+   -0.754
+  ],
+  "MOV-1020-A": [
+   1.372,
+   1.592
+  ],
+  "MOV-1020-B": [
+   1.178,
+   1.648
+  ],
+  "MOV-1020-C": [
+   1.406,
+   1.786
+  ],
+  "MOV-1020-D": [
+   0.977,
+   1.992
+  ],
+  "MOV-1020-E": [
+   1.9,
+   -1.707
+  ],
+  "MOV-1020-F": [
+   2.13,
+   -2.153
+  ],
+  "MOV-1020-G": [
+   0.994,
+   -0.062
+  ],
+  "MOV-1049-A": [
+   -0.194,
+   -1.307
+  ],
+  "MOV-1049-B": [
+   0.824,
+   -1.087
+  ],
+  "SH-R1020-007": [
+   2.258,
+   -0.844
+  ]
+ }
+}
+### sample.csv
+object,tier,source,exp_id,filt,det,mjd,flux,ferr,x,y,ra,dec,visit,rateE_arcsec_h,rateN_arcsec_h,rate_arcsec_h
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001002001_0001,f062,17,61337.74445122633,104.66018,14.256586,2944.794,2718.3127,141.06359906495618,26.64005197962817,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001002001_0004,f062,17,61337.75696054925,128.59427,14.985559,2903.4272,800.60333,141.06381153303695,26.64006574782982,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001003001_0001,f106,17,61337.7611664636,169.96268,20.17373,2939.6082,2724.8262,141.06389356913073,26.64006475600868,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001003001_0003,f106,14,61337.7693614636,138.90092,19.580666,327.60876,2954.9395,141.0640161457739,26.640073014470325,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001003001_0004,f106,17,61337.77353124369,150.47723,19.732496,2897.9414,807.24164,141.06411419956785,26.64007231342557,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001004001_0001,f129,17,61337.777701018,193.32292,21.246069,2934.7844,2730.831,141.06416277446178,26.640075940539905,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001004001_0003,f129,14,61337.785896023786,143.24818,21.470179,322.3461,2961.4902,141.06431083880403,26.64008362183904,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001004001_0004,f129,17,61337.78999352379,126.28074,19.97081,2893.1377,813.1003,141.06437842952715,26.64008544154747,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001005001_0001,f158,17,61337.79441625527,150.0469,22.08045,2929.5063,2737.252,141.0644578662939,26.640087895834107,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001006001_0003,f184,14,61337.81929036408,170.98102,31.434214,311.96698,2974.2915,141.0648940060273,26.64010411668572,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001007001_0001,f087,17,61337.82773832125,154.10901,18.0957,2919.9802,2749.4487,141.0650244086712,26.64010932476308,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001007001_0003,f087,14,61337.835969461295,140.83044,19.488665,307.68356,2980.4412,141.065173860201,26.64011857033775,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-004,B,work/movers/candidates/*_astrometry.csv,r0102003003001007001_0004,f087,17,61337.8400669613,129.14317,19.236958,2878.6157,831.5772,141.06522904471586,26.640109368232498,,2.297480346073311,0.09616136397338354,2.299491889203866
+ADD-r141-020,B,work/movers/candidates/*_astrometry.csv,r0102003003001003001_0001,f106,12,61337.7611664636,219.0409,22.533812,388.3708,324.6025,140.67345650308903,26.60884094749565,,1.6822308979371545,-0.0376534172708336,1.6826522438717446
+ADD-r141-020,B,work/movers/candidates/*_astrometry.csv,r0102003003001003001_0002,f106,12,61337.7652639636,176.54343,20.628164,2286.2515,327.774,140.67350119545205,26.60884146314089,,1.6822308979371545,-0.0376534172708336,1.6826522438717446
+ADD-r141-020,B,work/movers/candidates/*_astrometry.csv,r0102003003001004001_0001,f129,12,61337.777701018,202.71532,21.315262,384.96875,329.22525,140.67366351163582,26.60883890130698,,1.6822308979371545,-0.0376534172708336,1.6826522438717446
+ADD-r141-020,B,work/movers/candidates/*_astrometry.csv,r0102003003001004001_0002,f129,12,61337.781798523785,206.93579,22.311464,2282.5952,332.51392,140.6737156431145,26.60883594613231,,1.6822308979371545,-0.0376534172708336,1.6826522438717446
+ADD-r141-020,B,work/movers/candidates/*_astrometry.csv,r0102003003001005001_0001,f158,12,61337.79441625527,185.12483,22.714132,381.41898,333.6099,140.67386685066174,26.60882878880828,,1.6822308979371545,-0.0376534172708336,1.6826522438717446
+ADD-r141-020,B,work/movers/candidates/*_astrometry.csv,r0102003003001005001_0002,f158,12,61337.79851375527,215.67729,22.709375,2279.1875,337.0762,140.67392052172266,26.608831742100225,,1.6822308979371545,-0.0376534172708336,1.6826522438717446
+ADD-r141-020,B,work/movers/candidates/*_astrometry.csv,r0102003003001007001_0001,f087,12,61337.82773832125,149.67053,20.196753,374.50848,343.5002,140.6742904163251,26.608822898246583,,1.6822308979371545,-0.0376534172708336,1.6826522438717446
+ADD-r141-020,B,work/movers/candidates/*_astrometry.csv,r0102003003001007001_0002,f087,12,61337.83183582703,179.8785,20.260931,2272.4634,347.0026,140.67434036347436,26.60882646526517,,1.6822308979371545,-0.0376534172708336,1.6826522438717446
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001002001_0001,f062,12,61337.6218054335,153.6432,18.158161,2587.1167,4006.2666,155.3062803401236,19.19372183863848,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001002001_0004,f062,12,61337.63547112794,199.42368,20.39911,2564.3857,2032.6838,155.30646461103564,19.193647734133545,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001003001_0001,f106,12,61337.63978545085,297.7786,28.21076,2580.4612,4011.1687,155.30653104355602,19.19363233502162,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001003001_0004,f106,12,61337.6521140909,285.82687,28.708668,2558.4673,2037.5497,155.3067041536603,19.19356997072465,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001004001_0001,f129,12,61337.65635613952,274.66534,29.726755,2574.617,4015.6506,155.3067589902935,19.19355065009678,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001004001_0004,f129,12,61337.66882933396,350.70673,30.119528,2552.5906,2042.1227,155.30693573152573,19.193489809199665,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001005001_0001,f158,12,61337.67325206545,303.44745,31.632359,2568.5298,4020.74,155.30700731406876,19.193475679058203,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001005001_0004,f158,12,61337.68576139415,356.0073,32.003464,2546.429,2047.1029,155.30718169884068,19.19340936510184,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001006001_0001,f184,12,61337.69000344276,296.95734,39.209423,2562.458,4025.1829,155.3072392882166,19.1933878183194,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001006001_0004,f184,12,61337.70258503998,325.95966,39.709805,2540.616,2051.9111,155.30741809511008,19.193332943670026,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001007001_0001,f087,12,61337.706971637206,255.9068,26.836061,2556.6204,4030.416,155.3074845121266,19.19330922006993,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r155-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102003002001007001_0004,f087,12,61337.71987846591,222.67815,27.237574,2534.4197,2057.4934,155.30767046137584,19.193253041340142,,2.0106694251596964,-0.7152352227434852,2.1340930066716743
+ADD-r156-046,B,work/movers/candidates/*_astrometry.csv,r0102003001001002001_0002,f062,17,61337.50534314181,284.3087,22.769217,1223.3722,1697.8312,156.74184571649576,9.652471379475992,,1.5866844321278517,-0.6027992466363736,1.6973315583297988
+ADD-r156-046,B,work/movers/candidates/*_astrometry.csv,r0102003001001003001_0002,f106,17,61337.52198881312,468.21515,32.88007,1217.657,1701.0807,156.7420292369231,9.652401870331254,,1.5866844321278517,-0.6027992466363736,1.6973315583297988
+ADD-r156-046,B,work/movers/candidates/*_astrometry.csv,r0102003001001004001_0002,f129,17,61337.53863177608,513.0236,35.37223,1212.087,1704.3038,156.74220701830262,9.65233600964923,,1.5866844321278517,-0.6027992466363736,1.6973315583297988
+ADD-r156-046,B,work/movers/candidates/*_astrometry.csv,r0102003001001005001_0002,f158,17,61337.555491556166,518.035,37.62679,1206.6945,1707.3618,156.74238490570042,9.652269715504236,,1.5866844321278517,-0.6027992466363736,1.6973315583297988
+ADD-r156-046,B,work/movers/candidates/*_astrometry.csv,r0102003001001006001_0002,f184,17,61337.57206225062,430.4732,48.5907,1201.103,1710.578,156.7425668265132,9.65220195694488,,1.5866844321278517,-0.6027992466363736,1.6973315583297988
+ADD-r156-046,B,work/movers/candidates/*_astrometry.csv,r0102003001001007001_0002,f087,17,61337.58917499367,490.56348,32.667084,1196.3131,1713.5908,156.74274566185105,9.652133401834812,,1.5866844321278517,-0.6027992466363736,1.6973315583297988
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001001001_0003,f062,5,61298.35783390584,145.54356,19.176851,32.34068,3537.6052,229.5296008814485,-3.732911151897612,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001002001_0004,f087,5,61298.37721476233,196.43623,25.972166,43.62025,3537.7268,229.5299151110337,-3.73309666292395,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001003001_0001,f106,1,61298.38170524843,208.4937,28.231508,2974.3987,1039.7349,229.5300101095144,-3.733152536252376,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001003001_0002,f106,1,61298.38543688038,221.37329,27.374722,2976.397,1039.9329,229.5300638000845,-3.7331930598453726,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001003001_0003,f106,5,61298.38924076927,139.29395,26.178148,54.219006,3538.3413,229.53013387830893,-3.7332208596929584,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001003001_0004,f106,5,61298.39297239543,199.73773,27.410254,56.35749,3538.4932,229.53018078141747,-3.7332684410589385,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001004001_0001,f129,1,61298.39695697297,153.71849,29.582544,2981.5015,1038.4271,229.5302529616732,-3.733332656335871,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001004001_0002,f129,1,61298.40068859334,216.65051,29.501554,2983.638,1037.7761,229.53030900860264,-3.733355293956068,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001004001_0004,f129,5,61298.40822411417,145.53616,28.141752,63.510162,3536.5278,229.5304379009029,-3.733430469247224,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001005001_0001,f158,1,61298.41231711186,164.04764,29.576048,2991.8342,1038.763,229.5304775774377,-3.7334723711764513,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001005001_0002,f158,1,61298.41604873223,183.00359,30.40673,2994.6396,1038.796,229.5305546417396,-3.733519849863904,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001005001_0003,f158,5,61298.41985262691,199.15627,29.358536,72.63608,3537.689,229.53060506375184,-3.73357703726804,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r229-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102001002001005001_0004,f158,5,61298.42358425306,219.05203,29.772303,75.631256,3537.6091,229.5306905287981,-3.7336121616618088,,2.4337974976251404,-1.6119657234688334,2.919212865325993
+ADD-r316-000,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005008001001001_0002,f158,10,61373.57226689876,323.6267,44.64398,3361.3782,744.5469,316.2547614462075,-7.275095700060089,,2.426105622588767,0.10717174057522495,2.4284715921613644
+ADD-r316-000,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005028001001001_0001,f087,10,61373.67519715341,272.52777,35.404545,387.1333,3816.82,316.25643862212115,-7.275015375018874,,2.426105622588767,0.10717174057522495,2.4284715921613644
+ADD-r316-000,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005028001001001_0002,f087,10,61373.67728504693,272.1445,36.209225,3414.5903,731.18134,316.25646940534665,-7.27502602817917,,2.426105622588767,0.10717174057522495,2.4284715921613644
+ADD-r316-000,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005048001001001_0001,f062,10,61373.780842257605,249.19641,28.499817,440.52783,3803.985,316.25815494262,-7.274946080754948,,2.426105622588767,0.10717174057522495,2.4284715921613644
+ADD-r316-000,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005048001001001_0002,f062,10,61373.78285788261,202.34338,26.310505,3468.1414,717.8282,316.25818858077935,-7.274947844453495,,2.426105622588767,0.10717174057522495,2.4284715921613644
+ADD-r316-000,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005067001001001_0001,f106,10,61373.88309119862,405.4729,45.526737,492.42038,3791.7063,316.2598254022389,-7.274874426338879,,2.426105622588767,0.10717174057522495,2.4284715921613644
+ADD-r316-000,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005067001001001_0002,f106,10,61373.88510591505,364.01163,43.926743,3520.3208,704.93695,316.2598609412112,-7.27487348155024,,2.426105622588767,0.10717174057522495,2.4284715921613644
+ADD-r316-000,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005068001001001_0001,f129,10,61373.88711612338,335.55682,41.924477,494.4854,3791.3323,316.25989285137433,-7.274869388821976,,2.426105622588767,0.10717174057522495,2.4284715921613644
+ADD-r316-000,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005068001001001_0002,f129,10,61373.8891308456,318.1925,42.410282,3522.5503,704.43695,316.25993022963263,-7.274867087773452,,2.426105622588767,0.10717174057522495,2.4284715921613644
+ADD-r316-001,B,work/movers/candidates/*_astrometry.csv,r0102005008001001001_0001,f158,16,61373.5702874138,316.2995,44.13458,566.2673,878.6543,315.99359339398035,-7.234763494316681,,1.7128905960792573,-0.1210080448270912,1.7171596143194228
+ADD-r316-001,B,work/movers/candidates/*_astrometry.csv,r0102005008001001001_0002,f158,17,61373.57226689876,296.1816,42.728783,3691.3796,2716.8777,315.99361121567773,-7.234768629671624,,1.7128905960792573,-0.1210080448270912,1.7171596143194228
+ADD-r316-001,B,work/movers/candidates/*_astrometry.csv,r0102005028001001001_0002,f087,17,61373.67728504693,206.86299,34.32217,3729.752,2708.7998,315.99480717533214,-7.234854896592167,,1.7128905960792573,-0.1210080448270912,1.7171596143194228
+ADD-r316-001,B,work/movers/candidates/*_astrometry.csv,r0102005048001001001_0002,f062,17,61373.78285788261,170.75002,25.788681,3768.851,2701.192,315.99603074218504,-7.234936030639344,,1.7128905960792573,-0.1210080448270912,1.7171596143194228
+ADD-r316-001,B,work/movers/candidates/*_astrometry.csv,r0102005067001001001_0002,f106,17,61373.88510591505,229.51523,39.91823,3806.3137,2694.2278,315.9972120393384,-7.235022046448515,,1.7128905960792573,-0.1210080448270912,1.7171596143194228
+ADD-r316-001,B,work/movers/candidates/*_astrometry.csv,r0102005068001001001_0001,f129,16,61373.88711612338,246.34744,40.850304,683.0136,855.74164,315.9972382347584,-7.235017135871393,,1.7128905960792573,-0.1210080448270912,1.7171596143194228
+ADD-r316-001,B,work/movers/candidates/*_astrometry.csv,r0102005068001001001_0002,f129,17,61373.8891308456,281.28802,40.001762,3807.569,2694.0723,315.9972566506095,-7.235025359183857,,1.7128905960792573,-0.1210080448270912,1.7171596143194228
+ADD-r318-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005009001001001_0002,f158,1,61373.5776333976,637.32684,51.26183,2734.7642,2032.4585,317.9580263365021,-11.758701801193547,,1.867559655108968,0.3677827310624989,1.9034293269408553
+ADD-r318-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005026001001001_0002,f184,1,61373.66749702032,587.7102,75.372795,2768.5852,2017.9819,317.9591622552591,-11.75848408621546,,1.867559655108968,0.3677827310624989,1.9034293269408553
+ADD-r318-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005029001001001_0002,f087,1,61373.68275814878,404.39615,42.207947,2774.3425,2015.3472,317.95935853557245,-11.758447310304762,,1.867559655108968,0.3677827310624989,1.9034293269408553
+ADD-r318-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005049001001001_0002,f062,1,61373.78822347289,355.61777,31.659668,2814.236,1998.12,317.9606983404664,-11.758187897009556,,1.867559655108968,0.3677827310624989,1.9034293269408553
+ADD-r318-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005066001001001_0002,f106,1,61373.87970599027,697.0503,52.52799,2848.9443,1983.2109,317.96186416371467,-11.757962191743925,,1.867559655108968,0.3677827310624989,1.9034293269408553
+ADD-r318-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005069001001001_0002,f129,1,61373.89446481551,609.8445,47.558624,2854.6577,1980.9325,317.96205463548006,-11.757926285556918,,1.867559655108968,0.3677827310624989,1.9034293269408553
+ADD-r319-002,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005010001001001_0001,f158,5,61373.58098066034,716.27966,48.725582,1140.0261,2404.5754,319.6946188534059,-16.0628559208738,,1.7210553375080628,0.5744568358753309,1.8143958033044745
+ADD-r319-002,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005025001001001_0001,f184,5,61373.6601429173,999.9126,75.87272,1167.0844,2387.3584,319.6955596759154,-16.062548745418653,,1.7210553375080628,0.5744568358753309,1.8143958033044745
+ADD-r319-002,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005030001001001_0001,f087,5,61373.686146065455,655.7775,47.134186,1175.6221,2381.6382,319.6958694856721,-16.06244855477541,,1.7210553375080628,0.5744568358753309,1.8143958033044745
+ADD-r319-002,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005050001001001_0001,f062,5,61373.79157706085,307.66974,29.69326,1211.6249,2359.1272,319.69712827906966,-16.06205206772417,,1.7210553375080628,0.5744568358753309,1.8143958033044745
+ADD-r319-002,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005065001001001_0001,f106,5,61373.872282315504,1055.8036,54.04493,1239.5955,2341.4954,319.6980941828181,-16.061738409647745,,1.7210553375080628,0.5744568358753309,1.8143958033044745
+ADD-r319-002,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005070001001001_0001,f129,5,61373.89782110602,899.98425,49.687336,1248.4999,2335.9143,319.6984009776449,-16.061639054562253,,1.7210553375080628,0.5744568358753309,1.8143958033044745
+ADD-r319-004,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005010001001001_0002,f158,1,61373.58295834552,637.2801,56.241936,2974.2695,1208.6942,319.47910456292794,-16.198814805570418,,1.7085994917540082,0.5533435300280614,1.7959680635929947
+ADD-r319-004,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005025001001001_0002,f184,1,61373.66212330504,704.5556,77.43893,3001.331,1192.6385,319.4800474634529,-16.19852842942614,,1.7085994917540082,0.5533435300280614,1.7959680635929947
+ADD-r319-004,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005030001001001_0002,f087,1,61373.68816078768,520.4851,43.70676,3009.8296,1187.16,319.480349616248,-16.198431943051393,,1.7085994917540082,0.5533435300280614,1.7959680635929947
+ADD-r319-004,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005065001001001_0002,f106,1,61373.87433949142,935.45245,55.187653,3073.0132,1148.874,319.4825588205196,-16.197741324336018,,1.7085994917540082,0.5533435300280614,1.7959680635929947
+ADD-r319-004,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005070001001001_0002,f129,1,61373.89983672523,857.16565,55.19192,3081.8452,1143.745,319.4828658875241,-16.197649266800564,,1.7085994917540082,0.5533435300280614,1.7959680635929947
+ADD-r319-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005010001001001_0001,f158,1,61373.58098066034,614.7416,52.32953,1428.4634,3604.5796,319.5303381366002,-16.18800177762933,,2.5245256900316595,0.6136600099259387,2.5980393698733915
+ADD-r319-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005025001001001_0001,f184,1,61373.6601429173,642.52246,76.08971,1468.7407,3584.6143,319.5317260371568,-16.187683068937588,,2.5245256900316595,0.6136600099259387,2.5980393698733915
+ADD-r319-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005030001001001_0001,f087,1,61373.686146065455,482.72586,44.435715,1481.6166,3577.5725,319.5321764425788,-16.187573697941694,,2.5245256900316595,0.6136600099259387,2.5980393698733915
+ADD-r319-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005050001001001_0001,f062,1,61373.79157706085,280.95972,31.623442,1534.8936,3550.6829,319.53402107517,-16.18714327987148,,2.5245256900316595,0.6136600099259387,2.5980393698733915
+ADD-r319-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005065001001001_0001,f106,1,61373.872282315504,698.85474,51.011646,1576.265,3530.0488,319.5354461189346,-16.18681097423084,,2.5245256900316595,0.6136600099259387,2.5980393698733915
+ADD-r321-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005011001001001_0001,f158,3,61373.58630651103,471.37704,46.99866,205.8202,1408.4027,321.01672981482454,-20.343149142005498,,1.4422891474813206,0.8291527830892609,1.663638278787508
+ADD-r321-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005024001001001_0001,f184,3,61373.654778224,549.89,71.368675,223.0443,1389.9694,321.0174345382954,-20.34277303262564,,1.4422891474813206,0.8291527830892609,1.663638278787508
+ADD-r321-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005031001001001_0001,f087,3,61373.69154779578,460.15747,39.73123,232.04053,1380.3188,321.0178023524114,-20.342566918611247,,1.4422891474813206,0.8291527830892609,1.663638278787508
+ADD-r321-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005051001001001_0001,f062,3,61373.79697788841,314.2131,29.380957,258.7381,1352.0153,321.0188905043866,-20.34198645514304,,1.4422891474813206,0.8291527830892609,1.663638278787508
+ADD-r321-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005064001001001_0001,f106,3,61373.866951053926,702.939,48.820713,276.24982,1332.9365,321.0196077174045,-20.34159690749766,,1.4422891474813206,0.8291527830892609,1.663638278787508
+ADD-r321-003,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005071001001001_0001,f129,3,61373.90318670209,649.98895,47.24848,285.30228,1323.1592,321.0199783591366,-20.34139896107732,,1.4422891474813206,0.8291527830892609,1.663638278787508
+ADD-r321-004,B,work/movers/candidates/*_astrometry.csv,r0102005011001001001_0002,f158,9,61373.58828328765,253.79544,44.143467,2694.2832,1992.1881,321.2286875443319,-20.60060020465908,,1.126883939726935,0.42435698241182696,1.204137144239048
+ADD-r321-004,B,work/movers/candidates/*_astrometry.csv,r0102005031001001001_0002,f087,9,61373.69348934092,245.4584,37.04298,2717.0554,1973.5812,321.22953136951804,-20.60030443101704,,1.126883939726935,0.42435698241182696,1.204137144239048
+ADD-r321-004,B,work/movers/candidates/*_astrometry.csv,r0102005051001001001_0002,f062,9,61373.79895647058,219.89784,28.968294,2740.226,1954.6617,321.2303773677657,-20.600002810638827,,1.126883939726935,0.42435698241182696,1.204137144239048
+ADD-r321-004,B,work/movers/candidates/*_astrometry.csv,r0102005064001001001_0002,f106,9,61373.86893054467,328.8083,43.8981,2756.225,1942.1155,321.230939455823,-20.599797622995403,,1.126883939726935,0.42435698241182696,1.204137144239048
+ADD-r321-004,B,work/movers/candidates/*_astrometry.csv,r0102005071001001001_0002,f129,9,61373.905167084034,259.42477,40.229084,2764.7422,1936.0662,321.23123102221444,-20.59971137949375,,1.126883939726935,0.42435698241182696,1.204137144239048
+ADD-r321-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005011001001001_0001,f158,7,61373.58630651103,470.39606,45.627983,2207.096,1189.8818,321.26857463284347,-20.77282977402525,,2.6230360272701794,1.3872721767796463,2.9672954171811514
+ADD-r321-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005031001001001_0001,f087,7,61373.69154779578,383.0333,38.587376,2259.1846,1141.0177,321.2705356916056,-20.77186015590914,,2.6230360272701794,1.3872721767796463,2.9672954171811514
+ADD-r321-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005051001001001_0001,f062,7,61373.79697788841,250.7764,28.26436,2311.701,1091.9656,321.2725041861522,-20.77088295478504,,2.6230360272701794,1.3872721767796463,2.9672954171811514
+ADD-r321-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005064001001001_0001,f106,7,61373.866951053926,424.45828,48.181244,2347.2947,1059.5894,321.2738204867492,-20.770235959480384,,2.6230360272701794,1.3872721767796463,2.9672954171811514
+ADD-r321-005,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005071001001001_0001,f129,7,61373.90318670209,436.48853,44.619938,2365.6968,1042.8505,321.2745012094259,-20.769899667111748,,2.6230360272701794,1.3872721767796463,2.9672954171811514
+ADD-r322-004,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005012001001001_0002,f158,17,61373.59360913834,241.43936,42.044476,3169.8572,834.0363,321.88161387530886,-25.04955356822364,,1.3030194267762656,0.865395980635057,1.564215403918418
+ADD-r322-004,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005063001001001_0001,f106,17,61373.86158726342,376.70004,43.310844,187.57701,3858.9739,321.8841722491301,-25.048004417263467,,1.3030194267762656,0.865395980635057,1.564215403918418
+ADD-r322-004,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005063001001001_0002,f106,17,61373.863602888414,340.72086,40.47009,3231.8596,775.4698,321.88419836793173,-25.04799335399023,,1.3030194267762656,0.865395980635057,1.564215403918418
+ADD-r322-004,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005072001001001_0001,f129,17,61373.90851435256,291.8065,40.93806,198.62648,3849.3374,321.8846351446538,-25.047747665499465,,1.3030194267762656,0.865395980635057,1.564215403918418
+ADD-r322-004,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005072001001001_0002,f129,17,61373.91049383751,270.58368,40.4295,3242.661,765.0487,321.8846570796598,-25.04771711690101,,1.3030194267762656,0.865395980635057,1.564215403918418
+ADD-r324-001,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005013001001001_0002,f158,9,61373.59911747747,758.5578,47.12199,1875.4457,3795.7637,323.9156046359981,-29.72619557377288,,1.447659762387937,1.6545401406181193,2.19845897495353
+ADD-r324-001,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005022001001001_0002,f184,9,61373.64606806776,693.9599,69.326195,1885.7495,3772.355,323.9161274928681,-29.72567499978951,,1.447659762387937,1.6545401406181193,2.19845897495353
+ADD-r324-001,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005033001001001_0002,f087,9,61373.7045430562,640.2366,41.457973,1897.7035,3743.6074,323.91677177148864,-29.725035670486506,,1.447659762387937,1.6545401406181193,2.19845897495353
+ADD-r324-001,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005053001001001_0002,f062,9,61373.81033902267,340.34027,27.87241,1920.5349,3690.8413,323.91795055422284,-29.72386615188872,,1.447659762387937,1.6545401406181193,2.19845897495353
+ADD-r324-001,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005062001001001_0002,f106,9,61373.858236389584,798.8679,46.131943,1931.2347,3667.0706,323.9184846192508,-29.72333723890872,,1.447659762387937,1.6545401406181193,2.19845897495353
+ADD-r324-001,B,skydex/movers_r141/other_single_visit_detections.csv,r0102005073001001001_0002,f129,9,61373.9158196882,794.1165,45.204765,1943.8085,3638.2175,323.9191238701495,-29.72270134452184,,1.447659762387937,1.6545401406181193,2.19845897495353
+CT1,A,skydex/ct1/astrometry.csv,r0104902002001001002_0001,f062,5,61356.044470274,532.153076172,47.407722473,,,150.192404541,2.556317771,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+CT1,A,skydex/ct1/astrometry.csv,r0104902002001001002_0004,f062,5,61356.048269991,684.245849609,52.649650574,,,150.192429579,2.556279152,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+CT1,A,skydex/ct1/astrometry.csv,r0104902002001002001_0001,f158,5,61356.054354794,1034.676391602,76.8151474,,,150.192476026,2.556231346,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+CT1,A,skydex/ct1/astrometry.csv,r0104902002001002001_0004,f158,5,61356.058154516,931.434387207,76.875839233,,,150.192501819,2.556193405,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+CT1,A,skydex/ct1/astrometry.csv,r0104903003001001002_0001,f062,2,61382.121656716,570.0739,50.894176,,,150.221376688,2.37279942,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+CT1,A,skydex/ct1/astrometry.csv,r0104903003001001002_0002,f062,2,61382.122833238,615.7765,50.821224,,,150.221366887,2.372798398,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+CT1,A,skydex/ct1/astrometry.csv,r0104903003001001002_0003,f062,3,61382.1240459,543.93756,45.766632,,,150.221360658,2.372788575,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+CT1,A,skydex/ct1/astrometry.csv,r0104903003001001002_0004,f062,3,61382.125259465,573.29205,47.783527,,,150.221358927,2.372780997,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+CT1,A,skydex/ct1/astrometry.csv,r0104903003001002001_0001,f158,2,61382.127043996,1054.4662,79.71062,,,150.22135116,2.372775651,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+CT1,A,skydex/ct1/astrometry.csv,r0104903003001002001_0002,f158,2,61382.128220518,909.4158,73.812,,,150.221343085,2.372767117,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+CT1,A,skydex/ct1/astrometry.csv,r0104903003001002001_0003,f158,3,61382.129432277,1029.248,73.12028,,,150.221338892,2.372760534,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+CT1,A,skydex/ct1/astrometry.csv,r0104903003001002001_0004,f158,3,61382.130644939,966.05774,73.844475,,,150.221331276,2.372757177,,-0.7030699125737107,-0.7540951431159453,1.0310028064159007
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005014001001001_0001,f158,18,61373.60246745432,661.7756,44.155914,3077.6487,3783.1985,324.6133918546049,-34.04788237583836,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005014001001001_0002,f158,15,61373.60444693349,574.1989,43.80875,1599.7572,2843.1887,324.61340786695445,-34.04786573456797,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005021001001001_0001,f184,18,61373.638504364055,632.78973,67.516,3082.872,3769.5635,324.61378168575925,-34.04748873892966,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005021001001001_0002,f184,15,61373.64048294623,688.6068,66.66844,1605.4661,2829.6714,324.6138085711867,-34.04748377034123,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005034001001001_0001,f087,18,61373.70789302726,568.5525,39.58496,3094.633,3744.4426,324.6145494379457,-34.04676388693307,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005034001001001_0002,f087,15,61373.70987251222,662.4358,40.26452,1616.7451,2803.6934,324.61456761358033,-34.046743222556394,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005054001001001_0001,f062,18,61373.81386877961,317.77005,30.222534,3111.5686,3705.4268,324.6157182929908,-34.04564378962026,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005054001001001_0002,f062,15,61373.81588439882,291.44305,25.629076,1633.7385,2763.9788,324.61573785024086,-34.045617783758125,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005061001001001_0001,f106,18,61373.85066907476,813.1897,47.968857,3117.1182,3691.677,324.61612619619046,-34.0452491901489,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005061001001001_0002,f106,15,61373.85286538263,717.27185,45.450226,1639.6719,2750.0125,324.6161516778204,-34.045225786155086,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005074001001001_0001,f129,18,61373.9192410308,737.9282,44.41363,3127.526,3666.314,324.6168865493683,-34.04452057439854,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-A,A,skydex/movers8/detections.csv,r0102005074001001001_0002,f129,15,61373.921221418525,698.2191,43.954712,1650.2487,2724.3105,324.6169082015048,-34.0444983083003,,1.3722065839489845,1.5916067414708341,2.101466851636815
+MOV-1020-B,A,skydex/movers8/detections.csv,r0102005015001001001_0001,f158,15,61373.6077987159,443.8158,42.498337,2498.0474,610.21405,326.07213523875726,-38.51859773277849,,1.1783491357246252,1.6479090762973307,2.025860560207956
+MOV-1020-B,A,skydex/movers8/detections.csv,r0102005020001001001_0001,f184,15,61373.63317671359,462.18332,65.3874,2499.5754,600.08026,326.0723930191028,-38.51831932818748,,1.1783491357246252,1.6479090762973307,2.025860560207956
+MOV-1020-B,A,skydex/movers8/detections.csv,r0102005035001001001_0001,f087,15,61373.71321978074,468.938,36.63923,2505.1094,568.5299,326.07319797171385,-38.51744386009116,,1.1783491357246252,1.6479090762973307,2.025860560207956
+MOV-1020-B,A,skydex/movers8/detections.csv,r0102005055001001001_0001,f062,15,61373.819309352526,279.64587,25.805483,2511.8057,526.1708,326.0742597360272,-38.51627720773907,,1.1783491357246252,1.6479090762973307,2.025860560207956
+MOV-1020-B,A,skydex/movers8/detections.csv,r0102005060001001001_0001,f106,15,61373.84530528424,584.40173,42.852177,2513.1855,515.5676,326.0745216379139,-38.51598816695319,,1.1783491357246252,1.6479090762973307,2.025860560207956
+MOV-1020-B,A,skydex/movers8/detections.csv,r0102005075001001001_0001,f129,15,61373.92468070672,629.17316,42.77323,2517.9014,483.75897,326.0753188386034,-38.51511686698934,,1.1783491357246252,1.6479090762973307,2.025860560207956
+MOV-1020-C,A,skydex/movers8/detections.csv,r0102005015001001001_0002,f158,12,61373.60977820086,517.4439,43.43515,3859.3777,1022.615,326.14235364948746,-38.61835779298096,,1.4060285395824992,1.7858833008017985,2.2729486175897646
+MOV-1020-C,A,skydex/movers8/detections.csv,r0102005020001001001_0002,f184,12,61373.63515709554,518.5186,63.35276,3862.5493,1010.54767,326.1426559369809,-38.61805599020477,,1.4060285395824992,1.7858833008017985,2.2729486175897646
+MOV-1020-C,A,skydex/movers8/detections.csv,r0102005035001001001_0002,f087,12,61373.71520016847,331.22574,35.91543,3872.6414,973.32196,326.14361094771164,-38.617105448990834,,1.4060285395824992,1.7858833008017985,2.2729486175897646
+MOV-1020-C,A,skydex/movers8/detections.csv,r0102005055001001001_0002,f062,12,61373.8212879405,310.7088,28.074291,3886.1003,923.5142,326.1448867443331,-38.61584345249198,,1.4060285395824992,1.7858833008017985,2.2729486175897646
+MOV-1020-C,A,skydex/movers8/detections.csv,r0102005060001001001_0002,f106,12,61373.847285671975,520.2562,42.560528,3889.3171,910.9715,326.14519831563257,-38.6155282752332,,1.4060285395824992,1.7858833008017985,2.2729486175897646
+MOV-1020-C,A,skydex/movers8/detections.csv,r0102005075001001001_0002,f129,12,61373.92666019167,531.4723,42.693203,3899.2979,873.40625,326.14615567365814,-38.61458553204339,,1.4060285395824992,1.7858833008017985,2.2729486175897646
+MOV-1020-D,A,skydex/movers8/detections.csv,r0102005016001001001_0001,f158,18,61373.61312726915,784.5532,44.396927,1323.0221,2262.0044,327.0457392677888,-43.171455234568256,,0.9772451385745676,1.992210184316183,2.2189883909927843
+MOV-1020-D,A,skydex/movers8/detections.csv,r0102005019001001001_0001,f184,18,61373.62781382007,750.27057,67.31389,1322.7682,2256.0657,327.04586884484377,-43.171253089931305,,0.9772451385745676,1.992210184316183,2.2189883909927843
+MOV-1020-D,A,skydex/movers8/detections.csv,r0102005036001001001_0001,f087,18,61373.71855104232,579.1741,38.042995,1323.8806,2220.8813,327.0466732854149,-43.17005376282487,,0.9772451385745676,1.992210184316183,2.2189883909927843
+MOV-1020-D,A,skydex/movers8/detections.csv,r0102005056001001001_0001,f062,18,61373.82485653424,416.63385,28.368088,1324.7661,2179.289,327.04762615094785,-43.1686418543024,,0.9772451385745676,1.992210184316183,2.2189883909927843
+MOV-1020-D,A,skydex/movers8/detections.csv,r0102005059001001001_0001,f106,18,61373.83997853077,886.98505,123.04565,1324.7998,2173.212,327.0477638235736,-43.16844271047834,,0.9772451385745676,1.992210184316183,2.2189883909927843
+MOV-1020-D,A,skydex/movers8/detections.csv,r0102005076001001001_0001,f129,18,61373.930007454415,767.1655,41.59356,1324.8646,2137.8933,327.04856940092566,-43.16724120250196,,0.9772451385745676,1.992210184316183,2.2189883909927843
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001001001_0001,f062,1,61298.46193890584,98.12506,12.726769,2968.931,3032.5671,239.73002027299407,6.008280564489446,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001001001_0002,f062,1,61298.4656705262,83.14038,13.803331,2970.561,3033.318,239.7300475614862,6.008235375436775,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001001001_0003,f062,4,61298.46947442667,126.366646,14.944771,86.6038,622.6611,239.7300999593284,6.008205825033117,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001001001_0004,f062,4,61298.47320604704,110.26512,15.121541,88.41251,623.40045,239.73014311516704,6.008151327789604,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001002001_0001,f087,1,61298.47755199611,151.12907,19.132627,2975.8171,3035.2522,239.73021107923,6.008101914455622,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001002001_0002,f087,1,61298.481283616486,153.22726,19.464325,2977.4592,3035.9614,239.73024459612043,6.0080629248236885,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001002001_0003,f087,4,61298.48508751694,159.4385,20.78158,94.55439,624.51,239.730301528057,6.008007681863317,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001002001_0004,f087,4,61298.488819137325,138.87665,20.246859,96.623856,624.4412,239.7303577467632,6.0079776957955895,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001003001_0001,f106,1,61298.49327349495,200.67303,22.016182,2986.4387,3037.5183,239.73040696149195,6.007916624919962,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001003001_0002,f106,1,61298.49700512111,191.17725,22.235188,2988.4788,3037.6619,239.7304477033631,6.007881865772317,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001003001_0003,f106,4,61298.50080901,193.95071,21.690765,105.453995,626.2357,239.7304992372661,6.0078322687451085,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001003001_0004,f106,4,61298.50454064194,212.07498,21.850607,107.5398,626.466,239.7305585070304,6.007789418388033,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001004001_0001,f129,1,61298.50852521369,189.29146,22.810118,2992.7407,3036.517,239.730609141176,6.007751700275095,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001004001_0002,f129,1,61298.51225684564,205.67877,23.09716,2994.5107,3036.6387,239.73064919016247,6.007709318651333,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001004001_0003,f129,4,61298.51606073453,210.5443,23.14808,111.47655,625.2721,239.7306939125654,6.0076627289552365,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001004001_0004,f129,4,61298.51979236068,244.38123,23.723806,113.29217,625.5931,239.7307458648089,6.007625714227253,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001005001_0001,f158,1,61298.52392148684,211.3807,24.10686,3002.5547,3038.5547,239.73080046148263,6.007574172433869,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001005001_0002,f158,1,61298.527653107216,223.91617,23.59516,3004.3396,3039.026,239.73084062420872,6.00753175585582,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001005001_0003,f158,4,61298.53145700768,210.78952,23.847563,121.44789,627.75507,239.7308867777151,6.007481462913874,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001005001_0004,f158,4,61298.53518862805,286.75314,25.12297,123.71563,627.81903,239.7309496207856,6.007450193235996,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001006001_0001,f184,1,61298.539137077125,176.23352,28.946434,3009.8418,3042.4949,239.7310013102809,6.007400323511912,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001006001_0002,f184,1,61298.54286869749,197.05948,29.149841,3011.12,3042.7815,239.7310368850877,6.007367431393178,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001006001_0003,f184,4,61298.54667259796,181.7832,28.589426,128.0489,631.15845,239.73107657072907,6.0073205806924594,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-E,A,skydex/movers8/detections.csv,r0102001003001006001_0004,f184,4,61298.55040421832,208.45593,29.5362,130.25792,631.75775,239.7311310854629,6.007268526641495,,1.9001189308000999,-1.706555706922225,2.553974223051934
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001001001_0002,f062,2,61298.4656705262,188.506,14.859224,1048.3384,3914.6433,239.7395312029534,6.142290763783262,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001001001_0003,f062,2,61298.46947442667,145.99625,14.750409,2599.6763,2338.7031,239.7395721664492,6.142248701267263,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001001001_0004,f062,2,61298.47320604704,203.0357,15.233544,2601.641,2339.458,239.73962116174863,6.14218998695233,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001002001_0001,f087,2,61298.47755199611,311.84772,21.37912,1054.4491,3917.5486,239.7397029348704,6.142119191033786,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001002001_0002,f087,2,61298.481283616486,285.72446,20.825357,1056.5582,3918.3782,239.73974764162816,6.14206757641523,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001002001_0003,f087,2,61298.48508751694,245.25308,20.886158,2608.6501,2340.7297,239.73979976465725,6.1420317032487,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001002001_0004,f087,2,61298.488819137325,287.45352,21.69003,2611.446,2341.683,239.73986104317024,6.141961946695918,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001003001_0002,f106,2,61298.49700512111,326.30725,22.317213,1068.5693,3921.282,239.73995893020447,6.141843352117731,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001003001_0003,f106,2,61298.50080901,303.04117,22.142155,2621.4387,2343.8152,239.7400310185565,6.141788745418297,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001003001_0004,f106,2,61298.50454064194,388.88602,22.808672,2623.6355,2344.551,239.74008343313693,6.141738227375862,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001004001_0001,f129,2,61298.50852521369,298.25006,22.621721,1073.7186,3920.404,239.7401383494094,6.141688653152513,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001004001_0002,f129,2,61298.51225684564,319.67706,22.42363,1076.4592,3920.661,239.74020185070324,6.141629937999408,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001004001_0003,f129,2,61298.51606073453,343.23065,23.386244,2629.2205,2343.6643,239.7402560411802,6.141570949794287,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001004001_0004,f129,2,61298.51979236068,433.11298,24.088686,2631.3093,2344.4734,239.7403085071273,6.141521901560174,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001005001_0001,f158,2,61298.52392148684,474.21573,25.22839,1085.244,3923.633,239.74035388891704,6.141458474172589,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001005001_0002,f158,2,61298.527653107216,516.5358,25.634962,1087.5287,3924.3188,239.7404077032488,6.141399900873036,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001005001_0004,f158,2,61298.53518862805,451.1237,25.710953,2642.494,2347.8093,239.74051482765748,6.141304468726496,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001006001_0001,f184,2,61298.539137077125,345.62976,29.390514,1093.5632,3928.4092,239.7405761458431,6.141246272595491,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001006001_0002,f184,2,61298.54286869749,334.93546,29.210115,1095.4757,3928.98,239.74062251350665,6.141195677100517,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001006001_0003,f184,2,61298.54667259796,260.39798,28.870617,2648.2583,2351.5735,239.7406790996164,6.141139500643007,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001006001_0004,f184,2,61298.55040421832,355.84552,29.576862,2650.6235,2351.9658,239.740737163331,6.14109194972938,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001007001_0001,f213,2,61298.55489471023,352.95578,56.122482,1104.3002,3930.3687,239.74081424402607,6.141020052800666,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001007001_0003,f213,2,61298.56243022527,364.61887,56.544514,2658.2253,2354.9026,239.74088651506767,6.140904772987854,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-F,A,skydex/movers8/detections.csv,r0102001003001007001_0004,f213,2,61298.566161857205,331.87335,55.766933,2661.6475,2355.9194,239.7409671232615,6.140833899592974,,2.1304564074917574,-2.153393621713782,3.029182826153001
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001002001_0001,f062,5,61337.744451226,122.4,14.6,126.25,3529.86,140.704877705,26.969772505,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001002001_0002,f062,5,61337.748693275,130.0,14.4,2000.47,3498.94,140.704910788,26.96976869,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001002001_0003,f062,5,61337.752826915,123.8,15.0,2005.33,1569.68,140.704943956,26.969767889,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001002001_0004,f062,5,61337.756960549,157.1,15.4,123.82,1603.63,140.704976527,26.969760189,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001003001_0001,f106,5,61337.761166464,158.1,19.3,123.9,3532.85,140.705006135,26.969760616,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001003001_0002,f106,5,61337.765263964,206.7,20.7,1998.28,3502.3,140.705040999,26.969769042,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001003001_0003,f106,5,61337.769361464,157.0,20.2,2003.23,1572.74,140.705064833,26.969765166,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001003001_0004,f106,5,61337.773531244,167.0,19.2,121.92,1606.58,140.705092828,26.969756214,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001004001_0001,f129,5,61337.777701018,218.0,20.8,121.87,3535.84,140.70512464,26.969755793,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001004001_0002,f129,5,61337.781798524,182.6,20.3,1996.15,3505.19,140.705158454,26.969760887,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001004001_0003,f129,5,61337.785896024,184.8,20.0,2000.88,1575.72,140.705189443,26.969753423,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001004001_0004,f129,5,61337.789993524,205.7,21.5,119.58,1609.72,140.705221121,26.969750952,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001005001_0001,f158,5,61337.794416255,185.9,21.8,119.5,3538.98,140.705250416,26.969751212,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001005001_0002,f158,5,61337.798513755,211.1,22.4,1993.61,3508.16,140.705283606,26.969748613,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001005001_0003,f158,5,61337.802611255,174.8,22.3,1998.32,1578.73,140.705316091,26.969740872,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001005001_0004,f158,5,61337.806744901,159.5,21.8,117.22,1612.8,140.705347159,26.969743182,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001006001_0001,f184,5,61337.811059218,193.6,32.0,117.31,3542.17,140.705377522,26.969749607,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001007001_0001,f087,5,61337.827738321,169.0,19.1,114.36,3544.94,140.705496779,26.969737229,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001007001_0002,f087,5,61337.831835827,137.6,19.0,1988.64,3514.29,140.705529982,26.969738,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001007001_0003,f087,5,61337.835969461,195.5,20.1,1993.4,1584.77,140.705555897,26.96973015,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102003003001007001_0004,f087,5,61337.840066961,164.1,18.2,112.25,1619.16,140.705596878,26.96973181,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001002001_0001,f062,1,61345.445319671,142.4,16.7,3726.43,682.47,140.751927414,26.969774211,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001002001_0003,f062,5,61345.453984451,149.7,15.6,1133.26,2800.41,140.751970272,26.969781946,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001002001_0004,f062,2,61345.458334914,143.6,15.3,3716.78,3687.65,140.751998186,26.96978333,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001003001_0001,f106,1,61345.462721511,253.3,20.9,3725.11,684.73,140.752010576,26.969781571,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001003001_0003,f106,5,61345.471350151,198.2,20.0,1132.25,2802.71,140.752052031,26.969794257,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001003001_0004,f106,2,61345.47562834,212.2,20.0,3715.59,3689.69,140.752071992,26.969788681,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001004001_0001,f129,1,61345.480014937,175.9,19.8,3724.05,687.31,140.752095934,26.969797898,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001004001_0003,f129,5,61345.488535168,218.5,19.5,1130.84,2804.93,140.752135488,26.969797463,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001004001_0004,f129,2,61345.492849485,229.1,19.9,3714.23,3692.23,140.752161909,26.969799628,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001005001_0001,f158,1,61345.497452906,265.5,23.0,3722.49,689.34,140.752177388,26.969795557,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001005001_0003,f158,5,61345.505937003,254.6,21.5,1129.41,2807.36,140.752222225,26.969804594,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001005001_0004,f158,2,61345.510251326,191.6,22.2,3712.94,3695.05,140.752256722,26.969819928,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001007001_0001,f087,1,61345.532148166,203.3,19.3,3719.67,693.72,140.752338613,26.969811686,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001007001_0003,f087,5,61345.540776812,171.5,18.4,1126.51,2811.84,140.752385842,26.969821239,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1020-G,A,skydex/movers_r141/detections.csv,r0102004003001007001_0004,f087,2,61345.545091129,193.9,17.6,3709.81,3699.17,140.75241587,26.969821386,,0.994278172028252,-0.06155489313552584,0.9961817546214989
+MOV-1049-A,A,skydex/movers8/detections.csv,r0104903003001001001_0003,f062,4,61382.11898385141,433.84024,49.84017,379.562,2772.3271,150.0967689325633,2.31437066393706,,-0.19362153791696204,-1.3070783707360152,1.3213414271834685
+MOV-1049-A,A,skydex/movers8/detections.csv,r0104903003001001001_0004,f062,1,61382.12016037341,510.76114,48.162704,2947.003,3648.7637,150.09676812815496,2.314357175760065,,-0.19362153791696204,-1.3070783707360152,1.3213414271834685
+MOV-1049-A,A,skydex/movers8/detections.csv,r0104903003001001002_0001,f062,3,61382.121656716,457.44232,48.727463,2982.6204,721.2305,150.09676683981675,2.314347613068691,,-0.19362153791696204,-1.3070783707360152,1.3213414271834685
+MOV-1049-A,A,skydex/movers8/detections.csv,r0104903003001002001_0001,f158,3,61382.1270439961,773.5216,73.39879,2981.4963,719.72736,150.09676091003024,2.314301163259063,,-0.19362153791696204,-1.3070783707360152,1.3213414271834685
+MOV-1049-A,A,skydex/movers8/detections.csv,r0104903003001002002_0003,f158,4,61382.134494325954,608.8974,72.74248,376.51523,2769.1335,150.09674920980177,2.314234141953039,,-0.19362153791696204,-1.3070783707360152,1.3213414271834685
+MOV-1049-A,A,skydex/movers8/detections.csv,r0104903003001002002_0004,f158,1,61382.13571059911,760.16473,77.12327,2943.9373,3645.5093,150.09674802313168,2.3142240280250963,,-0.19362153791696204,-1.3070783707360152,1.3213414271834685
+MOV-1049-B,A,skydex/movers8/detections.csv,r0104902002001001001_0001,f062,17,61356.03913897799,356.28293,43.48575,1315.1373,1964.4332,150.27711640222762,1.856871296974116,,0.8237503808544593,-1.0870376689016097,1.3638972041795936
+MOV-1049-B,A,skydex/movers8/detections.csv,r0104902002001001001_0002,f062,17,61356.04041759488,308.73398,41.801655,3209.0583,1986.7303,150.27711894384166,1.85684831791376,,0.8237503808544593,-1.0870376689016097,1.3638972041795936
+MOV-1049-B,A,skydex/movers8/detections.csv,r0104902002001001001_0003,f062,17,61356.04173235182,309.5439,44.117645,3170.828,57.85575,150.27711949842052,1.85685053521172,,0.8237503808544593,-1.0870376689016097,1.3638972041795936
+MOV-1049-B,A,skydex/movers8/detections.csv,r0104902002001001001_0004,f062,17,61356.04301097451,298.35815,43.045525,1269.8859,31.815626,150.27713949202524,1.8568425069439936,,0.8237503808544593,-1.0870376689016097,1.3638972041795936
+MOV-1049-B,A,skydex/movers8/detections.csv,r0104902002001002002_0001,f158,17,61356.059686090266,625.6226,72.20258,1307.3862,1965.2573,150.27722546665495,1.856723981403969,,0.8237503808544593,-1.0870376689016097,1.3638972041795936
+MOV-1049-B,A,skydex/movers8/detections.csv,r0104902002001002002_0002,f158,17,61356.08130968401,489.8305,67.73452,3195.403,1986.9825,150.27734170503132,1.856558513351401,,0.8237503808544593,-1.0870376689016097,1.3638972041795936
+MOV-1049-B,A,skydex/movers8/detections.csv,r0104902002001002002_0003,f158,17,61356.08255216665,485.18484,69.91542,3156.8193,58.177917,150.27735144349495,1.856556389719028,,0.8237503808544593,-1.0870376689016097,1.3638972041795936
+MOV-1049-B,A,skydex/movers8/detections.csv,r0104902002001002002_0004,f158,17,61356.083830789335,519.18994,68.95023,1255.6312,31.738716,150.27736124334535,1.8565420468235871,,0.8237503808544593,-1.0870376689016097,1.3638972041795936
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001001001_0001,f213,6,61337.483440578704,659.7993774414062,70.70104217529297,1552.3953857421875,3338.1474609375,156.2396530898654,10.03822933054666,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001001001_0002,f213,6,61337.487574224535,421.7147521972656,69.19295501708984,3443.656982421875,3300.49853515625,156.2397162749576,10.038206080855051,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001001001_0003,f213,6,61337.49185240741,785.9920043945312,72.8374252319336,3461.140625,1321.6409912109375,156.23978166937067,10.038182018201969,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001001001_0004,f213,6,61337.496022175925,428.7400207519531,68.84307861328125,1557.876220703125,1364.33203125,156.23984540660103,10.038158565313209,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001002001_0001,f062,6,61337.50037263889,431.0662536621094,24.490854263305664,1543.489501953125,3342.83203125,156.23991190583743,10.038134096094169,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001002001_0002,f062,6,61337.50454241898,474.549072265625,24.32761573791504,3435.606201171875,3305.513916015625,156.23997564322724,10.038110643114928,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001002001_0003,f062,6,61337.5087121875,493.07427978515625,24.838930130004883,3453.555908203125,1326.698486328125,156.24003938043157,10.03808719018838,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001002001_0004,f062,6,61337.51284853588,554.811767578125,25.35796546936035,1549.5216064453125,1369.4656982421875,156.24010260678233,10.038063925221609,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001003001_0001,f106,6,61337.517090584486,835.3652954101562,35.576385498046875,1535.5863037109375,3348.342041015625,156.24016744881013,10.038040065729318,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001003001_0002,f106,6,61337.52118809028,1050.546630859375,36.833885192871094,3428.532958984375,3310.50634765625,156.24023008141376,10.038017019208944,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001003001_0003,f106,6,61337.5253578588,1024.1817626953125,37.93205642700195,3445.498291015625,1331.531005859375,156.2402938185839,10.03799356623283,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001003001_0004,f106,6,61337.529527638886,868.4052734375,35.069496154785156,1541.442138671875,1373.965576171875,156.2403575559224,10.037970113179188,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001004001_0001,f129,6,61337.53373355324,957.3268432617188,37.55437088012695,1528.4854736328125,3352.574951171875,156.2404218455839,10.037946456874732,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001004001_0002,f129,6,61337.53783105324,944.8988647460938,37.52171325683594,3420.510986328125,3314.951904296875,156.2404844780654,10.037923410338236,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001004001_0003,f129,6,61337.54200082176,1012.1715698242188,39.23786163330078,3437.507568359375,1336.4805908203125,156.24054821520144,10.03789995731252,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001004001_0004,f129,6,61337.546170601854,973.692626953125,38.290870666503906,1534.4761962890625,1379.253173828125,156.2406119525058,10.037876504209326,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001005001_0001,f158,6,61337.55059333333,907.8460693359375,39.46498489379883,1520.4993896484375,3357.471435546875,156.24067955629712,10.037851628356856,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001005001_0002,f158,6,61337.55469083333,889.4328002929688,38.55788803100586,3413.361328125,3320.126220703125,156.24074218874458,10.03782858177103,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001005001_0003,f158,6,61337.55886061343,941.8196411132812,39.751102447509766,3430.524658203125,1341.58251953125,156.24080592602283,10.037805128630046,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001005001_0004,f158,6,61337.56295811343,965.306640625,39.608787536621094,1526.7232666015625,1384.2369384765625,156.2408685584536,10.037782082020028,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001006001_0001,f184,6,61337.56716402778,780.4205932617188,48.95671463012695,1513.5858154296875,3362.59375,156.24093284804584,10.037758425615166,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001006001_0002,f184,6,61337.57126152778,739.349609375,49.066951751708984,3405.52197265625,3325.12060546875,156.24099548045984,10.037735378980852,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001006001_0003,f184,6,61337.57543130209,859.9867553710938,49.81889343261719,3422.47314453125,1346.3892822265625,156.24105921761566,10.037711925823066,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001006001_0004,f184,6,61337.57967335069,729.2473754882812,48.05529022216797,1518.7015380859375,1388.67919921875,156.24112405951269,10.037688066141198,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001007001_0001,f087,6,61337.58413222223,890.3629760742188,34.30652618408203,1505.5125732421875,3367.62841796875,156.2411922156502,10.037662986910652,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001007001_0002,f087,6,61337.58837427083,845.4541015625,34.81675338745117,3397.564208984375,3330.314697265625,156.24125705752903,10.037639127202432,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001007001_0003,f087,6,61337.592652453706,846.1984252929688,34.77848815917969,3414.568603515625,1351.87841796875,156.24132245172964,10.037615064241402,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+SH-R1020-007,A,work/satellite/targets.csv+work/movers/cat/1020/,r0102003001001007001_0004,f087,6,61337.59682493056,878.738525390625,34.86810302734375,1510.666748046875,1394.4044189453125,156.24138623015125,10.037591595819244,,2.2577328171483786,-0.8436808704815445,2.4102188458406117
+
+### object_aggregate.csv
+object,tier,n_det,n_match,n_g84only,prim,prim_n,prim_mean,prim_sig,prim_z,prim_lim3,G16_mean,G16_sig,G16_z,G16_lim3,G16_n,G84_mean,G84_sig,G84_z,G84_lim3,G84_n,n_z_ge2,aper04_sn_frac_ge3,S1,S2,S3,screen_pass,median_psf_flux,median_aper04,rate_arcsec_h,mean_ra,mean_dec
+MOV-1020-G,A,36,36,0,G16,36,1.0439573254373096,0.3067184215266728,3.4036342526838586,1.964112590017328,1.0439573254373096,0.3067184215266728,3.4036342526838586,1.964112590017328,36,0.015386595533491674,0.11370093834514551,0.13532514117680197,0.35648941056892824,36,8,0.8611111111111112,False,True,True,False,183.6742401123047,160.57859802246094,0.9961817546214988,140.7055133805,26.9697682895
+ADD-r141-020,B,8,8,0,G16,8,1.83593227028431,0.6838786536172304,2.6845877709057553,3.887568231136001,1.83593227028431,0.6838786536172304,2.6845877709057553,3.887568231136001,8,-0.08036535513929331,0.2515804773352868,-0.3194419375879816,0.6743760768665672,8,1,0.875,False,False,True,False,193.92007446289062,198.71904754638672,1.6826522438717446,140.67379124688813,26.60883384411627
+ADD-r322-004,B,5,5,0,G16,5,0.19760530744155286,0.7777970434462287,0.2540576736651145,2.530996437780239,0.19760530744155286,0.7777970434462287,0.2540576736651145,2.530996437780239,5,0.02893264900437248,0.3383309145438507,0.08551583009604802,1.0439253926359247,5,0,1.0,False,False,True,False,291.8064880371094,325.1240539550781,1.564215403918418,321.88419836793173,-25.04799335399023
+MOV-1020-D,A,6,6,0,G16,6,0.12329548992716309,0.5614378016629102,0.219606676931936,1.8076088949158937,0.12329548992716309,0.5614378016629102,0.219606676931936,1.8076088949158937,6,-0.44148336520477827,0.21876279621931957,-2.018091617196972,0.21480502345318042,6,1,1.0,False,False,True,False,758.7180480957031,519.9806365966797,2.2189883909927843,327.04714971818134,-43.169347808563636
+MOV-1049-A,A,6,6,0,G16,6,0.09551552224223914,0.8485206257050161,0.11256711899357486,2.6410773993572874,0.09551552224223914,0.8485206257050161,0.11256711899357486,2.6410773993572874,6,-0.39885717957145106,0.2733044845704082,-1.4593876137758663,0.4210562741397734,6,0,1.0,False,False,True,False,559.8292694091797,574.8807373046875,1.3213414271834685,150.0967638749235,2.314324388163877
+CT1,A,12,12,0,G16,12,0.03022521074325015,0.48561921895579324,0.06224055713495475,1.4870828676106298,0.03022521074325015,0.48561921895579324,0.06224055713495475,1.4870828676106298,12,0.025240260302058923,0.19359591226716558,0.130375998162745,0.6060279971035557,12,2,0.9166666666666666,False,True,True,False,796.830810546875,637.0799560546875,1.0310028064159007,150.2213409885,2.3727934865
+ADD-r321-004,B,5,5,0,G16,5,-0.5677713034918287,1.1523058750954631,-0.49272620730567007,2.889146321794561,-0.5677713034918287,1.1523058750954631,-0.49272620730567007,2.889146321794561,5,-0.6159207958105231,0.4705338473870797,-1.3089829758917264,0.7956807463507161,5,0,0.6,False,False,True,False,253.79544067382807,220.3324737548828,1.204137144239048,321.2303773677657,-20.600002810638827
+ADD-r318-005,B,6,6,0,G16,5,-0.5793711219111344,0.915635505049308,-0.6327530100309233,2.16753539323679,-0.5793711219111344,0.915635505049308,-0.6327530100309233,2.16753539323679,5,-0.5166778389946198,0.28673780549956374,-1.8019173931196386,0.3435355775040714,5,1,0.8333333333333334,False,False,True,False,598.77734375,379.0118408203125,1.9034293269408555,317.96002843801944,-11.758317603657158
+ADD-r321-005,B,5,5,0,G16,5,-0.7237667303638723,1.0906547112846385,-0.663607577059266,2.548197403490043,-0.7237667303638723,1.0906547112846385,-0.663607577059266,2.548197403490043,5,-0.03452535413644007,0.43135397411110926,-0.08003949472723981,1.2595365681968878,5,0,0.6,False,False,True,False,424.4582824707031,231.85580444335935,2.9672954171811514,321.2725041861522,-20.77088295478504
+MOV-1049-B,A,8,8,0,G16,8,-0.6308756810471118,0.6230747542661058,-1.0125200495247064,1.2383485817512057,-0.6308756810471118,0.6230747542661058,-1.0125200495247064,1.2383485817512057,8,-0.1620380802471116,0.28454737186981377,-0.569459064697485,0.6916040353623297,8,0,0.875,False,False,True,False,420.73388671875,345.6700897216797,1.3638972041795936,150.2771824793401,1.8567832441739813
+ADD-r319-005,B,5,5,0,G16,5,-0.8651753536998414,0.8093483725803934,-1.0689776899673729,1.562869764041339,-0.8651753536998414,0.8093483725803934,-1.0689776899673729,1.562869764041339,5,-0.14202627456553077,0.2859818608034651,-0.496626863558788,0.7159193078448646,5,0,0.8,False,False,True,False,614.7415771484375,529.13623046875,2.5980393698733915,319.5321764425788,-16.187573697941694
+ADD-r321-003,B,6,6,0,G16,6,-0.7340212983896092,0.6420815423638598,-1.1431901557040058,1.1922233287019703,-0.7340212983896092,0.6420815423638598,-1.1431901557040058,1.1922233287019703,6,-0.29263046819313504,0.26550436063459604,-1.102168218607421,0.5038826137106531,6,0,0.8333333333333334,False,False,True,False,510.63352966308594,460.1422882080078,1.663638278787508,321.018346428399,-20.342276686877142
+ADD-r319-004,B,5,5,0,G16,5,-0.7952717785732476,0.6813449126262975,-1.1672088010576172,1.2487629593056448,-0.7952717785732476,0.6813449126262975,-1.1672088010576172,1.2487629593056448,5,-0.14856533962746243,0.23278923979920013,-0.63819676440205,0.5498023797701379,5,0,1.0,False,False,True,False,704.5556030273438,599.2562255859375,1.7959680635929949,319.480349616248,-16.198431943051393
+MOV-1020-B,A,6,6,0,G16,6,-0.8859001495273605,0.6488095515325866,-1.365424025331825,1.060528505070399,-0.8859001495273605,0.6488095515325866,-1.365424025331825,1.060528505070399,6,-0.3799288357569586,0.2600562654589141,-1.4609485954376402,0.4002399606197837,6,0,1.0,False,False,True,False,465.56065368652344,380.16273498535156,2.025860560207956,326.07372885387053,-38.51686053391512
+MOV-1020-A,A,12,12,0,G16,12,-0.4765100304859063,0.34580894963329395,-1.3779574848806302,0.5609168184139757,-0.4765100304859063,0.34580894963329395,-1.3779574848806302,0.5609168184139757,12,-0.13937433286381315,0.14969855253829326,-0.9310332698651903,0.3097213247510666,12,0,1.0,False,False,True,False,662.1056823730469,566.7164306640625,2.101466851636815,324.61514295328556,-34.04619350608833
+ADD-r319-002,B,6,6,0,G16,6,-0.7633471542924413,0.48873400916727916,-1.5618867113280226,0.7028548732093962,-0.7633471542924413,0.48873400916727916,-1.5618867113280226,0.7028548732093962,6,-0.2882475570692361,0.2124952065386081,-1.3564896910597586,0.3492380625465882,6,0,1.0,False,False,True,False,808.1319580078125,657.0957946777344,1.8143958033044745,319.69649888237086,-16.06225031124979
+ADD-r324-001,B,6,6,0,G16,6,-0.7743760633466701,0.4675883099679696,-1.6561065510806203,0.6283888665572386,-0.7743760633466701,0.4675883099679696,-1.6561065510806203,0.6283888665572386,6,-0.4855065834088624,0.2119127750967995,-2.291068026394766,0.15023174188153615,6,0,1.0,False,False,True,False,726.2588500976562,548.0272521972656,2.19845897495353,323.91736116285574,-29.724450911187613
+ADD-r156-046,B,6,6,0,G16,6,-0.823628762660678,0.4955575937670479,-1.6620242995365138,0.6630440186404658,-0.823628762660678,0.4955575937670479,-1.6620242995365138,0.6630440186404658,6,-0.35627487858214,0.20935731554618556,-1.7017550958401715,0.2717970680564167,6,0,1.0,False,False,True,False,479.3893127441406,458.51185607910156,1.6973315583297988,156.74229596200152,9.652302862576732
+ADD-r316-000,B,9,9,0,G16,9,-1.3424303963918705,0.8043198623155845,-1.6690255447964455,1.0705291905548828,-1.3424303963918705,0.8043198623155845,-1.6690255447964455,1.0705291905548828,9,-0.2434576940701791,0.28955873203446747,-0.8407886453971598,0.6252185020332233,9,0,0.7777777777777778,False,False,True,False,318.1925048828125,251.67388916015625,2.4284715921613644,316.25818858077935,-7.274946080754948
+ADD-r316-001,B,7,7,0,G16,7,-1.572973584257852,0.8427642474314229,-1.8664455558621067,0.9553191580364166,-1.572973584257852,0.8427642474314229,-1.8664455558621067,0.9553191580364166,7,-0.6331366303509028,0.35396983142124716,-1.7886739889915335,0.42877286391283864,7,0,0.42857142857142855,False,False,False,False,246.34744262695312,195.4034881591797,1.7171596143194228,315.99603074218504,-7.234936030639344
+ADD-r141-004,B,13,13,0,G16,13,-0.9995528449270574,0.47375761040959324,-2.109840186129952,0.42171998630172225,-0.9995528449270574,0.47375761040959324,-2.109840186129952,0.42171998630172225,13,-0.31383826888872346,0.2020052023469916,-1.5536147843837813,0.29217733815225133,13,0,0.8461538461538461,False,False,True,False,143.24818420410156,142.6298065185547,2.299491889203866,141.06431083880403,26.64008362183904
+ADD-r229-003,B,13,13,0,G16,13,-1.5867293924591641,0.6298738551746513,-2.5191224868655584,0.30289217306478977,-1.5867293924591641,0.6298738551746513,-2.5191224868655584,0.30289217306478977,13,-0.43854256545596143,0.21363018784773474,-2.052811776622756,0.20234799808724285,13,0,0.7692307692307693,False,False,True,False,196.4362335205078,255.7012176513672,2.919212865325993,229.5302529616732,-3.733332656335871
+MOV-1020-F,A,24,24,0,G16,24,-0.5541281991797438,0.21846053971389634,-2.536513916451226,0.10125341996194526,-0.5541281991797438,0.21846053971389634,-2.536513916451226,0.10125341996194526,24,-0.23133408147971657,0.09602738853508772,-2.4090427221728388,0.05674808412554655,24,0,0.9166666666666666,False,False,True,False,329.0903015136719,390.5144348144531,3.029182826153001,239.74022894594174,6.141600443896848
+MOV-1020-C,A,6,6,0,G16,6,-1.8619940945642077,0.6914931393024815,-2.692715211090057,0.21248532334323667,-1.8619940945642077,0.6914931393024815,-2.692715211090057,0.21248532334323667,6,-0.6891421137642451,0.2647845832504418,-2.602651956939775,0.10521163598708028,6,0,1.0,False,False,True,False,517.9812622070312,347.7866668701172,2.2729486175897646,326.1442488460224,-38.61647445074141
+ADD-r155-003,B,12,12,0,G16,12,-1.3275962461374324,0.48663737166911447,-2.7281017106925396,0.13231586886991087,-1.3275962461374324,0.48663737166911447,-2.7281017106925396,0.13231586886991087,12,-0.5009956577589669,0.19512045666403888,-2.5676224129671255,0.0843657122331497,12,0,0.8333333333333334,False,False,True,False,291.39210510253906,247.79254913330075,2.1340930066716743,155.30697152279726,19.193482744128936
+MOV-1020-E,A,24,24,0,G16,24,-2.844402110234388,0.513013735971848,-5.544495031592052,-1.305360902318844,-2.844402110234388,0.513013735971848,-5.544495031592052,-1.305360902318844,24,-0.4773932421301385,0.15448825436234653,-3.090158822109739,-0.013928479043098907,24,0,0.8333333333333334,False,False,True,False,192.56398010253903,203.03242492675778,2.553974223051934,239.73058382410318,6.007770559331564
+SH-R1020-007,A,28,28,0,G16,26,-1.9034213040726389,0.2959919081885481,-6.430653174681219,-1.0154455795069945,-1.9034213040726389,0.2959919081885481,-6.430653174681219,-1.0154455795069945,26,-0.45277235900956775,0.11810407631234325,-3.8336725805479057,-0.09846013007253801,26,0,0.9285714285714286,False,False,True,False,853.0925903320312,1040.8755187988281,2.410218845840612,156.24051634663343,10.037911683825378
+
+### verdicts.csv
+object,tier,mean_ra,mean_dec,n_det,n_match,prim,prim_mean,prim_sig,prim_z,prim_lim3,G84_mean,G84_z,screen_pass,pix_G_excess,pix_G_z,pix_F8_SN,verdict,rate_arcsec_h
+MOV-1020-G,A,140.7055133805,26.9697682895,36,36,G16,1.0439573254373096,0.3067184215266728,3.4036342526838586,1.964112590017328,0.0153865955334916,0.1353251411768019,False,70.08948393461075,85.2890855062024,2.929730171248564,limit,0.9961817546214988
+ADD-r141-020,B,140.67379124688813,26.60883384411627,8,8,G16,1.83593227028431,0.6838786536172304,2.6845877709057557,3.887568231136001,-0.0803653551392933,-0.3194419375879816,False,,,,limit,1.6826522438717446
+ADD-r322-004,B,321.88419836793173,-25.04799335399023,5,5,G16,0.1976053074415528,0.7777970434462287,0.2540576736651145,2.530996437780239,0.0289326490043724,0.085515830096048,False,,,,limit,1.564215403918418
+MOV-1020-D,A,327.04714971818134,-43.16934780856364,6,6,G16,0.123295489927163,0.5614378016629102,0.219606676931936,1.8076088949158935,-0.4414833652047782,-2.018091617196972,False,,,,limit,2.2189883909927843
+MOV-1049-A,A,150.0967638749235,2.314324388163877,6,6,G16,0.0955155222422391,0.8485206257050161,0.1125671189935748,2.641077399357288,-0.398857179571451,-1.4593876137758663,False,,,,limit,1.3213414271834685
+CT1,A,150.2213409885,2.3727934865,12,12,G16,0.0302252107432501,0.4856192189557932,0.0622405571349547,1.4870828676106298,0.0252402603020589,0.130375998162745,False,,,,limit,1.0310028064159007
+ADD-r321-004,B,321.2303773677657,-20.600002810638827,5,5,G16,-0.5677713034918287,1.1523058750954631,-0.49272620730567,2.889146321794561,-0.6159207958105231,-1.3089829758917264,False,,,,limit,1.204137144239048
+ADD-r318-005,B,317.96002843801944,-11.758317603657158,6,6,G16,-0.5793711219111344,0.915635505049308,-0.6327530100309233,2.16753539323679,-0.5166778389946198,-1.8019173931196384,False,,,,limit,1.9034293269408555
+ADD-r321-005,B,321.2725041861522,-20.77088295478504,5,5,G16,-0.7237667303638723,1.0906547112846383,-0.663607577059266,2.548197403490043,-0.03452535413644,-0.0800394947272398,False,,,,limit,2.9672954171811514
+MOV-1049-B,A,150.2771824793401,1.856783244173981,8,8,G16,-0.6308756810471118,0.6230747542661058,-1.0125200495247064,1.2383485817512057,-0.1620380802471116,-0.569459064697485,False,,,,limit,1.3638972041795936
+ADD-r319-005,B,319.5321764425788,-16.187573697941694,5,5,G16,-0.8651753536998414,0.8093483725803934,-1.0689776899673729,1.562869764041339,-0.1420262745655307,-0.496626863558788,False,,,,limit,2.5980393698733915
+ADD-r321-003,B,321.018346428399,-20.342276686877145,6,6,G16,-0.7340212983896092,0.6420815423638598,-1.1431901557040058,1.1922233287019703,-0.292630468193135,-1.102168218607421,False,,,,limit,1.663638278787508
+ADD-r319-004,B,319.480349616248,-16.198431943051393,5,5,G16,-0.7952717785732476,0.6813449126262975,-1.1672088010576172,1.2487629593056448,-0.1485653396274624,-0.63819676440205,False,,,,limit,1.7959680635929949
+MOV-1020-B,A,326.07372885387053,-38.51686053391512,6,6,G16,-0.8859001495273605,0.6488095515325866,-1.365424025331825,1.060528505070399,-0.3799288357569586,-1.4609485954376402,False,,,,limit,2.025860560207956
+MOV-1020-A,A,324.6151429532856,-34.04619350608833,12,12,G16,-0.4765100304859063,0.3458089496332939,-1.3779574848806302,0.5609168184139757,-0.1393743328638131,-0.9310332698651904,False,,,,limit,2.101466851636815
+ADD-r319-002,B,319.69649888237086,-16.06225031124979,6,6,G16,-0.7633471542924413,0.4887340091672791,-1.5618867113280226,0.7028548732093962,-0.2882475570692361,-1.3564896910597586,False,,,,limit,1.8143958033044745
+ADD-r324-001,B,323.91736116285574,-29.724450911187613,6,6,G16,-0.7743760633466701,0.4675883099679696,-1.6561065510806203,0.6283888665572386,-0.4855065834088624,-2.291068026394766,False,,,,limit,2.19845897495353
+ADD-r156-046,B,156.74229596200152,9.652302862576732,6,6,G16,-0.823628762660678,0.4955575937670479,-1.6620242995365138,0.6630440186404658,-0.35627487858214,-1.7017550958401717,False,,,,limit,1.6973315583297988
+ADD-r316-000,B,316.25818858077935,-7.274946080754948,9,9,G16,-1.3424303963918705,0.8043198623155845,-1.6690255447964455,1.0705291905548828,-0.2434576940701791,-0.8407886453971598,False,,,,limit,2.4284715921613644
+ADD-r316-001,B,315.99603074218504,-7.234936030639344,7,7,G16,-1.572973584257852,0.8427642474314229,-1.8664455558621067,0.9553191580364166,-0.6331366303509028,-1.7886739889915335,False,,,,limit,1.7171596143194228
+ADD-r141-004,B,141.06431083880403,26.64008362183904,13,13,G16,-0.9995528449270574,0.4737576104095932,-2.109840186129952,0.4217199863017222,-0.3138382688887234,-1.5536147843837813,False,,,,limit,2.299491889203866
+ADD-r229-003,B,229.5302529616732,-3.733332656335871,13,13,G16,-1.586729392459164,0.6298738551746513,-2.5191224868655584,0.3028921730647897,-0.4385425654559614,-2.052811776622756,False,,,,limit,2.919212865325993
+MOV-1020-F,A,239.7402289459417,6.141600443896848,24,24,G16,-0.5541281991797438,0.2184605397138963,-2.536513916451226,0.1012534199619452,-0.2313340814797165,-2.4090427221728388,False,,,,limit,3.029182826153001
+MOV-1020-C,A,326.1442488460224,-38.61647445074141,6,6,G16,-1.861994094564208,0.6914931393024815,-2.692715211090057,0.2124853233432366,-0.6891421137642451,-2.602651956939775,False,,,,limit,2.2729486175897646
+ADD-r155-003,B,155.30697152279726,19.193482744128936,12,12,G16,-1.3275962461374324,0.4866373716691144,-2.72810171069254,0.1323158688699108,-0.5009956577589669,-2.567622412967125,False,,,,limit,2.1340930066716743
+MOV-1020-E,A,239.7305838241032,6.007770559331564,24,24,G16,-2.844402110234388,0.513013735971848,-5.544495031592052,-1.305360902318844,-0.4773932421301385,-3.090158822109739,False,,,,limit,2.553974223051934
+SH-R1020-007,A,156.24051634663343,10.037911683825378,28,28,G16,-1.9034213040726389,0.2959919081885481,-6.430653174681219,-1.0154455795069943,-0.4527723590095677,-3.8336725805479057,False,,,,limit,2.410218845840612
+
+### positive_control_r4.csv
+label,ncat,match_ok,match_idx,sep_px,x_psf,y_psf,psf_flux,psf_flux_err,aper04,aper04_err,aper08,aper16,G84,G84_sig,G16,G16_sig,aper04_sn,n_controls,G84_ctrl_median,G84_ctrl_mad,G84_excess,G84_excess_sig,G84_z,G16_ctrl_median,G16_ctrl_mad,G16_excess,G16_excess_sig,G16_z,exp,filt,det
+C_2024_R4_(PANSTARRS)@r0108702036001001016_0001_wfi18_f146,6578,1,281,1.7939632982421159,668.456787109375,1012.5076293945312,12357.970703125,137.56289672851562,48385.24609375,234.00936889648438,197894.265625,816428.375,4.089971253666152,0.022157149324949717,16.87349845070767,0.08433162052861506,206.76627744401782,470,1.1108564468171118,0.034987635487310896,2.9791148068490405,0.041413450752153656,71.93592305741669,1.1406130609509089,0.14493044554010612,15.732885389756763,0.16768022025699988,93.8267218735955,r0108702036001001016_0001,f146,18
+C_2024_R4_(PANSTARRS)@r0108702036001001017_0002_wfi16_f146,6768,1,256,3.0821797530380803,2229.4033203125,3421.4501953125,15241.3642578125,151.5963897705078,59380.90625,257.5361022949219,240968.375,865575.5625,4.058011071530253,0.01977526819771645,14.576664742296687,0.065688204255243,230.57313409985113,433,1.134161604411111,0.024847078875461868,2.923849467119142,0.03175592166722671,92.07257461327798,1.1725889617245104,0.08352843719916786,13.404075780572176,0.10626354030999463,126.1399322991637,r0108702036001001017_0002,f146,16
+
+### positive_control_r4_summary.txt
+R4 r0108702036001001016_0001 det18: match=1 sep_arcsec_equiv_px=1.79 G16=16.873 ctrl_med=1.141 excess=+15.733 sig=0.168 z=93.8 G84excess=+2.979 z84=71.9 nctrl=470
+R4 r0108702036001001017_0002 det16: match=1 sep_arcsec_equiv_px=3.08 G16=14.577 ctrl_med=1.173 excess=+13.404 sig=0.106 z=126.1 G84excess=+2.924 z84=92.1 nctrl=433
+R4 POSITIVE CONTROL (ra/dec 1arcsec branch) pass: True
+
+### injections.csv
+prog,exp,det,filt,config,h_px,flux_factor,total_pixflux,x,y,G,G_excess_vs_ctrl,ctrl_median,ctrl_mad,F4,F8,F16
+1020,r0102001003001001001_0001,1,f062,point_only,,1.0,1.1996076636844322,300,2549,0.4777176385375568,-1.7241448768378613,2.201862515375418,1.373356113195536,0.2051810427022076,0.5333094149255402,0.09801860319237221
+1020,r0102001003001001001_0001,1,f062,point_only,,3.0,3.5988229910532965,300,3587,2.755979269806266,0.5541167544308481,2.201862515375418,1.373356113195536,1.5344423629048407,3.1715731304490618,4.228891342878285
+1020,r0102001003001001001_0001,1,f062,point_only,,10.0,11.996076636844322,473,2376,2.4381596783685517,0.23629716299313364,2.201862515375418,1.373356113195536,5.158409615535298,10.076851559437188,12.577026329106786
+1020,r0102001003001001001_0001,1,f062,point_only,,30.0,35.988229910532965,473,2895,2.2419957855491552,0.040133270173737134,2.201862515375418,1.373356113195536,15.21202186134419,28.200765243772622,34.10528890281529
+1020,r0102001003001001001_0001,1,f062,coma_h4,4.0,1.0,1.1996076636844322,1165,2895,2.062705906175645,-0.13915660919977313,2.201862515375418,1.373356113195536,0.5331379696871039,1.0995347078070097,1.0997068388800812
+1020,r0102001003001001001_0001,1,f062,coma_h4,4.0,3.0,3.5988229910532965,2203,3414,2.9492873404365714,0.7474248250611533,2.201862515375418,1.373356113195536,1.1013030211289525,2.6213594868906256,3.2480590582001696
+1020,r0102001003001001001_0001,1,f062,coma_h4,4.0,10.0,11.996076636844322,2549,300,3.6909084542195867,1.4890459388441686,2.201862515375418,1.373356113195536,3.6676682791414486,8.011704293317749,13.537027858756176
+1020,r0102001003001001001_0001,1,f062,coma_h4,4.0,30.0,35.988229910532965,2722,2549,2.9452908382402705,0.7434283228648524,2.201862515375418,1.373356113195536,10.470227731073763,22.3388037462787,30.83786581062077
+1020,r0102001003001001001_0001,1,f062,coma_h10,10.0,1.0,1.1996076636844322,3241,473,5.338370987526715,3.136508472151297,2.201862515375418,1.373356113195536,0.39158846758787647,1.0624793570871987,2.090444514421165
+1020,r0102001003001001001_0001,1,f062,coma_h10,10.0,3.0,3.5988229910532965,3587,646,3.543713856844684,1.3418513414692659,2.201862515375418,1.373356113195536,0.960797000567517,1.9092709761815314,3.40478964452592
+1020,r0102001003001001001_0001,1,f062,coma_h10,10.0,10.0,11.996076636844322,3587,2722,3.4544974069359022,1.2526348915604841,2.201862515375418,1.373356113195536,2.6802690946494465,5.785459673936543,9.25898263735695
+1020,r0102001003001001001_0001,1,f062,coma_h10,10.0,30.0,35.988229910532965,3760,2549,3.1194304356133333,0.9175679202379152,2.201862515375418,1.373356113195536,8.11969211468966,16.557384378127537,25.328814710372512
+1020,r0102001003001001001_0001,1,f062,blank_null,,0.0,0.0,300,2549,3.7093582048180975,,2.201862515375418,1.373356113195536,-0.29697564906544116,-0.40820233358276425,-1.1015890604920742
+1020,r0102001003001001001_0001,1,f062,blank_null,,0.0,0.0,300,3587,22.524734508390065,,2.201862515375418,1.373356113195536,0.027972287601894408,0.34703788492414844,0.6300683518250025
+1020,r0102001003001001001_0001,1,f062,blank_null,,0.0,0.0,473,2376,4.2453832126420075,,2.201862515375418,1.373356113195536,0.13684269785881042,0.6617340743541718,0.5809496922624362
+1020,r0102001003001001001_0001,1,f062,blank_null,,0.0,0.0,473,2895,-12.781203109707173,,2.201862515375418,1.373356113195536,0.14732110831472767,-0.04458721147642564,-1.8829410077177045
+1049,r0104902002001001001_0001,17,f062,point_only,,1.0,4.98571645882393,300,2895,2.8921828275155343,0.49031991950283293,2.4018629080127014,1.278714994219172,1.8372242137172776,4.316117376300497,5.31358832120884
+1049,r0104902002001001001_0001,17,f062,point_only,,3.0,14.95714937647179,473,1684,2.9808678994879636,0.5790049914752622,2.4018629080127014,1.278714994219172,5.6506618115441825,12.117849830758303,16.84387640489456
+1049,r0104902002001001001_0001,17,f062,point_only,,10.0,49.8571645882393,473,2549,2.56889345873231,0.1670305507196086,2.4018629080127014,1.278714994219172,18.37830939992827,37.39263236071804,47.211918800034255
+1049,r0104902002001001001_0001,17,f062,point_only,,30.0,149.5714937647179,473,3068,2.768155828823437,0.3662929208107357,2.4018629080127014,1.278714994219172,54.18184070435184,109.67451775045944,149.9837781621345
+1049,r0104902002001001001_0001,17,f062,coma_h4,4.0,1.0,4.98571645882393,473,3414,40.03608468725056,37.634221779237855,2.4018629080127014,1.278714994219172,0.16299496610731268,1.8841710566180723,6.525680266667905
+1049,r0104902002001001001_0001,17,f062,coma_h4,4.0,3.0,14.95714937647179,646,2030,2.498102821222363,0.09623991320966141,2.4018629080127014,1.278714994219172,4.541078906384271,8.920860499626201,11.34408202743191
+1049,r0104902002001001001_0001,17,f062,coma_h4,4.0,10.0,49.8571645882393,819,646,3.2994212254333073,0.8975583174206059,2.4018629080127014,1.278714994219172,12.921264209982795,30.298326658261686,42.63269339384897
+1049,r0104902002001001001_0001,17,f062,coma_h4,4.0,30.0,149.5714937647179,819,819,3.7604550077788206,1.3585920997661192,2.4018629080127014,1.278714994219172,36.41558219926615,85.23846539725946,136.93915844241167
+1049,r0104902002001001001_0001,17,f062,coma_h10,10.0,1.0,4.98571645882393,992,2203,1.3183192961346655,-1.083543611878036,2.4018629080127014,1.278714994219172,1.4307926933711173,1.5276748533692057,1.8862416164396336
+1049,r0104902002001001001_0001,17,f062,coma_h10,10.0,3.0,14.95714937647179,992,2895,5.564713316748878,3.1628504087361766,2.4018629080127014,1.278714994219172,2.1313851726393054,7.155459278185816,11.86054745330705
+1049,r0104902002001001001_0001,17,f062,coma_h10,10.0,10.0,49.8571645882393,1165,300,3.688129986533885,1.2862670785211834,2.4018629080127014,1.278714994219172,9.256220175563811,21.975651516293965,34.138143191456834
+1049,r0104902002001001001_0001,17,f062,coma_h10,10.0,30.0,149.5714937647179,1338,300,3.332635278185585,0.9307723701728836,2.4018629080127014,1.278714994219172,31.325417072278434,67.30917759808267,104.39619003895211
+1049,r0104902002001001001_0001,17,f062,blank_null,,0.0,0.0,300,2895,17.603750918273796,,2.4018629080127014,1.278714994219172,0.018625113699172857,0.6177578965822761,0.32787186238476806
+1049,r0104902002001001001_0001,17,f062,blank_null,,0.0,0.0,473,1684,9.68225057501502,,2.4018629080127014,1.278714994219172,0.19486451148986816,1.0227713916036691,1.886727028422797
+1049,r0104902002001001001_0001,17,f062,blank_null,,0.0,0.0,473,2549,-13.754512265504149,,2.4018629080127014,1.278714994219172,0.192318399747208,0.4090375635358896,-2.645245788205102
+1049,r0104902002001001001_0001,17,f062,blank_null,,0.0,0.0,473,3068,-1.0961153870361744,,2.4018629080127014,1.278714994219172,-0.37613229619132227,-1.2762666410870054,0.4122843974165562
+
+### injection_summary.txt
+INJECT exposure r0102001003001001001_0001 prog1020 mover MOV-1020-E F8_pix=1.2 G=2.069 ctrl_med=2.202 mad=1.373 nctrl=40
+ blank positions: [(300, 2549), (300, 3587), (473, 2376), (473, 2895), (1165, 2895), (2203, 3414)] n=12
+  point_only h=None x1.0: G=0.478 excess=-1.724 (ctrl mad 1.373)
+  point_only h=None x3.0: G=2.756 excess=+0.554 (ctrl mad 1.373)
+  point_only h=None x10.0: G=2.438 excess=+0.236 (ctrl mad 1.373)
+  point_only h=None x30.0: G=2.242 excess=+0.040 (ctrl mad 1.373)
+  coma_h4 h=4.0 x1.0: G=2.063 excess=-0.139 (ctrl mad 1.373)
+  coma_h4 h=4.0 x3.0: G=2.949 excess=+0.747 (ctrl mad 1.373)
+  coma_h4 h=4.0 x10.0: G=3.691 excess=+1.489 (ctrl mad 1.373)
+  coma_h4 h=4.0 x30.0: G=2.945 excess=+0.743 (ctrl mad 1.373)
+  coma_h10 h=10.0 x1.0: G=5.338 excess=+3.137 (ctrl mad 1.373)
+  coma_h10 h=10.0 x3.0: G=3.544 excess=+1.342 (ctrl mad 1.373)
+  coma_h10 h=10.0 x10.0: G=3.454 excess=+1.253 (ctrl mad 1.373)
+  coma_h10 h=10.0 x30.0: G=3.119 excess=+0.918 (ctrl mad 1.373)
+INJECT exposure r0104902002001001001_0001 prog1049 mover MOV-1049-B F8_pix=5.0 G=5.032 ctrl_med=2.402 mad=1.279 nctrl=40
+ blank positions: [(300, 2895), (473, 1684), (473, 2549), (473, 3068), (473, 3414), (646, 2030)] n=12
+  point_only h=None x1.0: G=2.892 excess=+0.490 (ctrl mad 1.279)
+  point_only h=None x3.0: G=2.981 excess=+0.579 (ctrl mad 1.279)
+  point_only h=None x10.0: G=2.569 excess=+0.167 (ctrl mad 1.279)
+  point_only h=None x30.0: G=2.768 excess=+0.366 (ctrl mad 1.279)
+  coma_h4 h=4.0 x1.0: G=40.036 excess=+37.634 (ctrl mad 1.279)
+  coma_h4 h=4.0 x3.0: G=2.498 excess=+0.096 (ctrl mad 1.279)
+  coma_h4 h=4.0 x10.0: G=3.299 excess=+0.898 (ctrl mad 1.279)
+  coma_h4 h=4.0 x30.0: G=3.760 excess=+1.359 (ctrl mad 1.279)
+  coma_h10 h=10.0 x1.0: G=1.318 excess=-1.084 (ctrl mad 1.279)
+  coma_h10 h=10.0 x3.0: G=5.565 excess=+3.163 (ctrl mad 1.279)
+  coma_h10 h=10.0 x10.0: G=3.688 excess=+1.286 (ctrl mad 1.279)
+  coma_h10 h=10.0 x30.0: G=3.333 excess=+0.931 (ctrl mad 1.279)
+
+### pixel_measurements.csv
+kind,label,prog,exp,filt,det,x_pix,y_pix,scale_njy_per_pix,n_controls,G,sig_perp,sig_along,ell,pa_pix_deg,cen_dx_px,cen_dy_px,F2,F4,F8,F16,F24,E2,E4,E8,E16,E24,G_ctrl_median,G_ctrl_mad,G_excess,G_excess_sig,G_z,sigperp_ctrl_median,sigperp_excess,F8_nJy,F8_SN,object
+target,MOV-1020-G@r0102004003001005001_0004_2,1020,r0102004003001005001_0004,f158,2,3712.945068359375,3695.05029296875,140.48388671875,40,72.40023650950515,3.932920683680035,3.3182541832165655,0.1939924749500006,62.16602677836505,-1.1078886885739925,-0.36517480798925916,0.8402830958366394,0.852039145098793,1.4682744211620786,61.68783562050919,254.76498694552333,0.12185705455993738,0.24612234184234277,0.501163702914096,1.0544106137993678,1.656064047325145,2.3107525748943942,0.8217872605693926,70.08948393461075,0.8217872605693926,85.2890855062024,3.1377739354363676,0.7951467482436674,206.2688974545717,2.929730171248564,MOV-1020-G
+
+### latent_summary.txt
+latent targets (NO screen passer: latent test run on the top1 pixel cross-check exposure only (sanity, not a candidate)): 1
+MOV-1020-G@r0102004003001005001_0004_2: 2 pairs, fails=0 fetchfails=0 minAB6=nan minAB40=23.795994534166873
+
+### latent_check.csv
+label,exp,det,prev_exp,prev_filt,back,n_within6,brightest_ab_within6,brightest_flux_within6,brightest_ab_within40,expected_latent_njy,measured_F4_njy,ratio,status
+MOV-1020-G@r0102004003001005001_0004_2,r0102004003001005001_0004,2,r0102004003001005001_0003,f158,1,0,,,23.795994534166873,,119.69777073999943,,ok
+MOV-1020-G@r0102004003001005001_0004_2,r0102004003001005001_0004,2,r0102004003001005001_0002,f158,2,0,,,,,119.69777073999943,,ok
+
+### skydex_matches.csv
+object,ra,dec,match_output
+MOV-1020-G,140.7055133805,26.9697682895,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 37 match(es) in 1 Skydex finding(s) | query  sep_arcsec                       finding_id  origin                                                           label                    "
+ADD-r141-020,140.67379124688813,26.60883384411627,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 8 match(es) in 1 Skydex finding(s) | query  sep_arcsec                finding_id origin        label                              kind            discoverer       date             "
+ADD-r322-004,321.88419836793173,-25.04799335399023,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+MOV-1020-D,327.04714971818134,-43.16934780856364,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 8 match(es) in 1 Skydex finding(s) | query  sep_arcsec                           finding_id origin      label                              kind                 discoverer       dat"
+MOV-1049-A,150.0967638749235,2.314324388163877,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 20 match(es) in 6 Skydex finding(s) | query  sep_arcsec                                        finding_id origin                         label                                 kind "
+CT1,150.2213409885,2.3727934865,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 19 match(es) in 9 Skydex finding(s) | query  sep_arcsec                                        finding_id  origin                                              label                "
+ADD-r321-004,321.2303773677657,-20.600002810638827,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+ADD-r318-005,317.96002843801944,-11.758317603657158,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+ADD-r321-005,321.2725041861522,-20.77088295478504,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+MOV-1049-B,150.2771824793401,1.856783244173981,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 13 match(es) in 2 Skydex finding(s) | query  sep_arcsec                                        finding_id origin      label                                 kind                 dis"
+ADD-r319-005,319.5321764425788,-16.187573697941694,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+ADD-r321-003,321.018346428399,-20.342276686877145,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+ADD-r319-004,319.480349616248,-16.198431943051393,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+MOV-1020-B,326.07372885387053,-38.51686053391512,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 8 match(es) in 1 Skydex finding(s) | query  sep_arcsec                           finding_id origin      label                              kind                 discoverer       dat"
+MOV-1020-A,324.6151429532856,-34.04619350608833,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 13 match(es) in 1 Skydex finding(s) | query  sep_arcsec                           finding_id origin      label                              kind                 discoverer       da"
+ADD-r319-002,319.69649888237086,-16.06225031124979,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+ADD-r324-001,323.91736116285574,-29.724450911187613,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+ADD-r156-046,156.74229596200152,9.652302862576732,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+ADD-r316-000,316.25818858077935,-7.274946080754948,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+ADD-r316-001,315.99603074218504,-7.234936030639344,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+ADD-r141-004,141.06431083880403,26.64008362183904,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 13 match(es) in 1 Skydex finding(s) | query  sep_arcsec                finding_id origin        label                              kind            discoverer       date            "
+ADD-r229-003,229.5302529616732,-3.733332656335871,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+MOV-1020-F,239.7402289459417,6.141600443896848,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 24 match(es) in 1 Skydex finding(s) | query  sep_arcsec                           finding_id origin      label                              kind                 discoverer       da"
+MOV-1020-C,326.1442488460224,-38.61647445074141,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 7 match(es) in 1 Skydex finding(s) | query  sep_arcsec                           finding_id origin      label                              kind                 discoverer       dat"
+ADD-r155-003,155.30697152279726,19.193482744128936,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+MOV-1020-E,239.7305838241032,6.007770559331564,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 25 match(es) in 1 Skydex finding(s) | query  sep_arcsec                           finding_id  origin                                                                      label     "
+SH-R1020-007,156.24051634663343,10.037911683825378,"skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z | 1 query position(s), radius 60.0 arcsec: 28 match(es) in 1 Skydex finding(s) | query  sep_arcsec                finding_id  origin        label                              kind            discoverer       date           "
+
+### aggregate_summary.txt
+      object tier  n_det  n_match prim  prim_n  prim_mean  prim_sig    prim_z  prim_lim3  G84_mean     G84_z  screen_pass
+  MOV-1020-G    A     36       36  G16      36   1.043957  0.306718  3.403634   1.964113  0.015387  0.135325        False
+ADD-r141-020    B      8        8  G16       8   1.835932  0.683879  2.684588   3.887568 -0.080365 -0.319442        False
+ADD-r322-004    B      5        5  G16       5   0.197605  0.777797  0.254058   2.530996  0.028933  0.085516        False
+  MOV-1020-D    A      6        6  G16       6   0.123295  0.561438  0.219607   1.807609 -0.441483 -2.018092        False
+  MOV-1049-A    A      6        6  G16       6   0.095516  0.848521  0.112567   2.641077 -0.398857 -1.459388        False
+         CT1    A     12       12  G16      12   0.030225  0.485619  0.062241   1.487083  0.025240  0.130376        False
+ADD-r321-004    B      5        5  G16       5  -0.567771  1.152306 -0.492726   2.889146 -0.615921 -1.308983        False
+ADD-r318-005    B      6        6  G16       5  -0.579371  0.915636 -0.632753   2.167535 -0.516678 -1.801917        False
+ADD-r321-005    B      5        5  G16       5  -0.723767  1.090655 -0.663608   2.548197 -0.034525 -0.080039        False
+  MOV-1049-B    A      8        8  G16       8  -0.630876  0.623075 -1.012520   1.238349 -0.162038 -0.569459        False
+ADD-r319-005    B      5        5  G16       5  -0.865175  0.809348 -1.068978   1.562870 -0.142026 -0.496627        False
+ADD-r321-003    B      6        6  G16       6  -0.734021  0.642082 -1.143190   1.192223 -0.292630 -1.102168        False
+ADD-r319-004    B      5        5  G16       5  -0.795272  0.681345 -1.167209   1.248763 -0.148565 -0.638197        False
+  MOV-1020-B    A      6        6  G16       6  -0.885900  0.648810 -1.365424   1.060529 -0.379929 -1.460949        False
+  MOV-1020-A    A     12       12  G16      12  -0.476510  0.345809 -1.377957   0.560917 -0.139374 -0.931033        False
+ADD-r319-002    B      6        6  G16       6  -0.763347  0.488734 -1.561887   0.702855 -0.288248 -1.356490        False
+ADD-r324-001    B      6        6  G16       6  -0.774376  0.467588 -1.656107   0.628389 -0.485507 -2.291068        False
+ADD-r156-046    B      6        6  G16       6  -0.823629  0.495558 -1.662024   0.663044 -0.356275 -1.701755        False
+ADD-r316-000    B      9        9  G16       9  -1.342430  0.804320 -1.669026   1.070529 -0.243458 -0.840789        False
+ADD-r316-001    B      7        7  G16       7  -1.572974  0.842764 -1.866446   0.955319 -0.633137 -1.788674        False
+ADD-r141-004    B     13       13  G16      13  -0.999553  0.473758 -2.109840   0.421720 -0.313838 -1.553615        False
+ADD-r229-003    B     13       13  G16      13  -1.586729  0.629874 -2.519122   0.302892 -0.438543 -2.052812        False
+  MOV-1020-F    A     24       24  G16      24  -0.554128  0.218461 -2.536514   0.101253 -0.231334 -2.409043        False
+  MOV-1020-C    A      6        6  G16       6  -1.861994  0.691493 -2.692715   0.212485 -0.689142 -2.602652        False
+ADD-r155-003    B     12       12  G16      12  -1.327596  0.486637 -2.728102   0.132316 -0.500996 -2.567622        False
+  MOV-1020-E    A     24       24  G16      24  -2.844402  0.513014 -5.544495  -1.305361 -0.477393 -3.090159        False
+SH-R1020-007    A     28       28  G16      26  -1.903421  0.295992 -6.430653  -1.015446 -0.452772 -3.833673        False
+SCREEN PASSERS: []
+control z G16: n=18205 frac>=3 0.0519 frac>=5 0.0270 frac<=-3 0.0662
+control z G84: n=18205 frac>=3 0.0283 frac>=5 0.0109 frac<=-3 0.0321
+measurements rows=285 matched=285 unmatched=0
+g84_only exposures=0
