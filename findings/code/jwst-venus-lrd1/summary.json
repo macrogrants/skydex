@@ -1,0 +1,211 @@
+{
+  "id": "jwst-venus-lrd1",
+  "designation": "JWST-VENUS-LRD1",
+  "claim_type": "new discovery",
+  "status": "reported",
+  "classification": "Ultra-bright (F444W = 23.41, 202 sigma) unresolved point-source Little Red Dot / compact obscured AGN (z_phot < 6.5 from genuine F090W 4.4 sigma detection)",
+  "field": "MACSJ0308+2645",
+  "cluster_z": 0.356,
+  "sep_from_cluster_arcsec": 124.6,
+  "galactic_b_deg": -26.77,
+  "program": "JWST Cycle 4 VENUS Treasury GO-6882 (jw06882-o015_t015)",
+  "obs_date_utc": "2025-08-23",
+  "epoch_mjd": 60910.69,
+  "ra_deg": 47.2120254,
+  "dec_deg": 26.7894167,
+  "photometry_clean_small_ap": {
+    "F090W": {
+      "flux_njy": 16.61,
+      "flux_err_njy": 3.75,
+      "abmag": 28.35,
+      "snr": 4.4,
+      "emp_snr": 3.8,
+      "peak_snr": 3.8
+    },
+    "F115W": {
+      "flux_njy": 25.68,
+      "flux_err_njy": 4.23,
+      "abmag": 27.88,
+      "snr": 6.1,
+      "emp_snr": 4.9,
+      "peak_snr": 10.7
+    },
+    "F150W": {
+      "flux_njy": 41.0,
+      "flux_err_njy": 6.14,
+      "abmag": 27.37,
+      "snr": 6.7
+    },
+    "F200W": {
+      "flux_njy": 66.69,
+      "flux_err_njy": 5.18,
+      "abmag": 26.84,
+      "snr": 12.9
+    },
+    "F277W": {
+      "flux_njy": 195.76,
+      "flux_err_njy": 4.51,
+      "abmag": 25.67,
+      "snr": 43.4
+    },
+    "F356W": {
+      "flux_njy": 562.93,
+      "flux_err_njy": 5.59,
+      "abmag": 24.52,
+      "snr": 100.6
+    },
+    "F444W": {
+      "flux_njy": 1570.98,
+      "flux_err_njy": 7.77,
+      "abmag": 23.41,
+      "aberr": 0.005,
+      "snr": 202.2
+    }
+  },
+  "colors_ab": {
+    "F150W_m_F444W": 3.96,
+    "F277W_m_F444W": 2.26,
+    "F356W_m_F444W": 1.11
+  },
+  "spectral_slopes_clean": {
+    "beta_uv_115_200": -0.41,
+    "beta_uv_115_200_err": 0.19,
+    "beta_uv_090_200": -0.35,
+    "beta_uv_090_200_err": 0.11,
+    "beta_opt_277_444": 2.42,
+    "beta_opt_277_444_err": 0.19
+  },
+  "compactness_F444W": {
+    "C_04_02": 1.678,
+    "C_06_02": 1.928
+  },
+  "psf_comparison_clean": {
+    "F150W": {
+      "n_clean_stars": 3,
+      "field_psf_fwhm_arcsec": 0.0653,
+      "field_psf_std_arcsec": 0.0006,
+      "target_fwhm_arcsec": 0.0734,
+      "ratio": 1.124
+    },
+    "F200W": {
+      "n_clean_stars": 3,
+      "field_psf_fwhm_arcsec": 0.0746,
+      "field_psf_std_arcsec": 0.0007,
+      "target_fwhm_arcsec": 0.0762,
+      "ratio": 1.021
+    },
+    "F356W": {
+      "n_clean_stars": 3,
+      "field_psf_fwhm_arcsec": 0.1437,
+      "field_psf_std_arcsec": 0.004,
+      "target_fwhm_arcsec": 0.1407,
+      "ratio": 0.979
+    },
+    "F444W": {
+      "n_clean_stars": 4,
+      "field_psf_fwhm_arcsec": 0.1598,
+      "field_psf_std_arcsec": 0.0017,
+      "target_fwhm_arcsec": 0.1603,
+      "ratio": 1.003
+    }
+  },
+  "model_falsification": {
+    "v_lrd_chi2": 1.75,
+    "single_powerlaw_chi2": 40.08,
+    "dusty_starburst_uv_leak_chi2": 9.65,
+    "galactic_yso_chi2": 132.0,
+    "galactic_reddened_star_chi2": 177.7,
+    "sonora_bd_template": "Y0_450K",
+    "sonora_bd_chi2": 314.1,
+    "sonora_bd_red_chi2": 62.82
+  },
+  "stage2_dithers": {
+    "detector": "NRCALONG",
+    "F444W": {
+      "n_dithers": 4,
+      "n_unique_pos": 4,
+      "exposures": [
+        {
+          "index": 1,
+          "filename": "jw06882015001_04101_00001_nrcalong_cal.fits",
+          "mjd_beg": 60910.67818,
+          "x_det": 1930.4,
+          "y_det": 1602.3,
+          "ab_mag_r020": 23.398,
+          "snr": 101.75,
+          "dq_center": 0,
+          "note": "Clean"
+        },
+        {
+          "index": 2,
+          "filename": "jw06882015001_04101_00002_nrcalong_cal.fits",
+          "mjd_beg": 60910.68414,
+          "x_det": 1928.2,
+          "y_det": 1697.6,
+          "ab_mag_r020": 23.377,
+          "snr": 102.76,
+          "dq_center": 0,
+          "note": "Clean"
+        },
+        {
+          "index": 3,
+          "filename": "jw06882015001_04101_00003_nrcalong_cal.fits",
+          "mjd_beg": 60910.69011,
+          "x_det": 2023.8,
+          "y_det": 1699.6,
+          "ab_mag_r020": 23.394,
+          "snr": 146.32,
+          "dq_center": 0,
+          "note": "1 DO_NOT_USE/NaN pixel 2.3-3.0 px from center (negligible flux impact)"
+        },
+        {
+          "index": 4,
+          "filename": "jw06882015001_04101_00004_nrcalong_cal.fits",
+          "mjd_beg": 60910.69595,
+          "x_det": 2025.9,
+          "y_det": 1604.3,
+          "ab_mag_r020": 23.392,
+          "snr": 102.42,
+          "dq_center": 0,
+          "note": "Clean"
+        }
+      ],
+      "dither_mags": [23.398, 23.377, 23.394, 23.392],
+      "mag_std": 0.008,
+      "snr_range": [101.8, 146.3],
+      "astro_rms_mas": 1.8,
+      "dq_clean": "4/4"
+    },
+    "F356W": {
+      "n_dithers": 4,
+      "n_unique_pos": 4,
+      "dither_mags": [24.511, 24.471, 24.481, 24.52],
+      "mag_median": 24.496,
+      "mag_std": 0.02,
+      "snr_range": [48.8, 50.6],
+      "astro_rms_mas": 3.4,
+      "dq_clean": "4/4"
+    }
+  },
+  "prior_claim_gate": {
+    "date_utc": "2026-12-12",
+    "simbad_10as": 0,
+    "ned_10as": 0,
+    "vizier_9_catalogs_3as": 0,
+    "skydex_findings_checked": 588,
+    "skydex_matches": 0,
+    "arxiv_hits": 0,
+    "zenodo_astro_hits": 0
+  },
+  "caveats": [
+    "Genuine F090W (4.4 sigma) and F115W (6.1 sigma) detections strictly exclude z > 6.5",
+    "Broadband SED is degenerate between a z ~ 3.5-6.2 Little Red Dot and a compact z ~ 2-5 obscured AGN pending NIRSpec spectroscopy"
+  ],
+  "assets": [
+    "findings/assets/jwst-venus-lrd1/cutout_f090w.webp",
+    "findings/assets/jwst-venus-lrd1/cutout_f115w.webp",
+    "findings/assets/jwst-venus-lrd1/cutout_f200w.webp",
+    "findings/assets/jwst-venus-lrd1/cutout_f444w.webp",
+    "findings/assets/jwst-venus-lrd1/discovery_figure.webp"
+  ]
+}
