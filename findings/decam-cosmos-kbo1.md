@@ -1,8 +1,8 @@
 ---
 id: decam-cosmos-kbo1
 name: "DECam COSMOS KBO1"
-short_description: "Four oppositions support this candidate beyond Neptune, with a possible fifth"
-claim: "One orbit links DECam, CFHT and Subaru measurements of a candidate trans-Neptunian object across four oppositions. A weaker VST signal supports a fifth."
+short_description: "Archival images from DECam, CFHT and Subaru, 2013–2020"
+claim: "Observations from four seasons suggest that this candidate beyond Neptune takes about 320 years to orbit the Sun."
 claim_type: new discovery
 kind: trans-neptunian object candidate
 moving: true
@@ -30,13 +30,13 @@ images:
       label: "11 and 13 Feb 2013 · DECam blank-sky control"
       crosshair: [0.50, 0.50]
     - src: "findings/assets/decam-cosmos-kbo1/decam_201403_g_stack.webp"
-      label: "1–5 Mar 2014 · DECam g · 20-frame filtered stack"
+      label: "1–5 Mar 2014 · DECam g · 20-frame overview · fit uses two sets of eight"
       crosshair: [0.50, 0.50]
     - src: "findings/assets/decam-cosmos-kbo1/cfht_20150223_g.webp"
       label: "23 Feb 2015 · CFHT MegaPrime g · 345 s (matched-filter)"
       crosshair: [0.50, 0.50]
     - src: "findings/assets/decam-cosmos-kbo1/vst_20190215_r_stack.webp"
-      label: "15 Feb 2019 · VST OmegaCAM r · 4×360 s filtered stack"
+      label: "15 Feb 2019 · VST OmegaCAM r · 4×360 s · supporting only"
       crosshair: [0.50, 0.50]
     - src: "findings/assets/decam-cosmos-kbo1/subaru_20200103_g_diff.webp"
       label: "3 Jan 2020 · Subaru HSC-g · off-date reference (grey = masked)"
@@ -47,7 +47,7 @@ images:
   fov_arcsec: 20
   scale_label: "5″"
   figure: "findings/assets/decam-cosmos-kbo1/five_opp_season_checks.webp"
-  figure_caption: "Each cyan ring marks the prediction with that season omitted from the orbit. Its 0.8″ radius is a visual guide. White crosses mark the original 29-position predictions. The two DECam panels use disjoint nights. Each panel spans 8″, with north up and east left."
+  figure_caption: "Each cyan ring marks the position predicted with that season omitted. Its 0.8″ radius gives the scale. White crosses mark the original 29-position predictions. The DECam and CFHT panels use the earlier VST position. Both tests in Evidence omit VST. Each panel spans 8″, north up and east left."
 
 coords:
   ra_deg: 149.99920
@@ -58,26 +58,41 @@ identifiers:
   - "CKB1301 (internal)"
 
 summary_rows:
-  - label: "Time span"
+  - label: "Observed arc"
     value: "6.97 years"
-    dim: "10 Feb 2013 – 30 Jan 2020 · four strong + one supporting opposition"
-  - label: "Positions"
-    value: "32 positions + 1 supporting VST stack"
-    dim: "21 DECam (2013) · 2 DECam stacks (2014) · 1 CFHT (2015) · 1 VST stack (2019) · 8 Subaru"
-  - label: "Brightness"
+    dim: "10 Feb 2013 – 30 Jan 2020"
+  - label: "Oppositions"
+    value: "4"
+    dim: "Possible fifth in February 2019 · VST excluded from the fit"
+  - label: "Astrometric measurements"
+    value: "32"
+    dim: "30 individual positions + 2 DECam stacks"
+  - label: "Apparent magnitude"
     value: "r = 24.54 mag"
-    dim: "DECam 2013 mean (scatter 0.16 mag) · proxy g ≈ 24.9–25.2 in 2014–2015"
+    dim: "Mean of 11 DECam exposures in 2013 · scatter 0.16 mag"
+  - label: "Orbital period"
+    value: "≈ 320 years"
+  - label: "Semimajor axis"
+    value: "46.79585 ± 0.00550 AU"
+  - label: "Perihelion"
+    value: "35.26 AU"
+  - label: "Aphelion"
+    value: "58.33 AU"
+  - label: "Eccentricity"
+    value: "0.24652"
+  - label: "Inclination"
+    value: "29.481°"
 
 viewer_data:
-  export_pill: "CKB1301 · four strong oppositions + VST"
+  export_pill: "CKB1301 · 4 oppositions · 32 measurements"
   el:
-    a: 47.0098555384
-    e: 0.2497344440
-    i: 29.4790074001
-    node: 167.9635581649
-    peri: 348.8841479751
-    M0: 355.3195157608
-    n: 0.0030578818
+    a: 47.0103489052
+    e: 0.2497410130
+    i: 29.4790029498
+    node: 167.9635623372
+    peri: 348.8830078700
+    M0: 355.3202525318
+    n: 0.0030578337
     epoch: 2456335.4512088262
   obs_jd:
     - 2456333.7152971
@@ -104,7 +119,6 @@ viewer_data:
     - 2456718.1527650
     - 2456721.1248158
     - 2457076.8578019
-    - 2458529.7820455
     - 2458822.0446039
     - 2458850.0076315
     - 2458851.0697674
@@ -138,78 +152,77 @@ viewer_data:
     - [2456718.1527650, 4, "W84"]
     - [2456721.1248158, 5, "W84"]
     - [2457076.8578019, 6, "568"]
-    - [2458529.7820455, 7, "X11"]
-    - [2458822.0446039, 8, "T09"]
-    - [2458850.0076315, 9, "T09"]
-    - [2458851.0697674, 10, "T09"]
-    - [2458852.0023241, 11, "T09"]
-    - [2458868.9517682, 12, "T09"]
-    - [2458870.9601662, 13, "T09"]
-    - [2458874.8925204, 14, "T09"]
-    - [2458879.0134716, 15, "T09"]
+    - [2458822.0446039, 7, "T09"]
+    - [2458850.0076315, 8, "T09"]
+    - [2458851.0697674, 9, "T09"]
+    - [2458852.0023241, 10, "T09"]
+    - [2458868.9517682, 11, "T09"]
+    - [2458870.9601662, 12, "T09"]
+    - [2458874.8925204, 13, "T09"]
+    - [2458879.0134716, 14, "T09"]
 
 reproduce:
   command: "python3 findings/code/decam-cosmos-kbo1/verify_5opp_orbit.py"
   files:
     - path: findings/code/decam-cosmos-kbo1/README.md
-      label: "Verification guide"
-    - path: findings/code/decam-cosmos-kbo1/verify_5opp_orbit.py
-      label: "Five-opposition orbit and season tests"
+      label: "Start here · methods and limitations"
     - path: findings/code/decam-cosmos-kbo1/results_5opp_orbit.json
-      label: "Five-opposition orbit report"
-    - path: findings/code/decam-cosmos-kbo1/astrometry.psv
-      label: "DECam 2013 astrometry"
-    - path: findings/code/decam-cosmos-kbo1/astrometry_568_cfht_2015.psv
-      label: "CFHT 2015 astrometry"
-    - path: findings/code/decam-cosmos-kbo1/astrometry_T09_subaru_2019_2020.psv
-      label: "Subaru 2019–20 astrometry"
-    - path: findings/code/decam-cosmos-kbo1/multi_opp_observations.json
-      label: "2014 DECam, 2015 CFHT and 2019 VST metadata"
-    - path: findings/code/decam-cosmos-kbo1/rubin_april2026_visits.csv
-      label: "Five candidate April 2026 Rubin visits"
-    - path: findings/code/decam-cosmos-kbo1/hsc_feb2020_candidates.csv
-      label: "February 2020 Subaru search (12 of 16 visits selected)"
+      label: "Reference orbit and sensitivity fits"
     - path: findings/code/decam-cosmos-kbo1/catalogue_checks.md
-      label: "Identification checks"
-    - path: findings/code/decam-cosmos-kbo1/orbit_de440_8planet.py
-      label: "DE440s integration"
+      label: "Known-object checks and coverage"
+    - path: findings/code/decam-cosmos-kbo1/astrometry.psv
+      label: "DECam · 21 positions"
+    - path: findings/code/decam-cosmos-kbo1/astrometry_568_cfht_2015.psv
+      label: "CFHT · 1 position"
+    - path: findings/code/decam-cosmos-kbo1/astrometry_T09_subaru_2019_2020.psv
+      label: "Subaru · 8 positions"
+    - path: findings/code/decam-cosmos-kbo1/multi_opp_observations.json
+      label: "Stack measurements and frame times"
+    - path: findings/code/decam-cosmos-kbo1/verify_5opp_orbit.py
+      label: "Orbit and omitted-season tests"
     - path: findings/code/decam-cosmos-kbo1/requirements.txt
       label: "Python dependencies"
+    - path: findings/code/decam-cosmos-kbo1/orbit_de440_8planet.py
+      label: "DE440s orbit calculations"
+    - path: findings/code/decam-cosmos-kbo1/rubin_april2026_visits.csv
+      label: "Possible visits · verifier input only"
+    - path: findings/code/decam-cosmos-kbo1/hsc_feb2020_candidates.csv
+      label: "Additional · February 2020 Subaru search (12 of 16 visits selected)"
     - path: findings/code/decam-cosmos-kbo1/verify_7yr_recovery.py
-      label: "Two-opposition baseline verifier"
+      label: "Additional · Two-opposition baseline verifier"
     - path: findings/code/decam-cosmos-kbo1/results_7yr_recovery.json
-      label: "Two-opposition baseline report"
+      label: "Additional · Two-opposition baseline report"
     - path: findings/code/decam-cosmos-kbo1/hsc_observations.csv
-      label: "Subaru sources and image checks"
+      label: "Additional · Subaru sources and image checks"
     - path: findings/code/decam-cosmos-kbo1/verify_hsc_images.py
-      label: "Subaru image verification"
+      label: "Additional · Subaru image verification"
     - path: findings/code/decam-cosmos-kbo1/measurements.csv
-      label: "DECam 2013 measurements"
+      label: "Additional · DECam 2013 measurements"
     - path: findings/code/decam-cosmos-kbo1/exposure_manifest.csv
-      label: "DECam 2013 selection"
+      label: "Additional · DECam 2013 selection"
     - path: findings/code/decam-cosmos-kbo1/extract_candidate.py
-      label: "DECam 2013 extraction and controls"
+      label: "Additional · DECam 2013 extraction and controls"
     - path: findings/code/decam-cosmos-kbo1/results.json
-      label: "Original DECam results"
+      label: "Additional · Original DECam results"
     - path: findings/code/decam-cosmos-kbo1/verify_orbit.py
-      label: "Four-night analysis"
+      label: "Additional · Four-night analysis"
     - path: findings/code/decam-cosmos-kbo1/astrometry_mpc80.txt
-      label: "Original 80-column export"
+      label: "Additional · Original 80-column export"
     - path: findings/code/decam-cosmos-kbo1/astrometric_residuals.csv
-      label: "Four-night residuals"
+      label: "Additional · Four-night residuals"
     - path: findings/code/decam-cosmos-kbo1/orbit_clones.csv
-      label: "Four-night orbit samples"
+      label: "Additional · Four-night orbit samples"
   repo: null
-  data_inputs: "DECam exposure IDs, CFHT exposure 1786706p, ESO VST DP IDs and Subaru visit/detector/source IDs accompany the measurements. Fits use JPL DE440s."
+  data_inputs: "Three astrometry files, multi_opp_observations.json and rubin_april2026_visits.csv. The visit list supplies times for predictions only. The fit uses JPL DE440s."
 
 credit:
-  observed_by: "CTIO Blanco/DECam (2013A-0351, 2012B-0003, 2014A-0608), CFHT/MegaPrime (15AP08), ESO VST/OmegaCAM (177.A-3016) and Subaru/HSC (o19426)"
+  observed_by: "CTIO Blanco/DECam (2013A-0351, A. Dey and 2014A-0608, F. Förster), CFHT/MegaPrime (15AP08, P.-A. Duc), Subaru/HSC (o19426, S. Miyazaki) and ESO VST/OmegaCAM (177.A-3016(T), KiDS). Additional searches used DECam (2012B-0003, J. Frieman) and UltraVISTA (179.A-2005, J. Dunlop)."
   measured_by: "Álvaro Menjón (@alvaromenjon)"
   found_by: "Álvaro Menjón (@alvaromenjon)"
 
 data:
   survey: "COSMOS / HiTS / KiDS / HSC-SSP"
-  release: "NOIRLab DECam InstCal, CFHT/CADC MegaPrime, ESO VST/KiDS, HSC-SSP PDR3 Wide and Gaia DR3"
+  release: "NOIRLab DECam InstCal, CADC CFHT MegaPrime, ESO VST/KiDS, Subaru HSC-SSP PDR3 Wide and Gaia DR3"
   usage_rules: "Public archival observations. See the verification guide for program credits and access limits."
 
 known_check:
@@ -218,59 +231,61 @@ known_check:
     - "MPC Distant, Unusual, MPChecker and Isolated Tracklet File"
     - "Asteroid Institute public Rubin X05 MPC export"
     - "JPL, IMCCE SkyBoT, Gaia and SkyDex"
-  result: "The public data screened yielded no compatible counterpart. Identity and discovery credit remain open. See catalogue_checks.md for coverage and limits."
+  result: "No other object matched the predicted track in the public records checked. The SkyDex position check covered 81 of 87 relevant entries. Some batch orbits lack time-tagged positions. These checks cannot rule out private submissions or establish discovery priority. See catalogue_checks.md."
 
 reported_to: "not yet"
 ---
 
 ## Evidence
 
-**Two disjoint DECam stacks from March 2014 predict where the candidate appears in a single CFHT image nearly a year later.** Adding just those stacks to the original 29 DECam and Subaru positions reduces the CFHT prediction error from 2.707″ to **0.179″**. It also reduces the error for the earlier VST centroid from 1.563″ to **0.254″**. Neither CFHT nor VST entered that fit.
+Observations by DECam, CFHT and Subaru over nearly seven years are consistent with a single orbit. In each of two [retrospective tests](https://github.com/macrogrants/skydex/blob/010a105bbf3c5d1619caa47c2e66ad0eed6a4723/findings/code/decam-cosmos-kbo1/README.md#cross-season-prediction-tests), measurements from three observing seasons were used to predict the candidate’s position in the fourth.
 
-The reverse test holds out all of March 2014. The predicted positions differ from the two measured stacks by 0.323″ and 0.082″. The figure shows the filter response at each omitted season’s predicted location. These are retrospective checks on sources identified during the archival search.
+The resulting offsets were 0.18″ for the February 2015 CFHT exposure and 0.31″ and 0.07″ for the two March 2014 DECam stacks.
 
 ## Measured
 
-The observations span **2,545.30 days** from 10 February 2013 to 30 January 2020. All three additional seasons fall inside the original arc.
+- **DECam, 10–13 February 2013** · 21 positions spanning 4.52′.
+- **DECam, 1–2 and 4–5 March 2014** · Two g-band stacks of eight exposures each.
+- **CFHT, 23 February 2015** · Exposure `1786706p` at 08:35:14.086 UTC places the source at RA 153.6820868°, Dec +2.6783205°.
+- **Subaru, 4 December 2019 – 30 January 2020** · 8 positions spanning 27.03′.
 
-- **10–13 February 2013 · DECam.** The 21 positions span 4.52′ of motion. Mean r = 24.54 mag.
-- **1–5 March 2014 · DECam HiTS.** The predicted track spans 371″ across 20 g exposures. Two eight-frame stacks from 1–2 and 4–5 March enter the fit. Their fixed-position scores are +5.10 and +5.13 after suppressing outliers, or +4.54 and +4.93 without suppression.
-- **23 February 2015 · CFHT MegaPrime.** A 345 s g exposure shows a source with a local score of +6.55 using masked background samples and +5.25 using all samples. The exposure midpoint was 08:35:14.086 UTC. One exposure alone cannot establish motion.
-- **15 February 2019 · VST OmegaCAM.** Four 360 s r exposures give a combined score of +3.70 at the position predicted with VST omitted. All four responses are positive. The predicted frame order scores highest among 24 permutations.
-- **4 December 2019–30 January 2020 · Subaru HSC.** Eight positions span 27.03′. The catalogue magnitudes are g = 25.77, r2 = 24.80–24.81, i2 = 24.49–24.85 and z = 24.12.
+Adopted uncertainties per axis are 0.18″ per stack and 0.10″ for CFHT.
 
 ## Inferred
 
-**Four oppositions strongly support the orbit.** The 32-position fit without VST gives a barycentric semimajor axis of **46.79585 ± 0.00550 AU** and χ² = 63.65 for 58 degrees of freedom.
+All 32 measurements fit one orbit beyond Neptune (χ² = 63.65 for 58 degrees of freedom). The model includes individual exposure times and gravity from the Sun and eight planets (JPL DE440s).
 
-Adding the weaker VST stack as a fifth opposition moves the semimajor axis by only 0.00049 AU. The 33-position fit gives **a = 46.79536 ± 0.00536 AU**, e = 0.246511 ± 0.000073, i = 29.48096° and a barycentric perihelion distance of **35.260 AU**, beyond Neptune. The period is about 320 years. The fit has χ² = 64.03 for 60 degrees of freedom. The viewer displays the corresponding heliocentric orbit.
+The summary gives barycentric elements (JD 2456335.451209 TDB, J2000 ecliptic). The viewer uses heliocentric elements and weighted stack dates. The semimajor axis uncertainty is one standard deviation (1σ) from the fit. Systematic errors could increase it.
 
 ## Confidence
 
-The February 2019 VST measurement is supporting evidence. The 2015 CFHT prediction misses by 0.010″ when the fit uses the earlier VST centroid and by 0.067″ when it uses the remeasured one. The second test shares information with CFHT because the VST remeasurement started near a prediction that included CFHT.
+Agreement across three telescopes gives strong qualitative support for the four-opposition link. One CFHT exposure cannot establish motion. The 2014 outlier threshold was set after inspection. Six Subaru images share noise with their reference frames.
 
-The 2014 outlier rule was chosen after inspecting the search. Several Subaru sources require deblending and six Subaru image checks share noise with their reference images. Local scores measure filter response in units of nearby image scatter. They do not give a global false-alarm probability. The quoted orbit errors are formal 1σ estimates.
+A weak VST signal on 15 February 2019 suggests a fifth opposition. Relative to local noise, the signal scores +3.70 for predicted motion and +2.34 for a stationary source. The search-wide false-alarm probability is unknown. Adding VST shifts the semimajor axis by 0.00049 AU.
 
 ## Left out
 
-Five UltraVISTA stacks helped guide the search but carry no weight in either fit. Weak signals on 7 April 2019 (HSC), 14 February 2020 (DECam) and 25 February 2023 (VST) also remain excluded. The 2023 images reach an estimated 5σ depth of r ≈ 23.70–23.81. A source at r ≈ 24.8 would produce a score of only about 1.8–2.0.
+Five weak UltraVISTA stacks guided the search only. A nearby galaxy affected four early Subaru exposures on 2 January 2020. Some Subaru selection logs are incomplete.
+
+A stellar halo affected April 2019 imaging. February 2020 DECam and February 2023 VST images were too shallow. The 2023 stack reached r ≈ 23.7–23.8 at 5σ, about one magnitude short of the expected r ≈ 24.8.
 
 ## Open questions
 
-Can a later observation extend the arc? Reports of other asteroids suggest five possible Rubin visits in April 2026. On 14 April, two reports of 2015 GZ80 lie 32.1″ and 20.5″ from the predicted track. Detector coverage and depth remain unverified. Twelve February 2020 Subaru visits could extend the existing season by several weeks.
+Can later images confirm the motion? Of [five possible Rubin visits](https://github.com/macrogrants/skydex/blob/010a105bbf3c5d1619caa47c2e66ad0eed6a4723/findings/code/decam-cosmos-kbo1/rubin_april2026_visits.csv), two on 14 April 2026 could show a 1.99″ shift northwest in 39 minutes. Detector coverage and depth remain unverified.
 
-For Rubin Observatory (`X05`) on **15 March 2027 at 06:00 UTC**, the 33-position fit predicts **RA 176.73797°, Dec +5.68558°**. The formal 1σ ellipse has semiaxes 0.94″ × 0.08″. The major semiaxis was 10.67″ with the original 29 positions and is 1.00″ with VST omitted. Changing the weights gives 0.80″–1.31″ for the 33-position fit.
+For Rubin (X05) on **15 March 2027 at 06:00 UTC**, the four-opposition fit predicts **RA 176.737944°, Dec +5.685578°** with formal 1σ ellipse semiaxes of 1.00″ × 0.08″.
 
 ## Reproduce
 
-Run `verify_5opp_orbit.py` to refit the supplied astrometry and check omitted seasons, weighting assumptions and Rubin predictions. The verification guide describes how the images were measured and which tests the code reproduces.
+From the repository root, run `python3 findings/code/decam-cosmos-kbo1/verify_5opp_orbit.py`. The [verifier](https://github.com/macrogrants/skydex/blob/010a105bbf3c5d1619caa47c2e66ad0eed6a4723/findings/code/decam-cosmos-kbo1/verify_5opp_orbit.py) refits published measurements without repeating the image search.
 
 ## Acknowledgments
 
-Álvaro Menjón directed the search and used AI tools for code, image analysis, orbit fitting, cross-checks and drafting. The verification guide lists the observing programs and archives.
+Álvaro Menjón directed the search with AI assistance for programming, image analysis, orbit fitting, verification and writing.
 
 ## Corrections
 
 - 2026-12-11 · [Original four-night DECam finding and revision history](https://github.com/macrogrants/skydex/blob/0e9c01cccb31d515916e52d12ef4ce767df9b4af/findings/decam-cosmos-kbo1.md#corrections).
 - 2026-12-12 · Eight Subaru positions extended the arc to two oppositions (6.97 years), superseding the four-night distance estimate.
 - 2026-12-12 · New DECam and CFHT measurements support two further oppositions. The revised orbit also predicts the previously uncertain February 2019 VST feature. The VST stack remains a separate sensitivity check. The guide documents the revised 2014 calibration, CFHT shutter timing, VST exposure lengths and 2023 depth estimate.
+- 2026-12-12 · The summary, viewer and 2027 prediction now use the four-opposition fit. The five-opposition fit remains available for comparison. No measurements changed.
