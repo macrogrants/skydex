@@ -10,8 +10,8 @@ kind: wide-binary-search
 moving: false
 discoverer: "@pmcao, Anna Cao, Alex Cao"
 credit:
-  found_by: "@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)"
-  measured_by: "@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products"
+  found_by: "@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)"
+  measured_by: "@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products"
   observed_by: 'Nancy Grace Roman Space Telescope Wide Field Instrument commissioning programs 1049 (COSMOS), 1062 (Euclid Deep Field South) and 1087 (Kepler tile), public products via STScI MAST; proper motions from the pm search products (COSMOS PR 532/533, EDFS PR 564, Kepler-tile second pass); Gaia DR3 and SIMBAD read-only checks'
 reproduce:
   command: "sh findings/code/roman-wide-cpm-pair-search-limits/run_all.sh"
