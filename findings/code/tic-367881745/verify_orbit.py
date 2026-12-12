@@ -70,9 +70,9 @@ def minimize(loss, start):
     raise ArithmeticError("Orbit search did not converge")
 
 
-def refit(data):
+def refit(data, transits):
     times, base, obs = [], [], []
-    for t, y, sigma, angle, factor in data['astrometry']:
+    for t, y, sigma, angle, factor in transits:
         err = hypot(sigma, data['esa']['astrometric_jitter'])
         s, c = sin(angle)/err, cos(angle)/err
         times.append(t)
@@ -81,23 +81,26 @@ def refit(data):
     acceleration, _ = linear([b + [v*(t/365)**2 for v in b[:2]]
                               for b, t in zip(base, times)], obs)
 
-    def fit(p):
+    def design(p):
         period, e, phase = p
         rows = []
         for b, t in zip(base, times):
             x, y = xy(t, period, e, phase*period)
             s, c = b[:2]
             rows.append(b + [c*x, s*x, c*y, s*y])
-        return linear(rows, obs)
+        return rows
 
     def loss(p):
-        return fit(p)[0] if 50 <= p[0] <= 10000 and 0 <= p[1] < .85 else float('inf')
+        return linear(design(p), obs)[0] if 50 <= p[0] <= 10000 and 0 <= p[1] < .85 else float('inf')
 
-    # Circular frequency sweep independent of the catalogue period.
+    # Circular frequency search independent of the catalogue period.
     seeds = [(12000/j, .01, 0) for j in range(2, 241)]
     best = sorted(seeds, key=loss)[:3]
     chi, p = min(minimize(loss, start) for start in best)
-    _, coeff = fit(p)
+    rows = design(p)
+    _, coeff = linear(rows, obs)
+    residuals = [y - sum(a*b for a, b in zip(row, coeff))
+                 for row, y in zip(rows, obs)]
     A, B, F, G = coeff[5:]
     l, r = hypot(A+G, B-F), hypot(A-G, B+F)
     omega = degrees(atan2(B-F, A+G) - atan2(B+F, A-G))/2
@@ -106,7 +109,7 @@ def refit(data):
     orbit = dict(period=p[0], eccentricity=p[1], t_periastron=p[0]*(p[2] % 1),
                  arg_periastron=omega, semi_major_axis=(l+r)/2,
                  inclination=degrees(acos((l-r)/(l+r))), parallax=coeff[4])
-    return orbit, chi, bic
+    return orbit, chi, bic, residuals
 
 
 def shape(t, o):
@@ -143,24 +146,45 @@ def calculate(data):
     if (len(data['astrometry']), len(data['rv'])) != (76, 33):
         raise ValueError("Expected 76 transits and 33 velocities")
     esa, joint = data['esa'], data['joint']
-    sky, chi, bic = refit(data)
+    rows = data['astrometry']
+    full = refit(data, rows)
+    residuals = full[-1]
+    worst = max(range(len(rows)), key=lambda i: abs(residuals[i]))
+    # Both cuts use the original residuals, without iterative clipping.
+    cuts = {'blind': [], 'drop_one': [worst],
+            'clip_both': [i for i, z in enumerate(residuals) if abs(z) > 3]}
+    if worst == 0 or len(cuts['clip_both']) != 2:
+        raise ValueError("Unexpected transit residuals")
+    t, prev = rows[worst][0], rows[worst-1][0]
+    s, u = [hypot(rows[i][2], esa['astrometric_jitter']) for i in (worst, worst-1)]
+    diff = s*residuals[worst] - u*residuals[worst-1]
+    pair = dict(day=round(t, 3), sigma=round(residuals[worst], 2),
+                minutes=round((t-prev)*1440, 1), difference_mas=round(diff, 2),
+                difference_sigma=round(diff/hypot(s, u), 1))
     models = {'joint': (joint, (joint['gamma'], joint['K']))}
     bias = data['parallax_bias_mas']
     dark = amplitude(esa, bias)
     k, err, rv_chi, anchor = fit_rv(data['rv'], esa, dark)
     models['ESA'] = esa, anchor
-    # Match the precision of the published sky ephemeris inputs.
-    sky_k = round(amplitude(sky, bias), 5)
-    table = {key: round(value, 2 if key == 't_periastron' else 5)
-             for key, value in sky.items()}
-    models['blind'] = table, fit_rv(data['rv'], table, sky_k)[-1]
+    fits = {}
+    for key, omitted in cuts.items():
+        subset = [row for i, row in enumerate(rows) if i not in omitted]
+        sky, chi, bic, _ = refit(data, subset) if omitted else full
+        fits[key] = dict(n=len(subset), days=round(sky['period'], 1),
+                         chi2=round(chi, 2), dof=len(subset)-12,
+                         e=round(sky['eccentricity'], 3), a0_mas=round(sky['semi_major_axis'], 3),
+                         delta_BIC=round(bic))
+        # Use the same ephemeris precision for each sky solution.
+        sky_k = round(amplitude(sky, bias), 5)
+        table = {k: round(value, 2 if k == 't_periastron' else 5)
+                 for k, value in sky.items()}
+        models[key] = table, fit_rv(data['rv'], table, sky_k)[-1]
     forecasts = {}
     for day in data['dates']:
         t = (date.fromisoformat(day)-date(2000, 1, 1)).days - .5 + 2451545 - data['epoch_jd_tcb']
         forecasts[day] = {key: round(velocity(t, m), 2) for key, m in models.items()}
-    return dict(ESA_days=round(esa['period'], 1), blind_days=round(sky['period'], 1),
-                blind_e=round(sky['eccentricity'], 3), blind_a0_mas=round(sky['semi_major_axis'], 3),
-                sky_chi2=round(chi, 2), delta_BIC=round(bic), ESA_dark_K=round(dark, 2),
+    return dict(fits=fits, transit_pair=pair, ESA_days=round(esa['period'], 1),
+                ESA_dark_K=round(dark, 2), scaled_error=round(err*sqrt(rv_chi/31), 1),
                 ESA_measured_K=round(k, 2), formal_error=round(err, 2), rv_chi2=round(rv_chi, 2),
                 joint_ratio=round(joint['K_dark']/joint['K'], 3), forecast_kms=forecasts), models
 
@@ -171,4 +195,4 @@ if __name__ == '__main__':
     print(json.dumps(result, indent=2))
     if result != data.get('reference'):
         raise SystemExit('Mismatch against reference calculations')
-    print('PASS | 76 transits, 33 velocities, two forecast dates | zero drift')
+    print('PASS | 76/75/74 transits, 33 velocities, two forecast dates | zero drift')

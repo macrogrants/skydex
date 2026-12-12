@@ -739,13 +739,45 @@
     "2028-08-15"
   ],
   "reference": {
+    "fits": {
+      "blind": {
+        "n": 76,
+        "days": 1719.8,
+        "chi2": 86.51,
+        "dof": 64,
+        "e": 0.125,
+        "a0_mas": 1.038,
+        "delta_BIC": 245
+      },
+      "drop_one": {
+        "n": 75,
+        "days": 1885.1,
+        "chi2": 52.36,
+        "dof": 63,
+        "e": 0.18,
+        "a0_mas": 1.12,
+        "delta_BIC": 278
+      },
+      "clip_both": {
+        "n": 74,
+        "days": 1873.4,
+        "chi2": 43.58,
+        "dof": 62,
+        "e": 0.176,
+        "a0_mas": 1.112,
+        "delta_BIC": 288
+      }
+    },
+    "transit_pair": {
+      "day": -944.714,
+      "sigma": 4.87,
+      "minutes": 106.6,
+      "difference_mas": 0.24,
+      "difference_sigma": 4.4
+    },
     "ESA_days": 1961.6,
-    "blind_days": 1719.8,
-    "blind_e": 0.125,
-    "blind_a0_mas": 1.038,
-    "sky_chi2": 86.51,
-    "delta_BIC": 245,
     "ESA_dark_K": 11.51,
+    "scaled_error": 1.5,
     "ESA_measured_K": 12.12,
     "formal_error": 1.04,
     "rv_chi2": 63.57,
@@ -754,12 +786,16 @@
       "2027-08-01": {
         "joint": 47.78,
         "ESA": 48.4,
-        "blind": 48.99
+        "blind": 48.99,
+        "drop_one": 51.46,
+        "clip_both": 51.63
       },
       "2028-08-15": {
         "joint": 32.35,
         "ESA": 47.99,
-        "blind": 31.49
+        "blind": 31.49,
+        "drop_one": 42.27,
+        "clip_both": 41.17
       }
     }
   }
