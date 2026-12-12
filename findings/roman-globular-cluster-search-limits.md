@@ -40,8 +40,8 @@ summary_rows:
   dim: 'conservative sigma is the larger of Poisson and offset-centre scatter; limits exclude clusters lost on the bright galaxy body inside about 10 kpc'
 credit:
   observed_by: 'Nancy Grace Roman Space Telescope Wide Field Instrument, commissioning programs 1089, 1020 and 1049; data processed and served by the Roman Science Operations Center at STScI (MAST). Galaxy distances: 50MGC host table (NED-D and CF3-Z methods, as labelled per target in the text); known-object positions: SIMBAD (Harvard mirror TAP).'
-  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products'
-  found_by: '@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)'
+  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products'
+  found_by: '@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)'
 data:
   survey: Roman Space Telescope WFI commissioning data, programs 1089, 1020 and 1049
   release: First public commissioning release (bucket listing of 2026-12-09)
