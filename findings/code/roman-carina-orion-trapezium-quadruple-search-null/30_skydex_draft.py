@@ -200,7 +200,7 @@ files = []
 for f in sorted(os.listdir(CO)): files.append(dict(path=C + f, label=LAB.get(f, "Library" if not f[:2].isdigit() else "Pipeline step")))
 for f in sorted(os.listdir(AT)): files.append(dict(path=C + f, label=LAB.get(f, "Supporting table")))
 fm = dict(
-    id=ID, name="No Trapezium-type quadruple star in Roman's Carina and Orion images: null result",
+    id=ID, name="No Trapezium-type quadruple star in Roman's Carina and Orion images: a controlled Gaia search",
     batch_count=cf["carina"]["n_S2_in_image"] + cf["orion"]["n_S2_in_image"],
     short_description="No isolated co-moving four-star Trapezium among %s Gaia stars in Roman's Carina and Orion images" % N["batch"],
     claim=("No Trapezium-type (non-hierarchical) four-star group is found in the Roman imagery searched. A blind Gaia DR3 search of the Roman Carina Nebula Complex release image "

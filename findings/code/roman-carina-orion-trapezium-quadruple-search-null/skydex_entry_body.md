@@ -1,5 +1,5 @@
 ## Evidence
-This is a null result with stated sensitivity. Nothing here is a detection, and nothing is called a candidate.
+This is a non-detection with stated sensitivity. Nothing here is a detection, and nothing is called a candidate.
 
 - **What was looked for.** Four stars with comparable mutual separations (a Trapezium-type, non-hierarchical arrangement) that share one distance and motion and stand apart from other co-moving stars, inside Roman Space Telescope imagery. Such systems are of interest as test cases for four-body dynamics. The search is astrometric: Gaia DR3 supplies the parallaxes and proper motions, and the Roman images define the footprint and show the stars.
 - **Result.** No quartet passes in the Roman Carina Nebula Complex release image or in the Roman program 1083 Orion field. The number of co-moving groups is what scrambled catalogues of the same stars give, so the co-moving groups that do exist are what cluster members produce by chance. Where real and control counts differ is stated under the table.
@@ -109,4 +109,4 @@ The fallback search of 14 planned deep fields of the Roman Galactic Plane Survey
 `bash findings/code/@@ID@@/run_all.sh` from a directory holding the scripts lists and runs every step in order: release image and its WCS, Gaia download, search, controls, injections, catalogued systems, audit, plates, the Orion field, the fallback, and this entry (`30_skydex_draft.py`). Python 3.12 with numpy, scipy, pandas, astropy, asdf, roman_datamodels, requests, matplotlib and Pillow. The inputs are the public products named in `data_inputs`; the exact queries are in `query_log.md`.
 
 ## Corrections
-None yet.
+- 2026-12-12: title reworded (it ended ": null result"); no change to the content.
