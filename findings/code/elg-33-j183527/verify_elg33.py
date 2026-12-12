@@ -200,7 +200,7 @@ def main():
         for (x0, x1, y0, y1) in [(cx-arm, cx-gap, cy, cy), (cx+gap, cx+arm, cy, cy), (cx, cx, cy-arm, cy-gap), (cx, cx, cy+gap, cy+arm)]:
             ax.plot([x0, x1], [y0, y1], color="#facc15", lw=1.6, alpha=0.9)
     ax.set_xticks([]); ax.set_yticks([])
-    ax.set_title('A. Pan-STARRS1 DR1 irg (40" · Ophiuchus, d = 120.6 pc)\nElectric-Blue Massive WD (G = 19.10 · nearest nb 6.6")', fontsize=9.0, fontweight="bold")
+    ax.set_title('A. Pan-STARRS1 DR1 irg (40" · Ophiuchus, d = 120.6 pc)\nElectric-Blue Massive WD (G = 19.10 · nearest nb 3.6")', fontsize=9.0, fontweight="bold")
 
     # Panel B: Blind Raw 981-CCD Periodogram + Split-Half Box
     ax = fig.add_subplot(gs[0, 1])
