@@ -109,8 +109,8 @@ reproduce:
   data_inputs: Roman WFI Level-2 grism/prism cal.asdf and Level-4 catalogues of programs 1088, 1084, 1089 (STScI public bucket, stpubdata/roman/public); PFAC master catalogue from program 1084 (project work/highz, read-only copy); DESI DR1 field redshifts in PFAC (project table)
 credit:
   observed_by: 'Nancy Grace Roman Space Telescope Wide Field Instrument, commissioning program 1088 CAR-919 Dithered Grism Opportunity CAR (PI James Rhoads) and 1084 CAR-917 PFAC Deep Field (PI Thomas Barclay), processed and served by the Roman Science Operations Center at STScI (MAST)'
-  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products'
-  found_by: '@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)'
+  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products'
+  found_by: '@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)'
 data:
   survey: Roman Space Telescope WFI commissioning data, programs 1088 and 1084
   release: First public Roman commissioning release; bucket listing of 2026-12-12
