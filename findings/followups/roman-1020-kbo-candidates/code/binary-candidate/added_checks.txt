@@ -1,0 +1,75 @@
+O  ORIENTATION. 28 exposures of 1020_1024_r156_S5_003, all on detector WFI06.
+   position angle of the detector +y axis (east of north): 50.75 to 51.04 deg; of the +x axis: 322.39 to 322.67 deg
+   dither 1: x 1505-1552, y 3338-3368, +y axis at PA 51.04; 6 fitted exposures (S/N >= 8), free two-source fit: separation median 0.189 arcsec, PA median 167 deg
+   dither 2: x 3397-3445, y 3300-3330, +y axis at PA 50.82; 7 fitted exposures (S/N >= 8), free two-source fit: separation median 0.183 arcsec, PA median 167 deg
+   dither 3: x 3414-3462, y 1321-1352, +y axis at PA 50.76; 7 fitted exposures (S/N >= 8), free two-source fit: separation median 0.187 arcsec, PA median 164 deg
+   dither 4: x 1511-1558, y 1364-1394, +y axis at PA 50.98; 7 fitted exposures (S/N >= 8), free two-source fit: separation median 0.187 arcsec, PA median 164 deg
+   -> the four positions differ by offsets (about 1956 px in x, 2046 px in y) and by pixel phase, not by orientation (spread of the +y axis 0.29 deg).
+   pair axis in the detector frame: 116 deg from the +y axis, 25 deg from the +x axis (mod 180); pixel phases of the target cover x 0.01-0.99, y 0.02-1.00
+   per-exposure free fits, all 27 exposures: separation median 0.187 arcsec (16-84%: 0.169-0.200), PA median 167 deg (16-84%: 163-171)
+
+S  STAR TEST. Target, 14 test exposures: common offset 0.197 arcsec at PA 168, summed gain 8650, G = gain / sum(S/N^2) = 0.0958; per exposure gain/(S/N)^2 median 0.0910; S/N 20-105
+   221 exposure-detector files; 101 skipped for fewer than 2 usable reference stars
+   test sources chosen: 60; with >= 8 test exposures of S/N >= 8: 33 (354 star-exposures; S/N median 67, range 19-157; catalogue flux ratio to the target 0.64-1.30)
+   G of the sources: median 0.0045, 90th percentile 0.0149, maximum 0.0393; the target 0.0958 (21 times the median, 2.4 times the maximum)
+   single-source chi-square per pixel of the sources: median 2.04, maximum 7.20; the target 9.57
+   (c) G >= half the target's: 0 of 33;  (a) common separation >= 0.10 arcsec: 5;  (b) filters agree (all but at most one): 0;  all three = splits like the candidate: 0 of 33
+   per exposure: star-exposures with gain/(S/N)^2 >= half the target's median (0.0455): 9 of 354; with a free-fit separation >= 0.10 arcsec: 192
+   sources whose median S/N is at least half the target's median (89): 32; of these G >= half the target's: 0; largest G 0.0393
+   WFI06 subset (the target's detector): 4 sources; G median 0.0099, maximum 0.0170; splitting like the candidate: 0
+   -> no single point source splits like the candidate
+   positive control (source + copy at 0.197 arcsec, PA 168): 33 artificial pairs; recovered within 0.05 arcsec and 20 deg: 33 (100%); separation median 0.183 (16-84%: 0.170-0.183), PA median 167; G median 0.1406; single-source chi-square per pixel median 10.94 -> two sources 2.51
+   mid  only06  nexp  nfilt  nfilt_agree  sn_med  ratio_test   sep      pa      G  chi1_pix  chi2_pix  splits  pair_sep  pair_pa  pair_recovered
+162752   False    13      7            5  55.612       0.922 0.144  16.699  0.039     2.750     1.287   False     0.181  171.254            True
+ 24690    True     9      7            1  42.122       0.639 0.088 128.660  0.017     1.231     0.994   False     0.183  167.005            True
+ 34807   False     9      6            4  73.301       1.177 0.088  51.340  0.016     2.617     1.575   False     0.183  167.005            True
+ 23301    True     8      6            4 102.466       1.296 0.111 150.255  0.015     3.676     1.691   False     0.183  167.005            True
+ 93663   False    10      7            2  86.319       1.157 0.088 141.340  0.013     3.348     2.698   False     0.183  167.005            True
+ 48105   False    12      7            3  98.034       1.159 0.097  45.000  0.012     2.925     2.233   False     0.183  167.005            True
+ 19026   False     9      5            2  67.273       0.855 0.080  59.036  0.011     2.017     1.934   False     0.167  170.538            True
+ 60656   False    11      7            1  56.710       0.839 0.088 128.660  0.009     1.939     1.611   False     0.167  170.538            True
+ 42376   False    10      5            2  58.637       0.976 0.080 120.964  0.007     1.961     1.870   False     0.181  171.254            True
+ 52513   False    14      7            2  69.058       1.019 0.088  51.340  0.007     2.196     1.722   False     0.183  167.005            True
+ 32391   False     9      6            2  78.179       0.980 0.107 129.806  0.007     2.459     1.571   False     0.170  165.964            True
+ 17818   False     8      6            1  57.429       0.949 0.074  68.199  0.006     1.592     1.501   False     0.183  167.005            True
+ 60328   False    11      7            3  61.653       0.985 0.092  26.565  0.006     2.047     1.472   False     0.183  167.005            True
+ 63567   False    10      7            3  64.212       0.841 0.097 135.000  0.006     1.985     1.757   False     0.183  167.005            True
+ 43064   False     8      4            1  74.028       1.001 0.069 126.870  0.005     3.325     2.643   False     0.181  171.254            True
+ 11036   False    11      7            3  74.151       1.083 0.097 135.000  0.005     2.040     1.924   False     0.183  167.005            True
+ 24018    True     9      7            0  74.173       1.174 0.061  63.435  0.004     2.539     1.959   False     0.183  167.005            True
+ 60273   False    14      7            3  67.039       1.091 0.069 126.870  0.004     1.964     2.094   False     0.183  167.005            True
+ 18111   False     9      5            0  51.776       0.907 0.099 146.310  0.004     1.084     1.081   False     0.183  167.005            True
+ 69249   False     9      5            1  59.643       0.931 0.074 158.199  0.004     1.877     1.752   False     0.183  167.005            True
+ 52017   False    14      7            4  68.562       1.117 0.107 140.194  0.003     1.831     1.757   False     0.183  167.005            True
+ 49525   False    14      7            4  62.391       0.857 0.107  39.806  0.003     1.543     1.329   False     0.167  170.538            True
+ 49180   False    14      7            2  53.659       0.847 0.088  38.660  0.003     1.311     1.178   False     0.167  170.538            True
+ 17992   False     9      5            1  60.284       0.961 0.074  68.199  0.003     2.229     1.669   False     0.183  167.005            True
+ 60004   False    14      7            2  74.702       1.145 0.069 143.130  0.003     2.106     2.009   False     0.183  167.005            True
+ 48866   False    13      7            2  61.088       1.084 0.088  51.340  0.003     1.871     1.799   False     0.181  171.254            True
+ 11193   False    11      7            4  77.726       1.008 0.057 165.964  0.003     2.373     2.254   False     0.183  167.005            True
+ 24122    True     9      7            3  92.140       1.246 0.050  33.690  0.002     3.276     3.171   False     0.170  165.964            True
+ 11294   False     9      7            1  53.989       0.846 0.055   0.000  0.002     1.220     1.144   False     0.170  165.964            True
+ 52377   False    14      7            1  63.899       0.963 0.043  71.565  0.002     1.359     1.320   False     0.170  165.964            True
+ 49056   False    11      7            2  76.457       1.051 0.031  63.435  0.001     1.821     1.821   False     0.170  165.964            True
+ 45327   False     8      4            2  86.942       1.044 0.028   0.000  0.000     7.204     7.261   False     0.174  161.565            True
+ 61001   False    11      7            0  75.899       0.938 0.028  90.000 -0.001     2.245     2.244   False     0.183  167.005            True
+
+W  WAVELENGTH. Per-filter median of the per-exposure free separations, both halves (14 values):
+    half filt  lam_um  psf_fwhm  n  sep_median  pa_median  sep_over_fwhm
+held out f062    0.62     0.178  1       0.183    167.005          1.030
+main fit f062    0.62     0.178  2       0.184    167.076          1.032
+held out f087    0.87     0.189  1       0.183    167.005          0.972
+main fit f087    0.87     0.189  3       0.197    164.055          1.044
+held out f106    1.06     0.195  3       0.193    175.236          0.990
+main fit f106    1.06     0.195  1       0.208    172.405          1.067
+held out f129    1.29     0.178  1       0.183    167.005          1.028
+main fit f129    1.29     0.178  3       0.194    164.055          1.090
+held out f158    1.58     0.215  3       0.183    167.005          0.852
+main fit f158    1.58     0.215  1       0.187    162.897          0.869
+held out f184    1.84     0.214  2       0.189    169.580          0.883
+main fit f184    1.84     0.214  2       0.182    169.221          0.851
+held out f213    2.13     0.237  2       0.175    154.099          0.740
+main fit f213    2.13     0.237  2       0.163     80.008          0.687
+   star PSF model FWHM (azimuthal average on the 0.055 arcsec grid, pixel response and resampling included): 0.178 arcsec at F062 to 0.237 at F213 (factor 1.33; wavelength factor 3.44); log-log slope of FWHM on wavelength 0.21 +- 0.04
+   separation: F062 0.184, F213 0.169 arcsec (ratio 0.92); log-log slope on wavelength -0.056 +- 0.036 (real pair 0, diffraction feature 1); on PSF FWHM -0.290 +- 0.134 (feature scaling with the PSF width 1)
+   separation / PSF FWHM runs from 1.03 (F062) to 0.71 (F213)
