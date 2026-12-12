@@ -1,0 +1,36 @@
+Known-object checks for the candidate at RA 263.570746, Dec +73.300260 (ICRS), radius 10 arcsec unless stated.
+Queries made 2026-12-12 00:47 to 01:00 UTC with a generic client name; scripts 08_checks.py and code/skydex/match.py.
+
+CHECKED
+- NED (TAP, objdir cone): 1 object, WISEA J173416.72+731801.4 at 263.569697 +73.300392 (1.2 arcsec from the galaxy centroid),
+  no type, no redshift. No lens or lens candidate listed.
+  Canary on the same path: the COSMOS lens position 150.15931 +2.69256 returned 19 objects.
+- lenscat (GitHub compilation, 32,838 entries; references include Huang et al. 1,535 entries, Storfer et al. 3,578, SuGOHI/HSC,
+  SLACS, SL2S, Faure et al. 2008, the Master Lens Database export): nearest entry RXC J1730.4+7422 at 66.5 arcmin; none within 10 arcsec.
+  Canary: the same file supplied the COSMOS lenses used for the recovery test (124 entries inside the COSMOS search area).
+- Huang et al. 2021 (DESI Legacy Surveys lens candidates, VizieR J/ApJ/909/27, IDIA mirror): no entry within 3 degrees;
+  nearest DESI-248.5498+70.9303 at 5.17 degrees (a 10-degree cone returned 6 rows, so the query path works).
+- Huang et al. 2020 (DECaLS, VizieR J/ApJ/894/78): no entry within 10 degrees (southern footprint).
+- Skydex index (macrogrants/skydex at commit 133d6f9c, built 2026-12-12 00:27 UTC, 478 findings): match.py, 10 arcsec, 0 matches;
+  entries of program 1084 are supernova, transient and brown-dwarf candidates only; the three existing lens-candidate entries
+  (roman-j162850-750754, roman-wfi-lens-candidates-hendrik, euclid-dr1-lens-candidates) and the null result roman-1020-lens-search-null
+  are in other fields.
+- Photometric redshift: VizieR VII/292 (Duncan 2022, Legacy Surveys DR8) object 8001648005002298 at 0.02 arcsec, type DEV,
+  zphot 0.775 +- 0.065, with both catalogue quality flags unset (fclean 0, fqual 0), so the value is indicative only.
+  Canary: 265.418011 +73.001057 returned its catalogue row.
+- Skydex checker (scripts/check_finding.py of the index repository, online mode, 2026-12-12 about 01:25 UTC, coordinates only):
+  internal dedup clear (0 matches in 478 findings); NED returns the galaxy (WISEA J173416.72+731801.4 at 1.2 arcsec);
+  Gaia DR3 match reported: 1652357034979242624 (G = 20.60) at 5.3 arcsec; taken as the nearest, neither the galaxy nor the compact object 2.2 arcsec
+  east is a Gaia source (not queried separately); AAVSO VSX 0 within 20 arcsec; ALeRCE/ZTF 0 alert objects within 15 arcsec; SIMBAD unavailable (HTTP 404).
+
+NOT CHECKED
+- SIMBAD: not checked. The CDS TAP service returned HTTP 404 ("Page unavailable") under both host names, the Harvard mirror
+  and the CDS X-Match service did not answer (2026-12-12). SIMBAD answered once on 2026-12-11 for the canary only.
+- Master Lens Database / SLED, queried directly: not checked (HTTP 403 or unreachable); only through the export inside lenscat.
+- Storfer et al. 2024, queried directly: not checked (not found on the VizieR mirror under J/ApJS/274/16); only through lenscat.
+- Euclid Q1 strong-lens catalogue: not checked. The position is about 7.6 degrees from the centre of the Euclid Deep Field North,
+  outside the Q1 area.
+- SuGOHI (HSC) and COWLS (COSMOS-Web): no coverage at this declination; not queried beyond lenscat.
+- Legacy Surveys DR9/DR10 photometric redshift (NOIRLab Data Lab TAP): not checked, the service returned an error.
+- Literature search by position (ADS, arXiv): not done.
+- Transient Name Server: not relevant (the features are in four filters and in stacks of different visits); not queried.
