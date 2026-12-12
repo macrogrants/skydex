@@ -1,0 +1,170 @@
+1. PHOTOMETRY SIDE BY SIDE (per cent change against the first date of the filter; 0.2 and 0.4 arcsec: transient search; 0.3 arcsec: this search)
+filt       date  n_exp_transient_search   flux02   flux04  pct02  pct04  flux03_this_search  pct03_this_search
+f087 2026-10-14                       6  3947.23  5133.96   0.00   0.00             3892.24               0.00
+f087 2026-12-06                       3  5063.47  6294.29  28.28  22.60             4892.57              25.70
+f106 2026-10-10                       6  5570.00  7259.23   0.00   0.00                 NaN                NaN
+f106 2026-10-17                       2  5642.03  7297.67   1.29   0.53                 NaN                NaN
+f106 2026-12-01                       2  6629.23  8379.22  19.02  15.43                 NaN                NaN
+f129 2026-10-03                       6  6750.43  8759.16   0.00   0.00             6670.23               0.00
+f129 2026-10-07                       6  6789.52  8774.78   0.58   0.18             6678.30               0.12
+f129 2026-11-06                       6  7124.87  9031.76   5.55   3.11             6835.28               2.47
+f129 2026-12-01                       2  7399.89  9339.05   9.62   6.62             7208.99               8.08
+f158 2026-10-01                      18  8661.66 10810.69   0.00   0.00                 NaN                NaN
+f158 2026-10-05                      15  8724.17 10967.65   0.72   1.45                 NaN                NaN
+f158 2026-10-07                       6  8662.49 10878.19   0.01   0.62                 NaN                NaN
+f158 2026-10-10                      10  8715.75 10886.09   0.62   0.70                 NaN                NaN
+f158 2026-10-14                      14  8813.18 11081.11   1.75   2.50                 NaN                NaN
+f158 2026-10-29                      12  8848.74 11107.17   2.16   2.74                 NaN                NaN
+f158 2026-11-06                       4  9001.45 11330.27   3.92   4.81                 NaN                NaN
+f158 2026-12-01                       7  9221.33 11431.17   6.46   5.74                 NaN                NaN
+f158 2026-12-07                       6  9273.90 11524.83   7.07   6.61                 NaN                NaN
+f184 2026-10-01                       6 10406.86 12584.52   0.00   0.00                 NaN                NaN
+f184 2026-10-03                       6 10353.44 12505.89  -0.51  -0.62                 NaN                NaN
+f184 2026-10-07                       6 10330.93 12494.85  -0.73  -0.71                 NaN                NaN
+f184 2026-10-10                       6 10306.64 12467.35  -0.96  -0.93                 NaN                NaN
+f184 2026-10-14                       6 10453.60 12768.07   0.45   1.46                 NaN                NaN
+f184 2026-10-29                       6 10463.61 12754.27   0.55   1.35                 NaN                NaN
+f184 2026-11-06                       6 10697.55 13000.16   2.79   3.30                 NaN                NaN
+f184 2026-12-01                       9 10705.29 12905.74   2.87   2.55                 NaN                NaN
+
+2. calibration floor: empirical (date-to-date scatter of the four baseline dates of F158 and F184, larger of the two): 0.41 per cent (0.2 arcsec), 0.59 per cent (0.4 arcsec); conservative: 2 per cent
+
+   gained light (date minus baseline, corrected to total for a point source, nJy), 0.4-arcsec aperture:
+                   d_total            err_total          
+floor           2 per cent empirical 2 per cent empirical
+filt date                                                
+f087 2026-12-06     1303.0    1303.0      205.0     109.0
+f106 2026-10-17       43.0      43.0      233.0      78.0
+     2026-12-01     1254.0    1254.0      265.0     119.0
+f129 2026-11-06      296.0     295.0      284.0      94.0
+     2026-12-01      641.0     640.0      382.0     267.0
+f158 2026-10-14      220.0     228.0      350.0      92.0
+     2026-10-29      249.0     257.0      348.0      87.0
+     2026-11-06      499.0     507.0      363.0     124.0
+     2026-12-01      612.0     620.0      355.0      94.0
+     2026-12-07      717.0     725.0      363.0     116.0
+f184 2026-10-14      295.0     300.0      414.0     109.0
+     2026-10-29      279.0     284.0      420.0     131.0
+     2026-11-06      562.0     568.0      426.0     138.0
+     2026-12-01      453.0     459.0      420.0     123.0
+
+3. MODELS fitted to the 26 per-date fluxes of 5 filters (free host level per filter)
+
+   aperture 0.4 arcsec, calibration floor: empirical
+                                                                  model  chi2  dof    T_rest  T_rest_lo68  T_rest_hi68  T_rest_lo95  T_rest_hi95  L_bb_12_01    t0_mjd  rise_index  T_rest_11_06  T_rest_12_01  peak_absmag_B  days_last_f087_minus_peak
+                                                   constant (no change) 384.7   21       NaN          NaN          NaN          NaN          NaN         NaN       NaN         NaN           NaN           NaN            NaN                        NaN
+                        blackbody, constant temperature, power-law rise 27.28   17 1.897e+04    1.506e+04     2.39e+04    1.341e+04     4.78e+04    5.62e+43  6.13e+04        1.25           NaN           NaN            NaN                        NaN
+blackbody, temperature changing between 11-06 and 12-01 (rise as above) 23.15   15 1.065e+04          NaN          NaN          NaN          NaN         NaN       NaN         NaN          5323     1.065e+04            NaN                        NaN
+                                             SN Ia (Hsiao) at z = 0.690 25.58   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN         -19.25                      12.55
+                                             SN Ia (Hsiao) at z = 0.623 25.42   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN         -19.11                      12.54
+                                             SN Ia (Hsiao) at z = 0.757 27.39   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN         -19.41                      12.56
+                                          SN Ib/c (Nugent) at z = 0.690 60.62   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.53                      8.553
+                                          SN Ib/c (Nugent) at z = 0.623 62.03   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.29                      1.543
+                                          SN Ib/c (Nugent) at z = 0.757 66.39   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN          -18.7                      9.563
+                                broad-lined SN Ic (Nugent) at z = 0.690 72.38   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.58                      14.55
+                                broad-lined SN Ic (Nugent) at z = 0.623 72.32   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.41                      15.54
+                                broad-lined SN Ic (Nugent) at z = 0.757 71.35   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.75                      13.56
+                                          SN II-P (Nugent) at z = 0.690 81.16   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.63                      23.55
+                                          SN II-P (Nugent) at z = 0.623 85.99   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.38                      24.54
+                                          SN II-P (Nugent) at z = 0.757 88.74   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.79                      23.56
+                                          SN II-L (Nugent) at z = 0.690  86.6   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.08                      23.55
+                                          SN II-L (Nugent) at z = 0.623 94.43   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.83                      24.54
+                                          SN II-L (Nugent) at z = 0.757 92.33   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.24                      23.56
+                                           SN IIn (Nugent) at z = 0.690 43.06   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN            -19                      7.553
+                                           SN IIn (Nugent) at z = 0.623 42.08   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.83                      8.543
+                                           SN IIn (Nugent) at z = 0.757 44.22   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.15                      6.563
+   Monte Carlo (noise and redshift error): T_rest 17962 (14211 to 24494) K; L_bb 4.53e+43 (2.33e+43 to 9.85e+43) erg/s; hot edge of the grid inside the 95 per cent range: False
+
+   aperture 0.4 arcsec, calibration floor: 2 per cent
+                                                                  model  chi2  dof    T_rest  T_rest_lo68  T_rest_hi68  T_rest_lo95  T_rest_hi95  L_bb_12_01    t0_mjd  rise_index  T_rest_11_06  T_rest_12_01  peak_absmag_B  days_last_f087_minus_peak
+                                                   constant (no change) 84.75   21       NaN          NaN          NaN          NaN          NaN         NaN       NaN         NaN           NaN           NaN            NaN                        NaN
+                        blackbody, constant temperature, power-law rise 4.103   17 1.506e+04    1.195e+04     4.78e+04         9485    1.352e+05    2.63e+43 6.133e+04        0.75           NaN           NaN            NaN                        NaN
+blackbody, temperature changing between 11-06 and 12-01 (rise as above) 3.857   15 2.129e+04          NaN          NaN          NaN          NaN         NaN       NaN         NaN     1.073e+05     2.129e+04            NaN                        NaN
+                                             SN Ia (Hsiao) at z = 0.690 3.012   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN         -19.26                      12.55
+                                             SN Ia (Hsiao) at z = 0.623  2.94   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN         -19.11                      12.54
+                                             SN Ia (Hsiao) at z = 0.757 3.419   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN         -19.42                      12.56
+                                          SN Ib/c (Nugent) at z = 0.690 10.08   19       NaN          NaN          NaN          NaN          NaN         NaN 6.136e+04         NaN           NaN           NaN         -18.93                     -9.447
+                                          SN Ib/c (Nugent) at z = 0.623 9.716   19       NaN          NaN          NaN          NaN          NaN         NaN 6.136e+04         NaN           NaN           NaN          -18.7                     -14.46
+                                          SN Ib/c (Nugent) at z = 0.757 10.69   19       NaN          NaN          NaN          NaN          NaN         NaN 6.136e+04         NaN           NaN           NaN         -19.15                     -10.44
+                                broad-lined SN Ic (Nugent) at z = 0.690 11.69   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.71                      14.55
+                                broad-lined SN Ic (Nugent) at z = 0.623 11.49   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.55                      15.54
+                                broad-lined SN Ic (Nugent) at z = 0.757 11.83   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.87                      13.56
+                                          SN II-P (Nugent) at z = 0.690 13.93   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.77                      23.55
+                                          SN II-P (Nugent) at z = 0.623 14.74   19       NaN          NaN          NaN          NaN          NaN         NaN 6.136e+04         NaN           NaN           NaN         -18.55                      0.543
+                                          SN II-P (Nugent) at z = 0.757 15.03   19       NaN          NaN          NaN          NaN          NaN         NaN 6.136e+04         NaN           NaN           NaN          -18.9                      1.563
+                                          SN II-L (Nugent) at z = 0.690 14.52   19       NaN          NaN          NaN          NaN          NaN         NaN 6.136e+04         NaN           NaN           NaN         -18.78                      1.553
+                                          SN II-L (Nugent) at z = 0.623 15.17   19       NaN          NaN          NaN          NaN          NaN         NaN 6.136e+04         NaN           NaN           NaN         -18.54                      2.543
+                                          SN II-L (Nugent) at z = 0.757 15.37   19       NaN          NaN          NaN          NaN          NaN         NaN 6.136e+04         NaN           NaN           NaN         -18.97                      1.563
+                                           SN IIn (Nugent) at z = 0.690  5.72   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.04                      7.553
+                                           SN IIn (Nugent) at z = 0.623 5.524   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.87                      8.543
+                                           SN IIn (Nugent) at z = 0.757 5.939   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.21                      8.563
+   Monte Carlo (noise and redshift error): T_rest 17802 (10757 to 48244) K; L_bb 3.98e+43 (1.46e+43 to 6.14e+44) erg/s; hot edge of the grid inside the 95 per cent range: True
+
+   aperture 0.2 arcsec, calibration floor: empirical
+                                                                  model  chi2  dof    T_rest  T_rest_lo68  T_rest_hi68  T_rest_lo95  T_rest_hi95  L_bb_12_01    t0_mjd  rise_index  T_rest_11_06  T_rest_12_01  peak_absmag_B  days_last_f087_minus_peak
+                                                   constant (no change)   750   21       NaN          NaN          NaN          NaN          NaN         NaN       NaN         NaN           NaN           NaN            NaN                        NaN
+                        blackbody, constant temperature, power-law rise 19.48   17 1.341e+04    1.341e+04    1.506e+04    1.195e+04    1.897e+04    2.67e+43 6.132e+04        1.25           NaN           NaN            NaN                        NaN
+blackbody, temperature changing between 11-06 and 12-01 (rise as above) 17.85   15 2.129e+04          NaN          NaN          NaN          NaN         NaN       NaN         NaN     8.517e+04     2.129e+04            NaN                        NaN
+                                             SN Ia (Hsiao) at z = 0.690 23.28   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN         -19.41                      12.55
+                                             SN Ia (Hsiao) at z = 0.623 22.32   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN         -19.27                      12.54
+                                             SN Ia (Hsiao) at z = 0.757 23.95   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN         -19.57                      12.56
+                                          SN Ib/c (Nugent) at z = 0.690 65.61   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.73                      10.55
+                                          SN Ib/c (Nugent) at z = 0.623 69.29   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.49                      3.543
+                                          SN Ib/c (Nugent) at z = 0.757 71.11   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN          -18.9                      9.563
+                                broad-lined SN Ic (Nugent) at z = 0.690 68.58   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.82                      14.55
+                                broad-lined SN Ic (Nugent) at z = 0.623 69.38   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN          -18.6                      13.54
+                                broad-lined SN Ic (Nugent) at z = 0.757 68.29   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.99                      13.56
+                                          SN II-P (Nugent) at z = 0.690 86.95   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.87                      23.55
+                                          SN II-P (Nugent) at z = 0.623 98.02   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.62                      24.54
+                                          SN II-P (Nugent) at z = 0.757 98.04   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.03                      23.56
+                                          SN II-L (Nugent) at z = 0.690 96.02   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.32                      23.55
+                                          SN II-L (Nugent) at z = 0.623 112.7   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.06                      24.54
+                                          SN II-L (Nugent) at z = 0.757   104   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.48                      23.56
+                                           SN IIn (Nugent) at z = 0.690 32.42   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN          -19.2                      9.553
+                                           SN IIn (Nugent) at z = 0.623 31.37   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.02                      8.543
+                                           SN IIn (Nugent) at z = 0.757 32.72   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.35                      8.563
+   Monte Carlo (noise and redshift error): T_rest 13550 (12003 to 15747) K; L_bb 2.78e+43 (1.92e+43 to 4.19e+43) erg/s; hot edge of the grid inside the 95 per cent range: False
+
+   aperture 0.2 arcsec, calibration floor: 2 per cent
+                                                                  model  chi2  dof    T_rest  T_rest_lo68  T_rest_hi68  T_rest_lo95  T_rest_hi95  L_bb_12_01    t0_mjd  rise_index  T_rest_11_06  T_rest_12_01  peak_absmag_B  days_last_f087_minus_peak
+                                                   constant (no change)   125   21       NaN          NaN          NaN          NaN          NaN         NaN       NaN         NaN           NaN           NaN            NaN                        NaN
+                        blackbody, constant temperature, power-law rise 2.349   17 1.341e+04    1.065e+04    2.129e+04         8450    1.352e+05   2.521e+43 6.132e+04           1           NaN           NaN            NaN                        NaN
+blackbody, temperature changing between 11-06 and 12-01 (rise as above) 1.996   15 2.129e+04          NaN          NaN          NaN          NaN         NaN       NaN         NaN     1.352e+05     2.129e+04            NaN                        NaN
+                                             SN Ia (Hsiao) at z = 0.690 2.288   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN          -19.4                      12.55
+                                             SN Ia (Hsiao) at z = 0.623 2.053   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN         -19.25                      12.54
+                                             SN Ia (Hsiao) at z = 0.757 2.431   19       NaN          NaN          NaN          NaN          NaN         NaN 6.137e+04         NaN           NaN           NaN         -19.53                      10.56
+                                          SN Ib/c (Nugent) at z = 0.690 9.109   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.74                      8.553
+                                          SN Ib/c (Nugent) at z = 0.623 9.255   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.51                      3.543
+                                          SN Ib/c (Nugent) at z = 0.757 10.71   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.93                      9.563
+                                broad-lined SN Ic (Nugent) at z = 0.690 9.067   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.93                      14.55
+                                broad-lined SN Ic (Nugent) at z = 0.623 7.846   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.71                      13.54
+                                broad-lined SN Ic (Nugent) at z = 0.757 9.672   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.09                      13.56
+                                          SN II-P (Nugent) at z = 0.690 11.32   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN            -19                      21.55
+                                          SN II-P (Nugent) at z = 0.623  13.1   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -18.76                      22.54
+                                          SN II-P (Nugent) at z = 0.757 13.73   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.16                      21.56
+                                          SN II-L (Nugent) at z = 0.690 13.03   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.46                      23.55
+                                          SN II-L (Nugent) at z = 0.623 14.19   19       NaN          NaN          NaN          NaN          NaN         NaN 6.136e+04         NaN           NaN           NaN         -18.74                      2.543
+                                          SN II-L (Nugent) at z = 0.757 15.08   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.61                      23.56
+                                           SN IIn (Nugent) at z = 0.690 2.841   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.21                      7.553
+                                           SN IIn (Nugent) at z = 0.623 2.686   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.04                      8.543
+                                           SN IIn (Nugent) at z = 0.757 2.957   19       NaN          NaN          NaN          NaN          NaN         NaN 6.134e+04         NaN           NaN           NaN         -19.38                      8.563
+   Monte Carlo (noise and redshift error): T_rest 13008 (9685 to 22242) K; L_bb 2.53e+43 (1.53e+43 to 8.70e+43) erg/s; hot edge of the grid inside the 95 per cent range: True
+
+   residuals of the two best models at the dates before 2026-11-06 that are not baseline (0.4 arcsec; flux minus model, in units of the error):
+floor              2 per cent                                     empirical                                
+model           SN Ia (Hsiao) blackbody, constant temperature SN Ia (Hsiao) blackbody, constant temperature
+filt date                                                                                                  
+f087 2026-10-14         -0.10                            0.15         -0.19                            0.36
+f106 2026-10-17          0.20                           -0.31          0.50                           -1.27
+f158 2026-10-14          0.59                            0.72          1.88                            1.42
+     2026-10-29          0.20                           -0.14          0.74                           -0.20
+f184 2026-10-14          0.68                            0.74          2.13                            1.76
+     2026-10-29          0.25                            0.04          0.65                            0.22
+   empirical, blackbody, constant temperature: sum of squared residuals of these 6 points 7.0; mean residual +0.38 sigma
+   empirical, SN Ia (Hsiao): sum of squared residuals of these 6 points 9.3; mean residual +0.95 sigma
+   2 per cent, blackbody, constant temperature: sum of squared residuals of these 6 points 1.2; mean residual +0.20 sigma
+   2 per cent, SN Ia (Hsiao): sum of squared residuals of these 6 points 1.0; mean residual +0.30 sigma
+
+4. gained light on 2026-12-01 (F087: 12-06), 0.4-arcsec aperture corrected to total
+   floor empirical: F_nu ~ nu^alpha with alpha = 1.24 (1.06 to 1.45; 68 per cent; 1982 of 2000 trials usable); nu L_nu at z = 0.69: f087 (rest 0.51 um) 9.42e+42, f106 (rest 0.63 um) 7.44e+42, f129 (rest 0.76 um) 3.11e+42, f158 (rest 0.93 um) 2.47e+42, f184 (rest 1.09 um) 1.57e+42 erg/s
+   floor 2 per cent: F_nu ~ nu^alpha with alpha = 0.74 (0.28 to 1.25; 68 per cent; 1559 of 2000 trials usable); nu L_nu at z = 0.69: f087 (rest 0.51 um) 9.42e+42, f106 (rest 0.63 um) 7.44e+42, f129 (rest 0.76 um) 3.12e+42, f158 (rest 0.93 um) 2.44e+42, f184 (rest 1.09 um) 1.55e+42 erg/s
