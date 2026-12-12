@@ -1,0 +1,276 @@
+Part A (companions of slow movers in Roman images): rules fixed 2026-12-11 ~21:20 UTC, before any stack or residual map was looked at.
+(Only one exposure of CT1 had been inspected, as an 11x11 pixel print-out to test the range reader.)
+
+Targets: every survivor of the mover agent's catalogue search except those it rejected at pixel level (185 tracks in programs 1020 and
+1049, including CT1 on both nights), in every exposure covering the linear track. Cut-outs 61x61 px.
+Per exposure: local background = median of the 20-30 px annulus; pixels with dq bit 0 (DO_NOT_USE) masked. Cut-outs are resampled to a
+north-up grid of 0.055 arcsec (bilinear) centred on the track position; one global shift per object (and per-exposure shifts when the
+exposure S/N >= 10) from cross-correlation with the PSF model, limited to +-0.11 arcsec.
+PSF model per exposure: median of the unit-flux stars of the same detector rows (half of the star list, 'set A'), convolved with the
+trail (rate x exposure time along the direction of motion). Fluxes per filter from the amplitude of that model.
+Stack: sum of w_k * image_k / sum of w_k * F_k, with w_k = F_filter / noise_k^2 (unit-flux primary). Residual = stack - a * model.
+Detection map: residual correlated with the model, in units of the primary flux; noise = robust scatter in annuli of radius.
+
+Statistic 1 (resolved companion): the highest S/N in the detection map at 0.15 <= r <= 3.0 arcsec.
+Statistic 2 (blended companion): Q = sum over r < 0.25 arcsec of (residual/noise)^2, noise from the 1.0-3.0 arcsec annulus of the residual.
+Controls: 'fake singles' = unit-flux stars of the other half of the star list ('set B'), trailed the same way, scaled to the target's
+flux, plus blank cut-outs displaced +-10 and +-20 arcsec along the target's track (same exposures, same weights); 30 per target.
+Thresholds: T1 and T2 are the values exceeded by 1 in 1000 of all fake singles pooled over targets (so < 0.2 false alarms expected over
+185 targets), but T1 is never set below 5.0.
+A companion CANDIDATE needs: statistic 1 > T1 (or statistic 2 > T2) in the full stack, AND in each of two independent halves of the
+exposures the detection map at the same position (within 0.11 arcsec) has S/N >= 3 with flux ratios agreeing within a factor 2
+(statistic 2: Q above the fake singles' 99th percentile in both halves). Halves: first and second half in time when the target moves
+more than 1 arcsec between them (so a background source cannot stay under it); otherwise two filter groups, and then the result can be
+no better than 'candidate needing a second epoch', since a background source would also pass. CT1 has two nights 26 d apart: a
+companion claim needs both nights.
+Injections: synthetic companions (set-B stars, trailed, scaled) added to the real stacks at separations 0.055, 0.11, 0.165, 0.22, 0.33,
+0.50, 1.0, 2.0 arcsec, magnitude differences 0 to 3 in steps of 0.5, 8 position angles; recovered if statistic 1 > T1 within 0.11 arcsec
+of the injected position (separations >= 0.165) or statistic 2 > T2 (separations < 0.165). The limit quoted for an object is the largest
+magnitude difference recovered in at least 50% of trials at each separation.
+Anything passing is then inspected at pixel level, checked for a static source at the same sky position in exposures where the target
+is elsewhere, and reported as a candidate only.
+
+AMENDMENT 1, 2026-12-11 ~21:40 UTC. Made after a first test run on CT1 only (both nights), which showed two defects of the method, not
+of the data: (a) in program 1049 the target moves < 0.5 arcsec against the sky within a visit, so background galaxies within 3 arcsec
+dominate statistic 1 in the target and in the fake singles alike (fake singles: median 9, maximum 42); (b) statistic 2 as first defined
+(stack-level residual) is biased against the target because the fake singles were built from stars with perfectly known centres while
+the target's centre comes from a track fit.
+Changes: (a) for program 1049 a static-sky template, built from the exposures of the other dates of that program at the same sky
+position and in the same filter, is subtracted from every target and blank image before anything else; (b) statistic 2 is now
+Q = sum over exposures of chi-square of the best single-PSF fit with free position (r < 0.3 arcsec) divided by the number of pixels;
+exposures with S/N >= 7 are registered individually by that fit, the others by the median shift; fake singles are displaced by offsets
+drawn from the target's own registration shifts and go through the same registration and fits. Blended-companion injections are made
+per exposure (separations 0.055-0.165 arcsec) and judged on Q; resolved ones (>= 0.165 arcsec) on statistic 1.
+Thresholds, halves, and the two-night requirement for CT1 are unchanged. Thresholds T1, T2 are computed separately for program 1049
+(template-subtracted) and program 1020, because their noise and background differ.
+The CT1 numbers seen in the test (not used to set anything): 12-08 peak S/N 4.4 at 1.99", 11-12 peak 8.3 at 2.79" (present in F158 only).
+
+AMENDMENT 2, 2026-12-11 ~22:00 UTC. Second test on CT1 only (template-subtracted): statistic 1 gave 2.8 (12-08) and 4.6 (11-12) against
+fake-single medians 4.1 and 4.6, i.e. nothing; statistic 2 gave Q = 1.46 (12-08) against fake singles 0.93-1.29. Before reading that as
+anything, a defect in the control was found: the fake singles are bright stars scaled down, so they carry no photon noise of their own,
+while the target's peak pixel (about 150 nJy above a 50 nJy sky in 60 s) has source photon noise equal to the background noise.
+Change: fake singles now get the source's own photon noise, variance(nJy^2) = 0.57 / t_exp * scale * signal, calibrated on the
+pipeline's var_poisson arrays (code/satellite/A2b_poisson_scale.py). Blended-companion injections are added to the unregistered images.
+Nothing else changes. The Q of CT1 from this test is superseded by the run with the corrected control.
+
+AMENDMENT 3, 2026-12-11 ~21:50 UTC, before the full run (only CT1 has been run). Two points about statistic 2:
+(a) Q depends on the target's brightness, so raw Q cannot be pooled across targets. It is normalised per target: zQ = (Q - median of
+its fake singles) / (1.4826 x MAD of its fake singles); fakes get the same normalisation (leave-one-out is not used; 30 fakes).
+(b) The fake singles could not be validated against real point sources of the targets' brightness: the cut-outs hold too few stars with
+S/N 20-80 (7 in 200 files, work/satellite/A4_validate_fakes.txt), and at S/N 60-80 real stars already fit worse than their fakes
+(chi-square per pixel 37 against 28), a PSF-model error that grows with brightness. The control may therefore be biased low for real
+sources. Since most small bodies are not blended binaries at 0.05-0.15 arcsec, the population of targets is used as a second
+reference: a statistic-2 candidate must exceed BOTH T2 (the 1-in-1000 level of pooled fake zQ) AND the median zQ of all targets of its
+program by 5 robust sigma of that population, and pass the half test as before. If the target population as a whole sits above the
+fakes, that is reported as a bias of the control, not as binaries.
+Statistic 1 is unaffected. T1 is the 1-in-1000 level of the pooled fake S/N per program, not below 5.0.
+
+AMENDMENT 4, 2026-12-11 ~21:50 UTC. The full run was started and stopped after its first two program-1020 targets, because the log showed
+the controls were broken, not because of any target result: fake singles had peak S/N of 20-270 and Q of 7, caused by bright static
+sources that pass through the 3 arcsec field of the moving frame (of the target or of a blank) in one or a few exposures.
+Changes, applied identically to targets, halves, fake singles and injections: (a) the stack is a weighted mean with per-pixel rejection of
+samples more than 3 sigma from the per-pixel median over exposures (no rejection inside r < 0.25 arcsec; needs >= 5 exposures);
+(b) Q is the mean chi-square per pixel after dropping the worst 15% of exposures; (c) resolved-companion injections are added to the
+individual exposures and pass through the same rejection. Also fixed: the photon noise given to fake singles was a factor 2 too small.
+Thresholds and the candidate rule are unchanged.
+
+AMENDMENT 5, 2026-12-11 ~21:58 UTC. The second full run was stopped after 26 of 185 targets (all program 1020, stare 1024_r155), again
+because the control was wrong, not because of a target result. What was seen: 11 of the 26 targets had statistic 1 between 9 and 58, at
+1.4-3.0 arcsec and with 'companions' up to 4 times brighter than the primary, while their fake singles stayed at 4-15. Cause: in the 1024
+stares the targets move only about 0.27 arcsec/h for 2.8 h (0.75 arcsec in total, each filter taken in one 20-minute block), so fixed
+stars and galaxies within 3 arcsec stay in the moving frame for the whole stare and are not removed by the per-pixel rejection; a deep
+stack has one or two such sources per 3-arcsec circle. The fake singles did not show them because each exposure of a fake drew its
+blank from a different displaced position.
+Changes, applied identically to targets, fake singles and injections:
+(a) A fake single now uses ONE displaced position (-20, -10, +10 or +20 arcsec along the track) in all its exposures, so its background
+drifts exactly as the target's does. 16 fakes per target (4 per position); the positions, not the fakes, are the independent trials
+(about 4 x 185), so the pooled 1-in-1000 level is in practice the top few of all fakes.
+(b) Static-frame veto. Besides the moving-frame stack, the primary-subtracted exposures are stacked with the fixed sky aligned (shifted
+back by the target's displacement from the weighted mean time) and filtered the same way. A pixel of the moving-frame detection map is
+kept only if its S/N is at least 1.25 times the highest static-frame S/N within (rate x largest time offset + 0.11 arcsec) of it. A fixed
+source is sharper in the static frame and is vetoed, with the area around it; a co-moving source is sharper in the moving frame and is
+kept. The veto is skipped when the drift radius is below 0.15 arcsec (nothing to distinguish). Statistic 1 is the highest S/N among
+kept pixels. The factor 1.25 and the radius were chosen before any run with the veto.
+(c) Resolved-companion injections: 4 position angles instead of 8 (run time), recovered only if the injected position survives the
+veto with S/N >= T1; so the quoted limits include the area lost to fixed sources.
+The 11 high values of the stopped run are recorded in work/satellite/A3_part*.log.run2 and are expected to be fixed sources; the same
+targets go through the corrected run like all others.
+
+AMENDMENT 5b, 2026-12-11 ~22:05 UTC, before the run with the veto (the veto had been tried on four targets only). One of the four,
+1020_1024_r155_S5_006, kept a value of 54 next to a bright extended red galaxy 2.7 arcsec away (the galaxy drifts through the moving frame
+filter by filter at the rate expected of a fixed source; because it is larger than the drift, its S/N is about equal in the two frames, 57
+against 52, and the edge of its smear passed the factor 1.25). Changes: the factor is 1.5, and the static-frame S/N also vetoes a wider
+area with reduced weight: running maximum over boxes of half-width (drift radius + 0.25, 0.5, 0.8, 1.2 arcsec) scaled by exp(-extra/0.35).
+The search radius is limited to 3.15 arcsec minus the drift radius (a fixed source must lie inside the cut-out in the static frame to be
+recognised), and the veto is used only for drift radii of 0.15-1.2 arcsec (faster targets: fixed sources cross the field and are rejected
+per pixel). This was tuned on one obviously fixed galaxy; fakes and injections go through the same code, so the false-alarm rate and the
+limits are still measured, not assumed.
+
+AMENDMENT 5c, 2026-12-11 ~22:15 UTC, before the full run (the veto of 5/5b was tried on 8 targets of stare 1024_r155 with their fakes and
+injections; no run over all targets has been made). The S/N comparison of 5/5b does not work and is replaced:
+ - with factor 1.25-1.5 it removed injected co-moving companions too (the primary's flux, hence the stack weight, sits in 3-4 adjacent
+   filters taken within about an hour, so a co-moving source is smeared by only ~0.2 arcsec in the static-frame stack);
+ - with factor 1.0 it let extended galaxies through (larger than the drift, so equally sharp in both frames); a bug in the per-pixel
+   rejection (a fixed source whose flux ratio to the primary varies with filter was partly rejected in the static frame) was also fixed:
+   the rejection tolerance is now 3 sigma + 0.5 |median|.
+Final form of the fixed-source veto (code: static_veto in A3_companions.py): for each filter (one short block in time) the
+primary-subtracted mean image is matched-filtered to an S/N map; A_m = sqrt(sum over filters of S/N^2) at the same moving-frame pixel
+(co-moving, any colour), A_s = the same after shifting each filter's map back by the target's displacement (fixed sky). A pixel is kept
+only if A_m >= the running maximum of A_s within (drift radius + 0.11 arcsec), also compared with the maxima in boxes wider by 0.25, 0.5,
+0.8, 1.2 arcsec scaled by exp(-extra/0.35). In addition a point-source test applies to all targets: PSF-matched flux / flux in a 0.25
+arcsec aperture >= 0.6 of the model's value wherever S/N >= 3. Statistic 1 = highest stack S/N among kept pixels (the stack itself is
+unchanged). Checks on the 8 test targets: two bright galaxies (raw S/N 180 and 55, drifting filter by filter at the fixed-sky rate) are
+removed; fakes at displaced positions with raw values up to 89 end at <= 6.4; injected companions of equal flux are recovered at 0.33-2
+arcsec. Two test targets keep values above their fakes (1020_1024_r155_S5_017: 8.1 at 0.31 arcsec; S5_011: 7.8 at 2.70 arcsec); they are
+not treated specially and go through the full run and the candidate rule like all others.
+Thresholds (per program, 1-in-1000 of pooled fakes, T1 >= 5.0), the half test and the candidate rule are unchanged.
+(times of amendments 4-5c corrected to the clock at 22:16 UTC; the order of events is as written)
+Note on times: the times given for the original rules and amendments 1-3 were estimated without reading the clock and are not reliable to better than about half an hour (amendment 2 was written before amendment 3, both before 21:50 UTC). The order in this file is the order of events.
+
+AMENDMENT 6, 2026-12-11 22:25 UTC, while the full run is in progress (4 targets done, no summary table yet). The fakes of the first
+target without the fixed-source veto (drift radius above 1.2 arcsec) reach 16, the fakes of targets with the veto about 6: the two
+kinds of target have different backgrounds, so pooling them would give the slow targets a threshold set by the fast ones. T1 and T2
+are therefore computed per group = program x drift class (below 0.15 arcsec: no veto possible; 0.15-1.2: veto; above 1.2: per-pixel
+rejection only), still as the 1-in-1000 level of that group's pooled fakes with T1 >= 5.0. With 16 fakes per target a group of fewer
+than 63 targets has fewer than 1000 fakes; its threshold is then the group maximum, and that is stated.
+
+AMENDMENT 7, 2026-12-11 22:20 UTC, full run in progress (log lines of the first 12 targets seen, no summary table yet). In those 12
+lines, 4 targets have their highest kept S/N at 0.20-0.37 arcsec with flux ratios 0.3-0.5 and a Q above all their fakes. Four close
+near-equal binaries among twelve objects is not credible; the likely cause is the one already named in amendment 3: the target's
+effective PSF is broader than the star-based model (track and registration errors of a faint moving source; when no exposure reaches
+S/N 7 the fakes are not displaced at all), which leaves positive residuals in the first wing of the PSF. So statistic 1 is split by zone,
+computed from the saved detection maps: outer zone 0.5 arcsec to the search radius, rule unchanged (T1 from the fakes, half test);
+inner zone 0.15-0.5 arcsec, where a candidate must exceed T1 AND the median + 5 robust sigma of the inner-zone values of all targets of
+its group (the same second reference as for statistic 2), and pass the half test. If the inner-zone values of the targets as a whole sit
+above the fakes, that is reported as a bias of the control, not as binaries. Injection limits inside 0.5 arcsec are then quoted against
+the larger of the two thresholds.
+
+AMENDMENT 8, 2026-12-11 22:50 UTC, AFTER the full run and its first summary were seen (182 targets analysed, 3 skipped for too few usable
+exposures). Amendment 6 produced two groups too small to calibrate anything: '1049 slow' holds one target (CT1 on 2026-12-08: its T1
+would be the floor 5.0 backed by 16 fakes, its T2 the maximum of its own 16 fakes, and its 'population' itself) and '1049 fast' holds four.
+Change: a group with fewer than 5 targets is merged with the other groups of its program, for both statistics. Effect: program 1049 is
+one group of 15 targets and 240 fakes (T1 = the group maximum, 7.3, instead of 5.0 for five of the targets). The two program-1020 groups
+(64 and 103 targets) are unchanged. No target of program 1049 had statistic 1 between 5.0 and 7.3, so no statistic-1 outcome changes;
+for statistic 2, CT1 on 12-08 (zQ 1.9 against its own fakes' maximum 1.7) no longer exceeds T2, which is now the maximum over 240 fakes.
+The limits quoted for CT1 use the merged thresholds.
+
+AMENDMENT 9, 2026-12-11 23:13 UTC. State after the full run, the primary-drift test (A8) and the first two-source fits (A9):
+ - statistic 1: 10 targets above T1 with the half test. Nine are slow 'class U' targets of the 1024 stares whose PRIMARY drifts through
+   its own track frame like a fixed source (A8: k = 0.65 to 1.19, all classed 'fixed'): they are fixed sources next to brighter fixed
+   sources, not movers, so not companions. The tenth, 1049_1112_r150_S35_008, sits on a linear feature present in all four F158
+   exposures (the mirrored position has the same S/N 4-5 in each): rejected.
+ - statistic 2: four targets pass the rule. 1020_1129_r326_S5_004 is a linear feature (equal flux 3 arcsec away along the 'motion',
+   chi-square 10-45 per pixel): rejected. 1049_1112_r150_S35_003 (S/N 7, not confirmed by the mover search): no exposure reaches S/N 8,
+   no pixel test possible; recorded, not claimed. 1020_1024_r156_S5_006 (known object 131696): poor single-source fits that a second
+   source does not repair, second-source position not repeatable. 1020_1024_r156_S5_003 (published by another Skydex author as
+   SH-R1020-007): the two-source fit gives 0.16-0.21 arcsec at position angle 160-180 deg with flux ratio 0.6-1.0 in all 14 exposures
+   (7 filters, 2.5 h), 54 deg from the direction of motion, and brings chi-square per pixel from 4-14 down to 1-3.
+These were seen before the checks below were written. Checks fixed now for 1020_1024_r156_S5_003, before running them:
+ C1 per filter: the two-source fit of each filter's exposures separately must give a separation within 0.05 arcsec and a position angle
+    within 20 deg of the all-exposure medians in at least 6 of 7 filters (a PSF artefact would scale with wavelength, 0.62-2.13 micron).
+ C2 population control: the same per-exposure fit on every other program-1020 target classed 'moving' by A8 with at least 4 exposures of
+    S/N >= 8. 'Repeatable double' = gain above every fake in >= 70% of exposures AND scatter of the position angle (mod 180) below 20 deg
+    AND scatter of the separation below 0.04 arcsec. If more than 2 other targets are repeatable doubles, the effect is treated as a
+    systematic of the method and the candidate is withdrawn.
+ C3 smear alternative: a single source with a free smear (length 0-0.5 arcsec, any angle, replacing the known trail) is fitted to every
+    exposure. If it fits as well as two sources (chi-square within 10%) in most exposures, the result is worded as 'elongated by 0.19
+    arcsec across the direction of motion', with a blended pair as one explanation, not as two resolved sources.
+ C4 halves: medians of the first 7 and last 7 exposures agree within 0.03 arcsec in separation and 15 deg in position angle; the four
+    dither positions on the detector agree likewise.
+ If C1, C2 and C4 pass it is reported as a binary CANDIDATE (one epoch, 2.5 h, separation near the resolution limit), never more.
+
+AMENDMENT 10, 2026-12-11 23:32 UTC. Results of C1-C4 for 1020_1024_r156_S5_003 (A10, A9 population run, A11):
+ C1 pass (7 of 7 filters within 0.05 arcsec / 20 deg of 0.197 arcsec, PA 168). C2 pass: of 61 program-1020 movers with >= 4 exposures of
+ S/N >= 8, the only other 'repeatable double' is 1020_1129_r326_S5_004, already rejected as a linear feature. C4 pass (halves 0.197/168
+ and 0.183/167; three detector positions 0.200/164, 0.181/171, 0.183/167). C3: a single source with a free smear needs a length of
+ 0.35 arcsec at 165 deg (the motion gives 0.21 arcsec at 110 deg) and still fits worse than two sources in 9 of 14 exposures -> wording
+ 'two sources' is kept, with the blend caveat (separation is 1.7 native pixels).
+ Found while preparing the write-up: only 14 of the 28 exposures of this target were analysed; the other 14 were dropped by the build
+ step (fewer than two usable PSF stars in the cut-out file, or a flagged pixel in the 5x5 core), not by anything about the target.
+ They have not been looked at. HELD-OUT TEST, fixed now: the 14 dropped exposures are fitted with the star PSF borrowed from the
+ analysed exposures of the same filter (mean), flagged pixels ignored (at least 80% of the fit pixels valid), S/N >= 8.
+   H1 the common offset of the held-out exposures must lie within 0.05 arcsec and 20 deg of (0.197 arcsec, PA 168);
+   H2 the comparison mover 1020_1024_r156_S5_000, treated identically (its own dropped exposures; if it has fewer than 4, its analysed
+      exposures refitted with the PSF borrowed from the OTHER exposures of the same filter), must not give a summed gain per exposure
+      above 20% of the candidate's.
+ If H1 fails the candidate is reported as not reproduced in the held-out half.
+ Result of the held-out test (A13, 23:33 UTC): 13 held-out exposures with S/N >= 8 (two further detector positions): common offset
+ 0.181 arcsec at PA 171, chi-square per pixel 6.4 -> 1.65, all 7 filters between 0.181 and 0.213 arcsec and PA 163-171. H1 PASS.
+ Comparison mover: 6 dropped exposures, gain 8 per exposure against 483, no common offset. H2 PASS.
+
+NOTE 11, 2026-12-11 23:45 UTC. Bright main-belt asteroids (A5b, A5c). No pass/fail rule was written before this test was run; what
+follows was chosen after seeing the output and is therefore descriptive only. 12 of the 42 asteroids had at least 4 usable exposures.
+Inside 1 arcsec across the track the asteroid values (median 16, max 42) are matched by the star-against-star control (median 12, max 66):
+profile mismatch, no information. In the zone 1.0-3.0 arcsec the threshold is the largest blank-strip control value over all asteroids
+(8.5). Two asteroids exceed it (93750 at 10.3 and 6031 Ryokan at 9.4), both at 1.02 arcsec, the inner edge of the zone, and both in the
+stare 1020_1129_r322 whose star control is the worst (54-66). Read as the wing of the same profile mismatch; no companion is claimed
+and none can be excluded there. Injection limits are quoted only for this outer zone.
+
+AMENDMENT 12, 2026-12-12 02:03 UTC. Three further checks on 1020_1024_r156_S5_003 (SH-R1020-007) asked for by the coordinator before publication.
+Written before the star test is run; nothing of it has been looked at (only catalogue counts of sources of similar flux, and the
+orientation columns of the target table).
+ O  Orientation (statement, not a test). From the Jacobian columns of the target table: the detector +y axis points to PA 50.75-51.04
+    deg (east of north) in all 28 exposures, all on detector WFI06. The four dither positions therefore differ by offsets of about 1900
+    px in x and 2000 px in y (and in sub-pixel phase) but NOT in orientation. A fixed sky PA is then also a fixed detector-frame PA,
+    so agreement between dither positions (C4, H1) cannot exclude an effect fixed in the detector or PSF frame; it only excludes
+    effects tied to one detector location or one pixel phase. This is to be said in the write-up as a limit.
+ S  Star test. Test sources: catalogue sources on WFI06, matched between the 28 exposures by sky position (0.2 arcsec). The 14 exposures
+    of the main fit (A10) are the TEST exposures; the other 14 are the SELECTION exposures. A test source must be (1) on the detector
+    in at least 8 test and 8 selection exposures; (2) not extended, image_flags = psf_flags = 0 in at least 90% of the SELECTION
+    exposures in which it is detected (no shape or flag cut is made in the test exposures, so that noise-driven splitting in a test
+    exposure cannot remove a source); (3) without another matched source (seen in >= 3 exposures) within 3 arcsec; (4) of median
+    catalogue PSF flux within a factor 2 of the target's in the test exposures; (5) not one of the PSF reference stars. Up to 60 are
+    kept, those nearest the target's flux. They are fitted in the 14 test exposures exactly as the target (same code, same grid, same
+    S/N >= 8 cut, PSF model of the same exposure, without the trail kernel because they do not move).
+    For each source: G = summed gain at the best common offset / sum of (S/N)^2 over its exposures (the target: about 0.096).
+    A source 'splits like the candidate' if it has >= 8 exposures and (a) best common separation >= 0.10 arcsec, (b) all but at most
+    one of its filters agree with the common offset within 0.05 arcsec and 20 deg (rule C1), and (c) G >= half the target's G.
+    Also reported: the number meeting (c) alone, and the distribution of G and of single-source chi-square per pixel.
+    Reading: at least 10 sources are needed. 0 splitting like the candidate -> the fit does not split single point sources of this
+    brightness in these exposures (supports the candidate). Any -> stated as weakening. More than 10% -> the candidate is reported as
+    not distinguishable from a single point source by this fit.
+    Positive control: each test source plus a copy of itself displaced by 0.197 arcsec at PA 168 (equal fluxes; total flux and noise
+    are those of the sum). Recovered if the common offset lies within 0.05 arcsec and 20 deg of that. Under 80% recovered -> the fit's
+    ability to measure such a pair at this brightness is in doubt, and that is said.
+ W  Wavelength (restatement, not blind: the per-filter values were already seen in C1 and H1). Per-filter separations of both halves
+    (14 values) against the pivot wavelength, with the FWHM of the star PSF model measured per filter on the same grid: slope b of
+    log(separation) on log(wavelength), and on log(FWHM). A real pair gives b = 0; a feature of the optical PSF scales with wavelength
+    (b = 1 against wavelength). Reported with its error from the scatter of the 14 values.
+
+AMENDMENT 12a, 2026-12-12 02:08 UTC. The selection of amendment 12 S left ONE source (678 matched sources lie on WFI06 in >= 8 test and >= 8
+selection exposures; 5 of them are point-like by rule (2); 2 isolated; 1 within a factor 2 of the target's flux). No fit has been run
+and no cut-out of a test source has been looked at. Catalogue counts show why: the four dithers overlap on only about a quarter of one
+detector, genuinely point-like sources of this flux are a few per cent of the catalogue at this latitude, and image_flags is non-zero
+for most sources whatever their shape (it is set in 71% of the exposures of BRIGHT point sources), so it is not a shape criterion.
+Selection changed as follows, everything else in amendment 12 S unchanged:
+ (1) all 18 detectors of the same 14 test exposures are used; a source must be on some detector in >= 8 test exposures and detected
+     in >= 6 selection exposures;
+ (2) point-like = not extended in >= 90% and psf_flags = 0 in >= 90% of its SELECTION exposures (image_flags dropped; flagged
+     pixels are handled by the fit, which needs 80% valid core pixels);
+ (5) the PSF model of each (exposure, detector) is built by the recipe of the target's own model (A3 build: clean catalogue point
+     sources of S/N > 20 in the rows read, brightest first, every second one, median) with the test sources excluded; an exposure of
+     a source is skipped when fewer than 2 reference stars are usable, as for the target. The local plate Jacobian is fitted to the
+     catalogue positions (x, y -> RA, Dec) of the sources within 600 px.
+ Up to 60 sources: every qualifying source that stays on WFI06, then those of the other detectors nearest the target's flux.
+ Results are given for all sources and for the WFI06 subset separately; the reading rule (0 / any / > 10%) applies to all sources.
+
+RESULTS OF AMENDMENTS 12 AND 12a, 2026-12-12 02:32 UTC (A15a, A15; outputs A15_*).
+ O  As stated. Per dither position (free fits, medians): 0.189/167 (6 exposures), 0.183/167 (7), 0.187/164 (7), 0.187/164 (7).
+    Pair axis 116 deg from detector +y, 25 deg from +x. Same orientation throughout: detector-frame effects not excluded by dithers.
+ S  Selection by rule 12a: 29412 matched sources -> 2104 not extended -> 1561 unflagged -> 743 isolated -> 188 within a factor 2
+    of the target's flux (6 on WFI06 throughout); 60 kept (flux ratio 0.64-1.30). 221 exposure-detector images read; 101 skipped
+    for fewer than 2 usable reference stars. 33 sources with >= 8 exposures of S/N >= 8 (354 star-exposures, S/N 19-157).
+    Target G = 0.0958. Sources: median 0.0045, 90th percentile 0.0149, maximum 0.0393 (source 162752: 0.144 arcsec at PA 17,
+    5 of 7 filters agree). (c) G >= half the target's: 0 of 33. (a) separation >= 0.10: 5. (b) filters agree: 0. Splitting like the
+    candidate: 0 of 33 -> by the reading rule, the fit does not split single point sources of this brightness in these exposures.
+    WFI06 subset: 4 sources, maximum G 0.017. Single-source chi-square per pixel of the sources: median 2.04, maximum 7.20 (target
+    9.57). Per exposure: 9 of 354 star fits reach half the target's median gain/(S/N)^2; a free fit gives a separation >= 0.10
+    arcsec in 192 of 354 (so a single-exposure separation alone carries no weight).
+    Positive control: 33 of 33 artificial pairs recovered; median 0.183 arcsec (input 0.197), PA 167 (input 168).
+ W  PSF model width (diameter of the half-maximum area; the first version of the measure, a radial profile in bins finer than the
+    grid, failed with empty bins and was replaced before any number was read): F062 0.178, F087 0.189, F106 0.195, F129 0.178,
+    F158 0.215, F184 0.214, F213 0.237 arcsec: a factor 1.33 from F062 to F213, NOT the factor of about three assumed in the
+    draft (the images are undersampled). Separation F062 0.184, F213 0.169; log-log slope on wavelength -0.056 +- 0.036, on PSF
+    width -0.29 +- 0.13. No growth with wavelength; short lever arm against the PSF width; a pixel-scale effect would also be
+    constant. In F213 a single source fits acceptably (chi-square per pixel 0.5-1.2).
+ Wording kept: binary CANDIDATE. Wording corrected: the PSF-width statement; the limits on orientation and on the wavelength test added.
