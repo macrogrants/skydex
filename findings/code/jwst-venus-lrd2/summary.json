@@ -1,0 +1,242 @@
+{
+  "id": "jwst-venus-lrd2",
+  "designation": "JWST-VENUS-LRD2",
+  "claim_type": "new discovery",
+  "status": "reported",
+  "classification": "Spatially resolved (0.204\" +/- 0.006\", PA = 244.4 +/- 0.6 deg) dual-component F090W-dropout (z_phot ~ 6.5-8.0) Little Red Dot + blue UV companion pair",
+  "field": "MACSJ1931-2635",
+  "cluster_z": 0.352,
+  "sep_from_cluster_arcsec": 130.4,
+  "galactic_b_deg": -20.09,
+  "program": "JWST Cycle 4 VENUS Treasury GO-6882 (jw06882-o038_t041)",
+  "obs_date_utc": "2025-09-01",
+  "epoch_mjd": 60919.08,
+  "components": {
+    "comp1_red_lrd_core_ene": {
+      "ra_deg": 292.9657289,
+      "dec_deg": -26.5406932,
+      "photometry_njy": {
+        "F090W": -1.84,
+        "F115W": 51.7,
+        "F150W": 79.4,
+        "F200W": 119.0,
+        "F277W": 229.8,
+        "F356W": 493.4,
+        "F444W": 1429.6
+      },
+      "photometry_err_njy": {
+        "F090W": 3.3,
+        "F115W": 3.84,
+        "F150W": 4.35,
+        "F200W": 4.21,
+        "F277W": 4.2,
+        "F356W": 5.2,
+        "F444W": 7.5
+      },
+      "snr": {
+        "F090W": -0.6,
+        "F115W": 13.5,
+        "F150W": 18.2,
+        "F200W": 28.2,
+        "F277W": 54.8,
+        "F356W": 94.5,
+        "F444W": 190.0
+      },
+      "abmag": {
+        "F090W": null,
+        "F115W": 27.12,
+        "F150W": 26.65,
+        "F200W": 26.21,
+        "F277W": 25.5,
+        "F356W": 24.67,
+        "F444W": 23.51
+      },
+      "F090W_3sig_ul_clean": 28.91,
+      "F090W_m_F115W_min": 1.79,
+      "F115W_m_F200W": 0.91,
+      "F277W_m_F444W": 1.99,
+      "F356W_m_F444W": 1.16,
+      "beta_uv_115_200": -0.49,
+      "beta_uv_err": 0.05,
+      "lw_flux_fraction": {
+        "F277W": 0.775,
+        "F356W": 0.869,
+        "F444W": 0.913
+      },
+      "lw_centroid_offset_mas": {
+        "F277W": 2.0,
+        "F356W": 5.4,
+        "F444W": 7.6
+      }
+    },
+    "comp2_blue_uv_companion_wsw": {
+      "ra_deg": 292.9656718,
+      "dec_deg": -26.5407176,
+      "sep_arcsec": 0.204,
+      "sep_err_arcsec": 0.006,
+      "pa_deg": 244.4,
+      "pa_err_deg": 0.6,
+      "band_separations_arcsec": {
+        "F115W": 0.1967,
+        "F150W": 0.2072,
+        "F200W": 0.2075
+      },
+      "photometry_njy_sw": {
+        "F090W": -8.95,
+        "F115W": 71.1,
+        "F150W": 75.5,
+        "F200W": 67.9
+      },
+      "photometry_err_njy_sw": {
+        "F090W": 3.18,
+        "F115W": 3.96,
+        "F150W": 4.34,
+        "F200W": 4.19
+      },
+      "snr_sw": {
+        "F090W": -2.8,
+        "F115W": 18.0,
+        "F150W": 17.4,
+        "F200W": 16.2
+      },
+      "abmag_sw": {
+        "F115W": 26.77,
+        "F150W": 26.7,
+        "F200W": 26.82
+      },
+      "deblended_lw_est_njy": {
+        "F277W": 60.0,
+        "F356W": 65.0,
+        "F444W": 118.0
+      },
+      "F090W_3sig_ul_clean": 28.95,
+      "F090W_m_F115W_min": 2.18,
+      "beta_uv_115_200": -2.08,
+      "beta_uv_err": 0.18
+    }
+  },
+  "psf_comparison_clean": {
+    "F150W": {
+      "n_clean_stars": 4,
+      "field_psf_fwhm_arcsec": 0.0651,
+      "field_psf_std_arcsec": 0.001,
+      "target_fwhm_arcsec": 0.0667,
+      "ratio": 1.025
+    },
+    "F200W": {
+      "n_clean_stars": 4,
+      "field_psf_fwhm_arcsec": 0.0751,
+      "field_psf_std_arcsec": 0.0003,
+      "target_fwhm_arcsec": 0.0792,
+      "ratio": 1.055
+    },
+    "F356W": {
+      "n_clean_stars": 4,
+      "field_psf_fwhm_arcsec": 0.1477,
+      "field_psf_std_arcsec": 0.0039,
+      "target_fwhm_arcsec": 0.1436,
+      "ratio": 0.972
+    },
+    "F444W": {
+      "n_clean_stars": 4,
+      "field_psf_fwhm_arcsec": 0.1578,
+      "field_psf_std_arcsec": 0.0026,
+      "target_fwhm_arcsec": 0.1608,
+      "ratio": 1.019
+    }
+  },
+  "model_falsification": {
+    "z_phot_range": [6.5, 8.0],
+    "sonora_bd_template": "Y0_450K",
+    "sonora_bd_chi2": 212.78,
+    "sonora_bd_red_chi2": 42.56
+  },
+  "stage2_dithers": {
+    "detector": "NRCBLONG",
+    "F444W": {
+      "n_dithers": 4,
+      "n_unique_pos": 4,
+      "exposures": [
+        {
+          "index": 1,
+          "filename": "jw06882038001_04101_00001_nrcblong_cal.fits",
+          "mjd_beg": 60919.07226,
+          "x_det": 18.4,
+          "y_det": 1845.3,
+          "ab_mag_r020": 23.586,
+          "snr": 87.65,
+          "dq_center": 4,
+          "note": "Ramp-repaired JUMP_DET (DQ=4) in core"
+        },
+        {
+          "index": 2,
+          "filename": "jw06882038001_04101_00002_nrcblong_cal.fits",
+          "mjd_beg": 60919.07822,
+          "x_det": 14.2,
+          "y_det": 1940.5,
+          "ab_mag_r020": 23.563,
+          "snr": 95.5,
+          "dq_center": 0,
+          "note": "Clean"
+        },
+        {
+          "index": 3,
+          "filename": "jw06882038001_04101_00003_nrcblong_cal.fits",
+          "mjd_beg": 60919.08407,
+          "x_det": 109.8,
+          "y_det": 1945.0,
+          "ab_mag_r020": 23.558,
+          "snr": 96.54,
+          "dq_center": 0,
+          "note": "Clean"
+        },
+        {
+          "index": 4,
+          "filename": "jw06882038001_04101_00004_nrcblong_cal.fits",
+          "mjd_beg": 60919.08991,
+          "x_det": 113.8,
+          "y_det": 1849.7,
+          "ab_mag_r020": 23.695,
+          "snr": 136.8,
+          "dq_center": 0,
+          "note": "4 NaN/DO_NOT_USE pixels 0.9-1.0 px from core causing 0.14 mag dip"
+        }
+      ],
+      "clean_dithers_1to3_mag": [23.586, 23.563, 23.558],
+      "clean_dithers_std": 0.015,
+      "astro_rms_mas": 3.6
+    },
+    "F356W": {
+      "n_dithers": 4,
+      "n_unique_pos": 4,
+      "dither_mags_r020": [24.617, 24.668, 24.727, 24.809],
+      "clean_dithers_1to3_std": 0.055,
+      "mag_median": 24.698,
+      "snr_range": [42.9, 55.0],
+      "astro_rms_mas": 5.0
+    }
+  },
+  "prior_claim_gate": {
+    "date_utc": "2026-12-12",
+    "simbad_10as": 0,
+    "ned_4as": 0,
+    "ned_nearest": "2CXO J193152.0-263224 at 4.05\"",
+    "vizier_9_catalogs_3as": 0,
+    "skydex_findings_checked": 588,
+    "skydex_matches": 0,
+    "arxiv_hits": 0,
+    "zenodo_astro_hits": 0
+  },
+  "caveats": [
+    "Requires JWST NIRSpec spectroscopy for z_spec, broad Balmer lines, and physical association of Comp 1 and Comp 2",
+    "Stage-2 Dither #4 has 4 NaN/DO_NOT_USE pixels 0.9-1.0 px from core causing a 0.14-0.19 mag dip relative to Dithers #1-3",
+    "Faint southern diffraction spike at dy = -0.60 to -1.03 arcsec in native mosaic coordinates masked cleanly in F090W sky estimation"
+  ],
+  "assets": [
+    "findings/assets/jwst-venus-lrd2/cutout_f090w.webp",
+    "findings/assets/jwst-venus-lrd2/cutout_f115w.webp",
+    "findings/assets/jwst-venus-lrd2/cutout_f200w.webp",
+    "findings/assets/jwst-venus-lrd2/cutout_f444w.webp",
+    "findings/assets/jwst-venus-lrd2/discovery_figure.webp"
+  ]
+}
