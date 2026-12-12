@@ -10,8 +10,8 @@ kind: trans-neptunian-object-rotation-limits
 moving: true
 discoverer: '@pmcao, Anna Cao, Alex Cao'
 credit:
-  found_by: '@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)'
-  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products'
+  found_by: '@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)'
+  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products'
   observed_by: 'Nancy Grace Roman Space Telescope Wide Field Instrument commissioning programs 1049 (COSMOS) and 1020 (ecliptic stares), public products via STScI MAST; per-exposure L4 catalogue fluxes from the published mover tables of PR 406, 515, 534 and 591'
 reproduce:
   command: 'sh findings/code/roman-commissioning-mover-rotation-limits/run_all.sh'
