@@ -1,0 +1,235 @@
+{
+  "id": "jwst-venus-eelg1",
+  "designation": "JWST-VENUS-EELG1",
+  "claim_type": "new discovery",
+  "status": "reported",
+  "classification": "Compact extreme emission-line galaxy / AGN at z_phot = 2.70-3.43 ([O III]+Hbeta F200W +1.61 mag excess, Halpha F277W +0.87 mag, F444W +0.86 mag) with resolved 0.21-0.23 arcsec SW companion knot",
+  "field": "RXCJ0911+1746",
+  "cluster_z": 0.505,
+  "sep_from_cluster_arcsec": 83.9,
+  "galactic_b_deg": 38.65,
+  "program": "JWST Cycle 4 VENUS Treasury GO-6882 (jw06882-o025_t026)",
+  "obs_date_utc": "2026-05-01",
+  "epoch_mjd": 61161.75,
+  "ra_deg": 137.78762,
+  "dec_deg": 17.79733,
+  "photometry_7band": {
+    "F090W": {
+      "abmag": 26.282,
+      "aberr": 0.059,
+      "flux_njy": 111.49,
+      "flux_err_njy": 6.08,
+      "snr": 18.35,
+      "fwhm_arcsec": 0.0794
+    },
+    "F115W": {
+      "abmag": 25.957,
+      "aberr": 0.049,
+      "flux_njy": 150.34,
+      "flux_err_njy": 6.85,
+      "snr": 21.96,
+      "fwhm_arcsec": 0.0759
+    },
+    "F150W": {
+      "abmag": 25.643,
+      "aberr": 0.041,
+      "flux_njy": 200.85,
+      "flux_err_njy": 7.52,
+      "snr": 26.71,
+      "fwhm_arcsec": 0.0742
+    },
+    "F200W": {
+      "abmag": 24.034,
+      "aberr": 0.009,
+      "flux_njy": 884.14,
+      "flux_err_njy": 7.53,
+      "snr": 117.42,
+      "fwhm_arcsec": 0.0868
+    },
+    "F277W": {
+      "abmag": 24.792,
+      "aberr": 0.014,
+      "flux_njy": 439.94,
+      "flux_err_njy": 5.65,
+      "snr": 77.85,
+      "fwhm_arcsec": 0.1418
+    },
+    "F356W": {
+      "abmag": 25.661,
+      "aberr": 0.027,
+      "flux_njy": 197.5,
+      "flux_err_njy": 4.84,
+      "snr": 40.82,
+      "fwhm_arcsec": 0.1564
+    },
+    "F444W": {
+      "abmag": 24.805,
+      "aberr": 0.017,
+      "flux_njy": 434.7,
+      "flux_err_njy": 6.83,
+      "snr": 63.69,
+      "fwhm_arcsec": 0.1754
+    }
+  },
+  "sawtooth_excesses_mag": {
+    "F150W_m_F200W": 1.609,
+    "F356W_m_F277W": 0.869,
+    "F356W_m_F444W": 0.856
+  },
+  "z_phot_interval": [2.7, 3.43],
+  "eelg_model_pred_flux_njy": {
+    "F090W": 108.56,
+    "F115W": 122.86,
+    "F150W": 200.85,
+    "F200W": 884.14,
+    "F277W": 439.94,
+    "F356W": 215.88,
+    "F444W": 434.7
+  },
+  "model_falsification": {
+    "eelg_z2p7_3p43_plateau_chi2_range": [4.46, 5.49],
+    "continuum_only_chi2": 596.83,
+    "eelg_model_chi2_4pct": 13.18,
+    "delta_chi2_4pct": 583.65,
+    "continuum_only_chi2_5pct": 398.01,
+    "delta_chi2_5pct_plateau_range": [392.5, 393.5],
+    "low_z_lt2p5_chi2_min": 107.0,
+    "low_z_with_hot_dust_chi2": 19.9,
+    "high_z_gt3p5_chi2_min": 144.0,
+    "sonora_bd_template": "T3_1200K",
+    "sonora_bd_chi2": 182.74,
+    "sonora_bd_red_chi2": 36.55
+  },
+  "compactness_F444W": {
+    "C_04_02": 1.876,
+    "C_06_02": 2.272
+  },
+  "sw_companion_knot": {
+    "sep_arcsec_range": [0.21, 0.23],
+    "sep_arcsec_median": 0.22,
+    "pa_deg_range": [234, 242],
+    "bands": ["F090W", "F115W", "F150W", "F200W"],
+    "snr_sw": [7.9, 8.7, 9.3, 28.7],
+    "flux_fraction_sw": [0.227, 0.2, 0.215, 0.138]
+  },
+  "psf_comparison_clean": {
+    "F150W": {
+      "n_clean_stars": 4,
+      "field_psf_fwhm_arcsec": 0.0637,
+      "field_psf_std_arcsec": 0.0182,
+      "target_fwhm_arcsec": 0.0742,
+      "ratio": 1.165
+    },
+    "F200W": {
+      "n_clean_stars": 4,
+      "field_psf_fwhm_arcsec": 0.0744,
+      "field_psf_std_arcsec": 0.014,
+      "target_fwhm_arcsec": 0.0868,
+      "ratio": 1.167
+    },
+    "F356W": {
+      "n_clean_stars": 3,
+      "field_psf_fwhm_arcsec": 0.1427,
+      "field_psf_std_arcsec": 0.001,
+      "target_fwhm_arcsec": 0.1564,
+      "ratio": 1.096
+    },
+    "F444W": {
+      "n_clean_stars": 4,
+      "field_psf_fwhm_arcsec": 0.1603,
+      "field_psf_std_arcsec": 0.0012,
+      "target_fwhm_arcsec": 0.1754,
+      "ratio": 1.094
+    }
+  },
+  "stage2_dithers": {
+    "detector": "NRCALONG",
+    "F444W": {
+      "n_dithers": 4,
+      "n_unique_pos": 4,
+      "exposures": [
+        {
+          "index": 1,
+          "filename": "jw06882025001_04101_00001_nrcalong_cal.fits",
+          "mjd_beg": 61161.7374,
+          "x_det": 1942.7,
+          "y_det": 121.5,
+          "ab_mag_r020": 24.769,
+          "snr": 32.07,
+          "dq_center": 0,
+          "note": "Clean"
+        },
+        {
+          "index": 2,
+          "filename": "jw06882025001_04101_00002_nrcalong_cal.fits",
+          "mjd_beg": 61161.74324,
+          "x_det": 1940.6,
+          "y_det": 214.7,
+          "ab_mag_r020": 24.746,
+          "snr": 33.87,
+          "dq_center": 0,
+          "note": "Clean"
+        },
+        {
+          "index": 3,
+          "filename": "jw06882025001_04101_00003_nrcalong_cal.fits",
+          "mjd_beg": 61161.74908,
+          "x_det": 2034.5,
+          "y_det": 217.6,
+          "ab_mag_r020": 24.79,
+          "snr": 31.29,
+          "dq_center": 0,
+          "note": "12-14 px from detector edge; n_bad_ap=0; zero roll-off"
+        },
+        {
+          "index": 4,
+          "filename": "jw06882025001_04101_00004_nrcalong_cal.fits",
+          "mjd_beg": 61161.75492,
+          "x_det": 2036.4,
+          "y_det": 124.4,
+          "ab_mag_r020": 24.777,
+          "snr": 30.74,
+          "dq_center": 0,
+          "note": "12-14 px from detector edge; n_bad_ap=0; zero roll-off"
+        }
+      ],
+      "dither_mags": [24.769, 24.746, 24.79, 24.777],
+      "mag_std": 0.016,
+      "snr_range": [30.7, 33.9],
+      "astro_rms_mas": 3.3,
+      "dq_clean": "4/4",
+      "edge_rolloff": false
+    },
+    "F356W": {
+      "n_dithers": 4,
+      "n_unique_pos": 4,
+      "dither_mags": [25.502, 25.573, 25.618, 25.494],
+      "mag_std": 0.052,
+      "snr_range": [19.2, 20.6],
+      "astro_rms_mas": 4.0,
+      "dq_clean": "4/4"
+    }
+  },
+  "prior_claim_gate": {
+    "date_utc": "2026-12-12",
+    "simbad_10as": 0,
+    "ned_6as": 0,
+    "vizier_9_catalogs_3as": 0,
+    "skydex_findings_checked": 588,
+    "skydex_matches": 0,
+    "arxiv_hits": 0,
+    "zenodo_astro_hits": 0
+  },
+  "caveats": [
+    "Photometric redshift is a broad plateau z_phot = 2.70-3.43 rather than a pinpoint redshift",
+    "F444W +0.86 mag excess requires [S III] 9069/9532 + He I 10830 + Pa-gamma entering F444W (at z ~ 3.25-3.42) and/or hot AGN dust continuum (at z ~ 2.70-3.35)",
+    "Marginally extended core (FWHM/PSF = 1.094-1.167) plus a resolved 0.21-0.23 arcsec SW companion knot (PA = 234-242 deg)"
+  ],
+  "assets": [
+    "findings/assets/jwst-venus-eelg1/cutout_f150w.webp",
+    "findings/assets/jwst-venus-eelg1/cutout_f200w.webp",
+    "findings/assets/jwst-venus-eelg1/cutout_f356w.webp",
+    "findings/assets/jwst-venus-eelg1/cutout_f444w.webp",
+    "findings/assets/jwst-venus-eelg1/discovery_figure.webp"
+  ]
+}
