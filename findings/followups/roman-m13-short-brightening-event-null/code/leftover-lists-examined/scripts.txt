@@ -1,0 +1,1141 @@
+The scripts of the leftover checks, one after the other; each starts with a line ### <original name>. They use common.py, lcsearch.py and pixlib.py attached to the parent entry.
+
+### 21_twodate.py
+#!/usr/bin/env python
+"""M13 leftover: flux changes between the two dates, re-done with the SAME flux type on both dates, a
+magnitude- and position-dependent correction of the date offset derived from non-variables, and a
+threshold set from the corrected scatter (rules: leftover_rules.json, TWO_DATE; written before this ran).
+
+  21_twodate.py list        correction, scatter, candidate list, split-half control
+  21_twodate.py pixel       differential aperture photometry of candidates and matched control stars (downloads the cutouts)
+  21_twodate.py pixel2      amended pixel test on the same cutouts: zero point and scatter from calibrator stars in the cutouts
+
+Outputs (work/m13/results/): twodate_correction.csv, twodate_scatter.csv, twodate_all.parquet,
+twodate_candidates.csv, twodate_control_halves.csv, twodate.txt, twodate_pixel.csv
+"""
+import os
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_k] = "1"
+import sys, json, glob
+import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(__file__))
+from common import *
+
+RES = os.path.join(WORK, "results"); SEARCH = os.path.join(WORK, "search")
+CUTS = json.load(open(os.path.join(os.path.dirname(__file__), "cuts.json")))
+RULES = json.load(open(os.path.join(os.path.dirname(__file__), "leftover_rules.json")))["TWO_DATE"]
+TYPES = RULES["flux_types"]; K = RULES["k_sigma"]; DMMIN = RULES["dm_min"]
+out = []
+def say(*x):
+    s = " ".join(str(v) for v in x); print(s, flush=True); out.append(s)
+
+
+def mad(a):
+    a = np.asarray(a, "f8"); a = a[np.isfinite(a)]
+    return 1.4826 * np.median(np.abs(a - np.median(a))) if len(a) else np.nan
+
+
+def pairs():
+    st = pd.read_parquet(os.path.join(RES, "startable.parquet"))
+    V = CUTS["V"]
+    st["searched"] = (st.qual & (st.iso_frac <= V["iso_frac_max"]) & (st.x > CUTS["edge_pix"]) & (st.x < 4088 - CUTS["edge_pix"]) &
+                      (st.y > CUTS["edge_pix"]) & (st.y < 4088 - CUTS["edge_pix"]))
+    # membership of the lists of the M13 search (by star group id)
+    inlist = set()
+    for f in ("var_PR.csv", "var_PS.csv", "var_PSV.csv", "var_SL.csv"):
+        p = os.path.join(RES, f)
+        if os.path.exists(p):
+            d = pd.read_csv(p, usecols=lambda c: c in ("gid",)); inlist |= set(d.gid.dropna().astype(int))
+    key = st.set_index(["det", "date", "sid"]).gid
+    for f in ("survivors_D_inv.csv", "survivors_DL_inv.csv"):
+        p = os.path.join(RES, f)
+        if os.path.exists(p):
+            d = pd.read_csv(p)
+            inlist |= set(int(key.get((r.det, r.date, r.sid), -1)) for r in d.itertuples())
+    st["in_list"] = st.gid.isin(inlist)
+    kc = [c for c in st.columns if c.startswith("k_") and c != "k_ATNF"]
+    st["known_var"] = np.any([st[c].fillna("").astype(str).str.strip().ne("").values for c in kc], axis=0)
+    q = st[st.qual & st.both_dates & (st.qual_other == True)]
+    a = q[(q.date == 0) & q.searched].copy()
+    b = st[st.date == 1].set_index(["det", "sid"])
+    idx = pd.MultiIndex.from_arrays([a.det_other.values, a.sid_other.astype(int).values])
+    for c in ("med_psf", "med_ap04", "med_ap02", "nn", "beta12", "sat_frac", "x", "y", "mag", "in_list", "known_var", "pri", "sigma"):
+        a[c + "_1"] = b[c].reindex(idx).values
+    a["nnmin"] = np.fmin(a.nn.fillna(99), a.nn_1.fillna(99))
+    return a
+
+
+def correct(a):
+    """Adds dm_T, corr_T, dmc_T for each flux type; returns the correction table."""
+    rows = []
+    a["nonvar"] = (~a.in_list & ~a.in_list_1.astype(bool) & ~a.known_var & ~a.known_var_1.astype(bool) & (a.nnmin >= 1.0) &
+                   (a.sat_frac == 0) & (a.sat_frac_1 == 0) & (a.beta12 <= 1.5) & (a.beta12_1 <= 1.5))
+    for T in TYPES:
+        with np.errstate(all="ignore"):
+            a["dm_" + T] = -2.5 * np.log10(a[f"med_{T}_1"] / a[f"med_{T}"])
+        a["corr_" + T] = np.nan
+    a["mag_T"] = a.mag
+    for (d0, d1), g in a.groupby(["det", "det_other"]):
+        for T in TYPES:
+            nv = g[g.nonvar & np.isfinite(g["dm_" + T])]
+            if len(nv) < 300:
+                rows.append(dict(det0=d0, det1=d1, flux=T, n_pairs=len(g), n_nonvar=len(nv), tested=False)); continue
+            edges = np.arange(np.floor(nv.mag.quantile(0.002) * 2) / 2, nv.mag.quantile(0.998) + 0.5, 0.5)
+            cen = []; med = []
+            for e0 in edges[:-1]:
+                h = nv[(nv.mag >= e0) & (nv.mag < e0 + 0.5)]
+                if len(h) >= 20: cen.append(h.mag.median()); med.append(h["dm_" + T].median())
+            cen = np.array(cen); med = np.array(med)
+            fm = lambda m: np.interp(m, cen, med)
+            res = nv["dm_" + T].values - fm(nv.mag.values)
+            X = lambda x, y: np.stack([np.ones_like(x), x, y, x * x, x * y, y * y], 1)
+            xs = (nv.x.values - 2044) / 2044; ys = (nv.y.values - 2044) / 2044
+            keep = np.isfinite(res)
+            for it in range(3):
+                c, *_ = np.linalg.lstsq(X(xs[keep], ys[keep]), res[keep], rcond=None)
+                rr = res - X(xs, ys) @ c; s = mad(rr[keep]); keep = np.isfinite(rr) & (np.abs(rr) < 3 * s)
+            gx = (g.x.values - 2044) / 2044; gy = (g.y.values - 2044) / 2044
+            a.loc[g.index, "corr_" + T] = fm(g.mag.values) + X(gx, gy) @ c
+            rows.append(dict(det0=d0, det1=d1, flux=T, n_pairs=len(g), n_nonvar=len(nv), tested=True, offset_bright=float(med[0]), offset_faint=float(med[-1]),
+                             offset_min=float(med.min()), offset_max=float(med.max()), mag_lo=float(cen[0]), mag_hi=float(cen[-1]),
+                             spatial_rms=float(np.std(X(xs, ys)[:, 1:] @ c[1:])), resid_mad_nonvar=float(s)))
+    for T in TYPES: a["dmc_" + T] = a["dm_" + T] - a["corr_" + T]
+    return pd.DataFrame(rows)
+
+
+def scatter(a):
+    """sigma_T per cell of 0.5 mag x crowding class from ALL sample stars; adds sig_T, nsig_T."""
+    a["mbin"] = np.floor(a.mag * 2) / 2
+    a["crowd"] = np.digitize(a.nnmin, [0.6, 1.2])
+    rows = []
+    for T in TYPES:
+        a["sig_" + T] = np.nan
+        for mb, g in a[np.isfinite(a["dmc_" + T])].groupby("mbin"):
+            sall = mad(g["dmc_" + T])
+            for cr in (0, 1, 2):
+                h = g[g.crowd == cr]
+                s = mad(h["dmc_" + T]) if len(h) >= 50 else sall
+                a.loc[h.index, "sig_" + T] = max(s, 1e-4)
+                rows.append(dict(flux=T, mag_bin=mb, crowd=cr, n=len(h), sigma=s, merged=len(h) < 50))
+        a["nsig_" + T] = a["dmc_" + T] / a["sig_" + T]
+    return pd.DataFrame(rows)
+
+
+def select(a):
+    t0, t1 = TYPES
+    thr0 = np.maximum(K * a["sig_" + t0], DMMIN); thr1 = np.maximum(K * a["sig_" + t1], DMMIN)
+    with np.errstate(all="ignore"):
+        ratio = a["dmc_" + t0] / a["dmc_" + t1]
+    return (a["dmc_" + t0].abs() >= thr0) & (a["dmc_" + t1].abs() >= thr1) & (np.sign(a["dmc_" + t0]) == np.sign(a["dmc_" + t1])) & (ratio >= 0.5) & (ratio <= 2.0)
+
+
+def halves(a):
+    """Split-half control from the detrended primary light curves of each date: change of the mean between
+    the first and second half of a date, compared with the star's two-date threshold."""
+    rows = []
+    thr = np.maximum(K * a[["sig_" + T for T in TYPES]].max(axis=1), DMMIN)
+    for date, dcol, scol in ((0, "det", "sid"), (1, "det_other", "sid_other")):
+        for det, g in a.groupby(dcol):
+            f = os.path.join(SEARCH, f"{det}_d{date}_lc.npz")
+            if not os.path.exists(f): continue
+            L = np.load(f); pos = pd.Series(np.arange(len(L["sid"])), index=L["sid"])
+            ii = pos.reindex(g[scol].astype(int).values).values
+            ok = np.isfinite(ii); r = L["r"][ii[ok].astype(int)]
+            h = r.shape[1] // 2
+            with np.errstate(all="ignore"):
+                dm = -2.5 * np.log10((1 + np.nanmedian(r[:, h:], axis=1)) / (1 + np.nanmedian(r[:, :h], axis=1)))
+            rows.append(pd.DataFrame(dict(gid=g.gid.values[ok], date=date, dm_half=dm, thr=thr.loc[g.index].values[ok], mag=g.mag.values[ok])))
+    H = pd.concat(rows, ignore_index=True)
+    H["pass"] = H.dm_half.abs() >= H.thr
+    return H
+
+
+def main_list():
+    a = pairs()
+    say(f"two-date sample: {len(a)} stars searched on date 0 with quality on both dates")
+    C = correct(a); C.to_csv(os.path.join(RES, "twodate_correction.csv"), index=False)
+    say(f"non-variables used for the correction: {int(a.nonvar.sum())}")
+    say("detector pairs tested: %d of %d (stars in tested pairs: %d)" % (C[C.flux == TYPES[0]].tested.sum(), (C.flux == TYPES[0]).sum(), int(np.isfinite(a['corr_' + TYPES[0]]).sum())))
+    say(C[C.tested].round(4).to_string(index=False))
+    S = scatter(a); S.to_csv(os.path.join(RES, "twodate_scatter.csv"), index=False)
+    for T in TYPES:
+        p = S[(S.flux == T)].pivot(index="mag_bin", columns="crowd", values="sigma")
+        say(f"\ncorrected scatter (mag), flux type {T}; columns = crowding class 0 (<0.6 arcsec), 1, 2 (>=1.2 arcsec)\n" + p.round(4).to_string())
+    a["cand"] = select(a)
+    for T in TYPES:
+        n6 = int((a["nsig_" + T].abs() >= K).sum()); nfin = int(np.isfinite(a["nsig_" + T]).sum())
+        say(f"flux {T}: |corrected dm| >= {K} sigma in {n6} of {nfin}; positive {int((a['nsig_' + T] >= K).sum())}, negative {int((a['nsig_' + T] <= -K).sum())}")
+    c = a[a.cand].copy()
+    say(f"\ncandidates (both flux types, same sign, factor 2, >= {DMMIN} mag): {len(c)}; fainter on date 1: {int((c['dmc_' + TYPES[0]] > 0).sum())}, brighter: {int((c['dmc_' + TYPES[0]] < 0).sum())}")
+    say("by crowding class:", c.crowd.value_counts().sort_index().to_dict(), " of which in a variability list or known-variable table:", int((c.in_list | c.known_var).sum()))
+    old = pd.read_csv(os.path.join(RES, "var_SL.csv"), usecols=["gid"])
+    say(f"overlap with the 2026-12-11 list of {len(old)}: {int(c.gid.isin(old.gid).sum())}")
+    a.drop(columns=[x for x in a.columns if x.startswith(("gaia_", "m_f", "e_f", "ls_"))]).to_parquet(os.path.join(RES, "twodate_all.parquet"))
+    H = halves(a)
+    hs = H.groupby("date").agg(n=("pass", "size"), n_pass=("pass", "sum"), mad_dm=("dm_half", mad)).reset_index()
+    hs.to_csv(os.path.join(RES, "twodate_control_halves.csv"), index=False)
+    say("\nsplit-half control (first against second half of the same date, same thresholds):\n" + hs.to_string(index=False))
+    c["sig_max"] = c[["nsig_" + T for T in TYPES]].abs().min(axis=1)
+    c = c.sort_values("sig_max", ascending=False)
+    keep = ["gid", "det", "sid", "det_other", "sid_other", "ra", "dec", "mag", "mag_1", "r_arcmin", "nn", "nn_1", "crowd", "pm_member"] + \
+           [f"{p}_{T}" for T in TYPES for p in ("dm", "corr", "dmc", "sig", "nsig")] + ["sig_max", "in_list", "known_var", "k_Clement", "k_VSX", "k_GaiaDR3", "k_SIMBAD", "beta12", "beta12_1", "sat_frac", "sat_frac_1", "x", "y", "x_1", "y_1"]
+    c[[k for k in keep if k in c]].to_csv(os.path.join(RES, "twodate_candidates.csv"), index=False)
+    open(os.path.join(RES, "twodate.txt"), "w").write("\n".join(out) + "\n")
+
+
+# ----------------------------------------------------------------------------- pixel test
+NEXP = 12; HALF = 45; RAP = 3.0; RCOMP = 4.5; PIX = 0.11
+
+
+def _fetch(det, date, rows_xy, sel, inf):
+    """cutouts (n, len(sel), S, S) in nJy/pixel and dq for integer centres rows_xy[(n, ne) x, y] at exposures sel."""
+    from pixlib import fetch_multi
+    from concurrent.futures import ThreadPoolExecutor
+    xc, yc = rows_xy; n = xc.shape[0]; S = 2 * HALF + 1
+    data = np.full((n, len(sel), S, S), np.nan, "f4"); dq = np.zeros((n, len(sel), S, S), "u4")
+    def one(j):
+        i = sel[j]
+        try:
+            c = fetch_multi(cal_key(inf.exp.values[i], det), [(int(xc[t, i]), int(yc[t, i])) for t in range(n)], half=HALF, want_dq=True)
+            return j, c
+        except Exception as e:      # noqa
+            print("   fetch failed", det, date, i, repr(e)[:100], flush=True); return j, None
+    with ThreadPoolExecutor(4) as p:
+        for j, c in p.map(one, range(len(sel))):
+            if c is not None: data[:, j] = c["data"] * c["njy_per_dn"]; dq[:, j] = c["dq"]
+    return data, dq
+
+
+def _ap(im, bad, cx, cy):
+    """aperture flux r = RAP with annulus-median sky; NaN if a bad or missing pixel lies in the aperture."""
+    S = im.shape[0]
+    if not (RAP + 1 < cx < S - RAP - 2 and RAP + 1 < cy < S - RAP - 2): return np.nan
+    yy, xx = np.mgrid[0:S, 0:S]; rr = np.hypot(xx - cx, yy - cy)
+    from pixlib import ap_weights
+    w = ap_weights(S, cx, cy, RAP)
+    inap = w > 0
+    if bad[inap].any() or not np.isfinite(im[inap]).all(): return np.nan
+    ann = (rr >= 6) & (rr <= 10) & ~bad & np.isfinite(im)
+    sky = np.median(im[ann]) if ann.sum() > 30 else 0.0
+    return float((w * (im - sky)).sum())
+
+
+def main_pixel():
+    from lcsearch import load_set, star_xy
+    BAD = 1 | 2                                        # DO_NOT_USE, SATURATED
+    a = pd.read_parquet(os.path.join(RES, "twodate_all.parquet"))
+    c = pd.read_csv(os.path.join(RES, "twodate_candidates.csv"))
+    ntot = len(c); c = c.head(150)
+    rng = np.random.default_rng(20261212)
+    pool = a[(a[["nsig_" + T for T in TYPES]].abs().max(axis=1) < 1.0) & ~a.gid.isin(c.gid)]
+    ctl = []
+    for r in c.itertuples():
+        h = pool[(pool.det == r.det) & (pool.det_other == r.det_other) & ((pool.mag - r.mag).abs() < 0.25) & ~pool.gid.isin([x for x in ctl])]
+        if len(h): ctl.append(int(h.gid.values[rng.integers(len(h))]))
+    tg = pd.concat([a[a.gid.isin(c.gid)].assign(role="candidate"), a[a.gid.isin(ctl)].assign(role="control")], ignore_index=True)
+    say(f"pixel test: {len(c)} of {ntot} candidates (largest significance first), {len(ctl)} matched control stars")
+    comps_pool = a[a.nonvar]
+    flux = {}                                          # (gid, date) -> (target median flux, comparison-sum median, n_comp, n_exp)
+    for date, dcol, scol, xcol, ycol in ((0, "det", "sid", "x", "y"), (1, "det_other", "sid_other", "x_1", "y_1")):
+        for det, g in tg.groupby(dcol):
+            cache = os.path.join(WORK, "cut", f"twodate_{det}_d{date}.npz")
+            S = load_set(det, date, names=("dx", "dy")); ref, inf = S["ref"], S["inf"]; ne = len(inf)
+            sel = np.round(np.linspace(0, ne - 1, NEXP + 2)[1:-1]).astype(int)
+            pos = pd.Series(np.arange(len(ref)), index=ref.sid.values)
+            rows = pos.reindex(g[scol].astype(int).values).values.astype(int)
+            X, Y = star_xy(ref, inf, rows)
+            X = X + np.nan_to_num([np.nanmedian(np.array(S["dx"][r], "f8")) for r in rows])[:, None]
+            Y = Y + np.nan_to_num([np.nanmedian(np.array(S["dy"][r], "f8")) for r in rows])[:, None]
+            xc = np.round(X).astype(int); yc = np.round(Y).astype(int)
+            if os.path.exists(cache):
+                Z = np.load(cache); data, dq = Z["data"], Z["dq"]
+                assert list(Z["gid"]) == list(g.gid.values)
+            else:
+                data, dq = _fetch(det, date, (xc, yc), sel, inf)
+                np.savez_compressed(cache, data=data, dq=dq, gid=g.gid.values, sel=sel)
+            cp = comps_pool[comps_pool[dcol] == det]
+            cx_all = cp[xcol].values; cy_all = cp[ycol].values
+            crow = pos.reindex(cp[scol].astype(int).values).values
+            for t, r in enumerate(g.itertuples()):
+                d = np.hypot(cx_all - getattr(r, xcol), cy_all - getattr(r, ycol)) * PIX
+                near = np.where((d > 0.05) & (d <= RCOMP) & np.isfinite(crow) & (cp.gid.values != r.gid))[0]
+                near = near[np.argsort(d[near])][:20]
+                ft = []; fc = []
+                if len(near) >= 1:
+                    Xc, Yc = star_xy(ref, inf, crow[near].astype(int))
+                for j, i in enumerate(sel):
+                    im = data[t, j]; bad = (dq[t, j] & BAD) != 0
+                    x0 = xc[t, i] - HALF; y0 = yc[t, i] - HALF
+                    f_t = _ap(im, bad, X[t, i] - x0, Y[t, i] - y0)
+                    f_c = [(_ap(im, bad, Xc[k, i] - x0, Yc[k, i] - y0)) for k in range(len(near))] if len(near) else []
+                    ft.append(f_t); fc.append(f_c)
+                flux[(int(r.gid), date)] = (np.array(ft), np.array(fc, "f8").reshape(len(sel), -1), cp.gid.values[near])
+            print(f"   {det} date {date}: {len(g)} targets measured", flush=True)
+    rows = []
+    for r in tg.itertuples():
+        f0, c0, g0 = flux[(int(r.gid), 0)]; f1, c1, g1 = flux[(int(r.gid), 1)]
+        common = [x for x in g0 if x in set(g1)]
+        k0 = [list(g0).index(x) for x in common]; k1 = [list(g1).index(x) for x in common]
+        # comparison stars usable in every selected exposure of both dates
+        if common:
+            ok = np.isfinite(c0[:, k0]).all(0) & np.isfinite(c1[:, k1]).all(0) & (np.nanmedian(c0[:, k0], 0) > 0)
+            k0 = list(np.array(k0)[ok]); k1 = list(np.array(k1)[ok])
+        n = len(k0); dpix = np.nan; e = np.nan; m0 = m1 = np.nan
+        if n >= 5:
+            with np.errstate(all="ignore"):
+                q0 = f0 / c0[:, k0].sum(1); q1 = f1 / c1[:, k1].sum(1)
+                m0 = np.nanmedian(q0); m1 = np.nanmedian(q1)
+                if m0 > 0 and m1 > 0 and np.isfinite(q0).sum() >= 6 and np.isfinite(q1).sum() >= 6:
+                    dpix = -2.5 * np.log10(m1 / m0)
+                    e = 1.0857 * np.hypot(mad(q0) / m0 / np.sqrt(np.isfinite(q0).sum()), mad(q1) / m1 / np.sqrt(np.isfinite(q1).sum())) * 1.2533
+        rows.append(dict(gid=int(r.gid), role=r.role, det=r.det, sid=int(r.sid), det_other=r.det_other, sid_other=int(r.sid_other), ra=r.ra, dec=r.dec, mag=r.mag, nnmin=r.nnmin,
+                         dmc_psf=r.dmc_psf, dmc_ap04=r.dmc_ap04, nsig_psf=r.nsig_psf, nsig_ap04=r.nsig_ap04, n_comp=n, dm_pixel=dpix, e_dm_pixel=e,
+                         n_exp0=int(np.isfinite(f0).sum()), n_exp1=int(np.isfinite(f1).sum())))
+    P = pd.DataFrame(rows)
+    ctlv = P[(P.role == "control") & np.isfinite(P.dm_pixel)].dm_pixel
+    s_ctl = mad(ctlv); med_ctl = float(np.median(ctlv)) if len(ctlv) else np.nan
+    P["dm_pixel_corr"] = P.dm_pixel - med_ctl
+    cat = 0.5 * (P.dmc_psf + P.dmc_ap04)
+    P["testable"] = np.isfinite(P.dm_pixel)
+    P["pixel_confirms"] = P.testable & (np.sign(P.dm_pixel_corr) == np.sign(cat)) & (P.dm_pixel_corr.abs() >= 0.5 * cat.abs()) & (P.dm_pixel_corr.abs() >= 5 * s_ctl)
+    P["pixel_5sigma_any_sign"] = P.testable & (P.dm_pixel_corr.abs() >= 5 * s_ctl)
+    P.to_csv(os.path.join(RES, "twodate_pixel.csv"), index=False)
+    say(f"control stars: {len(ctlv)} testable; median pixel change {med_ctl:+.4f} mag, robust scatter {s_ctl:.4f} mag; controls beyond 5 sigma: {int(P[(P.role == 'control')].pixel_5sigma_any_sign.sum())}")
+    cc = P[P.role == "candidate"]
+    say(f"candidates: {len(cc)} tested, {int(cc.testable.sum())} testable (>= 5 comparison stars, >= 6 clean exposures per date), pixel-confirmed {int(cc.pixel_confirms.sum())}, "
+        f"testable and not confirmed {int((cc.testable & ~cc.pixel_confirms).sum())}")
+    say(cc[cc.pixel_confirms].sort_values("dm_pixel_corr").round(4).to_string(index=False))
+    open(os.path.join(RES, "twodate_pixel.txt"), "w").write("\n".join(out) + "\n")
+
+
+def main_pixel2():
+    """AMENDED pixel test (leftover_rules.json history, 2026-12-12T04:47Z), on the cutouts already downloaded by `pixel`
+    (91 x 91 pixels, 12 exposures per date, same targets and control stars).  The first rule asked for 5 comparison stars
+    that are isolated non-variables within 4.5 arcsec; outside the cluster core that many do not exist (2 of 150
+    candidates and 9 of 147 control stars were testable).  Here the aperture flux (r = 3 pixels, annulus sky) of the
+    target on each date is measured on the calibrated pixels in nJy, and the date-to-date zero point and the scatter of
+    that pixel statistic are taken from CALIBRATOR stars: every other two-date star inside the same cutouts (within 40
+    pixels of a target) with |corrected catalogue change| < 3 sigma in both flux types, nearest neighbour >= 0.6 arcsec
+    and no saturated epoch.  Zero point: per detector pair, median of the calibrators in 1-mag bins (pair median where a
+    bin has fewer than 15; all pairs together where the pair has fewer than 15).  Scatter: robust scatter of the
+    calibrator residuals in 1-mag bins over all pairs (at least 30 per bin, else the neighbouring bins are merged).
+    Confirmation rule unchanged: same sign as the catalogue change, at least half of it, at least 5 times the scatter.
+    The matched control stars are not calibrators and give the false-alarm count."""
+    from lcsearch import load_set, star_xy
+    BAD = 1 | 2
+    a = pd.read_parquet(os.path.join(RES, "twodate_all.parquet"))
+    c = pd.read_csv(os.path.join(RES, "twodate_candidates.csv"))
+    ntot = len(c); c = c.head(150)
+    rng = np.random.default_rng(20261212)
+    pool = a[(a[["nsig_" + T for T in TYPES]].abs().max(axis=1) < 1.0) & ~a.gid.isin(c.gid)]
+    ctl = []
+    for r in c.itertuples():                       # identical to `pixel`, so that the cached cutouts match
+        h = pool[(pool.det == r.det) & (pool.det_other == r.det_other) & ((pool.mag - r.mag).abs() < 0.25) & ~pool.gid.isin([x for x in ctl])]
+        if len(h): ctl.append(int(h.gid.values[rng.integers(len(h))]))
+    tg = pd.concat([a[a.gid.isin(c.gid)].assign(role="candidate"), a[a.gid.isin(ctl)].assign(role="control")], ignore_index=True)
+    cal_pool = a[(a[["nsig_" + T for T in TYPES]].abs().max(axis=1) < 3.0) & (a.nnmin >= 0.6) & (a.sat_frac == 0) & (a.sat_frac_1 == 0) & ~a.gid.isin(tg.gid) & ~a.cand]
+    say(f"amended pixel test: {len(c)} of {ntot} candidates, {len(ctl)} matched control stars; calibrator pool {len(cal_pool)} stars")
+    meas = {}                                       # (gid, date) -> list of per-exposure fluxes (a star seen in several cutouts keeps the first)
+    for date, dcol, scol, xcol, ycol in ((0, "det", "sid", "x", "y"), (1, "det_other", "sid_other", "x_1", "y_1")):
+        for det, g in tg.groupby(dcol):
+            cache = os.path.join(WORK, "cut", f"twodate_{det}_d{date}.npz")
+            if not os.path.exists(cache): say(f"   no cutouts for {det} date {date}"); continue
+            Z = np.load(cache); data, dq = Z["data"], Z["dq"]
+            assert list(Z["gid"]) == list(g.gid.values)
+            S = load_set(det, date, names=("dx", "dy")); ref, inf = S["ref"], S["inf"]; ne = len(inf)
+            sel = np.round(np.linspace(0, ne - 1, NEXP + 2)[1:-1]).astype(int)
+            pos = pd.Series(np.arange(len(ref)), index=ref.sid.values)
+            rows = pos.reindex(g[scol].astype(int).values).values.astype(int)
+            X, Y = star_xy(ref, inf, rows)
+            mdx = np.nan_to_num([np.nanmedian(np.array(S["dx"][r], "f8")) for r in rows]); mdy = np.nan_to_num([np.nanmedian(np.array(S["dy"][r], "f8")) for r in rows])
+            X = X + mdx[:, None]; Y = Y + mdy[:, None]
+            xc = np.round(X).astype(int); yc = np.round(Y).astype(int)
+            cp = cal_pool[cal_pool[dcol] == det]
+            cx_all = cp[xcol].values; cy_all = cp[ycol].values; crow = pos.reindex(cp[scol].astype(int).values).values
+            for t, r in enumerate(g.itertuples()):
+                d = np.hypot(cx_all - getattr(r, xcol), cy_all - getattr(r, ycol))
+                near = np.where((d <= 40) & np.isfinite(crow))[0]
+                Xc = Yc = None
+                if len(near): Xc, Yc = star_xy(ref, inf, crow[near].astype(int))
+                ft = []; fc = [[] for _ in near]
+                for j, i in enumerate(sel):
+                    im = data[t, j]; bad = (dq[t, j] & BAD) != 0
+                    x0 = xc[t, i] - HALF; y0 = yc[t, i] - HALF
+                    ft.append(_ap(im, bad, X[t, i] - x0, Y[t, i] - y0))
+                    for k in range(len(near)): fc[k].append(_ap(im, bad, Xc[k, i] - x0, Yc[k, i] - y0))
+                meas.setdefault((int(r.gid), date), np.array(ft))
+                for k, kk in enumerate(near): meas.setdefault((int(cp.gid.values[kk]), date), np.array(fc[k]))
+            print(f"   {det} date {date}: {len(g)} cutouts", flush=True)
+    rows = []
+    role = dict(zip(tg.gid.astype(int), tg.role)); A = a.set_index("gid")
+    for gid in sorted({k[0] for k in meas}):
+        if (gid, 0) not in meas or (gid, 1) not in meas: continue
+        f0, f1 = meas[(gid, 0)], meas[(gid, 1)]; n0, n1 = int(np.isfinite(f0).sum()), int(np.isfinite(f1).sum())
+        r = A.loc[gid]; dpix = e = np.nan
+        if n0 >= 6 and n1 >= 6:
+            m0, m1 = np.nanmedian(f0), np.nanmedian(f1)
+            if m0 > 0 and m1 > 0:
+                dpix = -2.5 * np.log10(m1 / m0); e = 1.0857 * 1.2533 * np.hypot(mad(f0) / m0 / np.sqrt(n0), mad(f1) / m1 / np.sqrt(n1))
+        rows.append(dict(gid=gid, role=role.get(gid, "calibrator"), det=r.det, sid=int(r.sid), det_other=r.det_other, sid_other=int(r.sid_other), ra=r.ra, dec=r.dec, mag=r.mag, nnmin=r.nnmin, crowd=int(r.crowd),
+                         dmc_psf=r.dmc_psf, dmc_ap04=r.dmc_ap04, nsig_psf=r.nsig_psf, nsig_ap04=r.nsig_ap04, n_exp0=n0, n_exp1=n1, dm_pixel=dpix, e_dm_pixel=e))
+    P = pd.DataFrame(rows); P["pair"] = P.det + "-" + P.det_other; P["mb"] = np.floor(P.mag).astype(int)
+    cal = P[(P.role == "calibrator") & np.isfinite(P.dm_pixel)]
+    g_all = cal.dm_pixel.median(); zp = {}
+    for pr, g in cal.groupby("pair"):
+        if len(g) < 15: continue
+        zp[pr] = (g.dm_pixel.median(), {mb: h.dm_pixel.median() for mb, h in g.groupby("mb") if len(h) >= 15})
+    def zero(pr, mb):
+        if pr not in zp: return g_all
+        return zp[pr][1].get(mb, zp[pr][0])
+    P["zp_pixel"] = [zero(p_, m_) for p_, m_ in zip(P.pair, P.mb)]; P["dm_pixel_corr"] = P.dm_pixel - P.zp_pixel
+    cal = P[(P.role == "calibrator") & np.isfinite(P.dm_pixel)]
+    sc = {}; mbs = sorted(cal.mb.unique())
+    for mb in mbs:
+        w = 0; h = cal[cal.mb == mb]
+        while len(h) < 30 and w < 4: w += 1; h = cal[(cal.mb - mb).abs() <= w]
+        sc[mb] = mad(h.dm_pixel_corr)
+    P["s_pixel"] = [sc.get(m_, sc[min(sc, key=lambda q: abs(q - m_))]) for m_ in P.mb]
+    cat = 0.5 * (P.dmc_psf + P.dmc_ap04)
+    P["testable"] = np.isfinite(P.dm_pixel)
+    P["pixel_5sigma_any_sign"] = P.testable & (P.dm_pixel_corr.abs() >= 5 * P.s_pixel)
+    P["pixel_confirms"] = P.pixel_5sigma_any_sign & (np.sign(P.dm_pixel_corr) == np.sign(cat)) & (P.dm_pixel_corr.abs() >= 0.5 * cat.abs())
+    P.to_csv(os.path.join(RES, "twodate_pixel2.csv"), index=False)
+    say(f"calibrators measured on both dates: {len(cal)} in {cal.pair.nunique()} detector pairs ({len(zp)} pairs with their own zero point); pixel zero point between the dates, all pairs: {g_all:+.4f} mag; "
+        f"per pair {min(v[0] for v in zp.values()):+.3f} to {max(v[0] for v in zp.values()):+.3f}")
+    say("scatter of the pixel statistic of the calibrators (mag) by magnitude bin: " + ", ".join(f"{mb}-{mb + 1}: {sc[mb]:.3f}" for mb in mbs))
+    say(f"calibrators beyond 5 sigma: {int(cal.dm_pixel_corr.abs().ge(5 * P.loc[cal.index, 's_pixel']).sum())} of {len(cal)}")
+    for rl in ("control", "candidate"):
+        q = P[P.role == rl]
+        say(f"{rl}s: {len(q)} with cutouts on both dates, {int(q.testable.sum())} testable (>= 6 clean exposures per date), beyond 5 sigma with either sign {int(q.pixel_5sigma_any_sign.sum())}, "
+            f"pixel-confirmed (sign and size of the catalogue change) {int(q.pixel_confirms.sum())}")
+    cc = P[(P.role == "candidate")]
+    say(f"candidates testable and not confirmed: {int((cc.testable & ~cc.pixel_confirms).sum())}; of those, pixel change of the same sign and at least half the catalogue change but below 5 sigma: "
+        f"{int((cc.testable & ~cc.pixel_confirms & (np.sign(cc.dm_pixel_corr) == np.sign(0.5 * (cc.dmc_psf + cc.dmc_ap04))) & (cc.dm_pixel_corr.abs() >= 0.25 * (cc.dmc_psf + cc.dmc_ap04).abs())).sum())}")
+    pd.set_option("display.width", 250)
+    say("\npixel-confirmed candidates:\n" + cc[cc.pixel_confirms].sort_values("dm_pixel_corr")[["gid", "det", "sid", "det_other", "sid_other", "ra", "dec", "mag", "nnmin", "dmc_psf", "dmc_ap04", "dm_pixel_corr", "s_pixel", "n_exp0", "n_exp1"]].round(4).to_string(index=False))
+    open(os.path.join(RES, "twodate_pixel2.txt"), "w").write("\n".join(out) + "\n")
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "list": main_list()
+    elif sys.argv[1] == "pixel": main_pixel()
+    elif sys.argv[1] == "pixel2": main_pixel2()
+
+### 21b_twodate_spike.py
+#!/usr/bin/env python
+"""M13 leftover, two-date flux changes: third pixel statistic, corrected for diffraction spikes (amendment of
+2026-12-12T04:53Z in leftover_rules.json, made after the images of the 14 stars confirmed by `21_twodate.py
+pixel2` had been looked at: most cutouts are crossed by diffraction spikes of bright cluster giants, and the
+spikes lie at different angles on the two dates because the roll angle differs).
+
+A spike through a star is a constant extra flux in its aperture on one date, which the annulus-median sky does
+not remove; it produces exactly a two-date "change".  Statistic, on the median image of the 12 exposures of
+each date (same cutouts as before, nothing downloaded):
+  F   aperture flux, r = 3 pixels, sky = median of the 6 to 10 pixel annulus;
+  SB  for 36 orientations of a line through the star: median surface brightness, above the sky, of the pixels
+      within 1.5 pixels of the line and 4 to 9 pixels from the star (both sides); SB is the largest of the 36;
+  C   = SB x (number of aperture pixels inside that 3-pixel-wide strip): the flux a spike of that brightness
+      puts into the aperture.  The largest of 36 medians is biased high by noise, by the same amount on both
+      dates and for the calibrators, which is why the zero point and the scatter are again taken from the
+      calibrators with the SAME statistic.
+  dm_sc = -2.5 log10((F1 - C1) / (F0 - C0)).
+Zero point per detector pair and 1-mag bin and scatter per 1-mag bin from the calibrator stars, as in pixel2.
+A candidate stays confirmed if dm_sc has the sign of the catalogue change, is at least half of it and at least
+5 times the calibrator scatter.  Output: twodate_pixel3.csv, twodate_pixel3.txt, figure twodate_survivors.png."""
+import os
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_k] = "1"
+import sys, importlib
+import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+T2 = importlib.import_module("21_twodate")
+from common import *
+from lcsearch import load_set, star_xy
+from pixlib import ap_weights
+RES = T2.RES; HALF = T2.HALF; NEXP = T2.NEXP; mad = T2.mad; TYPES = T2.TYPES
+out = []
+def say(*x):
+    s = " ".join(str(v) for v in x); print(s, flush=True); out.append(s)
+TH = np.radians(np.arange(0, 180, 5.0))
+
+
+def measure(med, cx, cy):
+    """F, C, SB, sky on a median image for a star at (cx, cy)."""
+    S = med.shape[0]
+    if not (11.5 < cx < S - 12.5 and 11.5 < cy < S - 12.5): return np.nan, np.nan, np.nan
+    yy, xx = np.mgrid[0:S, 0:S]; dx = xx - cx; dy = yy - cy; rr = np.hypot(dx, dy)
+    w = ap_weights(S, cx, cy, 3.0); inap = w > 0
+    if not np.isfinite(med[inap]).all(): return np.nan, np.nan, np.nan
+    ann = (rr >= 6) & (rr <= 10) & np.isfinite(med)
+    if ann.sum() < 60: return np.nan, np.nan, np.nan
+    sky = np.median(med[ann]); F = float((w[inap] * (med[inap] - sky)).sum())
+    best = -np.inf; bth = 0.0
+    ring = (rr >= 4) & (rr <= 9) & np.isfinite(med)
+    for th in TH:
+        perp = np.abs(-np.sin(th) * dx + np.cos(th) * dy)
+        m = ring & (perp <= 1.5)
+        if m.sum() < 12: continue
+        v = np.median(med[m]) - sky
+        if v > best: best = v; bth = th
+    if not np.isfinite(best): return F, np.nan, np.nan
+    perp = np.abs(-np.sin(bth) * dx + np.cos(bth) * dy)
+    C = float(max(best, 0.0) * (w * (perp <= 1.5)).sum())
+    return F, C, float(best)
+
+
+def main():
+    a = pd.read_parquet(os.path.join(RES, "twodate_all.parquet")); P2 = pd.read_csv(os.path.join(RES, "twodate_pixel2.csv"))
+    tgids = P2[P2.role.isin(["candidate", "control"])]
+    c = pd.read_csv(os.path.join(RES, "twodate_candidates.csv")).head(150)
+    tg = pd.concat([a[a.gid.isin(c.gid)].assign(role="candidate"), a[a.gid.isin(tgids[tgids.role == "control"].gid)].assign(role="control")], ignore_index=True)
+    cal = a[a.gid.isin(P2[P2.role == "calibrator"].gid)]
+    meas = {}; imgs = {}
+    for date, dcol, scol, xcol, ycol in ((0, "det", "sid", "x", "y"), (1, "det_other", "sid_other", "x_1", "y_1")):
+        for det, g in tg.groupby(dcol):
+            cache = os.path.join(WORK, "cut", f"twodate_{det}_d{date}.npz")
+            if not os.path.exists(cache): continue
+            Z = np.load(cache); gl = list(Z["gid"])
+            if gl != list(g.gid.values):                       # the control list of pixel2 is rebuilt identically; guard anyway
+                g = g.set_index("gid").loc[[x for x in gl if x in set(g.gid)]].reset_index()
+                if list(g.gid.values) != gl: say(f"   target list of {det} date {date} does not match its cache; skipped"); continue
+            data = Z["data"].astype("f4"); data[(Z["dq"] & 3) != 0] = np.nan
+            S = load_set(det, date, names=("dx", "dy")); ref, inf = S["ref"], S["inf"]; ne = len(inf)
+            sel = np.round(np.linspace(0, ne - 1, NEXP + 2)[1:-1]).astype(int)
+            pos = pd.Series(np.arange(len(ref)), index=ref.sid.values)
+            rows = pos.reindex(g[scol].astype(int).values).values.astype(int)
+            X, Y = star_xy(ref, inf, rows)
+            X = X + np.nan_to_num([np.nanmedian(np.array(S["dx"][r], "f8")) for r in rows])[:, None]; Y = Y + np.nan_to_num([np.nanmedian(np.array(S["dy"][r], "f8")) for r in rows])[:, None]
+            xc = np.round(X).astype(int); yc = np.round(Y).astype(int)
+            cp = cal[cal[dcol] == det]; cx_all = cp[xcol].values; cy_all = cp[ycol].values; crow = pos.reindex(cp[scol].astype(int).values).values
+            for t, r in enumerate(g.itertuples()):
+                with np.errstate(all="ignore"): med = np.nanmedian(data[t], axis=0)
+                px = float(np.median(X[t, sel] - (xc[t, sel] - HALF))); py = float(np.median(Y[t, sel] - (yc[t, sel] - HALF)))
+                meas.setdefault((int(r.gid), date), measure(med, px, py))
+                if r.role == "candidate": imgs[(int(r.gid), date)] = (med, px, py)
+                d = np.hypot(cx_all - getattr(r, xcol), cy_all - getattr(r, ycol)); near = np.where((d <= 33) & np.isfinite(crow))[0]
+                if len(near):
+                    Xc, Yc = star_xy(ref, inf, crow[near].astype(int))
+                    for k, kk in enumerate(near):
+                        gid = int(cp.gid.values[kk])
+                        if (gid, date) in meas: continue
+                        meas[(gid, date)] = measure(med, float(np.median(Xc[k, sel] - (xc[t, sel] - HALF))), float(np.median(Yc[k, sel] - (yc[t, sel] - HALF))))
+            print(f"   {det} date {date}: {len(g)} cutouts", flush=True)
+    A = a.set_index("gid"); role = dict(zip(tg.gid.astype(int), tg.role)); rows = []
+    for gid in sorted({k[0] for k in meas}):
+        if (gid, 0) not in meas or (gid, 1) not in meas: continue
+        (F0, C0, B0), (F1, C1, B1) = meas[(gid, 0)], meas[(gid, 1)]; r = A.loc[gid]
+        ok = np.isfinite([F0, C0, F1, C1]).all() and F0 - C0 > 0 and F1 - C1 > 0 and F0 > 0 and F1 > 0
+        rows.append(dict(gid=gid, role=role.get(gid, "calibrator"), det=r.det, sid=int(r.sid), det_other=r.det_other, sid_other=int(r.sid_other), ra=r.ra, dec=r.dec, mag=r.mag, nnmin=r.nnmin, r_arcmin=r.r_arcmin,
+                         dmc_psf=r.dmc_psf, dmc_ap04=r.dmc_ap04, F0_nJy=F0, C0_nJy=C0, F1_nJy=F1, C1_nJy=C1, spike_frac0=C0 / F0 if ok else np.nan, spike_frac1=C1 / F1 if ok else np.nan,
+                         dm_raw=-2.5 * np.log10(F1 / F0) if ok else np.nan, dm_sc=-2.5 * np.log10((F1 - C1) / (F0 - C0)) if ok else np.nan))
+    P = pd.DataFrame(rows); P["pair"] = P.det + "-" + P.det_other; P["mb"] = np.floor(P.mag).astype(int)
+    say("measured on both dates:", P.role.value_counts().to_dict(), "; with a finite statistic:", P[np.isfinite(P.dm_sc)].role.value_counts().to_dict())
+    P.to_csv(os.path.join(RES, "twodate_pixel3.csv"), index=False)
+    for col in ("dm_raw", "dm_sc"):
+        cl = P[(P.role == "calibrator") & np.isfinite(P[col])]; g_all = cl[col].median(); zp = {}
+        for pr, g in cl.groupby("pair"):
+            if len(g) >= 15: zp[pr] = (g[col].median(), {mb: h[col].median() for mb, h in g.groupby("mb") if len(h) >= 15})
+        P[col + "_corr"] = P[col] - np.array([zp[p_][1].get(m_, zp[p_][0]) if p_ in zp else g_all for p_, m_ in zip(P.pair, P.mb)])
+        cl = P[(P.role == "calibrator") & np.isfinite(P[col])]; sc = {}
+        for mb in sorted(cl.mb.unique()):
+            w = 0; h = cl[cl.mb == mb]
+            while len(h) < 30 and w < 4: w += 1; h = cl[(cl.mb - mb).abs() <= w]
+            sc[mb] = mad(h[col + "_corr"])
+        P["s_" + col] = [sc.get(m_, sc[min(sc, key=lambda q: abs(q - m_))]) for m_ in P.mb]
+        cat = 0.5 * (P.dmc_psf + P.dmc_ap04)
+        P["five_" + col] = np.isfinite(P[col]) & (P[col + "_corr"].abs() >= 5 * P["s_" + col])
+        P["conf_" + col] = P["five_" + col] & (np.sign(P[col + "_corr"]) == np.sign(cat)) & (P[col + "_corr"].abs() >= 0.5 * cat.abs())
+        say(f"{col}: calibrators {len(cl)}; scatter by magnitude bin " + ", ".join(f"{mb}: {sc[mb]:.3f}" for mb in sorted(sc)) + f"; calibrators beyond 5 sigma {int(P[P.role == 'calibrator']['five_' + col].sum())}")
+        for rl in ("control", "candidate"):
+            q = P[P.role == rl]; say(f"   {rl}s: measurable {int(np.isfinite(q[col]).sum())} of {len(q)}; beyond 5 sigma {int(q['five_' + col].sum())}; confirmed {int(q['conf_' + col].sum())}")
+    P.to_csv(os.path.join(RES, "twodate_pixel3.csv"), index=False)
+    cc = P[P.role == "candidate"]; cl = P[P.role == "calibrator"]
+    say(f"spike flux as a fraction of the aperture flux (larger of the two dates), median: calibrators {np.nanmedian(np.maximum(cl.spike_frac0, cl.spike_frac1)):.3f}, "
+        f"candidates confirmed without the correction {np.nanmedian(np.maximum(cc[cc.conf_dm_raw].spike_frac0, cc[cc.conf_dm_raw].spike_frac1)):.3f}")
+    pd.set_option("display.width", 250)
+    say("\ncandidates confirmed on the median images without the spike correction, with both statistics:\n" +
+        cc[cc.conf_dm_raw | cc.conf_dm_sc].sort_values("dm_raw_corr")[["gid", "det", "sid", "det_other", "sid_other", "ra", "dec", "mag", "r_arcmin", "nnmin", "dmc_psf", "dmc_ap04", "dm_raw_corr", "spike_frac0", "spike_frac1", "dm_sc_corr", "s_dm_sc", "conf_dm_sc"]].round(4).to_string(index=False))
+    open(os.path.join(RES, "twodate_pixel3.txt"), "w").write("\n".join(out) + "\n")
+    surv = cc[cc.conf_dm_sc | cc.conf_dm_raw].sort_values("dm_raw_corr")
+    if len(surv):
+        import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+        n = len(surv); fig, axs = plt.subplots(2, n, figsize=(2.6 * n, 5.6), squeeze=False)
+        for k, r in enumerate(surv.itertuples()):
+            for date in (0, 1):
+                med, px, py = imgs[(r.gid, date)]; ax = axs[date, k]
+                x0 = int(round(px)) - 20; y0 = int(round(py)) - 20; cim = med[max(0, y0):y0 + 41, max(0, x0):x0 + 41]
+                ax.imshow(cim, origin="lower", cmap="gray", vmin=np.nanpercentile(cim, 5), vmax=np.nanpercentile(cim, 99.0)); ax.plot(px - max(0, x0), py - max(0, y0), "+", color="lime", ms=12, mew=0.6)
+                ax.set_title(f"{r.gid} date {date}\nm {r.mag:.1f} raw {r.dm_raw_corr:+.2f} sc {r.dm_sc_corr:+.2f}\n{'KEPT' if r.conf_dm_sc else 'spike'}", fontsize=7); ax.set_xticks([]); ax.set_yticks([])
+        fig.tight_layout(); fig.savefig(os.path.join(WORK, "vet", "twodate_survivors.png"), dpi=75); plt.close(fig)
+
+
+if __name__ == "__main__":
+    main()
+
+### 23_onedate.py
+#!/usr/bin/env python
+"""M13 leftover: pixel-level classification of the 85 sources catalogued on one date only (var_ONE.csv),
+rules in leftover_rules.json (ONE_DATE; written before this ran).  The earlier check (07b_onedate_vet.py)
+required every aperture pixel to be valid and returned no usable flux in the crowded core; this one keeps
+the data-quality planes, measures on the valid pixels and classifies each source.
+
+Outputs: work/m13/results/onedate_pixel.csv, onedate_pixel.txt; cutout caches work/m13/cut/one_*.npz;
+figures work/m13/vet/one2_*.png for the sources classed 'changed'.
+"""
+import os
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_k] = "1"
+import sys, warnings
+import numpy as np, pandas as pd
+warnings.simplefilter("ignore")
+sys.path.insert(0, os.path.dirname(__file__))
+from lcsearch import *
+from pixlib import fetch_multi, ap_weights, recentre
+from concurrent.futures import ThreadPoolExecutor
+
+RES = os.path.join(WORK, "results"); VET = os.path.join(WORK, "vet"); CUT = os.path.join(WORK, "cut")
+NEXP = 12; HALF = 12; RAP = 3.0
+
+
+def tp(ra, dec):
+    return np.c_[(np.asarray(ra) - M13_RA) * np.cos(np.radians(M13_DEC)) * 3600.0, (np.asarray(dec) - M13_DEC) * 3600.0]
+
+
+def cube_at(det, date, xr, yr, tag):
+    """(data nJy/pix, dq, inside) for NEXP exposures at reference-frame position (xr, yr); cached."""
+    f = os.path.join(CUT, f"one_{tag}_{det}_d{date}.npz")
+    if os.path.exists(f):
+        Z = np.load(f); return Z["data"], Z["dq"], Z["px"], Z["py"]
+    inf = load_set(det, date, names=())["inf"]; ne = len(inf)
+    idx = np.round(np.linspace(0, ne - 1, NEXP + 2)[1:-1]).astype(int)
+    S_ = 2 * HALF + 1
+    data = np.full((NEXP, S_, S_), np.nan, "f4"); dq = np.full((NEXP, S_, S_), 1, "u4"); px = np.full(NEXP, np.nan); py = np.full(NEXP, np.nan)
+    def one(k):
+        i = idx[k]
+        X = inf.sx.values[i] + 2044 + inf.axx.values[i] * (xr - 2044) + inf.axy.values[i] * (yr - 2044)
+        Y = inf.sy.values[i] + 2044 + inf.ayx.values[i] * (xr - 2044) + inf.ayy.values[i] * (yr - 2044)
+        xc, yc = int(round(X)), int(round(Y))
+        if not (-HALF < xc < 4088 + HALF and -HALF < yc < 4088 + HALF): return k, None, X - xc + HALF, Y - yc + HALF
+        for attempt in range(2):
+            try:
+                return k, fetch_multi(cal_key(inf.exp.values[i], det), [(xc, yc)], half=HALF, want_dq=True), X - xc + HALF, Y - yc + HALF
+            except Exception:      # noqa
+                pass
+        return k, None, X - xc + HALF, Y - yc + HALF
+    with ThreadPoolExecutor(5) as p:
+        for k, c, x_, y_ in p.map(one, range(NEXP)):
+            px[k] = x_; py[k] = y_
+            if c is not None:
+                d = c["data"][0] * c["njy_per_dn"]; q = c["dq"][0].copy(); q[~np.isfinite(d)] |= 1
+                data[k] = d; dq[k] = q
+    np.savez_compressed(f, data=data, dq=dq, px=px, py=py)
+    return data, dq, px, py
+
+
+def measure(data, dq, px, py):
+    """Median image on the star-centred grid from valid pixels; aperture flux on the valid part of the aperture."""
+    S_ = data.shape[1]; c0 = HALF
+    st = []; sat = []; dnu = []
+    for k in range(len(data)):
+        if not np.isfinite(px[k]): continue
+        sx = int(round(px[k])) - c0; sy = int(round(py[k])) - c0
+        im = data[k].copy(); im[(dq[k] & 1) != 0] = np.nan
+        st.append(recentre(im, sx, sy)); sat.append(recentre(((dq[k] & 2) != 0).astype("f4"), sx, sy, fill=0.0)); dnu.append(recentre(((dq[k] & 1) != 0).astype("f4"), sx, sy, fill=1.0))
+    if not st: return dict(n_img=0, cover=0.0, sat=False, flux=np.nan, e=np.nan, peakfrac=np.nan, img=None)
+    st = np.array(st); med = np.nanmedian(st, axis=0)
+    fsat = np.mean(sat, axis=0); fdnu = np.mean(dnu, axis=0)
+    fx = float(np.nanmedian(px - np.round(px))); fy = float(np.nanmedian(py - np.round(py)))
+    w = ap_weights(S_, c0 + fx, c0 + fy, RAP); ap = w > 0
+    yy, xx = np.mgrid[0:S_, 0:S_]; rr = np.hypot(xx - c0 - fx, yy - c0 - fy)
+    valid = np.isfinite(med)
+    cover = float((w * (fdnu < 1.0) * valid).sum() / w.sum())
+    ann = (rr > 7) & (rr < 11) & valid
+    out = dict(n_img=len(st), cover=cover, sat=bool((fsat[ap] > 0.5).any()), img=med, flux=np.nan, e=np.nan, peakfrac=np.nan, conc=np.nan, peak_off=np.nan)
+    if ann.sum() >= 20 and cover >= 0.8:
+        bkg = np.median(med[ann]); sb = 1.4826 * np.median(np.abs(med[ann] - bkg))
+        v = np.where(valid, (med - bkg) * w, 0.0)
+        out["flux"] = float(v.sum() / cover / 0.80); out["e"] = float(sb * np.sqrt((w ** 2).sum()) / 0.80)
+        pos = np.clip(v, 0, None)
+        out["peakfrac"] = float(pos.max() / pos.sum()) if pos.sum() > 0 else np.nan
+        # point-source test (amendment of 2026-12-12): concentration and position of the brightest pixel
+        w15 = ap_weights(S_, c0 + fx, c0 + fy, 1.5)
+        out["conc"] = float(np.where(valid, (med - bkg) * w15, 0.0).sum() / v.sum()) if v.sum() > 0 else np.nan
+        mm = np.where(ap & valid, med, -np.inf); jy, jx = np.unravel_index(np.argmax(mm), mm.shape)
+        out["peak_off"] = float(np.hypot(jx - c0 - fx, jy - c0 - fy))
+    return out
+
+
+if __name__ == "__main__":
+    os.makedirs(VET, exist_ok=True); os.makedirs(CUT, exist_ok=True)
+    L = pd.read_csv(os.path.join(RES, "var_ONE.csv"))
+    st = pd.read_parquet(os.path.join(RES, "startable.parquet"))
+    refs = {}; rows = []
+    def ref(det, d):
+        if (det, d) not in refs: refs[(det, d)] = pd.read_parquet(os.path.join(LCDIR, f"{det}_d{d}_ref.parquet")).set_index("sid")
+        return refs[(det, d)]
+    for r in L.itertuples():
+        d, o = int(r.date), 1 - int(r.date)
+        row = dict(det=r.det, date=d, sid=int(r.sid), ra=r.ra, dec=r.dec, mag=r.mag, r_arcmin=r.r_arcmin)
+        try:
+            s = st[(st.date == d) & st.both_dates & (st.mag < 22)]
+            dd = np.hypot(*(tp(s.ra, s.dec) - tp([r.ra], [r.dec])).T)
+            nb = s[dd < 30]
+            if len(nb) < 6:
+                row["class"] = "no_coverage"; row["note"] = "fewer than 6 two-date stars within 30 arcsec"; rows.append(row); continue
+            deto = nb.det_other.value_counts().index[0]; nb = nb[nb.det_other == deto]
+            ro = ref(deto, o).loc[nb.sid_other.astype(int).values]
+            A = np.c_[np.ones(len(nb)), tp(nb.ra, nb.dec) - tp([r.ra], [r.dec])]
+            cx, *_ = np.linalg.lstsq(A, ro.x_psf.values, rcond=None); cy, *_ = np.linalg.lstsq(A, ro.y_psf.values, rcond=None)
+            row.update(det_other=deto, n_astrom=len(nb), x_other=float(cx[0]), y_other=float(cy[0]),
+                       astrom_rms_pix=float(np.sqrt(np.mean((ro.x_psf.values - A @ cx) ** 2 + (ro.y_psf.values - A @ cy) ** 2))))
+            own = ref(r.det, d).loc[int(r.sid)]
+            tag = f"{r.det}_{int(r.sid)}"
+            mo = measure(*cube_at(r.det, d, float(own.x_psf), float(own.y_psf), tag + "_own"))
+            mt = measure(*cube_at(deto, o, float(cx[0]), float(cy[0]), tag + "_oth"))
+            row.update(n_img_own=mo["n_img"], n_img_other=mt["n_img"], cover_own=mo["cover"], cover_other=mt["cover"], sat_own=mo["sat"], sat_other=mt["sat"],
+                       flux_own_nJy=mo["flux"], e_flux_own=mo["e"], flux_other_nJy=mt["flux"], e_flux_other=mt["e"], peakfrac_own=mo["peakfrac"],
+                       conc_own=mo.get("conc", np.nan), peak_off_own=mo.get("peak_off", np.nan))
+            if mt["cover"] < 0.5 or mt["n_img"] == 0: c = "no_coverage"
+            elif mo["sat"] or mt["sat"]: c = "saturated"
+            elif not np.isfinite(mo["flux"]) or not np.isfinite(mt["flux"]): c = "not measurable (less than 80 percent of the aperture valid)"
+            elif mo["peakfrac"] > 0.6: c = "artefact"
+            elif mt["flux"] >= 0.5 * mo["flux"]: c = "present_both"
+            elif mo["flux"] >= 10 * mo["e"] and not (mo.get("conc", 0) >= 0.45 and mo.get("peak_off", 9) <= 1.5): c = "not_a_point_source"
+            elif mo["flux"] >= 10 * mo["e"]: c = "changed"
+            else: c = "undetermined (catalogued-date flux below 10 sigma)"
+            row["class"] = c; row["flux_ratio_other_over_own"] = mt["flux"] / mo["flux"] if np.isfinite(mo["flux"]) and mo["flux"] != 0 else np.nan
+            if c in ("changed", "not_a_point_source") or c.startswith("undetermined"):
+                import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
+                fig, axs = plt.subplots(1, 2, figsize=(7, 3.6))
+                for ax, m_, ttl in ((axs[0], mo, f"date {d} {r.det}: catalogued"), (axs[1], mt, f"date {o} {deto}: not catalogued")):
+                    im = m_["img"]; ax.imshow(im, origin="lower", cmap="gray", vmin=np.nanpercentile(im, 5), vmax=np.nanpercentile(im, 99.5)); ax.plot(HALF, HALF, "+", color="lime", ms=12, mew=0.7)
+                    ax.set_title(ttl, fontsize=8); ax.set_xticks([]); ax.set_yticks([])
+                fig.suptitle(f"{r.det} d{d} sid {int(r.sid)}  F146 {r.mag:.2f}  {c}", fontsize=8); fig.tight_layout(); fig.savefig(os.path.join(VET, f"one2_{r.det}_d{d}_{int(r.sid)}.png"), dpi=80); plt.close(fig)
+        except Exception as ex:      # noqa
+            row["class"] = "error"; row["note"] = repr(ex)[:150]
+        rows.append(row); print(r.det, d, int(r.sid), row.get("class"), flush=True)
+        pd.DataFrame(rows).to_csv(os.path.join(RES, "onedate_pixel.csv"), index=False)
+    T = pd.DataFrame(rows)
+    s = f"one-date sources: {len(T)}\n" + T["class"].value_counts().to_string() + "\n\n" + T[T["class"].isin(["changed"])].round(3).to_string(index=False) + "\n"
+    open(os.path.join(RES, "onedate_pixel.txt"), "w").write(s); print(s)
+
+### 23b_onedate_lines.py
+#!/usr/bin/env python
+"""M13 leftover, one-date sources: how much of the 3-pixel aperture flux of a source on its catalogued date is
+line light (a diffraction spike or the wing of a bright star running through the aperture)?  Same statistic as
+21b_twodate_spike.py (largest median surface brightness along a 3-pixel-wide line through the source, 4 to 9
+pixels out, times the aperture area in that strip, over the aperture flux), on the cutouts cached by
+23_onedate.py.  Sources seen on both dates in the pixels ('present_both') are the comparison sample: they are
+real stars of the same crowded fields.  Output: work/m13/results/onedate_lines.csv, onedate_lines.txt."""
+import os
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_k] = "1"
+import sys, importlib, warnings
+import numpy as np, pandas as pd
+warnings.simplefilter("ignore")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from common import *
+from pixlib import recentre
+SPK = importlib.import_module("21b_twodate_spike")
+RES = os.path.join(WORK, "results"); CUT = os.path.join(WORK, "cut"); HALF = 12
+O = pd.read_csv(os.path.join(RES, "onedate_pixel.csv")); rows = []
+for r in O.itertuples():
+    cls = str(getattr(r, "_8", "")) if False else O.loc[r.Index, "class"]
+    f = os.path.join(CUT, f"one_{r.det}_{int(r.sid)}_own_{r.det}_d{int(r.date)}.npz")
+    if not os.path.exists(f): continue
+    Z = np.load(f); data, dq, px, py = Z["data"], Z["dq"], Z["px"], Z["py"]; st = []
+    for k in range(len(data)):
+        if not np.isfinite(px[k]): continue
+        im = data[k].copy(); im[(dq[k] & 1) != 0] = np.nan
+        st.append(recentre(im, int(round(px[k])) - HALF, int(round(py[k])) - HALF))
+    if not st: continue
+    med = np.nanmedian(np.array(st), axis=0)
+    fx = float(np.nanmedian(px - np.round(px))); fy = float(np.nanmedian(py - np.round(py)))
+    F, C, B = SPK.measure(med, HALF + 0.98 * fx, HALF + 0.98 * fy)
+    rows.append(dict(det=r.det, date=int(r.date), sid=int(r.sid), mag=r.mag, r_arcmin=r.r_arcmin, cls=cls.split(" (")[0], F_nJy=F, line_nJy=C, line_frac=C / F if np.isfinite(F) and F > 0 else np.nan))
+T = pd.DataFrame(rows); T.to_csv(os.path.join(RES, "onedate_lines.csv"), index=False)
+ref = T[(T.cls == "present_both") & np.isfinite(T.line_frac)]
+s = [f"line-light fraction of the aperture flux on the catalogued date, {len(T)} one-date sources with cutouts",
+     f"comparison (present on both dates in the pixels, {len(ref)} sources): quartiles {np.percentile(ref.line_frac, [25, 50, 75]).round(3).tolist()}, 90th percentile {np.percentile(ref.line_frac, 90):.3f}, largest {ref.line_frac.max():.3f}",
+     "", "sources classed changed, undetermined or not_a_point_source:",
+     T[T.cls.isin(["changed", "undetermined", "not_a_point_source"])].round(3).to_string(index=False)]
+open(os.path.join(RES, "onedate_lines.txt"), "w").write("\n".join(s) + "\n"); print("\n".join(s))
+
+### 22_minor_planets.py
+#!/usr/bin/env python
+"""Minor-planet check for the M13 tier B periodic candidates and the near-miss positions (rules:
+leftover_rules.json, MINOR_PLANETS).  JPL small-body identification with Roman's own heliocentric state
+(image-header ephemeris of the exposure nearest in time, minus the Sun from astropy's built-in ephemeris),
+ONE request at a time, generic client name, no identifying detail in any request.
+
+  22_minor_planets.py control     Ceres control (must pass first)
+  22_minor_planets.py run         field-wide boxes at start/middle/end of each date + near-miss boxes
+
+Outputs (work/m13/results/): minor_planets_control.txt, minor_planets_queries.csv, minor_planets_objects.csv,
+minor_planets_targets.csv, minor_planets.txt; raw answers cached in work/m13/ext/sbident/.
+"""
+import os
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_k] = "1"
+import sys, re, json, time, datetime
+import numpy as np, pandas as pd, requests
+from astropy.time import Time
+from astropy.coordinates import get_body_barycentric_posvel, SkyCoord
+import astropy.units as u
+sys.path.insert(0, os.path.dirname(__file__))
+from common import *
+
+RES = os.path.join(WORK, "results"); CACHE = os.path.join(WORK, "ext", "sbident"); os.makedirs(CACHE, exist_ok=True)
+H = {"User-Agent": "python-requests"}
+AU_KM = 149597870.7
+API = "https://ssd-api.jpl.nasa.gov/sb_ident.api"
+TIERB = [("R279888", 250.15207, 36.54810, 0), ("R206548", 250.72209, 36.39620, 0), ("R299428", 249.95337, 36.50208, 0),
+         ("R370521", 250.50467, 36.45110, 1), ("R200756", 250.79549, 36.24420, 0), ("R344388", 250.93328, 36.85630, 1)]
+utc = lambda: datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def header_state(key):
+    """Spacecraft barycentric state (km, km/s) and its epoch from the YAML header of a cal file."""
+    h = http_range(key, 0, 120000)
+    i = h.find(b"\xd3BLK"); y = h[:i if i > 0 else len(h)].decode("utf8", "replace")
+    j = y.find("ephemeris:"); blk = y[j:j + 900]
+    g = lambda nm: float(re.search(nm + r": ([-\d.eE+]+)", blk).group(1))
+    return dict(r_km=[g("spatial_x"), g("spatial_y"), g("spatial_z")], v_kms=[g("velocity_x"), g("velocity_y"), g("velocity_z")], eph_mjd=g("time"))
+
+
+def helio(meta, t):
+    dt = (t.mjd - meta["eph_mjd"]) * 86400.0
+    rb = np.array(meta["r_km"]) + np.array(meta["v_kms"]) * dt
+    ps, vs = get_body_barycentric_posvel("sun", t)
+    return (rb - ps.xyz.to_value("km")) / AU_KM, (np.array(meta["v_kms"]) - vs.xyz.to_value("km/s")) * 86400.0 / AU_KM
+
+
+def _hms(a): h = (a % 360) / 15 + 1e-9; return "%02d-%02d-%05.2f" % (int(h), int(h * 60) % 60, (h * 3600) % 60)
+def _dms(d): s = "M" if d < 0 else ""; d = abs(d) + 1e-9; return s + "%02d-%02d-%04.1f" % (int(d), int(d * 60) % 60, (d * 3600) % 60)
+
+
+def ident(tag, ra, dec, t, hw, extra):
+    """One sb_ident request (cached).  Returns (status, DataFrame name/ra/dec/V/ra_rate/dec_rate [arcsec/h])."""
+    f = os.path.join(CACHE, tag + ".json")
+    if os.path.exists(f): j = json.load(open(f))
+    else:
+        p = {"obs-time": t.strftime("%Y-%m-%d_%H:%M:%S"), "fov-ra-center": _hms(ra), "fov-dec-center": _dms(dec), "fov-ra-hwidth": hw, "fov-dec-hwidth": hw,
+             "two-pass": "true", "suppress-first-pass": "true", "mag-required": "false"}
+        p.update(extra)
+        j = None; err = ""
+        for attempt in range(2):
+            try:
+                r = requests.get(API, params=p, headers=H, timeout=(30, 900))
+                if r.status_code != 200: err = "HTTP %d %s" % (r.status_code, r.text[:150]); time.sleep(15); continue
+                j = r.json(); break
+            except Exception as e:     # noqa
+                err = repr(e)[:150]; time.sleep(15)
+        if j is None: return "FAILED " + err, pd.DataFrame()
+        j["_query_time_utc"] = utc(); j["_params"] = p; json.dump(j, open(f, "w"))
+    rows = []; fl = lambda s: float(s) if s not in ("n.a.", "", None) else np.nan
+    for o in j.get("data_second_pass") or []:
+        c = SkyCoord(o[1], o[2].replace("'", " ").replace('"', ""), unit=(u.hourangle, u.deg))
+        rows.append(dict(name=o[0], ra=c.ra.deg, dec=c.dec.deg, V=fl(o[6]), ra_rate=fl(o[7]) if len(o) > 7 else np.nan, dec_rate=fl(o[8]) if len(o) > 8 else np.nan))
+    return "ok " + j.get("_query_time_utc", ""), pd.DataFrame(rows, columns=["name", "ra", "dec", "V", "ra_rate", "dec_rate"])
+
+
+def control(t_iso="2026-10-02T12:00:00"):
+    out = []
+    def say(*x):
+        s = " ".join(str(v) for v in x); print(s, flush=True); out.append(s)
+    t = Time(t_iso, scale="utc")
+    say("sb_ident control run", utc(), "for epoch", t_iso)
+    r = requests.get("https://ssd.jpl.nasa.gov/api/horizons.api", headers=H, timeout=120, params={
+        "format": "text", "COMMAND": "'1;'", "OBJ_DATA": "NO", "MAKE_EPHEM": "YES", "EPHEM_TYPE": "OBSERVER", "CENTER": "'500@399'",
+        "TLIST": "'%.6f'" % t.jd, "QUANTITIES": "'1'", "ANG_FORMAT": "DEG", "CSV_FORMAT": "YES"})
+    m = re.search(r"\$\$SOE(.*?)\$\$EOE", r.text, re.S)
+    ok = False
+    if r.status_code != 200 or not m:
+        say("Horizons: FAILED", r.status_code, r.text[:200])
+    else:
+        f = [x.strip() for x in m.group(1).strip().split(",")]; ra, dec = float(f[3]), float(f[4])
+        say(f"Horizons: Ceres geocentric astrometric RA {ra:.5f} Dec {dec:.5f}")
+        st, a = ident("control_a_" + t_iso.replace(":", ""), ra, dec, t, 0.05, {"mpc-code": "500"})
+        ca = any("Ceres" in n for n in a.name) if len(a) else False
+        say("(a) geocentre by observatory code 500:", st, list(a.name)[:4], "-> Ceres:", ca)
+        pe, ve = get_body_barycentric_posvel("earth", t)
+        R, V = helio(dict(eph_mjd=t.mjd, r_km=list(pe.xyz.to_value("km")), v_kms=list(ve.xyz.to_value("km/s"))), t)
+        xo = {"xobs-hel": ",".join("%.12E" % v for v in list(R) + list(V))}
+        st, b = ident("control_b_" + t_iso.replace(":", ""), ra, dec, t, 0.05, xo)
+        cb = any("Ceres" in n for n in b.name) if len(b) else False
+        sep = float(np.hypot((b.ra[b.name.str.contains("Ceres")].values[0] - ra) * np.cos(np.radians(dec)), b.dec[b.name.str.contains("Ceres")].values[0] - dec) * 3600) if cb else np.nan
+        say("(b) geocentre as explicit heliocentric state (the path used for Roman):", st, list(b.name)[:4], "-> Ceres:", cb, "offset from Horizons %.2f arcsec" % sep)
+        st, c = ident("control_c_" + t_iso.replace(":", ""), ra + 1.0 / np.cos(np.radians(dec)), dec, t, 0.05, xo)
+        cc = any("Ceres" in n for n in c.name) if len(c) else False
+        say("(c) negative control, one degree east:", st, "n =", len(c), "-> Ceres:", cc)
+        ok = ca and cb and not cc and st.startswith("ok")
+    say("CONTROL", "PASSED" if ok else "FAILED")
+    open(os.path.join(RES, "minor_planets_control.txt"), "w").write("\n".join(out) + "\n")
+    return ok
+
+
+def run():
+    ctl = open(os.path.join(RES, "minor_planets_control.txt")).read() if os.path.exists(os.path.join(RES, "minor_planets_control.txt")) else ""
+    if "CONTROL PASSED" not in ctl: sys.exit("control has not passed; no target result is used")
+    e = load_exposures()
+    nm = pd.read_csv(os.path.join(ROOT, "skydex", "m13null", "near_misses.csv"))
+    tg = [dict(name=n, ra=ra, dec=dec, date=d, kind="tier B", mjd=np.nan) for n, ra, dec, d in TIERB]
+    tg += [dict(name=f"{r.det}_d{r.date}_{r.sid}", ra=r.ra, dec=r.dec, date=int(r.date), kind="near-miss", mjd=float(r.mjd_centre)) for r in nm.itertuples()]
+    tg = pd.DataFrame(tg)
+    qlog = []; objs = []
+    states = {}
+    def state_at(mjd, date):
+        ed = e[e.date == date]; k = int(np.argmin(np.abs(ed.mjd_mid.values - mjd))); ex = ed.exp.values[k]
+        if ex not in states: states[ex] = header_state(cal_key(ex, "wfi02" if date == 0 else "wfi14"))
+        return helio(states[ex], Time(mjd, format="mjd", scale="utc")), ex
+    for date in (0, 1):
+        ed = e[e.date == date]; t0, t1 = ed.mjd_mid.min(), ed.mjd_mid.max()
+        cra, cdec = float(ed.ra_ref.median()), float(ed.dec_ref.median())
+        tgd = tg[tg.date == date]
+        # box centre: middle of the targets and the pointing; half-width 0.6 deg covers all of them
+        cra = 0.5 * (tgd.ra.min() + tgd.ra.max()); cdec = 0.5 * (tgd.dec.min() + tgd.dec.max())
+        for lab, mjd in (("start", t0), ("middle", 0.5 * (t0 + t1)), ("end", t1)):
+            (R, V), ex = state_at(mjd, date); t = Time(mjd, format="mjd", scale="utc")
+            st, d = ident(f"field_d{date}_{lab}", cra, cdec, t, 0.6, {"xobs-hel": ",".join("%.12E" % v for v in list(R) + list(V))})
+            qlog.append(dict(query=f"field_d{date}_{lab}", ra=cra, dec=cdec, hw_deg=0.6, mjd=mjd, state_from_exposure=ex, status=st, n_objects=len(d)))
+            print(qlog[-1], flush=True)
+            if len(d): d["query"] = f"field_d{date}_{lab}"; d["mjd"] = mjd; d["date"] = date; objs.append(d)
+            time.sleep(2)
+    for r in tg[tg.kind == "near-miss"].itertuples():
+        (R, V), ex = state_at(r.mjd, r.date); t = Time(r.mjd, format="mjd", scale="utc")
+        st, d = ident(f"nearmiss_{r.name}", r.ra, r.dec, t, 0.05, {"xobs-hel": ",".join("%.12E" % v for v in list(R) + list(V))})
+        qlog.append(dict(query=f"nearmiss_{r.name}", ra=r.ra, dec=r.dec, hw_deg=0.05, mjd=r.mjd, state_from_exposure=ex, status=st, n_objects=len(d)))
+        print(qlog[-1], flush=True)
+        if len(d): d["query"] = f"nearmiss_{r.name}"; d["mjd"] = r.mjd; d["date"] = r.date; objs.append(d)
+        time.sleep(2)
+    q = pd.DataFrame(qlog); q.to_csv(os.path.join(RES, "minor_planets_queries.csv"), index=False)
+    O = pd.concat(objs, ignore_index=True) if objs else pd.DataFrame(columns=["name", "ra", "dec", "V", "ra_rate", "dec_rate", "query", "mjd", "date"])
+    O.to_csv(os.path.join(RES, "minor_planets_objects.csv"), index=False)
+    # closest approach of every returned object to every target of the same date, linear motion over the date
+    rows = []
+    for r in tg.itertuples():
+        ed = e[e.date == r.date]; t0, t1 = ed.mjd_mid.min(), ed.mjd_mid.max()
+        tt = np.linspace(t0, t1, 400) if not np.isfinite(r.mjd) else np.array([r.mjd])
+        best = (np.inf, "", np.nan, np.nan); nq = 0; okq = 0
+        for qn in q["query"][q["query"].str.startswith(f"field_d{r.date}_") | (q["query"] == f"nearmiss_{r.name}")]:
+            nq += 1; okq += int(str(q.status[q["query"] == qn].values[0]).startswith("ok"))
+            for o in O[O["query"] == qn].itertuples():
+                dth = (tt - o.mjd) * 24.0
+                if np.abs(dth).min() > 9.0: continue                      # use the query nearest in time (boxes are 8 to 9 h apart)
+                ra = o.ra + np.nan_to_num(o.ra_rate) * dth / 3600.0 / np.cos(np.radians(o.dec)); dec = o.dec + np.nan_to_num(o.dec_rate) * dth / 3600.0
+                sep = np.hypot((ra - r.ra) * np.cos(np.radians(r.dec)), dec - r.dec) * 3600.0
+                k = int(np.argmin(sep))
+                if sep[k] < best[0]: best = (float(sep[k]), o.name, float(tt[k]), o.V)
+        rows.append(dict(name=r.name, kind=r.kind, ra=r.ra, dec=r.dec, date=r.date, event_mjd=r.mjd, queries=nq, queries_ok=okq,
+                         nearest_object=best[1], nearest_sep_arcsec=best[0], nearest_mjd=best[2], nearest_V=best[3],
+                         possible_match=bool(best[0] <= 30.0), status="checked" if okq == nq and nq > 0 else "not checked (query failed)"))
+    T = pd.DataFrame(rows); T.to_csv(os.path.join(RES, "minor_planets_targets.csv"), index=False)
+    with open(os.path.join(RES, "minor_planets.txt"), "w") as f:
+        f.write(ctl + "\n" + q.to_string(index=False) + "\n\nobjects returned: %d (unique names %d)\n\n" % (len(O), O.name.nunique() if len(O) else 0) + T.to_string(index=False) + "\n")
+    print(T.to_string(index=False))
+
+
+if __name__ == "__main__":
+    if sys.argv[1] == "control": sys.exit(0 if control(*(sys.argv[2:3])) else 1)
+    run()
+
+### latent.py
+#!/usr/bin/env python
+"""Latent-image (persistence) test.  The same file serves program 1018 (code/lmcshort) and program 1055
+(code/m13); it takes paths from the `common` and `lcsearch` modules next to it.
+
+Background (project note of 2026-12-12 04:30 UTC, found by the transient search in program 1084): a star that
+saturates a detector pixel leaves a latent image at that pixel in the next exposure, about 1.2e-4 of the star's
+flux, and about 0.19 of that one exposure later.  When the telescope moves between exposures the latent falls
+on another sky position and can imitate a brief brightening or a source seen on one date only.
+
+What is tested, for each target (detector, date, star id; optionally an event window):
+  L1 geometry.  The sequences used here step by a few pixels between exposures (measured from the alignment of
+     the light-curve builder and reported per target).  A latent can reach the target's aperture only from a
+     saturated star that lies within  reach = (largest two-exposure displacement during the window) +
+     (aperture radius, 3.6 pixels = 0.4 arcsec) + 2 pixels  of the target.  Listed: the nearest star that is
+     flagged saturated in the catalogue (in more than 20 percent of the exposures) or brighter than AB 18 in
+     PSF or Kron flux, its distance and magnitude, and whether it is inside the reach.
+  L2 catalogue prediction, per exposure i of the window: every such star whose position in exposure i-1 or i-2
+     lies within 6 pixels of the target's position in exposure i (the radius of the project's reference check)
+     contributes 1.2e-4 x F (one exposure back) or 0.19 x 1.2e-4 x F (two back) to an upper bound of the latent
+     flux in the aperture.  Given: the largest bound inside the window, the mean inside minus the mean outside
+     (what could imitate an event), each as a fraction of the target's flux.
+  L3 pixels, if cutouts of the target are cached (07_vet.py and the periodic vetting cache 25 x 25 pixel
+     cutouts with data-quality flags): the smallest distance from the target to a pixel carrying the SATURATED
+     flag in any cached exposure, and, where exposures i-1 and i-2 are both cached, the flux that was on the
+     target's aperture pixels in those exposures times the latent fractions (an upper bound that does not rely
+     on the catalogue).
+  L4 sequence.  Whether the window starts within the first two exposures of the date or within two exposures
+     after a gap of more than three cadences (a slew or a pointing change), and the step sizes at the start.
+Verdict: "latent excluded" if the window does not start at a sequence start and either (a) no saturated or
+bright star and no saturated pixel is inside the reach, or (b) one is, but the upper bound of the latent flux
+(catalogue bound with a safety factor 2, the target's own latent if it is bright, and the pixel bound where
+available) is below 10 percent of the event amplitude (below 1 percent of the target flux when no amplitude is
+given); otherwise "latent NOT excluded" with the reason.  Where the cutout cache holds no flags a pixel above
+4e4 nJy is taken as saturated.
+
+  latent.py --list targets.csv --label NAME [--amp-col COL] [--search DIR]
+     targets.csv: det, date, sid; optional i_lo, i_hi (exposure indices of the window) or the point-lens
+     columns i0, tE, u0, hwhm of the search (window = fitted shape above half maximum, widened by 2 exposures);
+     optional column with the event amplitude in nJy (--amp-col) or a column amp_frac (fraction of the flux).
+     Without a window all exposures are used.
+"""
+import os
+for _k in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS", "NUMEXPR_NUM_THREADS"): os.environ[_k] = "1"
+import sys, glob, argparse, warnings
+import numpy as np, pandas as pd
+warnings.simplefilter("ignore")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from lcsearch import *
+from imginj import positions
+from pixlib import CUTDIR
+L1F, L2F = 1.2e-4, 0.19 * 1.2e-4
+R_AP, R_REF, SAT_BIT = 3.6, 6.0, 1
+SAT_NJY = 4.0e4        # pixel value (nJy per pixel) above which a pixel is taken as saturated when the cutout cache holds no flags (measured on the
+                       # detector strips of both programs: unflagged pixels reach 3.0e4 (program 1018) and 4.3e4 (program 1055) at the 99.99th percentile; the median flagged pixel has 1.4e4 and 2.8e4)
+SAFETY = 2.0           # the catalogue flux of a saturated star is a lower estimate; the catalogue bound is multiplied by this
+RES = os.path.join(WORK, "results")
+_sets = {}
+
+
+def get_set(det, date):
+    if (det, date) not in _sets:
+        _sets.clear()
+        _sets[(det, date)] = load_set(det, date, names=("dx", "dy", "iflag"))
+    return _sets[(det, date)]
+
+
+def one(r, amp_col):
+    det, date, sid = r["det"], int(r["date"]), int(r["sid"])
+    S = get_set(det, date); ref, inf, t = S["ref"], S["inf"], S["t"]; ne = len(t)
+    row = int(ref[ref.sid == sid].index[0])
+    x, y = ref.x_psf.values, ref.y_psf.values
+    Ft = float(ref.psf_flux.values[row])
+    o = dict(det=det, date=date, sid=sid, ra=float(ref.ra.values[row]), dec=float(ref.dec.values[row]), f146=float(ab_mag(max(Ft, 1e-3))), n_exp=ne)
+    # window
+    if "i_lo" in r and np.isfinite(r.get("i_lo", np.nan)):
+        win = (np.arange(ne) >= r["i_lo"]) & (np.arange(ne) <= r["i_hi"])
+    elif "i0" in r and np.isfinite(r.get("i0", np.nan)) and np.isfinite(r.get("tE", np.nan)):
+        sh = pspl_excess(np.arange(ne, dtype="f8"), r["i0"], r["tE"], r["u0"]) / (pspl_A(r["u0"]) - 1)
+        k = np.where(sh >= 0.5)[0]
+        if not len(k): k = np.array([int(np.clip(round(r["i0"]), 0, ne - 1))])
+        win = (np.arange(ne) >= k.min() - 2) & (np.arange(ne) <= k.max() + 2)
+    else:
+        win = np.ones(ne, bool)
+    iw = np.where(win)[0]; o.update(window_first=int(iw.min()), window_last=int(iw.max()), window_all=bool(win.all()))
+    # steps
+    sx, sy = inf.sx.values, inf.sy.values
+    st1 = np.r_[0, np.hypot(np.diff(sx), np.diff(sy))]; st2 = np.r_[0, 0, np.hypot(sx[2:] - sx[:-2], sy[2:] - sy[:-2])]
+    o.update(step1_median_pix=float(np.median(st1[1:])), step1_max_in_window_pix=float(st1[iw].max()), step2_max_in_window_pix=float(st2[iw].max()))
+    reach = max(st1[iw].max(), st2[iw].max()) + R_AP + 2.0; o["reach_pix"] = float(reach)
+    # bright and saturated stars near the target
+    d = np.hypot(x - x[row], y - y[row]); near = np.where((d < 60) & (np.arange(len(x)) != row))[0]
+    F = np.maximum(ref.psf_flux.values, ref.kron_flux.values)
+    ifl = np.asarray(S["iflag"][np.sort(np.r_[near, row])]); order = np.sort(np.r_[near, row])
+    satf = dict(zip(order, ((((ifl >> SAT_BIT) & 1).astype(bool)) & (ifl != 65535)).mean(1)))
+    o["target_saturated_fraction"] = float(satf[row])
+    br = np.array([j for j in near if satf[j] > 0.2 or F[j] > 2.291e5])                     # AB 18 = 2.29e5 nJy
+    if len(br):
+        j = br[np.argmin(d[br])]
+        o.update(n_bright_within_60pix=int(len(br)), nearest_bright_pix=float(d[j]), nearest_bright_ab=float(ab_mag(F[j])), nearest_bright_satfrac=float(satf[j]),
+                 brightest_within_reach_ab=float(ab_mag(F[br[d[br] < reach]].max())) if (d[br] < reach).any() else np.nan)
+    else:
+        o.update(n_bright_within_60pix=0, nearest_bright_pix=np.nan, nearest_bright_ab=np.nan, nearest_bright_satfrac=np.nan, brightest_within_reach_ab=np.nan)
+    geo_ok = not (len(br) and (d[br] < reach).any())
+    # L2 catalogue prediction per exposure
+    pred = np.zeros(ne)
+    if len(br):
+        Xt, Yt = positions(S, np.array([row])); Xb, Yb = positions(S, br)
+        for b, frac in ((1, L1F), (2, L2F)):
+            dd = np.hypot(Xb[:, :-b] - Xt[0, b:][None, :], Yb[:, :-b] - Yt[0, b:][None, :])            # star in exposure i-b against target in exposure i
+            pred[b:] += (frac * F[br][:, None] * (dd < R_REF)).sum(0)
+    pred *= SAFETY
+    # the target's own latent (it falls within the aperture because the steps are smaller than the aperture): matters only if the target is bright
+    Fself = max(Ft, float(ref.kron_flux.values[row]) if np.isfinite(ref.kron_flux.values[row]) else 0.0)
+    self_b = SAFETY * (L1F + L2F) * Fself if (satf[row] > 0.2 or Ft > 2.291e5) else 0.0
+    o["self_latent_bound_nJy"] = float(self_b)
+    o.update(pred_latent_max_in_window_nJy=float(pred[iw].max()), pred_latent_mean_in_minus_out_nJy=float(pred[iw].mean() - (pred[~win].mean() if (~win).any() else 0.0)),
+             n_exp_in_window_with_predecessor=int((pred[iw] > 0).sum()), target_flux_nJy=Ft)
+    o["pred_latent_max_over_target_flux"] = o["pred_latent_max_in_window_nJy"] / Ft if Ft > 0 else np.nan
+    amp = float(r[amp_col]) if amp_col and amp_col in r and np.isfinite(r[amp_col]) else np.nan
+    if not np.isfinite(amp) and "amp_frac" in r and np.isfinite(r["amp_frac"]): amp = float(r["amp_frac"]) * Ft        # amplitude given as a fraction of the flux
+    o["event_amplitude_nJy"] = amp
+    lim = 0.1 * abs(amp) if np.isfinite(amp) else 0.01 * Ft
+    o["limit_nJy"] = float(lim)
+    l2_ok = (o["pred_latent_max_in_window_nJy"] + self_b) < lim
+    # L3 pixels from cached cutouts
+    fs = sorted(glob.glob(os.path.join(CUTDIR, f"cut_{det}_d{date}_{sid}.npz")) + glob.glob(os.path.join(CUTDIR, f"cut_{det}_d{date}_{sid}_*.npz")))
+    o.update(n_cached_exposures=0, cache_has_flags=False, min_dist_saturated_pixel_pix=np.nan, n_cached_with_saturated_within_reach=0, pix_pred_latent_max_nJy=np.nan, n_exp_with_both_predecessors_cached=0)
+    pix_ok = None; pix_geo = None
+    if fs:
+        have = np.zeros(ne, bool); dmin = np.inf; nreach = np.zeros(ne, bool); ppred = np.full(ne, np.nan); flags = False
+        for f in fs:                                          # each cache file on its own (they may differ in cutout size and in the exposures held)
+            z = np.load(f, allow_pickle=True)
+            if len(z["zp"]) != ne: continue
+            g = np.isfinite(z["zp"]) & np.isfinite(z["data"]).reshape(ne, -1).any(1)
+            if not g.any(): continue
+            D, Q, X0, Y0, PX, PY, ZP = z["data"], z["dq"], z["x0"], z["y0"], z["px"], z["py"], z["zp"]
+            hh = D.shape[1]; yy, xx = np.mgrid[0:hh, 0:hh]; flags |= bool((Q[g] != 0).any())
+            for i in np.where(g)[0]:
+                sat = ((Q[i] >> SAT_BIT) & 1).astype(bool) | (np.nan_to_num(D[i] * ZP[i]) > SAT_NJY)
+                if sat.any():
+                    dm = np.hypot(xx[sat] - PX[i], yy[sat] - PY[i]).min(); dmin = min(dmin, dm); nreach[i] |= dm < reach
+            for i in iw:
+                if i < 2 or not (g[i] and g[i - 1] and g[i - 2]): continue
+                gx = X0[i] + PX[i]; gy = Y0[i] + PY[i]                                              # detector pixel of the target in exposure i
+                tot = 0.0
+                for b, frac in ((1, L1F), (2, L2F)):
+                    w = np.hypot(xx - (gx - X0[i - b]), yy - (gy - Y0[i - b])) <= R_AP
+                    if w.sum() < 30: tot = np.nan; break
+                    im = D[i - b] * ZP[i - b]; bg = np.nanmedian(im)
+                    tot += frac * max(float(np.nansum((im - bg)[w])), 0.0)
+                if np.isfinite(tot): ppred[i] = np.nanmax([ppred[i], tot])
+            have |= g
+        if have.any():
+            o.update(n_cached_exposures=int(have.sum()), cache_has_flags=flags, min_dist_saturated_pixel_pix=float(dmin) if np.isfinite(dmin) else np.nan, n_cached_with_saturated_within_reach=int(nreach.sum()),
+                     pix_pred_latent_max_nJy=float(np.nanmax(ppred)) if np.isfinite(ppred).any() else np.nan, n_exp_with_both_predecessors_cached=int(np.isfinite(ppred).sum()))
+            pix_geo = not nreach.any()
+            pix_ok = pix_geo if not np.isfinite(ppred).any() else bool(np.nanmax(ppred) < lim)
+    # L4 sequence
+    cad = np.median(np.diff(t)); gaps = np.where(np.diff(t) > 3 * cad)[0] + 1                               # index of the first exposure after a gap
+    i1 = int(iw.min()); after_gap = [int(g) for g in gaps if 0 <= i1 - g <= 2]
+    o.update(n_gaps_over_3_cadences=int(len(gaps)), window_starts_within_2_of_sequence_start=bool(i1 <= 2 and not win.all()), window_starts_within_2_after_gap=bool(len(after_gap) > 0 and not win.all()),
+             step_into_window_pix=float(st1[i1]))
+    seq_ok = not (o["window_starts_within_2_of_sequence_start"] or o["window_starts_within_2_after_gap"])
+    o["L1_geometry_ok"] = bool(geo_ok); o["L2_catalogue_bound_ok"] = bool(l2_ok); o["L3_no_saturated_pixel_in_reach"] = pix_geo; o["L3_pixel_bound_ok"] = pix_ok; o["L4_sequence_ok"] = bool(seq_ok)
+    bound = o["pred_latent_max_in_window_nJy"] + self_b
+    if np.isfinite(o["pix_pred_latent_max_nJy"]): bound = max(bound, o["pix_pred_latent_max_nJy"])
+    o["latent_bound_nJy"] = float(bound)
+    clean = geo_ok and self_b == 0 and pix_geo is not False
+    pix_bound_bad = bool(np.isfinite(o["pix_pred_latent_max_nJy"]) and o["pix_pred_latent_max_nJy"] >= lim)
+    unaccounted = bool(pix_geo is False and geo_ok and self_b == 0 and not np.isfinite(o["pix_pred_latent_max_nJy"]))
+    if not seq_ok: v = "latent NOT excluded: the window starts at a sequence start or after a gap"
+    elif clean: v = "latent excluded: no saturated or bright star" + (" and no saturated pixel" if pix_geo else "") + f" within the reach of {reach:.1f} pixels" + ("" if pix_geo is not None else " (catalogue level only: no cached cutouts)")
+    elif l2_ok and not pix_bound_bad and not unaccounted:
+        v = f"latent excluded by amount: a saturated or bright star is within the reach, but the bound of {bound:.1f} nJy is below the limit of {lim:.1f} nJy"
+    else:
+        why = []
+        if not l2_ok: why.append(f"catalogue bound {o['pred_latent_max_in_window_nJy'] + self_b:.0f} nJy not below the limit {lim:.0f} nJy")
+        if pix_bound_bad: why.append(f"pixel bound {o['pix_pred_latent_max_nJy']:.0f} nJy not below the limit {lim:.0f} nJy")
+        if unaccounted: why.append("saturated pixel within the reach that no catalogued star accounts for, and no preceding exposures cached to bound it")
+        v = "latent NOT excluded: " + "; ".join(why)
+    o["verdict"] = v
+    return o
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser(); ap.add_argument("--list", required=True); ap.add_argument("--label", required=True); ap.add_argument("--amp-col", default="")
+    a = ap.parse_args()
+    L = pd.read_csv(a.list).sort_values(["det", "date"]).reset_index(drop=True); rows = []
+    for _, r in L.iterrows():
+        try:
+            o = one(r, a.amp_col)
+        except Exception as ex:      # noqa
+            o = dict(det=r["det"], date=int(r["date"]), sid=int(r["sid"]), verdict="NOT TESTED: " + repr(ex)[:120])
+        if "name" in r: o["name"] = r["name"]
+        rows.append(o)
+    T = pd.DataFrame(rows); T = T[[c for c in ["name"] + [c for c in T.columns if c != "name"] if c in T.columns]]
+    T.to_csv(os.path.join(RES, f"latent_{a.label}.csv"), index=False)
+    pd.set_option("display.width", 250); pd.set_option("display.max_colwidth", 110)
+    txt = [f"latent-image test, {len(T)} targets ({a.label}); latent fractions 1.2e-4 (one exposure back) and 0.19 of that (two back); aperture {R_AP} pixels",
+           "verdicts: " + str(T.verdict.str.split(":").str[0].str.replace(" by amount", "").value_counts().to_dict()), "",
+           T[[c for c in ("name", "det", "date", "sid", "f146", "window_first", "window_last", "step2_max_in_window_pix", "reach_pix", "nearest_bright_pix", "nearest_bright_ab", "latent_bound_nJy",
+                          "limit_nJy", "n_cached_exposures", "min_dist_saturated_pixel_pix", "pix_pred_latent_max_nJy") if c in T]].round(2).to_string(index=False), "",
+           T[[c for c in ("name", "det", "date", "sid", "verdict") if c in T]].to_string(index=False)]
+    open(os.path.join(RES, f"latent_{a.label}.txt"), "w").write("\n".join(txt) + "\n"); print("\n".join(txt))
