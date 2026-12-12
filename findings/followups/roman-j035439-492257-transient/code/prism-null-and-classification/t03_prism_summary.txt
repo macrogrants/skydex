@@ -1,0 +1,64 @@
+T03 / host prism analysis; visits used: E1a (2026-09-29 03:56 UT WFI01, 3 x 303 s), E1b (2026-09-29 06:54 UT WFI01, 3 x 303 s), E2a (2026-10-11 18:37 UT WFI01, 3 x 303 s), E2b (2026-10-11 22:01 UT WFI10, 3 x 303 s)
+  E1a: host direct pixel (996.1, 2437.3); trace x 1018.1, rows 2370.7-2559.1; T03 trace -0.5 px across / +12.2 rows along from the host trace; in-situ flux correction 0.999; catalogue traces within 10 px: 1
+      flux-scale control after correction (prism/catalogue, isolated compact sources): f087 1.09+-0.06 (n=22)  f106 1.01+-0.04 (n=24)  f129 1.02+-0.04 (n=24)  f158 0.97+-0.04 (n=24)
+  E1b: host direct pixel (571.7, 2361.6); trace x 584.8, rows 2303.6-2493.2; T03 trace 0.4 px across / +12.2 rows along from the host trace; in-situ flux correction 1.006; catalogue traces within 10 px: 0
+      flux-scale control after correction (prism/catalogue, isolated compact sources): f087 1.09+-0.08 (n=24)  f106 1.02+-0.03 (n=26)  f129 1.02+-0.04 (n=25)  f158 0.97+-0.03 (n=25)
+  E2a: host direct pixel (103.6, 2318.6); trace x 110.3, rows 2269.4-2458.8; T03 trace 1.5 px across / +12.1 rows along from the host trace; in-situ flux correction 0.974; catalogue traces within 10 px: 0
+      flux-scale control after correction (prism/catalogue, isolated compact sources): f087 1.10+-0.07 (n=31)  f106 1.00+-0.03 (n=36)  f129 1.05+-0.05 (n=35)  f158 0.97+-0.04 (n=36)
+  E2b: host direct pixel (4059.7, 2317.5); trace x 4052.0, rows 2256.2-2446.3; T03 trace 2.5 px across / +11.9 rows along from the host trace; in-situ flux correction 0.970; catalogue traces within 10 px: 1
+      flux-scale control after correction (prism/catalogue, isolated compact sources): f087 1.05+-0.07 (n=34)  f106 0.99+-0.05 (n=38)  f129 1.06+-0.05 (n=38)  f158 0.97+-0.05 (n=39)
+
+1. Noise measured at blank positions and the expected signal-to-noise of a 25.7 AB (0.19 micro-Jy) point source
+  one visit (3 x 303 s), E2a: 1-sigma per resolution element (2 px) in micro-Jy at 0.9/1.1/1.3/1.5/1.7 um: 0.67 0.38 0.41 0.42 0.43 -> S/N of a 0.19 micro-Jy source per resolution element: 0.28 0.50 0.46 0.45 0.44
+      whole-band averages: 1-sigma f087 0.240 f106 0.193 f129 0.169 f158 0.164 micro-Jy -> S/N of T03 at its imaging flux, if it were isolated: f087 0.7 f106 1.0 f129 1.1 f158 0.9
+  one visit (3 x 303 s), E2b: 1-sigma per resolution element (2 px) in micro-Jy at 0.9/1.1/1.3/1.5/1.7 um: 0.61 0.46 0.41 0.38 0.39 -> S/N of a 0.19 micro-Jy source per resolution element: 0.31 0.41 0.46 0.51 0.49
+      whole-band averages: 1-sigma f087 0.301 f106 0.204 f129 0.181 f158 0.175 micro-Jy -> S/N of T03 at its imaging flux, if it were isolated: f087 0.6 f106 0.9 f129 1.0 f158 0.9
+  both 2026-10-11 visits (6 x 303 s): 1-sigma per resolution element (2 px) in micro-Jy at 0.9/1.1/1.3/1.5/1.7 um: 0.54 0.36 0.32 0.32 0.34 -> S/N of a 0.19 micro-Jy source per resolution element: 0.35 0.52 0.58 0.59 0.56
+      whole-band averages: 1-sigma f087 0.228 f106 0.153 f129 0.137 f158 0.146 micro-Jy -> S/N of T03 at its imaging flux, if it were isolated: f087 0.7 f106 1.2 f129 1.3 f158 1.0
+
+2. Band averages of the host+T03 blend (Gaussian sigma 2.0 px on the host trace), micro-Jy, bias-corrected; errors = blank scatter of the visit
+  E1a  f087 0.66 +- 0.33  f106 2.04 +- 0.27  f129 2.88 +- 0.24  f158 3.52 +- 0.27
+  E1b  f087 1.06 +- 0.39  f106 1.81 +- 0.27  f129 2.51 +- 0.24  f158 3.25 +- 0.21
+  E2a  f087 0.98 +- 0.36  f106 2.01 +- 0.29  f129 2.94 +- 0.24  f158 3.73 +- 0.23
+  E2b  f087 1.24 +- 0.43  f106 1.97 +- 0.29  f129 2.88 +- 0.26  f158 3.64 +- 0.26
+  imaging catalogue, host Kron: f087 0.58  f106 1.46  f129 2.17  f158 3.10 ; T03 on 2026-10-11: f087 0.17  f106 0.19  f129 0.18  f158 0.15
+
+3. Epoch difference of the blend, (each 2026-10-11 visit) - (mean of E1a+E1b), against the same difference for non-variable field galaxies of AB(F158) 21.7-23.7 on the same detectors
+  f087 E2a: blend difference +0.114 micro-Jy ; field galaxies: median +0.242, robust sigma 0.506 (n=111)
+  f087 E2b: blend difference +0.380 micro-Jy ; field galaxies: median +0.162, robust sigma 0.442 (n=19)
+  f087 combined (galaxy median removed, mean of the visits; sigma = mean of the per-visit galaxy sigmas, conservative because the pre-event term is shared): +0.045 +- 0.474 micro-Jy = +0.1 sigma ; T03 imaging flux 0.169 -> expected S/N 0.4
+  f106 E2a: blend difference +0.090 micro-Jy ; field galaxies: median +0.047, robust sigma 0.301 (n=111)
+  f106 E2b: blend difference +0.046 micro-Jy ; field galaxies: median +0.104, robust sigma 0.590 (n=19)
+  f106 combined (galaxy median removed, mean of the visits; sigma = mean of the per-visit galaxy sigmas, conservative because the pre-event term is shared): -0.008 +- 0.446 micro-Jy = -0.0 sigma ; T03 imaging flux 0.191 -> expected S/N 0.4
+  f129 E2a: blend difference +0.246 micro-Jy ; field galaxies: median +0.065, robust sigma 0.280 (n=111)
+  f129 E2b: blend difference +0.186 micro-Jy ; field galaxies: median +0.382, robust sigma 0.554 (n=19)
+  f129 combined (galaxy median removed, mean of the visits; sigma = mean of the per-visit galaxy sigmas, conservative because the pre-event term is shared): -0.008 +- 0.417 micro-Jy = -0.0 sigma ; T03 imaging flux 0.180 -> expected S/N 0.4
+  f158 E2a: blend difference +0.342 micro-Jy ; field galaxies: median +0.077, robust sigma 0.323 (n=111)
+  f158 E2b: blend difference +0.256 micro-Jy ; field galaxies: median +0.213, robust sigma 0.270 (n=19)
+  f158 combined (galaxy median removed, mean of the visits; sigma = mean of the per-visit galaxy sigmas, conservative because the pre-event term is shared): +0.154 +- 0.296 micro-Jy = +0.5 sigma ; T03 imaging flux 0.149 -> expected S/N 0.5
+
+4. Host spectrum, all 4 visits (3636 s), in bins of 6 samples: median S/N per bin 10.3 (0.8-1.0 um: 3.0 ; 1.0-1.4 um: 11.2 ; 1.4-1.78 um: 15.8) ; per resolution element (2 px) median S/N 9.7
+
+5. Emission-line search in the all-visit host spectrum (matched filter, unresolved line): highest peak 2.5 at 1358 nm (sample 144) ; maxima of the 300 blank pseudo-spectra: median 2.9, 95th 4.8, 99th percentile 8.3 ; fraction of blanks with a higher maximum: 0.800
+   same statistic on the visits E2a+E1a+E1b for 113 field galaxies of similar brightness (continua, real features and trace confusion included): median 3.6, 95th 10.5, 99th 14.7 ; the host on the same visits: 2.8 ; fraction of galaxies with a higher maximum: 0.761
+   the same peak visit by visit (max within +-2 samples): E1a 1.7  E1b 3.3  E2a 2.3  E2b -0.1
+   five highest peaks: 1358 nm (2.5) ; 1604 nm (1.9) ; 1498 nm (1.8) ; 968 nm (1.4) ; 1048 nm (1.4)
+   5-sigma (single-trial) unresolved-line flux limits from the blanks, 1e-17 erg/s/cm2: 850 nm: 6.6  1000 nm: 5.1  1150 nm: 4.5  1300 nm: 4.3  1450 nm: 3.6  1600 nm: 3.1  1750 nm: 3.5
+   lines expected at the published redshift candidates (matched-filter S/N at the expected wavelength; highest within +-9 samples; 5-sigma limit in 1e-17 erg/s/cm2):
+     photo-z 1.08                   H-beta         1011.1 nm  S/N  -0.5  (max nearby  +1.4 at 1048 nm)  limit 4.9
+     photo-z 1.08                   [O III] 5007   1041.5 nm  S/N  +0.7  (max nearby  +1.4 at 1048 nm)  limit 5.3
+     photo-z 1.08                   H-alpha        1365.1 nm  S/N  +1.4  (max nearby  +2.5 at 1358 nm)  limit 4.1
+     Euclid grism candidate 1.253   [O II] 3727     839.7 nm  S/N  +1.2  (max nearby  +1.4 at 842 nm)  limit 8.7
+     Euclid grism candidate 1.253   H-beta         1095.2 nm  S/N  +0.4  (max nearby  +1.4 at 1048 nm)  limit 4.5
+     Euclid grism candidate 1.253   [O III] 5007   1128.1 nm  S/N  +0.3  (max nearby  +0.8 at 1089 nm)  limit 4.2
+     Euclid grism candidate 1.253   H-alpha        1478.6 nm  S/N  +0.4  (max nearby  +1.8 at 1498 nm)  limit 4.1
+     Euclid grism candidate 1.321   [O II] 3727     865.0 nm  S/N  +0.0  (max nearby  +1.4 at 842 nm)  limit 6.7
+     Euclid grism candidate 1.321   H-beta         1128.2 nm  S/N  +0.3  (max nearby  +0.8 at 1089 nm)  limit 4.2
+     Euclid grism candidate 1.321   [O III] 5007   1162.1 nm  S/N  -1.2  (max nearby  +1.1 at 1220 nm)  limit 5.0
+     Euclid grism candidate 1.321   H-alpha        1523.3 nm  S/N  +1.4  (max nearby  +1.9 at 1604 nm)  limit 3.3
+     Euclid grism candidate 1.816   [O II] 3727    1049.5 nm  S/N  +1.4  (max nearby  +1.4 at 1048 nm)  limit 4.3
+     Euclid grism candidate 1.816   H-beta         1368.9 nm  S/N  +1.4  (max nearby  +2.5 at 1358 nm)  limit 4.1
+     Euclid grism candidate 1.816   [O III] 5007   1410.0 nm  S/N  -2.2  (max nearby  +2.5 at 1358 nm)  limit 3.8
+
+6. Continuum shape 0.79-1.30 um (bins of 4 samples, n=29): chi2 constant 143.5, straight line 15.5, two-level step 36.1 at 1032 nm (levels 1.16 -> 2.40 micro-Jy; delta-chi2 < 1 range 1032-1032 nm)
+   a step is NOT significantly preferred over a smooth slope (delta chi2 = -20.6 for one extra parameter); if it were the 4000 A break it would put the host at z = 1.58 (range 1.58-1.58)

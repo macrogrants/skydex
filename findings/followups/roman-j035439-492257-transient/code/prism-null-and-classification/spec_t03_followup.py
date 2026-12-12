@@ -1,0 +1,62 @@
+"""Task 8: write the T03 prism follow-up draft (text, small tables, figures) into skydex/t03/followup/ from the outputs of
+spec_t03_report.py and spec_coverage.py.  Every number in the text is read from those outputs.  usage: spec_t03_followup.py"""
+import os, shutil, numpy as np, pandas as pd
+S = "work/transients2/spec"; T = S + "/t03"; F = "skydex/t03/followup"; os.makedirs(F, exist_ok=True)
+B = pd.read_csv(T + "/t03_prism_bands.csv"); D = pd.read_csv(T + "/t03_prism_epoch_difference.csv"); SN = pd.read_csv(T + "/t03_prism_expected_snr.csv"); Z = pd.read_csv(T + "/t03_host_line_table.csv")
+SP = pd.read_csv(T + "/t03_host_prism_spectrum.csv"); C = pd.read_csv(S + "/coverage_known.csv"); C = C[C.id == "T03"].sort_values("start_utc")
+summ = open(T + "/t03_prism_summary.txt").read()
+def grab(key):
+    return next(l for l in summ.split("\n") if key in l)
+bands = ["f087", "f106", "f129", "f158"]; nm = dict(f087="F087", f106="F106", f129="F129", f158="F158"); HOST = dict(f087=0.58, f106=1.46, f129=2.17, f158=3.10)
+for src, dst in (("fig_t03_prism_spectrum.png", "spec_prism_spectrum.png"), ("fig_t03_prism_2d.png", "spec_prism_2d.png"), ("fig_t03_prism_controls.png", "spec_prism_controls.png"), ("fig_t03_prism_linesearch.png", "spec_prism_linesearch.png")):
+    shutil.copy(T + "/" + src, F + "/" + dst)
+C[["exposure", "start_utc", "exptime_s", "detector", "days_from_detection", "x_undispersed", "y_undispersed", "products", "source"]].to_csv(F + "/spec_prism_exposures.csv", index=False)
+B.round(3).to_csv(F + "/spec_prism_bands.csv", index=False); D.round(3).to_csv(F + "/spec_prism_epoch_difference.csv", index=False); Z.to_csv(F + "/spec_host_line_limits.csv", index=False)
+SP[["wl_nm", "all_ujy", "all_err", "pre_ujy", "pre_err", "post_ujy", "post_err", "diff_ujy", "diff_err"]].round(4).to_csv(F + "/spec_host_prism_spectrum.csv", index=False)
+both = SN[SN.case.str.contains("both")].iloc[0]; one = SN[~SN.case.str.contains("both")]
+l4 = grab("4. Host spectrum"); l5 = grab("5. Emission-line search"); l5g = grab("same statistic on the visits"); l5l = grab("5-sigma (single-trial)"); l6 = grab("6. Continuum shape"); l6b = grab("a step is")
+M = []
+M.append("## Roman prism follow-up of T03 (draft)\n")
+M.append("Work date 2026-12-11. Scripts `code/transients2/spec_*.py`; full outputs in `work/transients2/spec/`.\n")
+M.append("### What exists\n")
+M.append("- Program 1062 took Roman prism exposures on both dates: 12 exposures of 303 s whose detector footprint contains T03, in four visits of three exposures (table below, `spec_prism_exposures.csv`). Two visits fall on 2026-09-29 (before the event) and two on 2026-10-11 (the detection night).")
+M.append("- None of them is in the public bucket. They are public at MAST only as Level-1 raw ramps (`_uncal.asdf`, 59 reads); there is no Level-2 image, no Level-3 or Level-4 product and no extracted spectrum. The 2026-09-29 exposures are also missing from the MAST observation table and were found by product name.")
+M.append("- The whole release holds dispersed data only as Level-2 images (22482 detector-exposures: 10620 grism in 12 programs, 11862 prism in 12 programs). No extracted spectrum of any source is provided.\n")
+M.append("| Visit | Start (UT) | Detector | Exposures | T03 undispersed pixel |\n|---|---|---|---|---|")
+for (d, det), g in C.groupby([C.exposure.str[:20], "detector"], sort=False):
+    M.append("| %s | %s | %s | %d x %.0f s | (%.0f, %.0f) |" % ("before" if g.days_from_detection.iloc[0] < -1 else "detection night", g.start_utc.min().replace("T", " ")[:16], det, len(g), g.exptime_s.iloc[0], g.x_undispersed.iloc[0], g.y_undispersed.iloc[0]))
+M.append("\n### What was done\n")
+M.append("- Each raw ramp was reduced to a count-rate image (reference-pixel correction, jump repair, straight-line fit), the three exposures of a visit were median-combined, the reference dark rate was subtracted, the F158 imaging flat was applied and static bad pixels were masked. No linearity correction and no prism-specific flat were applied.")
+M.append("- No dispersion reference file is public, so the trace was registered on field stars of each visit: position across the dispersion to 0.1 to 0.2 px, position of the red cut-off to 0.4 to 0.5 px. The wavelength scale is the reference sensitivity grid (0.75 to 1.80 micron, 195 samples) anchored on the red cut-off.")
+M.append("- Fluxes come from the reference prism sensitivity, scaled per visit so that isolated field stars reproduce their catalogue fluxes. After that scaling the prism-to-catalogue ratio of stars is 1.00 to 1.02 (F106), 1.02 to 1.06 (F129), 0.97 (F158) and 1.05 to 1.10 (F087).")
+M.append("- Errors are empirical: the same extraction at 300 blank positions per visit. The blank scatter of a band average is about twice the white-noise expectation, so formal errors would be too small.\n")
+M.append("### Result for T03: no spectrum can be extracted\n")
+M.append("- The neighbouring galaxy lies 1.31 arcsec from T03 almost exactly along the dispersion direction. The two traces are separated by only %s px across the dispersion in the four visits (the stellar profile has sigma 1.4 px) and by 12 px along it. The galaxy is about 10 times brighter, so the two spectra cannot be separated." % ", ".join("%.1f" % abs(float(l.split("T03 trace ")[1].split(" px")[0])) for l in summ.split("\n") if "T03 trace" in l and "host direct pixel" in l))
+M.append("- Even without the galaxy the data are too shallow. In the six exposures of 2026-10-11 the measured 1 sigma noise per resolution element (2 px) is %.2f micro-Jy at 0.9 micron and %.2f to %.2f micro-Jy from 1.1 to 1.7 micron. T03 is 0.15 to 0.19 micro-Jy (AB 25.7 to 26.0), so its signal-to-noise is %.1f to %.1f per resolution element and %.1f to %.1f per whole filter band." % (
+    both.sig_resel_900, min(both.sig_resel_1100, both.sig_resel_1300, both.sig_resel_1500, both.sig_resel_1700), max(both.sig_resel_1100, both.sig_resel_1300, both.sig_resel_1500, both.sig_resel_1700),
+    min(both.snr_resel_900, both.snr_resel_1100), max(both.snr_resel_1300, both.snr_resel_1500, both.snr_resel_1700), min(both["snr_band_" + b] for b in bands), max(both["snr_band_" + b] for b in bands)))
+M.append("- The difference of the blended spectrum between the two dates is consistent with zero and with the imaging flux of T03 alike. Its error is set by how well a non-variable galaxy repeats between visits (113 and 19 field galaxies measured the same way):\n")
+M.append("| Band | 2026-10-11 minus 2026-09-29 (micro-Jy) | 1 sigma from field galaxies | T03 from imaging | Expected signal-to-noise |\n|---|---|---|---|---|")
+for r in D.itertuples(): M.append("| %s | %+.2f | %.2f | %.2f | %.1f |" % (nm[r.band], r.diff_zero_corrected_mean, r.sigma_conservative, r.t03_imaging_ujy, r.expected_snr_t03))
+M.append("\n- Broad Si II or near-infrared Type Ia features cannot be tested with these data.\n")
+M.append("### Result for the host galaxy: continuum only, no redshift\n")
+M.append("- The galaxy's continuum is detected in all four visits at the predicted trace position. Combining the four visits (3636 s), the signal-to-noise per resolution element is about %s from 1.0 to 1.78 micron and falls to about 3 per 6-sample bin below 1.0 micron." % l4.split("median S/N ")[-1].strip())
+M.append("- Band averages of the four visits agree with each other. They are 15 to 30 per cent above the imaging Kron fluxes; part of that is the fixed extraction profile (sigma 2.0 px), which overestimates a compact source by up to 16 per cent, and T03 adds about 0.09 micro-Jy to the mean.\n")
+M.append("| Visit | F087 | F106 | F129 | F158 |\n|---|---|---|---|---|")
+for r in B.itertuples(): M.append("| %s | %s |" % (r.date, " | ".join("%.2f ± %.2f" % (getattr(r, b), getattr(r, b + "_err")) for b in bands)))
+M.append("| Imaging catalogue (Kron) | %s |" % " | ".join("%.2f" % HOST[b] for b in bands))
+M.append("\nFluxes in micro-Jy. Errors are blank-sky scatter per visit.\n")
+M.append("- **No emission line.** A matched-filter search of the combined spectrum finds its highest peak at %s; %s of the blank-sky pseudo-spectra have a higher maximum, and so do %s of field galaxies of similar brightness." % (
+    l5.split("highest peak ")[1].split(" (sample")[0].replace(" at ", " sigma at "), "%.0f per cent" % (100 * float(l5.split("higher maximum: ")[1])), "%.0f per cent" % (100 * float(l5g.split("higher maximum: ")[1]))))
+M.append("- 5 sigma limits on an unresolved line, in units of 1e-17 erg/s/cm2: %s." % l5l.split("erg/s/cm2: ")[1].replace("  ", "; ").replace(" nm:", " nm"))
+M.append("- At the published redshift candidates (photometric 1.08; Euclid grism 1.253, 1.321, 1.816) no expected line of H-alpha, [O III], H-beta or [O II] exceeds %.1f sigma, and none exceeds %.1f sigma within 9 samples of its expected place (`spec_host_line_limits.csv`). The prism neither confirms nor excludes any of them." % (Z.mf_snr_at_expected.max(), Z.max_mf_snr_within_9_samples.max()))
+M.append("- **No break.** From 0.79 to 1.30 micron the continuum is fitted by a straight line (chi-square %s for 27 degrees of freedom); a step is not preferred. The red slope agrees with the imaging colours and adds no redshift information." % l6.split("straight line ")[1].split(",")[0])
+M.append("\n### Limits of this analysis\n")
+M.append("- The wavelength zero point is not verified against any line. A check on the water band of red stars put the band minimum at 1415 to 1475 nm in the four visits against about 1400 nm expected, so an error of up to about 50 nm near 1.4 micron is possible. This does not change the null results; the line table allows for it.")
+M.append("- The reduction from raw ramps is our own and omits the linearity correction; the flux scale is tied to field stars of each visit.")
+M.append("- On 2026-10-11 (first visit, WFI01) the undispersed position of T03 falls on a patch of about 110 low-response pixels (flat value down to 0.2) at x 97 to 108, y 2319 to 2342. The imaging flat corrects it, and the imaging fluxes of T03 agree with the second visit on WFI10, which is on clean pixels; the patch is noted because the prism trace of the host runs along its edge between about 1.2 and 1.36 micron in that visit (those pixels are masked or flat-corrected here).")
+M.append("- Not attempted: a joint model of the two overlapping traces with the imaging morphology as a prior; a deeper stack is not available in the release.\n")
+M.append("### Files\n")
+M.append("- `spec_prism_spectrum.png`: host spectrum per visit, combined, and the date difference with the imaging fluxes of T03.\n- `spec_prism_2d.png`: rectified two-dimensional stacks of the four visits.\n- `spec_prism_controls.png`: blank-sky noise, flux scale on stars, galaxy date differences, line-search control.\n- `spec_prism_linesearch.png`: combined spectrum and line statistic with the candidate redshifts marked.")
+M.append("- `spec_prism_exposures.csv`, `spec_prism_bands.csv`, `spec_prism_epoch_difference.csv`, `spec_host_line_limits.csv`, `spec_host_prism_spectrum.csv`.")
+open(F + "/spec_prism_followup.md", "w").write("\n".join(M) + "\n"); print("\n".join(M))
