@@ -1,0 +1,111 @@
+Reality tests for the thirteen program-1084 changing sources (P1084_F04, F07, F11, F13, F15, F19, F23, F00, F03, F21, F10, T71, T73).
+Written 2026-12-12T03:43Z, before the F087/F106/F129/F146 photometry was made and before any of the tests below was run.  What had been seen:
+the F158/F184 light curves at two exposures per date (vet_p1084_multiepoch.csv), the roll-block table (vet_p1084_roll.csv), three
+cutout figures (T60, F07, F19) and the catalogue crossmatch.
+
+Significances everywhere: error of a date mean = quadrature sum of its statistical error and 2 per cent of its flux.
+
+R1 detector positions.  On the dates that carry the change (the two or more dates that differ most from the reference level) the source
+   must be measured at >= 2 detector positions (different detector, or > 8 px apart on one) that agree (pair chi2 < 9 for 1 dof with
+   the floor).  If a change date has one position only, it counts only if the brightest-pixel share of the gained/lost flux is not
+   above the largest share among stars on the same exposures (d1062_pixtest.py logic).
+R2 roll.  PASS if the change is established inside one constant-roll block (two dates of the same block differ by >= 4 sigma in one
+   filter and >= 3 sigma in the same sense in a second), or if >= 3 roll blocks show a monotonic trend in both F158 and F184.
+   AMBIGUOUS if the flux differs only between blocks and is constant inside every block (within-block chi2 probability > 1 per cent).
+   Spikes: for every Gaia star with G < 14 within 120 arcsec, the direction star -> source is compared with the predicted spike
+   directions at each date's roll; a date on which the source lies within 4 degrees of a spike of a star whose spike is expected
+   to reach that far (length scaled from the measured star) is dropped and R2 is re-evaluated without it.
+R3 persistence.  A persistence image stays on detector pixels.  PASS by geometry when every change date has >= 2 detector positions
+   with agreeing flux (R1).  Otherwise the preceding exposures at those pixels are inspected for a saturated source.
+R4 position of the varying light.  Centroid of (mean of change dates) minus (mean of reference dates) in F158, north-up resampled
+   cutouts, against the centroid of the reference-date source; error from the difference S/N (fwhm / (2.35 S/N), floor 0.02 arcsec).
+   "nuclear" if offset < 2 sigma and < 0.1 arcsec; else "offset" with the value.  For T71, T73 (nothing at reference) not applicable.
+R5 second-filter and other-filter coherence.  The change must have the same sign in F158 and F184 (already required) and must not
+   be contradicted (> 3 sigma opposite sign at the same dates) in F087/F106/F129.
+Verdict.  "transient candidate": R1, R2, R3 pass, and either nothing at the reference dates or a rise from >= 3 flat reference dates
+   (reference chi2 probability > 1 per cent) followed by >= 2 change dates.  "variable-source candidate": R1, R2, R3 pass but the
+   reference level is not established flat (fading from the first date, rise-and-fall on a point-like or nuclear source, or < 3
+   reference dates).  "fails": any of R1, R2 (ambiguous counts as fail for a draft), R3, R5 fails; the failing test is named.
+Class fits follow work/transients2/cls/RULES_classification.txt unchanged; for sources present at the first date the gained/lost flux
+is fitted relative to the reference level, and where the reference is the first date itself the fit is labelled "baseline unknown".
+
+AMENDMENT AM1 (R2), written 2026-12-12T03:54Z, AFTER the first run of R1/R2/R4 on the F158/F184 data had been seen (not blind).
+What was seen: R2 as written was "not established" for P1084_F04, F23 (F158 rises by 6.9 and 6.4 sigma between 11-07 and 12-01, two
+dates at the same roll of 210 deg) and for F13, F21; F11 was "ambiguous".
+Reason: F184 was not observed on 2026-11-07 or 2026-12-06/07, so for a source that changes between 11-07 and 12-01 the condition
+"two dates of one block differ in two filters" cannot be evaluated; the rule as written fails such a source for lack of data, not
+because of evidence for a roll-linked artefact.
+Added route (reported separately as R2_AM1; the result of R2 as written is kept and reported): R2 also passes when (a) one filter
+changes by >= 4 sigma between two dates of one constant-roll block, (b) in that filter the changed level (>= 3 sigma from the
+reference level) is seen on dates at >= 2 different roll angles, and (c) the other filter exceeds its reference level by >= 3
+sigma on at least one date.  A spike or scattered-light pattern fixed in the telescope frame cannot stay on a sky position at two
+roll angles 30 deg apart unless two spikes cross it, which the spike prediction tests.  No threshold of R1, R3, R4, R5 is changed.
+A candidate that passes only through AM1 is marked as such in every table.
+Implementation corrections made at the same time (no rule changed): (i) the sign of the excess was wrong for the fading sources
+(their change dates are the early, bright dates; the reference is the late faint state), so R1 found no change date for them;
+(ii) R2 took the largest within-block change of each filter separately; the rule asks for the same block and the same sense;
+(iii) R4 "nuclear" is applied exactly as written (offset < 2 sigma and < 0.1 arcsec).
+(iv) R4 error: the larger of the rule's S/N error and a jackknife over exposures (one exposure of either stack left out at a time);
+the difference centroid is started at the brightest pixel of the lightly smoothed difference within 0.35 arcsec of the reference
+source centroid (the first run started at the image centre and wandered onto a neighbour's residual for the faint fading sources).
+
+AMENDMENT AM2 (R2), written 2026-12-12T03:56Z.  Seen at this time: the R1/R2/R4 results in F158/F184 (R2 "ambiguous: between blocks only"
+for P1084_F11, F10, T71, T73; "not established" for F21).  NOT seen: any ring-test result for these thirteen; the F087/F106/
+F129/F146 photometry (still being read).
+Reason: the last two roll blocks hold one date each per filter (2026-12-01 at roll 211; 2026-12-06 in F087 and 12-07 in F158 at
+roll 179), so a source that changes in December can never show a change "inside a block": R2 as written (and AM1(a)) fails every
+December change for lack of same-roll pairs, whatever its nature.
+Added route (reported separately as R2_AM2; R2 as written is kept and reported): a source whose change is established only between
+roll blocks passes when ALL hold:
+ (a) the changed level (>= 3 sigma from the reference level of that filter, floor included) is seen on dates at >= 2 different roll
+     angles, all filters counted;
+ (b) no Gaia star with G < 14 within 120 arcsec has a predicted spike within 4 degrees of the source (within reach) on a change date;
+ (c) ring test (as p1084_roll.py): the same forced measurement at 12 points on a circle of radius 1.5 arcsec around the position,
+     change-date mean minus reference-date mean in F158: the mean of the 12 ring changes is within 3 standard errors of zero (standard
+     error = ring rms / sqrt(12)), and the source's own change is >= 5 times the ring rms.  Ring points with a bad pixel are dropped;
+     at least 8 must remain.
+A candidate that passes only through AM2 is marked as such in every table.  A source whose changed level is seen at a single roll
+angle fails (a) and stays "ambiguous".
+R1 is evaluated on all filters (the rule names no filter; the first implementation looked at F158 and F184 only).
+
+AMENDMENT AM3 (R3), written 2026-12-12T04:31Z, before the persistence test was run on any of the thirteen.
+Reason: the sibling analysis of this field (code/transients2/p1084x_pop.py) found that latent images of saturated stars repeat on one
+sky position at two detector pixel positions, because the exposures of a visit are dithered by equal steps.  R3 as written ("pass by
+geometry when every change date has two detector positions that agree") is therefore void.  P1084_T73 is on that analysis's latent
+list for 2026-12-06/07.
+R3 as amended, for every object (p1084b_persist.py): for each exposure on a change date, any filter, the three preceding exposures
+(same detector, any filter) are checked for a Gaia star within 5 px of the source's detector pixel; the sibling latent list is matched
+at 0.3 arcsec; the footprint of the varying light is measured as the ratio of the change in the 0.4 and 0.2 arcsec apertures (point
+source = 1 after the star-derived corrections).
+ FAIL  if the object is in the latent list on a change date, or if a star lies within 5 px in a preceding exposure for half or more
+       of its change-date exposures.
+ FAIL  if the 0.4/0.2 ratio of the varying light exceeds 1.25 by more than 3 sigma in two or more filters (footprint broader than a
+       star in every filter) AND the changed level is seen on one date or one visit only.
+ PASS  otherwise; exposures with a star within 5 px are listed and the change is re-stated without them.
+
+DATA NOTE, written 2026-12-12T05:01Z, on first sight of the F087/F106/F129/F146 light curves and before any test was run on them.
+The F129 exposures of 2026-11-05 (program 1028, 601 s) have no star calibration (no star measured, zp_n = 0) and read 0.66 to
+0.72 of the 2026-11-06 flux for all seven objects they cover, including objects that are constant in every other filter at that
+time (F04 739 against 1090; F23 132 against 183).  They are left out of every table, test and fit (p1084b_lib.DROP).  The F146
+exposures (programs 1028 and 1033) also lack a star check of the zero point; they are kept in the tables, marked, and are not
+used in R5 or in the class fits.
+
+AMENDMENT AM4 (R2; written 2026-12-12T05:36Z, POST HOC: after the verdicts had been computed and P1084_F21 was seen to pass through AM2).
+Reason: F21's F158 flux is constant inside the one long constant-roll block (2026-10-10 to 11-06, four dates over 27 days:
+722, 726, 723, 707 nJy) and steps down at each of the three changes of roll angle (about 780 -> 720 -> 623 -> 587).  That is
+the pattern R2 exists to catch (light that depends on the roll angle: here most plausibly the wings and spikes of the galaxy
+of Kron AB 21.8 that lies 1.7 arcsec away), and AM2's three conditions do not test for it.  The ring test also fails for F21
+in F106 and F184.
+Added condition (d) to AM2, applied to every object that passes R2 only through AM2: AM2 is NOT met when, in F158, there is a
+constant-roll block of three or more dates spanning 14 days or more that is consistent with a constant (chi-square probability
+above 0.05, errors with the 2 per cent floor) while every change of roll angle between consecutive blocks carries a step of
+2 sigma or more, all of the same sign.  The amendment can only remove objects; it cannot add any.
+
+AM4 WITHDRAWN (2026-12-12T05:37Z).  Its reason was a misreading of F21's dates by me.  The F158 points are 2026-10-01 (roll 266): 770;
+10-10 (237): 791; 10-14: 722; 10-29: 726; 11-06: 723; 11-07 (211): 707; 12-01 (211): 623; 12-07 (179): 587.  There is no step at
+the 266 -> 237 change (770 -> 791) nor at the 237 -> 211 change one day apart (723 -> 707); the drops fall inside roll blocks
+(10-10 -> 10-14, 2.5 sigma; 11-07 -> 12-01, 3.3 sigma).  The pattern AM4 described is not in the data.  Condition (d) was
+evaluated for all objects before the withdrawal and was met by none, so no verdict was changed by it or by its withdrawal; it is
+removed from p1084b_verdict.py.  What stays true for F21 and is reported with it: R2 is met only through AM2, no drop inside a
+roll block reaches the 5 sigma that R2 asks for, the ring test fails in F106 and F184 (a galaxy of Kron AB 21.8 lies 1.7 arcsec
+away), and a G 9.7 star lies 67 arcsec away.
