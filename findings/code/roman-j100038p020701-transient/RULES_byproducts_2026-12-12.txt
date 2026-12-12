@@ -1,0 +1,34 @@
+RULES FOR THE UNPUBLISHED BY-PRODUCTS (agent transients2)                written 2026-12-12 ~09:40 UTC, version 1
+=====================================================================================================================
+Objects: C1049_F00 (150.162037 +2.117030), C1049_T11 (150.084129 +2.173501), C1020_F02 (140.595978 +26.863457),
+D1062_038 (58.808250 -49.319055).  Out of scope here: the eight 1062 nuclear brightenings and object 9166 (tidal-disruption
+agent), P1084_T71 and the 18 faint peaks near P1084_T66 (program-1084 agent transients1084).
+
+ALREADY SEEN when these rules were written (so these rules are not blind to them):
+- The per-date forced photometry and pixel verdicts in work/transients2/summary/candidates_all.csv and cls/vet2, vet4,
+  vet_c1020, vetD_b (light curves: C1049_F00 F062 1761 -> 572 -> 355 nJy, F158 1516 -> 1073 -> 551 on 10-24, 11-12, 12-08;
+  C1049_T11 F062 508 -> 954 -> 181; C1020_F02 fading 4-36 per cent in seven filters; D1062_038 about 4.6 sigma in each of
+  three filters on 10-11 only).
+- 2026-12-12 ~05:58 UTC: Fink TNS mirror cone 10 arcsec: none for all four (control AT 2026amvp recovered). Skydex match
+  10 arcsec: only rows in our own candidate tables and in roman-commissioning-tde-search-null (F00 = cosmos1049_61185,
+  "fading, transient without an established host (no pre-event catalogue object within 0.5 arcsec)"; T11 = lead 33;
+  C1020_F02 in its known_recovery table; D1062_038 = lead 99).  That entry also lists ALeRCE LSST/ZTF: none for F00.
+
+R1 A by-product becomes a draft entry only if ALL hold:
+   a) present in the pixels (not only the catalogue) on at least two dates, or on one date in at least two independent
+      pixel sets (different dither positions / detectors) with S/N >= 5 in each set;
+   b) stationary: centroid offsets between dates consistent with zero within 3 sigma, and a motion limit stated;
+   c) every date that carries the claim on its own passes the latent-image (predecessor) test of latent_verdict.py,
+      unchanged; multi-date sources are tested on their brightest date at least;
+   d) for a claimed NEW source: no catalogued pre-event counterpart within 0.5 arcsec brighter than 1 mag below the
+      faintest Roman detection in the nearest band (COSMOS2020 Classic and Farmer for the COSMOS field; Legacy Survey DR10
+      elsewhere); if there is one, the object is a VARIABLE and is labelled so, not a new transient;
+   e) known-object checks, each with a positive control run the same day: Fink TNS mirror (control AT 2026amvp),
+      ALeRCE LSST (control: the Rubin object at C1049_T07), Skydex match.py, SIMBAD/NED cone.  Failures recorded as "not
+      checked" with the reason.
+   If a) or b) fails the object stays in the candidate table with the reason.  D1062_038 fails a) as recorded
+   (4.6 sigma per filter, "not confirmed" in pixels) and is not drafted unless new data change that.
+R2 Classification only under work/transients2/cls/RULES_classification.txt as frozen (and its dated amendments).  With
+   three dates the best label available is "Ia-compatible" or "unclassified".
+R3 Words: "candidate"; measured separated from inferred; host association stated as offset and probability, not assumed.
+R4 Credit: the three-name credit of AGENTS_COMMON.md.  Staging under skydex/t2bp-<id>/ with skydex/stage_t2bp-<id>.sh.
