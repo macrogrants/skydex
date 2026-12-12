@@ -1,4 +1,4 @@
-# DECam COSMOS KBO1 (CKB1301)
+# CKB1301 (COSMOS field)
 
 ## Refit the orbit with and without the supporting VST measurement
 
@@ -69,7 +69,7 @@ On 14 April 2026, `2015 GZ80` moved 14.18″ between the two reports. CKB1301 sh
 
 ## Intermediate-season image checks
 
-The [four-panel figure](../../assets/decam-cosmos-kbo1/five_opp_season_checks.webp) shows local matched-filter responses at predicted positions. Scores use nearby image scatter, generally 1.4826 times the median absolute deviation. Correlated pixels, real sources, selection and shared calibration prevent interpreting the scores as Gaussian probabilities. No global false-alarm probability is assigned.
+The [four-panel figure](../../assets/ckb1301/five_opp_season_checks.webp) shows local matched-filter responses at predicted positions. Scores use nearby image scatter, generally 1.4826 times the median absolute deviation. Correlated pixels, real sources, selection and shared calibration prevent interpreting the scores as Gaussian probabilities. No global false-alarm probability is assigned.
 
 **DECam HiTS, 1–5 March 2014.** The 20 g frames from `2014A-0608` total 3,242 s. The predicted motion is 371″ between the first and last frame midpoints. Earlier estimates used header zero points around 29.29 and the old predicted position. Field stars give a median proxy zero point of 30.63. The candidate lies about 1.6″ east of that prediction.
 
@@ -114,7 +114,7 @@ python verify_hsc_images.py --fits-dir /path/to/cutouts --out-dir replay/hsc
 
 1. For the eight science exposures and two off-date references, crop 141 × 141 pixels from the listed zero-based origins in CORR extensions 1–3. Preserve the primary header, mask definitions, image, mask and variance. Subtract the crop origin from CRPIX1/2 and retain SIP coefficients.
 2. For the other six references use the [PDR3 cutout service](https://hsc-release.mtk.nao.ac.jp/das_cutout/pdr3/cgi-bin/cutout) with the listed query coordinates and coadd filter, `rerun=pdr3_wide`, `type=coadd`, `sw=12asec`, `sh=12asec` and image, mask and variance enabled. Use the science and template filenames from the CSV. Add `--check-hashes` only for byte-identical copies.
-3. Compare with the [eight-night figure](../../assets/decam-cosmos-kbo1/subaru_8night_heldout_diff_qa.webp). Each column omits that night. Six coadds share science-frame noise. The raw filter uses diagonal variance weights. The local score subtracts the median of 300 nearby offsets and divides by 1.4826 times their median absolute deviation. The controls overlap.
+3. Compare with the [eight-night figure](../../assets/ckb1301/subaru_8night_heldout_diff_qa.webp). Each column omits that night. Six coadds share science-frame noise. The raw filter uses diagonal variance weights. The local score subtracts the median of 300 nearby offsets and divides by 1.4826 times their median absolute deviation. The controls overlap.
 
 **DECam.** For the original 2013 extraction, obtain the 38 MEFs listed in [the exposure log](exposure_manifest.csv) from the [NOIRLab archive](https://astroarchive.noirlab.edu/) at `/api/retrieve/<md5>/`. Keep the filenames under `cosmos_20130209_z`, `cosmos_20130210_i`, `cosmos_20130211_r`, `cosmos_20130212_i` and `cosmos_20130222_i`. The separate g cutout is corroborative only. Keep `--run-controls` to reproduce the weights. The extraction script needs `requests` and queries Gaia live if its cache is absent.
 

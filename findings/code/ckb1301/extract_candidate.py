@@ -17,8 +17,8 @@ Full Moon non-detection check):
 Pure CPU (0% GPU). Zero hardcoded machine paths.
 
 Usage:
-  python3 findings/code/decam-cosmos-kbo1/extract_candidate.py --data-dir /path/to/decam_mef
-  python3 findings/code/decam-cosmos-kbo1/extract_candidate.py --data-dir /path/to/decam_mef --run-controls --build-cutouts-dir replay/cutouts
+  python3 findings/code/ckb1301/extract_candidate.py --data-dir /path/to/decam_mef
+  python3 findings/code/ckb1301/extract_candidate.py --data-dir /path/to/decam_mef --run-controls --build-cutouts-dir replay/cutouts
 """
 
 from __future__ import annotations

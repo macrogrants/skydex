@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Weighted TDB orbit verification, 2D admissible-region scan, L1NO validation, and clone generator for CKB1301.
 
-Reads findings/code/decam-cosmos-kbo1/astrometry.psv (21 full-precision Gaia-DR3-anchored W84
+Reads findings/code/ckb1301/astrometry.psv (21 full-precision Gaia-DR3-anchored W84
 observations across 4 consecutive nights: 2013-02-10 to 2013-02-13 UTC) and performs:
   1. Consistent TDB dynamical timescale conversions and exact time-evaluated planetary ephemerides
   2. Weighted least-squares fits using per-observation (rmsRA, rmsDec) uncertainties
@@ -14,7 +14,7 @@ observations across 4 consecutive nights: 2013-02-10 to 2013-02-13 UTC) and perf
   8. Exports astrometric_residuals.csv, orbit_clones.csv, and unified results.json
 
 Requirements: numpy, scipy, astropy (see requirements.txt for tested versions)
-Usage: python3 findings/code/decam-cosmos-kbo1/verify_orbit.py
+Usage: python3 findings/code/ckb1301/verify_orbit.py
 """
 
 from __future__ import annotations
