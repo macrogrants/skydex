@@ -1,0 +1,47 @@
+ (grid integration, no random numbers):
+  N = area x sum_z [dV/dz dOmega / (1+z)] x sum_L [phi(L_g) dlog10 L_g] x sum_t0 [P_det(z, L_g, t0) dt0]
+  - flat LCDM, H0 = 70 km/s/Mpc, Omega_m = 0.3; the rate per comoving volume is taken as constant with redshift (assumption)
+  - phi(L_g) = N0 / [(L_g/L_bk)^g1 + (L_g/L_bk)^g2], integrated over 10^42.5 - 10^45 erg/s (the range of the Yao et al. sample is 42.47 - 44.68)
+  - spectrum: blackbody of constant temperature T; L_g = nu L_nu at 0.48 micron rest frame (the paper's exact g-band wavelength was not fetched; assumption)
+  - light curve (rest frame): Gaussian rise with half-maximum rise time t_r, exponential decline with half-maximum decline time t_d
+  - baseline T = 20,000 K, t_r = 15 d, t_d = 30 d; brackets: T = 12,000 and 30,000 K; (t_r, t_d) = (6.4, 5.2) and (51.8, 86.5) d (extremes of their sample)
+  - peak dates t0 from 500 d before the first epoch to 100 d after the last, step 2 d
+  - P_det from the field's own injections (eff_filter.csv): p_f(m) = fraction passing the per-filter cuts at the difference magnitude m, q_f(m) the same with
+    |z| >= z2min; for one epoch pair P = 1 - (1 - p_1 p_2)(1 - q_1)(1 - q_2) (tier 1 or tier 2); the field's P_det is the largest P over its epoch pairs.
+    Brighter than the brightest injected bin the plateau value is used; fainter than the faintest, zero.
+  - area: 30-arcsec cells occupied by sample objects outside the bright-star mask that have a two-epoch comparison in the reference filter
+  - the host is assumed to be in the galaxy sample (this makes the number an upper bound); the split by redshift is given so that the reader can discount high z
+     field                                  model  area_deg2  cells_deg2  unmasked_frac  n_galaxies  N_expected  N_z_lt_0p5  N_z_lt_1  median_z  window_days  N_occurring_z_lt_1_in_window  control_time_days_Lg43_z0p3  control_time_days_Lg44_z0p5
+cosmos1049 baseline T=20000K rise 15d decline 30d     0.6111      0.7123         0.8579       57428      0.0633      0.0262    0.0540      0.57        644.0                        0.5053                     188.5440                     307.5049
+cosmos1049                          cool T=12000K     0.6111      0.7123         0.8579       57428      0.0495      0.0259    0.0462      0.49        644.0                        0.5053                     189.3554                     300.1823
+cosmos1049                           hot T=30000K     0.6111      0.7123         0.8579       57428      0.0752      0.0264    0.0587      0.63        644.0                        0.5053                     188.4223                     311.2970
+cosmos1049            fast rise 6.4d decline 5.2d     0.6111      0.7123         0.8579       57428      0.0486      0.0133    0.0361      0.71        644.0                        0.5053                      84.7981                     111.5457
+cosmos1049          slow rise 51.8d decline 86.5d     0.6111      0.7123         0.8579       57428      0.0547      0.0362    0.0527      0.39        644.0                        0.5053                     313.7177                     578.3632
+     c1020 baseline T=20000K rise 15d decline 30d     0.2883      0.3342         0.8626       28010      0.0159      0.0082    0.0144      0.49        606.0                        0.2244                     137.1662                     251.4872
+     c1020                          cool T=12000K     0.2883      0.3342         0.8626       28010      0.0136      0.0082    0.0130      0.43        606.0                        0.2244                     139.4674                     246.7115
+     c1020                           hot T=30000K     0.2883      0.3342         0.8626       28010      0.0181      0.0082    0.0155      0.53        606.0                        0.2244                     136.6956                     254.6691
+     c1020            fast rise 6.4d decline 5.2d     0.2883      0.3342         0.8626       28010      0.0162      0.0041    0.0119      0.73        606.0                        0.2244                      56.2855                      82.4553
+     c1020          slow rise 51.8d decline 86.5d     0.2883      0.3342         0.8626       28010      0.0115      0.0093    0.0114      0.31        606.0                        0.2244                     182.0314                     444.8731
+ hltds1062 baseline T=20000K rise 15d decline 30d     0.4769      0.6011         0.7934       55975      0.0539      0.0193    0.0437      0.63        612.0                        0.3749                     176.7695                     296.6702
+ hltds1062                          cool T=12000K     0.4769      0.6011         0.7934       55975      0.0441      0.0197    0.0397      0.53        612.0                        0.3749                     181.4980                     294.5846
+ hltds1062                           hot T=30000K     0.4769      0.6011         0.7934       55975      0.0630      0.0192    0.0464      0.69        612.0                        0.3749                     175.3851                     298.5834
+ hltds1062            fast rise 6.4d decline 5.2d     0.4769      0.6011         0.7934       55975      0.0466      0.0081    0.0276      0.89        612.0                        0.3749                      65.3837                      92.5566
+ hltds1062          slow rise 51.8d decline 86.5d     0.4769      0.6011         0.7934       55975      0.0425      0.0274    0.0408      0.41        612.0                        0.3749                     292.7778                     549.2875
+  pfac1084 baseline T=20000K rise 15d decline 30d     0.3721      0.5304         0.7014       47021      0.0986      0.0204    0.0606      0.85        664.0                        0.3172                     220.7691                     340.3005
+  pfac1084                          cool T=12000K     0.3721      0.5304         0.7014       47021      0.0931      0.0218    0.0632      0.79        664.0                        0.3172                     234.1076                     350.8393
+  pfac1084                           hot T=30000K     0.3721      0.5304         0.7014       47021      0.1035      0.0198    0.0595      0.89        664.0                        0.3172                     215.0304                     336.0949
+  pfac1084            fast rise 6.4d decline 5.2d     0.3721      0.5304         0.7014       47021      0.0653      0.0094    0.0326      1.01        664.0                        0.3172                      95.8586                     122.4748
+  pfac1084          slow rise 51.8d decline 86.5d     0.3721      0.5304         0.7014       47021      0.0913      0.0341    0.0747      0.61        664.0                        0.3172                     408.3309                     579.6813
+
+sum over fields, by model:
+                                        area_deg2  n_galaxies  N_expected  N_z_lt_0p5  N_z_lt_1
+model                                                                                          
+baseline T=20000K rise 15d decline 30d     1.7484      188434      0.2317      0.0741    0.1727
+cool T=12000K                              1.7484      188434      0.2002      0.0756    0.1621
+hot T=30000K                               1.7484      188434      0.2598      0.0737    0.1802
+fast rise 6.4d decline 5.2d                1.7484      188434      0.1767      0.0350    0.1082
+slow rise 51.8d decline 86.5d              1.7484      188434      0.2000      0.1071    0.1795
+cosmos1049: per-galaxy cross-check: 57428 galaxies x 3.2e-5 /yr x 189 d control time (L_g 1e43 at z 0.3; baseline) = 0.949  [loose upper bound: it gives every sample galaxy, most of which are fainter, less massive and more distant, the 1e10 Msun rate and the z = 0.3 control time]
+c1020: per-galaxy cross-check: 28010 galaxies x 3.2e-5 /yr x 137 d control time (L_g 1e43 at z 0.3; baseline) = 0.337  [loose upper bound: it gives every sample galaxy, most of which are fainter, less massive and more distant, the 1e10 Msun rate and the z = 0.3 control time]
+hltds1062: per-galaxy cross-check: 55975 galaxies x 3.2e-5 /yr x 177 d control time (L_g 1e43 at z 0.3; baseline) = 0.867  [loose upper bound: it gives every sample galaxy, most of which are fainter, less massive and more distant, the 1e10 Msun rate and the z = 0.3 control time]
+pfac1084: per-galaxy cross-check: 47021 galaxies x 3.2e-5 /yr x 221 d control time (L_g 1e43 at z 0.3; baseline) = 0.909  [loose upper bound: it gives every sample galaxy, most of which are fainter, less massive and more distant, the 1e10 Msun rate and the z = 0.3 control time]

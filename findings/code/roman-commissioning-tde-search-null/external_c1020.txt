@@ -1,0 +1,78 @@
+### c1020/geom_cand.csv
+oid,ea,eb,filt,low,high,n_low,n_high,diff_rms,diff_ap02,diff_sn02,diff_sigma,diff_peak_sm,diff_dE,diff_dN,hostg_dE,hostg_dN,hostg_sigma,off_g,hostm_dE,hostm_dN,off_m,ref_hostg_dE,ref_hostg_dN,ref_hostg_sigma,ref_off_g,ref_hostm_dE,ref_hostm_dN,ref_off_m,low_ap03
+6690,0,1,f062,0,1,3,4,0.7276434975980353,3283.8770051895417,352.4084439515268,0.07552904006385035,150.33612956034924,-0.0014036517631610401,-0.00938183439016724,0.003103060542270004,-0.008116960615682026,0.07468562626570259,0.0046808505070450685,-0.010053023950683571,0.050065577699943714,0.0600733422030917,-0.0030873704614173647,0.009319286660261187,0.0834270334692226,0.01877676322473166,-0.010983357905600783,0.09770943811728541,0.10751888865237114,2084.0206171251307
+6690,0,1,f129,0,1,3,4,0.8726850953219102,1697.9817192383643,151.9334947583357,0.07816189579657119,71.93632945623477,0.006420258140130653,-0.015465932644219667,-0.0030873704614173647,0.009319286660261187,0.0834270334692226,0.026546225675153603,-0.010983357905600783,0.09770943811728541,0.11450567845513766,-0.0030873704614173647,0.009319286660261187,0.0834270334692226,0.026546225675153603,-0.010983357905600783,0.09770943811728541,0.11450567845513766,1702.088734723056
+19916,0,1,f062,0,1,4,4,0.6318749419413888,906.5281765251609,112.02843014392315,0.04852158882602296,44.320583148520384,-0.016968545643514635,-0.005359321838576392,0.0005206266459696707,0.0009655600145724286,0.07644023142400792,0.018597722382796153,0.008083986074490249,0.008207245311615647,0.02849001736963862,0.005464491779680465,0.0037278297129081216,0.09368030764420862,0.0242036668988424,0.01541782497465805,-9.797418483834974e-05,0.03281095519717665,5394.255270435315
+19916,0,1,f129,0,1,4,4,0.862372116475702,63.218542280219296,5.7243719853585535,0.027500000000077025,14.136603598872718,-0.01751080030546497,-0.010366147408255167,0.005464491779680465,0.0037278297129081216,0.09368030764420862,0.0269537425507038,0.01541782497465805,-9.797418483834974e-05,0.03449245923654692,0.005464491779680465,0.0037278297129081216,0.09368030764420862,0.0269537425507038,0.01541782497465805,-9.797418483834974e-05,0.03449245923654692,14883.2506933469
+
+### c1020/ext/brokers.csv
+id,service,time,status,n,oid
+CONTROL_rubin,ALeRCE LSST,2026-12-12T02:13:09Z,control passed,1,
+CONTROL_ztf,ALeRCE ZTF,2026-12-12T02:13:10Z,control passed,1,ZTF22aahgvnj
+CONTROL_tns,TNS (Fink mirror),2026-12-12T02:13:12Z,control passed,1,
+c1020_6690,ALeRCE LSST,2026-12-12T02:13:12Z,none,0,
+c1020_6690,ALeRCE ZTF,2026-12-12T02:13:13Z,none,0,
+c1020_6690,TNS (Fink mirror),2026-12-12T02:13:13Z,none,0,
+c1020_19916,ALeRCE LSST,2026-12-12T02:13:14Z,none,0,
+c1020_19916,ALeRCE ZTF,2026-12-12T02:13:14Z,none,0,
+c1020_19916,TNS (Fink mirror),2026-12-12T02:13:14Z,none,0,
+
+### c1020/ext/external_summary.csv
+id,catalogue,table,radius,what,date,status,n,control,sep
+c1020_6690,Gaia DR3,I/355/gaiadr3,1.0,star (parallax / proper motion),2026-12-12,none,0,covered (5 rows within 180 arcsec),
+c1020_6690,SDSS DR16 photo,V/154/sdss16,2.0,"optical photometry, spectra, class",2026-12-12,none,0,covered (5 rows within 180 arcsec),
+c1020_6690,Pan-STARRS1 DR1,II/349/ps1,2.0,optical photometry,2026-12-12,none,0,NO ROWS within 180 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,DES DR2,II/371/des_dr2,2.0,optical photometry,2026-12-12,none,0,NO ROWS within 180 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,Legacy Surveys DR8 photo-z (Duncan 2022),VII/292/north,2.0,photometric redshift (north),2026-12-12,none,0,NO ROWS within 180 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,Legacy Surveys DR8 photo-z south,VII/292/south,2.0,photometric redshift (south),2026-12-12,found,1,,0.172
+c1020_6690,AllWISE,II/328/allwise,3.0,mid-infrared colours,2026-12-12,none,0,covered (5 rows within 180 arcsec),
+c1020_6690,CatWISE2020,II/365/catwise,3.0,"mid-infrared colours, motion",2026-12-12,none,0,NO ROWS within 180 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,Chandra CSC 2.1,IX/70/csc21mas,5.0,X-ray source,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,XMM 4XMM-DR13,IX/69/xmm4d13s,8.0,X-ray source,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,eROSITA eRASS1 main,J/A+A/682/A34/erass1-m,15.0,X-ray source,2026-12-12,none,0,covered (5 rows within 1800 arcsec),
+c1020_6690,ROSAT 2RXS,IX/47/2rxs,30.0,X-ray source,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,VLASS QL epoch 1 (Gordon 2021),J/ApJS/255/30/comp,5.0,radio source,2026-12-12,none,0,covered (5 rows within 1800 arcsec),
+c1020_6690,FIRST 2014,VIII/92/first14,5.0,radio source,2026-12-12,none,0,covered (5 rows within 1800 arcsec),
+c1020_6690,NVSS,VIII/65/nvss,20.0,radio source,2026-12-12,none,0,covered (5 rows within 1800 arcsec),
+c1020_6690,RACS-mid,J/other/PASA/41.3/gausscut,8.0,radio source,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,Milliquas v8,VII/294/catalog,3.0,known quasar / active nucleus,2026-12-12,none,0,covered (5 rows within 1800 arcsec),
+c1020_6690,COSMOS2020 Classic,J/ApJS/258/11/classic,1.0,"photometry, photo-z, mass (COSMOS only)",2026-12-12,none,0,NO ROWS within 180 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,Chandra COSMOS Legacy (Civano 2016),J/ApJ/819/62/table5,3.0,X-ray source (COSMOS only),2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,Chandra COSMOS Legacy optical IDs (Marchesi 2016),J/ApJ/817/34/catalog,2.0,X-ray source counterpart (COSMOS only),2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,VLA-COSMOS 3 GHz (Smolcic 2017),J/A+A/602/A1/table1,2.0,radio source (COSMOS only),2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,zCOSMOS bright DR3,J/ApJS/184/218/zcosmos,1.5,spectroscopic redshift (COSMOS only),2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,DESI DR1 redshifts,V/161/zcat,1.5,spectroscopic redshift,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,GALEX GR6+7 AIS/MIS,II/335/galex_ais,4.0,ultraviolet,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_6690,2MASS PSC,II/246/out,2.0,near-infrared,2026-12-12,none,0,covered (5 rows within 180 arcsec),
+c1020_6690,ZTF DR variables (Chen 2020),J/ApJS/249/18/table2,3.0,known periodic variable,2026-12-12,none,0,covered (3 rows within 1800 arcsec),
+c1020_6690,SIMBAD,,10.0,,,none,0,,
+c1020_6690,NED,,10.0,,,none,0,,
+c1020_19916,Gaia DR3,I/355/gaiadr3,1.0,star (parallax / proper motion),2026-12-12,none,0,covered (5 rows within 180 arcsec),
+c1020_19916,SDSS DR16 photo,V/154/sdss16,2.0,"optical photometry, spectra, class",2026-12-12,found,1,,0.123
+c1020_19916,Pan-STARRS1 DR1,II/349/ps1,2.0,optical photometry,2026-12-12,found,1,,0.078
+c1020_19916,DES DR2,II/371/des_dr2,2.0,optical photometry,2026-12-12,none,0,NO ROWS within 180 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,Legacy Surveys DR8 photo-z (Duncan 2022),VII/292/north,2.0,photometric redshift (north),2026-12-12,none,0,NO ROWS within 180 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,Legacy Surveys DR8 photo-z south,VII/292/south,2.0,photometric redshift (south),2026-12-12,found,1,,0.03
+c1020_19916,AllWISE,II/328/allwise,3.0,mid-infrared colours,2026-12-12,none,0,covered (5 rows within 180 arcsec),
+c1020_19916,CatWISE2020,II/365/catwise,3.0,"mid-infrared colours, motion",2026-12-12,found,1,,0.17
+c1020_19916,Chandra CSC 2.1,IX/70/csc21mas,5.0,X-ray source,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,XMM 4XMM-DR13,IX/69/xmm4d13s,8.0,X-ray source,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,eROSITA eRASS1 main,J/A+A/682/A34/erass1-m,15.0,X-ray source,2026-12-12,none,0,covered (5 rows within 1800 arcsec),
+c1020_19916,ROSAT 2RXS,IX/47/2rxs,30.0,X-ray source,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,VLASS QL epoch 1 (Gordon 2021),J/ApJS/255/30/comp,5.0,radio source,2026-12-12,none,0,covered (5 rows within 1800 arcsec),
+c1020_19916,FIRST 2014,VIII/92/first14,5.0,radio source,2026-12-12,none,0,covered (5 rows within 1800 arcsec),
+c1020_19916,NVSS,VIII/65/nvss,20.0,radio source,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,RACS-mid,J/other/PASA/41.3/gausscut,8.0,radio source,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,Milliquas v8,VII/294/catalog,3.0,known quasar / active nucleus,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,COSMOS2020 Classic,J/ApJS/258/11/classic,1.0,"photometry, photo-z, mass (COSMOS only)",2026-12-12,none,0,NO ROWS within 180 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,Chandra COSMOS Legacy (Civano 2016),J/ApJ/819/62/table5,3.0,X-ray source (COSMOS only),2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,Chandra COSMOS Legacy optical IDs (Marchesi 2016),J/ApJ/817/34/catalog,2.0,X-ray source counterpart (COSMOS only),2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,VLA-COSMOS 3 GHz (Smolcic 2017),J/A+A/602/A1/table1,2.0,radio source (COSMOS only),2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,zCOSMOS bright DR3,J/ApJS/184/218/zcosmos,1.5,spectroscopic redshift (COSMOS only),2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,DESI DR1 redshifts,V/161/zcat,1.5,spectroscopic redshift,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,GALEX GR6+7 AIS/MIS,II/335/galex_ais,4.0,ultraviolet,2026-12-12,none,0,NO ROWS within 1800 arcsec: catalogue does not cover this sky or is not served by the mirror (NOT CHECKED),
+c1020_19916,2MASS PSC,II/246/out,2.0,near-infrared,2026-12-12,none,0,covered (5 rows within 180 arcsec),
+c1020_19916,ZTF DR variables (Chen 2020),J/ApJS/249/18/table2,3.0,known periodic variable,2026-12-12,none,0,covered (2 rows within 1800 arcsec),
+c1020_19916,SIMBAD,,10.0,,,none,0,,
+c1020_19916,NED,,10.0,,,found,1,,0.2855300357703126
+

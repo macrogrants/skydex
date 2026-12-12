@@ -1,0 +1,158 @@
+### programs.csv
+program,title,investigator,category,file
+1009,CAR 141: WFI Spectrophotometric Response,"Calamida, Annalisa",COM,r0100902001001001001_0001_wfi01_f213_wcs.asdf
+1020,CAR-168: Backgrounds,"Barclay, Thomas",COM,r0102001002001001001_0001_wfi01_f062_wcs.asdf
+1049,RAPID CAR-198 Implementation,"Jencson, Jacob",COM,r0104901001001001001_0001_wfi01_f062_wcs.asdf
+1062,CAR-915: Early Demonstration of HLTDS observation strategy and performance,"Hounsell, Rebekah",COM,r0106201001001001001_0001_wfi01_f062_wcs.asdf
+1084,CAR-917: PFAC Deep Field,"Barclay, Thomas",COM,r0108402001001001001_0001_wfi01_f184_wcs.asdf
+
+### host_redshifts.csv
+id,field,oid,z,z_err,z_type,z_source,note
+cosmos1049_23349,cosmos1049,23349,0.8084,,photometric,"NED: COSMOS 1541612 at 0.10 arcsec, flag PUN, 2015ApJ...805..121D",host within 0.1 arcsec
+cosmos1049_23349,cosmos1049,23349,0.8502,,photometric,"SIMBAD: COSMOS2015 594648 at 0.14 arcsec",same host; second catalogue value
+cosmos1049_61185,cosmos1049,61185,0.24719,,spectroscopic,"NED: WISEA J100039.06+020703.1 at 3.2 arcsec, flag SUN, 2018ApJS..234...21D",galaxy 3.1 arcsec away; association not established
+c1020_6690,c1020,6690,0.812,0.227,photometric,"Legacy Surveys DR8 photo-z (Duncan 2022; VizieR VII/292) object 8000480956004103 at 0.17 arcsec",ground-based object classified PSF; photometry 2015-2020
+c1020_19916,c1020,19916,1.013,0.114,photometric,"Legacy Surveys DR8 photo-z (Duncan 2022; VizieR VII/292) object 8000479669003087 at 0.03 arcsec",
+c1020_19916,c1020,19916,0.6281,0.1764,photometric,"SDSS DR16 photometric redshift (VizieR V/154) object 1237665128527102507 at 0.12 arcsec",same host; second catalogue value
+hltds1062_9197,hltds1062,9197,0.741,0.088,photometric,"Legacy Surveys DR8 photo-z (Duncan 2022; VizieR VII/292) object of type REX at 0.08 arcsec",red galaxy; DES g 24.1 r 22.6 i 21.6 z 21.1
+pfac1084_9166,pfac1084,9166,0.69,0.067,photometric,"Legacy Surveys DR8 photo-z (Duncan 2022; VizieR VII/292 north) object 8001647585002871, type REX, at 0.11 arcsec",red galaxy; Legacy Surveys DR10 g 590 r 2581 z 9073 nJy; colour used: approximate (change [10])
+
+### pilot/pilot_summary.txt
+(a) difference source minus reference-epoch source position, weighted mean over filters/dates with difference S/N >= 4 (errors: jackknife over exposures, 10 mas floor, scaled by sqrt(chi2/dof) if > 1):
+       id  n_meas                            filters      dE      dN  err_per_axis  offset  offset_err    chi2  dof  median_single_offset
+C1049_F04       3                          f062,f158 -0.0107 -0.0111        0.0060  0.0154      0.0060  3.5423    4                0.0196
+H1062_F18       3                     f087,f129,f158  0.0290 -0.0172        0.0081  0.0337      0.0081  2.6033    4                0.0345
+S1009_F01      12 f062,f087,f106,f129,f146,f158,f184  0.0350 -0.0491        0.0076  0.0603      0.0076 30.4305   22                0.0816
+
+(c) H1062_F18: the varying point source against the galaxy's own brightness peak (2026-09-29 stacks):
+filt  point_dE  point_dN  nucleus_dE  nucleus_dN   sep  nucleus_sigma  point_sigma
+f087    -0.003     0.009       0.694       0.216 0.727          0.140        0.075
+f129    -0.003     0.009       0.689       0.218 0.723          0.134        0.074
+f158     0.006     0.008       0.692       0.225 0.720          0.140        0.081
+
+(b) observed-frame blackbody temperature of the DIFFERENCE flux (rest-frame T = T_obs x (1+z)); chi2 of a 20,000 K rest-frame blackbody placed at z = 0.5 and z = 1 for comparison:
+       id                                                          data      epoch                                   bands  n   T_obs    T_lo    T_hi  chi2  dof  chi2_T20000_z0p5  chi2_T20000_z1
+S1009_F01                                Roman difference vs 2026-10-15 2026-10-29      f062,f087,f106,f129,f146,f158,f184  7  8373.7  6960.1 10357.8  10.6    5              14.1            11.3
+S1009_F01                                Roman difference vs 2026-10-15 2026-10-31 f062,f087,f106,f129,f146,f158,f184,f213  8 11789.0  9619.3 15414.1  18.3    6              18.5            18.9
+H1062_F18                                Roman difference vs 2026-09-29 2026-10-11                          f087,f129,f158  3  3711.8  3577.0  3851.6   5.0    1             245.6           201.7
+C1049_F04                                Roman difference vs 2026-12-08 2026-10-24                               f062,f158  2 21107.4 14183.5 60000.0   0.0    0               1.4             7.3
+C1049_F04                                Roman difference vs 2026-12-08 2026-11-12                               f062,f158  2 60000.0 51749.7 60000.0  15.3    0              58.9           106.1
+H1062_F18 Rubin forced difference flux (ALeRCE), nights MJD 61348-61351      61344                                 g,i,r,z  4  5082.7  4764.2  5472.9   1.6    2              60.0            40.9
+H1062_F18 Rubin forced difference flux (ALeRCE), nights MJD 61352-61359      61352                                 g,i,r,z  4  4764.2  4549.0  4943.7   9.6    2             178.1           131.6
+H1062_F18 Rubin forced difference flux (ALeRCE), nights MJD 61371-61374      61368                                 g,i,r,z  4  4465.6  4263.9  4676.9   1.8    2             156.5           122.6
+H1062_F18 Rubin forced difference flux (ALeRCE), nights MJD 61379-61383      61376                                 g,i,r,z  4  4507.1  4224.7  4764.2   1.2    2              92.3            69.8
+C1049_F04 Rubin forced difference flux (ALeRCE), nights MJD 61380-61382      61376                               g,i,r,u,z  5  3711.8  3610.2  3816.1  35.1    3             624.6           495.0
+
+### pilot/leads.csv
+id,ra,dec
+S1009_F01,254.107414,34.136988
+H1062_F18,59.083672,-49.217684
+H1062_F18_host,59.083915,-49.217648
+C1049_F04,149.882914,2.379343
+CONTROL_COSMOS_AGN,150.10515,1.98082
+
+### skydex/index_version.txt
+skydex commit: 26d3d1f3c4fdbaf7d6fdcd13cf562915f3f261a1 2026-12-12T03:28:07Z
+findings: 504
+
+### skydex/matches_30arcsec.csv
+query,sep_arcsec,finding_id,origin,label,kind,discoverer,date,reported_to,source_file
+c1020_6690,0.0,roman-j092338-265538-transient,table,C1020_F00,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j092338-265538-transient/cat_candidates_c1020.csv
+c1020_6690,0.0,roman-j092348-265845-transient,table,C1020_F00,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j092348-265845-transient/cat_candidates_c1020.csv
+c1020_6690,0.1,roman-wfi-transients-hendrik,table,C,transient-candidates,Hendrik (@Ginandstocks),2026-12-10,not yet,findings/code/roman-wfi-transients-hendrik/catalog.csv
+c1020_6690,0.17,roman-j092338-265538-transient,table,8000480956004103,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j092338-265538-transient/host2.json
+c1020_6690,0.17,roman-j092348-265845-transient,table,8000480956004103,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j092348-265845-transient/host2.json
+c1020_6690,0.17,roman-j173931p725738-transient,table,8000480956004103,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/host2.json
+c1020_6690,0.17,roman-j174023p730300-transient,table,8000480956004103,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/host2.json
+c1020_6690,3.8,roman-j092338-265538-transient,table,8000480956004104,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j092338-265538-transient/host2.json
+c1020_6690,3.8,roman-j092348-265845-transient,table,8000480956004104,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j092348-265845-transient/host2.json
+c1020_6690,3.8,roman-j173931p725738-transient,table,8000480956004104,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/host2.json
+c1020_6690,3.8,roman-j174023p730300-transient,table,8000480956004104,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/host2.json
+c1020_6690,4.99,roman-j092338-265538-transient,table,8000480956004102,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j092338-265538-transient/host2.json
+c1020_6690,4.99,roman-j092348-265845-transient,table,8000480956004102,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j092348-265845-transient/host2.json
+c1020_6690,4.99,roman-j173931p725738-transient,table,8000480956004102,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/host2.json
+c1020_6690,4.99,roman-j174023p730300-transient,table,8000480956004102,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/host2.json
+c1020_6690,11.39,roman-wfi-transients-hendrik,table,0,transient-candidates,Hendrik (@Ginandstocks),2026-12-10,not yet,findings/code/roman-wfi-transients-hendrik/known_checks/catalog_lookups_result.json
+c1020_6690,13.54,roman-wfi-transients-hendrik,table,1,transient-candidates,Hendrik (@Ginandstocks),2026-12-10,not yet,findings/code/roman-wfi-transients-hendrik/known_checks/catalog_lookups_result.json
+cosmos1049_47729,0.01,roman-j173416p731800-lens-candidate,table,60,strong-gravitational-lens-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173416p731800-lens-candidate/graded_1049.csv
+cosmos1049_61185,0.01,roman-j095945p022342-transient,table,C1049_F00,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j095945p022342-transient/cat_candidates_cosmos1049.csv
+cosmos1049_61185,0.01,roman-j100103p022338-transient,table,C1049_F00,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j100103p022338-transient/cat_candidates_cosmos1049.csv
+cosmos1049_64746,0.0,roman-j095945p022342-transient,table,C1049_F03,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j095945p022342-transient/cat_candidates_cosmos1049.csv
+cosmos1049_64746,0.0,roman-j100103p022338-transient,table,C1049_F03,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j100103p022338-transient/cat_candidates_cosmos1049.csv
+cosmos1049_91504,0.01,roman-cosmos-distant-object-ct1,table,2026-12-08 03:03:29,distant-solar-system-object-candidate,@pmcao,2026-12-11,not yet,findings/roman-cosmos-distant-object-ct1.md
+cosmos1049_91504,0.01,roman-cosmos-distant-object-ct1,table,2026-12-08 03:05:14,distant-solar-system-object-candidate,@pmcao,2026-12-11,not yet,findings/roman-cosmos-distant-object-ct1.md
+cosmos1049_91504,0.07,roman-cosmos-distant-object-ct1,primary,Roman COSMOS distant moving object candidate (CT1),distant-solar-system-object-candidate,@pmcao,2026-12-11,not yet,findings/roman-cosmos-distant-object-ct1.md
+cosmos1049_91504,0.07,roman-j095945p022342-transient,table,C1049_T05,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j095945p022342-transient/cat_candidates_cosmos1049.csv
+cosmos1049_91504,0.07,roman-j100103p022338-transient,table,C1049_T05,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-j100103p022338-transient/cat_candidates_cosmos1049.csv
+cosmos1049_91504,0.09,roman-cosmos-distant-object-ct1,table,2026-12-08 02:59:13,distant-solar-system-object-candidate,@pmcao,2026-12-11,not yet,findings/roman-cosmos-distant-object-ct1.md
+cosmos1049_91504,0.15,roman-cosmos-distant-object-ct1,table,2026-12-08 02:55:44,distant-solar-system-object-candidate,@pmcao,2026-12-11,not yet,findings/roman-cosmos-distant-object-ct1.md
+cosmos1049_91504,0.18,roman-cosmos-distant-object-ct1,table,2026-12-08 02:54:02,distant-solar-system-object-candidate,@pmcao,2026-12-11,not yet,findings/roman-cosmos-distant-object-ct1.md
+hltds1062_77885,0.02,roman-j035439-492257-transient,table,AT 2026amqv,transient-candidate,@pmcao,2026-12-11,not yet,findings/followups/roman-j035439-492257-transient/prism-null-and-classification.md
+hltds1062_80385,0.01,roman-j035439-492257-transient,table,AT 2026amra,transient-candidate,@pmcao,2026-12-11,not yet,findings/followups/roman-j035439-492257-transient/prism-null-and-classification.md
+pfac1084_1064,0.01,roman-j173931p725738-transient,table,P1084_F38,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_1064,0.01,roman-j174023p730300-transient,table,P1084_F38,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_1064,25.86,roman-eight-distant-mover-candidates,table,117,trans-neptunian-object-candidates,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-eight-distant-mover-candidates/stares.csv
+pfac1084_11683,0.01,roman-j173931p725738-transient,table,P1084_F33,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_11683,0.01,roman-j174023p730300-transient,table,P1084_F33,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_11692,0.03,roman-j173931p725738-transient,table,P1084_F04,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_11692,0.03,roman-j174023p730300-transient,table,P1084_F04,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_11692,18.42,roman-j173416p731800-lens-candidate,table,14,strong-gravitational-lens-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173416p731800-lens-candidate/graded_1084.csv
+pfac1084_23884,28.36,roman-j173931p725738-transient,table,P1084_T121,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_23884,28.36,roman-j174023p730300-transient,table,P1084_T121,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_25790,6.64,roman-pfac-t-dwarf-candidates,table,261p72x39y68_179,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+pfac1084_25790,15.13,roman-pfac-t-dwarf-candidates,table,261p72x39y68_39,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+pfac1084_25790,21.42,roman-pfac-t-dwarf-candidates,table,261p72x39y68_71,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+pfac1084_25790,25.74,roman-pfac-t-dwarf-candidates,table,261p72x39y68_345,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+pfac1084_25790,29.56,roman-pfac-t-dwarf-candidates,table,261p72x39y68_168,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+pfac1084_30918,0.0,roman-j173931p725738-transient,table,P1084_F13,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_30918,0.0,roman-j174023p730300-transient,table,P1084_F13,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_3234,14.19,roman-pfac-t-dwarf-candidates,table,B,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/roman-pfac-t-dwarf-candidates.md
+pfac1084_33789,25.18,roman-pfac-t-dwarf-candidates,table,9,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w12t_widths.csv
+pfac1084_33789,29.47,roman-pfac-t-dwarf-candidates,table,10,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w12t_widths.csv
+pfac1084_34735,0.0,roman-j173931p725738-transient,table,P1084_F20,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_34735,0.0,roman-j174023p730300-transient,table,P1084_F20,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_34735,16.81,roman-pfac-t-dwarf-candidates,table,261p72x42y67_11,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_pseudo.csv
+pfac1084_34735,19.6,roman-pfac-t-dwarf-candidates,table,261p72x42y67_14,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_pseudo.csv
+pfac1084_34735,27.95,roman-pfac-t-dwarf-candidates,table,34,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec311_fm_p1088w17_widths.csv
+pfac1084_34735,28.81,roman-pfac-t-dwarf-candidates,table,261p72x42y67_48,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_764_pseudo.csv
+pfac1084_34735,29.97,roman-j173416p731800-lens-candidate,table,12,strong-gravitational-lens-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173416p731800-lens-candidate/graded_1084.csv
+pfac1084_38845,6.33,roman-pfac-t-dwarf-candidates,table,261p72x39y68_179,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+pfac1084_38845,14.95,roman-pfac-t-dwarf-candidates,table,261p72x39y68_39,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+pfac1084_38845,21.28,roman-pfac-t-dwarf-candidates,table,261p72x39y68_71,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+pfac1084_38845,25.33,roman-pfac-t-dwarf-candidates,table,261p72x39y68_345,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+pfac1084_38845,29.75,roman-pfac-t-dwarf-candidates,table,261p72x39y68_168,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+pfac1084_40899,27.28,roman-eight-distant-mover-candidates,table,878,trans-neptunian-object-candidates,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-eight-distant-mover-candidates/stares.csv
+pfac1084_42020,0.01,roman-j173931p725738-transient,table,P1084_F11,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_42020,0.01,roman-j174023p730300-transient,table,P1084_F11,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_44136,24.34,roman-pfac-t-dwarf-candidates,table,261p72x39y69_135,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+pfac1084_44510,22.97,roman-pfac-sn-r1,table,6,supernova-candidate,Joshua Wolk (@WoshuaJolk),2026-12-10,"IAU TNS (2026-12-10): AT 2026amvp (PFAC-SN-R1), AT 2026amvq (PFAC-SN-R2), AT 2026amvr (PFAC-SN-R3)",findings/code/roman-pfac-sn-r1/pfac_6_supernovae_summary.json
+pfac1084_44510,24.16,roman-j173416p731800-lens-candidate,table,40,strong-gravitational-lens-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173416p731800-lens-candidate/graded_1084.csv
+pfac1084_6207,0.0,roman-pfac-sn-r1,table,PFAC-SN-R2** (`AT 2026amvq`),supernova-candidate,Joshua Wolk (@WoshuaJolk),2026-12-10,"IAU TNS (2026-12-10): AT 2026amvp (PFAC-SN-R1), AT 2026amvq (PFAC-SN-R2), AT 2026amvr (PFAC-SN-R3)",findings/roman-pfac-sn-r1.md
+pfac1084_6207,0.0,roman-pfac-t-dwarf-candidates,table,PFAC-SN-R2 (AT 2026amvq),brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/pfac_transients.csv
+pfac1084_6207,0.0,roman-wfi-transients-hendrik,table,228139,transient-candidates,Hendrik (@Ginandstocks),2026-12-10,not yet,findings/code/roman-wfi-transients-hendrik/known_checks/tns_cone_1084_field_60arcmin.csv
+pfac1084_6207,0.01,roman-j173931p725738-transient,table,P1084_F06,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_6207,0.01,roman-j174023p730300-transient,table,P1084_F06,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_6207,22.79,roman-j173931p725738-transient,table,P1084_F25,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_6207,22.79,roman-j174023p730300-transient,table,P1084_F25,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_6207,28.78,roman-pfac-t-dwarf-candidates,table,261p72x37y68_1154,brown-dwarf-candidates,@lbillings-pixel with Claude (Anthropic),2026-12-11,not yet,findings/code/roman-pfac-t-dwarf-candidates/stage2.csv
+pfac1084_87925,29.92,roman-j173931p725738-transient,table,P1084_T121,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_87925,29.92,roman-j174023p730300-transient,table,P1084_T121,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_89869,13.74,roman-j173931p725738-transient,table,P1084_T56,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_89869,13.74,roman-j174023p730300-transient,table,P1084_T56,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_89869,28.97,roman-j173931p725738-transient,table,P1084_T84,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_89869,28.97,roman-j174023p730300-transient,table,P1084_T84,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_90319,16.38,roman-j173931p725738-transient,table,P1084_T121,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_90319,16.38,roman-j174023p730300-transient,table,P1084_T121,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+pfac1084_9194,29.39,roman-j173416p731800-lens-candidate,table,3,strong-gravitational-lens-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173416p731800-lens-candidate/graded_1084.csv
+pfac1084_95025,0.0,roman-j173931p725738-transient,table,P1084_F19,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j173931p725738-transient/cat_candidates_pfac1084.csv
+pfac1084_95025,0.0,roman-j174023p730300-transient,table,P1084_F19,transient-candidate,"@pmcao, Anna Cao, Alex Cao",2026-12-12,not yet,findings/code/roman-j174023p730300-transient/cat_candidates_pfac1084.csv
+
+### skydex/topic_matches.csv
+topic,finding_id
+tidal disruption,none
+tde,none
+nuclear transient,none
+agn flare,none
+changing-look,gaia-dr4-two-changing-look-quasars
+changing look,none
+

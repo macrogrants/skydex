@@ -1,0 +1,132 @@
+SELECTION RULES FOR THE NUCLEAR-TRANSIENT (TIDAL DISRUPTION EVENT) SEARCH
+Written 2026-12-12 01:25 UTC, before any individual candidate of the blind search was looked at.  Thresholds: RULES_tde_2026-12-12.json.
+Changes made later are recorded at the end of this file with the time, the reason, and whether they came after seeing results.
+
+What had been seen when these rules were written
+  - the three pilot leads from the transient search (not part of the blind search);
+  - COSMOS field only: the summed distributions of the real, scrambled, same-night-split and displaced-aperture comparisons, and the same for
+    6000 injected point sources;
+  - four individual COSMOS objects (oid 1860, 1861, 1863, 1864), picked from the excess of large changes among bright galaxies to find its
+    cause: all four lie beside one bright star and lose or gain a diffraction spike between dates.  This led to the bright-star mask (S0) and
+    the displaced-aperture test (S7).  The counts with |z| > 8 inside / outside the mask were 37.9% / 0.03% of extended objects;
+  - the number of COSMOS real rows surviving each cut in aggregate (264 with |z| >= 5 outside the mask, 42 after cuts close to S1-S5).  No
+    individual object outside the mask, and no image of one, had been looked at.
+
+Sample
+  Objects of the Roman per-exposure catalogues detected on >= 2 dates in the reference filter (friends-of-friends 0.15 arcsec), brighter than
+  the field's limit in a 0.4-arcsec aperture (COSMOS: F158 <= 24.0; others: F129 <= 24.5).  "Galaxy" = flagged extended in the majority of its
+  catalogue rows (ext > 0.5).  Compact objects are measured identically but are not tidal-disruption candidates here (stars and quasars cannot be
+  told apart from a compact host with these data); they are counted only.
+
+Measurement (code/tde/02-04)
+  Flux inside 0.3 arcsec of the object's position on every exposure (sky from a 1.0-1.4 arcsec ring), per detector-exposure zero points from
+  bright sample objects, noise model from same-night pairs.  For each object, filter and pair of dates: D = difference of the date means,
+  z = D / sigma_D.
+
+Per filter and date pair (a "row")
+  S0  not inside the bright-star mask: within R of a Gaia DR3 star, R = 120" (G < 10), 45" (10-12), 20" (12-14), 10" (14-16), 8" (16-19), 3" (19-21.5)
+  S1  |z| >= 5
+  S2  |D| >= 5% of the nuclear flux of the fainter date
+  S3  gap >= 1.0: every exposure of one date lies on the same side of every exposure of the other, separated by >= 1 single-exposure sigma
+  S4  range within each date <= 3.0 (in units of sqrt(2) x single-exposure sigma)
+  S5  point-like: 0.45 <= D(0.2")/D(0.4") <= 1.30 and D(0.6")/D(0.4") <= 1.8
+      (injected point sources: medians 0.88 / 1.03 in F062 and 0.75 / 1.04 in F158; a uniform change gives 0.25 / 2.25)
+  S6  if all exposures of a date fall on one pixel set, none may contain a suspect-flagged pixel in the aperture
+  S7  no change with |z| >= 4 and >= 0.5 x |D| in either of two apertures displaced by 0.6 arcsec (real comparisons only)
+Object level, for one date pair
+  tier 1: rows passing S0-S7 in both filters, same sign
+  tier 2: a row passing S0-S7 with |z| >= 7 in one filter, and the other filter (if measured) not changing the opposite way at |z| >= 3
+Controls run through the same rules: scrambled dates, same-night split halves (both must give ~0), sign (brightening and fading counted
+separately; a search with no real signal gives equal numbers), injected point sources (efficiency), known transients and known active nuclei.
+Expected false rows from the COSMOS controls before these rules were frozen: 6 of 302,263 scrambled rows and 1-3 of 116,316 split rows pass
+S1-S6 at |z| >= 5 (none of them at |z| >= 7 and none in two filters).
+
+Classification of whatever passes (applied in this order; every object that reaches tier 1 or 2 is listed with its outcome)
+  K  already known?  Transient Name Server (through the Fink mirror, with its control), Rubin and ZTF alert brokers (ALeRCE), the transient
+     search's candidate lists, our published positions.  A known object is an independent detection, not a discovery.
+  N  nuclear?  Position of the difference source (Gaussian fit on the high-minus-low stack) against the host's peak in the low-state stack of the
+     same filter.  "Nuclear" = offset <= max(0.05 arcsec, 3 sigma_pos), sigma_pos = scatter of the same measurement on injected sources of the
+     same difference signal-to-noise.  Otherwise: off-nuclear transient (supernova candidate), reported as an overlap check to the coordinator.
+  A  active nucleus?  Any of: X-ray catalogue source (Chandra COSMOS Legacy, CSC 2.1, 4XMM-DR13, eRASS1), Milliquas entry, AllWISE W1-W2 >= 0.8 (Vega;
+     Stern et al. 2012), FIRST/VLASS radio source, alert-broker detections before the Roman change began, changes of both signs across dates,
+     or a compact (unresolved) host.  A deep 3 GHz VLA-COSMOS detection alone is noted but is not counted as an active nucleus.
+     Any of these -> "nuclear variable / AGN flare candidate".
+  B  blue?  Colour of the difference flux (blue filter minus red filter, AB) no redder, within 2 sigma, than a blackbody of observed temperature
+     8000 K: F062-F158 <= -0.78, F062-F129 <= -0.50, F087-F129 <= -0.39.
+  R  not reddening?  Where the source is seen on more than one date (three-date fields, or alert-broker photometry), its colour must not redden
+     by more than 2 sigma.
+  Strongest label allowed: "nuclear transient candidate, consistent with a tidal disruption event" - only for a galaxy that passes N, has none of A,
+  and passes B and R.  A supernova in the nucleus cannot be excluded by these data; that alternative is always stated.  Anything else is labelled
+  nuclear variable / AGN flare candidate / supernova candidate / artefact / no claim.
+
+Changes after this point
+  [1] 2026-12-12 01:45 UTC, AFTER seeing the COSMOS candidates (stricter, not looser).  Reason: COSMOS object 61185 passed rule N with an offset
+      of 0.007 arcsec, but the COSMOS2020 catalogue has no object there: the "host" in the sample is the fading transient itself.
+      Rule N now also requires a host that exists independently of the event: a counterpart in a pre-event catalogue (COSMOS2020, DES DR2,
+      Legacy Surveys, SDSS, Pan-STARRS) within 0.5 arcsec, or a Roman date on which the nuclear flux is at its low state while the galaxy is
+      still detected as extended.  Without that the object is "transient without an established host (position cannot be called nuclear)".
+  [2] 2026-12-12 01:45 UTC, AFTER seeing the COSMOS candidates (stricter).  Reason: COSMOS object 23349 has a blue Roman difference colour
+      (rule B passes) but Rubin forced photometry of the same nights shows almost no flux in g.  Rule B now also requires, where alert-broker
+      forced photometry in a band bluer than the Roman blue filter exists within 3 days, that the flux there is not below half of the redder
+      band's (a hot blackbody has f_nu rising to the blue; a supernova is suppressed in the rest-frame ultraviolet).
+  [3] 2026-12-12 01:52 UTC, AFTER seeing results (COSMOS candidates and the c1020 controls).  Not a change of any threshold: the noise model that
+      defines z was refitted (04_diff.py, "version 2": the sky, shot-noise and floor terms fitted together to the same-date scatter).  Reason:
+      in field c1020 the first fit returned no shot-noise or floor term, so bright objects had a same-date scatter 2 to 9 times the model; the
+      scrambled-date control then "found" 9 objects against 1 real, the injected sources reached only 78% recovery at the bright end in F129,
+      and a known nuclear transient (Skydex finding roman-wfi-transients-hendrik, object C) failed the within-date range cut S4.
+      After the refit, c1020: scramble 0, split 0, injected plateau 98-99%, object C recovered.  COSMOS was rerun with the same code: its model
+      changed little (F062 floor 2.9% -> 2.6%, F158 1.5% -> 1.9%, F062 shot-noise term 0.006 -> 0.80); tier 1 stays at 4 object-pairs, tier 2
+      goes from 6 to 8 real object-pairs, and the controls from 0 to 1 scrambled and 1 split (both compact objects).  The version-1 COSMOS and
+      c1020 tables are kept in work/tde/v1_noise/.  All fields are analysed with version 2.
+  [4] 2026-12-12 02:10 UTC, AFTER seeing results (aggregate counts of field hltds1062 only; none of its candidates had been looked at).  Not a
+      change of any threshold: the calibration behind z was changed in two ways (04_diff.py "version 3").
+      Reason: hltds1062 gave 540 objects in tiers 1-2 with the scrambled and split controls at 0, and 845 brightening against 36 fading rows
+      in F062.  Cause found: the F062 fluxes of bright compact objects differ between the two dates by 9% (c1020: 7%; COSMOS: -8% then +3%)
+      in the 0.3 and 0.6 arcsec apertures alike while the concentration is unchanged (04b_psfcheck.py), i.e. the F062 calibration of the release
+      differs from date to date, and after one zero point per detector-exposure a pattern of a few per cent remains across each detector.
+      (a) Zero points are now a quadratic surface in detector position per detector-exposure (bright sample objects, as before).
+      (b) A cross-date floor c_sys per filter and date pair, measured as the excess scatter of the fractional change of the brightest 15% of the
+          unmasked galaxies over the model, is added in quadrature to sigma_D of the real and displaced comparisons.
+      (c) Injected sources are now multiplied by the zero point of their detector-exposure, as a real source would be; before this the bright
+          injections failed the within-date range cut S4 for a reason that does not apply to real sources.
+      All fields are rerun; the version-2 tables are kept in work/tde/v2_zp/.
+  [5] 2026-12-12 02:18 UTC, AFTER seeing the hltds1062 candidate table (stricter).  Reason: about half of its 24 objects are compact 24th-magnitude
+      entries that go from ~600 nJy to zero (or the reverse) by the same amount in both filters with D(0.2")/D(0.4") ~ 1.0, i.e. all the change
+      is in one pixel; the two filters share the pointing, so an unflagged warm pixel appears in both.  Classification now labels a row
+      "single-pixel event" when |z| >= 20 and D(0.2")/D(0.4") exceeds the 99.5th percentile of the injected point sources of that filter.
+      The selection thresholds (S5 upper limit 1.30) are left as frozen; this is applied at the classification stage only.
+  [6] 2026-12-12 02:30 UTC, AFTER seeing the two c1020 objects that passed N, A and B (stricter).  Reason: in both, the low-state image already
+      has a core as narrow as a point source at the position of the change (c1020 6690: Gaussian width 0.075 arcsec against 0.078 for injected
+      point sources).  The host "peak" of rule N is then the varying source itself, and N is satisfied by construction.  For 6690 the light left
+      after removing the point source from the first-date image is centred 0.07 to 0.27 arcsec north of it (13_hostresidual.py).
+      An object whose low-state core is point-like (width <= 1.15 x the point-source width, flux > 5 sigma) is no longer given the strongest
+      label: it is "change in a point-like core that was already there" (variable nucleus, or a transient already on at the first date).
+  [7] 2026-12-12 02:45 UTC, AFTER seeing the efficiency tables (no threshold changed; correction of the efficiency measurement).  The effective
+      PSF used for the injections was a mean of very few stars per cell in c1020 (5-12) and hltds1062 (4-13) and in hltds1062 it was corrupted
+      (F129 encircled energy 0.36 at 0.2 arcsec; bright injections recovered at 0.54-0.74 of their flux; plateau 0.55-0.75).  The PSF is now a
+      per-cell median over more stars (06_inject.py step 1, version 2) and the injections of every field are remade.  The old PSFs and
+      efficiency tables are kept in work/tde/v1_epsf/.  The real-data selection is not touched by this; the classification inputs that come
+      from injections (rule N limits, the point-source concentration and width used in changes [5] and [6]) are recomputed.
+  [8] 2026-12-12 02:50 UTC, AFTER seeing the COSMOS classification (correction of a label, no threshold).  The "moving object" label compared
+      the positions of the difference source in the two filters whenever both difference images had a peak; for two X-ray AGN hosts (COSMOS 6732,
+      20093) the second filter shows no significant change (|z| 1.3 and 3.2) and the "position" was host residual.  The label now needs
+      |z| >= 5 in both filters.
+  [9] 2026-12-12 03:05 UTC, AFTER seeing the hltds1062 list (stricter; classification stage).  One galaxy (hltds1062 65361) brightened by 19% in
+      F062 only, with its second-date exposures 19 pixels from a detector edge; the 20 neighbours within 60 arcsec brightened by a median 9%
+      in the same comparison.  New check for every tier-1/2 object (17_local.py): the median fractional change of the unmasked neighbours within
+      60 arcsec (flux >= 300 nJy) is subtracted; an object with no filter left at |z| >= 5, and whose neighbours' median change is itself
+      at least 3 sigma of that median, is labelled "local calibration error".
+      Also: an object with active-nucleus indicators whose change is measured away from the host peak is no longer called "nuclear variable".
+  [10] 2026-12-12 03:40 UTC, AFTER seeing the pfac1084 list (a field-specific extension; it does not change any verdict that the frozen rules
+      give, and it is the only change that could let an object come closer to a claim).  In pfac1084 the two filters were never observed on
+      the same pair of dates, so rule B (a colour from one pair of dates) cannot be applied and the frozen rules can give no object of that
+      field more than "nuclear change seen in one filter only: colour not measured, no claim".  Two additions, for description only:
+      (a) Rule N: when the pair of dates has no red-filter image, the host peak is taken from the low-state image in the filter of the
+          change itself (the injections are measured the same way).
+      (b) An approximate colour (19_pfac_colour.py) from the F087 change 2026-10-14 -> 12-06 and the F129 change 2026-10-07 -> 12-01, given
+          raw and with the F129 change moved to the F087 end date using the F129 slope between 11-06 and 12-01.  An object that passes N and A
+          and is blue both ways is labelled "nuclear change, blue in filters taken 5 to 7 days apart ...: open nuclear transient ..., no claim
+          under the frozen rules"; one that is not blue is labelled a supernova candidate or AGN variability.  "Not reddening" cannot be
+          tested in this field (two F087 dates).
+      What had been seen: the pfac1084 candidate table and light curves, including object 9166 (the only galaxy that passes N and A and is
+      blue both ways).  The label was written knowing that.
