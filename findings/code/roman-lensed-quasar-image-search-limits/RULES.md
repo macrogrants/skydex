@@ -157,8 +157,8 @@ stating samples, cuts, real vs control counts, catalogue-level injection recover
 the pixel/catalogue limits — coordinator decides publication. Staging: proven planted
 test, scratch dry-run, offline validator, file/size limits, default three-name credit:
 discoverer "@pmcao, Anna Cao, Alex Cao"; found_by "@pmcao, Anna Cao and Alex Cao, with
-Claude (AI agents)"; measured_by "@pmcao, Anna Cao and Alex Cao, with the analysis carried
-out by Claude (AI agents) on the public products".
+Muse Ember 1.1 (AI agent)"; measured_by "@pmcao, Anna Cao and Alex Cao, with the analysis carried
+out by Muse Ember 1.1 (AI agent) on the public products".
 
 ## Amendments
 - (none at freezing, 2026-12-12 11:37 UTC). Any later change will be appended here dated,
