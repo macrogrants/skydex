@@ -1,0 +1,215 @@
+White dwarfs with an infrared excess in the Roman commissioning release: rules fixed before any white dwarf photometry was fetched
+Written 2026-12-11 (UTC evening), before the first Roman catalogue row of any white dwarf was read. At the time of writing the only
+things done were: detector geometry, exposure pointings, the white-dwarf catalogue cone queries (running), the model grid.
+Amendments go at the end, dated, each marked as made BEFORE or AFTER seeing per-object results.
+
+S. SAMPLE
+S1. Parent sample: every row of the Gaia EDR3 white-dwarf catalogue of Gentile Fusillo et al. 2021 (VizieR J/MNRAS/508/3877/maincat) whose
+    position, moved to the exposure date with the Gaia proper motion, lies inside a detector of at least one Roman imaging exposure
+    (filters F062..F213), at least 20 pixels from the detector edge.
+S2. Primary sample: Pwd >= 0.75. Secondary sample: 0.5 <= Pwd < 0.75, reported separately. Pwd < 0.5 is not searched.
+    Spectroscopically classified white dwarfs from SIMBAD (object type WD*) inside the footprints that are missing from the primary
+    sample are added and labelled "simbad".
+S3. Position at an exposure: Gaia EDR3 position at 2016.0 plus proper motion times (exposure date - 2016.0). No parallax term.
+S4. Crowding: for each white dwarf and filter, rho = surface density of catalogue sources within 60 arcsec with psf flux >= 0.10 x the
+    predicted photospheric flux in that filter. P_1 = 1 - exp(-pi rho (1 arcsec)^2). A white dwarf with P_1 > 0.05 in the reddest
+    filter is "crowded" and is excluded from the excess search (kept in the tables). Whether the Large Magellanic Cloud and bulge
+    fields are usable is decided by the fraction of their white dwarfs that pass this.
+
+P. ROMAN PHOTOMETRY
+P1. Match: nearest source of the L4 per-exposure catalogue to the predicted position within 0.30 arcsec (ra_psf, dec_psf).
+P2. Flux: psf_flux (nJy; AB = 31.4 - 2.5 log10 flux). A per-exposure measurement is valid if flux and error are finite, error > 0,
+    the source is >= 20 pixels from the edge, and it carries none of the "bad" flag bits. Bad flag bits are determined from ordinary
+    stars only (rule C0), not from white dwarfs.
+P3. Per filter: inverse-variance weighted mean of valid exposures; with >= 3 exposures, exposures more than 5 robust sigma from the
+    median are dropped first. Statistical error = max(formal error of the mean, robust scatter / sqrt(n)) for n >= 3, else formal.
+P4. Bright limit: per filter, the magnitude brighter than which the binned median (Roman - reference) residual of field stars departs
+    by more than 0.03 mag from its faint plateau. White dwarfs brighter than that in a filter are dropped in that filter.
+
+C. CALIBRATION
+C0. Flag bits: for stars with S/N > 50 in two exposures of the same filter, a flag bit is "bad" if sources carrying it show a median
+    flux ratio between exposures (flagged / unflagged) differing from 1 by > 2% or a robust scatter > 2x that of unflagged sources.
+C1. Absolute check with ordinary stars (reported, not applied): Roman psf AB magnitude against 2MASS J, H, Ks (and VISTA or UKIDSS
+    where reachable), converted to AB with the SVO Vega zero points and synthetic colour terms from Kurucz models, per filter and
+    program: median offset and scatter. This is the stated absolute accuracy of the zero points.
+C2. Applied calibration (white dwarf ensemble): r_f = ln(F_obs / F_pred) for every primary white dwarf with 7000 K <= TeffH <= 40000 K,
+    not crowded, no neighbour within 1 arcsec, valid photometry. delta_f = median of r_f, per filter over all programs; per
+    filter and program as well where a program has >= 10 such white dwarfs (reported; the global delta_f is the one applied unless a
+    program's own median differs from it by > 3 of its standard errors, in which case the program value is applied to that program).
+C3. Systematic floor sigma_sys,f: the value (>= 0.02) that makes the robust scatter (1.4826 MAD) of z_f = (r_f - delta_f) /
+    sqrt(sigma_stat^2 + sigma_T^2 + sigma_sys^2) equal to 1 over the calibration sample of C2.
+
+M. PHOTOSPHERE
+M1. Koester (2010) pure-hydrogen model spectra (SVO), synthetic photon-weighted AB photometry through the SVO Roman and Gaia curves,
+    interpolated in (log Teff, log g) at the catalogue's TeffH, loggH; normalised to the Gaia G magnitude. Reddening: the
+    catalogue's meanAV with the Fitzpatrick (1999) R_V = 3.1 law evaluated at each band's pivot wavelength.
+    Model validity: 5000 K <= TeffH <= 80000 K. Outside it, or with no TeffH: blackbody fitted to G, BP, RP, labelled "blackbody",
+    not eligible for tier 1.
+M2. sigma_T,f = |d ln(F_f / F_G) / d ln T| x e_TeffH / TeffH (model derivative).
+M3. Empirical cross-check (reported for every candidate): position of the object relative to the locus of all sample white dwarfs in
+    (Roman colour, Gaia BP-RP); a candidate must also be an outlier (> 3 robust sigma, red side) of that locus in the same colour.
+
+E. EXCESS (per white dwarf; "IR filters" = F106 F129 F146 F158 F184 F213; "anchors" = F062 F087)
+E1. A_f = (r_f - delta_f) / sqrt(sigma_stat^2 + sigma_T^2 + sigma_sys,f^2).
+E2. B_f (colour excess against an anchor a, the reddest valid anchor; F106 serves as anchor for f >= F158 when no F062/F087 exists):
+    B_f = ((r_f - delta_f) - (r_a - delta_a)) / sqrt(stat_f^2 + stat_a^2 + ((s_f - s_a) e_lnT)^2 + sys_fa^2), with sys_fa set as in C3
+    from the ensemble distribution of the difference.
+E3. CANDIDATE, tier 1, if all hold:
+    (i)   the reddest valid IR filter with pivot >= 1.5 micron (F158, F184 or F213) has A >= 4;
+    (ii)  a second IR filter has A >= 3; or, failing a second filter, the same filter has A >= 3 in each of >= 2 exposures taken
+          in different visits;
+    (iii) the excess grows towards the red: B >= 3 for the filter of (i), and fractional excess in that filter larger than in the anchor;
+    (iv)  no veto (E5).
+    Tier 2 ("no anchor"): (i), (ii), (iv) hold but no anchor filter exists, so (iii) cannot be tested.
+    Single-band excess (A >= 4 in one IR filter, one visit) is listed as "single-band, unconfirmed", never as a candidate.
+E4. Mirror control: the same rules with the sign of every residual reversed (deficits) are counted and reported next to the excesses.
+E5. Vetoes:
+    V1 neighbour: any other catalogue source within 1.0 arcsec of the predicted position in any exposure of any filter with flux
+       >= 3% of the white dwarf's flux in that filter. These go to the separate "resolved neighbour" list (R).
+    V2 shape: in the excess filter the matched source is flagged extended in >= half of the exposures, or its aper04/psf flux ratio
+       or sharpness lies outside the central 99% range of stars of similar S/N in the same exposures.
+    V3 flags: fewer than 1 valid exposure after P2 in the excess filter.
+    V4 bright limit (P4).
+    V5 crowded (S4).
+    V6 position: median offset of the matched source from the predicted position > 0.20 arcsec.
+    V7 Gaia: bright-neighbour flag of the catalogue set.
+E6. Every tier 1 or tier 2 candidate is then inspected at pixel level in all filters (cutouts from the L2 images) for an
+    uncatalogued blend, artefact or galaxy; this inspection can only remove candidates, and each removal is recorded with the reason.
+
+R. RESOLVED NEIGHBOURS (separate result)
+R1. Catalogue sources between 0.15 and 3.0 arcsec of a primary white dwarf, detected in >= 2 exposures, redder than the white dwarf
+    (flux ratio neighbour/WD larger in the reddest filter than in the bluest), not flagged extended.
+R2. For each: chance-alignment probability P = 1 - exp(-pi rho sep^2), rho = local density (within 120 arcsec) of sources at least as
+    bright in the same filter. Reported if P < 0.01; "candidate companion" only if a second epoch shows common proper motion, otherwise
+    "resolved neighbour, association untested".
+
+N. CONTROLS (built before unblinding)
+N1. Known systems: white dwarfs with published dust discs or M / brown dwarf companions inside the footprints (SIMBAD object types and
+    bibliography, VizieR catalogues located by search); each is run blind through the rules; recovery reported.
+N2. Offset positions: for every white dwarf and exposure, 12 positions at 15 and 25 arcsec offsets; fraction with a catalogue source
+    within 1.0 arcsec brighter than 0.10 F_pred (the neighbour veto rate) and density-based probability of an unresolved blend
+    (< 0.15 arcsec) bright enough to produce a rule-E3 excess.
+N3. Mirror control (E4).
+N4. Injection: to each white dwarf's observed fluxes add (a) a companion of spectral type M0..T8 at the white dwarf's distance
+    (1/parallax) with absolute J, H, Ks magnitudes of the Pecaut and Mamajek mean dwarf sequence mapped to F129, F158, F213 (F106, F146,
+    F184 by log-log interpolation in wavelength), (b) a blackbody of 1000, 1500, 2000 K with fractional luminosity tau; report per
+    object the latest spectral type and the smallest tau that satisfy E3, through the same code path.
+
+UNBLINDING ORDER
+1. Calibration (C0-C3) and controls N2, N3 from ensemble quantities only. 2. Injection N4. 3. Then the list of objects passing E3.
+
+AMENDMENTS
+A1. 2026-12-11, made BEFORE any Roman photometry of any white dwarf was fetched (the fetch script had not been run). Reason: the model
+    grid shows d ln(F_F213/F_G)/d ln T = -1.9 at 10000 K and -2.3 at 6000 K, so the catalogue's Gaia-only temperature error (5-15% at
+    G ~ 20) would put a 10-30% uncertainty on the predicted infrared flux and rule E3(i) would only find M-dwarf-like excesses.
+    M4 (new). Where a white dwarf has valid Roman F062 and/or F087 photometry, (ln Teff, ln scale) of the pure-hydrogen model (log g fixed
+        at loggH, or 8.0 if absent) are refitted by chi-square to Gaia G, BP, RP and Roman F062, F087. Roman anchor fluxes are first divided
+        by exp(delta_f) of a first-pass C2 (catalogue temperatures); errors: Gaia catalogue flux errors with a 1% floor; Roman statistical
+        error plus the first-pass sigma_sys of that anchor. Start at TeffH, bounds 5000-80000 K, no prior. F106 is NOT used in the fit; it
+        stays a test filter. The prediction variance in each infrared filter comes from the fit covariance (sigma_pred).
+        Without anchors the prediction stays M1/M2 (catalogue temperature and error).
+    C2/C3 second pass: delta_f and sigma_sys,f of the infrared filters are measured on residuals against the predictions actually used
+        (fitted where anchors exist, catalogue otherwise), separately for the two kinds when each has >= 10 calibration objects.
+    E1 becomes A_f = (r_f - delta_f) / sqrt(sigma_stat^2 + sigma_pred^2 + sigma_sys,f^2).
+    E2: B_f keeps its definition; the temperature term uses the fit covariance where a fit exists.
+    E3(i) becomes: at least one filter with pivot >= 1.5 micron (F158, F184 or F213) has A >= 4 (not necessarily the reddest one, so
+        that a T-dwarf-like excess peaking in F129/F158 is not excluded by its weak F213). (ii)-(iv) unchanged, with "the filter of (i)"
+        meaning the >= 1.5 micron filter with the largest A.
+    Flag (not a veto): optical fit chi-square probability < 0.001.
+A2. 2026-12-11, BEFORE any photometry. R2 and S4 use the local density within 60 arcsec (the radius kept by the fetch script), not 120.
+A3. 2026-12-11, BEFORE any photometry (fixed when the plan showed the download volume: 129,565 white dwarf x exposure x detector rows in
+    59,964 catalogues). Exposure selection of the fetch: per white dwarf, filter and program at most 16 exposures, round-robin over visits in
+    time order. In the crowded programs (mean catalogue size > 4 MB: 1006 1008 1018 1019 1028 1029 1032 1041 1047 1053 1054 1055 1059 1060)
+    at most 1 exposure per white dwarf and filter, because those data only feed the crowding decision S4; program 1006 (Large Magellanic
+    Cloud, about 50 MB per catalogue, the same field as 1008) is not fetched at all, the LMC assessment rests on 1008, 1018, 1029, 1032,
+    1041 and 1047. The star table used for C0/C1/V2 holds sources with psf S/N > 50 of the non-crowded catalogues only; V2 is therefore
+    implemented as: flagged extended in >= half of the exposures, or |aper04/psf - stellar median of the same catalogues| > 4 x
+    sqrt(stellar robust scatter^2 + the object's own ratio error^2). Sharpness is recorded but not used as a veto.
+A4. 2026-12-11, BEFORE any photometry of these objects was read. Rule S2 additions: 74 SIMBAD WD* objects lie inside the footprints without a
+    row in the Gentile Fusillo catalogue; 56 have a Gaia DR3 source within 3 arcsec and are added as sample "simbad" (18 without Gaia are
+    dropped: no proper motion and no optical flux to normalise to). Many are LAMOST "DA" classifications of G = 12-14 stars with parallaxes
+    below 1.5 mas, which cannot be white dwarfs. A "simbad" object is searched only if its Gaia absolute magnitude G + 5 log10(parallax/100 mas)
+    is fainter than 8, or its parallax is not significant (parallax/error < 3) and G > 18; the others are listed as "not a white dwarf by
+    Gaia parallax" and not searched. "simbad" objects have no catalogue temperature: blackbody from BP-RP (rule M1), never tier 1.
+    They never enter the calibration sample.
+A5. 2026-12-11 (about 23:58 UTC), BEFORE any white dwarf photometry was read (5,300 of 15,988 catalogues had been fetched into extraction
+    shards; only the field-star shards had been opened, to list their columns and flag bits). Reason: the download rate fell to 1-3 MB/s per
+    connection, which made the remaining 45 GB a matter of many hours. Changes to the fetch only:
+    (a) crowded programs: only the reddest filter that covers each white dwarf is fetched (the filter rule S4 uses), one exposure. A white
+        dwarf of a crowded program that passes S4 can therefore not be searched for an excess from these data unless its other filters were
+        already fetched (program 1008 was fetched in full before this change); such objects are counted and listed as "not crowded, not searched".
+    (b) order of work: non-crowded multi-filter programs first, crowded programs second, the single-filter (F146) Kepler-field tile of
+        program 1087 last. If 1087 is not complete when the analysis is frozen, its completeness is stated.
+    (c) rule S2 additions (A4): only the "simbad" objects that pass the parallax test of A4 are fetched.
+A6. 2026-12-12 (about 00:50 UTC), BEFORE any white dwarf photometry was read. Made after the first field-star calibration run (stars only),
+    which showed: (1) the Roman psf fluxes are linear against Gaia-predicted magnitudes from AB ~13 to 18 in every MA table and wrong by
+    1-3 mag brighter than AB ~12-13 (saturation); the P4 procedure as written (binning in Roman magnitude, "faint plateau") was broken by
+    saturated stars landing in faint Roman bins; (2) the zero points (Roman - prediction) differ between programs / MA tables by up to
+    ~0.1 mag in the same filter (e.g. F062: +0.12 in the 66 s table, ~0.02 in the diagnostic table), and the infrared filters sit about
+    +0.1 mag (Roman fainter) from the 2MASS and VISTA predictions.
+    P4 becomes: per filter and MA table, field stars are binned in PREDICTED magnitude (Gaia G, or RP for F087, plus the Kurucz colour
+        term in BP-RP); plateau = median residual at predicted AB 15-18; saturation onset = the first 0.5 mag bin brighter than 15 whose
+        median departs from the plateau by more than max(0.05 mag, 3 standard errors); bright limit = onset + 0.5 mag; one limit per
+        filter = the faintest over MA tables. A white dwarf is dropped in a filter if its measured OR its predicted magnitude is brighter.
+    C1 becomes also an applied RELATIVE correction: for every (program, filter, MA table) the median field-star residual (2MASS-based for
+        the infrared filters, Gaia-based for F062 and F087; stars between the bright limit and AB 17.0 / 18.5; at least 20 stars, else the
+        Gaia-colour prediction, else no correction) minus the catalogue-weighted median of that filter over all groups is removed from
+        the Roman magnitudes of that group before C2. The absolute offset is left to C2 (white dwarf ensemble), as before. The corrections,
+        their errors and the scatter between detectors are reported.
+    C0 as run: no flag bit degrades the repeatability by the C0 criteria except psf_flags bit 5; bits with fewer than 30 repeat
+        detections (image_flags 25, psf_flags 1 and 12) are rejected as untested. Bits that a source carries in every exposure cannot be
+        tested by repeatability, so each bit is also compared against the Gaia prediction (reported).
+A7. 2026-12-12 (about 01:10 UTC), BEFORE any white dwarf photometry was read. The field-star table of A6 showed that the zero point also
+    changes between visits and exposures of one program and MA table (program 1020: two visits +0.25 mag against the other five in every
+    infrared filter; program 1033 F146: single exposures at +0.33 and +0.50; program 1043 F062: 0.02 to 0.36). A6's correction per
+    (program, filter, MA table) is therefore replaced by a correction per catalogue (exposure x detector):
+      zero point of a catalogue = median (Roman - Gaia-based prediction) of its stars (predicted AB between the bright limit and 18.5,
+      at least 8 stars; else the exposure's fetched detectors together, else the visit, else the group of A6), plus, for the infrared
+      filters, the field term = median (2MASS-based - Gaia-colour) prediction difference of the stars of the same 0.4-degree sky cell
+      (at least 15 stars; else the program's, else the filter's value). Correction = zero point - median zero point of that filter over
+      all catalogues. Error = robust scatter / sqrt(n) with the field-term error in quadrature; it is added in quadrature to the
+      statistical error of each exposure.
+    A measurement from a catalogue with no star-based zero point ("none": crowded programs, where no star table was kept) is used for the
+    crowding decision only; a white dwarf is searched for an excess only in filters whose exposures all have a star-based zero point.
+    A7, continued (same time, still before any white dwarf photometry): a catalogue whose correction exceeds 0.15 mag in absolute value is
+    not used at all. In such catalogues the stars have larger aperture-to-PSF flux ratios (aper08/psf about 1.08 against 0.965), larger
+    FWHM and a residual that depends on magnitude, so a single multiplicative correction is not safe there. The zero-point error of the
+    catalogues (root mean square over the exposures used; 0.03 where undetermined) is added in quadrature to the per-filter error.
+A8. 2026-12-12 (about 02:05 UTC), BEFORE any white dwarf photometry was read (the blind test runs of the pipeline on partial data printed
+    ensemble calibration numbers only). From the field stars of the Kepler-field tile, program 1087 (F146 only, MA table DROP_1_OF_2,
+    28 s): of the 30 catalogues with their own star-based zero point, 18 are more than 0.15 mag from the F146 reference of the other
+    programs (median +0.23 mag, range 0.07 to 0.74), with stellar aper08/psf flux ratios of 0.97 to 1.33 (0.964 elsewhere) and FWHM up to
+    0.56 arcsec: the PSF-fit fluxes of this program are not usable at the precision an excess search needs, and with a single filter no
+    candidate could come from it under E3 anyway. Program 1087 is excluded from the search as a whole (its white dwarfs stay in the tables
+    as "not searched: program 1087"); its download was stopped at 2222 of 4,009 catalogues, and the Gaia
+    reference cones for its full area were not downloaded.
+    The reference zero point of a filter (A7) is the median over the catalogues with their own measurement, program 1087 left out.
+A9. 2026-12-12 (02:24 UTC), BEFORE the excess side was unblinded. What had been seen by then: ensemble calibration numbers of blind
+    runs; the deficit-side (mirror) tail of the first full blind run, per object, with measurement diagnostics (file mirror_tail_blind.csv:
+    21 filter measurements of 17 objects with A <= -3); and, while debugging (a), eight exposure rows with missing fluxes. No excess-side
+    statistic of any object, and no excess-side count, had been printed or written.
+    (a) Bug fix, rule P1 as written: the fetch script picked the "nearest" catalogue source with numpy argmin over distances that contain
+        NaN for sources without a PSF position, which returns such a source when one exists; 11,153 of 15,471 matched rows are valid
+        after the fix against 2,928 before. The match is now redone in the photometry script from the stored local sources (all catalogue
+        sources within 60 arcsec), sources without a finite position dropped first; neighbours, densities and offset controls use the
+        same filtered list.
+    (b) New catalogue cut, from field stars only. The mirror tail showed 12 of 82 non-crowded white dwarfs of program 1086 (F106 only)
+        with A <= -3 (11 with A <= -4), all with aperture-to-PSF flux ratios of 1.1 to 2.6 where stars have 0.89: PSF-fit fluxes are too
+        low in catalogues whose PSF differs from the model, and the star-based zero point (bright stars) does not correct faint sources
+        there. Each catalogue's stellar median aper04/psf ratio is compared with the filter's reference (median over catalogues with
+        >= 8 stars, program 1087 left out); a catalogue further than 0.03 from it is not used (94.5% of the 11,138 catalogues are within
+        0.03; the ones outside are concentrated in programs 1020, 1043, 1062, 1083, 1086, 1089 and all 124 fetched catalogues of program
+        1096). A catalogue with fewer than 8 such stars takes the median of the other fetched catalogues of its exposure; with no
+        measurement it is not used.
+    (c) Noted, no rule change: the remaining deficit-side outliers are cool white dwarfs (fitted temperatures 5400 to 6300 K, one at
+        9400 K) whose deficits grow towards the red in two or three filters. Infrared flux deficits of cool white dwarfs can be real
+        (collision-induced absorption in mixed hydrogen-helium atmospheres), so the mirror count is an upper bound on the false-excess
+        rate of the error model rather than a pure null; these objects are reported separately as infrared-faint, not as candidates.
+
+LOG OF THE UNBLINDING (times from the file modification times of the outputs, UTC)
+2026-12-12 02:24  amendment A9 appended (the text of A9 first carried "about 02:45"; corrected to the file time when this log was added).
+2026-12-12 02:26  final blind run (controls_blind.json, mirror_tail_blind.csv, calib_wd.csv): step 1 of the unblinding order.
+2026-12-12 02:39  injection merged (inject_summary.json, limits.csv): step 2. Its summary shows the fraction of objects that pass E3 with a
+                  negligible injected source (about 1%), so the approximate number of objects passing E3 was known from here on.
+2026-12-12 02:40  unblinded run (wd_table.csv, wd_filter.csv, candidates.csv, controls.json): step 3.
+No rule, threshold or cut was changed after 02:40. Rule M3 (model-free locus) was evaluated after unblinding with the script written before it.
