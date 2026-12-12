@@ -1,0 +1,103 @@
+muse_voidpz summary (RULES frozen 2026-12-12 BEFORE any void-redshift join)
+Follow-up of PR851 muse_voids 1084 projected voids with PR756 muse_photoz + DESI spec-z.
+
+== Audit 1049/1062/1084 photoz products (no void join for non-equivalent) ==
+muse_photoz_1084_census: rows=54088 z_phot:0.067-0.463 nfinite=54088 verdict=EQUIVALENT_CENSUS_1084_ONLY
+muse_photoz_1084_sample_nophotoz: rows=54088 nan verdict=see_notes_not_a_census_product
+highz_1062_dropout_sed: rows=66 z_best:1.510-12.000 nfinite=66 verdict=NOT_EQUIVALENT_tens_of_rows_highz_SED_candidates
+highz_1084_dropout_sed: rows=64 z_best:0.010-10.800 nfinite=64 verdict=NOT_EQUIVALENT_tens_of_rows_highz_SED_candidates
+highz_final_dropout_sed: rows=13 z_best:1.900-8.050 nfinite=13 verdict=NOT_EQUIVALENT_tens_of_rows_highz_SED_candidates
+highz_b45: rows=89 z_best:1.510-12.000 nfinite=89 verdict=see_notes_not_a_census_product
+lens_1049_duncan_checks: rows=3 zphot:0.634-0.990 nfinite=3 verdict=NOT_EQUIVALENT_few_rows_per_candidate_external_checks
+lens_1084_duncan_checks: rows=5 zphot:0.775-1.492 nfinite=5 verdict=NOT_EQUIVALENT_few_rows_per_candidate_external_checks
+desi_1084_local_spec: rows=206 z:-0.001-1.680 nfinite=206 verdict=see_notes_not_a_census_product
+Equivalent census product exists only for 1084 (muse_photoz sample_photoz, 54088 rows).
+1062 candidates on disk: highz dropout SED table 66 rows (z_best 1.51-12.0) and no census;
+1049 candidates: lens per-candidate checks 3 rows only. Both excluded by frozen criteria.
+
+== Scale caveat (stated NMAD=0.086, flat LCDM H0=70 Om0=0.3) ==
+{'NMAD': 0.086, 'z_ref': 0.25, 'dchi_dz_Mpc': 3776.7021221723558, 'sigma_chi_Mpc': 324.79638250682257, 'slice02_width_Mpc': 734.8229571722134, 'chi_z025_Mpc': 1008.1401993963918, 'transverse_R4arcmin_Mpc_at_z025': 1.1730249161139539, 'gauss_retention_slice02': 0.6594060199692562}
+sigma_chi=325 Mpc at z=0.25; Delta-z=0.2 slice width=735 Mpc;
+R=4 arcmin transverse=1.17 Mpc at z=0.25; Gaussian retention of a true
+uniform 0.2-0.4 slice=0.66. Only broad slices partly testable.
+
+== photoz_primary pooled void_union ==
+slice0 [0.0,0.2): Nvoid=1474/5149 f=0.2863 field=0.2575 D=1.112 perm_p=0.0005 (field slice N=9614/37330)
+slice1 [0.2,0.4): Nvoid=3660/5149 f=0.7108 field=0.7389 D=0.962 perm_p=0.0005 (field slice N=27584/37330)
+slice2 [0.4,0.6): Nvoid=15/5149 f=0.0029 field=0.0035 D=0.824 perm_p=0.5322 (field slice N=132/37330)
+aperture all: void=241.39 ctrl=336.17 ratio=0.718
+aperture slice0: void=70.43 ctrl=85.16 ratio=0.827
+aperture slice1: void=170.25 ctrl=250.15 ratio=0.681
+aperture slice2: void=0.71 ctrl=0.86 ratio=0.831
+
+== photoz_all pooled void_union ==
+slice0 [0.0,0.2): Nvoid=1773/7432 f=0.2386 field=0.2254 D=1.059 perm_p=0.0035 (field slice N=12190/54088)
+slice1 [0.2,0.4): Nvoid=5644/7432 f=0.7594 field=0.7722 D=0.983 perm_p=0.0035 (field slice N=41766/54088)
+slice2 [0.4,0.6): Nvoid=15/7432 f=0.0020 field=0.0024 D=0.827 perm_p=0.5422 (field slice N=132/54088)
+aperture all: void=351.86 ctrl=489.16 ratio=0.719
+aperture slice0: void=83.67 ctrl=108.85 ratio=0.769
+aperture slice1: void=267.48 ctrl=379.45 ratio=0.705
+aperture slice2: void=0.71 ctrl=0.86 ratio=0.831
+
+== photoz_primary_multi pooled void_union ==
+slice0 [0.0,0.2): Nvoid=601/2196 f=0.2737 field=0.2275 D=1.203 perm_p=0.0005 (field slice N=4591/20180)
+slice1 [0.2,0.4): Nvoid=1592/2196 f=0.7250 field=0.7705 D=0.941 perm_p=0.0005 (field slice N=15548/20180)
+slice2 [0.4,0.6): Nvoid=3/2196 f=0.0014 field=0.0020 D=0.672 perm_p=0.7976 (field slice N=41/20180)
+aperture all: void=71.44 ctrl=247.94 ratio=0.288
+aperture slice0: void=19.78 ctrl=59.93 ratio=0.330
+aperture slice1: void=51.57 ctrl=187.51 ratio=0.275
+aperture slice2: void=0.08 ctrl=0.49 ratio=0.163
+
+== spec_primary pooled void_union ==
+slice0 [0.0,0.2): Nvoid=2/9 f=0.2222 field=0.2406 D=0.924 perm_p=1.0000 (field slice N=32/133)
+slice1 [0.2,0.4): Nvoid=7/9 f=0.7778 field=0.7143 D=1.089 perm_p=0.5682 (field slice N=95/133)
+slice2 [0.4,0.6): Nvoid=0/9 f=0.0000 field=0.0451 D=0.000 perm_p=1.0000 (field slice N=6/133)
+aperture all: void=0.32 ctrl=1.65 ratio=0.195
+aperture slice0: void=0.05 ctrl=0.46 ratio=0.100
+aperture slice1: void=0.28 ctrl=1.15 ratio=0.240
+aperture slice2: void=0.00 ctrl=0.04 ratio=0.000
+
+== spec_all206 pooled void_union ==
+slice0 [0.0,0.2): Nvoid=5/16 f=0.3125 field=0.3000 D=1.042 perm_p=0.8231 (field slice N=48/160)
+slice1 [0.2,0.4): Nvoid=9/16 f=0.5625 field=0.6312 D=0.891 perm_p=0.5162 (field slice N=101/160)
+slice2 [0.4,0.6): Nvoid=2/16 f=0.1250 field=0.0688 D=1.818 perm_p=0.5887 (field slice N=11/160)
+aperture all: void=0.49 ctrl=2.08 ratio=0.238
+aperture slice0: void=0.09 ctrl=0.76 ratio=0.121
+aperture slice1: void=0.36 ctrl=1.21 ratio=0.294
+aperture slice2: void=0.05 ctrl=0.10 ratio=0.458
+
+== Per-region photoz_primary (descriptive) ==
+region_3 slice0: N=129/455 D=1.101 perm_p=0.2099
+region_3 slice1: N=322/455 D=0.958 perm_p=0.1349
+region_3 slice2: N=4/455 D=2.486 perm_p=0.0800
+region_5 slice0: N=119/446 D=1.036 perm_p=0.7081
+region_5 slice1: N=326/446 D=0.989 perm_p=0.7851
+region_5 slice2: N=1/446 D=0.634 perm_p=1.0000
+region_8 slice0: N=24/78 D=1.195 perm_p=0.3193
+region_8 slice1: N=53/78 D=0.920 perm_p=0.2704
+region_8 slice2: N=1/78 D=3.626 perm_p=0.2529
+region_11 slice0: N=267/882 D=1.175 perm_p=0.0045
+region_11 slice1: N=614/882 D=0.942 perm_p=0.0065
+region_11 slice2: N=1/882 D=0.321 perm_p=0.3923
+region_12 slice0: N=246/1031 D=0.926 perm_p=0.1639
+region_12 slice1: N=781/1031 D=1.025 perm_p=0.1919
+region_12 slice2: N=4/1031 D=1.097 perm_p=1.0000
+region_15 slice0: N=18/47 D=1.487 perm_p=0.0570
+region_15 slice1: N=29/47 D=0.835 perm_p=0.0745
+region_15 slice2: N=0/47 D=0.000 perm_p=1.0000
+
+== Planted ==
+                                 test  N_void_after  N_void_slice1  f_slice1  perm_med_slice1  perm_p_slice1  pass_recovery
+planted_remove_all_void_slice_0.2-0.4          1489              0       0.0          0.71088       0.001996           True
+
+== Highlighted brightest void photoz galaxies ==
+  hid                       tag     sid         ra       dec    m_f158   z_phot  ncol  ncov_f158  single_visit  is_outlier  regions
+VZ-01 brightest_void_union_top5 1564992 265.793156 73.317496 17.766404 0.200915     3        1.0          True       False     12.0
+VZ-02 brightest_void_union_top5 2226927 262.340068 73.258914 17.991203 0.299111     3        1.0          True       False     11.0
+VZ-03 brightest_void_union_top5 1534644 266.144544 73.083505 18.056786 0.235054     3        1.0          True       False      NaN
+VZ-04 brightest_void_union_top5 1534645 266.211550 73.068351 18.345526 0.273773     3        1.0          True       False      NaN
+VZ-05 brightest_void_union_top5 1534646 266.171530 73.078255 18.358841 0.213120     3        1.0          True       False      NaN
+VZ-06        brightest_region_3 2893154 263.271685 72.694620 19.206792 0.344250     3        1.0          True       False      3.0
+VZ-07        brightest_region_5  603500 261.692727 72.903855 19.585511 0.320873     3        1.0          True       False      5.0
+VZ-08        brightest_region_8  653846 266.822270 73.025037 19.002184 0.250096     3        1.0          True       False      8.0
+VZ-09       brightest_region_15 1127016 264.237415 73.663945 20.736258 0.296975     3        1.0          True       False     15.0
