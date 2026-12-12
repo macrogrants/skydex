@@ -1,0 +1,800 @@
+### RULES.md (frozen 2026-12-12, with dated nn_distance amendment)
+# muse_kbocolors RULES — frozen 2026-12-12 (BEFORE any mover colour value is computed)
+
+Task (Wave-10): colours of published Roman movers from catalogue fluxes on disk,
+population comparison vs same-exposure stars, stated biases. Measurement only:
+no new mover claims, no orbits, no reports (in particular no MPC).
+Own folders ONLY: code/muse_kbocolors/, work/muse_kbocolors/, skydex/muse_kbocolors/.
+No edits to other agents files, skydex_repo/, or progress-*.md. No git/PRs/publishing.
+Credit in any draft: Muse Ember 1.1 ONLY (house format of PR857/PR864 entries):
+  discoverer: "@pmcao, Anna Cao, Alex Cao"
+  found_by: "@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)"
+  measured_by: "@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products"
+Machine: 1 computing worker; nice -n 19 ionice -c3; OMP_NUM_THREADS=1
+OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 in shell AND at
+script top before numpy import; <20 GB/process; ps check ~1 min after a launch;
+1-min load gate before EACH worker: start only <27, at >=32 start nothing.
+Roman is at Sun-Earth L2 (AGENTS_COMMON): no ephemeris is computed here (sample
+positions/fluxes are the published per-exposure catalogue rows); if a position
+prediction were ever needed it would use Roman own position (code/transients/l2lib.py
+pattern), never geocentric.
+
+## Novelty check (done BEFORE this freeze; stop-if-duplicate honoured)
+Grepped code/movers, code/movers2, code/muse_spin (PR735), code/muse_activeast
+(PR857), work/movers*, skydex/movers8, skydex/movers_r141 for colour/photometry
+products (text files only, binary parquet caches excluded):
+- muse_spin measures within-visit rotation only and states colour/variability
+  degeneracy for 1-exposure-per-filter visits; it reports no mover colour.
+- muse_activeast/PR857 measures aperture growth (extendedness) only; no colour.
+- skydex/movers_r141 body states verbatim "Colours are not interpreted".
+- movers8/candidates_final tables list per-filter mean AB magnitudes; no colour
+  with errors, no aperture-colour method, no stellar-locus comparison.
+=> No in-project mover colour measurement exists. Proceed. (Inventory of
+programs: movers8 + movers_r141 + CT1 + SH-R1020-007 tables contain programs
+1020 and 1049 only; a text grep for r01084/program 1084 in those mover products
+found no 1084 mover detections. If that inventory is wrong it will be corrected
+by a dated amendment BEFORE any 1084 colour is measured.)
+
+## R1 Frozen sample (published mover detections with L4 catalogue matches)
+Tier A (primary, Skydex-published; headline results):
+ A1 CT1: skydex/ct1/astrometry.csv (PR406; ra/dec rows, match by ra/dec).
+ A2 MOV-1049-A/B, MOV-1020-A..F: skydex/movers8/detections.csv (PR515).
+ A3 MOV-1020-G: skydex/movers_r141/detections.csv (PR534).
+ A4 SH-R1020-007: work/satellite/targets.csv sid=1020_1024_r156_S5_003 matched
+    to L4 rows within 1.5 px on its detector (spin/activeast logic, re-derived).
+Tier B (secondary sensitivity sample, tabulated but NOT Skydex-published;
+reported separately, never pooled into Tier-A headline numbers):
+ skydex/movers_r141/other_single_visit_detections.csv union
+ work/movers/candidates/<ADD-id>_astrometry.csv for ADD ids in
+ work/movers/candidates/candidates_final.csv, deduplicated exactly as frozen
+ in muse_activeast RULES R1 (id+exp dedup, then drop Tier-B rows within 2 px
+ of a Tier-A row in same exp/filt/det). Expected counts (from activeast
+ assemble_summary.json, a count inventory, not a colour result): Tier A
+ 11 objects / 168 rows; Tier B 16 objects / 117 rows; total 27 / 285.
+Visit = object segment split at mjd gaps >2 d (CT1 and MOV-1020-G have 2 visits;
+all others 1 as in muse_spin).
+
+Class labels (frozen, as labelled in source tables ONLY; no new orbit fits):
+ label from candidates_final.csv where present: "none" vs a numeric range in
+ tno_au / mainbelt_au / centaur_au columns; CT1 = published distant-object
+ candidate (PR406); MOV-1020-G = published two-visit ~52 au object (PR534,
+ label quoted, not refit); SH-R1020-007 = KBO candidate parent entry
+ (roman-1020-kbo-candidates, PR591 binary follow-up). Group colours by this
+ label only; if a class has <3 objects it is listed per-object, not averaged
+ into a claimed population mean beyond a weighted mean with n stated.
+
+## R2 Catalogue match and fluxes (frozen)
+L4 caches on disk: work/movers/cat/1020/<exp>_<filt>.parquet (1020) and
+work/transients/cat/1049/<exp>_<filt>.parquet (1049), all-detector rows with
+aper01/02/04/08_flux(+err), psf_flux(+err), ra_psf/dec_psf, x_psf/y_psf, det,
+is_extended, nn_distance, sharpness.
+Match: same det; nearest x_psf/y_psf within 1.5 px; CT1 (no pixel coords in
+published table) nearest ra_psf/dec_psf within 1.0 arcsec. Unmatched rows are
+counted and get no colour. No image_flags rejection (OTHER_BAD_PIXEL lesson);
+flags inherited from published tables are reported, not cut on.
+PRIMARY flux = aper04_flux, used consistently for movers AND stars in both
+filters. SECONDARY (bias diagnostics only): aper08_flux and psf_flux colours
+computed identically and tabulated alongside; headline conclusions use aper04.
+Stated bias (pre-registered wording): psf_flux assumes a point-source PSF;
+for trailed movers it can be biased low/per-filter-dependent because the PSF
+fit is degraded along the trail, and the effect scales with trail length
+(rate x exposure time) and differs by filter through the PSF width. Sample
+rates are ~1-3 arcsec/h (source tables), i.e. trails of order 0.1-0.3 arcsec
+for typical exposures, comparable to the ~0.24 arcsec PSF FWHM in the tables,
+so the psf-vs-aper04 colour difference is a required diagnostic, not a
+subtlety. Aperture fluxes are not trail-free either (a fixed circular aperture
+misses trail flux outside it), but the same aperture on stars and movers makes
+the locus comparison like-for-like; residual trail-dependent loss is stated
+as a bias and checked by comparing aper04, aper08, psf colours per object.
+
+## R3 Frozen colour definitions (frozen)
+Per object-visit-filter: inverse-variance weighted mean flux over that visits
+exposures in that filter (aper04 primary). Error = formal weighted error
+inflated by sqrt(max(1, chi2/dof)) when n>=3 (chi2 of the constant-per-filter
+model in that filter); n=1,2 keep formal error and are flagged low_n.
+A filter enters a colour only if mean flux >0 and mean S/N >=3.
+Colour C(Fa-Fb) = -2.5*log10(Fa/Fb); sigma_C = (2.5/ln10)*sqrt((sa/Fa)^2+(sb/Fb)^2).
+Primary pairs (all computed per visit where both filters qualify, F213 excluded
+from primary because no sample detection table lists F213 catalogue detections;
+any F213 rows found at match time are counted and reported separately):
+ (i) headline long-baseline pair f062-f158 where present;
+ (ii) adjacent pairs in wavelength order f062-f087, f087-f106, f106-f129,
+      f129-f158, f158-f184 where present.
+All other unordered pairs are tabulated as secondary (no stellar locus unless
+listed under R4). Per-object pooled colour for a pair = inverse-variance
+weighted mean of per-visit colours; per-visit colours are always retained.
+
+## R4 Frozen stellar-locus controls (same exposures)
+For each visit and each R3(i)/(ii) pair with a mover colour:
+ For each mover exposure in Fa, pair with the nearest-in-time mover exposure
+ in Fb in the same visit. Match catalogue rows between the two exposure files
+ by sky position (ra_psf/dec_psf) within 0.5 arcsec (KDTree on scaled coords),
+ using only rows with: finite positions, aper04_flux>0, aper04 S/N>=8 in BOTH
+ filters, is_extended==0, nn_distance>27 (px, isolation as in activeast R2),
+ and aper04 flux within a factor 4 of the mover per-filter weighted mean in
+ EACH filter (brightness-matched). Deduplicate stars by position rounded to
+ 0.5 arcsec (first kept). Star colour = same aper04 definition.
+ Locus = median, robust sigma (1.4826*MAD), p16/p84/p1/p99, N.
+ Mover comparison: z = (C_mover - median) / sqrt(sigma_locus^2 + sigma_C^2);
+ percentile = fraction of locus stars with colour <= C_mover.
+ Requirement: locus N>=30 else the pair is flagged low-N-locus and no z claim
+ is made from it. Identical star cuts produce the psf_flux locus for the R2
+ bias diagnostic.
+Control sanity (frozen): pooled star-colour z-scores (each star vs its own
+locus, leave-in) reported; a colour error model that underestimates scatter
+by >2x is stated, not silently rescaled for headline z.
+
+## R5 Frozen outlier rule + pixel check (frozen)
+COLOUR OUTLIER (note-level only): |z|>=3.5 AND sigma_C<=0.30 mag AND locus
+N>=30 AND aper04 mean S/N>=3 in both filters. No outlier is listed even as a
+note unless it passes R5 pixel check. Movers are never re-claimed as new.
+Pixel check (only for outliers, at most the top 3 by |z|, truncation stated):
+download the needed L2 _cal.asdf exposures only (one Fa and one Fb exposure of
+that visit, highest mover aper04 S/N), delete after use. Forced aperture
+photometry radius 4 px at the catalogue mover pixel (x_psf,y_psf on that
+detector), background median annulus 10-20 px, counts-to-nJy scale copied from
+code/movers/06_vet_pixels.py pattern. PASS requires: pixel colour deviation
+from the locus median has the same sign as the catalogue deviation AND
+|C_pix - C_cat| <= max(0.35 mag, 2.5*sqrt(sigma_pix^2+sigma_C^2)) in the
+aper04-equivalent (4 px) aperture in both filters. Failures are reported as
+catalogue-only and NOT listed as outliers in the entry.
+Latent test: no new candidate is claimed; per AGENTS_COMMON the latent pattern
+is checked for any pixel-checked exposure (same detector/pixel in preceding
+1-2 exposures, AB<19 within 6 px = suspect) and stated.
+
+## R6 Deliverable (frozen)
+Colour table (per object-visit-filter fluxes; per pair colours +- err for
+aper04 primary, aper08/psf secondary) + per-visit stellar-locus comparison
+(median/sigma/N/z/percentile) + class-grouped summary + bias diagnostics
+(aper04 vs aper08 vs psf colour differences vs rate/trail) + figures.
+Draft measurement entry in skydex/muse_kbocolors/ staged to <=95 files,
+<4 MB total, <=500 KB/file, <=150 KB/image; staging script must FAIL over
+limits; leftover-path test as "if grep ...; then exit 1; fi" PROVEN with a
+planted bad file in a scratch dry run; offline validator run. No git/PR.
+
+## Amendments
+(none at freeze). Any later change gets a dated amendment here BEFORE the
+affected measurement is reported, stating what had been seen.
+
+## Amendment 2026-12-12 (nn_distance units; before any stellar colour is computed)
+The cached L4 nn_distance column is in arcsec, not px (one 1020 control file:
+median 3.02, max 14.50; a >27 cut would select almost nothing). R4 isolation
+is therefore implemented as nn_distance > 2.97 arcsec (= 27 px at 0.11 arcsec/px),
+the same physical scale as activeast R2. No mover colour had been compared to
+any stellar locus at this point; mover per-filter means already computed are
+unaffected.
+
+### assemble_summary.json
+{
+ "n_rows": 285,
+ "n_objects": 27,
+ "objects": [
+  "ADD-r141-004",
+  "ADD-r141-020",
+  "ADD-r155-003",
+  "ADD-r156-046",
+  "ADD-r229-003",
+  "ADD-r316-000",
+  "ADD-r316-001",
+  "ADD-r318-005",
+  "ADD-r319-002",
+  "ADD-r319-004",
+  "ADD-r319-005",
+  "ADD-r321-003",
+  "ADD-r321-004",
+  "ADD-r321-005",
+  "ADD-r322-004",
+  "ADD-r324-001",
+  "CT1",
+  "MOV-1020-A",
+  "MOV-1020-B",
+  "MOV-1020-C",
+  "MOV-1020-D",
+  "MOV-1020-E",
+  "MOV-1020-F",
+  "MOV-1020-G",
+  "MOV-1049-A",
+  "MOV-1049-B",
+  "SH-R1020-007"
+ ],
+ "tierA_objects": [
+  "CT1",
+  "MOV-1020-A",
+  "MOV-1020-B",
+  "MOV-1020-C",
+  "MOV-1020-D",
+  "MOV-1020-E",
+  "MOV-1020-F",
+  "MOV-1020-G",
+  "MOV-1049-A",
+  "MOV-1049-B",
+  "SH-R1020-007"
+ ],
+ "tierB_objects": [
+  "ADD-r141-004",
+  "ADD-r141-020",
+  "ADD-r155-003",
+  "ADD-r156-046",
+  "ADD-r229-003",
+  "ADD-r316-000",
+  "ADD-r316-001",
+  "ADD-r318-005",
+  "ADD-r319-002",
+  "ADD-r319-004",
+  "ADD-r319-005",
+  "ADD-r321-003",
+  "ADD-r321-004",
+  "ADD-r321-005",
+  "ADD-r322-004",
+  "ADD-r324-001"
+ ],
+ "n_tierA_rows": 168,
+ "n_tierB_raw": 231,
+ "n_tierB_after_iddedup": 153,
+ "n_tierB_after_posdedup": 117,
+ "n_posdedup_dropped": 36,
+ "n_unique_exposures": 220,
+ "programs": [
+  "01020",
+  "01049"
+ ],
+ "n_visits": 29,
+ "visits": [
+  "ADD-r141-004#v0",
+  "ADD-r141-020#v0",
+  "ADD-r155-003#v0",
+  "ADD-r156-046#v0",
+  "ADD-r229-003#v0",
+  "ADD-r316-000#v0",
+  "ADD-r316-001#v0",
+  "ADD-r318-005#v0",
+  "ADD-r319-002#v0",
+  "ADD-r319-004#v0",
+  "ADD-r319-005#v0",
+  "ADD-r321-003#v0",
+  "ADD-r321-004#v0",
+  "ADD-r321-005#v0",
+  "ADD-r322-004#v0",
+  "ADD-r324-001#v0",
+  "CT1#v0",
+  "CT1#v1",
+  "MOV-1020-A#v0",
+  "MOV-1020-B#v0",
+  "MOV-1020-C#v0",
+  "MOV-1020-D#v0",
+  "MOV-1020-E#v0",
+  "MOV-1020-F#v0",
+  "MOV-1020-G#v0",
+  "MOV-1020-G#v1",
+  "MOV-1049-A#v0",
+  "MOV-1049-B#v0",
+  "SH-R1020-007#v0"
+ ],
+ "classes": {
+  "ADD-r141-004": "no orbit range in candidates_final (see movers_r141 link note)",
+  "ADD-r141-020": "no orbit range in candidates_final (see movers_r141 link note)",
+  "ADD-r155-003": "source table: TNO range present, main-belt none",
+  "ADD-r156-046": "source table: TNO range present, main-belt none",
+  "ADD-r229-003": "source table: TNO range present, main-belt none",
+  "ADD-r316-000": "source table: TNO range present, main-belt none",
+  "ADD-r316-001": "source table: TNO range present, main-belt none",
+  "ADD-r318-005": "source table: TNO range present, main-belt none",
+  "ADD-r319-002": "source table: TNO range present, main-belt none",
+  "ADD-r319-004": "source table: TNO range present, main-belt none",
+  "ADD-r319-005": "source table: TNO range present, main-belt none",
+  "ADD-r321-003": "source table: TNO range present, main-belt none",
+  "ADD-r321-004": "source table: TNO range present, main-belt none",
+  "ADD-r321-005": "source table: TNO range present, main-belt none",
+  "ADD-r322-004": "source table: TNO range present, main-belt none",
+  "ADD-r324-001": "source table: TNO range present, main-belt none",
+  "CT1": "published distant-object candidate (PR406)",
+  "MOV-1020-A": "source table: TNO range present, main-belt none",
+  "MOV-1020-B": "source table: TNO range present, main-belt none",
+  "MOV-1020-C": "source table: TNO range present, main-belt none",
+  "MOV-1020-D": "source table: TNO range present, main-belt none",
+  "MOV-1020-E": "source table: TNO range present, main-belt none",
+  "MOV-1020-F": "source table: TNO range present, main-belt none",
+  "MOV-1020-G": "published two-visit object, source label about 52 au (PR534)",
+  "MOV-1049-A": "source table: TNO none, main-belt none (centaur range 8.36-16.4)",
+  "MOV-1049-B": "source table: TNO range present, main-belt none",
+  "SH-R1020-007": "KBO candidate parent entry; PR591 binary follow-up (blended total)"
+ },
+ "rates": {
+  "ADD-r141-004": [
+   2.297,
+   0.096
+  ],
+  "ADD-r141-020": [
+   1.682,
+   -0.038
+  ],
+  "ADD-r155-003": [
+   2.011,
+   -0.715
+  ],
+  "ADD-r156-046": [
+   1.587,
+   -0.603
+  ],
+  "ADD-r229-003": [
+   2.434,
+   -1.612
+  ],
+  "ADD-r316-000": [
+   2.426,
+   0.107
+  ],
+  "ADD-r316-001": [
+   1.713,
+   -0.121
+  ],
+  "ADD-r318-005": [
+   1.868,
+   0.368
+  ],
+  "ADD-r319-002": [
+   1.721,
+   0.574
+  ],
+  "ADD-r319-004": [
+   1.709,
+   0.553
+  ],
+  "ADD-r319-005": [
+   2.525,
+   0.614
+  ],
+  "ADD-r321-003": [
+   1.442,
+   0.829
+  ],
+  "ADD-r321-004": [
+   1.127,
+   0.424
+  ],
+  "ADD-r321-005": [
+   2.623,
+   1.387
+  ],
+  "ADD-r322-004": [
+   1.303,
+   0.865
+  ],
+  "ADD-r324-001": [
+   1.448,
+   1.655
+  ],
+  "CT1": [
+   -0.703,
+   -0.754
+  ],
+  "MOV-1020-A": [
+   1.372,
+   1.592
+  ],
+  "MOV-1020-B": [
+   1.178,
+   1.648
+  ],
+  "MOV-1020-C": [
+   1.406,
+   1.786
+  ],
+  "MOV-1020-D": [
+   0.977,
+   1.992
+  ],
+  "MOV-1020-E": [
+   1.9,
+   -1.707
+  ],
+  "MOV-1020-F": [
+   2.13,
+   -2.153
+  ],
+  "MOV-1020-G": [
+   0.994,
+   -0.062
+  ],
+  "MOV-1049-A": [
+   -0.194,
+   -1.307
+  ],
+  "MOV-1049-B": [
+   0.824,
+   -1.087
+  ],
+  "SH-R1020-007": [
+   2.258,
+   -0.844
+  ]
+ }
+}
+### measure_summary.json
+{
+ "n_sample": 285,
+ "n_rows": 285,
+ "n_match": 285,
+ "n_unmatched": 0,
+ "unmatched_by_tier": {},
+ "n_files": 220,
+ "programs": [
+  "01020",
+  "01049"
+ ],
+ "units_CT1_vs_MOV1049A_deg": 0.2601308225308399
+}
+### summary.json
+{
+ "stats": {
+  "A_headline": {
+   "n_visit_pairs": 11,
+   "median_z": 0.0283940475194187,
+   "max_abs_z": 1.4926974994825104,
+   "frac_absz_gt2": 0.0,
+   "frac_absz_gt3": 0.0,
+   "n_outlier_frozen": 0,
+   "mover_colour_wmean": 0.6756460662470019,
+   "mover_colour_wmean_err": 0.062451870380694614
+  },
+  "A_adjacent": {
+   "n_visit_pairs": 39,
+   "median_z": -0.1042454180279026,
+   "max_abs_z": 2.0765885335491343,
+   "frac_absz_gt2": 0.02564102564102564,
+   "frac_absz_gt3": 0.0,
+   "n_outlier_frozen": 0,
+   "mover_colour_wmean": 0.03939767273562502,
+   "mover_colour_wmean_err": 0.02762140932410836
+  },
+  "B_headline": {
+   "n_visit_pairs": 7,
+   "median_z": 0.2491785944822317,
+   "max_abs_z": 1.3172348579608106,
+   "frac_absz_gt2": 0.0,
+   "frac_absz_gt3": 0.0,
+   "n_outlier_frozen": 0,
+   "mover_colour_wmean": 0.4290394223700389,
+   "mover_colour_wmean_err": 0.08966921481668076
+  },
+  "B_adjacent": {
+   "n_visit_pairs": 51,
+   "median_z": -0.2904935604290345,
+   "max_abs_z": 2.520695124201998,
+   "frac_absz_gt2": 0.0392156862745098,
+   "frac_absz_gt3": 0.0,
+   "n_outlier_frozen": 0,
+   "mover_colour_wmean": 0.0539085292706293,
+   "mover_colour_wmean_err": 0.03210591256804314
+  }
+ },
+ "bias": {
+  "aper08_minus_aper04_A": {
+   "n": 27,
+   "median_diff": -0.06571876599567081,
+   "mad_sig": 0.3137370756270544,
+   "mean_diff": -0.08700219775342809,
+   "spearman_rate": 0.08407396435030896
+  },
+  "aper08_minus_aper04_B": {
+   "n": 18,
+   "median_diff": 0.032116664499136846,
+   "mad_sig": 0.28898391117411726,
+   "mean_diff": 0.022598659546226644,
+   "spearman_rate": 0.20200865129020934
+  },
+  "psf_minus_aper04_A": {
+   "n": 50,
+   "median_diff": 0.020814617575577527,
+   "mad_sig": 0.15005727832989713,
+   "mean_diff": 0.006877468677654557,
+   "spearman_rate": 0.11865412365693222
+  },
+  "psf_minus_aper04_B": {
+   "n": 58,
+   "median_diff": 0.06145959838040103,
+   "mad_sig": 0.27500659121735205,
+   "mean_diff": 0.054060479796329455,
+   "spearman_rate": 0.1557155800333835
+  }
+ },
+ "sanity_median_frac_absz_gt3": 0.01134329929466255,
+ "sanity_median_frac_absz_gt5": 0.0,
+ "n_locus_rows": 108,
+ "n_star_rows": 118938,
+ "f213_per_filter_rows": 2
+}
+### per_filter_means.csv
+tier,object,visit,filt,n,rate_arcsec_h,class_label,mjd_min,mjd_max,aper04_flux,aper04_err,aper04_n,aper04_chi2,aper04_dof,aper04_sn,aper08_flux,aper08_err,aper08_n,aper08_chi2,aper08_dof,aper08_sn,psf_flux,psf_err,psf_n,psf_chi2,psf_dof,psf_sn,note
+A,CT1,CT1#v0,f062,2,1.0310028064159007,published distant-object candidate (PR406),61356.044470274,61356.048269991,519.7879093975525,61.64697511874117,2.0,0.9525608276372424,1.0,8.431685551421856,519.2096297366874,122.88187591608026,2.0,0.7484336232602377,1.0,4.225274279595726,600.2532499784254,35.230216630195564,2.0,4.608489647181236,1.0,17.038023248030576,
+A,CT1,CT1#v0,f158,2,1.0310028064159007,published distant-object candidate (PR406),61356.054354794,61356.058154516,762.1847174037317,78.03440126378679,2.0,0.8096259190106034,1.0,9.767291156976388,749.3215751946976,155.33410003762523,2.0,1.8601172884584805,1.0,4.823934828303611,983.0961591703101,54.337956717454624,2.0,0.9024974550074498,1.0,18.092254817055288,
+A,CT1,CT1#v1,f062,4,1.0310028064159007,published distant-object candidate (PR406),61382.121656716,61382.125259465,459.7971963921627,92.28737959561983,4.0,14.75389138495597,3.0,4.982232656370554,700.6233071499028,1227.8323362040674,4.0,513.3950193544493,3.0,0.5706180611889816,573.9980158666546,24.335034870566204,4.0,1.1133710002579897,3.0,23.587310185485645,
+A,CT1,CT1#v1,f158,4,1.0310028064159007,published distant-object candidate (PR406),61382.127043996,61382.130644939,1030.8075097691833,87.89030079588824,4.0,7.8046188437664075,3.0,11.728342040415539,1546.7211367712675,1567.8745683627387,4.0,518.250705270555,3.0,0.9865082118057692,987.6176252208955,37.49360360726777,4.0,2.235194764965836,3.0,26.340962996404418,
+A,MOV-1020-A,MOV-1020-A#v0,f062,2,2.101466851636815,"source table: TNO range present, main-belt none",61373.81386877961,61373.81588439882,255.32356053825706,35.811599485642816,2.0,0.6127131575644984,1.0,7.129632973825101,377.2511486356189,71.67210593584156,2.0,0.02901429199420777,1.0,5.263570027833721,302.45586287031585,19.546962149679825,2.0,0.44140119148147033,1.0,15.473292502143103,
+A,MOV-1020-A,MOV-1020-A#v0,f087,2,2.101466851636815,"source table: TNO range present, main-belt none",61373.70789302726,61373.70987251222,532.1606739845965,45.725241097869336,2.0,0.935954231286634,1.0,11.638225654088322,502.5900195304302,90.24533131245853,2.0,0.0015439490175018543,1.0,5.569152577990998,614.6952060659869,28.22798731264512,2.0,2.764592090326153,1.0,21.776090489831898,
+A,MOV-1020-A,MOV-1020-A#v0,f106,2,2.101466851636815,"source table: TNO range present, main-belt none",61373.85066907476,61373.85286538263,636.675636013313,51.52325391755725,2.0,0.6359498434506872,1.0,12.35705409895234,780.2975773489566,102.59628227231934,2.0,0.08578011787127099,1.0,7.60551513238879,762.6466531860236,32.99263729567853,2.0,2.10689104972567,1.0,23.115662029416402,
+A,MOV-1020-A,MOV-1020-A#v0,f129,2,2.101466851636815,"source table: TNO range present, main-belt none",61373.9192410308,61373.921221418525,671.1053756128409,47.50818803118104,2.0,1.4650228050284406,1.0,14.126099172049551,844.3987364056944,94.24675541922015,2.0,1.1490507540501986,1.0,8.959446218065693,717.8674553968117,31.241663504704768,2.0,0.40383604987902366,1.0,22.977888334553825,
+A,MOV-1020-A,MOV-1020-A#v0,f158,2,2.101466851636815,"source table: TNO range present, main-belt none",61373.60246745432,61373.60444693349,517.5024557322615,45.89869575648396,2.0,2.2218587401901724,1.0,11.274883680309275,504.0432497259409,90.94944287449205,2.0,0.01327462332693078,1.0,5.54201580345586,617.6416161919248,31.099478757858595,2.0,1.9823643912951172,1.0,19.86019190227912,
+A,MOV-1020-A,MOV-1020-A#v0,f184,2,2.101466851636815,"source table: TNO range present, main-belt none",61373.638504364055,61373.64048294623,554.7805073263083,61.64631279692347,2.0,8.289771278530183e-05,1.0,8.99941102972172,413.569563096915,121.36871666292319,2.0,11.336914219270957,1.0,3.407546643551649,661.0508193274251,47.43852490098693,2.0,0.3460529363838517,1.0,13.934894069897025,
+A,MOV-1020-B,MOV-1020-B#v0,f062,1,2.025860560207956,"source table: TNO range present, main-belt none",61373.819309352526,61373.819309352526,211.47164916992188,49.95660781860352,1.0,0.0,0.0,4.233106658037962,261.3050842285156,100.17217254638672,1.0,0.0,0.0,2.608559618765512,279.6458740234375,25.805482864379883,1.0,0.0,0.0,10.836684416761736,
+A,MOV-1020-B,MOV-1020-B#v0,f087,1,2.025860560207956,"source table: TNO range present, main-belt none",61373.71321978074,61373.71321978074,433.2092895507813,64.32659912109375,1.0,0.0,0.0,6.7345281029900566,486.35784912109375,127.3738784790039,1.0,0.0,0.0,3.818348431631248,468.93798828125,36.63922882080078,1.0,0.0,0.0,12.798795263262338,
+A,MOV-1020-B,MOV-1020-B#v0,f106,1,2.025860560207956,"source table: TNO range present, main-belt none",61373.84530528424,61373.84530528424,576.4039916992188,72.03598022460938,1.0,0.0,0.0,8.001612387337294,584.734375,141.68389892578125,1.0,0.0,0.0,4.127034754360503,584.4017333984375,42.852176666259766,1.0,0.0,0.0,13.63762074327893,
+A,MOV-1020-B,MOV-1020-B#v0,f129,1,2.025860560207956,"source table: TNO range present, main-belt none",61373.92468070672,61373.92468070672,483.85180664062494,60.944198608398445,1.0,8.699526999805373e-31,0.0,7.9392594814422175,491.31863403320307,118.0077133178711,1.0,2.3202756996652156e-31,0.0,4.163445085235778,629.1731567382812,42.773231506347656,1.0,0.0,0.0,14.709507198325905,
+A,MOV-1020-B,MOV-1020-B#v0,f158,1,2.025860560207956,"source table: TNO range present, main-belt none",61373.6077987159,61373.6077987159,327.1161804199219,66.76777648925781,1.0,0.0,0.0,4.899312177522509,251.2235412597656,132.1563720703125,1.0,0.0,0.0,1.9009567024593002,443.8157958984375,42.49833679199219,1.0,0.0,0.0,10.443133294149623,
+A,MOV-1020-B,MOV-1020-B#v0,f184,1,2.025860560207956,"source table: TNO range present, main-belt none",61373.63317671359,61373.63317671359,289.97296142578125,86.24999237060547,1.0,0.0,0.0,3.3620056472562174,-27.10934066772461,172.9034881591797,1.0,0.0,0.0,-0.15678885924364352,462.1833190917969,65.38739776611328,1.0,0.0,0.0,7.06838526813681,
+A,MOV-1020-C,MOV-1020-C#v0,f062,1,2.2729486175897646,"source table: TNO range present, main-belt none",61373.8212879405,61373.8212879405,289.55621337890625,51.85714340209961,1.0,0.0,0.0,5.583728573972754,314.53594970703125,103.05074310302734,1.0,0.0,0.0,3.052243392292346,310.70880126953125,28.074291229248047,1.0,0.0,0.0,11.067378290420812,
+A,MOV-1020-C,MOV-1020-C#v0,f087,1,2.2729486175897646,"source table: TNO range present, main-belt none",61373.71520016847,61373.71520016847,272.5393981933594,62.96648406982422,1.0,0.0,0.0,4.328324857572443,205.81509399414065,125.98340606689452,1.0,0.0,0.0,1.6336682775893294,331.2257385253906,35.915428161621094,1.0,0.0,0.0,9.222380338467898,
+A,MOV-1020-C,MOV-1020-C#v0,f106,1,2.2729486175897646,"source table: TNO range present, main-belt none",61373.847285671975,61373.847285671975,405.8576354980469,72.49224090576172,1.0,0.0,0.0,5.5986355288099405,29.343297958374023,141.91494750976562,1.0,0.0,0.0,0.20676678865244139,520.2562255859375,42.56052780151367,1.0,0.0,0.0,12.22391385774672,
+A,MOV-1020-C,MOV-1020-C#v0,f129,1,2.2729486175897646,"source table: TNO range present, main-belt none",61373.92666019167,61373.92666019167,409.3830261230469,65.96060180664062,1.0,0.0,0.0,6.206478032494725,-18.137453079223636,130.6706085205078,1.0,0.0,0.0,-0.13880285157145414,531.4722900390625,42.69320297241211,1.0,0.0,0.0,12.448639432897414,
+A,MOV-1020-C,MOV-1020-C#v0,f158,1,2.2729486175897646,"source table: TNO range present, main-belt none",61373.60977820086,61373.60977820086,422.4701232910157,55.73259735107422,1.0,1.040259797870964e-30,0.0,7.580305662586759,355.4682312011719,109.1075439453125,1.0,0.0,0.0,3.257961991879697,517.4439086914062,43.435150146484375,1.0,0.0,0.0,11.913022216944908,
+A,MOV-1020-C,MOV-1020-C#v0,f184,1,2.2729486175897646,"source table: TNO range present, main-belt none",61373.63515709554,61373.63515709554,289.7156982421875,70.70165252685547,1.0,0.0,0.0,4.097721734752116,214.96975708007807,144.41632080078125,1.0,0.0,0.0,1.4885419867233949,518.5186157226562,63.3527603149414,1.0,0.0,0.0,8.184625470855238,
+A,MOV-1020-D,MOV-1020-D#v0,f062,1,2.2189883909927843,"source table: TNO range present, main-belt none",61373.82485653424,61373.82485653424,323.9869689941406,47.302852630615234,1.0,0.0,0.0,6.849205723894347,151.09661865234375,94.56946563720705,1.0,0.0,0.0,1.5977315472204263,416.63385009765625,28.368087768554688,1.0,0.0,0.0,14.68670900544394,
+A,MOV-1020-D,MOV-1020-D#v0,f087,1,2.2189883909927843,"source table: TNO range present, main-belt none",61373.71855104232,61373.71855104232,494.7610778808594,59.21860504150391,1.0,0.0,0.0,8.354824932706562,211.1908264160156,114.61257171630861,1.0,0.0,0.0,1.8426497482209845,579.174072265625,38.04299545288086,1.0,0.0,0.0,15.224197394839113,
+A,MOV-1020-D,MOV-1020-D#v0,f106,1,2.2189883909927843,"source table: TNO range present, main-belt none",61373.83997853077,61373.83997853077,453.326416015625,65.1868667602539,1.0,0.0,0.0,6.9542599383228785,751.0830688476562,132.21688842773438,1.0,0.0,0.0,5.680689341423844,886.9850463867188,123.04564666748048,1.0,0.0,0.0,7.208585353561626,
+A,MOV-1020-D,MOV-1020-D#v0,f129,1,2.2189883909927843,"source table: TNO range present, main-belt none",61373.930007454415,61373.930007454415,679.2922973632812,60.76294708251953,1.0,0.0,0.0,11.179383653672422,677.6937255859375,118.6873016357422,1.0,0.0,0.0,5.709909284700199,767.16552734375,41.59355926513672,1.0,0.0,0.0,18.44433467339209,
+A,MOV-1020-D,MOV-1020-D#v0,f158,1,2.2189883909927843,"source table: TNO range present, main-belt none",61373.61312726915,61373.61312726915,779.697509765625,60.81435394287109,1.0,0.0,0.0,12.820945372503203,1005.1553955078123,118.44391632080078,1.0,9.2128681392739e-31,0.0,8.486340427864507,784.55322265625,44.39692687988281,1.0,0.0,0.0,17.671340738940824,
+A,MOV-1020-D,MOV-1020-D#v0,f184,1,2.2189883909927843,"source table: TNO range present, main-belt none",61373.62781382007,61373.62781382007,545.2001953125,80.846435546875,1.0,0.0,0.0,6.743651610915998,129.12039184570312,157.81173706054688,1.0,0.0,0.0,0.8181925771222208,750.2705688476562,67.31388854980469,1.0,0.0,0.0,11.145850953069523,
+A,MOV-1020-E,MOV-1020-E#v0,f062,4,2.553974223051934,"source table: TNO range present, main-belt none",61298.46193890584,61298.47320604704,98.01068554320804,38.91968000555499,4.0,21.500794770494142,3.0,2.5182808679110162,-792.8973084113936,605.3808903753526,4.0,1158.6809572007132,3.0,-1.3097494833703387,103.10176367660695,8.96856308969057,4.0,4.891998689272992,3.0,11.495906606836853,
+A,MOV-1020-E,MOV-1020-E#v0,f087,4,2.553974223051934,"source table: TNO range present, main-belt none",61298.47755199611,61298.488819137325,179.07503364349978,31.283749856329564,4.0,7.673492773692436,3.0,5.724218946446664,-994.6950025978983,830.2059118117772,4.0,1207.4172665609185,3.0,-1.1981304739533265,150.6244323328767,9.937486702095994,4.0,0.5351271278145783,3.0,15.157195863327022,
+A,MOV-1020-E,MOV-1020-E#v0,f106,4,2.553974223051934,"source table: TNO range present, main-belt none",61298.49327349495,61298.50454064194,230.4396356796529,23.950762565838932,4.0,4.324703399503487,3.0,9.621390343885329,209.76133826337002,40.284857324499654,4.0,0.8228381748666798,3.0,5.206952492687655,199.51556486027573,10.972705141888373,4.0,0.5395916810509257,3.0,18.182896767965065,
+A,MOV-1020-E,MOV-1020-E#v0,f129,4,2.553974223051934,"source table: TNO range present, main-belt none",61298.50852521369,61298.51979236068,227.1300814191445,19.878441436270613,4.0,0.785688306607736,3.0,11.425950175586618,218.9317588551975,39.93052560093066,4.0,1.6650662469242512,3.0,5.482816856537818,211.90903224155863,11.593883499198467,4.0,2.932928765284658,3.0,18.277657547292826,
+A,MOV-1020-E,MOV-1020-E#v0,f158,4,2.553974223051934,"source table: TNO range present, main-belt none",61298.52392148684,61298.53518862805,250.28558851070625,24.125985846535443,4.0,4.440601017624349,3.0,10.374108237597591,185.090474648238,39.87554330644374,4.0,2.6311237984211617,3.0,4.641704144964668,231.92020225814014,17.620987642145526,4.0,6.38979771474289,3.0,13.161589291592149,
+A,MOV-1020-E,MOV-1020-E#v0,f184,4,2.553974223051934,"source table: TNO range present, main-belt none",61298.539137077125,61298.55040421832,185.80960944093576,22.859567743547146,4.0,3.4464382345283657,3.0,8.128308090750602,138.27148291253778,45.42989767984264,4.0,3.449697575075836,3.0,3.0436230318407516,190.62889681655253,14.524712930271189,4.0,0.7560069616676766,3.0,13.124451941439736,
+A,MOV-1020-F,MOV-1020-F#v0,f062,3,3.029182826153001,"source table: TNO range present, main-belt none",61298.4656705262,61298.47320604704,229.91501532235202,24.230302041345706,3.0,4.489949159979696,2.0,9.488739138704643,226.36839814544675,32.292985959513935,3.0,0.2981264810551586,2.0,7.009831745792948,178.62326607546748,17.150497096330525,3.0,7.903174321627521,2.0,10.415048909205392,
+A,MOV-1020-F,MOV-1020-F#v0,f087,4,3.029182826153001,"source table: TNO range present, main-belt none",61298.47755199611,61298.488819137325,367.9334156679025,19.217020572049485,4.0,0.8987622992989376,3.0,19.146225830816324,425.8794292438645,38.41509436539262,4.0,2.0394962958309066,3.0,11.086252325531982,282.1397344790245,13.865246590356662,4.0,5.13962221943559,3.0,20.34869936429792,
+A,MOV-1020-F,MOV-1020-F#v0,f106,3,3.029182826153001,"source table: TNO range present, main-belt none",61298.49700512111,61298.50454064194,399.5522030470846,57.666540579363655,3.0,13.10308993932803,2.0,6.9286660693162325,413.5070766413783,57.990845147012585,3.0,3.3453869504685496,2.0,7.130557859487935,338.50793495798706,25.466247827103754,3.0,7.743025529845179,2.0,13.292415013636706,
+A,MOV-1020-F,MOV-1020-F#v0,f129,4,3.029182826153001,"source table: TNO range present, main-belt none",61298.50852521369,61298.51979236068,469.26798388502334,53.172744570955324,4.0,21.946386148558535,3.0,8.825348167966352,569.3764552418713,114.70761819508117,4.0,26.117724998342982,3.0,4.963719622122596,345.9203980533498,29.012532035043435,4.0,18.92542223147636,3.0,11.923137133826241,
+A,MOV-1020-F,MOV-1020-F#v0,f158,3,3.029182826153001,"source table: TNO range present, main-belt none",61298.52392148684,61298.53518862805,667.3719297271027,80.53977428349232,3.0,25.03320561008944,2.0,8.286240378300754,805.3834731417847,126.6161296195845,3.0,17.077702558140075,2.0,6.360828399679744,480.6138089278068,19.052071808976905,3.0,3.3435086648964942,2.0,25.226327810781843,
+A,MOV-1020-F,MOV-1020-F#v0,f184,4,3.029182826153001,"source table: TNO range present, main-belt none",61298.539137077125,61298.55040421832,391.9479768060531,27.891784283159435,4.0,5.557814274638113,3.0,14.052452608516132,365.5678912861249,49.833687976501594,4.0,4.610241880900209,3.0,7.33575832193081,323.56218172012746,21.851670227390628,4.0,6.693379744410588,3.0,14.807205964263034,
+A,MOV-1020-F,MOV-1020-F#v0,f213,3,,,,,,,,,,,,,,,,,,,,,,,f213_excluded_primary
+A,MOV-1020-G,MOV-1020-G#v0,f062,4,0.9961817546214988,"published two-visit object, source label about 52 au (PR534)",61337.744451226,61337.756960549,125.72958081666441,20.2402665750246,4.0,5.781599995665433,3.0,6.211853996617216,135.7874666019526,29.515059093278712,4.0,1.1356211769819997,3.0,4.600616457273997,132.78485275710858,7.88979412797725,4.0,3.40387679526369,3.0,16.829951530199352,
+A,MOV-1020-G,MOV-1020-G#v0,f087,4,0.9961817546214988,"published two-visit object, source label about 52 au (PR534)",61337.827738321,61337.840066961,112.85296279825646,19.28096697812468,4.0,3.345024101227936,3.0,5.853075881842148,66.10994004799292,37.06859981396305,4.0,1.7226868043361816,3.0,1.7834485354121885,165.74324039895933,11.567585385895939,4.0,4.419736535383915,3.0,14.328248711355599,
+A,MOV-1020-G,MOV-1020-G#v0,f106,4,0.9961817546214988,"published two-visit object, source label about 52 au (PR534)",61337.761166464,61337.773531244,161.60524274214328,19.567020757050198,4.0,3.337557424010379,3.0,8.259062263421745,58.33233120240978,44.51496181949213,4.0,4.245213218117636,3.0,1.3103983204331837,171.28440207205387,11.3459989795804,4.0,3.9332908648947873,3.0,15.096458441457425,
+A,MOV-1020-G,MOV-1020-G#v0,f129,4,0.9961817546214988,"published two-visit object, source label about 52 au (PR534)",61337.777701018,61337.789993524,176.3293845092405,22.991400585270167,4.0,4.69558212400886,3.0,7.6693624581622455,77.37662444093232,41.20573035955942,4.0,3.6723860059683724,3.0,1.8778122306229557,197.18688131583775,10.31485955367999,4.0,2.06515694525668,3.0,19.116778109255808,
+A,MOV-1020-G,MOV-1020-G#v0,f158,4,0.9961817546214988,"published two-visit object, source label about 52 au (PR534)",61337.794416255,61337.806744901,147.19260587505545,18.128480720703635,4.0,2.763950937147685,3.0,8.119412108647037,101.51398524629838,37.007028738350684,4.0,2.301154674743742,3.0,2.743100127384683,182.52428934943168,11.044596636290088,4.0,2.885007116278336,3.0,16.52611637709769,
+A,MOV-1020-G,MOV-1020-G#v0,f184,1,0.9961817546214988,"published two-visit object, source label about 52 au (PR534)",61337.811059218,61337.811059218,113.29005432128906,45.26056289672852,1.0,0.0,0.0,2.5030633087746637,406.3477783203125,101.9167709350586,1.0,0.0,0.0,3.987055070447998,193.57199096679688,32.03817367553711,1.0,0.0,0.0,6.041917149434758,
+A,MOV-1020-G,MOV-1020-G#v1,f062,3,0.9961817546214988,"published two-visit object, source label about 52 au (PR534)",61345.445319671,61345.458334914,124.06573938364537,24.136708161073994,3.0,3.7576097765839185,2.0,5.140126754473088,175.5497657495736,82.50749406635775,3.0,10.672835734299213,2.0,2.1276826758110645,145.33766402869546,9.135255124101043,3.0,0.12424335970084566,2.0,15.909535317219445,
+A,MOV-1020-G,MOV-1020-G#v1,f087,3,0.9961817546214988,"published two-visit object, source label about 52 au (PR534)",61345.532148166,61345.545091129,199.07374966779372,25.231079329916007,3.0,3.0930412964727334,2.0,7.890021154654125,380.49313092787446,61.073919361473074,3.0,4.442443248715332,2.0,6.2300427892286026,189.2949768367362,10.626012885220565,3.0,1.5270942125198583,2.0,17.814299576092317,
+A,MOV-1020-G,MOV-1020-G#v1,f106,3,0.9961817546214988,"published two-visit object, source label about 52 au (PR534)",61345.462721511,61345.47562834,257.6928708245697,38.10306983375491,3.0,6.483252831487086,2.0,6.763047490632465,428.8533319389173,42.44493015856522,3.0,0.6325147336571579,2.0,10.103758690067638,220.33273066297994,16.293108509794024,3.0,3.8599520700290046,2.0,13.523062866151953,
+A,MOV-1020-G,MOV-1020-G#v1,f129,3,0.9961817546214988,"published two-visit object, source label about 52 au (PR534)",61345.480014937,61345.492849485,234.38204138353856,31.128932520975017,3.0,4.763819965059211,2.0,7.529395401708984,507.4665170465249,40.25889462737308,3.0,0.7803836347696124,2.0,12.605078250247962,207.87674102505298,16.173220355508878,3.0,4.029572971955051,2.0,12.853144670983635,
+A,MOV-1020-G,MOV-1020-G#v1,f158,3,0.9961817546214988,"published two-visit object, source label about 52 au (PR534)",61345.497452906,61345.510251326,327.70750330988693,48.66115993749942,3.0,12.380084255759598,2.0,6.7344778408651935,676.5420536029521,114.77098864297567,3.0,20.015476578396708,2.0,5.894713129182046,236.94721892896334,22.939865382530176,3.0,6.410243674492916,2.0,10.329058823048289,
+A,MOV-1049-A,MOV-1049-A#v0,f062,3,1.3213414271834685,"source table: TNO none, main-belt none (centaur range 8.36-16.4)",61382.11898385141,61382.121656716,452.6490823940582,69.31957112991874,3.0,3.5666100218228554,2.0,6.529888673801851,409.10368638739544,103.38301906232834,3.0,0.8333286175008392,2.0,3.957165210475735,468.18817773439906,28.229728373769937,3.0,1.3049278835205127,2.0,16.584933851840493,
+A,MOV-1049-A,MOV-1049-A#v0,f158,3,1.3213414271834685,"source table: TNO none, main-belt none (centaur range 8.36-16.4)",61382.1270439961,61382.13571059911,617.9136926843946,63.963559291224485,3.0,0.6733733767780254,2.0,9.660401946537231,457.0523077934253,127.06126877502398,3.0,0.1479360556874399,2.0,3.5971017147852264,712.0599259032085,53.45396039611732,3.0,3.1014910293637117,2.0,13.320994751867435,
+A,MOV-1049-B,MOV-1049-B#v0,f062,4,1.3638972041795936,"source table: TNO range present, main-belt none",61356.03913897799,61356.04301097451,268.8261849887971,40.29399604688416,4.0,1.4032609714017803,3.0,6.6716188852553575,210.8107933467284,143.64928443480304,4.0,9.505396096815561,3.0,1.4675380679839545,317.9985309284992,21.543664879563455,4.0,1.0691134557539883,3.0,14.760651574661093,
+A,MOV-1049-B,MOV-1049-B#v0,f158,4,1.3638972041795936,"source table: TNO range present, main-belt none",61356.059686090266,61356.083830789335,460.2842807003315,53.122713108561996,4.0,0.6532015753033931,3.0,8.664547681510372,649.1695083001201,111.60246846387557,4.0,3.1994458379935424,3.0,5.81680241696669,527.7507457522478,34.82184708404384,4.0,2.5369218539441785,3.0,15.15573669824296,
+A,SH-R1020-007,SH-R1020-007#v0,f062,4,2.410218845840612,KBO candidate parent entry; PR591 binary follow-up (blended total),61337.50037263889,61337.51284853588,381.6911808217838,357.81475557722115,4.0,636.0049023194124,3.0,1.0667284534033417,-13.345666091605992,1686.3818372534934,4.0,3050.6069415852667,3.0,-0.00791378666253976,487.1547412705673,25.44481859295501,4.0,12.688856027210734,3.0,19.145537999844393,
+A,SH-R1020-007,SH-R1020-007#v0,f087,4,2.410218845840612,KBO candidate parent entry; PR591 binary follow-up (blended total),61337.58413222223,61337.59682493056,1202.5660741291726,34.93649491222096,4.0,3.7124811939719686,3.0,34.42148610359046,1160.7245447550047,61.19739730914977,4.0,2.650331783569056,3.0,18.966893949613475,865.355461465287,17.345128266550738,4.0,1.3088196715763172,3.0,49.89040427761403,
+A,SH-R1020-007,SH-R1020-007#v0,f106,4,2.410218845840612,KBO candidate parent entry; PR591 binary follow-up (blended total),61337.517090584486,61337.529527638886,1329.197778369654,461.46897462404155,4.0,440.83181590095927,3.0,2.8803621726737982,996.3573004598178,1964.7134725051944,4.0,2200.374160776299,3.0,0.5071260081447747,939.7043019863848,54.20083537111006,4.0,26.750252395814297,3.0,17.337450531016405,
+A,SH-R1020-007,SH-R1020-007#v0,f129,4,2.410218845840612,KBO candidate parent entry; PR591 binary follow-up (blended total),61337.53373355324,61337.546170601854,1345.2459605412078,32.24604632524218,4.0,2.307520808208482,3.0,41.71816746067719,1529.6201272249455,103.71821245625796,4.0,7.989584727161277,3.0,14.74784506019178,971.1249438917363,19.066144039771103,4.0,1.7223529337278465,3.0,50.93452256869633,
+A,SH-R1020-007,SH-R1020-007#v0,f158,4,2.410218845840612,KBO candidate parent entry; PR591 binary follow-up (blended total),61337.55059333333,61337.56295811343,1069.3604295445562,89.8092004367014,4.0,24.623846427187374,3.0,11.907025386538812,991.446180852686,135.90586123995618,4.0,14.243540542577335,3.0,7.295095088667168,925.5411289183612,19.66864101963249,4.0,2.2536446148784917,3.0,47.056689274796426,
+A,SH-R1020-007,SH-R1020-007#v0,f184,4,2.410218845840612,KBO candidate parent entry; PR591 binary follow-up (blended total),61337.56716402778,61337.57967335069,914.006643167503,40.1485119744541,4.0,4.197319009495835,3.0,22.76564181878202,797.6399186927745,108.89901882611301,4.0,7.865999533655883,3.0,7.324583153190978,776.129171040375,29.494987991527697,4.0,4.3546355960998895,3.0,26.31393412546276,
+A,SH-R1020-007,SH-R1020-007#v0,f213,4,,,,,,,,,,,,,,,,,,,,,,,f213_excluded_primary
+B,ADD-r141-004,ADD-r141-004#v0,f062,2,2.299491889203866,no orbit range in candidates_final (see movers_r141 link note),61337.74445122633,61337.75696054925,128.57901046924138,20.04872481825424,2.0,1.06657535524105,1.0,6.413326115991726,108.07637607530748,40.58993139493637,2.0,8.159629274406898,1.0,2.6626400282309937,116.03094492478941,10.329025784263909,2.0,1.3389844908982576,1.0,11.233483907220034,
+B,ADD-r141-004,ADD-r141-004#v0,f087,3,2.299491889203866,no orbit range in candidates_final (see movers_r141 link note),61337.82773832125,61337.8400669613,131.15256853213083,20.59120579128071,3.0,0.8440397586060361,2.0,6.369348636575087,177.84390793991017,62.341799259746686,3.0,4.41931195449126,2.0,2.8527233742312235,141.89955921568665,10.918025759786687,3.0,0.8979768860240167,2.0,12.996814839760832,
+B,ADD-r141-004,ADD-r141-004#v0,f106,3,2.299491889203866,no orbit range in candidates_final (see movers_r141 link note),61337.7611664636,61337.77353124369,163.56245968146644,21.065511504202053,3.0,1.0885676355136915,2.0,7.764466561794131,112.9820365406297,43.48845618647344,3.0,2.1019367649229608,2.0,2.597977634712436,152.7939120798622,11.445518494396701,3.0,1.2414892259122698,2.0,13.34967150283881,
+B,ADD-r141-004,ADD-r141-004#v0,f129,3,2.299491889203866,no orbit range in candidates_final (see movers_r141 link note),61337.777701018,61337.78999352379,147.92714143163414,21.245631930145084,3.0,0.2543000819654718,2.0,6.96270847193501,161.18875961388804,42.75963433865535,3.0,1.0812274175977399,2.0,3.769647755574256,153.17133782381794,20.152734129656693,3.0,5.59814218399924,2.0,7.600523920891287,
+B,ADD-r141-004,ADD-r141-004#v0,f158,1,2.299491889203866,no orbit range in candidates_final (see movers_r141 link note),61337.79441625527,61337.79441625527,105.28430175781249,35.66392517089844,1.0,1.5877499915134897e-31,0.0,2.9521232240506126,103.5501708984375,70.04331970214844,1.0,0.0,0.0,1.4783732601306347,150.04690551757812,22.0804500579834,1.0,0.0,0.0,6.795464092604726,
+B,ADD-r141-004,ADD-r141-004#v0,f184,1,2.299491889203866,no orbit range in candidates_final (see movers_r141 link note),61337.81929036408,61337.81929036408,193.9294891357422,45.17876434326172,1.0,0.0,0.0,4.292492102313688,180.6565399169922,87.32655334472656,1.0,0.0,0.0,2.0687469389045985,170.98101806640625,31.434213638305668,1.0,0.0,0.0,5.439328625610953,
+B,ADD-r141-020,ADD-r141-020#v0,f087,2,1.6826522438717446,no orbit range in candidates_final (see movers_r141 link note),61337.82773832125,61337.83183582703,121.32335387649204,26.33011938569164,2.0,1.434284894687754,1.0,4.607778343094859,132.38898326082492,53.6681825892869,2.0,0.13096407024871648,1.0,2.4668057846112355,164.7265941439961,14.303897208092032,2.0,1.1149868102132943,1.0,11.516203713405226,
+B,ADD-r141-020,ADD-r141-020#v0,f106,2,1.6826522438717446,no orbit range in candidates_final (see movers_r141 link note),61337.7611664636,61337.7652639636,223.34249441046197,27.070790679581897,2.0,0.4145336409921133,1.0,8.25031293152873,257.748387218279,53.98450856020808,2.0,1.663020428825222,1.0,4.7744879798399245,195.91950193330783,15.215493527025533,2.0,1.9351190963043612,1.0,12.876315946329216,
+B,ADD-r141-020,ADD-r141-020#v0,f129,2,1.6826522438717446,no orbit range in candidates_final (see movers_r141 link note),61337.777701018,61337.781798523785,171.38985566806736,26.376587751839914,2.0,4.148337625191374,1.0,6.497802417832154,292.52981801479086,53.795369044652475,2.0,0.8741034110303236,1.0,5.437825285146357,204.7292309269103,15.412316687215993,2.0,0.018707720144600367,1.0,13.283481976251268,
+B,ADD-r141-020,ADD-r141-020#v0,f158,2,1.6826522438717446,no orbit range in candidates_final (see movers_r141 link note),61337.79441625527,61337.79851375527,229.6930307617966,26.208126038843567,2.0,2.2420601747475075,1.0,8.764191320713437,217.2822861413573,52.90840759018835,2.0,2.0889498751903903,1.0,4.106762914211227,200.40426158483223,16.05963489239967,2.0,0.9048175481261562,1.0,12.478755770448734,
+B,ADD-r155-003,ADD-r155-003#v0,f062,2,2.1340930066716743,"source table: TNO range present, main-belt none",61337.6218054335,61337.63547112794,180.53479944127807,28.084179162829578,2.0,4.993534786829613,1.0,6.4283452400212,261.966711010243,57.04285780391534,2.0,3.652364093522369,1.0,4.592454184374016,173.88163507580987,13.563117638789329,2.0,2.8100456752567564,1.0,12.820181886391932,
+B,ADD-r155-003,ADD-r155-003#v0,f087,2,2.1340930066716743,"source table: TNO range present, main-belt none",61337.706971637206,61337.71987846591,154.42853926163738,36.39153138213304,2.0,1.4386474131488112,1.0,4.243529562964651,164.06625318237494,73.834249260278,2.0,0.008649946370798363,1.0,2.2220887301774295,239.53919145145883,19.116335987225767,2.0,0.7551972352401011,1.0,12.530601659833122,
+B,ADD-r155-003,ADD-r155-003#v0,f106,2,2.1340930066716743,"source table: TNO range present, main-belt none",61337.63978545085,61337.6521140909,263.58508752040603,37.194992030458884,2.0,0.09177606077785488,1.0,7.086574647053476,250.72362233053113,75.32958613149141,2.0,0.28553845266305455,1.0,3.3283552347265126,291.9072750946,20.121746970218332,2.0,0.08817320337686094,1.0,14.507054259585127,
+B,ADD-r155-003,ADD-r155-003#v0,f129,2,2.1340930066716743,"source table: TNO range present, main-belt none",61337.65635613952,61337.66882933396,223.18100602586586,37.12342135052511,2.0,0.7289376706930395,1.0,6.011865229730744,130.8046767425274,75.45818195271043,2.0,0.15694928287065754,1.0,1.7334724128988763,312.1869951318673,21.157489216184693,2.0,3.2287686441109225,1.0,14.75538954277504,
+B,ADD-r155-003,ADD-r155-003#v0,f158,2,2.1340930066716743,"source table: TNO range present, main-belt none",61337.67325206545,61337.68576139415,241.35793971175178,36.905803043933865,2.0,3.204974725687964,1.0,6.5398370934899175,92.63432033480635,74.6163114629267,2.0,16.85803831418624,1.0,1.2414754698888049,329.42086825193275,22.497513031569095,2.0,1.3643319715658673,1.0,14.642545946731126,
+B,ADD-r155-003,ADD-r155-003#v0,f184,2,2.1340930066716743,"source table: TNO range present, main-belt none",61337.69000344276,61337.70258503998,321.36496627924583,39.1397414713969,2.0,0.2484586399938558,1.0,8.210707434388587,217.6923547232641,79.0867250155249,2.0,5.183431761879859,1.0,2.752577688360854,311.27461644573833,27.900477998618182,2.0,0.27009238825023885,1.0,11.15660514709299,
+B,ADD-r156-046,ADD-r156-046#v0,f062,1,1.6973315583297988,"source table: TNO range present, main-belt none",61337.50534314181,61337.50534314181,313.8828125,45.93228149414063,1.0,0.0,0.0,6.833599427018242,375.8612976074219,92.88948059082033,1.0,0.0,0.0,4.046327907280449,284.3086853027344,22.769216537475582,1.0,0.0,0.0,12.486537902382109,
+B,ADD-r156-046,ADD-r156-046#v0,f087,1,1.6973315583297988,"source table: TNO range present, main-belt none",61337.58917499367,61337.58917499367,517.7424926757812,58.83432769775391,1.0,0.0,0.0,8.800006950628363,476.4738464355469,119.83766174316405,1.0,0.0,0.0,3.9759941866750133,490.5634765625,32.667083740234375,1.0,0.0,0.0,15.017057551369303,
+B,ADD-r156-046,ADD-r156-046#v0,f106,1,1.6973315583297988,"source table: TNO range present, main-belt none",61337.52198881312,61337.52198881312,450.6997985839844,60.51507186889648,1.0,0.0,0.0,7.447728056250313,443.8667297363281,121.75168609619142,1.0,0.0,0.0,3.6456721378432966,468.2151489257813,32.880069732666016,1.0,0.0,0.0,14.240089900436383,
+B,ADD-r156-046,ADD-r156-046#v0,f129,1,1.6973315583297988,"source table: TNO range present, main-belt none",61337.53863177608,61337.53863177608,494.3958740234375,61.153564453125,1.0,0.0,0.0,8.08449807373695,619.7837524414062,123.7774658203125,1.0,0.0,0.0,5.007242217587045,513.0236206054688,35.37223052978516,1.0,0.0,0.0,14.503569973442232,
+B,ADD-r156-046,ADD-r156-046#v0,f158,1,1.6973315583297988,"source table: TNO range present, main-belt none",61337.555491556166,61337.555491556166,466.32391357421886,60.44083404541016,1.0,8.845033541981535e-31,0.0,7.715378534053025,483.02581787109375,122.84469604492188,1.0,0.0,0.0,3.932003850572928,518.0349731445312,37.62678909301758,1.0,0.0,0.0,13.767716715446848,
+B,ADD-r156-046,ADD-r156-046#v0,f184,1,1.6973315583297988,"source table: TNO range present, main-belt none",61337.57206225062,61337.57206225062,328.4652099609375,65.42019653320312,1.0,0.0,0.0,5.020853304747098,185.60235595703125,131.98507690429688,1.0,0.0,0.0,1.406237434642801,430.4732055664063,48.5906982421875,1.0,0.0,0.0,8.859168959063448,
+B,ADD-r229-003,ADD-r229-003#v0,f062,1,2.919212865325993,"source table: TNO range present, main-belt none",61298.35783390584,61298.35783390584,282.0333251953125,38.22314834594727,1.0,0.0,0.0,7.3786000735132005,280.4002380371094,76.77220916748047,1.0,0.0,0.0,3.6523664106813616,145.54356384277344,19.176851272583008,1.0,0.0,0.0,7.589544382129923,
+B,ADD-r229-003,ADD-r229-003#v0,f087,1,2.919212865325993,"source table: TNO range present, main-belt none",61298.37721476233,61298.37721476233,255.7012176513672,50.45064163208008,1.0,0.0,0.0,5.0683442148488815,438.9699096679688,102.69921112060548,1.0,0.0,0.0,4.274326013589936,196.43623352050784,25.972166061401367,1.0,1.1975235097261008e-30,0.0,7.563336575629027,
+B,ADD-r229-003,ADD-r229-003#v0,f106,4,2.919212865325993,"source table: TNO range present, main-belt none",61298.38170524843,61298.39297239543,209.8611521107206,39.932651247083236,4.0,6.972800713040441,3.0,5.25537738058525,89.22135279537527,52.954040836779896,4.0,1.5071371801537203,3.0,1.6848828037577344,190.7508006634831,18.657353987975753,4.0,5.617587056661888,3.0,10.22389352672505,
+B,ADD-r229-003,ADD-r229-003#v0,f129,3,2.919212865325993,"source table: TNO range present, main-belt none",61298.39695697297,61298.40822411417,233.89639223466634,44.48086684430687,3.0,4.268242270778138,2.0,5.258359578588179,269.7095887723492,140.6764186271021,3.0,10.410720767966051,2.0,1.9172338292694364,171.15496889743847,22.36063961389433,3.0,3.5543454836893718,2.0,7.654296650400247,
+B,ADD-r229-003,ADD-r229-003#v0,f158,4,2.919212865325993,"source table: TNO range present, main-belt none",61298.41231711186,61298.42358425306,243.13835152818407,25.74647835792025,4.0,2.524918532454905,3.0,9.44355760613718,178.15517455005565,51.728375032479484,4.0,2.556172158523422,3.0,3.4440512472737574,191.36555570092125,14.885394219198526,4.0,1.8639645538654697,3.0,12.855927957494494,
+B,ADD-r316-000,ADD-r316-000#v0,f062,2,2.4284715921613644,"source table: TNO range present, main-belt none",61373.780842257605,61373.78285788261,184.50435654498492,39.278442590857004,2.0,1.5104671287375133,1.0,4.697343997746303,160.14064407197966,78.63079606744431,2.0,2.5455268879117092,1.0,2.0366148135473736,223.9014082067918,19.33204158950152,2.0,1.4591107324838157,1.0,11.58188115674156,
+B,ADD-r316-000,ADD-r316-000#v0,f087,2,2.4284715921613644,"source table: TNO range present, main-belt none",61373.67519715341,61373.67728504693,263.51148668007204,50.77956295739817,2.0,0.049467858377805485,1.0,5.18932167457106,-22.733395496012555,101.16186458814828,2.0,4.7838716086697755,1.0,-0.22472297825435603,272.34044189275494,25.31449630241549,2.0,5.727859402260261e-05,1.0,10.758280103197963,
+B,ADD-r316-000,ADD-r316-000#v0,f106,2,2.4284715921613644,"source table: TNO range present, main-belt none",61373.88309119862,61373.88510591505,300.7571870471136,55.735335216304314,2.0,2.9596666709768105,1.0,5.396167186936247,448.0424035101821,113.96986974782519,2.0,5.31375124852314,1.0,3.9312355493740645,384.00091086066476,31.61140689803911,2.0,0.4295184935393912,1.0,12.14754256586045,
+B,ADD-r316-000,ADD-r316-000#v0,f129,2,2.4284715921613644,"source table: TNO range present, main-belt none",61373.88711612338,61373.8891308456,373.97126366885624,50.33882122437601,2.0,0.9181982439026931,1.0,7.429082655748896,545.0771160332539,103.38945035482291,2.0,2.6336343517635923,1.0,5.272076736674779,326.97468714436485,29.815355827998655,2.0,0.08478477551767315,1.0,10.966653862212615,
+B,ADD-r316-000,ADD-r316-000#v0,f158,1,2.4284715921613644,"source table: TNO range present, main-belt none",61373.57226689876,61373.57226689876,227.69468688964844,70.22784423828125,1.0,0.0,0.0,3.2422280558276326,131.62255859375,143.47674560546875,1.0,0.0,0.0,0.9173790361518562,323.626708984375,44.64397811889648,1.0,0.0,0.0,7.249056258438434,
+B,ADD-r316-001,ADD-r316-001#v0,f062,1,1.7171596143194228,"source table: TNO range present, main-belt none",61373.78285788261,61373.78285788261,133.8001708984375,50.99922180175781,1.0,0.0,0.0,2.6235727952583336,45.12422180175781,102.77809143066406,1.0,0.0,0.0,0.43904514253603766,170.75001525878903,25.78868103027344,1.0,1.2146247576078907e-30,0.0,6.621122462926463,
+B,ADD-r316-001,ADD-r316-001#v0,f087,1,1.7171596143194228,"source table: TNO range present, main-belt none",61373.67728504693,61373.67728504693,195.4034881591797,65.08174896240234,1.0,0.0,0.0,3.0024314231638747,258.4170227050781,130.85595703125,1.0,0.0,0.0,1.9748204710570798,206.8629913330078,34.32217025756836,1.0,0.0,0.0,6.027095308385769,
+B,ADD-r316-001,ADD-r316-001#v0,f106,1,1.7171596143194228,"source table: TNO range present, main-belt none",61373.88510591505,61373.88510591505,210.13609313964844,72.82896423339844,1.0,0.0,0.0,2.885336834754581,299.5123596191406,146.87135314941406,1.0,0.0,0.0,2.039283721410553,229.5152282714844,39.91822814941406,1.0,0.0,0.0,5.749634663452699,
+B,ADD-r316-001,ADD-r316-001#v0,f129,2,1.7171596143194228,"source table: TNO range present, main-belt none",61373.88711612338,61373.8891308456,147.1291484113871,49.28786085139041,2.0,0.06154091131049187,1.0,2.9850990866696656,-138.58285559228602,98.92640332940677,2.0,0.06615088660496951,1.0,-1.4008682306060452,264.1843942828509,28.58079957184091,2.0,0.3734738469864502,1.0,9.243422095970235,
+B,ADD-r316-001,ADD-r316-001#v0,f158,2,1.7171596143194228,"source table: TNO range present, main-belt none",61373.5702874138,61373.57226689876,307.0505744078382,48.822045546479664,2.0,2.621054281018985,1.0,6.289178811967624,274.15957084517487,98.39389750462534,2.0,4.846359351162089,1.0,2.7863473019989584,305.91505228006804,30.698772021190827,2.0,0.10725260011579607,1.0,9.96505827884256,
+B,ADD-r318-005,ADD-r318-005#v0,f062,1,1.9034293269408555,"source table: TNO range present, main-belt none",61373.78822347289,61373.78822347289,332.2086181640625,61.869140625,1.0,0.0,0.0,5.36953665119803,291.6174011230469,124.01170349121095,1.0,0.0,0.0,2.351531290300472,355.6177673339844,31.659667968749996,1.0,0.0,0.0,11.232517273554498,
+B,ADD-r318-005,ADD-r318-005#v0,f087,1,1.9034293269408555,"source table: TNO range present, main-belt none",61373.68275814878,61373.68275814878,361.6619567871094,74.9236831665039,1.0,0.0,0.0,4.827071247730617,521.2313842773438,152.45704650878906,1.0,0.0,0.0,3.418873684184188,404.3961486816406,42.20794677734375,1.0,0.0,0.0,9.581042897322623,
+B,ADD-r318-005,ADD-r318-005#v0,f106,1,1.9034293269408555,"source table: TNO range present, main-belt none",61373.87970599027,61373.87970599027,-416.6229553222656,91.43157958984376,1.0,0.0,0.0,-4.556663651565571,-301.78955078125,180.70079040527344,1.0,0.0,0.0,-1.6701064234661078,697.05029296875,52.52798843383789,1.0,0.0,0.0,13.270073988207756,
+B,ADD-r318-005,ADD-r318-005#v0,f129,1,1.9034293269408555,"source table: TNO range present, main-belt none",61373.89446481551,61373.89446481551,431.1355285644531,79.09558868408203,1.0,0.0,0.0,5.45081635698375,-515.356689453125,160.30880737304688,1.0,0.0,0.0,-3.214774645873719,609.844482421875,47.558624267578125,1.0,0.0,0.0,12.823005118708215,
+B,ADD-r318-005,ADD-r318-005#v0,f158,1,1.9034293269408555,"source table: TNO range present, main-belt none",61373.5776333976,61373.5776333976,834.891357421875,83.60138702392578,1.0,0.0,0.0,9.986573035958584,793.821533203125,158.66661071777344,1.0,0.0,0.0,5.003078654116629,637.3268432617188,51.2618293762207,1.0,0.0,0.0,12.43277602491029,
+B,ADD-r318-005,ADD-r318-005#v0,f184,1,1.9034293269408555,"source table: TNO range present, main-belt none",61373.66749702032,61373.66749702032,396.3617248535156,101.54928588867188,1.0,0.0,0.0,3.90314635287584,212.01712036132807,203.8426818847656,1.0,0.0,0.0,1.0401017019643783,587.710205078125,75.37279510498047,1.0,0.0,0.0,7.7973784076808155,
+B,ADD-r319-002,ADD-r319-002#v0,f062,1,1.8143958033044745,"source table: TNO range present, main-belt none",61373.79157706085,61373.79157706085,355.5569763183594,59.44685745239257,1.0,0.0,0.0,5.981089523581691,358.2544860839844,119.49740600585939,1.0,0.0,0.0,2.998010568249639,307.66973876953125,29.693260192871094,1.0,0.0,0.0,10.361601817081647,
+B,ADD-r319-002,ADD-r319-002#v0,f087,1,1.8143958033044745,"source table: TNO range present, main-belt none",61373.686146065455,61373.686146065455,677.9360961914062,76.9046859741211,1.0,0.0,0.0,8.815276827468432,577.7811279296875,150.75831604003906,1.0,0.0,0.0,3.832499215341712,655.7775268554688,47.134185791015625,1.0,0.0,0.0,13.912991512425114,
+B,ADD-r319-002,ADD-r319-002#v0,f106,1,1.8143958033044745,"source table: TNO range present, main-belt none",61373.872282315504,61373.872282315504,868.4830322265625,85.24300384521484,1.0,0.0,0.0,10.188320367071569,826.7403564453125,168.86627197265625,1.0,0.0,0.0,4.895828792733595,1055.8035888671875,54.04492950439453,1.0,0.0,0.0,19.53566409558065,
+B,ADD-r319-002,ADD-r319-002#v0,f129,1,1.8143958033044745,"source table: TNO range present, main-belt none",61373.89782110602,61373.89782110602,762.6080932617186,78.02906036376953,1.0,2.1227928622153546e-30,0.0,9.773385578481385,869.9170532226561,154.09246826171875,1.0,5.443240826795671e-31,0.0,5.645422278168348,899.9842529296875,49.68733596801758,1.0,0.0,0.0,18.11295042078697,
+B,ADD-r319-002,ADD-r319-002#v0,f158,1,1.8143958033044745,"source table: TNO range present, main-belt none",61373.58098066034,61373.58098066034,636.2554931640625,75.91361999511719,1.0,0.0,0.0,8.381308824490082,719.5505981445312,153.52349853515625,1.0,0.0,0.0,4.686908551525466,716.2796630859376,48.725582122802734,1.0,5.443851881759674e-30,0.0,14.700279234852507,
+B,ADD-r319-002,ADD-r319-002#v0,f184,1,1.8143958033044745,"source table: TNO range present, main-belt none",61373.6601429173,61373.6601429173,614.4154663085938,97.23020935058594,1.0,0.0,0.0,6.319182797325645,358.4420471191406,193.29232788085935,1.0,0.0,0.0,1.8544039023632408,999.91259765625,75.87271881103516,1.0,0.0,0.0,13.17881596080118,
+B,ADD-r319-004,ADD-r319-004#v0,f087,1,1.7959680635929949,"source table: TNO range present, main-belt none",61373.68816078768,61373.68816078768,359.3026123046875,79.6876220703125,1.0,0.0,0.0,4.508888619962286,-102.8653793334961,159.34544372558594,1.0,0.0,0.0,-0.6455495490077768,520.485107421875,43.70676040649414,1.0,0.0,0.0,11.908572096881814,
+B,ADD-r319-004,ADD-r319-004#v0,f106,1,1.7959680635929949,"source table: TNO range present, main-belt none",61373.87433949142,61373.87433949142,763.1631469726562,93.89642333984376,1.0,0.0,0.0,8.127712641518876,934.775390625,187.0083923339844,1.0,0.0,0.0,4.998574550363248,935.4524536132812,55.18765258789063,1.0,0.0,0.0,16.950393969439094,
+B,ADD-r319-004,ADD-r319-004#v0,f129,1,1.7959680635929949,"source table: TNO range present, main-belt none",61373.89983672523,61373.89983672523,693.965087890625,84.46666717529297,1.0,0.0,0.0,8.215845505664916,769.6942138671875,169.26480102539062,1.0,0.0,0.0,4.547278637994731,857.1656494140625,55.19192123413086,1.0,0.0,0.0,15.530636191805343,
+B,ADD-r319-004,ADD-r319-004#v0,f158,1,1.7959680635929949,"source table: TNO range present, main-belt none",61373.58295834552,61373.58295834552,562.905029296875,83.08007049560547,1.0,0.0,0.0,6.775451993949018,773.342529296875,167.1371612548828,1.0,0.0,0.0,4.6269933238696925,637.2800903320312,56.24193572998047,1.0,0.0,0.0,11.331048301602484,
+B,ADD-r319-004,ADD-r319-004#v0,f184,1,1.7959680635929949,"source table: TNO range present, main-belt none",61373.66212330504,61373.66212330504,599.2562255859375,105.99317169189452,1.0,0.0,0.0,5.6537248203863655,271.7616271972656,214.7610015869141,1.0,0.0,0.0,1.2654142287899663,704.5556030273438,77.43892669677734,1.0,0.0,0.0,9.098209816183624,
+B,ADD-r319-005,ADD-r319-005#v0,f062,1,2.5980393698733915,"source table: TNO range present, main-belt none",61373.79157706085,61373.79157706085,189.59002685546875,64.04940032958984,1.0,0.0,0.0,2.9600593585554784,173.80455017089844,130.8994140625,1.0,0.0,0.0,1.3277717965025626,280.959716796875,31.623441696166996,1.0,0.0,0.0,8.884539497512362,
+B,ADD-r319-005,ADD-r319-005#v0,f087,1,2.5980393698733915,"source table: TNO range present, main-belt none",61373.686146065455,61373.686146065455,529.13623046875,80.85479736328125,1.0,0.0,0.0,6.544277491554851,466.6502990722656,161.35546875,1.0,0.0,0.0,2.892063731631443,482.7258605957031,44.43571472167969,1.0,0.0,0.0,10.863465651879942,
+B,ADD-r319-005,ADD-r319-005#v0,f106,1,2.5980393698733915,"source table: TNO range present, main-belt none",61373.872282315504,61373.872282315504,544.0074462890625,89.90221405029297,1.0,0.0,0.0,6.051101766912377,545.7807006835938,181.1918792724609,1.0,0.0,0.0,3.012169766520801,698.854736328125,51.01164627075195,1.0,0.0,0.0,13.699905559190324,
+B,ADD-r319-005,ADD-r319-005#v0,f158,1,2.5980393698733915,"source table: TNO range present, main-belt none",61373.58098066034,61373.58098066034,485.5034484863281,79.62773895263672,1.0,0.0,0.0,6.097164818093225,281.8942565917969,161.90599060058594,1.0,0.0,0.0,1.7410983716298432,614.7415771484375,52.32952880859375,1.0,0.0,0.0,11.74750835989722,
+B,ADD-r319-005,ADD-r319-005#v0,f184,1,2.5980393698733915,"source table: TNO range present, main-belt none",61373.6601429173,61373.6601429173,562.3092041015625,92.2017593383789,1.0,0.0,0.0,6.098681935535494,644.8648071289062,193.2373504638672,1.0,0.0,0.0,3.337164402124668,642.5224609375,76.08970642089844,1.0,0.0,0.0,8.44427572611882,
+B,ADD-r321-003,ADD-r321-003#v0,f062,1,1.663638278787508,"source table: TNO range present, main-belt none",61373.79697788841,61373.79697788841,172.50717163085938,59.02404785156249,1.0,0.0,0.0,2.922659117935991,406.6944885253906,123.8268966674805,1.0,0.0,0.0,3.28437923803833,314.2131042480469,29.380956649780277,1.0,0.0,0.0,10.694447699353475,
+B,ADD-r321-003,ADD-r321-003#v0,f087,1,1.663638278787508,"source table: TNO range present, main-belt none",61373.69154779578,61373.69154779578,491.3306274414063,75.95308685302734,1.0,0.0,0.0,6.468869769469058,469.88580322265625,151.92857360839844,1.0,0.0,0.0,3.092807311110578,460.15747070312506,39.731231689453125,1.0,2.046898578129663e-30,0.0,11.581756999123598,
+B,ADD-r321-003,ADD-r321-003#v0,f106,1,1.663638278787508,"source table: TNO range present, main-belt none",61373.866951053926,61373.866951053926,698.0281372070312,85.0408935546875,1.0,0.0,0.0,8.208146787147154,731.100830078125,169.3193817138672,1.0,0.0,0.0,4.317880343513256,702.9390258789062,48.82071304321289,1.0,0.0,0.0,14.398376878615245,
+B,ADD-r321-003,ADD-r321-003#v0,f129,1,1.663638278787508,"source table: TNO range present, main-belt none",61373.90318670209,61373.90318670209,436.1473693847656,77.28108978271484,1.0,0.0,0.0,5.643649314613016,353.2393493652344,154.7900848388672,1.0,0.0,0.0,2.2820541104615852,649.9889526367188,47.24848175048828,1.0,0.0,0.0,13.756821987830362,
+B,ADD-r321-003,ADD-r321-003#v0,f158,1,1.663638278787508,"source table: TNO range present, main-belt none",61373.58630651103,61373.58630651103,432.9050598144531,75.66804504394531,1.0,0.0,0.0,5.721108026023895,402.3866882324219,151.73204040527344,1.0,0.0,0.0,2.651955955760264,471.3770446777344,46.998661041259766,1.0,0.0,0.0,10.029584550587858,
+B,ADD-r321-003,ADD-r321-003#v0,f184,1,1.663638278787508,"source table: TNO range present, main-belt none",61373.654778224,61373.654778224,484.13720703125,98.18669128417967,1.0,0.0,0.0,4.9307823769111625,341.9819030761719,195.83822631835935,1.0,0.0,0.0,1.7462469381245205,549.8900146484375,71.3686752319336,1.0,0.0,0.0,7.704921141683062,
+B,ADD-r321-004,ADD-r321-004#v0,f062,1,1.204137144239048,"source table: TNO range present, main-belt none",61373.79895647058,61373.79895647058,220.33247375488278,57.11384201049805,1.0,2.4763819996017893e-31,0.0,3.8577771342082654,196.4650421142578,114.8010787963867,1.0,0.0,0.0,1.7113518807842547,219.89784240722656,28.96829414367676,1.0,0.0,0.0,7.590983484100881,
+B,ADD-r321-004,ADD-r321-004#v0,f087,1,1.204137144239048,"source table: TNO range present, main-belt none",61373.69348934092,61373.69348934092,58.62600326538086,70.26669311523438,1.0,0.0,0.0,0.8343355958026475,-122.9829330444336,143.29823303222656,1.0,0.0,0.0,-0.8582306316141091,245.4584045410156,37.0429801940918,1.0,0.0,0.0,6.6263136295973615,
+B,ADD-r321-004,ADD-r321-004#v0,f106,1,1.204137144239048,"source table: TNO range present, main-belt none",61373.86893054467,61373.86893054467,347.7020568847656,81.56317901611328,1.0,0.0,0.0,4.262978234530008,236.5695037841797,163.53921508789062,1.0,0.0,0.0,1.4465613257165293,328.80828857421875,43.89810180664063,1.0,0.0,0.0,7.4902621079729395,
+B,ADD-r321-004,ADD-r321-004#v0,f129,1,1.204137144239048,"source table: TNO range present, main-belt none",61373.905167084034,61373.905167084034,252.26556396484375,73.64505004882812,1.0,1.489406575792821e-31,0.0,3.425424570932964,175.1238098144531,148.75877380371094,1.0,3.650355911837662e-32,0.0,1.177233485707076,259.4247741699219,40.22908401489258,1.0,0.0,0.0,6.448687076093612,
+B,ADD-r321-004,ADD-r321-004#v0,f158,1,1.204137144239048,"source table: TNO range present, main-belt none",61373.58828328765,61373.58828328765,67.36093139648438,72.0618667602539,1.0,0.0,0.0,0.9347652846767167,-204.6994171142578,146.0688934326172,1.0,0.0,0.0,-1.4013895245169867,253.79544067382807,44.14346694946289,1.0,0.0,0.0,5.749331853893186,
+B,ADD-r321-005,ADD-r321-005#v0,f062,1,2.9672954171811514,"source table: TNO range present, main-belt none",61373.79697788841,61373.79697788841,173.74745178222656,57.97780227661133,1.0,0.0,0.0,2.9967926509749327,305.8656616210937,117.40895080566406,1.0,0.0,0.0,2.605130695081027,250.77639770507807,28.264360427856445,1.0,0.0,0.0,8.872530420250405,
+B,ADD-r321-005,ADD-r321-005#v0,f087,1,2.9672954171811514,"source table: TNO range present, main-belt none",61373.69154779578,61373.69154779578,418.4742126464844,75.21159362792969,1.0,0.0,0.0,5.563958858745479,408.9987487792968,149.41656494140625,1.0,1.4473144092125777e-31,0.0,2.737305257550833,383.0332946777343,38.58737564086914,1.0,2.1700507762357473e-30,0.0,9.926388833555484,
+B,ADD-r321-005,ADD-r321-005#v0,f106,1,2.9672954171811514,"source table: TNO range present, main-belt none",61373.866951053926,61373.866951053926,274.7001342773437,82.49246978759766,1.0,0.0,0.0,3.3300025442885155,4.143045425415039,169.3971710205078,1.0,0.0,0.0,0.024457583325954525,424.4582824707031,48.181243896484375,1.0,0.0,0.0,8.809616525937688,
+B,ADD-r321-005,ADD-r321-005#v0,f129,1,2.9672954171811514,"source table: TNO range present, main-belt none",61373.90318670209,61373.90318670209,209.37705993652344,75.65361785888672,1.0,0.0,0.0,2.767574980050062,434.64361572265625,153.01080322265625,1.0,0.0,0.0,2.840607372606085,436.488525390625,44.61993789672852,1.0,0.0,0.0,9.782365148083898,
+B,ADD-r321-005,ADD-r321-005#v0,f158,1,2.9672954171811514,"source table: TNO range present, main-belt none",61373.58630651103,61373.58630651103,231.85580444335935,73.98713684082031,1.0,0.0,0.0,3.133731271993748,430.6069946289063,149.7374725341797,1.0,0.0,0.0,2.8757463802563796,470.3960571289063,45.62798309326172,1.0,0.0,0.0,10.309376510625862,
+B,ADD-r322-004,ADD-r322-004#v0,f106,2,1.564215403918418,"source table: TNO range present, main-belt none",61373.86158726342,61373.863602888414,406.51706051529044,48.75367965842617,2.0,3.5013087535585483,1.0,8.338182130321142,707.6919403435726,104.06932849519683,2.0,2.7511073269762205,1.0,6.800197047261961,357.4919058557293,29.569985187333852,2.0,0.3684200737251576,1.0,12.089688364431751,
+B,ADD-r322-004,ADD-r322-004#v0,f129,2,1.564215403918418,"source table: TNO range present, main-belt none",61373.90851435256,61373.91049383751,307.32360882616376,49.62695919354292,2.0,0.13559669037824482,1.0,6.192674582934155,488.1042162601922,100.64745610191767,2.0,1.2712581227645385,1.0,4.84964285402234,281.0624428739959,28.766091536982774,2.0,0.1360555163814412,1.0,9.770616300537437,
+B,ADD-r322-004,ADD-r322-004#v0,f158,1,1.564215403918418,"source table: TNO range present, main-belt none",61373.59360913834,61373.59360913834,288.8998718261719,70.41069793701172,1.0,0.0,0.0,4.103067861713529,33.14667510986328,141.1205291748047,1.0,0.0,0.0,0.23488202108996348,241.43936157226562,42.04447555541992,1.0,4.5696455093565855e-31,0.0,5.742475280825375,
+B,ADD-r324-001,ADD-r324-001#v0,f062,1,2.19845897495353,"source table: TNO range present, main-belt none",61373.81033902267,61373.81033902267,202.73350524902344,51.78632736206055,1.0,0.0,0.0,3.914807548170506,146.4318389892578,102.8390884399414,1.0,0.0,0.0,1.4238928136238276,340.3402709960937,27.87240982055664,1.0,0.0,0.0,12.210651077076362,
+B,ADD-r324-001,ADD-r324-001#v0,f087,1,2.19845897495353,"source table: TNO range present, main-belt none",61373.7045430562,61373.7045430562,553.0075073242188,67.2789077758789,1.0,0.0,0.0,8.219626709256495,460.416748046875,132.31715393066406,1.0,0.0,0.0,3.4796451886211175,640.236572265625,41.45797348022461,1.0,0.0,0.0,15.44302623887337,
+B,ADD-r324-001,ADD-r324-001#v0,f106,1,2.19845897495353,"source table: TNO range present, main-belt none",61373.858236389584,61373.858236389584,772.6859741210938,75.26223754882812,1.0,0.0,0.0,10.266582542404427,823.9287109375,148.9272918701172,1.0,0.0,0.0,5.5324225707136785,798.867919921875,46.13194274902344,1.0,0.0,0.0,17.317023136615813,
+B,ADD-r324-001,ADD-r324-001#v0,f129,1,2.19845897495353,"source table: TNO range present, main-belt none",61373.9158196882,61373.9158196882,574.51220703125,68.60894012451172,1.0,0.0,0.0,8.373722229036384,242.6018524169922,135.18727111816406,1.0,0.0,0.0,1.794561354855218,794.1165161132812,45.20476531982422,1.0,0.0,0.0,17.567097417604053,
+B,ADD-r324-001,ADD-r324-001#v0,f158,1,2.19845897495353,"source table: TNO range present, main-belt none",61373.59911747747,61373.59911747747,475.1940307617188,58.59992599487305,1.0,0.0,0.0,8.10912339382978,462.38079833984375,119.64070892333986,1.0,0.0,0.0,3.864744721933365,758.5578002929688,47.12199020385742,1.0,0.0,0.0,16.097745384083396,
+B,ADD-r324-001,ADD-r324-001#v0,f184,1,2.19845897495353,"source table: TNO range present, main-belt none",61373.64606806776,61373.64606806776,543.0469970703125,88.32335662841797,1.0,0.0,0.0,6.148396277045336,364.0029296875,175.87442016601562,1.0,0.0,0.0,2.069675222490579,693.9598999023438,69.3261947631836,1.0,0.0,0.0,10.01006765585349,
+
+### locus_per_visit.csv
+tier,object,visit,filt_a,filt_b,pairkind,class_label,rate_arcsec_h,mover_aper04_colour,mover_aper04_err,mover_aper08_colour,mover_psf_colour,mover_psf_err,locus_n,locus_median,locus_mad_sig,locus_p16,locus_p84,locus_p1,locus_p99,locus08_n,locus08_median,locus08_mad_sig,locuspsf_n,locuspsf_median,locuspsf_mad_sig,z_aper04,pct_aper04,z_psf,pct_psf,z_aper08,pct_aper08,mover_a_flux,mover_b_flux
+A,CT1,CT1#v0,f062,f158,headline,published distant-object candidate (PR406),1.0310028064159007,0.415585157887616,0.1701116911402602,0.3983137467925846,0.5356536980428864,0.0875335357980003,178,0.5419420426053779,0.49103361831232645,0.16133090928776334,1.0828639823354735,-0.25423946995437824,1.309319119343944,177,0.5517019724566014,0.5950151629063495,178,0.5855679050281597,0.6375299489468851,-0.24315052385218383,0.42696629213483145,-0.07756541540269082,0.46629213483146065,-0.22356607306234305,0.4044943820224719,519.7879093975525,762.1847174037317
+A,CT1,CT1#v1,f062,f158,headline,published distant-object candidate (PR406),1.0310028064159007,0.8765281375786647,0.2367693492490501,,0.589196101639582,0.0617881666469647,597,0.30497752501722286,0.3009169533027488,0.10292764382795017,1.0250622104694018,-0.3515142096738385,1.5940371914249616,592,0.3920843718679672,0.5552468943187711,597,0.18564167366264306,0.3951744202206719,1.4926974994825104,0.7872696817420436,1.0089472394300325,0.6850921273031826,,,459.7971963921627,1030.8075097691833
+A,MOV-1020-A,MOV-1020-A#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",2.101466851636815,0.7973797136315564,0.1785884813685143,0.3114582233061235,0.7699945468495721,0.0860786509162172,1021,0.4599616213031124,0.30304616819710417,0.2031988159958297,0.832249453552028,-0.13359761297639083,1.5392839128090094,1010,0.472785470818587,0.4267604539381753,1021,0.46229280684786983,0.31677401702846303,0.959244703875969,0.8129285014691479,0.9373690453186244,0.801175318315377,-0.3147700840461055,0.2987267384916748,255.32356053825703,532.1606739845965
+A,MOV-1020-A,MOV-1020-A#v0,f062,f158,headline,"source table: TNO range present, main-belt none",2.101466851636815,0.7670538072279615,0.1801771733032623,0.3145930804212968,0.7751863583506834,0.0889511142005732,522,0.7848617189340674,0.4024501902039174,0.3169014660951935,1.161677658358217,-0.13764195433256404,1.537451043210267,516,0.766455230854882,0.5055538599323741,522,0.8139907469097077,0.4060767191256012,-0.04038605104209125,0.47701149425287354,-0.09334598706846375,0.45977011494252873,-0.7789403805368058,0.1724137931034483,255.32356053825703,517.5024557322615
+A,MOV-1020-A,MOV-1020-A#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",2.101466851636815,0.1946886331006323,0.1281528309922993,0.4776159960977186,0.2341588565260638,0.0684987902384779,1580,0.27799960054231987,0.2237309235672287,0.05956898799280813,0.5055969898033035,-0.25368111303754004,0.9156495661484964,1569,0.27571561586430826,0.30839441513561183,1580,0.3040069073927199,0.19008245439914087,-0.3231178889233437,0.3531645569620253,-0.34570015881931904,0.3550632911392405,0.5153369446822378,0.8189873417721519,532.1606739845965,636.675636013313
+A,MOV-1020-A,MOV-1020-A#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",2.101466851636815,0.0571812168763616,0.1167370173048278,0.0857182905244872,-0.0656977593616464,0.0666246549033679,2054,-0.04514215228486633,0.14580926568155816,-0.20322713822539237,0.09266590544629472,-0.47905090987953647,0.369643562013478,2032,-0.04408721089889218,0.23913624170435732,2054,-0.042917245107324975,0.12482417685705767,0.5478196222836185,0.7687439143135346,-0.16100240276876565,0.4279454722492697,0.42737356427642254,0.8841285296981499,636.675636013313,671.1053756128409
+A,MOV-1020-A,MOV-1020-A#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",2.101466851636815,-0.2821957563805887,0.1232095616435631,-0.5601994295070324,-0.163269285663306,0.0722591587850535,1338,0.051771417254280666,0.13063374077850498,-0.08358305773411695,0.20395728620182257,-0.34646143286184844,0.6441172629670865,1322,0.06835779642095144,0.27407815061275786,1338,0.0538115098936562,0.08834940780227431,-1.8598049662851663,0.020179372197309416,-1.9019501641132406,0.026158445440956652,-1.7556028179469862,0.002242152466367713,671.1053756128409,517.5024557322615
+A,MOV-1020-A,MOV-1020-A#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",2.101466851636815,0.0755219458933056,0.1543643973874517,-0.2147980846014907,0.0737457428007025,0.0951810454299591,2027,0.11199063906390251,0.31393652589385856,-0.11661563200712716,0.48112742021557237,-0.3237383957235849,0.7701887241619917,2009,0.15384976549793578,0.3778948513208951,2027,0.0648417450676224,0.21192214776503107,-0.1042454180279026,0.45288603848051306,0.038327201432468136,0.519980266403552,-0.6933337943262202,0.015786877158362113,517.5024557322615,554.7805073263083
+A,MOV-1020-B,MOV-1020-B#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",2.025860560207956,0.7786140217776756,0.3029474916292552,,0.5612674999969327,0.1312803051214018,639,0.4494169949506558,0.2784169576146582,0.18523145363716623,0.7697708791572749,-0.11018497504130359,1.392674076035325,631,0.47693434460720874,0.44394319008001537,639,0.42963281371331036,0.30075940433288667,0.8000850701129858,0.8466353677621283,0.4011263267391734,0.6635367762128326,,,211.47164916992188,433.2092895507813
+A,MOV-1020-B,MOV-1020-B#v0,f062,f158,headline,"source table: TNO range present, main-belt none",2.025860560207956,0.4736246859062841,0.3389638101984268,,0.501485847977245,0.1443857179229444,240,0.4939130815511947,0.4085852102524391,0.13201286896147013,0.927040018092907,-0.1446811299948764,1.2268457927582526,236,0.5172538895608834,0.4758585052840874,240,0.43978179892583596,0.49214266430663156,-0.03821621489656945,0.4875,0.1203076264616258,0.5458333333333333,,,211.47164916992188,327.1161804199219
+A,MOV-1020-B,MOV-1020-B#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",2.025860560207956,0.3100730471096991,0.2107210610335152,0.2000067411508299,0.2389901985628436,0.1163382991427356,1101,0.2564286019740917,0.2476854991510253,0.010406755453808262,0.4927042279702243,-0.3560046003084691,0.9391693364994915,1092,0.2625578119845763,0.33805508484191404,1101,0.2810470496133328,0.20630222827421557,0.16496110111473203,0.5876475930971844,-0.17757174650323168,0.40599455040871935,-0.121660373982304,0.3405994550408719,433.2092895507813,576.4039916992188
+A,MOV-1020-B,MOV-1020-B#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",2.025860560207956,-0.1900365318228462,0.1926491998378257,-0.1889884746787799,0.0801467250694808,0.1085655189051361,1312,-0.05450029338814501,0.13994762070662606,-0.20362224430967016,0.08535739578000381,-0.4965764226764546,0.36616454825028594,1298,-0.05839281311652014,0.2523770256209844,1312,-0.046449598481216686,0.1289614158820325,-0.5692034640294235,0.18292682926829268,0.7509793869446383,0.8772865853658537,-0.29135864610543827,0.20884146341463414,576.4039916992188,483.85180664062494
+A,MOV-1020-B,MOV-1020-B#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",2.025860560207956,-0.4250258511582444,0.2604092634893131,,-0.3789185756520122,0.1275038380474135,643,0.047917206858045194,0.1487613379735641,-0.09557105103903477,0.19490539869211096,-0.6662409977129113,0.5791398130670278,635,0.04101704649459855,0.32513874745441684,643,0.04009332217915499,0.10984349775305985,-1.5769770146662758,0.02177293934681182,-2.489763454569767,0.02177293934681182,,,483.85180664062494,327.1161804199219
+A,MOV-1020-B,MOV-1020-B#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",2.025860560207956,-0.1308613064897414,0.3916671329607632,,0.0440287796837889,0.1854815287722143,870,0.14080165318143056,0.32015149946387356,-0.12598894864202506,0.4468489785156671,-0.34881686204236595,0.6718226795493497,862,0.1722598584473118,0.40311714878838967,870,0.10184739050157524,0.22721790227531222,-0.5370258340747507,0.15402298850574714,-0.19712387454741412,0.40804597701149425,,,327.1161804199219,289.97296142578125
+A,MOV-1020-C,MOV-1020-C#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",2.2729486175897646,-0.065758989960639,0.3173836055140704,,0.0694263041570409,0.1532450887823489,436,0.36113981345591345,0.23160694559943398,0.12850068611330484,0.6210919172768905,-0.13993748769291625,0.8865409239256357,427,0.37874016800824983,0.36976945905487363,436,0.3530868677187464,0.23908682307126522,-1.0865198763489066,0.02522935779816514,-0.9988632181871979,0.11467889908256881,,,289.55621337890625,272.5393981933594
+A,MOV-1020-C,MOV-1020-C#v0,f062,f158,headline,"source table: TNO range present, main-belt none",2.2729486175897646,0.4101577821793272,0.2415048576445201,0.1328262577679985,0.5537743084823037,0.1339041557024026,283,0.686588025450722,0.42178960558232426,0.26827584474070415,1.0549004524581864,-0.2625305768401358,1.3241867405124739,280,0.7214805289509543,0.5192463270050505,283,0.7317631200639259,0.4282435642866729,-0.5687442900772903,0.27208480565371024,-0.39668533309429854,0.3957597173144876,-0.8265436756646936,0.0989399293286219,289.55621337890625,422.4701232910157
+A,MOV-1020-C,MOV-1020-C#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",2.2729486175897646,0.4323610706717121,0.3170666775071379,,0.4902330218684256,0.147475728610596,579,0.3031338335285249,0.21454915832629387,0.0647776805991784,0.5021454936611662,-0.3544731760950383,0.8329544780910805,573,0.273818171962859,0.3405854097666752,579,0.3285662264077616,0.1794910871294173,0.3375533716484974,0.7478411053540587,0.695921330995276,0.8221070811744386,,,272.5393981933594,405.8576354980469
+A,MOV-1020-C,MOV-1020-C#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",2.2729486175897646,0.0093902776860594,0.2611722382455715,,0.0231583507662535,0.1244827755699717,1062,-0.05033556252242587,0.1518981777898768,-0.21550537927815522,0.08490351783117066,-0.4798700242545016,0.3348383079812647,1049,-0.08336204358937871,0.2741826482207437,1062,-0.05843600763292828,0.13169930027182922,0.19768100943493702,0.6666666666666666,0.4502504406389352,0.7570621468926554,,,405.8576354980469,409.3830261230469
+A,MOV-1020-C,MOV-1020-C#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",2.2729486175897646,0.0341654237821949,0.2260923809390568,,-0.0290433683094165,0.1261471172594675,785,0.06842820245817674,0.14255320241159875,-0.0712711009380997,0.21786779489713995,-0.3933626562526466,0.4995036487126224,777,0.0687378380198714,0.2846403459894662,785,0.056165503307937334,0.09413813265467334,-0.1281900596717884,0.3974522292993631,-0.5413488932877594,0.20127388535031848,,,409.3830261230469,422.4701232910157
+A,MOV-1020-C,MOV-1020-C#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",2.2729486175897646,-0.4095599334278973,0.3011967362661878,,0.0022526852553532,0.1609464096873919,855,0.12051960051314807,0.31263749980828365,-0.13112410767403765,0.43423817630874095,-0.3702832827979189,0.6898536748849469,846,0.12479169413559094,0.421820386053787,855,0.08520356005356945,0.21087238297397468,-1.2210389206856356,0.007017543859649123,-0.31269748690858096,0.34619883040935673,,,422.4701232910157,289.7156982421875
+A,MOV-1020-D,MOV-1020-D#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",2.2189883909927843,0.4596699602507127,0.2049790937755299,,0.357636399167296,0.1027188401334348,863,0.4177732162469299,0.2870322755640471,0.16820316422360937,0.790958874914708,-0.17638798873357445,1.3998955900712162,853,0.4349031653093027,0.413974520880265,863,0.39796321448595845,0.27197853875788397,0.11878543091756355,0.5608342989571263,-0.13870918724795953,0.43568945538818077,,,323.9869689941406,494.7610778808594
+A,MOV-1020-D,MOV-1020-D#v0,f062,f158,headline,"source table: TNO range present, main-belt none",2.2189883909927843,0.9534965106352776,0.1797222064812369,,0.6871696466405769,0.0961252092526369,505,0.885169325179133,0.5564916302044901,0.20815700865405476,1.3622266719590899,-0.38544686104847947,1.9916892464032037,502,0.9012240989934086,0.6338577399651688,505,0.9072019643733946,0.5464233764772686,0.11683992482394906,0.5485148514851486,-0.396587544939337,0.33861386138613864,,,323.9869689941406,779.697509765625
+A,MOV-1020-D,MOV-1020-D#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",2.2189883909927843,-0.0949612505173227,0.2031328515030292,,0.4627679661980796,0.1666479846434415,858,0.23342182327153801,0.25944429699680255,-0.011010186263863408,0.48187199991147167,-0.35662118569535195,0.9132584535285889,846,0.21422041284400484,0.34998368762130866,858,0.2810779806434683,0.22120006448133717,-0.9965916577496329,0.08624708624708624,0.6560401551290086,0.8321678321678322,,,494.7610778808594,453.326416015625
+A,MOV-1020-D,MOV-1020-D#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",2.2189883909927843,0.4391141581775888,0.1838676707382621,-0.1116362683378397,-0.1575680465471457,0.1617116724975442,1049,-0.04223369964202455,0.14114787313101154,-0.19735612390665042,0.09209332897784703,-0.47484594968343463,0.3782837752220127,1035,-0.03889463148155304,0.2689305971404011,1049,-0.0545586909616089,0.12871929913026314,2.0765885335491343,0.9933269780743565,-0.498384456934034,0.23546234509056244,-0.19102216273218822,0.3260247855100095,453.326416015625,679.2922973632812
+A,MOV-1020-D,MOV-1020-D#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",2.2189883909927843,0.1496736427242989,0.1288552446415805,0.4279993586676451,0.0243333278223472,0.0850887259304769,1042,0.05145716423947461,0.11519873406495774,-0.06758729376789925,0.1816926028114377,-0.4219726969858602,0.659296738514186,1038,0.05602811665771602,0.2248577496580867,1042,0.04642467539997204,0.08356387250671804,0.5682436613591537,0.7763915547024952,-0.18523643728601935,0.3915547024952015,1.1585343690071728,0.9692898272552783,679.2922973632812,779.697509765625
+A,MOV-1020-D,MOV-1020-D#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",2.2189883909927843,-0.3884253610213901,0.1819144632744693,,-0.0485112502960995,0.1151693284224432,1753,0.1671662695492635,0.36151298108381896,-0.11030813149093582,0.5300934916475563,-0.3121087101035466,0.8133261323126098,1732,0.190971498603502,0.4099459779867745,1753,0.09228399587970482,0.22048362070283506,-1.3728379795432328,0.002852253280091272,-0.566009033392006,0.2253280091272105,,,779.697509765625,545.2001953125
+A,MOV-1020-E,MOV-1020-E#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",2.553974223051934,0.2738053463028538,0.2207045784155957,,0.3052033972579187,0.0932556808218535,1062,0.04988656037942347,0.2638008158912388,-0.1996141806242233,0.34847045513949626,-0.5152113941633546,0.7694297898781512,1020,0.06742102020492789,0.37942196016707735,1062,0.1391248324355642,0.25558074994913826,0.6510219368276471,0.7664783427495292,0.6104421233296247,0.7504708097928436,,,179.07503364349978,230.4396356796529
+A,MOV-1020-E,MOV-1020-E#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",2.553974223051934,-0.0157063083980056,0.1475254018423333,0.0464583024729375,0.0654317151318654,0.0842268282759075,1332,-0.013035499428009644,0.1515155435395228,-0.18869101361875548,0.13138893145720215,-0.478026895489298,0.3649800756953453,1279,-0.007450730156717631,0.3120074956363023,1332,-0.014559064802410936,0.14868956381031753,-0.012629568411656336,0.496996996996997,0.4680886312793993,0.7154654654654654,0.12705003435378315,0.6651651651651652,230.4396356796529,227.1300814191445
+A,MOV-1020-E,MOV-1020-E#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",2.553974223051934,0.1054029674711526,0.1413607409929378,-0.182311742445613,0.0979727824235938,0.1016548175856379,1434,0.020164356522560094,0.14228766705234913,-0.12683548349887241,0.16160263093846505,-0.7058066920922939,0.3916822090924556,1384,0.03211591868395664,0.27741676867367754,1434,-0.03985190981011274,0.15055799553842858,0.4249801958192498,0.7315202231520224,0.7586837298571296,0.8207810320781032,-0.5187112900900761,0.19177126917712692,227.1300814191445,250.28558851070625
+A,MOV-1020-E,MOV-1020-E#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",2.553974223051934,-0.3234191827547601,0.169692516094872,-0.3166286215311101,-0.2128746162775407,0.116827592988687,1355,-0.019999723026236736,0.29123261039087633,-0.23607489125153064,0.3650100185135801,-0.4756651738209348,0.6551502450668801,1320,0.030755251527332217,0.3926194345681658,1355,-0.09445642108418173,0.18521661538825432,-0.9001841460517334,0.06568265682656826,-0.5407624869366776,0.23025830258302582,-0.5991906071462061,0.07749077490774908,250.28558851070625,185.80960944093576
+A,MOV-1020-F,MOV-1020-F#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",3.029182826153001,0.5105047425829977,0.1277048263184788,0.6861771642715357,0.4963155681006017,0.1171081954236409,1615,0.5575091906591113,0.31269556079261523,0.30178816927045976,0.9171169897320807,0.020008857809386472,1.7677999345300845,1584,0.6042736729575064,0.4106425516145498,1615,0.5494990752479265,0.358881828459773,-0.13916204694644232,0.4501547987616099,-0.14088136374877616,0.4452012383900929,0.18213875725222683,0.6142414860681115,229.915015322352,367.9334156679025
+A,MOV-1020-F,MOV-1020-F#v0,f062,f158,headline,"source table: TNO range present, main-belt none",3.029182826153001,1.1570015017984976,0.1739578147151609,1.3779672894424464,1.0746455467023217,0.1127822403321579,1368,0.9192417402325628,0.8322164580680487,0.162862319590387,1.511169486194088,-0.692627381671005,2.412899191719849,1335,0.9477957208204615,0.8582972549187566,1368,1.0006047396152729,0.9251261141149709,0.2796504994871275,0.6432748538011696,0.07944502233325464,0.5314327485380117,0.4840421712608557,0.7149122807017544,229.915015322352,667.3719297271027
+A,MOV-1020-F,MOV-1020-F#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",3.029182826153001,0.0895107435593002,0.1666471835709423,-0.0320092925463472,0.1977615003378651,0.0975637596196737,2043,0.16802541963696083,0.33310709368967767,-0.176055195766289,0.4434523491163528,-0.4830452633303236,0.9659325152488972,1985,0.16980843080915337,0.38037289632053733,2043,0.2478110629693704,0.32113566455080167,-0.21079636374832172,0.42927068037200194,-0.1491217023279547,0.4400391581008321,-0.47908168996448625,0.2227116984826236,367.9334156679025,399.5522030470846
+A,MOV-1020-F,MOV-1020-F#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",3.029182826153001,0.1746184889509836,0.1992250524715936,0.3472913949190583,0.023518296476352,0.1223271214135714,1750,0.0003453682062509009,0.13726075757298786,-0.16958762874038052,0.12216876290949807,-0.4384618432104236,0.36665323258085997,1701,0.025294006693188046,0.2433002728738478,1750,-0.0308533810644359,0.13788289070882084,0.720338998270733,0.9142857142857143,0.29497761621035,0.6605714285714286,0.8922900642060079,0.9748571428571429,399.5522030470846,469.26798388502334
+A,MOV-1020-F,MOV-1020-F#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",3.029182826153001,0.3823675267052159,0.1797321242423965,0.3765080227981997,0.3570501817875025,0.100720318709456,2417,0.03520586448731106,0.12492258825746262,-0.10872534923731449,0.15209623015780527,-0.9737338508720407,0.36990673191172035,2354,0.05057404356734828,0.20785965082002375,2417,-0.003062926353429728,0.15421158490081383,1.5860683314654629,0.990897807199007,1.955122212954783,0.985519238725693,0.9401628330129107,0.9859329747621017,469.26798388502334,667.3719297271027
+A,MOV-1020-F,MOV-1020-F#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",3.029182826153001,-0.5778487721842178,0.1521122513174361,-0.857586674575346,-0.4295962240322199,0.0850232840861914,2453,-0.09055055315999176,0.2373081208402346,-0.24262839986793835,0.3973533892672556,-0.46845873238132824,0.6809051889866327,2399,-0.03773219930646048,0.3303346129076956,2453,-0.14248203571979573,0.16892114621165163,-1.7287767196474706,0.0040766408479412965,-1.5182237673945143,0.014675907052588666,-2.048598383273645,0.00040766408479412964,667.3719297271027,391.9479768060531
+A,MOV-1020-G,MOV-1020-G#v0,f062,f087,adjacent,"published two-visit object, source label about 52 au (PR534)",0.9961817546214988,-0.117311255628278,0.2548711449010376,,0.2407182225634455,0.09951786839989,419,0.24032231085386752,0.17624748927694214,0.06895681869791762,0.4293503608217472,-0.24230141086608692,0.6086941092452144,410,0.22549241722320956,0.4250845150271814,419,0.21586657926929492,0.2309128992237303,-1.154122264096421,0.050119331742243436,0.09883531673280815,0.5322195704057279,,,125.7295808166644,112.85296279825646
+A,MOV-1020-G,MOV-1020-G#v0,f062,f158,headline,"published two-visit object, source label about 52 au (PR534)",0.9961817546214988,0.1711213160831806,0.2200703527714795,,0.345430324689452,0.0920764391698093,556,0.2583168252938306,0.22181319515216408,0.05188515774819851,0.5428802602876658,-0.3996046410607515,0.9009883313272466,534,0.2682347951378221,0.4690707367476155,556,0.23477982864684843,0.29526484567948147,-0.27906020298668904,0.33992805755395683,0.3577581528063326,0.6348920863309353,,,125.7295808166644,147.19260587505545
+A,MOV-1020-G,MOV-1020-G#v0,f087,f106,adjacent,"published two-visit object, source label about 52 au (PR534)",0.9961817546214988,0.389856201342135,0.2273573921477096,,0.0357049764973464,0.1044723209956752,412,0.07877595142129179,0.20092134889537097,-0.09426105612391844,0.3056867307869265,-0.3018956504610437,0.5378666570318086,397,0.06233908377062068,0.4236206970611455,412,0.14843053548054186,0.21423288097039,1.0252626406193661,0.9174757281553398,-0.4729435039642488,0.30097087378640774,,,112.85296279825646,161.60524274214328
+A,MOV-1020-G,MOV-1020-G#v0,f106,f129,adjacent,"published two-visit object, source label about 52 au (PR534)",0.9961817546214988,0.0946731141937396,0.1931921911207685,,0.1529005058679045,0.0916413710974645,870,0.006739631914612939,0.1721722063499357,-0.17243001871497027,0.18318830816219364,-0.4523706644604697,0.5198805496523923,832,-0.013753969878425027,0.33557630627406704,870,0.016824190122963774,0.17464496176008393,0.339801662689632,0.6942528735632184,0.6899431449199376,0.7931034482758621,,,161.60524274214328,176.3293845092405
+A,MOV-1020-G,MOV-1020-G#v0,f129,f158,adjacent,"published two-visit object, source label about 52 au (PR534)",0.9961817546214988,-0.1960967438244159,0.1947377996310698,,-0.0838933802392443,0.0868442235950087,960,0.02677605890719855,0.1899361590326708,-0.14092093344255888,0.22570611661305925,-0.664913360375079,0.5369839079516292,922,0.0280542932635049,0.371672034041508,960,-0.008772032477665614,0.18464037192051141,-0.819304715881419,0.10104166666666667,-0.368162350919691,0.334375,,,176.3293845092405,147.19260587505545
+A,MOV-1020-G,MOV-1020-G#v1,f062,f087,adjacent,"published two-visit object, source label about 52 au (PR534)",0.9961817546214988,0.5134053214924443,0.2520976802830021,,0.2869022849622873,0.0914980114856844,843,0.2516632433017056,0.2670786248367183,0.025930303334123776,0.5468359469316241,-0.24980821714560017,0.9409194556203296,810,0.25957548308724776,0.386860597089276,843,0.21998580351283514,0.252066247462455,0.7126773462372108,0.7995255041518387,0.249540263505387,0.597864768683274,,,124.06573938364537,199.0737496677937
+A,MOV-1020-G,MOV-1020-G#v1,f062,f158,headline,"published two-visit object, source label about 52 au (PR534)",0.9961817546214988,1.0545862928622038,0.2657237820244162,,0.5306836002274712,0.1253251766962294,728,0.3202897828908553,0.41617565551891406,0.021116300347922508,0.9389002511536392,-0.2857814457840285,1.5639688398155214,697,0.38864692857436534,0.5841526021365693,728,0.3437171794231587,0.5088328092908403,1.48711496813168,0.8914835164835165,0.35677936227798884,0.6291208791208791,,,124.06573938364537,327.70750330988693
+A,MOV-1020-G,MOV-1020-G#v1,f087,f106,adjacent,"published two-visit object, source label about 52 au (PR534)",0.9961817546214988,0.2802210176893961,0.2114452773795582,0.1299049195374565,0.1648498181195027,0.1008003667401594,1042,0.03528308453346271,0.24725289134475298,-0.1805416816638426,0.29376348429876814,-0.483237873363583,0.6753205456397807,993,0.03533471798863637,0.40888271843876384,1042,0.10867190162675476,0.234539618406989,0.7528782971486001,0.8157389635316699,0.22006109957022768,0.5863723608445297,0.20681078568171782,0.5287907869481766,199.0737496677937,257.6928708245697
+A,MOV-1020-G,MOV-1020-G#v1,f106,f129,adjacent,"published two-visit object, source label about 52 au (PR534)",0.9961817546214988,-0.1029451782512151,0.2157926510769299,0.1827465096819905,-0.0631827931859169,0.1165405986081675,1089,-0.034481289798043074,0.17596462783149316,-0.2239488683647491,0.14767006176644132,-0.4983117243473562,0.5456349338452803,1053,-0.0401591343718189,0.32055506267673795,1089,-0.016094313675631484,0.18852381467085122,-0.2458819324722176,0.34710743801652894,-0.21245770819278972,0.4251606978879706,0.6389050454900705,0.8668503213957759,257.6928708245697,234.38204138353856
+A,MOV-1020-G,MOV-1020-G#v1,f129,f158,adjacent,"published two-visit object, source label about 52 au (PR534)",0.9961817546214988,0.3639051319315785,0.2162998032546145,0.3122185121086601,0.1421142903315979,0.134850640733539,1388,0.0613351642047385,0.16931148985664962,-0.10438071035119566,0.2641050228194431,-0.844536995810152,0.7248721480934974,1345,0.06736245259335108,0.32652353526220235,1388,0.0166490407982931,0.1884687016336976,1.1015151701684116,0.9121037463976945,0.541396570851464,0.7435158501440923,0.6365545395095751,0.899135446685879,234.38204138353856,327.70750330988693
+A,MOV-1049-A,MOV-1049-A#v0,f062,f158,headline,"source table: TNO none, main-belt none (centaur range 8.36-16.4)",1.3213414271834685,0.3379154369456564,0.2006935498919667,0.1203312831785853,0.4552402541635472,0.1045412039011469,437,0.23733953649013556,0.1752098968461579,0.0645385357837146,0.48185913539336217,-0.461862954307487,1.1462918637599688,432,0.24930040799518083,0.39263231240963037,437,0.0895651695983338,0.22231723509556833,0.3775173522306366,0.7093821510297483,1.4884799946261233,0.8466819221967964,-0.22779329700688825,0.5606407322654462,452.6490823940582,617.9136926843946
+A,MOV-1049-B,MOV-1049-B#v0,f062,f158,headline,"source table: TNO range present, main-belt none",1.3638972041795936,0.5838864364450698,0.2053928588410705,,0.550009355028392,0.1026771419426561,62,0.5739493227508718,0.2833619231167217,0.26444846237648945,0.7646533435271102,0.08653688821965828,0.8649541030840999,62,0.5955050867170735,0.303344682951912,62,0.5839063894863448,0.2963917554496663,0.028394047519418732,0.532258064516129,-0.10806492338440152,0.43548387096774194,,,268.8261849887971,460.2842807003315
+A,SH-R1020-007,SH-R1020-007#v0,f129,f158,adjacent,KBO candidate parent entry; PR591 binary follow-up (blended total),2.410218845840612,-0.2491939678575796,0.0948258428836166,-0.4707861134689703,-0.0521984669970308,0.0314125099052077,1522,0.030000015917219975,0.14789475399028096,-0.13170663062134466,0.20937601383881393,-1.0636146800167385,0.8722097111142517,1476,0.03468044276060388,0.2575007615206065,1522,0.021555774659170655,0.13061005789252106,-1.5891845381045513,0.10183968462549277,-0.5490346301047684,0.28777923784494086,-1.6497279942450211,0.0873850197109067,1345.2459605412078,1069.3604295445562
+A,SH-R1020-007,SH-R1020-007#v0,f158,f184,adjacent,KBO candidate parent entry; PR591 binary follow-up (blended total),2.410218845840612,-0.1704368930392838,0.1029034935144071,-0.2361556590349546,-0.1911542893452105,0.0472738956621836,2282,0.08176404756055827,0.2590476274510565,-0.15727089880368444,0.33460578813571085,-0.37941788229993106,0.6772083784152548,2220,0.11503362689161784,0.34171156396764474,2282,0.04945534492787131,0.2262544538306625,-0.9047960982204526,0.13628396143733568,-1.0409673144469522,0.07142857142857142,-0.8755411526975642,0.03549517966695881,1069.3604295445562,914.006643167503
+B,ADD-r141-004,ADD-r141-004#v0,f062,f087,adjacent,no orbit range in candidates_final (see movers_r141 link note),2.299491889203866,0.0215168030326539,0.2402455131374694,,0.2185180434239191,0.1277508135697861,545,0.27897573679105325,0.1929182317064763,0.09376948361057788,0.47414312692823835,-0.1702384580804617,0.7440020127491194,527,0.2605465349243842,0.4047504398525052,545,0.2577693641972601,0.246965323613994,-0.8355914486031513,0.08440366972477065,-0.14116610226428836,0.44770642201834865,,,128.57901046924138,131.15256853213083
+B,ADD-r141-004,ADD-r141-004#v0,f087,f106,adjacent,no orbit range in candidates_final (see movers_r141 link note),2.299491889203866,0.2397670814083662,0.2204791676636619,,0.0803125103777109,0.1165905798000398,546,0.04050099686702713,0.2082494841395481,-0.17246364071367787,0.26157809998338116,-0.378539190577349,0.5340288136158048,527,0.011219459739394326,0.40883760429222177,546,0.1186503832556351,0.22711956983709378,0.6570361356598996,0.8223443223443223,-0.15016957607672582,0.4340659340659341,,,131.15256853213083,163.56245968146644
+B,ADD-r141-004,ADD-r141-004#v0,f106,f129,adjacent,no orbit range in candidates_final (see movers_r141 link note),2.299491889203866,-0.1090894199383243,0.2094505776741521,,0.0026786375433245,0.1643801479771216,742,-0.016380438387466667,0.166110440159608,-0.19754235115444502,0.1553333124363852,-0.4566297746877587,0.4388566196017487,709,-0.03349535754763394,0.33650648704467845,742,-0.0062770938649611505,0.17806744865407662,-0.3468035623073286,0.29110512129380056,0.036955179346409406,0.5148247978436657,,,163.56245968146644,147.92714143163414
+B,ADD-r141-020,ADD-r141-020#v0,f087,f106,adjacent,no orbit range in candidates_final (see movers_r141 link note),1.6826522438717446,0.6625673869397188,0.2698896992718878,,0.1882848723082342,0.126485024782898,489,0.05004470819971286,0.21354612819948252,-0.14601277570358756,0.31111162978488455,-0.36628398391870864,0.7219332477926618,468,0.06510534524729433,0.3692333769896471,489,0.14834147363928551,0.22329145866712627,1.7797892372655064,0.9815950920245399,0.15564754415898552,0.5603271983640081,,,121.32335387649204,223.342494410462
+B,ADD-r141-020,ADD-r141-020#v0,f106,f129,adjacent,no orbit range in candidates_final (see movers_r141 link note),1.6826522438717446,-0.2874656230416483,0.2126932428987532,0.1374354612016561,0.0477554673453098,0.1174337016474499,875,-0.024039510024036023,0.17901247551635924,-0.22376093120270454,0.15477718574681207,-0.5025048830123705,0.45741850267436784,840,-0.04995642023127515,0.3304524329280337,875,-0.01120822242185175,0.19000751445604783,-0.9475766697167528,0.09257142857142857,0.26397484128221965,0.6308571428571429,0.4182095723789531,0.8022857142857143,223.342494410462,171.38985566806736
+B,ADD-r141-020,ADD-r141-020#v0,f129,f158,adjacent,no orbit range in candidates_final (see movers_r141 link note),1.6826522438717446,0.3179067629649308,0.2080073688826135,-0.3228645472859864,-0.0231822561311137,0.1193772207300713,1000,0.04087304458683086,0.18177636947804382,-0.12735623430301127,0.24839404848781305,-0.6602569114828096,0.6241895983327622,964,0.03251394677818327,0.3571725583155561,1000,-0.0025026230689229783,0.18621746988498736,1.0028655624041025,0.894,-0.09348989825983679,0.449,-0.729477263936375,0.063,171.38985566806736,229.6930307617966
+B,ADD-r155-003,ADD-r155-003#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",2.1340930066716743,-0.1695834109093661,0.3065768343689558,,0.3478071597848801,0.1211610226991029,284,0.297182744047238,0.1690512306089203,0.11245120323186061,0.45680077585417356,-0.2399151621836218,0.6033764571533957,270,0.28284689750149616,0.36869148915776456,284,0.2951137480090402,0.2521968204327197,-1.3332493660692148,0.014084507042253521,0.18833106040534134,0.5915492957746479,,,180.53479944127807,154.42853926163738
+B,ADD-r155-003,ADD-r155-003#v0,f062,f158,headline,"source table: TNO range present, main-belt none",2.1340930066716743,0.3152516552548917,0.2368308953102451,,0.6937434803659898,0.1125631630738104,385,0.2958979579815001,0.27447326675607,0.055518699317201,0.7318086700550662,-0.2685969825439019,1.0560090191385425,369,0.31513734506468716,0.5294671928319661,385,0.3368447204939343,0.30995525110671474,0.05338581341400255,0.5246753246753246,1.0822932160186762,0.7922077922077922,,,180.53479944127807,241.35793971175175
+B,ADD-r155-003,ADD-r155-003#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",2.1340930066716743,0.5804831816928284,0.2982216198287248,,0.2146708489754848,0.1144944566114526,333,0.136925427663597,0.22365915511154827,-0.052137621282578865,0.3727892910128642,-0.2439465201077041,0.6805715752821769,318,0.176092691048024,0.3659871261050956,333,0.2225324003072632,0.2075718415429195,1.1898876933898825,0.960960960960961,-0.03316341331172072,0.48348348348348347,,,154.42853926163738,263.58508752040603
+B,ADD-r155-003,ADD-r155-003#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",2.1340930066716743,-0.1806590131216402,0.2368319132915917,,0.0729247217163945,0.1049556055044967,668,-0.006064438231286825,0.1870492932914718,-0.2071763829812183,0.1668089561687231,-0.4789584921508189,0.42641926196329866,642,-0.011421691685636599,0.31115408318225307,668,0.02345481455336187,0.16886280473239426,-0.5785313253164791,0.18413173652694612,0.2488146213583347,0.6272455089820359,,,263.58508752040603,223.18100602586583
+B,ADD-r155-003,ADD-r155-003#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",2.1340930066716743,0.0850108975930697,0.2453124889108931,,0.0583407498892305,0.1044629002714135,718,0.03099461446500357,0.1561211036147753,-0.12869233224216572,0.1939124290062895,-0.44101298258775457,0.49544391862801557,694,0.03221019087468424,0.3186386407770653,718,0.012484513052743142,0.13936903673037523,0.1857644956974528,0.6420612813370473,0.2632798589931662,0.6086350974930362,,,223.18100602586583,241.35793971175175
+B,ADD-r155-003,ADD-r155-003#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",2.1340930066716743,0.3108423507284319,0.212245463428066,,-0.061518502170145,0.1223474099325839,1334,0.11917577626101203,0.2636095935575891,-0.10857742888308733,0.3909661538667383,-0.3509720192832794,0.721184555351976,1295,0.1781689053678888,0.3879009252987654,1334,0.06588742529062525,0.202690087149646,0.5663322459904983,0.7503748125937032,-0.5381377475490285,0.25487256371814093,,,241.35793971175175,321.36496627924583
+B,ADD-r156-046,ADD-r156-046#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",1.6973315583297988,0.5433656872676517,0.201161337762011,0.2575286462910403,0.5922627097180295,0.113084317276341,865,0.44642122753321684,0.2790781484415897,0.20089757408838005,0.748029260716121,-0.12718469267120572,1.4678447586764196,838,0.4623534615187338,0.4084865194093663,865,0.439075575372623,0.30748975706494475,0.2817980296251093,0.6150289017341041,0.46756879068639584,0.6936416184971098,-0.36585833561851266,0.27630057803468205,313.8828125,517.7424926757812
+B,ADD-r156-046,ADD-r156-046#v0,f062,f158,headline,"source table: TNO range present, main-belt none",1.6973315583297988,0.4298003792797364,0.2122419535507055,0.2723568394334194,0.6514223834307595,0.1173874149544958,503,0.3224525105347969,0.3748972872191837,0.022444901153173366,0.9415124701214613,-0.7338793052049998,1.4592553508626276,483,0.3716603099319592,0.625330503881182,503,0.33707797177313864,0.3957455859659386,0.24917859448223179,0.6123260437375746,0.7615143967970204,0.6779324055666004,-0.1352245987857721,0.40159045725646125,313.8828125,466.32391357421886
+B,ADD-r156-046,ADD-r156-046#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",1.6973315583297988,-0.1505661157649123,0.1909828292139693,-0.0769661845185182,-0.0506243748826837,0.1050743749153985,900,0.044735657002050844,0.28660942804744055,-0.2250492863539705,0.3191238925491929,-0.49750059771178246,0.7766172236852975,874,0.027168658658750358,0.3723362860145528,900,0.14563610645177927,0.2462871165294741,-0.5670590869147266,0.24555555555555555,-0.732958584647628,0.25333333333333335,-0.18952508911818716,0.2222222222222222,517.7424926757812,450.6997985839844
+B,ADD-r156-046,ADD-r156-046#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",1.6973315583297988,0.1004686842712471,0.1982123971116528,0.3624689839973334,0.0992297507792391,0.1068518354841857,875,0.025584380482454632,0.16666708560419877,-0.183432653351502,0.19000265312606354,-0.4815058859763573,0.49560432550316325,856,0.002600852216593546,0.29092589865355245,875,0.051092997630065196,0.14229443862009822,0.28916076276913494,0.6742857142857143,0.27051222492081717,0.6525714285714286,0.7666347531589733,0.9257142857142857,450.6997985839844,494.3958740234375
+B,ADD-r156-046,ADD-r156-046#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",1.6973315583297988,-0.0634678764942498,0.19452310887905,-0.2706746063364362,0.0105542978161744,0.1087339392750943,897,0.01719895035652311,0.1563287559318906,-0.12949296186701606,0.19999738040301968,-0.951379201537258,0.6525142545618252,869,0.012549401417310752,0.2669485898701331,897,0.008238066663748624,0.13924773089825615,-0.32324210377985196,0.2898550724637681,0.013110345637524565,0.5039018952062431,-0.6421589625616556,0.09364548494983277,494.3958740234375,466.32391357421886
+B,ADD-r156-046,ADD-r156-046#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",1.6973315583297988,-0.3804957748006352,0.258002322312695,,-0.201032390290251,0.1457354094920551,1099,0.08388135749031576,0.26307022405305536,-0.16185732093862062,0.3597864838343248,-0.43926900979621153,0.6566656455452304,1062,0.11752855944044877,0.3584565491387442,1099,0.03258202206911828,0.20150520254910478,-1.2602801362269773,0.020018198362147407,-0.9394070369278282,0.08462238398544131,,,466.32391357421886,328.4652099609375
+B,ADD-r229-003,ADD-r229-003#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",2.919212865325993,-0.1064190791350034,0.2598883646987928,0.4866409336101435,0.325571483284593,0.2026637389875319,862,0.4326842117283065,0.20519538414361635,0.2517785953615454,0.6774577465761153,-0.04282519209869161,1.1590215020567682,831,0.43046569113002375,0.38257595542480366,862,0.417405640940114,0.23397498163583874,-1.628071195452251,0.00580046403712297,-0.29667655482732125,0.3294663573085847,0.10268887273438095,0.6183294663573086,282.0333251953125,255.7012176513672
+B,ADD-r229-003,ADD-r229-003#v0,f062,f158,headline,"source table: TNO range present, main-belt none",2.919212865325993,-0.1611173998334264,0.1867364113204747,-0.4924498423542964,0.2971769145900192,0.1661257303131196,142,0.25059559099211365,0.2506438655588673,0.05282064587574624,0.5710976466554725,-0.1977248813904542,1.1649939666227078,140,0.23410040388894687,0.4174928217658313,142,0.1810295843684912,0.2524863257820421,-1.3172348579608106,0.02112676056338028,0.3842924412060087,0.676056338028169,-1.2074812332247975,0.0,282.0333251953125,243.13835152818407
+B,ADD-r229-003,ADD-r229-003#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",2.919212865325993,-0.2145018584784558,0.297609545754234,,-0.031888072000305,0.1785634763571857,212,0.16845366776153956,0.19840273774967504,-0.03882022768325672,0.3403615671245899,-0.27921729035970677,0.4964942819846629,205,0.14155014422872586,0.38601445284197117,212,0.1605798275247793,0.18941914638965887,-1.070664750852662,0.02830188679245283,-0.7393619516059208,0.1320754716981132,,,255.7012176513672,209.8611521107206
+B,ADD-r229-003,ADD-r229-003#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",2.919212865325993,0.1177286756879784,0.2920870204755617,,-0.117692144111783,0.1771949475786605,966,-0.03538403249366551,0.15878636607886537,-0.1977823603913368,0.12514733447021986,-0.43195619261306384,0.3457044523617453,934,-0.005171162361931861,0.33047162368793914,966,-0.048075682811667936,0.1620968762537595,0.4605483227404618,0.8219461697722568,-0.28988382973083215,0.33747412008281574,,,209.8611521107206,233.89639223466637
+B,ADD-r229-003,ADD-r229-003#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",2.919212865325993,0.0420748620920544,0.2363293638430615,,0.1211856474175141,0.1650847272501698,1309,-0.007925212194274743,0.1372992253870344,-0.1619001057749138,0.13832202788877027,-0.48032362806588297,0.44402364408140305,1272,0.005149030507607546,0.29597904846277284,1309,-0.09223638973000124,0.16441163822112864,0.18293746577196238,0.6577540106951871,0.9160152928053606,0.8808250572956455,,,233.89639223466637,243.13835152818407
+B,ADD-r316-000,ADD-r316-000#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",2.4284715921613644,0.3869823149182942,0.3117692327470991,,0.2126382819014149,0.1377427043022551,567,0.3688980882722742,0.1833016838318027,0.17915966436171016,0.5545481964117281,-0.05444612964329358,0.8293959283328085,557,0.32677917685593616,0.40909137887622377,567,0.3405383735335188,0.23125486690007108,0.05000308469548704,0.54673721340388,-0.475166777092195,0.25220458553791886,,,184.5043565449849,263.51148668007204
+B,ADD-r316-000,ADD-r316-000#v0,f062,f158,headline,"source table: TNO range present, main-belt none",2.4284715921613644,0.228365678762213,0.4068970062211058,,0.3999688294946834,0.1766944316321012,136,0.22119430856807018,0.19199591943793345,0.06327902446931412,0.44208680503317155,-0.07868993493963067,0.7110689166808126,134,0.14214643058629295,0.4323415142484258,136,0.20120507679986002,0.21560317829838133,0.01593922758104291,0.5073529411764706,0.7130350547117175,0.7573529411764706,,,184.5043565449849,227.69468688964844
+B,ADD-r316-000,ADD-r316-000#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",2.4284715921613644,0.1435411576183394,0.290273339906757,,0.3730502918119251,0.1348097368841113,683,0.2508777951316695,0.22862583683234916,0.025492843773815187,0.47049936199104286,-0.3042467322821181,0.7418206592211233,674,0.2437517552870664,0.3808150783882204,683,0.3222200321694057,0.19946612863655053,-0.2904935604290345,0.33821376281112736,0.2111332510142311,0.5885797950219619,,,263.51148668007204,300.7571870471136
+B,ADD-r316-000,ADD-r316-000#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",2.4284715921613644,0.2365555439896723,0.248681221964514,0.2128470777588023,-0.1745453040481454,0.133380271740177,1349,-0.016293528597195444,0.16700586524346908,-0.1846222807309629,0.14347950367596268,-0.45012581074405345,0.38597599020468687,1333,-0.021363866612197878,0.3289916414657267,1349,-0.003895089610347579,0.13240758535784575,0.8440817745540128,0.9406968124536694,-0.907995700912408,0.16456634544106746,0.4916627936012634,0.9570051890289103,300.7571870471136,373.9712636688562
+B,ADD-r316-000,ADD-r316-000#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",2.4284715921613644,-0.5387133377640927,0.3653753133356209,,-0.011174440170511,0.1795399425815705,576,0.01847587526721748,0.15336615416680952,-0.1491599536900443,0.1676108678747253,-0.46742312879613684,0.34786888676643424,573,-0.0031839700125217392,0.34650806272852136,576,0.030621427413879323,0.10767138030184839,-1.406127827361791,0.005208333333333333,-0.19964522141984917,0.3767361111111111,,,373.9712636688562,227.69468688964844
+B,ADD-r318-005,ADD-r318-005#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",1.9034293269408555,0.0922298324952428,0.3024532427691397,,0.1395588996713065,0.1489459316618528,1080,0.3513443990664996,0.23012087289140531,0.1456843366450424,0.5993311092666901,-0.13638556046668532,1.036147104913287,1064,0.35034158564705165,0.38401838615502426,1080,0.32874637703099824,0.23835877107483686,-0.6818011665659632,0.10185185185185185,-0.6730997140726723,0.1814814814814815,,,332.2086181640625,361.6619567871094
+B,ADD-r318-005,ADD-r318-005#v0,f062,f158,headline,"source table: TNO range present, main-belt none",1.9034293269408555,1.000547676584858,0.2295778473682106,,0.6334468992339676,0.1302668359334275,1126,0.4254252691322673,0.5170355385750598,0.10395991372245506,1.2254319892485623,-0.4718299847552079,1.7789256728559657,1113,0.507985433473631,0.6628507885695405,1126,0.3845857594556781,0.5914589745202796,1.0166319745757981,0.7211367673179396,0.4109097701088937,0.5896980461811723,,,332.2086181640625,834.891357421875
+B,ADD-r318-005,ADD-r318-005#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",1.9034293269408555,0.7175403804018063,0.226926721540325,,0.0478577795509551,0.1216365340397657,1734,0.03691600803704637,0.14632881803305128,-0.11125719620287301,0.19380883505031044,-0.6416783271915253,0.6133308052728519,1718,0.04672421997541426,0.2919797254066691,1734,0.024437865003338874,0.12138426528582019,2.520695124201998,0.9936562860438293,0.13628768825566262,0.5870818915801614,,,431.1355285644531,834.891357421875
+B,ADD-r318-005,ADD-r318-005#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",1.9034293269408555,-0.8088456392606147,0.2986606979177102,,-0.0879974469444568,0.1643626965219465,1434,0.060115178396443175,0.2818686671084862,-0.1576369438641271,0.4214143569088098,-0.3816560901800001,0.7405481401220453,1419,0.07394213831030548,0.38256041703101007,1434,0.026873176566375393,0.17811419574780885,-2.11596944965383,0.000697350069735007,-0.4739613026310098,0.2203626220362622,,,834.891357421875,396.3617248535156
+B,ADD-r319-002,ADD-r319-002#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",1.8143958033044745,0.7006988848293639,0.2193676490615256,,0.8216793669046316,0.1306509644561169,1653,0.4398350077042663,0.3060135864967274,0.20197595712416974,0.8614143933476697,-0.08495530727147786,1.601448719064936,1635,0.4993926410338322,0.41467660736132483,1653,0.4082454305227925,0.30885273788390805,0.69283076756163,0.7447065940713854,1.232842748156651,0.8209316394434362,,,355.5569763183594,677.9360961914062
+B,ADD-r319-002,ADD-r319-002#v0,f062,f158,headline,"source table: TNO range present, main-belt none",1.8143958033044745,0.6318058515141339,0.2230106490214685,,0.917494594686094,0.1281984576903072,979,0.3097143903820542,0.3149897890396421,0.09067703379829564,1.026654518874089,-0.5299883751554045,1.5281887980894235,965,0.35004315076314524,0.5436135224075946,979,0.23570699501900788,0.3786138785264973,0.8345561853037889,0.7191011235955056,1.7056243456419995,0.8008171603677222,,,355.5569763183594,636.2554931640625
+B,ADD-r319-002,ADD-r319-002#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",1.8143958033044745,0.2689314493507545,0.1628685462636947,0.3890144634754293,0.5170665109093707,0.095805437257542,2435,0.26557670215854623,0.29060786909022274,-0.020463226941290366,0.5499569563627249,-0.3547467230655538,0.9875596896731955,2412,0.2715549087998266,0.3593826274467748,2435,0.3088064763784321,0.2530126109745406,0.010070225710918281,0.5047227926078028,0.7697824542780439,0.8119096509240247,0.23098251272403025,0.6320328542094455,677.9360961914062,868.4830322265625
+B,ADD-r319-002,ADD-r319-002#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",1.8143958033044745,-0.1411498199618125,0.1539405929696267,0.0552717668887803,-0.1733705581993466,0.0817430455655983,2575,-0.03242154134214572,0.14325707336026947,-0.19507522713809616,0.09583080648823847,-0.5052646589889941,0.367173416813158,2557,-0.03728220582327419,0.24320104957775354,2575,-0.0198040843615585,0.12850078526689668,-0.5170489892361265,0.24388349514563107,-1.0083354904205186,0.19145631067961166,0.24279490122326988,0.767378640776699,868.4830322265625,762.6080932617186
+B,ADD-r319-002,ADD-r319-002#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",1.8143958033044745,-0.1966746627041719,0.1706531822077828,-0.2060412649522923,-0.2478807249285615,0.0951217214274413,2248,0.042159410041811465,0.13340080030790225,-0.10599189717517041,0.1693565048723914,-0.7998683810781896,0.5212470010272725,2231,0.04267356725807099,0.2595725457418802,2248,0.03001787103650696,0.1217629274259737,-1.10261839459058,0.07695729537366548,-1.7985418703868603,0.09830960854092527,-0.6256535129871736,0.1290035587188612,762.6080932617186,636.2554931640625
+B,ADD-r319-002,ADD-r319-002#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",1.8143958033044745,-0.0379235137123503,0.2151789610034699,,0.3621985483094352,0.1106449975840425,2114,0.06034506022118079,0.28744043534075076,-0.1288969103682042,0.4860478764875566,-0.3345237476293545,0.7873962290047494,2093,0.12052687143381176,0.3700428150976213,2114,0.02506656825151777,0.17157902370667016,-0.2736829776026849,0.34058656575212864,1.651305243954311,0.8982970671712394,,,636.2554931640625,614.4154663085938
+B,ADD-r319-004,ADD-r319-004#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",1.7959680635929949,0.817892538606402,0.2753706689696107,,0.636533527089601,0.1114241278596854,1547,0.2984723608981376,0.31336847334173507,0.005167109723120535,0.5887887133230033,-0.3574101306625147,1.0579465645760195,1529,0.32365443005753064,0.40116225614104994,1547,0.350338133902665,0.24747189848427095,1.245111507496525,0.9553975436328378,1.0545171088924126,0.8836457659987071,,,359.3026123046875,763.1631469726562
+B,ADD-r319-004,ADD-r319-004#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",1.7959680635929949,-0.103199419360712,0.1879064312613837,-0.2109726215613871,-0.0948923997775945,0.094816639436886,2367,-0.03435505759513537,0.14217521109231146,-0.19713607446918505,0.09537141924748815,-0.4870002250054321,0.3570204954802601,2350,-0.04342489574365882,0.24823573365565874,2367,-0.017434485097500427,0.13127401530969957,-0.29216851415761724,0.320659062103929,-0.47832612114653594,0.3240388677651035,-0.41146517164470847,0.1444866920152091,763.1631469726562,693.965087890625
+B,ADD-r319-004,ADD-r319-004#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",1.7959680635929949,-0.2272562338699275,0.2077081128730755,0.00513418173245,-0.3218360197705405,0.1186115652478055,2004,0.04386363728301161,0.1428971604748477,-0.10475676102488342,0.1847853684935304,-0.8110300327656893,0.5185067985645757,1990,0.04147533644112532,0.27302138301337336,2004,0.024392456638398716,0.12326461522341398,-1.0753793406832468,0.07435129740518961,-2.0239712292588012,0.06437125748502993,-0.08412579058112253,0.436626746506986,693.965087890625,562.905029296875
+B,ADD-r319-004,ADD-r319-004#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",1.7959680635929949,0.0679435641324565,0.2501152913686394,,0.1089623059620749,0.1530433525630769,1970,0.08497618201522597,0.2927525116004284,-0.11714604146650957,0.4762309972526001,-0.32582212328115034,0.8122127313580724,1958,0.13547111858650746,0.36886143527700316,1970,0.04874222116214272,0.18793464381939942,-0.04423509122989273,0.47868020304568526,0.2484666555323969,0.6091370558375635,,,562.905029296875,599.2562255859375
+B,ADD-r319-005,ADD-r319-005#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",2.5980393698733915,0.0300933629530259,0.2443751659392516,,0.4017158684354499,0.1275521263802304,1802,0.20624476098138012,0.27798892213202364,-0.04405102135773065,0.50384105230338,-0.4068295560048418,0.9011431446961516,1782,0.20498683299410014,0.37358945864614423,1802,0.26152803036735583,0.25669357935084813,-0.47591617635296574,0.25083240843507215,0.4890768581424355,0.7042175360710322,,,529.13623046875,544.0074462890625
+B,ADD-r319-005,ADD-r319-005#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",2.5980393698733915,0.1594571831608292,0.2518009503706146,,0.0479893177576641,0.1583473778568564,1741,0.11723522590093911,0.3256741699918522,-0.12113457013930698,0.4948351511758057,-0.34098380225348973,0.7947890009930949,1722,0.1684483021158006,0.3932785778886948,1741,0.0518929453940887,0.19795776063755394,0.10256408254922754,0.5393452039058013,-0.015399055338278367,0.49339460080413555,,,485.5034484863281,562.3092041015625
+B,ADD-r321-003,ADD-r321-003#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",1.663638278787508,0.3812477304094857,0.2136986525486676,0.4799623830528196,0.4600279449507694,0.1203095539471876,1829,0.23871285060795028,0.2848096747276895,-0.024653477668664922,0.5037297191938753,-0.3448064442854045,0.9782010487298286,1804,0.23960305029247966,0.3560652750142868,1829,0.29816731997190293,0.23836650371977747,0.4003036066040747,0.6960087479496992,0.6062026523931163,0.7736468015308912,0.4294543898720284,0.8053581191908147,491.3306274414063,698.0281372070312
+B,ADD-r321-003,ADD-r321-003#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",1.663638278787508,-0.5105991795381997,0.2334686321212727,,-0.0850291996983903,0.1091563447708436,1572,-0.06081868222501313,0.15992543614713767,-0.23828631429811467,0.08487401037970432,-0.518200587399078,0.3672869756168174,1550,-0.07093996478598075,0.2871550967200076,1572,-0.04767869890551664,0.14550479922962492,-1.5893825003898574,0.011450381679389313,-0.2053380089604698,0.4064885496183206,,,698.0281372070312,436.1473693847656
+B,ADD-r321-003,ADD-r321-003#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",1.663638278787508,-0.0081014887081668,0.2702336383134114,,-0.348843865230114,0.1339690429722676,1277,0.03724211206958711,0.14657287873528202,-0.10971173152495747,0.19261483925453052,-0.5731888244994373,0.4802745285474402,1261,0.04255154314999282,0.29625487172320547,1277,0.02280176931019865,0.12028634175089326,-0.14749507476701476,0.3688332028191073,-2.064172166902206,0.04150352388410337,,,436.1473693847656,432.9050598144531
+B,ADD-r321-003,ADD-r321-003#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",1.663638278787508,0.1214394963312685,0.290691377178589,,0.1672685105907956,0.1776955987556097,1461,0.14082013023735848,0.334120594778,-0.1188922273896427,0.4938300980595748,-0.34059771929486077,0.799216657077572,1441,0.17962158776878082,0.40973318411666215,1461,0.06931366279129132,0.2084788574867522,-0.04376098137693281,0.4804928131416838,0.3575871901893115,0.6379192334017796,,,432.9050598144531,484.13720703125
+B,ADD-r321-004,ADD-r321-004#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",1.204137144239048,-0.3483732238344068,0.4066115528379585,,-0.2573282732915016,0.2221673056501716,657,-0.08317716183412904,0.17981413983775896,-0.2675546113962155,0.06857565245244744,-0.525921072878538,0.25738464454648546,648,-0.10614243649490741,0.3709844982120186,657,-0.058762320655127286,0.15318499700816138,-0.596487018118907,0.0943683409436834,-0.7358133329376735,0.1263318112633181,,,347.7020568847656,252.26556396484372
+B,ADD-r321-005,ADD-r321-005#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",2.9672954171811514,-0.4570245730214903,0.3799802765730932,,0.1114962157633915,0.1647813884556227,621,0.07688048596450409,0.21986453018946656,-0.13535423133315908,0.33140752045049615,-0.38589204706171243,0.572088810275577,608,0.06347582177661706,0.42095238492652864,621,0.18080811903358282,0.26249157993175076,-1.2161706914301005,0.00644122383252818,-0.2236394596485807,0.41223832528180354,,,418.4742126464844,274.7001342773437
+B,ADD-r322-004,ADD-r322-004#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",1.564215403918418,-0.303707130543372,0.218390670244454,-0.4033292262063144,-0.2611584913472889,0.142875790067232,1137,-0.07834301331819045,0.15507112906968273,-0.2435306577068732,0.08355971972459399,-0.4911157701793833,0.27545423940258307,1125,-0.08971571676728281,0.32375629626314156,1137,-0.053502669700988145,0.13197482958825055,-0.8413940199350682,0.08970976253298153,-1.067630761269107,0.12752858399296393,-0.7383080241982948,0.03342128408091469,406.5170605152904,307.32360882616376
+B,ADD-r322-004,ADD-r322-004#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",1.564215403918418,-0.0671214379894161,0.3174281675542938,,-0.1649868564869731,0.2193082691684332,734,0.04225229262089353,0.14848649801942598,-0.10772668158739766,0.19923519159987008,-0.391100772840972,0.49792474544992393,730,0.05061136698197448,0.3601806681796261,734,0.036492013288243474,0.10539056431041878,-0.3121031395400029,0.22070844686648503,-0.8280500592077353,0.055858310626702996,,,307.32360882616376,288.8998718261719
+B,ADD-r324-001,ADD-r324-001#v0,f062,f087,adjacent,"source table: TNO range present, main-belt none",2.19845897495353,1.0895137443029357,0.3071903649044782,,0.6860678460328679,0.1133542279799355,751,0.4709151536815482,0.2725708989979553,0.24294890955218085,0.8157033782896796,-0.04402096448772151,1.4781504296863723,739,0.509884431054783,0.4632086891987193,751,0.48272601058302533,0.29628056544530845,1.506266539003834,0.9414114513981359,0.6410030268391014,0.7403462050599201,,,202.73350524902344,553.0075073242188
+B,ADD-r324-001,ADD-r324-001#v0,f062,f158,headline,"source table: TNO range present, main-belt none",2.19845897495353,0.924863617927662,0.3079686478112827,,0.8701883456428441,0.1116032502073301,333,0.7653534701606467,0.34367054705554484,0.2853367418240574,1.0678423407045885,-0.07363173036266776,1.4530929574163802,328,0.7591099643466486,0.46264923229987137,333,0.8129398072191778,0.37167174313167767,0.34565693987135526,0.6816816816816816,0.14752270999303374,0.5795795795795796,,,202.73350524902344,475.1940307617188
+B,ADD-r324-001,ADD-r324-001#v0,f087,f106,adjacent,"source table: TNO range present, main-belt none",2.19845897495353,0.3631800046747645,0.1692097613710573,0.6318463091044433,0.240336257090858,0.0942014584733017,1462,0.30047830040250934,0.22874469740463818,0.04142295416879432,0.5196345439957627,-0.2941441312623202,0.9261636174008856,1448,0.29140853937714684,0.33172756765746897,1462,0.320640860329808,0.18358228989754447,0.22037108510123518,0.6183310533515732,-0.38918501956117213,0.33036935704514364,0.6865050265529624,0.9172366621067032,553.0075073242188,772.6859741210938
+B,ADD-r324-001,ADD-r324-001#v0,f106,f129,adjacent,"source table: TNO range present, main-belt none",2.19845897495353,-0.3217594202481191,0.1673191203991094,,-0.0064768824103904,0.0880389821684608,1914,-0.05694469503522369,0.14384400669166383,-0.21180080751303376,0.08868959641572666,-0.5374350915903563,0.35898464979043765,1894,-0.058587674747974716,0.2598315578271168,1914,-0.04785074445683733,0.129767256800775,-1.2001528928003535,0.07105538140020899,0.26384157820890713,0.642110762800418,,,772.6859741210938,574.51220703125
+B,ADD-r324-001,ADD-r324-001#v0,f129,f158,adjacent,"source table: TNO range present, main-belt none",2.19845897495353,-0.2060707108019191,0.1863824451752813,,-0.0497388750704915,0.0914816785741621,1117,0.05302406955928572,0.13346542209445,-0.07651250474522168,0.20100851856860175,-0.3729874227555649,0.5359239135192746,1109,0.0638566307603718,0.2748397059201723,1117,0.05098170508001398,0.08856386712418558,-1.130228814247493,0.03849597135183527,-0.7910315625809455,0.1566696508504924,,,574.51220703125,475.1940307617188
+B,ADD-r324-001,ADD-r324-001#v0,f158,f184,adjacent,"source table: TNO range present, main-belt none",2.19845897495353,0.1449160998736058,0.221608269663546,,-0.0966357571949711,0.1277245398240414,1773,0.12905718366534522,0.3324006613402281,-0.11560000734020791,0.4902596825577986,-0.3177807710170236,0.8166975330325441,1755,0.15332524571067543,0.39118440191477755,1773,0.06334810662185887,0.20132068954407165,0.039696889916184364,0.5200225606316977,-0.6710200199874466,0.14213197969543148,,,475.1940307617188,543.0469970703125
+
+### class_summary.csv
+class_label,n_objects,n_visits,colour_wmean,colour_err,objects
+published distant-object candidate (PR406),1,2,0.5725159954480362,0.1381516335017888,CT1
+"published two-visit object, source label about 52 au (PR534)",1,2,0.5305553322988535,0.1694904934835469,MOV-1020-G
+"source table: TNO none, main-belt none (centaur range 8.36-16.4)",1,1,0.3379154369456564,0.2006935498919667,MOV-1049-A
+"source table: TNO range present, main-belt none",6,6,0.806145459872135,0.08322877696105513,MOV-1020-A;MOV-1020-B;MOV-1020-C;MOV-1020-D;MOV-1020-F;MOV-1049-B
+
+### intervisit_headline.csv
+object,tier,visit_a,visit_b,colour_a,colour_b,diff,diff_err,diff_sigma
+CT1,A,CT1#v0,CT1#v1,0.415585157887616,0.8765281375786647,-0.46094297969104864,0.2915436711822398,-1.5810426541652478
+MOV-1020-G,A,MOV-1020-G#v0,MOV-1020-G#v1,0.1711213160831806,1.0545862928622038,-0.8834649767790232,0.345021866701696,-2.5606057529764112
+
+### missing_headline.csv
+object,visit,reason
+ADD-r141-004,ADD-r141-004#v0,aper04 mean S/N<3 in f062 (6.41) or f158 (2.95)
+ADD-r316-001,ADD-r316-001#v0,aper04 mean S/N<3 in f062 (2.62) or f158 (6.29)
+ADD-r319-005,ADD-r319-005#v0,aper04 mean S/N<3 in f062 (2.96) or f158 (6.10)
+ADD-r321-003,ADD-r321-003#v0,aper04 mean S/N<3 in f062 (2.92) or f158 (5.72)
+ADD-r321-004,ADD-r321-004#v0,aper04 mean S/N<3 in f062 (3.86) or f158 (0.93)
+ADD-r321-005,ADD-r321-005#v0,aper04 mean S/N<3 in f062 (3.00) or f158 (3.13)
+MOV-1020-E,MOV-1020-E#v0,aper04 mean S/N<3 in f062 (2.52) or f158 (10.37)
+SH-R1020-007,SH-R1020-007#v0,aper04 mean S/N<3 in f062 (1.07) or f158 (11.91)
+
+### pixel_check.csv
+status,reason
+NOT_TRIGGERED,no visit-pair meets frozen R5 outlier rule; max_abs_z=2.521
+
+### pixel_meta.json
+{
+ "triggered": 0,
+ "n_candidates": 0,
+ "max_abs_z": 2.520695124201998
+}
