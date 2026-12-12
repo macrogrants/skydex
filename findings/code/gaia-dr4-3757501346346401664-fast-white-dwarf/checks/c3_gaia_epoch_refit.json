@@ -1,0 +1,6130 @@
+{
+ "service": {
+  "catalogue": "https://gea.esac.esa.int/tap-server/tap/sync",
+  "epochs": "https://gea.esac.esa.int/data-server/data",
+  "release": "Gaia DR4",
+  "retrieval_type": "EPOCH_ASTROMETRY"
+ },
+ "n_bootstrap": 2000,
+ "n_null": 1000,
+ "stars": {
+  "3757501346346401664": {
+   "label": "WD1",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 32,
+   "n_ccd_obs_finite": 262,
+   "n_ccd_obs_used_by_gaia": 261,
+   "n_transits_used": 30,
+   "time_span_yr": [
+    2014.974,
+    2019.85
+   ],
+   "catalogue": {
+    "source_id": 3.757501346346402e+18,
+    "ra": 160.5578159102257,
+    "dec": -12.007536603324292,
+    "parallax": 9.007120108971232,
+    "parallax_error": 1.0083067,
+    "pmra": -29.784512670960833,
+    "pmra_error": 0.64878607,
+    "pmdec": -386.8470481028031,
+    "pmdec_error": 0.5844776,
+    "pseudocolour": 1.467658,
+    "parallax_pmra_corr": 0.55703086,
+    "parallax_pmdec_corr": -0.25598872,
+    "pmra_pmdec_corr": -0.4123608,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9337506,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 261.0,
+    "visibility_periods_used": 14.0,
+    "astrometric_matched_transits": 30.0,
+    "unreliable_astrometry": "true",
+    "tentative_parallax_bias": -0.05944803299592346,
+    "phot_g_mean_mag": 20.78036,
+    "phot_bp_mean_mag": 21.35597,
+    "phot_rp_mean_mag": 19.896624,
+    "phot_bp_mean_flux_over_error": 5.4078555,
+    "phot_rp_mean_flux_over_error": 12.06568,
+    "phot_g_mean_flux_over_error": 146.39429,
+    "bp_rp": 1.4593468,
+    "l": 260.0148105709415,
+    "b": 39.86171559788273,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 8.971,
+    "parallax_err": 1.0043,
+    "pmra": -29.7891,
+    "pmra_err": 0.6487,
+    "pmdec": -386.8519,
+    "pmdec_err": 0.5844,
+    "dra_mas": 0.0499,
+    "ddec_mas": 0.0097,
+    "chi2": 240.577,
+    "dof": 256,
+    "n_ccd_obs": 261,
+    "rms_mas": 7.1993,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 9.1477,
+    "parallax_err": 1.0238,
+    "pmra": -29.7666,
+    "pmra_err": 0.6492,
+    "pmdec": -386.8282,
+    "pmdec_err": 0.585,
+    "dra_mas": -0.1941,
+    "ddec_mas": -0.0376,
+    "chi2": 239.7902,
+    "dof": 255,
+    "n_ccd_obs": 261,
+    "rms_mas": 7.1851,
+    "dnu": -0.1487
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.1406,
+    "parallax_in_catalogue_sigma": 0.139,
+    "pmra_masyr": 0.0179,
+    "pmdec_masyr": 0.0189,
+    "parallax_err_ratio": 1.015
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     5.888,
+     7.968,
+     9.166,
+     10.195,
+     11.236
+    ],
+    "parallax_sd": 1.424,
+    "pmra_sd": 1.219,
+    "pmdec_sd": 1.086,
+    "frac_parallax_not_positive": 0.002,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     163.673,
+     180.51,
+     200.569,
+     230.26,
+     306.012
+    ],
+    "frac_vtan_above_200": 0.5095,
+    "frac_vtan_above_150": 0.997
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 9.084,
+     "parallax_err": 1.036,
+     "pmra": -29.996,
+     "pmdec": -386.864,
+     "n_dropped": 7
+    },
+    "2015": {
+     "parallax": 8.464,
+     "parallax_err": 1.162,
+     "pmra": -30.239,
+     "pmdec": -386.209,
+     "n_dropped": 9
+    },
+    "2016": {
+     "parallax": 9.086,
+     "parallax_err": 1.102,
+     "pmra": -29.596,
+     "pmdec": -386.851,
+     "n_dropped": 18
+    },
+    "2017": {
+     "parallax": 9.754,
+     "parallax_err": 1.171,
+     "pmra": -29.57,
+     "pmdec": -387.025,
+     "n_dropped": 9
+    },
+    "2018": {
+     "parallax": 9.698,
+     "parallax_err": 1.258,
+     "pmra": -29.76,
+     "pmdec": -386.852,
+     "n_dropped": 45
+    },
+    "2019": {
+     "parallax": 8.685,
+     "parallax_err": 1.221,
+     "pmra": -29.613,
+     "pmdec": -387.926,
+     "n_dropped": 173
+    }
+   },
+   "drop_one_year_parallax_range": [
+    8.464,
+    9.754
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.67,
+   "robust_all_obs": {
+    "parallax": 8.975,
+    "pmra": -30.557,
+    "pmdec": -387.017,
+    "n_ccd_obs": 262
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.694,
+    "null_abs_max": 5.824,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "target"
+  },
+  "3976098620318789888": {
+   "label": "WD2",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 27,
+   "n_ccd_obs_finite": 217,
+   "n_ccd_obs_used_by_gaia": 210,
+   "n_transits_used": 25,
+   "time_span_yr": [
+    2015.342,
+    2019.828
+   ],
+   "catalogue": {
+    "source_id": 3.9760986203187896e+18,
+    "ra": 175.66888851604674,
+    "dec": 20.337765789844095,
+    "parallax": 12.077354350299691,
+    "parallax_error": 1.0486997,
+    "pmra": 183.76820425218455,
+    "pmra_error": 0.7010064,
+    "pmdec": -823.4398116189309,
+    "pmdec_error": 0.4199379,
+    "pseudocolour": 1.4307803,
+    "parallax_pmra_corr": 0.14029554,
+    "parallax_pmdec_corr": 0.35694227,
+    "pmra_pmdec_corr": 0.015935097,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9877882,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 210.0,
+    "visibility_periods_used": 17.0,
+    "astrometric_matched_transits": 25.0,
+    "unreliable_astrometry": "true",
+    "tentative_parallax_bias": -0.06684744858233986,
+    "phot_g_mean_mag": 20.733452,
+    "phot_bp_mean_mag": 21.661226,
+    "phot_rp_mean_mag": 19.860655,
+    "phot_bp_mean_flux_over_error": 2.9351838,
+    "phot_rp_mean_flux_over_error": 14.362237,
+    "phot_g_mean_flux_over_error": 116.489586,
+    "bp_rp": 1.8005714,
+    "l": 232.61598615463598,
+    "b": 72.88289365623474,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 12.0756,
+    "parallax_err": 1.0487,
+    "pmra": 183.7544,
+    "pmra_err": 0.6995,
+    "pmdec": -823.4229,
+    "pmdec_err": 0.4163,
+    "dra_mas": 0.0069,
+    "ddec_mas": -0.0261,
+    "chi2": 208.0158,
+    "dof": 205,
+    "n_ccd_obs": 210,
+    "rms_mas": 8.771,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 12.0857,
+    "parallax_err": 1.0488,
+    "pmra": 183.836,
+    "pmra_err": 0.7081,
+    "pmdec": -823.5225,
+    "pmdec_err": 0.4374,
+    "dra_mas": -0.034,
+    "ddec_mas": 0.1281,
+    "chi2": 207.4654,
+    "dof": 204,
+    "n_ccd_obs": 210,
+    "rms_mas": 8.74,
+    "dnu": -0.1396
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0084,
+    "parallax_in_catalogue_sigma": 0.008,
+    "pmra_masyr": 0.0677,
+    "pmdec_masyr": -0.0827,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     9.77,
+     10.997,
+     12.042,
+     13.427,
+     15.21
+    ],
+    "parallax_sd": 1.357,
+    "pmra_sd": 0.851,
+    "pmdec_sd": 0.446,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     262.885,
+     297.84,
+     332.122,
+     363.859,
+     409.532
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2015": {
+     "parallax": 12.098,
+     "parallax_err": 1.062,
+     "pmra": 183.718,
+     "pmdec": -823.585,
+     "n_dropped": 18
+    },
+    "2016": {
+     "parallax": 11.661,
+     "parallax_err": 1.147,
+     "pmra": 182.793,
+     "pmdec": -823.574,
+     "n_dropped": 43
+    },
+    "2017": {
+     "parallax": 12.105,
+     "parallax_err": 1.05,
+     "pmra": 183.851,
+     "pmdec": -823.532,
+     "n_dropped": 9
+    },
+    "2018": {
+     "parallax": 13.306,
+     "parallax_err": 1.247,
+     "pmra": 184.216,
+     "pmdec": -823.227,
+     "n_dropped": 61
+    },
+    "2019": {
+     "parallax": 10.152,
+     "parallax_err": 1.689,
+     "pmra": 184.558,
+     "pmdec": -823.775,
+     "n_dropped": 79
+    }
+   },
+   "drop_one_year_parallax_range": [
+    10.152,
+    13.306
+   ],
+   "drop_one_year_max_shift_in_sigma": 1.84,
+   "robust_all_obs": {
+    "parallax": 12.138,
+    "pmra": 184.318,
+    "pmdec": -822.965,
+    "n_ccd_obs": 217
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 2.758,
+    "null_abs_max": 9.039,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "target"
+  },
+  "5175101619318967424": {
+   "label": "WD3",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 41,
+   "n_ccd_obs_finite": 311,
+   "n_ccd_obs_used_by_gaia": 309,
+   "n_transits_used": 37,
+   "time_span_yr": [
+    2014.973,
+    2019.985
+   ],
+   "catalogue": {
+    "source_id": 5.175101619318967e+18,
+    "ra": 36.92119527785854,
+    "dec": -10.26389008527183,
+    "parallax": 8.579208339058281,
+    "parallax_error": 0.7389865,
+    "pmra": 56.21291996772685,
+    "pmra_error": 0.36588544,
+    "pmdec": -402.2170885491609,
+    "pmdec_error": 0.3844851,
+    "pseudocolour": 1.4282129,
+    "parallax_pmra_corr": 0.023974018,
+    "parallax_pmdec_corr": 0.44574583,
+    "pmra_pmdec_corr": 0.22528718,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0076399,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 309.0,
+    "visibility_periods_used": 20.0,
+    "astrometric_matched_transits": 37.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.04532416628421468,
+    "phot_g_mean_mag": 20.534609,
+    "phot_bp_mean_mag": 21.160759,
+    "phot_rp_mean_mag": 20.007566,
+    "phot_bp_mean_flux_over_error": 5.435813,
+    "phot_rp_mean_flux_over_error": 8.891314,
+    "phot_g_mean_flux_over_error": 167.78046,
+    "bp_rp": 1.1531925,
+    "l": 180.88838009064386,
+    "b": -61.75086241673412,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 8.5946,
+    "parallax_err": 0.7302,
+    "pmra": 56.2136,
+    "pmra_err": 0.3658,
+    "pmdec": -402.2104,
+    "pmdec_err": 0.3813,
+    "dra_mas": -0.008,
+    "ddec_mas": -0.0052,
+    "chi2": 325.4454,
+    "dof": 304,
+    "n_ccd_obs": 309,
+    "rms_mas": 6.8024,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 8.5336,
+    "parallax_err": 0.7644,
+    "pmra": 56.2109,
+    "pmra_err": 0.366,
+    "pmdec": -402.237,
+    "pmdec_err": 0.3939,
+    "dra_mas": 0.0236,
+    "ddec_mas": 0.0155,
+    "chi2": 325.3727,
+    "dof": 303,
+    "n_ccd_obs": 309,
+    "rms_mas": 6.8066,
+    "dnu": 0.0394
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0456,
+    "parallax_in_catalogue_sigma": -0.062,
+    "pmra_masyr": -0.002,
+    "pmdec_masyr": -0.0199,
+    "parallax_err_ratio": 1.034
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     7.229,
+     7.921,
+     8.458,
+     9.058,
+     9.752
+    ],
+    "parallax_sd": 0.629,
+    "pmra_sd": 0.301,
+    "pmdec_sd": 0.374,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     197.38,
+     212.52,
+     227.671,
+     243.103,
+     266.19
+    ],
+    "frac_vtan_above_200": 0.9625,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 8.567,
+     "parallax_err": 0.773,
+     "pmra": 56.221,
+     "pmdec": -402.225,
+     "n_dropped": 9
+    },
+    "2015": {
+     "parallax": 8.597,
+     "parallax_err": 0.883,
+     "pmra": 56.091,
+     "pmdec": -402.635,
+     "n_dropped": 54
+    },
+    "2016": {
+     "parallax": 8.686,
+     "parallax_err": 0.846,
+     "pmra": 56.208,
+     "pmdec": -402.222,
+     "n_dropped": 27
+    },
+    "2017": {
+     "parallax": 8.446,
+     "parallax_err": 0.978,
+     "pmra": 56.189,
+     "pmdec": -402.308,
+     "n_dropped": 163
+    },
+    "2018": {
+     "parallax": 8.396,
+     "parallax_err": 0.988,
+     "pmra": 56.139,
+     "pmdec": -402.271,
+     "n_dropped": 48
+    },
+    "2019": {
+     "parallax": 8.534,
+     "parallax_err": 0.765,
+     "pmra": 56.284,
+     "pmdec": -402.066,
+     "n_dropped": 8
+    }
+   },
+   "drop_one_year_parallax_range": [
+    8.396,
+    8.686
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.2,
+   "robust_all_obs": {
+    "parallax": 8.579,
+    "pmra": 56.173,
+    "pmdec": -402.309,
+    "n_ccd_obs": 311
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.541,
+    "null_abs_max": 5.692,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "target"
+  },
+  "6225158760266652416": {
+   "label": "WD4",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 50,
+   "n_ccd_obs_finite": 403,
+   "n_ccd_obs_used_by_gaia": 402,
+   "n_transits_used": 46,
+   "time_span_yr": [
+    2015.05,
+    2020.02
+   ],
+   "catalogue": {
+    "source_id": 6.225158760266653e+18,
+    "ra": 223.73324144633494,
+    "dec": -27.93471067962537,
+    "parallax": 10.778361300366418,
+    "parallax_error": 0.75888425,
+    "pmra": -422.2783285739356,
+    "pmra_error": 0.40272653,
+    "pmdec": -75.92929567648198,
+    "pmdec_error": 0.26053727,
+    "pseudocolour": 1.4245598,
+    "parallax_pmra_corr": 0.016373169,
+    "parallax_pmdec_corr": 0.12434104,
+    "pmra_pmdec_corr": -0.10752814,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0241772,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 402.0,
+    "visibility_periods_used": 21.0,
+    "astrometric_matched_transits": 46.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.018297004187165157,
+    "phot_g_mean_mag": 20.691193,
+    "phot_bp_mean_mag": 21.224329,
+    "phot_rp_mean_mag": 19.946325,
+    "phot_bp_mean_flux_over_error": 6.278087,
+    "phot_rp_mean_flux_over_error": 10.641798,
+    "phot_g_mean_flux_over_error": 178.47858,
+    "bp_rp": 1.2780037,
+    "l": 333.659716074492,
+    "b": 27.468369846523526,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 10.7637,
+    "parallax_err": 0.7581,
+    "pmra": -422.2684,
+    "pmra_err": 0.4021,
+    "pmdec": -75.9441,
+    "pmdec_err": 0.2583,
+    "dra_mas": 0.0119,
+    "ddec_mas": -0.007,
+    "chi2": 452.3935,
+    "dof": 397,
+    "n_ccd_obs": 402,
+    "rms_mas": 10.8917,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 10.8238,
+    "parallax_err": 0.7612,
+    "pmra": -422.3092,
+    "pmra_err": 0.4047,
+    "pmdec": -75.8833,
+    "pmdec_err": 0.2673,
+    "dra_mas": -0.0371,
+    "ddec_mas": 0.0219,
+    "chi2": 451.6105,
+    "dof": 396,
+    "n_ccd_obs": 402,
+    "rms_mas": 10.8822,
+    "dnu": 0.1326
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0454,
+    "parallax_in_catalogue_sigma": 0.06,
+    "pmra_masyr": -0.0309,
+    "pmdec_masyr": 0.046,
+    "parallax_err_ratio": 1.003
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     9.202,
+     9.997,
+     10.997,
+     12.18,
+     13.708
+    ],
+    "parallax_sd": 1.137,
+    "pmra_sd": 0.621,
+    "pmdec_sd": 0.343,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     147.804,
+     166.862,
+     184.918,
+     203.394,
+     221.343
+    ],
+    "frac_vtan_above_200": 0.2075,
+    "frac_vtan_above_150": 0.9705
+   },
+   "drop_one_year": {
+    "2015": {
+     "parallax": 10.849,
+     "parallax_err": 0.99,
+     "pmra": -422.387,
+     "pmdec": -75.624,
+     "n_dropped": 42
+    },
+    "2016": {
+     "parallax": 11.083,
+     "parallax_err": 0.796,
+     "pmra": -422.543,
+     "pmdec": -75.983,
+     "n_dropped": 27
+    },
+    "2017": {
+     "parallax": 10.497,
+     "parallax_err": 0.836,
+     "pmra": -422.266,
+     "pmdec": -75.975,
+     "n_dropped": 35
+    },
+    "2018": {
+     "parallax": 10.45,
+     "parallax_err": 0.82,
+     "pmra": -422.375,
+     "pmdec": -75.759,
+     "n_dropped": 88
+    },
+    "2019": {
+     "parallax": 11.489,
+     "parallax_err": 0.982,
+     "pmra": -421.879,
+     "pmdec": -76.066,
+     "n_dropped": 201
+    },
+    "2020": {
+     "parallax": 10.768,
+     "parallax_err": 0.769,
+     "pmra": -422.354,
+     "pmdec": -75.887,
+     "n_dropped": 9
+    }
+   },
+   "drop_one_year_parallax_range": [
+    10.45,
+    11.489
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.87,
+   "robust_all_obs": {
+    "parallax": 10.689,
+    "pmra": -422.335,
+    "pmdec": -75.858,
+    "n_ccd_obs": 403
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 2.076,
+    "null_abs_max": 6.235,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "target"
+  },
+  "5042336140021918464": {
+   "label": "WD5",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 17,
+   "n_ccd_obs_finite": 146,
+   "n_ccd_obs_used_by_gaia": 145,
+   "n_transits_used": 17,
+   "time_span_yr": [
+    2015.101,
+    2016.437
+   ],
+   "catalogue": {
+    "source_id": 5.042336140021919e+18,
+    "ra": 22.5838923687615,
+    "dec": -22.257235972695618,
+    "parallax": 10.311338198559447,
+    "parallax_error": 1.6014003,
+    "pmra": 329.43701714217104,
+    "pmra_error": 4.0797224,
+    "pmdec": -134.93758763570858,
+    "pmdec_error": 3.8669255,
+    "pseudocolour": 1.4350593,
+    "parallax_pmra_corr": -0.24191678,
+    "parallax_pmdec_corr": 0.07669501,
+    "pmra_pmdec_corr": 0.71023136,
+    "astrometric_params": 95.0,
+    "ruwe": 0.92314535,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 145.0,
+    "visibility_periods_used": 12.0,
+    "astrometric_matched_transits": 17.0,
+    "unreliable_astrometry": "true",
+    "tentative_parallax_bias": -0.03834182400844115,
+    "phot_g_mean_mag": 20.863451,
+    "phot_bp_mean_mag": 21.178158,
+    "phot_rp_mean_mag": 20.289597,
+    "phot_bp_mean_flux_over_error": 1.5993875,
+    "phot_rp_mean_flux_over_error": 5.400581,
+    "phot_g_mean_flux_over_error": 96.63085,
+    "bp_rp": 0.88856125,
+    "l": 186.16576401939798,
+    "b": -79.91643614119337,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 10.3088,
+    "parallax_err": 1.6009,
+    "pmra": 329.4245,
+    "pmra_err": 4.0747,
+    "pmdec": -134.9461,
+    "pmdec_err": 3.8645,
+    "dra_mas": -0.0168,
+    "ddec_mas": -0.0148,
+    "chi2": 130.0067,
+    "dof": 140,
+    "n_ccd_obs": 145,
+    "rms_mas": 9.8947,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 10.342,
+    "parallax_err": 1.6076,
+    "pmra": 329.5922,
+    "pmra_err": 4.1415,
+    "pmdec": -134.8323,
+    "pmdec_err": 3.8971,
+    "dra_mas": 0.2078,
+    "ddec_mas": 0.1823,
+    "chi2": 129.9555,
+    "dof": 139,
+    "n_ccd_obs": 145,
+    "rms_mas": 9.8948,
+    "dnu": -0.0677
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0307,
+    "parallax_in_catalogue_sigma": 0.019,
+    "pmra_masyr": 0.1552,
+    "pmdec_masyr": 0.1053,
+    "parallax_err_ratio": 1.004
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     2.888,
+     7.367,
+     9.748,
+     11.619,
+     13.961
+    ],
+    "parallax_sd": 3.358,
+    "pmra_sd": 11.417,
+    "pmdec_sd": 8.019,
+    "frac_parallax_not_positive": 0.012,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     119.132,
+     144.545,
+     172.872,
+     225.108,
+     436.627
+    ],
+    "frac_vtan_above_200": 0.2788,
+    "frac_vtan_above_150": 0.7869
+   },
+   "drop_one_year": {
+    "2015": {
+     "parallax": -54247.568,
+     "parallax_err": 286401.103,
+     "pmra": 277510.156,
+     "pmdec": 124414.246,
+     "n_dropped": 113
+    },
+    "2016": {
+     "parallax": 15.831,
+     "parallax_err": 3.69,
+     "pmra": 355.969,
+     "pmdec": -108.079,
+     "n_dropped": 32
+    }
+   },
+   "drop_one_year_parallax_range": [
+    -54247.568,
+    15.831
+   ],
+   "drop_one_year_max_shift_in_sigma": 33750.57,
+   "robust_all_obs": {
+    "parallax": 9.712,
+    "pmra": 332.906,
+    "pmdec": -132.33,
+    "n_ccd_obs": 146
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 3.951,
+    "null_abs_max": 14.083,
+    "n_null_reaching_fit": 3,
+    "p_value_upper": 0.004
+   },
+   "role": "target"
+  },
+  "1217609832414369536": {
+   "label": "Kilic19 J153719.34+223720.8",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 71,
+   "n_ccd_obs_finite": 501,
+   "n_ccd_obs_used_by_gaia": 498,
+   "n_transits_used": 57,
+   "time_span_yr": [
+    2014.792,
+    2019.997
+   ],
+   "catalogue": {
+    "source_id": 1.2176098324143695e+18,
+    "ra": 234.3304898945732,
+    "dec": 22.62211271381197,
+    "parallax": 7.194052601572206,
+    "parallax_error": 0.5865502,
+    "pmra": -138.79968097851466,
+    "pmra_error": 0.2985024,
+    "pmdec": -609.8968374309902,
+    "pmdec_error": 0.22932217,
+    "pseudocolour": 1.3266689,
+    "parallax_pmra_corr": 0.04465546,
+    "parallax_pmdec_corr": -0.08529219,
+    "pmra_pmdec_corr": 0.18676174,
+    "astrometric_params": 95.0,
+    "ruwe": 0.98024964,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 498.0,
+    "visibility_periods_used": 32.0,
+    "astrometric_matched_transits": 57.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.04915841409678149,
+    "phot_g_mean_mag": 20.596895,
+    "phot_bp_mean_mag": 21.339535,
+    "phot_rp_mean_mag": 19.844814,
+    "phot_bp_mean_flux_over_error": 7.539916,
+    "phot_rp_mean_flux_over_error": 16.641651,
+    "phot_g_mean_flux_over_error": 204.00183,
+    "bp_rp": 1.4947205,
+    "l": 35.457030176336346,
+    "b": 52.274180143271614,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 7.1922,
+    "parallax_err": 0.5864,
+    "pmra": -138.8051,
+    "pmra_err": 0.2961,
+    "pmdec": -609.8958,
+    "pmdec_err": 0.2292,
+    "dra_mas": -0.0043,
+    "ddec_mas": 0.0015,
+    "chi2": 503.6873,
+    "dof": 493,
+    "n_ccd_obs": 498,
+    "rms_mas": 8.2073,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 7.1983,
+    "parallax_err": 0.5869,
+    "pmra": -138.7872,
+    "pmra_err": 0.3039,
+    "pmdec": -609.8992,
+    "pmdec_err": 0.2296,
+    "dra_mas": 0.0098,
+    "ddec_mas": -0.0035,
+    "chi2": 503.6184,
+    "dof": 492,
+    "n_ccd_obs": 498,
+    "rms_mas": 8.207,
+    "dnu": 0.0337
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0043,
+    "parallax_in_catalogue_sigma": 0.007,
+    "pmra_masyr": 0.0124,
+    "pmdec_masyr": -0.0024,
+    "parallax_err_ratio": 1.001
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     6.244,
+     6.71,
+     7.208,
+     7.741,
+     8.26
+    ],
+    "parallax_sd": 0.517,
+    "pmra_sd": 0.288,
+    "pmdec_sd": 0.161,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     358.983,
+     383.108,
+     411.365,
+     441.976,
+     474.875
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 7.205,
+     "parallax_err": 0.589,
+     "pmra": -138.77,
+     "pmdec": -609.909,
+     "n_dropped": 27
+    },
+    "2015": {
+     "parallax": 7.06,
+     "parallax_err": 0.76,
+     "pmra": -138.759,
+     "pmdec": -610.053,
+     "n_dropped": 88
+    },
+    "2016": {
+     "parallax": 7.509,
+     "parallax_err": 0.645,
+     "pmra": -138.873,
+     "pmdec": -609.85,
+     "n_dropped": 123
+    },
+    "2017": {
+     "parallax": 7.01,
+     "parallax_err": 0.655,
+     "pmra": -138.89,
+     "pmdec": -609.888,
+     "n_dropped": 128
+    },
+    "2018": {
+     "parallax": 6.984,
+     "parallax_err": 0.608,
+     "pmra": -138.917,
+     "pmdec": -609.867,
+     "n_dropped": 52
+    },
+    "2019": {
+     "parallax": 7.506,
+     "parallax_err": 0.693,
+     "pmra": -138.518,
+     "pmdec": -609.829,
+     "n_dropped": 80
+    }
+   },
+   "drop_one_year_parallax_range": [
+    6.984,
+    7.509
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.53,
+   "robust_all_obs": {
+    "parallax": 7.652,
+    "pmra": -138.799,
+    "pmdec": -609.931,
+    "n_ccd_obs": 501
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.304,
+    "null_abs_max": 3.774,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "2709539840202060800": {
+   "label": "Kilic19 J223707.28+063611.2",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 46,
+   "n_ccd_obs_finite": 377,
+   "n_ccd_obs_used_by_gaia": 376,
+   "n_transits_used": 44,
+   "time_span_yr": [
+    2014.834,
+    2019.946
+   ],
+   "catalogue": {
+    "source_id": 2.709539840202061e+18,
+    "ra": 339.2806208625712,
+    "dec": 6.602945927601561,
+    "parallax": 11.466612031976062,
+    "parallax_error": 0.57286435,
+    "pmra": 522.635611787247,
+    "pmra_error": 0.3138866,
+    "pmdec": -297.6004033834338,
+    "pmdec_error": 0.25003898,
+    "pseudocolour": 1.3206815,
+    "parallax_pmra_corr": -0.01134704,
+    "parallax_pmdec_corr": 0.06708681,
+    "pmra_pmdec_corr": 0.2145212,
+    "astrometric_params": 95.0,
+    "ruwe": 1.025299,
+    "astrometric_excess_noise": 0.9755048,
+    "astrometric_n_good_obs_al": 376.0,
+    "visibility_periods_used": 27.0,
+    "astrometric_matched_transits": 44.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.021512645909808836,
+    "phot_g_mean_mag": 20.451178,
+    "phot_bp_mean_mag": 21.355965,
+    "phot_rp_mean_mag": 19.49702,
+    "phot_bp_mean_flux_over_error": 6.7293425,
+    "phot_rp_mean_flux_over_error": 12.280425,
+    "phot_g_mean_flux_over_error": 182.567,
+    "bp_rp": 1.8589439,
+    "l": 74.05703373892146,
+    "b": -43.16648673256256,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 11.4657,
+    "parallax_err": 0.5728,
+    "pmra": 522.6347,
+    "pmra_err": 0.3138,
+    "pmdec": -297.6006,
+    "pmdec_err": 0.25,
+    "dra_mas": -0.0068,
+    "ddec_mas": 0.0021,
+    "chi2": 389.2376,
+    "dof": 371,
+    "n_ccd_obs": 376,
+    "rms_mas": 9.1044,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 11.4686,
+    "parallax_err": 0.5729,
+    "pmra": 522.6375,
+    "pmra_err": 0.314,
+    "pmdec": -297.5999,
+    "pmdec_err": 0.25,
+    "dra_mas": 0.0142,
+    "ddec_mas": -0.0044,
+    "chi2": 389.1475,
+    "dof": 370,
+    "n_ccd_obs": 376,
+    "rms_mas": 9.1103,
+    "dnu": 0.0368
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0019,
+    "parallax_in_catalogue_sigma": 0.003,
+    "pmra_masyr": 0.0019,
+    "pmdec_masyr": 0.0005,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     10.693,
+     11.114,
+     11.498,
+     11.892,
+     12.421
+    ],
+    "parallax_sd": 0.424,
+    "pmra_sd": 0.218,
+    "pmdec_sd": 0.178,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     229.533,
+     239.751,
+     247.918,
+     256.513,
+     266.633
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 11.386,
+     "parallax_err": 0.583,
+     "pmra": 522.497,
+     "pmdec": -297.534,
+     "n_dropped": 22
+    },
+    "2015": {
+     "parallax": 11.34,
+     "parallax_err": 0.73,
+     "pmra": 522.634,
+     "pmdec": -297.549,
+     "n_dropped": 68
+    },
+    "2016": {
+     "parallax": 11.314,
+     "parallax_err": 0.606,
+     "pmra": 522.641,
+     "pmdec": -297.585,
+     "n_dropped": 43
+    },
+    "2017": {
+     "parallax": 11.664,
+     "parallax_err": 0.586,
+     "pmra": 522.676,
+     "pmdec": -297.641,
+     "n_dropped": 35
+    },
+    "2018": {
+     "parallax": 12.001,
+     "parallax_err": 0.697,
+     "pmra": 522.821,
+     "pmdec": -297.629,
+     "n_dropped": 138
+    },
+    "2019": {
+     "parallax": 11.302,
+     "parallax_err": 0.657,
+     "pmra": 522.633,
+     "pmdec": -297.7,
+     "n_dropped": 70
+    }
+   },
+   "drop_one_year_parallax_range": [
+    11.302,
+    12.001
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.93,
+   "robust_all_obs": {
+    "parallax": 11.457,
+    "pmra": 522.662,
+    "pmdec": -297.615,
+    "n_ccd_obs": 377
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 2.139,
+    "null_abs_max": 6.031,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "5802598780807649920": {
+   "label": "Kilic19 J171529.75-732353.0",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 112,
+   "n_ccd_obs_finite": 927,
+   "n_ccd_obs_used_by_gaia": 926,
+   "n_transits_used": 107,
+   "time_span_yr": [
+    2014.909,
+    2019.979
+   ],
+   "catalogue": {
+    "source_id": 5.80259878080765e+18,
+    "ra": 258.8733043144718,
+    "dec": -73.39824097353343,
+    "parallax": 11.092108967047576,
+    "parallax_error": 0.30892405,
+    "pmra": -332.72574976048156,
+    "pmra_error": 0.1314995,
+    "pmdec": -311.16703812198887,
+    "pmdec_error": 0.14722557,
+    "pseudocolour": 1.3673264,
+    "parallax_pmra_corr": 0.0031440184,
+    "parallax_pmdec_corr": -0.013956719,
+    "pmra_pmdec_corr": 0.16763762,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0179825,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 926.0,
+    "visibility_periods_used": 51.0,
+    "astrometric_matched_transits": 107.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.04163641233524708,
+    "phot_g_mean_mag": 20.300192,
+    "phot_bp_mean_mag": 21.10314,
+    "phot_rp_mean_mag": 19.521633,
+    "phot_bp_mean_flux_over_error": 10.396937,
+    "phot_rp_mean_flux_over_error": 28.524801,
+    "phot_g_mean_flux_over_error": 327.82904,
+    "bp_rp": 1.5815067,
+    "l": 319.00763311051105,
+    "b": -19.487694432034182,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 11.1049,
+    "parallax_err": 0.3068,
+    "pmra": -332.7249,
+    "pmra_err": 0.1315,
+    "pmdec": -311.1675,
+    "pmdec_err": 0.1472,
+    "dra_mas": -0.0038,
+    "ddec_mas": 0.0045,
+    "chi2": 989.5826,
+    "dof": 921,
+    "n_ccd_obs": 926,
+    "rms_mas": 6.2606,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 11.0834,
+    "parallax_err": 0.3103,
+    "pmra": -332.7263,
+    "pmra_err": 0.1315,
+    "pmdec": -311.1667,
+    "pmdec_err": 0.1472,
+    "dra_mas": 0.0026,
+    "ddec_mas": -0.0031,
+    "chi2": 989.3703,
+    "dof": 920,
+    "n_ccd_obs": 926,
+    "rms_mas": 6.2614,
+    "dnu": 0.0323
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0087,
+    "parallax_in_catalogue_sigma": -0.028,
+    "pmra_masyr": -0.0006,
+    "pmdec_masyr": 0.0003,
+    "parallax_err_ratio": 1.005
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     10.481,
+     10.774,
+     11.082,
+     11.407,
+     11.693
+    ],
+    "parallax_sd": 0.314,
+    "pmra_sd": 0.131,
+    "pmdec_sd": 0.13,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     184.687,
+     189.315,
+     194.88,
+     200.435,
+     206.047
+    ],
+    "frac_vtan_above_200": 0.1795,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 11.091,
+     "parallax_err": 0.311,
+     "pmra": -332.737,
+     "pmdec": -311.179,
+     "n_dropped": 8
+    },
+    "2015": {
+     "parallax": 11.259,
+     "parallax_err": 0.362,
+     "pmra": -332.965,
+     "pmdec": -311.36,
+     "n_dropped": 192
+    },
+    "2016": {
+     "parallax": 11.149,
+     "parallax_err": 0.331,
+     "pmra": -332.686,
+     "pmdec": -311.141,
+     "n_dropped": 147
+    },
+    "2017": {
+     "parallax": 11.022,
+     "parallax_err": 0.344,
+     "pmra": -332.729,
+     "pmdec": -311.149,
+     "n_dropped": 145
+    },
+    "2018": {
+     "parallax": 10.956,
+     "parallax_err": 0.344,
+     "pmra": -332.715,
+     "pmdec": -311.141,
+     "n_dropped": 154
+    },
+    "2019": {
+     "parallax": 11.086,
+     "parallax_err": 0.365,
+     "pmra": -332.443,
+     "pmdec": -311.111,
+     "n_dropped": 280
+    }
+   },
+   "drop_one_year_parallax_range": [
+    10.956,
+    11.259
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.57,
+   "robust_all_obs": {
+    "parallax": 10.936,
+    "pmra": -332.71,
+    "pmdec": -311.181,
+    "n_ccd_obs": 927
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.262,
+    "null_abs_max": 4.074,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "6005344601801730944": {
+   "label": "Kilic19 J150629.55-402631.0",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 83,
+   "n_ccd_obs_finite": 582,
+   "n_ccd_obs_used_by_gaia": 582,
+   "n_transits_used": 66,
+   "time_span_yr": [
+    2015.011,
+    2020.006
+   ],
+   "catalogue": {
+    "source_id": 6.005344601801731e+18,
+    "ra": 226.62277138332746,
+    "dec": -40.442181689628775,
+    "parallax": 8.3168534583409,
+    "parallax_error": 0.45331007,
+    "pmra": -501.583547727727,
+    "pmra_error": 0.23086725,
+    "pmdec": -403.47523375804377,
+    "pmdec_error": 0.1257911,
+    "pseudocolour": 1.4553243,
+    "parallax_pmra_corr": 0.2998008,
+    "parallax_pmdec_corr": 0.16557133,
+    "pmra_pmdec_corr": 0.011727409,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0165874,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 582.0,
+    "visibility_periods_used": 31.0,
+    "astrometric_matched_transits": 66.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.02289423141085434,
+    "phot_g_mean_mag": 20.249722,
+    "phot_bp_mean_mag": 20.639538,
+    "phot_rp_mean_mag": 19.586697,
+    "phot_bp_mean_flux_over_error": 11.075245,
+    "phot_rp_mean_flux_over_error": 16.936613,
+    "phot_g_mean_flux_over_error": 320.16382,
+    "bp_rp": 1.0528412,
+    "l": 328.9683333830283,
+    "b": 15.504174260853723,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 8.3268,
+    "parallax_err": 0.452,
+    "pmra": -501.5817,
+    "pmra_err": 0.2308,
+    "pmdec": -403.4738,
+    "pmdec_err": 0.1257,
+    "dra_mas": -0.0087,
+    "ddec_mas": 0.0001,
+    "chi2": 610.6182,
+    "dof": 577,
+    "n_ccd_obs": 582,
+    "rms_mas": 5.7569,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 8.3083,
+    "parallax_err": 0.4545,
+    "pmra": -501.5851,
+    "pmra_err": 0.2309,
+    "pmdec": -403.4764,
+    "pmdec_err": 0.1259,
+    "dra_mas": 0.0074,
+    "ddec_mas": -0.0001,
+    "chi2": 610.4693,
+    "dof": 576,
+    "n_ccd_obs": 582,
+    "rms_mas": 5.7564,
+    "dnu": 0.0304
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0085,
+    "parallax_in_catalogue_sigma": -0.019,
+    "pmra_masyr": -0.0016,
+    "pmdec_masyr": -0.0012,
+    "parallax_err_ratio": 1.003
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     7.431,
+     7.896,
+     8.336,
+     8.801,
+     9.283
+    ],
+    "parallax_sd": 0.46,
+    "pmra_sd": 0.207,
+    "pmdec_sd": 0.128,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     328.819,
+     346.776,
+     366.054,
+     386.37,
+     410.702
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2015": {
+     "parallax": 8.567,
+     "parallax_err": 0.541,
+     "pmra": -501.272,
+     "pmdec": -403.394,
+     "n_dropped": 79
+    },
+    "2016": {
+     "parallax": 8.175,
+     "parallax_err": 0.478,
+     "pmra": -501.701,
+     "pmdec": -403.54,
+     "n_dropped": 71
+    },
+    "2017": {
+     "parallax": 8.121,
+     "parallax_err": 0.478,
+     "pmra": -501.583,
+     "pmdec": -403.459,
+     "n_dropped": 45
+    },
+    "2018": {
+     "parallax": 8.724,
+     "parallax_err": 0.523,
+     "pmra": -501.549,
+     "pmdec": -403.47,
+     "n_dropped": 79
+    },
+    "2019": {
+     "parallax": 7.955,
+     "parallax_err": 0.567,
+     "pmra": -501.689,
+     "pmdec": -403.328,
+     "n_dropped": 245
+    },
+    "2020": {
+     "parallax": 8.215,
+     "parallax_err": 0.475,
+     "pmra": -501.645,
+     "pmdec": -403.507,
+     "n_dropped": 63
+    }
+   },
+   "drop_one_year_parallax_range": [
+    7.955,
+    8.724
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.91,
+   "robust_all_obs": {
+    "parallax": 8.298,
+    "pmra": -501.608,
+    "pmdec": -403.474,
+    "n_ccd_obs": 582
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.175,
+    "null_abs_max": 3.856,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "1415765359864865408": {
+   "label": "Kilic19 J171315.03+520618.7",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 79,
+   "n_ccd_obs_finite": 617,
+   "n_ccd_obs_used_by_gaia": 614,
+   "n_transits_used": 71,
+   "time_span_yr": [
+    2014.84,
+    2020.004
+   ],
+   "catalogue": {
+    "source_id": 1.4157653598648653e+18,
+    "ra": 258.3122718633146,
+    "dec": 52.105071575742464,
+    "parallax": 5.299396832974514,
+    "parallax_error": 0.2743517,
+    "pmra": -409.994129147672,
+    "pmra_error": 0.15718135,
+    "pmdec": -240.3048352322935,
+    "pmdec_error": 0.20671396,
+    "pseudocolour": 1.5306573,
+    "parallax_pmra_corr": 0.0070939655,
+    "parallax_pmdec_corr": -0.03179803,
+    "pmra_pmdec_corr": -0.03959998,
+    "astrometric_params": 95.0,
+    "ruwe": 0.96698517,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 614.0,
+    "visibility_periods_used": 51.0,
+    "astrometric_matched_transits": 71.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.05081052605386014,
+    "phot_g_mean_mag": 20.227365,
+    "phot_bp_mean_mag": 20.629513,
+    "phot_rp_mean_mag": 19.812065,
+    "phot_bp_mean_flux_over_error": 12.034401,
+    "phot_rp_mean_flux_over_error": 14.274764,
+    "phot_g_mean_flux_over_error": 274.6193,
+    "bp_rp": 0.81744766,
+    "l": 79.29652770462454,
+    "b": 35.93972329703636,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 5.2933,
+    "parallax_err": 0.2742,
+    "pmra": -409.9922,
+    "pmra_err": 0.1572,
+    "pmdec": -240.2994,
+    "pmdec_err": 0.2066,
+    "dra_mas": 0.008,
+    "ddec_mas": -0.0233,
+    "chi2": 566.1273,
+    "dof": 609,
+    "n_ccd_obs": 614,
+    "rms_mas": 6.187,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 5.3058,
+    "parallax_err": 0.2745,
+    "pmra": -409.9962,
+    "pmra_err": 0.1572,
+    "pmdec": -240.3105,
+    "pmdec_err": 0.2069,
+    "dra_mas": -0.0084,
+    "ddec_mas": 0.0243,
+    "chi2": 565.1535,
+    "dof": 608,
+    "n_ccd_obs": 614,
+    "rms_mas": 6.1904,
+    "dnu": -0.0858
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0064,
+    "parallax_in_catalogue_sigma": 0.023,
+    "pmra_masyr": -0.002,
+    "pmdec_masyr": -0.0057,
+    "parallax_err_ratio": 1.001
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     4.883,
+     5.104,
+     5.331,
+     5.57,
+     5.779
+    ],
+    "parallax_sd": 0.233,
+    "pmra_sd": 0.167,
+    "pmdec_sd": 0.182,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     389.667,
+     404.326,
+     422.554,
+     441.358,
+     461.394
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 5.408,
+     "parallax_err": 0.285,
+     "pmra": -409.836,
+     "pmdec": -240.33,
+     "n_dropped": 36
+    },
+    "2015": {
+     "parallax": 5.328,
+     "parallax_err": 0.311,
+     "pmra": -410.054,
+     "pmdec": -240.439,
+     "n_dropped": 168
+    },
+    "2016": {
+     "parallax": 5.215,
+     "parallax_err": 0.299,
+     "pmra": -409.992,
+     "pmdec": -240.258,
+     "n_dropped": 97
+    },
+    "2017": {
+     "parallax": 5.338,
+     "parallax_err": 0.315,
+     "pmra": -409.975,
+     "pmdec": -240.314,
+     "n_dropped": 112
+    },
+    "2018": {
+     "parallax": 5.221,
+     "parallax_err": 0.307,
+     "pmra": -409.976,
+     "pmdec": -240.166,
+     "n_dropped": 103
+    },
+    "2019": {
+     "parallax": 5.327,
+     "parallax_err": 0.301,
+     "pmra": -410.249,
+     "pmdec": -240.383,
+     "n_dropped": 89
+    },
+    "2020": {
+     "parallax": 5.314,
+     "parallax_err": 0.275,
+     "pmra": -410.0,
+     "pmdec": -240.326,
+     "n_dropped": 9
+    }
+   },
+   "drop_one_year_parallax_range": [
+    5.215,
+    5.408
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.37,
+   "robust_all_obs": {
+    "parallax": 5.353,
+    "pmra": -409.985,
+    "pmdec": -240.496,
+    "n_ccd_obs": 617
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 0.833,
+    "null_abs_max": 2.788,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "1900335355590892800": {
+   "label": "Kilic19 J220324.15+342044.5",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 121,
+   "n_ccd_obs_finite": 997,
+   "n_ccd_obs_used_by_gaia": 947,
+   "n_transits_used": 109,
+   "time_span_yr": [
+    2014.844,
+    2020.032
+   ],
+   "catalogue": {
+    "source_id": 1.9003353555908928e+18,
+    "ra": 330.8509890611808,
+    "dec": 34.34577648185245,
+    "parallax": 7.449057594902081,
+    "parallax_error": 0.36819023,
+    "pmra": 554.8616490241286,
+    "pmra_error": 0.115359865,
+    "pmdec": 161.43614250369797,
+    "pmdec_error": 0.14279726,
+    "pseudocolour": 1.466437,
+    "parallax_pmra_corr": -0.01894564,
+    "parallax_pmdec_corr": -0.03136225,
+    "pmra_pmdec_corr": -0.0067932135,
+    "astrometric_params": 95.0,
+    "ruwe": 0.99571383,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 947.0,
+    "visibility_periods_used": 43.0,
+    "astrometric_matched_transits": 109.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.040900093121808444,
+    "phot_g_mean_mag": 20.21545,
+    "phot_bp_mean_mag": 20.66187,
+    "phot_rp_mean_mag": 19.590223,
+    "phot_bp_mean_flux_over_error": 18.57202,
+    "phot_rp_mean_flux_over_error": 25.542772,
+    "phot_g_mean_flux_over_error": 354.4356,
+    "bp_rp": 1.0716457,
+    "l": 87.68232633489171,
+    "b": -16.782701515953512,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 7.4458,
+    "parallax_err": 0.368,
+    "pmra": 554.8629,
+    "pmra_err": 0.1153,
+    "pmdec": 161.4425,
+    "pmdec_err": 0.1411,
+    "dra_mas": 0.0029,
+    "ddec_mas": -0.0066,
+    "chi2": 945.8942,
+    "dof": 942,
+    "n_ccd_obs": 947,
+    "rms_mas": 6.06,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 7.4511,
+    "parallax_err": 0.3683,
+    "pmra": 554.8609,
+    "pmra_err": 0.1154,
+    "pmdec": 161.4321,
+    "pmdec_err": 0.1438,
+    "dra_mas": -0.0018,
+    "ddec_mas": 0.0041,
+    "chi2": 945.756,
+    "dof": 941,
+    "n_ccd_obs": 947,
+    "rms_mas": 6.0596,
+    "dnu": -0.0251
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.002,
+    "parallax_in_catalogue_sigma": 0.006,
+    "pmra_masyr": -0.0008,
+    "pmdec_masyr": -0.004,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     6.769,
+     7.119,
+     7.424,
+     7.774,
+     8.098
+    ],
+    "parallax_sd": 0.336,
+    "pmra_sd": 0.115,
+    "pmdec_sd": 0.118,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     338.222,
+     352.323,
+     369.032,
+     384.721,
+     404.592
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 7.404,
+     "parallax_err": 0.38,
+     "pmra": 554.84,
+     "pmdec": 161.426,
+     "n_dropped": 26
+    },
+    "2015": {
+     "parallax": 7.751,
+     "parallax_err": 0.424,
+     "pmra": 554.667,
+     "pmdec": 161.286,
+     "n_dropped": 304
+    },
+    "2016": {
+     "parallax": 7.549,
+     "parallax_err": 0.394,
+     "pmra": 554.891,
+     "pmdec": 161.435,
+     "n_dropped": 114
+    },
+    "2017": {
+     "parallax": 7.411,
+     "parallax_err": 0.398,
+     "pmra": 554.829,
+     "pmdec": 161.394,
+     "n_dropped": 132
+    },
+    "2018": {
+     "parallax": 7.618,
+     "parallax_err": 0.426,
+     "pmra": 554.877,
+     "pmdec": 161.445,
+     "n_dropped": 145
+    },
+    "2019": {
+     "parallax": 7.171,
+     "parallax_err": 0.439,
+     "pmra": 554.844,
+     "pmdec": 161.527,
+     "n_dropped": 217
+    },
+    "2020": {
+     "parallax": 7.385,
+     "parallax_err": 0.371,
+     "pmra": 554.9,
+     "pmdec": 161.436,
+     "n_dropped": 9
+    }
+   },
+   "drop_one_year_parallax_range": [
+    7.171,
+    7.751
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.81,
+   "robust_all_obs": {
+    "parallax": 7.62,
+    "pmra": 554.866,
+    "pmdec": 161.292,
+    "n_ccd_obs": 997
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 0.882,
+    "null_abs_max": 2.621,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "1612339420228653440": {
+   "label": "Kilic19 J150301.98+550942.7",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 93,
+   "n_ccd_obs_finite": 745,
+   "n_ccd_obs_used_by_gaia": 598,
+   "n_transits_used": 70,
+   "time_span_yr": [
+    2014.847,
+    2019.896
+   ],
+   "catalogue": {
+    "source_id": 1.6123394202286536e+18,
+    "ra": 225.75736988110796,
+    "dec": 55.16190550896902,
+    "parallax": 13.336086540752078,
+    "parallax_error": 0.26989827,
+    "pmra": -900.7342115110444,
+    "pmra_error": 0.16164467,
+    "pmdec": 72.23010279445583,
+    "pmdec_error": 0.16422144,
+    "pseudocolour": 1.4103397,
+    "parallax_pmra_corr": -0.00946675,
+    "parallax_pmdec_corr": -0.11749494,
+    "pmra_pmdec_corr": 0.08598317,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0022914,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 598.0,
+    "visibility_periods_used": 47.0,
+    "astrometric_matched_transits": 70.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.048433444425290725,
+    "phot_g_mean_mag": 20.095251,
+    "phot_bp_mean_mag": 20.979406,
+    "phot_rp_mean_mag": 19.23751,
+    "phot_bp_mean_flux_over_error": 11.886434,
+    "phot_rp_mean_flux_over_error": 22.81456,
+    "phot_g_mean_flux_over_error": 310.37524,
+    "bp_rp": 1.7418957,
+    "l": 91.70391018802233,
+    "b": 53.239325430030334,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 13.3315,
+    "parallax_err": 0.2692,
+    "pmra": -900.7358,
+    "pmra_err": 0.1615,
+    "pmdec": 72.2278,
+    "pmdec_err": 0.164,
+    "dra_mas": 0.0057,
+    "ddec_mas": -0.003,
+    "chi2": 598.9712,
+    "dof": 593,
+    "n_ccd_obs": 598,
+    "rms_mas": 5.2314,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 13.34,
+    "parallax_err": 0.2705,
+    "pmra": -900.7328,
+    "pmra_err": 0.1618,
+    "pmdec": 72.232,
+    "pmdec_err": 0.1645,
+    "dra_mas": -0.0048,
+    "ddec_mas": 0.0025,
+    "chi2": 598.8654,
+    "dof": 592,
+    "n_ccd_obs": 598,
+    "rms_mas": 5.2324,
+    "dnu": -0.0255
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0039,
+    "parallax_in_catalogue_sigma": 0.014,
+    "pmra_masyr": 0.0014,
+    "pmdec_masyr": 0.0019,
+    "parallax_err_ratio": 1.002
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     12.828,
+     13.076,
+     13.317,
+     13.58,
+     13.829
+    ],
+    "parallax_sd": 0.256,
+    "pmra_sd": 0.166,
+    "pmdec_sd": 0.153,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     309.755,
+     315.444,
+     321.693,
+     327.544,
+     333.833
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 13.348,
+     "parallax_err": 0.275,
+     "pmra": -900.632,
+     "pmdec": 72.261,
+     "n_dropped": 17
+    },
+    "2015": {
+     "parallax": 13.253,
+     "parallax_err": 0.308,
+     "pmra": -900.629,
+     "pmdec": 72.319,
+     "n_dropped": 120
+    },
+    "2016": {
+     "parallax": 13.201,
+     "parallax_err": 0.313,
+     "pmra": -900.834,
+     "pmdec": 72.192,
+     "n_dropped": 130
+    },
+    "2017": {
+     "parallax": 13.496,
+     "parallax_err": 0.295,
+     "pmra": -900.736,
+     "pmdec": 72.209,
+     "n_dropped": 119
+    },
+    "2018": {
+     "parallax": 13.449,
+     "parallax_err": 0.297,
+     "pmra": -900.803,
+     "pmdec": 72.142,
+     "n_dropped": 102
+    },
+    "2019": {
+     "parallax": 13.274,
+     "parallax_err": 0.3,
+     "pmra": -900.873,
+     "pmdec": 72.344,
+     "n_dropped": 110
+    }
+   },
+   "drop_one_year_parallax_range": [
+    13.201,
+    13.496
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.58,
+   "robust_all_obs": {
+    "parallax": 13.181,
+    "pmra": -900.761,
+    "pmdec": 72.062,
+    "n_ccd_obs": 745
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.759,
+    "null_abs_max": 5.613,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "3506524103476001408": {
+   "label": "Kilic19 J132019.90-200652.6",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 70,
+   "n_ccd_obs_finite": 492,
+   "n_ccd_obs_used_by_gaia": 482,
+   "n_transits_used": 55,
+   "time_span_yr": [
+    2014.988,
+    2019.967
+   ],
+   "catalogue": {
+    "source_id": 3.5065241034760013e+18,
+    "ra": 200.08263971665892,
+    "dec": -20.114763616669908,
+    "parallax": 9.770531106162895,
+    "parallax_error": 0.43335524,
+    "pmra": -501.5641807314635,
+    "pmra_error": 0.24658889,
+    "pmdec": -266.39158966654253,
+    "pmdec_error": 0.19134411,
+    "pseudocolour": 1.4126436,
+    "parallax_pmra_corr": 0.19777912,
+    "parallax_pmdec_corr": -0.09470916,
+    "pmra_pmdec_corr": 0.02678849,
+    "astrometric_params": 95.0,
+    "ruwe": 0.97592676,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 482.0,
+    "visibility_periods_used": 24.0,
+    "astrometric_matched_transits": 55.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.03084538091011364,
+    "phot_g_mean_mag": 20.081177,
+    "phot_bp_mean_mag": 20.694275,
+    "phot_rp_mean_mag": 19.420374,
+    "phot_bp_mean_flux_over_error": 10.178172,
+    "phot_rp_mean_flux_over_error": 20.89484,
+    "phot_g_mean_flux_over_error": 309.5537,
+    "bp_rp": 1.273901,
+    "l": 312.10859101394584,
+    "b": 42.24158619718795,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "POSSIBLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 9.7715,
+    "parallax_err": 0.4327,
+    "pmra": -501.5639,
+    "pmra_err": 0.2465,
+    "pmdec": -266.3913,
+    "pmdec_err": 0.1912,
+    "dra_mas": 0.0007,
+    "ddec_mas": -0.0005,
+    "chi2": 447.3563,
+    "dof": 477,
+    "n_ccd_obs": 482,
+    "rms_mas": 5.1276,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 9.7696,
+    "parallax_err": 0.4339,
+    "pmra": -501.5645,
+    "pmra_err": 0.2467,
+    "pmdec": -266.3918,
+    "pmdec_err": 0.1914,
+    "dra_mas": -0.0007,
+    "ddec_mas": 0.0005,
+    "chi2": 447.3526,
+    "dof": 476,
+    "n_ccd_obs": 482,
+    "rms_mas": 5.1276,
+    "dnu": 0.005
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.001,
+    "parallax_in_catalogue_sigma": -0.002,
+    "pmra_masyr": -0.0003,
+    "pmdec_masyr": -0.0003,
+    "parallax_err_ratio": 1.001
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     9.097,
+     9.402,
+     9.778,
+     10.175,
+     10.6
+    ],
+    "parallax_sd": 0.389,
+    "pmra_sd": 0.18,
+    "pmdec_sd": 0.185,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     254.023,
+     264.63,
+     275.362,
+     286.372,
+     296.068
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 9.789,
+     "parallax_err": 0.438,
+     "pmra": -501.588,
+     "pmdec": -266.4,
+     "n_dropped": 9
+    },
+    "2015": {
+     "parallax": 9.935,
+     "parallax_err": 0.508,
+     "pmra": -501.507,
+     "pmdec": -266.483,
+     "n_dropped": 43
+    },
+    "2016": {
+     "parallax": 9.76,
+     "parallax_err": 0.44,
+     "pmra": -501.547,
+     "pmdec": -266.372,
+     "n_dropped": 36
+    },
+    "2017": {
+     "parallax": 9.569,
+     "parallax_err": 0.484,
+     "pmra": -501.565,
+     "pmdec": -266.451,
+     "n_dropped": 272
+    },
+    "2018": {
+     "parallax": 9.601,
+     "parallax_err": 0.484,
+     "pmra": -501.536,
+     "pmdec": -266.401,
+     "n_dropped": 42
+    },
+    "2019": {
+     "parallax": 9.59,
+     "parallax_err": 0.564,
+     "pmra": -501.87,
+     "pmdec": -265.904,
+     "n_dropped": 80
+    }
+   },
+   "drop_one_year_parallax_range": [
+    9.569,
+    9.935
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.46,
+   "robust_all_obs": {
+    "parallax": 9.721,
+    "pmra": -501.584,
+    "pmdec": -266.314,
+    "n_ccd_obs": 492
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.608,
+    "null_abs_max": 5.121,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "1737588947276271744": {
+   "label": "Kilic19 J205256.12+070929.5",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 60,
+   "n_ccd_obs_finite": 479,
+   "n_ccd_obs_used_by_gaia": 479,
+   "n_transits_used": 55,
+   "time_span_yr": [
+    2014.903,
+    2019.929
+   ],
+   "catalogue": {
+    "source_id": 1.7375889472762716e+18,
+    "ra": 313.23373107095625,
+    "dec": 7.157694652766666,
+    "parallax": 16.823931556247707,
+    "parallax_error": 0.3781698,
+    "pmra": -172.74939453329034,
+    "pmra_error": 0.24562275,
+    "pmdec": -896.7213625142764,
+    "pmdec_error": 0.16368793,
+    "pseudocolour": 1.3641866,
+    "parallax_pmra_corr": 0.056120284,
+    "parallax_pmdec_corr": -0.086150505,
+    "pmra_pmdec_corr": -0.23899533,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9804364,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 479.0,
+    "visibility_periods_used": 29.0,
+    "astrometric_matched_transits": 55.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.023376984952549515,
+    "phot_g_mean_mag": 19.969437,
+    "phot_bp_mean_mag": 21.021774,
+    "phot_rp_mean_mag": 19.045889,
+    "phot_bp_mean_flux_over_error": 8.991898,
+    "phot_rp_mean_flux_over_error": 35.442028,
+    "phot_g_mean_flux_over_error": 291.0391,
+    "bp_rp": 1.9758854,
+    "l": 54.57480348916816,
+    "b": -22.935592120378274,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 16.8248,
+    "parallax_err": 0.3782,
+    "pmra": -172.7471,
+    "pmra_err": 0.2456,
+    "pmdec": -896.7174,
+    "pmdec_err": 0.1634,
+    "dra_mas": -0.0076,
+    "ddec_mas": -0.0068,
+    "chi2": 471.6984,
+    "dof": 474,
+    "n_ccd_obs": 479,
+    "rms_mas": 4.5074,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 16.8232,
+    "parallax_err": 0.3782,
+    "pmra": -172.7512,
+    "pmra_err": 0.2457,
+    "pmdec": -896.7246,
+    "pmdec_err": 0.1639,
+    "dra_mas": 0.0062,
+    "ddec_mas": 0.0056,
+    "chi2": 471.4115,
+    "dof": 473,
+    "n_ccd_obs": 479,
+    "rms_mas": 4.5023,
+    "dnu": -0.0411
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0007,
+    "parallax_in_catalogue_sigma": -0.002,
+    "pmra_masyr": -0.0018,
+    "pmdec_masyr": -0.0032,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     16.12,
+     16.451,
+     16.772,
+     17.123,
+     17.504
+    ],
+    "parallax_sd": 0.349,
+    "pmra_sd": 0.257,
+    "pmdec_sd": 0.163,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     247.271,
+     252.812,
+     258.109,
+     263.18,
+     268.588
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 16.663,
+     "parallax_err": 0.386,
+     "pmra": -172.823,
+     "pmdec": -896.82,
+     "n_dropped": 18
+    },
+    "2015": {
+     "parallax": 17.074,
+     "parallax_err": 0.405,
+     "pmra": -172.765,
+     "pmdec": -896.692,
+     "n_dropped": 111
+    },
+    "2016": {
+     "parallax": 16.885,
+     "parallax_err": 0.41,
+     "pmra": -172.814,
+     "pmdec": -896.7,
+     "n_dropped": 72
+    },
+    "2017": {
+     "parallax": 16.654,
+     "parallax_err": 0.434,
+     "pmra": -172.715,
+     "pmdec": -896.696,
+     "n_dropped": 139
+    },
+    "2018": {
+     "parallax": 16.618,
+     "parallax_err": 0.421,
+     "pmra": -172.557,
+     "pmdec": -896.846,
+     "n_dropped": 53
+    },
+    "2019": {
+     "parallax": 16.878,
+     "parallax_err": 0.461,
+     "pmra": -172.712,
+     "pmdec": -896.409,
+     "n_dropped": 86
+    }
+   },
+   "drop_one_year_parallax_range": [
+    16.618,
+    17.074
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.66,
+   "robust_all_obs": {
+    "parallax": 16.792,
+    "pmra": -172.74,
+    "pmdec": -896.719,
+    "n_ccd_obs": 479
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 2.546,
+    "null_abs_max": 8.44,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "4842764024980525184": {
+   "label": "Kilic19 J035228.87-412657.8",
+   "transit_flags": {
+    "n_transits_multipeak": 1,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 86,
+   "n_ccd_obs_finite": 677,
+   "n_ccd_obs_used_by_gaia": 656,
+   "n_transits_used": 77,
+   "time_span_yr": [
+    2014.832,
+    2019.997
+   ],
+   "catalogue": {
+    "source_id": 4.842764024980525e+18,
+    "ra": 58.12068176938545,
+    "dec": -41.44934444825099,
+    "parallax": 7.8472451018155684,
+    "parallax_error": 0.2517005,
+    "pmra": 525.0201513328753,
+    "pmra_error": 0.13658302,
+    "pmdec": 87.61391062482397,
+    "pmdec_error": 0.1428985,
+    "pseudocolour": 1.4323909,
+    "parallax_pmra_corr": -0.24156044,
+    "parallax_pmdec_corr": 0.13197857,
+    "pmra_pmdec_corr": -0.08705417,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9940899,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 656.0,
+    "visibility_periods_used": 47.0,
+    "astrometric_matched_transits": 77.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.04622007331724393,
+    "phot_g_mean_mag": 19.941183,
+    "phot_bp_mean_mag": 20.274601,
+    "phot_rp_mean_mag": 19.348745,
+    "phot_bp_mean_flux_over_error": 18.650919,
+    "phot_rp_mean_flux_over_error": 22.210873,
+    "phot_g_mean_flux_over_error": 361.56827,
+    "bp_rp": 0.92585564,
+    "l": 246.1440599148254,
+    "b": -50.47846140850971,
+    "ipd_frac_multi_peak": 1.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 7.872,
+    "parallax_err": 0.2509,
+    "pmra": 525.0232,
+    "pmra_err": 0.1366,
+    "pmdec": 87.6162,
+    "pmdec_err": 0.1429,
+    "dra_mas": -0.0169,
+    "ddec_mas": 0.025,
+    "chi2": 665.0444,
+    "dof": 651,
+    "n_ccd_obs": 656,
+    "rms_mas": 4.4094,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 7.8342,
+    "parallax_err": 0.2521,
+    "pmra": 525.0185,
+    "pmra_err": 0.1366,
+    "pmdec": 87.6127,
+    "pmdec_err": 0.1429,
+    "dra_mas": 0.0089,
+    "ddec_mas": -0.0133,
+    "chi2": 662.7184,
+    "dof": 650,
+    "n_ccd_obs": 656,
+    "rms_mas": 4.4041,
+    "dnu": 0.0944
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0131,
+    "parallax_in_catalogue_sigma": -0.052,
+    "pmra_masyr": -0.0016,
+    "pmdec_masyr": -0.0012,
+    "parallax_err_ratio": 1.002
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     7.126,
+     7.463,
+     7.807,
+     8.185,
+     8.588
+    ],
+    "parallax_sd": 0.365,
+    "pmra_sd": 0.157,
+    "pmdec_sd": 0.154,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     293.723,
+     308.233,
+     323.222,
+     338.046,
+     354.158
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 7.778,
+     "parallax_err": 0.256,
+     "pmra": 524.981,
+     "pmdec": 87.585,
+     "n_dropped": 25
+    },
+    "2015": {
+     "parallax": 7.961,
+     "parallax_err": 0.283,
+     "pmra": 525.068,
+     "pmdec": 87.654,
+     "n_dropped": 146
+    },
+    "2016": {
+     "parallax": 7.335,
+     "parallax_err": 0.294,
+     "pmra": 525.093,
+     "pmdec": 87.664,
+     "n_dropped": 133
+    },
+    "2017": {
+     "parallax": 8.121,
+     "parallax_err": 0.292,
+     "pmra": 525.005,
+     "pmdec": 87.614,
+     "n_dropped": 151
+    },
+    "2018": {
+     "parallax": 7.783,
+     "parallax_err": 0.265,
+     "pmra": 525.044,
+     "pmdec": 87.685,
+     "n_dropped": 95
+    },
+    "2019": {
+     "parallax": 7.99,
+     "parallax_err": 0.287,
+     "pmra": 524.92,
+     "pmdec": 87.478,
+     "n_dropped": 106
+    }
+   },
+   "drop_one_year_parallax_range": [
+    7.335,
+    8.121
+   ],
+   "drop_one_year_max_shift_in_sigma": 1.98,
+   "robust_all_obs": {
+    "parallax": 7.677,
+    "pmra": 525.047,
+    "pmdec": 87.791,
+    "n_ccd_obs": 677
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.105,
+    "null_abs_max": 3.382,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "6447232101594309632": {
+   "label": "Kilic19 J195039.59-585334.3",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 102,
+   "n_ccd_obs_finite": 840,
+   "n_ccd_obs_used_by_gaia": 830,
+   "n_transits_used": 95,
+   "time_span_yr": [
+    2014.884,
+    2019.945
+   ],
+   "catalogue": {
+    "source_id": 6.44723210159431e+18,
+    "ra": 297.665040719612,
+    "dec": -58.893132558631194,
+    "parallax": 9.91939099548185,
+    "parallax_error": 0.2742113,
+    "pmra": 94.42269006971235,
+    "pmra_error": 0.1443309,
+    "pmdec": -499.6948424841255,
+    "pmdec_error": 0.10861298,
+    "pseudocolour": 1.4755672,
+    "parallax_pmra_corr": 0.057314303,
+    "parallax_pmdec_corr": 0.02699238,
+    "pmra_pmdec_corr": -0.27136436,
+    "astrometric_params": 95.0,
+    "ruwe": 0.96206015,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 830.0,
+    "visibility_periods_used": 39.0,
+    "astrometric_matched_transits": 95.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.035921944327021255,
+    "phot_g_mean_mag": 19.937933,
+    "phot_bp_mean_mag": 20.492966,
+    "phot_rp_mean_mag": 19.290638,
+    "phot_bp_mean_flux_over_error": 19.977304,
+    "phot_rp_mean_flux_over_error": 33.012974,
+    "phot_g_mean_flux_over_error": 424.02704,
+    "bp_rp": 1.2023277,
+    "l": 338.3715195039232,
+    "b": -30.524897453086755,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 9.9183,
+    "parallax_err": 0.2742,
+    "pmra": 94.4267,
+    "pmra_err": 0.144,
+    "pmdec": -499.6968,
+    "pmdec_err": 0.1085,
+    "dra_mas": 0.0074,
+    "ddec_mas": -0.008,
+    "chi2": 774.2105,
+    "dof": 825,
+    "n_ccd_obs": 830,
+    "rms_mas": 4.5653,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 9.9199,
+    "parallax_err": 0.2742,
+    "pmra": 94.421,
+    "pmra_err": 0.1445,
+    "pmdec": -499.694,
+    "pmdec_err": 0.1087,
+    "dra_mas": -0.0031,
+    "ddec_mas": 0.0034,
+    "chi2": 773.9636,
+    "dof": 824,
+    "n_ccd_obs": 830,
+    "rms_mas": 4.5675,
+    "dnu": -0.0274
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0005,
+    "parallax_in_catalogue_sigma": 0.002,
+    "pmra_masyr": -0.0017,
+    "pmdec_masyr": 0.0008,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     9.405,
+     9.664,
+     9.93,
+     10.208,
+     10.496
+    ],
+    "parallax_sd": 0.273,
+    "pmra_sd": 0.131,
+    "pmdec_sd": 0.097,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     229.656,
+     236.15,
+     242.793,
+     249.476,
+     256.277
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 9.924,
+     "parallax_err": 0.278,
+     "pmra": 94.427,
+     "pmdec": -499.66,
+     "n_dropped": 36
+    },
+    "2015": {
+     "parallax": 10.05,
+     "parallax_err": 0.299,
+     "pmra": 94.441,
+     "pmdec": -499.697,
+     "n_dropped": 124
+    },
+    "2016": {
+     "parallax": 9.884,
+     "parallax_err": 0.311,
+     "pmra": 94.372,
+     "pmdec": -499.763,
+     "n_dropped": 85
+    },
+    "2017": {
+     "parallax": 9.964,
+     "parallax_err": 0.322,
+     "pmra": 94.456,
+     "pmdec": -499.675,
+     "n_dropped": 160
+    },
+    "2018": {
+     "parallax": 9.873,
+     "parallax_err": 0.295,
+     "pmra": 94.483,
+     "pmdec": -499.723,
+     "n_dropped": 167
+    },
+    "2019": {
+     "parallax": 9.836,
+     "parallax_err": 0.312,
+     "pmra": 94.388,
+     "pmdec": -499.543,
+     "n_dropped": 258
+    }
+   },
+   "drop_one_year_parallax_range": [
+    9.836,
+    10.05
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.47,
+   "robust_all_obs": {
+    "parallax": 9.968,
+    "pmra": 94.407,
+    "pmdec": -499.677,
+    "n_ccd_obs": 840
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.199,
+    "null_abs_max": 3.69,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "1055533400343235456": {
+   "label": "Kilic19 J110114.85+633345.8",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 113,
+   "n_ccd_obs_finite": 858,
+   "n_ccd_obs_used_by_gaia": 827,
+   "n_transits_used": 95,
+   "time_span_yr": [
+    2014.869,
+    2019.973
+   ],
+   "catalogue": {
+    "source_id": 1.0555334003432355e+18,
+    "ra": 165.3117110329896,
+    "dec": 63.56239581711467,
+    "parallax": 11.989210125352987,
+    "parallax_error": 0.22586316,
+    "pmra": -139.8953825169708,
+    "pmra_error": 0.13029523,
+    "pmdec": -576.9348000671293,
+    "pmdec_error": 0.1165844,
+    "pseudocolour": 1.4868305,
+    "parallax_pmra_corr": 0.14113694,
+    "parallax_pmdec_corr": 0.02126351,
+    "pmra_pmdec_corr": 0.27314466,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9896354,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 827.0,
+    "visibility_periods_used": 52.0,
+    "astrometric_matched_transits": 95.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.04349121278137358,
+    "phot_g_mean_mag": 19.906672,
+    "phot_bp_mean_mag": 20.416132,
+    "phot_rp_mean_mag": 19.110895,
+    "phot_bp_mean_flux_over_error": 15.839822,
+    "phot_rp_mean_flux_over_error": 36.755875,
+    "phot_g_mean_flux_over_error": 450.74945,
+    "bp_rp": 1.3052368,
+    "l": 141.38959249967203,
+    "b": 49.43037083328817,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 11.9794,
+    "parallax_err": 0.2253,
+    "pmra": -139.8975,
+    "pmra_err": 0.1303,
+    "pmdec": -576.9378,
+    "pmdec_err": 0.1165,
+    "dra_mas": 0.0023,
+    "ddec_mas": 0.0017,
+    "chi2": 831.0643,
+    "dof": 822,
+    "n_ccd_obs": 827,
+    "rms_mas": 4.1649,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 11.9933,
+    "parallax_err": 0.2261,
+    "pmra": -139.8945,
+    "pmra_err": 0.1303,
+    "pmdec": -576.9335,
+    "pmdec_err": 0.1166,
+    "dra_mas": -0.001,
+    "ddec_mas": -0.0007,
+    "chi2": 830.4721,
+    "dof": 821,
+    "n_ccd_obs": 827,
+    "rms_mas": 4.1602,
+    "dnu": -0.0423
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0041,
+    "parallax_in_catalogue_sigma": 0.018,
+    "pmra_masyr": 0.0009,
+    "pmdec_masyr": 0.0013,
+    "parallax_err_ratio": 1.001
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     11.567,
+     11.758,
+     11.988,
+     12.2,
+     12.414
+    ],
+    "parallax_sd": 0.217,
+    "pmra_sd": 0.142,
+    "pmdec_sd": 0.119,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     226.765,
+     230.691,
+     234.772,
+     239.309,
+     243.218
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 11.991,
+     "parallax_err": 0.234,
+     "pmra": -139.847,
+     "pmdec": -576.88,
+     "n_dropped": 35
+    },
+    "2015": {
+     "parallax": 12.049,
+     "parallax_err": 0.246,
+     "pmra": -139.85,
+     "pmdec": -576.944,
+     "n_dropped": 139
+    },
+    "2016": {
+     "parallax": 11.969,
+     "parallax_err": 0.245,
+     "pmra": -139.937,
+     "pmdec": -576.928,
+     "n_dropped": 148
+    },
+    "2017": {
+     "parallax": 11.961,
+     "parallax_err": 0.268,
+     "pmra": -139.907,
+     "pmdec": -576.94,
+     "n_dropped": 183
+    },
+    "2018": {
+     "parallax": 11.911,
+     "parallax_err": 0.249,
+     "pmra": -140.012,
+     "pmdec": -577.039,
+     "n_dropped": 157
+    },
+    "2019": {
+     "parallax": 12.021,
+     "parallax_err": 0.255,
+     "pmra": -139.795,
+     "pmdec": -576.852,
+     "n_dropped": 165
+    }
+   },
+   "drop_one_year_parallax_range": [
+    11.911,
+    12.049
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.36,
+   "robust_all_obs": {
+    "parallax": 12.075,
+    "pmra": -139.836,
+    "pmdec": -576.895,
+    "n_ccd_obs": 858
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.416,
+    "null_abs_max": 4.887,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "3836593100382315904": {
+   "label": "Kilic19 J100514.02+025416.9",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 51,
+   "n_ccd_obs_finite": 397,
+   "n_ccd_obs_used_by_gaia": 396,
+   "n_transits_used": 45,
+   "time_span_yr": [
+    2014.824,
+    2019.943
+   ],
+   "catalogue": {
+    "source_id": 3.836593100382316e+18,
+    "ra": 151.30802848783813,
+    "dec": 2.904684275303534,
+    "parallax": 10.790370997941968,
+    "parallax_error": 0.35278428,
+    "pmra": -704.6434680768346,
+    "pmra_error": 0.25078285,
+    "pmdec": -3.177093567833962,
+    "pmdec_error": 0.17192025,
+    "pseudocolour": 1.429789,
+    "parallax_pmra_corr": 0.093134366,
+    "parallax_pmdec_corr": 0.0706372,
+    "pmra_pmdec_corr": 0.035708856,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9658474,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 396.0,
+    "visibility_periods_used": 26.0,
+    "astrometric_matched_transits": 45.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.046801721261613624,
+    "phot_g_mean_mag": 19.848778,
+    "phot_bp_mean_mag": 20.424019,
+    "phot_rp_mean_mag": 19.158405,
+    "phot_bp_mean_flux_over_error": 19.679592,
+    "phot_rp_mean_flux_over_error": 18.759302,
+    "phot_g_mean_flux_over_error": 297.58893,
+    "bp_rp": 1.2656136,
+    "l": 236.98709005768742,
+    "b": 43.49433995863923,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 10.807,
+    "parallax_err": 0.3522,
+    "pmra": -704.6357,
+    "pmra_err": 0.2506,
+    "pmdec": -3.1786,
+    "pmdec_err": 0.1719,
+    "dra_mas": -0.0135,
+    "ddec_mas": 0.0062,
+    "chi2": 367.1852,
+    "dof": 391,
+    "n_ccd_obs": 396,
+    "rms_mas": 4.2595,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 10.7758,
+    "parallax_err": 0.3533,
+    "pmra": -704.6503,
+    "pmra_err": 0.2509,
+    "pmdec": -3.1758,
+    "pmdec_err": 0.1719,
+    "dra_mas": 0.0119,
+    "ddec_mas": -0.0055,
+    "chi2": 365.8928,
+    "dof": 390,
+    "n_ccd_obs": 396,
+    "rms_mas": 4.2646,
+    "dnu": 0.0906
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0146,
+    "parallax_in_catalogue_sigma": -0.041,
+    "pmra_masyr": -0.0068,
+    "pmdec_masyr": 0.0013,
+    "parallax_err_ratio": 1.001
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     10.091,
+     10.432,
+     10.737,
+     11.053,
+     11.404
+    ],
+    "parallax_sd": 0.323,
+    "pmra_sd": 0.31,
+    "pmdec_sd": 0.154,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     292.852,
+     302.242,
+     311.088,
+     320.288,
+     330.909
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 10.677,
+     "parallax_err": 0.363,
+     "pmra": -704.391,
+     "pmdec": -3.091,
+     "n_dropped": 18
+    },
+    "2015": {
+     "parallax": 10.692,
+     "parallax_err": 0.396,
+     "pmra": -704.698,
+     "pmdec": -3.189,
+     "n_dropped": 27
+    },
+    "2016": {
+     "parallax": 10.737,
+     "parallax_err": 0.411,
+     "pmra": -704.568,
+     "pmdec": -3.145,
+     "n_dropped": 71
+    },
+    "2017": {
+     "parallax": 10.959,
+     "parallax_err": 0.407,
+     "pmra": -704.642,
+     "pmdec": -3.229,
+     "n_dropped": 130
+    },
+    "2018": {
+     "parallax": 10.689,
+     "parallax_err": 0.397,
+     "pmra": -704.759,
+     "pmdec": -3.317,
+     "n_dropped": 88
+    },
+    "2019": {
+     "parallax": 10.801,
+     "parallax_err": 0.399,
+     "pmra": -704.986,
+     "pmdec": -2.947,
+     "n_dropped": 62
+    }
+   },
+   "drop_one_year_parallax_range": [
+    10.677,
+    10.959
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.52,
+   "robust_all_obs": {
+    "parallax": 10.817,
+    "pmra": -704.67,
+    "pmdec": -3.193,
+    "n_ccd_obs": 397
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.788,
+    "null_abs_max": 5.503,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "4857106909354185344": {
+   "label": "Kilic19 J034532.94-361113.1",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 100,
+   "n_ccd_obs_finite": 819,
+   "n_ccd_obs_used_by_gaia": 799,
+   "n_transits_used": 92,
+   "time_span_yr": [
+    2014.824,
+    2019.997
+   ],
+   "catalogue": {
+    "source_id": 4.857106909354186e+18,
+    "ra": 56.387345430992184,
+    "dec": -36.187282587174245,
+    "parallax": 12.94470248110907,
+    "parallax_error": 0.23475039,
+    "pmra": 154.75161156376043,
+    "pmra_error": 0.105936185,
+    "pmdec": -582.7886747251046,
+    "pmdec_error": 0.11344437,
+    "pseudocolour": 1.4305586,
+    "parallax_pmra_corr": -0.0501553,
+    "parallax_pmdec_corr": 0.07370465,
+    "pmra_pmdec_corr": -0.14195342,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9739468,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 799.0,
+    "visibility_periods_used": 51.0,
+    "astrometric_matched_transits": 92.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.0471869605829483,
+    "phot_g_mean_mag": 19.824818,
+    "phot_bp_mean_mag": 20.58973,
+    "phot_rp_mean_mag": 19.01858,
+    "phot_bp_mean_flux_over_error": 16.935915,
+    "phot_rp_mean_flux_over_error": 30.420687,
+    "phot_g_mean_flux_over_error": 390.90457,
+    "bp_rp": 1.5711498,
+    "l": 237.88500928721646,
+    "b": -52.18757184697044,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 12.9446,
+    "parallax_err": 0.2347,
+    "pmra": 154.751,
+    "pmra_err": 0.1053,
+    "pmdec": -582.7886,
+    "pmdec_err": 0.1134,
+    "dra_mas": 0.0008,
+    "ddec_mas": -0.0007,
+    "chi2": 767.1365,
+    "dof": 794,
+    "n_ccd_obs": 799,
+    "rms_mas": 4.0219,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 12.9447,
+    "parallax_err": 0.2348,
+    "pmra": 154.7519,
+    "pmra_err": 0.1062,
+    "pmdec": -582.7887,
+    "pmdec_err": 0.1135,
+    "dra_mas": -0.0003,
+    "ddec_mas": 0.0003,
+    "chi2": 767.1321,
+    "dof": 793,
+    "n_ccd_obs": 799,
+    "rms_mas": 4.0216,
+    "dnu": -0.0036
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0,
+    "parallax_in_catalogue_sigma": 0.0,
+    "pmra_masyr": 0.0002,
+    "pmdec_masyr": -0.0001,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     12.406,
+     12.672,
+     12.929,
+     13.191,
+     13.434
+    ],
+    "parallax_sd": 0.259,
+    "pmra_sd": 0.143,
+    "pmdec_sd": 0.12,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     212.738,
+     216.691,
+     221.083,
+     225.567,
+     230.437
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 12.877,
+     "parallax_err": 0.241,
+     "pmra": 154.921,
+     "pmdec": -582.812,
+     "n_dropped": 43
+    },
+    "2015": {
+     "parallax": 13.192,
+     "parallax_err": 0.267,
+     "pmra": 154.626,
+     "pmdec": -582.812,
+     "n_dropped": 206
+    },
+    "2016": {
+     "parallax": 12.899,
+     "parallax_err": 0.26,
+     "pmra": 154.742,
+     "pmdec": -582.769,
+     "n_dropped": 136
+    },
+    "2017": {
+     "parallax": 12.865,
+     "parallax_err": 0.274,
+     "pmra": 154.746,
+     "pmdec": -582.8,
+     "n_dropped": 154
+    },
+    "2018": {
+     "parallax": 12.988,
+     "parallax_err": 0.249,
+     "pmra": 154.746,
+     "pmdec": -582.838,
+     "n_dropped": 129
+    },
+    "2019": {
+     "parallax": 12.886,
+     "parallax_err": 0.259,
+     "pmra": 154.695,
+     "pmdec": -582.6,
+     "n_dropped": 131
+    }
+   },
+   "drop_one_year_parallax_range": [
+    12.865,
+    13.192
+   ],
+   "drop_one_year_max_shift_in_sigma": 1.05,
+   "robust_all_obs": {
+    "parallax": 12.982,
+    "pmra": 154.768,
+    "pmdec": -582.796,
+    "n_ccd_obs": 819
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.496,
+    "null_abs_max": 4.716,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "1361280852152630272": {
+   "label": "Kilic19 J171740.66+442805.1",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 83,
+   "n_ccd_obs_finite": 676,
+   "n_ccd_obs_used_by_gaia": 658,
+   "n_transits_used": 75,
+   "time_span_yr": [
+    2014.833,
+    2020.007
+   ],
+   "catalogue": {
+    "source_id": 1.3612808521526303e+18,
+    "ra": 259.41904914783146,
+    "dec": 44.468202151772644,
+    "parallax": 9.909130835716907,
+    "parallax_error": 0.20325875,
+    "pmra": -452.29485770088337,
+    "pmra_error": 0.10263509,
+    "pmdec": 191.72121034530835,
+    "pmdec_error": 0.13181672,
+    "pseudocolour": 1.4488477,
+    "parallax_pmra_corr": 0.10355618,
+    "parallax_pmdec_corr": -0.12846377,
+    "pmra_pmdec_corr": -0.058211025,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0029842,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 658.0,
+    "visibility_periods_used": 50.0,
+    "astrometric_matched_transits": 75.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.04475383883763849,
+    "phot_g_mean_mag": 19.813417,
+    "phot_bp_mean_mag": 20.414179,
+    "phot_rp_mean_mag": 19.088497,
+    "phot_bp_mean_flux_over_error": 19.716974,
+    "phot_rp_mean_flux_over_error": 28.345821,
+    "phot_g_mean_flux_over_error": 406.7308,
+    "bp_rp": 1.3256817,
+    "l": 69.96631372644441,
+    "b": 34.89502825982963,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 9.9092,
+    "parallax_err": 0.2033,
+    "pmra": -452.2947,
+    "pmra_err": 0.1026,
+    "pmdec": 191.7212,
+    "pmdec_err": 0.1318,
+    "dra_mas": -0.0008,
+    "ddec_mas": 0.0005,
+    "chi2": 679.1268,
+    "dof": 653,
+    "n_ccd_obs": 658,
+    "rms_mas": 4.2017,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 9.9091,
+    "parallax_err": 0.2033,
+    "pmra": -452.2949,
+    "pmra_err": 0.1026,
+    "pmdec": 191.7212,
+    "pmdec_err": 0.1318,
+    "dra_mas": 0.0004,
+    "ddec_mas": -0.0002,
+    "chi2": 679.1223,
+    "dof": 652,
+    "n_ccd_obs": 658,
+    "rms_mas": 4.2014,
+    "dnu": 0.004
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0,
+    "parallax_in_catalogue_sigma": -0.0,
+    "pmra_masyr": -0.0001,
+    "pmdec_masyr": 0.0,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     9.55,
+     9.714,
+     9.906,
+     10.087,
+     10.273
+    ],
+    "parallax_sd": 0.187,
+    "pmra_sd": 0.102,
+    "pmdec_sd": 0.121,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     226.648,
+     230.867,
+     235.088,
+     239.732,
+     243.849
+    ],
+    "frac_vtan_above_200": 1.0,
+    "frac_vtan_above_150": 1.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 9.9,
+     "parallax_err": 0.209,
+     "pmra": -452.257,
+     "pmdec": 191.677,
+     "n_dropped": 36
+    },
+    "2015": {
+     "parallax": 9.92,
+     "parallax_err": 0.226,
+     "pmra": -452.325,
+     "pmdec": 191.648,
+     "n_dropped": 141
+    },
+    "2016": {
+     "parallax": 9.967,
+     "parallax_err": 0.217,
+     "pmra": -452.277,
+     "pmdec": 191.74,
+     "n_dropped": 95
+    },
+    "2017": {
+     "parallax": 9.844,
+     "parallax_err": 0.223,
+     "pmra": -452.274,
+     "pmdec": 191.735,
+     "n_dropped": 134
+    },
+    "2018": {
+     "parallax": 9.876,
+     "parallax_err": 0.242,
+     "pmra": -452.281,
+     "pmdec": 191.826,
+     "n_dropped": 147
+    },
+    "2019": {
+     "parallax": 9.963,
+     "parallax_err": 0.225,
+     "pmra": -452.425,
+     "pmdec": 191.682,
+     "n_dropped": 88
+    },
+    "2020": {
+     "parallax": 9.919,
+     "parallax_err": 0.205,
+     "pmra": -452.3,
+     "pmdec": 191.701,
+     "n_dropped": 17
+    }
+   },
+   "drop_one_year_parallax_range": [
+    9.844,
+    9.967
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.32,
+   "robust_all_obs": {
+    "parallax": 9.916,
+    "pmra": -452.281,
+    "pmdec": 191.728,
+    "n_ccd_obs": 676
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.288,
+    "null_abs_max": 4.922,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "halo_positive"
+  },
+  "2961028214245331200": {
+   "label": "GF21 WDJ050539.71-223340.64",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 89,
+   "n_ccd_obs_finite": 712,
+   "n_ccd_obs_used_by_gaia": 691,
+   "n_transits_used": 79,
+   "time_span_yr": [
+    2015.006,
+    2019.886
+   ],
+   "catalogue": {
+    "source_id": 2.961028214245331e+18,
+    "ra": 76.41544727303433,
+    "dec": -22.562437984472787,
+    "parallax": 14.599765277314296,
+    "parallax_error": 0.7312569,
+    "pmra": -3.61301973002832,
+    "pmra_error": 0.2163948,
+    "pmdec": -239.18306576987806,
+    "pmdec_error": 0.37796298,
+    "pseudocolour": 1.4859908,
+    "parallax_pmra_corr": 0.09112698,
+    "parallax_pmdec_corr": -0.2797764,
+    "pmra_pmdec_corr": -0.14248025,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0144713,
+    "astrometric_excess_noise": 0.60025066,
+    "astrometric_n_good_obs_al": 691.0,
+    "visibility_periods_used": 30.0,
+    "astrometric_matched_transits": 79.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.04690798856996026,
+    "phot_g_mean_mag": 20.772736,
+    "phot_bp_mean_mag": 21.32398,
+    "phot_rp_mean_mag": 20.491003,
+    "phot_bp_mean_flux_over_error": 8.667843,
+    "phot_rp_mean_flux_over_error": 8.248416,
+    "phot_g_mean_flux_over_error": 209.5922,
+    "bp_rp": 0.8329773,
+    "l": 223.47983900813264,
+    "b": -32.74863498011396,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 14.6301,
+    "parallax_err": 0.7299,
+    "pmra": -3.5967,
+    "pmra_err": 0.2151,
+    "pmdec": -239.1861,
+    "pmdec_err": 0.3779,
+    "dra_mas": 0.019,
+    "ddec_mas": 0.0281,
+    "chi2": 753.607,
+    "dof": 686,
+    "n_ccd_obs": 691,
+    "rms_mas": 10.6241,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 14.5445,
+    "parallax_err": 0.7336,
+    "pmra": -3.6427,
+    "pmra_err": 0.2187,
+    "pmdec": -239.1775,
+    "pmdec_err": 0.378,
+    "dra_mas": -0.0346,
+    "ddec_mas": -0.0511,
+    "chi2": 752.2573,
+    "dof": 685,
+    "n_ccd_obs": 691,
+    "rms_mas": 10.6188,
+    "dnu": -0.1333
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0552,
+    "parallax_in_catalogue_sigma": -0.076,
+    "pmra_masyr": -0.0297,
+    "pmdec_masyr": 0.0055,
+    "parallax_err_ratio": 1.003
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     12.916,
+     13.707,
+     14.511,
+     15.287,
+     15.981
+    ],
+    "parallax_sd": 0.797,
+    "pmra_sd": 0.231,
+    "pmdec_sd": 0.427,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     70.96,
+     74.205,
+     78.115,
+     82.673,
+     87.598
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2015": {
+     "parallax": 14.835,
+     "parallax_err": 0.848,
+     "pmra": -3.702,
+     "pmdec": -239.949,
+     "n_dropped": 170
+    },
+    "2016": {
+     "parallax": 14.717,
+     "parallax_err": 0.85,
+     "pmra": -3.604,
+     "pmdec": -239.107,
+     "n_dropped": 131
+    },
+    "2017": {
+     "parallax": 14.067,
+     "parallax_err": 0.917,
+     "pmra": -3.671,
+     "pmdec": -239.25,
+     "n_dropped": 149
+    },
+    "2018": {
+     "parallax": 14.776,
+     "parallax_err": 0.808,
+     "pmra": -3.559,
+     "pmdec": -239.2,
+     "n_dropped": 164
+    },
+    "2019": {
+     "parallax": 14.188,
+     "parallax_err": 0.757,
+     "pmra": -3.545,
+     "pmdec": -238.665,
+     "n_dropped": 77
+    }
+   },
+   "drop_one_year_parallax_range": [
+    14.067,
+    14.835
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.65,
+   "robust_all_obs": {
+    "parallax": 14.801,
+    "pmra": -3.497,
+    "pmdec": -239.28,
+    "n_ccd_obs": 712
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 2.27,
+    "null_abs_max": 6.92,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "2543378511984771200": {
+   "label": "GF21 WDJ003848.77+004428.76",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 62,
+   "n_ccd_obs_finite": 519,
+   "n_ccd_obs_used_by_gaia": 509,
+   "n_transits_used": 58,
+   "time_span_yr": [
+    2014.974,
+    2020.05
+   ],
+   "catalogue": {
+    "source_id": 2.543378511984771e+18,
+    "ra": 9.703053024876407,
+    "dec": 0.7405706584246303,
+    "parallax": 9.750478467044656,
+    "parallax_error": 0.47289398,
+    "pmra": -29.585799864375282,
+    "pmra_error": 0.26499203,
+    "pmdec": -152.86588611036194,
+    "pmdec_error": 0.24050859,
+    "pseudocolour": 1.4694917,
+    "parallax_pmra_corr": -0.19783711,
+    "parallax_pmdec_corr": -0.2984468,
+    "pmra_pmdec_corr": 0.49167803,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0185932,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 509.0,
+    "visibility_periods_used": 27.0,
+    "astrometric_matched_transits": 58.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.03880472649708424,
+    "phot_g_mean_mag": 20.33075,
+    "phot_bp_mean_mag": 20.80236,
+    "phot_rp_mean_mag": 19.644304,
+    "phot_bp_mean_flux_over_error": 9.122684,
+    "phot_rp_mean_flux_over_error": 16.269451,
+    "phot_g_mean_flux_over_error": 256.34998,
+    "bp_rp": 1.1580563,
+    "l": 116.2045299479476,
+    "b": -61.96614958695515,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 9.739,
+    "parallax_err": 0.4713,
+    "pmra": -29.5776,
+    "pmra_err": 0.2636,
+    "pmdec": -152.8558,
+    "pmdec_err": 0.2381,
+    "dra_mas": 0.0082,
+    "ddec_mas": 0.0059,
+    "chi2": 542.9864,
+    "dof": 504,
+    "n_ccd_obs": 509,
+    "rms_mas": 6.0178,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 9.7672,
+    "parallax_err": 0.4752,
+    "pmra": -29.5977,
+    "pmra_err": 0.2671,
+    "pmdec": -152.8806,
+    "pmdec_err": 0.2439,
+    "dra_mas": -0.0118,
+    "ddec_mas": -0.0086,
+    "chi2": 542.7681,
+    "dof": 503,
+    "n_ccd_obs": 509,
+    "rms_mas": 6.0211,
+    "dnu": -0.0478
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0167,
+    "parallax_in_catalogue_sigma": 0.035,
+    "pmra_masyr": -0.0119,
+    "pmdec_masyr": -0.0147,
+    "parallax_err_ratio": 1.005
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     8.825,
+     9.323,
+     9.846,
+     10.449,
+     11.173
+    ],
+    "parallax_sd": 0.583,
+    "pmra_sd": 0.348,
+    "pmdec_sd": 0.289,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     66.25,
+     70.694,
+     75.026,
+     79.123,
+     83.63
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 9.905,
+     "parallax_err": 0.485,
+     "pmra": -29.441,
+     "pmdec": -152.865,
+     "n_dropped": 9
+    },
+    "2015": {
+     "parallax": 9.438,
+     "parallax_err": 0.527,
+     "pmra": -29.492,
+     "pmdec": -152.645,
+     "n_dropped": 137
+    },
+    "2016": {
+     "parallax": 9.368,
+     "parallax_err": 0.513,
+     "pmra": -29.713,
+     "pmdec": -152.941,
+     "n_dropped": 178
+    },
+    "2017": {
+     "parallax": 10.004,
+     "parallax_err": 0.586,
+     "pmra": -29.627,
+     "pmdec": -152.973,
+     "n_dropped": 70
+    },
+    "2018": {
+     "parallax": 10.105,
+     "parallax_err": 0.501,
+     "pmra": -29.62,
+     "pmdec": -152.691,
+     "n_dropped": 54
+    },
+    "2019": {
+     "parallax": 10.263,
+     "parallax_err": 0.585,
+     "pmra": -29.923,
+     "pmdec": -153.239,
+     "n_dropped": 52
+    },
+    "2020": {
+     "parallax": 9.645,
+     "parallax_err": 0.48,
+     "pmra": -29.461,
+     "pmdec": -152.88,
+     "n_dropped": 9
+    }
+   },
+   "drop_one_year_parallax_range": [
+    9.368,
+    10.263
+   ],
+   "drop_one_year_max_shift_in_sigma": 1.04,
+   "robust_all_obs": {
+    "parallax": 9.58,
+    "pmra": -29.554,
+    "pmdec": -152.71,
+    "n_ccd_obs": 519
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.597,
+    "null_abs_max": 4.691,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "4637604398008003200": {
+   "label": "GF21 WDJ011954.00-762735.85",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 39,
+   "n_ccd_obs_finite": 319,
+   "n_ccd_obs_used_by_gaia": 315,
+   "n_transits_used": 37,
+   "time_span_yr": [
+    2014.862,
+    2019.987
+   ],
+   "catalogue": {
+    "source_id": 4.637604398008004e+18,
+    "ra": 19.978001988045285,
+    "dec": -76.46036542313455,
+    "parallax": 8.274601966972586,
+    "parallax_error": 0.60011566,
+    "pmra": 144.0352038718122,
+    "pmra_error": 0.3411262,
+    "pmdec": -85.74764704805193,
+    "pmdec_error": 0.34050405,
+    "pseudocolour": 1.5256565,
+    "parallax_pmra_corr": -0.0803319,
+    "parallax_pmdec_corr": -0.14049006,
+    "pmra_pmdec_corr": 0.06794919,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9483177,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 315.0,
+    "visibility_periods_used": 31.0,
+    "astrometric_matched_transits": 37.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.05347854307695252,
+    "phot_g_mean_mag": 20.78548,
+    "phot_bp_mean_mag": 21.053886,
+    "phot_rp_mean_mag": 19.962233,
+    "phot_bp_mean_flux_over_error": 5.236516,
+    "phot_rp_mean_flux_over_error": 13.86383,
+    "phot_g_mean_flux_over_error": 145.34244,
+    "bp_rp": 1.0916538,
+    "l": 300.7438100482001,
+    "b": -40.54667481124966,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 8.1904,
+    "parallax_err": 0.5981,
+    "pmra": 143.9927,
+    "pmra_err": 0.3402,
+    "pmdec": -85.7825,
+    "pmdec_err": 0.3399,
+    "dra_mas": 0.0269,
+    "ddec_mas": -0.0321,
+    "chi2": 308.5782,
+    "dof": 310,
+    "n_ccd_obs": 315,
+    "rms_mas": 8.6905,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 8.6268,
+    "parallax_err": 0.6085,
+    "pmra": 144.2129,
+    "pmra_err": 0.3449,
+    "pmdec": -85.6016,
+    "pmdec_err": 0.3431,
+    "dra_mas": -0.1127,
+    "ddec_mas": 0.1344,
+    "chi2": 293.4432,
+    "dof": 309,
+    "n_ccd_obs": 315,
+    "rms_mas": 8.5574,
+    "dnu": -0.6764
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.3522,
+    "parallax_in_catalogue_sigma": 0.587,
+    "pmra_masyr": 0.1777,
+    "pmdec_masyr": 0.146,
+    "parallax_err_ratio": 1.014
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     7.199,
+     8.005,
+     8.749,
+     9.571,
+     10.298
+    ],
+    "parallax_sd": 0.784,
+    "pmra_sd": 0.359,
+    "pmdec_sd": 0.343,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     77.211,
+     83.032,
+     90.862,
+     99.373,
+     110.413
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 8.587,
+     "parallax_err": 0.614,
+     "pmra": 144.239,
+     "pmdec": -85.658,
+     "n_dropped": 9
+    },
+    "2015": {
+     "parallax": 8.828,
+     "parallax_err": 0.776,
+     "pmra": 144.082,
+     "pmdec": -86.043,
+     "n_dropped": 113
+    },
+    "2016": {
+     "parallax": 8.309,
+     "parallax_err": 0.662,
+     "pmra": 144.27,
+     "pmdec": -85.456,
+     "n_dropped": 42
+    },
+    "2017": {
+     "parallax": 8.464,
+     "parallax_err": 0.636,
+     "pmra": 144.182,
+     "pmdec": -85.599,
+     "n_dropped": 32
+    },
+    "2018": {
+     "parallax": 8.506,
+     "parallax_err": 0.701,
+     "pmra": 144.296,
+     "pmdec": -85.298,
+     "n_dropped": 57
+    },
+    "2019": {
+     "parallax": 8.917,
+     "parallax_err": 0.711,
+     "pmra": 144.035,
+     "pmdec": -85.749,
+     "n_dropped": 62
+    }
+   },
+   "drop_one_year_parallax_range": [
+    8.309,
+    8.917
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.52,
+   "robust_all_obs": {
+    "parallax": 8.755,
+    "pmra": 144.46,
+    "pmdec": -85.43,
+    "n_ccd_obs": 319
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.818,
+    "null_abs_max": 6.456,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "6844527988202387200": {
+   "label": "GF21 WDJ214313.14-120702.16",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 59,
+   "n_ccd_obs_finite": 315,
+   "n_ccd_obs_used_by_gaia": 313,
+   "n_transits_used": 37,
+   "time_span_yr": [
+    2014.954,
+    2019.941
+   ],
+   "catalogue": {
+    "source_id": 6.844527988202387e+18,
+    "ra": 325.80469989312166,
+    "dec": -12.118323486945856,
+    "parallax": 9.126782576200267,
+    "parallax_error": 0.7398373,
+    "pmra": -12.083968984819926,
+    "pmra_error": 0.4627196,
+    "pmdec": -219.01503877049257,
+    "pmdec_error": 0.3835062,
+    "pseudocolour": 1.3890265,
+    "parallax_pmra_corr": 0.2313356,
+    "parallax_pmdec_corr": -0.051600184,
+    "pmra_pmdec_corr": 0.07161135,
+    "astrometric_params": 95.0,
+    "ruwe": 0.98935133,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 313.0,
+    "visibility_periods_used": 22.0,
+    "astrometric_matched_transits": 37.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.013070468592887331,
+    "phot_g_mean_mag": 20.564062,
+    "phot_bp_mean_mag": 21.146486,
+    "phot_rp_mean_mag": 19.790997,
+    "phot_bp_mean_flux_over_error": 5.73198,
+    "phot_rp_mean_flux_over_error": 15.140077,
+    "phot_g_mean_flux_over_error": 200.25745,
+    "bp_rp": 1.3554897,
+    "l": 42.20875115191875,
+    "b": -43.51633112281108,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 9.126,
+    "parallax_err": 0.7398,
+    "pmra": -12.0767,
+    "pmra_err": 0.4621,
+    "pmdec": -219.0146,
+    "pmdec_err": 0.3835,
+    "dra_mas": -0.0063,
+    "ddec_mas": -0.0005,
+    "chi2": 318.862,
+    "dof": 308,
+    "n_ccd_obs": 313,
+    "rms_mas": 7.591,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 9.1292,
+    "parallax_err": 0.7398,
+    "pmra": -12.1079,
+    "pmra_err": 0.4646,
+    "pmdec": -219.0166,
+    "pmdec_err": 0.3835,
+    "dra_mas": 0.0208,
+    "ddec_mas": 0.0015,
+    "chi2": 318.4382,
+    "dof": 307,
+    "n_ccd_obs": 313,
+    "rms_mas": 7.5797,
+    "dnu": -0.1004
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0024,
+    "parallax_in_catalogue_sigma": 0.003,
+    "pmra_masyr": -0.0239,
+    "pmdec_masyr": -0.0015,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     7.635,
+     8.423,
+     9.088,
+     9.765,
+     10.459
+    ],
+    "parallax_sd": 0.712,
+    "pmra_sd": 0.409,
+    "pmdec_sd": 0.423,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     99.643,
+     106.455,
+     114.329,
+     123.466,
+     135.958
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0075
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 9.014,
+     "parallax_err": 0.791,
+     "pmra": -12.192,
+     "pmdec": -218.984,
+     "n_dropped": 9
+    },
+    "2015": {
+     "parallax": 9.201,
+     "parallax_err": 0.976,
+     "pmra": -11.947,
+     "pmdec": -219.05,
+     "n_dropped": 67
+    },
+    "2016": {
+     "parallax": 9.622,
+     "parallax_err": 0.822,
+     "pmra": -12.132,
+     "pmdec": -219.297,
+     "n_dropped": 81
+    },
+    "2017": {
+     "parallax": 8.547,
+     "parallax_err": 0.787,
+     "pmra": -11.971,
+     "pmdec": -219.051,
+     "n_dropped": 78
+    },
+    "2018": {
+     "parallax": 9.223,
+     "parallax_err": 0.816,
+     "pmra": -12.082,
+     "pmdec": -218.993,
+     "n_dropped": 43
+    },
+    "2019": {
+     "parallax": 9.02,
+     "parallax_err": 0.906,
+     "pmra": -12.058,
+     "pmdec": -218.532,
+     "n_dropped": 35
+    }
+   },
+   "drop_one_year_parallax_range": [
+    8.547,
+    9.622
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.79,
+   "robust_all_obs": {
+    "parallax": 9.223,
+    "pmra": -12.205,
+    "pmdec": -219.226,
+    "n_ccd_obs": 315
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 2.026,
+    "null_abs_max": 6.627,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "6900376921127587200": {
+   "label": "GF21 WDJ203929.84-122717.37",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 67,
+   "n_ccd_obs_finite": 564,
+   "n_ccd_obs_used_by_gaia": 545,
+   "n_transits_used": 62,
+   "time_span_yr": [
+    2014.9,
+    2019.93
+   ],
+   "catalogue": {
+    "source_id": 6.900376921127587e+18,
+    "ra": 309.87367801151294,
+    "dec": -12.455287753654313,
+    "parallax": 8.967090316246516,
+    "parallax_error": 0.4362834,
+    "pmra": -136.58194191901515,
+    "pmra_error": 0.25639227,
+    "pmdec": -95.356514075401,
+    "pmdec_error": 0.16311635,
+    "pseudocolour": 1.4600178,
+    "parallax_pmra_corr": 0.009166919,
+    "parallax_pmdec_corr": 0.013633922,
+    "pmra_pmdec_corr": 0.048651874,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9749005,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 545.0,
+    "visibility_periods_used": 29.0,
+    "astrometric_matched_transits": 62.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.019024317399205223,
+    "phot_g_mean_mag": 20.380163,
+    "phot_bp_mean_mag": 20.958374,
+    "phot_rp_mean_mag": 19.760695,
+    "phot_bp_mean_flux_over_error": 7.58301,
+    "phot_rp_mean_flux_over_error": 13.890424,
+    "phot_g_mean_flux_over_error": 247.05759,
+    "bp_rp": 1.1976795,
+    "l": 33.60948034420279,
+    "b": -29.542836923407858,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 8.9642,
+    "parallax_err": 0.4362,
+    "pmra": -136.5814,
+    "pmra_err": 0.2564,
+    "pmdec": -95.3543,
+    "pmdec_err": 0.1629,
+    "dra_mas": 0.0059,
+    "ddec_mas": -0.01,
+    "chi2": 524.8239,
+    "dof": 540,
+    "n_ccd_obs": 545,
+    "rms_mas": 6.0459,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 8.9712,
+    "parallax_err": 0.4364,
+    "pmra": -136.5827,
+    "pmra_err": 0.2564,
+    "pmdec": -95.3597,
+    "pmdec_err": 0.1634,
+    "dra_mas": -0.0082,
+    "ddec_mas": 0.014,
+    "chi2": 524.613,
+    "dof": 539,
+    "n_ccd_obs": 545,
+    "rms_mas": 6.047,
+    "dnu": -0.0462
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0041,
+    "parallax_in_catalogue_sigma": 0.009,
+    "pmra_masyr": -0.0008,
+    "pmdec_masyr": -0.0032,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     8.13,
+     8.552,
+     8.957,
+     9.365,
+     9.772
+    ],
+    "parallax_sd": 0.414,
+    "pmra_sd": 0.27,
+    "pmdec_sd": 0.162,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     80.727,
+     84.281,
+     88.14,
+     92.288,
+     97.23
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 8.894,
+     "parallax_err": 0.439,
+     "pmra": -136.705,
+     "pmdec": -95.363,
+     "n_dropped": 16
+    },
+    "2015": {
+     "parallax": 8.941,
+     "parallax_err": 0.511,
+     "pmra": -136.488,
+     "pmdec": -95.378,
+     "n_dropped": 251
+    },
+    "2016": {
+     "parallax": 8.733,
+     "parallax_err": 0.465,
+     "pmra": -136.512,
+     "pmdec": -95.344,
+     "n_dropped": 62
+    },
+    "2017": {
+     "parallax": 9.138,
+     "parallax_err": 0.468,
+     "pmra": -136.598,
+     "pmdec": -95.362,
+     "n_dropped": 53
+    },
+    "2018": {
+     "parallax": 9.01,
+     "parallax_err": 0.49,
+     "pmra": -136.816,
+     "pmdec": -95.301,
+     "n_dropped": 75
+    },
+    "2019": {
+     "parallax": 9.225,
+     "parallax_err": 0.526,
+     "pmra": -135.983,
+     "pmdec": -95.417,
+     "n_dropped": 88
+    }
+   },
+   "drop_one_year_parallax_range": [
+    8.733,
+    9.225
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.58,
+   "robust_all_obs": {
+    "parallax": 8.804,
+    "pmra": -136.622,
+    "pmdec": -95.4,
+    "n_ccd_obs": 564
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.396,
+    "null_abs_max": 4.694,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "6913408818269910400": {
+   "label": "GF21 WDJ204422.98-054951.58",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 54,
+   "n_ccd_obs_finite": 439,
+   "n_ccd_obs_used_by_gaia": 438,
+   "n_transits_used": 51,
+   "time_span_yr": [
+    2014.95,
+    2019.422
+   ],
+   "catalogue": {
+    "source_id": 6.91340881826991e+18,
+    "ra": 311.0950211418418,
+    "dec": -5.83176310966819,
+    "parallax": 11.546067188943859,
+    "parallax_error": 0.6720326,
+    "pmra": -152.99016087856714,
+    "pmra_error": 0.5163565,
+    "pmdec": -161.5984924696944,
+    "pmdec_error": 0.39522922,
+    "pseudocolour": 1.5098139,
+    "parallax_pmra_corr": -0.34988868,
+    "parallax_pmdec_corr": -0.264766,
+    "pmra_pmdec_corr": 0.35233226,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0092893,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 438.0,
+    "visibility_periods_used": 23.0,
+    "astrometric_matched_transits": 51.0,
+    "unreliable_astrometry": "true",
+    "tentative_parallax_bias": -0.01853881547867315,
+    "phot_g_mean_mag": 20.582987,
+    "phot_bp_mean_mag": 20.953459,
+    "phot_rp_mean_mag": 20.118465,
+    "phot_bp_mean_flux_over_error": 5.211018,
+    "phot_rp_mean_flux_over_error": 12.2198515,
+    "phot_g_mean_flux_over_error": 195.68372,
+    "bp_rp": 0.83499336,
+    "l": 40.99610662180556,
+    "b": -27.723385881309525,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 11.4906,
+    "parallax_err": 0.6685,
+    "pmra": -152.9731,
+    "pmra_err": 0.5159,
+    "pmdec": -161.5452,
+    "pmdec_err": 0.3897,
+    "dra_mas": -0.0063,
+    "ddec_mas": 0.0268,
+    "chi2": 472.0542,
+    "dof": 433,
+    "n_ccd_obs": 438,
+    "rms_mas": 8.3974,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 11.6947,
+    "parallax_err": 0.6813,
+    "pmra": -153.0359,
+    "pmra_err": 0.5175,
+    "pmdec": -161.741,
+    "pmdec_err": 0.4095,
+    "dra_mas": 0.0169,
+    "ddec_mas": -0.0717,
+    "chi2": 469.6323,
+    "dof": 432,
+    "n_ccd_obs": 438,
+    "rms_mas": 8.3723,
+    "dnu": -0.2164
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.1486,
+    "parallax_in_catalogue_sigma": 0.221,
+    "pmra_masyr": -0.0457,
+    "pmdec_masyr": -0.1425,
+    "parallax_err_ratio": 1.014
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     10.289,
+     10.999,
+     11.643,
+     12.244,
+     12.874
+    ],
+    "parallax_sd": 0.65,
+    "pmra_sd": 0.442,
+    "pmdec_sd": 0.42,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     82.135,
+     86.272,
+     90.621,
+     95.927,
+     102.175
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 11.691,
+     "parallax_err": 0.682,
+     "pmra": -153.048,
+     "pmdec": -161.735,
+     "n_dropped": 16
+    },
+    "2015": {
+     "parallax": 11.017,
+     "parallax_err": 0.839,
+     "pmra": -153.008,
+     "pmdec": -161.745,
+     "n_dropped": 175
+    },
+    "2016": {
+     "parallax": 12.472,
+     "parallax_err": 0.897,
+     "pmra": -153.34,
+     "pmdec": -161.825,
+     "n_dropped": 154
+    },
+    "2017": {
+     "parallax": 12.102,
+     "parallax_err": 0.719,
+     "pmra": -152.978,
+     "pmdec": -161.635,
+     "n_dropped": 44
+    },
+    "2018": {
+     "parallax": 11.365,
+     "parallax_err": 0.787,
+     "pmra": -153.223,
+     "pmdec": -161.788,
+     "n_dropped": 43
+    },
+    "2019": {
+     "parallax": 11.714,
+     "parallax_err": 0.681,
+     "pmra": -153.034,
+     "pmdec": -161.746,
+     "n_dropped": 6
+    }
+   },
+   "drop_one_year_parallax_range": [
+    11.017,
+    12.472
+   ],
+   "drop_one_year_max_shift_in_sigma": 1.14,
+   "robust_all_obs": {
+    "parallax": 11.732,
+    "pmra": -153.113,
+    "pmdec": -161.764,
+    "n_ccd_obs": 439
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.691,
+    "null_abs_max": 6.043,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "5179684933538681600": {
+   "label": "GF21 WDJ025919.06-073735.99",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 54,
+   "n_ccd_obs_finite": 425,
+   "n_ccd_obs_used_by_gaia": 423,
+   "n_transits_used": 49,
+   "time_span_yr": [
+    2014.978,
+    2019.728
+   ],
+   "catalogue": {
+    "source_id": 5.179684933538682e+18,
+    "ra": 44.83005196287205,
+    "dec": -7.627320092736451,
+    "parallax": 8.560550152723243,
+    "parallax_error": 0.51321614,
+    "pmra": 130.09260577783135,
+    "pmra_error": 0.3225513,
+    "pmdec": -137.03848896053663,
+    "pmdec_error": 0.20059715,
+    "pseudocolour": 1.4669788,
+    "parallax_pmra_corr": -0.17776197,
+    "parallax_pmdec_corr": 0.16981448,
+    "pmra_pmdec_corr": -0.17993717,
+    "astrometric_params": 95.0,
+    "ruwe": 0.94648117,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 423.0,
+    "visibility_periods_used": 28.0,
+    "astrometric_matched_transits": 49.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.04713102249006242,
+    "phot_g_mean_mag": 20.45844,
+    "phot_bp_mean_mag": 21.299824,
+    "phot_rp_mean_mag": 19.721174,
+    "phot_bp_mean_flux_over_error": 2.9747248,
+    "phot_rp_mean_flux_over_error": 8.914779,
+    "phot_g_mean_flux_over_error": 222.88849,
+    "bp_rp": 1.5786495,
+    "l": 186.11665470277273,
+    "b": -53.982477130045744,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 8.5804,
+    "parallax_err": 0.5128,
+    "pmra": 130.0775,
+    "pmra_err": 0.3221,
+    "pmdec": -137.0416,
+    "pmdec_err": 0.2006,
+    "dra_mas": 0.0158,
+    "ddec_mas": -0.0007,
+    "chi2": 383.1595,
+    "dof": 418,
+    "n_ccd_obs": 423,
+    "rms_mas": 5.8446,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 8.526,
+    "parallax_err": 0.514,
+    "pmra": 130.119,
+    "pmra_err": 0.3233,
+    "pmdec": -137.0332,
+    "pmdec_err": 0.2006,
+    "dra_mas": -0.0276,
+    "ddec_mas": 0.0013,
+    "chi2": 380.8849,
+    "dof": 417,
+    "n_ccd_obs": 423,
+    "rms_mas": 5.8263,
+    "dnu": -0.1691
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0345,
+    "parallax_in_catalogue_sigma": -0.067,
+    "pmra_masyr": 0.0263,
+    "pmdec_masyr": 0.0053,
+    "parallax_err_ratio": 1.002
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     7.54,
+     8.018,
+     8.522,
+     9.057,
+     9.566
+    ],
+    "parallax_sd": 0.517,
+    "pmra_sd": 0.313,
+    "pmdec_sd": 0.189,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     93.497,
+     98.83,
+     105.088,
+     111.77,
+     118.916
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 8.521,
+     "parallax_err": 0.514,
+     "pmra": 130.056,
+     "pmdec": -137.015,
+     "n_dropped": 18
+    },
+    "2015": {
+     "parallax": 8.634,
+     "parallax_err": 0.551,
+     "pmra": 129.951,
+     "pmdec": -137.174,
+     "n_dropped": 44
+    },
+    "2016": {
+     "parallax": 8.313,
+     "parallax_err": 0.627,
+     "pmra": 130.249,
+     "pmdec": -136.888,
+     "n_dropped": 87
+    },
+    "2017": {
+     "parallax": 8.754,
+     "parallax_err": 0.581,
+     "pmra": 130.117,
+     "pmdec": -137.034,
+     "n_dropped": 76
+    },
+    "2018": {
+     "parallax": 8.368,
+     "parallax_err": 0.594,
+     "pmra": 130.482,
+     "pmdec": -137.136,
+     "n_dropped": 65
+    },
+    "2019": {
+     "parallax": 8.37,
+     "parallax_err": 0.551,
+     "pmra": 130.165,
+     "pmdec": -136.851,
+     "n_dropped": 133
+    }
+   },
+   "drop_one_year_parallax_range": [
+    8.313,
+    8.754
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.44,
+   "robust_all_obs": {
+    "parallax": 8.476,
+    "pmra": 130.16,
+    "pmdec": -137.052,
+    "n_ccd_obs": 425
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.441,
+    "null_abs_max": 4.431,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "1218652375595353600": {
+   "label": "GF21 WDJ155554.67+233130.24",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 70,
+   "n_ccd_obs_finite": 520,
+   "n_ccd_obs_used_by_gaia": 517,
+   "n_transits_used": 59,
+   "time_span_yr": [
+    2015.026,
+    2020.051
+   ],
+   "catalogue": {
+    "source_id": 1.2186523755953536e+18,
+    "ra": 238.97702272678868,
+    "dec": 23.525399169700943,
+    "parallax": 9.56470982478997,
+    "parallax_error": 0.57614493,
+    "pmra": -146.51508275930703,
+    "pmra_error": 0.29613885,
+    "pmdec": 68.09889112041726,
+    "pmdec_error": 0.2945808,
+    "pseudocolour": 1.4596531,
+    "parallax_pmra_corr": 0.043482907,
+    "parallax_pmdec_corr": 0.102319285,
+    "pmra_pmdec_corr": -0.047319535,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0397923,
+    "astrometric_excess_noise": 0.6860438,
+    "astrometric_n_good_obs_al": 517.0,
+    "visibility_periods_used": 32.0,
+    "astrometric_matched_transits": 59.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.04955121423859629,
+    "phot_g_mean_mag": 20.627745,
+    "phot_bp_mean_mag": 21.1226,
+    "phot_rp_mean_mag": 19.776587,
+    "phot_bp_mean_flux_over_error": 11.444879,
+    "phot_rp_mean_flux_over_error": 19.959518,
+    "phot_g_mean_flux_over_error": 215.25395,
+    "bp_rp": 1.346014,
+    "l": 38.586731565604836,
+    "b": 48.3876356451056,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 9.5548,
+    "parallax_err": 0.5759,
+    "pmra": -146.4996,
+    "pmra_err": 0.2952,
+    "pmdec": 68.1084,
+    "pmdec_err": 0.2942,
+    "dra_mas": 0.002,
+    "ddec_mas": 0.0282,
+    "chi2": 584.1952,
+    "dof": 512,
+    "n_ccd_obs": 517,
+    "rms_mas": 13.4323,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 9.5854,
+    "parallax_err": 0.5766,
+    "pmra": -146.5472,
+    "pmra_err": 0.2981,
+    "pmdec": 68.0791,
+    "pmdec_err": 0.2953,
+    "dra_mas": -0.0041,
+    "ddec_mas": -0.0587,
+    "chi2": 582.907,
+    "dof": 511,
+    "n_ccd_obs": 517,
+    "rms_mas": 13.4339,
+    "dnu": -0.1392
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0207,
+    "parallax_in_catalogue_sigma": 0.036,
+    "pmra_masyr": -0.0321,
+    "pmdec_masyr": -0.0198,
+    "parallax_err_ratio": 1.001
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     8.591,
+     9.081,
+     9.586,
+     10.118,
+     10.696
+    ],
+    "parallax_sd": 0.53,
+    "pmra_sd": 0.291,
+    "pmdec_sd": 0.278,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     71.687,
+     75.688,
+     79.889,
+     84.347,
+     89.094
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2015": {
+     "parallax": 9.906,
+     "parallax_err": 0.713,
+     "pmra": -146.547,
+     "pmdec": 67.967,
+     "n_dropped": 71
+    },
+    "2016": {
+     "parallax": 9.729,
+     "parallax_err": 0.63,
+     "pmra": -146.483,
+     "pmdec": 68.122,
+     "n_dropped": 89
+    },
+    "2017": {
+     "parallax": 9.341,
+     "parallax_err": 0.653,
+     "pmra": -146.578,
+     "pmdec": 68.103,
+     "n_dropped": 207
+    },
+    "2018": {
+     "parallax": 9.418,
+     "parallax_err": 0.644,
+     "pmra": -146.312,
+     "pmdec": 68.044,
+     "n_dropped": 97
+    },
+    "2019": {
+     "parallax": 9.611,
+     "parallax_err": 0.618,
+     "pmra": -146.545,
+     "pmdec": 68.251,
+     "n_dropped": 44
+    },
+    "2020": {
+     "parallax": 9.412,
+     "parallax_err": 0.587,
+     "pmra": -146.714,
+     "pmdec": 68.032,
+     "n_dropped": 9
+    }
+   },
+   "drop_one_year_parallax_range": [
+    9.341,
+    9.906
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.56,
+   "robust_all_obs": {
+    "parallax": 9.599,
+    "pmra": -146.602,
+    "pmdec": 68.083,
+    "n_ccd_obs": 520
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.698,
+    "null_abs_max": 5.754,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "4962262861402489600": {
+   "label": "GF21 WDJ014400.94-375747.68",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 159,
+   "n_ccd_obs_finite": 1334,
+   "n_ccd_obs_used_by_gaia": 1314,
+   "n_transits_used": 152,
+   "time_span_yr": [
+    2014.798,
+    2019.982
+   ],
+   "catalogue": {
+    "source_id": 4.96226286140249e+18,
+    "ra": 26.004701752833277,
+    "dec": -37.96391079043566,
+    "parallax": 9.334502351356306,
+    "parallax_error": 0.38079175,
+    "pmra": 126.56874189686482,
+    "pmra_error": 0.12294355,
+    "pmdec": -137.3055867187844,
+    "pmdec_error": 0.15263556,
+    "pseudocolour": 1.436654,
+    "parallax_pmra_corr": -0.14086536,
+    "parallax_pmdec_corr": 0.033268243,
+    "pmra_pmdec_corr": -0.3003027,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0305543,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 1314.0,
+    "visibility_periods_used": 46.0,
+    "astrometric_matched_transits": 152.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.04241921422403032,
+    "phot_g_mean_mag": 20.376854,
+    "phot_bp_mean_mag": 20.96858,
+    "phot_rp_mean_mag": 19.634645,
+    "phot_bp_mean_flux_over_error": 16.742,
+    "phot_rp_mean_flux_over_error": 22.934553,
+    "phot_g_mean_flux_over_error": 352.2962,
+    "bp_rp": 1.3339348,
+    "l": 260.68501693566526,
+    "b": -74.5330715002198,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 9.3255,
+    "parallax_err": 0.3806,
+    "pmra": 126.5706,
+    "pmra_err": 0.1229,
+    "pmdec": -137.304,
+    "pmdec_err": 0.1526,
+    "dra_mas": 0.0052,
+    "ddec_mas": -0.007,
+    "chi2": 1462.7577,
+    "dof": 1309,
+    "n_ccd_obs": 1314,
+    "rms_mas": 6.9909,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 9.339,
+    "parallax_err": 0.3809,
+    "pmra": 126.5678,
+    "pmra_err": 0.123,
+    "pmdec": -137.3064,
+    "pmdec_err": 0.1526,
+    "dra_mas": -0.0026,
+    "ddec_mas": 0.0035,
+    "chi2": 1461.9811,
+    "dof": 1308,
+    "n_ccd_obs": 1314,
+    "rms_mas": 6.9923,
+    "dnu": -0.053
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0045,
+    "parallax_in_catalogue_sigma": 0.012,
+    "pmra_masyr": -0.0009,
+    "pmdec_masyr": -0.0008,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     8.572,
+     8.945,
+     9.339,
+     9.712,
+     10.096
+    ],
+    "parallax_sd": 0.389,
+    "pmra_sd": 0.126,
+    "pmdec_sd": 0.131,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     87.644,
+     91.142,
+     94.767,
+     98.961,
+     103.274
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 9.373,
+     "parallax_err": 0.386,
+     "pmra": 126.557,
+     "pmdec": -137.331,
+     "n_dropped": 41
+    },
+    "2015": {
+     "parallax": 9.148,
+     "parallax_err": 0.458,
+     "pmra": 126.597,
+     "pmdec": -137.391,
+     "n_dropped": 184
+    },
+    "2016": {
+     "parallax": 9.245,
+     "parallax_err": 0.411,
+     "pmra": 126.582,
+     "pmdec": -137.26,
+     "n_dropped": 312
+    },
+    "2017": {
+     "parallax": 9.493,
+     "parallax_err": 0.451,
+     "pmra": 126.555,
+     "pmdec": -137.279,
+     "n_dropped": 283
+    },
+    "2018": {
+     "parallax": 9.443,
+     "parallax_err": 0.405,
+     "pmra": 126.511,
+     "pmdec": -137.301,
+     "n_dropped": 216
+    },
+    "2019": {
+     "parallax": 9.276,
+     "parallax_err": 0.425,
+     "pmra": 126.653,
+     "pmdec": -137.307,
+     "n_dropped": 278
+    }
+   },
+   "drop_one_year_parallax_range": [
+    9.148,
+    9.493
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.5,
+   "robust_all_obs": {
+    "parallax": 9.204,
+    "pmra": 126.583,
+    "pmdec": -137.334,
+    "n_ccd_obs": 1334
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 0.985,
+    "null_abs_max": 3.953,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "2307796463419564800": {
+   "label": "GF21 WDJ000224.02-365257.88",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 67,
+   "n_ccd_obs_finite": 532,
+   "n_ccd_obs_used_by_gaia": 531,
+   "n_transits_used": 61,
+   "time_span_yr": [
+    2014.949,
+    2019.969
+   ],
+   "catalogue": {
+    "source_id": 2.307796463419565e+18,
+    "ra": 0.6002370084055619,
+    "dec": -36.883507187816015,
+    "parallax": 9.359578270164233,
+    "parallax_error": 0.4361996,
+    "pmra": 24.969874939367944,
+    "pmra_error": 0.2041897,
+    "pmdec": -155.24087709042195,
+    "pmdec_error": 0.21366398,
+    "pseudocolour": 1.5468519,
+    "parallax_pmra_corr": -0.16105479,
+    "parallax_pmdec_corr": 0.21052901,
+    "pmra_pmdec_corr": 0.023635883,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9981147,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 531.0,
+    "visibility_periods_used": 35.0,
+    "astrometric_matched_transits": 61.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.03406703648028323,
+    "phot_g_mean_mag": 20.401339,
+    "phot_bp_mean_mag": 21.11799,
+    "phot_rp_mean_mag": 19.7024,
+    "phot_bp_mean_flux_over_error": 8.064877,
+    "phot_rp_mean_flux_over_error": 15.87292,
+    "phot_g_mean_flux_over_error": 231.82076,
+    "bp_rp": 1.4155903,
+    "l": 346.62685825792994,
+    "b": -75.7679070291004,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 9.3345,
+    "parallax_err": 0.436,
+    "pmra": 24.9674,
+    "pmra_err": 0.2042,
+    "pmdec": -155.2575,
+    "pmdec_err": 0.2135,
+    "dra_mas": -0.0014,
+    "ddec_mas": 0.0332,
+    "chi2": 546.8191,
+    "dof": 526,
+    "n_ccd_obs": 531,
+    "rms_mas": 7.3175,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 9.3913,
+    "parallax_err": 0.4365,
+    "pmra": 24.973,
+    "pmra_err": 0.2042,
+    "pmdec": -155.2198,
+    "pmdec_err": 0.2139,
+    "dra_mas": 0.0018,
+    "ddec_mas": -0.042,
+    "chi2": 539.7022,
+    "dof": 525,
+    "n_ccd_obs": 531,
+    "rms_mas": 7.2879,
+    "dnu": -0.2549
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0317,
+    "parallax_in_catalogue_sigma": 0.073,
+    "pmra_masyr": 0.0031,
+    "pmdec_masyr": 0.021,
+    "parallax_err_ratio": 1.001
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     8.44,
+     8.901,
+     9.374,
+     9.85,
+     10.343
+    ],
+    "parallax_sd": 0.481,
+    "pmra_sd": 0.214,
+    "pmdec_sd": 0.281,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     71.924,
+     75.576,
+     79.512,
+     83.788,
+     88.488
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 9.288,
+     "parallax_err": 0.443,
+     "pmra": 24.802,
+     "pmdec": -155.153,
+     "n_dropped": 18
+    },
+    "2015": {
+     "parallax": 9.766,
+     "parallax_err": 0.513,
+     "pmra": 25.226,
+     "pmdec": -154.85,
+     "n_dropped": 114
+    },
+    "2016": {
+     "parallax": 9.539,
+     "parallax_err": 0.445,
+     "pmra": 24.955,
+     "pmdec": -155.297,
+     "n_dropped": 44
+    },
+    "2017": {
+     "parallax": 9.185,
+     "parallax_err": 0.513,
+     "pmra": 24.999,
+     "pmdec": -155.206,
+     "n_dropped": 98
+    },
+    "2018": {
+     "parallax": 9.517,
+     "parallax_err": 0.494,
+     "pmra": 24.869,
+     "pmdec": -155.135,
+     "n_dropped": 161
+    },
+    "2019": {
+     "parallax": 9.096,
+     "parallax_err": 0.517,
+     "pmra": 25.111,
+     "pmdec": -155.369,
+     "n_dropped": 96
+    }
+   },
+   "drop_one_year_parallax_range": [
+    9.096,
+    9.766
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.86,
+   "robust_all_obs": {
+    "parallax": 9.264,
+    "pmra": 25.007,
+    "pmdec": -155.271,
+    "n_ccd_obs": 532
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.572,
+    "null_abs_max": 5.191,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "1462578613605084800": {
+   "label": "GF21 WDJ131307.73+291412.26",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 88,
+   "n_ccd_obs_finite": 739,
+   "n_ccd_obs_used_by_gaia": 730,
+   "n_transits_used": 84,
+   "time_span_yr": [
+    2014.823,
+    2019.976
+   ],
+   "catalogue": {
+    "source_id": 1.4625786136050847e+18,
+    "ra": 198.2812375149472,
+    "dec": 29.236846530219353,
+    "parallax": 8.90014431004451,
+    "parallax_error": 0.43984988,
+    "pmra": -172.78367865322105,
+    "pmra_error": 0.17827821,
+    "pmdec": 21.805844969570295,
+    "pmdec_error": 0.1969853,
+    "pseudocolour": 1.3835961,
+    "parallax_pmra_corr": -0.13161503,
+    "parallax_pmdec_corr": -0.051024456,
+    "pmra_pmdec_corr": -0.47841734,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9917135,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 730.0,
+    "visibility_periods_used": 35.0,
+    "astrometric_matched_transits": 84.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.05437910078797216,
+    "phot_g_mean_mag": 20.39021,
+    "phot_bp_mean_mag": 20.833767,
+    "phot_rp_mean_mag": 19.519617,
+    "phot_bp_mean_flux_over_error": 13.66673,
+    "phot_rp_mean_flux_over_error": 19.449461,
+    "phot_g_mean_flux_over_error": 262.87766,
+    "bp_rp": 1.3141499,
+    "l": 58.004312265617216,
+    "b": 84.77732269432704,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 8.9068,
+    "parallax_err": 0.439,
+    "pmra": -172.7816,
+    "pmra_err": 0.1781,
+    "pmdec": 21.8047,
+    "pmdec_err": 0.1969,
+    "dra_mas": -0.008,
+    "ddec_mas": -0.0022,
+    "chi2": 737.6528,
+    "dof": 725,
+    "n_ccd_obs": 730,
+    "rms_mas": 6.486,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 8.8927,
+    "parallax_err": 0.4408,
+    "pmra": -172.786,
+    "pmra_err": 0.1785,
+    "pmdec": 21.8072,
+    "pmdec_err": 0.1971,
+    "dra_mas": 0.009,
+    "ddec_mas": 0.0025,
+    "chi2": 737.5279,
+    "dof": 724,
+    "n_ccd_obs": 730,
+    "rms_mas": 6.4862,
+    "dnu": 0.0319
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0074,
+    "parallax_in_catalogue_sigma": -0.017,
+    "pmra_masyr": -0.0024,
+    "pmdec_masyr": 0.0013,
+    "parallax_err_ratio": 1.002
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     8.029,
+     8.436,
+     8.853,
+     9.297,
+     9.746
+    ],
+    "parallax_sd": 0.44,
+    "pmra_sd": 0.167,
+    "pmdec_sd": 0.251,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     84.678,
+     88.794,
+     93.282,
+     97.938,
+     102.874
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 8.893,
+     "parallax_err": 0.445,
+     "pmra": -172.684,
+     "pmdec": 21.837,
+     "n_dropped": 154
+    },
+    "2015": {
+     "parallax": 8.974,
+     "parallax_err": 0.523,
+     "pmra": -172.654,
+     "pmdec": 21.531,
+     "n_dropped": 180
+    },
+    "2016": {
+     "parallax": 8.83,
+     "parallax_err": 0.498,
+     "pmra": -172.809,
+     "pmdec": 21.841,
+     "n_dropped": 96
+    },
+    "2017": {
+     "parallax": 9.054,
+     "parallax_err": 0.48,
+     "pmra": -172.811,
+     "pmdec": 21.813,
+     "n_dropped": 123
+    },
+    "2018": {
+     "parallax": 8.956,
+     "parallax_err": 0.463,
+     "pmra": -172.762,
+     "pmdec": 21.817,
+     "n_dropped": 71
+    },
+    "2019": {
+     "parallax": 8.644,
+     "parallax_err": 0.523,
+     "pmra": -172.949,
+     "pmdec": 21.984,
+     "n_dropped": 106
+    }
+   },
+   "drop_one_year_parallax_range": [
+    8.644,
+    9.054
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.56,
+   "robust_all_obs": {
+    "parallax": 8.929,
+    "pmra": -172.79,
+    "pmdec": 21.808,
+    "n_ccd_obs": 739
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.265,
+    "null_abs_max": 4.375,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "1006208312290357120": {
+   "label": "GF21 WDJ061216.62+614423.73",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 82,
+   "n_ccd_obs_finite": 675,
+   "n_ccd_obs_used_by_gaia": 673,
+   "n_transits_used": 78,
+   "time_span_yr": [
+    2014.89,
+    2019.8
+   ],
+   "catalogue": {
+    "source_id": 1.0062083122903571e+18,
+    "ra": 93.07003543684324,
+    "dec": 61.739129823170416,
+    "parallax": 10.660875092521357,
+    "parallax_error": 0.43184724,
+    "pmra": 76.43379476217899,
+    "pmra_error": 0.20578486,
+    "pmdec": -164.1654988554396,
+    "pmdec_error": 0.21422924,
+    "pseudocolour": 1.464914,
+    "parallax_pmra_corr": -0.10364329,
+    "parallax_pmdec_corr": 0.034281496,
+    "pmra_pmdec_corr": 0.22509769,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0512986,
+    "astrometric_excess_noise": 1.0323102,
+    "astrometric_n_good_obs_al": 673.0,
+    "visibility_periods_used": 37.0,
+    "astrometric_matched_transits": 78.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.04425875134688924,
+    "phot_g_mean_mag": 20.388565,
+    "phot_bp_mean_mag": 20.978203,
+    "phot_rp_mean_mag": 19.671272,
+    "phot_bp_mean_flux_over_error": 10.745495,
+    "phot_rp_mean_flux_over_error": 26.483318,
+    "phot_g_mean_flux_over_error": 244.6233,
+    "bp_rp": 1.3069305,
+    "l": 152.55409027455917,
+    "b": 19.26765620204815,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 10.6617,
+    "parallax_err": 0.4318,
+    "pmra": 76.4251,
+    "pmra_err": 0.2044,
+    "pmdec": -164.1622,
+    "pmdec_err": 0.214,
+    "dra_mas": -0.0096,
+    "ddec_mas": -0.0065,
+    "chi2": 743.5595,
+    "dof": 668,
+    "n_ccd_obs": 673,
+    "rms_mas": 8.6673,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 10.6599,
+    "parallax_err": 0.4319,
+    "pmra": 76.4435,
+    "pmra_err": 0.2074,
+    "pmdec": -164.1693,
+    "pmdec_err": 0.2145,
+    "dra_mas": 0.0107,
+    "ddec_mas": 0.0073,
+    "chi2": 743.2848,
+    "dof": 667,
+    "n_ccd_obs": 673,
+    "rms_mas": 8.665,
+    "dnu": 0.0472
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0009,
+    "parallax_in_catalogue_sigma": -0.002,
+    "pmra_masyr": 0.0097,
+    "pmdec_masyr": -0.0038,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     9.913,
+     10.273,
+     10.687,
+     11.095,
+     11.501
+    ],
+    "parallax_sd": 0.412,
+    "pmra_sd": 0.18,
+    "pmdec_sd": 0.2,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     74.594,
+     77.347,
+     80.336,
+     83.58,
+     86.65
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 10.516,
+     "parallax_err": 0.44,
+     "pmra": 76.692,
+     "pmdec": -164.406,
+     "n_dropped": 42
+    },
+    "2015": {
+     "parallax": 10.771,
+     "parallax_err": 0.49,
+     "pmra": 76.394,
+     "pmdec": -164.078,
+     "n_dropped": 131
+    },
+    "2016": {
+     "parallax": 10.594,
+     "parallax_err": 0.473,
+     "pmra": 76.424,
+     "pmdec": -164.121,
+     "n_dropped": 104
+    },
+    "2017": {
+     "parallax": 10.933,
+     "parallax_err": 0.517,
+     "pmra": 76.496,
+     "pmdec": -164.12,
+     "n_dropped": 144
+    },
+    "2018": {
+     "parallax": 10.349,
+     "parallax_err": 0.493,
+     "pmra": 76.342,
+     "pmdec": -163.939,
+     "n_dropped": 208
+    },
+    "2019": {
+     "parallax": 10.678,
+     "parallax_err": 0.47,
+     "pmra": 76.347,
+     "pmdec": -164.351,
+     "n_dropped": 44
+    }
+   },
+   "drop_one_year_parallax_range": [
+    10.349,
+    10.933
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.72,
+   "robust_all_obs": {
+    "parallax": 10.66,
+    "pmra": 76.511,
+    "pmdec": -164.126,
+    "n_ccd_obs": 675
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.521,
+    "null_abs_max": 4.912,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "5750994057254949120": {
+   "label": "GF21 WDJ085047.12-075641.11",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 54,
+   "n_ccd_obs_finite": 421,
+   "n_ccd_obs_used_by_gaia": 417,
+   "n_transits_used": 49,
+   "time_span_yr": [
+    2015.304,
+    2019.864
+   ],
+   "catalogue": {
+    "source_id": 5.750994057254949e+18,
+    "ra": 132.69584786641735,
+    "dec": -7.945591096330552,
+    "parallax": 8.497274231260498,
+    "parallax_error": 0.70717347,
+    "pmra": -102.80972589691174,
+    "pmra_error": 0.4256683,
+    "pmdec": -169.540663863458,
+    "pmdec_error": 0.3425263,
+    "pseudocolour": 1.4141341,
+    "parallax_pmra_corr": -0.02935402,
+    "parallax_pmdec_corr": -0.29525816,
+    "pmra_pmdec_corr": 0.1381857,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9622506,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 417.0,
+    "visibility_periods_used": 25.0,
+    "astrometric_matched_transits": 49.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.05528165015067763,
+    "phot_g_mean_mag": 20.625227,
+    "phot_bp_mean_mag": 21.180298,
+    "phot_rp_mean_mag": 19.934336,
+    "phot_bp_mean_flux_over_error": 6.5390944,
+    "phot_rp_mean_flux_over_error": 11.840403,
+    "phot_g_mean_flux_over_error": 175.3632,
+    "bp_rp": 1.2459621,
+    "l": 234.96647129400884,
+    "b": 22.055731296125096,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 8.4782,
+    "parallax_err": 0.7065,
+    "pmra": -102.8058,
+    "pmra_err": 0.4256,
+    "pmdec": -169.5105,
+    "pmdec_err": 0.339,
+    "dra_mas": -0.039,
+    "ddec_mas": 0.0193,
+    "chi2": 404.5869,
+    "dof": 412,
+    "n_ccd_obs": 417,
+    "rms_mas": 8.2307,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 8.551,
+    "parallax_err": 0.7091,
+    "pmra": -102.8207,
+    "pmra_err": 0.4258,
+    "pmdec": -169.6258,
+    "pmdec_err": 0.3524,
+    "dra_mas": 0.1101,
+    "ddec_mas": -0.0543,
+    "chi2": 403.1506,
+    "dof": 411,
+    "n_ccd_obs": 417,
+    "rms_mas": 8.2057,
+    "dnu": 0.171
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": 0.0538,
+    "parallax_in_catalogue_sigma": 0.076,
+    "pmra_masyr": -0.011,
+    "pmdec_masyr": -0.0852,
+    "parallax_err_ratio": 1.003
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     7.256,
+     7.902,
+     8.639,
+     9.515,
+     10.401
+    ],
+    "parallax_sd": 0.811,
+    "pmra_sd": 0.577,
+    "pmdec_sd": 0.508,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     90.639,
+     98.949,
+     108.778,
+     118.947,
+     129.536
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0015
+   },
+   "drop_one_year": {
+    "2015": {
+     "parallax": 8.025,
+     "parallax_err": 0.864,
+     "pmra": -103.101,
+     "pmdec": -169.275,
+     "n_dropped": 118
+    },
+    "2016": {
+     "parallax": 8.506,
+     "parallax_err": 0.735,
+     "pmra": -102.723,
+     "pmdec": -169.536,
+     "n_dropped": 126
+    },
+    "2017": {
+     "parallax": 8.398,
+     "parallax_err": 0.875,
+     "pmra": -102.646,
+     "pmdec": -169.447,
+     "n_dropped": 95
+    },
+    "2018": {
+     "parallax": 8.94,
+     "parallax_err": 0.738,
+     "pmra": -102.945,
+     "pmdec": -169.338,
+     "n_dropped": 40
+    },
+    "2019": {
+     "parallax": 9.412,
+     "parallax_err": 0.834,
+     "pmra": -102.815,
+     "pmdec": -170.646,
+     "n_dropped": 38
+    }
+   },
+   "drop_one_year_parallax_range": [
+    8.025,
+    9.412
+   ],
+   "drop_one_year_max_shift_in_sigma": 1.21,
+   "robust_all_obs": {
+    "parallax": 8.919,
+    "pmra": -102.78,
+    "pmdec": -169.933,
+    "n_ccd_obs": 421
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.622,
+    "null_abs_max": 4.975,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "1174164172335048320": {
+   "label": "GF21 WDJ145134.58+095546.81",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 97,
+   "n_ccd_obs_finite": 779,
+   "n_ccd_obs_used_by_gaia": 767,
+   "n_transits_used": 89,
+   "time_span_yr": [
+    2014.976,
+    2020.047
+   ],
+   "catalogue": {
+    "source_id": 1.1741641723350482e+18,
+    "ra": 222.89387563236747,
+    "dec": 9.928877318299003,
+    "parallax": 9.55400532454137,
+    "parallax_error": 0.48607278,
+    "pmra": -45.28892270285745,
+    "pmra_error": 0.27343735,
+    "pmdec": -163.08390392153308,
+    "pmdec_error": 0.17378525,
+    "pseudocolour": 1.4652478,
+    "parallax_pmra_corr": 0.026182903,
+    "parallax_pmdec_corr": 0.04905257,
+    "pmra_pmdec_corr": 0.2569951,
+    "astrometric_params": 95.0,
+    "ruwe": 0.9692219,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 767.0,
+    "visibility_periods_used": 31.0,
+    "astrometric_matched_transits": 89.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.03792047295109258,
+    "phot_g_mean_mag": 20.39481,
+    "phot_bp_mean_mag": 20.95269,
+    "phot_rp_mean_mag": 19.820597,
+    "phot_bp_mean_flux_over_error": 12.448591,
+    "phot_rp_mean_flux_over_error": 15.178819,
+    "phot_g_mean_flux_over_error": 264.68994,
+    "bp_rp": 1.1320934,
+    "l": 7.410395739847819,
+    "b": 56.88423037063341,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 9.5561,
+    "parallax_err": 0.4851,
+    "pmra": -45.2886,
+    "pmra_err": 0.2734,
+    "pmdec": -163.0831,
+    "pmdec_err": 0.1734,
+    "dra_mas": -0.0041,
+    "ddec_mas": -0.001,
+    "chi2": 728.9938,
+    "dof": 762,
+    "n_ccd_obs": 767,
+    "rms_mas": 7.0792,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 9.5518,
+    "parallax_err": 0.487,
+    "pmra": -45.2892,
+    "pmra_err": 0.2735,
+    "pmdec": -163.0848,
+    "pmdec_err": 0.1742,
+    "dra_mas": 0.0042,
+    "ddec_mas": 0.0011,
+    "chi2": 728.9837,
+    "dof": 761,
+    "n_ccd_obs": 767,
+    "rms_mas": 7.0788,
+    "dnu": 0.0087
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0022,
+    "parallax_in_catalogue_sigma": -0.005,
+    "pmra_masyr": -0.0003,
+    "pmdec_masyr": -0.0009,
+    "parallax_err_ratio": 1.002
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     8.474,
+     9.036,
+     9.534,
+     10.034,
+     10.55
+    ],
+    "parallax_sd": 0.524,
+    "pmra_sd": 0.311,
+    "pmdec_sd": 0.191,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     75.995,
+     79.941,
+     84.125,
+     88.84,
+     94.885
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 9.571,
+     "parallax_err": 0.489,
+     "pmra": -45.337,
+     "pmdec": -163.098,
+     "n_dropped": 8
+    },
+    "2015": {
+     "parallax": 9.234,
+     "parallax_err": 0.557,
+     "pmra": -45.508,
+     "pmdec": -163.081,
+     "n_dropped": 59
+    },
+    "2016": {
+     "parallax": 9.845,
+     "parallax_err": 0.543,
+     "pmra": -45.356,
+     "pmdec": -163.192,
+     "n_dropped": 51
+    },
+    "2017": {
+     "parallax": 9.583,
+     "parallax_err": 0.608,
+     "pmra": -45.158,
+     "pmdec": -163.039,
+     "n_dropped": 261
+    },
+    "2018": {
+     "parallax": 9.639,
+     "parallax_err": 0.527,
+     "pmra": -45.232,
+     "pmdec": -163.073,
+     "n_dropped": 87
+    },
+    "2019": {
+     "parallax": 9.564,
+     "parallax_err": 0.523,
+     "pmra": -45.335,
+     "pmdec": -162.898,
+     "n_dropped": 284
+    },
+    "2020": {
+     "parallax": 9.714,
+     "parallax_err": 0.518,
+     "pmra": -45.127,
+     "pmdec": -163.031,
+     "n_dropped": 17
+    }
+   },
+   "drop_one_year_parallax_range": [
+    9.234,
+    9.845
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.65,
+   "robust_all_obs": {
+    "parallax": 9.658,
+    "pmra": -45.296,
+    "pmdec": -162.988,
+    "n_ccd_obs": 779
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.249,
+    "null_abs_max": 4.486,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  },
+  "3557131192023371520": {
+   "label": "GF21 WDJ104322.20-163022.82",
+   "transit_flags": {
+    "n_transits_multipeak": 0,
+    "n_transits_blended": 0
+   },
+   "n_transits_delivered": 58,
+   "n_ccd_obs_finite": 482,
+   "n_ccd_obs_used_by_gaia": 472,
+   "n_transits_used": 54,
+   "time_span_yr": [
+    2014.84,
+    2020.047
+   ],
+   "catalogue": {
+    "source_id": 3.557131192023372e+18,
+    "ra": 160.84179130024768,
+    "dec": -16.506624270788894,
+    "parallax": 8.787010685690918,
+    "parallax_error": 0.56386787,
+    "pmra": -139.7717562607434,
+    "pmra_error": 0.2765153,
+    "pmdec": -59.20958621523903,
+    "pmdec_error": 0.21386074,
+    "pseudocolour": 1.4094194,
+    "parallax_pmra_corr": 0.27846467,
+    "parallax_pmdec_corr": -0.15748157,
+    "pmra_pmdec_corr": -0.3325335,
+    "astrometric_params": 95.0,
+    "ruwe": 1.0086334,
+    "astrometric_excess_noise": 0.0,
+    "astrometric_n_good_obs_al": 472.0,
+    "visibility_periods_used": 29.0,
+    "astrometric_matched_transits": 54.0,
+    "unreliable_astrometry": "false",
+    "tentative_parallax_bias": -0.05397585518242082,
+    "phot_g_mean_mag": 20.517193,
+    "phot_bp_mean_mag": 21.0629,
+    "phot_rp_mean_mag": 19.923405,
+    "phot_bp_mean_flux_over_error": 8.434956,
+    "phot_rp_mean_flux_over_error": 8.975922,
+    "phot_g_mean_flux_over_error": 212.13081,
+    "bp_rp": 1.1394958,
+    "l": 263.7445982929601,
+    "b": 36.437846499156166,
+    "ipd_frac_multi_peak": 0.0,
+    "astrometry_origin": "all_source_astrometry",
+    "phot_variable_flag": "NON_VARIABLE"
+   },
+   "catalogue_solution_type": "6-parameter (pseudocolour fitted)",
+   "refit_5p": {
+    "parallax": 8.7883,
+    "parallax_err": 0.5638,
+    "pmra": -139.7732,
+    "pmra_err": 0.2764,
+    "pmdec": -59.2075,
+    "pmdec_err": 0.2135,
+    "dra_mas": -0.0076,
+    "ddec_mas": -0.0023,
+    "chi2": 502.3998,
+    "dof": 467,
+    "n_ccd_obs": 472,
+    "rms_mas": 7.4881,
+    "dnu": null
+   },
+   "refit_6p": {
+    "parallax": 8.7846,
+    "parallax_err": 0.5639,
+    "pmra": -139.769,
+    "pmra_err": 0.2767,
+    "pmdec": -59.2137,
+    "pmdec_err": 0.2145,
+    "dra_mas": 0.0148,
+    "ddec_mas": 0.0045,
+    "chi2": 502.3032,
+    "dof": 466,
+    "n_ccd_obs": 472,
+    "rms_mas": 7.4859,
+    "dnu": 0.0369
+   },
+   "refit_matching_catalogue_model": "refit_6p",
+   "refit_minus_catalogue": {
+    "parallax_mas": -0.0024,
+    "parallax_in_catalogue_sigma": -0.004,
+    "pmra_masyr": 0.0028,
+    "pmdec_masyr": -0.0041,
+    "parallax_err_ratio": 1.0
+   },
+   "bootstrap": {
+    "n": 2000,
+    "parallax_pct_2.5_16_50_84_97.5": [
+     7.826,
+     8.274,
+     8.774,
+     9.308,
+     9.926
+    ],
+    "parallax_sd": 0.524,
+    "pmra_sd": 0.297,
+    "pmdec_sd": 0.213,
+    "frac_parallax_not_positive": 0.0,
+    "vtan_kms_pct_2.5_16_50_84_97.5": [
+     72.597,
+     77.304,
+     81.978,
+     86.982,
+     91.913
+    ],
+    "frac_vtan_above_200": 0.0,
+    "frac_vtan_above_150": 0.0
+   },
+   "drop_one_year": {
+    "2014": {
+     "parallax": 8.661,
+     "parallax_err": 0.575,
+     "pmra": -139.565,
+     "pmdec": -59.546,
+     "n_dropped": 44
+    },
+    "2015": {
+     "parallax": 8.754,
+     "parallax_err": 0.586,
+     "pmra": -139.778,
+     "pmdec": -59.22,
+     "n_dropped": 45
+    },
+    "2016": {
+     "parallax": 8.531,
+     "parallax_err": 0.697,
+     "pmra": -140.044,
+     "pmdec": -59.063,
+     "n_dropped": 50
+    },
+    "2017": {
+     "parallax": 8.845,
+     "parallax_err": 0.6,
+     "pmra": -139.679,
+     "pmdec": -59.207,
+     "n_dropped": 27
+    },
+    "2018": {
+     "parallax": 8.515,
+     "parallax_err": 0.634,
+     "pmra": -139.823,
+     "pmdec": -59.189,
+     "n_dropped": 70
+    },
+    "2019": {
+     "parallax": 9.111,
+     "parallax_err": 0.674,
+     "pmra": -139.888,
+     "pmdec": -59.191,
+     "n_dropped": 227
+    },
+    "2020": {
+     "parallax": 8.835,
+     "parallax_err": 0.572,
+     "pmra": -139.718,
+     "pmdec": -59.223,
+     "n_dropped": 9
+    }
+   },
+   "drop_one_year_parallax_range": [
+    8.515,
+    9.111
+   ],
+   "drop_one_year_max_shift_in_sigma": 0.58,
+   "robust_all_obs": {
+    "parallax": 8.661,
+    "pmra": -139.869,
+    "pmdec": -59.294,
+    "n_ccd_obs": 482
+   },
+   "shuffled_parallax_factor_null": {
+    "n": 1000,
+    "null_parallax_sd": 1.424,
+    "null_abs_max": 4.88,
+    "n_null_reaching_fit": 0,
+    "p_value_upper": 0.001
+   },
+   "role": "disc_negative"
+  }
+ }
+}
