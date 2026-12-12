@@ -1,0 +1,336 @@
+---
+parent: gaia-dr4-astrometric-eclipses
+id: hd-18947-oscillations
+title: "HD 18947, a K1 giant in this sample, shows solar-like oscillations at ν_max = 88.4 μHz"
+kind: follow-up
+author: minimumnz (@minimumnz)
+date: 2026-12-13
+summary: "The eclipsing K1 III giant HD 18947 (P = 42.54 d) shows an oscillation power excess at ν_max = 88.4 ± 1.7 μHz in TESS, 7.3σ above the rest of its spectrum and present in all 5 sectors. Seismic log g = 2.85. Δν not detected."
+reproduce:
+  command: python3 findings/followups/gaia-dr4-astrometric-eclipses/code/hd-18947-oscillations/seismo.py
+  files:
+    - path: findings/followups/gaia-dr4-astrometric-eclipses/code/hd-18947-oscillations/seismo.py
+      label: Light curves (via the parent's analyze.py), eclipse masking, power spectra, background fit, excess test, ν_max fit, Δν test, controls, figure
+    - path: findings/followups/gaia-dr4-astrometric-eclipses/code/hd-18947-oscillations/results.json
+      label: Every number quoted here, and the plotted window curves
+  data_inputs: "MAST HLSP (TESS QLP), Gaia DR3 astrophysical_parameters via ESA TAP; eclipse times from the parent's eclipses.csv"
+plot:
+  mode: scatter
+  x_label: "Window centre (μHz), 30-μHz windows"
+  y_label: "Mean power / fitted background"
+  series:
+    - label: "HD 18947 (TIC 209429773)"
+      color: "#dc2626"
+      style: points
+      points:
+        - [25.0, 0.965]
+        - [27.5, 0.946]
+        - [30.0, 0.993]
+        - [32.5, 0.975]
+        - [35.0, 0.988]
+        - [37.5, 0.987]
+        - [40.0, 0.99]
+        - [42.5, 1.02]
+        - [45.0, 1.025]
+        - [47.5, 1.023]
+        - [50.0, 1.033]
+        - [52.5, 1.067]
+        - [55.0, 1.102]
+        - [57.5, 1.181]
+        - [60.0, 1.173]
+        - [62.5, 1.221]
+        - [65.0, 1.243]
+        - [67.5, 1.344]
+        - [70.0, 1.395]
+        - [72.5, 1.577]
+        - [75.0, 1.702]
+        - [77.5, 1.762]
+        - [80.0, 1.79]
+        - [82.5, 1.839]
+        - [85.0, 1.888]
+        - [87.5, 1.901]
+        - [90.0, 1.906]
+        - [92.5, 1.922]
+        - [95.0, 1.889]
+        - [97.5, 1.778]
+        - [100.0, 1.762]
+        - [102.5, 1.579]
+        - [105.0, 1.457]
+        - [107.5, 1.403]
+        - [110.0, 1.354]
+        - [112.5, 1.278]
+        - [115.0, 1.198]
+        - [117.5, 1.129]
+        - [120.0, 1.111]
+        - [122.5, 1.06]
+        - [125.0, 1.079]
+        - [127.5, 1.089]
+        - [130.0, 1.033]
+        - [132.5, 1.011]
+        - [135.0, 1.019]
+        - [137.5, 1.021]
+        - [140.0, 1.063]
+        - [142.5, 1.066]
+        - [145.0, 1.082]
+        - [147.5, 1.073]
+        - [150.0, 1.055]
+        - [152.5, 1.043]
+        - [155.0, 1.009]
+        - [157.5, 1.004]
+        - [160.0, 1.046]
+        - [162.5, 1.035]
+        - [165.0, 1.02]
+        - [167.5, 1.014]
+        - [170.0, 0.961]
+        - [172.5, 0.928]
+        - [175.0, 0.888]
+        - [177.5, 0.838]
+        - [180.0, 0.813]
+        - [182.5, 0.816]
+        - [185.0, 0.819]
+        - [187.5, 0.808]
+        - [190.0, 0.756]
+        - [192.5, 0.759]
+        - [195.0, 0.778]
+        - [197.5, 0.779]
+        - [200.0, 0.781]
+        - [202.5, 0.773]
+        - [205.0, 0.79]
+        - [207.5, 0.815]
+        - [210.0, 0.82]
+        - [212.5, 0.786]
+        - [215.0, 0.809]
+        - [217.5, 0.81]
+        - [220.0, 0.812]
+        - [222.5, 0.802]
+        - [225.0, 0.765]
+        - [227.5, 0.786]
+        - [230.0, 0.852]
+        - [232.5, 0.898]
+        - [235.0, 0.932]
+        - [237.5, 1.007]
+        - [240.0, 1.074]
+        - [242.5, 1.161]
+        - [245.0, 1.191]
+        - [247.5, 1.263]
+    - label: "control HD 32226 (TIC 219345200)"
+      color: "#1d4ed8"
+      style: line
+      points:
+        - [25.0, 1.003]
+        - [27.5, 0.977]
+        - [30.0, 0.989]
+        - [32.5, 1.022]
+        - [35.0, 1.059]
+        - [37.5, 1.074]
+        - [40.0, 1.091]
+        - [42.5, 1.089]
+        - [45.0, 1.059]
+        - [47.5, 1.04]
+        - [50.0, 1.01]
+        - [52.5, 1.001]
+        - [55.0, 0.978]
+        - [57.5, 0.971]
+        - [60.0, 0.942]
+        - [62.5, 0.929]
+        - [65.0, 0.9]
+        - [67.5, 0.89]
+        - [70.0, 0.913]
+        - [72.5, 0.919]
+        - [75.0, 0.917]
+        - [77.5, 0.91]
+        - [80.0, 0.921]
+        - [82.5, 0.917]
+        - [85.0, 0.912]
+        - [87.5, 0.911]
+        - [90.0, 0.935]
+        - [92.5, 0.937]
+        - [95.0, 0.923]
+        - [97.5, 0.939]
+        - [100.0, 0.916]
+        - [102.5, 0.889]
+        - [105.0, 0.868]
+        - [107.5, 0.876]
+        - [110.0, 0.885]
+        - [112.5, 0.904]
+        - [115.0, 0.906]
+        - [117.5, 0.933]
+        - [120.0, 0.914]
+        - [122.5, 0.893]
+        - [125.0, 0.91]
+        - [127.5, 0.912]
+        - [130.0, 0.935]
+        - [132.5, 0.947]
+        - [135.0, 0.959]
+        - [137.5, 0.956]
+        - [140.0, 0.952]
+        - [142.5, 0.939]
+        - [145.0, 0.937]
+        - [147.5, 0.923]
+        - [150.0, 0.924]
+        - [152.5, 0.927]
+        - [155.0, 0.924]
+        - [157.5, 0.929]
+        - [160.0, 0.916]
+        - [162.5, 0.917]
+        - [165.0, 0.929]
+        - [167.5, 0.925]
+        - [170.0, 0.928]
+        - [172.5, 0.924]
+        - [175.0, 0.928]
+        - [177.5, 0.958]
+        - [180.0, 0.949]
+        - [182.5, 0.975]
+        - [185.0, 0.976]
+        - [187.5, 0.955]
+        - [190.0, 0.925]
+        - [192.5, 0.93]
+        - [195.0, 0.918]
+        - [197.5, 0.95]
+        - [200.0, 0.954]
+        - [202.5, 0.954]
+        - [205.0, 0.968]
+        - [207.5, 0.963]
+        - [210.0, 1.011]
+        - [212.5, 1.013]
+        - [215.0, 1.03]
+        - [217.5, 1.04]
+        - [220.0, 1.059]
+        - [222.5, 1.067]
+        - [225.0, 1.099]
+        - [227.5, 1.101]
+        - [230.0, 1.097]
+        - [232.5, 1.098]
+        - [235.0, 1.086]
+        - [237.5, 1.076]
+        - [240.0, 1.061]
+        - [242.5, 1.058]
+        - [245.0, 1.055]
+        - [247.5, 1.074]
+    - label: "control CD-58 719 (TIC 197807043)"
+      color: "#94a3b8"
+      style: line
+      points:
+        - [25.0, 0.979]
+        - [27.5, 0.985]
+        - [30.0, 0.981]
+        - [32.5, 0.99]
+        - [35.0, 0.99]
+        - [37.5, 0.971]
+        - [40.0, 0.983]
+        - [42.5, 0.992]
+        - [45.0, 1.0]
+        - [47.5, 1.03]
+        - [50.0, 1.083]
+        - [52.5, 1.085]
+        - [55.0, 1.04]
+        - [57.5, 1.042]
+        - [60.0, 1.052]
+        - [62.5, 1.048]
+        - [65.0, 1.056]
+        - [67.5, 1.056]
+        - [70.0, 1.091]
+        - [72.5, 1.083]
+        - [75.0, 1.064]
+        - [77.5, 1.041]
+        - [80.0, 1.013]
+        - [82.5, 1.0]
+        - [85.0, 1.028]
+        - [87.5, 1.051]
+        - [90.0, 1.026]
+        - [92.5, 1.011]
+        - [95.0, 1.019]
+        - [97.5, 1.024]
+        - [100.0, 0.995]
+        - [102.5, 1.003]
+        - [105.0, 1.012]
+        - [107.5, 1.028]
+        - [110.0, 1.041]
+        - [112.5, 1.049]
+        - [115.0, 1.055]
+        - [117.5, 1.032]
+        - [120.0, 1.033]
+        - [122.5, 1.031]
+        - [125.0, 1.026]
+        - [127.5, 1.025]
+        - [130.0, 1.039]
+        - [132.5, 1.06]
+        - [135.0, 1.056]
+        - [137.5, 1.044]
+        - [140.0, 1.051]
+        - [142.5, 1.066]
+        - [145.0, 1.045]
+        - [147.5, 1.03]
+        - [150.0, 1.018]
+        - [152.5, 1.023]
+        - [155.0, 1.017]
+        - [157.5, 1.017]
+        - [160.0, 1.008]
+        - [162.5, 0.972]
+        - [165.0, 0.965]
+        - [167.5, 0.967]
+        - [170.0, 0.952]
+        - [172.5, 0.935]
+        - [175.0, 0.938]
+        - [177.5, 0.947]
+        - [180.0, 0.968]
+        - [182.5, 0.978]
+        - [185.0, 0.977]
+        - [187.5, 0.964]
+        - [190.0, 0.956]
+        - [192.5, 0.976]
+        - [195.0, 0.979]
+        - [197.5, 0.986]
+        - [200.0, 0.994]
+        - [202.5, 1.018]
+        - [205.0, 1.024]
+        - [207.5, 1.023]
+        - [210.0, 1.026]
+        - [212.5, 1.013]
+        - [215.0, 1.017]
+        - [217.5, 1.049]
+        - [220.0, 1.045]
+        - [222.5, 1.054]
+        - [225.0, 1.047]
+        - [227.5, 1.034]
+        - [230.0, 1.019]
+        - [232.5, 0.988]
+        - [235.0, 0.965]
+        - [237.5, 0.989]
+        - [240.0, 0.981]
+        - [242.5, 0.983]
+        - [245.0, 0.962]
+        - [247.5, 0.934]
+images:
+  figure: findings/followups/gaia-dr4-astrometric-eclipses/assets/hd-18947-oscillations/seismo.webp
+  figure_caption: "Left: mean TESS power density of HD 18947 (eclipses masked) and the background fitted outside 60-125 μHz (shaded). Right: mean power/background in sliding 30-μHz windows for HD 18947 and two dwarf controls from the same entry observed in overlapping sectors."
+coords:
+  ra_deg: 45.487469
+  dec_deg: -30.459765
+evidence:
+  - label: ν_max
+    value: "88.4 ± 1.7 μHz (leave-one-sector-out jackknife); Gaia DR3 log g 2.8 and Teff 4672 K predict 78.9 μHz"
+  - label: Excess significance
+    value: "mean power/background 1.916 in 73-103 μHz vs 0.988 (max 1.263, scatter 0.127) in 30-μHz windows outside 60-125 μHz: 7.3σ"
+  - label: Each sector alone
+    value: "S4 14.4σ, S30 14.2σ, S31 6.2σ, S97 3.7σ, S105 3.0σ"
+  - label: Controls
+    value: "TIC 219345200 -1.0σ, TIC 197807043 1.4σ (same windows and method)"
+  - label: Seismic log g
+    value: "2.848 ± 0.008 (ν_max error only; scaling relation not included), vs Gaia DR3 GSP-Phot 2.8"
+  - label: Large separation
+    value: "not detected: best collapsed-echelle Δν 8.16 μHz has contrast 1.281, below the median of shuffled spectra (1.425); 84% of shuffles score higher"
+---
+
+## Findings
+- **The star.** HD 18947 (TIC 209429773, K1 III, G = 8.63; Gaia DR3 GSP-Phot Teff 4672 K, log g 2.8, R ≈ 6.3 R☉) is one of this entry's new eclipsing binaries: a Gaia DR4 AstroSpectroSB1 orbit with P = 42.538 d, e = 0.106, i = 84.4°, and TESS eclipses 0.55% deep at conjunction A (a 0.26% dip at B is listed but not used by the parent).
+- **Power excess.** With every eclipse masked, the mean TESS power spectrum of five QLP sectors (S4 (1800 s), S30 (600 s), S31 (600 s), S97 (200 s), S105 (200 s)) shows a broad hump centred at ν_max = 88.4 ± 1.7 μHz (Gaussian σ = 10.4 μHz). The background (Harvey term + white noise) is fitted only outside 60-125 μHz so it cannot absorb the hump. In 73-103 μHz the power is 1.916× the background; 30-μHz windows elsewhere give 0.988 ± 0.127 (maximum 1.263), so the excess is 7.3σ against the star's own spectrum.
+- **Not a single-sector or pipeline artefact.** The excess appears in each sector analysed alone (S4 14.4σ, S30 14.2σ, S31 6.2σ, S97 3.7σ, S105 3.0σ), at 1800, 600 and 200 s cadence, and two dwarf stars from the same entry observed in overlapping sectors show nothing in the same windows.
+- **Consistent with a red giant.** ν_max is 12% above the 78.9 μHz predicted from Gaia's photometric log g and Teff, and the scaling relation gives log g = 2.85, against Gaia's 2.8. The expected Δν ≈ 8.4 μHz (Δν-ν_max relation) is not detected: the best comb at 8.16 μHz is no stronger than in spectra with the same envelope but shuffled 0.4-μHz blocks.
+- **Why it matters.** Red giants in eclipsing binaries are the main way to test asteroseismic scaling relations; most known examples come from Kepler. With an astrometric+RV orbit already in Gaia DR4, eclipses and oscillations, HD 18947 (G = 8.6) is a bright candidate for that test once radial velocities of both stars and a Δν from more TESS data are available.
+- **Not previously reported.** HD 18947 has no row in the TESS red-giant oscillation catalogues J/ApJ/919/131 (Hon et al. 2021, QLP), J/AJ/164/135, J/ApJS/259/62 or J/MNRAS/502/1947 within 10″ (VizieR CfA mirror, 2026-12-12; each sanity-checked by recovering one of its own rows); its SIMBAD references are catalogue and sample papers only (HD spectral types, JSDC diameters, mid-IR diameters, open-cluster membership, a red-clump calibration sample, the Gaia DR3 multiplicity overview), none on its variability.
+
+## Limits
+- Only ν_max is measured. Without Δν there is no seismic mass or radius, and a single envelope could in principle come from either star; the K1 III primary dominates the light and is the natural source.
+- The 7.3σ figure uses the scatter of other windows as the null. The background model is imperfect above about 170 μHz (the window ratio dips to about 0.8 there, likely the 1800-s sector's Nyquist region), which inflates that scatter and makes the figure conservative rather than optimistic.
+- QLP light curves only; no TESS-SPOC FFI light curve exists for this star in these sectors. Sectors 106-108 were not yet available from QLP.
