@@ -1,0 +1,47 @@
+## Evidence
+- **How it was found.** It came from the catalogue-level flux-change comparison (F channel) of the per-exposure catalogues of Roman program 1049 (COSMOS field; 2026-10-24, 2026-11-12, 2026-12-08; filters F062 and F158). The cuts were frozen on 2026-12-11 before any field was unblinded, and later amendments are dated. It is the one tier-1 position of that channel in this field after the amendments. It was set aside then as a by-product. It was taken up again on 2026-12-12 under a dated rules file for by-products, written after its light curve had been seen.
+- **The tier it comes from is not clean.** F-channel tier 1 in this field has 1 position in the real comparisons (2 before amendment AM4), against 2 in twelve scrambled-date comparisons (1.0 expected per real set of six) and 0 in the same-night split. The claim rests on the pixels and the light curve, not on the catalogue counts.
+- **A point source fading on three dates.** Forced 0.2 arcsec aperture photometry on the calibrated images (four 60 s exposures per filter and date, detector WFI10, four pixel positions about 1,900 pixels apart on each date) gives F062 1761 ± 38, 572 ± 31 and 355 ± 31 nJy and F158 1516 ± 61, 1073 ± 49 and 551 ± 50 nJy on 2026-10-24, 11-12 and 12-08. The four exposures of each date agree (chi-square 0.9 to 7.6 for 3 degrees of freedom).
+- **It does not move.** The per-exposure centroids give a motion of -0.043 ± 0.062 arcsec per year east and -0.034 ± 0.064 north over 44.7 days, which is less than 0.02 arcsec over the whole interval (2 sigma). The stacked centroids of the three dates agree within 0.02 arcsec.
+- **No catalogued object at the position.** COSMOS2020 (Classic and Farmer) and COSMOS2015 have nothing within 3 arcsec. Their faintest objects reach about AB 27. The nearest object is a galaxy 3.1 arcsec to the north-east (position angle 57 deg), HSC r 19.66, with photometric redshift 0.249 (68 percent range 0.243 to 0.257; COSMOS2015 0.25). NED lists the same galaxy (WISEA J100039.06+020703.1) at redshift 0.24719. The next COSMOS2020 object is a faint galaxy (r 27.0) 4.1 arcsec away. SIMBAD and NED list nothing closer than 3 arcsec. The COSMOS DEIMOS redshift catalogue and the Chandra COSMOS-Legacy catalogue have nothing at the position.
+- **Not a latent image.** For all 24 detection exposures the one and two exposures taken before them on the instrument were read at the same detector pixel. That is 48 earlier images, four of program 1008 read in full after the partial read failed. None has a saturated pixel within 6 px. The largest upper estimate of latent flux is 6 percent of the signal, and in 24 of 24 exposures it is below 10 percent. Two known latent images, used as controls, fail the same test. Four dithered positions per date and three dates also rule a latent image out on their own.
+
+## Measured
+Roman forced aperture photometry (0.2 arcsec aperture corrected to total), weighted mean over the four exposures of each date; AB magnitudes.
+
+| Date (UT) | MJD | F062 (nJy) | F062 (AB) | F158 (nJy) | F158 (AB) | F062 - F158 |
+|---|---|---|---|---|---|---|
+| 2026-10-24 | 61337.45 | 1761 ± 38 | 23.29 ± 0.02 | 1516 ± 61 | 23.45 ± 0.04 | -0.16 ± 0.05 |
+| 2026-11-12 | 61356.05 | 572 ± 31 | 24.51 ± 0.06 | 1073 ± 49 | 23.82 ± 0.05 | +0.68 ± 0.08 |
+| 2026-12-08 | 61382.12 | 355 ± 31 | 25.02 ± 0.10 | 551 ± 50 | 24.55 ± 0.10 | +0.48 ± 0.14 |
+
+- Fading rates: F062 1.22 mag in 18.6 days (0.066 mag per day), then 0.52 mag in 26.1 days (0.020 per day). F158 0.38 mag, then 0.72 mag over the same intervals. The source reddened by 0.84 mag in F062 - F158 between the first two dates.
+- No Roman image of this position exists before 2026-10-24. The source was brightest on the first date, so the rise and the peak were not observed.
+- Shape: raw 0.4/0.2 arcsec aperture ratios on the stacks of the three dates are 1.16 ± 0.03, 1.11 ± 0.07 and 1.20 ± 0.11 in F062, and 1.23 ± 0.05, 1.39 ± 0.07 and 1.47 ± 0.12 in F158 (stars in F158 about 1.31). The F062 values are constant. The last F158 value is 1.2 sigma above a star. The source is point-like within these errors; faint extended light under the F158 aperture on the last date is not excluded.
+- Projected distance to the galaxy 3.1 arcsec away, if the source lies at its redshift (0.249): 12.1 kpc. At that redshift the F062 flux of 2026-10-24 corresponds to absolute magnitude -17.2 (rest wavelength about 0.50 micron, no K-correction), and F158 to -17.0 (about 1.26 micron).
+
+## Inferred
+- **An extragalactic transient, most likely a supernova seen after maximum.** A stationary point source that fades by 1.7 mag in F062 over 45 days, with no catalogued counterpart to about AB 27, is most simply an explosive transient. The reddening and the slowing decline fit a supernova past peak. No redshift of the source is measured.
+- **Class.** The light-curve fits follow the classification rules this search wrote on 2026-12-11 (attached). As those rules require (amendment 4: no clean reference date, faintest date still detected), they add a free constant per filter. They use the galaxy 3.1 arcsec away as the host, because its Roman catalogue distance is 3.6 times its semi-major axis, below the adoption limit of 4. With six points and these free parameters the fits leave no degrees of freedom, so the label under the rules is "unclassified". Even so, Type Ia templates cannot reproduce the points in either redshift mode (chi-square 25 and 23 above the best class; best Type Ia needs x1 at the bound of -3). A stripped-envelope template at the host redshift fits (chi-square 0.6), with host reddening E(B-V) 0.66 and peak absolute B magnitude -19.6. A IIn template fits in the free-redshift mode. A variant without the free constants, which is not the rules and is justified only by the empty COSMOS2020 position, also excludes Type Ia (chi-square 61 for 1 degree of freedom at the host redshift, 36 for 1 at free redshift) and leaves stripped-envelope and IIn templates. No class is claimed.
+- **Association with the galaxy at redshift 0.25** is plausible (12 kpc in projection) but not shown. A faint host below the COSMOS2020 limit at the position cannot be excluded.
+
+## Confidence
+- A real, stationary point source that faded on three dates: high. 24 exposures at 12 pixel positions, consistent within each date, with no latent-image aggressor.
+- New, rather than a known variable: likely. Nothing is catalogued at the position to about AB 27, and the source was at AB 23.3 on 2026-10-24.
+- Supernova: likely but not shown. Type Ia disfavoured by the fits. No spectrum, no rise observed.
+- Novelty: the position already appears in two published tables. It is in the candidate tables attached to entries roman-j095945p022342-transient and roman-j100103p022338-transient, and in the tidal-disruption search entry roman-commissioning-tde-search-null as cosmos1049_61185 ("fading; transient without an established host"). This is the first entry about the source itself. It is not on the Transient Name Server as checked through the Fink mirror.
+
+## Left out
+- **The search tier is not clean** (above), and the by-product rules were written after the light curve was seen. The cuts of the catalogue search were amended after freezing (AM1 to AM5, dated in the cuts file).
+- **Rubin.** ALeRCE lists no Rubin alert object within 3 arcsec. Two single-detection objects lie 3.05 and 3.9 arcsec away, at the galaxy, both from 2026-02-19, eight months before. Of the 1,059 Rubin alert objects within 3 arcmin, the first alerts fall on dates from 2025-12-15 to 2026-05-26 and then only on 2026-11-11, 2026-12-06 and 2026-12-08, so the field was probably not imaged by Rubin between late May and 11 November, which covers the Roman peak. Whether Rubin observed this position after that, and how deep, is not known from here; by 2026-11-12 the source was at AB 24.5 in F062.
+- **Not inspected:** HST, JWST, Euclid and HSC images of the position, and any image taken between 2026-10-24 and the dates around it. SIMBAD at CDS returned HTTP 404; the Harvard mirror answered (control M31 found). DESI and other redshift surveys were not queried beyond NED, SIMBAD and the COSMOS DEIMOS catalogue. AAVSO VSX, Gaia, CatWISE and the Legacy Surveys catalogues were not queried for this position.
+- The forced-photometry fluxes are 0.2 arcsec aperture sums corrected to total with stars in the same images; a relative zero point from stars in the same exposures is applied where it is measured. The errors come from random blank-sky apertures in each cutout and do not include a calibration term.
+- The latent fractions used in the latent test were measured in program 1084 and not re-measured here.
+
+## Open questions
+- Was the source observed by Rubin, HSC or CFHT in October 2026, before or near its peak?
+- Is there a host at the position in the HST or JWST images of COSMOS?
+- What do later Roman visits of COSMOS show?
+
+## Reproduce
+Scripts, tables and logs are under `findings/code/roman-j100038p020701-transient/`. `code.txt` holds every script of this entry, concatenated; split it at the lines `### <file name>`. `run.txt` lists the commands in order. The scripts read the public Roman bucket anonymously and query public catalogues (IRSA, NED, SIMBAD, ALeRCE). The steps were run one by one on 2026-12-11 and 2026-12-12; the sequence has not been re-executed end to end from a clean copy. Python 3.12 with numpy, scipy, pandas, pyarrow, asdf, astropy, sncosmo, matplotlib and pillow.
