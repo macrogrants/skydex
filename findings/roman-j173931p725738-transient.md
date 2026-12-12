@@ -10,7 +10,7 @@ claim_type: new discovery
 status: candidate
 kind: transient-candidate
 moving: false
-discoverer: '@pmcao, Anna Cao, Alex Cao'
+discoverer: '@pmcao, Anna Cao, Alex Cao, Ayan Mitra'
 discovered_date: '2026-12-12'
 viewer: data-plot
 images:
@@ -323,8 +323,8 @@ credit:
   observed_by: 'Nancy Grace Roman Space Telescope Wide Field Instrument, commissioning programs 1084 ''CAR-917: PFAC Deep Field'' (PI Thomas Barclay), 1088 ''CAR-919: Dithered Grism Opportunity CAR'' (PI
     James Rhoads) and 1028 ''CAR-086 Alignment Star Tracker to WFI'' (PI Begona Vila), titles and investigators as given in the image metadata; data processed and served by the Roman Science Operations
     Center at STScI (MAST).'
-  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Claude (AI agents) on the public products'
-  found_by: '@pmcao, Anna Cao and Alex Cao, with Claude (AI agents)'
+  measured_by: '@pmcao, Anna Cao, Alex Cao and Ayan Mitra, with the analysis carried out by Claude (AI agents) on the public products'
+  found_by: '@pmcao, Anna Cao, Alex Cao and Ayan Mitra, with Claude (AI agents)'
 data:
   survey: Roman Space Telescope WFI commissioning data, programs 1084, 1088 and 1028
   release: First public commissioning release; bucket listing of 2026-12-11
@@ -434,3 +434,6 @@ Forced 0.2 arcsec aperture photometry, means over the two exposures of each filt
 - What are the redshifts of the two neighbouring galaxies, and does either agree with 0.95?
 - Do the prism or grism exposures of this field, taken before and after the rise, show the source or a host emission line?
 - What do the exposures not measured here (the full F158 and F129 sets) add to the light curve?
+
+## Corrections
+- 2026-12-12: Ayan Mitra added to the credit lines. No change to the measurements or the claim.
