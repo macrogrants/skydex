@@ -1,0 +1,764 @@
+### RULES.md (frozen 2026-12-12)
+# muse_lmcpn frozen rules — frozen 2026-12-12, BEFORE survivor counting (03_select.py)
+
+## Step-zero filter audit (frozen content; code/muse_lmcpn/00_stepzero.py -> work/muse_lmcpn/stepzero_audit.txt)
+- Program 1018: 865 exposures, ALL F146 (data/index/exposures_1018.csv; 1018 L4
+  _cat.parquet by filter: f146=101345, no other filter). Dates 2026-11-17 and
+  2026-11-29/30, one pointing ~(80.35,-69.56). **1018 alone gives NO colour.**
+- Program 1006 covers the same field in 8 filters (17082-17083 L4 cats/filter,
+  2026-11-09/10). Colours come from pointing visit 01001001 idx 047 (centroid
+  80.4038,-69.5607; 0.0078 deg from the 1018 centre), 18 detectors x 8 filters,
+  restricted to the 1018 footprint (convex hull of the 1018 date-B search stars),
+  exactly as in muse_lmcbe. The matched 8-filter sample (work/muse_lmcbe/
+  sample_01001001_047.parquet, built by muse_lmcbe/02_build.py: F146 seed sources
+  matched to the other seven filters at 0.5 arcsec per detector) is reused
+  READ-ONLY; provenance recorded here and in 02_parent.py. Colours precede the
+  1018 epochs by 8-20 days; PNe are effectively non-variable on that gap.
+- No Roman WFI narrowband exists. PN lines fall in broad bands: F062 (480-730 nm)
+  contains [OIII]4959,5007, H-beta, [NII], H-alpha, [SII]; F087 contains [SIII]9069;
+  F106 contains HeI 1083 + Pa-gamma; F129 contains Pa-beta; F146 contains
+  HeI/Pa-gamma/Pa-beta; F158 contains none of the main lines; F184 none;
+  F213 contains Br-gamma. Dilution (pn_dilution.csv, flat-continuum approx):
+  cumulative EW 20 nm in F062 -> -0.084 mag; 50 nm -> -0.198 mag; 100 nm -> -0.365 mag.
+  A 0.05-mag signal needs cumulative EW 11.8 nm in F062 (12.5 nm in F106,
+  15.3 nm in F129, 23.0 nm in F213). A PN can plausibly reach tens of nm cumulative
+  EW in F062 and several nm in F106/F129, unlike a Be star (H-alpha EW 0.5-4 nm,
+  i.e. <0.02 mag in F062; see muse_lmcbe step-zero).
+- PN model colours (model_colours_pn.csv; Planck f_nu at pivots, reddening
+  A_lam = Av*(lam/0.55)^-1.7*0.83 approx, plus line-boost scenarios weak/mod/strong,
+  a flat-f_nu free-free component at 0/0.5/1.0x the stellar F158 flux, and dust
+  blackbodies at 150/200 K contributing 0/0.5/2x the F213 flux):
+  * Pure hot central stars (30-150 kK, Av=0): F062-F158=-1.75..-1.98,
+    F087-F158=-1.16..-1.27, F106-F158=-0.78..-0.85, F158-F184=-0.31..-0.33,
+    F158-F213=-0.61..-0.64. Av=2 reddening moves F062-F158 to -0.68..-0.90 but
+    F158-F213 only to about -0.50..-0.53.
+  * Full PN flavours at 50 kK (all line/free-free/dust combinations):
+    F062-F158=-2.20..-1.30, F087-F158=-1.24..-0.77, F106-F158=-0.98..-0.48,
+    F129-F158=-0.67..-0.23, F158-F184=-0.33..-0.13, F158-F213=-0.62..+0.94.
+    The IR colours reach >=-0.22 (F184) / >=-0.45 (F213) only when free-free
+    and/or dust is present; a dust-free, low-density PN with lines only stays at
+    the pure-star IR colours and FAILS the frozen IR cuts (stated sensitivity loss).
+  * Comparison stars: 15 kK B star Av=0 has F062-F158=-1.43 (also very blue);
+    10 kK Av=0 -1.07; 6000 K Av=0 -0.25 with F106-F158=-0.34.
+- **Plain degeneracy statement: PNe selection via these broad colours is**
+  **degenerate.** The same signature (line-boosted F062/F106/F129, free-free/dust
+  IR excess at F184/F213, blue hot continuum) is produced by HII regions (same
+  lines and dust, typically larger/brighter), Be/Em* stars (Pa/HeI lines plus a
+  decretion-disk IR excess), WR stars, YSOs, compact red galaxies and crowded-field
+  catalogue mismatches/blends. No narrowband [OIII] or H-alpha measurement exists
+  in this release to break the degeneracy. Colours alone cannot prove a source is
+  a PN. The deliverable is therefore the measured known-PN recovery rate through
+  the frozen box, the HII/Be*/Em* contaminant pass rates through the same box, and
+  real-vs-control counts; if the box cannot isolate PNe, the deliverable is a
+  scoped no-go limits entry proving it with those counts. "Candidate" wording only.
+
+## Disclosure of what was seen before freezing
+Step-zero inventory, dilution and own model colours (00_stepzero.py); SIMBAD cone
+counts from the own TAP query (01_simbad.py, NGC 6543 must-return control passed:
+cone r=0.45 deg gives PN 34, HII 27, Em* 46, Be* 3); and, from the earlier
+muse_lmcbe work read for this task, its published locus/recovery results and its
+SIMBAD-matched control table (which contains PN rows matched to the same sample).
+No survivor from the frozen box below was counted or listed before this freeze.
+The box thresholds are set from the model colours above, NOT tuned to the PN
+control colours; the PN recovery rate is an output, not a tuning target.
+
+## Frozen parent sample (02_parent.py definition, frozen here)
+Read-only reuse of the muse_lmcbe matched sample for pointing 01001001/047.
+Parent: in1018 (inside convex hull of the 1018 date-B search stars);
+S/N>=10 in F146 and F158; S/N>=5 in F062/F087/F106/F129/F184/F213;
+sharp_f146 in [0.20,1.60] (wider than muse_lmcbe, to admit marginally resolved
+PNe; no is_extended cut, morphology recorded instead);
+17.5<=m_f158<=23, AB=31.4-2.5log10(psf_flux/nJy).
+Locus percentiles of this parent are calibration only (02_parent.py).
+
+## Frozen selection (all required)
+- F062-F158 <= -0.90  (PN flavours -1.30..-2.20 unreddened pass; Av=2 hot stars
+  and <=10 kK stars at Av>=0.5 fail; 15 kK B stars pass — stated degeneracy)
+- F087-F158 <= -0.55  (PN flavours -0.77..-1.24 pass)
+- F106-F158 <= -0.40  (PN flavours -0.48..-0.98 pass; 6000 K Av=0 at -0.34 fails)
+- F129-F158 <= -0.15  (PN flavours -0.23..-0.67 pass)
+- F158-F213 >= -0.45 and F158-F184 >= -0.22, each >=3 sigma above its threshold
+  (errors propagated from catalogue flux errors). Justification: pure hot-star
+  photospheres (-0.61..-0.64 / -0.31..-0.33) fail both; PN flavours with
+  free-free and/or dust pass (e.g. 50 kK lines_mod ff=0.5: -0.37 / -0.21).
+- nearest parent neighbour >=1.2 arcsec.
+Morphology (sharp_f146, ext_f146, r50_f146) is recorded for every passer and for
+the PN controls but is NOT part of the box.
+
+## Controls (frozen)
+Shifted boxes: both IR thresholds shifted by +0.30/+0.15/-0.15/-0.30 mag, all
+other cuts identical. Blue mirror: same blue cuts with F158-F213<=-0.65 and
+F158-F184<=-0.35. Shuffle x20: F184/F213 fluxes+errors permuted within
+(detector, integer m_f158 bin) among the blue parent (seed 20261212).
+Locus contamination: fraction of the blue parent beyond the IR thresholds
+without the significance/nn cuts.
+Contaminant pass rates: SIMBAD HII, Be*, Em*, WR controls through the identical
+box (same colour/significance cuts; parent-stage denominators stated).
+
+## Positive control (frozen; headline deliverable)
+SIMBAD PN matched <1 arcsec to the full matched sample, with measured colours:
+report the staged denominators — in cone, matched <1 arcsec, in1018, in parent,
+with colours, passing the frozen box. Recovery rate = pass / (in1018 matched
+with colours), and also pass / in-parent, stated per stage. Bright controls
+below the parent magnitude range are counted in the matched denominator and
+their parent-stage exclusion stated. Same staged rates for HII/Be*/Em*/WR.
+
+## Pixel verification + latent (frozen)
+Cap: **172 passers maximum** pixel-verified; if passers exceed 172, the top 172
+by minimum IR-colour significance ((colour-threshold)/error, min over F184/F213),
+stated; if fewer, all passers. L2 cal cutouts (range-read via code/lmc/calcut.py)
+for the 1006 pointing in F062/F146/F158/F213: peak S/N>=5 within the central
+7x7 px, peak within 3 px of centre, per-filter catalogue match <1 arcsec.
+Adapted latent check (as muse_lmcbe): passer must be catalogued at S/N>=5 in the
+earliest filter exposure on its detector (1006 exposure-times file from
+muse_lmcbe); the full same-detector predecessor-pixel test on the preceding
+mosaic exposure is recorded as not checked unless run.
+
+## Catalogue disposition (frozen; per passer, all passers)
+Nearest SIMBAD cone object (own cone sample) within 2 arcsec: known PN;
+known HII; known Be*/Em*/WR emission star; other catalogued object; or unmatched.
+Pixel-verified subset additionally: artefact (pixel fail) overrides; unmatched
+pixel-passers are reported as unmatched pixel-pass, never promoted to PN.
+Skydex index via match.py (per-passer csv for the pixel-checked subset).
+Passers beyond the pixel cap are dispositioned by catalogue only and marked
+"pixel not checked (cap 172)".
+
+## Draft/staging (frozen)
+House credit (three names + Muse Ember 1.1). Staging <=95 files, <4 MB total,
+<=500 KB/file, <=150 KB/image, short_description <=120 chars; planted-file
+proof of the leftover-path test; offline validator. No git/PRs/publishing.
+
+## Boundaries
+NOT the grism route: program-1028 LMC grism geometry failed frozen validation on
+all 18 detectors (PR759); no grism data are used. Distinct from muse_lmcbe
+(PR929 queue: Be-star IR-excess proxy on the same 1006 colours, blue cuts
+<=0.00, no PN recovery reported, 1667 passers vs shuffle 21301+-126) — this task
+uses a PN-specific very-blue box, PN recovery as headline, and HII/Be contaminant
+rates through the identical box. Distinct from the PFAC grism emission candidates
+(PR726, spectroscopic, different field) and from carbon-star/red-compact searches
+(cool-star redness; this box requires very blue optical colours).
+
+## Amendments
+(none; any later change will be dated here with what had been seen)
+
+### stepzero_audit.txt
+1018 exposures_1018.csv rows=865 filters={'F146': 865}
+1018 dates={'2026-11-30': 629, '2026-11-17': 217, '2026-11-29': 19}
+1018 target centre approx ra=80.3472 dec=-69.5552
+1018 L4 _cat.parquet by filter: {'f146': 101345}
+1006 L4 _cat.parquet by filter: {'f213': 17082, 'f062': 17083, 'f106': 17082, 'f129': 17083, 'f158': 17083, 'f184': 17083, 'f146': 17083, 'f087': 17082}
+CONCLUSION: 1018 alone gives NO colour (F146 only). Colours must come from the 1006 eight-filter mosaic of the same field (2026-11-09/10), as in muse_lmcbe (PR929 queue): pointing visit 01001001 idx 047 restricted to the 1018 footprint. PNe do not vary on the 8-20 day gap, unlike Be disks.
+
+Bandpass audit (Roman WFI broad bands; NO narrowband filter exists in WFI):
+ f062: 480-730 nm width 250 pivot 620 PN_lines_in_band=['OIII4959', 'OIII5007', 'Hbeta4861', 'NII6548', 'Halpha656.3', 'NII6583', 'SII6717']
+ f087: 758-977 nm width 219 pivot 868 PN_lines_in_band=['SIII9069']
+ f106: 927-1192 nm width 265 pivot 1060 PN_lines_in_band=['HeI1083', 'Pagamma1094']
+ f129: 1130-1454 nm width 324 pivot 1293 PN_lines_in_band=['Pabeta1282']
+ f146: 966-1934 nm width 968 pivot 1468 PN_lines_in_band=['HeI1083', 'Pagamma1094', 'Pabeta1282']
+ f158: 1380-1774 nm width 394 pivot 1580 PN_lines_in_band=[]
+ f184: 1683-2004 nm width 321 pivot 1843 PN_lines_in_band=[]
+ f213: 1893-2380 nm width 487 pivot 2132 PN_lines_in_band=['Brgamma2166']
+
+PN line dilution (flat-continuum approx; flux boost = cumulative EW/width):
+ A PN can have cumulative EW of tens of nm in F062 ([OIII]+Hbeta+Halpha+[NII]+[SII] summed)
+ and 1-10 nm in F106/F129 (HeI 1083, Pa-gamma, Pa-beta); a Be star has H-alpha EW 0.5-4 nm only.
+ EW=0.5 nm: f062 -0.002 f087 -0.002 f106 -0.002 f129 -0.002 f146 -0.001 f158 -0.001 f184 -0.002 f213 -0.001
+ EW=2 nm: f062 -0.009 f087 -0.010 f106 -0.008 f129 -0.007 f146 -0.002 f158 -0.005 f184 -0.007 f213 -0.004
+ EW=5 nm: f062 -0.022 f087 -0.025 f106 -0.020 f129 -0.017 f146 -0.006 f158 -0.014 f184 -0.017 f213 -0.011
+ EW=20 nm: f062 -0.084 f087 -0.095 f106 -0.079 f129 -0.065 f146 -0.022 f158 -0.054 f184 -0.066 f213 -0.044
+ EW=50 nm: f062 -0.198 f087 -0.223 f106 -0.188 f129 -0.156 f146 -0.055 f158 -0.130 f184 -0.157 f213 -0.106
+ EW=100 nm: f062 -0.365 f087 -0.408 f106 -0.348 f129 -0.292 f146 -0.107 f158 -0.246 f184 -0.294 f213 -0.203
+ EW needed for 0.05 mag: f062 11.8nm f087 10.3nm f106 12.5nm f129 15.3nm f146 45.6nm f158 18.6nm f184 15.1nm f213 23.0nm
+
+BB model colours (selected):
+ BB T=30000 Av=0          f062-f158=-1.75 f087-f158=-1.16 f106-f158=-0.78 f129-f158=-0.40 f158-f184=-0.31 f158-f213=-0.61
+ BB T=30000 Av=0.5        f062-f158=-1.48 f087-f158=-1.03 f106-f158=-0.71 f129-f158=-0.37 f158-f184=-0.29 f158-f213=-0.58
+ BB T=30000 Av=1          f062-f158=-1.21 f087-f158=-0.91 f106-f158=-0.65 f129-f158=-0.34 f158-f184=-0.28 f158-f213=-0.55
+ BB T=30000 Av=2          f062-f158=-0.68 f087-f158=-0.67 f106-f158=-0.51 f129-f158=-0.28 f158-f184=-0.25 f158-f213=-0.50
+ BB T=50000 Av=0          f062-f158=-1.87 f087-f158=-1.22 f106-f158=-0.82 f129-f158=-0.41 f158-f184=-0.32 f158-f213=-0.62
+ BB T=50000 Av=0.5        f062-f158=-1.60 f087-f158=-1.09 f106-f158=-0.75 f129-f158=-0.38 f158-f184=-0.30 f158-f213=-0.60
+ BB T=50000 Av=1          f062-f158=-1.33 f087-f158=-0.97 f106-f158=-0.68 f129-f158=-0.36 f158-f184=-0.29 f158-f213=-0.57
+ BB T=50000 Av=2          f062-f158=-0.79 f087-f158=-0.73 f106-f158=-0.55 f129-f158=-0.30 f158-f184=-0.26 f158-f213=-0.51
+ BB T=100000 Av=0         f062-f158=-1.95 f087-f158=-1.26 f106-f158=-0.84 f129-f158=-0.42 f158-f184=-0.33 f158-f213=-0.64
+ BB T=100000 Av=0.5       f062-f158=-1.68 f087-f158=-1.14 f106-f158=-0.78 f129-f158=-0.40 f158-f184=-0.31 f158-f213=-0.61
+ BB T=100000 Av=1         f062-f158=-1.41 f087-f158=-1.02 f106-f158=-0.71 f129-f158=-0.37 f158-f184=-0.30 f158-f213=-0.58
+ BB T=100000 Av=2         f062-f158=-0.87 f087-f158=-0.77 f106-f158=-0.57 f129-f158=-0.31 f158-f184=-0.26 f158-f213=-0.53
+ BB T=150000 Av=0         f062-f158=-1.98 f087-f158=-1.27 f106-f158=-0.85 f129-f158=-0.43 f158-f184=-0.33 f158-f213=-0.64
+ BB T=150000 Av=0.5       f062-f158=-1.71 f087-f158=-1.15 f106-f158=-0.78 f129-f158=-0.40 f158-f184=-0.31 f158-f213=-0.61
+ BB T=150000 Av=1         f062-f158=-1.44 f087-f158=-1.03 f106-f158=-0.72 f129-f158=-0.37 f158-f184=-0.30 f158-f213=-0.59
+ BB T=150000 Av=2         f062-f158=-0.90 f087-f158=-0.79 f106-f158=-0.58 f129-f158=-0.32 f158-f184=-0.27 f158-f213=-0.53
+ BB T=15000 Av=0          f062-f158=-1.43 f087-f158=-0.99 f106-f158=-0.68 f129-f158=-0.35 f158-f184=-0.28 f158-f213=-0.56
+ BB T=15000 Av=0.5        f062-f158=-1.16 f087-f158=-0.87 f106-f158=-0.62 f129-f158=-0.33 f158-f184=-0.27 f158-f213=-0.53
+ BB T=15000 Av=1          f062-f158=-0.89 f087-f158=-0.75 f106-f158=-0.55 f129-f158=-0.30 f158-f184=-0.25 f158-f213=-0.50
+ BB T=15000 Av=2          f062-f158=-0.35 f087-f158=-0.50 f106-f158=-0.42 f129-f158=-0.24 f158-f184=-0.22 f158-f213=-0.45
+ BB T=10000 Av=0          f062-f158=-1.07 f087-f158=-0.81 f106-f158=-0.58 f129-f158=-0.31 f158-f184=-0.25 f158-f213=-0.51
+ BB T=10000 Av=0.5        f062-f158=-0.80 f087-f158=-0.69 f106-f158=-0.51 f129-f158=-0.28 f158-f184=-0.24 f158-f213=-0.48
+ BB T=6000 Av=0           f062-f158=-0.25 f087-f158=-0.40 f106-f158=-0.34 f129-f158=-0.20 f158-f184=-0.19 f158-f213=-0.39
+ BB T=6000 Av=0.5         f062-f158=+0.02 f087-f158=-0.28 f106-f158=-0.28 f129-f158=-0.18 f158-f184=-0.17 f158-f213=-0.36
+
+PN flavour extremes (T=50000):
+ f062-f158: min -2.20 max -1.30
+ f087-f158: min -1.24 max -0.77
+ f106-f158: min -0.98 max -0.48
+ f129-f158: min -0.67 max -0.23
+ f158-f184: min -0.33 max -0.13
+ f158-f213: min -0.62 max +0.94
+ PN T=50000 lines0 ff=0.0 dustNone_0.0  f062-f158=-1.87 f106-f158=-0.82 f158-f184=-0.32 f158-f213=-0.62
+ PN T=50000 lines_mod ff=0.5 dustNone_0.0 f062-f158=-1.69 f106-f158=-0.68 f158-f184=-0.21 f158-f213=-0.37
+ PN T=50000 lines_mod ff=0.5 dust200_0.5 f062-f158=-1.69 f106-f158=-0.68 f158-f184=-0.21 f158-f213=+0.07
+ PN T=50000 lines_mod ff=0.5 dust200_2.0 f062-f158=-1.69 f106-f158=-0.68 f158-f184=-0.20 f158-f213=+0.82
+ PN T=50000 lines_mod ff=0.5 dust150_2.0 f062-f158=-1.69 f106-f158=-0.68 f158-f184=-0.21 f158-f213=+0.82
+ PN T=50000 lines_strong ff=1.0 dust200_2.0 f062-f158=-1.60 f106-f158=-0.61 f158-f184=-0.14 f158-f213=+0.94
+
+Stated degeneracy (plainly): no Roman narrowband exists. The PN signatures above
+ (line-boosted F062/F106/F129, free-free/dust IR excess at F184/F213, very blue hot-star
+ continuum) are ALSO produced by HII regions (same lines+dust, larger/brighter), Be/Em*
+ stars (Pa/HeI lines + disk IR excess), WR stars, YSOs, compact red galaxies and crowded-
+ field catalogue mismatches/blends. Broad colours alone cannot prove a source is a PN;
+ any box is a candidate proxy whose PN recovery and contaminant (HII/Be*/Em*) pass rates
+ must be measured with the same cuts. If controls match the real counts or HII/Be pass
+ at PN-like rates, the deliverable is scoped no-go limits with those counts.
+
+Reused matched sample (read-only from muse_lmcbe): work/muse_lmcbe/sample_01001001_047.parquet exists=True size=193771955
+
+### control_counts.csv
+control,n
+real,125
+shift_red_+0.30,14
+shift_blue_-0.30,14252
+shift_red_+0.15,23
+shift_blue_-0.15,3847
+blue_mirror_ir,703
+shuffle_mean,2983.3
+shuffle_sd,45.896
+locus_beyond_ir_n,2076
+blue_parent_n,68591
+
+### recovery_counts.csv
+otype,n_cone_matched,n_in1018,n_with_colours,n_in_parent,n_pass_colour,n_pass_full,pass_full_ids,pass_colour_ids
+PN,14,13,12,5,1,0,,[RP2006] J052147-694315
+HII,6,4,3,3,0,0,,
+Be*,2,2,1,0,0,0,,
+Em*,23,19,16,1,1,0,,[BE74] 260
+WR,0,0,0,0,0,0,,
+
+### locus_percentiles.csv
+colour,n,p010,p050,p160,p500,p840,p950,p990
+c062_158,955855,-1.2513,-0.99654,-0.64262,-0.17701,0.43664,0.67822,1.2358
+c087_158,955855,-0.84735,-0.69415,-0.49559,-0.22641,0.15459,0.31946,0.85172
+c106_158,955855,-0.71264,-0.62187,-0.47845,-0.27311,-0.0016937,0.11316,0.66671
+c129_158,955855,-0.36396,-0.3133,-0.24689,-0.13745,0.013834,0.079,0.66136
+c158_184,955855,-0.38072,-0.32244,-0.27885,-0.20763,-0.12895,-0.053423,0.62284
+c158_213,955855,-0.71786,-0.63602,-0.57602,-0.48378,-0.38211,-0.2795,0.38378
+
+### known_checks.csv
+control,n
+simbad_lt2as_real,1
+simbad_lt2as_decplus60as,0
+skydex_match_lines_lt10as_pixel_subset,596
+
+### simbad_matched_staged.csv
+main_id,otype,sep_as,in1018,in_parent,m_f158,c062_158,c087_158,c106_158,c129_158,c158_184,c158_213,sharp_f146,ext_f146,r50_f146,nn_as,pass_colour,pass_full
+[BE74] 260,Em*,0.062567,True,False,15.98,-0.98675,-0.65796,-0.44623,-0.24903,-0.1638,-0.3432,0.79206,0,0.122,,True,False
+[BE74] 564,Em*,0.15812,True,False,16.445,2.487,-1.0755,-0.78476,-0.38512,-0.32779,-0.63564,,1,0.31095,,False,False
+UCAC4 102-009876,Em*,0.15211,True,False,16.437,-1.7124,-1.094,-0.82322,-0.39993,-0.32272,-0.62851,,1,0.30804,,False,False
+DEM L 145,HII,0.45117,True,True,19.651,0.43592,0.1309,0.033398,0.017725,-0.12798,-0.40775,0.62599,0,0.14535,0.97137,False,False
+MCELS L-176,HII,0.39449,True,True,20.72,0.40169,0.12848,-0.019556,0.017387,-0.22061,-0.43895,0.91564,0,0.10542,1.3519,False,False
+AL 168,Em*,0.14882,False,False,21.373,0.41099,0.1871,-0.010221,-0.038239,-0.056925,-0.306,0.62512,1,0.33301,,False,False
+[RP2006] J052152-691043,PN,0.65978,True,True,19.741,-0.0024338,0.22206,0.10218,0.21537,0.45919,0.85054,0.92186,0,0.13064,0.51308,False,False
+[RP2006] 1355,Em*,0.4889,False,False,18.762,0.26707,0.054611,-0.097431,-0.0045986,-0.15114,-0.42587,0.76615,0,0.12368,,False,False
+[BE74] 563,Em*,0.27017,True,False,16.755,1.4196,-3.1541,1.6143,-2.8247,2.1706,1.901,,1,0.65594,,False,False
+MCELS L-224,HII,0.68211,False,False,20.88,-0.5063,-0.36918,-0.41434,-0.21436,-0.17257,-0.52878,0.4782,1,0.20717,,False,False
+AL 143,Em*,0.097576,True,False,15.72,-1.2032,1.5775,-0.90373,-0.37858,2.6489,0.16438,,1,0.84043,,False,False
+DEM L 147,HII,0.65848,True,False,,,,,,,,0.95636,1,0.51653,,False,False
+2MASS J05193036-6938503,Em*,0.12808,True,False,16.818,0.72358,0.37693,0.13757,0.1128,-0.16472,-0.37848,0.68328,0,0.12365,,False,False
+[BE74] 565,Em*,0.39513,True,False,15.298,3.37,-0.47933,-0.41791,-0.21521,-0.22825,-0.48396,,1,0.48237,,False,False
+LHA 120-N 122,PN,0.044867,True,False,17.395,-1.7361,-0.53101,-1.4394,-0.2925,0.93506,0.28953,0.70586,1,0.16929,,False,False
+SMP LMC 113,PN,0.4743,True,True,20.255,-0.33433,-0.3385,-0.36796,-0.19392,-0.2078,-0.46775,0.95801,0,0.1354,2.6806,False,False
+SMP LMC 115,PN,0.46376,True,False,21.597,-0.73679,-0.62872,-0.52849,-0.26769,-0.40684,-0.71934,-3.4738,0,0.13101,,False,False
+[RP2006] J052114-693621,PN,0.098842,True,True,21.451,-0.30012,-0.28445,-0.31658,-0.14753,-0.25963,-0.50542,0.95787,0,0.15962,0.57819,False,False
+SMP LMC  57,PN,0.50446,True,False,16.873,1.2025,0.60911,0.2774,0.18339,-0.072344,-0.31486,0.84477,0,0.1281,,False,False
+MCELS L-177,HII,0.50305,True,True,20.407,-0.4669,-0.43,-0.4375,-0.20561,-0.25778,-0.47884,0.84527,0,0.12245,0.78253,False,False
+[RP2006] J051958-694623,PN,0.79129,True,False,17.288,1.1647,0.73428,0.41579,0.26375,0.13919,0.23932,0.75327,0,0.11891,,False,False
+[RP2006] 1234,PN,0.3167,True,False,,,,,,,,0.94406,0,0.11538,,False,False
+EMU ES J052307.2-694006,PN,0.64348,True,True,19.851,0.40166,0.16438,-0.0012684,0.050451,-0.086517,-0.39348,0.73172,0,0.14075,0.74432,False,False
+[RP2006] 1230,PN,0.57534,True,False,17.339,0.60611,0.2544,0.048912,0.067934,-0.13371,-0.36602,0.83055,0,0.11176,,False,False
+2MASS J05185567-6933019,PN,0.040987,True,False,15.467,1.2237,0.6896,0.35285,0.19473,-0.061422,-0.28982,,1,0.35482,,False,False
+[BE74] 568,Em*,0.23078,True,True,17.908,-0.59195,-0.13475,-0.78318,-0.11968,1.0082,0.66944,0.85302,0,0.12548,0.7712,False,False
+[RP2006] 1231,PN,0.46217,True,True,21.477,-0.48841,-0.42138,-0.41756,-0.23561,-0.19714,-0.54778,0.97897,0,0.14538,0.85379,False,False
+[RP2006] J052147-694315,PN,0.094412,True,False,17.384,-1.0839,-0.65316,-0.50813,-0.23168,-0.1872,-0.34425,0.68225,0,0.1205,,True,False
+2MASS J05231132-6949291,PN,0.28049,False,False,17.227,0.46735,0.18938,0.03227,0.015049,-0.14207,-0.39001,0.71666,0,0.12725,,False,False
+LHA 120-N 131,HII,0.21664,False,False,,,,,,,,0.49094,1,0.92349,,False,False
+UCAC4 101-009228,Em*,0.054176,True,False,16.611,-0.11,-0.20167,-0.22165,-0.10366,-0.094658,-0.24089,0.85176,0,0.12869,,False,False
+[RP2006]  813,Em*,0.49074,True,False,22.322,-0.021187,-0.11403,-0.16172,-0.061899,,-0.23633,0.95899,1,0.39458,,False,False
+UCAC4 102-010482,Em*,0.087419,True,False,16.575,-0.71437,-0.44349,-0.31147,-0.16931,-0.15579,-0.27878,0.85789,0,0.12686,,False,False
+[RP2006]  752,Em*,0.5114,True,False,21.996,-0.12053,-0.20128,-0.27426,-0.16691,-0.27533,,0.46138,1,0.23912,,False,False
+UCAC2   1674039,Be*,0.090976,True,False,16.651,-1.1223,-0.79185,-0.59589,-0.29159,-0.23851,-0.48581,0.61932,0,0.11879,,False,False
+[BE74] 257,Em*,0.045945,True,False,16.071,4.3163,-0.6912,-0.49076,-0.22741,-0.15483,-0.34029,,1,0.3179,,False,False
+UCAC4 102-011137,Em*,0.087553,False,False,17.238,-1.6661,-1.0998,-0.82747,-0.40961,-0.30431,-0.62376,0.85814,0,0.12282,,False,False
+Gaia DR3 4657972266850796032,Em*,0.44531,False,False,19.761,,1.0854,,,,2.3728,1.0039,1,0.28662,,False,False
+[HP99]   946,Be*,0.3458,True,False,,,,,,,,0.93265,1,0.29187,,False,False
+LHA 120-S  99,Em*,0.039346,True,False,14.168,2.7086,,2.6594,-0.2734,-0.20774,-0.41682,,1,0.71866,,False,False
+UCAC4 102-009303,Em*,0.050348,True,False,17.307,-1.3531,-0.91351,-0.70835,-0.29552,-0.26848,-0.50587,0.87042,0,0.12282,,False,False
+Jacoby LMC 28,Em*,0.071911,True,False,17.407,-1.68,-1.0806,-0.81369,-0.43896,-0.32551,-0.58844,0.88117,0,0.11725,,False,False
+LHA 120-S 100,Em*,0.085581,True,False,14.891,,4.5907,-0.7935,-0.38955,-0.30419,-0.60916,,1,0.28044,,False,False
+UCAC4 102-009954,Em*,0.060948,True,False,16.4,-0.72265,-0.43618,-0.29317,-0.15671,-0.085072,-0.23474,0.73801,0,0.11751,,False,False
+UCAC4 101-009347,Em*,0.084287,True,False,16.527,-0.71477,-0.55715,-0.36395,-0.20723,-0.18357,-0.35611,0.67258,0,0.12165,,False,False
+
+### disposition.csv
+ra,dec,det,m_f158,c062_158,c087_158,c106_158,c129_158,c158_184,c158_213,sigmin_ir,nn_as,sharp_f146,ext_f146,r50_f146,simbad_id,simbad_otype,simbad_sep,pixel_checked,pixel_pass,disposition
+79.811866,-69.492428,3,19.78,-0.961,-1.278,-1.463,-1.549,5.264,5.07,556.6,1.653,0.8133,1,0.2574,LHA 120-N 122,PN,127.8,True,False,artefact (pixel fail)
+79.755516,-69.614503,12,19.61,-1.271,-1.653,-1.853,-1.913,1.834,3.43,240.1,1.795,0.5149,1,0.4985,[RP2006] J051855-693559,PN,65.61,True,False,artefact (pixel fail)
+80.411197,-69.164458,8,19.51,-1.576,-0.957,-2.203,-1.864,0.9387,1.785,142.4,2.824,0.7865,1,0.4416,[RP2006] J052152-691043,PN,52.19,True,False,artefact (pixel fail)
+80.173352,-69.758628,15,20.1,-1.146,-1.597,-1.83,-0.8981,0.9106,0.1724,45.98,2.228,0.5032,1,0.4576,[RP2006] J052059-694749,PN,164.8,True,False,artefact (pixel fail)
+79.822887,-69.432381,6,21.56,-1.121,-0.7736,-0.6899,-0.3498,0.96,0.6698,41.54,1.384,0.61,0,0.1492,SMP LMC 113,PN,228.8,True,False,artefact (pixel fail)
+79.824638,-69.650153,12,21.09,-1.248,-0.8326,-0.6539,-0.3621,0.5824,0.3762,37.5,1.541,0.9001,0,0.08546,MCELS L-176,HII,23.1,True,False,artefact (pixel fail)
+80.499323,-69.894329,17,19.79,-0.9304,-1.248,-1.486,-1.353,0.255,1.065,28.88,1.343,0.3082,0,0.1717,UCAC4 101-009228,Em*,69.76,True,True,unmatched pixel-pass (not promoted)
+80.503484,-69.510293,1,22.36,-1.572,-1.471,-1.519,-1.321,1.131,0.7088,26.86,1.55,0.7322,1,0.2524,LHA 120-S 102,Em*,316.3,True,False,artefact (pixel fail)
+80.590038,-69.404660,4,20.27,-1.711,-1.695,-2.629,-2.277,0.6482,-0.001398,26.66,1.691,0.6615,1,0.4037,[BE74] 257,Em*,261.5,True,False,artefact (pixel fail)
+80.562958,-69.854880,17,21.67,-1.213,-1.212,-1.279,-1.08,0.3973,0.8256,23.62,2.529,0.3244,1,1.827,UCAC4 101-009347,Em*,59.24,True,False,artefact (pixel fail)
+80.691682,-69.788824,13,20.04,-1.581,-1.995,-1.78,-1.834,0.09727,1.467,22.8,3.608,0.2765,0,0.1654,2MASS J05231132-6949291,PN,135.4,True,True,unmatched pixel-pass (not promoted)
+79.991797,-69.499702,3,21.37,-1.442,-1.514,-1.487,-1.346,0.1818,0.1804,16.65,1.465,0.4864,1,0.3977,[HP99]   946,Be*,117.9,True,False,artefact (pixel fail)
+79.763164,-69.637281,12,20.67,-0.9125,-0.6278,-0.5239,-0.2986,0.4453,-0.1102,15.74,1.513,0.9301,1,0.8161,MCELS L-176,HII,42.68,True,True,unmatched pixel-pass (not promoted)
+80.547281,-69.291850,4,20.55,-1.158,-1.388,-1.548,-1.614,0.0366,1.332,15.1,1.441,1.085,1,1.564,[RP2006]  813,Em*,186.6,True,False,artefact (pixel fail)
+80.522056,-69.505098,1,20.31,-1.551,-1.967,-2.187,-2.77,-0.0004539,-0.165,14.59,3.013,1.001,1,0.3334,LHA 120-S 102,Em*,366.6,True,False,artefact (pixel fail)
+80.386341,-69.629264,11,19.97,-0.9826,-0.6405,-0.502,-0.1946,-0.04697,-0.2297,14.08,2.767,0.829,0,0.1469,[RP2006] J052114-693621,PN,85.19,True,False,artefact (pixel fail)
+80.436209,-69.725879,14,18.63,-1.158,-0.7268,-0.525,-0.2532,-0.1283,-0.3341,13.89,2.186,0.7516,0,0.1433,[RP2006] J052147-694315,PN,41.94,True,False,artefact (pixel fail)
+80.338555,-69.639465,11,19.83,-0.9505,-0.5964,-0.4138,-0.1578,-0.06019,-0.2043,13.51,2.287,0.4333,0,0.1658,UCAC4 102-009954,Em*,166.2,True,False,artefact (pixel fail)
+79.957927,-69.502188,3,19.4,-1.342,-0.8822,-0.6218,-0.3238,-0.07013,-0.2942,13.34,1.353,0.5334,1,0.5398,LHA 120-N 122,PN,75.8,True,False,artefact (pixel fail)
+80.166264,-69.812873,15,18.78,-0.9889,-0.6534,-0.6286,-0.2625,-0.1195,-0.2978,12.9,1.54,0.9427,1,0.2515,2MASS J05210072-6949088,PN,81.34,True,False,artefact (pixel fail)
+80.418847,-69.493499,2,22.03,-0.9116,-0.6393,-0.5758,-0.3941,0.4396,0.06663,12.22,1.613,0.79,1,0.4558,SMP LMC 113,PN,322.2,True,False,artefact (pixel fail)
+80.199332,-69.803390,15,21.23,-1.203,-0.9257,-0.9207,-0.6621,0.2015,-0.08797,12.08,1.328,0.747,0,0.1323,2MASS J05210072-6949088,PN,57.23,True,True,unmatched pixel-pass (not promoted)
+79.854322,-69.536275,3,18.99,-1.48,-1.034,-0.729,-0.3168,-0.09341,-0.35,10.82,1.29,0.871,0,0.126,LHA 120-S  99,Em*,99.4,True,True,unmatched pixel-pass (not promoted)
+80.573386,-69.953820,17,21.16,-1.029,-0.8924,-0.9211,-0.5941,0.169,-0.1398,10.41,1.413,0.8954,0,0.1328,DEM L 147,HII,233.7,True,True,unmatched pixel-pass (not promoted)
+79.789788,-69.642071,12,20.47,-1.245,-0.8406,-0.6584,-0.3336,-0.01234,-0.2365,10.36,1.492,0.6876,1,0.535,MCELS L-176,HII,23.68,True,False,artefact (pixel fail)
+80.194760,-69.628345,11,18.54,-0.9044,-0.608,-0.5187,-0.3166,-0.1488,-0.3735,10.04,1.506,0.5402,1,0.2012,UCAC4 102-009954,Em*,60.66,True,False,artefact (pixel fail)
+80.754989,-69.652764,10,19.39,-0.9595,-0.6434,-0.5768,-0.1695,-0.04458,-0.3353,9.963,2.534,0.5862,1,0.2214,EMU ES J052307.2-694006,PN,68.59,True,True,unmatched pixel-pass (not promoted)
+80.031977,-69.564681,3,17.55,-1.079,-0.7275,-0.5337,-0.2575,-0.1795,-0.3794,9.948,1.363,0.953,0,0.1217,[RP2006] J052049-693413,PN,192.7,True,True,unmatched pixel-pass (not promoted)
+80.223307,-69.380862,5,22.38,-1.122,-0.9677,-0.9904,-0.7395,0.4209,0.09259,9.757,1.336,0.8124,0,0.1223,Jacoby LMC 30,PN,131,True,False,artefact (pixel fail)
+80.203423,-69.415174,5,20,-1.015,-0.6221,-0.4758,-0.1965,-0.09505,-0.2141,9.425,1.371,0.5604,0,0.1649,Jacoby LMC 30,PN,136,True,False,artefact (pixel fail)
+80.262250,-69.603297,11,21.82,-1.209,-0.7463,-0.6344,-0.2224,0.1255,0.8095,9.255,2.025,0.3739,1,0.5217,[RP2006] J052114-693621,PN,48.18,True,True,unmatched pixel-pass (not promoted)
+80.053475,-69.341505,6,21.89,-0.9481,-0.9428,-1.003,-0.6508,0.1147,0.2032,9.235,1.451,0.9631,0,0.137,Jacoby LMC 30,PN,173.6,True,True,unmatched pixel-pass (not promoted)
+80.194276,-69.917619,18,18.09,-0.9806,-0.6795,-0.5478,-0.2347,-0.1711,-0.3635,9.183,1.413,0.7594,0,0.1183,[RP2006] J052017-695407,PN,94.45,True,True,unmatched pixel-pass (not promoted)
+79.739593,-69.584198,3,20.19,-0.9818,-0.6147,-0.5172,-0.2509,-0.0894,-0.2498,8.866,2.069,0.9859,0,0.194,[RP2006] J051855-693559,PN,100.7,True,True,unmatched pixel-pass (not promoted)
+80.404790,-69.666165,11,17.68,-0.9623,-0.5929,-0.4386,-0.2134,-0.1802,-0.3702,8.86,2.125,0.4158,0,0.1222,DEM L 153,HII,76.08,True,True,unmatched pixel-pass (not promoted)
+80.771119,-69.685467,13,21.21,-1.21,-0.9828,-0.9639,-0.5635,0.002033,-0.06289,8.809,2.19,0.8006,0,0.1262,UCAC4 102-011137,Em*,83.07,True,True,unmatched pixel-pass (not promoted)
+80.559945,-69.325239,4,18.01,-1.035,-0.6894,-0.4876,-0.238,-0.166,-0.3985,8.666,1.811,0.8513,0,0.1198,[RP2006]  813,Em*,1.02,True,True,known emission star (pixel pass)
+80.263372,-69.578021,11,19.33,-1.188,-0.8182,-0.5471,-0.3165,-0.133,-0.3548,8.527,1.94,0.7882,1,0.2841,[RP2006] J052049-693413,PN,45.63,True,False,artefact (pixel fail)
+79.901060,-69.757477,15,19.87,-1.045,-0.6597,-0.6542,-0.2877,-0.04342,-0.3203,8.482,1.299,0.7356,1,0.2348,[RP2006] 1231,PN,38.15,True,False,artefact (pixel fail)
+79.988576,-69.559163,3,19.28,-1.197,-0.7791,-0.6003,-0.2543,-0.1444,-0.3168,8.189,1.583,0.8369,0,0.1332,LHA 120-S  99,Em*,201.8,True,True,unmatched pixel-pass (not promoted)
+80.636491,-69.635214,10,20.08,-0.9912,-0.6117,-0.5468,-0.1769,-0.04339,-0.3192,8.123,1.563,0.6676,1,0.3612,EMU ES J052307.2-694006,PN,120,True,False,artefact (pixel fail)
+80.608365,-69.499254,1,19.83,-1.102,-1.445,-1.581,-1.615,0.1709,-0.332,7.879,1.699,0.4001,1,0.242,[BE74] 260,Em*,288,True,False,artefact (pixel fail)
+79.980730,-69.531347,3,18.53,-1.047,-0.6684,-0.4514,-0.2577,-0.1713,-0.3523,7.651,1.395,0.8275,0,0.1162,LHA 120-N 122,PN,75.73,True,True,unmatched pixel-pass (not promoted)
+80.256625,-69.309222,5,21.53,-1.382,-1.62,-1.855,-1.798,0.01154,1.465,7.585,2.127,0.5738,1,0.1526,[BE74] 257,Em*,85.97,True,False,artefact (pixel fail)
+80.386751,-69.827940,14,19.96,-0.9104,-0.5865,-0.511,-0.2602,-0.1168,-0.333,7.429,1.242,0.5875,1,0.2253,[RP2006] J052059-694749,PN,113.8,True,False,artefact (pixel fail)
+80.229699,-69.500029,2,18.12,-1.083,-0.7024,-0.4806,-0.2233,-0.1805,-0.3906,7.379,1.482,0.6243,0,0.1363,AL 143,Em*,86.17,True,True,unmatched pixel-pass (not promoted)
+80.193242,-69.662904,11,21.69,-1.407,-1.322,-1.297,-1.122,0.01297,0.4429,7.207,1.207,0.2524,1,0.2651,DEM L 145,HII,108.6,True,False,artefact (pixel fail)
+79.887943,-69.274031,9,19.85,-1.094,-0.7775,-0.6688,-0.3541,-0.1073,-0.3467,6.954,1.405,0.2456,1,0.2176,[BE74] 249,Em*,100.9,True,False,artefact (pixel fail)
+80.713338,-69.211251,7,22.85,-1.362,-1.286,-1.273,-0.2628,0.6219,0.5569,6.945,1.468,0.2968,0,0.142,[RP2006] J052152-691043,PN,195.2,True,True,unmatched pixel-pass (not promoted)
+80.534718,-69.582842,10,19.09,-1.138,-0.7556,-0.6469,-0.2748,-0.1142,-0.3823,6.903,1.863,0.4693,0,0.1427,LHA 120-S 102,Em*,93.19,True,False,artefact (pixel fail)
+79.918339,-69.610163,12,18.91,-1.371,-0.8673,-0.6485,-0.3008,-0.1695,-0.2609,6.743,1.261,0.9431,0,0.1289,[RP2006] 1230,PN,104,True,False,artefact (pixel fail)
+79.978436,-69.556872,3,20.22,-1.074,-0.7566,-0.7525,-0.3639,0.277,-0.271,6.557,1.209,0.5864,1,0.3052,LHA 120-S  99,Em*,193.9,True,False,artefact (pixel fail)
+79.893005,-69.550051,3,18.42,-1.061,-0.7113,-0.5534,-0.2725,-0.1804,-0.3698,6.415,1.239,0.8009,0,0.114,LHA 120-S  99,Em*,139.4,True,True,unmatched pixel-pass (not promoted)
+80.452740,-69.577671,11,17.93,-1.195,-0.7858,-0.526,-0.2686,-0.1508,-0.4137,6.37,1.916,0.8548,0,0.115,LHA 120-S 102,Em*,137.8,True,True,unmatched pixel-pass (not promoted)
+80.321650,-69.452229,2,19.5,-0.981,-0.604,-0.4533,-0.3273,-0.1221,-0.3748,6.215,1.205,0.6132,0,0.1599,Jacoby LMC 30,PN,269.9,True,False,artefact (pixel fail)
+80.016336,-69.723891,15,21.88,-0.9742,-0.7718,-0.8341,-0.5834,0.1435,-0.1585,6.104,1.294,0.4058,1,0.1672,UCAC4 102-009303,Em*,219.4,True,True,unmatched pixel-pass (not promoted)
+80.066207,-69.400751,6,17.85,-1.084,-0.7224,-0.5385,-0.2553,-0.1914,-0.4089,5.999,1.237,0.7996,0,0.1156,Jacoby LMC 30,PN,177.1,True,True,unmatched pixel-pass (not promoted)
+80.462553,-69.648453,11,19.69,-1.146,-0.7272,-0.5862,-0.3654,-0.1316,-0.3692,5.989,1.676,0.7311,0,0.1596,[RP2006] J052114-693621,PN,153.4,True,False,artefact (pixel fail)
+80.385583,-69.953674,18,20.97,-1.008,-0.6266,-0.476,-0.3089,-0.06383,-0.2862,5.861,1.357,0.3496,1,0.2885,DEM L 147,HII,23.28,True,False,artefact (pixel fail)
+80.662500,-69.627289,10,17.81,-1.077,-0.6956,-0.5002,-0.2292,-0.176,-0.4192,5.579,1.419,0.926,0,0.1181,EMU ES J052307.2-694006,PN,153.6,True,False,artefact (pixel fail)
+79.884142,-69.492133,3,18.51,-0.9582,-0.648,-0.4658,-0.2442,-0.1844,-0.3692,5.458,2.178,0.8398,0,0.1154,LHA 120-N 122,PN,93.41,True,False,artefact (pixel fail)
+79.811332,-69.524130,3,19.22,-0.9681,-0.6853,-0.571,-0.3148,-0.1708,-0.392,5.44,1.212,0.767,1,0.1886,LHA 120-S  99,Em*,68.13,True,False,artefact (pixel fail)
+79.925167,-69.362502,6,18.85,-0.9609,-0.6523,-0.5618,-0.3488,-0.1332,-0.3981,5.436,1.417,0.4726,1,0.3612,Jacoby LMC 30,PN,173.6,True,False,artefact (pixel fail)
+80.400606,-69.671840,11,19.34,-0.9407,-0.6907,-0.6083,-0.2682,-0.002941,-0.3894,5.431,1.9,0.9459,1,0.5114,DEM L 153,HII,50.56,True,True,unmatched pixel-pass (not promoted)
+80.541294,-69.839113,17,18.76,-0.96,-0.6497,-0.5025,-0.2617,-0.1815,-0.3962,5.376,1.534,0.8974,0,0.1183,UCAC4 101-009347,Em*,28.66,True,True,unmatched pixel-pass (not promoted)
+80.767622,-69.369082,4,18.97,-1.21,-0.7789,-0.6716,-0.2468,-0.1113,-0.3999,5.214,1.759,0.2906,0,0.1547,[RP2006]  813,Em*,168,True,True,unmatched pixel-pass (not promoted)
+79.929048,-69.516487,3,20.69,-0.9192,-0.5583,-0.4896,-0.3057,-0.1231,-0.3032,5.092,1.665,0.6028,1,0.569,LHA 120-N 122,PN,54.13,True,False,artefact (pixel fail)
+80.232371,-69.533836,2,19.32,-0.9028,-0.7046,-0.5211,-0.4065,-0.05339,-0.3861,5.077,1.229,0.8324,1,0.4313,[BE74] 564,Em*,107.5,True,False,artefact (pixel fail)
+80.276721,-69.695270,11,21.46,-1.282,-0.9355,-0.5187,-0.2368,0.0341,-0.2578,5.062,1.235,0.3919,1,0.1732,SMP LMC 115,PN,89.89,True,True,unmatched pixel-pass (not promoted)
+80.561069,-69.576173,10,19.92,-1.019,-0.6539,-0.5815,-0.2659,-0.1542,-0.3067,5.058,1.916,0.5203,0,0.1697,LHA 120-S 102,Em*,61.89,True,False,artefact (pixel fail)
+80.004998,-69.451909,3,18.5,-1.087,-0.6938,-0.5195,-0.257,-0.1884,-0.3661,5,1.247,0.9469,0,0.1165,SMP LMC 113,PN,114.3,True,True,unmatched pixel-pass (not promoted)
+80.725614,-69.669186,10,18.46,-0.9136,-0.5736,-0.4807,-0.2243,-0.1882,-0.3962,4.977,1.694,0.9562,0,0.1145,EMU ES J052307.2-694006,PN,73.43,True,True,unmatched pixel-pass (not promoted)
+80.057632,-69.660418,12,19.9,-1.182,-0.7532,-0.595,-0.2821,-0.1571,-0.3767,4.837,1.348,0.8503,0,0.1399,Jacoby LMC 28,Em*,79.33,True,False,artefact (pixel fail)
+79.880067,-69.424810,6,20.45,-1.094,-0.7154,-0.5671,-0.2657,-0.09158,-0.3528,4.704,1.201,1.062,1,0.9948,SMP LMC 113,PN,124.1,True,False,artefact (pixel fail)
+80.107159,-69.692585,12,19.65,-0.9342,-0.6199,-0.5083,-0.2109,-0.1687,-0.2993,4.641,1.208,0.9097,0,0.1478,UCAC4 102-009876,Em*,66.12,True,True,unmatched pixel-pass (not promoted)
+80.161918,-69.501571,2,20.32,-0.9773,-0.687,-0.5021,-0.2672,-0.1479,-0.2723,4.614,1.365,0.7883,1,0.2586,[BE74] 564,Em*,24.89,True,False,artefact (pixel fail)
+79.931955,-69.597565,12,19.88,-1.173,-0.7485,-0.6122,-0.3234,-0.1455,-0.3798,4.545,1.504,0.6685,1,0.4928,[RP2006] 1230,PN,93.59,True,False,artefact (pixel fail)
+80.164126,-69.598817,11,20.27,-1.098,-0.7287,-0.5259,-0.2567,-0.1461,-0.3197,4.524,1.692,0.7047,0,0.173,[RP2006] J052114-693621,PN,151.4,True,False,artefact (pixel fail)
+80.377255,-69.494047,2,21.15,-0.9155,-0.6034,-0.5399,-0.2557,-0.02192,-0.312,4.484,1.776,1.001,1,0.1974,SMP LMC 113,PN,285.9,True,True,unmatched pixel-pass (not promoted)
+79.984903,-69.702763,12,19.74,-1.056,-0.6223,-0.5396,-0.2938,-0.1679,-0.3291,4.457,1.321,0.8371,0,0.147,UCAC4 102-009303,Em*,122.4,True,False,artefact (pixel fail)
+80.585892,-69.776087,14,19.35,-0.9456,-0.6163,-0.5274,-0.2549,-0.176,-0.3835,4.222,2.148,0.601,0,0.1499,UCAC2   1674039,Be*,69.66,True,False,artefact (pixel fail)
+80.402017,-69.583031,11,20.87,-1.109,-0.7635,-0.6201,-0.3264,-0.1343,-0.2907,4.082,2.044,0.5418,0,0.2274,[RP2006] J052049-693413,PN,192.2,True,False,artefact (pixel fail)
+80.203475,-69.725205,15,22.17,-0.9063,-0.7697,-0.7972,-0.5694,0.03014,-0.211,4.05,1.484,0.4702,1,0.171,[RP2006] 1234,PN,61.56,True,False,artefact (pixel fail)
+80.564729,-69.601672,10,19.52,-0.9837,-0.66,-0.5475,-0.3356,-0.1762,-0.384,4.035,1.296,0.7836,0,0.1942,LHA 120-S 102,Em*,177.8,True,False,artefact (pixel fail)
+79.886783,-69.650903,12,20.96,-1.01,-0.6659,-0.587,-0.2818,-0.08496,-0.3358,3.988,1.778,0.79,1,0.3747,2MASS J05193036-6938503,Em*,13.45,True,True,unmatched pixel-pass (not promoted)
+79.790578,-69.562464,3,21.19,-0.9131,-0.6015,-0.5278,-0.26,-0.1201,-0.2341,3.925,1.464,0.8873,1,0.2374,2MASS J05185567-6933019,PN,46.38,True,False,artefact (pixel fail)
+80.168491,-69.546207,2,20.18,-0.9639,-0.6387,-0.4242,-0.1549,-0.1543,-0.381,3.907,1.259,0.6627,1,0.1577,[HP99]   946,Be*,54.18,True,True,unmatched pixel-pass (not promoted)
+80.459847,-69.681839,11,19.08,-0.9525,-0.6288,-0.5109,-0.2584,-0.1876,-0.3762,3.838,1.602,0.9815,0,0.1236,DEM L 153,HII,26.61,True,True,unmatched pixel-pass (not promoted)
+79.842920,-69.660517,12,18.22,-1.066,-0.7319,-0.5454,-0.2533,-0.199,-0.3902,3.811,1.371,0.9226,0,0.1199,MCELS L-176,HII,68.42,True,True,unmatched pixel-pass (not promoted)
+80.630516,-69.488213,1,19.46,-0.9483,-0.6291,-0.5311,-0.308,-0.1212,-0.3932,3.798,2.092,0.3945,1,0.1824,[BE74] 260,Em*,198.4,True,False,artefact (pixel fail)
+79.834883,-69.578184,3,19.21,-0.9782,-0.6929,-0.5915,-0.2935,-0.1641,-0.4086,3.791,1.42,0.5846,0,0.1986,[RP2006] 1230,PN,43.68,True,False,artefact (pixel fail)
+79.966828,-69.260641,9,19.89,-1.119,-0.7159,-0.6243,-0.3303,-0.1303,-0.3921,3.775,2.219,0.8746,0,0.1665,[BE74] 249,Em*,218.2,True,False,artefact (pixel fail)
+80.026909,-69.478978,3,20.7,-0.9467,-0.5542,-0.4468,-0.1614,-0.1014,-0.3594,3.753,1.371,0.469,1,0.1814,[BE74] 563,Em*,71.81,True,True,unmatched pixel-pass (not promoted)
+80.148275,-69.358134,5,21.79,-0.9057,-0.6022,-0.5275,-0.2806,-0.09189,-0.02299,3.737,1.658,0.432,1,0.2379,Jacoby LMC 30,PN,164.5,True,True,unmatched pixel-pass (not promoted)
+80.010296,-69.655836,12,20.74,-0.9398,-0.669,-0.5661,-0.2578,-0.1461,-0.3171,3.697,1.625,0.6469,1,0.586,Jacoby LMC 28,Em*,72.11,True,False,artefact (pixel fail)
+79.941814,-69.651761,12,20.43,-0.9973,-0.6622,-0.5645,-0.2825,-0.09711,-0.3426,3.587,1.745,0.9177,0,0.2212,MCELS L-177,HII,34.11,True,False,artefact (pixel fail)
+80.175938,-69.547005,2,21.53,-1.049,-0.8156,-0.7452,-0.4084,-0.1071,-0.2539,3.57,1.526,0.7048,0,0.1048,[HP99]   946,Be*,55.46,True,False,artefact (pixel fail)
+80.671087,-69.193353,7,20.07,-1.098,-0.7536,-0.6494,-0.2932,-0.1648,-0.3891,3.533,1.223,0.7417,0,0.2025,[RP2006] J052152-691043,PN,194.4,True,True,unmatched pixel-pass (not promoted)
+80.332165,-69.491128,2,20.46,-0.9977,-0.6684,-0.5343,-0.2637,-0.1598,-0.3456,3.516,2.619,0.7326,0,0.1665,AL 143,Em*,250.1,True,False,artefact (pixel fail)
+80.709124,-69.492549,1,20.6,-0.9152,-0.5735,-0.5343,-0.2329,-0.1538,-0.3495,3.509,1.745,0.8459,1,0.1873,[BE74] 260,Em*,141.4,True,False,artefact (pixel fail)
+79.964406,-69.622535,12,20.15,-1.074,-0.7514,-0.6249,-0.2659,-0.1324,-0.3881,3.459,1.423,0.9224,0,0.2327,[RP2006] 1230,PN,148.6,True,True,unmatched pixel-pass (not promoted)
+80.255356,-69.637688,11,19.07,-0.9773,-0.6693,-0.5855,-0.304,-0.172,-0.4152,3.454,1.283,0.8849,0,0.1374,UCAC4 102-009954,Em*,71.5,True,True,unmatched pixel-pass (not promoted)
+80.365885,-69.609752,11,21.17,-0.9078,-0.615,-0.5151,-0.2253,-0.09522,-0.3419,3.453,1.966,0.9721,1,0.2985,[RP2006] J052114-693621,PN,54.01,True,False,artefact (pixel fail)
+79.863681,-69.650175,12,21.5,-0.9128,-0.6895,-0.6248,-0.284,0.0774,-0.312,3.425,1.405,0.8796,1,0.593,2MASS J05193036-6938503,Em*,31.2,True,False,artefact (pixel fail)
+80.844113,-69.392216,4,22.32,-0.9594,-0.8305,-0.7519,-0.1747,0.1418,-0.2196,3.408,1.626,0.7964,1,0.1658,[RP2006] J052352-692309,PN,190.9,True,True,unmatched pixel-pass (not promoted)
+80.718020,-69.260686,7,20.38,-1.188,-0.7948,-0.6339,-0.2559,-0.1637,-0.3082,3.405,1.383,0.5741,0,0.1252,[RP2006] J052418-691813,PN,296.5,True,True,unmatched pixel-pass (not promoted)
+80.336122,-69.521217,2,20.02,-1.196,-0.8389,-0.7073,-0.325,-0.1739,-0.3769,3.379,1.464,0.8951,0,0.1662,AL 143,Em*,96.08,True,False,artefact (pixel fail)
+80.243527,-69.524572,2,20.48,-0.9117,-0.6019,-0.497,-0.2288,-0.1623,-0.3412,3.356,1.554,0.9439,1,0.1741,AL 143,Em*,46.5,True,False,artefact (pixel fail)
+80.672806,-69.461456,1,18.16,-1.147,-0.684,-0.6419,-0.2527,-0.1876,-0.4285,3.306,1.318,0.8655,0,0.1155,[BE74] 260,Em*,13.93,True,True,unmatched pixel-pass (not promoted)
+80.007059,-69.587727,12,19.46,-0.9825,-0.5897,-0.471,-0.2113,-0.1785,-0.4085,3.301,1.825,0.8693,0,0.1849,UCAC4 102-009954,Em*,193.2,True,False,artefact (pixel fail)
+79.850772,-69.661535,12,21.43,-0.9267,-0.6286,-0.5971,-0.3254,0.07021,-0.3219,3.292,1.58,0.9531,1,0.4449,UCAC4 102-009303,Em*,63.31,True,False,artefact (pixel fail)
+80.545486,-69.949251,17,20.47,-0.9139,-0.5959,-0.5384,-0.2423,-0.09747,-0.3802,3.284,1.384,0.9145,1,0.3346,DEM L 147,HII,220,True,False,artefact (pixel fail)
+79.955698,-69.278563,9,20.41,-1.08,-0.7166,-0.5855,-0.2405,-0.1397,-0.3821,3.273,1.981,0.6788,1,0.6311,[BE74] 249,Em*,155.5,True,True,unmatched pixel-pass (not promoted)
+80.278024,-69.619471,11,20.33,-1.015,-0.6948,-0.6027,-0.2752,-0.1684,-0.3121,3.272,1.358,0.276,1,0.2469,[RP2006] J052114-693621,PN,114.8,True,False,artefact (pixel fail)
+80.659483,-69.511144,1,20.89,-0.9059,-0.5832,-0.5595,-0.2392,-0.148,-0.2578,3.257,1.941,0.5623,1,0.23,[BE74] 260,Em*,301.8,True,False,artefact (pixel fail)
+80.344076,-69.595082,11,20.62,-0.993,-0.6507,-0.5027,-0.2061,-0.1425,-0.3764,3.247,2.238,0.6392,1,0.2492,[RP2006] J052114-693621,PN,102.1,True,False,artefact (pixel fail)
+79.748994,-69.371314,6,19.83,-1.023,-0.6792,-0.5576,-0.2742,-0.1007,-0.3985,3.236,1.291,0.9198,0,0.1591,SMP LMC 113,PN,223.2,True,False,artefact (pixel fail)
+80.015653,-69.258854,9,21.23,-1.115,-0.7554,-0.8102,-0.5977,-0.07186,-0.3402,3.107,1.303,0.5512,1,0.1954,[BE74] 257,Em*,267.1,True,True,unmatched pixel-pass (not promoted)
+80.797323,-69.562962,10,19.35,-1.001,-0.6566,-0.5221,-0.3041,-0.1233,-0.4128,3.107,1.464,0.6828,1,0.1988,LHA 120-N 132G,HII,221.5,True,False,artefact (pixel fail)
+79.762527,-69.636282,12,21.18,-0.908,-0.5517,-0.4277,-0.1821,-0.1403,-0.2141,3.07,1.236,0.9671,1,0.5896,MCELS L-176,HII,42.56,True,False,artefact (pixel fail)
+79.869206,-69.341219,6,19.76,-0.9905,-0.721,-0.5626,-0.2632,-0.115,-0.4039,3.07,1.43,0.6209,0,0.1956,Jacoby LMC 30,PN,193.9,True,False,artefact (pixel fail)
+80.411824,-69.739614,14,21.51,-1.259,-1.085,-1.072,-0.831,0.3468,-0.3284,3.016,1.314,0.3388,1,0.3082,SMP LMC 115,PN,81.68,True,True,unmatched pixel-pass (not promoted)
+80.590130,-69.494715,1,21.47,-0.9882,-0.7738,-0.8406,-0.6151,-0.1237,-0.05319,3.015,2.132,0.3672,1,0.1865,[BE74] 260,Em*,282.8,True,True,unmatched pixel-pass (not promoted)
+79.996121,-69.739241,15,20.94,-0.9521,-0.6181,-0.5215,-0.2194,-0.1238,-0.3636,3.011,1.239,0.9214,0,0.1886,[RP2006] 1231,PN,182.4,True,True,unmatched pixel-pass (not promoted)
+80.421960,-69.583940,11,19.83,-0.9862,-0.6641,-0.5656,-0.2188,-0.1703,-0.4067,3.008,1.783,0.8916,0,0.1714,LHA 120-S 102,Em*,209.2,True,False,artefact (pixel fail)
+
+### pixel_checks.csv
+ra,dec,det,simbad_id,simbad_otype,simbad_sep,peak_f062,snr_f062,off_f062,catsep_f062,peak_f146,snr_f146,off_f146,catsep_f146,peak_f158,snr_f158,off_f158,catsep_f158,peak_f213,snr_f213,off_f213,catsep_f213,earliest_filt,earliest_time,pixel_pass
+79.811866,-69.492428,3,LHA 120-N 122,PN,127.8,200.4,5.23,0,0.1666,1296,14.72,3.606,0,151.6,3.23,2,0.271,2812,563.2,0,0.4652,f213,2026-11-09T13:27:11.586,False
+79.755516,-69.614503,12,[RP2006] J051855-693559,PN,65.61,231.2,4.969,1,0.3505,1285,28,3.162,0,422.9,8.933,3.162,0.03191,925.9,168.9,0,0.4889,f213,2026-11-09T13:27:11.586,False
+80.411197,-69.164458,8,[RP2006] J052152-691043,PN,52.19,810.9,48.68,1.414,0.3894,639.9,5.146,3.606,0,278.1,7.694,4.243,0.4037,681.5,83.32,1,0.3028,f213,2026-11-09T13:27:11.586,False
+80.173352,-69.758628,15,[RP2006] J052059-694749,PN,164.8,262.4,3.447,0,0.4102,743.9,6.505,2.236,0,239.5,1.592,4.243,0.2539,31.12,0.1442,4.243,0.2084,f213,2026-11-09T13:27:11.586,False
+79.822887,-69.432381,6,SMP LMC 113,PN,228.8,66.74,37.91,0,0.02486,49.54,12.63,3.606,0,14.64,12.38,4.243,0.05819,12.01,20.52,0,0.4919,f213,2026-11-09T13:27:11.586,False
+79.824638,-69.650153,12,MCELS L-176,HII,23.1,93.91,10.22,0,0.1148,87.16,2.575,0,0,18.83,1.6,0,0.05822,12.09,2.374,0,0.4573,f213,2026-11-09T13:27:11.586,False
+80.499323,-69.894329,17,UCAC4 101-009228,Em*,69.76,68.23,58.52,1,0.04221,202.2,37.19,0,0,66.43,30.13,0,0.008282,36.3,26.21,1,0.03878,f213,2026-11-09T13:27:11.586,True
+80.503484,-69.510293,1,LHA 120-S 102,Em*,316.3,25.47,16.38,1,0.01382,39.44,13.35,0,0,12.62,8.891,3.162,0.2066,4.7,9.803,1,0.01527,f213,2026-11-09T13:27:11.586,False
+80.590038,-69.404660,4,[BE74] 257,Em*,261.5,938.7,43.12,2.236,0.3065,340.5,4.561,3,0,84.01,0.8418,3.606,0.1667,31.91,0.1049,2.828,0.3836,f213,2026-11-09T13:27:11.586,False
+80.562958,-69.854880,17,UCAC4 101-009347,Em*,59.24,66.95,32.88,0,0.1464,77.91,9.558,1.414,0,25.83,7.899,3.162,0.1428,10.63,8.926,0,0.1422,f213,2026-11-09T13:27:11.586,False
+80.691682,-69.788824,13,2MASS J05231132-6949291,PN,135.4,36.17,21.82,1,0.009511,119.1,50.64,0,0,41.26,57.73,0,0.019,28.57,107.8,1,0.06291,f213,2026-11-09T13:27:11.586,True
+79.991797,-69.499702,3,[HP99]   946,Be*,117.9,85.72,21.54,0,0.108,138,2.383,0,0,39.52,0.1747,3.162,0.09676,16.8,0.1882,2.828,0.116,f213,2026-11-09T13:27:11.586,False
+79.763164,-69.637281,12,MCELS L-176,HII,42.68,61.11,15.6,0,0.03921,97.44,19.29,0,0,24.7,16.93,0,0.002595,10.23,9.683,0,0.02318,f213,2026-11-09T13:27:11.586,True
+80.547281,-69.291850,4,[RP2006]  813,Em*,186.6,87.28,6.183,0,0.123,309,6.222,2.236,0,32.47,7.286,3.162,0.3709,39.04,5.432,0,0.1064,f213,2026-11-09T13:27:11.586,False
+80.522056,-69.505098,1,LHA 120-S 102,Em*,366.6,148,1.386,0,0.253,497.9,1.268,0,0,193.6,1.329,3.162,0.1756,9.914,0.08507,3.606,0.3938,f213,2026-11-09T13:27:11.586,False
+80.386341,-69.629264,11,[RP2006] J052114-693621,PN,85.19,198.4,155.6,0,0.03554,141.3,12.95,0,0,35.98,6.951,1,0.0539,14.16,3.65,0,0.07433,f213,2026-11-09T13:27:11.586,False
+80.436209,-69.725879,14,[RP2006] J052147-694315,PN,41.94,568,17.14,0,0.04259,548.4,6.701,0,0,142.5,2.122,0,0.009337,46.6,0.2287,0,0.09252,f213,2026-11-09T13:27:11.586,False
+80.338555,-69.639465,11,UCAC4 102-009954,Em*,166.2,198.2,18.05,0,0.03604,164.1,4.563,0,0,42.73,3.232,1,0.02556,16.15,1.531,0,0.1856,f213,2026-11-09T13:27:11.586,False
+79.957927,-69.502188,3,LHA 120-N 122,PN,75.8,330.8,4.513,1,0.04362,324,4.59,0,0,76.1,2.597,0,0.01315,25.93,1.461,0,0.1983,f213,2026-11-09T13:27:11.586,False
+80.166264,-69.812873,15,2MASS J05210072-6949088,PN,81.34,653.5,8.379,0,0.01987,587.8,6.408,0,0,150.1,1.943,0,0.1582,43.95,0.269,0,0.2991,f213,2026-11-09T13:27:11.586,False
+80.418847,-69.493499,2,SMP LMC 113,PN,322.2,20.94,1.655,0,0.03673,25.38,0.5656,0,0,7.783,0.4751,3,0.2932,8.128,2.727,2.828,0.4828,f213,2026-11-09T13:27:11.586,False
+80.199332,-69.803390,15,2MASS J05210072-6949088,PN,57.23,93.16,51.64,0,0.01464,70.19,29.41,0,0,21.18,29.11,1,0.0164,7.415,16.12,0,0.004402,f213,2026-11-09T13:27:11.586,True
+79.854322,-69.536275,3,LHA 120-S  99,Em*,99.4,679.5,319.9,0,0.009384,582.8,155.5,0,0,133.8,110.8,0,0.002286,41.77,74.99,0,0.005642,f213,2026-11-09T13:27:11.586,True
+80.573386,-69.953820,17,DEM L 147,HII,233.7,102.9,233,0,0.008039,127,88.89,0,0,23.57,43.66,0,0.004104,8.521,22.78,0,0.01132,f213,2026-11-09T13:27:11.586,True
+79.789788,-69.642071,12,MCELS L-176,HII,23.68,165.3,5.02,0,0.1407,139.4,1.956,0,0,30.5,1.731,0,0.04158,10.65,1.311,0,0.137,f213,2026-11-09T13:27:11.586,False
+80.194760,-69.628345,11,UCAC4 102-009954,Em*,60.66,697.6,85.55,0,0.06203,537.2,15.18,0,0,132.7,3.773,0,0.1606,43.1,2.125,0,0.2011,f213,2026-11-09T13:27:11.586,False
+80.754989,-69.652764,10,EMU ES J052307.2-694006,PN,68.59,287.8,295,0,0.04594,275.8,78.7,0,0,72.27,50.15,2,0.01813,20.07,24.33,0,0.02317,f213,2026-11-09T13:27:11.586,True
+80.031977,-69.564681,3,[RP2006] J052049-693413,PN,192.7,2340,709.6,0,0.01787,2085,317.6,0,0,501.9,227.9,0,0.009761,152,157.3,0,0.008553,f213,2026-11-09T13:27:11.586,True
+80.223307,-69.380862,5,Jacoby LMC 30,PN,131,27.93,9.739,0,0.4161,32.51,7.164,3.606,0,7.687,5.545,3.606,0.009184,3.508,4.646,0,0.4225,f213,2026-11-09T13:27:11.586,False
+80.203423,-69.415174,5,Jacoby LMC 30,PN,136,216,47.49,0,0.06429,187.3,3.113,0,0,46.31,1.128,0,0.1134,17.38,0.118,4.243,0.3252,f213,2026-11-09T13:27:11.586,False
+80.262250,-69.603297,11,[RP2006] J052114-693621,PN,48.18,79.8,7.46,2.828,0.08205,106.6,10.87,2.828,0,62.58,15.92,2,0.08036,27.68,7.008,1.414,0.08419,f213,2026-11-09T13:27:11.586,True
+80.053475,-69.341505,6,Jacoby LMC 30,PN,173.6,42.79,30.67,0,0.002909,67.23,18.89,0,0,10.64,8.709,0,0.005516,6.327,10.3,1,0.008439,f213,2026-11-09T13:27:11.586,True
+80.194276,-69.917619,18,[RP2006] J052017-695407,PN,94.45,1006,117.7,0,0.002625,1079,35.73,0,0,285.6,26.89,0,0.002716,86.52,23.21,0,0.00723,f213,2026-11-09T13:27:11.586,True
+79.739593,-69.584198,3,[RP2006] J051855-693559,PN,100.7,161.4,59.86,0,0.01678,190.1,26.34,0,0,42.19,13.61,0,0.01799,13.43,5.583,0,0.01679,f213,2026-11-09T13:27:11.586,True
+80.404790,-69.666165,11,DEM L 153,HII,76.08,1281,144.8,1,0.006211,1289,51.2,0,0,320.2,37.2,0,0.02482,108,36.17,1,0.01604,f213,2026-11-09T13:27:11.586,True
+80.771119,-69.685467,13,UCAC4 102-011137,Em*,83.07,69.9,17.91,1,0.01879,73.54,9.418,0,0,14.15,5.236,0,0.007865,8.361,7.375,0,0.02178,f213,2026-11-09T13:27:11.586,True
+80.559945,-69.325239,4,[RP2006]  813,Em*,1.02,812.8,598.3,1,0.01459,1143,443.3,0,0,336.8,419,0,0.005552,103.7,327,0,0.01254,f213,2026-11-09T13:27:11.586,True
+80.263372,-69.578021,11,[RP2006] J052049-693413,PN,45.63,393.9,68.01,0,0.05076,248.3,10.65,0,0,61.93,7.112,1,0.11,20.8,3.363,0,0.2095,f213,2026-11-09T13:27:11.586,False
+79.901060,-69.757477,15,[RP2006] 1231,PN,38.15,326.5,4.654,0,0.01333,141.8,2.953,0,0,37.19,0.2596,0,0.01548,14.09,0.2242,0,0.05001,f213,2026-11-09T13:27:11.586,False
+79.988576,-69.559163,3,LHA 120-S  99,Em*,201.8,436.8,124.4,0,0.01629,324.1,33.96,0,0,74.36,18.07,0,0.05019,24.16,5.873,0,0.04252,f213,2026-11-09T13:27:11.586,True
+80.636491,-69.635214,10,EMU ES J052307.2-694006,PN,120,179.1,4.645,0,0.04054,143.4,0.902,0,0,35.46,0.6007,0,0.04716,11.35,0.4371,0,0.05949,f213,2026-11-09T13:27:11.586,False
+80.608365,-69.499254,1,[BE74] 260,Em*,288,240.1,5.416,0,0.1083,621.1,6.057,0,0,196.4,3.168,2,0.2751,45.6,0.2715,3,0.4319,f213,2026-11-09T13:27:11.586,False
+79.980730,-69.531347,3,LHA 120-N 122,PN,75.73,506.8,138.4,0,0.004704,622.6,124.7,0,0,174.5,120.6,0,0.004634,59.58,115.8,0,0.005933,f213,2026-11-09T13:27:11.586,True
+80.256625,-69.309222,5,[BE74] 257,Em*,85.97,149.6,0.6078,1,0.007468,405.3,1.697,1,0,146,0.6271,2,0.0008926,72.57,0.2804,3,0.01589,f213,2026-11-09T13:27:11.586,False
+80.386751,-69.827940,14,[RP2006] J052059-694749,PN,113.8,185.2,97.45,0,0.052,134.4,12.96,0,0,41.6,9.101,0,0.03281,14.58,3.229,0,0.06987,f213,2026-11-09T13:27:11.586,False
+80.229699,-69.500029,2,AL 143,Em*,86.17,1011,65.96,0,0.01483,921,68.98,0,0,246.1,72.8,0,0.04367,72.99,72.35,0,0.04076,f213,2026-11-09T13:27:11.586,True
+80.193242,-69.662904,11,DEM L 145,HII,108.6,51.96,48.11,0,0.1341,188.5,101.2,4.243,0,24.91,25.25,2.236,0.02256,23.97,99.33,4.243,0.07938,f213,2026-11-09T13:27:11.586,False
+79.887943,-69.274031,9,[BE74] 249,Em*,100.9,261.6,196.6,0,0.03247,282.8,50.06,0,0,63.14,24.69,0,0.04452,15.92,2.467,0,0.03568,f213,2026-11-09T13:27:11.586,False
+80.713338,-69.211251,7,[RP2006] J052152-691043,PN,195.2,16.26,17.82,0,0.05336,35.44,17.71,1,0,10.29,15.94,1,0.01564,3.216,7.219,0,0.04791,f213,2026-11-09T13:27:11.586,True
+80.534718,-69.582842,10,LHA 120-S 102,Em*,93.19,477.3,2.487,0,0.05706,458.2,5.065,0,0,107.7,1.265,0,0.06499,30.92,0.136,0,0.0627,f213,2026-11-09T13:27:11.586,False
+79.918339,-69.610163,12,[RP2006] 1230,PN,104,853.1,1132,0,0.01424,680.7,92.13,0,0,152.6,47.34,0,0.008852,42.56,4.792,0,0.02588,f213,2026-11-09T13:27:11.586,False
+79.978436,-69.556872,3,LHA 120-S  99,Em*,193.9,164.3,59.62,0,0.199,179.9,4.161,0,0,44.7,2.589,0,0.0415,17.07,0.7972,1,0.1437,f213,2026-11-09T13:27:11.586,False
+79.893005,-69.550051,3,LHA 120-S  99,Em*,139.4,880,132.5,0,0.006437,677.4,97.83,0,0,174.9,93.92,0,0.002845,55.12,76.86,0,0.009454,f213,2026-11-09T13:27:11.586,True
+80.452740,-69.577671,11,LHA 120-S 102,Em*,137.8,1960,1017,0,0.009502,1248,427,0,0,332.7,381,0,0.006692,93.8,292.2,0,0.005465,f213,2026-11-09T13:27:11.586,True
+80.321650,-69.452229,2,Jacoby LMC 30,PN,269.9,288,87.27,0,0.05232,199.4,12.26,1,0,59.57,7.547,0,0.0189,21.18,2.534,0,0.04734,f213,2026-11-09T13:27:11.586,False
+80.016336,-69.723891,15,UCAC4 102-009303,Em*,219.4,33.81,28.78,0,0.03898,50.61,22.08,0,0,13.49,19.2,1,0.023,4.77,12.26,0,0.02669,f213,2026-11-09T13:27:11.586,True
+80.066207,-69.400751,6,Jacoby LMC 30,PN,177.1,1574,973.8,0,0.006058,1332,508,0,0,395.8,496,0,0.001218,133.1,414.3,0,0.0005062,f213,2026-11-09T13:27:11.586,True
+80.462553,-69.648453,11,[RP2006] J052114-693621,PN,153.4,235.2,22.56,0,0.05237,159.8,6.554,0,0,41.3,5.131,0,0.02452,15.87,1.918,0,0.04743,f213,2026-11-09T13:27:11.586,False
+80.385583,-69.953674,18,DEM L 147,HII,23.28,78.38,1.106,0,0.04493,76.21,1.214,2.236,0,20.3,0.1406,1.414,0.0231,7.259,0.1027,0,0.08308,f213,2026-11-09T13:27:11.586,False
+80.662500,-69.627289,10,EMU ES J052307.2-694006,PN,153.6,1620,27.8,0,0.007662,1474,21.2,0,0,347.3,2.601,0,0.008332,93.5,1.99,0,0.009542,f213,2026-11-09T13:27:11.586,False
+79.884142,-69.492133,3,LHA 120-N 122,PN,93.41,816.4,19.79,0,0.005222,652.9,2.786,0,0,165.3,1.773,0,0.01665,59.13,1.998,0,0.006307,f213,2026-11-09T13:27:11.586,False
+79.811332,-69.524130,3,LHA 120-S  99,Em*,68.13,270.2,5.68,0,0.02083,246.6,2.854,0,0,76.98,2.447,0,0.02102,26.92,1.509,0,0.05753,f213,2026-11-09T13:27:11.586,False
+79.925167,-69.362502,6,Jacoby LMC 30,PN,173.6,671.2,70.38,0,0.245,600.6,11.12,0,0,146.7,4.27,0,0.2566,41.13,1.918,0,0.3802,f213,2026-11-09T13:27:11.586,False
+80.400606,-69.671840,11,DEM L 153,HII,50.56,283.1,10.65,0,0.01725,371.2,16.28,0,0,93.66,14.97,0,0.001045,26.93,12.79,0,0.005672,f213,2026-11-09T13:27:11.586,True
+80.541294,-69.839113,17,UCAC4 101-009347,Em*,28.66,884.6,156.3,0,0.006981,741.8,33.12,0,0,216.9,24.7,0,0.002568,60.04,16.75,0,0.006623,f213,2026-11-09T13:27:11.586,True
+80.767622,-69.369082,4,[RP2006]  813,Em*,168,534.4,109.1,0,0.05259,402.9,21.11,1,0,102,13.52,0,0.01845,33.09,6.582,0,0.03065,f213,2026-11-09T13:27:11.586,True
+79.929048,-69.516487,3,LHA 120-N 122,PN,54.13,79.26,6.91,0,0.01591,91.02,2.532,0,0,23.24,1.739,0,0.02544,8.576,1.262,0,0.09423,f213,2026-11-09T13:27:11.586,False
+80.232371,-69.533836,2,[BE74] 564,Em*,107.5,302.2,18.22,0,0.06057,316.3,13.37,4.243,0,139,16.91,4.243,0.05061,163.4,22.53,4.243,0.1738,f213,2026-11-09T13:27:11.586,False
+80.276721,-69.695270,11,SMP LMC 115,PN,89.89,52.06,26.56,0,0.04801,44.68,16.3,1.414,0,12.56,15,2.236,0.01844,4.733,10.29,1,0.006566,f213,2026-11-09T13:27:11.586,True
+80.561069,-69.576173,10,LHA 120-S 102,Em*,61.89,214.8,17.66,0,0.01695,191.4,3.428,0,0,45.53,2.212,0,0.06095,14.69,1.249,0,0.09541,f213,2026-11-09T13:27:11.586,False
+80.004998,-69.451909,3,SMP LMC 113,PN,114.3,1039,168.9,0,0.006394,862,148.8,0,0,225.8,75.05,0,0.0009534,64.44,19.99,0,0.00468,f213,2026-11-09T13:27:11.586,True
+80.725614,-69.669186,10,EMU ES J052307.2-694006,PN,73.43,905.3,84.37,0,0.01373,856.2,26.05,0,0,225.6,19.89,0,0.002192,55.39,15.77,0,0.005807,f213,2026-11-09T13:27:11.586,True
+80.057632,-69.660418,12,Jacoby LMC 28,Em*,79.33,245.4,3.737,0,0.008904,200.9,0.8531,0,0,52.12,0.6586,0,0.009833,16.85,0.5514,0,0.04717,f213,2026-11-09T13:27:11.586,False
+79.880067,-69.424810,6,SMP LMC 113,PN,124.1,168.6,23.68,0,0.1962,113.4,7.782,1,0,28.86,6.471,0,0.1153,8.634,3.815,1,0.2623,f213,2026-11-09T13:27:11.586,False
+80.107159,-69.692585,12,UCAC4 102-009876,Em*,66.12,205.2,40.35,0,0.05308,262.2,16.38,0,0,68.5,11.21,0,0.02628,23.36,6.185,0,0.08182,f213,2026-11-09T13:27:11.586,True
+80.161918,-69.501571,2,[BE74] 564,Em*,24.89,122.7,24.98,0,0.1048,101,3.205,0,0,26.04,2.27,0,0.031,10.25,1.402,0,0.04593,f213,2026-11-09T13:27:11.586,False
+79.931955,-69.597565,12,[RP2006] 1230,PN,93.59,247.3,2.043,0,0.06573,153,1.663,1,0,35.5,0.08645,0,0.07982,14.21,0.06703,0,0.1396,f213,2026-11-09T13:27:11.586,False
+80.164126,-69.598817,11,[RP2006] J052114-693621,PN,151.4,174.2,16.83,0,0.01994,111.3,3.451,0,0,27.47,2.28,0,0.02655,9.888,0.8511,0,0.1386,f213,2026-11-09T13:27:11.586,False
+80.377255,-69.494047,2,SMP LMC 113,PN,285.9,77.23,38.3,0,0.04946,79.4,18.82,0,0,20.34,13.08,0,0.02442,6.848,7.202,0,0.05563,f213,2026-11-09T13:27:11.586,True
+79.984903,-69.702763,12,UCAC4 102-009303,Em*,122.4,185.4,12.94,0,0.03542,217.6,4.338,0,0,59.87,3.322,0,0.01516,19.72,2.258,0,0.01216,f213,2026-11-09T13:27:11.586,False
+80.585892,-69.776087,14,UCAC2   1674039,Be*,69.66,339.9,28.47,0,0.05642,222.2,4.436,0,0,56.91,2.353,0,0.05526,22.28,1.226,1,0.03364,f213,2026-11-09T13:27:11.586,False
+80.402017,-69.583031,11,[RP2006] J052049-693413,PN,192.2,97.41,3.559,0,0.02771,98.49,0.705,0,0,23.11,0.4839,0,0.02125,7.959,0.3575,0,0.08573,f213,2026-11-09T13:27:11.586,False
+80.203475,-69.725205,15,[RP2006] 1234,PN,61.56,19.41,2.59,1,0.03848,31.34,1.298,2,0,7.96,0.9411,2,0.01341,3.417,0.7173,0,0.02295,f213,2026-11-09T13:27:11.586,False
+80.564729,-69.601672,10,LHA 120-S 102,Em*,177.8,261.9,17.82,0,0.1114,212.7,4.587,0,0,55.88,0.669,0,0.05018,17.15,0.3737,0,0.09337,f213,2026-11-09T13:27:11.586,False
+79.886783,-69.650903,12,2MASS J05193036-6938503,Em*,13.45,66.6,6.883,0,0.01173,71.88,5.336,0,0,19.81,5.512,0,0.01705,8.324,5.31,0,0.03112,f213,2026-11-09T13:27:11.586,True
+79.790578,-69.562464,3,2MASS J05185567-6933019,PN,46.38,58.05,61.66,0,0.01846,65.44,15.3,0,0,16.8,8.587,0,0.02991,6.886,2.189,0,0.02132,f213,2026-11-09T13:27:11.586,False
+80.168491,-69.546207,2,[HP99]   946,Be*,54.18,181.1,124.1,0,0.0546,118.9,48.16,1,0,38.07,37.45,0,0.01596,12.7,24.68,0,0.02682,f213,2026-11-09T13:27:11.586,True
+80.459847,-69.681839,11,DEM L 153,HII,26.61,378.7,331.2,0,0.01387,477.8,208,0,0,127.5,178.2,0,0.004634,37.11,127.9,0,0.0104,f213,2026-11-09T13:27:11.586,True
+79.842920,-69.660517,12,MCELS L-176,HII,68.42,1186,128.4,0,0.009345,1176,44.41,0,0,286.2,31.58,0,0.006518,82.33,25.4,0,0.004659,f213,2026-11-09T13:27:11.586,True
+80.630516,-69.488213,1,[BE74] 260,Em*,198.4,271.3,1.333,0,0.06064,214.1,2.043,1,0,56.43,0.6089,0,0.0382,18.42,0.06995,0,0.05508,f213,2026-11-09T13:27:11.586,False
+79.834883,-69.578184,3,[RP2006] 1230,PN,43.68,519.6,108.5,0,0.03728,381.8,12.55,0,0,83.08,6.438,0,0.03897,23.9,2.138,1,0.0762,f213,2026-11-09T13:27:11.586,False
+79.966828,-69.260641,9,[BE74] 249,Em*,218.2,232.1,2.36,0,0.03077,195.9,2.664,0,0,47.01,0.2721,0,0.02554,14.6,0.253,1,0.05755,f213,2026-11-09T13:27:11.586,False
+80.026909,-69.478978,3,[BE74] 563,Em*,71.81,79.45,56.43,0,0.06725,83.94,31.35,2.236,0,23.75,28.04,0,0.01594,8.242,21.13,0,0.0209,f213,2026-11-09T13:27:11.586,True
+80.148275,-69.358134,5,Jacoby LMC 30,PN,164.5,29.44,14.68,0,0.1152,35.91,10.86,0,0,9.048,8.869,0,0.02112,4.463,6.177,0,0.1363,f213,2026-11-09T13:27:11.586,True
+80.010296,-69.655836,12,Jacoby LMC 28,Em*,72.11,120,11.86,0,0.06002,90.97,2.002,0,0,20.83,0.2097,0,0.08224,7.516,0.05019,0,0.02565,f213,2026-11-09T13:27:11.586,False
+79.941814,-69.651761,12,MCELS L-177,HII,34.11,125.6,4.669,0,0.06603,134,2.058,0,0,33.88,0.5934,0,0.06291,11.73,0.2889,0,0.2624,f213,2026-11-09T13:27:11.586,False
+80.175938,-69.547005,2,[HP99]   946,Be*,55.46,45.32,0.6632,0,0.01052,50.32,0.8836,0,0,11.26,0.7644,0,0.00358,5.311,0.937,0,0.006367,f213,2026-11-09T13:27:11.586,False
+80.671087,-69.193353,7,[RP2006] J052152-691043,PN,194.4,184.4,144.6,0,0.04633,131.6,24.56,0,0,39.93,17.98,0,0.02764,14,9.093,0,0.08602,f213,2026-11-09T13:27:11.586,True
+80.332165,-69.491128,2,AL 143,Em*,250.1,118.6,3.486,0,0.021,100.1,3.763,1,0,26.92,3.825,1,0.01331,9.33,3.354,1,0.07199,f213,2026-11-09T13:27:11.586,False
+80.709124,-69.492549,1,[BE74] 260,Em*,141.4,90.44,3.59,1,0.03266,84.38,0.7297,0,0,23.24,0.5385,0,0.01121,8.581,0.4678,0,0.08297,f213,2026-11-09T13:27:11.586,False
+79.964406,-69.622535,12,[RP2006] 1230,PN,148.6,219.6,68.41,0,0.03469,193.7,23.53,0,0,43.84,13.38,0,0.04335,14.48,5.22,0,0.09113,f213,2026-11-09T13:27:11.586,True
+80.255356,-69.637688,11,UCAC4 102-009954,Em*,71.5,401.6,34.07,0,0.01702,422.5,24.09,0,0,108.5,15.5,0,0.03817,29.8,5.815,0,0.09793,f213,2026-11-09T13:27:11.586,True
+80.365885,-69.609752,11,[RP2006] J052114-693621,PN,54.01,68.44,9.742,0,0.01991,71.35,3.139,0,0,17.38,1.898,0,0.01314,6.251,1.003,0,0.02494,f213,2026-11-09T13:27:11.586,False
+79.863681,-69.650175,12,2MASS J05193036-6938503,Em*,31.2,48.17,10.69,0,0.005444,50.64,2.367,0,0,12.22,1.358,0,0.005744,5.216,0.8182,1,0.01912,f213,2026-11-09T13:27:11.586,False
+80.844113,-69.392216,4,[RP2006] J052352-692309,PN,190.9,21.1,17.46,0,0.03311,35.33,14.22,0,0,10.53,13.03,1,0.04719,4.219,7.471,0,0.04303,f213,2026-11-09T13:27:11.586,True
+80.718020,-69.260686,7,[RP2006] J052418-691813,PN,296.5,207.3,171.2,0,0.01606,106.2,35.3,0,0,27.2,23.63,0,0.002243,9.927,5.021,0,0.1181,f213,2026-11-09T13:27:11.586,True
+80.336122,-69.521217,2,AL 143,Em*,96.08,269.3,133.7,0,0.01627,210.6,18.19,0,0,48.08,10.07,0,0.008213,14.19,3.549,0,0.05105,f213,2026-11-09T13:27:11.586,False
+80.243527,-69.524572,2,AL 143,Em*,46.5,150.7,19.12,0,0.03112,127.6,4.668,0,0,32.57,3.319,0,0.009787,10.22,2.572,0,0.04494,f213,2026-11-09T13:27:11.586,False
+80.672806,-69.461456,1,[BE74] 260,Em*,13.93,1142,398.3,0,0.01844,917.8,209.6,0,0,229.1,187.1,0,0.009605,62.08,148.9,0,0.01178,f213,2026-11-09T13:27:11.586,True
+80.007059,-69.587727,12,UCAC4 102-009954,Em*,193.2,241,21.53,0,0.03923,298.1,7.694,0,0,78.62,2.086,0,0.04541,23.96,0.3859,0,0.01208,f213,2026-11-09T13:27:11.586,False
+79.850772,-69.661535,12,UCAC4 102-009303,Em*,63.31,48.53,1.412,0,0.006447,62.12,0.527,0,0,14.57,0.3539,0,0.002282,5.937,0.2877,0,0.01974,f213,2026-11-09T13:27:11.586,False
+80.545486,-69.949251,17,DEM L 147,HII,220,183.5,4.107,0,0.03436,149.5,2.207,0,0,39.07,0.5973,0,0.01771,10.68,0.06915,0,0.03518,f213,2026-11-09T13:27:11.586,False
+79.955698,-69.278563,9,[BE74] 249,Em*,155.5,168.9,84.44,0,0.1493,131.1,30.25,0,0,28.05,20.59,0,0.05585,8.894,9.964,1,0.1729,f213,2026-11-09T13:27:11.586,True
+80.278024,-69.619471,11,[RP2006] J052114-693621,PN,114.8,171.1,28.39,0,0.01851,164.1,14.88,0,0,40.03,10.16,0,0.001416,11.64,1.74,0,0.1172,f213,2026-11-09T13:27:11.586,False
+80.659483,-69.511144,1,[BE74] 260,Em*,301.8,95.73,15.96,0,0.02828,79.9,12.03,0,0,18.08,6.118,0,0.02132,6.582,4.218,0,0.05704,f213,2026-11-09T13:27:11.586,False
+80.344076,-69.595082,11,[RP2006] J052114-693621,PN,102.1,110.9,51.06,0,0.01628,78.83,7.117,0,0,20.81,4.742,0,0.03845,7.305,2.07,0,0.05376,f213,2026-11-09T13:27:11.586,False
+79.748994,-69.371314,6,SMP LMC 113,PN,223.2,330.9,57.49,0,0.02404,249,3.859,0,0,52.02,1.873,0,0.038,17.23,0.838,0,0.1298,f213,2026-11-09T13:27:11.586,False
+80.015653,-69.258854,9,[BE74] 257,Em*,267.1,72.75,30.57,0,0.02722,73.99,12.22,0,0,19.54,8.832,0,0.04279,6.823,16.66,0,0.1155,f213,2026-11-09T13:27:11.586,True
+80.797323,-69.562962,10,LHA 120-N 132G,HII,221.5,474.5,41.5,0,0.02193,296.4,6.321,0,0,67.31,4.059,0,0.05488,23.1,0.6659,0,0.2438,f213,2026-11-09T13:27:11.586,False
+79.762527,-69.636282,12,MCELS L-176,HII,42.56,50.68,15.16,0,0.0082,69.3,12.8,0,0,17.37,12.29,0,0.001893,6.82,4.546,0,0.03597,f213,2026-11-09T13:27:11.586,False
+79.869206,-69.341219,6,Jacoby LMC 30,PN,193.9,277.4,36.53,0,0.03156,264.5,3.543,0,0,61.8,2.132,0,0.08013,19.39,1.231,4.243,0.132,f213,2026-11-09T13:27:11.586,False
+80.411824,-69.739614,14,SMP LMC 115,PN,81.68,52.01,15.39,0,0.1725,85.74,13.8,2.828,0,22.89,11.85,2.828,0.05315,7.47,9.101,2.828,0.008726,f213,2026-11-09T13:27:11.586,True
+80.590130,-69.494715,1,[BE74] 260,Em*,282.8,37.45,21.72,0,0.04156,44.98,15.42,1,0,14.53,7.994,0,0.1227,5.607,6.836,0,0.02164,f213,2026-11-09T13:27:11.586,True
+79.996121,-69.739241,15,[RP2006] 1231,PN,182.4,92.58,47.52,0,0.0145,83.71,19.84,0,0,21.91,13.25,0,0.03032,7.074,6.139,0,0.09228,f213,2026-11-09T13:27:11.586,True
+80.421960,-69.583940,11,LHA 120-S 102,Em*,209.2,244.7,26.88,0,0.005012,220.7,7.503,0,0,57.06,5.912,0,0.01965,17.09,4.429,0,0.0539,f213,2026-11-09T13:27:11.586,False
+
+### skydex_matches.txt (first 200 lines)
+skydex commit: bc40040bc20dd6038abe8e65b5ea01042d4f53dc 2026-12-12T20:31:28Z
+125 query position(s), radius 10.0 arcsec: 298 match(es) in 4 Skydex finding(s)
+query  sep_arcsec                                 finding_id  origin                         label                               kind                                discoverer       date reported_to                                                                                     source_file
+    0        5.13 roman-lmc-short-period-variable-candidates   table                           474           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+    0        7.70 roman-lmc-short-period-variable-candidates   table               RLMCV 03-065911           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+    0        9.69 roman-lmc-short-period-variable-candidates   table               RLMCV 03-017856           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+    0        9.70 roman-lmc-short-period-variable-candidates   table                          2356           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+    1        7.74   roman-white-dwarf-infrared-excess-search   table                            65        white-dwarf-infrared-excess                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                 findings/code/roman-white-dwarf-infrared-excess-search/objects_not_searched.csv
+  100        5.71 roman-lmc-short-period-variable-candidates   table                          2864           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+  100        8.35 roman-lmc-short-period-variable-candidates   table               RLMCV 11-019050           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+  100        8.55 roman-lmc-short-period-variable-candidates   table               RLMCV 11-030273           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+  100        9.91 roman-lmc-short-period-variable-candidates   table               RLMCV 11-015989           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+  100        9.93 roman-lmc-short-period-variable-candidates   table                          2802           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+  101        3.22 roman-lmc-short-period-variable-candidates   table               RLMCV 10-018455           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+  101        8.60 roman-lmc-short-period-variable-candidates   table               RLMCV 10-069220           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+  101        8.72 roman-lmc-short-period-variable-candidates   table               RLMCV 10-057787           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+  101        9.99 roman-lmc-short-period-variable-candidates   table               RLMCV 10-027972           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+  102        3.72   roman-lmc-short-brightening-event-search   table                          1165 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+  102        6.59 roman-lmc-short-period-variable-candidates   table               RLMCV 10-032821           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+  102        8.54 roman-lmc-short-period-variable-candidates   table                          7692           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+  102        8.55 roman-lmc-short-period-variable-candidates   table               RLMCV 10-022769           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+  104        3.95 roman-lmc-short-period-variable-candidates   table               RLMCV 04-037984           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ew.csv
+  104        3.95 roman-lmc-short-period-variable-candidates   table                         13676           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+  106        4.03 roman-lmc-short-period-variable-candidates   table               RLMCV 01-026320           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+  108        6.68 roman-lmc-short-period-variable-candidates   table                         10313           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+  108        6.70 roman-lmc-short-period-variable-candidates   table               RLMCV 01-067813           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+  108        7.22 roman-lmc-short-period-variable-candidates   table               RLMCV 01-066337           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+  108        7.24 roman-lmc-short-period-variable-candidates   table                         17341           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+  108        7.79 roman-lmc-short-period-variable-candidates   table                          1928           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+  108        8.20 roman-lmc-short-period-variable-candidates   table               RLMCV 01-010556           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+  108        9.74 roman-lmc-short-period-variable-candidates   table               RLMCV 01-016194           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+  109        4.69 roman-lmc-short-period-variable-candidates   table               RLMCV 11-087898           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                   findings/code/roman-lmc-short-period-variable-candidates/periodic_rot_ell.csv
+  109        4.70 roman-lmc-short-period-variable-candidates   table                         14301           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+  109        5.59 roman-lmc-short-period-variable-candidates   table                          2720           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+  109        8.28 roman-lmc-short-period-variable-candidates   table                           777           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+  109        8.28 roman-lmc-short-period-variable-candidates   table                          2723           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   11        7.32 roman-lmc-short-period-variable-candidates   table               RLMCV 02-028135           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   11        7.32 roman-lmc-short-period-variable-candidates   table                          4008           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   11        9.18 roman-lmc-short-period-variable-candidates   table               RLMCV 02-038518           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ea.csv
+  110        3.67 roman-lmc-short-period-variable-candidates   table               RLMCV 14-020283           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+  110        4.46 roman-lmc-short-period-variable-candidates   table               RLMCV 14-043126           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ea.csv
+  110        9.31 roman-lmc-short-period-variable-candidates   table               RLMCV 14-014871           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+  111        4.08 roman-lmc-short-period-variable-candidates   table               RLMCV 16-047654           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ea.csv
+  111        4.80 roman-lmc-short-period-variable-candidates   table                          4208           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+  112        5.02 roman-lmc-short-period-variable-candidates   table                          1544           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+  112        6.67 roman-lmc-short-period-variable-candidates   table               RLMCV 06-018386           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+  112        8.61 roman-lmc-short-period-variable-candidates   table               RLMCV 06-049906           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ea.csv
+  113        5.49 roman-lmc-short-period-variable-candidates   table               RLMCV 10-028204           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+  113        6.83   roman-lmc-short-brightening-event-search   table                          1213 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+  113        6.83 roman-lmc-short-period-variable-candidates   table                          2517           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+  113        6.84 roman-lmc-short-period-variable-candidates   table                          1264           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+  114        1.74 roman-lmc-short-period-variable-candidates   table                            72           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+  114        4.42 roman-lmc-short-period-variable-candidates   table               RLMCV 01-023153           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+  114        5.13   roman-lmc-short-brightening-event-search   table                           138 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+  114        5.13 roman-lmc-short-period-variable-candidates   table                          1916           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+  114        5.13 roman-lmc-short-period-variable-candidates   table                           270           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+  114        8.63 roman-lmc-short-period-variable-candidates   table               RLMCV 01-038806           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ew.csv
+  115        8.83 roman-lmc-short-period-variable-candidates   table               RLMCV 10-021513           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                   findings/code/roman-lmc-short-period-variable-candidates/periodic_rot_ell.csv
+  115        8.84 roman-lmc-short-period-variable-candidates   table                         14590           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+  115        9.50 roman-lmc-short-period-variable-candidates   table               RLMCV 10-014737           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                       findings/code/roman-lmc-short-period-variable-candidates/periodic_rrl.csv
+  115        9.80 roman-lmc-short-period-variable-candidates   table                          2436           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+  116        2.77 roman-lmc-short-period-variable-candidates   table               RLMCV 03-011483           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+  116        2.87 roman-lmc-short-period-variable-candidates   table                         15759           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+  116        2.88 roman-lmc-short-period-variable-candidates   table               RLMCV 03-021113           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+  116        6.31 roman-lmc-short-period-variable-candidates   table               RLMCV 03-079599           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+  117        6.04 roman-lmc-short-period-variable-candidates   table                          1436           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+  117        7.02 roman-lmc-short-period-variable-candidates   table               RLMCV 06-011626           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+  117        7.02 roman-lmc-short-period-variable-candidates   table                          4219           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+  117        8.12 roman-lmc-short-period-variable-candidates   table               RLMCV 06-027934           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+  117        8.57 roman-lmc-short-period-variable-candidates   table               RLMCV 06-085821           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+  117        8.79 roman-lmc-short-period-variable-candidates   table               RLMCV 06-045022           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+  117        9.25 roman-lmc-short-period-variable-candidates   table               RLMCV 06-012230           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+  117        9.69 roman-lmc-short-period-variable-candidates   table               RLMCV 06-048535           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+  123        9.26 roman-lmc-short-period-variable-candidates   table               RLMCV 14-032908           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+  123        9.27 roman-lmc-short-period-variable-candidates   table                          4021           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+  124        1.69 roman-lmc-short-period-variable-candidates   table               RLMCV 10-048676           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+  124        8.74   roman-lmc-short-brightening-event-search   table                          1168 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+  124        9.05 roman-lmc-short-period-variable-candidates   table               RLMCV 10-090207           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   14        9.83   roman-lmc-short-brightening-event-search   table                            73 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+   14        9.83 roman-lmc-short-period-variable-candidates   table                           140           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   15        7.75   roman-lmc-short-brightening-event-search   table                          1258 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+   15        7.76 roman-lmc-short-period-variable-candidates   table                          1468           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+   15        8.18 roman-lmc-short-period-variable-candidates   table                         14652           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   15        8.19 roman-lmc-short-period-variable-candidates   table               RLMCV 10-015752           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                   findings/code/roman-lmc-short-period-variable-candidates/periodic_rot_ell.csv
+   15        8.21 roman-lmc-short-period-variable-candidates   table               RLMCV 10-021778           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   15        8.21 roman-lmc-short-period-variable-candidates   table                           529           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                  findings/code/roman-lmc-short-period-variable-candidates/rejected_periodic.csv
+   15        8.73 roman-lmc-short-period-variable-candidates   table               RLMCV 10-020131           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   15        9.17 roman-lmc-short-period-variable-candidates   table               RLMCV 10-034908           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   15        9.19 roman-lmc-short-period-variable-candidates   table                          7964           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   16        7.15 roman-lmc-short-period-variable-candidates   table               RLMCV 13-015665           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+   16        7.68 roman-lmc-short-period-variable-candidates   table               RLMCV 13-040628           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   16        9.91   roman-lmc-short-brightening-event-search   table                             E short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet              findings/code/roman-lmc-short-brightening-event-search/pixel_vetting_survivors.csv
+   17        3.55 roman-lmc-short-period-variable-candidates   table               RLMCV 10-054240           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   17        3.55 roman-lmc-short-period-variable-candidates   table                          7366           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   17        8.69 roman-lmc-short-period-variable-candidates   table               RLMCV 10-038864           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   18        5.80 roman-lmc-short-period-variable-candidates   table                           120           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                  findings/code/roman-lmc-short-period-variable-candidates/rejected_periodic.csv
+   18        7.07 roman-lmc-short-period-variable-candidates   table                           410           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   18        7.93 roman-lmc-short-period-variable-candidates   table               RLMCV 02-005102           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   18        8.33 roman-lmc-short-period-variable-candidates   table                         16111           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   18        8.34 roman-lmc-short-period-variable-candidates   table               RLMCV 02-020574           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   18        9.63 roman-lmc-short-period-variable-candidates   table               RLMCV 02-075988           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   19        7.75 roman-lmc-short-period-variable-candidates   table               RLMCV 13-044082           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ew.csv
+   20        0.89 roman-lmc-short-period-variable-candidates   table               RLMCV 01-024935           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+   20        3.06 roman-lmc-short-period-variable-candidates   table                           118           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   20        3.17 roman-lmc-short-period-variable-candidates   table               RLMCV 01-031325           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+   20        3.18 roman-lmc-short-period-variable-candidates   table                          8270           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   20        9.45 roman-lmc-short-period-variable-candidates   table               RLMCV 01-024200           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+   21        3.00 roman-lmc-short-period-variable-candidates   table               RLMCV 13-089922           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                   findings/code/roman-lmc-short-period-variable-candidates/periodic_rot_ell.csv
+   21        4.65 roman-lmc-short-period-variable-candidates   table               RLMCV 13-010507           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+   22        7.62 roman-lmc-short-period-variable-candidates   table               RLMCV 11-012618           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   22        7.63 roman-lmc-short-period-variable-candidates   table                         15924           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   23        0.01 roman-lmc-short-period-variable-candidates   table               RLMCV 16-014872           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ea.csv
+   23        7.31   roman-lmc-short-brightening-event-search   table                          2045 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+   23        7.31 roman-lmc-short-period-variable-candidates   table                          4167           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   27        8.28 roman-lmc-short-period-variable-candidates   table               RLMCV 11-055218           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ew.csv
+   27        9.15 roman-lmc-short-period-variable-candidates   table                           832           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+   27        9.16   roman-lmc-short-brightening-event-search   table                          1417 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+   28        8.50 roman-lmc-short-period-variable-candidates   table               RLMCV 05-079479           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ew.csv
+   29        8.77 roman-lmc-short-period-variable-candidates   table               RLMCV 02-059959           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                   findings/code/roman-lmc-short-period-variable-candidates/periodic_rot_ell.csv
+    3        8.71 roman-lmc-short-period-variable-candidates   table               RLMCV 13-012737           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   30        7.46 roman-lmc-short-period-variable-candidates   table               RLMCV 10-053352           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+   30        7.46 roman-lmc-short-period-variable-candidates   table                          6597           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   30        8.94 roman-lmc-short-period-variable-candidates   table               RLMCV 10-045294           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+   31        0.00   roman-lmc-short-brightening-event-search   table                           728 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+   31        0.02 roman-lmc-short-period-variable-candidates   table                           895           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+   31        3.34 roman-lmc-short-period-variable-candidates   table               RLMCV 06-025109           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   33        8.50 roman-lmc-short-period-variable-candidates   table               RLMCV 12-015423           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   36        9.92 roman-lmc-short-period-variable-candidates   table                           213           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                  findings/code/roman-lmc-short-period-variable-candidates/rejected_periodic.csv
+   37        9.50 roman-lmc-short-period-variable-candidates   table                          1237           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+   38        7.06 roman-lmc-short-period-variable-candidates   table                          3776           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   38        7.20 roman-lmc-short-period-variable-candidates   table               RLMCV 14-093924           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                   findings/code/roman-lmc-short-period-variable-candidates/periodic_rot_ell.csv
+   38        8.09   roman-lmc-short-brightening-event-search   table                          1843 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+   38        9.69 roman-lmc-short-period-variable-candidates   table                           789           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                  findings/code/roman-lmc-short-period-variable-candidates/rejected_periodic.csv
+   39        5.68 roman-lmc-short-period-variable-candidates   table               RLMCV 11-025965           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+   39        8.37 roman-lmc-short-period-variable-candidates   table               RLMCV 11-017709           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+   39        8.94 roman-lmc-short-period-variable-candidates   table               RLMCV 11-082772           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                   findings/code/roman-lmc-short-period-variable-candidates/periodic_rot_ell.csv
+   39        8.95 roman-lmc-short-period-variable-candidates   table                         14285           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+    4        9.61 roman-lmc-short-period-variable-candidates   table                         11355           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+    4        9.63 roman-lmc-short-period-variable-candidates   table               RLMCV 03-016269           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ea.csv
+   41        6.92 roman-lmc-short-period-variable-candidates   table                           208           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   41        8.59                   roman-lmc-j052226-693005 primary Roman-LMC J052226.68-693005.2         eclipsing-binary-candidate @SinatrasC, with Paradigma Discovery Well 2026-12-09     not yet                                                            findings/roman-lmc-j052226-693005.md
+   41        8.61 roman-lmc-short-period-variable-candidates   table               RLMCV 01-076053           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ew.csv
+   41        8.62 roman-lmc-short-period-variable-candidates   table                         13509           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   44        3.72 roman-lmc-short-period-variable-candidates   table               RLMCV 13-013756           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+   44        6.93   roman-lmc-short-brightening-event-search   table                          1676 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+   44        6.93 roman-lmc-short-period-variable-candidates   table                          3459           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   45        1.95 roman-lmc-short-period-variable-candidates   table               RLMCV 02-012719           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   45        2.52 roman-lmc-short-period-variable-candidates   table               RLMCV 02-033673           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   45        4.41 roman-lmc-short-period-variable-candidates   table                            89           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                  findings/code/roman-lmc-short-period-variable-candidates/rejected_periodic.csv
+   46        4.84   roman-lmc-short-brightening-event-search   table                          1218 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+   46        8.48 roman-lmc-short-period-variable-candidates   table               RLMCV 10-015516           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   46        8.90 roman-lmc-short-period-variable-candidates   table                          1123           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+   46        8.90 roman-lmc-short-period-variable-candidates   table               RLMCE 10-043121           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/eclipse_events.csv
+   46        9.93 roman-lmc-short-period-variable-candidates   table                          2468           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   47        7.55 roman-lmc-short-period-variable-candidates   table               RLMCV 06-069618           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                   findings/code/roman-lmc-short-period-variable-candidates/periodic_rot_ell.csv
+   47        8.74 roman-lmc-short-period-variable-candidates   table                           348           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                  findings/code/roman-lmc-short-period-variable-candidates/rejected_periodic.csv
+   47        9.96 roman-lmc-short-period-variable-candidates   table               RLMCV 06-028167           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   48        5.39 roman-lmc-short-period-variable-candidates   table               RLMCV 08-014363           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+   48        7.38 roman-lmc-short-period-variable-candidates   table               RLMCV 08-019677           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ew.csv
+   49        6.35 roman-lmc-short-period-variable-candidates   table                          2631           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   49        7.91 roman-lmc-short-period-variable-candidates   table               RLMCV 10-084891           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   49        8.51 roman-lmc-short-period-variable-candidates   table               RLMCV 10-045824           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+   50        5.14 roman-lmc-short-period-variable-candidates   table               RLMCV 11-054753           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   50        5.16 roman-lmc-short-period-variable-candidates   table                          3184           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   50        5.64 roman-lmc-short-period-variable-candidates   table               RLMCV 11-015722           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   50        7.38 roman-lmc-short-period-variable-candidates   table               RLMCV 11-012418           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                       findings/code/roman-lmc-short-period-variable-candidates/periodic_rrl.csv
+   50        9.34 roman-lmc-short-period-variable-candidates   table               RLMCV 11-029381           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   50        9.35 roman-lmc-short-period-variable-candidates   table                          3263           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   50        9.91 roman-lmc-short-period-variable-candidates   table               RLMCV 11-013268           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                       findings/code/roman-lmc-short-period-variable-candidates/periodic_rrl.csv
+   51        5.72   roman-lmc-short-brightening-event-search   table                          1337 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+   51        5.72 roman-lmc-short-period-variable-candidates   table                           738           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+   51        6.35 roman-lmc-short-period-variable-candidates   table               RLMCV 11-017368           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+   51        6.35 roman-lmc-short-period-variable-candidates   table                          3754           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   51        7.51 roman-lmc-short-period-variable-candidates   table               RLMCV 11-028665           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+   52        3.22 roman-lmc-short-period-variable-candidates   table               RLMCV 11-013806           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+   52        3.22 roman-lmc-short-period-variable-candidates   table                          2957           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   52        7.32 roman-lmc-short-period-variable-candidates   table               RLMCV 11-014112           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   52        7.32 roman-lmc-short-period-variable-candidates   table                         15985           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   52        8.71 roman-lmc-short-period-variable-candidates   table               RLMCV 11-083280           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ea.csv
+   52        9.28 roman-lmc-short-period-variable-candidates   table               RLMCV 11-073774           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                      findings/code/roman-lmc-short-period-variable-candidates/periodic_uncl.csv
+   53        5.86 roman-lmc-short-period-variable-candidates   table               RLMCV 10-030952           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+   53        5.86 roman-lmc-short-period-variable-candidates   table                          8658           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   53        9.16   roman-lmc-short-brightening-event-search   table                          1214 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+   53        9.16 roman-lmc-short-period-variable-candidates   table                          1573           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet           findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+   55        7.07 roman-lmc-short-period-variable-candidates   table               RLMCV 14-072440           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                        findings/code/roman-lmc-short-period-variable-candidates/periodic_ew.csv
+   55        7.08 roman-lmc-short-period-variable-candidates   table                         12609           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   55        8.12 roman-lmc-short-period-variable-candidates   table               RLMCV 14-035698           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   56        5.15   roman-lmc-short-brightening-event-search   table                           232 short-timescale-brightening-search                @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                      findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+   56        5.15 roman-lmc-short-period-variable-candidates   table                           484           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   57        7.23 roman-lmc-short-period-variable-candidates   table               RLMCV 10-039138           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   58        3.87 roman-lmc-short-period-variable-candidates   table               RLMCV 16-049251           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   58        4.97 roman-lmc-short-period-variable-candidates   table               RLMCV 16-008638           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                       findings/code/roman-lmc-short-period-variable-candidates/periodic_rrl.csv
+   58        4.99 roman-lmc-short-period-variable-candidates   table                         15294           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   58        6.07 roman-lmc-short-period-variable-candidates   table                          4268           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                     findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+   58        6.50 roman-lmc-short-period-variable-candidates   table               RLMCV 16-018463           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+   58        6.51 roman-lmc-short-period-variable-candidates   table                          7943           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                 findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+   58        6.90 roman-lmc-short-period-variable-candidates   table               RLMCV 16-016414           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+   58        9.53 roman-lmc-short-period-variable-candidates   table               RLMCV 16-021603           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet  findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
+    6        3.44 roman-lmc-short-period-variable-candidates   table               RLMCV 16-020116           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_measurable.csv
+   61        7.91 roman-lmc-short-period-variable-candidates   table               RLMCV 12-038805           variable-star-candidates                @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet      findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
