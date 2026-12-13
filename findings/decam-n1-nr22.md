@@ -9,7 +9,7 @@ claim_type: link of existing observations
 status: candidate
 kind: trans-Neptunian candidates
 moving: true
-discoverer: Jinshuo Zhang (@DanielZhangUW)
+discoverer: Jinshuo Zhang (@DanielZhangUW), Jinbo Zhang
 discovered_date: '2026-12-12'
 viewer: solar-orbit
 coords:
@@ -17,8 +17,8 @@ coords:
   dec_deg: 15.554023261034057
   epoch_mjd: 56362.13647622685
 identifiers:
-- DECam N1 (Jinshuo Zhang)
-- DECam NR22 (Jinshuo Zhang)
+- DECam N1 (Jinshuo Zhang and Jinbo Zhang)
+- DECam NR22 (Jinshuo Zhang and Jinbo Zhang)
 - W01802 (O18, 2023-11-10, NR22 only)
 images:
   cutout: findings/assets/decam-n1-nr22/n1-2013-03-11-r.webp
@@ -135,8 +135,7 @@ credit:
     Field Survey Telescope team at Lenghu (O18, W01802).
   measured_by: NSC DR2 team (29 positions), original WFST observers (3 positions), Jinshuo Zhang (10 additional
     DECam centroids and forced photometry).
-  found_by: Jinshuo Zhang (@DanielZhangUW), archival search and proposed linkages. The original WFST team reported
-    W01802.
+  found_by: Jinshuo Zhang (@DanielZhangUW) and Jinbo Zhang. The original WFST team reported W01802.
 data:
   survey: DECam, NOIRLab Source Catalog DR2 and WFST. Pan-STARRS1 and ZTF for image checks.
   release: Public NSF NOIRLab Astro Data Archive InstCal products, NSC DR2 and public MPC ITF. All 58 DECam file
@@ -157,6 +156,8 @@ reported_to: not yet
 ---
 
 ## Evidence
+
+**Authors** — Jinshuo Zhang and Jinbo Zhang
 
 **N1** is a candidate trans-Neptunian object found by linking archival observations. **NR22** is a proposed link between a DECam arc and **W01802**, three previously reported observations by the Wide Field Survey Telescope (WFST) at Lenghu. Both names are working labels. The priority of either linkage remains open.
 
@@ -231,8 +232,8 @@ Can a new observing night recover each object at its predicted position and angu
 
 ## Acknowledgments
 
-I thank **Colin O. Chandler, Dmitrii E. Vavilov, and Jinbo Zhang** for their help. The observations are credited to the original survey teams. This analysis used NSF NOIRLab's Astro Data Archive and Astro Data Lab, the public Minor Planet Center archives, and University of Washington Hyak computing resources. The archive search, analysis and preparation of this record used AI assistance.
+We thank **Colin O. Chandler and Dmitrii E. Vavilov** for their help. The observations are credited to the original survey teams. This analysis used NSF NOIRLab's Astro Data Archive and Astro Data Lab, the public Minor Planet Center archives, and University of Washington Hyak computing resources. The archive search, analysis and preparation of this record used AI assistance.
 
 ## Corrections
 
-Initial candidate record. No corrections at posting.
+2026-12-13 — Added Jinbo Zhang as the second author and removed his name from the acknowledgments. The measurements, analysis and candidate status are unchanged.
