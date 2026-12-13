@@ -8,7 +8,8 @@ claim: One orbit per pair fits 150 reported positions. Pan-STARRS-only fits pred
 claim_type: link
 kind: main-belt asteroid identifications
 moving: true
-discoverer: "Project Skywatch (@thelifeoflogn) with OpenAI Codex"
+discoverer: "Logan Jacobs, Tampa Florida"
+github: [thelifeoflogn]
 discovered_date: '2026-12-13'
 viewer: solar-orbit
 images:
@@ -136,8 +137,8 @@ reproduce:
   data_inputs: MPC OBS80 and stations, JPL DE440s, SDSS DR17 calibrated frames. See inputs.csv. Mutable records may change.
 credit:
   observed_by: SDSS, Pan-STARRS, Catalina and other teams listed by MPC observatory code in the residual tables.
-  measured_by: Original survey teams. Orbit fits and image checks by Project Skywatch with Codex Astra.
-  found_by: Project Skywatch with Codex Astra, proposed links only. Discovery credit remains with the original observers.
+  measured_by: Original survey teams. Orbit fits and image checks by Logan Jacobs with Codex Astra.
+  found_by: Logan Jacobs with Codex Astra, proposed links only. Discovery credit remains with the original observers.
 data:
   survey: MPCORB, MPC observation archive, SDSS
   release: 2026-12-13 snapshot, DR17 images, JPL DE440s

@@ -9,7 +9,8 @@ claim: Candidate secondary photometric periods in two known Delta Scuti stars, w
 claim_type: candidate additional periods
 kind: variable star
 moving: false
-discoverer: "Project Skywatch (@thelifeoflogn) with OpenAI Codex"
+discoverer: "Logan Jacobs, Tampa Florida"
+github: [thelifeoflogn]
 discovered_date: '2026-12-13'
 viewer: figure
 images:
@@ -125,7 +126,7 @@ reproduce:
 credit:
   observed_by: ZTF, TESS, Gaia, ASAS-SN and Pan-STARRS1
   measured_by: Codex archival analysis
-  found_by: Project Skywatch with Codex
+  found_by: Logan Jacobs with Codex
 data:
   survey: ZTF, TESS, Gaia, ASAS-SN and Pan-STARRS1
   release: IRSA snapshot 2026-12-13, CzeV1667 verified against DR24. TESScut FFIs,

@@ -9,7 +9,8 @@ claim: The astrometry of two pairs of previously cataloged stars is consistent w
 claim_type: link
 kind: candidate stellar associations
 moving: false
-discoverer: "Project Skywatch (@thelifeoflogn) with OpenAI Codex"
+discoverer: "Logan Jacobs, Tampa Florida"
+github: [thelifeoflogn]
 discovered_date: '2026-12-12'
 viewer: data-plot
 coords:
@@ -46,7 +47,7 @@ credit:
   observed_by: ESA Gaia and DPAC, 2MASS, Digitized Sky Survey
   measured_by: Gaia and 2MASS teams. Derived pair measurements by local Python analysis
     with OpenAI Codex.
-  found_by: Project Skywatch with OpenAI Codex. Proposed links only. Original survey teams
+  found_by: Logan Jacobs with OpenAI Codex. Proposed links only. Original survey teams
     retain object credit.
 data:
   survey: Gaia Catalogue of Nearby Stars, Gaia DR4, 2MASS

@@ -10,7 +10,8 @@ kind: variable-star
 moving: false
 known_host: true
 status: candidate
-discoverer: "Project Skywatch (@thelifeoflogn) with OpenAI Codex"
+discoverer: "Logan Jacobs, Tampa Florida"
+github: [thelifeoflogn]
 discovered_date: '2026-12-13'
 viewer: data-plot
 coords:
@@ -279,8 +280,8 @@ reproduce:
     digests in inputs.json.
 credit:
   observed_by: ZTF, NASA TESS, ESA Gaia DPAC, Pan-STARRS and NEOWISE
-  measured_by: OpenAI Codex for Project Skywatch
-  found_by: Codex archival analysis for Project Skywatch. Prior periods credited below.
+  measured_by: OpenAI Codex for Logan Jacobs
+  found_by: Codex archival analysis for Logan Jacobs. Prior periods credited below.
 data:
   survey: ZTF, TESS, Gaia, Pan-STARRS, NEOWISE, OGLE comparison
   release: IRSA public light curves accessed 2026-12-13, TESS 19/59/73/86, Gaia DR3

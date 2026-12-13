@@ -6,7 +6,8 @@ claim: "NEOWISE positions favor ASASSN-14dx as the source of the published Flair
 claim_type: "follow-up"
 kind: "dwarf nova infrared variability"
 moving: false
-discoverer: "Project Skywatch (@thelifeoflogn) with OpenAI Codex"
+discoverer: "Logan Jacobs, Tampa Florida"
+github: [thelifeoflogn]
 discovered_date: "2026-12-13"
 viewer: figure
 images:
@@ -43,8 +44,8 @@ reproduce:
   data_inputs: "IRSA neowiser_p1bs_psd. See Reproduce for the three IPAC tables."
 credit:
   observed_by: "ESA Gaia and NASA NEOWISE, JPL/Caltech and University of Arizona"
-  measured_by: "NEOWISE pipeline photometry via IRSA. Project Skywatch grouped scans and tested the contrast."
-  found_by: "Project Skywatch with Codex Astra and Sol. ASAS-SN reported the 2014 outburst."
+  measured_by: "NEOWISE pipeline photometry via IRSA. Logan Jacobs grouped scans and tested the contrast."
+  found_by: "Logan Jacobs with Codex Astra and Sol. ASAS-SN reported the 2014 outburst."
 data:
   survey: "NEOWISE and Gaia DR3"
   release: "NEOWISE-R Single Exposure (L1b) Source Table, accessed 2026-12-13"

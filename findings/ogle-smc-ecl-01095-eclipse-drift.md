@@ -6,7 +6,8 @@ claim: "For this known binary, a quadratic timing model fitted to OGLE beats a c
 claim_type: candidate
 kind: eclipsing binary timing variation
 moving: false
-discoverer: "Project Skywatch (@thelifeoflogn) with OpenAI Codex"
+discoverer: "Logan Jacobs, Tampa Florida"
+github: [thelifeoflogn]
 discovered_date: "2026-12-13"
 viewer: figure
 images:
@@ -54,7 +55,7 @@ reproduce:
 credit:
   observed_by: "OGLE collaboration, NASA TESS and ESA Gaia/DPAC"
   measured_by: "OGLE survey team for I photometry. Codex for timing fits and TESS extraction."
-  found_by: "Project Skywatch with Codex, timing analysis only"
+  found_by: "Logan Jacobs with Codex, timing analysis only"
 data:
   survey: "OGLE, TESS and Gaia"
   release: "Gaia DR3, OGLE-II, OGLE-III, extended OGLE-IV OCVS, public TESS full-frame images via MAST TESSCut"

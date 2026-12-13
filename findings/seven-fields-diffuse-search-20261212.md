@@ -7,7 +7,8 @@ claim: No new galaxy established in 200 field interiors under the tested cuts.
 claim_type: null-result
 kind: diffuse galaxies
 moving: false
-discoverer: "Project Skywatch (@thelifeoflogn) with OpenAI Codex"
+discoverer: "Logan Jacobs, Tampa Florida"
+github: [thelifeoflogn]
 discovered_date: '2026-12-12'
 viewer: data-plot
 viewer_data:
