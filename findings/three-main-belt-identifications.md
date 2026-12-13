@@ -8,7 +8,7 @@ claim: One orbit per pair fits 150 reported positions. Pan-STARRS-only fits pred
 claim_type: link
 kind: main-belt asteroid identifications
 moving: true
-discoverer: "Logan Jacobs, Tampa Florida"
+discoverer: "Logan Jacobs, Tampa Florida (archival analysis and audit only)"
 github: [thelifeoflogn]
 discovered_date: '2026-12-13'
 viewer: solar-orbit
@@ -138,7 +138,7 @@ reproduce:
 credit:
   observed_by: SDSS, Pan-STARRS, Catalina and other teams listed by MPC observatory code in the residual tables.
   measured_by: Original survey teams. Orbit fits and image checks by Logan Jacobs with Codex Astra.
-  found_by: Logan Jacobs with Codex Astra, proposed links only. Discovery credit remains with the original observers.
+  found_by: "No discovery credit claimed by Logan Jacobs. Tested proposed links between existing asteroid designations with Codex Astra. Discovery credit remains with the original observers."
 data:
   survey: MPCORB, MPC observation archive, SDSS
   release: 2026-12-13 snapshot, DR17 images, JPL DE440s
@@ -208,4 +208,6 @@ SDSS imaging credit to the Sloan Digital Sky Survey and its participating instit
 
 Initial analysis, 13 December 2026.
 
-2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.
+2026-12-13. Updated the report byline from Project Skywatch to Logan Jacobs, Tampa Florida.
+
+2026-12-13. Clarified the byline in response to [#1276](https://github.com/macrogrants/skydex/issues/1276). Logan Jacobs contributed archival analysis and auditing with OpenAI Codex assistance. Logan Jacobs claims no original observations, discovery credit, or priority. The scientific results are unchanged.

@@ -9,7 +9,7 @@ claim: Candidate secondary photometric periods in two known Delta Scuti stars, w
 claim_type: candidate additional periods
 kind: variable star
 moving: false
-discoverer: "Logan Jacobs, Tampa Florida"
+discoverer: "Logan Jacobs, Tampa Florida (archival analysis and audit only)"
 github: [thelifeoflogn]
 discovered_date: '2026-12-13'
 viewer: figure
@@ -126,7 +126,7 @@ reproduce:
 credit:
   observed_by: ZTF, TESS, Gaia, ASAS-SN and Pan-STARRS1
   measured_by: Codex archival analysis
-  found_by: Logan Jacobs with Codex
+  found_by: "No discovery credit claimed by Logan Jacobs. Tested possible additional periods in two known stars. Priority remains open."
 data:
   survey: ZTF, TESS, Gaia, ASAS-SN and Pan-STARRS1
   release: IRSA snapshot 2026-12-13, CzeV1667 verified against DR24. TESScut FFIs,
@@ -228,4 +228,6 @@ For the follow-up run python third/replay.py --fetch from a separate fresh copy 
 
 ## Corrections
 
-2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.
+2026-12-13. Updated the report byline from Project Skywatch to Logan Jacobs, Tampa Florida.
+
+2026-12-13. Clarified the byline in response to [#1276](https://github.com/macrogrants/skydex/issues/1276). Logan Jacobs contributed archival analysis and auditing with OpenAI Codex assistance. Logan Jacobs claims no original observations, discovery credit, or priority. The scientific results are unchanged.

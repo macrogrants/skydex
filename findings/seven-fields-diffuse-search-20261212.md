@@ -7,7 +7,7 @@ claim: No new galaxy established in 200 field interiors under the tested cuts.
 claim_type: null-result
 kind: diffuse galaxies
 moving: false
-discoverer: "Logan Jacobs, Tampa Florida"
+discoverer: "Logan Jacobs, Tampa Florida (archival analysis and audit only)"
 github: [thelifeoflogn]
 discovered_date: '2026-12-12'
 viewer: data-plot
@@ -30,7 +30,7 @@ viewer_data:
 credit:
   observed_by: DESI Legacy Imaging Surveys and Pan-STARRS1 collaborations
   measured_by: Local Python analysis with OpenAI Codex
-  found_by: Recovery study only. Original catalogs retain discovery credit.
+  found_by: "No discovery credit claimed by Logan Jacobs. Recovered known galaxies in a bounded search. No new galaxy is claimed."
 data:
   survey: Legacy Surveys and Pan-STARRS1
   release: DR10 and PS1 stack images
@@ -85,4 +85,6 @@ Run the command above with Python 3 to reproduce the recovery curve and peak cou
 ## Corrections
 Initial bounded search, December 2026.
 
-2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.
+2026-12-13. Updated the report byline from Project Skywatch to Logan Jacobs, Tampa Florida.
+
+2026-12-13. Clarified the byline in response to [#1276](https://github.com/macrogrants/skydex/issues/1276). Logan Jacobs contributed archival analysis and auditing with OpenAI Codex assistance. Logan Jacobs claims no original observations, discovery credit, or priority. The scientific results are unchanged.

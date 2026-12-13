@@ -9,7 +9,7 @@ claim: The astrometry of two pairs of previously cataloged stars is consistent w
 claim_type: link
 kind: candidate stellar associations
 moving: false
-discoverer: "Logan Jacobs, Tampa Florida"
+discoverer: "Logan Jacobs, Tampa Florida (archival analysis and audit only)"
 github: [thelifeoflogn]
 discovered_date: '2026-12-12'
 viewer: data-plot
@@ -47,8 +47,7 @@ credit:
   observed_by: ESA Gaia and DPAC, 2MASS, Digitized Sky Survey
   measured_by: Gaia and 2MASS teams. Derived pair measurements by local Python analysis
     with OpenAI Codex.
-  found_by: Logan Jacobs with OpenAI Codex. Proposed links only. Original survey teams
-    retain object credit.
+  found_by: "No discovery credit claimed by Logan Jacobs. Tested possible associations between cataloged stars. The original survey teams retain object credit."
 data:
   survey: Gaia Catalogue of Nearby Stars, Gaia DR4, 2MASS
   release: GCNS 2021, DR4 2017.5 reference epoch, 2MASS PSC
@@ -125,4 +124,6 @@ Run the command above with Python 3.10 or later to recalculate the separations, 
 ## Corrections
 Initial analysis dated 2026-12-12. Follow-up measurements remain provisional.
 
-2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.
+2026-12-13. Updated the report byline from Project Skywatch to Logan Jacobs, Tampa Florida.
+
+2026-12-13. Clarified the byline in response to [#1276](https://github.com/macrogrants/skydex/issues/1276). Logan Jacobs contributed archival analysis and auditing with OpenAI Codex assistance. Logan Jacobs claims no original observations, discovery credit, or priority. The scientific results are unchanged.

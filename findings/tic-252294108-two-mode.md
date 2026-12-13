@@ -10,7 +10,7 @@ kind: variable-star
 moving: false
 known_host: true
 status: candidate
-discoverer: "Logan Jacobs, Tampa Florida"
+discoverer: "Logan Jacobs, Tampa Florida (archival analysis and audit only)"
 github: [thelifeoflogn]
 discovered_date: '2026-12-13'
 viewer: data-plot
@@ -281,7 +281,7 @@ reproduce:
 credit:
   observed_by: ZTF, NASA TESS, ESA Gaia DPAC, Pan-STARRS and NEOWISE
   measured_by: OpenAI Codex for Logan Jacobs
-  found_by: Codex archival analysis for Logan Jacobs. Prior periods credited below.
+  found_by: "No discovery credit claimed by Logan Jacobs. Compared pulsation signals in a cataloged variable. Prior periods are credited below."
 data:
   survey: ZTF, TESS, Gaia, Pan-STARRS, NEOWISE, OGLE comparison
   release: IRSA public light curves accessed 2026-12-13, TESS 19/59/73/86, Gaia DR3
@@ -363,4 +363,6 @@ Use Python 3.11 with NumPy, SciPy, Astropy, Matplotlib, pandas and requests. Run
 
  Reassessment on 13 December 2026 favors ordinary short-period RRd over the earlier anomalous subtype suggestion. The initial 19-day modulation interpretation was rejected after the wider frequency scan and TESS checks.
 
-2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.
+2026-12-13. Updated the report byline from Project Skywatch to Logan Jacobs, Tampa Florida.
+
+2026-12-13. Clarified the byline in response to [#1276](https://github.com/macrogrants/skydex/issues/1276). Logan Jacobs contributed archival analysis and auditing with OpenAI Codex assistance. Logan Jacobs claims no original observations, discovery credit, or priority. The scientific results are unchanged.

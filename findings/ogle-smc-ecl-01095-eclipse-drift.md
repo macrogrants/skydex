@@ -6,7 +6,7 @@ claim: "For this known binary, a quadratic timing model fitted to OGLE beats a c
 claim_type: candidate
 kind: eclipsing binary timing variation
 moving: false
-discoverer: "Logan Jacobs, Tampa Florida"
+discoverer: "Logan Jacobs, Tampa Florida (archival analysis and audit only)"
 github: [thelifeoflogn]
 discovered_date: "2026-12-13"
 viewer: figure
@@ -55,7 +55,7 @@ reproduce:
 credit:
   observed_by: "OGLE collaboration, NASA TESS and ESA Gaia/DPAC"
   measured_by: "OGLE survey team for I photometry. Codex for timing fits and TESS extraction."
-  found_by: "Logan Jacobs with Codex, timing analysis only"
+  found_by: "No discovery credit claimed by Logan Jacobs. Checked eclipse timing in a system cataloged by OGLE."
 data:
   survey: "OGLE, TESS and Gaia"
   release: "Gaia DR3, OGLE-II, OGLE-III, extended OGLE-IV OCVS, public TESS full-frame images via MAST TESSCut"
@@ -115,4 +115,6 @@ Use Python 3.11 with NumPy, SciPy, Astropy, Matplotlib and requests. Run the com
 
 ## Corrections
 
-2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.
+2026-12-13. Updated the report byline from Project Skywatch to Logan Jacobs, Tampa Florida.
+
+2026-12-13. Clarified the byline in response to [#1276](https://github.com/macrogrants/skydex/issues/1276). Logan Jacobs contributed archival analysis and auditing with OpenAI Codex assistance. Logan Jacobs claims no original observations, discovery credit, or priority. The scientific results are unchanged.

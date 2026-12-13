@@ -6,7 +6,7 @@ claim: "NEOWISE positions favor ASASSN-14dx as the source of the published Flair
 claim_type: "follow-up"
 kind: "dwarf nova infrared variability"
 moving: false
-discoverer: "Logan Jacobs, Tampa Florida"
+discoverer: "Logan Jacobs, Tampa Florida (archival analysis and audit only)"
 github: [thelifeoflogn]
 discovered_date: "2026-12-13"
 viewer: figure
@@ -45,7 +45,7 @@ reproduce:
 credit:
   observed_by: "ESA Gaia and NASA NEOWISE, JPL/Caltech and University of Arizona"
   measured_by: "NEOWISE pipeline photometry via IRSA. Logan Jacobs grouped scans and tested the contrast."
-  found_by: "Logan Jacobs with Codex Astra and Sol. ASAS-SN reported the 2014 outburst."
+  found_by: "No discovery credit claimed by Logan Jacobs. Checked archival infrared measurements and source motion with Codex Astra and Sol. ASAS-SN reported the 2014 outburst."
 data:
   survey: "NEOWISE and Gaia DR3"
   release: "NEOWISE-R Single Exposure (L1b) Source Table, accessed 2026-12-13"
@@ -114,4 +114,6 @@ At [IRSA Gator](https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query) use neowi
 
 Updated the prior identification using the SIMBAD object notes.
 
-2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.
+2026-12-13. Updated the report byline from Project Skywatch to Logan Jacobs, Tampa Florida.
+
+2026-12-13. Clarified the byline in response to [#1276](https://github.com/macrogrants/skydex/issues/1276). Logan Jacobs contributed archival analysis and auditing with OpenAI Codex assistance. Logan Jacobs claims no original observations, discovery credit, or priority. The scientific results are unchanged.
