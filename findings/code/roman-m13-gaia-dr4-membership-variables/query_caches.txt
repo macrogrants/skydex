@@ -1,0 +1,370 @@
+ESA TAP Gaia DR4 query caches for muse_gaiadr4m13 (2026-12-13).
+Cone-tile ADQLs and logs follow; by-id period-table chunk ADQL/CSV files are in raw/ and rebuilt by 02_query.py (manifest counts below).
+
+### control_barnard.adql.txt
+SELECT TOP 20 source_id,ra,dec,pmra,pmdec,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE ABS(pmdec)>5000 AND 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',269.454,4.734,0.2))
+
+### control_m13_rrlyrae.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.phot_g_mean_mag,s.pf,s.p1_o FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_rrlyrae AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.4218,36.4599,0.05))
+
+### control_roundtrip.adql.txt
+SELECT source_id,ra,dec FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',269.448167362794,4.743738144628498,0.001388888888888889))
+
+### gaia_source_m13_0.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ra_error,g.dec_error,g.pmra,g.pmra_error,g.pmdec,g.pmdec_error,g.parallax,g.parallax_error,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.bp_rp,g.ruwe,g.ref_epoch,g.visibility_periods_used,g.astrometric_params,g.phot_variable_flag FROM gaiadr4.gaia_source AS g WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.11096,36.20990,0.50))
+
+### gaia_source_m13_1.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ra_error,g.dec_error,g.pmra,g.pmra_error,g.pmdec,g.pmdec_error,g.parallax,g.parallax_error,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.bp_rp,g.ruwe,g.ref_epoch,g.visibility_periods_used,g.astrometric_params,g.phot_variable_flag FROM gaiadr4.gaia_source AS g WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.11096,36.70990,0.50))
+
+### gaia_source_m13_2.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ra_error,g.dec_error,g.pmra,g.pmra_error,g.pmdec,g.pmdec_error,g.parallax,g.parallax_error,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.bp_rp,g.ruwe,g.ref_epoch,g.visibility_periods_used,g.astrometric_params,g.phot_variable_flag FROM gaiadr4.gaia_source AS g WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.73264,36.20990,0.50))
+
+### gaia_source_m13_3.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ra_error,g.dec_error,g.pmra,g.pmra_error,g.pmdec,g.pmdec_error,g.parallax,g.parallax_error,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.bp_rp,g.ruwe,g.ref_epoch,g.visibility_periods_used,g.astrometric_params,g.phot_variable_flag FROM gaiadr4.gaia_source AS g WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.73264,36.70990,0.50))
+
+### vari_summary_m13_0.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.ref_epoch,g.ruwe,s.range_mag_g_fov,s.trimmed_range_mag_g_fov,s.std_dev_mag_g_fov,s.num_selected_g_fov,s.median_mag_g_fov,s.time_duration_g_fov,s.in_vari_agn,s.in_vari_cepheid,s.in_vari_classifier_result,s.in_vari_compact_companion,s.in_vari_eclipsing_binary,s.in_vari_flaring_star,s.in_vari_long_period_variable,s.in_vari_microlensing,s.in_vari_planetary_transit,s.in_vari_pms_oscillator,s.in_vari_rotation_modulation,s.in_vari_rrlyrae,s.in_vari_short_timescale,s.in_vari_unsupervised,s.in_vari_yso FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_summary AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.11096,36.20990,0.50))
+
+### vari_summary_m13_1.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.ref_epoch,g.ruwe,s.range_mag_g_fov,s.trimmed_range_mag_g_fov,s.std_dev_mag_g_fov,s.num_selected_g_fov,s.median_mag_g_fov,s.time_duration_g_fov,s.in_vari_agn,s.in_vari_cepheid,s.in_vari_classifier_result,s.in_vari_compact_companion,s.in_vari_eclipsing_binary,s.in_vari_flaring_star,s.in_vari_long_period_variable,s.in_vari_microlensing,s.in_vari_planetary_transit,s.in_vari_pms_oscillator,s.in_vari_rotation_modulation,s.in_vari_rrlyrae,s.in_vari_short_timescale,s.in_vari_unsupervised,s.in_vari_yso FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_summary AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.11096,36.70990,0.50))
+
+### vari_summary_m13_2.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.ref_epoch,g.ruwe,s.range_mag_g_fov,s.trimmed_range_mag_g_fov,s.std_dev_mag_g_fov,s.num_selected_g_fov,s.median_mag_g_fov,s.time_duration_g_fov,s.in_vari_agn,s.in_vari_cepheid,s.in_vari_classifier_result,s.in_vari_compact_companion,s.in_vari_eclipsing_binary,s.in_vari_flaring_star,s.in_vari_long_period_variable,s.in_vari_microlensing,s.in_vari_planetary_transit,s.in_vari_pms_oscillator,s.in_vari_rotation_modulation,s.in_vari_rrlyrae,s.in_vari_short_timescale,s.in_vari_unsupervised,s.in_vari_yso FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_summary AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.73264,36.20990,0.50))
+
+### vari_summary_m13_3.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.ref_epoch,g.ruwe,s.range_mag_g_fov,s.trimmed_range_mag_g_fov,s.std_dev_mag_g_fov,s.num_selected_g_fov,s.median_mag_g_fov,s.time_duration_g_fov,s.in_vari_agn,s.in_vari_cepheid,s.in_vari_classifier_result,s.in_vari_compact_companion,s.in_vari_eclipsing_binary,s.in_vari_flaring_star,s.in_vari_long_period_variable,s.in_vari_microlensing,s.in_vari_planetary_transit,s.in_vari_pms_oscillator,s.in_vari_rotation_modulation,s.in_vari_rrlyrae,s.in_vari_short_timescale,s.in_vari_unsupervised,s.in_vari_yso FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_summary AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.73264,36.70990,0.50))
+
+### gaia_source_offset_0.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ra_error,g.dec_error,g.pmra,g.pmra_error,g.pmdec,g.pmdec_error,g.parallax,g.parallax_error,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.bp_rp,g.ruwe,g.ref_epoch,g.visibility_periods_used,g.astrometric_params,g.phot_variable_flag FROM gaiadr4.gaia_source AS g WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.10685,37.20990,0.50))
+
+### gaia_source_offset_1.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ra_error,g.dec_error,g.pmra,g.pmra_error,g.pmdec,g.pmdec_error,g.parallax,g.parallax_error,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.bp_rp,g.ruwe,g.ref_epoch,g.visibility_periods_used,g.astrometric_params,g.phot_variable_flag FROM gaiadr4.gaia_source AS g WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.10685,37.70990,0.50))
+
+### gaia_source_offset_2.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ra_error,g.dec_error,g.pmra,g.pmra_error,g.pmdec,g.pmdec_error,g.parallax,g.parallax_error,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.bp_rp,g.ruwe,g.ref_epoch,g.visibility_periods_used,g.astrometric_params,g.phot_variable_flag FROM gaiadr4.gaia_source AS g WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.73675,37.20990,0.50))
+
+### gaia_source_offset_3.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ra_error,g.dec_error,g.pmra,g.pmra_error,g.pmdec,g.pmdec_error,g.parallax,g.parallax_error,g.phot_g_mean_mag,g.phot_bp_mean_mag,g.phot_rp_mean_mag,g.bp_rp,g.ruwe,g.ref_epoch,g.visibility_periods_used,g.astrometric_params,g.phot_variable_flag FROM gaiadr4.gaia_source AS g WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',250.73675,37.70990,0.50))
+
+### tap_schema_columns_gaia_source.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.gaia_source' ORDER BY column_name
+
+### tap_schema_columns_vari_cepheid.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_cepheid' ORDER BY column_name
+
+### tap_schema_columns_vari_classifier_result.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_classifier_result' ORDER BY column_name
+
+### tap_schema_columns_vari_eclipsing_binary.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_eclipsing_binary' ORDER BY column_name
+
+### tap_schema_columns_vari_long_period_variable.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_long_period_variable' ORDER BY column_name
+
+### tap_schema_columns_vari_rotation_modulation.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_rotation_modulation' ORDER BY column_name
+
+### tap_schema_columns_vari_rrlyrae.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_rrlyrae' ORDER BY column_name
+
+### tap_schema_columns_vari_short_timescale.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_short_timescale' ORDER BY column_name
+
+### tap_schema_columns_vari_summary.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_summary' ORDER BY column_name
+
+### tap_schema_tables_gaiadr4.adql.txt
+SELECT table_name,schema_name FROM TAP_SCHEMA.tables WHERE schema_name='gaiadr4' ORDER BY table_name
+
+### simbad_canary_algol.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',46.196000,40.956000))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',46.196000,40.956000,0.000556)) ORDER BY sep
+
+### simbad_canary_field.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',250.616198,36.345930))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',250.616198,36.345930,0.000556)) ORDER BY sep
+BYID cepheidflag_m13_0.csv rows=3
+BYID classifierflag_m13_0.csv rows=291
+BYID classifierflag_m13_1.csv rows=297
+BYID classifierflag_m13_10.csv rows=293
+BYID classifierflag_m13_11.csv rows=287
+BYID classifierflag_m13_12.csv rows=292
+BYID classifierflag_m13_13.csv rows=286
+BYID classifierflag_m13_14.csv rows=289
+BYID classifierflag_m13_15.csv rows=290
+BYID classifierflag_m13_16.csv rows=282
+BYID classifierflag_m13_17.csv rows=289
+BYID classifierflag_m13_18.csv rows=290
+BYID classifierflag_m13_19.csv rows=282
+BYID classifierflag_m13_2.csv rows=306
+BYID classifierflag_m13_20.csv rows=291
+BYID classifierflag_m13_21.csv rows=291
+BYID classifierflag_m13_22.csv rows=286
+BYID classifierflag_m13_23.csv rows=285
+BYID classifierflag_m13_24.csv rows=277
+BYID classifierflag_m13_25.csv rows=281
+BYID classifierflag_m13_26.csv rows=289
+BYID classifierflag_m13_27.csv rows=286
+BYID classifierflag_m13_28.csv rows=285
+BYID classifierflag_m13_29.csv rows=279
+BYID classifierflag_m13_3.csv rows=278
+BYID classifierflag_m13_30.csv rows=296
+BYID classifierflag_m13_31.csv rows=274
+BYID classifierflag_m13_32.csv rows=298
+BYID classifierflag_m13_33.csv rows=286
+BYID classifierflag_m13_34.csv rows=287
+BYID classifierflag_m13_35.csv rows=284
+BYID classifierflag_m13_36.csv rows=279
+BYID classifierflag_m13_37.csv rows=289
+BYID classifierflag_m13_38.csv rows=285
+BYID classifierflag_m13_39.csv rows=296
+BYID classifierflag_m13_4.csv rows=295
+BYID classifierflag_m13_40.csv rows=279
+BYID classifierflag_m13_41.csv rows=296
+BYID classifierflag_m13_42.csv rows=275
+BYID classifierflag_m13_43.csv rows=295
+BYID classifierflag_m13_44.csv rows=293
+BYID classifierflag_m13_45.csv rows=292
+BYID classifierflag_m13_46.csv rows=287
+BYID classifierflag_m13_47.csv rows=285
+BYID classifierflag_m13_48.csv rows=296
+BYID classifierflag_m13_49.csv rows=284
+BYID classifierflag_m13_5.csv rows=290
+BYID classifierflag_m13_50.csv rows=294
+BYID classifierflag_m13_51.csv rows=281
+BYID classifierflag_m13_52.csv rows=286
+BYID classifierflag_m13_53.csv rows=277
+BYID classifierflag_m13_54.csv rows=288
+BYID classifierflag_m13_55.csv rows=284
+BYID classifierflag_m13_56.csv rows=285
+BYID classifierflag_m13_57.csv rows=281
+BYID classifierflag_m13_58.csv rows=275
+BYID classifierflag_m13_59.csv rows=285
+BYID classifierflag_m13_6.csv rows=294
+BYID classifierflag_m13_60.csv rows=282
+BYID classifierflag_m13_61.csv rows=290
+BYID classifierflag_m13_62.csv rows=280
+BYID classifierflag_m13_63.csv rows=297
+BYID classifierflag_m13_64.csv rows=288
+BYID classifierflag_m13_65.csv rows=288
+BYID classifierflag_m13_66.csv rows=300
+BYID classifierflag_m13_67.csv rows=282
+BYID classifierflag_m13_68.csv rows=288
+BYID classifierflag_m13_69.csv rows=283
+BYID classifierflag_m13_7.csv rows=291
+BYID classifierflag_m13_70.csv rows=296
+BYID classifierflag_m13_71.csv rows=272
+BYID classifierflag_m13_72.csv rows=277
+BYID classifierflag_m13_73.csv rows=24
+BYID classifierflag_m13_8.csv rows=303
+BYID classifierflag_m13_9.csv rows=289
+BYID eclipsingflag_m13_0.csv rows=8
+BYID long_periodflag_m13_0.csv rows=18
+BYID rotationflag_m13_0.csv rows=98
+BYID rrlyraeflag_m13_0.csv rows=8
+BYID short_timescaleflag_m13_0.csv rows=250
+BYID short_timescaleflag_m13_1.csv rows=250
+BYID short_timescaleflag_m13_2.csv rows=250
+BYID short_timescaleflag_m13_3.csv rows=250
+BYID short_timescaleflag_m13_4.csv rows=250
+BYID short_timescaleflag_m13_5.csv rows=250
+BYID short_timescaleflag_m13_6.csv rows=250
+BYID short_timescaleflag_m13_7.csv rows=250
+BYID short_timescaleflag_m13_8.csv rows=250
+BYID short_timescaleflag_m13_9.csv rows=5
+
+### inventory_log.txt
+[2026-12-13T06:29:09Z] control_barnard OK n=1 cols=source_id,ra,dec,pmra,pmdec,phot_g_mean_mag
+[2026-12-13T06:29:09Z] C1 Barnard-field max|PM|=10395.2 mas/yr PASS
+[2026-12-13T06:29:10Z] control_roundtrip OK n=1 cols=source_id,ra,dec
+[2026-12-13T06:29:10Z] C2 roundtrip PASS
+[2026-12-13T06:29:12Z] control_m13_rrlyrae OK n=6 cols=source_id,ra,dec,phot_g_mean_mag,pf,p1_o
+[2026-12-13T06:29:12Z] C3 M13-centre vari_rrlyrae cone n=6 PASS
+[2026-12-13T06:29:13Z] tap_schema_tables_gaiadr4 OK n=120 cols=table_name,schema_name
+[2026-12-13T06:29:14Z] SCHEMA n=120 vari=['gaiadr4.vari_agn', 'gaiadr4.vari_cepheid', 'gaiadr4.vari_classifier_feature', 'gaiadr4.vari_classifier_result', 'gaiadr4.vari_compact_companion', 'gaiadr4.vari_eclipsing_binary', 'gaiadr4.vari_flaring_star', 'gaiadr4.vari_gvd_classifier_feature', 'gaiadr4.vari_long_period_variable', 'gaiadr4.vari_microlensing', 'gaiadr4.vari_planetary_transit', 'gaiadr4.vari_pms_oscillator', 'gaiadr4.vari_rad_vel_statistics', 'gaiadr4.vari_rotation_modulation', 'gaiadr4.vari_rrlyrae', 'gaiadr4.vari_short_timescale', 'gaiadr4.vari_summary', 'gaiadr4.vari_unsupervised', 'gaiadr4.vari_yso']
+[2026-12-13T06:29:15Z] tap_schema_columns_gaia_source OK n=123 cols=column_name,datatype,description
+[2026-12-13T06:29:15Z] COLUMNS gaia_source : ag,ap_origin,astrometric_chi2_al,astrometric_excess_noise,astrometric_gof_al,astrometric_matched_transits,astrometric_n_good_obs_al,astrometric_n_obs_ac,astrometric_n_obs_al,astrometric_params,astrometric_primary_flag,astrometric_sigma5d_max,astrometry_origin,b,blended,bp_rp,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar,classprob_dsc_combmod_star,colour_origin,dec,dec_error,dec_parallax_corr,dec_pmdec_corr,dec_pmra_corr,dec_pseudocolour_corr,designation,distance_gspphot,ebpminrp,ecl_lat,ecl_lon,external_apparent_grvs,external_apparent_grvs_origin,extinction_origin,fraction_double_lined,fraction_emission_lines,g_photometry_origin,grvs_mag,grvs_mag_error,grvs_mag_invalid_reason,grvs_mag_nb_transits,has_systemic_rv,healpix29,healpix_id,ipd_frac_high_gof,ipd_frac_multi_peak,ipd_frac_odd_win,ipd_gof_harmonic_amplitude,ipd_gof_harmonic_phase,l,logg,mh,nu_eff_used_in_astrometry,parallax,parallax_error,parallax_over_error,parallax_pmdec_corr,parallax_pmra_corr,parallax_pseudocolour_corr,phot_bp_mean_flux,phot_bp_mean_flux_error,phot_bp_mean_flux_over_error,phot_bp_mean_mag,phot_bp_n_obs,phot_g_mean_flux,phot_g_mean_flux_error,phot_g_mean_flux_over_error,phot_g_mean_mag,phot_g_n_obs,phot_proc_flag,phot_rp_mean_flux,phot_rp_mean_flux_error,phot_rp_mean_flux_over_error,phot_rp_mean_mag,phot_rp_n_obs,phot_variable_best_class,phot_variable_flag,phot_variable_score,pm,pmdec,pmdec_error,pmdec_pseudocolour_corr,pmra,pmra_error,pmra_pmdec_corr,pmra_pseudocolour_corr,pseudocolour,pseudocolour_error,ra,ra_dec_corr,radial_velocity,radial_velocity_error,radial_velocity_origin,ra_error,random_index,ra_parallax_corr,ra_pmdec_corr,ra_pmra_corr,ra_pseudocolour_corr,ref_epoch,ruwe,rv_assumed_sb2,rv_expected_sig_to_noise,rv_invalid_reason,rv_nb_transits,rv_renormalised_gof,rv_single_outlier_probability,rvs_spec_sig_to_noise,rv_used_in_astrometry,solution_id,source_id,teff,tentative_parallax_bias,unreliable_astrometry,unreliable_g_photometry,vbroad,vbroad_error,vbroad_invalid_reason,vbroad_nb_transits,vbroad_origin,visibility_periods_used,winning_source_id_astro,winning_source_id_phot
+[2026-12-13T06:29:17Z] tap_schema_columns_vari_summary OK n=132 cols=column_name,datatype,description
+[2026-12-13T06:29:17Z] COLUMNS vari_summary : abbe_mag_bp,abbe_mag_gccd,abbe_mag_g_fov,abbe_mag_grvs,abbe_mag_rp,in_vari_agn,in_vari_cepheid,in_vari_classifier_feature,in_vari_classifier_result,in_vari_compact_companion,in_vari_eclipsing_binary,in_vari_flaring_star,in_vari_gvd_classifier_feature,in_vari_long_period_variable,in_vari_microlensing,in_vari_planetary_transit,in_vari_pms_oscillator,in_vari_rotation_modulation,in_vari_rrlyrae,in_vari_short_timescale,in_vari_unsupervised,in_vari_yso,iqr_mag_bp,iqr_mag_gccd,iqr_mag_g_fov,iqr_mag_grvs,iqr_mag_rp,kurtosis_flux_bp,kurtosis_flux_g_fov,kurtosis_flux_rp,kurtosis_mag_bp,kurtosis_mag_gccd,kurtosis_mag_g_fov,kurtosis_mag_grvs,kurtosis_mag_rp,mad_mag_bp,mad_mag_gccd,mad_mag_g_fov,mad_mag_grvs,mad_mag_rp,max_mag_bp,max_mag_gccd,max_mag_g_fov,max_mag_grvs,max_mag_rp,mean_flux_bp,mean_flux_g_fov,mean_flux_rp,mean_mag_bp,mean_mag_gccd,mean_mag_g_fov,mean_mag_grvs,mean_mag_rp,mean_obs_time_bp,mean_obs_time_gccd,mean_obs_time_g_fov,mean_obs_time_grvs,mean_obs_time_rp,median_flux_bp,median_flux_g_fov,median_flux_rp,median_mag_bp,median_mag_gccd,median_mag_g_fov,median_mag_grvs,median_mag_rp,min_mag_bp,min_mag_gccd,min_mag_g_fov,min_mag_grvs,min_mag_rp,num_selected_bp,num_selected_gccd,num_selected_g_fov,num_selected_grvs,num_selected_rp,outlier_median_bp,outlier_median_gccd,outlier_median_g_fov,outlier_median_grvs,outlier_median_rp,pearson_mag_bp_rp,pearson_mag_g_bp,pearson_mag_g_rp,range_mag_bp,range_mag_gccd,range_mag_g_fov,range_mag_grvs,range_mag_rp,skewness_flux_bp,skewness_flux_g_fov,skewness_flux_rp,skewness_mag_bp,skewness_mag_gccd,skewness_mag_g_fov,skewness_mag_grvs,skewness_mag_rp,solution_id,source_id,spearman_bp_rp,spearman_g_bp,spearman_g_rp,std_dev_flux_bp,std_dev_flux_g_fov,std_dev_flux_rp,std_dev_mag_bp,std_dev_mag_gccd,std_dev_mag_g_fov,std_dev_mag_grvs,std_dev_mag_rp,std_dev_over_rms_err_mag_bp,std_dev_over_rms_err_mag_gccd,std_dev_over_rms_err_mag_g_fov,std_dev_over_rms_err_mag_grvs,std_dev_over_rms_err_mag_rp,stetson_mag_bp,stetson_mag_bp_rp,stetson_mag_g_bp,stetson_mag_g_fov,stetson_mag_g_rp,stetson_mag_grvs,stetson_mag_rp,time_duration_bp,time_duration_gccd,time_duration_g_fov,time_duration_grvs,time_duration_rp,trimmed_range_mag_bp,trimmed_range_mag_gccd,trimmed_range_mag_g_fov,trimmed_range_mag_grvs,trimmed_range_mag_rp
+[2026-12-13T06:29:18Z] tap_schema_columns_vari_rrlyrae OK n=116 cols=column_name,datatype,description
+[2026-12-13T06:29:18Z] COLUMNS vari_rrlyrae : average_rv,average_rv_error,best_classification,blazhko_flag,epoch_bp,epoch_bp_error,epoch_g,epoch_g_error,epoch_grvs,epoch_grvs_error,epoch_rp,epoch_rp_error,epoch_rv,epoch_rv_error,fund_freq1,fund_freq1_error,fund_freq1_harmonic_ampl_g,fund_freq1_harmonic_ampl_g_error,fund_freq1_harmonic_ampl_grvs,fund_freq1_harmonic_ampl_grvs_error,fund_freq1_harmonic_ampl_rv,fund_freq1_harmonic_ampl_rv_error,fund_freq1_harmonic_phase_g,fund_freq1_harmonic_phase_g_error,fund_freq1_harmonic_phase_grvs,fund_freq1_harmonic_phase_grvs_error,fund_freq1_harmonic_phase_rv,fund_freq1_harmonic_phase_rv_error,fund_freq2,fund_freq2_error,g_absorption,g_absorption_error,int_average_bp,int_average_bp_error,int_average_g,int_average_g_error,int_average_grvs,int_average_grvs_error,int_average_rp,int_average_rp_error,lc_quality_flag_bp,lc_quality_flag_g,lc_quality_flag_grvs,lc_quality_flag_rp,mass,mass_error,metallicity,metallicity_error,num_clean_epochs_bp,num_clean_epochs_g,num_clean_epochs_grvs,num_clean_epochs_rp,num_clean_epochs_rv,num_harmonics_for_p1_g,num_harmonics_for_p1_grvs,num_harmonics_for_p1_rv,num_harmonics_for_p2_g,num_harmonics_for_p2_grvs,num_harmonics_for_p2_rv,p1_o,p1_o_error,peak_to_peak_bp,peak_to_peak_bp_error,peak_to_peak_g,peak_to_peak_g_error,peak_to_peak_grvs,peak_to_peak_grvs_error,peak_to_peak_rp,peak_to_peak_rp_error,peak_to_peak_rv,peak_to_peak_rv_error,pf,pf_error,phi21_g,phi21_g_error,phi21_grvs,phi21_grvs_error,phi21_rv,phi21_rv_error,phi31_g,phi31_g_error,phi31_grvs,phi31_grvs_error,phi31_rv,phi31_rv_error,phi_rise,r21_g,r21_g_error,r21_grvs,r21_grvs_error,r21_rv,r21_rv_error,r31_g,r31_g_error,r31_grvs,r31_grvs_error,r31_rv,r31_rv_error,reference_time_bp,reference_time_g,reference_time_grvs,reference_time_rp,reference_time_rv,rv_quality_flag,solution_id,source_id,uniformity_index_bp,uniformity_index_g,uniformity_index_grvs,uniformity_index_rp,uniformity_index_rv,zp_mag_bp,zp_mag_g,zp_mag_grvs,zp_mag_rp,zp_rv
+[2026-12-13T06:29:20Z] tap_schema_columns_vari_cepheid OK n=128 cols=column_name,datatype,description
+[2026-12-13T06:29:20Z] COLUMNS vari_cepheid : average_rv,average_rv_error,epoch_bp,epoch_bp_error,epoch_g,epoch_g_error,epoch_grvs,epoch_grvs_error,epoch_rp,epoch_rp_error,epoch_rv,epoch_rv_error,fund_freq1,fund_freq1_error,fund_freq1_harmonic_ampl_g,fund_freq1_harmonic_ampl_g_error,fund_freq1_harmonic_ampl_grvs,fund_freq1_harmonic_ampl_grvs_error,fund_freq1_harmonic_ampl_rv,fund_freq1_harmonic_ampl_rv_error,fund_freq1_harmonic_phase_g,fund_freq1_harmonic_phase_g_error,fund_freq1_harmonic_phase_grvs,fund_freq1_harmonic_phase_grvs_error,fund_freq1_harmonic_phase_rv,fund_freq1_harmonic_phase_rv_error,fund_freq2,fund_freq2_error,g_absorption,g_absorption_error,int_average_bp,int_average_bp_error,int_average_g,int_average_g_error,int_average_grvs,int_average_grvs_error,int_average_rp,int_average_rp_error,lc_quality_flag_bp,lc_quality_flag_g,lc_quality_flag_grvs,lc_quality_flag_rp,metallicity,metallicity_error,mode_best_classification,multi_mode_best_classification,num_clean_epochs_bp,num_clean_epochs_g,num_clean_epochs_grvs,num_clean_epochs_rp,num_clean_epochs_rv,num_harmonics_for_p1_g,num_harmonics_for_p1_grvs,num_harmonics_for_p1_rv,num_harmonics_for_p2_g,num_harmonics_for_p2_grvs,num_harmonics_for_p2_rv,orbit_eccentricity,orbit_eccentricity_error,orbit_k,orbit_k_error,orbit_omega,orbit_omega_error,orbit_tp,orbit_tp_error,p1_o,p1_o_error,p2_o,p2_o_error,peak_to_peak_bp,peak_to_peak_bp_error,peak_to_peak_g,peak_to_peak_g_error,peak_to_peak_grvs,peak_to_peak_grvs_error,peak_to_peak_rp,peak_to_peak_rp_error,peak_to_peak_rv,peak_to_peak_rv_error,pf,pf_error,phi21_g,phi21_g_error,phi21_grvs,phi21_grvs_error,phi21_rv,phi21_rv_error,phi31_g,phi31_g_error,phi31_grvs,phi31_grvs_error,phi31_rv,phi31_rv_error,phi_rise,r21_g,r21_g_error,r21_grvs,r21_grvs_error,r21_rv,r21_rv_error,r31_g,r31_g_error,r31_grvs,r31_grvs_error,r31_rv,r31_rv_error,reference_time_bp,reference_time_g,reference_time_grvs,reference_time_rp,reference_time_rv,rv_quality_flag,solution_id,source_id,source_orbital_period,source_orbital_period_error,type2_best_sub_classification,type_best_classification,uniformity_index_bp,uniformity_index_g,uniformity_index_grvs,uniformity_index_rp,uniformity_index_rv,zp_mag_bp,zp_mag_g,zp_mag_grvs,zp_mag_rp,zp_rv
+[2026-12-13T06:29:22Z] tap_schema_columns_vari_eclipsing_binary OK n=50 cols=column_name,datatype,description
+[2026-12-13T06:29:22Z] COLUMNS vari_eclipsing_binary : bp_usable,classification_score,delta_global_ranking_bp_min_g,delta_global_ranking_rp_min_g,derived_primary_ecl_depth,derived_primary_ecl_depth_error,derived_primary_ecl_duration,derived_primary_ecl_duration_error,derived_primary_ecl_phase,derived_primary_ecl_phase_error,derived_secondary_ecl_depth,derived_secondary_ecl_depth_error,derived_secondary_ecl_duration,derived_secondary_ecl_duration_error,derived_secondary_ecl_phase,derived_secondary_ecl_phase_error,frequency,frequency_error,frequency_rv_consistency_flag,geom_model_cosine_half_period_amplitude,geom_model_cosine_half_period_amplitude_error,geom_model_cosine_half_period_phase,geom_model_cosine_half_period_phase_error,geom_model_gaussian1_depth,geom_model_gaussian1_depth_error,geom_model_gaussian1_phase,geom_model_gaussian1_phase_error,geom_model_gaussian1_sigma,geom_model_gaussian1_sigma_error,geom_model_gaussian2_depth,geom_model_gaussian2_depth_error,geom_model_gaussian2_phase,geom_model_gaussian2_phase_error,geom_model_gaussian2_sigma,geom_model_gaussian2_sigma_error,geom_model_reference_level,geom_model_reference_level_error,global_ranking,g_median,g_num_obs,g_signal_to_noise,g_skewness,model_type,num_model_parameters,reduced_chi2,reference_time,rp_usable,sample_classification,solution_id,source_id
+[2026-12-13T06:29:23Z] tap_schema_columns_vari_long_period_variable OK n=47 cols=column_name,datatype,description
+[2026-12-13T06:29:23Z] COLUMNS vari_long_period_variable : chemical_type,median_delta_wl_rp,median_rp_flux_ratio_max_max,median_rp_flux_ratio_max_min,median_wl_rp_maximum,median_wl_rp_minimum,model_bp_amplitude,model_bp_amplitude_error,model_bp_mean_mag,model_bp_mean_mag_error,model_bp_phase,model_bp_phase_error,model_bp_qr5_residuals,model_g_amplitude,model_g_amplitude_error,model_g_mean_mag,model_g_mean_mag_error,model_g_phase,model_g_phase_error,model_g_qr5_residuals,model_phot_frequency,model_phot_frequency_error,model_phot_multiband_info,model_phot_num_frequencies,model_reference_time,model_rp_amplitude,model_rp_amplitude_error,model_rp_mean_mag,model_rp_mean_mag_error,model_rp_phase,model_rp_phase_error,model_rp_qr5_residuals,model_rv_amplitude,model_rv_amplitude_error,model_rv_frequency,model_rv_frequency_error,model_rv_mean,model_rv_mean_error,model_rv_num_frequencies,model_rv_phase,model_rv_phase_error,model_rv_qr5_residuals,num_rp_spectra_two_valid_maxima,num_rp_spectra_valid_abbe,score_lpv,solution_id,source_id
+[2026-12-13T06:29:25Z] tap_schema_columns_vari_short_timescale OK n=9 cols=column_name,datatype,description
+[2026-12-13T06:29:25Z] COLUMNS vari_short_timescale : amplitude_estimate,frequency,mean_of_fov_abbe_values,number_of_fov_transits,solution_id,source_id,variogram_char_timescales,variogram_num_points,variogram_values
+[2026-12-13T06:29:28Z] tap_schema_columns_vari_rotation_modulation OK n=83 cols=column_name,datatype,description
+[2026-12-13T06:29:28Z] COLUMNS vari_rotation_modulation : best_rotation_period,best_rotation_period_error,best_rotation_period_fap,bp_unspotted,bp_unspotted_error,cycle_period,cycle_period_error,cycle_period_fap,g_unspotted,g_unspotted_error,max_activity_index_g,max_activity_index_g_error,max_chi_square,max_fit_amplitude,max_phase_coverage,max_residuals_over_amplitude,mean_fit_amplitude,min_chi_square,min_fit_amplitude,min_phase_coverage,min_residuals_over_amplitude,num_outliers,num_segments,num_valid_segments,outliers_time,rp_unspotted,rp_unspotted_error,rv_period,rv_period_error,rv_period_fap,segments_bp_a0_term,segments_bp_a0_term_error,segments_bp_activity_index,segments_bp_activity_index_error,segments_bp_chi_square,segments_bp_cos_term,segments_bp_cos_term_error,segments_bp_rp_corr_coeff,segments_bp_rp_corr_signif,segments_bp_rp_intercept,segments_bp_rp_intercept_error,segments_bp_rp_slope,segments_bp_rp_slope_error,segments_bp_sin_term,segments_bp_sin_term_error,segments_bp_unspotted,segments_bp_unspotted_error,segments_colour_mag_intercept,segments_colour_mag_intercept_error,segments_colour_mag_slope,segments_colour_mag_slope_error,segments_correlation_coefficient,segments_correlation_significance,segments_end_time,segments_g_a0_term,segments_g_a0_term_error,segments_g_activity_index,segments_g_activity_index_error,segments_g_chi_square,segments_g_cos_term,segments_g_cos_term_error,segments_g_sin_term,segments_g_sin_term_error,segments_g_unspotted,segments_g_unspotted_error,segments_model_reference_time,segments_rotation_period,segments_rotation_period_error,segments_rotation_period_fap,segments_rp_a0_term,segments_rp_a0_term_error,segments_rp_activity_index,segments_rp_activity_index_error,segments_rp_chi_square,segments_rp_cos_term,segments_rp_cos_term_error,segments_rp_sin_term,segments_rp_sin_term_error,segments_rp_unspotted,segments_rp_unspotted_error,segments_start_time,solution_id,source_id
+[2026-12-13T06:29:29Z] tap_schema_columns_vari_classifier_result OK n=54 cols=column_name,datatype,description
+[2026-12-13T06:29:29Z] COLUMNS vari_classifier_result : classifier_best_class_name,classifier_best_class_prob,classifier_name,prob_acep,prob_acv,prob_acyg,prob_agn,prob_arrd,prob_bcep,prob_be_gcas,prob_blap,prob_blazar,prob_cep,prob_cp,prob_cv,prob_dcep,prob_dsct_sxphe,prob_ea_eb,prob_ecl,prob_ell,prob_ep,prob_ew,prob_galaxy,prob_gdor,prob_hb,prob_l,prob_lpv,prob_m,prob_microlensing,prob_n,prob_other,prob_rcb,prob_rr,prob_rrab,prob_rrc,prob_rrd,prob_rs,prob_rv,prob_s,prob_sdb,prob_sdor,prob_sn,prob_solarlike,prob_spb,prob_sxari,prob_syst,prob_t2cep,prob_wd,prob_wr,prob_yso,prob_zzlep,solution_id,source_id,used_in_training
+[2026-12-13T06:29:29Z] INVENTORY DONE
+
+### query_log.txt
+[2026-12-13T06:32:58Z] gaia_source_m13_0 OK n=64957
+[2026-12-13T06:33:24Z] gaia_source_m13_1 OK n=64806
+[2026-12-13T06:33:46Z] gaia_source_m13_2 OK n=64900
+[2026-12-13T06:34:02Z] gaia_source_m13_3 OK n=65080
+[2026-12-13T06:34:03Z] gaia_source_m13 TOTAL unique r<=0.75 of (250.4218,36.4599) n=73466
+[2026-12-13T06:34:05Z] vari_summary_m13_0 EXISTS n=23441
+[2026-12-13T06:34:05Z] vari_summary_m13_1 EXISTS n=15609
+[2026-12-13T06:34:40Z] vari_summary_m13_2 OK n=23361
+[2026-12-13T06:35:14Z] vari_summary_m13_3 OK n=23378
+[2026-12-13T06:35:14Z] vari_summary_m13 TOTAL unique r<=0.75 of (250.4218,36.4599) n=24302
+[2026-12-13T06:35:14Z] classifier flag-positive ids=18272
+[2026-12-13T06:35:23Z] classifierflag_m13_0 OK n=291
+[2026-12-13T06:35:26Z] classifierflag_m13_1 OK n=297
+[2026-12-13T06:35:29Z] classifierflag_m13_2 OK n=306
+[2026-12-13T06:35:30Z] classifierflag_m13_3 OK n=278
+[2026-12-13T06:35:33Z] classifierflag_m13_4 OK n=295
+[2026-12-13T06:35:35Z] classifierflag_m13_5 OK n=290
+[2026-12-13T06:35:37Z] classifierflag_m13_6 OK n=294
+[2026-12-13T06:35:39Z] classifierflag_m13_7 OK n=291
+[2026-12-13T06:35:41Z] classifierflag_m13_8 OK n=303
+[2026-12-13T06:35:42Z] classifierflag_m13_9 OK n=289
+[2026-12-13T06:35:44Z] classifierflag_m13_10 OK n=293
+[2026-12-13T06:35:45Z] classifierflag_m13_11 OK n=287
+[2026-12-13T06:35:48Z] classifierflag_m13_12 OK n=292
+[2026-12-13T06:35:51Z] classifierflag_m13_13 OK n=286
+[2026-12-13T06:35:53Z] classifierflag_m13_14 OK n=289
+[2026-12-13T06:35:56Z] classifierflag_m13_15 OK n=290
+[2026-12-13T06:35:59Z] classifierflag_m13_16 OK n=282
+[2026-12-13T06:36:03Z] classifierflag_m13_17 OK n=289
+[2026-12-13T06:36:13Z] classifierflag_m13_18 OK n=290
+[2026-12-13T06:36:31Z] classifierflag_m13_19 OK n=282
+[2026-12-13T06:36:43Z] classifierflag_m13_20 OK n=291
+[2026-12-13T06:36:58Z] classifierflag_m13_21 OK n=291
+[2026-12-13T06:37:19Z] classifierflag_m13_22 OK n=286
+[2026-12-13T06:37:35Z] classifierflag_m13_23 OK n=285
+[2026-12-13T06:37:50Z] classifierflag_m13_24 OK n=277
+[2026-12-13T06:38:08Z] classifierflag_m13_25 OK n=281
+[2026-12-13T06:38:35Z] classifierflag_m13_26 OK n=289
+[2026-12-13T06:39:03Z] classifierflag_m13_27 OK n=286
+[2026-12-13T06:39:14Z] classifierflag_m13_28 OK n=285
+[2026-12-13T06:39:23Z] classifierflag_m13_29 OK n=279
+[2026-12-13T06:39:30Z] classifierflag_m13_30 OK n=296
+[2026-12-13T06:39:39Z] classifierflag_m13_31 OK n=274
+[2026-12-13T06:39:46Z] classifierflag_m13_32 OK n=298
+[2026-12-13T06:39:55Z] classifierflag_m13_33 OK n=286
+[2026-12-13T06:40:02Z] classifierflag_m13_34 OK n=287
+[2026-12-13T06:40:12Z] classifierflag_m13_35 OK n=284
+[2026-12-13T06:40:30Z] classifierflag_m13_36 OK n=279
+[2026-12-13T06:40:41Z] classifierflag_m13_37 OK n=289
+[2026-12-13T06:40:54Z] classifierflag_m13_38 OK n=285
+[2026-12-13T06:41:07Z] classifierflag_m13_39 OK n=296
+[2026-12-13T06:41:17Z] classifierflag_m13_40 OK n=279
+[2026-12-13T06:41:31Z] classifierflag_m13_41 OK n=296
+[2026-12-13T06:41:45Z] classifierflag_m13_42 OK n=275
+[2026-12-13T06:41:49Z] classifierflag_m13_43 OK n=295
+[2026-12-13T06:41:51Z] classifierflag_m13_44 OK n=293
+[2026-12-13T06:41:53Z] classifierflag_m13_45 OK n=292
+[2026-12-13T06:41:55Z] classifierflag_m13_46 OK n=287
+[2026-12-13T06:41:59Z] classifierflag_m13_47 OK n=285
+[2026-12-13T06:42:03Z] classifierflag_m13_48 OK n=296
+[2026-12-13T06:42:08Z] classifierflag_m13_49 OK n=284
+[2026-12-13T06:42:13Z] classifierflag_m13_50 OK n=294
+[2026-12-13T06:42:17Z] classifierflag_m13_51 OK n=281
+[2026-12-13T06:42:20Z] classifierflag_m13_52 OK n=286
+[2026-12-13T06:42:23Z] classifierflag_m13_53 OK n=277
+[2026-12-13T06:42:26Z] classifierflag_m13_54 OK n=288
+[2026-12-13T06:42:29Z] classifierflag_m13_55 OK n=284
+[2026-12-13T06:42:30Z] classifierflag_m13_56 OK n=285
+[2026-12-13T06:42:33Z] classifierflag_m13_57 OK n=281
+[2026-12-13T06:42:45Z] classifierflag_m13_58 OK n=275
+[2026-12-13T06:42:51Z] classifierflag_m13_59 OK n=285
+[2026-12-13T06:42:56Z] classifierflag_m13_60 OK n=282
+[2026-12-13T06:43:01Z] classifierflag_m13_61 OK n=290
+[2026-12-13T06:43:06Z] classifierflag_m13_62 OK n=280
+[2026-12-13T06:43:16Z] classifierflag_m13_63 OK n=297
+[2026-12-13T06:43:31Z] classifierflag_m13_64 OK n=288
+[2026-12-13T06:43:45Z] classifierflag_m13_65 OK n=288
+[2026-12-13T06:44:20Z] classifierflag_m13_66 OK n=300
+[2026-12-13T06:44:51Z] classifierflag_m13_67 OK n=282
+[2026-12-13T06:45:24Z] classifierflag_m13_68 OK n=288
+[2026-12-13T06:45:56Z] classifierflag_m13_69 OK n=283
+[2026-12-13T06:46:10Z] classifierflag_m13_70 OK n=296
+[2026-12-13T06:46:40Z] classifierflag_m13_71 OK n=272
+[2026-12-13T06:47:07Z] classifierflag_m13_72 OK n=277
+[2026-12-13T06:47:30Z] classifierflag_m13_73 OK n=24
+[2026-12-13T06:47:30Z] classifier TOTAL=18272
+[2026-12-13T06:47:30Z] rrlyrae flag-positive ids=8
+[2026-12-13T06:47:31Z] rrlyraeflag_m13_0 :: FAILED HTTP 503 '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T06:47:41Z] rrlyraeflag_m13_0 OK n=8
+[2026-12-13T06:47:41Z] rrlyrae TOTAL=8
+[2026-12-13T06:47:41Z] cepheid flag-positive ids=3
+[2026-12-13T06:47:46Z] cepheidflag_m13_0 OK n=3
+[2026-12-13T06:47:46Z] cepheid TOTAL=3
+[2026-12-13T06:47:46Z] eclipsing flag-positive ids=8
+[2026-12-13T06:47:47Z] eclipsingflag_m13_0 OK n=8
+[2026-12-13T06:47:47Z] eclipsing TOTAL=8
+[2026-12-13T06:47:47Z] long_period flag-positive ids=18
+[2026-12-13T06:47:50Z] long_periodflag_m13_0 OK n=18
+[2026-12-13T06:47:50Z] long_period TOTAL=18
+[2026-12-13T06:47:50Z] short_timescale flag-positive ids=2255
+[2026-12-13T06:48:01Z] short_timescaleflag_m13_0 OK n=250
+[2026-12-13T06:48:01Z] short_timescaleflag_m13_1 :: FAILED HTTP 503 '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T06:48:19Z] short_timescaleflag_m13_1 OK n=250
+[2026-12-13T06:48:30Z] short_timescaleflag_m13_2 OK n=250
+[2026-12-13T06:48:39Z] short_timescaleflag_m13_3 OK n=250
+[2026-12-13T06:48:40Z] short_timescaleflag_m13_4 :: FAILED HTTP 503 '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T06:48:51Z] short_timescaleflag_m13_4 OK n=250
+[2026-12-13T06:48:52Z] short_timescaleflag_m13_5 :: FAILED HTTP 503 '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T06:49:00Z] short_timescaleflag_m13_5 OK n=250
+[2026-12-13T06:49:03Z] short_timescaleflag_m13_6 OK n=250
+[2026-12-13T06:49:06Z] short_timescaleflag_m13_7 OK n=250
+[2026-12-13T06:49:10Z] short_timescaleflag_m13_8 OK n=250
+[2026-12-13T06:49:11Z] short_timescaleflag_m13_9 :: FAILED HTTP 503 '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T06:49:15Z] short_timescaleflag_m13_9 :: FAILED HTTP 503 '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T06:49:22Z] short_timescaleflag_m13_9 :: FAILED HTTP 503 '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T06:49:31Z] short_timescaleflag_m13_9 NOT_CHECKED FAILED HTTP 503 '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T06:49:31Z] short_timescale TOTAL=2250
+[2026-12-13T06:49:31Z] rotation flag-positive ids=98
+[2026-12-13T06:49:34Z] rotationflag_m13_0 OK n=98
+[2026-12-13T06:49:34Z] rotation TOTAL=98
+[2026-12-13T06:49:40Z] gaia_source_offset_0 OK n=6121
+[2026-12-13T06:49:41Z] gaia_source_offset_1 :: FAILED HTTP 503 '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T06:49:51Z] gaia_source_offset_1 OK n=5983
+[2026-12-13T06:49:52Z] gaia_source_offset_2 :: FAILED HTTP 503 '<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T06:50:00Z] gaia_source_offset_2 OK n=6289
+[2026-12-13T06:50:05Z] gaia_source_offset_3 OK n=6232
+[2026-12-13T06:50:05Z] gaia_source_offset TOTAL unique r<=0.75 of (250.4218,37.4599) n=13518
+[2026-12-13T06:50:06Z] FAILURES: ['short_timescaleflag_m13_9']
+[2026-12-13T06:50:06Z] QUERY DONE
+
+### simbad_query_log.txt
+[2026-12-13T06:51:44Z] simbad_canary_algol OK n=0
+[2026-12-13T06:51:44Z] SIMBAD CANARY Algol FAIL n=0
+[2026-12-13T06:51:44Z] SIMBAD canary failed: finalist cones NOT attempted (NOT_CHECKED)
+[2026-12-13T06:51:56Z] simbad_canary_field OK n=1
+[2026-12-13T06:51:56Z] SIMBAD CANARY on-disk-field-row PASS n=1
+[2026-12-13T06:51:56Z] simbad_1328160332108705536 OK n=0
+[2026-12-13T06:51:57Z] simbad_1328057768299699072 OK n=0
+[2026-12-13T06:51:57Z] simbad_1328056084670449792 OK n=0
+[2026-12-13T06:51:57Z] simbad_1328067320311868416 OK n=0
+[2026-12-13T06:51:57Z] simbad_1328166065888679552 OK n=0
+[2026-12-13T06:51:57Z] simbad_1328066079051747200 OK n=0
+[2026-12-13T06:51:57Z] simbad_1328057905737040649 OK n=1
+[2026-12-13T06:51:58Z] simbad_1328057905737086857 OK n=1
+[2026-12-13T06:51:58Z] simbad_1328057802662692487 OK n=1
+[2026-12-13T06:51:58Z] simbad_1328057081107367043 OK n=0
+[2026-12-13T06:51:58Z] simbad_1328057149827079811 OK n=1
+[2026-12-13T06:51:58Z] simbad_1328058077529951237 OK n=0
+[2026-12-13T06:51:58Z] simbad_1328057905737097485 OK n=0
+[2026-12-13T06:51:59Z] simbad_1328057184187143811 OK n=1
+[2026-12-13T06:51:59Z] simbad_1328057940090038279 OK n=0
+[2026-12-13T06:51:59Z] simbad_1328057974450521223 OK n=1
+[2026-12-13T06:51:59Z] simbad_1328057905737137792 OK n=0
+[2026-12-13T06:51:59Z] simbad_1328057149827025664 OK n=0
+[2026-12-13T06:51:59Z] simbad_1328057046740157312 OK n=0
+[2026-12-13T06:52:00Z] simbad_1328057837011358464 OK n=0
+[2026-12-13T06:52:00Z] simbad_1328058043170145024 OK n=0
+[2026-12-13T06:52:00Z] simbad_1328057940101658240 OK n=0
+[2026-12-13T06:52:00Z] simbad_1328057046743421184 OK n=0
+[2026-12-13T06:52:00Z] simbad_1328057184175079168 OK n=0
+[2026-12-13T06:52:01Z] simbad_1328057768303144832 OK n=0
+[2026-12-13T06:52:01Z] simbad_1328057802651223680 OK n=0
+[2026-12-13T06:52:04Z] simbad_1328162496772206080 OK n=0
+[2026-12-13T06:52:04Z] simbad_1328060517083607296 OK n=0
+[2026-12-13T06:52:04Z] simbad_1328153975557650304 OK n=0
+[2026-12-13T06:52:04Z] simbad_1328048388087230848 OK n=0
+[2026-12-13T06:52:04Z] simbad_1328057905741758592 OK n=1
