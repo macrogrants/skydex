@@ -9,7 +9,7 @@ claim_type: link of existing observations
 status: candidate
 kind: trans-Neptunian candidates
 moving: true
-discoverer: Jinshuo Zhang (@DanielZhangUW), Jinbo Zhang
+discoverer: Jinshuo Zhang (@DanielZhangUW), Jinbo Zhang (@powerofjinbo)
 discovered_date: '2026-12-12'
 viewer: solar-orbit
 coords:
@@ -135,7 +135,7 @@ credit:
     Field Survey Telescope team at Lenghu (O18, W01802).
   measured_by: NSC DR2 team (29 positions), original WFST observers (3 positions), Jinshuo Zhang (10 additional
     DECam centroids and forced photometry).
-  found_by: Jinshuo Zhang (@DanielZhangUW) and Jinbo Zhang. The original WFST team reported W01802.
+  found_by: Jinshuo Zhang (@DanielZhangUW) and Jinbo Zhang (@powerofjinbo). The original WFST team reported W01802.
 data:
   survey: DECam, NOIRLab Source Catalog DR2 and WFST. Pan-STARRS1 and ZTF for image checks.
   release: Public NSF NOIRLab Astro Data Archive InstCal products, NSC DR2 and public MPC ITF. All 58 DECam file
