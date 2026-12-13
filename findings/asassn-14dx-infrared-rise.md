@@ -113,3 +113,5 @@ At [IRSA Gator](https://irsa.ipac.caltech.edu/cgi-bin/Gator/nph-query) use neowi
 ## Corrections
 
 Updated the prior identification using the SIMBAD object notes.
+
+2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.

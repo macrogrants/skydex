@@ -207,3 +207,5 @@ SDSS imaging credit to the Sloan Digital Sky Survey and its participating instit
 ## Corrections
 
 Initial analysis, 13 December 2026.
+
+2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.

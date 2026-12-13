@@ -124,3 +124,5 @@ Run the command above with Python 3.10 or later to recalculate the separations, 
 
 ## Corrections
 Initial analysis dated 2026-12-12. Follow-up measurements remain provisional.
+
+2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.

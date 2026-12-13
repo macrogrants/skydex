@@ -84,3 +84,5 @@ Run the command above with Python 3 to reproduce the recovery curve and peak cou
 
 ## Corrections
 Initial bounded search, December 2026.
+
+2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.

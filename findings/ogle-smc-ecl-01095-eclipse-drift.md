@@ -112,3 +112,7 @@ A changing light travel time, intrinsic period evolution and changing eclipse sh
 ## Reproduce
 
 Use Python 3.11 with NumPy, SciPy, Astropy, Matplotlib and requests. Run the command above in a fresh checkout. The runner fetches sixteen products and prints changed hash warnings because repackaged ZIP headers can differ. Inspect any changed data before comparing. The scripts reproduce the single-object analysis. The wider pilot is summarized for selection context.
+
+## Corrections
+
+2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.

@@ -363,3 +363,4 @@ Use Python 3.11 with NumPy, SciPy, Astropy, Matplotlib, pandas and requests. Run
 
  Reassessment on 13 December 2026 favors ordinary short-period RRd over the earlier anomalous subtype suggestion. The initial 19-day modulation interpretation was rejected after the wider frequency scan and TESS checks.
 
+2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.

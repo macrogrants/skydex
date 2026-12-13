@@ -225,3 +225,7 @@ Gaia credit goes to ESA and DPAC, including Prusti et al. (2016) and Gaia Collab
 Use the attached Python files together. Run reproduce.py in a fresh working copy to fetch and verify the listed observations, refit both ZTF bands and all nine TESS series and rebuild the plots. Add --search to replay selection, injection, bootstrap and control diagnostics. The input hashes guard against changed services. For TESS the internal FITS payload is checked because archive wrappers may change. No raw survey products are included.
 
 For the follow-up run python third/replay.py --fetch from a separate fresh copy of the code directory. This includes the seventh sector and the Gaia, PS1 and ASAS-SN tests. The two replay scripts have separate input manifests. Both stop on changed archive content. Original snapshots were retained locally.
+
+## Corrections
+
+2026-12-13. Corrected the discoverer credit to Logan Jacobs, Tampa Florida. The scientific results are unchanged.
