@@ -1,36 +1,39 @@
 ---
 parent: roman-j034145-472204-sn
 id: psf-photometry-prism-and-sn-modeling
-title: "PSF-calibrated 7-band SED, Level-1 Prism non-detection, and Bayesian SN physical modeling"
+title: "PSF-calibrated 7-band SED, Level-1 Prism check, and audited Bayesian SN modeling"
 kind: follow-up
 author: "gwam (@novagwamrtx-hub)"
 date: "2026-12-13"
-summary: "Empirical Gaia PSF-calibrated 7-band photometry (2–5% match to L4 psf_flux, T_obs=8000 K), 617 s Level-1 Prism P127 2D non-detection (max +2.0σ), EAZY-FSPS host photo-z, sncosmo/dynesty classification (young Ia z~0.62 vs shock-cooling II z~1.2–1.8), and Epoch 3 predictions."
+repo: "https://github.com/novagwamrtx-hub/roman-pid1089-transients"
+summary: "Audited PSF-total 7-band SED (T_obs=7960 K), uncalibrated L1 Prism check, native high-res EAZY host photo-z (log M*=8.42), NIR-marginalized sncosmo showing 8 viable classes (only Ib & Ic-BL disfavored), 3-seed physical audit, and Epoch 3 predictions."
 
 reproduce:
-  command: "See derived CSV/JSON tables under findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/"
+  command: "git clone https://github.com/novagwamrtx-hub/roman-pid1089-transients && cd roman-pid1089-transients && python3 verify_audit_all.py"
   files:
     - path: findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/phase0_photometry.csv
       label: "Empirical Gaia PSF-aperture-corrected 7-band L3 photometry with correlated sky noise + 3–5% systematic floor"
     - path: findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/phase0_prism_summary.json
-      label: "Same-roll PA=169.3 deg Level-1 Prism (P127, 617 s) 2D difference extraction summary"
+      label: "Same-roll PA=169.3 deg Level-1 Prism (P127, 617 s) 2D difference extraction summary (uncalibrated negative check)"
     - path: findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/phase0_archival_ext.json
       label: "IRSA SFD98/S&F2011 Galactic extinction, LS-DR10 forced limits, and DES/VHS/WISE cross-matches"
     - path: findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/phase0_intra_summary.json
-      label: "Intra-epoch 2.74 h L4 flux stability slopes and L4 psf_flux cross-check"
+      label: "Intra-epoch 2.74 h L4 flux stability slopes (|slope| <= 0.84 sigma) and L4 psf_flux cross-check"
     - path: findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/phase1_host_photoz.csv
-      label: "12-template EAZY-FSPS host photo-z posterior p(z_host) grid"
+      label: "Audited native high-resolution EAZY-FSPS host photo-z posterior p(z_host) grid"
+    - path: findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/phase1_host_summary.json
+      label: "Audited host photo-z, exact monochromatic stellar mass (log M*=8.42), and CDF bin summary"
     - path: findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/phase2_sncosmo_results.json
-      label: "Exact-bandpass sncosmo + dynesty nested-sampling evidences across 10 SN/SLSN/TDE classes"
+      label: "Audited sncosmo + dynesty evidences (v19 NIR-marginalized, Tripp Ia, uncapped SLSN/TDE, native-NIR benchmark)"
     - path: findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/phase2_diagnostics.json
       label: "Redshift-resolved Si II 6150 A and NUV (<3400 A) Fe-peak line-blanketing diagnostic table"
     - path: findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/phase3_physical_results.json
-      label: "Physical explosion engines (Photosphere, Arnett 56Ni, Piro+21 Shock-Cooling, Magnetar) + identifiability audit"
+      label: "3-seed x nlive=350 physical engines (4D Photosphere, Arnett 56Ni, Piro+21, Magnetar) + identifiability audit"
     - path: findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/phase3_fixed_z_photosphere.json
-      label: "Model-independent T_rest(z), R_ph(z), L_bol(z), and v_min(z) scaling table"
+      label: "Fixed-z conditional photosphere table (A_V=0 and free-A_V nested sampling)"
     - path: findings/followups/roman-j034145-472204-sn/code/psf-photometry-prism-and-sn-modeling/phase4_radiative_transfer.json
-      label: "Sobolev 1D P-Cygni realizations and falsifiable Epoch 3 (+7/+14/+30 d) + HST-18412 predictions"
-  data_inputs: "Public MAST Roman PID 1089 L1 Prism (_uncal.asdf), L2/L3 imaging, L4 catalogues, SVO Roman/HST filter curves, IRSA Dust Map, LS-DR10 FITS, and EAZY-FSPS templates."
+      label: "Joint posterior-predictive empirical template predictions (HST-18412 + actionable Epoch 3) & spectral lines"
+  data_inputs: "Public MAST Roman PID 1089 L1 Prism (_uncal.asdf), L2/L3 imaging, L4 catalogues, SVO Roman/DECam/HST filter curves, IRSA Dust Map, LS-DR10 FITS, and EAZY-FSPS templates."
 
 plot:
   mode: spectrum
@@ -50,86 +53,97 @@ plot:
         - [1.5664, 256.8, 20.8]
         - [1.8346, 126.2, 35.5]
         - [2.1179, 219.6, 47.1]
-    - label: "Model B: Piro+21 Shock-Cooling (med)"
+    - label: "Piro+21 Shock-Cooling (med, χ²=7.0)"
       color: "#059669"
       style: line
       points:
-        - [0.6192, 484.3]
-        - [0.8650, 436.1]
-        - [1.0509, 375.9]
-        - [1.2832, 308.9]
-        - [1.5664, 243.8]
-        - [1.8346, 196.8]
-        - [2.1179, 159.3]
-    - label: "sncosmo SN Ia (SALT3-NIR, z~0.62)"
-      color: "#dc2626"
-      style: line
-      points:
-        - [0.6192, 457.8]
-        - [0.8650, 446.4]
-        - [1.0509, 398.9]
-        - [1.2832, 305.9]
-        - [1.5664, 249.3]
-        - [1.8346, 144.6]
-        - [2.1179, 109.9]
-    - label: "sncosmo SN II-L (2013by, z~1.26)"
+        - [0.6192, 475.7]
+        - [0.8650, 433.8]
+        - [1.0509, 376.6]
+        - [1.2832, 311.4]
+        - [1.5664, 246.7]
+        - [1.8346, 199.4]
+        - [2.1179, 161.8]
+    - label: "sncosmo SN IIn (2009ip, z~0.76, χ²=5.0)"
       color: "#d97706"
       style: line
       points:
-        - [0.6192, 484.1]
-        - [0.8650, 382.6]
-        - [1.0509, 368.8]
-        - [1.2832, 310.8]
-        - [1.5664, 254.4]
-        - [1.8346, 211.8]
-        - [2.1179, 181.7]
+        - [0.6192, 464.5]
+        - [0.8650, 385.7]
+        - [1.0509, 382.9]
+        - [1.2832, 325.6]
+        - [1.5664, 246.7]
+        - [1.8346, 195.6]
+        - [2.1179, 168.9]
+    - label: "sncosmo SN II-L (2013by, z~0.49, χ²=5.9)"
+      color: "#2563eb"
+      style: line
+      points:
+        - [0.6192, 485.6]
+        - [0.8650, 401.7]
+        - [1.0509, 366.8]
+        - [1.2832, 313.0]
+        - [1.5664, 255.1]
+        - [1.8346, 212.0]
+        - [2.1179, 178.3]
+    - label: "sncosmo SN Ia (SALT3-NIR, z~0.62, χ²=6.4)"
+      color: "#dc2626"
+      style: line
+      points:
+        - [0.6192, 454.7]
+        - [0.8650, 441.0]
+        - [1.0509, 393.5]
+        - [1.2832, 309.0]
+        - [1.5664, 257.7]
+        - [1.8346, 143.5]
+        - [2.1179, 112.0]
 
 images:
   figure: findings/followups/roman-j034145-472204-sn/assets/psf-photometry-prism-and-sn-modeling/sed_rt_predictions.webp
-  figure_caption: "Posterior-predictive 7-band SED overlays + residuals, Sobolev 1D P-Cygni forward spectra, and falsifiable HST-18412 & Roman Epoch 3 (+7/+14/+30 d) lightcurve and F062−F158 color predictions."
+  figure_caption: "Audited posterior-predictive 7-band SED overlays + residuals, empirical sncosmo joint-MAP spectra + 16–84% bands, and joint posterior-predictive HST-18412 & Roman Epoch 3 (+14/+30/+45/+60 d) lightcurve and F062−F158 color predictions."
 
 evidence:
   - label: PSF-corrected F062 diff
-    value: "483.5 ± 45.8 nJy (24.69 ± 0.10 AB); 2–5% match to STScI L4 psf_flux across F062–F158"
-  - label: Roman Prism (P127) 617 s stack
-    value: "Background-limited non-detection (SNR = −2.37σ total, max 25-px bin +2.03σ; 5 PA=169.3° L1 pairs)"
+    value: "483.5 ± 45.8 nJy (24.69 ± 0.10 AB, +12.5σ stat); 2–5% match to STScI L4 psf_flux across F062–F158"
+  - label: Roman Prism (P127) 617 s check
+    value: "Uncalibrated negative check: SNR = −2.37σ at Δx=0 (+1.01σ at Δx=−2, max 25-px bin +2.03σ); no bright-star control"
   - label: Archival & MW dust
     value: "E(B−V)_MW = 0.0062 ± 0.0005 (S&F 2011); 0 matches in DES DR2, VHS DR5, AllWISE, CatWISE (<5\")"
-  - label: Host photo-z (EAZY-FSPS)
-    value: "Broad 90% CI z = 0.14–1.98 (log M* ~ 8.7); F087→F106 step not significant (Δχ² = 1.58, p = 0.21)"
-  - label: SN class evidence (sncosmo)
-    value: "Ib/Ic/Ic-BL/II-P/IIn/SLSN-I ruled out (Δln Z < −7); young Ia (z~0.62) & shock-cooling II (z~1.2–1.8) survive"
-  - label: Constrained physics
-    value: "T_obs = 8,000 ± 600 K (χ² = 7.2/5), log(R_ph/cm) = 14.6–14.7, t_exp = 2–11 d, A_V,host ≤ 0.5 mag (M_ej, v_ej, M_Ni prior-dominated)"
+  - label: Host photo-z (native EAZY-FSPS)
+    value: "Broad flat-z med 1.13 (68%: 0.42–1.80, 90%: 0.13–1.95), log M* = 8.42 [7.43–8.64]; F087→F106 step p = 0.21"
+  - label: Audited SN class evidence
+    value: "8 classes viable within Δln Z ≤ 1.33 (χ²=5.0–7.1): II-L, TDE, IIn, SLSN-I, Ic, II-P, II-hot, Ia; only Ib & Ic-BL disfavored in v19"
+  - label: Constrained physics (3 seeds)
+    value: "T_obs = 7,960 +680/−600 K (χ²=7.22/5), log R_ph = 14.62–14.74, A_V ≤ 0.6 mag; M_ej, M_Ni, & engine-free z unconstrained"
 ---
 
 ## Findings
 
-### 1. Empirical Gaia PSF Aperture Corrections, 2.74 h Stability & Level-1 Prism (`P127`) Check
-- **Empirical PSF aperture corrections (`r = 0.1925"` → `0.80"`):** Measured from isolated Gaia DR3 stars in skycell `056m46x58y28`: `c_ap = 1.275 ± 0.007` (`F062`), `1.278 ± 0.006` (`F087`), `1.305 ± 0.009` (`F106`), `1.365 ± 0.003` (`F129`), `1.481 ± 0.009` (`F158`), `1.693 ± 0.006` (`F184`), and `1.744 ± 0.007` (`F213`). Total L3 Epoch 2 fluxes match STScI's official L4 `psf_flux` medians (ice-corrected) within **2.2%–4.8%** across all five L4 filters (`F062–F158`). Using 24 off-source apertures to capture correlated drizzled noise plus a 3–5% systematic floor gives `F062 = 483.5 ± 45.8 nJy` (`24.69 ± 0.10 AB`), `F087 = 394.5 ± 46.9`, `F106 = 394.8 ± 25.8`, `F129 = 311.2 ± 27.1`, `F158 = 256.8 ± 20.8`, `F184 = 126.2 ± 35.5`, and `F213 = 219.6 ± 47.1 nJy` — cooling the observed-frame blackbody fit from `8,360 K` (`χ² = 51.8`) to **`T_obs = 8,000 ± 600 K` (`χ² = 7.23 / 5 dof`)**.
-- **MAST full-mission harvest (`479` obs within `10"`):** `423` public Roman PID 1089 exposures across only 2 epochs (`2026-11-05` and `2026-11-16/17`, `Δt = 11.07 d`); zero intra-epoch slope over `2.74 h` (`|slope| ≤ 0.8σ` across 56 clean L4 exposures). `15` proprietary `HST PID 18412` (`ACS/WFC F606W`) exposures cover **2026-11-09 to 11-19** (mid-rise and `+2 d` post-Epoch 2; metadata only).
-- **Direct 2D same-roll Roman Prism (`P127`) subtraction:** `30` public Level-1 `_uncal.asdf` Prism exposures (`123.4 s`, 24-group ramps; no `G150` Grism or L2 Prism at this pointing) cover the coordinate. Five exact same-roll (`PA = 169.3°`, `0.00–0.26 px` repeatability) Nov 16 minus Nov 5 pairs (`617 s` total) were CDS-reduced with reference-pixel subtraction and median-stacked, yielding a **background-limited non-detection** (`SNR = −2.37σ` integrated over `240 px`, max 25-px bin `+2.03σ`, static E1 contamination ratio `0.50`), matching radiometric expectations for an `AB ~ 25` target in `617 s`.
-- **Galactic extinction & archival cross-match:** IRSA `E(B−V)_MW = 0.0062 ± 0.0005` (Schlafly & Finkbeiner 2011; `0.0072` SFD98). Zero matches within `5"` in `DES DR2`, `VHS DR5`, `AllWISE`, and `CatWISE`; forced `LS-DR10` `3σ` limits are `g > 26.18`, `r > 25.89`, `i > 25.22`, `z > 24.56 AB`.
+> **Audit & Correction Notice (2026-12-13 — supersedes initial version):** An independent math & code review caught critical bugs in the first version of this follow-up (zero-padded `v19-*` templates beyond `10,300 Å`, an artificial `-19 d` SLSN-I phase floor, hard-coded rounded medians with `x1 = 0` in Phase 4, fake `35 mag` pre-template zeros, a host stellar-mass normalization error, and single-seed Phase 3 audit noise). **The earlier claims that `II-P`, `IIn`, `Ic`, and `SLSN-I` were ruled out and that Type II solutions lay exclusively at `z ~ 1.2–1.8` were artifacts of those bugs and are retracted.** All results, tables, and figures below have been completely rebuilt from the audited pipeline at `https://github.com/novagwamrtx-hub/roman-pid1089-transients` (see also the dedicated `independent-audit-correction` entry).
 
-![Phase 0 Gaia PSF aperture corrections, 2.74 h stability, and 617 s Level-1 Prism 2D/1D subtraction](findings/followups/roman-j034145-472204-sn/assets/psf-photometry-prism-and-sn-modeling/phase0_psf_prism.webp)
+### 1. Empirical Gaia PSF Aperture Corrections, 2.74 h Stability & Uncalibrated Level-1 Prism Check
+- **Empirical PSF aperture corrections (`r = 0.1925"` → `0.80"`):** Measured from `N = 5` isolated Gaia DR3 stars (`N = 4` in `F184`) in skycell `056m46x58y28`: `c_ap = 1.275` (`F062`), `1.278` (`F087`), `1.305` (`F106`), `1.365` (`F129`), `1.481` (`F158`), `1.693` (`F184`), and `1.744` (`F213`). Total L3 Epoch 2 fluxes match STScI's official L4 `psf_flux` medians (ice-corrected) within **2.2%–4.8%** across `F062–F158`. Using 24 circular off-source sky apertures on an `r = 18 px` ring (neighboring apertures overlap slightly) to capture drizzled pixel correlation plus a `3–5%` systematic floor (dominating formal small-sample `c_ap` scatter) gives `F062 = 483.5 ± 45.8 nJy` (`24.69 ± 0.10 AB`, `+12.5σ` stat), `F087 = 394.5 ± 46.9`, `F106 = 394.8 ± 25.8` (`+17.4σ`), `F129 = 311.2 ± 27.1`, `F158 = 256.8 ± 20.8`, `F184 = 126.2 ± 35.5`, and `F213 = 219.6 ± 47.1 nJy` — yielding an exact-bandpass observed blackbody temperature of **`T_obs = 7,960 +680/−600 K` (`χ² = 7.22 / 5 dof`)**.
+- **MAST full-mission harvest (`479` MAST rows within `10"`):** `423` public Roman PID 1089 rows (`315` exposure-level + `108` L3 skycell mosaics) across only 2 epochs (`2026-11-05` and `2026-11-16/17`, `Δt = 11.07 d`); zero intra-epoch slope over `2.74 h` (`|slope| ≤ 0.84σ`, max `+0.84σ` in `F106`, across `56` clean out of `65` total L4 exposures; `2σ` sensitivity `22–30%` per band). Proprietary `HST PID 18412` (`ACS/WFC F606W`) comprises **7 completed `1047 s` visits spanning 2026-11-09 to 11-14 and 11-18** (`23` MAST rows including duplicate HAP products and two `0 s` rows; metadata only).
+- **Direct 2D same-roll Level-1 Prism (`P127`) negative check:** Five matching `PA = 169.3°` L1 pairs (`617 s` total) were CDS-reduced with reference-pixel subtraction and median-stacked, showing no trace at `Δx = 0` (`SNR = −2.37σ` over `240 px`, max 25-px bin `+2.03σ`; overlapping `Δx = −2` reads `+1.01σ`). *Caveat:* No bright-star trace positive control or radiometric expected-SNR calculation was implemented on the uncalibrated L1 ramps, so this is an uncalibrated negative check rather than a formal spectral upper limit.
+- **Galactic extinction & archival cross-match:** IRSA `E(B−V)_MW = 0.0062 ± 0.0005` (S&F 2011; `0.0072` SFD98). Zero matches (`< 5"`) in `DES DR2`, `VHS DR5`, `AllWISE`, and `CatWISE`; forced `LS-DR10` `3σ` limits are `g > 26.18`, `r > 25.89`, `i > 25.22`, `z > 24.56 AB`.
 
-### 2. Host Photo-$z$ Prior & Exact-Bandpass `sncosmo + dynesty` Classification
-- **Host SED (`12` EAZY-FSPS templates + Calzetti dust + Madau IGM, 7 Roman E1 + 4 LS-DR10 bands):** Faint dwarf star-forming host (`log10(M*/Msun) = 8.66 [7.52–9.07]`, `A_V = 0.60 [0.00–0.70]`) with a broad photo-$z$ posterior (`z_med = 1.57`, 68% CI `0.51–1.88`, 90% CI `0.14–1.98`). The apparent `F087 → F106` flux step is **not statistically significant** (`Δχ² = 1.58`, `p = 0.21`) and vanishes in a `r = 0.35"` host aperture (`130.2 → 140.4 nJy`, `z_med = 0.96`).
-- **Bayesian classification (`sncosmo + dynesty` using official SVO Roman WFI transmission curves, joint E1 non-detection + E2 difference likelihood, fixed MW dust + free host dust, physical class luminosity priors):**
-  - **Ruled out (`Δln Z = −7.1 to −28.3`, `χ² = 16–58`):** `SN Ib`, `Ic`, `Ic-BL`, normal `SN II-P`, `SN IIn`, and UV-blanketed `SLSN-I`.
-  - **Two surviving supernova regimes (`χ² = 6.18–7.59`):** (1) **Young UV-bright shock-cooling Type II / II-L** (`v19-2013fs` + `v19-2013by`, combined equal-prior `P = 30.8%` / `~68%` SN-only, **`z = 1.18–1.89`**, `2.8–4.1 d` pre-peak, `M_B = −19.3 to −19.7`), and (2) **Young pre-max Type Ia** (`salt3-nir`, `P = 14.7%` / `~32%` SN-only, **`z = 0.62 [0.53–0.73]`**, `−11.4 d` pre-peak, `M_B = −19.25`, notably matching the observed `F184` trough at `−0.4σ` via the Type Ia `1.13 µm` rest-frame NIR absorption minimum). Under equal class priors, a smooth thermal `TDE` scores `P = 54.4%` (`Δln Z = +0.8` to `+1.3` over SNe) from wide `(z, A_V)` continuum volume (`χ² = 7.04`), but realistic SN-to-TDE volumetric rates (`~200×`) and dwarf host mass (`log M* ~ 8.7`) disfavor a TDE by `> 50:1`.
-  - **Key physical diagnostics:** (a) A `z ~ 0.40–0.45` Type Ia does **not** explain the slight `F087` dip via `Si II 6150 Å` (`shape χ² = 11.2–12.4`, predicts `F062/F087 = 0.93` vs. observed `1.23 ± 0.19`). (b) At `z ≥ 1.0`, rest-frame NUV (`< 3400 Å`) Fe-peak line blanketing **decisively rules out normal `SN Ia`** (`F062/F087 = 0.17–0.74`, `χ² = 24–88`), leaving only hot shock-cooling `SN II` or a blue TDE.
+![Phase 0 Gaia PSF aperture corrections, 2.74 h stability, and 617 s Level-1 Prism 2D/1D check](findings/followups/roman-j034145-472204-sn/assets/psf-photometry-prism-and-sn-modeling/phase0_psf_prism.webp)
 
-![Phases 1 and 2 EAZY-FSPS host photo-z and exact-bandpass sncosmo class comparison](findings/followups/roman-j034145-472204-sn/assets/psf-photometry-prism-and-sn-modeling/phase1_2_host_sncosmo.webp)
+### 2. Native High-Res Host Photo-$z$ & Audited NIR-Marginalized `sncosmo + dynesty` Classification
+- **Host SED (`phase1_host_sed.py`, 12 EAZY-FSPS templates on native `4,912`-point `~0.9 Å` grid + Calzetti dust + Madau IGM):** Faint sub-$L_*$ host (`log10(M*/Msun) = 8.42 [7.43–8.64]` via exact monochromatic solar normalization `nu*L_nu_sun(5500 Å) = 2.821e33 erg/s`, `A_V = 0.30 [0.00–0.80]`) with a broad flat-$z$ photo-$z$ posterior (`z_MAP = 1.73`, `χ² = 4.75 / 11`, **`z_med = 1.13`, 68% CI `0.42–1.80`, 90% CI `0.13–1.95`**; volume prior `1.62 [0.92–1.86]`). Exact CDF-difference bin probabilities sum to `1.000`: `P(<0.6) = 22.5%`, `P(0.6–1.2) = 29.2%`, `P(1.2–1.8) = 32.8%`, `P(>1.8) = 15.6%`. The `F087 → F106` step is **not significant** (`Δχ² = 1.58`, `p = 0.208`). Uncorrected `r = 0.35"` host fluxes lack independent `r = 0.35"` errors and are excluded from `p(z)`.
+- **Audited Bayesian classification (`phase2_sncosmo.py` — `v19` truncated at valid `10,100 Å` edge + marginalized $\alpha_{\rm NIR} \sim U(2,4)$, Tripp `SALT3-NIR`, uncapped `SLSN-I`/`TDE`, smooth `5 d` pre-template rise, verified non-zero 7-band flux, LUT error audited on all classes incl. `SN Ia` `0.27%`):**
+  - **Eight classes fit equally well (`Δln Z ≤ 1.33`, `χ² = 5.0–7.1`, equal class priors):** `SN II-L` (`21.2%`, `z = 0.49 [0.14–1.03]`, `χ² = 5.89`), `TDE` (`17.5%`, `z = 0.19 [0.10–0.35]`, disfavored by `~200×` lower volumetric rate + dwarf host), **`SN IIn`** (`17.3%`, **`z = 0.76 [0.56–0.91]`**, lowest `χ² = 5.01`), `SLSN-I` (`15.6%`, `χ² = 7.05`, viable pre-peak from `z ~ 0.3–0.8`), `SN Ic` (`8.6%`, `z = 0.17`), `SN II-P` (`7.2%`, `z = 0.16`, and `z = 0.56, χ² = 3.84` in native-NIR `snana-2004hx`), `SN II-hot` (`7.0%`, `z = 0.54 [0.07–1.08]`), and **`SN Ia`** (`5.6%`, `χ² = 6.36`, **`z = 0.62 [0.53–0.76]`**, `-12.9 d` pre-peak, zero NIR extrapolation).
+  - **Consistently disfavored in `v19`:** Only `SN Ib` (`Δln Z = −6.04`, `χ² = 13.2`) and `SN Ic-BL` (`v19-1998bw`, `Δln Z = −19.4`, `χ² = 33.1`; note native-NIR `nugent-hyper` fits at `z = 0.29`, `χ² = 6.50`).
+  - **Sensitivity & diagnostics:** Redshifts of `v19` Type II/Ic templates depend strongly on the assumed NIR tail slope (`α = 2 → 4` shifts `II-L` from `z = 1.01` to `0.45`), whereas `SN IIn` (`z = 0.70–0.82`) and native-NIR `SN Ia` (`z = 0.62–0.67`) are stable. Rest-frame NUV (`< 3400 Å`) Fe-peak line blanketing **decisively rules out normal `SN Ia` at `z ≥ 1.0`** (`F062/F087 = 0.17–0.74`, `χ² = 24.6–88.6`). At `z = 0.40–0.45`, `SALT3-NIR` is disfavored by combined 7-band shape (`χ² = 11.2–12.3`) + sub-luminous `M_B = −17.1 to −17.6` (with only a `1.6σ` single-color `F062/F087` tension).
 
-### 3. Physical Forward Engines, Identifiability Audit & Falsifiable Epoch 3 Predictions
-- **Engine comparison (`dynesty` on `p(z_host)`):** **Piro+21 Shock-Cooling + $^{56}\text{Ni}$** (`ln Z = −41.49`, `χ² = 7.05`) is favored over **Arnett $^{56}\text{Ni}$ diffusion** (`ln Z = −42.73`, restricted to `z = 0.38 [0.13–0.56]` by the Arnett rule) and **Magnetar SLSN** (`ln Z = −42.94`, capped at `z < 1.0` by `< 3000 Å` UV blanketing).
-- **Mandatory shrinkage & KL-divergence identifiability audit:**
-  - **Data-constrained (`S = 0.53–0.89`, `KL = 0.45–1.51 nats`):** `log10(R_ph / cm) = 14.57–14.72`, `log10(L_bol)` given $z$ (`42.45` at `z = 0.45` to `43.92` at `z = 1.80`, `v_min ≥ 7,100–20,000 km/s`), explosion age `t_exp,obs = 2.3–11.1 d`, low host dust `A_V,host ≤ 0.5 mag`, and `T_obs = 8,000 ± 600 K`.
-  - **Prior-dominated (`S ≤ 0.15` — not claimed as measurements):** engine-free $z$ (`S = −0.18`), `M_ej` vs. `v_ej` (`S = −0.26..+0.33`), and `M_Ni` in shock-cooling (`S = −0.09`).
-- **Falsifiable Epoch 3 (`+14 d` / `+30 d`) & `HST-18412` (`Nov 9–19`) predictions:** A single **2-band (`F062 + F158`) Epoch 3 observation** cleanly separates all surviving hypotheses by `2–3 mag` and `+2.0 mag` in color:
-  - **H1 (`SN Ia z = 0.62`):** brightens to **`F062 = 23.21 AB`** (`+14 d`, `F062−F158 = −1.27`), rises smoothly in `HST F606W` (`25.89 → 24.25` Nov 11–19); `Si II` at `0.99 µm`.
-  - **H2/H3 (`Shock-cooling SN II z = 1.26–1.65`):** fades steeply in `F062` to **`25.0–25.4` (`+14 d`) / `26.1–26.7` (`+30 d`)** while `F158` stays `~24.8–25.0 AB` (**`+2.0 to +2.4 mag` redward cooling shift** in `F062−F158`); flat in `HST F606W` on Nov 17–19 (`24.59 → 24.60`); broad `Hα` at `1.48–1.74 µm`.
-  - **H4 (`Blue TDE z = 0.77`):** rises/holds bright (`F062 = 23.5–23.0`) with **strictly constant color `F062−F158 = −0.74`**.
+![Phases 1 and 2 audited host photo-z and NIR-marginalized sncosmo classification](findings/followups/roman-j034145-472204-sn/assets/psf-photometry-prism-and-sn-modeling/phase1_2_host_sncosmo.webp)
 
-![Phase 3 corner plot and prior-to-posterior shrinkage identifiability audit](findings/followups/roman-j034145-472204-sn/assets/psf-photometry-prism-and-sn-modeling/phase3_corner_audit.webp)
+### 3. 3-Seed Physical Forward Models, Identifiability Audit & Posterior-Predictive Follow-Up
+- **Engine evidences (`phase3_physical_models.py`, `3` seeds × `nlive = 350`, `walks = 25`):** 4D Thermal Photosphere (`ln Z = −41.58 ± 0.18`, `χ² = 7.01`), Piro+21 Shock-Cooling (`−41.66 ± 0.19`, `χ² = 7.04`), Magnetar (`−42.57 ± 0.27`, `χ² = 7.00`), and Arnett $^{56}\text{Ni}$ (`−42.76 ± 0.23`, `χ² = 7.08`). Bayes factors across engines are `|Δln Z| ≤ 1.1` (mild/inconclusive preference).
+- **3-Seed Identifiability Audit (mean ± seed SD, verbatim from `phase3_physical_results.json`):**
+  - **Data-constrained:** `log10(R_ph/cm) = 14.62–14.74` (`S = +0.72±0.04` to `+0.93±0.01`, `KL = 0.61–1.48`; `S = 0.98–1.00` at fixed $z$), low host dust `A_V,host ≤ 0.37–0.60 mag` (`S = +0.66` to `+0.81`, `KL = 0.12–0.28`), engine-specific `t_exp,obs` (`Piro+21: 3.8–9.4 d`, `Arnett: 3.3–13.3 d`, `Magnetar: 3.9–13.1 d`; `S = +0.63` to `+0.79`), and engine-conditional `z` (`Arnett: 0.16–0.63`, `Magnetar < 1.0`).
+  - **Partially constrained / Prior-dominated (not claimed as measurements):** free-engine `z` (`M0: S = +0.19±0.10, KL = 0.07`), `M_env / R_env / v_t / P_0 / B_14 / v_ej` (`S = +0.17` to `+0.42`), Arnett `log10(M_ej)` (`S = −0.04±0.05, KL = 0.03`), and shock-cooling `log10(M_Ni)` (`S = +0.03±0.03, KL = 0.01`).
+- **Joint Posterior-Predictive Follow-Up (`phase4_forward_predictions.py`, 160 draws + verified MAP `χ²` match `≤ 0.10`, native template coverage gated `≥ 50%`):**
+  - **Actionable `+30 d` (`2026-12-17`) / `+45 d` (`2027-01-01`) `F062` & `(F062 − F158)` 16–84% bands:** Early-rise `SLSN-I` / `TDE` toy models brighten to `20.2–21.6 AB` (`−0.5 to −0.7`, testable from small 1–2 m telescopes!); `SN Ia` (`z = 0.62`) peaks bright at `23.25 [22.74–23.81]` (`−1.32`) then fades to `24.32` (`−0.32`); `SN IIn` (`z = 0.76`) declines `24.74 [24.31–25.02]` (`−0.25`) → `25.62` (`+0.21`); `SN II-L` / `II-hot` medians cool and fade to `25.5–25.6` → `26.2–26.6 AB` (`+0.8 to +1.8`), though their lower-$z$ tails still overlap `SN Ia`/`IIn` in 16–84% brightness bands — so spectroscopy (or multi-epoch color decline + host photo-$z$) is required for definitive classification.
+
+![Phase 3 audited corner plot (full L_sc + L_ni) and 3-seed identifiability audit](findings/followups/roman-j034145-472204-sn/assets/psf-photometry-prism-and-sn-modeling/phase3_corner_audit.webp)

@@ -29,7 +29,7 @@ S3_BASE = "https://stpubdata.s3.amazonaws.com"
 
 # Roman L3 skycell pixel scale is 0.055"/px (2x oversampled from WFI native 0.11"/px):
 #   Omega_pix = (0.055 / 206264.806247)^2 = 7.1095e-14 sr
-#   1 MJy/sr = 1e15 nJy/sr  =>  71.095 nJy per (MJy/sr) per L3 pixel.
+#   1 MJy/sr = 1e15 nJy/sr  =>  71.101 nJy per (MJy/sr) per L3 pixel.
 MJYSR_TO_NJY_L3 = (0.055 / 206264.806247) ** 2 * 1e15
 
 # Empirical E2/E1b bright-star throughput ratio correcting Commissioning ice buildup between
