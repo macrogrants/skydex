@@ -1,0 +1,538 @@
+# muse_movinggroups tables bundle
+
+## Provenance (script 01)
+```json
+{
+ "cosmos_pm_stars": {
+  "path": "work/pm/cosmos/products/cosmos_pm_stars.csv",
+  "sha256": "e40acb2579894df9e84e5dfed6c5944abc003a6eacc29e1cba6b902f30f7920c"
+ },
+ "cosmos_n_raw": 3812,
+ "kepler_confirmed_all_p1": {
+  "path": "work/pm/kepler_p1/products/kepler_confirmed_all.csv",
+  "sha256": "2e1e45f63b070b03509ffab6c6af4ffb10adacb5295575c52340fa04883d9a94"
+ },
+ "kepler_n_raw": 8342,
+ "COSMOS_dropped_nonfinite": 0,
+ "Kepler_dropped_nonfinite": 0,
+ "n_final": {
+  "COSMOS": 3812,
+  "Kepler": 8342
+ },
+ "dedupe_counts": {
+  "COSMOS": {
+   "in_cosmos_final": 65,
+   "in_kepler772": 0,
+   "in_widepairs": 12
+  },
+  "Kepler": {
+   "in_cosmos_final": 0,
+   "in_kepler772": 772,
+   "in_widepairs": 4
+  }
+ }
+}
+```
+
+## Run summary: real vs controls (script 02)
+ field          kind  seed  n_groups  max_group_N  members_in_groups  n_bulk_core  bulk_core_N  n_noise  n_clustered  n_clusters_ge6
+COSMOS          real    -1         4            8                 26            1         3026      716         3096               5
+COSMOS   pm_shuffled     0         3            9                 24            1         3026      717         3095               4
+COSMOS   pm_shuffled     1         0            0                  0            1         3057      732         3080               1
+COSMOS   pm_shuffled     2         3            8                 20            1         3039      709         3103               4
+COSMOS   pm_shuffled     3         1            6                  6            1         3054      747         3065               2
+COSMOS   pm_shuffled     4         3            7                 19            1         3023      720         3092               4
+COSMOS   pm_shuffled     5         0            0                  0            1         3053      721         3091               1
+COSMOS   pm_shuffled     6         3            9                 21            1         3030      705         3107               4
+COSMOS   pm_shuffled     7         0            0                  0            1         3023      751         3061               1
+COSMOS   pm_shuffled     8         3            7                 20            1         3026      711         3101               4
+COSMOS   pm_shuffled     9         1            8                  8            1         3051      727         3085               2
+COSMOS   pm_shuffled    10         1            6                  6            1         3049      743         3069               2
+COSMOS   pm_shuffled    11         1           17                 17            1         2988      774         3038               2
+COSMOS   pm_shuffled    12         1            6                  6            1         3011      730         3082               2
+COSMOS   pm_shuffled    13         1            7                  7            1         3036      729         3083               2
+COSMOS   pm_shuffled    14         0            0                  0            1         3060      720         3092               1
+COSMOS   pm_shuffled    15         0            0                  0            1         3062      717         3095               1
+COSMOS   pm_shuffled    16         1            6                  6            1         3041      728         3084               2
+COSMOS   pm_shuffled    17         3            8                 20            1         3034      725         3087               4
+COSMOS   pm_shuffled    18         1            7                  7            1         3017      740         3072               2
+COSMOS   pm_shuffled    19         1            7                  7            1         3047      719         3093               2
+COSMOS pos_scrambled     0         3            6                 18            1         3016      732         3080               4
+COSMOS pos_scrambled     1         4            9                 29            1         3021      740         3072               5
+COSMOS pos_scrambled     2         0            0                  0            1         3030      761         3051               1
+COSMOS pos_scrambled     3         3            9                 22            1         3040      727         3085               4
+COSMOS pos_scrambled     4         0            0                  0            1         3053      740         3072               1
+COSMOS pos_scrambled     5         1            6                  6            1         3041      739         3073               2
+COSMOS pos_scrambled     6         2            8                 14            1         3018      752         3060               3
+COSMOS pos_scrambled     7         3            8                 20            1         3018      731         3081               4
+COSMOS pos_scrambled     8         0            0                  0            1         3036      729         3083               1
+COSMOS pos_scrambled     9         1            7                  7            1         3039      715         3097               2
+COSMOS pos_scrambled    10         2            6                 12            1         3043      736         3076               3
+COSMOS pos_scrambled    11         2            7                 13            1         3061      704         3108               3
+COSMOS pos_scrambled    12         2            9                 15            1         3058      714         3098               3
+COSMOS pos_scrambled    13         1            7                  7            1         3012      753         3059               2
+COSMOS pos_scrambled    14         0            0                  0            1         3019      753         3059               1
+COSMOS pos_scrambled    15         1            6                  6            1         3009      737         3075               2
+COSMOS pos_scrambled    16         3            8                 20            1         3007      739         3073               4
+COSMOS pos_scrambled    17         1            6                  6            1         3012      746         3066               2
+COSMOS pos_scrambled    18         4            8                 27            1         3043      702         3110               5
+COSMOS pos_scrambled    19         2            6                 12            1         3037      717         3095               3
+Kepler          real    -1         0            0                  0            0            0     8326           16               0
+Kepler   pm_shuffled     0         0            0                  0            0            0     8337            5               0
+Kepler   pm_shuffled     1         0            0                  0            0            0     8342            0               0
+Kepler   pm_shuffled     2         0            0                  0            0            0     8342            0               0
+Kepler   pm_shuffled     3         0            0                  0            0            0     8338            4               0
+Kepler   pm_shuffled     4         0            0                  0            0            0     8342            0               0
+Kepler   pm_shuffled     5         0            0                  0            0            0     8342            0               0
+Kepler   pm_shuffled     6         0            0                  0            0            0     8342            0               0
+Kepler   pm_shuffled     7         0            0                  0            0            0     8338            4               0
+Kepler   pm_shuffled     8         0            0                  0            0            0     8334            8               0
+Kepler   pm_shuffled     9         0            0                  0            0            0     8334            8               0
+Kepler   pm_shuffled    10         0            0                  0            0            0     8342            0               0
+Kepler   pm_shuffled    11         0            0                  0            0            0     8338            4               0
+Kepler   pm_shuffled    12         0            0                  0            0            0     8330           12               0
+Kepler   pm_shuffled    13         0            0                  0            0            0     8330           12               0
+Kepler   pm_shuffled    14         0            0                  0            0            0     8338            4               0
+Kepler   pm_shuffled    15         0            0                  0            0            0     8342            0               0
+Kepler   pm_shuffled    16         0            0                  0            0            0     8338            4               0
+Kepler   pm_shuffled    17         1            6                  6            0            0     8332           10               1
+Kepler   pm_shuffled    18         0            0                  0            0            0     8342            0               0
+Kepler   pm_shuffled    19         0            0                  0            0            0     8342            0               0
+Kepler pos_scrambled     0         0            0                  0            0            0     8338            4               0
+Kepler pos_scrambled     1         0            0                  0            0            0     8326           16               0
+Kepler pos_scrambled     2         0            0                  0            0            0     8334            8               0
+Kepler pos_scrambled     3         0            0                  0            0            0     8338            4               0
+Kepler pos_scrambled     4         0            0                  0            0            0     8342            0               0
+Kepler pos_scrambled     5         0            0                  0            0            0     8322           20               0
+Kepler pos_scrambled     6         0            0                  0            0            0     8342            0               0
+Kepler pos_scrambled     7         0            0                  0            0            0     8333            9               0
+Kepler pos_scrambled     8         0            0                  0            0            0     8334            8               0
+Kepler pos_scrambled     9         0            0                  0            0            0     8342            0               0
+Kepler pos_scrambled    10         0            0                  0            0            0     8334            8               0
+Kepler pos_scrambled    11         0            0                  0            0            0     8330           12               0
+Kepler pos_scrambled    12         0            0                  0            0            0     8329           13               0
+Kepler pos_scrambled    13         0            0                  0            0            0     8342            0               0
+Kepler pos_scrambled    14         0            0                  0            0            0     8338            4               0
+Kepler pos_scrambled    15         0            0                  0            0            0     8330           12               0
+Kepler pos_scrambled    16         0            0                  0            0            0     8342            0               0
+Kepler pos_scrambled    17         0            0                  0            0            0     8342            0               0
+Kepler pos_scrambled    18         0            0                  0            0            0     8338            4               0
+Kepler pos_scrambled    19         0            0                  0            0            0     8342            0               0
+
+## Real groups >=6 (non-bulk-core)
+- COSMOS cluster 1: N=8 (core 7), centre RA 149.79356 Dec +2.16846 deg, mean PM (-12.05, +5.89) mas/yr, PM MAD (0.89, 1.34) mas/yr, extent 353 arcsec, RMS radius 139 arcsec.
+- COSMOS cluster 5: N=6 (core 4), centre RA 149.91717 Dec +2.46360 deg, mean PM (+3.38, -15.84) mas/yr, PM MAD (1.37, 1.15) mas/yr, extent 531 arcsec, RMS radius 215 arcsec.
+- COSMOS cluster 6: N=6 (core 4), centre RA 149.87197 Dec +2.36333 deg, mean PM (-5.86, -13.84) mas/yr, PM MAD (1.37, 1.68) mas/yr, extent 336 arcsec, RMS radius 129 arcsec.
+- COSMOS cluster 7: N=6 (core 4), centre RA 149.72779 Dec +2.26640 deg, mean PM (-16.69, +0.12) mas/yr, PM MAD (1.76, 1.12) mas/yr, extent 502 arcsec, RMS radius 167 arcsec.
+
+## Real bulk core (excluded from claims by RULES s3)
+- COSMOS cluster 0: N=3026, centre (150.18679,+2.23506), mean PM (-3.41,-4.12), RMS radius 1244 arcsec.
+
+## Dedupe flags per real group (members in published subsets)
+ field  cluster  in_cosmos_final  in_kepler772  in_widepairs
+COSMOS        0               27             0             9
+COSMOS        1                0             0             0
+COSMOS        5                0             0             0
+COSMOS        6                0             0             0
+COSMOS        7                0             0             0
+
+## Frozen injections (script 02; recovery = >=60% of injected in one cluster with >=6 members)
+
+              sum  count
+field  N_inj            
+COSMOS 8        6     10
+       12       8     10
+       20       9     10
+Kepler 8        0     10
+       12       1     10
+       20       2     10
+
+## Frozen-injection host-cluster diagnostic (script 05, post-hoc A2)
+
+              recovered  merged_into_bulk
+field  N_inj                             
+COSMOS 8              6                 9
+       12             8                 9
+       20             9                 9
+Kepler 8              0                 0
+       12             1                 0
+       20             2                 0
+
+## Tight-injection diagnostic, sigma_pos=150 arcsec sigma_pm=1 mas/yr (script 06, post-hoc A2)
+
+              recovered  merged_into_bulk
+field  N_inj                             
+COSMOS 8             10                 9
+       12            10                 9
+       20            10                 9
+Kepler 8             10                 0
+       12            10                 0
+       20            10                 0
+
+In COSMOS the tight injections merge into the bulk core in 27/30 cases (host cluster ~3050 members); in Kepler all 30 recover as isolated clusters. The frozen-scale (sigma_pos=300 arcsec) injections recover 0-2/10 isolated in Kepler and 1/30 isolated in COSMOS (rest merge into the bulk core).
+
+## Verdict JSON (script 03)
+```json
+{
+ "fields": {
+  "COSMOS": {
+   "n": 3812,
+   "real_n_groups": 4,
+   "real_max_group_N": 8,
+   "real_members_in_groups": 26,
+   "real_bulk_core_N": 3026,
+   "real_n_noise": 716,
+   "control_n_groups": {
+    "mean": 1.55,
+    "sd": 1.2393132920684082,
+    "min": 0,
+    "max": 4
+   },
+   "control_max_group_N": {
+    "mean": 5.85,
+    "sd": 3.669346340167764,
+    "min": 0,
+    "max": 17
+   },
+   "control_members_in_groups": {
+    "mean": 10.7,
+    "sd": 8.62970421693553,
+    "min": 0,
+    "max": 29
+   },
+   "control_bulk_core_N": {
+    "mean": 3033.5,
+    "sd": 17.78792445481643,
+    "min": 2988,
+    "max": 3062
+   },
+   "rank_of_real_max_group_N": 28,
+   "n_control_max_ge_real": 13,
+   "groups": [
+    {
+     "cluster": 1,
+     "N": 8,
+     "passes_Nge8": true,
+     "passes_gt_control_max": false,
+     "candidate": false
+    },
+    {
+     "cluster": 5,
+     "N": 6,
+     "passes_Nge8": false,
+     "passes_gt_control_max": false,
+     "candidate": false
+    },
+    {
+     "cluster": 6,
+     "N": 6,
+     "passes_Nge8": false,
+     "passes_gt_control_max": false,
+     "candidate": false
+    },
+    {
+     "cluster": 7,
+     "N": 6,
+     "passes_Nge8": false,
+     "passes_gt_control_max": false,
+     "candidate": false
+    }
+   ],
+   "n_candidates": 0
+  },
+  "Kepler": {
+   "n": 8342,
+   "real_n_groups": 0,
+   "real_max_group_N": 0,
+   "real_members_in_groups": 0,
+   "real_bulk_core_N": 0,
+   "real_n_noise": 8326,
+   "control_n_groups": {
+    "mean": 0.025,
+    "sd": 0.15811388300841897,
+    "min": 0,
+    "max": 1
+   },
+   "control_max_group_N": {
+    "mean": 0.15,
+    "sd": 0.9486832980505138,
+    "min": 0,
+    "max": 6
+   },
+   "control_members_in_groups": {
+    "mean": 0.15,
+    "sd": 0.9486832980505138,
+    "min": 0,
+    "max": 6
+   },
+   "control_bulk_core_N": {
+    "mean": 0.0,
+    "sd": 0.0,
+    "min": 0,
+    "max": 0
+   },
+   "rank_of_real_max_group_N": 1,
+   "n_control_max_ge_real": 40,
+   "groups": [],
+   "n_candidates": 0
+  }
+ },
+ "injections": {
+  "COSMOS_N8": {
+   "recovered": 6,
+   "n": 10
+  },
+  "COSMOS_N12": {
+   "recovered": 8,
+   "n": 10
+  },
+  "COSMOS_N20": {
+   "recovered": 9,
+   "n": 10
+  },
+  "Kepler_N8": {
+   "recovered": 0,
+   "n": 10
+  },
+  "Kepler_N12": {
+   "recovered": 1,
+   "n": 10
+  },
+  "Kepler_N20": {
+   "recovered": 2,
+   "n": 10
+  }
+ },
+ "any_candidate": false
+}
+```
+
+## Skydex index cones on real non-bulk group centres, 10 arcsec (script 04)
+skydex commit: 718a119bd1ae6ff779cee92c5c9772e2f1e1f85c 2026-12-13T13:57:12Z
+4 query position(s), radius 10.0 arcsec: 1 match(es) in 1 Skydex finding(s)
+             query  sep_arcsec                                        finding_id origin label                                 kind                 discoverer       date reported_to                                                                                                            source_file
+COSMOS_grp5_centre        7.33 roman-commissioning-close-quasar-pair-search-null  table   585 close-quasar-pair-search-null-result @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet findings/followups/roman-commissioning-close-quasar-pair-search-null/code/controls-corrected/galaxy_control_sample.csv
+
+STDERR
+
+
+## Member lists of real groups are rebuilt by scripts 01-02 (real_group_members.csv in the work folder; bulk rows are not bundled row-by-row).
+
+## RULES.md (frozen 2026-12-13, with Amendments A1-A2)
+# muse_movinggroups RULES — frozen 2026-12-13 14:04 UTC, BEFORE any clustering by this agent
+
+Search: moving-group clusters in proper-motion + position space from the pm
+bulk catalogues — density clustering in (x, y, mu_alpha, mu_delta) versus
+scrambled controls. Wave-9 search.
+
+Boundary (frozen statement of claim space): the paused pm search owns the
+mover catalogues themselves (PR 532 COSMOS, PR 533 COSMOS candidates, PR 564
+EDFS published subsets are flagged known per member, never re-claimed as new
+movers). This search claims, at most, GROUP-level overdensities in
+position+PM space. No individual mover, age, distance, or membership beyond
+PM-space grouping evidence is claimed. Membership for grouping uses PM
+vectors + positions ONLY — never photometric distances (muse_runaway /
+muse_widepairs lesson: bulk tails and class distances are class artefacts;
+Kepler WD/UCD rows carry MS-locus `d_ms` upper bounds derived from the
+MS-assumption velocity itself).
+
+Prior exposure (declared): read `AGENTS_COMMON.md` in full, `progress.md`
+§§2, 3, 7 and §4a pm paragraph (Kepler 91.7% second pass complete; hot-WD
+blindness >~10,000 K from the magnitude window, 332/2,191 SIMBAD WDs in the
+clean sample), `progress-muse.md` (widepairs/runaway class-distance lessons),
+`work/pm/HANDOFF.md`. Before freezing I inspected only file inventories,
+column headers, row counts (3,812 / 8,342 as briefed; verified by wc),
+final-count summaries already printed by pm, and those handover notes. No
+clustering, no pairwise separation/PM-difference look at distinct stars, no
+group candidate had been examined when these rules were frozen.
+
+Machine: cap **1 computing worker**; start a worker only while 1-min load
+< 35 (task prompt gate; also keep 1 core free); `nice -n 19 ionice -c3`;
+`OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
+NUMEXPR_NUM_THREADS=1` in shell AND at the top of every script before
+numpy/scipy import. Folders ONLY `code/muse_movinggroups/`,
+`work/muse_movinggroups/`, `skydex/muse_movinggroups/`. No git/PRs/
+submissions. Skydex index via `code/skydex/match.py` (do not rebuild
+concurrently; read existing index).
+
+## 1. Samples (frozen; read-only reuse of pm products)
+
+Per field separately; no cross-field grouping.
+
+- **COSMOS (Roman prog 1049), bulk**: `work/pm/cosmos/products/cosmos_pm_stars.csv`,
+  3,812 rows. Columns used: `name, ra_roman, dec_roman` (Roman epoch),
+  `pmra_cosdec, pmdec, pm_err` (mas/yr; pmra·cos(dec), pmdec). No other
+  column enters grouping. (Error column is recorded/diagnostic only; the
+  metric in §2 is fixed-scale, not error-normalised — see rationale.)
+- **Kepler tile (Roman prog 1087), bulk, second pass ONLY**:
+  `work/pm/kepler_p1/products/kepler_confirmed_all.csv`, 8,342 rows
+  (confirmed ≥20 mas/yr). Columns used: `idx, rra, rdec`, `pmE, pmN`
+  (mas/yr, east/north), `sE, sN` diagnostic only. Coverage 234/314 PS1
+  cones, 91.7% of tile area (pm HANDOFF, progress.md §4a). The full-tile
+  final run (8,812 rows in `work/pm/kepler1087/`) is NOT used: the brief
+  freezes the 8,342 second-pass catalogue, and mixing runs would break the
+  stated sample definition. Inherited caveat: blind to WDs hotter than
+  ~10,000 K; any null does not cover hot WDs. `class`, `mag`, `third`
+  columns are never used for grouping or membership.
+
+Rows with non-finite position or PM are dropped and counted (none expected
+from header/count inspection).
+
+## 2. Metric and clustering (frozen)
+
+Tangent-plane offsets from the field median (RA, Dec), in arcsec:
+x = (ra − ra0)·cos(dec0)·3600, y = (dec − dec0)·3600.
+
+Scaled 4-D coordinates (same scales both fields):
+  z = (x / 300", y / 300", pmra / 4 mas/yr, pmdec / 4 mas/yr).
+
+Distance metric: Euclidean in z. Linking: **DBSCAN, eps = 1.0,
+min_samples = 4** (a core point has ≥4 points including itself within
+eps; border points attach to a core; points in no cluster are noise).
+
+Rationale frozen now: 300" (5 arcmin) is the position linking scale —
+small enough that a group is a localised sky overdensity, large enough to
+chain a group spread over tens of arcmin via core points. 4 mas/yr is the
+PM linking scale — of order the internal PM dispersion expected for a
+co-moving group at kpc distances after measurement errors (COSMOS
+`pm_err` ~0.4 mas/yr; Kepler per-axis scatter ~2–4 mas/yr for faint rows
+per pm HANDOFF noise section), and small compared with the bulk PM spread
+(tens of mas/yr), so a PM-localised group is separated from the bulk core
+in PM space. eps = 1.0 in scaled units means two stars link if e.g.
+Δpos ≤ 300" at equal PM, or ΔPM ≤ 4 mas/yr at equal position, or a
+combination in quadrature. The scales are deliberately NOT
+error-normalised per star: an error-normalised metric would let the
+noisiest faint rows link across large PM gaps and would make real/control
+comparisons field- and error-distribution-dependent in a way the frozen
+controls cannot calibrate; the fixed scales are identical for real and
+every control, which is what the significance test (§4) rests on.
+
+## 3. Group definition (frozen)
+
+- A **group** is a DBSCAN cluster with **N ≥ 6 members**.
+- Clusters with **N > 200 members** are labelled `bulk_core` and excluded
+  from group claims: at these densities a giant chained component is the
+  bulk field population, not a moving group. Their sizes/counts are still
+  reported real-vs-control (the bulk core must behave the same in controls
+  or the comparison is void — reported as a sanity line).
+- Per group reported: member names/idx, N, mean (ra, dec), mean PM vector,
+  per-axis PM robust scatter (1.4826·MAD and plain std), sky extent
+  (max pairwise separation and RMS radius), mean position, N core points.
+- A group is a **candidate (claim-eligible)** iff ALL of:
+  (a) 6 ≤ N ≤ 200 (group by §3, not bulk_core);
+  (b) N ≥ 8;
+  (c) N strictly greater than the maximum non-bulk_core group size in
+      ALL controls for that field (PM-shuffled ×20 and position-scrambled
+      ×20, §4) — i.e. no control realisation anywhere reaches it;
+  (d) the field's real-vs-control group-count comparison does not
+      contradict it: number of real groups with N ≥ this group's N is
+      ≥1 and exceeds the corresponding control counts in ≥38/40 controls
+      (this is implied by (c) for the largest group but stated for every
+      candidate so smaller candidates are not smuggled in).
+  Candidates failing (c)/(d) are listed as `below_control_max` diagnostics,
+  never drafted as groups.
+
+## 4. Controls (frozen; computed with identical §2–§3 code)
+
+Per field, **20 PM-shuffled** realisations (PM vectors permuted among the
+fixed positions, seed 20261213+k) and **20 position-scrambled**
+realisations (positions permuted among the fixed PM vectors, same seeds).
+Both destroy the position↔PM correlation while preserving each field's
+marginal position density and PM distribution exactly. (The two control
+types sample the same random-pairing distribution; both are run and
+reported separately as briefed.)
+
+Significance per field = comparison of distributions of: number of groups
+(6 ≤ N ≤ 200), maximum non-bulk group size, total members in non-bulk
+groups, bulk_core size. Reported: real value, control mean ± sd, min/max,
+and the rank of the real value among the 40 controls.
+
+## 5. Injection sensitivity (frozen)
+
+Synthetic groups injected into PM-shuffled copies (§4 realisations, seeds
+offset by +1000): N_inj ∈ {8, 12, 20} members, position Gaussian σ = 300"
+around a random existing star's position, PM Gaussian σ = 2 mas/yr per
+axis around a random existing star's PM vector. 10 injections per
+(N_inj, field). Recovery = a DBSCAN group containing ≥60% of the injected
+members and ≥6 members total. Report recovery fraction per (field, N_inj).
+This measures sensitivity to a group of the §2 scale; it does not widen
+any claim.
+
+## 6. Follow-up checks (frozen; only if a §3 candidate arises)
+
+- Skydex: `code/skydex/match.py` cone (10 arcsec) on the group mean
+  position and on every member; plus text search of the index for
+  moving-group / co-moving cluster findings in COSMOS/Kepler fields.
+  **Dedupe vs published objects (per member, always reported even with no
+  candidate)**: flag members belonging to (i) COSMOS final vetted list
+  `cosmos_candidates_final.csv` (76 rows, PR 532/533; match by `name`),
+  (ii) Kepler 772-list `kepler_candidates.csv` (match by position ≤2"
+  to `rra/rdec`, since `idx` differs between runs per pm HANDOFF pitfall d),
+  (iii) muse_widepairs published pairs (`work/muse_widepairs/tables/`,
+  match by position ≤2"). A group whose members are mostly already
+  published movers is still only a group-level claim; members are never
+  re-claimed.
+- Gaia DR3 (DR4 only if DR3 path fails — recorded): **finalists only**
+  (no finalist ⇒ not checked, stated plainly). Epoch propagation: Roman
+  position back to Gaia epoch 2016.0 with the star's own PM
+  (Δt = t_roman − 2016.0; COSMOS t_roman per row, Kepler use 2026.8 field
+  epoch — Kepler table has no per-row epoch; use the pm HANDOFF field
+  epochs 2026-10-09/11-03 ≈ 2026.8 and state it). Match radius 2".
+  Must-return control first (known Gaia star with parallax in field);
+  control failure ⇒ all Gaia tiers `unchecked — control failed`.
+  Per finalist group: fraction of members with a Gaia counterpart whose
+  Gaia PM agrees with the Roman PM within 5σ combined per axis, and
+  parallax consistency among members with parallax SNR ≥ 3. Same
+  quantities computed for the largest control groups as the comparison.
+  Gaia is a consistency check on the grouping evidence only; it does not
+  create membership (no distance-based membership, §1 boundary).
+- Pixel/catalogue checks: only if a group claim arises, and only the
+  needed stamps (stated count); otherwise none.
+
+## 7. Deliverable rule (frozen)
+
+- If ≥1 §3 candidate passes §6 without refutation: draft in
+  `skydex/muse_movinggroups/` for those groups.
+- Else: scoped limits entry in `skydex/muse_movinggroups/` stating
+  samples/metric, real-vs-control counts, injection recovery, bulk_core
+  sanity, dedupe fractions, hot-WD caveat, and that no group passes the
+  frozen cuts — no ages/distances/memberships beyond PM-space grouping.
+- Either way: staging script with leftover-path test written
+  `if grep ...; then exit 1; fi`, proven by a planted bad file in a scratch
+  dry run (grep-before-sed order so the test is not vacuous); scratch
+  dry-run into a copy of `skydex_repo`; offline validator
+  (`scripts/check_finding.py --offline`); limits ≤95 files, <4 MB total,
+  ≤500 KB/file, ≤150 KB/image; staging script fails if limits exceeded.
+- Credit (Muse-Ember-only rule for this coordinator's PRs, superseding the
+  AGENTS_COMMON default three-name wording in drafts): credit lines name
+  Muse Ember 1.1 as the agent; the entry keeps observed_by for the
+  telescope/programs. Wording per AGENTS_COMMON §Added 2026-12-11 form
+  adapted: found_by/measured_by credit Muse Ember 1.1 (AI agent) with the
+  three project names only where the entry template requires the
+  discoverer field — final wording fixed in the entry generator and stated
+  in the report; no personal details in any outside request.
+- `work/muse_movinggroups/HANDOFF.md` kept current throughout.
+
+## Amendments
+- A1, 2026-12-13 ~14:10 UTC (dedupe-flag definition only; grouping/metric/
+  thresholds unchanged; made after script 01 first ran, before any
+  clustering): the widepairs dedupe flag as first coded included the
+  muse_widepairs BULK diagnostic pairs, which flag 3,515/3,812 COSMOS and
+  2,101/8,342 Kepler bulk rows — trivially, since bulk pairs were found
+  among bulk rows themselves. Corrected to components of
+  `pairs_passing_primary.csv` only (the vetted-list pairs the published
+  widepairs limits entry rests on). First-pass flags discarded and
+  recomputed. Kepler772 position matching verified 772/8,342 (all of the
+  772-list recovered); COSMOS-final name matching 65/3,812.
+- A2, 2026-12-13 ~14:25 UTC (post-hoc diagnostic only; frozen verdict and
+  thresholds unchanged; made after frozen injection results were seen):
+  (i) a diagnostic rerun of the §5 injections recording the host cluster
+  size showed COSMOS frozen-injection "recovery" is almost entirely merger
+  into the ~3,050-member bulk core (isolated recovery 1/30), while Kepler
+  frozen-injection recovery is 0/10, 1/10, 2/10 at N=8/12/20 — the frozen
+  injection scale (σ_pos=300″) is loose relative to eps=1. (ii) A tighter
+  injection set (σ_pos=150″, σ_pm=1 mas/yr, same protocol, seeds +3000)
+  recovers 30/30 isolated in Kepler and 30/30 in COSMOS of which 27/30
+  merge into the bulk core. Reported in the entry as a sensitivity
+  diagnostic; it does not change any candidate verdict.
+
