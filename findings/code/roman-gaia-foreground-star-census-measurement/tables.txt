@@ -1,0 +1,582 @@
+### audit_fields
+prog  box_ra1  box_ra2  box_dec1  box_dec2  box_area_deg2  roman_f158_area_deg2  coverage_roman_over_box  gaia_box_rows                                                                                                                                                             gaia_cols  roman_dedup_rows                                                                 roman_cols                                gaia_path                                           roman_path
+1049    149.0    151.5       1.2       3.2         4.9961                0.7938                   0.1589          19421 source_id;ra;dec;pmra;pmra_error;pmdec;pmdec_error;parallax;parallax_error;phot_g_mean_mag;phot_bp_mean_mag;phot_rp_mean_mag;ruwe;astrometric_params_solved;ref_epoch            308025 ra;dec;fwhm158;r50158;pf158;kron062;kron062_e;kron106;kron106_e;m158;sn158 work/muse_gaiaorphans/gaia/gaia_1049.csv work/muse_faintcounts/cat/sources_dedup_1049.parquet
+1062     56.5     61.0     -50.8     -48.0         8.1989                0.7301                   0.0890          31059 source_id;ra;dec;pmra;pmra_error;pmdec;pmdec_error;parallax;parallax_error;phot_g_mean_mag;phot_bp_mean_mag;phot_rp_mean_mag;ruwe;astrometric_params_solved;ref_epoch            646349 ra;dec;fwhm158;r50158;pf158;kron062;kron062_e;kron106;kron106_e;m158;sn158 work/muse_gaiaorphans/gaia/gaia_1062.csv work/muse_faintcounts/cat/sources_dedup_1062.parquet
+1084    259.5    266.5      71.5      74.5         6.1391                2.0688                   0.3370          48861 source_id;ra;dec;pmra;pmra_error;pmdec;pmdec_error;parallax;parallax_error;phot_g_mean_mag;phot_bp_mean_mag;phot_rp_mean_mag;ruwe;astrometric_params_solved;ref_epoch           1751477 ra;dec;fwhm158;r50158;pf158;kron062;kron062_e;kron106;kron106_e;m158;sn158 work/muse_gaiaorphans/gaia/gaia_1084.csv work/muse_faintcounts/cat/sources_dedup_1084.parquet
+
+### gaia_diag
+prog  n_box  n_GQ21  n_Ggt21_ctx  frac_plx_finite  frac_plx_snr_ge3  frac_plx_snr_ge5  frac_plx_negative  frac_params31  frac_bp_rp_missing  n_PLX3  n_PLX5  n_PLX5_CLEAN  n_NEAR1K  n_PM20  n_PM20_PLX3  n_PM20_PLX5  med_plxerr_G<15  n_G<15  med_plxerr_15-16  n_15-16  med_plxerr_16-17  n_16-17  med_plxerr_17-18  n_17-18  med_plxerr_18-19  n_18-19  med_plxerr_19-20  n_19-20  med_plxerr_20-21  n_20-21
+1049  19421   18561          851         0.831259          0.387533          0.291471           0.104251       0.528959            0.011099    7193    5410          5146      4322    2536         1933         1633         0.024439    1301          0.043423      945          0.071919     1347          0.122976     1929          0.228635     2804          0.443645     4087          0.904516     6148
+1062  31059   28216         2819         0.934895          0.507549          0.397434           0.096860       0.530940            0.011128   14321   11214         10652      8205    4294         3497         3069         0.014140    1928          0.025821     1447          0.041581     2090          0.071511     2971          0.132968     4299          0.259707     6246          0.585195     9235
+1084  48861   46074         2753         0.925424          0.483635          0.369145           0.094544       0.526067            0.011785   22283   17008         16115     10552    3823         3211         2869         0.015145    2959          0.026786     2420          0.043132     3546          0.073621     5163          0.135865     7201          0.268480    10119          0.606874    14666
+
+### gaia_bins_1049 (PLX box counts, GQ21)
+ prog       tier     dim        bin    n
+ 1049       PLX3       G       G<15 1262
+ 1049       PLX3       G      15-16  889
+ 1049       PLX3       G      16-17 1232
+ 1049       PLX3       G      17-18 1398
+ 1049       PLX3       G      18-19 1316
+ 1049       PLX3       G      19-20  928
+ 1049       PLX3       G      20-21  168
+ 1049       PLX3       G  G>21(ctx)    0
+ 1049       PLX3       G    missing    0
+ 1049       PLX3   BP-RP         <0   12
+ 1049       PLX3   BP-RP      0-0.5   34
+ 1049       PLX3   BP-RP    0.5-1.0 1981
+ 1049       PLX3   BP-RP    1.0-1.5 1609
+ 1049       PLX3   BP-RP    1.5-2.0 1149
+ 1049       PLX3   BP-RP    2.0-2.5 1438
+ 1049       PLX3   BP-RP      >=2.5  926
+ 1049       PLX3   BP-RP    missing   44
+ 1049       PLX3 dist_pc       <250  395
+ 1049       PLX3 dist_pc    250-500 1436
+ 1049       PLX3 dist_pc   500-1000 2491
+ 1049       PLX3 dist_pc  1000-2000 2145
+ 1049       PLX3 dist_pc  2000-5000  698
+ 1049       PLX3 dist_pc 5000-20000   28
+ 1049       PLX3 dist_pc    >=20000    0
+ 1049       PLX3 dist_pc    missing    0
+ 1049       PLX3  pm_tot         <5 1047
+ 1049       PLX3  pm_tot       5-10 1855
+ 1049       PLX3  pm_tot      10-20 2358
+ 1049       PLX3  pm_tot      20-50 1647
+ 1049       PLX3  pm_tot     50-100  236
+ 1049       PLX3  pm_tot      >=100   50
+ 1049       PLX3  pm_tot    missing    0
+ 1049       PLX5       G       G<15 1244
+ 1049       PLX5       G      15-16  875
+ 1049       PLX5       G      16-17 1108
+ 1049       PLX5       G      17-18 1022
+ 1049       PLX5       G      18-19  806
+ 1049       PLX5       G      19-20  334
+ 1049       PLX5       G      20-21   21
+ 1049       PLX5       G  G>21(ctx)    0
+ 1049       PLX5       G    missing    0
+ 1049       PLX5   BP-RP         <0    9
+ 1049       PLX5   BP-RP      0-0.5   31
+ 1049       PLX5   BP-RP    0.5-1.0 1696
+ 1049       PLX5   BP-RP    1.0-1.5 1288
+ 1049       PLX5   BP-RP    1.5-2.0  772
+ 1049       PLX5   BP-RP    2.0-2.5  849
+ 1049       PLX5   BP-RP      >=2.5  735
+ 1049       PLX5   BP-RP    missing   30
+ 1049       PLX5 dist_pc       <250  367
+ 1049       PLX5 dist_pc    250-500 1199
+ 1049       PLX5 dist_pc   500-1000 1853
+ 1049       PLX5 dist_pc  1000-2000 1600
+ 1049       PLX5 dist_pc  2000-5000  384
+ 1049       PLX5 dist_pc 5000-20000    7
+ 1049       PLX5 dist_pc    >=20000    0
+ 1049       PLX5 dist_pc    missing    0
+ 1049       PLX5  pm_tot         <5  712
+ 1049       PLX5  pm_tot       5-10 1288
+ 1049       PLX5  pm_tot      10-20 1777
+ 1049       PLX5  pm_tot      20-50 1364
+ 1049       PLX5  pm_tot     50-100  222
+ 1049       PLX5  pm_tot      >=100   47
+ 1049       PLX5  pm_tot    missing    0
+ 1049 PLX5_CLEAN       G       G<15 1096
+ 1049 PLX5_CLEAN       G      15-16  825
+ 1049 PLX5_CLEAN       G      16-17 1076
+ 1049 PLX5_CLEAN       G      17-18 1001
+ 1049 PLX5_CLEAN       G      18-19  795
+ 1049 PLX5_CLEAN       G      19-20  332
+ 1049 PLX5_CLEAN       G      20-21   21
+ 1049 PLX5_CLEAN       G  G>21(ctx)    0
+ 1049 PLX5_CLEAN       G    missing    0
+ 1049 PLX5_CLEAN   BP-RP         <0    9
+ 1049 PLX5_CLEAN   BP-RP      0-0.5   29
+ 1049 PLX5_CLEAN   BP-RP    0.5-1.0 1597
+ 1049 PLX5_CLEAN   BP-RP    1.0-1.5 1204
+ 1049 PLX5_CLEAN   BP-RP    1.5-2.0  738
+ 1049 PLX5_CLEAN   BP-RP    2.0-2.5  821
+ 1049 PLX5_CLEAN   BP-RP      >=2.5  720
+ 1049 PLX5_CLEAN   BP-RP    missing   28
+ 1049 PLX5_CLEAN dist_pc       <250  333
+ 1049 PLX5_CLEAN dist_pc    250-500 1118
+ 1049 PLX5_CLEAN dist_pc   500-1000 1749
+ 1049 PLX5_CLEAN dist_pc  1000-2000 1557
+ 1049 PLX5_CLEAN dist_pc  2000-5000  382
+ 1049 PLX5_CLEAN dist_pc 5000-20000    7
+ 1049 PLX5_CLEAN dist_pc    >=20000    0
+ 1049 PLX5_CLEAN dist_pc    missing    0
+ 1049 PLX5_CLEAN  pm_tot         <5  686
+ 1049 PLX5_CLEAN  pm_tot       5-10 1247
+ 1049 PLX5_CLEAN  pm_tot      10-20 1695
+ 1049 PLX5_CLEAN  pm_tot      20-50 1265
+ 1049 PLX5_CLEAN  pm_tot     50-100  210
+ 1049 PLX5_CLEAN  pm_tot      >=100   43
+ 1049 PLX5_CLEAN  pm_tot    missing    0
+
+### gaia_bins_1062 (PLX box counts, GQ21)
+ prog       tier     dim        bin    n
+ 1062       PLX3       G       G<15 1900
+ 1062       PLX3       G      15-16 1414
+ 1062       PLX3       G      16-17 2006
+ 1062       PLX3       G      17-18 2625
+ 1062       PLX3       G      18-19 2913
+ 1062       PLX3       G      19-20 2584
+ 1062       PLX3       G      20-21  879
+ 1062       PLX3       G  G>21(ctx)    0
+ 1062       PLX3       G    missing    0
+ 1062       PLX3   BP-RP         <0   32
+ 1062       PLX3   BP-RP      0-0.5   53
+ 1062       PLX3   BP-RP    0.5-1.0 3549
+ 1062       PLX3   BP-RP    1.0-1.5 2912
+ 1062       PLX3   BP-RP    1.5-2.0 2536
+ 1062       PLX3   BP-RP    2.0-2.5 3441
+ 1062       PLX3   BP-RP      >=2.5 1675
+ 1062       PLX3   BP-RP    missing  123
+ 1062       PLX3 dist_pc       <250  623
+ 1062       PLX3 dist_pc    250-500 2420
+ 1062       PLX3 dist_pc   500-1000 5162
+ 1062       PLX3 dist_pc  1000-2000 3991
+ 1062       PLX3 dist_pc  2000-5000 2013
+ 1062       PLX3 dist_pc 5000-20000  112
+ 1062       PLX3 dist_pc    >=20000    0
+ 1062       PLX3 dist_pc    missing    0
+ 1062       PLX3  pm_tot         <5 2108
+ 1062       PLX3  pm_tot       5-10 3883
+ 1062       PLX3  pm_tot      10-20 4833
+ 1062       PLX3  pm_tot      20-50 2994
+ 1062       PLX3  pm_tot     50-100  431
+ 1062       PLX3  pm_tot      >=100   72
+ 1062       PLX3  pm_tot    missing    0
+ 1062       PLX5       G       G<15 1886
+ 1062       PLX5       G      15-16 1392
+ 1062       PLX5       G      16-17 1934
+ 1062       PLX5       G      17-18 2225
+ 1062       PLX5       G      18-19 2153
+ 1062       PLX5       G      19-20 1405
+ 1062       PLX5       G      20-21  219
+ 1062       PLX5       G  G>21(ctx)    0
+ 1062       PLX5       G    missing    0
+ 1062       PLX5   BP-RP         <0   23
+ 1062       PLX5   BP-RP      0-0.5   37
+ 1062       PLX5   BP-RP    0.5-1.0 3025
+ 1062       PLX5   BP-RP    1.0-1.5 2410
+ 1062       PLX5   BP-RP    1.5-2.0 1696
+ 1062       PLX5   BP-RP    2.0-2.5 2386
+ 1062       PLX5   BP-RP      >=2.5 1548
+ 1062       PLX5   BP-RP    missing   89
+ 1062       PLX5 dist_pc       <250  607
+ 1062       PLX5 dist_pc    250-500 2162
+ 1062       PLX5 dist_pc   500-1000 4130
+ 1062       PLX5 dist_pc  1000-2000 3020
+ 1062       PLX5 dist_pc  2000-5000 1258
+ 1062       PLX5 dist_pc 5000-20000   37
+ 1062       PLX5 dist_pc    >=20000    0
+ 1062       PLX5 dist_pc    missing    0
+ 1062       PLX5  pm_tot         <5 1514
+ 1062       PLX5  pm_tot       5-10 2806
+ 1062       PLX5  pm_tot      10-20 3825
+ 1062       PLX5  pm_tot      20-50 2593
+ 1062       PLX5  pm_tot     50-100  406
+ 1062       PLX5  pm_tot      >=100   70
+ 1062       PLX5  pm_tot    missing    0
+ 1062 PLX5_CLEAN       G       G<15 1628
+ 1062 PLX5_CLEAN       G      15-16 1295
+ 1062 PLX5_CLEAN       G      16-17 1846
+ 1062 PLX5_CLEAN       G      17-18 2164
+ 1062 PLX5_CLEAN       G      18-19 2110
+ 1062 PLX5_CLEAN       G      19-20 1394
+ 1062 PLX5_CLEAN       G      20-21  215
+ 1062 PLX5_CLEAN       G  G>21(ctx)    0
+ 1062 PLX5_CLEAN       G    missing    0
+ 1062 PLX5_CLEAN   BP-RP         <0   22
+ 1062 PLX5_CLEAN   BP-RP      0-0.5   31
+ 1062 PLX5_CLEAN   BP-RP    0.5-1.0 2825
+ 1062 PLX5_CLEAN   BP-RP    1.0-1.5 2283
+ 1062 PLX5_CLEAN   BP-RP    1.5-2.0 1592
+ 1062 PLX5_CLEAN   BP-RP    2.0-2.5 2311
+ 1062 PLX5_CLEAN   BP-RP      >=2.5 1504
+ 1062 PLX5_CLEAN   BP-RP    missing   84
+ 1062 PLX5_CLEAN dist_pc       <250  544
+ 1062 PLX5_CLEAN dist_pc    250-500 1991
+ 1062 PLX5_CLEAN dist_pc   500-1000 3914
+ 1062 PLX5_CLEAN dist_pc  1000-2000 2926
+ 1062 PLX5_CLEAN dist_pc  2000-5000 1240
+ 1062 PLX5_CLEAN dist_pc 5000-20000   37
+ 1062 PLX5_CLEAN dist_pc    >=20000    0
+ 1062 PLX5_CLEAN dist_pc    missing    0
+ 1062 PLX5_CLEAN  pm_tot         <5 1445
+ 1062 PLX5_CLEAN  pm_tot       5-10 2695
+ 1062 PLX5_CLEAN  pm_tot      10-20 3629
+ 1062 PLX5_CLEAN  pm_tot      20-50 2443
+ 1062 PLX5_CLEAN  pm_tot     50-100  376
+ 1062 PLX5_CLEAN  pm_tot      >=100   64
+ 1062 PLX5_CLEAN  pm_tot    missing    0
+
+### gaia_bins_1084 (PLX box counts, GQ21)
+ prog       tier     dim        bin    n
+ 1084       PLX3       G       G<15 2904
+ 1084       PLX3       G      15-16 2357
+ 1084       PLX3       G      16-17 3404
+ 1084       PLX3       G      17-18 4435
+ 1084       PLX3       G      18-19 4568
+ 1084       PLX3       G      19-20 3531
+ 1084       PLX3       G      20-21 1084
+ 1084       PLX3       G  G>21(ctx)    0
+ 1084       PLX3       G    missing    0
+ 1084       PLX3   BP-RP         <0   32
+ 1084       PLX3   BP-RP      0-0.5   75
+ 1084       PLX3   BP-RP    0.5-1.0 5977
+ 1084       PLX3   BP-RP    1.0-1.5 5346
+ 1084       PLX3   BP-RP    1.5-2.0 3908
+ 1084       PLX3   BP-RP    2.0-2.5 4632
+ 1084       PLX3   BP-RP      >=2.5 2100
+ 1084       PLX3   BP-RP    missing  213
+ 1084       PLX3 dist_pc       <250  707
+ 1084       PLX3 dist_pc    250-500 3044
+ 1084       PLX3 dist_pc   500-1000 6801
+ 1084       PLX3 dist_pc  1000-2000 7483
+ 1084       PLX3 dist_pc  2000-5000 4071
+ 1084       PLX3 dist_pc 5000-20000  176
+ 1084       PLX3 dist_pc    >=20000    1
+ 1084       PLX3 dist_pc    missing    0
+ 1084       PLX3  pm_tot         <5 6135
+ 1084       PLX3  pm_tot       5-10 7258
+ 1084       PLX3  pm_tot      10-20 5679
+ 1084       PLX3  pm_tot      20-50 2751
+ 1084       PLX3  pm_tot     50-100  374
+ 1084       PLX3  pm_tot      >=100   86
+ 1084       PLX3  pm_tot    missing    0
+ 1084       PLX5       G       G<15 2894
+ 1084       PLX5       G      15-16 2328
+ 1084       PLX5       G      16-17 3245
+ 1084       PLX5       G      17-18 3592
+ 1084       PLX5       G      18-19 3055
+ 1084       PLX5       G      19-20 1673
+ 1084       PLX5       G      20-21  221
+ 1084       PLX5       G  G>21(ctx)    0
+ 1084       PLX5       G    missing    0
+ 1084       PLX5   BP-RP         <0   30
+ 1084       PLX5   BP-RP      0-0.5   66
+ 1084       PLX5   BP-RP    0.5-1.0 5090
+ 1084       PLX5   BP-RP    1.0-1.5 4268
+ 1084       PLX5   BP-RP    1.5-2.0 2539
+ 1084       PLX5   BP-RP    2.0-2.5 2989
+ 1084       PLX5   BP-RP      >=2.5 1865
+ 1084       PLX5   BP-RP    missing  161
+ 1084       PLX5 dist_pc       <250  688
+ 1084       PLX5 dist_pc    250-500 2694
+ 1084       PLX5 dist_pc   500-1000 5294
+ 1084       PLX5 dist_pc  1000-2000 5733
+ 1084       PLX5 dist_pc  2000-5000 2534
+ 1084       PLX5 dist_pc 5000-20000   65
+ 1084       PLX5 dist_pc    >=20000    0
+ 1084       PLX5 dist_pc    missing    0
+ 1084       PLX5  pm_tot         <5 4268
+ 1084       PLX5  pm_tot       5-10 5349
+ 1084       PLX5  pm_tot      10-20 4522
+ 1084       PLX5  pm_tot      20-50 2429
+ 1084       PLX5  pm_tot     50-100  355
+ 1084       PLX5  pm_tot      >=100   85
+ 1084       PLX5  pm_tot    missing    0
+ 1084 PLX5_CLEAN       G       G<15 2490
+ 1084 PLX5_CLEAN       G      15-16 2166
+ 1084 PLX5_CLEAN       G      16-17 3104
+ 1084 PLX5_CLEAN       G      17-18 3491
+ 1084 PLX5_CLEAN       G      18-19 2982
+ 1084 PLX5_CLEAN       G      19-20 1665
+ 1084 PLX5_CLEAN       G      20-21  217
+ 1084 PLX5_CLEAN       G  G>21(ctx)    0
+ 1084 PLX5_CLEAN       G    missing    0
+ 1084 PLX5_CLEAN   BP-RP         <0   29
+ 1084 PLX5_CLEAN   BP-RP      0-0.5   56
+ 1084 PLX5_CLEAN   BP-RP    0.5-1.0 4785
+ 1084 PLX5_CLEAN   BP-RP    1.0-1.5 4001
+ 1084 PLX5_CLEAN   BP-RP    1.5-2.0 2425
+ 1084 PLX5_CLEAN   BP-RP    2.0-2.5 2881
+ 1084 PLX5_CLEAN   BP-RP      >=2.5 1795
+ 1084 PLX5_CLEAN   BP-RP    missing  143
+ 1084 PLX5_CLEAN dist_pc       <250  592
+ 1084 PLX5_CLEAN dist_pc    250-500 2458
+ 1084 PLX5_CLEAN dist_pc   500-1000 4982
+ 1084 PLX5_CLEAN dist_pc  1000-2000 5523
+ 1084 PLX5_CLEAN dist_pc  2000-5000 2495
+ 1084 PLX5_CLEAN dist_pc 5000-20000   65
+ 1084 PLX5_CLEAN dist_pc    >=20000    0
+ 1084 PLX5_CLEAN dist_pc    missing    0
+ 1084 PLX5_CLEAN  pm_tot         <5 4115
+ 1084 PLX5_CLEAN  pm_tot       5-10 5105
+ 1084 PLX5_CLEAN  pm_tot      10-20 4254
+ 1084 PLX5_CLEAN  pm_tot      20-50 2260
+ 1084 PLX5_CLEAN  pm_tot     50-100  316
+ 1084 PLX5_CLEAN  pm_tot      >=100   65
+ 1084 PLX5_CLEAN  pm_tot    missing    0
+
+### NOTE: g2r n_match_pointlike_counterpart diagnostic is VOID (see AMENDMENT_A1); do not interpret
+### g2r_match_summary (real + 4 shifts)
+prog shift       tier  n_gaia  n_match     frac  n_match_pointlike_counterpart  med_sep_arcsec  p90_sep_arcsec
+1049  E+60       GQ21   18561      202 0.010883                            NaN             NaN             NaN
+1049  E+60       PLX3    7193       75 0.010427                            NaN             NaN             NaN
+1049  E+60       PLX5    5410       57 0.010536                            NaN             NaN             NaN
+1049  E+60 PLX5_CLEAN    5146       54 0.010494                            NaN             NaN             NaN
+1049  E+60     NEAR1K    4322       42 0.009718                            NaN             NaN             NaN
+1049  E+60       PM20    2536       25 0.009858                            NaN             NaN             NaN
+1049  W-60       GQ21   18561      211 0.011368                            NaN             NaN             NaN
+1049  W-60       PLX3    7193       86 0.011956                            NaN             NaN             NaN
+1049  W-60       PLX5    5410       72 0.013309                            NaN             NaN             NaN
+1049  W-60 PLX5_CLEAN    5146       67 0.013020                            NaN             NaN             NaN
+1049  W-60     NEAR1K    4322       52 0.012031                            NaN             NaN             NaN
+1049  W-60       PM20    2536       34 0.013407                            NaN             NaN             NaN
+1049  N+60       GQ21   18561      223 0.012014                            NaN             NaN             NaN
+1049  N+60       PLX3    7193       82 0.011400                            NaN             NaN             NaN
+1049  N+60       PLX5    5410       60 0.011091                            NaN             NaN             NaN
+1049  N+60 PLX5_CLEAN    5146       56 0.010882                            NaN             NaN             NaN
+1049  N+60     NEAR1K    4322       52 0.012031                            NaN             NaN             NaN
+1049  N+60       PM20    2536       33 0.013013                            NaN             NaN             NaN
+1049  S-60       GQ21   18561      246 0.013254                            NaN             NaN             NaN
+1049  S-60       PLX3    7193       85 0.011817                            NaN             NaN             NaN
+1049  S-60       PLX5    5410       70 0.012939                            NaN             NaN             NaN
+1049  S-60 PLX5_CLEAN    5146       65 0.012631                            NaN             NaN             NaN
+1049  S-60     NEAR1K    4322       53 0.012263                            NaN             NaN             NaN
+1049  S-60       PM20    2536       40 0.015773                            NaN             NaN             NaN
+1049  real       GQ21   18561     2976 0.160336                            0.0        0.017068        0.108015
+1049  real       PLX3    7193     1115 0.155012                            0.0        0.014683        0.056703
+1049  real       PLX5    5410      856 0.158226                            0.0        0.015077        0.057824
+1049  real PLX5_CLEAN    5146      806 0.156627                            0.0        0.014797        0.048642
+1049  real     NEAR1K    4322      659 0.152476                            0.0        0.015563        0.074236
+1049  real       PM20    2536      416 0.164038                            0.0        0.015752        0.048963
+1062  E+60       GQ21   28216      560 0.019847                            NaN             NaN             NaN
+1062  E+60       PLX3   14321      276 0.019272                            NaN             NaN             NaN
+1062  E+60       PLX5   11214      219 0.019529                            NaN             NaN             NaN
+1062  E+60 PLX5_CLEAN   10652      207 0.019433                            NaN             NaN             NaN
+1062  E+60     NEAR1K    8205      163 0.019866                            NaN             NaN             NaN
+1062  E+60       PM20    4294       86 0.020028                            NaN             NaN             NaN
+1062  W-60       GQ21   28216      573 0.020308                            NaN             NaN             NaN
+1062  W-60       PLX3   14321      273 0.019063                            NaN             NaN             NaN
+1062  W-60       PLX5   11214      211 0.018816                            NaN             NaN             NaN
+1062  W-60 PLX5_CLEAN   10652      197 0.018494                            NaN             NaN             NaN
+1062  W-60     NEAR1K    8205      151 0.018403                            NaN             NaN             NaN
+1062  W-60       PM20    4294       93 0.021658                            NaN             NaN             NaN
+1062  N+60       GQ21   28216      563 0.019953                            NaN             NaN             NaN
+1062  N+60       PLX3   14321      289 0.020180                            NaN             NaN             NaN
+1062  N+60       PLX5   11214      223 0.019886                            NaN             NaN             NaN
+1062  N+60 PLX5_CLEAN   10652      206 0.019339                            NaN             NaN             NaN
+1062  N+60     NEAR1K    8205      156 0.019013                            NaN             NaN             NaN
+1062  N+60       PM20    4294       83 0.019329                            NaN             NaN             NaN
+1062  S-60       GQ21   28216      569 0.020166                            NaN             NaN             NaN
+1062  S-60       PLX3   14321      293 0.020459                            NaN             NaN             NaN
+1062  S-60       PLX5   11214      231 0.020599                            NaN             NaN             NaN
+1062  S-60 PLX5_CLEAN   10652      218 0.020466                            NaN             NaN             NaN
+1062  S-60     NEAR1K    8205      166 0.020232                            NaN             NaN             NaN
+1062  S-60       PM20    4294       94 0.021891                            NaN             NaN             NaN
+1062  real       GQ21   28216     2807 0.099483                            1.0        0.016861        0.184138
+1062  real       PLX3   14321     1416 0.098876                            1.0        0.015608        0.177054
+1062  real       PLX5   11214     1097 0.097824                            1.0        0.016388        0.195971
+1062  real PLX5_CLEAN   10652     1040 0.097634                            1.0        0.015725        0.182095
+1062  real     NEAR1K    8205      815 0.099330                            0.0        0.017580        0.207377
+1062  real       PM20    4294      422 0.098277                            0.0        0.017147        0.155443
+1084  E+60       GQ21   46074     2444 0.053045                            NaN             NaN             NaN
+1084  E+60       PLX3   22283     1199 0.053808                            NaN             NaN             NaN
+1084  E+60       PLX5   17008      925 0.054386                            NaN             NaN             NaN
+1084  E+60 PLX5_CLEAN   16115      881 0.054670                            NaN             NaN             NaN
+1084  E+60     NEAR1K   10552      553 0.052407                            NaN             NaN             NaN
+1084  E+60       PM20    3823      211 0.055192                            NaN             NaN             NaN
+1084  W-60       GQ21   46074     2514 0.054564                            NaN             NaN             NaN
+1084  W-60       PLX3   22283     1212 0.054391                            NaN             NaN             NaN
+1084  W-60       PLX5   17008      916 0.053857                            NaN             NaN             NaN
+1084  W-60 PLX5_CLEAN   16115      874 0.054235                            NaN             NaN             NaN
+1084  W-60     NEAR1K   10552      583 0.055250                            NaN             NaN             NaN
+1084  W-60       PM20    3823      209 0.054669                            NaN             NaN             NaN
+1084  N+60       GQ21   46074     2489 0.054022                            NaN             NaN             NaN
+1084  N+60       PLX3   22283     1181 0.053000                            NaN             NaN             NaN
+1084  N+60       PLX5   17008      891 0.052387                            NaN             NaN             NaN
+1084  N+60 PLX5_CLEAN   16115      841 0.052187                            NaN             NaN             NaN
+1084  N+60     NEAR1K   10552      551 0.052218                            NaN             NaN             NaN
+1084  N+60       PM20    3823      185 0.048391                            NaN             NaN             NaN
+1084  S-60       GQ21   46074     2477 0.053761                            NaN             NaN             NaN
+1084  S-60       PLX3   22283     1173 0.052641                            NaN             NaN             NaN
+1084  S-60       PLX5   17008      868 0.051035                            NaN             NaN             NaN
+1084  S-60 PLX5_CLEAN   16115      827 0.051319                            NaN             NaN             NaN
+1084  S-60     NEAR1K   10552      564 0.053450                            NaN             NaN             NaN
+1084  S-60       PM20    3823      195 0.051007                            NaN             NaN             NaN
+1084  real       GQ21   46074    13333 0.289382                            5.0        0.020798        0.245555
+1084  real       PLX3   22283     6361 0.285464                            4.0        0.019810        0.261178
+1084  real       PLX5   17008     4832 0.284102                            3.0        0.020683        0.287546
+1084  real PLX5_CLEAN   16115     4581 0.284269                            3.0        0.019898        0.271579
+1084  real     NEAR1K   10552     3053 0.289329                            2.0        0.022239        0.307767
+1084  real       PM20    3823     1104 0.288778                            2.0        0.022768        0.325097
+
+### r2g2_match_summary AMENDED denominator (gaiaorphans bright samples; see AMENDMENT_A1) real + shifts + bins
+prog                   shift  n_RBRIGHT  n_any  n_PLX3  n_PLX5  n_PLX5_CLEAN
+1049                    E+60       3372      5       1       1             1
+1049                    W-60       3372      7       4       4             3
+1049                    N+60       3372      6       0       0             0
+1049                    S-60       3372      3       1       1             1
+1049                    real       3372   2515     947     682           662
+1049       real_bin:m158:<17        682    674     638     582           563
+1049     real_bin:m158:17-18        604    575     267      95            94
+1049     real_bin:m158:18-19        887    778      38       3             3
+1049     real_bin:m158:19-20       1199    488       4       2             2
+1049      real_bin:colour:<0        205    205      60      49            49
+1049   real_bin:colour:0-0.5        433    433     201     151           146
+1049 real_bin:colour:0.5-1.0        310    309     121      93            90
+1049 real_bin:colour:1.0-1.5        455    419     167     116           112
+1049   real_bin:colour:>=1.5       1781   1145     395     270           263
+1049 real_bin:colour:missing        188      4       3       3             2
+1062                    E+60       2902      4       3       3             3
+1062                    W-60       2902      5       0       0             0
+1062                    N+60       2902      3       2       2             1
+1062                    S-60       2902      3       3       3             3
+1062                    real       2902   2416    1263     949           926
+1062       real_bin:m158:<17        671    671     659     651           629
+1062     real_bin:m158:17-18        515    515     444     278           277
+1062     real_bin:m158:18-19        745    714     154      19            19
+1062     real_bin:m158:19-20        971    516       6       1             1
+1062      real_bin:colour:<0        230    230      99      81            76
+1062   real_bin:colour:0-0.5        376    376     222     178           176
+1062 real_bin:colour:0.5-1.0        353    353     183     147           145
+1062 real_bin:colour:1.0-1.5        451    438     199     141           134
+1062   real_bin:colour:>=1.5       1491   1019     560     402           395
+1062 real_bin:colour:missing          1      0       0       0             0
+1084                    E+60      14100     25       9       6             5
+1084                    W-60      14100     26      10       9             8
+1084                    N+60      14100     28      14      13            12
+1084                    S-60      14100     26       8       8             7
+1084                    real      14100  11256    5487    4076          3947
+1084       real_bin:m158:<17       2671   2651    2586    2553          2429
+1084     real_bin:m158:17-18       2528   2510    2109    1390          1385
+1084     real_bin:m158:18-19       3760   3632     764     130           130
+1084     real_bin:m158:19-20       5141   2463      28       3             3
+1084      real_bin:colour:<0       1532   1527     989     853           829
+1084   real_bin:colour:0-0.5       7383   5623    2364    1634          1585
+1084 real_bin:colour:0.5-1.0        504    471     323     236           234
+1084 real_bin:colour:1.0-1.5         55     51      43      39            35
+1084   real_bin:colour:>=1.5         65     59      55      54            41
+1084 real_bin:colour:missing       4561   3525    1713    1260          1223
+
+### PLX5 Roman-matched 1049 by G
+dim field     bin   n
+  G  1049     <15 194
+  G  1049   15-16 139
+  G  1049   16-17 175
+  G  1049   17-18 170
+  G  1049   18-19 119
+  G  1049   19-20  54
+  G  1049   20-21   5
+  G  1049 missing   0
+
+### PLX5 Roman-matched 1062 by G
+dim field     bin   n
+  G  1062     <15 193
+  G  1062   15-16 136
+  G  1062   16-17 190
+  G  1062   17-18 212
+  G  1062   18-19 204
+  G  1062   19-20 140
+  G  1062   20-21  22
+  G  1062 missing   0
+
+### PLX5 Roman-matched 1084 by G
+dim field     bin   n
+  G  1084     <15 837
+  G  1084   15-16 698
+  G  1084   16-17 892
+  G  1084   17-18 981
+  G  1084   18-19 905
+  G  1084   19-20 461
+  G  1084   20-21  58
+  G  1084 missing   0
+
+### PLX5 Roman-matched ALL by G
+dim field     bin    n
+  G   ALL     <15 1224
+  G   ALL   15-16  973
+  G   ALL   16-17 1257
+  G   ALL   17-18 1363
+  G   ALL   18-19 1228
+  G   ALL   19-20  655
+  G   ALL   20-21   85
+  G   ALL missing    0
+
+### PLX5 Roman-matched 1049 by dist_pc
+    dim field        bin   n
+dist_pc  1049       <250  67
+dist_pc  1049    250-500 193
+dist_pc  1049   500-1000 270
+dist_pc  1049  1000-2000 255
+dist_pc  1049  2000-5000  71
+dist_pc  1049 5000-20000   0
+dist_pc  1049    >=20000   0
+dist_pc  1049    missing   0
+
+### PLX5 Roman-matched 1062 by dist_pc
+    dim field        bin   n
+dist_pc  1062       <250  62
+dist_pc  1062    250-500 226
+dist_pc  1062   500-1000 394
+dist_pc  1062  1000-2000 301
+dist_pc  1062  2000-5000 110
+dist_pc  1062 5000-20000   4
+dist_pc  1062    >=20000   0
+dist_pc  1062    missing   0
+
+### PLX5 Roman-matched 1084 by dist_pc
+    dim field        bin    n
+dist_pc  1084       <250  184
+dist_pc  1084    250-500  800
+dist_pc  1084   500-1000 1507
+dist_pc  1084  1000-2000 1620
+dist_pc  1084  2000-5000  702
+dist_pc  1084 5000-20000   19
+dist_pc  1084    >=20000    0
+dist_pc  1084    missing    0
+
+### PLX5 Roman-matched ALL by dist_pc
+    dim field        bin    n
+dist_pc   ALL       <250  313
+dist_pc   ALL    250-500 1219
+dist_pc   ALL   500-1000 2171
+dist_pc   ALL  1000-2000 2176
+dist_pc   ALL  2000-5000  883
+dist_pc   ALL 5000-20000   23
+dist_pc   ALL    >=20000    0
+dist_pc   ALL    missing    0
+
+### PLX5 Roman-matched 1049 by BP-RP
+  dim field     bin   n
+BP-RP  1049      <0   2
+BP-RP  1049   0-0.5   5
+BP-RP  1049   0.5-1 258
+BP-RP  1049   1-1.5 192
+BP-RP  1049   1.5-2 141
+BP-RP  1049   2-2.5 146
+BP-RP  1049   >=2.5 110
+BP-RP  1049 missing   2
+
+### PLX5 Roman-matched 1062 by BP-RP
+  dim field     bin   n
+BP-RP  1062      <0   1
+BP-RP  1062   0-0.5   5
+BP-RP  1062   0.5-1 280
+BP-RP  1062   1-1.5 252
+BP-RP  1062   1.5-2 161
+BP-RP  1062   2-2.5 232
+BP-RP  1062   >=2.5 158
+BP-RP  1062 missing   8
+
+### PLX5 Roman-matched 1084 by BP-RP
+  dim field     bin    n
+BP-RP  1084      <0    9
+BP-RP  1084   0-0.5   13
+BP-RP  1084   0.5-1 1452
+BP-RP  1084   1-1.5 1223
+BP-RP  1084   1.5-2  717
+BP-RP  1084   2-2.5  833
+BP-RP  1084   >=2.5  556
+BP-RP  1084 missing   29
+
+### PLX5 Roman-matched ALL by BP-RP
+  dim field     bin    n
+BP-RP   ALL      <0   12
+BP-RP   ALL   0-0.5   23
+BP-RP   ALL   0.5-1 1990
+BP-RP   ALL   1-1.5 1667
+BP-RP   ALL   1.5-2 1019
+BP-RP   ALL   2-2.5 1211
+BP-RP   ALL   >=2.5  824
+BP-RP   ALL missing   39
