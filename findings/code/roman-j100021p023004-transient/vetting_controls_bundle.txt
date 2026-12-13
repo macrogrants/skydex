@@ -1,0 +1,1232 @@
+### RULES.md
+# Pre-Registered Search Rules & Cuts (`hop_rubin_roman`)
+
+- **Frozen UTC**: `2026-12-12T14:42:00Z` (BEFORE unblinding any Roman pixel cutouts or forced photometry in this search)
+- **Scope**: Joint SCiMMA Hopskotch (AMPEL Rubin/LSST + GCN/EP/SVOM/IceCube/Fermi) & NOIRLab ANTARES × Roman Space Telescope WFI Commissioning Release (all 53 programs in `roman_visit_index.csv` / `CT1_third_roman_visits.csv`).
+- **Blinding statement**: Broker catalog coordinates and light-curve metadata were inspected only to define the candidate input lists and filter definitions. No Roman L2 pixel cutouts, L2 forced photometry, or L3/L4 host morphologies have been inspected prior to freezing these rules.
+
+---
+
+## 1. Channel Definitions & Pre-Registered Selection Cuts
+
+### Channel A — SCiMMA Hopskotch AMPEL Rubin/LSST Transients (`ampel.lsst.*`)
+- **Input**: All localized AMPEL loci in `agy/common/hop_cache/hop_in_roman_footprints.csv` and `agy/common/hop_cache/ampel_roman_lightcurves.json`.
+- **A1 (Stationarity / Non-Mover Cut)**:
+  - Reject any cluster of loci or multi-epoch detections exhibiting consistent linear sky motion $|\mu| > 0.05\text{ arcsec/hr}$ with $> 5\sigma$ significance or matching a known Solar System body via JPL SB-ident (`l2lib` / geocentric).
+  - Specifically, the 4 `ampel.lsst.extragalactic-infants` loci near `(150.422, +2.680)` will be tested quantitatively via linear regression of $(\alpha(t), \delta(t))$ before any astrophysical claim.
+- **A2 (Exact Roman WFI Detector Footprint)**:
+  - Position must fall on an active Roman WFI imaging detector (`WFI01`–`WFI18`, filter `f062`–`f213`, excluding `WFI_WFSC`) with pixel margin $> 12\text{ px}$ from detector edges (`12 < x < 4075`, `12 < y < 4075`), verified by exact `gwcs` inverse transform from the detector `_wcs.asdf`.
+- **A3 (Novelty Separation)**:
+  - Cross-match against isolated Skydex index (`agy/common/skydex_agy.py`, 15" radius) and Fink TNS mirror (`code/skydex/tns_mirror.py`, 5" radius, with mandatory positive control `AT 2026amvp` at `263.03981, +73.05540`).
+  - Known TNS/Skydex transients (e.g., `AT 2026akgk`, `roman-j095945p022342-transient`, `roman-j100103p022338-transient`) are retained strictly as **blind positive controls**.
+
+### Channel B — NOIRLab ANTARES Spatial Cone Sweep Over High-Latitude Roman Fields
+- **Target Programs**: `1049` (COSMOS), `1062` (EDFS), `1020`, `1089`, `1061`, `1060`, `1009`, `1093`, `1052`, `1023`, `1084` (note: high-latitude fields with multi-epoch or multi-band Roman imaging; northern fields with Dec > +20 deg have limited/no Rubin coverage and are checked explicitly and recorded as such).
+- **Query Method**: Fast spatial cone queries via `antares_client.search.cone_search(SkyCoord(...), radius=Angle(...))` tiling the exact unique Roman pointing centers (clusters of visits within 0.35 deg tiled with 0.45 deg cones, NEVER an unbounded full-sky Elasticsearch scan).
+- **B1 (Recency Cut)**: `newest_alert_observation_time >= 61290.0` (2026-09-07 to 2026-12-12, overlapping Roman commissioning).
+- **B2 (Extragalactic / SN Quality Tag Cut)**:
+  - Retain loci carrying at least one of the pre-registered ANTARES extragalactic/transient tags: `lsst_scimma_quality_transient`, `lantern_xgboost_t2.0.7_c0.95`, `extragalactic`, `nuclear_transient`, `high_amplitude_transient_candidate`, `young_extragalactic_candidate`, `lsst_extragalactic`, OR Rubin/LSST loci with `num_alerts >= 3` and no Gaia DR3/DR4 stellar parallax/PM match (parallax/err > 5 or total PM > 5 mas/yr).
+  - Also log total raw loci returned per cone and counts passing each tag.
+- **B3 (Exact Roman WFI Detector Coverage & Novelty)**: Same as A2 and A3.
+
+### Channel C — Multi-Messenger Hopskotch Counterparts
+- **Input**: All retained events in `agy/common/hop_cache/hop_events.csv` from `einstein_probe.wxt`, `svom.voevent.*`, `icecube.*`, `ICECUBE_*`, `FERMI_GBM*`, `gcn.circulars*`, `skyportal*`, `snews2*`, `superk*`.
+- **C1 (Error-Circle Overlap)**: Separation between event `(ra, dec)` and any Roman visit center (`ra_ref, dec_ref` in `roman_visit_index.csv` across all 53 programs) $\le \max(r_{\rm err}, 60'') + 0.48^\circ$, where $r_{\rm err}$ is the event's reported localization radius (`err_arcsec`), with a sanity cap recording very large ($> 10^\circ$, e.g. Fermi GBM) error circles separately from well-localized ($r_{\rm err} \le 2^\circ$) triggers.
+- **C2 (Temporal Coincidence)**: Contemporaneous window defined as $-30\text{ d} \le (\text{MJD}_{\rm Roman} - \text{MJD}_{\rm trigger}) \le +60\text{ d}$ (also recording pre-trigger Roman reference baselines $\Delta t < -30\text{ d}$).
+
+---
+
+## 2. Roman Pixel-Level Detection, Significance, and Vetting Cuts
+
+### Forced Aperture Photometry (Native 0.11"/px Roman L2 `_cal.asdf`)
+- **Apertures**: Circular $r = 0.20''$ ($1.818\text{ px}$) primary and $r = 0.40''$ ($3.636\text{ px}$) compactness check; local sky annulus $9$–$18\text{ px}$ ($3\sigma$ clipped median); blank-sky grid zero-level subtraction and empirical MAD error per exposure, scaled by per-exposure stellar aperture correction from L4 `_cat.parquet` stars (`psf_flux / aper_flux`).
+- **DQ Masking**: Mask `DO_NOT_USE (1) | DEAD (1024) | HOT (2048)` plus `JUMP_DET (4)` when checking single-exposure outliers; reject exposure if any bad pixel lies within $1.3\text{ px}$ of target center (`ncore == 0`) or `nbad_ap02 > 2`.
+- **R1 (Roman Detection Cut)**:
+  - For **multi-epoch Roman fields** (e.g., `1049`, `1062`, `1084`):
+    - **Rising/Fading Transient**: $|\Delta F| / \sigma_{\Delta F} \ge 5.0$ in at least one Roman filter between epochs (where $\Delta F = F_{\rm active} - F_{\rm ref}$), OR $\text{S/N} \ge 5.0$ at the active epoch with a $\ge 3\sigma$ flux change relative to reference, confirmed across $\ge 2$ exposures (or $\ge 2$ filters).
+  - For **single-epoch Roman fields** (e.g., `1020`, `1060`, `1009`):
+    - Point-source detection at $\text{S/N} \ge 5.0$ at the exact Rubin astrometric position (centroid offset $< 0.25''$ from Rubin), verified in $\ge 2$ Roman filters or $\ge 2$ exposures, with point-like aperture ratio $0.65 \le F_{0.4''}/F_{0.2''} \le 1.45$ (within $2\sigma$) when unblended with a bright host core.
+- **R2 (Empirical Displaced-Sky Control Calibration)**:
+  - For every Roman-covered candidate, measure forced photometry at **4 displaced sky positions** (`±30"` East/West/North/South) in the exact same Roman detector-exposures through the identical pipeline.
+  - Report real vs. displaced-control pass rates at every significance threshold ($\text{S/N} \ge 3, 5, 8, 10$).
+- **R3 (Synthetic Point-Source Injection Calibration)**:
+  - Inject synthetic Moffat/Gaussian/empirical Roman PSF point sources into real Roman L2 stamps across AB $21.0$–$27.0$ (steps of $0.5\text{ mag}$) and host offsets ($0.0''$, $0.5''$, $1.0''$, $>3''$) to measure completeness and photometric bias/scatter.
+- **R4 (Mandatory Artifact, Persistence, & Mover Veto)**:
+  - **Persistence / Latent check**: Run `agy/common/latent_check_agy.py` on EVERY Roman detection exposure (checking 1, 2, and 3 preceding exposures across all 53 programs on the same detector within 120 min). Any `FAIL_LATENT_ALL_EXPOSURES` is rejected.
+  - **Mover veto**: Roman intra-visit astrometry + multi-night Rubin/LSST astrometry drift $< 0.01''/\text{hr}$ ($2\sigma$) and JPL SB-ident L2 clearance.
+  - **Multi-archive 58-source cross-validation**: Run `agy/common/crossval_registry.py`, `agy/common/skydex_agy.py`, and `code/skydex/tns_mirror.py`.
+
+---
+
+## 3. Joint Optical+NIR Physical Classification Rules
+- Combine Rubin/LSST $u,g,r,i,z,y$ difference photometry (AMPEL/ANTARES/ALeRCE) with Roman L2 gained/active fluxes (`F062`–`F213`).
+- Fit `sncosmo` templates (`salt2` / `hsiao` Type Ia, `nugent-sn2p` / `nugent-sn2l` Type II, `nugent-sn2n` Type IIn, `nugent-sn1bc` / `v19-2002ap` / `snana-2004fe` Type Ib/c) at host spectroscopic or photometric redshift (or grid $z \in [0.05, 1.5]$ if hostless), checking peak absolute magnitude consistency and $\chi^2/\text{dof}$.
+- Clearly separate **measured** quantities from **inferred** physical interpretations.
+
+---
+
+## 4. Dated Amendments Log
+- **AM1 (`2026-12-12T14:55:00Z`, pre-unblinding)**: In Channel B (`02_sweep_antares_channel_b.py`), added `properties.num_alerts >= 5` to the bounded Elasticsearch spatial query and included the active Rubin/ANTARES supernova tags `SN_candies` and `young_rubin_transients` (verified on blind positive controls: PR 544 has 33 alerts, PR 551 has 24 alerts, AT 2026akgk has 127 alerts). Reason: without `num_alerts >= 5`, DDF tiles in COSMOS/EDFS saturate the per-tile query budget with 1–4 alert single-night artifacts before reaching multi-epoch supernovae. Still strictly before any Roman pixel cutouts or photometry are unblinded.
+- **AM2 (`2026-12-13T01:55:00Z`, pre-unblinding)**: Added a complete, untruncated young-transient pass (`02b_antares_young2026_complete.py`) over the multi-epoch DDF Roman programs (`1049` COSMOS and `1062` EDFS) filtering server-side to `oldest_alert_observation_time >= 61290.0` and `num_alerts >= 5`. Reason: in Pass 1 (`02_sweep_antares_channel_b.py`), long-lived AGN (`oldest_mjd < 61290`) alerting on MJD 61383.33 saturated the 250-locus cap in COSMOS before reaching MJD 61382.31 transients (missing blind positive controls PR 544, PR 551, and AT 2026akgk). Filtering `oldest_mjd >= 61290` eliminates persistent AGN server-side and guarantees 100% completeness for new Sept–Dec 2026 extragalactic transients in COSMOS & EDFS before unblinding any Roman pixels.
+- **AM3 (`2026-12-13T02:06:00Z`, pre-unblinding)**: Added multi-night Rubin persistence cut (`newest_mjd - oldest_mjd >= 0.5 days`) to Channel B young-2026 candidates prior to Roman pixel unblinding. Reason: COSMOS lies at ecliptic latitude $-9^\circ$, and 104 of 127 young-2026 COSMOS ANTARES loci have alert spans of 3–30 minutes (single-night main-belt asteroids split across diaObjects, identical to the Channel A infant cluster). Requiring `span >= 0.5 d` retains 100% of all 6 known COSMOS supernovae/transients (`PR 544`, `PR 551`, `AT 2026ajoc`, `AT 2026akgk`, `AT 2026amau`, `AT 2026amep`) and isolates 14 novel 3-epoch COSMOS candidates (plus 1 single-epoch COSMOS candidate) for Roman L2 unblinding.
+
+### r1_candidate_evaluation.csv
+id,role,progs,n_epochs,n_filts,max_sn,max_dsn,latest_epoch,f062_flux,f062_dflux,f062_dsn,f158_flux,f158_dflux,f158_dsn,pass_R1
+AMPEL_170587109431181326,channel_a_novel,1020,1,7,987.06,,2026-10-25,12205.17,,,15198.23,,,True
+ANT20262jcv9pirv61g,channel_b_novel,1049,3,2,422.69,11.55,2026-12-08,2156.93,177.55,4.69,15093.04,1297.36,10.71,True
+ANT2026p64rknh2uphj,channel_b_novel,1049,3,2,33.36,10.19,2026-12-08,844.8,457.49,10.19,1427.11,343.34,3.65,True
+ANT2026ez84yohvcg98,channel_b_novel,1049,3,2,207.43,9.82,2026-12-08,5374.98,15.75,0.37,8385.8,109.12,1.85,True
+ANT20269ua8jv9u1i84,channel_b_novel,1049,3,2,106.9,8.0,2026-12-08,2058.01,117.5,1.55,7566.68,833.59,8.0,True
+ANT2026bsslcaxhsyko,channel_b_novel,1049,3,2,219.01,6.45,2026-12-08,4325.7,300.13,6.45,8056.18,41.22,0.6,True
+ANT2026oic5i5dhh6tv,channel_b_novel,1049,3,2,68.42,6.34,2026-12-08,1581.6,330.1,5.25,3713.15,0.0,0.0,True
+ANT2026if58wnf3to8q,channel_b_novel,1049,3,2,346.65,6.06,2026-12-08,2144.79,77.2,1.62,14949.3,0.0,0.0,True
+ANT2026pcr1fipzzq7r,channel_b_novel,1049,3,2,186.87,5.39,2026-12-08,1572.49,0.0,0.0,9133.06,0.0,0.0,True
+ANT20262l82up0kfamd,channel_b_novel,1049,3,2,290.95,5.02,2026-12-08,3384.34,166.59,3.27,15833.62,0.0,0.0,True
+ANT2026qkx1ywvbaqg1,channel_b_novel,1049,3,2,134.8,4.85,2026-12-08,3179.64,250.65,4.85,6770.35,103.66,1.17,True
+ANT20262vf03glvrpi7,channel_b_novel,1049,3,2,125.67,3.09,2026-12-08,1843.76,0.0,0.0,4396.0,0.0,0.0,False
+ANT2026wgixv2wxsofz,channel_b_novel,1049,3,2,11.89,3.09,2026-12-08,178.21,147.29,3.09,486.45,138.52,1.83,False
+ANT2026aph2pogb9ly0,channel_b_novel,1049,3,2,86.44,2.39,2026-12-08,2165.49,116.08,2.39,3141.95,146.91,1.88,False
+ANT2026o6s79a5kh9ca,channel_b_novel,1049,3,2,1.62,1.84,2026-12-08,24.42,50.5,0.71,124.45,199.05,1.84,False
+CTRL_AT2026amau,positive_control,1049,3,2,130.59,72.65,2026-12-08,4893.3,4177.97,72.65,4694.12,1881.81,16.66,True
+CTRL_AT2026akgk,positive_control,1049,3,2,77.64,43.99,2026-12-08,2676.98,2457.56,32.17,2201.06,1895.06,16.42,True
+CTRL_PR544_J095945,positive_control,1049,3,2,32.44,19.45,2026-12-08,1140.51,1046.06,19.45,601.4,452.67,5.96,True
+CTRL_PR551_J100103,positive_control,1049,3,2,31.15,16.89,2026-12-08,855.62,842.19,16.89,724.45,622.35,10.67,True
+
+### complete_latent_top2.csv
+target,exp,det,filt,x,y,back,prev_exp,n_within8,brightest_ab_8,brightest_ab_25,verdict
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0001,1,f062,1970.3,277.0,1,r0104903003001001001_0004_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0001,1,f062,1970.3,277.0,2,r0104903003001001001_0003_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0001,1,f062,1970.3,277.0,3,r0104903003001001001_0002_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0002,1,f062,3836.9,255.9,1,r0104903003001001002_0001_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0002,1,f062,3836.9,255.9,2,r0104903003001001001_0004_wfi01_f062,0,,25.42,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0002,1,f062,3836.9,255.9,3,r0104903003001001001_0003_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0003,2,f062,3829.8,3255.7,1,r0104903003001001002_0002_wfi02_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0003,2,f062,3829.8,3255.7,2,r0104903003001001002_0001_wfi02_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0003,2,f062,3829.8,3255.7,3,r0104903003001001001_0004_wfi02_f062,0,,22.93,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0004,2,f062,1957.3,3274.4,1,r0104903003001001002_0003_wfi02_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0004,2,f062,1957.3,3274.4,2,r0104903003001001002_0002_wfi02_f062,0,,26.78,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001001002_0004,2,f062,1957.3,3274.4,3,r0104903003001001002_0001_wfi02_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0001,1,f158,1970.4,277.1,1,r0104903003001001002_0004_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0001,1,f158,1970.4,277.1,2,r0104903003001001002_0003_wfi01_f062,0,,22.55,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0001,1,f158,1970.4,277.1,3,r0104903003001001002_0002_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0002,1,f158,3837.3,255.9,1,r0104903003001002001_0001_wfi01_f158,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0002,1,f158,3837.3,255.9,2,r0104903003001001002_0004_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0002,1,f158,3837.3,255.9,3,r0104903003001001002_0003_wfi01_f062,0,,25.14,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0003,2,f158,3830.2,3255.8,1,r0104903003001002001_0002_wfi02_f158,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0003,2,f158,3830.2,3255.8,2,r0104903003001002001_0001_wfi02_f158,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0003,2,f158,3830.2,3255.8,3,r0104903003001001002_0004_wfi02_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0004,2,f158,1957.5,3274.5,1,r0104903003001002001_0003_wfi02_f158,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0004,2,f158,1957.5,3274.5,2,r0104903003001002001_0002_wfi02_f158,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_A_North,r0104903003001002001_0004,2,f158,1957.5,3274.5,3,r0104903003001002001_0001_wfi02_f158,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0001,1,f062,1965.1,271.6,1,r0104903003001001001_0004_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0001,1,f062,1965.1,271.6,2,r0104903003001001001_0003_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0001,1,f062,1965.1,271.6,3,r0104903003001001001_0002_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0002,1,f062,3831.7,250.5,1,r0104903003001001002_0001_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0002,1,f062,3831.7,250.5,2,r0104903003001001001_0004_wfi01_f062,0,,25.42,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0002,1,f062,3831.7,250.5,3,r0104903003001001001_0003_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0003,2,f062,3824.6,3250.3,1,r0104903003001001002_0002_wfi02_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0003,2,f062,3824.6,3250.3,2,r0104903003001001002_0001_wfi02_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0003,2,f062,3824.6,3250.3,3,r0104903003001001001_0004_wfi02_f062,0,,22.93,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0004,2,f062,1952.1,3268.9,1,r0104903003001001002_0003_wfi02_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0004,2,f062,1952.1,3268.9,2,r0104903003001001002_0002_wfi02_f062,0,,26.78,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001001002_0004,2,f062,1952.1,3268.9,3,r0104903003001001002_0001_wfi02_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0001,1,f158,1965.2,271.6,1,r0104903003001001002_0004_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0001,1,f158,1965.2,271.6,2,r0104903003001001002_0003_wfi01_f062,0,,22.55,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0001,1,f158,1965.2,271.6,3,r0104903003001001002_0002_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0002,1,f158,3832.1,250.5,1,r0104903003001002001_0001_wfi01_f158,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0002,1,f158,3832.1,250.5,2,r0104903003001001002_0004_wfi01_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0002,1,f158,3832.1,250.5,3,r0104903003001001002_0003_wfi01_f062,0,,25.14,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0003,2,f158,3825.0,3250.3,1,r0104903003001002001_0002_wfi02_f158,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0003,2,f158,3825.0,3250.3,2,r0104903003001002001_0001_wfi02_f158,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0003,2,f158,3825.0,3250.3,3,r0104903003001001002_0004_wfi02_f062,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0004,2,f158,1952.3,3269.0,1,r0104903003001002001_0003_wfi02_f158,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0004,2,f158,1952.3,3269.0,2,r0104903003001002001_0002_wfi02_f158,0,,,PASS_CLEAN
+ANT2026wgixv2wxsofz_Image_B_South,r0104903003001002001_0004,2,f158,1952.3,3269.0,3,r0104903003001002001_0001_wfi02_f158,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001001002_0001,6,f062,3500.3,3557.3,1,r0104903003001001001_0004_wfi06_f062,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001001002_0001,6,f062,3500.3,3557.3,2,r0104903003001001001_0003_wfi06_f062,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001001002_0001,6,f062,3500.3,3557.3,3,r0104903003001001001_0002_wfi06_f062,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001001002_0002,9,f062,878.1,1319.1,1,r0104903003001001002_0001_wfi09_f062,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001001002_0002,9,f062,878.1,1319.1,2,r0104903003001001001_0004_wfi09_f062,0,,24.13,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001001002_0002,9,f062,878.1,1319.1,3,r0104903003001001001_0003_wfi09_f062,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001001002_0004,6,f062,3518.9,1580.2,1,r0104903003001001002_0003_wfi06_f062,1,24.39,24.39,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001001002_0004,6,f062,3518.9,1580.2,2,r0104903003001001002_0002_wfi06_f062,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001001002_0004,6,f062,3518.9,1580.2,3,r0104903003001001002_0001_wfi06_f062,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001002001_0001,6,f158,3500.6,3557.0,1,r0104903003001001002_0004_wfi06_f062,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001002001_0001,6,f158,3500.6,3557.0,2,r0104903003001001002_0003_wfi06_f062,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001002001_0001,6,f158,3500.6,3557.0,3,r0104903003001001002_0002_wfi06_f062,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001002001_0002,9,f158,878.8,1318.8,1,r0104903003001002001_0001_wfi09_f158,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001002001_0002,9,f158,878.8,1318.8,2,r0104903003001001002_0004_wfi09_f062,0,,24.93,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001002001_0002,9,f158,878.8,1318.8,3,r0104903003001001002_0003_wfi09_f062,0,,24.36,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001002001_0004,6,f158,3519.4,1579.9,1,r0104903003001002001_0003_wfi06_f158,0,,22.58,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001002001_0004,6,f158,3519.4,1579.9,2,r0104903003001002001_0002_wfi06_f158,0,,,PASS_CLEAN
+ANT2026p64rknh2uphj,r0104903003001002001_0004,6,f158,3519.4,1579.9,3,r0104903003001002001_0001_wfi06_f158,0,,24.48,PASS_CLEAN
+
+### synthetic_injections.csv
+filt,exptime_s,inj_ab,true_flux_nJy,n_trials,eff_sn5,eff_sn3,med_flux_ratio,mad_flux_ratio
+f213,306.8,21.5,9120.11,25,1.0,1.0,0.912,0.035
+f213,306.8,22.5,3630.78,25,1.0,1.0,0.912,0.031
+f213,306.8,23.0,2290.87,25,1.0,1.0,0.901,0.022
+f213,306.8,23.5,1445.44,25,1.0,1.0,0.94,0.059
+f213,306.8,24.0,912.01,25,1.0,1.0,0.94,0.066
+f213,306.8,24.5,575.44,25,1.0,1.0,0.982,0.174
+f213,306.8,25.0,363.08,25,0.56,1.0,1.004,0.248
+f213,306.8,25.5,229.09,25,0.08,0.64,0.995,0.473
+f213,306.8,26.0,144.54,25,0.04,0.08,0.953,0.464
+f213,306.8,26.5,91.2,25,0.0,0.0,0.997,0.87
+f062,306.8,21.5,9120.11,25,1.0,1.0,0.895,0.016
+f062,306.8,22.5,3630.78,25,1.0,1.0,0.902,0.023
+f062,306.8,23.0,2290.87,25,1.0,1.0,0.901,0.027
+f062,306.8,23.5,1445.44,25,1.0,1.0,0.899,0.017
+f062,306.8,24.0,912.01,25,1.0,1.0,0.883,0.028
+f062,306.8,24.5,575.44,25,1.0,1.0,0.903,0.036
+f062,306.8,25.0,363.08,25,1.0,1.0,0.904,0.069
+f062,306.8,25.5,229.09,25,1.0,1.0,0.905,0.076
+f062,306.8,26.0,144.54,25,1.0,1.0,0.873,0.065
+f062,306.8,26.5,91.2,25,0.48,0.96,0.908,0.162
+f106,306.8,21.5,9120.11,25,1.0,1.0,0.902,0.012
+f106,306.8,22.5,3630.78,25,1.0,1.0,0.902,0.015
+f106,306.8,23.0,2290.87,25,1.0,1.0,0.899,0.033
+f106,306.8,23.5,1445.44,25,1.0,1.0,0.906,0.026
+f106,306.8,24.0,912.01,25,1.0,1.0,0.923,0.029
+f106,306.8,24.5,575.44,25,1.0,1.0,0.952,0.06
+f106,306.8,25.0,363.08,25,1.0,1.0,0.932,0.087
+f106,306.8,25.5,229.09,25,1.0,1.0,0.922,0.096
+f106,306.8,26.0,144.54,25,0.76,1.0,0.948,0.151
+f106,306.8,26.5,91.2,25,0.08,0.76,0.866,0.216
+f129,306.8,21.5,9120.11,25,1.0,1.0,0.904,0.016
+f129,306.8,22.5,3630.78,25,1.0,1.0,0.912,0.021
+f129,306.8,23.0,2290.87,25,1.0,1.0,0.915,0.027
+f129,306.8,23.5,1445.44,25,1.0,1.0,0.907,0.024
+f129,306.8,24.0,912.01,25,1.0,1.0,0.909,0.037
+f129,306.8,24.5,575.44,25,1.0,1.0,0.917,0.045
+f129,306.8,25.0,363.08,25,1.0,1.0,0.905,0.075
+f129,306.8,25.5,229.09,25,1.0,1.0,0.855,0.142
+f129,306.8,26.0,144.54,25,0.6,1.0,0.965,0.225
+f129,306.8,26.5,91.2,25,0.08,0.6,0.859,0.281
+f158,306.8,21.5,9120.11,25,1.0,1.0,0.911,0.017
+f158,306.8,22.5,3630.78,25,1.0,1.0,0.921,0.016
+f158,306.8,23.0,2290.87,25,1.0,1.0,0.913,0.024
+f158,306.8,23.5,1445.44,25,1.0,1.0,0.927,0.022
+f158,306.8,24.0,912.01,25,1.0,1.0,0.927,0.036
+f158,306.8,24.5,575.44,25,1.0,1.0,0.927,0.063
+f158,306.8,25.0,363.08,25,1.0,1.0,0.94,0.055
+f158,306.8,25.5,229.09,25,1.0,1.0,0.982,0.11
+f158,306.8,26.0,144.54,25,0.68,0.96,0.989,0.214
+f158,306.8,26.5,91.2,25,0.16,0.6,0.955,0.418
+f184,306.8,21.5,9120.11,25,1.0,1.0,0.916,0.02
+f184,306.8,22.5,3630.78,25,1.0,1.0,0.926,0.014
+f184,306.8,23.0,2290.87,25,1.0,1.0,0.903,0.027
+f184,306.8,23.5,1445.44,25,1.0,1.0,0.905,0.03
+f184,306.8,24.0,912.01,25,1.0,1.0,0.906,0.026
+f184,306.8,24.5,575.44,25,1.0,1.0,0.913,0.039
+f184,306.8,25.0,363.08,25,1.0,1.0,0.872,0.108
+f184,306.8,25.5,229.09,25,0.48,1.0,0.883,0.157
+f184,306.8,26.0,144.54,25,0.04,0.36,0.757,0.22
+f184,306.8,26.5,91.2,25,0.0,0.16,0.844,0.4
+f087,306.8,21.5,9120.11,25,1.0,1.0,0.904,0.014
+f087,306.8,22.5,3630.78,25,1.0,1.0,0.91,0.022
+f087,306.8,23.0,2290.87,25,1.0,1.0,0.911,0.019
+f087,306.8,23.5,1445.44,25,1.0,1.0,0.903,0.022
+f087,306.8,24.0,912.01,25,1.0,1.0,0.923,0.026
+f087,306.8,24.5,575.44,25,1.0,1.0,0.901,0.035
+f087,306.8,25.0,363.08,25,1.0,1.0,0.909,0.058
+f087,306.8,25.5,229.09,25,1.0,1.0,0.857,0.099
+f087,306.8,26.0,144.54,25,0.92,1.0,0.886,0.094
+f087,306.8,26.5,91.2,25,0.2,0.8,0.967,0.301
+f062,60.1,21.5,9120.11,25,1.0,1.0,0.904,0.02
+f062,60.1,22.5,3630.78,25,1.0,1.0,0.905,0.034
+f062,60.1,23.0,2290.87,25,1.0,1.0,0.91,0.035
+f062,60.1,23.5,1445.44,25,1.0,1.0,0.924,0.038
+f062,60.1,24.0,912.01,25,1.0,1.0,0.939,0.079
+f062,60.1,24.5,575.44,25,1.0,1.0,0.989,0.098
+f062,60.1,25.0,363.08,25,0.44,0.92,0.94,0.203
+f062,60.1,25.5,229.09,25,0.0,0.48,0.951,0.327
+f062,60.1,26.0,144.54,25,0.04,0.16,1.216,0.326
+f062,60.1,26.5,91.2,25,0.0,0.0,1.265,0.669
+f158,60.1,21.5,9120.11,25,1.0,1.0,0.925,0.017
+f158,60.1,22.5,3630.78,25,1.0,1.0,0.904,0.033
+f158,60.1,23.0,2290.87,25,1.0,1.0,0.906,0.055
+f158,60.1,23.5,1445.44,25,1.0,1.0,0.885,0.059
+f158,60.1,24.0,912.01,25,1.0,1.0,0.907,0.147
+f158,60.1,24.5,575.44,25,0.28,0.96,0.905,0.17
+f158,60.1,25.0,363.08,25,0.0,0.4,0.88,0.363
+f158,60.1,25.5,229.09,25,0.0,0.12,0.974,0.481
+f158,60.1,26.0,144.54,25,0.0,0.0,0.891,0.679
+f158,60.1,26.5,91.2,25,0.0,0.0,0.665,1.493
+
+### irsa_cosmos_hosts_exact.json
+{
+  "ANT2026wgixv2wxsofz": {
+    "cosmos2020c": [
+      {
+        "id": 1090831,
+        "ra": 150.323251,
+        "dec": 2.44934,
+        "flux_radius": 5.87343,
+        "hsc_r_mag_auto": 22.2023,
+        "hsc_i_mag_auto": 21.219,
+        "uvista_j_mag_auto": 20.61,
+        "uvista_h_mag_auto": 20.4445,
+        "uvista_ks_mag_auto": 20.2,
+        "acs_f814w_mag": 21.3568,
+        "lp_zbest": 0.7192,
+        "lp_type": 0,
+        "lp_zpdf": 0.7192,
+        "lp_zpdf_l68": 0.7108,
+        "lp_zpdf_u68": 0.7281,
+        "lp_mass_med": 10.3,
+        "ez_z_phot": 0.7435,
+        "ez_z160": 0.7365,
+        "ez_z840": 0.7597,
+        "id_cosmos2015": 758494.0,
+        "sep_arcsec": 1.118,
+        "pa_deg": 40.3
+      },
+      {
+        "id": 1086987,
+        "ra": 150.323179,
+        "dec": 2.449994,
+        "flux_radius": 2.36824,
+        "hsc_r_mag_auto": 25.0554,
+        "hsc_i_mag_auto": 24.7017,
+        "uvista_j_mag_auto": 24.594,
+        "uvista_h_mag_auto": 24.4556,
+        "uvista_ks_mag_auto": 24.19,
+        "acs_f814w_mag": 24.0712,
+        "lp_zbest": 1.155,
+        "lp_type": 0,
+        "lp_zpdf": 1.155,
+        "lp_zpdf_l68": 0.8876,
+        "lp_zpdf_u68": 1.2064,
+        "lp_mass_med": 8.821,
+        "ez_z_phot": 0.8237,
+        "ez_z160": 0.8039,
+        "ez_z840": 0.8441,
+        "id_cosmos2015": 757550.0,
+        "sep_arcsec": 3.241,
+        "pa_deg": 8.2
+      },
+      {
+        "id": 1085024,
+        "ra": 150.323479,
+        "dec": 2.447878,
+        "flux_radius": 3.19281,
+        "hsc_r_mag_auto": 25.4409,
+        "hsc_i_mag_auto": 25.3862,
+        "uvista_j_mag_auto": 25.2062,
+        "uvista_h_mag_auto": 26.7138,
+        "uvista_ks_mag_auto": 24.8765,
+        "acs_f814w_mag": 26.3699,
+        "lp_zbest": 2.2849,
+        "lp_type": 0,
+        "lp_zpdf": 2.2849,
+        "lp_zpdf_l68": 1.1475,
+        "lp_zpdf_u68": 2.4763,
+        "lp_mass_med": 8.785,
+        "ez_z_phot": 0.4199,
+        "ez_z160": 0.2867,
+        "ez_z840": 2.4023,
+        "id_cosmos2015": null,
+        "sep_arcsec": 4.672,
+        "pa_deg": 160.7
+      },
+      {
+        "id": 1088573,
+        "ra": 150.321744,
+        "dec": 2.449362,
+        "flux_radius": 4.919,
+        "hsc_r_mag_auto": 24.1272,
+        "hsc_i_mag_auto": 23.8579,
+        "uvista_j_mag_auto": 23.5047,
+        "uvista_h_mag_auto": 23.1536,
+        "uvista_ks_mag_auto": 22.9251,
+        "acs_f814w_mag": 24.619,
+        "lp_zbest": 1.1383,
+        "lp_type": 0,
+        "lp_zpdf": 1.1383,
+        "lp_zpdf_l68": 1.0983,
+        "lp_zpdf_u68": 1.1661,
+        "lp_mass_med": 9.182,
+        "ez_z_phot": 1.1385,
+        "ez_z160": 1.1106,
+        "ez_z840": 1.1518,
+        "id_cosmos2015": 757590.0,
+        "sep_arcsec": 4.789,
+        "pa_deg": 281.2
+      },
+      {
+        "id": 1088176,
+        "ra": 150.322613,
+        "dec": 2.450461,
+        "flux_radius": 2.74231,
+        "hsc_r_mag_auto": 25.7765,
+        "hsc_i_mag_auto": 25.925,
+        "uvista_j_mag_auto": 25.9211,
+        "uvista_h_mag_auto": 25.3264,
+        "uvista_ks_mag_auto": 26.0407,
+        "acs_f814w_mag": 26.3825,
+        "lp_zbest": 2.5992,
+        "lp_type": 0,
+        "lp_zpdf": 2.5992,
+        "lp_zpdf_l68": 2.4502,
+        "lp_zpdf_u68": 2.7296,
+        "lp_mass_med": 8.768,
+        "ez_z_phot": 2.8835,
+        "ez_z160": 2.8219,
+        "ez_z840": 2.9427,
+        "id_cosmos2015": 757886.0,
+        "sep_arcsec": 5.135,
+        "pa_deg": 342.2
+      },
+      {
+        "id": 1088811,
+        "ra": 150.323412,
+        "dec": 2.450633,
+        "flux_radius": 5.48644,
+        "hsc_r_mag_auto": 24.8442,
+        "hsc_i_mag_auto": 24.4771,
+        "uvista_j_mag_auto": 23.7574,
+        "uvista_h_mag_auto": 23.2794,
+        "uvista_ks_mag_auto": 23.0294,
+        "acs_f814w_mag": 24.933,
+        "lp_zbest": 1.3417,
+        "lp_type": 0,
+        "lp_zpdf": 1.3417,
+        "lp_zpdf_l68": 1.2476,
+        "lp_zpdf_u68": 1.4126,
+        "lp_mass_med": 9.593,
+        "ez_z_phot": 1.2847,
+        "ez_z160": 1.2826,
+        "ez_z840": 1.4014,
+        "id_cosmos2015": 758221.0,
+        "sep_arcsec": 5.66,
+        "pa_deg": 13.3
+      }
+    ],
+    "cosmos2020f": [
+      {
+        "id": 959041,
+        "ra": 150.323251,
+        "dec": 2.449374,
+        "hsc_r_mag": null,
+        "hsc_i_mag": null,
+        "uvista_j_mag": null,
+        "uvista_h_mag": null,
+        "uvista_ks_mag": null,
+        "acs_f814w_mag": null,
+        "lp_zbest": null,
+        "lp_type": -99,
+        "lp_zpdf": null,
+        "lp_zpdf_l68": null,
+        "lp_zpdf_u68": null,
+        "lp_mass_med": null,
+        "ez_z_phot": null,
+        "ez_z160": null,
+        "ez_z840": null,
+        "id_classic": 1090831,
+        "sep_arcsec": 1.214,
+        "pa_deg": 36.5
+      },
+      {
+        "id": 959071,
+        "ra": 150.323179,
+        "dec": 2.450035,
+        "hsc_r_mag": null,
+        "hsc_i_mag": null,
+        "uvista_j_mag": null,
+        "uvista_h_mag": null,
+        "uvista_ks_mag": null,
+        "acs_f814w_mag": null,
+        "lp_zbest": null,
+        "lp_type": -99,
+        "lp_zpdf": null,
+        "lp_zpdf_l68": null,
+        "lp_zpdf_u68": null,
+        "lp_mass_med": null,
+        "ez_z_phot": null,
+        "ez_z160": null,
+        "ez_z840": null,
+        "id_classic": 1086987,
+        "sep_arcsec": 3.387,
+        "pa_deg": 7.9
+      },
+      {
+        "id": 909767,
+        "ra": 150.323483,
+        "dec": 2.447893,
+        "hsc_r_mag": 25.769,
+        "hsc_i_mag": 25.8262,
+        "uvista_j_mag": 25.4417,
+        "uvista_h_mag": 24.7401,
+        "uvista_ks_mag": 24.8397,
+        "acs_f814w_mag": 26.3699,
+        "lp_zbest": 1.7703,
+        "lp_type": 0,
+        "lp_zpdf": 1.7703,
+        "lp_zpdf_l68": 1.7075,
+        "lp_zpdf_u68": 1.838,
+        "lp_mass_med": 9.097,
+        "ez_z_phot": 1.7186,
+        "ez_z160": 1.7086,
+        "ez_z840": 1.7321,
+        "id_classic": 1085024,
+        "sep_arcsec": 4.626,
+        "pa_deg": 160.3
+      },
+      {
+        "id": 959473,
+        "ra": 150.321745,
+        "dec": 2.449397,
+        "hsc_r_mag": null,
+        "hsc_i_mag": null,
+        "uvista_j_mag": null,
+        "uvista_h_mag": null,
+        "uvista_ks_mag": null,
+        "acs_f814w_mag": null,
+        "lp_zbest": null,
+        "lp_type": -99,
+        "lp_zpdf": null,
+        "lp_zpdf_l68": null,
+        "lp_zpdf_u68": null,
+        "lp_mass_med": null,
+        "ez_z_phot": null,
+        "ez_z160": null,
+        "ez_z840": null,
+        "id_classic": 1088573,
+        "sep_arcsec": 4.812,
+        "pa_deg": 282.7
+      },
+      {
+        "id": 929859,
+        "ra": 150.322615,
+        "dec": 2.450499,
+        "hsc_r_mag": null,
+        "hsc_i_mag": null,
+        "uvista_j_mag": null,
+        "uvista_h_mag": null,
+        "uvista_ks_mag": null,
+        "acs_f814w_mag": null,
+        "lp_zbest": null,
+        "lp_type": -99,
+        "lp_zpdf": null,
+        "lp_zpdf_l68": null,
+        "lp_zpdf_u68": null,
+        "lp_mass_med": null,
+        "ez_z_phot": null,
+        "ez_z160": null,
+        "ez_z840": null,
+        "id_classic": 1088176,
+        "sep_arcsec": 5.264,
+        "pa_deg": 342.7
+      },
+      {
+        "id": 959596,
+        "ra": 150.323411,
+        "dec": 2.450669,
+        "hsc_r_mag": null,
+        "hsc_i_mag": null,
+        "uvista_j_mag": null,
+        "uvista_h_mag": null,
+        "uvista_ks_mag": null,
+        "acs_f814w_mag": null,
+        "lp_zbest": null,
+        "lp_type": -99,
+        "lp_zpdf": null,
+        "lp_zpdf_l68": null,
+        "lp_zpdf_u68": null,
+        "lp_mass_med": null,
+        "ez_z_phot": null,
+        "ez_z160": null,
+        "ez_z840": null,
+        "id_classic": 1088811,
+        "sep_arcsec": 5.785,
+        "pa_deg": 13.0
+      }
+    ],
+    "cosmos2015": [
+      {
+        "id": 758494,
+        "ra": 150.32327,
+        "dec": 2.449343,
+        "ip_mag_auto": 21.2376,
+        "h_mag_auto": 20.424,
+        "ks_mag_auto": 20.208,
+        "photoz": 0.708,
+        "type": 0,
+        "zpdf": 0.708,
+        "zpdf_l68": 0.7,
+        "zpdf_h68": 0.716,
+        "mass_med": 10.3,
+        "sep_arcsec": 1.172,
+        "pa_deg": 42.5
+      },
+      {
+        "id": 757550,
+        "ra": 150.32319,
+        "dec": 2.450003,
+        "ip_mag_auto": 24.9548,
+        "h_mag_auto": 24.425,
+        "ks_mag_auto": 24.0776,
+        "photoz": 1.142,
+        "type": 0,
+        "zpdf": 1.142,
+        "zpdf_l68": 1.06,
+        "zpdf_h68": 1.231,
+        "mass_med": 8.644,
+        "sep_arcsec": 3.279,
+        "pa_deg": 8.8
+      },
+      {
+        "id": 757590,
+        "ra": 150.321788,
+        "dec": 2.449368,
+        "ip_mag_auto": 24.3001,
+        "h_mag_auto": 23.556,
+        "ks_mag_auto": 23.0931,
+        "photoz": 1.216,
+        "type": 0,
+        "zpdf": 1.216,
+        "zpdf_l68": 1.131,
+        "zpdf_h68": 1.246,
+        "mass_med": 9.096,
+        "sep_arcsec": 4.638,
+        "pa_deg": 281.9
+      },
+      {
+        "id": 757886,
+        "ra": 150.322636,
+        "dec": 2.450506,
+        "ip_mag_auto": 25.9032,
+        "h_mag_auto": 25.431,
+        "ks_mag_auto": 25.8972,
+        "photoz": 2.546,
+        "type": 0,
+        "zpdf": 2.546,
+        "zpdf_l68": 2.321,
+        "zpdf_h68": 2.698,
+        "mass_med": 9.438,
+        "sep_arcsec": 5.266,
+        "pa_deg": 343.6
+      },
+      {
+        "id": 758221,
+        "ra": 150.323442,
+        "dec": 2.450649,
+        "ip_mag_auto": 24.9768,
+        "h_mag_auto": 23.368,
+        "ks_mag_auto": 23.7148,
+        "photoz": 1.444,
+        "type": 0,
+        "zpdf": 1.444,
+        "zpdf_l68": 1.335,
+        "zpdf_h68": 1.568,
+        "mass_med": 9.34,
+        "sep_arcsec": 5.741,
+        "pa_deg": 14.2
+      }
+    ],
+    "cosmos_deimos": [
+      {
+        "id": "L758494",
+        "ra": 150.3232575,
+        "dec": 2.449378,
+        "sel": 192,
+        "imag": 21.27,
+        "kmag": 20.42,
+        "zspec": 0.771,
+        "qf": 4,
+        "q": 2.0,
+        "remarks": "[OII],H+K,[OIII]d",
+        "fits1d": "<a href=\"/data/COSMOS/spectra/deimos/spec1d_fits/spec1d.COS-47.011.irsgv49223_acal.fits\">1D Fits spectrum</a>",
+        "ascii1d": "<a href=\"/data/COSMOS/spectra/deimos/spec1d_tbl/spec1d.COS-47.011.irsgv49223_acal.tbl\">1D ascii spectrum</a>",
+        "jpg1d": "<a href=\"/data/COSMOS/spectra/deimos/spec1d_jpg/spec1d.COS-47.011.irsgv49223_acal.jpg\">1D preview</a>",
+        "fits2d": "<a href=\"/data/COSMOS/spectra/deimos/spec2d/spec2d.COS-47.011.irsgv49223.fits\">2D Fits spectrum</a>",
+        "x": -0.8680387682,
+        "y": 0.4946536892,
+        "z": 0.0427366908,
+        "spt_ind": 220212303,
+        "htm20": 15559807003192,
+        "cntr": 7785,
+        "sep_arcsec": 1.24,
+        "pa_deg": 37.0
+      }
+    ],
+    "cosmos_chandra_2016": [],
+    "cosmos_vla3ghz": [
+      {
+        "id": 2463,
+        "name": "COSMOSVLA3 J100117.57+022657.1",
+        "ra": 150.323213,
+        "ra_err": 0.037,
+        "dec": 2.44922,
+        "dec_err": 0.037,
+        "flux": 32.8,
+        "flux_err": 2.8,
+        "rms": 2.19,
+        "snr": 15.0,
+        "npix": 28,
+        "res": 0,
+        "multi": 0,
+        "x": -0.8680384864,
+        "y": 0.4946544217,
+        "z": 0.0427339357,
+        "spt_ind": 220212303,
+        "htm20": 15559807003141,
+        "cntr": 6927,
+        "sep_arcsec": 0.722,
+        "pa_deg": 54.3
+      },
+      {
+        "id": 2146,
+        "name": "COSMOSVLA3 J100117.84+022654.3",
+        "ra": 150.324346,
+        "ra_err": 0.035,
+        "dec": 2.448418,
+        "dec_err": 0.035,
+        "flux": 103.0,
+        "flux_err": 5.6,
+        "rms": 2.25,
+        "snr": 16.2,
+        "npix": 98,
+        "res": 1,
+        "multi": 0,
+        "x": -0.8680487874,
+        "y": 0.4946375526,
+        "z": 0.0427199509,
+        "spt_ind": 220212303,
+        "htm20": 15559807006493,
+        "cntr": 6937,
+        "sep_arcsec": 5.273,
+        "pa_deg": 117.9
+      }
+    ],
+    "ned_10as": [
+      {
+        "prefname": "SDSS J100117.57+022657.4",
+        "prefphytype": "G",
+        "ra": 150.323213,
+        "dec": 2.44922,
+        "z": 0.7298,
+        "zflag": "PUN",
+        "sep_arcsec": 0.722
+      },
+      {
+        "prefname": "WISEA J100117.53+022658.4",
+        "prefphytype": "G",
+        "ra": 150.3230755,
+        "dec": 2.4495814,
+        "z": null,
+        "zflag": null,
+        "sep_arcsec": 1.725
+      },
+      {
+        "prefname": "COSMOS 1925307",
+        "prefphytype": null,
+        "ra": 150.32317,
+        "dec": 2.45002,
+        "z": 0.7,
+        "zflag": "PUN",
+        "sep_arcsec": 3.329
+      },
+      {
+        "prefname": "COSMOS 1923719",
+        "prefphytype": null,
+        "ra": 150.32225,
+        "dec": 2.44861,
+        "z": 0.55,
+        "zflag": "PUN",
+        "sep_arcsec": 3.381
+      },
+      {
+        "prefname": "COSMOS 1923722",
+        "prefphytype": null,
+        "ra": 150.32175,
+        "dec": 2.4494,
+        "z": 1.1407,
+        "zflag": "PUN",
+        "sep_arcsec": 4.796
+      },
+      {
+        "prefname": "COSMOS2020 1088176",
+        "prefphytype": "G",
+        "ra": 150.3226131371,
+        "dec": 2.4504613267,
+        "z": 2.5992,
+        "zflag": "PSE",
+        "sep_arcsec": 5.136
+      }
+    ]
+  },
+  "ANT2026p64rknh2uphj": {
+    "cosmos2020c": [
+      {
+        "id": 1141946,
+        "ra": 150.09109,
+        "dec": 2.501094,
+        "flux_radius": 3.87416,
+        "hsc_r_mag_auto": 23.0499,
+        "hsc_i_mag_auto": 22.6468,
+        "uvista_j_mag_auto": 22.2729,
+        "uvista_h_mag_auto": 22.1649,
+        "uvista_ks_mag_auto": 22.0719,
+        "acs_f814w_mag": 22.8064,
+        "lp_zbest": 0.5158,
+        "lp_type": 0,
+        "lp_zpdf": 0.5158,
+        "lp_zpdf_l68": 0.5029,
+        "lp_zpdf_u68": 0.5289,
+        "lp_mass_med": 9.142,
+        "ez_z_phot": 0.5144,
+        "ez_z160": 0.5053,
+        "ez_z840": 0.5246,
+        "id_cosmos2015": 791375.0,
+        "sep_arcsec": 0.303,
+        "pa_deg": 100.3
+      },
+      {
+        "id": 1141948,
+        "ra": 150.090952,
+        "dec": 2.50162,
+        "flux_radius": 4.26906,
+        "hsc_r_mag_auto": 24.1561,
+        "hsc_i_mag_auto": 23.6003,
+        "uvista_j_mag_auto": 23.1004,
+        "uvista_h_mag_auto": 23.2573,
+        "uvista_ks_mag_auto": 23.2946,
+        "acs_f814w_mag": 24.2081,
+        "lp_zbest": 0.7671,
+        "lp_type": 0,
+        "lp_zpdf": 0.7671,
+        "lp_zpdf_l68": 0.7207,
+        "lp_zpdf_u68": 0.9144,
+        "lp_mass_med": 8.932,
+        "ez_z_phot": 0.924,
+        "ez_z160": 0.9142,
+        "ez_z840": 0.931,
+        "id_cosmos2015": 791379.0,
+        "sep_arcsec": 1.85,
+        "pa_deg": 353.9
+      },
+      {
+        "id": 1140588,
+        "ra": 150.09017,
+        "dec": 2.501055,
+        "flux_radius": 2.87197,
+        "hsc_r_mag_auto": 26.9404,
+        "hsc_i_mag_auto": 26.0196,
+        "uvista_j_mag_auto": 25.6226,
+        "uvista_h_mag_auto": 25.8719,
+        "uvista_ks_mag_auto": 25.9096,
+        "acs_f814w_mag": null,
+        "lp_zbest": 0.8405,
+        "lp_type": 0,
+        "lp_zpdf": 0.8405,
+        "lp_zpdf_l68": 0.7081,
+        "lp_zpdf_u68": 0.9325,
+        "lp_mass_med": 8.06,
+        "ez_z_phot": 0.4562,
+        "ez_z160": 0.2881,
+        "ez_z840": 0.4688,
+        "id_cosmos2015": 790536.0,
+        "sep_arcsec": 3.017,
+        "pa_deg": 266.3
+      },
+      {
+        "id": 1141151,
+        "ra": 150.091794,
+        "dec": 2.501897,
+        "flux_radius": 3.54447,
+        "hsc_r_mag_auto": 27.5951,
+        "hsc_i_mag_auto": 27.6567,
+        "uvista_j_mag_auto": 27.3123,
+        "uvista_h_mag_auto": 26.9414,
+        "uvista_ks_mag_auto": 26.6374,
+        "acs_f814w_mag": null,
+        "lp_zbest": 1.7312,
+        "lp_type": 0,
+        "lp_zpdf": 1.7312,
+        "lp_zpdf_l68": 1.0433,
+        "lp_zpdf_u68": 2.5097,
+        "lp_mass_med": 7.948,
+        "ez_z_phot": 0.4099,
+        "ez_z160": 1.1115,
+        "ez_z840": 2.2806,
+        "id_cosmos2015": null,
+        "sep_arcsec": 4.007,
+        "pa_deg": 44.9
+      },
+      {
+        "id": 1140556,
+        "ra": 150.089805,
+        "dec": 2.501322,
+        "flux_radius": 2.82801,
+        "hsc_r_mag_auto": 26.6705,
+        "hsc_i_mag_auto": 26.5255,
+        "uvista_j_mag_auto": 26.5628,
+        "uvista_h_mag_auto": null,
+        "uvista_ks_mag_auto": 27.4768,
+        "acs_f814w_mag": 26.7653,
+        "lp_zbest": 0.0861,
+        "lp_type": 0,
+        "lp_zpdf": 0.0861,
+        "lp_zpdf_l68": 0.0206,
+        "lp_zpdf_u68": 0.1504,
+        "lp_mass_med": 5.688,
+        "ez_z_phot": null,
+        "ez_z160": null,
+        "ez_z840": null,
+        "id_cosmos2015": null,
+        "sep_arcsec": 4.391,
+        "pa_deg": 280.1
+      },
+      {
+        "id": 1140917,
+        "ra": 150.092167,
+        "dec": 2.500634,
+        "flux_radius": 4.28893,
+        "hsc_r_mag_auto": 24.7276,
+        "hsc_i_mag_auto": 24.2463,
+        "uvista_j_mag_auto": 23.9526,
+        "uvista_h_mag_auto": 23.7792,
+        "uvista_ks_mag_auto": 23.9038,
+        "acs_f814w_mag": 24.863,
+        "lp_zbest": 0.0316,
+        "lp_type": 0,
+        "lp_zpdf": 0.0316,
+        "lp_zpdf_l68": 0.0114,
+        "lp_zpdf_u68": 0.0797,
+        "lp_mass_med": 6.506,
+        "ez_z_phot": 0.0779,
+        "ez_z160": 0.068,
+        "ez_z840": 0.0874,
+        "id_cosmos2015": 790610.0,
+        "sep_arcsec": 4.509,
+        "pa_deg": 112.3
+      }
+    ],
+    "cosmos2020f": [
+      {
+        "id": 383835,
+        "ra": 150.091091,
+        "dec": 2.501091,
+        "hsc_r_mag": 23.0532,
+        "hsc_i_mag": 22.7397,
+        "uvista_j_mag": 22.2703,
+        "uvista_h_mag": 22.1399,
+        "uvista_ks_mag": 22.0186,
+        "acs_f814w_mag": 22.8064,
+        "lp_zbest": 0.504,
+        "lp_type": 0,
+        "lp_zpdf": 0.504,
+        "lp_zpdf_l68": 0.4936,
+        "lp_zpdf_u68": 0.5166,
+        "lp_mass_med": 9.122,
+        "ez_z_phot": 0.5075,
+        "ez_z160": 0.5022,
+        "ez_z840": 0.5172,
+        "id_classic": 1141946,
+        "sep_arcsec": 0.309,
+        "pa_deg": 102.1
+      },
+      {
+        "id": 384290,
+        "ra": 150.090955,
+        "dec": 2.501625,
+        "hsc_r_mag": 24.1157,
+        "hsc_i_mag": 23.6467,
+        "uvista_j_mag": 23.1398,
+        "uvista_h_mag": 23.2628,
+        "uvista_ks_mag": 23.2769,
+        "acs_f814w_mag": 24.2081,
+        "lp_zbest": 0.9214,
+        "lp_type": 0,
+        "lp_zpdf": 0.9214,
+        "lp_zpdf_l68": 0.9122,
+        "lp_zpdf_u68": 0.9288,
+        "lp_mass_med": 8.944,
+        "ez_z_phot": 0.9203,
+        "ez_z160": 0.8851,
+        "ez_z840": 0.9232,
+        "id_classic": 1141948,
+        "sep_arcsec": 1.867,
+        "pa_deg": 354.3
+      },
+      {
+        "id": 368317,
+        "ra": 150.090156,
+        "dec": 2.501054,
+        "hsc_r_mag": 27.0838,
+        "hsc_i_mag": 26.3656,
+        "uvista_j_mag": 25.9326,
+        "uvista_h_mag": 25.8892,
+        "uvista_ks_mag": 25.8671,
+        "acs_f814w_mag": null,
+        "lp_zbest": 0.7748,
+        "lp_type": 0,
+        "lp_zpdf": 0.7748,
+        "lp_zpdf_l68": 0.6729,
+        "lp_zpdf_u68": 0.8682,
+        "lp_mass_med": 7.926,
+        "ez_z_phot": 0.8371,
+        "ez_z160": 0.7814,
+        "ez_z840": 0.8699,
+        "id_classic": 1140588,
+        "sep_arcsec": 3.067,
+        "pa_deg": 266.3
+      },
+      {
+        "id": 378536,
+        "ra": 150.091787,
+        "dec": 2.501902,
+        "hsc_r_mag": 27.5716,
+        "hsc_i_mag": 27.6637,
+        "uvista_j_mag": 26.8957,
+        "uvista_h_mag": 26.1705,
+        "uvista_ks_mag": 26.6515,
+        "acs_f814w_mag": null,
+        "lp_zbest": 2.0349,
+        "lp_type": 0,
+        "lp_zpdf": 2.0349,
+        "lp_zpdf_l68": 1.8909,
+        "lp_zpdf_u68": 2.2405,
+        "lp_mass_med": 8.536,
+        "ez_z_phot": 0.4109,
+        "ez_z160": 0.4025,
+        "ez_z840": 0.4165,
+        "id_classic": 1141151,
+        "sep_arcsec": 4.002,
+        "pa_deg": 44.5
+      },
+      {
+        "id": 386605,
+        "ra": 150.089812,
+        "dec": 2.501308,
+        "hsc_r_mag": 26.8205,
+        "hsc_i_mag": 26.7917,
+        "uvista_j_mag": 27.3683,
+        "uvista_h_mag": null,
+        "uvista_ks_mag": null,
+        "acs_f814w_mag": 26.7653,
+        "lp_zbest": 3.8583,
+        "lp_type": 0,
+        "lp_zpdf": 3.8583,
+        "lp_zpdf_l68": 3.7016,
+        "lp_zpdf_u68": 4.0524,
+        "lp_mass_med": 7.756,
+        "ez_z_phot": 11.9352,
+        "ez_z160": 11.2266,
+        "ez_z840": 11.8416,
+        "id_classic": 1140556,
+        "sep_arcsec": 4.357,
+        "pa_deg": 279.5
+      },
+      {
+        "id": 384407,
+        "ra": 150.092135,
+        "dec": 2.500624,
+        "hsc_r_mag": 24.8411,
+        "hsc_i_mag": 24.4027,
+        "uvista_j_mag": 24.1451,
+        "uvista_h_mag": 24.0605,
+        "uvista_ks_mag": 24.0549,
+        "acs_f814w_mag": 24.863,
+        "lp_zbest": 0.7064,
+        "lp_type": 0,
+        "lp_zpdf": 0.7064,
+        "lp_zpdf_l68": 0.6959,
+        "lp_zpdf_u68": 0.716,
+        "lp_mass_med": null,
+        "ez_z_phot": 4.3291,
+        "ez_z160": 4.3152,
+        "ez_z840": 4.3441,
+        "id_classic": 1140917,
+        "sep_arcsec": 4.417,
+        "pa_deg": 113.3
+      }
+    ],
+    "cosmos2015": [
+      {
+        "id": 791375,
+        "ra": 150.091116,
+        "dec": 2.501088,
+        "ip_mag_auto": 22.7013,
+        "h_mag_auto": 22.166,
+        "ks_mag_auto": 22.0657,
+        "photoz": 0.523,
+        "type": 0,
+        "zpdf": 0.523,
+        "zpdf_l68": 0.504,
+        "zpdf_h68": 0.538,
+        "mass_med": 9.146,
+        "sep_arcsec": 0.399,
+        "pa_deg": 100.9
+      },
+      {
+        "id": 791379,
+        "ra": 150.090977,
+        "dec": 2.501588,
+        "ip_mag_auto": 23.6316,
+        "h_mag_auto": 23.162,
+        "ks_mag_auto": 23.1414,
+        "photoz": 0.872,
+        "type": 0,
+        "zpdf": 0.872,
+        "zpdf_l68": 0.859,
+        "zpdf_h68": 0.888,
+        "mass_med": 8.957,
+        "sep_arcsec": 1.728,
+        "pa_deg": 356.4
+      },
+      {
+        "id": 790536,
+        "ra": 150.090195,
+        "dec": 2.501055,
+        "ip_mag_auto": 26.2317,
+        "h_mag_auto": 26.0,
+        "ks_mag_auto": 25.4355,
+        "photoz": 0.644,
+        "type": 0,
+        "zpdf": 0.644,
+        "zpdf_l68": 0.456,
+        "zpdf_h68": 0.803,
+        "mass_med": 7.731,
+        "sep_arcsec": 2.927,
+        "pa_deg": 266.2
+      },
+      {
+        "id": 790610,
+        "ra": 150.092177,
+        "dec": 2.500623,
+        "ip_mag_auto": 24.4411,
+        "h_mag_auto": 23.955,
+        "ks_mag_auto": 23.8322,
+        "photoz": 0.088,
+        "type": 0,
+        "zpdf": 0.088,
+        "zpdf_l68": 0.068,
+        "zpdf_h68": 0.692,
+        "mass_med": 7.015,
+        "sep_arcsec": 4.557,
+        "pa_deg": 112.6
+      },
+      {
+        "id": 791492,
+        "ra": 150.090342,
+        "dec": 2.502282,
+        "ip_mag_auto": 25.267,
+        "h_mag_auto": 24.43,
+        "ks_mag_auto": 24.1386,
+        "photoz": 3.371,
+        "type": 0,
+        "zpdf": 3.371,
+        "zpdf_l68": 3.124,
+        "zpdf_h68": 3.587,
+        "mass_med": 9.977,
+        "sep_arcsec": 4.853,
+        "pa_deg": 330.5
+      },
+      {
+        "id": 791259,
+        "ra": 150.089769,
+        "dec": 2.501799,
+        "ip_mag_auto": 24.5032,
+        "h_mag_auto": 24.142,
+        "ks_mag_auto": 23.8252,
+        "photoz": 0.416,
+        "type": 0,
+        "zpdf": 0.416,
+        "zpdf_l68": 0.371,
+        "zpdf_h68": 0.467,
+        "mass_med": 8.435,
+        "sep_arcsec": 5.099,
+        "pa_deg": 299.2
+      }
+    ],
+    "cosmos_deimos": [],
+    "cosmos_chandra_2016": [],
+    "cosmos_vla3ghz": [],
+    "ned_10as": [
+      {
+        "prefname": "COSMOS 2345629",
+        "prefphytype": "G",
+        "ra": 150.09109,
+        "dec": 2.50109,
+        "z": 0.517,
+        "zflag": "PUN",
+        "sep_arcsec": 0.306
+      },
+      {
+        "prefname": "COSMOS 2345628",
+        "prefphytype": "G",
+        "ra": 150.09095,
+        "dec": 2.50162,
+        "z": 0.842,
+        "zflag": "PUN",
+        "sep_arcsec": 1.851
+      },
+      {
+        "prefname": "COSMOS 2346443",
+        "prefphytype": null,
+        "ra": 150.09216,
+        "dec": 2.50063,
+        "z": 0.01,
+        "zflag": "PUN",
+        "sep_arcsec": 4.491
+      },
+      {
+        "prefname": "S-CANDELS J100021.68+023008.4",
+        "prefphytype": null,
+        "ra": 150.09034,
+        "dec": 2.50233,
+        "z": null,
+        "zflag": null,
+        "sep_arcsec": 5.008
+      },
+      {
+        "prefname": "COSMOS 2345506",
+        "prefphytype": null,
+        "ra": 150.08974,
+        "dec": 2.50181,
+        "z": 0.48,
+        "zflag": "PUN",
+        "sep_arcsec": 5.209
+      },
+      {
+        "prefname": "STUDIES J100022.17+023001.47",
+        "prefphytype": null,
+        "ra": 150.092375,
+        "dec": 2.5004083333,
+        "z": null,
+        "zflag": null,
+        "sep_arcsec": 5.529
+      }
+    ]
+  }
+}
+
+### coverage_fast_summary.csv
+pos_id,archive,status,n,date_min,date_max,n_in_window,deepest,control,seconds,note,error,checked_utc
+ANT2026wgixv2wxsofz,mast_ps1,found,7,,,0,23.30 PS1 3pi stack image g,pass,1.5,"5 stack images, 2 catalogue objects within 5 arcsec",,2026-12-13T03:56:36Z
+ANT2026wgixv2wxsofz,irsa_wise_2mass,found,10,2010-05-16,2022-11-25,0,,pass,84.2,"catalogue sources within 4-6 arcsec; single-exposure W1 limit is about 15.3 Vega (18.0 AB), unWISE coadd about 17.5 Vega (20.2 AB)",,2026-12-13T03:56:36Z
+ANT2026wgixv2wxsofz,legacysurvey,found,1685,2013-02-10,2021-05-12,0,25.87 Legacy Survey DR10 tractor g 2021-03-17,pass,6.2,cutouts: https://www.legacysurvey.org/viewer/fits-cutout?ra=..&dec=..&layer=ls-dr10&pixscale=0.262&bands=griz,,2026-12-13T03:56:36Z
+ANT2026wgixv2wxsofz,alerce_ztf,none,0,,,0,,pass,5.6,radius 5 arcsec; ZTF alert depth about 20.5,,2026-12-13T03:56:36Z
+ANT2026wgixv2wxsofz,alerce_lsst,found,1,2026-12-06,2026-12-06,1,,pass,0.5,radius 5 arcsec; 1 objects listed by the broker; single-visit LSST alert depth about 24,,2026-12-13T03:56:36Z
+ANT2026wgixv2wxsofz,fink_lsst,none,0,,,0,,pass,0.7,radius 5 arcsec; 0 rows returned by the broker,,2026-12-13T03:56:36Z
+ANT2026wgixv2wxsofz,gaia,none,0,,,0,,pass,4.1,Gaia limit G about 20.7-21: only context for faint candidates,,2026-12-13T03:56:36Z
+ANT2026wgixv2wxsofz,chandra_csc,found,1,,,0,,pass,0.5,,,2026-12-13T03:56:36Z
+ANT2026wgixv2wxsofz,erosita_dr1,none,0,,,0,,pass,13.2,l=236.7 b=42.4 (inside eROSITA-DE sky); eRASS1 0.2-2.3 keV limit about 5e-14 cgs,,2026-12-13T03:56:36Z
+ANT2026wgixv2wxsofz,ned,found,54,,,0,,pass,1.1,,,2026-12-13T03:56:36Z
+ANT2026wgixv2wxsofz,simbad,found,114,,,0,,pass,0.6,"via simbad.harvard.edu; simbad.cds.unistra.fr: HTTP 404:  Page unavailable â CDS :root { color-scheme: light; font-family: -apple-system, BlinkMa",,2026-12-13T03:56:36Z
+ANT2026wgixv2wxsofz,jpl_sbident,found,23,2026-12-08,2026-12-08,23,,pass,135.8,"observer = Horizons -211 (geocentric distance 1178613 km); 23 known objects in a +-0.25 deg box; nearest 62.97 arcsec. 'found' means known objects are in the box, not that one matches",,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,mast_ps1,found,6,,,0,23.30 PS1 3pi stack image g,pass,1.6,"5 stack images, 1 catalogue objects within 5 arcsec",,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,irsa_wise_2mass,found,7,2014-05-20,2024-04-30,0,,pass,231.3,"catalogue sources within 4-6 arcsec; single-exposure W1 limit is about 15.3 Vega (18.0 AB), unWISE coadd about 17.5 Vega (20.2 AB)",,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,legacysurvey,found,1482,2013-02-10,2021-04-15,0,26.01 Legacy Survey DR10 tractor r 2021-04-15,pass,6.6,cutouts: https://www.legacysurvey.org/viewer/fits-cutout?ra=..&dec=..&layer=ls-dr10&pixscale=0.262&bands=griz,,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,alerce_ztf,none,0,,,0,,pass,0.7,radius 5 arcsec; ZTF alert depth about 20.5,,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,alerce_lsst,found,1,2026-12-06,2026-12-06,1,,pass,0.7,radius 5 arcsec; 1 objects listed by the broker; single-visit LSST alert depth about 24,,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,fink_lsst,none,0,,,0,,pass,1.0,radius 5 arcsec; 0 rows returned by the broker,,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,gaia,none,0,,,0,,pass,3.3,Gaia limit G about 20.7-21: only context for faint candidates,,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,chandra_csc,found,1,,,0,,pass,0.6,,,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,erosita_dr1,none,0,,,0,,pass,136.6,l=236.5 b=42.3 (inside eROSITA-DE sky); eRASS1 0.2-2.3 keV limit about 5e-14 cgs,,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,ned,found,105,,,0,,pass,1.2,,,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,simbad,found,188,,,0,,pass,0.7,"via simbad.harvard.edu; simbad.cds.unistra.fr: HTTP 404:  Page unavailable â CDS :root { color-scheme: light; font-family: -apple-system, BlinkMa",,2026-12-13T03:56:36Z
+ANT2026p64rknh2uphj,jpl_sbident,found,29,2026-12-08,2026-12-08,29,,pass,111.7,"observer = Horizons -211 (geocentric distance 1178613 km); 29 known objects in a +-0.25 deg box; nearest 186.50 arcsec. 'found' means known objects are in the box, not that one matches",,2026-12-13T03:56:36Z
