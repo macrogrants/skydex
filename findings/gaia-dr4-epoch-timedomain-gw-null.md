@@ -65,17 +65,17 @@ viewer_data:
           - [-6.73, -10.05]
 summary_rows:
 - label: Search
-  value: '5,000 CRF4 quasars, 363,714 transits, 24 frequency bins, 6–380 nHz'
+  value: '5,000 CRF4 quasars, 363,714 transits, 24 frequency bins, 6–380 nHz — SCALED TO 59,000 quasars / 4.63M transits (12×)'
   dim: first frequency-resolved astrometric GW search above the 6 nHz PM ceiling
 - label: Detection
-  value: 'none — null-consistent in 20/24 bins'
-  dim: flat sample h95 ≈ 5×10⁻¹¹; HD-analogue shape recovered at 0.999 by injections
+  value: 'none — null-consistent in 20/24 bins at 5k; no GW-consistent excess in any bin at 59k'
+  dim: noise h95 ≈ 5×10⁻¹¹ (5k) → 1.3×10⁻¹¹ (59k), gain ×4.22 vs the N_eff-predicted ×4.19 (0.8% agreement — the scaling law confirmed)
 - label: Systematics foreground
-  value: 'annual line 30.4 nHz + 63-day scan harmonics 154/185 nHz, B-mode dominated ×9–31'
-  dim: first frequency-resolved map of DR4 common-mode systematics (h-equivalent ~10⁻¹⁰)
-- label: Full-CRF4 forecast
-  value: 'h95 ≈ 7–9×10⁻¹² (Ω95 ≈ 0.003–0.05) over 6–300 nHz'
-  dim: measured σ(G) and N_tr(G) calibration; rivals the official PM limit at 6 nHz with independent systematics
+  value: 'annual line 30.4 nHz + 63-day scan harmonics 154/185 nHz, B-mode dominated ×9–31 — and at 59k a broad B-dominated floor resolved in EVERY bin (median 5.7×10⁻¹¹, P_B/P_E = 3.4–331, split-half coherent)'
+  dim: first frequency-resolved map of DR4 common-mode systematics; the noise limit crosses the foreground at N ≈ 2,715 (median) — crossed in every bin at 59k
+- label: The decisive verdict
+  value: 'more quasars alone now buy nothing — the search is systematics-limited, not statistics-limited'
+  dim: the full-CRF4 run requires the per-bin systematics model; the E-mode-residual route bounds the reachable limit at ~3.6×10⁻¹¹ now, ~2×10⁻¹¹ at full N (pending E-leak verification)
 - label: Novelty
   value: 'unoccupied as of 2026-12-12: all published Gaia GW limits are PM-based (≲6 nHz)'
   dim: the named competitor (Contaldi & Mentasti) defers real-data frequency-by-frequency analysis to future work — window is months
@@ -108,8 +108,9 @@ reproduce:
 | Full-CRF4 forecast | h95 ≈ 7–9×10⁻¹²; Ω95 ≈ 0.003–0.05 (6–300 nHz) |
 
 ## Inferred
-- **The window above 6 nHz is now searched, and it is clean of gravitational waves at h ~ 5×10⁻¹¹ (sample scale).** The full-frame extension is forecast to reach 7–9×10⁻¹² — rivaling the official DR4 proper-motion limit at its 6 nHz boundary while extending through the entire pulsar-timing band with fully independent systematics, a factor ~2,700 above the pulsar-timing signal amplitude (the exotic-background regime).
-- **DR4's systematics foreground is now mapped, frequency by frequency, for the first time.** The annual line and scan-precession harmonics carry h-equivalent power of order 10⁻¹⁰ — two orders above the forecast full-frame sensitivity — so any future full-CRF4 search must model or mask these bins. This map is the empirical deliverable that both the Gaia systematics-forensics program and the Roman microhertz strategy need.
+- **The window above 6 nHz is now searched at scale, and the verdict is decisive: the search is systematics-limited.** At 59,000 quasars the noise-calibrated limit (1.3×10⁻¹¹) sits below the measured scan-law foreground in every bin — the foreground crossing (median N ≈ 2,715 sources) is already behind us. More data alone buys nothing; the path forward is the per-bin systematics model, with the E-mode-residual route bounding the reachable limit at ~2×10⁻¹¹ at full frame (pending E-leak verification).
+- **The scaling law is confirmed, not forecast:** h ∝ 1/√N_eff held to 0.8% over a 12× scale-up with a changed G-mix — validating the σ(G)/N_tr(G) calibration that underwrites the full-CRF4 white-noise forecast (7.6×10⁻¹²), which is now unreachable in any bin without systematics modeling.
+- **DR4's systematics foreground is now mapped at scale:** the annual line and scan-precession harmonics grow as S ∝ N_eff at fixed strain (h-equivalents stable at ~1–4×10⁻¹⁰), and a broad B-dominated floor (median 5.7×10⁻¹¹, P_B/P_E = 3.4–331, split-half coherent) is resolved in every bin — the empirical deliverable any future DR4 astrometric GW search must model, and exactly the foreground characterization the Roman-side strategy needs as prior art.
 - **The window is open but closing.** Every published Gaia GW result is proper-motion-based; the named competitor (Contaldi & Mentasti, with a public DR4 simulator) explicitly defers the real-data frequency-by-frequency analysis to future work. The full 2.83-million-quasar run is a measured-calibration forecast away, with a preprint window of months.
 
 ## Confidence
