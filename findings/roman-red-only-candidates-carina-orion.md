@@ -67,8 +67,8 @@ summary_rows:
   value: '10 ship: 7 Carina (incl. a 3.7″ red pair) + 2 Orion southern field + the lead object'
   dim: red in ≥1 filter over the extinction-aware locus, point-like, no Gaia within 5.3″, no SIMBAD/2MASS/SPICY/skydex claim
 - label: 'Lead: J104139−590551'
-  value: 'F213 = 15.82 AB; +1.3 mag red excess; F146−F213 = 1.97, F184−F213 = 1.44 (two filters, two visits) — UPGRADED by follow-up to a NIR outburst candidate'
-  dim: 'WISE non-detection across 2010–2020 (W1 > ~16.3 Vega) vs. pixel-verified Roman flux at S/N 5231: ≥2.1 mag brightening, onset 2020.5–2026.8; static-star classes refuted; eruptive-YSO favored'
+  value: 'DOWNGRADED by the mask-robust audit (pilot 68): true F213 ≈ 17.1 (the catalog value was a masked-core artifact), normal colors'
+  dim: 'remains a ≳1-mag red, catalog-void, confusion-caveated candidate — not outburst-class; the other nine candidates stand at catalog-level confidence pending mask-level audit'
 - label: The veto cascade
   value: 'all 11 GC "reds" = deblend fragments; 19/23 Orion reds = nebular artifacts (cross-filter match 66% off-nebula → 6% on M42)'
   dim: displaced matches = chance background (P_chance to 0.91); zero fast movers on the 10-yr baseline; zero astrophysical dropouts
@@ -102,9 +102,9 @@ reproduce:
 Full per-source properties and check columns: `glm/pilots/data/analysis/63_candidates_final.csv`.
 
 ## Inferred
-- **The follow-up forensics upgraded the lead object: it is no longer a "reddened star or cool dwarf" candidate — it is a large-amplitude near-infrared transient/outburst candidate, the program's second eruptive candidate.** The WISE archive shows no source at its position in 17 unTimely epochs plus AllWISE, CatWISE, and full-depth unWISE (W1 > ~16.3 Vega across 2010–2020), while the Roman flux is pixel-verified real at signal-to-noise 5231 across three bands and three visits (F213 = 15.47 AB): a brightening of at least 2.1 magnitudes with onset bracketed to 2020.5–2026.8. Static-star classes are refuted; the eruptive-YSO class is favored — the first fleet candidate with the artifact branch closed by pixel forensics AND the static branch closed by a decade of mid-infrared non-detections.
-- **The lead object is the strongest because it is the brightest two-filter red with the cleanest environment** — and now with its outburst nature established, its spectroscopy during the bright state is time-critical follow-up.
-- **The negative results are load-bearing:** no fast movers and no astrophysical dropouts means the candidate list is not contaminated by the classes that most easily fake red-only sources — the ten that ship are what survives when everything explicable is explained.
+- **FOLLOW-UP CORRECTION (2026-12-13, pilot 68) — the lead candidate is DOWNGRADED, superseding pilot 67's upgrade.** A mask-robust pixel audit shows the bright catalog F213 was inflated ~2 magnitudes by a masked-core artifact: one 18,121-value pixel at weight ≤ 0 carrying 89% of the aperture flux. True F213 ≈ 17.1 with normal colors — the source remains a ≳1-mag red, catalog-void candidate but is not outburst-class and not time-critical until re-measured. Pilot 67's WISE-void inference inherits this correction (a normal star at F213 ≈ 17.1 is consistent with the W1 > 16.3 non-detection through 2020), and a live MAST census shows Carina holds a single F213 epoch — no within-window lightcurve exists. The remaining nine candidates were not mask-audited and stand at their original catalog-level confidence.
+- **The audit standard is upgraded fleet-wide:** catalog fluxes and even plain pixel-level "reality" checks both missed the masked-core spikes that killed this candidate and the GC eruptive candidate — the mask-robust pixel audit is now the required tier for any candidate promoted to follow-up.
+- **The negative results are load-bearing:** no fast movers and no astrophysical dropouts means the candidate list is not contaminated by the classes that most easily fake red-only sources.
 
 ## Confidence
 - **Medium:** single-epoch, catalog-level photometry; pixel-level forensics pending (the fleet's own experience shows a minority of catalog-level candidates dissolve at pixel level — the Carina census's single clean candidate was refuted there, though the epoch-difference machinery's 53/53 survived). The two-visit corroboration of the lead object and the blind-recovery control raise this above a bare catalog cutout.
