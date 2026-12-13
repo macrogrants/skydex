@@ -1,0 +1,77 @@
+### match_stats.json
+{
+ "exo": {
+  "n_in_footprint": 1,
+  "n_primary_or_cat": 1,
+  "median_sep_matched_arcsec": 0.009587720501861475,
+  "n_global": 9586,
+  "n_in_box_cat": 3,
+  "RA+60": 1,
+  "RA-60": 1,
+  "Dec+60": 1,
+  "Dec-60": 1
+ },
+ "vari": {
+  "n_in_footprint": 0,
+  "n_primary_or_cat": 0,
+  "median_sep_matched_arcsec": null,
+  "n_global": 1007,
+  "n_in_box_cat": 0,
+  "RA+60": 0,
+  "RA-60": 0,
+  "Dec+60": 0,
+  "Dec-60": 0
+ },
+ "flux_offset0_G_minus_F213": NaN,
+ "n_flux_offset_used": 0,
+ "exo_box_crosscheck_exists": true,
+ "exo_box_crosscheck_n": 3,
+ "exo_box_crosscheck_ids": [
+  "4056083315300250624",
+  "4056280604685357568",
+  "4057563292254490752"
+ ],
+ "exo_cache_inbox_ids": [
+  "4056083315300250624",
+  "4056280604685357568",
+  "4057563292254490752"
+ ],
+ "exo_cache_inbox_eq_crosscheck": true
+}
+
+### hosts_union (in-footprint hosts, one row)
+source_id,parent_table,tier,sep_arcsec,ra_prop,dec_prop,ra_cat,dec_cat,phot_g_mean_mag,bp_rp,parallax,parallax_error,pmra,pmdec,pm_tot,has_pm,ref_epoch_used,ruwe,roman_tile,ref_F213,ref_F184,ref_F062,ref_F146,ref_F087,nn_d,crowd05,roman_ra,roman_dec,gaia_candidate_id,gaia_confirmed_id,known_system,origin,solution_type,comments,flux_flag
+4057563292254490752,exo,PRIMARY,0.0095877205018614,266.01509258065147,-28.50250153860189,266.01507925710393,-28.50243138344921,11.224745,0.9496279,6.027380771327604,0.008929501,4.551975212025553,-27.274141433622887,27.65138819792164,True,2017.5,,14_30,,,,,,0.2149872481822967,0.0,266.01509049612724,-28.50250347177948,Gaia-ASOI-00486,,,ExoProba;PDark,Orbital;OrbitalAlternative,,
+
+### hosts_disposition (Skydex/NEA/SIMBAD/bulgepm per host)
+source_id,parent_table,tier,sep_arcsec,lc_verdict,skydex_10arcsec,nea_match,simbad_10arcsec,gaiadr4bulgepm_overlap
+4057563292254490752,exo,PRIMARY,0.0095877205018614,INSUFFICIENT-LC,"1 query position(s), radius 10.0 arcsec: 0 match(es) in 0 Skydex finding(s)",no NEA pscomppars/toi row within 2 arcsec (TAP box controls logged; on-disk cache covers only 1.2-deg cone),TYC 6840-135-1 [*] sep=0.7arcsec; [SBM2001]  35 [X] sep=9.8arcsec,not in gaiadr4bulgepm candidate tables present at disposition time (or tables absent)
+
+### lc_verdicts.csv
+source_id,parent_table,tier,ra_prop,dec_prop,lc_hits,lc_verdict,lc_reason
+4057563292254490752,exo,PRIMARY,266.01509258065147,-28.50250153860189,,INSUFFICIENT-LC,no LC entry within 0.5 arcsec in any F146 night-2 unit
+
+### exo in-box but NOT in footprint union (coverage-gap rows, catalogue positions)
+source_id,gaia_candidate_id,ra,dec,pmra,pmdec,phot_g_mean_mag,bp_rp,parallax,origin,solution_type
+4056280604685357568,Gaia-ASOI-04086,269.05490229281554,-29.94927103358135,-26.482803497606056,-60.317542838830775,13.762076,1.1883745,3.612467452381941,ExoProba,Orbital
+4057563292254490752,Gaia-ASOI-00486,266.01507925710393,-28.50243138344921,4.551975212025553,-27.274141433622887,11.224745,0.9496279,6.027380771327604,ExoProba;PDark,Orbital;OrbitalAlternative
+4056083315300250624,Gaia-ASOI-03886,268.6684311025738,-30.912508765056376,,,14.870294,2.63208,,ExoProba,OrbitalPoorlyConstrained
+
+### vari_planetary_transit global
+global joined rows: 1007; in-box (catalogue): 0; in-footprint: 0. Nearest row to box centre: source 4066875983966207488 at 2.888 deg, transit_period 2.1199 (catalogue value, units unstated in TAP_SCHEMA).
+
+### inventory (00_tap_schema_inventory.py, 2026-12-13T06:27Z, before freeze)
+gaiadr4.gaia_exoplanet_candidates global n=9595 (own COUNT, PASS); gaiadr4.vari_planetary_transit global n=1007 (PASS; columns solution_id,source_id,transit_reference_time,transit_period,transit_depth,transit_duration,num_in_transit); gaiadr4.rvs_transit_description columns solution_id,source_id,transit_id,ccd_* (COUNT UNAVAILABLE HTTP408 x3; TOP5 OK) - excluded per RULES s1c (no ephemeris).
+exo cache verification: rows=9586 unique source_id=9572 sha256=92cf3905d70eb871 (read-only reuse of the muse_gaia4nss global join; own TAP box cross-check reproduced the identical 3 in-box source_ids).
+
+### controls
+ESA TAP controls (02): C1 vari TOP1 join n=1 PASS; C2 exo TOP1 join n=1 PASS (source 2887262013499972864); C3 bulge 0.1-deg gaia_source cone n=20 PASS.
+Skydex control: AT 2026amvp cone via match.py (index c6143cc7cb52e2427473d1e06c3a824a33f33a80, 2026-12-13T05:40:37Z) returned 12 matches in 9 findings (PASS). Host cone 10 arcsec: 0 matches.
+NEA controls: pscomppars HAT-P-7 b box-cone n=1 PASS; toi TOI-700 n=4 PASS. Own TAP box over RA 264.3-269.6 Dec -31.6..-26.8: pscomppars n=109, toi n=2. Nearest to host: pscomppars OGLE-2019-BLG-0679L b at 2768 arcsec; toi 5038.01 at 5165 arcsec; none within 2 arcsec.
+SIMBAD control: Algol cone returns * bet Per [SB*] (Harvard endpoint, PASS after mechanics amendment in 05_disposition.py; first DISTANCE-form attempt timed out on both endpoints and is retained in raw/disposition_log.txt). Host: TYC 6840-135-1 [*] sep=0.7arcsec; [SBM2001]  35 [X] sep=9.8arcsec.
+
+### injections
+NOT RUN: the single matched host is INSUFFICIENT-LC (no F146 LC entry within 0.5 arcsec; diagnostic: no LC entry within 10 arcsec), so the frozen injection grid (host-series injections) had no sufficient series to inject into. Prior sensitivity from the blind bulge search (muse_bulgetransit, staged limits entry): catalogue-level recovery essentially nil below 5% depth, ~1% even at 5% depth/P=0.05d/low-sigma - quoted as prior, not re-measured here.
+
+### roman sample
+Tile-master sample built by 01_prepare.py: 46957696 rows from 1162 tiles (work/bulge2/tiles, read-only); host tile 14_30.
