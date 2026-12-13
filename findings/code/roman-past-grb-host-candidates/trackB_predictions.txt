@@ -1,0 +1,87 @@
+Track B predictions, written 2026-12-12 before any Roman cutout of these positions was opened.
+Sources: the GCN circulars named (read from the public archive tarball), the Swift GRB table, the UKSSDC XRT list,
+Fong et al. 2022 (ApJ 940, 56; VizieR J/ApJ/940/56) for the two short bursts, Li et al. 2016 (ApJS 227, 7; VizieR).
+Depths expected: Kepler tile (program 1087) one to three 28 s F146 exposures, point-source 5 sigma about AB 24;
+programs 1020, 1083, 1089 several hundred to 1,800 s per filter, about AB 26 to 27.
+Pass/fail rules fixed here:
+  R1 a "host candidate" is a source detected at S/N >= 5 in the detection stack whose centroid lies within
+     r_search = max(3 arcsec, 1.5 x the 90% position error) of the burst position.
+  R2 chance probability P_cc = 1 - exp(-pi r_e^2 sigma(<m)), r_e = max(2 R_err, sqrt(R_0^2 + 4 R_h^2)) (Bloom, Kulkarni
+     & Djorgovski 2002), with R_err the 1 sigma position error (90% radius / 1.515... taken as radius / 1.5), R_0 the
+     offset, R_h the half-light radius; sigma(<m) is measured empirically from the Roman image itself (all sources,
+     stars included, brighter than m in the same stack) and, for comparison, from the Hogg et al. 1997 R-band
+     galaxy counts used by Bloom et al. where an optical magnitude exists.  P_cc < 0.05 "probable host",
+     0.05 to 0.2 "possible", larger "not associated".
+  R3 the same search is run at 500 random positions in the same stack and at 8 positions offset by 15 arcsec;
+     the fraction with a "probable host" is the false-association rate reported next to each burst.
+  R4 a source within 1.5 arcsec of a Gaia star brighter than G = 17, on a diffraction spike, or failing the
+     latent-image test is not used.
+  R5 astrometry: each stack is tied to Gaia DR3 (proper motions applied to the Roman epoch); the tie's rms and the
+     burst position error are added in quadrature.
+
+Burst      known before (source)                                                   prediction for the Roman image
+060105     long, bright; XRT only (1.4 arcsec); no optical/IR afterglow; R > 22.5  nothing brighter than R about 22.5 at the position; field at b = +10 with bright
+           host limit at 173 d, "position affected by the PSF of several nearby    stars nearby: expect star contamination, a faint red source possible; F146 28 s x 3
+           bright stars" (GCN 4433, 4437, 4440, 5278); E(B-V) = 0.17; z unknown    cannot reach a typical z > 1 host (H about 23 to 25)
+060116     long; dark; IR afterglow J = 18.3 at 05:38:46.280 -05:26:13.14 (0.2     (a) the "faint red object" 2.5 arcsec SW of the afterglow at 05:38:46.170 -05:26:15.08 should be
+           arcsec; GCN 4528), R > 24.9, I > 24.5 at 17 h (GCN 4532); photometric   seen, red (faint or absent in F062, present in F158/F213); (b) at the afterglow position itself
+           z = 6.6 or z about 4 with dust (GCN 4545, 4583); HST detection in       either nothing (z = 6.6 host fainter than AB 27) or a faint red galaxy (dusty z about 4 host,
+           F160W, limit in F775W (GCN 4602); 1 deg east of the Orion Nebula,       H about 25 to 26); nebulosity and Galactic extinction A_V 1.2 to 2.5 will lower the depth
+           A_V 1.2 to 2.5; a faint red object 2.5 arcsec away (GCN 4532)
+090422     long (about 10 s, two spikes); XRT 1.5 arcsec; Liverpool Telescope      the r' = 21.7 object should appear at the listed position with F146 about 20 to 21 if it is a
+           object r' = 21.7 at 19:38:59.91 +40:23:03.5 (0.7 arcsec), detected in   galaxy or star (the candidate was never shown to fade: host, star or afterglow unknown); the
+           i', z', not shown to fade; a second r' about 19 object nearby that      r' about 19 object nearby should be a star; position is 2 arcsec from a detector edge
+           is in the DSS (GCN 9187, 9194, 9197, 9203); z unknown
+101112A    long (INTEGRAL); optical afterglow R = 16 at 7.7 min at 19:28:54.87     no host known; two bright stars close by will dominate; expect a blank or star-contaminated
+           +39:21:11.1 (0.4 arcsec; GCN 11397, 11398), radio (GCN 11404), faint    position at F146 about 24
+           R about 23 at 1.8 d, gone by 2.9 d (GCN 11419); "two bright stars"
+           near the position (GCN 11616); z unknown
+101224A    short (T90 0.2 s); XRT 3.2 arcsec; pre-burst source R = 20.5 in the     the host should be plainly detected in F146 at about AB 21.5 to 21.8, extended north-south,
+           error circle (GCN 11491), R about 21.5, "extended along the             within 1 to 2 arcsec of the XRT position
+           North-South axis" (GCN 11492); host z = 0.454, r = 22.07, J = 21.72,
+           K = 21.43, P_cc 0.01, "Gold" (Fong et al. 2022) at 19:03:41.919
+           +45:42:48.86
+111208A    found in BAT ground analysis; XRT 1.6 arcsec enhanced (GCN 12631);      no prior; anything found needs the chance test
+           no optical afterglow (GCN 12644); z unknown; no host published
+131108A    long, Fermi-LAT; afterglow V about 18.5 at 7 h (GCN 15469), UVOT        a z = 2.40 host: typical H about 24 to 26, small (< 0.5 arcsec), blue; no host has been
+           10:26:00.45 +09:39:44.1 (0.58 arcsec; GCN 15476), NOT 10:26:00.48       reported in the circulars; expect a faint compact galaxy within about 0.5 arcsec or a limit
+           +09:39:44.05 (0.5 arcsec; GCN 15471); z = 2.40 (GTC, GCN 15470)         near AB 26.5
+150801B    long; XRT 1.4 to 1.7 arcsec (GCN 18108); UVOT white > 21.35             no prior; Orion field with nebulosity; anything found needs the chance test
+           (GCN 18111); z unknown; no ground follow-up reported
+160917A    long; UVOT u-band candidate 19:42:40.049 +46:24:13.25 (1.5 arcsec),     position 6.5 arcsec from a bright star: the star's wings and spikes will dominate one 28 s
+           6.5 arcsec SE of a bright star (GCN 19931); r > 24.3, H > 22.2 at       F146 exposure; no host expected above about AB 23
+           15 to 21 h (GCN 19933); not seen at 1.2 d (GCN 19936); z unknown
+191031D    short; XRT 1.7 arcsec; no optical/X-ray afterglow at later times        the Fong et al. host (r = 24.46) is beyond one 28 s F146 exposure unless it is very red;
+           (r > 23.5 at 4.3 h MMT, r > 25 at 1.3 d Gemini; Chandra, XMM limits;    the extended galaxy 5.5 arcsec SW (GCN 26134) should be visible
+           GCN 26134, 26147, 26175, 26841); "closest clearly-extended source is
+           5.48 arcsec to the southwest" (GCN 26134); host r = 24.46, photo-z
+           1.93 (+1.44, -0.22), P_cc 0.04, "Silver" (Fong et al. 2022) at
+           18:53:09.522 +47:38:40.13
+200127A    long; XRT 1.4 arcsec; no optical afterglow (r > 23 at 16 h,             no prior
+           GCN 26913); z unknown
+220518A    long; XRT 2.0 arcsec; UVOT afterglow white = 20.0 at 129 s at           no redshift, no host reported; excess X-ray column suggests a dusty sight line; deep Roman
+           03:41:22.29 -47:35:00.3 (0.55 arcsec; GCN 32063); excess N_H            data (7 filters, 1,800 s in F158): expect a host at AB 24 to 26 within 1 arcsec, or a limit
+           5e21 (GCN 32060); only six circulars, no redshift                       near AB 27; position 3 arcsec from a detector edge in some exposures
+230818A    long; optical afterglow L = 17.75 at 266 s (GOTO, GCN 34480),           z = 2.42 host: H about 24 to 26, beyond 57 s of F146; expect nothing, or a foreground star
+           i = 20.02 at 1.2 h; z = 2.42 (NOT, BTA; GCN 34485, 34497); UVOT
+           19:03:33.13 +40:53:49.0 (0.48 arcsec; GCN 34486)
+231111A    long; afterglow r about 20.2 at 6 h; z = 1.179 (GTC, GCN 35009;         z = 1.18 host: H about 22 to 24.5; marginal in 57 s of F146; a detection within 0.5 arcsec
+           TNG tentative 1.39, GCN 35007); UVOT 19:20:45.25 +52:26:10.5            would be a host candidate
+           (0.43 arcsec; GCN 35069)
+Not a burst: "GRB 060602B" is the Galactic X-ray burster Swift J1749.4-2807 (bulge field); not measured.
+
+AMENDMENT R2a, 2026-12-12 ~09:30 UTC. Seen before writing this: ONLY the positive-control output for 101224A (12_measure.py
+first run; no other burst had been measured or its cutout displayed). Result that prompted it: the Fong et al. 2022 "Gold"
+host was recovered (extended source 0.26 arcsec from the published host position, elongated north-south, F146 Kron
+21.92, half-light radius 0.40 arcsec against 0.12 for stars), but R2 as frozen, which counts ALL sources including stars
+in sigma(<m), gives P_cc = 0.27 in this b = +17 deg field ("not associated"); 31% of 500 random positions give a
+P_cc at least as small. Stars cannot be hosts, so from now on:
+  - P_cc is reported two ways: P_cc_all (R2 exactly as frozen) and P_cc_ext, with sigma(<m) counted only over
+    extended sources (not matched to Gaia, half-light radius >= 1.25 x the stellar value, S/N >= 5). The classes
+    (< 0.05 probable, 0.05-0.2 possible) are applied to P_cc_ext; P_cc_all is always printed beside it.
+  - The R3 random/offset controls are computed with both, the same way.
+  - Candidate hosts must themselves be extended or, if compact, are flagged "compact (star or compact galaxy)".
+  - The positive-control criterion is restated: the Fong host recovered within 1 arcsec of its published position,
+    extended, F146 within 0.5 mag of J = 21.72. Its P_cc_ext is reported whatever it is; if it is >= 0.05 the
+    conclusion is "known host recovered, but not significant at this depth and error radius", and XRT-only
+    (arcsecond-scale error) bursts in the Kepler tile are judged with that limitation stated.
