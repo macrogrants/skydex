@@ -70,8 +70,8 @@ summary_rows:
   value: 'red-only population, +0.75 mag parallel to the field locus, REDDER AT FAINTER MAGNITUDES'
   dim: 'natural for a galaxy red sequence; fatal for a single cluster RGB (which reddens toward the tip); red fraction 8-18× the field at matched SFD column'
 - label: Best interpretation
-  value: 'a compact background galaxy group / protocluster of extremely-red z~1-2 galaxies (moderate confidence)'
-  dim: 'runner-up: an uncataloged distant obscured stellar system (halo globular behind the full plane column); artifact/dust/AGB explanations rejected by the numbers'
+  value: 'REVISED by follow-up (pilots 71+76): the bright-end ERO-galaxy reading is refuted; the group hypothesis rests on the faint red sequence alone'
+  dim: '4/7 bright members WISE-dark below the ERO box; 2 dusty-star contaminants (one a SPICY variable YSO); only M1 galaxy-consistent; the F158 axis rejects extincted-population explanations but gives no galaxy break — the stellar alternative is marginally the better bright-end fit; decisive: the deep-stack red-sequence test + M1 spectroscopy'
 - label: The one-night discriminator
   value: 'unTimely-WISE-2010 vs Roman-2026 epoch-difference PM on the 6 bright members'
   dim: 'galaxies: zero motion; stars: 0.3-5″ over 16 yr — then spectroscopy of the two brightest'
@@ -105,9 +105,8 @@ reproduce:
 | Catalog counterparts | zero (SIMBAD/DAML/MWSC/Hunt & Reffert within 14-25′; no 2MASS/WISE) |
 
 ## Inferred
-- **A background galaxy group through a Zone-of-Avoidance window is the interpretation the numbers favor:** the red-sequence color-magnitude behavior, the absence of any stellar or dust structure, the uniqueness, and the extragalactic-reaching sightline all point the same way — and if confirmed, this is exactly the kind of obscured extragalactic structure Roman was built to find through the plane.
-- **The runner-up is genuinely live:** an uncataloged distant obscured stellar system (a halo globular behind the full column) would also produce a compact red-only concentration — which is why the proper-motion discriminator is stated rather than the interpretation claimed.
-- **The method generalizes:** the honest re-quantification (footprint-masked profiles, cone-coverage artifact checks, matched-column comparisons) is the template for any future density-clump claim in the commissioning data.
+- **FOLLOW-UP CORRECTION (2026-12-13, pilots 71 + 76): the bright-end "luminous ERO galaxy" reading is refuted; the clump remains a candidate with a revised structure.** The epoch-difference PM test was arithmetically unachievable (WISE's ~130 mas/yr astrometric floor vs the ~6.6 mas/yr stellar signal — measured on 563 controls), and the permitted mid-IR discriminator splits the bright end: 4 of 7 bright members are WISE-dark 1.5–3 magnitudes below the ERO prediction box (anomalous against the 83%-detected ambient red-pair population), 2 are mid-IR-excess dusty stars (one a strongly variable fading YSO — the SPICY source at 0.3 arcsec), and only M1 carries a galaxy-consistent steady counterpart (W1−W2 = +0.30, though 0.6–1.2 mag under-luminous). The F158 fourth axis independently rejects extincted-population explanations per-source (KS D = 0.815) but supplies no positive galaxy break. **The group hypothesis now rests on the faint red sequence alone** (F213 ≥ 19.5, where WISE cannot test), and the stellar alternative is marginally the better color fit at the bright end. The decisive next steps: the deep multi-visit stack red-sequence test, and spectroscopy of M1 — the one bright member where a galaxy survives.
+- **What survives untouched:** the structure's reality and uniqueness (p = 1.5×10⁻²³), the eliminations of stellar-overdensity/dust-screen/artifact explanations, and the red-only +0.75-mag-parallel color structure — the interpretation is what narrowed.
 
 ## Confidence
 - **High** in the structure's reality and uniqueness (the mosaic-wide scan), and in the eliminations (each artifact mechanism printed).
