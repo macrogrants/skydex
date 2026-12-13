@@ -70,8 +70,8 @@ summary_rows:
   value: 'no SIMBAD type (the 0.2″ match is a generic 2009 star, [DRS2009] 2055 — confirmed); no 2MASS; no AllWISE; no skydex claim'
   dim: 'the networked checker finds a VSX T-Tauri catalog entry ([H97b] 10210) at 0.5″ — stated as a caveat: a T Tauri classification is hard to reconcile with BP−RP = −0.30 and F146−F213 = −1.30 (T Tauri stars are red), so it may be a nearby mismatched entry in this crowded field, but it is not dismissed'
 - label: Admissible classes
-  value: 'REFRAMED by follow-up as a STATIC blue source: the variable classes (CV/polar; the T-Tauri VSX entry) are refuted'
-  dim: 'Gaia DR4 G constant at 0.020 mag over 760 transits / 66 months (Stetson 0.022); ZTF/LSST zero alerts — the exotic-degenerate and BL-Lac-type readings survive; the object still needs a spectrum'
+  value: 'REFRAMED by the confirmation battery: the optical source is a CONFIRMED hot WD at 325 pc; the variable and extragalactic classes are dead; the F213 deficit itself is flagged as a probable deblend-flip artifact pending the mask audit'
+  dim: 'Gaia: plx 27.7σ, PM 139σ — extragalactic/BL-Lac EXCLUDED; static over 66 months; unTimely: zero WISE flux to W1≈16.2 — hot-dust/AGN ruled out, the suppression persists through 3-5 µm (a hot star predicts W1 16.3-16.5, exactly at the floor); the F213 deficit (0.68 mag below the all-blackbody floor) matches the fleet''s deblend-flip amplitude class — the mask-robust F213 audit is the required adjudication before the ultrablue claim stands'
 - label: The honest context
   value: '0 of 126 Gaia DR4 BH candidates fall in any Roman footprint (nearest 0.65° outside); all other apparent anomalies resolved to identified artifacts'
   dim: saturation-spike fragments (Wolf 1456), a saturation cascade, an HH 207 shock knot, Gaia crowding solutions (99% of the GC "high-PM" population is spurious)
