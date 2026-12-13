@@ -1,0 +1,407 @@
+### RULES.md (frozen 2026-12-13 plus pixel-detector debug amendment)
+# muse_lmc213excess frozen rules - Extreme F158-F213 sources in the LMC (1006 colours)
+
+Frozen 2026-12-13, BEFORE any extreme F158-F213 box was counted on field
+sources (03_census.py). Calibration seen before freezing: step-zero audit
+(00_stepzero.py: inventory, saturation by magnitude, TierP-locus extreme
+quantiles, Planck photosphere plus reddening plus dusty model colours),
+fresh SIMBAD cones (01_simbad.py, must-return controls NGC 6543 PN and
+BAT99 109 WR* passed), and parent calibration aggregates (02_parent.py:
+locus percentiles by tier, SIMBAD matched quantiles per otype, ext OGLE/VMC
+matched quantiles; no colour box applied). No threshold changes after
+counting; any later change must be appended dated with reason.
+
+## Novelty and dedup (checked on disk before counting)
+- muse_lmcpn (PN census): box requires very blue optical colours
+  (F062-F158<=-0.90, F106-F158<=-0.40) plus moderate IR excess
+  (F158-F213>=-0.45). Disjoint from this extreme-red box.
+- muse_lmcwr (WR census): blue cuts F062-F158<=-0.50 etc plus wind IR
+  thresholds F158-F213>=-0.40. Disjoint by colour.
+- muse_lmcyso (YSO census): primary red screen F158-F213>=+0.10 and
+  F158-F184>=+0.05, strong tier +0.30/+0.15, plus a 1018 variability
+  requirement for promotion. This task is the extreme tail beyond the
+  YSO strong tier, with no variability requirement and no class claim;
+  the headline is an unknown-objects table, not a YSO list.
+- muse_lmcrgb (RGB/AGB CMD census, F106-F158>=0.15) and muse_lmcmira
+  (bright red trend, mean F146<=18.5) overlap in red sources but neither
+  applies an extreme F158-F213 gate, pixel-vets an extreme sample, or
+  dispositions it against OGLE/VMC/SIMBAD as unknowns. Overlap in the
+  underlying red population is stated, not hidden.
+- Skydex index: no extreme F158-F213 census for programs 1006/1018.
+  Verdict: DISTINCT, proceed. If a duplicate is found later, stop and
+  hand off.
+
+## Data and tiers (frozen)
+Program 1018 is F146-only (865 exposures, 2026-11-17 and 2026-11-29/30),
+so it gives no colour; colours come from program 1006 pointing visit
+01001001 idx 047 (2026-11-09) through muse_lmcrgb matched_all.parquet
+(lmcmira epochs_all positional join to lmcvar colors.parquet on det,sid;
+sid is the date-B row index). Colour errors: sigma_mag = 1.0857/SNR per
+band, propagated in quadrature.
+- common_valid: finite mean1018 and n1>=150 and n2>=450 (745251 rows).
+- TierS (saturated-inclusive diagnostic): common_valid + finite
+  F106/F129/F158/F184/F213 + SNR>=10 in those five + sharpness 0.35-1.10.
+  No magnitude or saturation cut. Counts and catalogue-match aggregates
+  only; NO per-star claim, naming, or pixel promotion from TierS.
+- TierP (primary, the only claimable tier): TierS + sat1<=0.2 and
+  sat2<=0.2 in both 1018 epochs + 18.0<=F158<=23.0.
+Saturation measured in step-zero: both-unsaturated fraction is 0.000 at
+every F158 bin below 17.5 (that is, 1018 saturates below F158 17.5; the
+brief wording "1018 saturates <17.5" is this measured regime), 0.035 at
+17.5-18.0, 0.929 at 18.0-18.5, at least 0.99 at 18.5-20.0, falling to
+0.905 at 22.5-23.0. Bright extreme-red objects (known Mira/SIMBAD Mi*
+matched median F158 14.16, parentS 0 of 40) therefore sit in the
+saturated regime; TierP starts at F158 18.0 by saturation, not by choice.
+
+## Frozen extreme box X (all required)
+  F158-F213 >= +0.60 and at least 3 sigma above threshold
+  F158-F184 >= +0.30 and at least 3 sigma above threshold
+  nearest parent neighbour nn >= 1.2 arcsec
+  parent TierP (or TierS for diagnostic counts)
+No optical colour cut is imposed: extreme-red optical colours are
+allowed, because dusty and reddened models span F106-F158 from about
+-0.35 to +1.0 at these IR colours. Basis frozen here: TierP locus
+median F158-F213 = -0.497, q99 = -0.218, q99.9 = +0.394, q99.99 = +0.625;
+median F158-F184 = -0.218, q99.9 = +0.282. The +0.60/+0.30 corner sits
+at the locus 99.99th percentile level. Model grid (42 reddened
+photospheres T2500-8000 Av0-8; 180 dusty models): photospheres passing
+the joint colour corner 0/42 at +0.60/+0.30 (1/42 at +0.50/+0.25, the
+T2500 Av8 case); dusty models 70/180 at +0.60/+0.30. SIMBAD matched
+aggregates: Mi* median F158-F213 = +0.81 (but 0 in parentS, saturated),
+C* median +0.14, Y*O median +0.14.
+Stated degeneracy (required): dust-enshrouded AGB/Mira/carbon stars,
+reddened cool photospheres at extreme Av, YSO disk excess, compact red
+background galaxies, and crowded-field catalogue mismatches/blends can
+all produce F158-F213 >= +0.60. Colours alone never prove a class.
+No class claim of any kind is made for any source in this entry.
+
+## Controls (frozen, identical code path)
+1. Shifted boxes: both IR thresholds shifted by -0.30, -0.15, +0.15,
+   +0.30 mag, TierP, all other cuts unchanged.
+2. Shuffle x20 (seed 20261213): permute (F184,F213) jointly within
+   detector x 1-mag F158 bins in TierP; recompute colours; box X with
+   original colour errors and nn. Report mean and sd.
+3. Locus fraction: TierP count beyond both IR thresholds without the
+   significance and nn cuts, per tier.
+4. Blue mirror: F158-F213 <= -0.90 and F158-F184 <= -0.50, TierP, with
+   the same significance form mirrored (at least 3 sigma beyond).
+5. Model pass fractions: colour-only joint corner pass fraction for
+   photospheres and dusty models, and by dust213 for dusty models.
+6. Recovery/contaminant pass rates: SIMBAD cone060all otypes
+   (C*, cC*, Mi*, LP*, Y*O, Y*?, PN, Em*, Be*, HII) and ext groups
+   (OGLE3 Mira, OGLE3 SRV, OGLE3 OSARG AGB, OGLE3 OSARG RGB, Gaia LPV,
+   VMC all, VSX all, OGLE4 RRLYR negative control) matched within
+   1 arcsec to parentS rows, through box X in TierP and TierS.
+
+## Pixel verification (frozen)
+Cap 60: all TierP box-X passers if at most 60, else top 60 by minimum
+IR significance (min of the two IR significances), stated truncation.
+L2 cutouts (1006 pointing 01001001/047) in F158 and F213 via the lmcpn/
+lmcyso calcut method. Primary pixel PASS requires all of:
+ (i) peak SNR>=5 in central 7x7 px, peak offset<=3 px, nearest catalogue
+     source separation<1 arcsec in both F158 and F213;
+ (ii) aperture colour (3 px radius, 10-15 px annulus background)
+     F158-F213 >= 0.0 and within 0.40 mag of the catalogue colour;
+ (iii) catalogue nearest neighbour >=1.0 arcsec;
+ (iv) latent2 bright-star test: in the preceding filter exposure on the
+     same detector (by exposure time in the pointing), the aperture
+     magnitude at the same pixel is >17.5 in both F158 and F213
+     predecessor exposures, per the AGENTS_COMMON latent section.
+The frozen-form predecessor-peak latent column is also recorded for
+transparency; it is diagnostic only (a real source in a same-pointing
+predecessor filter fails it by construction, as in muse_lmcyso A1).
+Full two-exposure predecessor test: not checked unless run and stated.
+
+## Disposition and headline unknowns (frozen)
+Every TierP box-X passer is dispositioned:
+ known_catalogued: SIMBAD cone060all match <2 arcsec (any otype), or
+   ext_all match <2 arcsec (OGLE/VMC/VSX/Gaia/EROS/MACHO/SIMBAD subsets
+   on disk), with ids and types recorded;
+ artefact_pixel_fail: in pixel sample and primary pixel PASS false;
+ unknown_pixel_pass: in pixel sample, primary pixel PASS true, and no
+   known_catalogued match (HEADLINE UNKNOWN-OBJECTS TABLE);
+ colour_only_below_pixel_cap: TierP passer beyond the cap;
+ no_pixel_coverage: pixel sample member with no usable L2 cutout.
+Checks: SIMBAD cone060all <2 arcsec plus +60 arcsec Dec-shifted control
+cones; cone2deg_red <2 arcsec as a secondary wide-cone check; ext_all
+on disk; Skydex index match.py on unknown_pixel_pass sources.
+TierS box-X passers: counted, with SIMBAD/ext <2 arcsec match counts in
+aggregate only, labelled diagnostic, never promoted or pixel-checked.
+An unknown_pixel_pass source is reported as an unknown object with
+extreme F158-F213 colours. No class (dust/AGB/YSO/PN/galaxy) is claimed.
+
+## Draft, credit, staging (frozen)
+House credit exactly: discoverer "@pmcao, Anna Cao, Alex Cao";
+found_by "@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)";
+measured_by "@pmcao, Anna Cao and Alex Cao, with the analysis carried out
+by Muse Ember 1.1 (AI agent) on the public products".
+Entry must have claim: and reproduce: with files list naming every
+staged code file; images.figure set if viewer is figure. Staging
+limits: at most 95 files, under 4 MB total, at most 500 KB per file,
+at most 150 KB per image; short_description at most 120 chars; staging
+script fails on either limit and on leftover local paths (if-grep
+form), with planted-bad-file proof in a scratch dry run; offline
+validator exit recorded. Every figure viewed before finishing.
+
+## Amendments and pre-freeze debug record
+- Pre-freeze (before any box count): 01_simbad.py cone lines lost their
+  single quotes around ICRS and otype literals during file creation
+  (shell quoting), producing TAP 400 errors; rewritten with escaped
+  quotes and rerun; controls NGC 6543 and BAT99 109 pass. 02_parent.py
+  dropped the m_f146 column (absent in matched_all.parquet). No colour
+  threshold was affected; step-zero aggregates were recomputed by the
+  reruns and match the first run where valid.
+- Harvard TAP returned intermittent 400 errors for identical queries
+  on 2026-12-13 (unresolved ICRS / invalid identifier); a 4-attempt
+  retry was added to 01_simbad.py before freezing. Final cone queries
+  returned status 200 on attempt 1.
+- No amendment after freeze yet.
+
+## Post-freeze debug amendment 2026-12-13 (pixel stage; criteria unchanged)
+Seen before this amendment: first pixel run assumed the 1018 detector
+number (matched_all det) equals the 1006 pointing detector. Two of four
+passers then had nearest catalogue separations of 67 and 106 arcsec in
+the assumed detector, exposing the wrong-detector assumption (the same
+fault and fix recorded by muse_lmcwr). No verdict from that run is used.
+Fix: the covering 1006 detector is determined by sky position from the
+read-only muse_lmcbe sample (nearest row within 2 arcsec); passers with
+no sample row within 2 arcsec are recorded as no 1006/047 coverage.
+Peak, aperture, neighbour and latent criteria are unchanged.
+
+### stepzero_audit.txt
+UTC 2026-12-13T21:46:57.789893+00:00
+1018 exposures=865 filters={'F146': 865} dates={'2026-11-17': 217, '2026-11-29': 19, '2026-11-30': 629}
+1018 centre median target ra=80.3472 dec=-69.5552
+1018 L4 cat by filter {'f146': 101345}
+1006 L4 cat by filter {'f213': 17082, 'f062': 17083, 'f106': 17082, 'f129': 17083, 'f158': 17083, 'f184': 17083, 'f146': 17083, 'f087': 17082}
+CONCLUSION: 1018 is F146-only (no colour). Colours from 1006 pointing visit 01001001 idx 047 (2026-11-09) via muse_lmcrgb matched_all.parquet (lmcmira epochs_all x lmcvar colors.parquet on det,sid).
+lmcbe chosen pointing: vis=01001001 idx=047 cra=80.40375428630556 cdec=-69.56071171695834 dist_deg=0.007767602677540045 start=2026-11-09T22:53:44.577
+matched_all rows=1861129 cols=['det', 'sid', 'ra', 'dec', 'x', 'y', 'nn', 'sharp', 'ext', 'mean1018', 'magE1', 'magE2', 'n1', 'n2', 'sat1', 'sat2', 'm_f062', 'm_f087', 'm_f106', 'm_f129', 'm_f158', 'm_f184', 'm_f213', 'c062_158', 'c087_158', 'c106_158', 'c129_158', 'sn_f062', 'sn_f087', 'sn_f106', 'sn_f129', 'sn_f146', 'sn_f158', 'sn_f184', 'sn_f213', 'n_f062', 'n_f087', 'n_f106', 'n_f129', 'n_f146', 'n_f158', 'n_f184', 'n_f213', 'common']
+common_valid=745251
+ m158 13.5-14.0 n=12 both_unsat=0.0000 sn10key5finite=0.500
+ m158 14.0-14.5 n=219 both_unsat=0.0000 sn10key5finite=0.804
+ m158 14.5-15.0 n=474 both_unsat=0.0000 sn10key5finite=0.932
+ m158 15.0-15.5 n=874 both_unsat=0.0000 sn10key5finite=0.974
+ m158 15.5-16.0 n=1455 both_unsat=0.0000 sn10key5finite=0.991
+ m158 16.0-16.5 n=2222 both_unsat=0.0000 sn10key5finite=0.990
+ m158 16.5-17.0 n=3069 both_unsat=0.0000 sn10key5finite=0.989
+ m158 17.0-17.5 n=5060 both_unsat=0.0002 sn10key5finite=0.993
+ m158 17.5-18.0 n=6138 both_unsat=0.0345 sn10key5finite=0.991
+ m158 18.0-18.5 n=24310 both_unsat=0.9290 sn10key5finite=0.990
+ m158 18.5-19.0 n=24681 both_unsat=0.9954 sn10key5finite=0.992
+ m158 19.0-19.5 n=13481 both_unsat=0.9956 sn10key5finite=0.988
+ m158 19.5-20.0 n=17635 both_unsat=0.9945 sn10key5finite=0.981
+ m158 20.0-20.5 n=30996 both_unsat=0.9933 sn10key5finite=0.973
+ m158 20.5-21.0 n=58093 both_unsat=0.9897 sn10key5finite=0.965
+ m158 21.0-21.5 n=106494 both_unsat=0.9844 sn10key5finite=0.959
+ m158 21.5-22.0 n=171185 both_unsat=0.9747 sn10key5finite=0.936
+ m158 22.0-22.5 n=184345 both_unsat=0.9487 sn10key5finite=0.640
+ m158 22.5-23.0 n=66948 both_unsat=0.9053 sn10key5finite=0.176
+ m158 23.0-23.5 n=7018 both_unsat=0.8343 sn10key5finite=0.004
+ m158 23.5-24.0 n=35 both_unsat=0.8000 sn10key5finite=0.000
+TierP-locus calibration n=519115 (no colour box applied)
+ c062_158: q0.5=-0.208 q0.9=+0.485 q0.99=+0.881 q0.999=+2.157 q0.9999=+2.892 q0.99999=+3.423
+ c106_158: q0.5=-0.287 q0.9=+0.019 q0.99=+0.172 q0.999=+0.730 q0.9999=+1.073 q0.99999=+1.424
+ c129_158: q0.5=-0.145 q0.9=+0.028 q0.99=+0.111 q0.999=+0.385 q0.9999=+0.577 q0.99999=+1.054
+ c158_184: q0.5=-0.218 q0.9=-0.127 q0.99=-0.020 q0.999=+0.282 q0.9999=+0.453 q0.99999=+0.790
+ c158_213: q0.5=-0.497 q0.9=-0.378 q0.99=-0.218 q0.999=+0.394 q0.9999=+0.625 q0.99999=+0.822
+ c106_213: q0.5=-0.797 q0.9=-0.375 q0.99=-0.119 q0.999=+1.089 q0.9999=+1.625 q0.99999=+1.896
+ c129_213: q0.5=-0.652 q0.9=-0.364 q0.99=-0.172 q0.999=+0.749 q0.9999=+1.116 q0.99999=+1.399
+ TierP-locus frac c158_213>=+0.10: n=1250 frac=0.002408
+ TierP-locus frac c158_213>=+0.20: n=1082 frac=0.002084
+ TierP-locus frac c158_213>=+0.30: n=853 frac=0.001643
+ TierP-locus frac c158_213>=+0.40: n=503 frac=0.000969
+ TierP-locus frac c158_213>=+0.50: n=191 frac=0.000368
+ TierP-locus frac c158_213>=+0.60: n=67 frac=0.000129
+ TierP-locus frac c158_213>=+0.80: n=8 frac=0.000015
+ TierP-locus frac c158_213>=+1.00: n=2 frac=0.000004
+ TierP-locus joint c158_213>=+0.30 & c158_184>=+0.15: n=812 frac=0.001564
+ TierP-locus joint c158_213>=+0.40 & c158_184>=+0.20: n=482 frac=0.000929
+ TierP-locus joint c158_213>=+0.50 & c158_184>=+0.25: n=179 frac=0.000345
+ TierP-locus joint c158_213>=+0.60 & c158_184>=+0.30: n=58 frac=0.000112
+ TierP-locus joint c158_213>=+0.80 & c158_184>=+0.40: n=4 frac=0.000008
+model photospheres: max c158_213=+0.54 (T2500 Av8); max c158_184=+0.34
+ model joint >=+0.30/+0.15: photospheres 3/42, dusty 110/180
+ model joint >=+0.40/+0.20: photospheres 1/42, dusty 94/180
+ model joint >=+0.50/+0.25: photospheres 1/42, dusty 81/180
+ model joint >=+0.60/+0.30: photospheres 0/42, dusty 70/180
+ photosphere T3000 Av0                        c106_158=+0.35 c129_158=+0.11 c158_184=-0.00 c158_213=-0.06 c106_213=+0.30
+ photosphere T3000 Av3                        c106_158=+0.75 c129_158=+0.27 c158_184=+0.09 c158_213=+0.11 c106_213=+0.86
+ photosphere T3000 Av5                        c106_158=+1.02 c129_158=+0.39 c158_184=+0.16 c158_213=+0.22 c106_213=+1.24
+ photosphere T4000 Av0                        c106_158=-0.01 c129_158=-0.06 c158_184=-0.10 c158_213=-0.23 c106_213=-0.24
+ photosphere T4000 Av3                        c106_158=+0.39 c129_158=+0.11 c158_184=-0.00 c158_213=-0.07 c106_213=+0.32
+ photosphere T4000 Av5                        c106_158=+0.65 c129_158=+0.22 c158_184=+0.06 c158_213=+0.04 c106_213=+0.70
+ dusty T3000 Tdust500 dust213x1.0 Av0         c106_158=+0.38 c129_158=+0.13 c158_184=+0.15 c158_213=+0.67 c106_213=+1.05
+ dusty T3000 Tdust500 dust213x2.0 Av0         c106_158=+0.40 c129_158=+0.15 c158_184=+0.28 c158_213=+1.09 c106_213=+1.49
+ dusty T3000 Tdust500 dust213x5.0 Av0         c106_158=+0.46 c129_158=+0.21 c158_184=+0.58 c158_213=+1.78 c106_213=+2.24
+ dusty T3000 Tdust800 dust213x1.0 Av0         c106_158=+0.48 c129_158=+0.21 c158_184=+0.23 c158_213=+0.57 c106_213=+1.05
+ dusty T3000 Tdust800 dust213x2.0 Av0         c106_158=+0.59 c129_158=+0.30 c158_184=+0.39 c158_213=+0.90 c106_213=+1.49
+ dusty T3000 Tdust800 dust213x5.0 Av0         c106_158=+0.86 c129_158=+0.52 c158_184=+0.66 c158_213=+1.37 c106_213=+2.23
+ dusty T6000 Tdust500 dust213x1.0 Av0         c106_158=-0.32 c129_158=-0.19 c158_184=-0.05 c158_213=+0.34 c106_213=+0.02
+ dusty T6000 Tdust500 dust213x2.0 Av0         c106_158=-0.31 c129_158=-0.17 c158_184=+0.07 c158_213=+0.77 c106_213=+0.46
+ dusty T6000 Tdust500 dust213x5.0 Av0         c106_158=-0.26 c129_158=-0.13 c158_184=+0.35 c158_213=+1.47 c106_213=+1.21
+ dusty T6000 Tdust800 dust213x1.0 Av0         c106_158=-0.25 c129_158=-0.12 c158_184=+0.04 c158_213=+0.27 c106_213=+0.02
+ dusty T6000 Tdust800 dust213x2.0 Av0         c106_158=-0.16 c129_158=-0.05 c158_184=+0.20 c158_213=+0.62 c106_213=+0.46
+ dusty T6000 Tdust800 dust213x5.0 Av0         c106_158=+0.06 c129_158=+0.14 c158_184=+0.49 c158_213=+1.15 c106_213=+1.21
+DISCLOSURE: aggregates only; no extreme-box passer was counted or listed in step-zero.
+
+### control_counts.csv
+control,n,n_parent,n_sd
+real_X_TierP,4,519115,
+real_X_TierS,6,545092,
+locus_nosig_TierP,58,519115,
+locus_nosig_TierS,77,545092,
+shift_-0.30_TierP,53,519115,
+shift_-0.15_TierP,20,519115,
+shift_+0.15_TierP,1,519115,
+shift_+0.30_TierP,0,519115,
+blue_mirror_TierP,6,519115,
+shuffle_X_mean,23.65,519115,5.2141
+
+### recovery_counts.csv
+source,otype,n_cone,n_matched_parentS,n_matched_parentP,n_passX_TierP,n_passX_TierS
+cone060all,C*,329,1,1,0,0
+cone060all,cC*,413,21,3,0,0
+cone060all,Mi*,179,0,0,0,0
+cone060all,LP*,12467,39,15,0,1
+cone060all,Y*O,81,10,2,0,0
+cone060all,Y*?,11,1,1,0,0
+cone060all,PN,49,6,3,0,0
+cone060all,Em*,77,7,3,0,0
+cone060all,Be*,4,1,0,0,0
+cone060all,HII,34,1,1,0,0
+cone2degred,C*,2577,1,1,0,0
+cone2degred,Mi*,905,0,0,0,0
+cone2degred,Y*O,634,10,2,0,0
+cone2degred,Y*?,1313,1,1,0,0
+ext,OGLE3_OSARG_RGB,3536,11,5,0,0
+ext,OGLE3_OSARG_AGB,3313,6,3,0,0
+ext,OGLE3_Mira,142,0,0,0,0
+ext,OGLE3_SRV,895,0,0,0,0
+ext,Gaia_LPV,2867,58,5,0,0
+ext,VMC_all,812,117,101,0,0
+ext,VSX_all,6861,792,578,0,0
+ext,OGLE4_RRLYR_neg,1894,389,377,0,0
+
+### locus_percentiles.csv
+tier,colour,n,q0.01,q0.05,q0.16,q0.5,q0.84,q0.95,q0.99,q0.999,q0.9999
+P,c062_158,517219,-1.2451,-1.0078,-0.66304,-0.20768,0.38564,0.5887,0.88112,2.1574,2.8922
+P,c087_158,518596,-0.84288,-0.70306,-0.51055,-0.25028,0.11678,0.24587,0.43592,1.2274,1.7665
+P,c106_158,519115,-0.70151,-0.62246,-0.4843,-0.28704,-0.024506,0.063285,0.1721,0.73017,1.0732
+P,c129_158,519115,-0.35223,-0.31041,-0.24771,-0.1453,0.0019855,0.054161,0.11059,0.38545,0.57736
+P,c158_184,519115,-0.36274,-0.31555,-0.27808,-0.21751,-0.1417,-0.10475,-0.019894,0.28152,0.45314
+P,c158_213,519115,-0.68423,-0.62333,-0.57421,-0.4965,-0.39892,-0.34488,-0.21848,0.39433,0.62451
+P,c106_213,519115,-1.2959,-1.1903,-1.0322,-0.79672,-0.43352,-0.31026,-0.11917,1.0885,1.6254
+P,c129_213,519115,-0.9583,-0.88742,-0.80138,-0.65202,-0.40435,-0.31677,-0.1722,0.74882,1.1158
+S,c062_158,543044,-1.2517,-1.0044,-0.65122,-0.19288,0.42378,0.67384,1.0739,2.2105,2.9493
+S,c087_158,544510,-0.84677,-0.70102,-0.50396,-0.2407,0.14172,0.29889,0.55224,1.2446,1.7801
+S,c106_158,545092,-0.70293,-0.62097,-0.47902,-0.27999,-0.0072195,0.098586,0.25318,0.73668,1.0971
+S,c129_158,545092,-0.35264,-0.30971,-0.24537,-0.14106,0.012203,0.072845,0.15753,0.38931,0.58423
+S,c158_184,545092,-0.36204,-0.31462,-0.27693,-0.21424,-0.13673,-0.095177,-0.015957,0.28588,0.47589
+S,c158_213,545092,-0.68305,-0.622,-0.57271,-0.49241,-0.3918,-0.33334,-0.2129,0.40315,0.65141
+S,c106_213,545092,-1.2974,-1.1882,-1.0263,-0.78618,-0.40986,-0.26031,-0.034942,1.0944,1.6436
+S,c129_213,545092,-0.95829,-0.88609,-0.79827,-0.6443,-0.38801,-0.28208,-0.12633,0.75786,1.1332
+
+### locus_extreme_quantiles.csv
+colour,n,q0.5,q0.9,q0.99,q0.999,q0.9999,q0.99999
+c062_158,517219,-0.20768,0.48497,0.88112,2.1574,2.8922,3.4228
+c106_158,519115,-0.28704,0.018962,0.1721,0.73017,1.0732,1.4244
+c129_158,519115,-0.1453,0.02786,0.11059,0.38545,0.57736,1.0536
+c158_184,519115,-0.21751,-0.12732,-0.019893,0.28152,0.45315,0.79042
+c158_213,519115,-0.4965,-0.37809,-0.21848,0.39434,0.62451,0.8221
+c106_213,519115,-0.79672,-0.37478,-0.11917,1.0885,1.6254,1.8964
+c129_213,519115,-0.65202,-0.36373,-0.1722,0.74884,1.1158,1.3988
+
+### saturation_by_m158.csv
+m158_lo,m158_hi,n_commonvalid,frac_bothunsat_le02,frac_sn10_key5_finite
+13.5,14,12,0,0.5
+14,14.5,219,0,0.80365
+14.5,15,474,0,0.93249
+15,15.5,874,0,0.97368
+15.5,16,1455,0,0.99107
+16,16.5,2222,0,0.98965
+16.5,17,3069,0,0.9886
+17,17.5,5060,0.00019763,0.99328
+17.5,18,6138,0.034539,0.99104
+18,18.5,24310,0.929,0.99009
+18.5,19,24681,0.99542,0.99234
+19,19.5,13481,0.99562,0.98754
+19.5,20,17635,0.9945,0.98078
+20,20.5,30996,0.99329,0.97348
+20.5,21,58093,0.98972,0.96495
+21,21.5,106494,0.98439,0.95892
+21.5,22,171185,0.97475,0.9364
+22,22.5,184345,0.94871,0.63969
+22.5,23,66948,0.90525,0.17576
+23,23.5,7018,0.83428,0.0039897
+23.5,24,35,0.8,0
+
+### saturation_audit_X_by_mag.csv
+mag_lo,mag_hi,n_tierS,n_X,frac_bothunsat,frac_X_bothunsat
+15,16,720,0,0,
+16,17,5156,1,0,0
+17,18,11014,0,0.01825,
+18,19,47817,0,0.96405,
+19,20,29488,1,0.99705,0
+20,21,81037,0,0.99472,
+21,22,246455,4,0.98624,1
+22,23,123380,0,0.97213,
+23,24,25,0,0.88,
+
+### ext_quantiles.csv
+group,ext_n,matched_parentS,matched_parentP,m_f158_med,c106_158_med,c158_213_med,c158_184_med
+OGLE3_OSARG_RGB,3536,11,5,18.383,0.093092,-0.29905,-0.059564
+OGLE3_OSARG_AGB,3313,6,3,17.921,0.09441,-0.26301,-0.040337
+OGLE3_Mira,142,0,0,,,,
+OGLE3_SRV,895,0,0,,,,
+Gaia_LPV,2867,58,5,16.852,0.21812,-0.33972,-0.087264
+VMC_all,812,117,101,19.531,-0.29179,-0.46589,-0.20838
+VSX_all,6861,792,578,19.177,-0.354,-0.45765,-0.20857
+OGLE4_all,5747,1112,968,19.682,-0.36912,-0.5002,-0.22563
+OGLE4_RRLYR_neg,1894,389,377,19.594,-0.29581,-0.4788,-0.21342
+
+### simbad_quantiles_cone060all.csv
+otype,n_matched,n_parentS,n_parentP,n_colourfinite,m_f158_med,m_f158_q25,m_f158_q75,c106_158_med,c106_158_q25,c106_158_q75,c129_158_med,c129_158_q25,c129_158_q75,c158_184_med,c158_184_q25,c158_184_q75,c158_213_med,c158_213_q25,c158_213_q75
+Y*O,21,10,2,17,18.168,17.178,19.503,0.11453,-0.31714,0.6443,0.13995,-0.15947,0.33964,0.16492,-0.15816,0.24379,0.1355,-0.30511,0.48147
+Y*?,2,1,1,2,17.881,17.414,18.349,0.67995,0.59912,0.76078,0.33082,0.28457,0.37708,0.17181,0.11756,0.22606,0.42755,0.34116,0.51393
+C*,59,1,1,7,15.401,13.816,16.039,0.22136,0.052123,1.0347,0.098952,0.061514,0.61541,0.015892,-0.067829,0.35894,0.14115,-0.30431,0.77268
+Mi*,40,0,0,5,14.163,13.792,15.025,1.3405,0.45257,2.0222,0.69827,0.30505,1.0476,0.30663,-0.060503,0.71062,0.80753,0.12448,1.081
+Be*,1,1,0,1,16.64,16.64,16.64,-0.58629,-0.58629,-0.58629,-0.29865,-0.29865,-0.29865,-0.2434,-0.2434,-0.2434,-0.48573,-0.48573,-0.48573
+Em*,19,5,1,16,16.447,15.782,17.125,-0.47548,-0.69352,-0.30902,-0.22743,-0.33451,-0.16081,-0.15585,-0.22446,-0.094763,-0.3451,-0.50592,-0.23881
+PN,16,6,3,11,18.769,17.208,20.536,-0.080287,-0.32262,0.2915,-0.040678,-0.17635,0.18965,-0.14295,-0.19156,-0.044947,-0.30643,-0.48009,-0.26018
+HII,4,1,1,3,21.328,21.056,21.599,-0.18062,-0.19335,-0.11213,-0.085852,-0.11073,-0.020995,-0.13029,-0.137,0.0266,-0.40812,-0.42714,-0.3425
+
+### disposition.csv
+ra,dec,det,sid,m_f158,m_f184,m_f213,c158_213,c158_184,c106_158,c129_158,nn,sig213,sig184,simbad_id,simbad_otype,simbad_sep,simbad2deg_id,simbad2deg_otype,simbad2deg_sep,ext_match,ext_name,in_pixel,no_coverage,pixel_pass_primary,pixel_pass_frozenform,disposition,unknown_headline
+79.983814,-69.294946,wfi06,8219,21.17,20.02,20.25,0.9158,1.144,-0.6827,-1.937,1.525,8.383,30.1,nan,nan,nan,nan,nan,nan,nan,nan,True,False,False,False,artefact_pixel_fail,False
+80.025699,-69.574027,wfi11,40941,21.13,20.7,20.44,0.6864,0.4258,1.066,0.5734,1.247,4.329,6.308,nan,nan,nan,nan,nan,nan,nan,nan,True,True,False,False,no_pixel_coverage,False
+80.566046,-69.397929,wfi04,54351,21.77,21.38,21.07,0.7017,0.3997,1.012,0.4918,1.373,3.363,3.31,nan,nan,nan,nan,nan,nan,nan,nan,True,False,False,False,artefact_pixel_fail,False
+80.453400,-69.207575,wfi08,42901,21.77,21.38,21.07,0.7027,0.3883,1.071,0.5495,1.36,3.595,3.12,nan,nan,nan,nan,nan,nan,nan,nan,True,False,True,False,unknown_pixel_pass,True
+
+### pixel_checks.csv
+ra,dec,det,det1018,sid,nn,cat_c158_213,cat_m158,sigmin_ir,sample_sep_as,peak_f158,snr_f158,off_f158,catsep_f158,apmag_f158,pred_filt_f158,predpeak_f158,detpeak_f158,latent_f158,predapmag_f158,latent2_f158,peak_f213,snr_f213,off_f213,catsep_f213,apmag_f213,latent_f213,latent2_f213,ap_c158_213,peak_pass,ap_pass,nn_pass,latent_pass,latent2_pass,pixel_pass,pixel_pass_frozenform,no_coverage
+79.983814,-69.294946,9,6,8219,1.525,0.9158,21.17,8.383,0.00622,76.71,36.38,0,0.00446,19.77,f129,131.6,76.05,False,19.45,True,18.92,20,0,0.004386,20.46,True,True,-0.6884,True,False,True,False,True,False,False,nan
+80.025699,-69.574027,11,11,nan,1.247,0.6864,21.13,4.329,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,nan,False,False,False,False,False,False,False,True
+80.566046,-69.397929,4,4,5.435e+04,1.373,0.7017,21.77,3.31,0.0221,6.5,0.3837,0,0.02128,21.62,f129,3.894,5.614,False,22.1,True,7.015,1.024,0,0.02788,21.09,True,True,0.5351,False,True,True,False,True,False,False,nan
+80.453400,-69.207575,8,8,4.29e+04,1.36,0.7027,21.77,3.12,0.009143,7.26,9.303,0,0.02594,21.52,f129,4.57,6.536,False,21.98,True,6.068,13.65,0,0.04281,21.03,True,True,0.4893,True,True,True,False,True,True,False,nan
+
+### passers_P.csv
+det,sid,ra,dec,x,y,nn,sharp,ext,mean1018,magE1,magE2,n1,n2,sat1,sat2,m_f062,m_f087,m_f106,m_f129,m_f158,m_f184,m_f213,sn_f062,sn_f087,sn_f106,sn_f129,sn_f158,sn_f184,sn_f213,c062_158,c087_158,c106_158,c129_158,c158_184,c158_213,c106_213,c129_213,ec158_213,ec158_184,sig213,sig184,sigmin_ir
+wfi06,8219,79.983814,-69.294946,2359,2660,1.525,0.8791,False,19.45,19.45,19.46,216,648,0,0,20.11,20.48,20.48,19.23,21.17,20.02,20.25,145.5,111.5,108.6,96.07,77.21,44.72,31.06,-1.052,-0.6868,-0.6827,-1.937,1.144,0.9158,0.2331,-1.021,0.03768,0.02806,8.383,30.1,8.383
+wfi11,40941,80.025699,-69.574027,2632,2329,1.247,0.6083,True,21.46,21.46,21.47,208,634,0.03704,0.0216,nan,22.81,22.19,21.7,21.13,20.7,20.44,nan,31.56,43.78,59.63,79.64,74.63,74.48,nan,1.682,1.066,0.5734,0.4258,0.6864,1.753,1.26,0.01996,0.01994,4.329,6.308,4.329
+wfi04,54351,80.566046,-69.397929,1035,968.6,1.373,0.6989,True,22.11,22.11,22.11,209,648,0.03241,0,nan,nan,22.79,22.27,21.77,21.38,21.07,nan,nan,28.58,41.37,53.24,49,48.58,nan,nan,1.012,0.4918,0.3997,0.7017,1.713,1.194,0.03026,0.03011,3.363,3.31,3.31
+wfi08,42901,80.453400,-69.207575,2242,598.6,1.36,0.6317,True,22.09,22.08,22.1,215,648,0.00463,0,nan,23.82,22.84,22.32,21.77,21.38,21.07,nan,16.39,31.23,43.31,58.17,51.02,50.19,nan,2.054,1.071,0.5495,0.3883,0.7027,1.773,1.252,0.02857,0.0283,3.595,3.12,3.12
+
+### skydex_matches.txt
+skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+1 query position(s), radius 10.0 arcsec: 9 match(es) in 2 Skydex finding(s)
+query  sep_arcsec                                 finding_id origin           label                               kind                 discoverer       date reported_to                                                                                                      source_file
+ unk0        1.52 roman-lmc-short-period-variable-candidates  table            2059           variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                      findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+ unk0        2.64 roman-lmc-short-period-variable-candidates  table RLMCV 08-071789           variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                         findings/code/roman-lmc-short-period-variable-candidates/periodic_ew.csv
+ unk0        2.64 roman-lmc-short-period-variable-candidates  table           13265           variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                  findings/code/roman-lmc-short-period-variable-candidates/positions_periodic.csv
+ unk0        5.40 roman-lmc-short-period-variable-candidates  table RLMCV 08-012128           variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                       findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_confirmed.csv
+ unk0        5.47 roman-lmc-short-period-variable-candidates  table            1908           variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                                      findings/code/roman-lmc-short-period-variable-candidates/slow_variables.csv
+ unk0        7.03 roman-lmc-short-period-variable-candidates  table RLMCE 08-018219           variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/followups/roman-lmc-short-period-variable-candidates/code/vultur-eclipse-classification/ledger_2074.csv
+ unk0        7.04 roman-lmc-short-period-variable-candidates  table            1600           variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                            findings/code/roman-lmc-short-period-variable-candidates/positions_eclipse_events.csv
+ unk0        7.05   roman-lmc-short-brightening-event-search  table             928 short-timescale-brightening-search @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                                       findings/code/roman-lmc-short-brightening-event-search/survivors_D_inv.csv
+ unk0        9.91 roman-lmc-short-period-variable-candidates  table RLMCV 08-010293           variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                   findings/code/roman-lmc-short-period-variable-candidates/periodic_dsct_dateA_not_confirmed.csv
