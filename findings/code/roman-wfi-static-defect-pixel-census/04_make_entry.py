@@ -1,0 +1,76 @@
+import os, json, csv
+OUT="work/muse_hotpix"; RES=f"{OUT}/results"; os.makedirs(RES,exist_ok=True)
+ID="roman-wfi-static-defect-pixel-census"; open(f"{RES}/entry_id.txt","w").write(ID+"\n")
+s=json.load(open(f"{OUT}/summary.json"))
+lines=[]
+for name in ["per_detector.csv","second_filter.csv","dq_jaccard_E1E6.csv","census_log.csv","planted.csv"]:
+    lines.append(f"### {name}"); lines.append(open(f"{OUT}/{name}").read())
+lines.append("### summary.json"); lines.append(json.dumps(s,indent=1))
+open(f"{RES}/tables.txt","w").write("\n".join(lines))
+p=s["pooled"]; emp=p["emp"]; hot=p["hot"]; warm=p["warm"]
+def fmt(x): return f"{x:,.0f}"
+frac=emp/18/16777216*100
+claim=(f"Empirical static-pixel census in 108 detector-exposures (1084 F158 294 s x3 dates and 1049 F158 60 s x3 dates, all 18 WFI detectors, 6 exposures per detector): "
+ f"{fmt(emp)} pixels are seed-positive in >=5 of 6 exposures at the same detector pixel ({fmt(hot)} HOT-tier median sig>=20, {fmt(warm)} WARM-tier 10-20), "
+ f"i.e. {frac:.3f}% of detector pixels pooled. DQ static HOT/WARM recovery of empirical-static pixels is {s['rec_hw']*100:.1f}% "
+ f"(any of HOT/WARM/DNU static: {s['rec_any']*100:.1f}%); {s['false_hw']*100:.1f}% of static DQ HOT/WARM pixels are not empirical-static at the frozen sig>=10 sharp-seed definition. No sky/candidate claim is made.")
+parts=[]
+parts.append("---")
+parts.append(f"id: {ID}")
+parts.append('name: "Roman commissioning L2: static defective-pixel census by WFI detector (empirical persistence vs DQ HOT/WARM maps)"')
+parts.append('short_description: "Empirically static hot/warm pixel census in 108 Roman L2 detector-exposures, cross-checked against DQ maps"')
+parts.append(f"claim: '{claim}'")
+parts.append("claim_type: measurement"); parts.append("status: candidate"); parts.append("kind: static-defect-pixel-census"); parts.append("moving: false")
+parts.append('discoverer: "@pmcao, Anna Cao, Alex Cao"'); parts.append('discovered_date: "2026-12-12"'); parts.append("viewer: data-plot")
+parts.append("images:"); parts.append("  cutouts:")
+parts.append(f"  - src: findings/assets/{ID}/per_detector.webp")
+parts.append('    label: "Empirical HOT/WARM static fractions per detector (pixels per 1e6) with DQ static HOT+WARM (black dots), and DQ-vs-empirical overlap per detector."')
+parts.append(f"  - src: findings/assets/{ID}/sig_dist.webp")
+parts.append('    label: "Median significance distribution of empirical static pixels pooled over detectors; HOT/WARM tier boundary at sig=20."')
+parts.append("  crosshair: false"); parts.append("  fov_arcsec: null"); parts.append('  scale_label: "Detector-pixel census; no sky field of view"')
+parts.append("coords:"); parts.append("  ra_deg: null"); parts.append("  dec_deg: null"); parts.append("  epoch_mjd: null")
+parts.append("identifiers:"); parts.append("- Roman WFI program 1049"); parts.append("- Roman WFI program 1084")
+parts.append("summary_rows:")
+parts.append('- label: "Empirical static (>=5/6 exposures, sig>=10 sharp seed)"')
+parts.append(f'  value: "{fmt(emp)} pixels ({fmt(hot)} HOT-tier, {fmt(warm)} WARM-tier)"')
+parts.append(f'  dim: "pooled fraction {frac:.3f}% of detector pixels; per-detector table attached"')
+parts.append('- label: "DQ recovery / false rate (static HOT/WARM)"')
+parts.append(f"  value: \"recovery {s['rec_hw']*100:.1f}%; false {s['false_hw']*100:.1f}%\"")
+parts.append('  dim: "measured overlap of empirical-static with per-detector DQ bit maps static in >=5/6 exposures; not assumed"')
+parts.append('- label: "RTN-like switching candidates"')
+parts.append(f'  value: "{fmt(p["rtn"])} pixels"')
+parts.append('  dim: "seed in 2-4 of 6 exposures with loose-sig ratio >=3; candidate label only (6 sparse epochs cannot prove RTN)"')
+parts.append('- label: "Inverted persistent control"')
+parts.append(f'  value: "{fmt(p["inv"])} pixels"')
+parts.append('  dim: "seed-positive on sign-flipped data in >=5/6: cold/low pixels, reported as control, not hot defects"')
+parts.append("credit:")
+parts.append('  observed_by: "Nancy Grace Roman Space Telescope Wide Field Instrument, commissioning programs 1049 and 1084 (L2 calibrated detector images); data processed by the Roman Science Operations Center at STScI (MAST)."')
+parts.append('  measured_by: "@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products"')
+parts.append('  found_by: "@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)"')
+parts.append("data:")
+parts.append("  survey: Roman Space Telescope WFI commissioning data, programs 1049 and 1084 (L2 _cal.asdf detector images, roman/data SCI, roman/err, roman/dq)")
+parts.append("  release: First public commissioning release (bucket listing of 2026-12-09)")
+prows=list(csv.DictReader(open(f"{OUT}/per_detector.csv")))
+emp_pts=[[int(r["det"]),round(float(r["frac_static"])*1e6,3)] for r in prows]
+dq_pts=[[int(r["det"]),round((float(r["dq_frac_hot"])+float(r["dq_frac_warm"]))*1e6,1)] for r in prows]
+parts.append("viewer_data:")
+parts.append('  export_pill: "Empirical static pooled %s pixels of 302M detector pixels; DQ HOT/WARM recovery %.1f%%"' % (fmt(emp), s["rec_hw"]*100))
+parts.append("  plot:")
+parts.append("    mode: scatter")
+parts.append("    x_label: WFI detector number")
+parts.append("    y_label: pixels per 1e6 detector pixels (log scale in figure)")
+parts.append(f'    series: [{{"label":"empirical static >=5/6","points":{emp_pts}}},{{"label":"DQ static HOT+WARM","points":{dq_pts}}}]')
+parts.append("reproduce:")
+parts.append('  command: "See attached code bundle and run_all.sh. Census gates each det-exp launch on 1-min load below 27 (1 worker, nice/ionice, threads=1), reads L2 arrays by ASDF range requests, writes no frames to disk, and retains only seed lists and DQ static masks."')
+parts.append("  files:")
+for fn in ["run_all.sh","RULES.md","01_census.py","02_analyze.py","03_figs.py","04_make_entry.py","calio.py","tables.txt"]:
+    parts.append(f"  - path: findings/code/{ID}/{fn}"); parts.append(f"    label: attached file {fn}")
+parts.append("---")
+parts.append("## Evidence")
+parts.append("Frozen rules (attached RULES.md, 2026-12-12, written before counting; Amendment A1 same date before counting) define a DQ-blind sharp-seed pixel (local maximum, sigN>=10 over 3x3 neighbour median, neighbour-max ratio <=0.35, 3x3 sum ratio <=1.90, the cosmicrate PR923 sharp-event family) and call a pixel empirical-static only if it is seed-positive in >=5 of 6 exposures at the same detector pixel across two programs/fields (1084 F158 294 s on 2026-10-14/10-29/12-01 and 1049 F158 60 s on 2026-10-24/11-12/12-08; all 18 detectors; 108 detector-exposures). Transient cosmic-ray-like events (cosmicrate boundary) seed in 1 exposure and cannot pass >=5/6 except at the analytic random expectation computed per detector in the attached tables. DQ bits (HOT 2048, WARM 4096, DO_NOT_USE 1) are read afterwards; static-DQ means the bit in >=5/6 exposures. Recovery/false rates are the measured overlaps (see claim). Time stability (early vs late trios), program split (1084 trio vs 1049 trio), E1-vs-E6 DQ Jaccard, second-filter subset (1084 F184 and 1049 F062 on 6 detectors), inverted control, random-persistence expectation, and planted single-pixel/PSF stamps are in the attached tables.txt. Per-detector counts/fractions are the headline product; pooled numbers are sums over detectors and hide the per-detector scatter shown in the figure.")
+parts.append("## Limitations")
+parts.append("Six epochs per detector: RTN-like pixels are switching candidates, not proven random-telegraph noise. The empirical definition requires a sharp isolated excess (sig>=10, neighbour/sum ratios); static DQ pixels failing it may be broad, sub-threshold, negative, or sky-suppressed in some exposures, so the DQ false rate is definition-relative, not a statement that DQ is wrong. Per-exposure significance sensitivity varies with exposure time/filter error scaling (294 s vs 60 s seed rates differ; see second_filter.csv: 94-98% recovery in the 1049 F062 subset vs 44-84% in the 1084 F184 subset), so cross-program persistence is conservative for the longer exposures. Second-filter subset covers 6 detectors. No full-release claim: 2 programs, F158 primary.")
+md="\n".join(parts)+"\n"
+SD=f"skydex/muse_hotpix/{ID}"; os.makedirs(SD,exist_ok=True)
+open(f"{SD}/{ID}.md","w").write(md)
+print("entry written",len(md))
