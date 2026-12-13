@@ -64,8 +64,8 @@ summary_rows:
   value: 'Gaia DR4 PMs (J2017.5) propagated to the Roman epoch; 176,826 clean Roman sources, 14 stratified skycells'
   dim: GC core/edge + Carina + Orion/M42; 127,394 Roman-only, 1,760 Gaia dropouts, 143 displaced matches through the cascade
 - label: The candidates
-  value: '10 ship: 7 Carina (incl. a 3.7″ red pair) + 2 Orion southern field + the lead object'
-  dim: red in ≥1 filter over the extinction-aware locus, point-like, no Gaia within 5.3″, no SIMBAD/2MASS/SPICY/skydex claim
+  value: 'CORRECTED by the retroactive mask audit (pilot 73): 5 of the original 10 survive'
+  dim: 'the lead downgraded (masked-core artifact) and 4 Carina candidates refuted (KRON-aperture inflation, a new artifact class: colors 1.7-2.1 recomputed to 0.57-0.77); the cleaned table is led by J104122−585506 (F213 18.16, color 2.01, mask-robust verified)'
 - label: 'Lead: J104139−590551'
   value: 'DOWNGRADED by the mask-robust audit (pilot 68): true F213 ≈ 17.1 (the catalog value was a masked-core artifact), normal colors'
   dim: 'remains a ≳1-mag red, catalog-void, confusion-caveated candidate — not outburst-class; the other nine candidates stand at catalog-level confidence pending mask-level audit'
@@ -95,11 +95,10 @@ reproduce:
 
 | Candidate | Field | F213 (AB) | F146−F213 | Notes |
 | --- | --- | --- | --- | --- |
-| J104139−590551 | Carina | 15.82 | 1.97 | lead: two-filter red (F184−F213 = 1.44), two visits, +1.3 mag excess |
-| 7 further Carina sources | Carina | 16–20 | red | incl. a red pair at 3.7″ separation |
-| 2 Orion southern-field sources | Orion S | red | red | off-nebula (the M42 artifact class excluded) |
+| J104122−585506 | Carina | 18.16 | 2.01 | the post-audit lead (mask-robust verified) |
+| 4 further mask-audit survivors | Carina | — | red | the cleaned table: 5 of the original 10 |
 
-Full per-source properties and check columns: `glm/pilots/data/analysis/63_candidates_final.csv`.
+**The retroactive mask audit (pilot 73) halved this table:** of the original 10 candidates, the lead was downgraded (a masked-core artifact, pilot 68) and four Carina candidates were refuted by a newly identified artifact class — KRON-aperture flux inflation of 1.0–1.8 mag over the PSF and mask-robust apertures, which recomputed their "red" colors (1.7–2.1) to normal-locus values (0.57–0.77). The cleaned table of 5 ships in `73_c1_*_masked.csv`, led by J104122−585506. The meta-lesson: catalog-only vetting carries a ~50% survivor rate under the full audit standard, vs 96–97% for candidates pre-screened with kron−psf flags and pixel verification.
 
 ## Inferred
 - **FOLLOW-UP CORRECTION (2026-12-13, pilot 68) — the lead candidate is DOWNGRADED, superseding pilot 67's upgrade.** A mask-robust pixel audit shows the bright catalog F213 was inflated ~2 magnitudes by a masked-core artifact: one 18,121-value pixel at weight ≤ 0 carrying 89% of the aperture flux. True F213 ≈ 17.1 with normal colors — the source remains a ≳1-mag red, catalog-void candidate but is not outburst-class and not time-critical until re-measured. Pilot 67's WISE-void inference inherits this correction (a normal star at F213 ≈ 17.1 is consistent with the W1 > 16.3 non-detection through 2020), and a live MAST census shows Carina holds a single F213 epoch — no within-window lightcurve exists. The remaining nine candidates were not mask-audited and stand at their original catalog-level confidence.
