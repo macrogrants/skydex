@@ -1,0 +1,228 @@
+
+### TAP inventory (2026-12-13, sequential, UA sky-gaia4xp/1.0)
+DR4 tables present: gaiadr4.gaia_source, gaiadr4.ap_xp, gaiadr4.ap_xp_supp, gaiadr4.xp_summary, gaiadr4.ap_class. No per-source XP mean-spectrum table in DR4 TAP_SCHEMA (no gaiadr4.xp_*_mean_spectrum; DR3-named gaiadr3.xp_continuous/sampled_mean_spectrum also absent). OA/UCA neuron tables are SOM prototypes without source_id. Must-return control: DR4 source_id 3836258810193119360 (G=14.29, 150.0613/+2.1526) returns 1 gaiadr4.ap_xp row (teff_gspphot 6130.1 K, logg 4.178), 1 xp_summary row (41 BP/40 RP transits), 1 ap_class row (star prob 1.0). Datalink probe for that source: connection aborted -> full BP/RP coefficient spectra NOT retrieved / NOT CHECKED. Classification uses TAP ap_xp GSP-Phot parameters + gaia_source BP/RP photometry only.
+
+### Roman sample and matching (unique sources after 1-arcsec dedupe of parent rows)
+prog
+1049     9717
+1062     4625
+1084    16611
+
+Unique class counts (frozen xp_class):
+prog  xp_class     
+1049  dwarf-like         750
+      giant-like          32
+      subdwarf-like      222
+      unclassified      8713
+1062  dwarf-like         472
+      giant-like          19
+      subdwarf-like      192
+      unclassified      3942
+1084  dwarf-like        1597
+      giant-like          63
+      subdwarf-like      538
+      unclassified     14413
+
+### Real vs shifted controls (matched rows, frozen classes on control matches)
+ prog      control  matched_rows  unique_ids  WDlike  giantlike  subdwarflike  dwarflike  unclassified  claimed_unusual
+ 1049   shift_ra60            62          39       0          0             7         12            43                7
+ 1049 shift_dec_60            67          49       0          0             3         25            39                3
+ 1062   shift_ra60            32          25       0          2             0          7            23                2
+ 1062 shift_dec_60            14          13       0          1             0          2            11                1
+ 1084   shift_ra60           141          91       0          2            13         39            87               15
+ 1084 shift_dec_60           128          82       0          4            13         29            82               17
+
+Match counts (rows): 1049 real 4889 vs shift+60RA 62 / shift-60Dec 67; 1062 real 2598 vs 32/14; 1084 real 9476 vs 141/128. Unique Gaia ids real: 2565/1775/5939.
+
+### AP-XP coverage vs G (unique matched)
+G~13.5: frac=1.000 n=166
+G~16.0: frac=1.000 n=1150
+G~17.5: frac=0.998 n=1050
+G~18.5: frac=0.996 n=1644
+G~19.25: frac=0.998 n=1126
+G~19.75: frac=0.996 n=1345
+G~20.25: frac=0.013 n=1474
+G~20.75: frac=0.005 n=1729
+G~21.75: frac=0.000 n=599
+
+### Dedupe overlaps <2as (unique set)
+overlap_wdseq                 2597
+overlap_wdseq_gaia            1958
+overlap_metalpoor_final         40
+overlap_metalpoor_gaia         343
+overlap_metalpoor_box          343
+overlap_bluecompact_cand         0
+overlap_bluecompact_passed       0
+overlap_bluecompact_point        6
+overlap_pm_all_catalogue      7903
+overlap_any_prior             5265
+overlap_pm_candidates         2477
+
+claimed_unusual unique 1066; overlap_any_prior 281; non-overlap 785
+prog  xp_class     
+1049  giant-like        32
+      subdwarf-like    222
+1062  giant-like        19
+      subdwarf-like    192
+1084  giant-like        63
+      subdwarf-like    538
+
+### Strong supplementary HR WD-region diagnostics (MG>=10, bp<=1.0, P3; NOT frozen WD-like)
+prog         ra        dec      gaia_source_id  gaia_phot_g_mean_mag  gaia_bp_rp    MG_plx     plxsn   xp_teff  xp_logg     xp_class  overlap_any_prior  overlap_pm_all_catalogue
+1049 149.923220   2.116635 3836238125630690304             19.832956    0.732973 14.138143 23.908637 6035.5510   2.4480   giant-like               True                      True
+1049 150.029981   2.535642 3836288943683897216             19.085781    0.454058 12.560597 27.520834 6496.6616   1.1376   giant-like               True                      True
+1049 149.772157   2.009654 3836229952307954560             19.977776    0.855047 10.250098  3.168625 6011.7314   4.4983 unclassified              False                      True
+1049 150.206704   2.371389 3836271351497266048             19.502775   -0.238728 11.401042 10.215349 6497.2505   1.0289   giant-like               True                      True
+1049 150.201779   2.565713 3836287981610712576             20.576250    0.844816 13.857696  6.945681       NaN      NaN unclassified               True                      True
+1049 150.481690   2.273181 3836079727237006208             20.705908    0.664314 13.684372  3.143893       NaN      NaN unclassified               True                      True
+1062  58.944703 -48.879079 4831330474147224320             20.993357    0.388792 14.798112  4.407386       NaN      NaN unclassified               True                      True
+1084 263.812222  72.943718 1652288109343847552             18.976597    0.050560 11.876296 33.616695 6498.7770   1.1459   giant-like               True                     False
+1084 264.149751  72.602523 1651514396754859904             19.202082    0.987799 10.720506 16.105634 4261.9670   5.1208 unclassified              False                     False
+1084 262.114159  73.308644 1652545429424105472             20.354780    0.978195 10.224362  3.007315       NaN      NaN unclassified               True                     False
+1084 263.685946  72.695163 1652268696091010432             20.185625    0.119394 13.177933 14.773831       NaN      NaN unclassified               True                     False
+1084 266.434939  73.810236 1652489354331818240             19.460392    0.619038 13.904234 49.873800 3478.5408   5.4277 unclassified              False                     False
+1084 262.601430  73.746355 1652617000759831680             19.296442   -0.012426 11.291070 18.559418 6598.2780   1.0842   giant-like              False                     False
+
+### Pixel verdicts (49-object Amendment-A4 set)
+prog  pixel_pass
+1049  False          3
+      True          13
+1062  False          6
+      True           9
+1084  False         18
+
+Note: 1084 edge-cell catalogues contain F158 rows only (meta-verified for cell 261p72x59y63: only f158 visits); F087/F184 pixel = NOT CHECKED for those 1084 objects. F158 growth/centroid verdicts stand (see pixel_verdicts_wdsub.csv in work bundle).
+ idx prog         ra        dec      xp_class  pixel_pass
+   0 1049 149.772157   2.009654  unclassified        True
+   1 1084 264.149751  72.602523  unclassified       False
+   2 1084 266.434939  73.810236  unclassified       False
+   3 1084 262.601430  73.746355    giant-like       False
+   4 1049 150.643274   2.116066 subdwarf-like        True
+   5 1049 150.139094   1.818398 subdwarf-like        True
+   6 1049 149.944862   2.518986 subdwarf-like       False
+   7 1049 150.126230   2.152236 subdwarf-like       False
+   8 1049 150.538264   2.232612 subdwarf-like       False
+   9 1049 150.294324   2.585843 subdwarf-like        True
+  10 1049 150.256508   2.114762 subdwarf-like        True
+  11 1049 150.076591   2.330453 subdwarf-like        True
+  12 1049 150.515353   1.951156 subdwarf-like        True
+  13 1049 150.169690   2.546330 subdwarf-like        True
+  14 1049 149.777020   2.261036 subdwarf-like        True
+  15 1049 150.133842   2.343289 subdwarf-like        True
+  16 1049 150.245140   2.538075 subdwarf-like        True
+  17 1049 150.135093   2.027818 subdwarf-like        True
+  18 1049 150.307874   2.530590 subdwarf-like        True
+  19 1062  58.171210 -49.438303 subdwarf-like       False
+  20 1062  58.850978 -49.261615 subdwarf-like        True
+  21 1062  58.193870 -49.461455 subdwarf-like        True
+  22 1062  58.562265 -49.400450 subdwarf-like       False
+  23 1062  58.763416 -49.848170 subdwarf-like        True
+  24 1062  58.998629 -48.800987 subdwarf-like       False
+  25 1062  59.028343 -49.629228 subdwarf-like       False
+  26 1062  59.168388 -48.806346 subdwarf-like        True
+  27 1062  59.167546 -48.807883 subdwarf-like        True
+  28 1062  58.845928 -49.043301 subdwarf-like        True
+  29 1062  58.399952 -49.368852 subdwarf-like        True
+  30 1062  58.804011 -49.628001 subdwarf-like        True
+  31 1062  58.873062 -48.972761 subdwarf-like       False
+  32 1062  59.224596 -49.422164 subdwarf-like        True
+  33 1062  59.417416 -49.371484 subdwarf-like       False
+  34 1084 262.079609  73.612152 subdwarf-like       False
+  35 1084 262.075376  73.635286 subdwarf-like       False
+  36 1084 266.099265  72.591663 subdwarf-like       False
+  37 1084 261.353687  73.608004 subdwarf-like       False
+  38 1084 265.765531  73.031551 subdwarf-like       False
+  39 1084 266.851509  73.666650 subdwarf-like       False
+  40 1084 261.280888  73.256095 subdwarf-like       False
+  41 1084 265.215621  72.710715 subdwarf-like       False
+  42 1084 262.247751  73.737748 subdwarf-like       False
+  43 1084 264.201182  72.690998 subdwarf-like       False
+  44 1084 265.933765  73.667897 subdwarf-like       False
+  45 1084 265.391252  73.396448 subdwarf-like       False
+  46 1084 263.043851  73.558990 subdwarf-like       False
+  47 1084 263.827694  73.507579 subdwarf-like       False
+  48 1084 266.510423  72.820208 subdwarf-like       False
+
+### Skydex cones (match.py, 2 arcsec, index 2026-12-13T05:40:37Z)
+
+skydex_claimed_matches.csv:
+              query  sep_arcsec                                       finding_id origin               label                                      kind                               discoverer       date reported_to                                                                         source_file
+1651649327448122752        0.01            roman-pfac-edfs-z7-dropout-candidates  table                   7           high-redshift-galaxy-candidates               @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet findings/code/roman-pfac-edfs-z7-dropout-candidates/controls_reversed_inspected.csv
+1652336419136085888        0.01                    roman-pfac-t-dwarf-candidates  table                   6                    brown-dwarf-candidates @lbillings-pixel with Claude (Anthropic) 2026-12-11     not yet          findings/code/roman-pfac-t-dwarf-candidates/spec311_fm_p1084w15_widths.csv
+1652357309857266688        0.00                    roman-pfac-t-dwarf-candidates  table     261p72x39y69_32                    brown-dwarf-candidates @lbillings-pixel with Claude (Anthropic) 2026-12-11     not yet                 findings/code/roman-pfac-t-dwarf-candidates/spec_s10_515_pseudo.csv
+1652369443141211392        0.01                    roman-pfac-t-dwarf-candidates  table                   7                    brown-dwarf-candidates @lbillings-pixel with Claude (Anthropic) 2026-12-11     not yet         findings/code/roman-pfac-t-dwarf-candidates/spec_s10_fm_p1084w04_widths.csv
+1652617000759831680        0.21         roman-white-dwarf-infrared-excess-search  table                 148               white-dwarf-infrared-excess               @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet         findings/code/roman-white-dwarf-infrared-excess-search/objects_searched.csv
+4829771886350506240        0.43 roman-euclid-edfs-faint-proper-motion-candidates  table 4829771886350506240                     proper-motion-catalog               @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet    findings/code/roman-euclid-edfs-faint-proper-motion-candidates/gaia_recovery.csv
+4829778414700821120        0.78 roman-euclid-edfs-faint-proper-motion-candidates  table 4829778414700821120                     proper-motion-catalog               @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet    findings/code/roman-euclid-edfs-faint-proper-motion-candidates/gaia_recovery.csv
+4829785836404292992        0.72 roman-euclid-edfs-faint-proper-motion-candidates  table 4829785836404292992                     proper-motion-catalog               @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet    findings/code/roman-euclid-edfs-faint-proper-motion-candidates/gaia_recovery.csv
+4829818306356994560        0.50 roman-euclid-edfs-faint-proper-motion-candidates  table 4829818306356994560                     proper-motion-catalog               @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet    findings/code/roman-euclid-edfs-faint-proper-motion-candidates/gaia_recovery.csv
+4829973268777277184        1.30              roman-commissioning-tde-search-null  table                  91 tidal-disruption-event-search-null-result               @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                findings/code/roman-commissioning-tde-search-null/leads_recovery.csv
+
+skydex_strongHR_matches.csv:
+              query  sep_arcsec                                              finding_id origin               label                          kind                 discoverer       date reported_to                                                                      source_file
+1652268696091010432        0.19                roman-white-dwarf-infrared-excess-search  table                 155   white-dwarf-infrared-excess @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet      findings/code/roman-white-dwarf-infrared-excess-search/objects_searched.csv
+1652288109343847552        0.03 roman-commissioning-blue-compact-source-followup-limits  table                  21  blue-compact-followup-limits @pmcao, Anna Cao, Alex Cao 2026-12-12         NaN findings/code/roman-commissioning-blue-compact-source-followup-limits/tables.txt
+1652288109343847552        0.32                roman-white-dwarf-infrared-excess-search  table                 154   white-dwarf-infrared-excess @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet      findings/code/roman-white-dwarf-infrared-excess-search/objects_searched.csv
+1652489354331818240        0.30                roman-white-dwarf-infrared-excess-search  table                 152   white-dwarf-infrared-excess @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet      findings/code/roman-white-dwarf-infrared-excess-search/objects_searched.csv
+1652617000759831680        0.21                roman-white-dwarf-infrared-excess-search  table                 148   white-dwarf-infrared-excess @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet      findings/code/roman-white-dwarf-infrared-excess-search/objects_searched.csv
+3836238125630690304        0.01           roman-ucd-candidate-variability-search-limits  table J095941.57+020659.9 ucd-variability-search-limits @pmcao, Anna Cao, Alex Cao 2026-12-12         NaN           findings/code/roman-ucd-candidate-variability-search-limits/tables.txt
+3836238125630690304        0.48                roman-white-dwarf-infrared-excess-search  table                 245   white-dwarf-infrared-excess @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet      findings/code/roman-white-dwarf-infrared-excess-search/objects_searched.csv
+3836271351497266048        0.01           roman-ucd-candidate-variability-search-limits  table J100049.61+022217.0 ucd-variability-search-limits @pmcao, Anna Cao, Alex Cao 2026-12-12         NaN           findings/code/roman-ucd-candidate-variability-search-limits/tables.txt
+3836271351497266048        0.02 roman-commissioning-blue-compact-source-followup-limits  table                  76  blue-compact-followup-limits @pmcao, Anna Cao, Alex Cao 2026-12-12         NaN findings/code/roman-commissioning-blue-compact-source-followup-limits/tables.txt
+3836271351497266048        0.44                roman-white-dwarf-infrared-excess-search  table                 248   white-dwarf-infrared-excess @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet      findings/code/roman-white-dwarf-infrared-excess-search/objects_searched.csv
+3836287981610712576        0.01           roman-ucd-candidate-variability-search-limits  table J100048.43+023356.6 ucd-variability-search-limits @pmcao, Anna Cao, Alex Cao 2026-12-12         NaN           findings/code/roman-ucd-candidate-variability-search-limits/tables.txt
+3836287981610712576        0.39                roman-white-dwarf-infrared-excess-search  table                 247   white-dwarf-infrared-excess @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet      findings/code/roman-white-dwarf-infrared-excess-search/objects_searched.csv
+3836288943683897216        0.00 roman-commissioning-blue-compact-source-followup-limits  table                  90  blue-compact-followup-limits @pmcao, Anna Cao, Alex Cao 2026-12-12         NaN findings/code/roman-commissioning-blue-compact-source-followup-limits/tables.txt
+3836288943683897216        0.28                roman-white-dwarf-infrared-excess-search  table                 246   white-dwarf-infrared-excess @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet      findings/code/roman-white-dwarf-infrared-excess-search/objects_searched.csv
+
+### Per-object pixel-set evidence (join pixel_set_gaia4xp.csv x pixel_verdicts_wdsub.csv by idx order in work files)
+prog         ra        dec      gaia_source_id      xp_class          pixel_group  gaia_phot_g_mean_mag  gaia_bp_rp    MG_plx      plxsn   xp_teff  xp_logg
+1049 149.772157   2.009654 3836229952307954560  unclassified      strongHR_WDdiag             19.977776    0.855047 10.250098   3.168625 6011.7314   4.4983
+1084 264.149751  72.602523 1651514396754859904  unclassified      strongHR_WDdiag             19.202082    0.987799 10.720506  16.105634 4261.9670   5.1208
+1084 266.434939  73.810236 1652489354331818240  unclassified      strongHR_WDdiag             19.460392    0.619038 13.904234  49.873800 3478.5408   5.4277
+1084 262.601430  73.746355 1652617000759831680    giant-like      strongHR_WDdiag             19.296442   -0.012426 11.291070  18.559418 6598.2780   1.0842
+1049 150.643274   2.116066 3836062036266441216 subdwarf-like subdwarf_top15_plxsn             15.192894    1.204090  6.456706  78.944578 4823.3010   4.6165
+1049 150.139094   1.818398 3836037877075807360 subdwarf-like subdwarf_top15_plxsn             15.161578    1.093515  6.336877  77.711652 4981.0693   4.6251
+1049 149.944862   2.518986 3836283931456851328 subdwarf-like subdwarf_top15_plxsn             14.928295    0.971089  5.694208  76.155482 5324.7800   4.5782
+1049 150.126230   2.152236 3836258088638222720 subdwarf-like subdwarf_top15_plxsn             14.975642    1.118119  5.802944  73.281021 5041.4854   4.5439
+1049 150.538264   2.232612 3836076364277322368 subdwarf-like subdwarf_top15_plxsn             14.894652    0.993628  5.538132  66.797122 5321.0630   4.5390
+1049 150.294324   2.585843 3836381203876210560 subdwarf-like subdwarf_top15_plxsn             15.235557    1.258986  6.170435  65.956452 4849.6504   4.5693
+1049 150.256508   2.114762 3836069595409787776 subdwarf-like subdwarf_top15_plxsn             15.670235    1.398194  6.948691  62.681075 4673.9897   4.6343
+1049 150.076591   2.330453 3836265789515038336 subdwarf-like subdwarf_top15_plxsn             15.163911    1.242905  5.920540  61.887837 5192.5386   4.5057
+1049 150.515353   1.951156 3836050246581351680 subdwarf-like subdwarf_top15_plxsn             15.670945    1.333327  6.737874  58.863023 4729.6606   4.6206
+1049 150.169690   2.546330 3836287741092503808 subdwarf-like subdwarf_top15_plxsn             15.133572    0.995138  5.643603  58.374629 5394.1390   4.5484
+1049 149.777020   2.261036 3836255481593542272 subdwarf-like subdwarf_top15_plxsn             15.102115    0.969604  5.555821  55.716677 5378.3257   4.5473
+1049 150.133842   2.343289 3836266030033204992 subdwarf-like subdwarf_top15_plxsn             15.526909    1.097469  6.239403  55.361320 5015.2583   4.6142
+1049 150.245140   2.538075 3836287092552815872 subdwarf-like subdwarf_top15_plxsn             15.401884    1.070761  5.986894  55.160085 5126.0527   4.5801
+1049 150.135093   2.027818 3836045268714107008 subdwarf-like subdwarf_top15_plxsn             15.466635    1.118424  6.151620  53.876372 4998.5684   4.6011
+1049 150.307874   2.530590 3836368971809352448 subdwarf-like subdwarf_top15_plxsn             15.244556    0.976391  5.638148  52.321776 5322.6200   4.5562
+1062  58.171210 -49.438303 4829976154996100480 subdwarf-like subdwarf_top15_plxsn             13.060453    1.300963  6.545514 664.641959 4741.6245   4.6036
+1062  58.850978 -49.261615 4829818306356994560 subdwarf-like subdwarf_top15_plxsn             14.927518    1.043179  5.955712 122.559361 5142.8467   4.5847
+1062  58.193870 -49.461455 4829976086275826816 subdwarf-like subdwarf_top15_plxsn             15.251224    1.296996  6.459063 122.181962 4718.3457   4.5838
+1062  58.562265 -49.400450 4829793185092698624 subdwarf-like subdwarf_top15_plxsn             14.959307    0.995728  5.563615 106.993157 5311.9070   4.5492
+1062  58.763416 -49.848170 4829765701597620608 subdwarf-like subdwarf_top15_plxsn             15.383254    1.187150  6.385034 103.437214 4861.1494   4.6143
+1062  58.998629 -48.800987 4831332643106089728 subdwarf-like subdwarf_top15_plxsn             15.552331    1.420097  6.792945 101.868596 4557.1050   4.6170
+1062  59.028343 -49.629228 4829771886350506240 subdwarf-like subdwarf_top15_plxsn             15.105902    0.949279  5.726159  91.050673 5349.7470   4.5823
+1062  59.168388 -48.806346 4831337728347366144 subdwarf-like subdwarf_top15_plxsn             15.544022    1.263722  6.516128  90.729447 4745.5176   4.6111
+1062  59.167546 -48.807883 4831337728347366272 subdwarf-like subdwarf_top15_plxsn             15.515098    1.261221  6.462064  90.490840 4744.6530   4.6023
+1062  58.845928 -49.043301 4829826896292320896 subdwarf-like subdwarf_top15_plxsn             15.502531    1.367865  6.785014  87.125977 4664.0650   4.6186
+1062  58.399952 -49.368852 4829980656121016960 subdwarf-like subdwarf_top15_plxsn             15.734018    1.265627  6.518099  82.133340 4748.4653   4.6188
+1062  58.804011 -49.628001 4829785836404292992 subdwarf-like subdwarf_top15_plxsn             15.669906    1.096727  6.290282  79.751522 4972.6025   4.6162
+1062  58.873062 -48.972761 4829828545559023232 subdwarf-like subdwarf_top15_plxsn             15.182002    0.994660  5.560914  78.483381 5316.7417   4.5577
+1062  59.224596 -49.422164 4829803943986386304 subdwarf-like subdwarf_top15_plxsn             15.475409    1.175176  6.022424  77.202120 4951.8280   4.5742
+1062  59.417416 -49.371484 4829758176814865408 subdwarf-like subdwarf_top15_plxsn             15.958510    1.343051  6.870447  74.309340 4612.2544   4.6403
+1084 262.079609  73.612152 1652611541856699520 subdwarf-like subdwarf_top15_plxsn             13.377884    0.994431  5.586228 429.580404 5315.5244   4.5521
+1084 262.075376  73.635286 1652614561217665024 subdwarf-like subdwarf_top15_plxsn             13.477214    1.130419  5.870050 402.285742 5423.2676   4.5220
+1084 266.099265  72.591663 1651478495125262080 subdwarf-like subdwarf_top15_plxsn             13.677830    1.197997  6.231881 357.961008 4901.0970   4.5766
+1084 261.353687  73.608004 1652250352287097856 subdwarf-like subdwarf_top15_plxsn             15.205625    1.250628  6.532495 132.594014 4756.2630   4.6022
+1084 265.765531  73.031551 1651553536793931520 subdwarf-like subdwarf_top15_plxsn             14.805640    1.055421  5.751476 132.174056 5175.1280   4.5566
+1084 266.851509  73.666650 1652472110039355264 subdwarf-like subdwarf_top15_plxsn             15.302189    1.419821  6.798558 130.250072 4579.3623   4.6076
+1084 261.280888  73.256095 1652183488236217344 subdwarf-like subdwarf_top15_plxsn             15.308866    1.329552  6.571398 121.087577 4701.1025   4.6032
+1084 265.215621  72.710715 1651527663910910336 subdwarf-like subdwarf_top15_plxsn             15.303809    1.299147  6.602800 120.229767 4706.9854   4.6127
+1084 262.247751  73.737748 1652616386579817728 subdwarf-like subdwarf_top15_plxsn             15.132508    1.168871  6.154635 116.138796 4944.6865   4.5918
+1084 264.201182  72.690998 1651518077543888512 subdwarf-like subdwarf_top15_plxsn             15.051106    1.101766  6.092958 115.311986 5045.6606   4.5818
+1084 265.933765  73.667897 1652381228531034496 subdwarf-like subdwarf_top15_plxsn             15.044642    1.080665  5.903503 113.878493 5121.8390   4.5661
+1084 265.391252  73.396448 1652373119632757888 subdwarf-like subdwarf_top15_plxsn             15.072083    1.095046  5.941262 112.801232 5105.1780   4.5779
+1084 263.043851  73.558990 1652567114715176448 subdwarf-like subdwarf_top15_plxsn             15.025615    0.998667  5.568528 100.973491 5336.8813   4.5460
+1084 263.827694  73.507579 1652551515393762816 subdwarf-like subdwarf_top15_plxsn             15.180149    1.134968  6.086841 100.946509 5005.3260   4.5882
+1084 266.510423  72.820208 1651578447603900928 subdwarf-like subdwarf_top15_plxsn             15.397676    1.559151  6.542037 100.847839 4792.3880   4.5226
