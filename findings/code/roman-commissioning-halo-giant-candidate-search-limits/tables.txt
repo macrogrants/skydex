@@ -1,0 +1,465 @@
+### funnel.csv
+prog,step,n,n0
+1062,S0_detect_all_sn5_sn158_8,675240,2503208
+1062,S1_mag17_24,102681,2503208
+1062,S2_pointlike_f158,48000,2503208
+1062,S3_ndates_or_ncov>=2,46214,2503208
+1062,S4_nn1.2_brightdist5,23926,2503208
+1062,BOX+locus,6686,2503208
+1084,S0_detect_all_sn5_sn158_8,403424,5054785
+1084,S1_mag17_24,33910,5054785
+1084,S2_pointlike_f158,4075,5054785
+1084,S3_ndates_or_ncov>=2,4075,5054785
+1084,S4_nn1.2_brightdist5,2440,5054785
+1084,BOX+locus,1682,5054785
+1049,S0_detect_all_sn5_sn158_8,193835,589695
+1049,S1_mag17_24,87722,589695
+1049,S2_pointlike_f158,19473,589695
+1049,S3_ndates_or_ncov>=2,17986,589695
+1049,S4_nn1.2_brightdist5,14382,589695
+1049,BOX+locus,9367,589695
+
+
+### select_summary.json
+{
+ "1062": {
+  "n0": 2503208,
+  "nS": 23926,
+  "real": {
+   "A": 393,
+   "B": 6293
+  },
+  "controls": {
+   "shift+0.7": {
+    "A": 80,
+    "B": 650
+   },
+   "shift-0.7": {
+    "A": 721,
+    "B": 13448
+   },
+   "mirror_primary": {
+    "A": 234,
+    "B": 5403
+   }
+  },
+  "shuffle": {
+   "A": [
+    63.5,
+    7.290404652692469
+   ],
+   "B": [
+    3144.55,
+    53.86787075799451
+   ]
+  }
+ },
+ "1084": {
+  "n0": 5054785,
+  "nS": 2440,
+  "real": {
+   "A": 243,
+   "B": 1439
+  },
+  "controls": {
+   "shift+0.7": {
+    "A": 6,
+    "B": 112
+   },
+   "shift-0.7": {
+    "A": 154,
+    "B": 983
+   },
+   "mirror_primary": {
+    "A": 86,
+    "B": 429
+   }
+  },
+  "shuffle": {
+   "A": [
+    15.55,
+    3.3686050525402944
+   ],
+   "B": [
+    228.55,
+    15.157423923609183
+   ]
+  }
+ },
+ "1049": {
+  "n0": 589695,
+  "nS": 14382,
+  "real": {
+   "A": 5186,
+   "B": 4181
+  },
+  "controls": {
+   "shift+0.7": {
+    "A": 4414,
+    "B": 2679
+   },
+   "shift-0.7": {
+    "A": 5074,
+    "B": 6289
+   },
+   "mirror_primary": {
+    "A": 1253,
+    "B": 2355
+   }
+  },
+  "shuffle": {
+   "A": [
+    3681.2,
+    33.629748735308745
+   ],
+   "B": [
+    2956.0,
+    26.55560204551951
+   ]
+  }
+ }
+}
+
+### locus.log (bright quantiles + theory)
+THEORY blackbody colours (mag_a-mag_158)
+2500 {'f062': np.float64(3.104), 'f087': np.float64(1.311), 'f106': np.float64(0.664), 'f129': np.float64(0.245), 'f184': np.float64(-0.082)} F158-F184 0.082
+3000 {'f062': np.float64(2.108), 'f087': np.float64(0.794), 'f106': np.float64(0.358), 'f129': np.float64(0.107), 'f184': np.float64(0.001)} F158-F184 -0.001
+3500 {'f062': np.float64(1.408), 'f087': np.float64(0.435), 'f106': np.float64(0.146), 'f129': np.float64(0.012), 'f184': np.float64(0.058)} F158-F184 -0.058
+4000 {'f062': np.float64(0.894), 'f087': np.float64(0.173), 'f106': np.float64(-0.007), 'f129': np.float64(-0.056), 'f184': np.float64(0.099)} F158-F184 -0.099
+4500 {'f062': np.float64(0.502), 'f087': np.float64(-0.025), 'f106': np.float64(-0.123), 'f129': np.float64(-0.108), 'f184': np.float64(0.13)} F158-F184 -0.13
+5000 {'f062': np.float64(0.195), 'f087': np.float64(-0.179), 'f106': np.float64(-0.213), 'f129': np.float64(-0.148), 'f184': np.float64(0.154)} F158-F184 -0.154
+5500 {'f062': np.float64(-0.05), 'f087': np.float64(-0.302), 'f106': np.float64(-0.285), 'f129': np.float64(-0.18), 'f184': np.float64(0.172)} F158-F184 -0.172
+6000 {'f062': np.float64(-0.25), 'f087': np.float64(-0.402), 'f106': np.float64(-0.343), 'f129': np.float64(-0.205), 'f184': np.float64(0.188)} F158-F184 -0.188
+7000 {'f062': np.float64(-0.556), 'f087': np.float64(-0.553), 'f106': np.float64(-0.431), 'f129': np.float64(-0.245), 'f184': np.float64(0.211)} F158-F184 -0.211
+8000 {'f062': np.float64(-0.776), 'f087': np.float64(-0.663), 'f106': np.float64(-0.494), 'f129': np.float64(-0.273), 'f184': np.float64(0.228)} F158-F184 -0.228
+
+=== 1062 rows=2503208 stellar_r50_f158=0.0450 fwhm=0.1432
+bright point locus n=1018
+  f062-f158 q01/05/10/25/50/75/90/95/99 = -1.298 -0.800 -0.458 -0.084 0.284 0.845 1.794 2.212 3.159
+  f087-f158 q01/05/10/25/50/75/90/95/99 = -1.786 -1.315 -0.872 -0.444 -0.167 0.403 1.299 1.814 3.114
+  f106-f158 q01/05/10/25/50/75/90/95/99 = -2.057 -1.290 -0.801 -0.322 -0.043 0.503 1.282 1.792 3.151
+  f129-f158 q01/05/10/25/50/75/90/95/99 = -1.441 -0.981 -0.682 -0.242 -0.027 0.520 1.169 1.751 3.100
+  f184-f158 q01/05/10/25/50/75/90/95/99 = -1.434 -0.697 -0.474 -0.191 0.287 1.019 1.983 2.744 3.683
+
+=== 1084 rows=5054785 stellar_r50_f158=0.1277 fwhm=0.2159
+bright point locus n=6752
+  f087-f158 q01/05/10/25/50/75/90/95/99 = -0.816 -0.530 -0.378 0.013 0.193 0.318 0.452 0.571 1.030
+  f106-f158 q01/05/10/25/50/75/90/95/99 = -0.780 -0.534 -0.432 -0.224 -0.142 -0.073 -0.011 0.042 0.293
+  f129-f158 q01/05/10/25/50/75/90/95/99 = -0.670 -0.351 -0.284 -0.191 -0.136 -0.086 -0.026 0.034 0.328
+  f184-f158 q01/05/10/25/50/75/90/95/99 = -0.028 0.278 0.346 0.403 0.437 0.471 0.524 0.565 0.746
+
+=== 1049 rows=589695 stellar_r50_f158=0.1203 fwhm=0.2545
+bright point locus n=8712
+  f062-f158 q01/05/10/25/50/75/90/95/99 = -0.613 -0.420 -0.237 0.290 1.257 1.781 2.129 2.388 2.956
+wrote work/muse_halogiants/locus.json
+
+
+### locus_gaia.log (Gaia giant/subgiant/dwarf calibration, read-only boxes)
+
+=== 1062 gaia rows 19072 ['source_id', 'ra', 'dec', 'parallax', 'parallax_error', 'pmra', 'pmdec', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag']
+bright point faintlimit24 n 47844
+matched<2as 28
+plxsn>=3 giant MG[-2.5,2.5] n=0 dwarf[6,12] n=0 subgiant-ish(2.5,6) n=0
+GIANT too few
+DWARF too few
+SUBG too few
+
+=== 1084 gaia rows 41580 ['source_id', 'ra', 'dec', 'parallax', 'parallax_error', 'pmra', 'pmdec', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag']
+bright point faintlimit24 n 12806
+matched<2as 3602
+plxsn>=3 giant MG[-2.5,2.5] n=0 dwarf[6,12] n=830 subgiant-ish(2.5,6) n=184
+GIANT too few
+--DWARF n=830 MG med9.07 BP-RP med2.00 q10/90 1.24/2.52 m158 med18.72
+   f087-f158 q05/25/50/75/95 -0.53 -0.05 0.17 0.32 0.65
+   f106-f158 q05/25/50/75/95 -0.54 -0.24 -0.14 -0.05 0.17
+   f129-f158 q05/25/50/75/95 -0.54 -0.18 -0.08 0.01 0.21
+   f184-f158 q05/25/50/75/95 0.10 0.33 0.38 0.45 0.64
+--SUBG n=184 MG med5.17 BP-RP med0.90 q10/90 0.77/1.13 m158 med18.36
+   f087-f158 q05/25/50/75/95 -1.13 -0.53 -0.37 -0.23 0.02
+   f106-f158 q05/25/50/75/95 -1.01 -0.58 -0.49 -0.39 -0.19
+   f129-f158 q05/25/50/75/95 -0.89 -0.32 -0.22 -0.13 -0.02
+   f184-f158 q05/25/50/75/95 -0.05 0.38 0.45 0.51 0.71
+
+=== 1049 gaia rows 8857 ['source_id', 'ra', 'dec', 'parallax', 'parallax_error', 'pmra', 'pmdec', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag']
+bright point faintlimit24 n 21132
+matched<2as 4207
+plxsn>=3 giant MG[-2.5,2.5] n=0 dwarf[6,12] n=497 subgiant-ish(2.5,6) n=38
+GIANT too few
+--DWARF n=497 MG med9.77 BP-RP med2.16 q10/90 1.26/2.68 m158 med18.46
+   f062-f158 q05/25/50/75/95 0.02 0.99 1.42 1.80 2.21
+--SUBG n=38 MG med5.53 BP-RP med0.91 q10/90 0.77/0.98 m158 med18.25
+   f062-f158 q05/25/50/75/95 -0.67 -0.42 -0.18 -0.08 0.39
+DONE01b
+
+
+### gaia.log
+CANARY Sirius rows 5
+1062 gaia box rows 19072
+1062 passers 6686 matched 4 {'TIER_P': 6683, 'FLAGGED_BRIGHT': 3} P_elig 6683
+  tierA n=393 {'TIER_P': 390, 'FLAGGED_BRIGHT': 3} P_elig 390
+  tierB n=6293 {'TIER_P': 6293} P_elig 6293
+1084 gaia box rows 41580
+1084 passers 1682 matched 0 {'TIER_P': 1682} P_elig 1682
+  tierA n=243 {'TIER_P': 243} P_elig 243
+  tierB n=1439 {'TIER_P': 1439} P_elig 1439
+1049 gaia box rows 8857
+1049 passers 9367 matched 894 {'TIER_P': 8872, 'FLAGGED_BRIGHT': 486, 'REFUTED': 9} P_elig 8872
+  tierA n=5186 {'TIER_P': 4691, 'FLAGGED_BRIGHT': 486, 'REFUTED': 9} P_elig 4691
+  tierB n=4181 {'TIER_P': 4181} P_elig 4181
+DONE03
+prog  gaia_tier     
+1049  FLAGGED_BRIGHT     486
+      REFUTED              9
+      TIER_P            8872
+1062  FLAGGED_BRIGHT       3
+      TIER_P            6683
+1084  TIER_P            1682
+
+
+### gaia_diag.log (raw nearest-Gaia separations for passers)
+1062 raw n 6686 <2as 4 <5as 84 <10as 498 medianNN 26.7
+1062 TierA n 393 <2as 0 <5as 2 <10as 31 medianNN 26.2
+1062 brightest200 m range 20.17 22.28 <2as 0 <5as 2
+1084 raw n 1682 <2as 0 <5as 28 <10as 170 medianNN 23.3
+1084 TierA n 243 <2as 0 <5as 2 <10as 22 medianNN 22.2
+1084 brightest200 m range 21.38 22.41 <2as 0 <5as 1
+1049 raw n 9367 <2as 894 <5as 940 <10as 1512 medianNN 25.1
+1049 TierA n 5186 <2as 891 <5as 918 <10as 1222 medianNN 23.1
+1049 m<20 n 431 <2as 353 <5as 353 <10as 355 medianNN 0.1
+1049 brightest200 m range 19.54 19.78 <2as 174 <5as 174
+
+
+### gaia_canary.txt
+source_id,ra,dec,phot_g_mean_mag
+2947045175132201600,101.25903357074988,-16.81049853311958,17.623463
+2947046480797782144,101.33252448312125,-16.804558090309683,19.886202
+2947046515157571584,101.2986383561471,-16.800230608713942,20.431137
+2947046583877305728,101.27609920728364,-16.80609779599423,21.011057
+2947046927474253056,101.32855983905918,-16.778941101090943,20.145237
+
+
+### adjudicated_pixel.csv (unique pixel-checked)
+prog,ra,dec,m_f158,_tier,gaia_tier,tierP_eligible,pixel_group,gaia_G,gaia_bp_rp,gaia_MG,gaia_plx,gaia_plxsn,gaia_pm_tot,c_f062,c_f087,c_f106,c_f184c,metalpoor_overlap,bc_point_overlap,bc_prim_overlap,carbon_overlap,wdseq_overlap,skydex_bad2,pixel_pass,claimed,claim_reject,cid
+1049,150.20570998720552,2.170791384935337,19.650664868738183,A,TIER_P,True,tierP_top15,20.545925,2.687252000000001,10.300441670468476,0.8931066726078848,0.6840311233045041,14.17277218818024,1.827400166451202,,,,False,False,False,False,False,False,True,True,,1049_149p03x31y40_15
+1049,150.31846083121044,2.2447805032271884,19.548245249657484,A,TIER_P,True,tierP_top15,20.996376,2.1204210000000003,,,,,2.321904919456216,,,,False,False,False,False,False,False,False,False,pixel_fail,1049_149p03x41y70_16
+1049,150.15970703024195,2.405594756311665,19.550351173060573,A,TIER_P,True,tierP_top15,20.567953,1.9274139999999989,11.327950193560609,1.4190556876817444,1.0522617569187904,12.803639765911528,1.4941512044764984,,,,False,False,False,False,False,False,False,False,pixel_fail,1049_149p03x43y68_17
+1049,149.96439201015008,2.136159226060488,19.573995437061768,A,TIER_P,True,tierP_top15,20.604832,1.849450000000001,,,,,1.8532827696595893,,,,False,False,False,False,False,False,True,True,,1049_149p03x39y65_18
+1049,150.33500368292582,2.068879040838985,19.72555990027923,A,TIER_P,True,tierP_top15,20.876564,1.6304490000000025,,,,,2.192022230333535,,,,False,False,False,False,False,False,True,True,,1049_149p03x30y38_19
+1049,150.22790445739724,2.159458438092172,19.78810103061116,A,TIER_P,True,tierP_top15,20.618319,1.76858,12.830530746889282,2.7697613415070834,1.7220247991116593,13.5570956787383,1.7450562754795769,,,,False,False,False,False,False,False,True,True,,1049_149p03x31y39_20
+1049,150.48003041119023,2.200213347996315,19.55337325252659,A,TIER_P,True,tierP_top15,20.702066,1.7478979999999993,9.864039555449024,0.6798212114291353,0.6073851833276944,6.362947236325513,1.948013967710736,,,,False,False,False,False,False,False,True,True,,1049_149p03x40y72_21
+1049,150.13754329880408,2.2286520372725183,19.8020555759134,A,TIER_P,True,tierP_top15,20.41651,2.047437000000002,,-1.0007742408537232,-0.8400509120668875,12.21478467446412,1.4713012613520533,,,,False,False,False,False,False,False,True,True,,1049_149p03x32y40_22
+1049,150.0064471521948,2.110493240232949,19.88128191323141,A,TIER_P,True,tierP_top15,20.339052,1.5806590000000007,8.00100862688165,0.3407150561287065,0.3187540496241792,25.84733145002249,1.2561723584122717,,,,False,False,False,False,False,False,False,False,pixel_fail,1049_149p03x34y39_23
+1049,150.5386876533693,2.3654062817282897,19.60194124276153,A,TIER_P,True,tierP_top15,20.022497,1.7155819999999975,10.771760332213612,1.4120584252861414,2.395728899686806,3.9901921146470873,1.0702868763398818,,,,False,False,False,False,False,False,True,True,,1049_149p03x42y73_24
+1049,150.19495942073908,2.1107402036203022,19.62608914182443,A,TIER_P,True,tierP_top15,19.712238,1.6212860000000011,4.552563402566342,0.0929105606000755,0.1915114156276731,7.886458975142546,0.6518169239497595,,,,False,False,False,False,False,False,True,True,,1049_149p03x39y68_25
+1049,150.0554136852307,1.8684667664785604,19.640115488381515,A,TIER_P,True,tierP_top15,21.040941,0.9467600000000012,,,,,2.232851427270706,,,,False,False,False,False,False,False,False,False,pixel_fail,1049_149p03x35y66_26
+1062,59.31950349424261,-49.32234770983053,22.230597272889,A,TIER_P,True,tierP_top15,,,,,,,0.4687155578181787,,0.1893391326291507,-0.0232287581228298,False,False,False,False,False,False,True,True,,1062_057m50x53y68_27
+1062,58.77855152642756,-49.72606012799823,21.86802874369117,A,TIER_P,True,tierP_top15,,,,,,,0.1797501841976725,,0.0269693767154919,0.0077273568946587,False,False,False,False,False,False,True,True,,1062_057m50x48y63_28
+1062,58.83375865271165,-49.73139867978139,21.964926219142484,A,TIER_P,True,tierP_top15,,,,,,,0.1169309864371968,,0.0115572053965991,0.1160113922386756,False,False,False,False,False,False,True,True,,1062_057m50x48y64_29
+1062,59.4489783547774,-49.521331436747,21.998198483562327,A,TIER_P,True,tierP_top15,,,,,,,0.0862500545923907,,-0.1332193961211203,0.1506663328963782,False,False,False,False,False,False,True,True,,1062_061m50x51y33_30
+1062,59.471449565881365,-49.49262820561402,22.029427134733616,A,TIER_P,True,tierP_top15,,,,,,,0.0157822590327576,,-0.1093432864256342,0.170982621538954,False,False,False,False,False,False,False,False,pixel_fail,1062_061m50x51y33_31
+1062,58.85288694386088,-49.56380466449252,21.53689116757918,A,TIER_P,True,tierP_top15,,,,,,,0.4424913641107899,,-0.1170447786624926,-0.3061793908271539,False,False,False,False,False,False,True,True,,1062_057m50x50y64_32
+1062,58.93964071085323,-49.732747625868456,22.057625549444825,A,TIER_P,True,tierP_top15,,,,,,,0.1698711911235584,,-0.2303932541124638,0.1021022462820795,False,False,False,False,False,False,True,True,,1062_057m50x48y65_33
+1062,59.47098425841429,-49.30973112327453,21.826132063321744,A,TIER_P,True,tierP_top15,,,,,,,0.3397866009701431,,-0.113636363949201,-0.563253319654109,False,False,False,False,False,False,True,True,,1062_061m50x54y33_34
+1062,58.28993376625895,-49.448093138779534,21.66082059293809,A,TIER_P,True,tierP_top15,,,,,,,0.3556959454329593,,-0.0435962488320775,0.1669228414739549,False,False,False,False,False,False,True,True,,1062_057m50x52y59_35
+1062,59.18398132119417,-49.25643127434701,21.944688480733937,A,TIER_P,True,tierP_top15,,,,,,,0.043119420326807,,-0.3200398812269043,-0.0829141563629889,False,False,False,False,False,False,True,True,,1062_057m50x54y67_36
+1062,58.29268226791345,-49.50777803848079,21.53602760098642,A,TIER_P,True,tierP_top15,,,,,,,0.852596368781132,,-0.2762651961027877,0.0810342077151524,False,False,False,False,False,False,True,True,,1062_057m50x51y59_37
+1062,58.45816033922011,-49.47519934737184,22.044940015032697,A,TIER_P,True,tierP_top15,,,,,,,0.0239216580288008,,-0.0303266141563476,-0.1153317893864454,False,False,False,False,False,False,True,True,,1062_057m50x51y61_38
+1062,58.253703959066144,-49.4399455769836,21.434471525516543,A,TIER_P,True,tierP_top15,,,,,,,0.8445089387559825,,-0.0756117626891992,-0.5629807423025177,False,False,False,False,False,False,True,True,,1062_057m50x52y59_39
+1062,58.63890004978415,-49.28981478800535,21.902646662295425,A,TIER_P,True,tierP_top15,,,,,,,0.0216109392638301,,-0.3548506455116751,0.0788191377317808,False,False,False,False,False,False,True,True,,1062_057m50x54y62_40
+1084,265.2714417268499,73.16830850254345,21.70706585383673,A,TIER_P,True,tierP_top15,,,,,,,,0.4332017128100105,-0.1437827641883977,-0.4293928270844134,False,False,False,False,False,False,True,True,,1084_261p72x33y67_0
+1084,264.3081786940978,73.22632095101523,22.040381466817173,A,TIER_P,True,tierP_top15,,,,,,,,0.4595166686517835,-0.0599942184680841,-0.4037712341951049,False,False,False,False,False,False,True,True,,1084_261p72x68y63_1
+1084,263.8979768498777,73.22800703796639,21.866586491233903,A,TIER_P,True,tierP_top15,,,,,,,,0.1615358185236814,-0.1227276499293843,-0.4091477746293535,False,False,False,False,False,True,True,False,skydex<2as,1084_261p72x68y61_2
+1084,264.1714724290231,73.19449577504145,21.92929444769318,A,TIER_P,True,tierP_top15,,,,,,,,0.2171251461155066,-0.1909043611389229,-0.4248954372845048,False,False,False,False,False,True,True,False,skydex<2as,1084_261p72x68y63_3
+1084,264.4004053088283,73.28749148716501,21.95794369428917,A,TIER_P,True,tierP_top15,,,,,,,,0.7296790073951342,-0.004625177524872,-0.3936141421367978,False,False,False,False,False,True,True,False,skydex<2as,1084_261p72x69y63_4
+1084,263.9208105829004,73.34989668522861,22.052039936358767,A,TIER_P,True,tierP_top15,,,,,,,,0.1886899749426263,-0.1719853496968255,-0.4767095167097679,False,False,False,False,False,False,True,True,,1084_261p72x70y61_5
+1084,263.6538023562753,73.30896713071223,22.01828174005092,A,TIER_P,True,tierP_top15,,,,,,,,0.1437440399733951,-0.2394164655632771,-0.4549859917151799,False,False,False,False,False,False,True,True,,1084_261p72x69y60_6
+1084,264.28686138287327,73.23001290839346,22.24518005509919,A,TIER_P,True,tierP_top15,,,,,,,,0.0820985354763443,-0.1287147481208812,-0.4133346956867001,False,False,False,False,False,False,True,True,,1084_261p72x68y63_7
+1084,263.4868836417497,73.07787454064503,21.94301460754354,A,TIER_P,True,tierP_top15,,,,,,,,0.3629470974402906,-0.0967263264915843,-0.4286797685900296,False,False,False,False,False,False,True,True,,1084_261p72x66y60_8
+1084,263.7553342338189,73.09128064968824,22.15024845645412,A,TIER_P,True,tierP_top15,,,,,,,,0.0430723761171449,-0.1366545445186986,-0.402468904131311,False,False,False,False,False,False,False,False,pixel_fail,1084_261p72x66y61_9
+1084,263.67827710421466,73.19322966847551,22.213024576169367,A,TIER_P,True,tierP_top15,,,,,,,,0.148490360774403,-0.211988282323098,-0.4461512776571155,False,False,False,False,False,False,True,True,,1084_261p72x67y61_10
+1084,264.780211909408,73.18691798129488,22.164400529406905,A,TIER_P,True,tierP_top15,,,,,,,,0.196461716179737,-0.1746927857264353,-0.4420208673544401,False,False,False,False,False,False,True,True,,1084_261p72x68y65_11
+1084,263.86097878618034,73.15700145830138,21.92944698609912,A,TIER_P,True,tierP_top15,,,,,,,,0.2100204325835122,-0.1801026578417364,-0.4327381344058452,False,False,False,False,False,False,True,True,,1084_261p72x67y61_12
+1084,264.4792275494289,73.14966183916223,22.10440065018397,A,TIER_P,True,tierP_top15,,,,,,,,0.1356614641796802,-0.1706041944107568,-0.4213123551922777,False,False,False,False,False,False,False,False,pixel_fail,1084_261p72x67y64_13
+1084,265.27161896429953,73.05402902098949,22.08175589237279,A,TIER_P,True,tierP_top15,,,,,,,,0.3097906585603489,-0.2324354931407057,-0.4513413746515766,False,False,False,False,False,False,True,True,,1084_261p72x66y67_14
+
+
+### visual_verdicts.csv
+cid,prog,ra,dec,pixel_group,gaia_tier,claimed_automated,visual,cutout
+1049_149p03x31y40_15,1049,150.20570998720552,2.170791384935337,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1049_149p03x31y40_15.png
+1049_149p03x41y70_16,1049,150.31846083121044,2.2447805032271884,tierP_top15,TIER_P,False,automated_fail_not_viewed,work/muse_halogiants/cutouts/1049_149p03x41y70_16.png
+1049_149p03x43y68_17,1049,150.15970703024195,2.405594756311665,tierP_top15,TIER_P,False,automated_fail_not_viewed,work/muse_halogiants/cutouts/1049_149p03x43y68_17.png
+1049_149p03x39y65_18,1049,149.96439201015008,2.136159226060488,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1049_149p03x39y65_18.png
+1049_149p03x30y38_19,1049,150.33500368292582,2.068879040838985,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1049_149p03x30y38_19.png
+1049_149p03x31y39_20,1049,150.22790445739724,2.159458438092172,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1049_149p03x31y39_20.png
+1049_149p03x40y72_21,1049,150.48003041119023,2.200213347996315,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1049_149p03x40y72_21.png
+1049_149p03x32y40_22,1049,150.13754329880408,2.2286520372725183,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1049_149p03x32y40_22.png
+1049_149p03x34y39_23,1049,150.0064471521948,2.110493240232949,tierP_top15,TIER_P,False,automated_fail_not_viewed,work/muse_halogiants/cutouts/1049_149p03x34y39_23.png
+1049_149p03x42y73_24,1049,150.5386876533693,2.3654062817282897,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1049_149p03x42y73_24.png
+1049_149p03x39y68_25,1049,150.19495942073908,2.1107402036203022,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1049_149p03x39y68_25.png
+1049_149p03x35y66_26,1049,150.0554136852307,1.8684667664785604,tierP_top15,TIER_P,False,automated_fail_not_viewed,work/muse_halogiants/cutouts/1049_149p03x35y66_26.png
+1062_057m50x53y68_27,1062,59.31950349424261,-49.32234770983053,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_057m50x53y68_27.png
+1062_057m50x48y63_28,1062,58.77855152642756,-49.72606012799823,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_057m50x48y63_28.png
+1062_057m50x48y64_29,1062,58.83375865271165,-49.73139867978139,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_057m50x48y64_29.png
+1062_061m50x51y33_30,1062,59.4489783547774,-49.521331436747,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_061m50x51y33_30.png
+1062_061m50x51y33_31,1062,59.471449565881365,-49.49262820561402,tierP_top15,TIER_P,False,automated_fail_not_viewed,work/muse_halogiants/cutouts/1062_061m50x51y33_31.png
+1062_057m50x50y64_32,1062,58.85288694386088,-49.56380466449252,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_057m50x50y64_32.png
+1062_057m50x48y65_33,1062,58.93964071085323,-49.732747625868456,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_057m50x48y65_33.png
+1062_061m50x54y33_34,1062,59.47098425841429,-49.30973112327453,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_061m50x54y33_34.png
+1062_057m50x52y59_35,1062,58.28993376625895,-49.448093138779534,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_057m50x52y59_35.png
+1062_057m50x54y67_36,1062,59.18398132119417,-49.25643127434701,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_057m50x54y67_36.png
+1062_057m50x51y59_37,1062,58.29268226791345,-49.50777803848079,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_057m50x51y59_37.png
+1062_057m50x51y61_38,1062,58.45816033922011,-49.47519934737184,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_057m50x51y61_38.png
+1062_057m50x52y59_39,1062,58.253703959066144,-49.4399455769836,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_057m50x52y59_39.png
+1062_057m50x54y62_40,1062,58.63890004978415,-49.28981478800535,tierP_top15,TIER_P,True,FAIL_visual_no_source_at_cross_automated_growth_spurious,work/muse_halogiants/cutouts/1062_057m50x54y62_40.png
+1084_261p72x33y67_0,1084,265.2714417268499,73.16830850254345,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1084_261p72x33y67_0.png
+1084_261p72x68y63_1,1084,264.3081786940978,73.22632095101523,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1084_261p72x68y63_1.png
+1084_261p72x68y61_2,1084,263.8979768498777,73.22800703796639,tierP_top15,TIER_P,False,automated_pass_not_claimed_skydex_lt2as_not_viewed_as_candidate,work/muse_halogiants/cutouts/1084_261p72x68y61_2.png
+1084_261p72x68y63_3,1084,264.1714724290231,73.19449577504145,tierP_top15,TIER_P,False,automated_pass_not_claimed_skydex_lt2as_not_viewed_as_candidate,work/muse_halogiants/cutouts/1084_261p72x68y63_3.png
+1084_261p72x69y63_4,1084,264.4004053088283,73.28749148716501,tierP_top15,TIER_P,False,automated_pass_not_claimed_skydex_lt2as_not_viewed_as_candidate,work/muse_halogiants/cutouts/1084_261p72x69y63_4.png
+1084_261p72x70y61_5,1084,263.9208105829004,73.34989668522861,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1084_261p72x70y61_5.png
+1084_261p72x69y60_6,1084,263.6538023562753,73.30896713071223,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1084_261p72x69y60_6.png
+1084_261p72x68y63_7,1084,264.28686138287327,73.23001290839346,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1084_261p72x68y63_7.png
+1084_261p72x66y60_8,1084,263.4868836417497,73.07787454064503,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1084_261p72x66y60_8.png
+1084_261p72x66y61_9,1084,263.7553342338189,73.09128064968824,tierP_top15,TIER_P,False,automated_fail_not_viewed,work/muse_halogiants/cutouts/1084_261p72x66y61_9.png
+1084_261p72x67y61_10,1084,263.67827710421466,73.19322966847551,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1084_261p72x67y61_10.png
+1084_261p72x68y65_11,1084,264.780211909408,73.18691798129488,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1084_261p72x68y65_11.png
+1084_261p72x67y61_12,1084,263.86097878618034,73.15700145830138,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1084_261p72x67y61_12.png
+1084_261p72x67y64_13,1084,264.4792275494289,73.14966183916223,tierP_top15,TIER_P,False,automated_fail_not_viewed,work/muse_halogiants/cutouts/1084_261p72x67y64_13.png
+1084_261p72x66y67_14,1084,265.27161896429953,73.05402902098949,tierP_top15,TIER_P,True,PASS_visual_point_at_cross_all_checked_filters,work/muse_halogiants/cutouts/1084_261p72x66y67_14.png
+
+
+### final_claims.csv (claimed_final = automated claimed AND visual PASS)
+prog,ra,dec,m_f158,_tier,gaia_tier,tierP_eligible,pixel_group,gaia_G,gaia_bp_rp,gaia_MG,gaia_plx,gaia_plxsn,gaia_pm_tot,c_f062,c_f087,c_f106,c_f184c,cid,visual,claimed_final
+1049,150.20570998720552,2.170791384935337,19.650664868738183,A,TIER_P,True,tierP_top15,20.545925,2.687252000000001,10.300441670468476,0.8931066726078848,0.6840311233045041,14.17277218818024,1.827400166451202,,,,1049_149p03x31y40_15,PASS_visual_point_at_cross_all_checked_filters,True
+1049,150.31846083121044,2.2447805032271884,19.548245249657484,A,TIER_P,True,tierP_top15,20.996376,2.1204210000000003,,,,,2.321904919456216,,,,1049_149p03x41y70_16,automated_fail_not_viewed,False
+1049,150.15970703024195,2.405594756311665,19.550351173060573,A,TIER_P,True,tierP_top15,20.567953,1.9274139999999989,11.327950193560609,1.4190556876817444,1.0522617569187904,12.803639765911528,1.4941512044764984,,,,1049_149p03x43y68_17,automated_fail_not_viewed,False
+1049,149.96439201015008,2.136159226060488,19.573995437061768,A,TIER_P,True,tierP_top15,20.604832,1.849450000000001,,,,,1.8532827696595893,,,,1049_149p03x39y65_18,PASS_visual_point_at_cross_all_checked_filters,True
+1049,150.33500368292582,2.068879040838985,19.72555990027923,A,TIER_P,True,tierP_top15,20.876564,1.6304490000000025,,,,,2.192022230333535,,,,1049_149p03x30y38_19,PASS_visual_point_at_cross_all_checked_filters,True
+1049,150.22790445739724,2.159458438092172,19.78810103061116,A,TIER_P,True,tierP_top15,20.618319,1.76858,12.830530746889282,2.7697613415070834,1.7220247991116593,13.5570956787383,1.7450562754795769,,,,1049_149p03x31y39_20,PASS_visual_point_at_cross_all_checked_filters,True
+1049,150.48003041119023,2.200213347996315,19.55337325252659,A,TIER_P,True,tierP_top15,20.702066,1.7478979999999993,9.864039555449024,0.6798212114291353,0.6073851833276944,6.362947236325513,1.948013967710736,,,,1049_149p03x40y72_21,PASS_visual_point_at_cross_all_checked_filters,True
+1049,150.13754329880408,2.2286520372725183,19.8020555759134,A,TIER_P,True,tierP_top15,20.41651,2.047437000000002,,-1.0007742408537232,-0.8400509120668875,12.21478467446412,1.4713012613520533,,,,1049_149p03x32y40_22,PASS_visual_point_at_cross_all_checked_filters,True
+1049,150.0064471521948,2.110493240232949,19.88128191323141,A,TIER_P,True,tierP_top15,20.339052,1.5806590000000007,8.00100862688165,0.3407150561287065,0.3187540496241792,25.84733145002249,1.2561723584122717,,,,1049_149p03x34y39_23,automated_fail_not_viewed,False
+1049,150.5386876533693,2.3654062817282897,19.60194124276153,A,TIER_P,True,tierP_top15,20.022497,1.7155819999999975,10.771760332213612,1.4120584252861414,2.395728899686806,3.9901921146470873,1.0702868763398818,,,,1049_149p03x42y73_24,PASS_visual_point_at_cross_all_checked_filters,True
+1049,150.19495942073908,2.1107402036203022,19.62608914182443,A,TIER_P,True,tierP_top15,19.712238,1.6212860000000011,4.552563402566342,0.0929105606000755,0.1915114156276731,7.886458975142546,0.6518169239497595,,,,1049_149p03x39y68_25,PASS_visual_point_at_cross_all_checked_filters,True
+1049,150.0554136852307,1.8684667664785604,19.640115488381515,A,TIER_P,True,tierP_top15,21.040941,0.9467600000000012,,,,,2.232851427270706,,,,1049_149p03x35y66_26,automated_fail_not_viewed,False
+1062,59.31950349424261,-49.32234770983053,22.230597272889,A,TIER_P,True,tierP_top15,,,,,,,0.4687155578181787,,0.1893391326291507,-0.0232287581228298,1062_057m50x53y68_27,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,58.77855152642756,-49.72606012799823,21.86802874369117,A,TIER_P,True,tierP_top15,,,,,,,0.1797501841976725,,0.0269693767154919,0.0077273568946587,1062_057m50x48y63_28,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,58.83375865271165,-49.73139867978139,21.964926219142484,A,TIER_P,True,tierP_top15,,,,,,,0.1169309864371968,,0.0115572053965991,0.1160113922386756,1062_057m50x48y64_29,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,59.4489783547774,-49.521331436747,21.998198483562327,A,TIER_P,True,tierP_top15,,,,,,,0.0862500545923907,,-0.1332193961211203,0.1506663328963782,1062_061m50x51y33_30,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,59.471449565881365,-49.49262820561402,22.029427134733616,A,TIER_P,True,tierP_top15,,,,,,,0.0157822590327576,,-0.1093432864256342,0.170982621538954,1062_061m50x51y33_31,automated_fail_not_viewed,False
+1062,58.85288694386088,-49.56380466449252,21.53689116757918,A,TIER_P,True,tierP_top15,,,,,,,0.4424913641107899,,-0.1170447786624926,-0.3061793908271539,1062_057m50x50y64_32,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,58.93964071085323,-49.732747625868456,22.057625549444825,A,TIER_P,True,tierP_top15,,,,,,,0.1698711911235584,,-0.2303932541124638,0.1021022462820795,1062_057m50x48y65_33,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,59.47098425841429,-49.30973112327453,21.826132063321744,A,TIER_P,True,tierP_top15,,,,,,,0.3397866009701431,,-0.113636363949201,-0.563253319654109,1062_061m50x54y33_34,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,58.28993376625895,-49.448093138779534,21.66082059293809,A,TIER_P,True,tierP_top15,,,,,,,0.3556959454329593,,-0.0435962488320775,0.1669228414739549,1062_057m50x52y59_35,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,59.18398132119417,-49.25643127434701,21.944688480733937,A,TIER_P,True,tierP_top15,,,,,,,0.043119420326807,,-0.3200398812269043,-0.0829141563629889,1062_057m50x54y67_36,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,58.29268226791345,-49.50777803848079,21.53602760098642,A,TIER_P,True,tierP_top15,,,,,,,0.852596368781132,,-0.2762651961027877,0.0810342077151524,1062_057m50x51y59_37,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,58.45816033922011,-49.47519934737184,22.044940015032697,A,TIER_P,True,tierP_top15,,,,,,,0.0239216580288008,,-0.0303266141563476,-0.1153317893864454,1062_057m50x51y61_38,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,58.253703959066144,-49.4399455769836,21.434471525516543,A,TIER_P,True,tierP_top15,,,,,,,0.8445089387559825,,-0.0756117626891992,-0.5629807423025177,1062_057m50x52y59_39,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1062,58.63890004978415,-49.28981478800535,21.902646662295425,A,TIER_P,True,tierP_top15,,,,,,,0.0216109392638301,,-0.3548506455116751,0.0788191377317808,1062_057m50x54y62_40,FAIL_visual_no_source_at_cross_automated_growth_spurious,False
+1084,265.2714417268499,73.16830850254345,21.70706585383673,A,TIER_P,True,tierP_top15,,,,,,,,0.4332017128100105,-0.1437827641883977,-0.4293928270844134,1084_261p72x33y67_0,PASS_visual_point_at_cross_all_checked_filters,True
+1084,264.3081786940978,73.22632095101523,22.040381466817173,A,TIER_P,True,tierP_top15,,,,,,,,0.4595166686517835,-0.0599942184680841,-0.4037712341951049,1084_261p72x68y63_1,PASS_visual_point_at_cross_all_checked_filters,True
+1084,263.8979768498777,73.22800703796639,21.866586491233903,A,TIER_P,True,tierP_top15,,,,,,,,0.1615358185236814,-0.1227276499293843,-0.4091477746293535,1084_261p72x68y61_2,automated_pass_not_claimed_skydex_lt2as_not_viewed_as_candidate,False
+1084,264.1714724290231,73.19449577504145,21.92929444769318,A,TIER_P,True,tierP_top15,,,,,,,,0.2171251461155066,-0.1909043611389229,-0.4248954372845048,1084_261p72x68y63_3,automated_pass_not_claimed_skydex_lt2as_not_viewed_as_candidate,False
+1084,264.4004053088283,73.28749148716501,21.95794369428917,A,TIER_P,True,tierP_top15,,,,,,,,0.7296790073951342,-0.004625177524872,-0.3936141421367978,1084_261p72x69y63_4,automated_pass_not_claimed_skydex_lt2as_not_viewed_as_candidate,False
+1084,263.9208105829004,73.34989668522861,22.052039936358767,A,TIER_P,True,tierP_top15,,,,,,,,0.1886899749426263,-0.1719853496968255,-0.4767095167097679,1084_261p72x70y61_5,PASS_visual_point_at_cross_all_checked_filters,True
+1084,263.6538023562753,73.30896713071223,22.01828174005092,A,TIER_P,True,tierP_top15,,,,,,,,0.1437440399733951,-0.2394164655632771,-0.4549859917151799,1084_261p72x69y60_6,PASS_visual_point_at_cross_all_checked_filters,True
+1084,264.28686138287327,73.23001290839346,22.24518005509919,A,TIER_P,True,tierP_top15,,,,,,,,0.0820985354763443,-0.1287147481208812,-0.4133346956867001,1084_261p72x68y63_7,PASS_visual_point_at_cross_all_checked_filters,True
+1084,263.4868836417497,73.07787454064503,21.94301460754354,A,TIER_P,True,tierP_top15,,,,,,,,0.3629470974402906,-0.0967263264915843,-0.4286797685900296,1084_261p72x66y60_8,PASS_visual_point_at_cross_all_checked_filters,True
+1084,263.7553342338189,73.09128064968824,22.15024845645412,A,TIER_P,True,tierP_top15,,,,,,,,0.0430723761171449,-0.1366545445186986,-0.402468904131311,1084_261p72x66y61_9,automated_fail_not_viewed,False
+1084,263.67827710421466,73.19322966847551,22.213024576169367,A,TIER_P,True,tierP_top15,,,,,,,,0.148490360774403,-0.211988282323098,-0.4461512776571155,1084_261p72x67y61_10,PASS_visual_point_at_cross_all_checked_filters,True
+1084,264.780211909408,73.18691798129488,22.164400529406905,A,TIER_P,True,tierP_top15,,,,,,,,0.196461716179737,-0.1746927857264353,-0.4420208673544401,1084_261p72x68y65_11,PASS_visual_point_at_cross_all_checked_filters,True
+1084,263.86097878618034,73.15700145830138,21.92944698609912,A,TIER_P,True,tierP_top15,,,,,,,,0.2100204325835122,-0.1801026578417364,-0.4327381344058452,1084_261p72x67y61_12,PASS_visual_point_at_cross_all_checked_filters,True
+1084,264.4792275494289,73.14966183916223,22.10440065018397,A,TIER_P,True,tierP_top15,,,,,,,,0.1356614641796802,-0.1706041944107568,-0.4213123551922777,1084_261p72x67y64_13,automated_fail_not_viewed,False
+1084,265.27161896429953,73.05402902098949,22.08175589237279,A,TIER_P,True,tierP_top15,,,,,,,,0.3097906585603489,-0.2324354931407057,-0.4513413746515766,1084_261p72x66y67_14,PASS_visual_point_at_cross_all_checked_filters,True
+
+
+### skydex_pixelset.txt (match.py 10arcsec, 45 queries)
+skydex commit: 718a119bd1ae6ff779cee92c5c9772e2f1e1f85c 2026-12-13T13:57:12Z
+45 query position(s), radius 10.0 arcsec: 7 match(es) in 2 Skydex finding(s)
+query  sep_arcsec                                         finding_id origin label                                 kind                 discoverer       date reported_to                                                                                                            source_file
+   32        0.01 roman-commissioning-grism-emission-line-candidates  table   613      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+   32        8.79 roman-commissioning-grism-emission-line-candidates  table    27      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+   33        0.02 roman-commissioning-grism-emission-line-candidates  table   651      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+   34        0.01 roman-commissioning-grism-emission-line-candidates  table   667      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+   34        4.66 roman-commissioning-grism-emission-line-candidates  table  1194      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+   34        4.90 roman-commissioning-grism-emission-line-candidates  table   526      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+    6        4.17  roman-commissioning-close-quasar-pair-search-null  table  2108 close-quasar-pair-search-null-result @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet findings/followups/roman-commissioning-close-quasar-pair-search-null/code/controls-corrected/galaxy_control_sample.csv
+
+
+### skydex_unique.txt (match.py 10arcsec, unique pixel set)
+skydex commit: 718a119bd1ae6ff779cee92c5c9772e2f1e1f85c 2026-12-13T13:57:12Z
+41 query position(s), radius 10.0 arcsec: 7 match(es) in 2 Skydex finding(s)
+query  sep_arcsec                                         finding_id origin label                                 kind                 discoverer       date reported_to                                                                                                            source_file
+    2        0.01 roman-commissioning-grism-emission-line-candidates  table   613      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+    2        8.79 roman-commissioning-grism-emission-line-candidates  table    27      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+   21        4.17  roman-commissioning-close-quasar-pair-search-null  table  2108 close-quasar-pair-search-null-result @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet findings/followups/roman-commissioning-close-quasar-pair-search-null/code/controls-corrected/galaxy_control_sample.csv
+    3        0.02 roman-commissioning-grism-emission-line-candidates  table   651      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+    4        0.01 roman-commissioning-grism-emission-line-candidates  table   667      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+    4        4.66 roman-commissioning-grism-emission-line-candidates  table  1194      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+    4        4.90 roman-commissioning-grism-emission-line-candidates  table   526      emission-line-galaxy-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                             findings/code/roman-commissioning-grism-emission-line-candidates/candidates_all_merged.csv
+
+
+### gaia_tier_counts.csv
+prog,_tier,gaia_tier,n
+1049,A,FLAGGED_BRIGHT,486
+1049,A,REFUTED,9
+1049,A,TIER_P,4691
+1049,B,TIER_P,4181
+1062,A,FLAGGED_BRIGHT,3
+1062,A,TIER_P,390
+1062,B,TIER_P,6293
+1084,A,TIER_P,243
+1084,B,TIER_P,1439
+
+
+### dedupe_counts.csv
+prog,n,metalpoor,bc_point,bc_prim,carbon,wdseq
+1049,9367,0,0,0,98,36
+1062,6686,0,0,0,2,422
+1084,1682,1,0,0,1,10
+
+
+### pixel_verdicts.csv
+cid,prog,cell,ra,dec,x,y,pixel_group,gaia_tier,tier,visit_f062,present_f062,growth_f062,growth_star_f062,centoff_f062,pointlike_f062,nospike_f062,noneighb_f062,visit_f158,present_f158,growth_f158,growth_star_f158,centoff_f158,pointlike_f158,nospike_f158,noneighb_f158,cutout,pixel_pass,visit_f184,present_f184,growth_f184,growth_star_f184,centoff_f184,nospike_f184,noneighb_f184,visit_f087,present_f087,growth_f087,growth_star_f087,centoff_f087,pointlike_f087,nospike_f087,noneighb_f087
+1049_149p03x30y38_19,1049,149p03x30y38,150.33500368292582,2.068879040838985,1077.9219,3152.46,tierP_top15,TIER_P,A,02002001001001,True,1.1537408692671496,1.1307342814950736,0.027526050477717633,True,True,True,02002001002001,True,1.2810796880968869,1.2368219002635645,0.017569306079616463,True,True,True,work/muse_halogiants/cutouts/1049_149p03x30y38_19.png,True,,,,,,,,,,,,,,,
+1049_149p03x31y39_20,1049,149p03x31y39,150.22790445739724,2.159458438092172,3296.0183,4277.903,tierP_top15,TIER_P,A,01001001001002,True,1.1321351950846967,1.1144211162865187,0.016927041081329232,True,True,True,02002001002001,True,1.2899474070953134,1.2593386091526604,0.012970084377200791,True,True,True,work/muse_halogiants/cutouts/1049_149p03x31y39_20.png,True,,,,,,,,,,,,,,,
+1049_149p03x31y40_15,1049,149p03x31y40,150.20570998720552,2.170791384935337,4749.582,218.72998,tierP_top15,TIER_P,A,01001001001001,True,1.141846799425964,1.1186364838882141,0.030377800948297968,True,True,True,02002001002001,True,1.298535398841479,1.2475713413281377,0.024996902807497386,True,True,True,work/muse_halogiants/cutouts/1049_149p03x31y40_15.png,True,,,,,,,,,,,,,,,
+1049_149p03x32y40_22,1049,149p03x32y40,150.13754329880408,2.2286520372725183,4415.362,4003.6536,tierP_top15,TIER_P,A,01001001001002,True,1.1513415935560216,1.1131445503282131,0.03281488896595184,True,True,True,02002001002001,True,1.3152497990328686,1.278583253457474,0.034391596755029535,True,True,True,work/muse_halogiants/cutouts/1049_149p03x32y40_22.png,True,,,,,,,,,,,,,,,
+1049_149p03x34y39_23,1049,149p03x34y39,150.0064471521948,2.110493240232949,3386.2522,1059.5057,tierP_top15,TIER_P,A,01001001001001,True,1.1447899237288286,1.1047861850283875,0.03603840642174095,True,True,True,02002001002002,True,1.2780347772084752,2.469416778374669,0.027591205667091202,False,True,True,work/muse_halogiants/cutouts/1049_149p03x34y39_23.png,False,,,,,,,,,,,,,,,
+1049_149p03x35y66_26,1049,149p03x35y66,150.0554136852307,1.8684667664785604,4834.5146,4412.316,tierP_top15,TIER_P,A,01001001001001,True,7.058233793440546,-1.503715495941453,0.12173916110913101,False,True,True,02002001002002,True,1.2955891454324022,1.4756284970050295,0.027904206298306106,True,True,True,work/muse_halogiants/cutouts/1049_149p03x35y66_26.png,False,,,,,,,,,,,,,,,
+1049_149p03x39y65_18,1049,149p03x39y65,149.96439201015008,2.136159226060488,3658.8594,2738.1057,tierP_top15,TIER_P,A,01001001001001,True,1.1372974467108476,1.145372981998835,0.012156032040290036,True,True,True,01001001002002,True,1.2791510728138802,1.4103826717217673,0.005357245841751737,True,True,True,work/muse_halogiants/cutouts/1049_149p03x39y65_18.png,True,,,,,,,,,,,,,,,
+1049_149p03x39y68_25,1049,149p03x39y68,150.19495942073908,2.1107402036203022,4350.5425,1085.6274,tierP_top15,TIER_P,A,01001001001001,True,1.151129735934191,1.1208535088309397,0.041501181978046454,True,True,True,01001001002002,True,1.2898214598020818,1.2274391642292817,0.029925171460981042,True,True,True,work/muse_halogiants/cutouts/1049_149p03x39y68_25.png,True,,,,,,,,,,,,,,,
+1049_149p03x40y72_21,1049,149p03x40y72,150.48003041119023,2.200213347996315,3803.0967,2163.4126,tierP_top15,TIER_P,A,01001001001002,True,1.1353412765084034,1.7621911076854524,0.010912269086089258,True,True,True,01001001002001,True,1.2968863346575763,2.02619679299358,0.02289001076457096,True,True,True,work/muse_halogiants/cutouts/1049_149p03x40y72_21.png,True,,,,,,,,,,,,,,,
+1049_149p03x41y70_16,1049,149p03x41y70,150.31846083121044,2.2447805032271884,2822.9497,270.94617,tierP_top15,TIER_P,A,02002001001002,True,1.1327633887500819,0.8655568235869449,0.00937492245888054,False,True,True,02002001002001,True,1.2945931962623345,1.4253007040594168,0.004118627232836593,True,True,True,work/muse_halogiants/cutouts/1049_149p03x41y70_16.png,False,,,,,,,,,,,,,,,
+1049_149p03x42y73_24,1049,149p03x42y73,150.5386876533693,2.3654062817282897,2826.8003,3386.4492,tierP_top15,TIER_P,A,01001001001002,True,1.145977688185873,1.205442219298031,0.012687152250784529,True,True,True,02002001002001,True,1.3057831055575444,1.4079512954658693,0.02379354184823166,True,True,True,work/muse_halogiants/cutouts/1049_149p03x42y73_24.png,True,,,,,,,,,,,,,,,
+1049_149p03x43y68_17,1049,149p03x43y68,150.15970703024195,2.405594756311665,2020.4926,1191.0491,tierP_top15,TIER_P,A,01001001001002,True,1.208390322763847,,0.01716345925475722,False,True,True,01001001002001,True,1.3602632200959202,,0.0200399973179817,False,True,True,work/muse_halogiants/cutouts/1049_149p03x43y68_17.png,False,,,,,,,,,,,,,,,
+1062_057m50x48y63_28,1062,057m50x48y63,58.77855152642756,-49.72606012799823,3816.959,2069.203,tierP_top15,TIER_P,A,02002001001001,True,1.0045751103619764,1.14272244553364,0.045816979481345985,True,True,True,02002001005001,True,1.005864076360105,1.3674965142977678,0.045083613568412007,True,True,True,work/muse_halogiants/cutouts/1062_057m50x48y63_28.png,True,02002001006002,True,1.0122745753764246,1.5527549728060728,0.07181893613679746,True,True,,,,,,,,
+1062_057m50x48y64_29,1062,057m50x48y64,58.83375865271165,-49.73139867978139,1345.8901,1672.0812,tierP_top15,TIER_P,A,02001001001001,True,1.004287864487752,1.0898113588781249,0.031747388371164385,True,True,True,02001001005001,True,1.0056443912661155,1.3123086806446649,0.031228255826630965,True,True,True,work/muse_halogiants/cutouts/1062_057m50x48y64_29.png,True,02001001006002,True,1.007014252808027,1.1661246899182085,0.06251412130253581,True,True,,,,,,,,
+1062_057m50x48y65_33,1062,057m50x48y65,58.93964071085323,-49.732747625868456,1024.0612,1487.4877,tierP_top15,TIER_P,A,01001001001001,True,1.0087585052622339,1.167029748350275,0.043307078104477315,True,True,True,01001001005001,True,1.0105544112646645,1.3236256684089294,0.051229989895671006,True,True,True,work/muse_halogiants/cutouts/1062_057m50x48y65_33.png,True,01001001006002,True,1.0155727637825727,1.661450379458899,0.07701634956639089,True,True,,,,,,,,
+1062_057m50x50y64_32,1062,057m50x50y64,58.85288694386088,-49.56380466449252,2385.628,3024.2935,tierP_top15,TIER_P,A,02001001001001,True,1.0012180423861397,1.125807132062429,0.004504934333975017,True,True,True,02001001005001,True,1.0032328004052704,1.3194547449718868,0.049156873852479424,True,True,True,work/muse_halogiants/cutouts/1062_057m50x50y64_32.png,True,02001001006002,True,1.0120553477053538,1.357884629042454,0.06998761675379282,True,True,,,,,,,,
+1062_057m50x51y59_37,1062,057m50x51y59,58.29268226791345,-49.50777803848079,2650.8474,2302.1929,tierP_top15,TIER_P,A,01001001001001,True,1.008016554879644,1.1065740943605684,0.037276009239421495,True,True,True,01001001005001,True,1.0016354754647419,1.0001414962981074,0.011218168490554082,True,True,True,work/muse_halogiants/cutouts/1062_057m50x51y59_37.png,True,01001001006002,True,1.0019236915469982,1.5384037869108327,0.016925165759181453,True,True,,,,,,,,
+1062_057m50x51y61_38,1062,057m50x51y61,58.45816033922011,-49.47519934737184,118.03346,4331.5996,tierP_top15,TIER_P,A,01002001001001,True,0.9998222003296285,0.9982503569288953,0.03481487640026599,True,True,True,01002001005001,True,1.0005595871057447,1.3268826306807253,0.015644749470334153,True,True,True,work/muse_halogiants/cutouts/1062_057m50x51y61_38.png,True,01002001006002,True,1.0005361774267252,1.551766284934231,0.011736931719222207,True,True,,,,,,,,
+1062_057m50x52y59_35,1062,057m50x52y59,58.28993376625895,-49.448093138779534,2586.8328,1410.3367,tierP_top15,TIER_P,A,01002001001001,True,1.0028361145586528,1.138477239591457,0.018784810154310095,True,True,True,01002001005001,True,1.0019770022980157,1.3317253187535851,0.022114461089719203,True,True,True,work/muse_halogiants/cutouts/1062_057m50x52y59_35.png,True,01002001006002,True,1.0037142621472614,1.1638788593253977,0.04224240073701705,True,True,,,,,,,,
+1062_057m50x52y59_39,1062,057m50x52y59,58.253703959066144,-49.4399455769836,1051.9811,1964.0511,tierP_top15,TIER_P,A,02001001001001,True,1.0058568339636818,1.136085977513391,0.02347209284470242,True,True,True,02001001005001,True,1.003627733868927,0.9998973588561444,0.010633369621438576,True,True,True,work/muse_halogiants/cutouts/1062_057m50x52y59_39.png,True,02001001006002,True,1.0028054884260462,1.4466300715073888,0.011602046559853491,True,True,,,,,,,,
+1062_057m50x53y68_27,1062,057m50x53y68,59.31950349424261,-49.32234770983053,3427.9019,3949.9338,tierP_top15,TIER_P,A,01001001001002,True,0.9993097308072502,1.09967760697771,0.04209640793907525,True,True,True,01001001005002,True,0.9986929285941846,1.311026445666924,0.04203577674384193,True,True,True,work/muse_halogiants/cutouts/1062_057m50x53y68_27.png,True,01001001006001,True,1.0033552450991419,1.4618364314083847,0.031447514238547476,True,True,,,,,,,,
+1062_057m50x54y62_40,1062,057m50x54y62,58.63890004978415,-49.28981478800535,3225.8823,1935.3578,tierP_top15,TIER_P,A,02002001001001,True,1.0020965584387822,0.999961585808596,0.038258044995300916,True,True,True,02002001005001,True,1.0031601628036708,0.9997320354145752,0.016656884520742633,True,True,True,work/muse_halogiants/cutouts/1062_057m50x54y62_40.png,True,02002001006002,True,1.0014686831896522,1.4320809288876133,0.011956135893640628,True,True,,,,,,,,
+1062_057m50x54y67_36,1062,057m50x54y67,59.18398132119417,-49.25643127434701,2554.6836,3615.7117,tierP_top15,TIER_P,A,02001001001002,True,0.9977255615782573,0.9997936781328229,0.021580443596211238,True,True,True,02001001005002,True,0.998353062405545,0.9998264528310681,0.023412637283255235,True,True,True,work/muse_halogiants/cutouts/1062_057m50x54y67_36.png,True,02001001006001,True,0.9986312703132566,0.999669424730129,0.011197771852075432,True,True,,,,,,,,
+1062_061m50x51y33_30,1062,061m50x51y33,59.4489783547774,-49.521331436747,2740.1382,674.39453,tierP_top15,TIER_P,A,01002001001002,True,1.0039668968865234,1.1406195177785896,0.04046856854807851,True,True,True,01002001005002,True,1.003073939541206,1.314762489711879,0.04491170577737542,True,True,True,work/muse_halogiants/cutouts/1062_061m50x51y33_30.png,True,01002001006001,True,1.0095513079450706,1.4766517909491197,0.0655285477062367,True,True,,,,,,,,
+1062_061m50x51y33_31,1062,061m50x51y33,59.471449565881365,-49.49262820561402,3647.8457,2577.1274,tierP_top15,TIER_P,A,01001001001002,True,1.010049170602409,1.156019829900532,0.06834267472562712,True,True,True,01001001005002,True,1.0066317697741536,2.0607646908493322,0.05160875729652937,False,True,True,work/muse_halogiants/cutouts/1062_061m50x51y33_31.png,False,01001001006001,True,1.0167752989815002,1.494229259824812,0.08421826692258345,True,True,,,,,,,,
+1062_061m50x54y33_34,1062,061m50x54y33,59.47098425841429,-49.30973112327453,3326.8982,147.18506,tierP_top15,TIER_P,A,01001001001002,True,0.9968500132638951,1.1478593348726016,0.04984859024770028,True,True,True,01001001005002,True,0.9980234688146581,1.2964225256105606,0.043280053759446546,True,True,True,work/muse_halogiants/cutouts/1062_061m50x54y33_34.png,True,01001001006001,True,1.0021592750759658,1.494031823674521,0.07143342687796106,True,True,,,,,,,,
+1084_261p72x33y67_0,1084,261p72x33y67,265.2714417268499,73.16830850254345,3178.3872,4708.253,tierP_top15,TIER_P,A,,,,,,,,,02002001001001,True,1.3148802789411835,1.013327539440798,0.019157682841082574,True,True,True,work/muse_halogiants/cutouts/1084_261p72x33y67_0.png,True,06001001002001,True,1.4843044312876796,1.4873478842332724,0.01506242861746768,True,True,08001001001001,True,1.1597800781821819,1.108555088440717,0.02579218307986301,True,True,True
+1084_261p72x66y60_8,1084,261p72x66y60,263.4868836417497,73.07787454064503,1878.1389,1681.278,tierP_top15,TIER_P,A,,,,,,,,,05002001001001,True,1.3007712760525927,1.2522266073480817,0.02100554270913285,True,True,True,work/muse_halogiants/cutouts/1084_261p72x66y60_8.png,True,08001001002001,True,1.4664796914212215,1.4484458682504504,0.014403771248768163,True,True,08001001001001,True,1.1474368611182548,1.1592202243190326,0.02256831964920403,True,True,True
+1084_261p72x66y61_9,1084,261p72x66y61,263.7553342338189,73.09128064968824,2149.6392,2782.1882,tierP_top15,TIER_P,A,,,,,,,,,05002001001001,True,1.2937748033921785,,0.02774275536445439,False,True,True,work/muse_halogiants/cutouts/1084_261p72x66y61_9.png,False,05001001002001,True,1.468197745007508,1.474219912442549,0.013509752027069053,True,True,08001001001001,True,1.1539592641598693,1.173230510630638,0.039534043971150526,True,True,True
+1084_261p72x66y67_14,1084,261p72x66y67,265.27161896429953,73.05402902098949,2354.137,2042.2606,tierP_top15,TIER_P,A,,,,,,,,,02002001001001,True,1.324015594768237,2.1318879194442815,0.01688916938016095,True,True,True,work/muse_halogiants/cutouts/1084_261p72x66y67_14.png,True,08001001002001,True,1.4600249107958105,1.417854150782385,0.00784778361850148,True,True,08001001001001,True,1.147134442208181,1.1616947817654175,0.021374156723101764,True,True,True
+1084_261p72x67y61_10,1084,261p72x67y61,263.67827710421466,73.19322966847551,386.95114,4585.644,tierP_top15,TIER_P,A,,,,,,,,,05002001001001,True,1.3034790957633111,1.0991334629909435,0.011288004306281766,True,True,True,work/muse_halogiants/cutouts/1084_261p72x67y61_10.png,True,05001001002001,True,1.482831254531611,1.4899594643418368,0.017899551486138664,True,True,08001001001001,True,1.1574656507499947,1.0927428548631957,0.017554251636247107,True,True,True
+1084_261p72x67y61_12,1084,261p72x67y61,263.86097878618034,73.15700145830138,3955.2188,2375.709,tierP_top15,TIER_P,A,,,,,,,,,05002001001001,True,1.2981970688276046,1.0991334629909435,0.006192657575365229,True,True,True,work/muse_halogiants/cutouts/1084_261p72x67y61_12.png,True,05001001002001,True,1.473973167159756,1.4899594643418368,0.01623240559986791,True,True,08001001001001,True,1.1536511225793848,1.0927428548631957,0.004688626626322472,True,True,True
+1084_261p72x67y64_13,1084,261p72x67y64,264.4792275494289,73.14966183916223,1297.859,2516.8628,tierP_top15,TIER_P,A,,,,,,,,,05002001001001,True,1.2984941488294401,,0.00801422520409463,False,True,True,work/muse_halogiants/cutouts/1084_261p72x67y64_13.png,False,05001001002001,True,1.4763283186311316,1.4742986351204634,0.00783112847818363,True,True,08001001001001,True,1.1464496022278245,1.1479037883563143,0.012684369317581056,True,True,True
+1084_261p72x68y61_2,1084,261p72x68y61,263.8979768498777,73.22800703796639,4432.8706,2254.476,tierP_top15,TIER_P,A,,,,,,,,,05002001001001,True,1.303518563550746,1.1159239467564201,0.02847568456708483,True,True,True,work/muse_halogiants/cutouts/1084_261p72x68y61_2.png,True,10001001002001,True,1.462784928333405,1.4538035863809586,0.006947557600717842,True,True,08001001001001,True,1.1525893978573183,1.1702857701596967,0.029925406697437568,True,True,True
+1084_261p72x68y63_1,1084,261p72x68y63,264.3081786940978,73.22632095101523,2580.4016,2546.0862,tierP_top15,TIER_P,A,,,,,,,,,02002001001001,True,1.3265415932294602,1.2452465472768812,0.019287017228095553,True,True,True,work/muse_halogiants/cutouts/1084_261p72x68y63_1.png,True,09001001002001,True,1.4891733630465727,1.3568645431440327,0.021159592105316007,True,True,08001001001001,True,1.16091445178558,1.0329506071302994,0.01995359821617319,True,True,True
+1084_261p72x68y63_3,1084,261p72x68y63,264.1714724290231,73.19449577504145,110.07743,324.72375,tierP_top15,TIER_P,A,,,,,,,,,05002001001001,True,1.2994286439444682,1.1494428801743337,0.0069706831204862105,True,True,True,work/muse_halogiants/cutouts/1084_261p72x68y63_3.png,True,10001001002001,True,1.4799981220175806,1.3099940883102392,0.020601853974606454,True,True,08001001001001,True,1.1495217413862948,1.0329506071302994,0.0057607921796457755,True,True,True
+1084_261p72x68y63_7,1084,261p72x68y63,264.28686138287327,73.23001290839346,2164.9272,2765.344,tierP_top15,TIER_P,A,,,,,,,,,02002001001001,True,1.3171314084135595,1.2452465472768812,0.02378952030923512,True,True,True,work/muse_halogiants/cutouts/1084_261p72x68y63_7.png,True,09001001002001,True,1.4752760295769152,1.3568645431440327,0.005240381669840301,True,True,08001001001001,True,1.1546193501951878,1.0329506071302994,0.025022678453710805,True,True,True
+1084_261p72x68y65_11,1084,261p72x68y65,264.780211909408,73.18691798129488,2048.5195,498.51974,tierP_top15,TIER_P,A,,,,,,,,,02002001001001,True,1.324338741421996,1.3330491742624304,0.028370910608039857,True,True,True,work/muse_halogiants/cutouts/1084_261p72x68y65_11.png,True,08001001002001,True,1.4769719087486322,1.1070604176125243,0.02945891730040707,True,True,08001001001001,True,1.164130002654304,1.1504961688525652,0.03417596472260376,True,True,True
+1084_261p72x69y60_6,1084,261p72x69y60,263.6538023562753,73.30896713071223,4390.2993,2537.8892,tierP_top15,TIER_P,A,,,,,,,,,05002001001001,True,1.299405694614356,1.3014989182216945,0.013264240300641801,True,True,True,work/muse_halogiants/cutouts/1084_261p72x69y60_6.png,True,08001001002001,True,1.4739268263356602,1.3561262494578714,0.016456253693929796,True,True,08001001001001,True,1.142700437671772,1.078003133821106,0.010776145946794114,True,True,True
+1084_261p72x69y63_4,1084,261p72x69y63,264.4004053088283,73.28749148716501,4094.8247,1843.9978,tierP_top15,TIER_P,A,,,,,,,,,02002001001001,True,1.3185488500892846,1.1196446146330898,0.011000669590629673,True,True,True,work/muse_halogiants/cutouts/1084_261p72x69y63_4.png,True,10001001002001,True,1.4652880240055077,1.6298364051072145,0.00822203115704623,True,True,08001001001001,True,1.1463659861364521,1.028021310057673,0.015929809538340556,True,True,True
+1084_261p72x70y61_5,1084,261p72x70y61,263.9208105829004,73.34989668522861,4477.0566,649.6383,tierP_top15,TIER_P,A,,,,,,,,,02002001001001,True,1.3186797601594995,1.1312057770050699,0.014537714715934128,True,True,True,work/muse_halogiants/cutouts/1084_261p72x70y61_5.png,True,08001001002001,True,1.4796649741601742,1.4717700160785079,0.015980396973304032,True,True,08001001001001,True,1.1543666652725935,1.0963739021430452,0.02132770476712226,True,True,True
+
