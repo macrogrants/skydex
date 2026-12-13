@@ -1,0 +1,50 @@
+import os
+for _v in ("OMP_NUM_THREADS","OPENBLAS_NUM_THREADS","MKL_NUM_THREADS","NUMEXPR_NUM_THREADS"):
+    os.environ[_v]="1"
+import numpy as np, pandas as pd
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+ROOT=os.path.abspath(os.path.join(os.path.dirname(__file__),"..","..")); W=os.path.join(ROOT,"work/muse_lmchb"); FIG=os.path.join(W,"fig"); os.makedirs(FIG,exist_ok=True)
+tp=pd.read_parquet(os.path.join(W,"tierP_box.parquet"))
+cmd=pd.read_csv(os.path.join(W,"cmd_counts_by_mag.csv"))
+sat=pd.read_csv(os.path.join(W,"saturation_hbwindow_by_mag.csv"))
+ann=pd.read_csv(os.path.join(W,"annulus_descriptive.csv"))
+print("tierP rows",len(tp),"inH",int(tp.inH.sum()),"inCore",int(tp.inCore.sum()),flush=True)
+fig,ax=plt.subplots(1,2,figsize=(10,4.2))
+rng=np.random.default_rng(20261212); idx=rng.choice(len(tp),min(250000,len(tp)),replace=False)
+s=tp.iloc[idx]
+h,xe,ye,im=ax[0].hist2d(s.c106_158.values,s.m_f158.values,bins=[np.linspace(-1.2,1.6,73),np.linspace(17.8,23.2,55)],cmin=1,cmap="viridis")
+ax[0].set_xlim(-1.2,1.6); ax[0].set_ylim(23.2,17.8)
+ax[0].plot([-0.65,0.15,0.15,-0.65,-0.65],[18.5,18.5,20.5,20.5,18.5],color="red",lw=1.6,label="frozen HB box H")
+ax[0].plot([-0.55,0.08,0.08,-0.55,-0.55],[19.0,19.0,20.2,20.2,19.0],color="cyan",lw=1.2,ls="--",label="H_core (RR-strip subset)")
+ax[0].set_xlabel("F106-F158 (1006 colour, mag)"); ax[0].set_ylabel("m_F158 (1006, mag)"); ax[0].set_title("Tier P unsaturated CMD (n=639434, H=70931)")
+ax[0].legend(fontsize=7,loc="lower left")
+fig.colorbar(im,ax=ax[0],label="sources per bin (sampled)")
+tp_c=cmd[cmd.tier=="P"].copy()
+ax[1].bar(tp_c.mag_lo.values+0.25,tp_c.n_parent.values,width=0.45,alpha=0.45,label="Tier P parent")
+ax[1].bar(tp_c.mag_lo.values+0.25,tp_c.n_H.values,width=0.45,alpha=0.9,label="Tier P in H")
+ax[1].bar(tp_c.mag_lo.values+0.25,tp_c.n_Hcore.values,width=0.45,alpha=0.9,label="Tier P in H_core")
+ax[1].set_yscale("log"); ax[1].set_xlabel("m_F158 bin centre (mag)"); ax[1].set_ylabel("sources per 0.5 mag bin")
+ax[1].set_title("Tier P counts; HB window 18.5-20.5 shaded by H extent")
+ax[1].legend(fontsize=8)
+fig.tight_layout(); fig.savefig(os.path.join(FIG,"cmd_overview.png"),dpi=130); plt.close(fig)
+fig,ax=plt.subplots(1,2,figsize=(10,4.2))
+mask=(sat.mag_lo>=17.5)&(sat.mag_lo<=22.0)
+ax[0].plot((sat.mag_lo.values[mask]+sat.mag_hi.values[mask])/2,sat.frac_bothsat_le02.values*100,marker="o",ms=3)
+ax[0].axvspan(18.5,20.5,color="red",alpha=0.12,label="HB mag window")
+ax[0].set_xlabel("m_F158 bin centre (valid sample)"); ax[0].set_ylabel("fraction both epochs sat<=0.2 (%)")
+ax[0].set_title("Measured saturation vs mag (HB window unsaturated)")
+ax[0].set_ylim(-5,105); ax[0].grid(alpha=0.3); ax[0].legend(fontsize=8)
+x=np.arange(len(ann)); lab=ann.annulus.values
+ax[1].errorbar(x,ann.frac_H_inwindow.values*100,yerr=ann.frac_H_inwindow_err_poisson.values*100,marker="o",ms=4,capsize=3,label="H fraction in HB window")
+ax[1].axhline(float(np.average(ann.frac_H_inwindow.values,weights=ann.n_parentP_Hmagwindow.values))*100,color="red",ls="--",lw=1,label="field-wide constant fraction")
+ax[1].set_xticks(x); ax[1].set_xticklabels(lab,rotation=20,fontsize=8)
+ax[1].set_xlabel("annulus about (80.347,-69.555) deg"); ax[1].set_ylabel("Tier P sources in H (%)")
+ax[1].set_title("Radial H fraction (finer bins); errors Poisson")
+ax[1].grid(alpha=0.3); ax[1].legend(fontsize=8)
+fig.tight_layout(); fig.savefig(os.path.join(FIG,"radial_saturation_overview.png"),dpi=130); plt.close(fig)
+for f in ["cmd_overview.png","radial_saturation_overview.png"]:
+    fp=os.path.join(FIG,f); print(f,os.path.getsize(fp),flush=True)
+print("ann descriptive",ann.to_dict("records")[:2],flush=True)
+print("DONE02 figs")
