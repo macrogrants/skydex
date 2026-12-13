@@ -1,14 +1,15 @@
 ---
 id: euclid-dr1-faint-t-dwarf-candidates
-name: 58 faint T-dwarf candidates in Euclid DR1 beyond its spectroscopic reach
-batch_count: 58
-short_description: 58 T-dwarf candidates at J_E 21.5-22.4 from Euclid DR1 colours; 5 red in WISE, 9 of 14 NISP spectra T-like
-claim: 'A colour search of all 888,152,165 sources in the Euclid DR1 Wide-survey catalogue (about 1,900 deg2) finds 58 new point sources at J_E = 21.50 to 22.40 AB, fainter than the T dwarfs that Euclid''s
+name: 57 faint T-dwarf candidates in Euclid DR1 beyond its spectroscopic reach
+batch_count: 57
+short_description: 57 T-dwarf candidates at J_E 21.5-22.4 from Euclid DR1 colours; 5 red in WISE, 9 of 14 NISP spectra T-like
+claim: 'A colour search of all 888,152,165 sources in the Euclid DR1 Wide-survey catalogue (about 1,900 deg2) finds 57 new point sources at J_E = 21.50 to 22.40 AB, fainter than the T dwarfs that Euclid''s
   own spectra have classified so far, with the colours of T6 and later dwarfs: I_E − J_E 4.5 to 5.4, J_E − H_E −0.30 to −0.58, no DES i detection. None is in SIMBAD. The same rules keep 34 of 57 known T5
-  to T6.5 dwarfs and 5 of 7 known T7 to T9 dwarfs, and they picked out blind a known cold brown dwarf from Backyard Worlds (CWISEP J151620.00+721747.9), found again from its 0.8 arcsec/yr motion. 5 of the
-  new candidates (no. 3, 8, 10, 21, 29) have a CatWISE2020 counterpart within 1.5 arcsec with W1 − W2 = 1.5 to 2.7, the methane colour of T dwarfs, which none of 354 control positions has. 14 candidates
-  have a low signal-to-noise Euclid NISP spectrum: 9 show the water and methane bands of T dwarfs, 4 are inconclusive and 1 did not and was removed. A separate search for Y dwarfs recovers both known Y
-  dwarfs in the footprint and finds no new one. These are photometric candidates; apart from the known object, none has a significant measured motion.'
+  to T6.5 dwarfs and 5 of 7 known T7 to T9 dwarfs, and they picked out blind two known brown dwarfs that were not used to set them: the T9 dwarf CWISEP J151620.00+721747.9 from Backyard Worlds, found again
+  from its 0.8 arcsec/yr motion, and a T3 dwarf classified from its Euclid spectrum in arXiv:2611.35138. 5 of the new candidates (no. 3, 8, 10, 21, 29) have a CatWISE2020 counterpart within 1.5 arcsec with
+  W1 − W2 = 1.5 to 2.7, the methane colour of T dwarfs, which none of 354 control positions has. 14 candidates have a low signal-to-noise Euclid NISP spectrum: 9 show the water and methane bands of T dwarfs,
+  4 are inconclusive and 1 did not and was removed. A separate search for Y dwarfs recovers both known Y dwarfs in the footprint and finds no new one. These are photometric candidates; apart from the known
+  object, none has a significant measured motion.'
 claim_type: new discovery
 status: candidate
 kind: brown-dwarf-candidates
@@ -28,7 +29,7 @@ images:
   - src: findings/assets/euclid-dr1-faint-t-dwarf-candidates/sheet_03.webp
     label: Candidates no. 17 to 24 (one per row) · columns VIS, Y, J, H, DES z, DES i; blank cell = no DES coverage · N up, E left, 6 arcsec per cell
   - src: findings/assets/euclid-dr1-faint-t-dwarf-candidates/sheet_04.webp
-    label: Candidates no. 25 to 32 (one per row) · columns VIS, Y, J, H, DES z, DES i; blank cell = no DES coverage · N up, E left, 6 arcsec per cell
+    label: Candidates no. 25 to 32 (one per row) (no. 26 is a known T3 dwarf from arXiv:2611.35138) · columns VIS, Y, J, H, DES z, DES i; blank cell = no DES coverage · N up, E left, 6 arcsec per cell
   - src: findings/assets/euclid-dr1-faint-t-dwarf-candidates/sheet_05.webp
     label: Candidates no. 33 to 40 (one per row) · columns VIS, Y, J, H, DES z, DES i; blank cell = no DES coverage · N up, E left, 6 arcsec per cell
   - src: findings/assets/euclid-dr1-faint-t-dwarf-candidates/sheet_06.webp
@@ -47,20 +48,21 @@ coords:
 identifiers:
 - Euclid DR1 J050617.000-303753.41 (No. 4, shown first)
 - Euclid DR1 J182301.222+701632.75 (No. 1, brightest, NISP spectrum T-like)
-- Euclid DR1 J151619.074+721755.08 = CWISEP J151620.00+721747.9 (No. 7, known, recovered; not counted)
+- Euclid DR1 J151619.074+721755.08 = CWISEP J151620.00+721747.9 (No. 7, known T9, recovered; not counted)
+- Euclid DR1 J020256.085-440320.50 = E30733689 of arXiv:2611.35138 (No. 26, known T3, recovered; not counted)
 - WISEA J030237.52-581740.3 and WISE J035000.32-565830.2 (known Y dwarfs, recovered by the Y channel; not counted)
 summary_rows:
 - label: searched
   value: 888,152,165 sources
   dim: Euclid DR1 MER Wide-survey catalogue, about 1,900 deg2
 - label: new candidates
-  value: '58'
-  dim: J_E 21.50 to 22.40; plus 1 known cold brown dwarf recovered
+  value: '57'
+  dim: J_E 21.50 to 22.40; plus 2 known brown dwarfs recovered blind
 - label: known T dwarfs kept by the same rules
   value: 34 of 57 T5 to T6.5
   dim: 5 of 7 T7 to T9; 17 of 40 T0 to T4.5
 - label: red WISE counterpart
-  value: 5 of 58
+  value: 5 of 57
   dim: W1 − W2 ≥ 1.5 within 1.5 arcsec; 0 of 354 control positions
 - label: NISP spectra
   value: 9 of 14 T-like
@@ -72,7 +74,7 @@ summary_rows:
   value: 58 to 190 pc
   dim: photometric, from J_E; the WISE-detected ones are probably nearer
 viewer_data:
-  export_pill: 58 faint T-dwarf candidates · Euclid DR1 colours
+  export_pill: 57 faint T-dwarf candidates · Euclid DR1 colours
   plot:
     mode: scatter
     x_label: J_E − H_E (AB)
@@ -1483,7 +1485,7 @@ viewer_data:
         - 0.378
       - - -0.372
         - 0.391
-    - label: New candidates (53)
+    - label: New candidates (52)
       style: points
       color: '#dc2626'
       points:
@@ -1527,8 +1529,6 @@ viewer_data:
         - 0.511
       - - -0.506
         - 0.47
-      - - -0.478
-        - 0.428
       - - -0.448
         - 0.548
       - - -0.303
@@ -1607,12 +1607,14 @@ viewer_data:
         - 0.431
       - - -0.467
         - 0.356
-    - label: Known cold brown dwarf recovered blind (CWISEP J151620.00+721747.9)
+    - label: Known brown dwarfs recovered blind (no. 7, CWISEP J151620.00+721747.9, T9; no. 26, T3 in arXiv:2611.35138)
       style: points
       color: '#2563eb'
       points:
       - - -0.579
         - 0.437
+      - - -0.478
+        - 0.428
 reproduce:
   command: sh findings/code/euclid-dr1-faint-t-dwarf-candidates/run_all.sh
   files:
@@ -1625,6 +1627,10 @@ reproduce:
     label: Water and methane flux ratios of the NISP spectra (candidates, the removed object and two known T7 controls)
   - path: findings/code/euclid-dr1-faint-t-dwarf-candidates/nisp_spectra.webp
     label: The NISP spectra, smoothed, with the water (blue) and methane (red) windows
+  - path: findings/code/euclid-dr1-faint-t-dwarf-candidates/known_lists_matches.csv
+    label: Every match from known_lists.py (arXiv paper positions, Backyard Worlds table, UltracoolSheet)
+  - path: findings/code/euclid-dr1-faint-t-dwarf-candidates/vizier_bd_lists.csv
+    label: Every row returned by the 60-arcsec brown-dwarf catalogue cones
   - path: findings/code/euclid-dr1-faint-t-dwarf-candidates/catwise_candidates.csv
     label: CatWISE2020 best match within 10 arcsec of every candidate (offset with and without the catalogued motion, W1, W2, motion)
   - path: findings/code/euclid-dr1-faint-t-dwarf-candidates/catwise_control_positions.csv
@@ -1669,6 +1675,10 @@ reproduce:
     label: SIMBAD and VizieR checks (cached per object)
   - path: findings/code/euclid-dr1-faint-t-dwarf-candidates/make_assets.py
     label: Cutout sheets for this page
+  - path: findings/code/euclid-dr1-faint-t-dwarf-candidates/vizier_bd_lists.py
+    label: Brown-dwarf catalogue cones of 60 arcsec in VizieR
+  - path: findings/code/euclid-dr1-faint-t-dwarf-candidates/known_lists.py
+    label: Prior-discovery check against the positions in 17 arXiv papers, the Backyard Worlds table of arXiv:2604.01323 and The UltracoolSheet
   - path: findings/code/euclid-dr1-faint-t-dwarf-candidates/make_entry.py
     label: Builds this page and the catalogue
   - path: findings/code/euclid-dr1-faint-t-dwarf-candidates/leggett2025_euclid_synth.csv
@@ -1702,33 +1712,45 @@ known_check:
     them PSF-like within 0.7 arcsec, as expected for z-band detections of T dwarfs); AllWISE for no. 8, 20 and 21, and the AllWISE AGN candidate lists of Assef et al. 2018 (J/ApJS/234/23) for no. 8 and
     21 (see Evidence); for no. 20, Gaia DR3, Pan-STARRS, TIC and AllWISE rows that belong to a G = 20.3 star 1.95 arcsec away; and a simulated eROSITA background-event table (J/A+A/665/A78) for no. 12,
     not a detection. No brown-dwarf or ultracool-dwarf table returned a row for any candidate'
-  - 'arXiv (API search, 2026-12-13): no photometric T or Y dwarf search of Euclid DR1 Wide. Closest: arXiv:2611.35138 (spectroscopic search, 760 ultracool dwarfs, its table not public, so NOT CHECKED object
-    by object), arXiv:2611.34388 (141 spectroscopic T dwarfs: none of the candidates is in its table), arXiv:2512.17494 (Euclid Q1), arXiv:2612.17138 and 2611.36036 (white-dwarf companions), arXiv:2611.17519
-    (red L dwarfs)'
+  - 'Euclid and other ultracool-dwarf papers on arXiv up to 2026-12-13, found by arXiv API and web search; every RA/Dec and designation in the HTML of 17 papers was extracted and matched within 10 arcsec:
+    arXiv:2611.35138 (Euclid DR1 spectroscopic search of L, T and Y dwarfs; its Table 3 of about 650 new discoveries is in the HTML), 2611.34388 (141 Euclid DR1 T dwarfs), 2512.17494 (Euclid Q1 late-T,
+    Backyard Worlds team), 2503.22497 and 2503.22559 and 2503.22442 (Euclid Q1 ultracool dwarfs), 2611.17519 (Euclid DR1 red L dwarfs), 2612.17138 and 2611.36036 (Euclid DR1 white-dwarf companions), 2611.21896
+    and 2611.15740 (Euclid DR1 ultracool legacy papers), 2506.13945, 2403.15288, 2510.16098 (USMILE), 2604.08387 (LSST DP1), 2511.01167 (JWST RUBIES), 2509.05514. Result: 1 match, No. 26 = E30733689 of
+    arXiv:2611.35138 (T3:, 0.01 arcsec), counted as a recovery. No photometric T or Y dwarf search of Euclid DR1 Wide was found'
+  - 'Backyard Worlds: Planet 9, "Thousands of Motion-Confirmed L and T Dwarf Candidates" (Schneider et al., arXiv:2604.01323): its full machine-readable table (3,086 objects, from the arXiv source) matched
+    within 60 arcsec at the catalogue epoch and 5 arcsec after carrying each motion to 2024.5: 0 matches'
+  - 'The UltracoolSheet (v2.0 "Main - In Progress", Zenodo record 15802304, 3,957 objects; control: WISE J035000.32-565830.2 found), matched within 60 arcsec and 5 arcsec after motion: 1 match, No. 7 =
+    WISEA J151620.39+721745.4 (T9.0)'
+  - 'Backyard Worlds discussion boards (Zooniverse Talk): not searchable from this environment; web searches for the designations of the WISE-detected candidates returned nothing relevant. Backyard Worlds
+    discoveries are published in the papers and compilations above'
   - 'Skydex findings and attached tables (upstream commit ba2d66d65e1d9d278b2285bd3f7ceab786fcf8ab 2026-12-13T14:59:15+00:00), 201,027 positions, cone of 3 arcsec: 1 match. No. 39 (Euclid DR1 J034053.210-472107.97)
     is RUC J034053.2-472108.0 in the stage-A list of roman-wfi-t-dwarf-candidates (0.13 arcsec), where it was not vetted and is not among that entry''s 145; its Roman colours (F106 − F129 = 0.46, F129 −
-    F158 = −0.44) are independently those of a T dwarf. Open Skydex pull requests searched on GitHub the same day: no Euclid brown-dwarf entry'
-  - 'NOT CHECKED: the table of arXiv:2611.35138 (not public); the Euclid Q1 list of arXiv:2512.17494 object by object; The UltracoolSheet (not fetched); literature not indexed by SIMBAD or VizieR'
-  result: 58 of the 59 objects are in no catalogue searched as brown dwarfs, in the Euclid T-dwarf list of arXiv:2611.34388 or in another Skydex entry as a vetted object. No. 7 is the known Backyard Worlds
-    brown dwarf CWISEP J151620.00+721747.9 and is reported as a recovery. One new candidate (No. 39) was also picked out, unvetted, by the stage A of a Roman T-dwarf search.
+    F158 = −0.44) are independently those of a T dwarf. Open and closed Skydex pull requests searched on GitHub the same day: no other Euclid brown-dwarf entry'
+  - 'VizieR cones of 60 arcsec (to catch moving objects) on 13 brown-dwarf and ultracool-dwarf catalogues: DES Y3 (Carnero Rosell et al. 2019), the 20 pc censuses (Kirkpatrick et al. 2021, 2024), Spitzer
+    follow-up of Backyard Worlds and Y dwarfs (Meisner et al. 2020a,b; Martin et al. 2018), late-T and Y parallaxes (Kirkpatrick et al. 2019), UKIDSS (Skrzypek et al. 2016; Burningham et al. 2013), Pan-STARRS
+    (Best et al. 2018), UKIRT parallaxes and volume-limited L/T sample (Best et al. 2020, 2021), Euclid Q1 deep fields (Zerjal et al. 2026); control: the known Y1 dwarf returned rows from 12 tables. Result:
+    No. 7: J/ApJ/899/123/table4; No. 7: J/ApJ/899/123/table5; No. 7: J/ApJ/899/123/table6 (all rows are CWISEP J151620.00+721747.9 itself at its earlier positions)'
+  - 'NOT CHECKED: Zooniverse Talk threads directly; literature not indexed by arXiv, SIMBAD or VizieR'
+  result: '57 of the 59 objects are in no catalogue or paper searched. Two are known and are reported as blind recoveries: No. 7 is the Backyard Worlds T9 dwarf CWISEP J151620.00+721747.9 and No. 26 is
+    a T3 dwarf in the Euclid DR1 spectroscopic catalogue of arXiv:2611.35138. One new candidate (No. 39) was also picked out, unvetted, by the stage A of a Roman T-dwarf search.'
 reported_to: not yet
 ---
 
 ## Evidence
-- **Why this search.** Y dwarfs and the coolest T dwarfs are the faintest stars in the near-infrared and almost absent in the optical. Euclid's VIS camera reaches I_E ≈ 26.5 to 27 for point sources while T dwarfs have I_E − J_E ≈ 4.5 to 5.5, so a T dwarf at J_E ≈ 21.5 to 22 is still seen by VIS but only faintly, and its Euclid slitless spectrum, if it has one, is too noisy for the published spectroscopic searches (arXiv:2611.34388, 141 T dwarfs; arXiv:2611.35138, 760 ultracool dwarfs, its table not yet public). This search uses the catalogue colours to go below those lists.
+- **Why this search.** Y dwarfs and the coolest T dwarfs are the faintest stars in the near-infrared and almost absent in the optical. Euclid's VIS camera reaches I_E ≈ 26.5 to 27 for point sources while T dwarfs have I_E − J_E ≈ 4.5 to 5.5, so a T dwarf at J_E ≈ 21.5 to 22 is still seen by VIS but only faintly, and its Euclid slitless spectrum, if it has one, is too noisy for the published spectroscopic searches (arXiv:2611.34388, 141 T dwarfs; arXiv:2611.35138, more than 760 ultracool dwarfs). This search uses the catalogue colours to go below those lists.
 - **What was searched.** All 888,152,165 rows of the Euclid DR1 MER Wide-survey catalogue, read column by column from the HATS Parquet copy that IRSA publishes on AWS (768 partitions, 0 failures). Template-fit Y_E, J_E, H_E fluxes, the VIS PSF flux, 2-FWHM aperture fluxes, `spurious_prob`, `mumax_minus_mag` and the flags were used.
 - **Rules fixed first.** The rules were written to a dated file before any stage-A output was looked at (`PREREGISTRATION.md`). Stage A (loose): J S/N ≥ 8, 16 ≤ J_E ≤ 25, H S/N ≥ 3, J_E − H_E ≤ 0, Y_E − J_E ≤ 1.2, and either no VIS detection or I_E − J_E ≥ 2.5: 15,053,807 sources. Stage B: S/N ≥ 10 in J and ≥ 5 in Y and H; J_E − H_E ≤ −0.15 in the template fit and ≤ 0 in the aperture fluxes; −0.6 ≤ Y_E − J_E ≤ 1.0; VIS S/N < 3 or I_E − J_E ≥ 3.5; `spurious_prob` < 0.2; a compactness window set from the known T dwarfs; no J or H flag. As written it gives 4,877 sources and keeps 49 of 57 known T5 to T6.5 dwarfs and 6 of 7 known T7 to T9, but 0 of the 2 known Y dwarfs.
 - **Three deviations, each logged with what had been seen** (`analysis_log.md`). (1) `mumax_minus_mag` is measured in the detection image, VIS for VIS-detected sources and the NIR stack for the rest, so the window calibrated on the T dwarfs (all VIS-detected) rejects every NIR-only source, including both Y dwarfs; NIR-only sources got their own window from the point-source locus. (2) Counted in aggregate, the NIR-only blue sources number about 10^5 and are dominated by noise-blue galaxies and detector artefacts; they were split into a Y channel that requires a red WISE counterpart and a faint late-T channel that was not vetted (see Left out). (3) The VIS-detected stage-B list (4,001) was narrowed, from the colours of the known T dwarfs and before any cutout was viewed, to a tier beyond the spectroscopic lists: J_E 21.5 to 23.5, I_E − J_E ≥ 4.5 (or VIS S/N < 3), J_E − H_E ≤ −0.3 and 2 sigma below 0, 0 ≤ Y_E − J_E ≤ 0.9. This gives 109 objects, none in the list of arXiv:2611.34388.
 - **Controls.** 106 of the 140 T dwarfs of arXiv:2611.34388 with a DR1 Wide object identifier pass stage A. Under stage B plus the tier-1 colour rules (ignoring the magnitude range, since the controls are brighter) the selection keeps 34 of 57 T5 to T6.5, 5 of 7 T7 to T9 and 17 of 40 T0 to T4.5 dwarfs. The two known Y dwarfs are not VIS-detected and are found by the Y channel instead.
 - **Visual check.** Every one of the 109 was examined in VIS, Y, J, H and the DES z and i images resampled to the Euclid grid (`visual_vetting.csv`): 48 were rejected (ghosts and persistence-like blobs, satellite trails, masked pixels, blends, crowded fields, VIS-bright galaxies); every object fainter than J_E = 22.4 was among them. 61 remained (55 clean, 6 acceptable).
 - **Optical non-detection.** A T dwarf at these magnitudes has i ≈ J + 6 and z ≈ J + 2 to 2.5, so it should be invisible in DES i and at most marginal in DES z. Forced aperture photometry at each position: one survivor had DES i at 3.6 sigma with an offset and was removed; for the rest the largest DES i signal-to-noise is 2.3. 22 of the 44 with DES coverage are detected at more than 3 sigma in DES z, as expected for T dwarfs at J_E ≈ 21.5.
-- **Spectra.** 14 of the 60 have a Euclid NISP red-grism combined spectrum (signal-to-noise 3 to 9 per element at J). Water ratio F(1.37–1.44 µm)/F(1.24–1.30 µm) and methane ratio F(1.64–1.70)/F(1.55–1.60) were measured with two known T7 dwarfs as controls (water ≈ 0.0, methane 0.11 to 0.16). 9 show a T-dwarf spectrum by eye and by the ratios: a J peak, deep water absorption at 1.4 µm and an H peak near 1.58 µm (`nisp_spectra.webp`). 4 are too noisy to say. 1 (Euclid DR1 J054337.453-584229.12) has a red, rising continuum and was removed. That leaves 59 objects, one of which turned out to be known (below): **58 new candidates**.
+- **Spectra.** 14 of the 60 have a Euclid NISP red-grism combined spectrum (signal-to-noise 3 to 9 per element at J). Water ratio F(1.37–1.44 µm)/F(1.24–1.30 µm) and methane ratio F(1.64–1.70)/F(1.55–1.60) were measured with two known T7 dwarfs as controls (water ≈ 0.0, methane 0.11 to 0.16). 9 show a T-dwarf spectrum by eye and by the ratios: a J peak, deep water absorption at 1.4 µm and an H peak near 1.58 µm (`nisp_spectra.webp`). 4 are too noisy to say. 1 (Euclid DR1 J054337.453-584229.12) has a red, rising continuum and was removed. That leaves 59 objects, two of which turned out to be known (below): **57 new candidates**.
 - **Mid-infrared counterparts.** At J_E ≈ 21.5 a T6 dwarf is far below the WISE limit, but a T8 or T9 dwarf, which is much brighter at 4.6 µm, can reach W2 ≈ 16 to 17. Every candidate was matched to CatWISE2020 within 10 arcsec, taking the smaller of the offsets with and without the catalogued motion carried to 2024.5. 11 have a CatWISE source within 1.5 arcsec, and 6 of these have W1 − W2 ≥ 1.5 mag (Vega), the colour that methane absorption at 3.3 µm gives T dwarfs and that galaxies and stars almost never have. The same procedure at 354 control positions 1 to 2 arcmin from the candidates gives 11 CatWISE sources within 1.5 arcsec and 0 with W1 − W2 ≥ 1.5. The red counterparts are therefore the candidates themselves: No. 3 (W1 − W2 = 2.40, W2 = 17.36, 1.1 arcsec), No. 7 (W1 − W2 = 2.66, W2 = 16.28, 0.4 arcsec), No. 8 (W1 − W2 = 2.65, W2 = 16.37, 0.8 arcsec), No. 10 (W1 − W2 = 1.53, W2 = 17.59, 0.3 arcsec), No. 21 (W1 − W2 = 1.51, W2 = 16.40, 0.5 arcsec), No. 29 (W1 − W2 = 2.27, W2 = 17.18, 0.9 arcsec). Two of them (no. 8 and 21) appear in the AllWISE AGN candidate lists of Assef et al. (2018), which select on WISE colours alone, so a T dwarf can enter them; their blue J_E − H_E and I_E − J_E ≈ 4.9 argue against a quasar.
-- **A known cold brown dwarf recovered blind.** No. 7 has a red CatWISE counterpart only once the catalogued motion of (−0.45, +0.68) arcsec/yr is applied: its 2015 position is 7.6 arcsec away and lands 0.4 arcsec from the Euclid position in 2024. A SIMBAD search with a 60 arcsec radius (needed for moving objects, which a small cone at the Euclid position misses) finds WISE J151620.55+721745.5 = CWISEP J151620.00+721747.9, a brown dwarf candidate from the Backyard Worlds project with Spitzer follow-up by Meisner et al. (2020). It was not used to tune anything and is not counted as new. No other candidate has a brown dwarf within 60 arcsec in SIMBAD.
+- **Two known brown dwarfs recovered blind.** No. 7 has a red CatWISE counterpart only once the catalogued motion of (−0.45, +0.68) arcsec/yr is applied: its 2015 position is 7.6 arcsec away and lands 0.4 arcsec from the Euclid position in 2024. A SIMBAD search with a 60 arcsec radius (needed for moving objects, which a small cone at the Euclid position misses) finds WISE J151620.55+721745.5 = CWISEP J151620.00+721747.9, a brown dwarf candidate from the Backyard Worlds project with Spitzer follow-up by Meisner et al. (2020). The UltracoolSheet lists it as a T9.0 dwarf (the nearest-colour type here was also T9). No. 26 is E30733689 in Table 3 of arXiv:2611.35138, the Euclid DR1 spectroscopic search, classified T3: from its NISP spectrum; its NISP spectrum looked T-like here too, so this is an independent spectroscopic check of one candidate. Neither was used to tune anything and neither is counted as new. No other candidate has a brown dwarf within 60 arcsec in SIMBAD or is in any of the lists in the known-object check.
 - **Y-dwarf channel.** NIR-only sources with J_E − H_E ≤ 0 and an AllWISE source with W2 S/N ≥ 5 and W1 − W2 ≥ 1.5 (or W1 undetected) within 6 arcsec: 142. A wider 15-arcsec search showed no excess over a control shifted by 1 arcmin (688 pairs against 676), so the 183 Euclid sources of the better pairs were matched to CatWISE2020 with the catalogued motion carried to the Euclid epoch: 18 match. Both known Y dwarfs are among them (WISEA J030237.52−581740.3 at 0.51 arcsec, J_E − W2 = 3.3 AB; WISE J035000.32−565830.2 at 0.16 arcsec after a 0.60 arcsec/yr motion). The best unknown pairs have no VIS coverage and are detected by DES, so they are not brown dwarfs; the rest have W1 − W2 < 1.8 or offsets too large. **No new Y-dwarf candidate.** This channel reaches only W2 ≈ 15.9, which means Y0 dwarfs within about 15 to 20 pc; about two are expected in 4.6% of the sky and two are known.
 
 ## Measured
-- The 59 objects (58 new and the known No. 7) have J_E = 21.50 to 22.40 (41 in 21.50 to 21.75, 13 in 21.75 to 22.00, 5 fainter), I_E − J_E = 4.51 to 5.43 (VIS S/N 5 to 15), Y_E − J_E = +0.26 to +0.64, J_E − H_E = −0.30 to −0.58 (median uncertainty 0.04). Galactic latitude 21 to 69 degrees (north or south).
+- The 59 objects (57 new and the known no. 7 and 26) have J_E = 21.50 to 22.40 (41 in 21.50 to 21.75, 13 in 21.75 to 22.00, 5 fainter), I_E − J_E = 4.51 to 5.43 (VIS S/N 5 to 15), Y_E − J_E = +0.26 to +0.64, J_E − H_E = −0.30 to −0.58 (median uncertainty 0.04). Galactic latitude 21 to 69 degrees (north or south).
 - The count falls sharply beyond J_E ≈ 21.75 because the VIS-detected channel ends where T dwarfs fade below the VIS detection limit. Brighter than J_E = 21.5, the same colour rules give 52 and 56 objects per 0.25 mag at J_E 21.00 to 21.50, against 41 kept here at 21.50 to 21.75 after the visual check, so the candidate numbers continue the brighter population rather than appearing from nothing.
 - NISP spectral ratios for the 14 spectra, CatWISE matches, and every measured value for every candidate, are in `catalog.csv`.
 
@@ -1740,7 +1762,7 @@ reported_to: not yet
 | 4 | J050617.000-303753.41 | 76.57084 | -30.63150 | 21.51 | 4.97 | +0.44 | −0.46 | 7.0 | T6 | 58 to 126 | none |  |
 | 5 | J130831.581+744213.83 | 197.13159 | +74.70384 | 21.51 | 4.76 | +0.26 | −0.35 | n/a | T9 | 58 to 126 | none |  |
 | 6 | J132412.845+661629.67 | 201.05352 | +66.27491 | 21.51 | 5.00 | +0.50 | −0.41 | n/a | T6 | 58 to 127 | none |  |
-| 7 | J151619.074+721755.08 | 229.07948 | +72.29863 | 21.52 | 4.69 | +0.44 | −0.58 | n/a | T9 | 58 to 127 | none | 2.66 (known: CWISEP J151620.00+721747.9) |
+| 7 | J151619.074+721755.08 | 229.07948 | +72.29863 | 21.52 | 4.69 | +0.44 | −0.58 | n/a | T9 | 58 to 127 | none | 2.66 (known: CWISEP J151620.00+721747.9, T9) |
 | 8 | J053349.354-385017.54 | 83.45564 | -38.83821 | 21.53 | 4.93 | +0.40 | −0.45 | 2.8 | T6 | 58 to 128 | none | 2.65 |
 | 9 | J015246.228-444910.76 | 28.19262 | -44.81965 | 21.53 | 4.88 | +0.39 | −0.44 | 0.1 | T8 | 58 to 128 | none |  |
 | 10 | J035430.801-432636.53 | 58.62834 | -43.44348 | 21.54 | 4.65 | +0.64 | −0.52 | 2.7 | T9 | 59 to 128 | none | 1.53 |
@@ -1759,7 +1781,7 @@ reported_to: not yet
 | 23 | J030543.871-453906.37 | 46.43280 | -45.65177 | 21.62 | 4.74 | +0.60 | −0.49 | 2.6 | T9 | 61 to 133 | none |  |
 | 24 | J030231.781-421644.92 | 45.63242 | -42.27915 | 21.62 | 4.71 | +0.51 | −0.42 | 6.8 | T6 | 61 to 133 | none |  |
 | 25 | J042633.448-444454.31 | 66.63937 | -44.74842 | 21.62 | 4.88 | +0.47 | −0.51 | 5.5 | T6 | 61 to 133 | T-like |  |
-| 26 | J020256.085-440320.50 | 30.73369 | -44.05569 | 21.63 | 4.85 | +0.43 | −0.48 | 7.0 | T6 | 61 to 134 | T-like |  |
+| 26 | J020256.085-440320.50 | 30.73369 | -44.05569 | 21.63 | 4.85 | +0.43 | −0.48 | 7.0 | T6 | 61 to 134 | T-like |  (known: T3 in arXiv:2611.35138) |
 | 27 | J030005.637-392034.07 | 45.02349 | -39.34280 | 21.64 | 4.82 | +0.55 | −0.45 | 7.5 | T9 | 61 to 134 | none |  |
 | 28 | J182918.715+704937.85 | 277.32798 | +70.82718 | 21.65 | 4.85 | +0.37 | −0.30 | n/a | T9 | 62 to 135 | T-like |  |
 | 29 | J043620.046-211526.67 | 69.08353 | -21.25741 | 21.65 | 4.68 | +0.36 | −0.47 | -0.3 | T8 | 62 to 135 | none | 2.27 |
@@ -1799,13 +1821,13 @@ reported_to: not yet
 - **Distances.** From J_E and the absolute J_E of T5 to T8 dwarfs derived from the known Euclid T dwarfs: 58 to 190 pc over the whole list, 100 to 151 pc if every object is a T6. They assume single, solar-metallicity dwarfs. The 5 new candidates with WISE detections have J − W2 = 3.0 to 4.3 (Vega, taking J ≈ J_E − 0.9), which points to types of about T7 or later and distances of a few tens of parsecs rather than ~100 pc; no WISE-based distance is quoted because the W2 detections are faint (signal-to-noise 5 to 17) and the CatWISE motions of these objects are not significant. For the rest, the J-based distances put them well beyond the 20 pc census, which is consistent with their absence from catalogues of nearby dwarfs.
 
 ## Confidence
-- **What is computed.** Each candidate passes catalogue rules that keep about three in five of the known T5 to T9 dwarfs, a visual check in six images, and the absence of a DES i detection. The rules picked out a known cold brown dwarf that they were not tuned on. 5 new candidates have an independent mid-infrared confirmation of a T-dwarf colour. Of the 14 with spectra, 9 look like T dwarfs and 1 does not; a crude purity from that is 64% (inconclusive spectra counted as failures) to 93% (counted as T dwarfs) for the spectroscopic subset, which is brighter than the median candidate.
+- **What is computed.** Each candidate passes catalogue rules that keep about three in five of the known T5 to T9 dwarfs, a visual check in six images, and the absence of a DES i detection. The rules picked out two known brown dwarfs (a T9 and a T3) that they were not tuned on. 5 new candidates have an independent mid-infrared confirmation of a T-dwarf colour. Of the 14 with spectra, 9 look like T dwarfs and 1 does not; a crude purity from that is 64% (inconclusive spectra counted as failures) to 93% (counted as T dwarfs) for the spectroscopic subset, which is brighter than the median candidate.
 - **What is judgment.** These are photometric candidates. The visual grading is a single, non-blind inspection of six images per object. No significant motion is measured for any new candidate: most are too faint for WISE, the CatWISE motions of the WISE-detected ones are not significant, and the Euclid catalogue has no motions. Contaminants that could survive are compact galaxies or quasars with blue J − H, and residual detector artefacts in single tiles. A spectrum (JWST, or deeper ground-based near-infrared) or a second Euclid epoch would settle any of them.
 - **Not done.** The catalogue-level injection test of the pre-registration was not run, so the completeness at J_E > 21.5 is not measured; the control recovery above applies to brighter objects.
 
 ## Left out
 - 48 tier-1 objects rejected by eye, the one removed for DES i and the one removed for its spectrum, all in `visual_vetting.csv`.
-- 275 objects with the same colours at J_E < 21.5 that are not in the list of arXiv:2611.34388 (147 of them with NISP spectra). They are within reach of Euclid's spectroscopic searches and were not vetted or claimed here; many may be in the not-yet-public table of arXiv:2611.35138.
+- 275 objects with the same colours at J_E < 21.5 that are not in the list of arXiv:2611.34388 (147 of them with NISP spectra). 21 of them are in the catalogue of arXiv:2611.35138; the other 254 are in neither Euclid T-dwarf paper. They are within reach of Euclid's spectra and were not vetted or claimed here, but they are an obvious next list to examine.
 - The rest of the VIS channel (stage B outside tier 1: brighter or redder objects, early T and L dwarfs).
 - The faint NIR-only late-T channel (31,611 sources, J_E 22.5 to 24): about 1,500 of its members are brighter than J_E = 21.5, where a real T dwarf must be detected by VIS, which shows it is dominated by artefacts. Separating real objects needs the per-exposure NISP frames, which were not used. This is the population the search was designed for and it remains unsearched.
 - Y-channel pairs that failed (no VIS coverage with DES detections, weak W1 − W2, large offsets): in `y_channel_wise_matches.csv`.
@@ -1815,7 +1837,6 @@ reported_to: not yet
 - Spectra of a few candidates with JWST NIRSpec or a large ground-based spectrograph would give the purity of the list directly; No. 1, 16 and 26 already show T-type NISP spectra.
 - A second epoch of comparable resolution (Euclid repeat visits, Roman) would give proper motions and separate disc dwarfs from extragalactic sources.
 - Can the per-exposure NISP frames clean the NIR-only channel enough to find Y dwarfs beyond 20 pc?
-- How many of the 59 are in the table of arXiv:2611.35138 once it is public?
 
 ## Reproduce
 `run_all.sh` lists the steps in order. Every input is public and read anonymously: the Euclid DR1 catalogue, mosaics and spectra in the IRSA bucket on AWS, AllWISE on AWS, CatWISE2020 and the object-to-spectrum table through IRSA TAP, SIMBAD and VizieR through their Harvard mirrors. The rules are in `PREREGISTRATION.md` and the deviations in `analysis_log.md`.

@@ -12,5 +12,8 @@ python final_select.py work                                       # tier 1, visu
 python get_designations.py work/final_T_candidates.csv work/final_T_mer_full.csv   # official designations
 python spectra.py work/final_T59.csv work/spec work/dropped_spectrum.csv
 python novelty.py work/final_T59.csv work/novelty_T59.csv both
+python catwise_check.py work/final_T59.csv work/cw_T59.csv 10 2024.5
+python known_lists.py work/final_T59.csv work
+python vizier_bd_lists.py work/final_T59.csv work/vizier_bdlists_T59.csv
 python make_assets.py work/final_T59.csv work/assets 4
 python make_entry.py work /path/to/skydex

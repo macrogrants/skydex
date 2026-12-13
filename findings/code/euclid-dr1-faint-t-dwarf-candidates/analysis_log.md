@@ -58,3 +58,8 @@ All times UTC, 2026-12-13.
   = CWISEP J151620.00+721747.9 (BD?, Meisner+2020 Backyard Worlds). The 5" SIMBAD cone had missed it because of the motion.
   Re-ran SIMBAD at 60" for all 59: no other brown dwarf. No. 7 is reported as a blind recovery, not new -> 58 new candidates.
 - 15:45 Skydex entry built (code/make_entry.py), validator passes.
+- 16:00 Exhaustive prior-discovery check (requested): positions in the arXiv HTML of 17 Euclid/UCD papers (3,313 positions):
+  No. 26 = E30733689 in arXiv:2611.35138 Table 3 (T3:) -> known. Backyard Worlds 3,000 L/T table (arXiv:2604.01323, 3,086 rows,
+  motions applied): 0. UltracoolSheet (3,957, motions applied): only No. 7 (T9.0). 13 VizieR brown-dwarf catalogues at 60":
+  only No. 7 (Meisner+2020). Skydex PRs: nothing new. Zooniverse Talk not reachable; web searches found nothing.
+  Result: 57 new candidates, 2 known recovered. Of 275 same-colour objects at J_E < 21.5 not in 2611.34388, 21 are in 2611.35138.
