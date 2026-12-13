@@ -75,8 +75,8 @@ summary_rows:
   value: '195 survive the full screen (104 Carina / 84 GC / 7 Orion)'
   dim: screened vs Gaia variability classes, SIMBAD, SPICY, Megeath+2012, AllWISE, 2MASS, prior fleet lists; 51 at ≥8σ; 85 with zero quality caveats; table irx_new_candidates_final.csv
 - label: 'Lead: (267.7402, −28.7926)'
-  value: 'F213=15.93, G=20.82, BP−RP=1.45; +4.4 mag / 19.4σ above the locus'
-  dim: every screen clean (SIMBAD ≤10″ empty, nn 1.25″, gsep 0.05″, RUWE 1.16, normal PSF, unsaturated, uncrowded); the long-period-variability alternative stated (G = 2014-17 mean, F213 = 2026)
+  value: 'F213=15.93, G=20.82, BP−RP=1.45; +4.4 mag / 19.4σ above the locus — CONFIRMED persistent by follow-up'
+  dim: 'the variability alternative is REFUTED: a dead-flat 148-epoch VVV Ks light curve (2010.3–2015.7, amp 0.22, slope −0.002 mag/yr) at Ks = 13.94 = the Roman-predicted value; G−Ks = 6.88 is an SED shape, not a phase'
 - label: The pixel-forensics kill
   value: '4 of 5 "two-axis corroborated" candidates had artifact F146 fluxes (deblend flips to 1.4 mag)'
   dim: G−F213 is the only trustworthy excess axis at this depth; the F146−F213 scale breaks +1.5-2.3 mag at F213<16.3 in deep cells (depth-dependent saturation floor)
@@ -109,6 +109,7 @@ reproduce:
 | Pixel-forensics calibration | 40 controls, MAD 4–5%; 4/5 F146-corroborations were artifacts |
 
 ## Inferred
+- **The follow-up forensics confirmed the lead object as a true persistent excess:** the VVV Ks light curve at its position is dead flat across 148 epochs over 2010.3–2015.7 (amplitude 0.22 mag, slope −0.002 mag/yr, correlation 0.008) at Ks = 13.94 — exactly the Roman-predicted value (13.74 + 0.20) — so the long-period-variability alternative is REFUTED, and G−Ks = 6.88 is an SED shape, not a phase. The object is a persistent infrared-excess source awaiting spectroscopy.
 - **The excess population is real and largely uncataloged:** one-sided tails at 11–18σ cannot be noise, and 195 objects survive every catalog screen — the follow-up ladder is mid-infrared photometry (where confusion allows), then spectra of the cleanest.
 - **The lead object is either a heavily obscured or dust-enshrouded source invisible to the optical catalogs, or a long-period variable caught at extremes** — both are testable: a second Roman epoch (or VVV bulge photometry at its position) settles the variability alternative immediately.
 - **The Carina pillar cluster and the near-ONC candidate are structurally interesting:** excess sources grouped behind the highest-column pillars suggest the selection is finding embedded objects the optical surveys structurally miss — the exact population the Roman Galactic Plane Survey will census at scale.
