@@ -1,0 +1,38 @@
+### selection_log.txt
+kepler bulk rows 8812 obj-joined 8760 published804 804 class counts {'disc dwarf': 5837, 'halo subdwarf candidate': 2176, 'ultracool dwarf candidate': 620, 'white dwarf or extreme subdwarf candidate': 138, 'white dwarf candidate': 25, 'unclassified (no colour)': 16}
+kepler primary(z-y>=1.30,mu>=25) 0 of which published804 0 new 0
+kepler primary mu>=40 0 published 0
+kepler shifted(0.70<=z-y<1.00) 2 published 1 new 1
+kepler PM-scramble primary-colour rows 0 scramble count median 0.0 95pct 0.0 real-with-mu>=25 0
+cosmos bulk rows 3812 master-joined 3807 published47 65
+cosmos base(pm>=20,S>=10,sn158>=10,F158>=21,F814-158>=2.8,ext<=0.5) 2
+cosmos TierA(F062-F158>=5.5) 0 published47 0 new 0
+cosmos TierB(F062 undetected) 2 published47 2
+cosmos shifted(3.5<=F062-F158<5.5) 0 published47 0 new 0
+cosmos PM-scramble colour rows 0 median 0.0 95pct 0.0 real TierA 0
+control T5 rows in wide_pairs: 1
+control T5 mag_f062 nan mag_f158 20.746067 F814W 24.382614 c062_158 nan c814_158 3.636547
+
+### per_object_table.csv
+bulk,tag,id,ra,dec,pm,pm_pm,pm_pd,F146,colour1,colour2,published,klass,gaia_tier
+Kepler1087,primary-near: z-y>=1.3 but i-F146 fails,idx10995045,284.66614,45.13035,28.0,-14.9,-23.6,20.03,z-y 1.39,i-F146 1.21,not in 804,halo subdwarf candidate,G-none
+Kepler1087,"primary-near: z-y>=1.3, i missing, published",idx15904671,297.90276,49.9508,60.3,-22.8,-55.8,19.47,z-y 1.32,i missing (-999),published804,ultracool dwarf candidate,G-none
+Kepler1087,shifted-control new row (not a candidate),idx1683049,287.17927,38.75764,35.7,2.8,35.6,19.39,z-y 0.74,i-F146 2.52,not in 804,ultracool dwarf candidate,G-none
+COSMOS1049,"TierB (F062 undetected), published UCD",J100114.43+024127.0,150.31011,2.69082,30.4,-27.9,-12.0,22.37,F062 undetected,F814W-F158 3.25,published47,UCD,G-none
+COSMOS1049,"TierB (F062 undetected), published UCD",J100010.66+020636.9,150.04441,2.11024,42.1,-40.0,-13.2,21.4,F062 undetected,F814W-F158 4.08,published47,UCD,G-none
+
+### skydex_dedupe.txt
+skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+6 query position(s), radius 5.0 arcsec: 7 match(es) in 3 Skydex finding(s)
+              query  sep_arcsec                                      finding_id  origin                                                label                                     kind                 discoverer       date reported_to                                                                         source_file
+   CFBDS_T5_control        0.00 roman-j100000-023101-fast-white-dwarf-candidate   table                                  J100112.88+022622.9 high-proper-motion-white-dwarf-candidate @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-j100000-023101-fast-white-dwarf-candidate/cosmos_wide_pairs.csv
+   CFBDS_T5_control        0.00   roman-ucd-candidate-variability-search-limits   table                                  J100112.88+022622.9            ucd-variability-search-limits @pmcao, Anna Cao, Alex Cao 2026-12-12         NaN              findings/code/roman-ucd-candidate-variability-search-limits/tables.txt
+J100010.66+020636.9        0.01 roman-hst-cosmos-faint-proper-motion-candidates primary Faint moving stars in COSMOS: HST 2004 to Roman 2026                    proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet                         findings/roman-hst-cosmos-faint-proper-motion-candidates.md
+J100010.66+020636.9        0.01   roman-ucd-candidate-variability-search-limits   table                                  J100010.66+020636.9            ucd-variability-search-limits @pmcao, Anna Cao, Alex Cao 2026-12-12         NaN              findings/code/roman-ucd-candidate-variability-search-limits/tables.txt
+J100114.43+024127.0        0.02 roman-hst-cosmos-faint-proper-motion-candidates   table                                  J100114.43+024127.0                    proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-hst-cosmos-faint-proper-motion-candidates/final_known_known.csv
+J100114.43+024127.0        0.02   roman-ucd-candidate-variability-search-limits   table                                  J100114.43+024127.0            ucd-variability-search-limits @pmcao, Anna Cao, Alex Cao 2026-12-12         NaN              findings/code/roman-ucd-candidate-variability-search-limits/tables.txt
+        idx15904671        0.01   roman-ucd-candidate-variability-search-limits   table                            Roman J195136.66+495702.9            ucd-variability-search-limits @pmcao, Anna Cao, Alex Cao 2026-12-12         NaN              findings/code/roman-ucd-candidate-variability-search-limits/tables.txt
+
+### control_T5.csv
+rid,ra,dec,a_fid,a_ra,a_dec,sep,base_yr,pm,pmx,pmy,F814W,a_star,a_flags,a_flux_radius,mag_f158,mag_f062,nexp,nep,sharp,ext,R4,r_nn,gaia_sep,gaia_G,gaia_pm,gaia_id,c20_f,c20_perp,c20_n,c20_id,c20_flag_combined,c20_hsc_g_mag_aper2,c20_hsc_r_mag_aper2,c20_hsc_i_mag_aper2,c20_hsc_z_mag_aper2,c20_hsc_y_mag_aper2,c20_uvista_y_mag_aper2,c20_uvista_j_mag_aper2,c20_uvista_h_mag_aper2,c20_uvista_ks_mag_aper2,c20_uvista_j_magerr_aper2,c20_uvista_ks_magerr_aper2,c20_irac_ch1_mag,c20_irac_ch1_magerr,c20_irac_ch2_mag,c20_irac_ch2_magerr,c20_lp_type,c20_lp_zbest,c20_lp_chi2_best,c20_lp_chis,c20_ez_star_teff,c20_acs_f814w_mag,c20_d_at_roman,c20_d_at_acs,on_track,in_gaia,name,simbad,gi
+235970,150.303681,2.439684,119344,150.304443,2.439537,2.713387,22.680157,119.637025,-117.279511,23.633323,24.382614,True,0,2.516564,20.746067,,6,3,0.875392,0.0,False,1.512919,29.134302,17.414614,10.530017,3836273486096422784,0.328579,0.040462,1,1078508.0,0.0,,,26.3964,23.375,21.8457,21.0229,20.0077,20.6067,21.0425,0.0029,0.0065,21.0332,0.0042,20.6684,0.0036,1.0,0.0,37.929,2.646,950.0,,1.562714,0.892414,True,False,J100112.88+022622.9,CFBDS J100113+022622 [BD*],
