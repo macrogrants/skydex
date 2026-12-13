@@ -1,0 +1,113 @@
+### summary_tables.txt (TierB per-cell passer dump omitted; counts retained, full table rebuilt by 06_summary.py)
+### field 1049
+DR4 vari_summary rows in box=3322 pm_ok=3055 ref_epoch_vals=[2017.5] roman_med_yr=2026.863
+tiers primary_pm=520 secondary_nopm=38 near=10 unmatched=2754
+primary sep arcsec median=0.0072 p90=0.0512 max=0.2993
+prior-known among primary: dr3_id=0 dr3_pos=0 skydex=33 any_prior=33 NOVEL_primary=487
+classifiers among novel primary: {nan: 363, 'AGN': 54, 'GALAXY': 40, 'SOLARLIKE': 27, 'YSO': 2, 'ECL': 1}
+period-known among novel primary=23 period_src={'missing': 464, 'short_timescale': 13, 'rotation': 9, 'eclipsing': 1}
+match controls: 
+TierC catalogue-suggestive (magstd_f158>=0.10,n>=20,sn>=10) among novel primary=0 (descriptive only)
+### field 1062
+DR4 vari_summary rows in box=3649 pm_ok=3461 ref_epoch_vals=[2017.5] roman_med_yr=2026.761
+tiers primary_pm=529 secondary_nopm=16 near=14 unmatched=3090
+primary sep arcsec median=0.0068 p90=0.0456 max=0.2496
+prior-known among primary: dr3_id=39 dr3_pos=0 skydex=36 any_prior=75 NOVEL_primary=454
+classifiers among novel primary: {nan: 340, 'SOLARLIKE': 41, 'GALAXY': 40, 'AGN': 30, 'RS': 2, 'ECL': 1}
+period-known among novel primary=15 period_src={'missing': 439, 'rotation': 9, 'short_timescale': 5, 'eclipsing': 1}
+match controls: 
+TierC catalogue-suggestive (magstd_f158>=0.10,n>=20,sn>=10) among novel primary=0 (descriptive only)
+### field 1084
+DR4 vari_summary rows in box=7526 pm_ok=7091 ref_epoch_vals=[2017.5] roman_med_yr=2026.849
+tiers primary_pm=1865 secondary_nopm=96 near=78 unmatched=5487
+primary sep arcsec median=0.0080 p90=0.0546 max=0.2998
+prior-known among primary: dr3_id=108 dr3_pos=123 skydex=132 any_prior=245 NOVEL_primary=1620
+classifiers among novel primary: {nan: 1194, 'GALAXY': 212, 'SOLARLIKE': 146, 'AGN': 65, 'YSO': 2, 'ECL': 1}
+period-known among novel primary=74 period_src={'missing': 1546, 'rotation': 54, 'short_timescale': 20}
+match controls: 
+TierA1084 real: n=1961 searchable=449 screen=1 period=0 fixedP=0 range=119 confirmed=1 novel_confirmed=1
+          source_id best_class  period_d period_src  roman_P_best  roman_power  roman_amp  A_fixed  A_fixed_snr  scramble_frac  novel_dr4
+1652292477325187584        NaN       NaN    missing      1.188454     0.343309   0.186344      NaN          NaN            NaN       True
+TierA1084 shift_ra10: n=66 searchable=2 screen=0 period=0 fixedP=0 range=2 confirmed=0 novel_confirmed=0
+TierA1084 shift_dec10: n=70 searchable=4 screen=0 period=0 fixedP=0 range=5 confirmed=0 novel_confirmed=0
+TierB 1049 real: filter-cells tested=67 passes=32 stars=21 novel_stars=21
+TierB 1062 real: filter-cells tested=2295 passes=933 stars=293 novel_stars=238
+TierB 1062 shift_ra10: filter-cells tested=116 passes=21 stars=11 novel_stars=10
+TierB 1084 real: filter-cells tested=1916 passes=1433 stars=588 novel_stars=440
+TierB 1084 shift_ra10: filter-cells tested=136 passes=21 stars=18 novel_stars=7
+
+### dedupe_audit.txt
+PFAC DR3 vari_summary ids=209 cols=['source_id', 'ra', 'dec', 'pmra', 'pmdec', 'phot_g_mean_mag', 'ruwe', 'bp_rp', 'range_mag_g_fov', 'trimmed_range_mag_g_fov', 'iqr_mag_g_fov', 'std_dev_mag_g_fov', 'num_selected_g_fov', 'median_mag_g_fov']
+1062 gaia_variables ids=40
+1049: no DR3 vari list on disk found for COSMOS (muse_gaiavars PFAC-only; m13/lmc/bulge ext tables are other fields) — DR3 dedupe NOT CHECKED for 1049 beyond Skydex (sec.5d)
+1049 skydex match.py exit=0 stdout_tail='-search-null  table                                2351                                       close-quasar-pair-search-null-result @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet findings/followups/roman-commissioning-close-quasar-pair-search-null/code/controls-corrected/galaxy_control_sample.csv\n' stderr_tail=''
+1049 skydex_out rows=44 cols=['query', 'sep_arcsec', 'finding_id', 'origin', 'label', 'kind', 'discoverer', 'date', 'reported_to', 'source_file']
+1049 skydex_hit_ids=38
+1049 primary=520 prior_known(primary)=33 novel_dr4_primary=487
+1062 DR3-list id-overlap=39 of 3649 (list coverage: positions absent in that csv, exact-id only)
+1062 skydex match.py exit=0 stdout_tail='4981499633152        1.76        roman-euclid-edfs-faint-proper-motion-candidates  table           4830014981499633152                     proper-motion-catalog @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet         findings/code/roman-euclid-edfs-faint-proper-motion-candidates/gaia_recovery.csv\n' stderr_tail=''
+1062 skydex_out rows=37 cols=['query', 'sep_arcsec', 'finding_id', 'origin', 'label', 'kind', 'discoverer', 'date', 'reported_to', 'source_file']
+1062 skydex_hit_ids=36
+1062 primary=529 prior_known(primary)=75 novel_dr4_primary=454
+1084 DR3 id-overlap=185 pos-overlap<=1arcsec=208 of 7526
+1084 skydex match.py exit=0 stdout_tail='                                                         101                                                  galaxy-pair-search-limits               @pmcao, Anna Cao, Alex Cao 2026-12-12         NaN         findings/code/roman-commissioning-pfac-galaxy-pair-search-limits/pixel_verdicts_checked.csv\n' stderr_tail=''
+1084 skydex_out rows=198 cols=['query', 'sep_arcsec', 'finding_id', 'origin', 'label', 'kind', 'discoverer', 'date', 'reported_to', 'source_file']
+1084 skydex_hit_ids=142
+1084 primary=1865 prior_known(primary)=245 novel_dr4_primary=1620
+
+### vet_screenobj.txt
+rid 448273 n=102 dates=10 y range [-0.839,0.239] p95p5=0.999
+filter f087: n=11 LSbest P=nan power=nan | at P0 amp=0.210 sampled-amp=0.084 phase=0.157
+filter f106: n=8 LSbest P=nan power=nan | at P0 amp=0.014 sampled-amp=0.006 phase=0.294
+filter f129: n=36 LSbest P=0.1941 power=0.379 | at P0 amp=0.072 sampled-amp=0.024 phase=0.809
+filter f158: n=25 LSbest P=0.2396 power=0.677 | at P0 amp=0.516 sampled-amp=0.507 phase=0.374
+filter f184: n=22 LSbest P=3.7634 power=0.378 | at P0 amp=0.158 sampled-amp=0.135 phase=0.668
+odd-dates: n=78 LSbest P=1.0337 power=0.322 | at P0 amp=0.123 phase=0.453
+even-dates: n=24 LSbest P=0.2687 power=0.899 | at P0 amp=0.460 phase=0.346
+clipped |y-med|<0.5 (n=87 of 102): LSbest P=0.7155 power=0.287 atP0 amp=0.001
+extreme points (|y|>0.5): [('2026-10-03', 'f129', -0.839), ('2026-10-05', 'f158', -0.659), ('2026-10-14', 'f087', -0.59), ('2026-11-07', 'f158', -0.784), ('2026-11-07', 'f158', -0.782), ('2026-11-07', 'f158', -0.781), ('2026-11-07', 'f158', -0.777), ('2026-12-01', 'f158', -0.787), ('2026-12-01', 'f158', -0.784), ('2026-12-01', 'f158', -0.784), ('2026-12-01', 'f158', -0.782), ('2026-12-01', 'f158', -0.781), ('2026-12-01', 'f184', -0.79), ('2026-12-01', 'f184', -0.712), ('2026-12-01', 'f184', -0.692)]
+
+### pixel_tierB_top.csv
+prog,source_id,filt,visit_lab,visit,cat_flux,pixel_median_ap,n_exp
+1049,3836285610788760320,f062,min,02002001001002,13584.45166015625,,0
+1049,3836285610788760320,f062,max,01001001001001,30083.998046875,227.08011502027512,1
+1062,4829783839244123776,f129,min,02002001003001,162779.984375,1718.9501845687628,1
+1062,4829783839244123776,f129,max,02001001003001,872397.75,1676.441941216588,1
+1062,4829819680745116800,f158,min,02001001005002,284688.96875,2651.406604066491,2
+1062,4829819680745116800,f158,max,02002001005002,871520.0625,2645.2438896894455,2
+
+### match_stats.csv
+prog,n_dr4,n_pmok,control,n_matched_pm03,n_matched_pm03_periodknown
+1049,3322,3055,real,520,24
+1049,3322,3055,shiftRA10,19,1
+1049,3322,3055,shiftDec10,29,2
+1049,3322,3055,shiftRA60,20,1
+1049,3322,3055,shiftDec60,9,2
+1049,3322,3055,shiftRAm60,17,0
+1062,3649,3461,real,529,23
+1062,3649,3461,shiftRA10,37,4
+1062,3649,3461,shiftDec10,20,1
+1062,3649,3461,shiftRA60,10,1
+1062,3649,3461,shiftDec60,13,0
+1062,3649,3461,shiftRAm60,18,0
+1084,7526,7091,real,1865,101
+1084,7526,7091,shiftRA10,69,3
+1084,7526,7091,shiftDec10,71,8
+1084,7526,7091,shiftRA60,66,3
+1084,7526,7091,shiftDec60,60,4
+1084,7526,7091,shiftRAm60,56,3
+
+### tierA_summary.csv
+real_confirmed
+1
+
+### inventory controls (raw/inventory_log.txt, control lines)
+[2026-12-13T05:20:00Z] CONTROL1 Sirius-field 0.1deg gaia_source PASS n>=5 first={'source_id': 2.947045175128862e+18, 'ra': 101.25422523658324, 'dec': -16.808494059146543, 'phot_g_mean_mag': 21.039747}
+[2026-12-13T05:20:13Z] CONTROL2 2arcsec roundtrip PASS source_id=2.947045175128862e+18
+[2026-12-13T05:20:25Z] CONTROL3a Algol-object eclipsing cone n=0 (Algol G~2.2 is a bright saturated star; DR4 vari tables may legitimately exclude it — recorded, see 3b/4)
+[2026-12-13T05:20:59Z] CONTROL3b Algol-field vari_summary PASS n=18 (field path returns rows; Algol itself may be absent as bright)
+[2026-12-13T05:21:09Z] CONTROL4a M13 DR3-eclipsing id in DR4 vari_summary PASS n=1 in_vari_eclipsing_binary=False (DR4 class change recorded)
+[2026-12-13T05:21:14Z] CONTROL4b M13 eclipsing cone PASS n=3
+[2026-12-13T05:21:19Z] SCHEMA gaiadr4 tables n=120 vari_tables=['gaiadr4.vari_agn', 'gaiadr4.vari_cepheid', 'gaiadr4.vari_classifier_feature', 'gaiadr4.vari_classifier_result', 'gaiadr4.vari_compact_companion', 'gaiadr4.vari_eclipsing_binary', 'gaiadr4.vari_flaring_star', 'gaiadr4.vari_gvd_classifier_feature', 'gaiadr4.vari_long_period_variable', 'gaiadr4.vari_microlensing', 'gaiadr4.vari_planetary_transit', 'gaiadr4.vari_pms_oscillator', 'gaiadr4.vari_rad_vel_statistics', 'gaiadr4.vari_rotation_modulation', 'gaiadr4.vari_rrlyrae', 'gaiadr4.vari_short_timescale', 'gaiadr4.vari_summary', 'gaiadr4.vari_unsupervised', 'gaiadr4.vari_yso']
+[2026-12-13T05:24:20Z] INVENTORY DONE controls PASS
+
