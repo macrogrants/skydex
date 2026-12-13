@@ -1,0 +1,762 @@
+Gaia DR4 TAP and SIMBAD TAP ADQL strings issued (2026-12-13), plus dated logs.
+Full CSV responses are cached in the work raw folder and rebuilt by 01/02/04 scripts.
+
+### raw/canary_barnard.adql.txt
+SELECT TOP 50 source_id,ra,dec,pmra,pmdec,pmra_error,pmdec_error,phot_g_mean_mag,ref_epoch FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',269.454,4.734,0.02))
+
+### raw/canary_lmc_centre_count.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.2826,-69.4822,0.1))
+
+### raw/count_control065.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.2826,-68.1822,0.65))
+
+### raw/count_main065.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### raw/dr4_control_cone_tile_x+0_y+0.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.282600,-68.182200,0.240000))
+
+### raw/dr4_control_cone_tile_x+0_y+30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.282600,-67.882200,0.240000))
+
+### raw/dr4_control_cone_tile_x+0_y+60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.282600,-67.582200,0.240000))
+
+### raw/dr4_control_cone_tile_x+0_y-30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.282600,-68.482200,0.240000))
+
+### raw/dr4_control_cone_tile_x+0_y-60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.282600,-68.782200,0.240000))
+
+### raw/dr4_control_cone_tile_x+30_y+0.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.138524,-68.182200,0.240000))
+
+### raw/dr4_control_cone_tile_x+30_y+30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.138524,-67.882200,0.240000))
+
+### raw/dr4_control_cone_tile_x+30_y+60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.138524,-67.582200,0.240000))
+
+### raw/dr4_control_cone_tile_x+30_y-30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.138524,-68.482200,0.240000))
+
+### raw/dr4_control_cone_tile_x+30_y-60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.138524,-68.782200,0.240000))
+
+### raw/dr4_control_cone_tile_x+60_y+0.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.994448,-68.182200,0.240000))
+
+### raw/dr4_control_cone_tile_x+60_y+30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.994448,-67.882200,0.240000))
+
+### raw/dr4_control_cone_tile_x+60_y+60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.994448,-67.582200,0.240000))
+
+### raw/dr4_control_cone_tile_x+60_y-30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.994448,-68.482200,0.240000))
+
+### raw/dr4_control_cone_tile_x+60_y-60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.994448,-68.782200,0.240000))
+
+### raw/dr4_control_cone_tile_x-30_y+0.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.426676,-68.182200,0.240000))
+
+### raw/dr4_control_cone_tile_x-30_y+30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.426676,-67.882200,0.240000))
+
+### raw/dr4_control_cone_tile_x-30_y+60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.426676,-67.582200,0.240000))
+
+### raw/dr4_control_cone_tile_x-30_y-30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.426676,-68.482200,0.240000))
+
+### raw/dr4_control_cone_tile_x-30_y-60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.426676,-68.782200,0.240000))
+
+### raw/dr4_control_cone_tile_x-60_y+0.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',78.570752,-68.182200,0.240000))
+
+### raw/dr4_control_cone_tile_x-60_y+30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',78.570752,-67.882200,0.240000))
+
+### raw/dr4_control_cone_tile_x-60_y+60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',78.570752,-67.582200,0.240000))
+
+### raw/dr4_control_cone_tile_x-60_y-30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',78.570752,-68.482200,0.240000))
+
+### raw/dr4_control_cone_tile_x-60_y-60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',78.570752,-68.782200,0.240000))
+
+### raw/dr4_main_cone_tile_x+0_y+0.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.282600,-69.482200,0.240000))
+
+### raw/dr4_main_cone_tile_x+0_y+30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.282600,-69.182200,0.240000))
+
+### raw/dr4_main_cone_tile_x+0_y+60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.282600,-68.882200,0.240000))
+
+### raw/dr4_main_cone_tile_x+0_y-30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.282600,-69.782200,0.240000))
+
+### raw/dr4_main_cone_tile_x+0_y-60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.282600,-70.082200,0.240000))
+
+### raw/dr4_main_cone_tile_x+30_y+0.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.138524,-69.482200,0.240000))
+
+### raw/dr4_main_cone_tile_x+30_y+30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.138524,-69.182200,0.240000))
+
+### raw/dr4_main_cone_tile_x+30_y+60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.138524,-68.882200,0.240000))
+
+### raw/dr4_main_cone_tile_x+30_y-30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.138524,-69.782200,0.240000))
+
+### raw/dr4_main_cone_tile_x+30_y-60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.138524,-70.082200,0.240000))
+
+### raw/dr4_main_cone_tile_x+60_y+0.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.994448,-69.482200,0.240000))
+
+### raw/dr4_main_cone_tile_x+60_y+30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.994448,-69.182200,0.240000))
+
+### raw/dr4_main_cone_tile_x+60_y+60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.994448,-68.882200,0.240000))
+
+### raw/dr4_main_cone_tile_x+60_y-30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.994448,-69.782200,0.240000))
+
+### raw/dr4_main_cone_tile_x+60_y-60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',81.994448,-70.082200,0.240000))
+
+### raw/dr4_main_cone_tile_x-30_y+0.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.426676,-69.482200,0.240000))
+
+### raw/dr4_main_cone_tile_x-30_y+30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.426676,-69.182200,0.240000))
+
+### raw/dr4_main_cone_tile_x-30_y+60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.426676,-68.882200,0.240000))
+
+### raw/dr4_main_cone_tile_x-30_y-30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.426676,-69.782200,0.240000))
+
+### raw/dr4_main_cone_tile_x-30_y-60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.426676,-70.082200,0.240000))
+
+### raw/dr4_main_cone_tile_x-60_y+0.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',78.570752,-69.482200,0.240000))
+
+### raw/dr4_main_cone_tile_x-60_y+30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',78.570752,-69.182200,0.240000))
+
+### raw/dr4_main_cone_tile_x-60_y+60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',78.570752,-68.882200,0.240000))
+
+### raw/dr4_main_cone_tile_x-60_y-30.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',78.570752,-69.782200,0.240000))
+
+### raw/dr4_main_cone_tile_x-60_y-60.adql.txt
+SELECT source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',78.570752,-70.082200,0.240000))
+
+### raw/simbad_4657949001015547904.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.538469,-69.909882))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.538469,-69.909882,0.000556)) ORDER BY sep
+
+### raw/simbad_4657952819338184576.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.215013,-69.854377))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.215013,-69.854377,0.000556)) ORDER BY sep
+
+### raw/simbad_4657972576198405888.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.634957,-69.880081))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.634957,-69.880081,0.000556)) ORDER BY sep
+
+### raw/simbad_4657976699305827968.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.360375,-69.804636))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.360375,-69.804636,0.000556)) ORDER BY sep
+
+### raw/simbad_4657978176839172480.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.441190,-69.713113))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.441190,-69.713113,0.000556)) ORDER BY sep
+
+### raw/simbad_4657979379430888704.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.372402,-69.676666))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.372402,-69.676666,0.000556)) ORDER BY sep
+
+### raw/simbad_4657984597717978240.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.477020,-69.655497))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.477020,-69.655497,0.000556)) ORDER BY sep
+
+### raw/simbad_4657984670769124864.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.529099,-69.644000))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.529099,-69.644000,0.000556)) ORDER BY sep
+
+### raw/simbad_4657985220589711616.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.548616,-69.595662))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.548616,-69.595662,0.000556)) ORDER BY sep
+
+### raw/simbad_4657985838999478656.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.321206,-69.590308))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.321206,-69.590308,0.000556)) ORDER BY sep
+
+### raw/simbad_4657986835383021952.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.528645,-69.550152))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.528645,-69.550152,0.000556)) ORDER BY sep
+
+### raw/simbad_4657986938462219392.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.532363,-69.539198))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.532363,-69.539198,0.000556)) ORDER BY sep
+
+### raw/simbad_4657987316419423744.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.611866,-69.524435))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.611866,-69.524435,0.000556)) ORDER BY sep
+
+### raw/simbad_4657987728852482176.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.489981,-69.518614))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.489981,-69.518614,0.000556)) ORDER BY sep
+
+### raw/simbad_4657988038023700352.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.337441,-69.486379))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.337441,-69.486379,0.000556)) ORDER BY sep
+
+### raw/simbad_4658081870108001920.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.615385,-69.412820))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.615385,-69.412820,0.000556)) ORDER BY sep
+
+### raw/simbad_4658081908864779136.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.598233,-69.420896))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.598233,-69.420896,0.000556)) ORDER BY sep
+
+### raw/simbad_4658082041908308864.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.592129,-69.397253))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.592129,-69.397253,0.000556)) ORDER BY sep
+
+### raw/simbad_4658084309651025920.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.573803,-69.366591))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.573803,-69.366591,0.000556)) ORDER BY sep
+
+### raw/simbad_4658084451486233600.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.564179,-69.345429))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.564179,-69.345429,0.000556)) ORDER BY sep
+
+### raw/simbad_4658087165870047488.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.923692,-69.289787))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.923692,-69.289787,0.000556)) ORDER BY sep
+
+### raw/simbad_4658089055604523008.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.868525,-69.237318))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.868525,-69.237318,0.000556)) ORDER BY sep
+
+### raw/simbad_4658090494475701504.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.829806,-69.253854))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.829806,-69.253854,0.000556)) ORDER BY sep
+
+### raw/simbad_4658090528821655680.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.813720,-69.240226))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.813720,-69.240226,0.000556)) ORDER BY sep
+
+### raw/simbad_4658091254624958336.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.460110,-69.232998))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.460110,-69.232998,0.000556)) ORDER BY sep
+
+### raw/simbad_4658091284680924800.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.480704,-69.222811))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.480704,-69.222811,0.000556)) ORDER BY sep
+
+### raw/simbad_4658138361832548096.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.106080,-69.936010))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.106080,-69.936010,0.000556)) ORDER BY sep
+
+### raw/simbad_4658138774149387264.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.104242,-69.916520))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.104242,-69.916520,0.000556)) ORDER BY sep
+
+### raw/simbad_4658140182843824256.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.799214,-69.843199))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.799214,-69.843199,0.000556)) ORDER BY sep
+
+### raw/simbad_4658145199363652992.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.691778,-69.739055))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.691778,-69.739055,0.000556)) ORDER BY sep
+
+### raw/simbad_4658145263912975232.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.634152,-69.726932))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.634152,-69.726932,0.000556)) ORDER BY sep
+
+### raw/simbad_4658145268138474880.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.623627,-69.725004))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.623627,-69.725004,0.000556)) ORDER BY sep
+
+### raw/simbad_4658145405522117504.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.721802,-69.727699))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.721802,-69.727699,0.000556)) ORDER BY sep
+
+### raw/simbad_4658145714816966912.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.634358,-69.691610))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.634358,-69.691610,0.000556)) ORDER BY sep
+
+### raw/simbad_4658145921044076928.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.583965,-69.725381))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.583965,-69.725381,0.000556)) ORDER BY sep
+
+### raw/simbad_4658164681467870848.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.102322,-69.752690))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.102322,-69.752690,0.000556)) ORDER BY sep
+
+### raw/simbad_4658164990584697856.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.098070,-69.742348))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.098070,-69.742348,0.000556)) ORDER BY sep
+
+### raw/simbad_4658168319271518336.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.949878,-69.585736))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.949878,-69.585736,0.000556)) ORDER BY sep
+
+### raw/simbad_4658168491071540352.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.018120,-69.583037))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.018120,-69.583037,0.000556)) ORDER BY sep
+
+### raw/simbad_4658169899833915136.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.715677,-69.597490))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.715677,-69.597490,0.000556)) ORDER BY sep
+
+### raw/simbad_4658170316399840000.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.580749,-69.591723))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.580749,-69.591723,0.000556)) ORDER BY sep
+
+### raw/simbad_4658172167490504576.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.775277,-69.485563))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.775277,-69.485563,0.000556)) ORDER BY sep
+
+### raw/simbad_4658175362951375232.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.938496,-69.461195))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.938496,-69.461195,0.000556)) ORDER BY sep
+
+### raw/simbad_4658175367351870080.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.972269,-69.474650))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.972269,-69.474650,0.000556)) ORDER BY sep
+
+### raw/simbad_4658176398145760384.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.220998,-69.439269))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.220998,-69.439269,0.000556)) ORDER BY sep
+
+### raw/simbad_4658178425301707904.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.854822,-69.434116))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.854822,-69.434116,0.000556)) ORDER BY sep
+
+### raw/simbad_4658178597100372352.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.814445,-69.436123))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.814445,-69.436123,0.000556)) ORDER BY sep
+
+### raw/simbad_4658180826136109440.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.885181,-69.325823))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.885181,-69.325823,0.000556)) ORDER BY sep
+
+### raw/simbad_4658180860514931072.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.837741,-69.333455))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.837741,-69.333455,0.000556)) ORDER BY sep
+
+### raw/simbad_4658181036584003584.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.850888,-69.302957))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.850888,-69.302957,0.000556)) ORDER BY sep
+
+### raw/simbad_4658181616432574080.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.772662,-69.315378))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.772662,-69.315378,0.000556)) ORDER BY sep
+
+### raw/simbad_4658270505063770880.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.209031,-69.358470))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.209031,-69.358470,0.000556)) ORDER BY sep
+
+### raw/simbad_4658270578094236544.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.280979,-69.362045))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.280979,-69.362045,0.000556)) ORDER BY sep
+
+### raw/simbad_4658271157903204224.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.239126,-69.306201))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.239126,-69.306201,0.000556)) ORDER BY sep
+
+### raw/simbad_4658271265288997632.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.167961,-69.357538))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.167961,-69.357538,0.000556)) ORDER BY sep
+
+### raw/simbad_4658271776377110400.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.180018,-69.311840))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.180018,-69.311840,0.000556)) ORDER BY sep
+
+### raw/simbad_4658272978969268736.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.363645,-69.254878))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.363645,-69.254878,0.000556)) ORDER BY sep
+
+### raw/simbad_4658273807952895616.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.079494,-69.222352))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.079494,-69.222352,0.000556)) ORDER BY sep
+
+### raw/simbad_4658273906685781888.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.091460,-69.210380))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.091460,-69.210380,0.000556)) ORDER BY sep
+
+### raw/simbad_4658280095730575872.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.192755,-69.169220))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.192755,-69.169220,0.000556)) ORDER BY sep
+
+### raw/simbad_canary.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.699108,-69.771703))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.699108,-69.771703,0.000556)) ORDER BY sep
+
+### raw/tap_schema_columns_gaia_source.adql.txt
+SELECT column_name, datatype, unit, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.gaia_source' ORDER BY column_name
+
+### raw/tap_schema_tables_gaiadr4.adql.txt
+SELECT table_name, schema_name FROM TAP_SCHEMA.tables WHERE schema_name='gaiadr4' ORDER BY table_name
+
+### simbad_query_log.txt
+[2026-12-13T07:18:27Z] simbad_canary OK n=1
+[2026-12-13T07:18:27Z] SIMBAD CANARY PASSED object=OGLE LMC-SC5  43146 type=RR* n=1
+[2026-12-13T07:18:27Z] simbad_4658180826136109440 OK n=0
+[2026-12-13T07:18:27Z] simbad_4658090494475701504 OK n=0
+[2026-12-13T07:18:27Z] simbad_4658145199363652992 OK n=0
+[2026-12-13T07:18:27Z] simbad_4657949001015547904 OK n=0
+[2026-12-13T07:18:27Z] simbad_4658140182843824256 OK n=0
+[2026-12-13T07:18:27Z] simbad_4658273807952895616 OK n=0
+[2026-12-13T07:18:27Z] simbad_4658091254624958336 OK n=0
+[2026-12-13T07:18:28Z] simbad_4657972576198405888 OK n=0
+[2026-12-13T07:18:28Z] simbad_4657985838999478656 OK n=0
+[2026-12-13T07:18:28Z] simbad_4658145714816966912 OK n=0
+[2026-12-13T07:18:28Z] simbad_4658169899833915136 OK n=0
+[2026-12-13T07:18:28Z] simbad_4658090528821655680 OK n=0
+[2026-12-13T07:18:28Z] simbad_4658089055604523008 OK n=0
+[2026-12-13T07:18:28Z] simbad_4657986835383021952 OK n=0
+[2026-12-13T07:18:28Z] simbad_4657985220589711616 OK n=0
+[2026-12-13T07:18:28Z] simbad_4658175362951375232 OK n=0
+[2026-12-13T07:18:29Z] simbad_4657976699305827968 OK n=0
+[2026-12-13T07:18:29Z] simbad_4658273906685781888 OK n=0
+[2026-12-13T07:18:29Z] simbad_4657952819338184576 OK n=0
+[2026-12-13T07:18:29Z] simbad_4658178425301707904 OK n=0
+[2026-12-13T07:18:29Z] simbad_4658168491071540352 OK n=0
+[2026-12-13T07:18:29Z] simbad_4658270505063770880 OK n=0
+[2026-12-13T07:18:29Z] simbad_4658145263912975232 OK n=0
+[2026-12-13T07:18:30Z] simbad_4658170316399840000 OK n=0
+[2026-12-13T07:18:30Z] simbad_4658138361832548096 OK n=0
+[2026-12-13T07:18:30Z] simbad_4658172167490504576 OK n=0
+[2026-12-13T07:18:30Z] simbad_4658280095730575872 OK n=0
+[2026-12-13T07:18:30Z] simbad_4657979379430888704 OK n=0
+[2026-12-13T07:18:30Z] simbad_4658164990584697856 OK n=0
+[2026-12-13T07:18:30Z] simbad_4658138774149387264 OK n=0
+[2026-12-13T07:18:30Z] simbad_4658082041908308864 OK n=0
+[2026-12-13T07:18:31Z] simbad_4658178597100372352 OK n=0
+[2026-12-13T07:18:31Z] simbad_4657988038023700352 OK n=0
+[2026-12-13T07:18:31Z] simbad_4658081908864779136 OK n=0
+[2026-12-13T07:18:31Z] simbad_4658180860514931072 OK n=0
+[2026-12-13T07:18:31Z] simbad_4657987728852482176 OK n=0
+[2026-12-13T07:18:31Z] simbad_4657986938462219392 OK n=0
+[2026-12-13T07:18:31Z] simbad_4657987316419423744 OK n=0
+[2026-12-13T07:18:31Z] simbad_4658145405522117504 OK n=0
+[2026-12-13T07:18:31Z] simbad_4658181616432574080 OK n=0
+[2026-12-13T07:18:32Z] simbad_4658091284680924800 OK n=0
+[2026-12-13T07:18:32Z] simbad_4658164681467870848 OK n=0
+[2026-12-13T07:18:32Z] simbad_4658181036584003584 OK n=0
+[2026-12-13T07:18:32Z] simbad_4657984597717978240 OK n=0
+[2026-12-13T07:18:32Z] simbad_4658271157903204224 OK n=0
+[2026-12-13T07:18:32Z] simbad_4658272978969268736 OK n=0
+[2026-12-13T07:18:32Z] simbad_4658145268138474880 OK n=0
+[2026-12-13T07:18:32Z] simbad_4658271265288997632 OK n=0
+[2026-12-13T07:18:33Z] simbad_4657984670769124864 OK n=0
+[2026-12-13T07:18:33Z] simbad_4658271776377110400 OK n=0
+[2026-12-13T07:18:33Z] simbad_4658168319271518336 OK n=0
+[2026-12-13T07:18:33Z] simbad_4658145921044076928 OK n=0
+[2026-12-13T07:18:33Z] simbad_4658175367351870080 OK n=0
+[2026-12-13T07:18:33Z] simbad_4658176398145760384 OK n=0
+[2026-12-13T07:18:33Z] simbad_4657978176839172480 OK n=0
+[2026-12-13T07:18:33Z] simbad_4658084451486233600 OK n=0
+[2026-12-13T07:18:33Z] simbad_4658081870108001920 OK n=0
+[2026-12-13T07:18:34Z] simbad_4658087165870047488 OK n=0
+[2026-12-13T07:18:34Z] simbad_4658270578094236544 OK n=0
+[2026-12-13T07:18:34Z] simbad_4658084309651025920 OK n=0
+[2026-12-13T07:18:58Z] simbad_canary OK n=1
+[2026-12-13T07:18:58Z] SIMBAD CANARY PASSED object=OGLE LMC-SC5  43146 type=RR* n=1
+[2026-12-13T07:18:58Z] simbad_4658180826136109440 OK n=0
+[2026-12-13T07:18:58Z] simbad_4658090494475701504 OK n=0
+[2026-12-13T07:18:58Z] simbad_4658145199363652992 OK n=0
+[2026-12-13T07:18:58Z] simbad_4657949001015547904 OK n=0
+[2026-12-13T07:18:58Z] simbad_4658140182843824256 OK n=0
+[2026-12-13T07:18:58Z] simbad_4658273807952895616 OK n=0
+[2026-12-13T07:18:58Z] simbad_4658091254624958336 OK n=0
+[2026-12-13T07:18:58Z] simbad_4657972576198405888 OK n=0
+[2026-12-13T07:18:58Z] simbad_4657985838999478656 OK n=0
+[2026-12-13T07:18:59Z] simbad_4658145714816966912 OK n=0
+[2026-12-13T07:18:59Z] simbad_4658169899833915136 OK n=0
+[2026-12-13T07:18:59Z] simbad_4658090528821655680 OK n=0
+[2026-12-13T07:18:59Z] simbad_4658089055604523008 OK n=0
+[2026-12-13T07:18:59Z] simbad_4657986835383021952 OK n=0
+[2026-12-13T07:18:59Z] simbad_4657985220589711616 OK n=0
+[2026-12-13T07:18:59Z] simbad_4658175362951375232 OK n=0
+[2026-12-13T07:18:59Z] simbad_4657976699305827968 OK n=0
+[2026-12-13T07:18:59Z] simbad_4658273906685781888 OK n=0
+[2026-12-13T07:19:00Z] simbad_4657952819338184576 OK n=0
+[2026-12-13T07:19:00Z] simbad_4658178425301707904 OK n=0
+[2026-12-13T07:19:00Z] simbad_4658168491071540352 OK n=0
+[2026-12-13T07:19:00Z] simbad_4658270505063770880 OK n=0
+[2026-12-13T07:19:00Z] simbad_4658145263912975232 OK n=0
+[2026-12-13T07:19:00Z] simbad_4658170316399840000 OK n=0
+[2026-12-13T07:19:00Z] simbad_4658138361832548096 OK n=0
+[2026-12-13T07:19:01Z] simbad_4658172167490504576 OK n=0
+[2026-12-13T07:19:01Z] simbad_4658280095730575872 OK n=0
+[2026-12-13T07:19:01Z] simbad_4657979379430888704 OK n=0
+[2026-12-13T07:19:01Z] simbad_4658164990584697856 OK n=0
+[2026-12-13T07:19:01Z] simbad_4658138774149387264 OK n=0
+[2026-12-13T07:19:01Z] simbad_4658082041908308864 OK n=0
+[2026-12-13T07:19:01Z] simbad_4658178597100372352 OK n=0
+[2026-12-13T07:19:01Z] simbad_4657988038023700352 OK n=0
+[2026-12-13T07:19:01Z] simbad_4658081908864779136 OK n=0
+[2026-12-13T07:19:02Z] simbad_4658180860514931072 OK n=0
+[2026-12-13T07:19:02Z] simbad_4657987728852482176 OK n=0
+[2026-12-13T07:19:02Z] simbad_4657986938462219392 OK n=0
+[2026-12-13T07:19:02Z] simbad_4657987316419423744 OK n=0
+[2026-12-13T07:19:02Z] simbad_4658145405522117504 OK n=0
+[2026-12-13T07:19:02Z] simbad_4658181616432574080 OK n=0
+[2026-12-13T07:19:02Z] simbad_4658091284680924800 OK n=0
+[2026-12-13T07:19:02Z] simbad_4658164681467870848 OK n=0
+[2026-12-13T07:19:03Z] simbad_4658181036584003584 OK n=0
+[2026-12-13T07:19:03Z] simbad_4657984597717978240 OK n=0
+[2026-12-13T07:19:03Z] simbad_4658271157903204224 OK n=0
+[2026-12-13T07:19:03Z] simbad_4658272978969268736 OK n=0
+[2026-12-13T07:19:03Z] simbad_4658145268138474880 OK n=0
+[2026-12-13T07:19:03Z] simbad_4658271265288997632 OK n=0
+[2026-12-13T07:19:03Z] simbad_4657984670769124864 OK n=0
+[2026-12-13T07:19:03Z] simbad_4658271776377110400 OK n=0
+[2026-12-13T07:19:03Z] simbad_4658168319271518336 OK n=0
+[2026-12-13T07:19:04Z] simbad_4658145921044076928 OK n=0
+[2026-12-13T07:19:04Z] simbad_4658175367351870080 OK n=0
+[2026-12-13T07:19:04Z] simbad_4658176398145760384 OK n=0
+[2026-12-13T07:19:04Z] simbad_4657978176839172480 OK n=0
+[2026-12-13T07:19:04Z] simbad_4658084451486233600 OK n=0
+[2026-12-13T07:19:04Z] simbad_4658081870108001920 OK n=0
+[2026-12-13T07:19:04Z] simbad_4658087165870047488 OK n=0
+[2026-12-13T07:19:04Z] simbad_4658270578094236544 OK n=0
+[2026-12-13T07:19:04Z] simbad_4658084309651025920 OK n=0
+
+
+### query_log.txt
+[2026-12-13T06:18:34Z] tap_schema_tables_gaiadr4 OK n=120 cols=table_name,schema_name
+[2026-12-13T06:18:34Z] CANARY-A gaiadr4 tables n=120 has_gaia_source=True
+[2026-12-13T06:18:37Z] tap_schema_columns_gaia_source OK n=123 cols=column_name,datatype,unit,description
+[2026-12-13T06:18:37Z] COLUMNS gaia_source present=123 missing_frozen=[]
+[2026-12-13T06:18:40Z] canary_proxima OK n=50 cols=source_id,ra,dec,pmra,pmdec,pmra_error,pmdec_error,phot_g_mean_mag,ref_epoch
+[2026-12-13T06:18:40Z] CANARY-C1 Proxima rows=50 maxPMtot=nan FAILED
+[2026-12-13T06:18:40Z] CANARY-C1 FAILED stop
+[2026-12-13T06:18:54Z] tap_schema_tables_gaiadr4 OK n=120 cols=table_name,schema_name
+[2026-12-13T06:18:54Z] CANARY-A gaiadr4 tables n=120 has_gaia_source=True
+[2026-12-13T06:18:56Z] tap_schema_columns_gaia_source OK n=123 cols=column_name,datatype,unit,description
+[2026-12-13T06:18:56Z] COLUMNS gaia_source present=123 missing_frozen=[]
+[2026-12-13T06:18:58Z] canary_proxima OK n=32 cols=source_id,ra,dec,pmra,pmdec,pmra_error,pmdec_error,phot_g_mean_mag,ref_epoch
+[2026-12-13T06:19:03Z] tap_schema_tables_gaiadr4 OK n=120 cols=table_name,schema_name
+[2026-12-13T06:19:03Z] CANARY-A gaiadr4 tables n=120 has_gaia_source=True
+[2026-12-13T06:19:05Z] tap_schema_columns_gaia_source OK n=123 cols=column_name,datatype,unit,description
+[2026-12-13T06:19:05Z] COLUMNS gaia_source present=123 missing_frozen=[]
+[2026-12-13T06:19:06Z] canary_proxima OK n=32 cols=source_id,ra,dec,pmra,pmdec,pmra_error,pmdec_error,phot_g_mean_mag,ref_epoch
+[2026-12-13T06:19:06Z] CANARY-C1 Proxima rows=32 maxPMtot=nan FAILED
+[2026-12-13T06:19:06Z] CANARY-C1 FAILED stop
+[2026-12-13T06:19:38Z] tap_schema_tables_gaiadr4 OK n=120 cols=table_name,schema_name
+[2026-12-13T06:19:38Z] CANARY-A gaiadr4 tables n=120 has_gaia_source=True
+[2026-12-13T06:19:40Z] tap_schema_columns_gaia_source OK n=123 cols=column_name,datatype,unit,description
+[2026-12-13T06:19:40Z] COLUMNS gaia_source present=123 missing_frozen=[]
+[2026-12-13T06:19:43Z] canary_barnard OK n=50 cols=source_id,ra,dec,pmra,pmdec,pmra_error,pmdec_error,phot_g_mean_mag,ref_epoch
+[2026-12-13T06:19:43Z] CANARY-C1 Barnard rows=50 maxPMtot=nan PASSED
+[2026-12-13T06:19:46Z] canary_lmc_centre_count OK n=1 cols=n
+[2026-12-13T06:19:46Z] CANARY-C2 LMC0.1deg n=91849 PASSED
+[2026-12-13T06:19:56Z] count_main065 OK n=1 cols=n
+[2026-12-13T06:19:56Z] COUNT main065 n=2572402
+[2026-12-13T06:19:59Z] count_control065 OK n=1 cols=n
+[2026-12-13T06:19:59Z] COUNT control065 n=564156
+[2026-12-13T06:19:59Z] INVENTORY DONE
+[2026-12-13T06:20:06Z] dr4_main_cone count=2572402 prefix=dr4_main_cone
+[2026-12-13T06:20:06Z] dr4_main_cone COUNT>=480000 -> frozen tile grid
+[2026-12-13T06:21:03Z] dr4_main_cone_tile_x-60_y-60 OK n=153567
+[2026-12-13T06:22:02Z] dr4_main_cone_tile_x-30_y-60 OK n=193850
+[2026-12-13T06:23:08Z] dr4_main_cone_tile_x+0_y-60 OK n=254849
+[2026-12-13T06:24:33Z] dr4_main_cone_tile_x+30_y-60 OK n=344276
+[2026-12-13T06:26:06Z] dr4_main_cone_tile_x+60_y-60 OK n=394078
+[2026-12-13T06:27:02Z] dr4_main_cone_tile_x-60_y-30 OK n=227519
+[2026-12-13T06:28:33Z] dr4_main_cone_tile_x-30_y-30 OK n=339841
+[2026-12-13T06:30:08Z] dr4_main_cone_tile_x+0_y-30 OK n=425065
+[2026-12-13T06:31:46Z] dr4_main_cone_tile_x+30_y-30 OK n=441769
+[2026-12-13T06:33:21Z] dr4_main_cone_tile_x+60_y-30 OK n=432649
+[2026-12-13T06:34:31Z] dr4_main_cone_tile_x-60_y+0 OK n=322331
+[2026-12-13T06:36:14Z] dr4_main_cone_tile_x-30_y+0 OK n=451922
+[2026-12-13T06:38:09Z] dr4_main_cone_tile_x+0_y+0 OK n=468989
+[2026-12-13T06:40:00Z] dr4_main_cone_tile_x+30_y+0 OK n=373379
+[2026-12-13T06:41:12Z] dr4_main_cone_tile_x+60_y+0 OK n=294903
+[2026-12-13T06:42:38Z] dr4_main_cone_tile_x-60_y+30 OK n=337456
+[2026-12-13T06:44:05Z] dr4_main_cone_tile_x-30_y+30 OK n=372192
+[2026-12-13T06:46:00Z] dr4_main_cone_tile_x+0_y+30 OK n=304882
+[2026-12-13T06:47:16Z] dr4_main_cone_tile_x+30_y+30 OK n=219280
+[2026-12-13T06:48:39Z] dr4_main_cone_tile_x+60_y+30 OK n=201531
+[2026-12-13T06:48:40Z] dr4_main_cone_tile_x-60_y+60 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T06:50:13Z] dr4_main_cone_tile_x-60_y+60 OK n=265522
+[2026-12-13T06:51:12Z] dr4_main_cone_tile_x-30_y+60 OK n=247085
+[2026-12-13T06:52:21Z] dr4_main_cone_tile_x+0_y+60 OK n=188329
+[2026-12-13T06:53:03Z] dr4_main_cone_tile_x+30_y+60 OK n=155857
+[2026-12-13T06:54:00Z] dr4_main_cone_tile_x+60_y+60 OK n=154706
+[2026-12-13T06:54:00Z] dr4_control_cone count=564156 prefix=dr4_control_cone
+[2026-12-13T06:54:00Z] dr4_control_cone COUNT>=480000 -> frozen tile grid
+[2026-12-13T06:55:01Z] dr4_control_cone_tile_x-60_y-60 OK n=231306
+[2026-12-13T06:55:57Z] dr4_control_cone_tile_x-30_y-60 OK n=201600
+[2026-12-13T06:55:58Z] dr4_control_cone_tile_x+0_y-60 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T06:56:53Z] dr4_control_cone_tile_x+0_y-60 OK n=154422
+[2026-12-13T06:57:34Z] dr4_control_cone_tile_x+30_y-60 OK n=136700
+[2026-12-13T06:58:06Z] dr4_control_cone_tile_x+60_y-60 OK n=132852
+[2026-12-13T06:58:50Z] dr4_control_cone_tile_x-60_y-30 OK n=137625
+[2026-12-13T06:59:47Z] dr4_control_cone_tile_x-30_y-30 OK n=113777
+[2026-12-13T07:00:21Z] dr4_control_cone_tile_x+0_y-30 OK n=93477
+[2026-12-13T07:00:22Z] dr4_control_cone_tile_x+30_y-30 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:00:26Z] dr4_control_cone_tile_x+30_y-30 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:00:34Z] dr4_control_cone_tile_x+30_y-30 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:00:43Z] dr4_control_cone_tile_x+30_y-30 FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:01:15Z] dr4_control_cone_tile_x+60_y-30 OK n=80604
+[2026-12-13T07:01:17Z] dr4_control_cone_tile_x-60_y+0 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:01:55Z] dr4_control_cone_tile_x-60_y+0 OK n=83188
+[2026-12-13T07:01:56Z] dr4_control_cone_tile_x-30_y+0 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:02:29Z] dr4_control_cone_tile_x-30_y+0 OK n=74198
+[2026-12-13T07:03:04Z] dr4_control_cone_tile_x+0_y+0 OK n=71044
+[2026-12-13T07:03:05Z] dr4_control_cone_tile_x+30_y+0 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:03:58Z] dr4_control_cone_tile_x+30_y+0 OK n=59081
+[2026-12-13T07:04:37Z] dr4_control_cone_tile_x+60_y+0 OK n=57822
+[2026-12-13T07:05:28Z] dr4_control_cone_tile_x-60_y+30 OK n=64949
+[2026-12-13T07:05:29Z] dr4_control_cone_tile_x-30_y+30 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:06:25Z] dr4_control_cone_tile_x-30_y+30 OK n=56964
+[2026-12-13T07:06:26Z] dr4_control_cone_tile_x+0_y+30 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:06:30Z] dr4_control_cone_tile_x+0_y+30 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:07:17Z] dr4_control_cone_tile_x+0_y+30 OK n=57345
+[2026-12-13T07:07:59Z] dr4_control_cone_tile_x+30_y+30 OK n=54868
+[2026-12-13T07:08:13Z] dr4_control_cone_tile_x+60_y+30 OK n=52900
+[2026-12-13T07:08:15Z] dr4_control_cone_tile_x-60_y+60 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:08:19Z] dr4_control_cone_tile_x-60_y+60 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:08:27Z] dr4_control_cone_tile_x-60_y+60 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:08:36Z] dr4_control_cone_tile_x-60_y+60 FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:08:37Z] dr4_control_cone_tile_x-30_y+60 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:09:08Z] dr4_control_cone_tile_x-30_y+60 OK n=52107
+[2026-12-13T07:09:36Z] dr4_control_cone_tile_x+0_y+60 OK n=51560
+[2026-12-13T07:09:38Z] dr4_control_cone_tile_x+30_y+60 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:09:42Z] dr4_control_cone_tile_x+30_y+60 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:10:20Z] dr4_control_cone_tile_x+30_y+60 OK n=54102
+[2026-12-13T07:10:21Z] dr4_control_cone_tile_x+60_y+60 :: FAILED HTTP 503 bodyhead='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-caps; text-decoration: underline; font-size: 1.5em; color: #4A4A4A; }\nul, ol { margin-left: 2em; mar'
+[2026-12-13T07:10:48Z] dr4_control_cone_tile_x+60_y+60 OK n=59214
+[2026-12-13T07:10:48Z] DONE cone queries
+[2026-12-13T07:11:09Z] dr4_main_cone count=2572402 prefix=dr4_main_cone
+[2026-12-13T07:11:09Z] dr4_main_cone COUNT>=480000 -> frozen tile grid
+[2026-12-13T07:11:09Z] dr4_main_cone_tile_x-60_y-60 cached reuse n=153567
+[2026-12-13T07:11:10Z] dr4_main_cone_tile_x-30_y-60 cached reuse n=193850
+[2026-12-13T07:11:10Z] dr4_main_cone_tile_x+0_y-60 cached reuse n=254849
+[2026-12-13T07:11:11Z] dr4_main_cone_tile_x+30_y-60 cached reuse n=344276
+[2026-12-13T07:11:12Z] dr4_main_cone_tile_x+60_y-60 cached reuse n=394078
+[2026-12-13T07:11:13Z] dr4_main_cone_tile_x-60_y-30 cached reuse n=227519
+[2026-12-13T07:11:14Z] dr4_main_cone_tile_x-30_y-30 cached reuse n=339841
+[2026-12-13T07:11:16Z] dr4_main_cone_tile_x+0_y-30 cached reuse n=425065
+[2026-12-13T07:11:18Z] dr4_main_cone_tile_x+30_y-30 cached reuse n=441769
+[2026-12-13T07:11:19Z] dr4_main_cone_tile_x+60_y-30 cached reuse n=432649
+[2026-12-13T07:11:20Z] dr4_main_cone_tile_x-60_y+0 cached reuse n=322331
+[2026-12-13T07:11:21Z] dr4_main_cone_tile_x-30_y+0 cached reuse n=451922
+[2026-12-13T07:11:22Z] dr4_main_cone_tile_x+0_y+0 cached reuse n=468989
+[2026-12-13T07:11:23Z] dr4_main_cone_tile_x+30_y+0 cached reuse n=373379
+[2026-12-13T07:11:24Z] dr4_main_cone_tile_x+60_y+0 cached reuse n=294903
+[2026-12-13T07:11:34Z] dr4_main_cone_tile_x-60_y+30 cached reuse n=337456
+[2026-12-13T07:11:42Z] dr4_main_cone_tile_x-30_y+30 cached reuse n=372192
+[2026-12-13T07:11:55Z] dr4_main_cone_tile_x+0_y+30 cached reuse n=304882
+[2026-12-13T07:12:08Z] dr4_main_cone_tile_x+30_y+30 cached reuse n=219280
+[2026-12-13T07:12:17Z] dr4_main_cone_tile_x+60_y+30 cached reuse n=201531
+[2026-12-13T07:12:26Z] dr4_main_cone_tile_x-60_y+60 cached reuse n=265522
+[2026-12-13T07:12:31Z] dr4_main_cone_tile_x-30_y+60 cached reuse n=247085
+[2026-12-13T07:12:36Z] dr4_main_cone_tile_x+0_y+60 cached reuse n=188329
+[2026-12-13T07:12:38Z] dr4_main_cone_tile_x+30_y+60 cached reuse n=155857
+[2026-12-13T07:12:44Z] dr4_main_cone_tile_x+60_y+60 cached reuse n=154706
+[2026-12-13T07:12:44Z] dr4_control_cone count=564156 prefix=dr4_control_cone
+[2026-12-13T07:12:44Z] dr4_control_cone COUNT>=480000 -> frozen tile grid
+[2026-12-13T07:12:56Z] dr4_control_cone_tile_x-60_y-60 cached reuse n=231306
+[2026-12-13T07:13:02Z] dr4_control_cone_tile_x-30_y-60 cached reuse n=201600
+[2026-12-13T07:13:04Z] dr4_control_cone_tile_x+0_y-60 cached reuse n=154422
+[2026-12-13T07:13:07Z] dr4_control_cone_tile_x+30_y-60 cached reuse n=136700
+[2026-12-13T07:13:10Z] dr4_control_cone_tile_x+60_y-60 cached reuse n=132852
+[2026-12-13T07:13:13Z] dr4_control_cone_tile_x-60_y-30 cached reuse n=137625
+[2026-12-13T07:13:16Z] dr4_control_cone_tile_x-30_y-30 cached reuse n=113777
+[2026-12-13T07:13:20Z] dr4_control_cone_tile_x+0_y-30 cached reuse n=93477
+[2026-12-13T07:14:08Z] dr4_control_cone_tile_x+30_y-30 OK n=82564
+[2026-12-13T07:14:27Z] dr4_control_cone_tile_x+60_y-30 cached reuse n=80604
+[2026-12-13T07:14:29Z] dr4_control_cone_tile_x-60_y+0 cached reuse n=83188
+[2026-12-13T07:14:32Z] dr4_control_cone_tile_x-30_y+0 cached reuse n=74198
+[2026-12-13T07:14:33Z] dr4_control_cone_tile_x+0_y+0 cached reuse n=71044
+[2026-12-13T07:14:34Z] dr4_control_cone_tile_x+30_y+0 cached reuse n=59081
+[2026-12-13T07:14:36Z] dr4_control_cone_tile_x+60_y+0 cached reuse n=57822
+[2026-12-13T07:14:37Z] dr4_control_cone_tile_x-60_y+30 cached reuse n=64949
+[2026-12-13T07:14:37Z] dr4_control_cone_tile_x-30_y+30 cached reuse n=56964
+[2026-12-13T07:14:37Z] dr4_control_cone_tile_x+0_y+30 cached reuse n=57345
+[2026-12-13T07:14:37Z] dr4_control_cone_tile_x+30_y+30 cached reuse n=54868
+[2026-12-13T07:14:37Z] dr4_control_cone_tile_x+60_y+30 cached reuse n=52900
+[2026-12-13T07:15:10Z] dr4_control_cone_tile_x-60_y+60 OK n=55729
+[2026-12-13T07:15:10Z] dr4_control_cone_tile_x-30_y+60 cached reuse n=52107
+[2026-12-13T07:15:10Z] dr4_control_cone_tile_x+0_y+60 cached reuse n=51560
+[2026-12-13T07:15:10Z] dr4_control_cone_tile_x+30_y+60 cached reuse n=54102
+[2026-12-13T07:15:11Z] dr4_control_cone_tile_x+60_y+60 cached reuse n=59214
+[2026-12-13T07:15:11Z] DONE cone queries
+
+
+### raw CSV manifest (name bytes)
+canary_barnard.csv 6668
+canary_lmc_centre_count.csv 8
+count_control065.csv 9
+count_main065.csv 10
+dr4_control_cone_tile_x+0_y+0.csv 15160188
+dr4_control_cone_tile_x+0_y+30.csv 12282094
+dr4_control_cone_tile_x+0_y+60.csv 11040691
+dr4_control_cone_tile_x+0_y-30.csv 19858194
+dr4_control_cone_tile_x+0_y-60.csv 32408271
+dr4_control_cone_tile_x+30_y+0.csv 12643180
+dr4_control_cone_tile_x+30_y+30.csv 11749047
+dr4_control_cone_tile_x+30_y+60.csv 11600663
+dr4_control_cone_tile_x+30_y-30.csv 17576734
+dr4_control_cone_tile_x+30_y-60.csv 28850776
+dr4_control_cone_tile_x+60_y+0.csv 12366951
+dr4_control_cone_tile_x+60_y+30.csv 11337262
+dr4_control_cone_tile_x+60_y+60.csv 12690160
+dr4_control_cone_tile_x+60_y-30.csv 17193621
+dr4_control_cone_tile_x+60_y-60.csv 28046242
+dr4_control_cone_tile_x-30_y+0.csv 15820799
+dr4_control_cone_tile_x-30_y+30.csv 12184346
+dr4_control_cone_tile_x-30_y+60.csv 11148308
+dr4_control_cone_tile_x-30_y-30.csv 24032684
+dr4_control_cone_tile_x-30_y-60.csv 41984836
+dr4_control_cone_tile_x-60_y+0.csv 17653432
+dr4_control_cone_tile_x-60_y+30.csv 13830884
+dr4_control_cone_tile_x-60_y+60.csv 11936309
+dr4_control_cone_tile_x-60_y-30.csv 28868227
+dr4_control_cone_tile_x-60_y-60.csv 48229749
+dr4_main_cone_tile_x+0_y+0.csv 93497515
+dr4_main_cone_tile_x+0_y+30.csv 62498000
+dr4_main_cone_tile_x+0_y+60.csv 39285451
+dr4_main_cone_tile_x+0_y-30.csv 85342417
+dr4_main_cone_tile_x+0_y-60.csv 52750138
+dr4_main_cone_tile_x+30_y+0.csv 75721751
+dr4_main_cone_tile_x+30_y+30.csv 45733533
+dr4_main_cone_tile_x+30_y+60.csv 32778118
+dr4_main_cone_tile_x+30_y-30.csv 88018556
+dr4_main_cone_tile_x+30_y-60.csv 70198164
+dr4_main_cone_tile_x+60_y+0.csv 60649487
+dr4_main_cone_tile_x+60_y+30.csv 42102161
+dr4_main_cone_tile_x+60_y+60.csv 32562883
+dr4_main_cone_tile_x+60_y-30.csv 86691369
+dr4_main_cone_tile_x+60_y-60.csv 79684367
+dr4_main_cone_tile_x-30_y+0.csv 90426945
+dr4_main_cone_tile_x-30_y+30.csv 75587789
+dr4_main_cone_tile_x-30_y+60.csv 51137544
+dr4_main_cone_tile_x-30_y-30.csv 69287573
+dr4_main_cone_tile_x-30_y-60.csv 40373760
+dr4_main_cone_tile_x-60_y+0.csv 66111856
+dr4_main_cone_tile_x-60_y+30.csv 69280070
+dr4_main_cone_tile_x-60_y+60.csv 55210558
+dr4_main_cone_tile_x-60_y-30.csv 47352756
+dr4_main_cone_tile_x-60_y-60.csv 32126371
+simbad_4657949001015547904.csv 25
+simbad_4657952819338184576.csv 25
+simbad_4657972576198405888.csv 25
+simbad_4657976699305827968.csv 25
+simbad_4657978176839172480.csv 25
+simbad_4657979379430888704.csv 25
+simbad_4657984597717978240.csv 25
+simbad_4657984670769124864.csv 25
+simbad_4657985220589711616.csv 25
+simbad_4657985838999478656.csv 25
+simbad_4657986835383021952.csv 25
+simbad_4657986938462219392.csv 25
+simbad_4657987316419423744.csv 25
+simbad_4657987728852482176.csv 25
+simbad_4657988038023700352.csv 25
+simbad_4658081870108001920.csv 25
+simbad_4658081908864779136.csv 25
+simbad_4658082041908308864.csv 25
+simbad_4658084309651025920.csv 25
+simbad_4658084451486233600.csv 25
+simbad_4658087165870047488.csv 25
+simbad_4658089055604523008.csv 25
+simbad_4658090494475701504.csv 25
+simbad_4658090528821655680.csv 25
+simbad_4658091254624958336.csv 25
+simbad_4658091284680924800.csv 25
+simbad_4658138361832548096.csv 25
+simbad_4658138774149387264.csv 25
+simbad_4658140182843824256.csv 25
+simbad_4658145199363652992.csv 25
+simbad_4658145263912975232.csv 25
+simbad_4658145268138474880.csv 25
+simbad_4658145405522117504.csv 25
+simbad_4658145714816966912.csv 25
+simbad_4658145921044076928.csv 25
+simbad_4658164681467870848.csv 25
+simbad_4658164990584697856.csv 25
+simbad_4658168319271518336.csv 25
+simbad_4658168491071540352.csv 25
+simbad_4658169899833915136.csv 25
+simbad_4658170316399840000.csv 25
+simbad_4658172167490504576.csv 25
+simbad_4658175362951375232.csv 25
+simbad_4658175367351870080.csv 25
+simbad_4658176398145760384.csv 25
+simbad_4658178425301707904.csv 25
+simbad_4658178597100372352.csv 25
+simbad_4658180826136109440.csv 25
+simbad_4658180860514931072.csv 25
+simbad_4658181036584003584.csv 25
+simbad_4658181616432574080.csv 25
+simbad_4658270505063770880.csv 25
+simbad_4658270578094236544.csv 25
+simbad_4658271157903204224.csv 25
+simbad_4658271265288997632.csv 25
+simbad_4658271776377110400.csv 25
+simbad_4658272978969268736.csv 25
+simbad_4658273807952895616.csv 25
+simbad_4658273906685781888.csv 25
+simbad_4658280095730575872.csv 25
+simbad_canary.csv 102
+tap_schema_columns_gaia_source.csv 8650
+tap_schema_tables_gaiadr4.csv 4377
