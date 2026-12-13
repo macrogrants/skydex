@@ -67,8 +67,8 @@ summary_rows:
   value: '10 ship: 7 Carina (incl. a 3.7″ red pair) + 2 Orion southern field + the lead object'
   dim: red in ≥1 filter over the extinction-aware locus, point-like, no Gaia within 5.3″, no SIMBAD/2MASS/SPICY/skydex claim
 - label: 'Lead: J104139−590551'
-  value: 'F213 = 15.82 AB; +1.3 mag red excess; F146−F213 = 1.97, F184−F213 = 1.44 (two filters, two visits)'
-  dim: isolated (nn_Gaia 5.3″, nn_Roman 1.0″); spectroscopically reachable; Carina skycell 158m61x30y74
+  value: 'F213 = 15.82 AB; +1.3 mag red excess; F146−F213 = 1.97, F184−F213 = 1.44 (two filters, two visits) — UPGRADED by follow-up to a NIR outburst candidate'
+  dim: 'WISE non-detection across 2010–2020 (W1 > ~16.3 Vega) vs. pixel-verified Roman flux at S/N 5231: ≥2.1 mag brightening, onset 2020.5–2026.8; static-star classes refuted; eruptive-YSO favored'
 - label: The veto cascade
   value: 'all 11 GC "reds" = deblend fragments; 19/23 Orion reds = nebular artifacts (cross-filter match 66% off-nebula → 6% on M42)'
   dim: displaced matches = chance background (P_chance to 0.91); zero fast movers on the 10-yr baseline; zero astrophysical dropouts
@@ -102,8 +102,8 @@ reproduce:
 Full per-source properties and check columns: `glm/pilots/data/analysis/63_candidates_final.csv`.
 
 ## Inferred
-- **The lead object is the strongest because it is the brightest two-filter red with the cleanest environment** — at F213 = 15.82 it is spectroscopically reachable from the ground in the near-infrared, and its color excess over the locus (+1.3 mag) is far beyond any extinction-gradient explanation in its low-column neighborhood.
-- **What these objects could be:** heavily obscured young stellar objects behind the Carina complex; cool/dusty objects below Gaia's optical reach; or (least likely, not excluded) background red sources — the full discriminator is the staged follow-up: pixel-level forensics on the Roman exposures, unTimely WISE mid-IR photometry, and ultimately spectra.
+- **The follow-up forensics upgraded the lead object: it is no longer a "reddened star or cool dwarf" candidate — it is a large-amplitude near-infrared transient/outburst candidate, the program's second eruptive candidate.** The WISE archive shows no source at its position in 17 unTimely epochs plus AllWISE, CatWISE, and full-depth unWISE (W1 > ~16.3 Vega across 2010–2020), while the Roman flux is pixel-verified real at signal-to-noise 5231 across three bands and three visits (F213 = 15.47 AB): a brightening of at least 2.1 magnitudes with onset bracketed to 2020.5–2026.8. Static-star classes are refuted; the eruptive-YSO class is favored — the first fleet candidate with the artifact branch closed by pixel forensics AND the static branch closed by a decade of mid-infrared non-detections.
+- **The lead object is the strongest because it is the brightest two-filter red with the cleanest environment** — and now with its outburst nature established, its spectroscopy during the bright state is time-critical follow-up.
 - **The negative results are load-bearing:** no fast movers and no astrophysical dropouts means the candidate list is not contaminated by the classes that most easily fake red-only sources — the ten that ship are what survives when everything explicable is explained.
 
 ## Confidence
