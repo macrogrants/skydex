@@ -72,8 +72,8 @@ summary_rows:
   value: '151,184 matched Gaia DR4 × Roman sources; one-sided excess tails at 11.3σ/18.0σ/2.4σ (GC/Carina/Orion)'
   dim: 36 GC + 62 Carina + the full 608-skycell Orion field; G−F213 vs the locus (the only trustworthy excess axis at this depth — see the pixel-forensics kill)
 - label: The new candidates
-  value: '195 survive the full screen (104 Carina / 84 GC / 7 Orion)'
-  dim: screened vs Gaia variability classes, SIMBAD, SPICY, Megeath+2012, AllWISE, 2MASS, prior fleet lists; 51 at ≥8σ; 85 with zero quality caveats; table irx_new_candidates_final.csv
+  value: '195 survive the full screen (104 Carina / 84 GC / 7 Orion) — the lead twice-confirmed; the class refined by the SED battery'
+  dim: 'the lead: persistent excess confirmed by two independent audits + three-epoch stability; its BP−RP anchor is corrupted (impossible colors, a known faint-bulge failure mode) so the class rests on the NIR: the extreme-AGB/Mira family excluded by the K-luminosity wall, leaving an obscured giant with a patchy circumstellar screen; the GC tier is WISE-confusion-blind below W1≈13 — the discriminators are VVV/Roman-internal; the breaker: K-band spectroscopy (Ks=13.9)'
 - label: 'Lead: (267.7402, −28.7926)'
   value: 'F213=15.93, G=20.82, BP−RP=1.45; +4.4 mag / 19.4σ above the locus — CONFIRMED persistent by TWO independent follow-ups'
   dim: 'variability refuted (flat 148-epoch VVV LC); static across 3 Roman epochs (0.02-0.03 mag); re-verified by the independent mask audit at Δ+0.05 mag; the F158 axis shows ~95% of the excess present by 1.58 µm with a red-giant-shaped NIR continuum — the dust-enshrouded-star/LPV family favored over hot-disk YSO'
