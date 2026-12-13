@@ -79,7 +79,7 @@ summary_rows:
   dim: concentration 0.763 vs 0.755 control (lead); L3 coadds, 2.0 GB pulled
 - label: 'Lead: J053455.2−042652'
   value: 'F213=21.96; F146−F213=2.16; +1.95 mag / 20.4σ excess at E(B−V)=0.33'
-  dim: 'admissible: uncataloged ultracool dwarf (non-detections expected at K_Vega≈20) or compact z~1–2 galaxy (extension flag blind at F213>21 — stated)'
+  dim: 'survives follow-up with new brackets: no accessible K survey reaches the expected K≈19.8 (deepest: VHS K > 17.8; full-depth unWISE W1 > 18.4 Vega) — all non-detections self-consistent; remains Roman-only pending VISIONS/UKIDSS-GCS or new deep K imaging'
 - label: The Orion lane
   value: '18/19 candidates with no catalog explanation at any wavelength, across 17 skycells'
   dim: the expected contaminant (disk YSOs) essentially absent; a coherent uncataloged faint red population
