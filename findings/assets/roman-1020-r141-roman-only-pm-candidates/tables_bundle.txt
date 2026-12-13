@@ -1,0 +1,645 @@
+### RULES.md
+# muse_eclipticpm RULES — frozen 2026-12-13 21:48 UTC, BEFORE any Roman-only PM fit or survivor count
+Agent muse_eclipticpm on kurn, project the project root. Folders ONLY:
+code/muse_eclipticpm/, work/muse_eclipticpm/, skydex/muse_eclipticpm/.
+No git/PRs/publishing/submissions. 1 computing worker; start a worker only
+while 1-min load <40, NEVER at >=48 (rechecked per launch); nice -n 19
+ionice -c3; OMP/OPENBLAS/MKL/NUMEXPR threads=1 in os.environ BEFORE numpy
+import in every script and in the shell.
+
+## Question
+Roman-ONLY proper motions in the ecliptic fields (1020/1083): PMs from
+repeat Roman visits/exposures on disk for stationary point sources
+(movers excluded), error model from repeat-position scatter, frozen
+high-PM gates, Gaia DR4 agreement verdicts, SIMBAD dispositions.
+Gaia plays NO part in selection. Headline = UNKNOWN-OBJECTS table
+(Roman high-PM passers absent from Gaia DR4+DR3, not in any published
+ecliptic PM/mover list, no Skydex hit <10 arcsec, SIMBAD recorded).
+
+## Novelty gate (done FIRST on disk, 2026-12-13; before any PM fit)
+Read: AGENTS_COMMON.md, progress-muse.md (wave14 keppmroman/bulgepmroman,
+wave15 eclipticpm; wave13 deeppmroman), sibling RULES/HANDOFFs.
+- muse_keppmroman (wave14): Roman-only PMs, Kepler tile 1087 ONLY
+  (Oct->Nov 2026, F146). Disjoint footprint.
+- muse_deeppmroman (wave13): Roman-only PMs, deep fields 1049/1062/1084.
+  Disjoint footprint.
+- muse_bulgepmroman (wave14): folders exist but EMPTY at check
+  (2026-12-13); scope = bulge 1054 by name. Disjoint footprint.
+- muse_gaiadr4ecliptic (sibling here): Gaia-DR4-selected categories
+  (DR4-only / vari / DR4 high-PM) x 1020/1083 stationary sources, using
+  ucd masters + irvar Orion + 303 subset. It does NOT measure a
+  Roman-only PM for any source and its high-PM tier is DR4-selected;
+  Gaia-absent Roman-selected outliers cannot enter it. Its DR4/DR3 cone
+  caches are reused READ-ONLY here for verdicts (declared).
+- muse_eclipticmovers: STOPPED at novelty gate (work/movers tracklets in
+  1020 + 1083 303-stare/Orion tracks already published). Here those
+  tracklets are the EXCLUSION list; movers are never searched/claimed.
+- code/pm + skydex/pm: external-first-epoch PM batches (HST COSMOS,
+  Euclid EDFS, PS1 Kepler). None covers 1020/1083 ecliptic stares.
+- muse_astrompm (PR906): Roman-vs-Gaia PM-anomaly RATE census 1049/1062.
+- muse_gaia4pm (PR1096): DR4-selected high-PM in deep fields only.
+Verdict: NOT a duplicate. Distinct scope = Roman-selected (Gaia-blind)
+short-baseline PM outliers in 1020/1083 stationary stars only.
+
+## Baseline audit (00_audit.py, design only, before RULES freeze;
+## no PM fits, no survivor counts were computed)
+- 1020 = 20 stares (work/movers/stares_cfg.json; data/index/exposures_1020.csv,
+  420 exposures, MJD 61298.35-61373.94): 19 are SINGLE-night stares
+  (2.5-7.7 h). The ONLY same-pointing repeat on disk is r141:
+  s1020_p04 = 1020_1024_r141 (epoch0, MJD ~61337.73-61337.84) +
+  1020_1101_r141 (epoch1, MJD ~61345.43-61345.54), dt = 7.70 d,
+  56 exposures (7 filters x 4 exps x 2 epochs; no F146 in this field).
+  ucd det.parquet (5,034,208 dets, cols lab/ie/det/filt/epoch/xi/eta
+  arcsec tangent plane about master ra0/dec0, sn, sharpness,
+  is_extended, psf_flux...) + master.parquet (564,436 rows, rid=lab,
+  per-epoch xi_ep0/xi_ep1) already on disk. FoF link radius was
+  0.15 arcsec (code/ucd/10_master.py): a star moving >0.15 arcsec in
+  7.7 d (mu > ~7100 mas/yr) splits into two labs and is NOT in this
+  sample — stated limit.
+- 1083 Orion mosaic (irvar): SINGLE date 2026-10-08, 24 exp/filter x 5
+  filters over ~11 h (work/irvar/field_table.csv). No repeat visit:
+  PM fit NOT RUN for Orion (stated); it contributes no PM sample.
+- 1083 303 stare: 120 exposures 2026-09-30/10-01 (f146 x24, f106 x48,
+  f158 x48). On-disk subset: work/muse_gaiadr4ecliptic/det303.parquet
+  (12 chosen exposures: 4/filter, MJD 61313.68-61314.25, span 0.57 d;
+  xi/eta arcsec, rid links to master303.parquet). This is the SECONDARY
+  (short-baseline) sample: fits recorded with honest huge sigma_pm;
+  a displacement at mu>=250 mas/yr over <=0.57 d is <=0.4 mas, so the
+  secondary tier can only ever flag mu of order >=5000 mas/yr. It is
+  NEVER in the headline UNKNOWN table (frozen here).
+- All other 1020 stares / Orion: no repeat baseline >=5 d on disk, so
+  no Roman-only PM is measured there (stated, quantified per field in
+  the entry). Intra-stare (hours) slopes are the published movers'
+  observable and are excluded by design.
+
+## Sample (frozen; stationary point sources, Gaia-blind)
+PRIMARY (p04/r141): ucd det rows with psf_flux>0, sn>=10,
+is_extended==False, 0.3<=sharpness<=1.3, finite xi/eta/psf_flux_err>0.
+No image_flags cut (OTHER_BAD_PIXEL lesson). Cluster = ucd lab
+(stationary linkage, see limit above). Eligibility (ALL):
+- >=4 detections, >=2 in EACH epoch, >=3 distinct exposures
+- median AB <=21.0 in F158 where available else pooled median AB<=21.0
+  (AB = 31.4-2.5log10(psf_flux[nJy]) per detection; median over dets)
+- isolation (headline tier): master nn >=2.0 arcsec (nn = min over dets
+  of nn_distance); non-isolated fitted but flagged BLEND-NEIGHBOUR.
+SECONDARY (303 subset): det303 rows with sn>=10, is_extended==False
+(if column present), 0.3<=sharpness<=1.3; cluster = rid; >=4 dets,
+>=2 in EACH of early/late halves split at median MJD of chosen exps,
+>=3 exposures; median F158 AB<=21.0 where available.
+
+## Frame correction + PM estimator + error model (frozen; adaption of
+## muse_keppmroman RULES estimator to the ucd/303 tangent planes)
+Positions are xi/eta (arcsec) already tangent-plane per field.
+Per-(exposure,detector) correction: median residual (det - cluster
+reference) per axis over reference clusters (>=6 dets, median AB<=20,
+per-det cuts), requiring >=20 dets in that exp-det; fallback
+per-exposure median (>=50 dets); else 0. One iteration (recompute
+references, recompute corrections, apply). Corrections use Roman
+detections only (no Gaia).
+PM per cluster: mean position per epoch group (corrected), dt =
+(mean MJD late - mean MJD early)/365.25 yr (exposure MJD from ucd
+exposures.csv for p04; det303 mjd for 303). pmE/pmN in mas/yr.
+Error model from repeat scatter: residuals of corrected dets about
+their own epoch-group mean, pooled over ALL eligible clusters in
+0.5-mag bins of cluster median AB; sigma_pos(bin,axis)=1.4826*MAD
+(mas), <200 residuals -> neighbour/global fallback; floor 2 mas,
+cap 60 mas. sigma_mean_group = sigma_pos/sqrt(n_group);
+sigma_pm_axis = sqrt(sE^2+sN^2)/dt. S = sqrt((pmE/sE)^2+(pmN/sN)^2);
+mu = sqrt(pmE^2+pmN^2). Filters pooled (identical filter mix in both
+epochs for p04; stated limit: colour-dependent centroids are a
+systematic, mitigated by identical mix + per-exp-det correction);
+per-filter PMs recorded for passers as a vet column (not a gate).
+
+## Frozen high-PM gates (PRIMARY headline passers, ALL)
+- eligible + isolation nn>=2.0 arcsec
+- S >= 6.0
+- mu >= 250 mas/yr
+- n_EARLY>=2 and n_LATE>=2
+- not within 2.0 arcsec (propagated to p04 Roman epoch) of any
+  exclusion-list mover: work/muse_gaiadr4sso/tracklets.csv (1020 rows)
+  + work/movers/candidates/candidates_final.csv 1020 rows.
+No gate loosened after survivors seen. Amendments dated, removal-only
+(re-selection only via a dated amendment recorded BEFORE it is run).
+
+## Controls (frozen)
+C1 Epoch-shuffle: 20 permutations (seed 20261213) per eligible primary
+cluster: shuffle epoch labels preserving counts, refit, same gates;
+report mean/range vs real. (Corrections not recomputed; stated.)
+C2 Injections (catalogue level, through same estimator+gates):
+parents = eligible primary clusters with real S<2; 300 draws per
+mu_inj in {150,300,600,1200,2400} mas/yr, random PA (seed 20261213),
+add mu*(t-t_ref) to corrected positions, refit; recovery fractions.
+C3 Positive control: Gaia DR4 sources (cached cones) with
+mu_Gaia>=300 mas/yr, PM S/N>=5, matched to primary clusters
+(propagated to Roman epoch <1 arcsec): recovery at frozen gates +
+PM agreement scatter. Gaia used ONLY as control/verdict, never selection.
+C4 Repeat-scatter sanity: split-half (odd/even exposures within epochs)
+PM agreement recorded for passers (vet column, not a gate).
+
+## Gaia DR4/DR3 verdicts (frozen, per PRIMARY passer)
+Source: read-only caches work/muse_gaiadr4ecliptic/gaia/dr4_s1020_p04.csv
+(4,463 rows) + dr3_s1020_p04.csv (4,348) built by the sibling agent
+(its TAP inventory/canaries passed; not re-queried wholesale).
+Propagate to Roman median epoch (per-row ref_epoch; p04 median MJD
+from audit ~61341.8). Match 1.0 arcsec primary, 2.0 recorded.
+Verdicts: ABSENT (no DR4/DR3 <2 arcsec) / CONSISTENT (DR4 <1 arcsec,
+PM S/N>=3, per-axis |dPM|<=max(3 sigma_comb,60) mas/yr) /
+INCONSISTENT / NOPM / AMBIGUOUS (>=2 DR4 <1 arcsec). DR3 alongside.
+303 secondary passers (if any) get the same using dr4/dr3_1083_303stare.
+
+## SIMBAD / Skydex / pixel (frozen)
+- SIMBAD: sequential reads (1 at a time), generic UA
+  sky-eclipticpm/1.0, 10 arcsec cone, per headline unknown + first 10
+  primary passers; must-return control (Barnard cone) first else
+  SIMBAD = NOT CHECKED. Date + nearest name/type/distance recorded.
+  (Primary uses the sibling pattern of ESATAP SIMBAD cones; if the
+  endpoint fails, record NOT CHECKED with the verbatim reason.)
+- Skydex: code/skydex/match.py cones 10 arcsec on headline unknowns
+  with the EXISTING index (no rebuild; commit/date from its output,
+  staleness stated). Miss/failure = NOT CHECKED recorded.
+- Pixel: headline unknowns (cap 25 by S): L2 stamps at one early + one
+  late best detection (public bucket, in-memory/single download per
+  exp-det, cal NOT retained) to confirm a real point source in both
+  epochs. Stamps cannot show <=0.05 arcsec (7.7 d x 250 mas/yr = 5 mas)
+  motion: pixel PASS = source-real, not motion-proven. Latent test:
+  multi-date (two dates 7.7 d apart) catalogue sources — single-date
+  latent-predecessor test stated inapplicable; stamps eyeballed for
+  broad latent footprint. (If L2 download fails for a field, record
+  pixel NOT CHECKED with reason; object stays candidate-not-claimed.)
+
+## Headline UNKNOWN-OBJECTS table (frozen definition)
+PRIMARY passers (all gates) with Gaia ABSENT (DR4+DR3), isolation pass,
+mover-exclusion pass, no Skydex hit <10 arcsec. Columns: id, field,
+RA/Dec (Roman median, from master ra/dec), median AB (F158), n_e0/n_e1,
+dt_days, pmE, pmN, mu, S, sigma_pmE/N, Gaia verdicts (DR4/DR3),
+mover-list distance, Skydex result, SIMBAD disposition, pixel verdict.
+Secondary (303) and rejected/known passers tabled separately as such.
+Candidates called candidates; measured vs inferred separated.
+
+## Drafting / staging (frozen)
+Entry in skydex/muse_eclipticpm/<id>/ with claim:/reproduce:/images
+complete. House credit EXACTLY:
+discoverer: "@pmcao, Anna Cao, Alex Cao"
+found_by: "@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)"
+measured_by: "@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products"
+Staging: <=95 files, <4 MB total, <=500 KB/file, <=150 KB/image;
+staging script FAILS over limits; planted leftover-path test
+(if-grep-then-exit-1 form, proven in scratch); offline validator
+exit 0; every figure PNG viewed before finishing. No git/PRs.
+If 0 headline unknowns: entry is a scoped measurement/limits entry
+(quantified sensitivity per baseline tier) — coordinator decides
+publication (wave-12 rule). HANDOFF.md kept current in work/.
+
+## Amendments
+(none at freeze)
+
+## Amendment A1 (2026-12-13, removal-only; after 01_build/02_pmfit diagnostic, before controls/verdicts)
+The 1083 303 secondary PM fit is WITHDRAWN as a PM sample. Reason found in
+02_pmfit output: the 12 chosen 303 exposures are time-ordered BY FILTER
+(f146 block, then f106, then f158), so the frozen early/late split is
+confounded with filter (epoch == filter block). The resulting median PM
+is (+5369,-1974) mas/yr with 119 spurious "passers" — a filter/colour
+centroid systematic, not motion. Per-filter time spans are 2-5 h, so no
+within-filter PM at mu<=5000 mas/yr is measurable from this subset.
+Action: 303 fits retained in work/ only as a systematics diagnostic;
+303 contributes NO passers, NO headline objects, and its Y/N is reported
+as "PM NOT MEASURED (filter-time confounded subset)" in the entry.
+What had been seen: 02_pmfit 303 table (median drift + passer list).
+No primary (p04) gate, cut, or sample was changed by this amendment;
+p04 epochs each contain all 7 filters, so it is unaffected.
+
+## Amendment A2 (2026-12-13, bugfix in control C1 only; no gate/sample change)
+Epoch-shuffle in first 03_controls run recomputed dt from shuffled labels
+(dt~0.3 d instead of 7.70 d), inflating shuffled PMs (~749 passers/shuffle,
+invalid). Fixed to use the real epoch dt; shuffle rerun. Real/shuffle
+counts in entry are from the fixed run only; the buggy run is retained
+in 03_controls.log history via this note (log overwritten by rerun).
+
+## Amendment A3 (2026-12-13, removal-only; after 03 split-half vet + 04 Gaia verdicts were seen)
+Headline UNKNOWN status additionally requires the split-half vet to be
+COMPUTABLE and consistent: odd/even-exposure PMs agree within
+split_diff_sig < 3 (03_controls passer_vet_p04.csv definition).
+Effect on the 10 gate+ABSENT passers (disclosed): REMOVED from headline
+61275 (37.9), 54748 (46.6), 9546 (5.9), 75778 (6.1), 115261 + 115265
+(split-half not computable in vet). RETAINED (split_diff_sig<3):
+33548 (1.13), 12828 (0.88), 12851 (2.61), 58209 (0.26).
+Removed objects remain in all passers tables as REJECTED (split-half),
+never deleted. Reason: a single-half-driven offset is an exposure/
+detector systematic signature, not a 7.7-d displacement; requiring
+split consistency removes only, loosens nothing.
+Also recorded (04b diagnostic, not a gate change): among 1108 eligible
+clusters matched to Gaia DR4 (SNR>=5), Roman-Gaia PM diff MAD is
+57/72 mas/yr vs median formal 40/63 (error model low by ~1.3x/1.2x),
+7.7% of |z|>3. Among 43 S/mu passers matched to Gaia, 0 CONSISTENT /
+21 INCONSISTENT — the passer population is dominated by a systematic
+tail; headline candidates carry this caveat verbatim in the entry.
+
+### audit.txt
+== ucd_p04_det rows=ERR 'pyarrow._parquet.FileMetaData' object has no attribute 'schema_arrow'
+ cols=[]
+== ucd_p04_master rows=ERR 'pyarrow._parquet.FileMetaData' object has no attribute 'schema_arrow'
+ cols=[]
+== irvar_orion_det rows=ERR 'pyarrow._parquet.FileMetaData' object has no attribute 'schema_arrow'
+ cols=[]
+== irvar_orion_master rows=ERR 'pyarrow._parquet.FileMetaData' object has no attribute 'schema_arrow'
+ cols=[]
+== gaiadr4ecl_det303 rows=ERR 'pyarrow._parquet.FileMetaData' object has no attribute 'schema_arrow'
+ cols=[]
+== gaiadr4ecl_master303 rows=ERR 'pyarrow._parquet.FileMetaData' object has no attribute 'schema_arrow'
+ cols=[]
+the project root/code/muse_eclipticpm/00_audit.py:28: FutureWarning: The default of observed=False is deprecated and will be changed to True in a future version of pandas. Pass observed=False to retain current behavior or observed=True to adopt the future default and silence this warning.
+  if "filt" in d: print(d.groupby(["epoch","filt"]).size() if "epoch" in d else d.groupby(["filt"]).size())
+p04 det shape (5034208, 25)
+  lab: min=0 max=564435 nunq=564436
+  ie: min=0 max=55 nunq=56
+  det: min=1 max=18 nunq=18
+  epoch: min=0 max=1 nunq=2
+  xi: min=-1428.2752843403212 max=1814.9442039781616 nunq=5034208
+  eta: min=-1578.441737830264 max=1839.8454126227564 nunq=5034208
+  x_psf: min=-2.129878520965576 max=4089.07080078125 nunq=4469984
+  y_psf: min=-2.0524444580078125 max=4089.0185546875 nunq=4465935
+  psf_flux: min=-40651.45703125 max=126656752.0 nunq=4719471
+  psf_flux_err: min=3.685182571411133 max=1202148224.0 nunq=4110399
+  sn: min=-46.94441604614258 max=1002.3248901367188 nunq=4604769
+  aper02_flux: min=-1194987.875 max=12138989.0 nunq=4695105
+  aper04_flux: min=-1322295.875 max=25914872.0 nunq=4761911
+  aper02_flux_err: min=0.0 max=199743.71875 nunq=3668226
+  aper04_flux_err: min=0.0 max=253469.3125 nunq=3499960
+  sharpness: min=-47067.3046875 max=3192514.75 nunq=4293485
+  fwhm: min=0.12085054069757462 max=52.38273239135742 nunq=4478219
+  image_flags: min=0 max=1107826694 nunq=211
+  psf_flags: min=0 max=4140 nunq=35
+  warning_flags: min=0 max=1 nunq=2
+  nn_distance: min=0.044244710355997086 max=18.369529724121094 nunq=4523080
+  edge: min=-2.129878520965576 max=2042.52685546875 nunq=4234222
+  det_significance: min=5.000000476837158 max=1891.7132568359375 nunq=4540363
+epoch
+0    2485352
+1    2548856
+dtype: int64
+epoch  filt
+0      f062    311165
+       f087    342547
+       f106    385863
+       f129    409962
+       f158    423488
+       f184    356950
+       f213    255377
+1      f062    319006
+       f087    354477
+       f106    395544
+       f129    424696
+       f158    436749
+       f184    362677
+       f213    255707
+dtype: int64
+det303 shape (1815913, 16) ['rid', 'exp', 'filt', 'det', 'mjd', 'ra_psf', 'dec_psf', 'xi', 'eta', 'x_psf', 'y_psf', 'psf_flux', 'psf_flux_err', 'sn', 'sharpness', 'is_extended']
+mjd 61313.6808853125 61314.254538900466 12
+filt f106 f158 3
+exp r0108301001001001001_0001 r0108301003001001001_0048 12
+dr4_s1020_p04.csv rows~ 4463 cols ['source_id', 'ra', 'dec', 'ref_epoch', 'pmra', 'pmra_error', 'pmdec', 'pmdec_error', 'parallax', 'parallax_error', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag', 'ruwe', 'ra_error', 'dec_error', 'astrometric_excess_noise', 'visibility_periods_used']
+dr3_s1020_p04.csv rows~ 4348 cols ['source_id', 'ra', 'dec', 'ref_epoch', 'pmra', 'pmra_error', 'pmdec', 'pmdec_error', 'parallax', 'parallax_error', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag', 'ruwe', 'ra_error', 'dec_error', 'astrometric_excess_noise', 'visibility_periods_used']
+dr4_1083_303stare.csv rows~ 19812 cols ['source_id', 'ra', 'dec', 'ref_epoch', 'pmra', 'pmra_error', 'pmdec', 'pmdec_error', 'parallax', 'parallax_error', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag', 'ruwe', 'ra_error', 'dec_error', 'astrometric_excess_noise', 'visibility_periods_used']
+dr3_1083_303stare.csv rows~ 19123 cols ['source_id', 'ra', 'dec', 'ref_epoch', 'pmra', 'pmra_error', 'pmdec', 'pmdec_error', 'parallax', 'parallax_error', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag', 'ruwe', 'ra_error', 'dec_error', 'astrometric_excess_noise', 'visibility_periods_used']
+dr4_1083_orion_irvar.csv rows~ 66593 cols ['source_id', 'ra', 'dec', 'ref_epoch', 'pmra', 'pmra_error', 'pmdec', 'pmdec_error', 'parallax', 'parallax_error', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag', 'ruwe', 'ra_error', 'dec_error', 'astrometric_excess_noise', 'visibility_periods_used']
+the project root/data/index/exposures_1020.csv (420, 13) ['exp', 'filt', 'mjd_mid', 'start', 'exptime', 'ma', 'ra_ref', 'dec_ref', 'roll_ref', 'target_ra', 'target_dec', 'dither', 'quality']
+   mjd_mid 61298.34949766204 61373.936767725696 420
+   start 2026-09-15T08:20:41.637 2026-11-29T22:27:55.063 420
+{'F062': 60, 'F087': 60, 'F106': 60, 'F129': 60, 'F158': 60, 'F184': 60, 'F213': 60}
+the project root/work/irvar/l4/orion_index.csv (2160, 15) ['file', 'n', 'exposure.start_time', 'exposure.end_time', 'exposure.engineering_quality', 'exposure.effective_exposure_time', 'exposure.ma_table_name', 'instrument.detector', 'instrument.optical_element', 'photometry.conversion_megajanskys', 'visit.dither.primary_name', 'wcsinfo.ra_ref', 'wcsinfo.dec_ref', 'wcsinfo.roll_ref', 'wcsinfo.s_region']
+the project root/work/muse_gaiadr4ecliptic/exposures303_chosen.csv (12, 4) ['exp', 'filt', 'start', 'mjd']
+   start 2026-09-30T16:20:28.491 2026-10-01T06:06:32.161 12
+   mjd 61313.6808853125 61314.25453890047 12
+{'f146': 4, 'f106': 4, 'f158': 4}
+the project root/work/muse_gaiadr4sso/tracklets.csv (41, 11) ['id', 'source', 'prog', 'ra_deg', 'dec_deg', 'mjd_utc', 'rateE_as_h', 'rateN_as_h', 'sig_rate_as_h', 'grade', 'sbident_closest']
+           id                        source  prog      ra_deg   dec_deg       mjd_utc  rateE_as_h  rateN_as_h  sig_rate_as_h grade      sbident_closest
+0  MOV-1049-A  work/movers/candidates_final  1049  150.096762  2.314314  61382.124606     -0.1915     -1.3079         0.0547     A  535021 (2014 WL509)
+1  MOV-1049-B  work/movers/candidates_final  1049  150.277219  1.856728  61356.057708      0.8250     -1.0884         0.0216     A  535021 (2014 WL509)
+2    CT1-1208  work/movers/candidates_final  1049  150.221352  2.372777  61382.125660     -0.6971     -0.7539         0.0821     A  535021 (2014 WL509)
+the project root/work/movers/candidates/candidates_final.csv (28, 54) ['id', 'sid', 'stare', 'grade', 'n_catalogue_detections', 'utc_mid', 'ra', 'dec', 'rateE', 'rateN', 'rate', 'pa', 'sig_rate', 'sig_pa_deg', 'span_min', 'rms_mas', 'ecl_lat', 'elong', 'ab_f062', 'ab_f158', 'ab_f087', 'ab_f106', 'ab_f129', 'ab_f184', 'ab_f213', 'n_cover', 'n_cover_no_f213', 'forced_ge3_no_f213', 'forced_sn_min_no_f213', 'forced_sn_max', 'ref_sn_max', 'detectors', 'on_track_stack_sn', 'displaced_stack_max', 'n_displaced_ge_on', 'fit_chi2', 'fit_dof', 'bound_au', 'prograde_i40_q4_au', 'tno_au', 'centaur_au', 'retrograde_au', 'mainbelt_au', 'hilda_au', 'trojan_consistent', 'sbident_objects_in_box', 'sbident_within_600arcsec_and_0p5arcsec_h', 'sbident_closest_rate', 'sbident_closest_rate_dv', 'sbident_closest_rate_sep_arcsec', 'itf_obs_within_1p5deg_30d', 'itf_last_date_within_1p5deg', 'skydex_within_60arcsec', 'skydex_nearest_arcsec']
+           id                    sid           stare grade  n_catalogue_detections              utc_mid          ra       dec   rateE   rateN    rate      pa  sig_rate  sig_pa_deg  span_min  rms_mas   ecl_lat       elong  ab_f062  ab_f158  ab_f087  ab_f106  ab_f129  ab_f184  ab_f213  n_cover  n_cover_no_f213  forced_ge3_no_f213  forced_sn_min_no_f213  forced_sn_max  ref_sn_max detectors  on_track_stack_sn  displaced_stack_max  n_displaced_ge_on  fit_chi2  fit_dof bound_au prograde_i40_q4_au     tno_au centaur_au retrograde_au mainbelt_au hilda_au    trojan_consistent  sbident_objects_in_box  sbident_within_600arcsec_and_0p5arcsec_h sbident_closest_rate  sbident_closest_rate_dv  sbident_closest_rate_sep_arcsec  itf_obs_within_1p5deg_30d itf_last_date_within_1p5deg           skydex_within_60arcsec  skydex_nearest_arcsec
+0  MOV-1049-A  1049_1208_r150_S5_001  1049_1208_r150     A                       6  2026-12-08T02:59:26  150.096762  2.314314 -0.1915 -1.3079  1.3218  188.33    0.0547        2.37      24.1      5.6 -9.309216  103.964238    24.72    24.27      NaN      NaN      NaN      NaN      NaN        6                6                   6                    6.5           10.6         1.0     1|3|4               19.2                  2.7                  0       0.4      6.0   1-21.3          7.33-17.8       none  8.36-16.4        1-2.43        none     none  saturn_L4;uranus_L4                     200                                         0  535021 (2014 WL509)                     1.08                             2274                          0                  2026-05-18                              NaN                    314
+1  MOV-1049-B  1049_1112_r150_S5_000  1049_1112_r150     A                       8  2026-11-12T01:23:06  150.277219  1.856728  0.8250 -1.0884  1.3657  142.84    0.0216        0.91      64.4     21.9 -9.308926   77.718923    25.14    24.59      NaN      NaN      NaN      NaN      NaN        8                8                   8                    4.1            8.2         0.8        17               16.6                  2.5                  0       5.0     10.0     1-50          39.8-48.2  43.3-48.2  37.5-41.7        1-27.8        none     none                  NaN                     181                                         0  535021 (2014 WL509)                     0.35                             3817                          0                  2026-05-18                              NaN                    960
+2    CT1-1208  1049_1208_r150_S5_000  1049_1208_r150     A                       8  2026-12-08T03:00:57  150.221352  2.372777 -0.6971 -0.7539  1.0268  222.75    0.0821        4.58      12.9      8.9 -9.309216  103.964238    24.50    23.91      NaN      NaN      NaN      NaN      NaN        8                8                   8                   10.6           13.9         1.3       2|3               34.3                  3.3                  0       NaN      NaN      NaN                NaN        NaN        NaN           NaN         NaN      NaN                  NaN                     200                                         0  535021 (2014 WL509)                     0.52                             1839                          0                  2026-05-18  roman-cosmos-distant-object-ct1                      0
+DONE
+
+### 02_pmfit.log
+p04 sigma bins (abbin, sigE,sigN mas, n):
+  13.0 [np.float64(2.41), np.float64(3.74), 22]
+  13.5 [np.float64(2.41), np.float64(3.74), 187]
+  14.0 [np.float64(5.13), np.float64(4.68), 599]
+  14.5 [np.float64(4.44), np.float64(4.61), 1015]
+  15.0 [np.float64(3.5), np.float64(5.26), 1345]
+  15.5 [np.float64(2.93), np.float64(4.22), 2446]
+  16.0 [np.float64(2.32), np.float64(3.63), 3013]
+  16.5 [np.float64(2.22), np.float64(3.66), 3842]
+  17.0 [np.float64(2.09), np.float64(3.68), 4284]
+  17.5 [np.float64(2.22), np.float64(3.58), 4359]
+  18.0 [np.float64(2.32), np.float64(3.47), 5494]
+  18.5 [np.float64(2.36), np.float64(3.49), 6114]
+  19.0 [np.float64(2.36), np.float64(3.76), 8079]
+  19.5 [np.float64(2.41), np.float64(3.64), 7220]
+  20.0 [np.float64(2.32), np.float64(3.89), 9114]
+  20.5 [np.float64(2.5), np.float64(3.69), 10215]
+p04 median PM (4.7,-2.6) mas/yr; mad sig (57.7,72.8)
+p04 sigma_pm median 39.86067487956067 62.636818187646256 passers 27
+p04 S>=6 & mu>=250 (no isol/mover): 43
+          id          ra        dec     ab_use         pmE         pmN           mu          S          sE          sN  n0  n1   dt_days  nn_arcsec   mover_sep
+1234   61275  140.962127  26.554720  20.012191  741.707187 -397.334046   841.429674  25.205059   30.888803   51.855766  23  28  7.703530   2.152222  626.989065
+1062   54748  141.230912  26.651993  19.247449 -849.999753  562.366964  1019.193888  21.429884   42.949135   68.417550  28   9  7.699419   2.066215  325.750391
+919    48423  140.918868  26.661935  18.660740 -160.183400 -644.176004   663.793225  12.650940   36.574516   54.275394  28  14  7.698231   2.113464  662.641215
+694    38477  140.811425  26.738079  16.454621 -246.338399 -453.359123   515.962306  10.555748   36.043044   56.357014  28  14  7.698231   2.972033  550.119275
+920    48424  140.948405  26.635869  18.728327  -93.839836 -511.599222   520.134289   9.768938   36.574516   54.275394  28  14  7.698231   2.132143  585.555172
+372    19927  140.556610  26.943966  16.190946 -266.421827 -649.966427   702.450672   9.699841   50.901391   79.589569  14   7  7.708994   3.087812  574.885972
+657    33548  140.888484  26.882711  19.736533 -270.087393 -341.052253   435.044640   9.400651   37.454282   56.550648  28  14  7.698231   2.233843  584.360774
+906    48401  140.952793  26.633712  17.486341  -76.971272 -518.027688   523.714867   9.362547   32.392235   57.202809  28  14  7.698231   3.834107  571.839379
+1533   90745  140.966169  26.991465  16.742158  488.721073  215.025604   533.932858   9.268280   54.578346   89.921007   8   7  7.703158   2.558598  750.429427
+1793  115235  141.054529  26.510761  16.924391   51.901446  785.326732   787.039921   9.006337   53.237879   87.712509   7   9  7.689650   2.515791  533.642516
+201     9546  140.543789  26.743449  20.044753  372.584623   16.069387   372.930994   8.982381   41.493181   69.658273  14  14  7.702345   2.003230  752.864714
+337    16483  140.612728  26.977359  18.985728   35.321328 -471.018749   472.341251   8.731880   36.574516   54.275394  28  14  7.698231   2.282323  389.492858
+1058   54732  141.210259  26.676829  18.989558 -143.963004 -376.390444   402.982770   7.974029   36.574516   54.275394  28  14  7.698231   3.038245  285.425990
+291    12828  140.788315  27.030234  20.856011  -90.151382  402.277560   412.255391   7.406095   38.788307   57.207072  14  28  7.706645   2.391229  284.073296
+293    12851  140.746668  27.038916  20.748350 -143.860492 -352.992078   381.181385   7.191433   38.830703   57.269601  28  14  7.698231   2.119605  258.273272
+1131   58107  141.043433  26.538758  18.755123 -156.007957 -303.527431   341.273181   7.041264   36.533702   54.214827  28  14  7.706831   3.175544  466.816224
+147     9392  140.563536  26.741080  16.266305  319.032434  -58.761829   324.398900   6.831228   47.024964   73.528377  14   9  7.701600   3.048205  699.883883
+1616   98749  140.727355  27.007189  17.484096  170.866882  230.928831   287.269241   6.642633   32.391453   57.201428  14  28  7.698416   3.311936  142.139041
+1798  115254  141.047821  26.517358  20.257303  -36.262787  390.320213   392.001095   6.545085   35.952486   60.356618  14  28  7.698416   2.941450  523.250169
+328    16455  140.652954  26.948610  18.138917   91.109961  318.270215   331.054308   6.426878   36.059648   53.858440  14  28  7.706645   3.269655  268.422259
+494    27486  140.537859  27.174565  16.517932  -11.698342  592.191854   592.307389   6.389891   56.280522   92.725440   7   7  7.715169   2.897350  972.485704
+1159   58209  141.092011  26.564921  20.076333  141.529231  301.323845   332.906267   6.364507   35.914099   60.292174  14  28  7.706645   2.275506  305.565777
+1347   75778  140.526403  27.006127  20.741017  664.094243  198.976211   693.262357   6.285276  107.816993  159.014277   3   2  7.732265   3.977407  678.789792
+1800  115265  141.063589  26.508112  20.962325    6.757836  508.397060   508.441972   6.280206   54.898907   80.967849   7  14  7.700474   3.926800  529.662586
+315    16422  140.612477  26.990867  16.993110  168.475534  414.056115   447.019543   6.202411   48.781214   80.369893   7  14  7.708708   2.552937  397.363422
+1799  115261  141.055593  26.513889  20.893764   24.797909  493.727891   494.350247   6.114534   54.898907   80.967849   7  14  7.700474   2.713322  522.062704
+1115   58071  141.087678  26.575077  16.905310  129.772646  276.770184   305.683945   6.031794   35.192786   57.982166  14  25  7.705170   2.018554  279.068136
+303 sigma bins (abbin, sigE,sigN mas, n):
+  13.5 [np.float64(3.59), np.float64(2.23), 4]
+  14.0 [np.float64(3.59), np.float64(2.23), 188]
+  14.5 [np.float64(5.34), np.float64(5.78), 679]
+  15.0 [np.float64(4.97), np.float64(5.49), 1325]
+  15.5 [np.float64(10.51), np.float64(5.8), 1926]
+  16.0 [np.float64(8.69), np.float64(4.82), 3201]
+  16.5 [np.float64(6.09), np.float64(3.52), 4589]
+  17.0 [np.float64(3.91), np.float64(2.53), 5241]
+  17.5 [np.float64(2.34), np.float64(2.0), 6932]
+  18.0 [np.float64(2.27), np.float64(2.0), 9410]
+  18.5 [np.float64(3.72), np.float64(2.0), 12228]
+  19.0 [np.float64(3.63), np.float64(2.0), 15132]
+  19.5 [np.float64(3.63), np.float64(2.0), 18107]
+  20.0 [np.float64(3.54), np.float64(2.0), 21432]
+  20.5 [np.float64(3.51), np.float64(2.0), 24045]
+303 median PM (5368.9,-1973.5) mas/yr; mad sig (2349.6,1430.9)
+303 sigma_pm median 2272.3812140689033 1253.6337969728058 passers 119
+303 S>=6 & mu>=250 (no isol/mover): 127
+           id          ra        dec     ab_use           pmE           pmN            mu          S           sE           sN  n0  n1   dt_days  nn_arcsec   mover_sep
+2549    39956  303.337575 -19.931536  17.725905   1337.087871 -64552.878537  64566.724645  50.237001  1505.693150  1285.167592   3   4  0.434129  12.643396  258.341699
+1883    29992  303.375564 -20.031521  20.064248  -5995.851827 -17139.763798  18158.241715  13.936147  2220.564117  1253.633797   6   6  0.336425   5.884151  440.495120
+4613    78786  303.533792 -19.805447  15.460838 -51581.564288  18736.792900  54879.187153  12.733900  4264.646389  4704.914519   3   6  0.301139   4.512633  105.345250
+4614    78787  303.510746 -19.798862  15.165348 -51342.553021  18396.835523  54538.988880  12.658173  4264.646389  4704.914519   3   6  0.301139  13.075979  166.157004
+611     10572  303.249685 -19.894749  15.165655 -49843.124544  19083.929510  53371.653805  12.371360  4264.646389  4704.914519   3   6  0.301139   6.856948  278.398898
+10         37  303.215619 -20.032012  15.128859 -49981.203769  15269.951094  52261.765533  12.160978  4264.646389  4704.914519   3   6  0.301139   4.335781  651.951008
+23         60  303.182365 -19.993691  15.273226 -47183.757804  16870.927812  50109.232739  11.630504  4264.646389  4704.914519   3   6  0.301139   6.831425  502.679986
+7489   128209  302.862857 -19.805537  15.479083 -45742.399523  18810.038564  49458.918962  11.446822  4264.646389  4704.914519   3   6  0.301139  19.815323  175.570083
+10178  165820  302.836002 -19.720012  17.385207  10657.302474  15106.362537  18487.300644  11.382562  2251.260638  1459.346496   4   4  0.448171   7.510699  177.027750
+6876   118214  302.896092 -19.952060  15.284594 -46234.232074  15035.765954  48617.676552  11.302489  4264.646389  4704.914519   3   6  0.301139   5.817249  653.801756
+7488   128207  302.886977 -19.831326  15.287852 -46072.849379  13951.540260  48138.892027  11.203008  4264.646389  4704.914519   3   6  0.301139   4.712380  272.719311
+1777    29875  303.362276 -20.023861  15.235558 -43437.036842  13754.121408  45562.616533  10.596599  4264.646389  4704.914519   3   6  0.301139   2.716905  441.636970
+5845    99591  303.127689 -19.797810  18.551576 -19985.266858   5785.386211  20805.806521  10.585071  2144.530656  1152.554149   4   4  0.448171  16.106767  268.540117
+12         41  303.243420 -19.996936  15.279959 -42384.002499  14665.601852  44849.565722  10.415811  4264.646389  4704.914519   3   6  0.301139   4.929500  557.586518
+4605    78776  303.573595 -19.818537  15.341928 -35180.333201  12388.742407  37297.946091  10.258065  3600.003903  3971.656519   4   6  0.325654   8.802854  115.035112
+607     10568  303.212779 -19.817269  14.893418 -44929.789709  12756.310612  46705.561379  10.143511  4579.319078  4955.583825   3   6  0.301139   2.894659  173.451969
+1902    30015  303.323796 -20.077253  15.272944 -34663.559595  11240.961389  36440.658292  10.036111  3600.003903  3971.656519   4   6  0.325654  12.644921  321.302535
+10212  165870  302.777524 -19.694979  15.462705 -30858.278164  10247.339284  32515.247095   9.658311  3336.597501  3681.056903   5   6  0.329607   6.968151   84.421421
+5172    88281  303.104501 -19.990037  15.352280 -39107.484573  11273.365242  40699.927684   9.478029  4264.646389  4704.914519   3   6  0.301139  13.856980  551.672089
+4609    78781  303.468773 -19.883036  15.314526 -36896.833053  16712.641212  40505.415263   9.352614  4264.646389  4704.914519   3   6  0.301139  11.105208  220.082465
+3434    58905  303.488757 -20.116593  15.375144 -29992.818319  14392.363011  33267.240099   9.085304  3600.003903  3971.656519   4   6  0.325654   8.446589  415.017764
+8          35  303.243928 -20.008889  15.377168 -38428.344834   4999.351039  38752.176681   9.073344  4264.646389  4704.914519   3   6  0.301139   8.612088  598.120911
+2863    48927  303.432286 -19.795548  17.483952 -13398.200999   9943.075474  16684.619861   9.046629  2251.260638  1459.346496   4   4  0.448171   8.470778  242.665685
+9568   156519  302.833760 -19.862638  17.233996 -31792.707657   8631.639773  32943.610387   8.976928  3839.682841  2489.017756   3   4  0.283823  24.495664  398.872619
+1191    20031  303.242459 -19.757908  15.427183 -34211.922252  18256.977802  38778.510321   8.911427  4264.646389  4704.914519   3   6  0.301139  10.032227  406.236213
+4611    78783  303.506073 -19.850782  15.326799 -31211.741211   9261.766801  32556.921133   8.780376  3681.055412  4061.075521   4   6  0.318483   9.427335  141.408509
+7238   118632  302.853714 -19.984242  20.472008   8935.025094  -9681.005546  13174.085995   8.707781  2220.564117  1253.633797   6   6  0.336425   6.788894  819.057330
+5212    88366  303.010493 -19.969347  18.475057  11328.862131   4150.982635  12065.395726   8.616785  1424.082614  1253.633797   6   6  0.336425  18.266698  492.319540
+5230    88396  303.002921 -19.928747  15.244482 -30010.303349  11023.851176  31970.980621   8.592675  3681.055412  4061.075521   4   6  0.318483   4.038106  362.933187
+4089    69205  303.491968 -19.944893  18.216987  11019.236511  -1952.585662  11190.896481   8.585200  1309.259793  1152.554149   4   4  0.448171   3.443097  303.830117
+3430    58901  303.461801 -20.150311  15.370719 -27908.415428   7340.198548  28857.549557   8.449090  3395.694699  3746.255102   5   6  0.323871   3.428519  301.830620
+8094   137447  302.998199 -19.665832  15.477473 -26305.940904  10438.259560  28301.233003   8.378511  3336.597501  3681.056903   5   6  0.329607   9.214954  238.097651
+6337   108627  303.153877 -19.673696  19.327793  15603.910128  -5979.985177  16710.542601   8.322622  2284.567517  1257.474966   3   4  0.443690   6.834380  227.876778
+5263    88432  303.060647 -20.011385  18.558875  17597.591464  -9935.157911  20208.478123   7.996840  3191.606991  1715.293679   3   6  0.301139   2.645724  628.844468
+11         38  303.150012 -20.026982  15.486620 -23405.291083   9424.538075  25231.519348   7.993833  3116.845185  3438.618077   6   6  0.336425   2.225686  630.513623
+10118  165748  302.809738 -19.680022  17.036319 -15218.989907   7716.132112  17063.304152   7.890369  2448.697463  1587.332005   6   6  0.336425   8.987137  117.858467
+7099   118473  302.940209 -20.000852  18.448718   9838.101578  -4525.717563  10829.144108   7.794765  1424.082614  1253.633797   6   6  0.336425  11.123171  692.496491
+4062    69172  303.503379 -19.987587  16.721339  11554.341659  15799.664688  19573.763446   7.778409  3814.237940  2205.332616   6   6  0.336425   9.235454  421.374594
+4042    69143  303.536810 -19.975646  15.268501 -24352.311276   7370.936918  25443.383728   7.683498  3286.549521  3625.842132   5   6  0.334626  13.191691  489.247374
+7410   118850  302.924748 -20.002592  20.754651  12277.125656  -5415.603393  13418.516106   7.674489  2023.296184  1152.554149   4   4  0.448171   8.815994  726.452292
+DONE pmfit
+
+### gaia_verdicts.csv
+id,ra,dec,gate,isol,pmE,pmN,mu,S,dr4_sep1,dr4_n1,dr4_n2,dr4_id,dr4_pmra,dr4_pmdec,dr4_pm_tot,dr4_pm_snr,dr4_G,dr3_sep1,dr3_n1,dr3_n2,dr3_id,dr3_pmra,dr3_pmdec,dr3_pm_tot,dr3_pm_snr,dr3_G,verdict
+33496,140.9169868778645,26.907643922240347,False,False,1425.6123216854878,-140.83465783992324,1432.5518812909972,36.432642494530945,0.05269883665782509,2,2,694093279408443520,-4.163234688965122,-3.684881021654616,5.559754600623385,23.53236412802631,20.140995,0.03792621902693796,1,1,694093279408443520,,,,,20.171194,AMBIGUOUS
+61275,140.96212682330267,26.554719525526032,True,True,741.7071873314819,-397.3340459063342,841.4296736955947,25.205059484295187,46.67378978885129,0,0,694019676551921536,1.4342912767529097,-0.3998479535095627,1.4889828247818298,1.2934823067517554,20.905771,46.66544628580364,0,0,694019676551921536,,,,,20.86792,ABSENT
+54748,141.2309124779781,26.651992775004075,True,True,-849.9997525163678,562.36696447801,1019.1938883323908,21.429884105721964,4.816345792049242,0,0,694024697370441984,,,,,21.04173,21.231265823374617,0,0,694024693073902976,4.541358138431451,-10.935551043144164,11.841039243187609,73.74942533036428,18.357903,ABSENT
+95186,140.77178080411514,26.91830978136361,False,False,611.9662516087252,545.2404061447456,819.6278384736092,17.77570222549644,16.94921351049106,0,0,694092935811054848,0.6581162943978074,-2.030332501584032,2.134330603243175,2.507008460710295,20.615261,17.104556546037152,0,0,694092935811054848,,,,,20.483168,ABSENT
+48423,140.91886807416213,26.661934785511683,True,True,-160.18339961629965,-644.1760039259232,663.793224992999,12.650940418641307,0.013141386820252694,1,1,694033420449282176,-8.144357757187997,-17.749656828082195,19.52897541582131,55.123845084669945,20.560507,0.06136846604660231,1,1,694033420449282176,-10.259174988001286,-15.68988721274854,18.74628582368255,14.373944801643422,20.514965,INCONSISTENT
+112495,141.3346239757262,26.721045879167644,False,False,648.2769572139385,-429.459536543041,777.62362797328,12.40472590049315,22.913166847782126,0,0,694400455469181696,,,,,21.389751,23.0149996369226,0,0,694400554251986304,,,,,21.636436,ABSENT
+48452,140.95079136329662,26.63141858401629,False,False,-129.88229909159753,-589.8907929734046,604.020330164566,10.69424628464886,0.002239369816026177,1,1,694032531389677312,3.4318425567186908,-3.670042365612464,5.024614840910277,13.69291404345835,20.64807,0.04735067935043293,1,1,694032531389677312,1.4760588463315294,-1.8896609770408583,2.3978257497125552,1.4482080325626088,20.609318,INCONSISTENT
+38477,140.81142453563044,26.73807869570257,True,True,-246.3383993180877,-453.3591226726436,515.962305880097,10.555748067569645,0.005373494066229661,1,1,694037784134092160,-21.70804821883869,1.5496107776313823,21.76328677000735,239.9623541968079,18.545681,0.002803159979806308,1,1,694037784134092160,-21.104497337985705,1.502142236895009,21.157888344277406,80.54545893978795,18.518143,INCONSISTENT
+111675,140.8948096490881,26.582977793120477,False,False,128.06416639290129,529.9811985117688,545.2343546493374,9.82449748659179,25.126128723065122,0,0,694031981635476224,,,,,21.229172,25.159712380825447,0,0,694031977338269568,,,,,21.34766,ABSENT
+48424,140.94840477630615,26.63586937938761,True,True,-93.83983634456911,-511.59922171660963,520.1342889545124,9.768938115827769,0.005079356194505501,1,1,694032527096123136,-3.091218974751428,6.899355902799335,7.560208107145946,15.064112986483124,20.823175,0.05932937994266472,1,1,694032527096123136,-0.1147719329524274,4.969259795823247,4.970585027436805,3.5494656462975236,20.791702,INCONSISTENT
+19927,140.55661036739357,26.943966219677502,True,True,-266.42182696104607,-649.9664274699797,702.450672089756,9.699841379655744,0.0017328643628580988,1,1,694102797055409024,10.499418799050437,-19.536753248716835,22.179326469013922,1245.6939768502098,16.119923,0.0020744017437340505,1,1,694102797055409024,10.484863563668624,-19.51230477245355,22.15090069233889,455.0015606671675,16.101824,INCONSISTENT
+33548,140.8884838073587,26.882710577145577,True,True,-270.08739326124856,-341.0522525003046,435.044640162579,9.400650810001837,41.96596730417278,0,0,694091698858718208,-18.76386475022201,-6.527619266267606,19.866867736258076,69.23637324245314,20.145712,41.96655107906895,0,0,694091698858718208,-18.17792468883441,-6.484841625044942,19.30000302836378,24.73696161245067,20.121994,ABSENT
+48401,140.9527932750904,26.633711923902855,True,True,-76.9712716604596,-518.0276880855574,523.7148673508285,9.362546940823126,0.0010296541106013459,1,1,694038406905856640,2.151370784728772,-15.69632024374609,15.8430699502217,175.73198064931572,19.129803,0.01258199767590516,1,1,694038406905856640,1.1732799229578217,-15.59681481512212,15.640882908417566,59.20938990510182,19.100418,INCONSISTENT
+90745,140.96616915237954,26.99146493737263,True,True,488.72107254757464,215.0256039103145,533.9328582219371,9.26827998942445,0.015061194541470344,1,1,694469445527075584,-10.25743457074858,-9.98090887763678,14.312005659476132,189.90152911588763,18.528038,0.01811359910859687,1,1,694469445527075584,-10.48332521477762,-9.934630198334716,14.442886994519354,74.25280818344459,18.493408,INCONSISTENT
+115235,141.05452916530245,26.510761491137448,True,True,51.9014461792621,785.32673249952,787.0399207752242,9.006337385807356,0.003994701996349001,1,1,694016073076018048,-7.051288023209715,-4.850401202262365,8.558449311012419,293.6081711330511,16.884205,0.0019116770313512355,1,1,694016073076018048,-7.120614037775925,-4.733028253355002,8.550128696226055,103.2486881452136,16.866247,INCONSISTENT
+9546,140.5437888381961,26.74344908551423,True,True,372.5846230113936,16.06938723189481,372.9309943012928,8.982380905983966,17.01968211110163,0,0,694086957216617728,-2.4166336174536145,0.7498182448934587,2.5302856442271593,0.9955998859747097,21.354383,17.015213873900723,0,0,694086957216617728,,,,,21.320515,ABSENT
+16483,140.61272813314798,26.97735936164972,True,True,35.32132815933915,-471.0187485860791,472.3412513665684,8.731879891169081,0.02547877044534074,1,1,694108805714705536,4.864484918726952,-9.276166496104484,10.474276986406904,4.5175249663592325,21.067457,0.1676893923791207,1,1,694108805714705536,,,,,21.030533,INCONSISTENT
+54732,141.2102589103256,26.67682924129749,True,True,-143.96300436726207,-376.3904437321268,402.9827698045112,7.974029279227794,0.008397946666861245,1,1,694027716730913280,3.1491332319667,-17.520570580045398,17.801332353591665,32.41018123112105,20.750177,0.015871001386776974,1,1,694027716730913280,1.3752331559300033,-17.290918200669687,17.345521567696355,12.200283885281062,20.726362,INCONSISTENT
+12828,140.78831513013134,27.03023360552174,True,True,-90.15138188328416,402.27756018324953,412.2553906044816,7.406095418119493,69.64162540280202,0,0,694099189283677184,-0.3165639746717399,0.5307649294380967,0.6180001297583988,2.8993245289835774,20.21719,59.90121665184628,0,0,694099150628588800,,,,,21.084982,ABSENT
+12696,140.75736446256343,27.065755666016745,False,False,23.942314201594083,407.7746388661985,408.47691551884105,7.246977912815992,0.019836763606706807,1,1,694099116267641600,-2.258007284636037,-5.225321617379121,5.692326668640773,4.938468629430081,20.93628,0.0687519234198292,1,1,694099116267641600,,,,,20.918777,INCONSISTENT
+171,140.8177383163244,26.999153791583534,False,False,102.5637088984821,367.1999908407416,381.25470181553595,7.21451532067591,48.91995089213612,0,0,694097741879359104,-18.286590547026247,-0.6256905641892365,18.297291671630127,8.22686733166536,20.988327,73.91775258140291,0,0,694098158490762240,-0.4069969645000926,26.51601354239754,26.51913687716329,264.17558913368885,17.86722,ABSENT
+12851,140.74666808904067,27.038916003149453,True,True,-143.86049225277912,-352.99207775126774,381.18138488962046,7.191433452439904,24.50241235955983,0,0,694099086204222208,-2.5453490769579585,-4.435019053683261,5.113530671669459,49.40051632182234,19.274363,24.501975370676554,0,0,694099086204222208,-2.773233958009263,-4.530356195025345,5.31177501779398,18.45270773973382,19.25637,ABSENT
+33515,140.93103900463498,26.798283879593793,False,False,130.44083053058648,340.52424119147094,364.65266913672286,7.083378665852593,0.0236983590447746,2,2,694043556570148736,5.548383708385216,-25.80079923307225,26.39063854552929,203.85998392913172,19.700071,0.02681155429251841,1,1,694043556570148736,1.879399214158961,-25.83254055822554,25.900816456215214,40.64344319062827,19.664022,AMBIGUOUS
+44830,141.06948820733777,26.7340970167333,False,False,-65.79412338056241,-380.8143804711994,386.4562834850536,7.068231849273694,0.006695807405715185,1,1,694040532913161728,0.0170007832817362,-10.605646604947324,10.605660231011688,102.86058193425009,19.414923,0.017423097022989855,1,1,694040532913161728,-0.2760378193722816,-11.433092563696553,11.436424373368506,32.15838805797293,19.40043,INCONSISTENT
+9502,140.5482601948887,26.744117066736454,False,False,303.43615247377676,45.577765169541465,306.84007447844715,7.05451305498209,18.871603165319545,0,0,694086957216617728,-2.4166336174536145,0.7498182448934587,2.5302856442271593,0.9955998859747097,21.354383,18.847178675953565,0,0,694086957216617728,,,,,21.320515,ABSENT
+58107,141.04343304118927,26.538758054045125,True,True,-156.0079568175727,-303.5274314828931,341.2731812683147,7.0412640378765845,0.0071002199497467,1,1,694019126798262016,-3.45382436039512,-7.224361767970615,8.00751557394516,32.8820692751511,20.34983,0.005053900727330905,1,1,694019126798262016,-2.7707078659429816,-6.942169089320322,7.47465943994192,12.458685581118605,20.32837,INCONSISTENT
+12645,140.7646100551124,27.055455152779473,False,False,71.24456988430552,382.87140398289375,389.4435783599877,6.839110462029,0.08241569504815793,1,1,694099051844043520,,,,,21.152094,0.11262840503144543,1,1,694099051844043520,,,,,21.074306,NOPM
+9392,140.56353574114954,26.74107960952406,True,True,319.0324337653358,-58.761828841435715,324.39890000279524,6.831228445557119,0.005817590979176155,1,1,694086751057634432,3.4735048621638005,0.0627067630034284,3.4740708348567004,156.6507498873478,16.186132,0.004348656845666507,1,1,694086751057634432,3.4235857413775967,0.135305754220442,3.426258451385294,52.756027929766844,16.169641,INCONSISTENT
+98749,140.72735482747885,27.007189291309658,True,True,170.86688223906293,230.92883130435283,287.26924056308576,6.642633241128658,0.00414935734037233,1,1,694097402576519808,-0.2864718071154252,-1.380627996311972,1.4100353756102675,15.130125465037178,19.109207,0.003909736658548219,1,1,694097402576519808,-0.1523487266048879,-1.4710777881808976,1.478945568091447,5.972311410850918,19.078283,INCONSISTENT
+115247,141.01759120278663,26.56095783708927,False,False,-25.903626511576395,371.41224006162804,372.3144503427817,6.604253539139983,38.55823079767867,0,0,694020161884788224,4.645120605306038,-4.439270945992933,6.42528380460939,364.25991427151274,15.890584,38.55702765154168,0,0,694020161884788224,4.687808235836595,-4.486778139728671,6.488969419801921,120.6355160479831,15.872926,ABSENT
+115254,141.04782093922597,26.517357692026795,True,True,-36.26278696440253,390.3202128259856,392.0010947165178,6.545084555765262,0.005883538137371079,1,1,694019028013861376,-1.683562529878737,-7.374827149192311,7.564552747682819,23.133364988117386,20.610739,0.02744068473059793,1,1,694019028013861376,-0.6545511204887344,-8.180270118022726,8.206415561811905,7.556235479857273,20.579712,INCONSISTENT
+16455,140.6529538473583,26.948609787439235,True,True,91.10996098680523,318.27021517732055,331.0543080221659,6.426878043943837,0.0025834066096612667,1,1,694096715381713792,-2.4657938186796944,-0.528364961615222,2.5217669775182725,31.957893863251886,18.674082,0.008309508365967062,1,1,694096715381713792,-3.086888414156978,-0.202554041113695,3.0935268256519244,12.48548331648408,18.654352,INCONSISTENT
+27486,140.53785944809252,27.174565160167713,True,True,-11.698342172888134,592.1918535430707,592.3073886187574,6.3898905940146316,0.0024986473192808328,1,1,694114990466790144,-26.44040167241144,-11.622803202420895,28.882250516202216,283.74912842392666,18.867113,0.00565850857444218,1,1,694114990466790144,-26.63941142333936,-11.541082858905668,29.031962292240426,87.86336598919556,18.847202,INCONSISTENT
+58209,141.09201137611407,26.564921306484376,True,True,141.52923134517548,301.323844713021,332.9062671650881,6.364507279720721,47.4115707026864,0,0,694022528410214528,-2.083297970012992,-2.226482522938145,3.0491564172421954,22.32830804289291,19.512892,47.41435918566144,0,0,694022528410214528,-2.152602305042254,-2.5879729651951857,3.3661997493099527,10.778631358698004,19.502287,ABSENT
+75778,140.526403447256,27.006127217160266,True,True,664.0942426267693,198.97621113888835,693.2623570403991,6.285276494804865,9.85683438066601,0,0,694104029710211456,-20.4825442320914,-11.017087754244226,23.25748999364073,195.44559682968992,19.228586,9.860463975352385,0,0,694104029710211456,-20.44372995311,-10.748998145964592,23.09733871115106,63.97389521911225,19.208073,ABSENT
+115265,141.0635885492666,26.508112241770807,True,True,6.757836161978831,508.397060008472,508.44197208221317,6.280205698858768,40.79161624208804,0,0,694016073076018048,-7.051288023209715,-4.850401202262365,8.558449311012419,293.6081711330511,16.884205,40.793915590280214,0,0,694016073076018048,-7.120614037775925,-4.733028253355002,8.550128696226055,103.2486881452136,16.866247,ABSENT
+133048,141.00241239777066,26.56603564882906,False,False,149.96689759159247,427.49409564388066,453.0356191113747,6.277408125569698,0.002529235990697381,1,1,694020157588265856,2.719284576478397,-9.353585117915731,9.740845095060692,37.5121094120526,20.406155,0.009763183211994387,1,1,694020157588265856,2.442480539373027,-8.848702070173372,9.179609986917008,13.469042981289036,20.38873,INCONSISTENT
+58300,141.07223876510358,26.604610410271427,False,False,-133.26121848703477,-300.43019140296985,328.65917339863546,6.268731787337655,75.48557924277192,0,0,694026067463272192,9.94262420947927,-18.57717032755108,21.070525231938753,79.74184588871985,20.34477,75.49203413203159,0,0,694026067463272192,8.949625289396177,-17.43276398652911,19.595842748670595,25.560991103438116,20.329462,ABSENT
+33553,140.95256071357343,26.812071593957317,False,False,-81.34137680971251,-331.63392062039435,341.46372704484094,6.253585936617826,30.471071192314003,0,0,694045034038900864,-1.2449557476239137,-0.0152817778931718,1.2450495356721332,1.794539741545722,20.804033,30.467766579112343,0,0,694045034038900864,,,,,20.785444,ABSENT
+16422,140.6124766392026,26.990866794684937,True,True,168.4755335222993,414.05611493124354,447.01954286985995,6.202410802503834,0.0009640726449551005,1,1,694108810009618560,17.258835584179913,-20.931554590499296,27.129271705978525,282.4248676390727,19.047827,0.01786196981567762,1,1,694108810009618560,16.189203904501998,-20.49640913502662,26.118826744169528,85.35628508853809,19.018343,INCONSISTENT
+115261,141.05559340116764,26.51388881950624,True,True,24.797908623681632,493.7278914247063,494.35024733764925,6.114533622943255,14.381804046590549,0,0,694016073076018048,-7.051288023209715,-4.850401202262365,8.558449311012419,293.6081711330511,16.884205,14.379543070381487,0,0,694016073076018048,-7.120614037775925,-4.733028253355002,8.550128696226055,103.2486881452136,16.866247,ABSENT
+58071,141.08767805374208,26.575076580033897,True,True,129.77264621845214,276.77018410214356,305.68394546405926,6.0317937439279765,0.01293373964811683,1,1,694025178405654272,3.5985760065608057,-16.12265947093952,16.51937945840796,137.59798669055832,18.575514,0.00955572324024102,1,1,694025178405654272,2.837963215206853,-16.994402423463654,17.229734441989944,42.190934627802115,18.563925,INCONSISTENT
+115245,141.0827585059503,26.484258046251142,False,False,-104.59613815405189,454.4140952034345,466.29660307179756,6.01708593291531,24.88867581262624,0,0,694015793903664384,3.6022854911596194,-5.819436118482583,6.844143298976048,14.443908174054492,20.60635,24.890017522384138,0,0,694015793903664384,2.7344619671157595,-4.972798830164874,5.675033960681797,2.82208975343732,20.613304,ABSENT
+
+### controls.txt
+eligible clusters 1872 real gate passers 27
+shuffle 0: 4
+shuffle 1: 4
+shuffle 2: 7
+shuffle 3: 4
+shuffle 4: 6
+shuffle 5: 8
+shuffle 6: 5
+shuffle 7: 5
+shuffle 8: 6
+shuffle 9: 8
+shuffle 10: 8
+shuffle 11: 5
+shuffle 12: 6
+shuffle 13: 6
+shuffle 14: 7
+shuffle 15: 6
+shuffle 16: 8
+shuffle 17: 6
+shuffle 18: 6
+shuffle 19: 4
+SHUFFLE mean 5.95 range 4-8 vs real 27
+injection parents S<2 isol+mover_ok: 762
+INJECT mu=150: 0/300 = 0.000
+INJECT mu=300: 150/300 = 0.500
+INJECT mu=600: 290/300 = 0.967
+INJECT mu=1200: 300/300 = 1.000
+INJECT mu=2400: 300/300 = 1.000
+split-half / f158 vet:
+        id         pmE0         pmN0         pmE1         pmN1  split_diff_sig  split_diff_masyr     f158_pmE     f158_pmN      f158_mu  pm1  pm0
+0     9392    92.811863   -58.892534   357.602562   -62.789257        2.815552        264.819371          NaN          NaN          NaN  NaN  NaN
+1     9546   126.355466    -1.040398   618.807509    33.178737        5.939213        493.639508   554.235502   -65.368999   558.077143  NaN  NaN
+2    12828   -82.673604   451.379640   -97.628967   353.176747        0.879694         99.335145  -124.115137   371.933680   392.095944  NaN  NaN
+3    12851  -214.293198  -460.191349   -73.429605  -245.795574        2.606456        256.530896   -67.976457  -360.230190   366.587763  NaN  NaN
+4    16422   106.529407    38.047080          NaN          NaN             NaN               NaN          NaN          NaN          NaN  NaN  NaN
+5    16455    18.443707   347.449310   163.774341   289.091873        2.086698        156.609655   153.868874   289.244124   327.624470  NaN  NaN
+6    16483   -15.264879  -440.204465    85.906230  -501.832237        1.495070        118.463393   118.075053  -552.504512   564.980490  NaN  NaN
+7    19927          NaN          NaN   -69.545631  -231.704457             NaN               NaN          NaN          NaN          NaN  NaN  NaN
+8    27486          NaN          NaN          NaN          NaN             NaN               NaN          NaN          NaN          NaN  NaN  NaN
+9    33548  -312.272272  -348.556186  -227.903603  -333.548513        1.134078         85.693071  -248.211349  -320.286303   405.206355  NaN  NaN
+10   38477  -254.449851  -425.570397  -238.227157  -481.147131        0.542006         57.896021  -304.232422  -473.234183   562.590400  NaN  NaN
+11   48401   -97.904310  -517.096274   -56.038774  -518.959078        0.646433         41.906958    12.923980  -569.535873   569.682490  NaN  NaN
+12   48423  -226.229463  -668.156433   -94.139041  -620.196194        1.859037        140.527806  -132.679144  -667.096048   680.162401  NaN  NaN
+13   48424  -135.265042  -508.570686   -52.415700  -514.627679        1.133984         83.070456   -22.299966  -516.854020   517.334869  NaN  NaN
+14   54732  -188.713159  -374.075763   -99.214005  -378.705064        1.224261         89.618798   -87.717778  -377.581205   387.636395  NaN  NaN
+15   54748 -3470.389768  3140.337199   -37.066953  -130.186703       46.570802       4741.733032          NaN          NaN          NaN  NaN  NaN
+16   58071   164.937208   239.819619    92.293406   316.366212        1.225117        105.529630   279.355910   391.515363   480.961541  NaN  NaN
+17   58107  -255.328935  -442.384638   -56.689606  -164.673899        3.735028        341.439361  -132.307510  -350.472969   374.615241  NaN  NaN
+18   58209   147.438024   289.471223   135.620591   313.176160        0.256346         26.487275   258.133082   206.347093   330.472103  NaN  NaN
+19   61275  -144.871183    -2.214777  2094.992195 -1154.570835       37.921227       2518.910962  1593.363465 -1276.746014  2041.785375  NaN  NaN
+20   75778     9.909955   244.389746  1312.594918    11.853762        6.085273       1323.276652          NaN          NaN          NaN  NaN  NaN
+21   90745   200.563233   346.037835          NaN          NaN             NaN               NaN          NaN          NaN          NaN  NaN  NaN
+22   98749   111.527354   181.218476   230.204839   280.637870        2.027601        154.817834   216.506999   197.576796   293.107269  NaN  NaN
+23  115235  -175.575875   256.734819          NaN          NaN             NaN               NaN          NaN          NaN          NaN  NaN  NaN
+24  115254   -41.422009   390.665655   -31.103701   389.974779        0.143613         10.341412   -25.118283   352.430675   353.324650  NaN  NaN
+25  115261   -59.803875   106.442569          NaN          NaN             NaN               NaN          NaN          NaN          NaN  NaN  NaN
+26  115265   -84.802416    60.718112          NaN          NaN             NaN               NaN          NaN          NaN          NaN  NaN  NaN
+
+### injections.csv
+mu_inj,rec,n
+150,0,300
+300,150,300
+600,290,300
+1200,300,300
+2400,300,300
+
+### passer_vet_p04.csv
+id,pmE0,pmN0,pmE1,pmN1,split_diff_sig,split_diff_masyr,f158_pmE,f158_pmN,f158_mu,pm1,pm0
+9392,92.81186258064369,-58.89253379733431,357.6025624533373,-62.78925671356194,2.815551606184473,264.81937087108406,,,,,
+9546,126.35546619592569,-1.0403978467244723,618.8075087407839,33.17873655235731,5.939213275807059,493.6395075007927,554.2355019385346,-65.36899941417813,558.0771431383571,,
+12828,-82.6736035984348,451.37963976056136,-97.62896732350544,353.1767469096516,0.8796943947948832,99.33514518254059,-124.11513689400483,371.9336798919485,392.09594418226766,,
+12851,-214.29319796584588,-460.19134941532496,-73.42960492744871,-245.79557369882428,2.606455508717234,256.530895778203,-67.97645726284364,-360.23018968806974,366.5877634410482,,
+16422,106.52940704621362,38.04708005090075,,,,,,,,,
+16455,18.443706544614606,347.44930998044305,163.77434142388904,289.0918728853137,2.086698172222622,156.60965455145146,153.8688738698428,289.2441237435675,327.6244701882901,,
+16483,-15.264879215275018,-440.2044647374521,85.9062295407027,-501.8322368825381,1.4950704086367375,118.46339327606866,118.07505272640387,-552.5045124603029,564.9804902519555,,
+19927,,,-69.54563077861641,-231.7044568714394,,,,,,,
+27486,,,,,,,,,,,
+33548,-312.27227218023523,-348.55618557617623,-227.90360344482954,-333.5485131554073,1.1340782449697415,85.69307145664537,-248.21134888165307,-320.28630321377744,405.2063545158164,,
+38477,-254.44985145809872,-425.57039662770654,-238.22715659453226,-481.14713128011243,0.5420064894224621,57.896021134965046,-304.232421844378,-473.2341826740704,562.5903999825192,,
+48401,-97.9043096877536,-517.0962743681122,-56.03877407783,-518.959077756817,0.6464330578923579,41.90695775609046,12.923980013328844,-569.5358726123083,569.682490034272,,
+48423,-226.2294632296191,-668.1564329168582,-94.13904114041081,-620.1961940477923,1.8590367040126754,140.5278055051137,-132.6791435992249,-667.0960479125329,680.1624014062701,,
+48424,-135.2650419580408,-508.57068617801895,-52.41570021666759,-514.6276790613932,1.1339838564064115,83.07045557698653,-22.29996603112136,-516.8540201894256,517.3348689881249,,
+54732,-188.71315894190639,-374.0757634546171,-99.21400510357256,-378.7050642509784,1.2242609422169577,89.61879804840575,-87.71777769183593,-377.5812048233539,387.63639503928147,,
+54748,-3470.389768357581,3140.3371993536525,-37.06695260430079,-130.1867025227995,46.570802375547196,4741.733032332926,,,,,
+58071,164.93720754479145,239.81961942513317,92.29340565890976,316.36621181434657,1.2251171952844675,105.5296297673578,279.3559099724303,391.5153631955256,480.96154113884086,,
+58107,-255.3289353355461,-442.3846378821112,-56.68960618101377,-164.67389900729958,3.735028404651309,341.4393614880341,-132.30751025147498,-350.47296850461635,374.61524117603915,,
+58209,147.43802407754973,289.4712233774305,135.62059100665854,313.1761603842897,0.2563459148921142,26.487275490018902,258.1330818083719,206.34709264764092,330.4721025563606,,
+61275,-144.87118269857373,-2.214777112617937,2094.9921945302517,-1154.5708350553916,37.92122746585992,2518.9109616912483,1593.3634652422463,-1276.7460142695725,2041.7853749407693,,
+75778,9.909954874482015,244.3897462437371,1312.594918387776,11.853761948980345,6.085273101527573,1323.2766521614305,,,,,
+90745,200.56323267708595,346.03783450588395,,,,,,,,,
+98749,111.52735366491468,181.2184755581387,230.20483907024817,280.63787036911265,2.0276005562656887,154.8178336197528,216.50699935885675,197.57679630104326,293.1072691148412,,
+115235,-175.57587520457764,256.7348193176161,,,,,,,,,
+115254,-41.42200947652835,390.66565538044404,-31.10370112229976,389.97477941094456,0.14361332102513186,10.341411745896949,-25.118282882146392,352.43067450465963,353.32465023934697,,
+115261,-59.803874825800115,106.44256892321646,,,,,,,,,
+115265,-84.80241589541029,60.718112162682935,,,,,,,,,
+
+### positive_control.txt
+Gaia DR4 mu>=300 SNR>=5 matched to eligible p04 clusters (<1arcsec propagated): 0; recovered S>=6&mu>=250: 0 (0.000); median|dE| nan median|dN| nan mas/yr
+
+### planted_match.txt
+planted 20 synthetic Gaia rows at cluster positions; max nearest sep 0.0000 arcsec; recovery@1arcsec 20/20
+
+### 04b_diag.log
+hiPM DR4 source(s):
+               source_id          ra        dec  ref_epoch        pmra  pmra_error       pmdec  pmdec_error   parallax  parallax_error  phot_g_mean_mag  phot_bp_mean_mag  phot_rp_mean_mag      ruwe  ra_error  dec_error  astrometric_excess_noise  visibility_periods_used        pra       pdec      pm_tot        pm_snr    pm_sig
+599  694057270402121600  140.411579  26.549724     2017.5 -213.551012    0.015635 -328.977097     0.011554  24.163051        0.023963        15.055668          16.81561         13.746735  0.938475  0.022244   0.016107                       0.0                       26  140.41096  26.548872  392.211633  30405.525729  0.012899
+eligible matched Gaia SNR>=5 <1arcsec: 1108/1872
+ axisE: median diff 10.0 MADsig diff 56.9 mas/yr; median formal 39.8; MAD z 1.35; frac |z|>3 0.077 |z|>5 0.008
+ axisN: median diff -1.2 MADsig diff 72.2 mas/yr; median formal 62.6; MAD z 1.18; frac |z|>3 0.075 |z|>5 0.018
+Roman-Gaia PM diff percentiles 50/90/99: [ 76.1 222.  508.4]
+nearest clusters to hiPM Gaia src (arcsec, ids): 463.57236106624447 [42095 42087 41993]
+        id          ra        dec        pmE        pmN         mu         S     ab_use   gate
+810  42095  140.613517  26.666922 -32.109413  35.349984  47.756002  0.925405  20.010304  False
+807  42087  140.610149  26.669515   1.625520  46.180155  46.208755  0.708587  19.896450  False
+777  41993  140.627263  26.663433  52.875326 -70.604713  88.208989  1.382227  17.948273  False
+gaia hiPM pm: -213.5510121206615 -328.97709658534865 G 15.055668
+passers ra/dec range: 140.526403447256 141.2309124779781 26.508112241770807 27.174565160167713
+median pm of gated: 6.757836161978831 198.97621113888835
+        id   dr4_sep1   dr3_sep1      dr4_G
+1    61275  46.673790  46.665446  20.905771
+2    54748   4.816346  21.231266  21.041730
+11   33548  41.965967  41.966551  20.145712
+15    9546  17.019682  17.015214  21.354383
+18   12828  69.641625  59.901217  20.217190
+21   12851  24.502412  24.501975  19.274363
+33   58209  47.411571  47.414359  19.512892
+34   75778   9.856834   9.860464  19.228586
+35  115265  40.791616  40.793916  16.884205
+40  115261  14.381804  14.379543  16.884205
+DONE diag
+
+### disposition_absent.csv
+id,ra,dec,headline,simbad,skydex_raw_head,skydex_any_output
+61275,140.96212682330267,26.554719525526032,False,no SIMBAD within 10as,,
+54748,141.2309124779781,26.651992775004075,False,no SIMBAD within 10as,,
+33548,140.8884838073587,26.882710577145577,True,no SIMBAD within 10as,"skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+1 query position(s), radius 10.0 arcsec: 0 match(es) in 0 Skydex finding(s)","skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+1 query position(s), radius 10.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+9546,140.5437888381961,26.74344908551423,False,no SIMBAD within 10as,,
+12828,140.78831513013134,27.03023360552174,True,no SIMBAD within 10as,"skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+1 query position(s), radius 10.0 arcsec: 0 match(es) in 0 Skydex finding(s)","skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+1 query position(s), radius 10.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+12851,140.74666808904067,27.038916003149453,True,no SIMBAD within 10as,"skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+1 query position(s), radius 10.0 arcsec: 0 match(es) in 0 Skydex finding(s)","skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+1 query position(s), radius 10.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+58209,141.09201137611407,26.564921306484376,True,no SIMBAD within 10as,"skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+1 query position(s), radius 10.0 arcsec: 0 match(es) in 0 Skydex finding(s)","skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+1 query position(s), radius 10.0 arcsec: 0 match(es) in 0 Skydex finding(s)"
+75778,140.526403447256,27.006127217160266,False,no SIMBAD within 10as,,
+115265,141.0635885492666,26.508112241770807,False,no SIMBAD within 10as,,
+115261,141.05559340116764,26.51388881950624,False,no SIMBAD within 10as,,
+
+### pixel_verdicts.csv
+id,epoch,pixel,exp,filt,det,peak_snr,dx,dy
+33548,0,PASS,r0102003003001005001_0003,f158,1,1312.2390233486158,0,0
+33548,1,PASS,r0102004003001005001_0001,f158,10,1462.900282843238,0,0
+12828,0,PASS,r0102003003001005001_0001,f158,4,548.5042823384343,0,0
+12828,1,PASS,r0102004003001005001_0004,f158,4,571.5439530713505,0,0
+12851,0,PASS,r0102003003001005001_0001,f158,4,600.687125354417,0,0
+12851,1,PASS,r0102004003001005001_0002,f158,4,500.71005863789577,0,0
+58209,0,PASS,r0102003003001005001_0002,f158,17,957.1287889515282,0,0
+58209,1,PASS,r0102004003001005001_0001,f158,17,817.0588239522809,0,0
