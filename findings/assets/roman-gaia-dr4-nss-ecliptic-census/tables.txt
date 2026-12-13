@@ -1,0 +1,622 @@
+### match_summary.csv
+ list  n_rows  n_unique  matched  matched_unique  no_counterpart  outside  tierC  median_sep_matched  match03  pointlike  characterized  mover_excl  ecliptic_overlap
+  EXO       3         3        0               0               3        0      1                 NaN        0          0              0           0                 0
+ NSS2    1271      1271      409             409             862        0      0            0.006257      394        341            409           0                12
+NSS2S      16        16        1               1              15        0      0            0.594238        0          0              1           0                 0
+ NSSM       7         7        2               2               5        0      0            0.009937        2          1              2           0                 0
+NSSMS       2         2        0               0               2        0      0                 NaN        0          0              0           0                 0
+
+### controls_shifted.csv (per field x list x shift)
+     field  list  shift  n_inbox  n_match_1as  n_match_03
+ s1020_p00  NSS2  RA+60       53            0           0
+ s1020_p00  NSS2  RA-60       53            2           0
+ s1020_p00  NSS2 Dec+60       53            1           0
+ s1020_p00  NSS2 Dec-60       53            1           0
+ s1020_p01  NSS2  RA+60       49            0           0
+ s1020_p01  NSSM  RA+60        1            0           0
+ s1020_p01  NSS2  RA-60       49            0           0
+ s1020_p01  NSSM  RA-60        1            0           0
+ s1020_p01  NSS2 Dec+60       49            0           0
+ s1020_p01  NSSM Dec+60        1            0           0
+ s1020_p01  NSS2 Dec-60       49            3           1
+ s1020_p01  NSSM Dec-60        1            0           0
+ s1020_p02  NSS2  RA+60       28            0           0
+ s1020_p02  NSS2  RA-60       28            3           0
+ s1020_p02  NSS2 Dec+60       28            0           0
+ s1020_p02  NSS2 Dec-60       28            1           1
+ s1020_p03  NSS2  RA+60       24            0           0
+ s1020_p03 NSS2S  RA+60        1            0           0
+ s1020_p03  NSS2  RA-60       24            0           0
+ s1020_p03 NSS2S  RA-60        1            0           0
+ s1020_p03  NSS2 Dec+60       24            0           0
+ s1020_p03 NSS2S Dec+60        1            0           0
+ s1020_p03  NSS2 Dec-60       24            0           0
+ s1020_p03 NSS2S Dec-60        1            0           0
+ s1020_p04  NSS2  RA+60       46            0           0
+ s1020_p04  NSS2  RA-60       46            1           1
+ s1020_p04  NSS2 Dec+60       46            1           0
+ s1020_p04  NSS2 Dec-60       46            3           0
+ s1020_p05  NSS2  RA+60       43            0           0
+ s1020_p05 NSS2S  RA+60        1            0           0
+ s1020_p05  NSSM  RA+60        1            0           0
+ s1020_p05  NSS2  RA-60       43            0           0
+ s1020_p05 NSS2S  RA-60        1            0           0
+ s1020_p05  NSSM  RA-60        1            0           0
+ s1020_p05  NSS2 Dec+60       43            1           0
+ s1020_p05 NSS2S Dec+60        1            0           0
+ s1020_p05  NSSM Dec+60        1            0           0
+ s1020_p05  NSS2 Dec-60       43            0           0
+ s1020_p05 NSS2S Dec-60        1            0           0
+ s1020_p05  NSSM Dec-60        1            0           0
+ s1020_p06  NSS2  RA+60       93            1           0
+ s1020_p06 NSS2S  RA+60        2            0           0
+ s1020_p06  NSS2  RA-60       93            4           0
+ s1020_p06 NSS2S  RA-60        2            0           0
+ s1020_p06  NSS2 Dec+60       93            3           0
+ s1020_p06 NSS2S Dec+60        2            0           0
+ s1020_p06  NSS2 Dec-60       93            5           0
+ s1020_p06 NSS2S Dec-60        2            0           0
+ s1020_p07   EXO  RA+60        1            0           0
+ s1020_p07  NSS2  RA+60       26            1           0
+ s1020_p07 NSS2S  RA+60        1            0           0
+ s1020_p07   EXO  RA-60        1            0           0
+ s1020_p07  NSS2  RA-60       26            0           0
+ s1020_p07 NSS2S  RA-60        1            0           0
+ s1020_p07   EXO Dec+60        1            0           0
+ s1020_p07  NSS2 Dec+60       26            1           0
+ s1020_p07 NSS2S Dec+60        1            0           0
+ s1020_p07   EXO Dec-60        1            0           0
+ s1020_p07  NSS2 Dec-60       26            2           0
+ s1020_p07 NSS2S Dec-60        1            0           0
+ s1020_p08  NSS2  RA+60       43            1           1
+ s1020_p08  NSS2  RA-60       43            4           0
+ s1020_p08  NSS2 Dec+60       43            2           0
+ s1020_p08  NSS2 Dec-60       43            3           0
+ s1020_p09  NSS2  RA+60       56            0           0
+ s1020_p09 NSS2S  RA+60        1            0           0
+ s1020_p09  NSS2  RA-60       56            0           0
+ s1020_p09 NSS2S  RA-60        1            0           0
+ s1020_p09  NSS2 Dec+60       56            4           1
+ s1020_p09 NSS2S Dec+60        1            0           0
+ s1020_p09  NSS2 Dec-60       56            0           0
+ s1020_p09 NSS2S Dec-60        1            0           0
+ s1020_p10  NSS2  RA+60       60            1           0
+ s1020_p10  NSS2  RA-60       60            0           0
+ s1020_p10  NSS2 Dec+60       60            4           0
+ s1020_p10  NSS2 Dec-60       60            2           0
+ s1020_p11   EXO  RA+60        1            0           0
+ s1020_p11  NSS2  RA+60       54            0           0
+ s1020_p11 NSS2S  RA+60        1            0           0
+ s1020_p11  NSSM  RA+60        1            0           0
+ s1020_p11   EXO  RA-60        1            0           0
+ s1020_p11  NSS2  RA-60       54            0           0
+ s1020_p11 NSS2S  RA-60        1            0           0
+ s1020_p11  NSSM  RA-60        1            0           0
+ s1020_p11   EXO Dec+60        1            0           0
+ s1020_p11  NSS2 Dec+60       54            3           0
+ s1020_p11 NSS2S Dec+60        1            0           0
+ s1020_p11  NSSM Dec+60        1            0           0
+ s1020_p11   EXO Dec-60        1            0           0
+ s1020_p11  NSS2 Dec-60       54            0           0
+ s1020_p11 NSS2S Dec-60        1            0           0
+ s1020_p11  NSSM Dec-60        1            0           0
+ s1020_p12  NSS2  RA+60       47            2           0
+ s1020_p12 NSS2S  RA+60        1            0           0
+ s1020_p12  NSSM  RA+60        2            0           0
+ s1020_p12  NSS2  RA-60       47            0           0
+ s1020_p12 NSS2S  RA-60        1            0           0
+ s1020_p12  NSSM  RA-60        2            0           0
+ s1020_p12  NSS2 Dec+60       47            2           1
+ s1020_p12 NSS2S Dec+60        1            1           1
+ s1020_p12  NSSM Dec+60        2            0           0
+ s1020_p12  NSS2 Dec-60       47            3           1
+ s1020_p12 NSS2S Dec-60        1            0           0
+ s1020_p12  NSSM Dec-60        2            0           0
+ s1020_p13  NSS2  RA+60       52            1           0
+ s1020_p13  NSSM  RA+60        1            0           0
+ s1020_p13  NSS2  RA-60       52            0           0
+ s1020_p13  NSSM  RA-60        1            0           0
+ s1020_p13  NSS2 Dec+60       52            1           0
+ s1020_p13  NSSM Dec+60        1            0           0
+ s1020_p13  NSS2 Dec-60       52            0           0
+ s1020_p13  NSSM Dec-60        1            0           0
+ s1020_p14  NSS2  RA+60       45            1           0
+ s1020_p14 NSS2S  RA+60        1            0           0
+ s1020_p14  NSS2  RA-60       45            1           0
+ s1020_p14 NSS2S  RA-60        1            0           0
+ s1020_p14  NSS2 Dec+60       45            0           0
+ s1020_p14 NSS2S Dec+60        1            0           0
+ s1020_p14  NSS2 Dec-60       45            1           0
+ s1020_p14 NSS2S Dec-60        1            0           0
+ s1020_p15  NSS2  RA+60       45            0           0
+ s1020_p15  NSS2  RA-60       45            0           0
+ s1020_p15  NSS2 Dec+60       45            0           0
+ s1020_p15  NSS2 Dec-60       45            0           0
+ s1020_p16  NSS2  RA+60       47            3           0
+ s1020_p16 NSS2S  RA+60        1            0           0
+ s1020_p16 NSSMS  RA+60        1            0           0
+ s1020_p16  NSS2  RA-60       47            0           0
+ s1020_p16 NSS2S  RA-60        1            0           0
+ s1020_p16 NSSMS  RA-60        1            0           0
+ s1020_p16  NSS2 Dec+60       47            0           0
+ s1020_p16 NSS2S Dec+60        1            0           0
+ s1020_p16 NSSMS Dec+60        1            0           0
+ s1020_p16  NSS2 Dec-60       47            1           0
+ s1020_p16 NSS2S Dec-60        1            0           0
+ s1020_p16 NSSMS Dec-60        1            0           0
+ s1020_p17  NSS2  RA+60       46            1           0
+ s1020_p17  NSS2  RA-60       46            1           0
+ s1020_p17  NSS2 Dec+60       46            1           0
+ s1020_p17  NSS2 Dec-60       46            0           0
+ s1020_p18  NSS2  RA+60       40            0           0
+ s1020_p18 NSS2S  RA+60        2            0           0
+ s1020_p18  NSS2  RA-60       40            1           1
+ s1020_p18 NSS2S  RA-60        2            0           0
+ s1020_p18  NSS2 Dec+60       40            1           0
+ s1020_p18 NSS2S Dec+60        2            0           0
+ s1020_p18  NSS2 Dec-60       40            0           0
+ s1020_p18 NSS2S Dec-60        2            0           0
+1083_orion   EXO  RA+60        1            0           0
+1083_orion  NSS2  RA+60      294            3           0
+1083_orion NSS2S  RA+60        4            0           0
+1083_orion  NSSM  RA+60        1            0           0
+1083_orion NSSMS  RA+60        1            0           0
+1083_orion   EXO  RA-60        1            0           0
+1083_orion  NSS2  RA-60      294            5           0
+1083_orion NSS2S  RA-60        4            0           0
+1083_orion  NSSM  RA-60        1            0           0
+1083_orion NSSMS  RA-60        1            0           0
+1083_orion   EXO Dec+60        1            0           0
+1083_orion  NSS2 Dec+60      294            2           0
+1083_orion NSS2S Dec+60        4            0           0
+1083_orion  NSSM Dec+60        1            0           0
+1083_orion NSSMS Dec+60        1            0           0
+1083_orion   EXO Dec-60        1            0           0
+1083_orion  NSS2 Dec-60      294            6           0
+1083_orion NSS2S Dec-60        4            0           0
+1083_orion  NSSM Dec-60        1            0           0
+1083_orion NSSMS Dec-60        1            0           0
+  1083_303  NSS2  RA+60       80            5           0
+  1083_303  NSS2  RA-60       80            4           0
+  1083_303  NSS2 Dec+60       80            6           0
+  1083_303  NSS2 Dec-60       80            6           1
+
+### coverage.csv (exposure indices on disk)
+     field  prog  n_exposures                            filters                date_min                date_max  quality_ok  box_area_deg2  master_nrows  roman_sample_n  sample_density_per_deg2_box
+ s1020_p00  1020           28 F062;F087;F106;F129;F158;F184;F213       61298.34949766204       61298.45379288195          28       1.102018        348653           99893                 90645.531172
+ s1020_p01  1020           28 F062;F087;F106;F129;F158;F184;F213       61298.46113818287       61298.56536113426          28       1.101737        379903          114376                103814.226584
+ s1020_p02  1020           28 F062;F087;F106;F129;F158;F184;F213      61337.483440578704       61337.59682493056          28       1.245472        348220          100362                 80581.524012
+ s1020_p03  1020           28 F062;F087;F106;F129;F158;F184;F213      61337.603964236114       61337.71907774306          28       1.206194        332806          106625                 88397.862532
+ s1020_p04  1020           56 F062;F087;F106;F129;F158;F184;F213       61337.72715208333       61345.54429040509          56       1.240504        564436          181732                146498.513962
+ s1020_p05  1020           28 F062;F087;F106;F129;F158;F184;F213       61337.86230028935        61337.9748480787          28       1.184336        484236          105875                 89396.106194
+ s1020_p06  1020           28 F062;F087;F106;F129;F158;F184;F213       61338.01533231481      61338.128515185184          28       1.015368        519817          187986                185140.726920
+ s1020_p07  1020           28 F062;F087;F106;F129;F158;F184;F213       61338.14164777199       61338.25632763311          28       0.922516        381789          141332                153202.700617
+ s1020_p08  1020           28 F062;F087;F106;F129;F158;F184;F213       61338.28503423611       61338.39732907408          28       0.970492        564603          159212                164052.883224
+ s1020_p09  1020           14 F062;F087;F106;F129;F158;F184;F213       61373.56948668403       61373.88833011574          14       0.983171        424498           74866                 76147.506197
+ s1020_p10  1020           14 F062;F087;F106;F129;F158;F184;F213       61373.57485228009       61373.89366408565          14       0.995669        382148           77672                 78009.843952
+ s1020_p11  1020           14 F062;F087;F106;F129;F158;F184;F213       61373.58017993056       61373.89903599537          14       1.010068        346562           75045                 74297.004250
+ s1020_p12  1020           14 F062;F087;F106;F129;F158;F184;F213       61373.58550578125       61373.90436635417          14       1.023041        374689           75538                 73836.722800
+ s1020_p13  1020           14 F062;F087;F106;F129;F158;F184;F213       61373.59079459491       61373.90969310764          14       1.031316        416421           71488                 69317.269995
+ s1020_p14  1020           14 F062;F087;F106;F129;F158;F184;F213       61373.59615567708       61373.91501895833          14       1.039165        442367           72497                 69764.680120
+ s1020_p15  1020           14 F062;F087;F106;F129;F158;F184;F213      61373.601666724535       61373.92042068866          14       1.041185        463605           63632                 61114.986026
+ s1020_p16  1020           14 F062;F087;F106;F129;F158;F184;F213       61373.60699798611        61373.9258594618          14       1.043151        468456           61513                 58968.476201
+ s1020_p17  1020           14 F062;F087;F106;F129;F158;F184;F213       61373.61232653936       61373.93118711805          14       1.042908        461529           64990                 62316.138388
+ s1020_p18  1020           14 F062;F087;F106;F129;F158;F184;F213       61373.61761805556      61373.936767725696          14       1.041262        461570           64042                 61504.217705
+1083_orion  1083          120           F062;F106;F146;F158;F213 2026-10-08T07:40:06.892 2026-10-08T18:58:48.219        2160       5.929085       3762493          373095                 62926.232755
+  1083_303  1083          120                     f106;f146;f158 2026-09-30T16:20:28.491 2026-10-01T06:06:32.161        2160       0.807067          2160          134227                166314.493782
+
+### counts_by_field_list.csv
+
+     field  list  n_rows  matched
+  1083_303  NSS2      80       31
+1083_orion   EXO       1        0
+1083_orion  NSS2     294       69
+1083_orion NSS2S       4        0
+1083_orion  NSSM       1        1
+1083_orion NSSMS       1        0
+ s1020_p00  NSS2      53       18
+ s1020_p01  NSS2      49       18
+ s1020_p01  NSSM       1        0
+ s1020_p02  NSS2      28        6
+ s1020_p03  NSS2      24        4
+ s1020_p03 NSS2S       1        0
+ s1020_p04  NSS2      46       20
+ s1020_p05  NSS2      43       12
+ s1020_p05 NSS2S       1        0
+ s1020_p05  NSSM       1        0
+ s1020_p06  NSS2      93       39
+ s1020_p06 NSS2S       2        0
+ s1020_p07   EXO       1        0
+ s1020_p07  NSS2      26        9
+ s1020_p07 NSS2S       1        0
+ s1020_p08  NSS2      43       17
+ s1020_p09  NSS2      56       22
+ s1020_p09 NSS2S       1        0
+ s1020_p10  NSS2      60       24
+ s1020_p11   EXO       1        0
+ s1020_p11  NSS2      54       12
+ s1020_p11 NSS2S       1        0
+ s1020_p11  NSSM       1        0
+ s1020_p12  NSS2      47       18
+ s1020_p12 NSS2S       1        1
+ s1020_p12  NSSM       2        1
+ s1020_p13  NSS2      52       18
+ s1020_p13  NSSM       1        0
+ s1020_p14  NSS2      45        8
+ s1020_p14 NSS2S       1        0
+ s1020_p15  NSS2      45       13
+ s1020_p16  NSS2      47       16
+ s1020_p16 NSS2S       1        0
+ s1020_p16 NSSMS       1        0
+ s1020_p17  NSS2      46       21
+ s1020_p18  NSS2      40       14
+ s1020_p18 NSS2S       2        0
+
+### finalists.csv + simbad
+
+ rank           source_id  tier    bright      bright_src     lists       verdicts         ra        dec  simbad_n  simbad_nearest_as          simbad_main_id simbad_otype              simbad_verdict
+    1 2621539426345716864     3 11.967559 phot_g_mean_mag EXO;NSS2S NO_COUNTERPART 337.256753  -8.118229         1           0.303678 2MASS J22290160-0807055            *                   HIT_LE2AS
+    2 6836274675967672704     3 13.998866 phot_g_mean_mag  EXO;NSS2 NO_COUNTERPART 319.476658 -15.689135         0                NaN                     NaN          NaN                 NO_HIT_10AS
+    3 3215581957989854208     3 15.004597 phot_g_mean_mag  EXO;NSS2 NO_COUNTERPART  84.663762  -4.487055         1           4.739258          Parenago  2698            * NO_HIT_LE2AS_NEAREST_4.74AS
+    4 3017364063330465152     5 13.191185   roman_best_ab      NSS2        MATCHED  83.821920  -5.387934        10           2.204903              [HHM94]  1           IR NO_HIT_LE2AS_NEAREST_2.20AS
+    5 3017364127743299328     5 14.338388   roman_best_ab      NSS2        MATCHED  83.824813  -5.379280        10           0.122625               V* MT Ori          Or*                   HIT_LE2AS
+    6 4426908901789780096     5 14.885991   roman_best_ab      NSS2        MATCHED 239.344141   6.243828         1           0.253787             BD+06  3128            *                   HIT_LE2AS
+    7 3017367391918532992     5 14.999443   roman_best_ab      NSS2        MATCHED  83.880411  -5.259160         2           0.053027            V* V1294 Ori          Or*                   HIT_LE2AS
+    8 3017361108393637120     5 15.635449   roman_best_ab      NSS2        MATCHED  83.837707  -5.396944        10           0.021658            V* V1399 Ori          Or*                   HIT_LE2AS
+    9 6797377184394405504     5 15.638061   roman_best_ab      NSS2        MATCHED 304.946701 -30.189632         1           0.567625             CD-30 17826          SB*                   HIT_LE2AS
+   10 3017373443537920640     5 15.879059   roman_best_ab      NSS2        MATCHED  83.929816  -5.229936         1           1.169638                Brun 832            *                   HIT_LE2AS
+   11 3017364162103031424     5 16.244947   roman_best_ab      NSS2        MATCHED  83.820392  -5.372906        10           0.042485          Parenago  1886          Or*                   HIT_LE2AS
+   12 6829382799645877888     5 16.418367   roman_best_ab     NSS2S        MATCHED 320.756566 -20.628055         1           0.384167          TYC 6372-710-1            *                   HIT_LE2AS
+   13 3017197659106702848     5 16.733287   roman_best_ab      NSS2        MATCHED  83.870888  -5.830172         2           0.047067            V* V1549 Ori          Or*                   HIT_LE2AS
+   14 6866449466924505472     5 17.127550   roman_best_ab      NSS2        MATCHED 303.009162 -19.851739         1           0.249495         TYC 6323-1603-1            *                   HIT_LE2AS
+   15 6797439135002889472     5 17.280987   roman_best_ab      NSS2        MATCHED 304.233987 -29.823638         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   16 6866446580706448000     5 17.426398   roman_best_ab      NSS2        MATCHED 302.997819 -19.950078         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   17 3017263251847106304     5 17.894788   roman_best_ab      NSS2        MATCHED  83.695520  -5.585533         3           0.051941          Parenago  1606          TT*                   HIT_LE2AS
+   18 3876182494009487872     5 18.671739   roman_best_ab      NSS2        MATCHED 156.575996   9.991447         1           0.534892          TYC  838-217-1            *                   HIT_LE2AS
+   19 6590656285268005888     5 19.719857   roman_best_ab      NSS2        MATCHED 324.358865 -34.111553         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   20 2621487165183899136     6 12.153137   roman_best_ab      NSS2        MATCHED 336.762551  -8.233269         1           1.345782        UCAC3 164-305181          PM*                   HIT_LE2AS
+   21  694090182735273600     6 12.406794   roman_best_ab      NSS2        MATCHED 140.559188  26.879586         1           0.669974          TYC 1955-635-1            *                   HIT_LE2AS
+   22 6835894073146626688     6 12.411678   roman_best_ab      NSS2        MATCHED 319.163446 -15.930584         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   23 6797457719323932800     6 12.416409   roman_best_ab      NSS2        MATCHED 304.706311 -29.622436         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   24 6797471566297829888     6 12.448773   roman_best_ab      NSS2        MATCHED 304.457008 -29.602550         1           1.409291           TYC 6918-42-1          PM*                   HIT_LE2AS
+   25  694491611854814848     6 12.606314   roman_best_ab      NSS2        MATCHED 140.703066  27.250584         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   26 6829399189241025664     6 12.616002   roman_best_ab      NSS2        MATCHED 321.331004 -20.529690         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   27 1388781145495180032     6 12.618474   roman_best_ab      NSS2        MATCHED 228.999935  39.726323         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   28 6565908271391681920     6 12.625353   roman_best_ab      NSS2        MATCHED 327.283101 -43.409093         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   29 6565865046840777600     6 12.688881   roman_best_ab      NSS2        MATCHED 327.789824 -43.569112         1           1.308170            TYC 7994-5-1            *                   HIT_LE2AS
+   30 6815123405144089856     6 12.720681   roman_best_ab      NSS2        MATCHED 322.619049 -25.205581         1           0.347354          TYC 6943-901-1            *                   HIT_LE2AS
+   31 2621393573551491968     6 12.723853   roman_best_ab      NSS2        MATCHED 336.965082  -8.588964         1           2.432248        UCAC3 163-304262          PM* NO_HIT_LE2AS_NEAREST_2.43AS
+   32 1703090395565800832     6 12.777541   roman_best_ab      NSS2        MATCHED 248.850576  75.109895         2           1.530568 2MASS J16352443+7506344          PM*                   HIT_LE2AS
+   33 3876178675783172480     6 12.814631   roman_best_ab      NSS2        MATCHED 156.707091   9.958716         1           0.639267           TYC  838-97-1            *                   HIT_LE2AS
+   34 6797450233198351104     6 12.828018   roman_best_ab      NSS2        MATCHED 304.411863 -29.802467         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   35  694098360353378432     6 12.828631   roman_best_ab      NSS2        MATCHED 140.835419  27.035116         1           0.574248          TYC 1955-522-1            *                   HIT_LE2AS
+   36 4413887729177440128     6 12.840040   roman_best_ab      NSS2        MATCHED 229.570816  -3.644989         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   37 3876392358996263808     6 12.845795   roman_best_ab      NSS2        MATCHED 156.240323  10.233983         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   38 1391761715362133888     6 12.864149   roman_best_ab      NSS2        MATCHED 228.535356  39.814227         1           1.364134          TYC 3045-865-1          PM*                   HIT_LE2AS
+   39 6561002868984375040     6 12.874550   roman_best_ab      NSS2        MATCHED 328.016481 -47.923002         0                NaN                     NaN          NaN                 NO_HIT_10AS
+   40 6797382613233123712     6 12.940028   roman_best_ab      NSS2        MATCHED 304.758335 -30.061010         1           0.352166         UCAC2  19293054            *                   HIT_LE2AS
+
+### verdict x list
+verdict_final  MATCHED  MATCHED_KNOWN_SIMBAD  MATCHED_SIMBAD_NO_HIT  NO_COUNTERPART  NO_COUNTERPART_KNOWN_SIMBAD  NO_COUNTERPART_SIMBAD_NO_HIT
+list                                                                                                                                          
+EXO                  0                     0                      0               0                            1                             2
+NSS2               373                    21                     15             860                            0                             2
+NSS2S                0                     1                      0              14                            1                             0
+NSSM                 2                     0                      0               5                            0                             0
+NSSMS                0                     0                      0               2                            0                             0
+
+### BH rows (all in-box)
+
+Empty DataFrame
+Columns: [source_id, field, solution_id, solution_type, subtype, period, verdict_final, sep_arcsec, roman_best_ab, roman_best_filt, refute_reason, simbad_verdict]
+Index: []
+
+### EXO rows (all in-box)
+
+          source_id      field     solution_id      solution_type subtype  period                verdict_final  sep_arcsec  roman_best_ab roman_best_filt  refute_reason              simbad_verdict
+2621539426345716864  s1020_p07 Gaia-ASOI-07280            Orbital     NaN     NaN  NO_COUNTERPART_KNOWN_SIMBAD  510.917466      24.637739            f158            NaN                   HIT_LE2AS
+6836274675967672704  s1020_p11 Gaia-ASOI-07040 OrbitalAlternative     NaN     NaN NO_COUNTERPART_SIMBAD_NO_HIT  341.846487      14.864927            f184            NaN                 NO_HIT_10AS
+3215581957989854208 1083_orion Gaia-ASOI-03799            Orbital     NaN     NaN NO_COUNTERPART_SIMBAD_NO_HIT 1212.495729      25.040879            f062            NaN NO_HIT_LE2AS_NEAREST_4.74AS
+
+### NSSM/NSSMS rows (all in-box)
+
+          source_id      field         solution_id                  solution_type subtype      period  verdict_final  sep_arcsec  roman_best_ab roman_best_filt  refute_reason simbad_verdict
+4426681337242696704  s1020_p01 4329405996008407073 OrbitalAlternativeAcceleration     NaN    4.876741 NO_COUNTERPART  266.510305      24.725850            f158            NaN            NaN
+1391628330855357952  s1020_p05 4329405996008407073 OrbitalAlternativeAcceleration     NaN 1485.726421 NO_COUNTERPART 1071.301064      24.137384            f158            NaN            NaN
+6835825559827429504  s1020_p11 4329405996008407073         OrbitalAlternativeJerk     NaN 1788.577613 NO_COUNTERPART    1.406816      17.322465            f184            NaN            NaN
+6829399051802074112  s1020_p12 4329405996008407073 OrbitalAlternativeAcceleration     NaN  436.729479        MATCHED    0.007046      13.201999            f213            NaN            NaN
+6829418769996375296  s1020_p12 4329405996008407073         OrbitalAlternativeJerk     NaN    1.342266 NO_COUNTERPART  183.182076      22.410405            f158            NaN            NaN
+6815192330779274752  s1020_p13 4329405996008407073         OrbitalAlternativeJerk     NaN  406.163680 NO_COUNTERPART    5.850903      22.058802            f158            NaN            NaN
+6585637564443580800  s1020_p16 4329406000905732209 OrbitalAlternativeAcceleration     NaN    1.030125 NO_COUNTERPART  191.715979      23.873684            f062            NaN            NaN
+3017388699263618944 1083_orion 4329405996008407073 OrbitalAlternativeAcceleration     NaN 2920.815321        MATCHED    0.012828      13.365798            f213            NaN            NaN
+3209571889994878336 1083_orion 4329406000905732209 OrbitalAlternativeAcceleration     NaN    1.467459 NO_COUNTERPART   15.392996      15.154183            f213            NaN            NaN
+
+### NSS2/NSS2S matched sep>0.3as + brightest 200 matched (full disposition_final.csv rebuilt by run_all.sh, not staged)
+
+          source_id      field         solution_id            solution_type    subtype      period         verdict_final  sep_arcsec  roman_best_ab roman_best_filt  refute_reason              simbad_verdict
+3017364063330465152 1083_orion 4329405996008423489                  Orbital Elliptical   52.819359 MATCHED_SIMBAD_NO_HIT    0.872111      13.191185            f213            NaN NO_HIT_LE2AS_NEAREST_2.20AS
+3017364127743299328 1083_orion 4329405996008423489                  Orbital Elliptical 1672.948948  MATCHED_KNOWN_SIMBAD    0.528714      14.338388            f213            NaN                   HIT_LE2AS
+4426908901789780096  s1020_p01 4329405996008423489       OrbitalAlternative        NaN  307.460861  MATCHED_KNOWN_SIMBAD    0.839791      14.885991            f184            NaN                   HIT_LE2AS
+3017367391918532992 1083_orion 4329405996008423489                  Orbital Elliptical 1310.780174  MATCHED_KNOWN_SIMBAD    0.525930      14.999443            f213            NaN                   HIT_LE2AS
+3017361108393637120 1083_orion 4329405996008423489                  Orbital Elliptical  710.551598  MATCHED_KNOWN_SIMBAD    0.419713      15.635449            f158            NaN                   HIT_LE2AS
+6797377184394405504  s1020_p06 4329405996008423489                  Orbital Elliptical   18.520783  MATCHED_KNOWN_SIMBAD    0.944609      15.638061            f213            NaN                   HIT_LE2AS
+3017373443537920640 1083_orion 4329405996008423489          AstroSpectroSB1 Elliptical 2240.080342  MATCHED_KNOWN_SIMBAD    0.487171      15.879059            f213            NaN                   HIT_LE2AS
+3017364162103031424 1083_orion 4329405996008423489                  Orbital Elliptical 1522.085949  MATCHED_KNOWN_SIMBAD    0.951520      16.244947            f213            NaN                   HIT_LE2AS
+6829382799645877888  s1020_p12 4329406000974479425 OrbitalPoorlyConstrained   Circular 6357.811998  MATCHED_KNOWN_SIMBAD    0.594238      16.418367            f158            NaN                   HIT_LE2AS
+3017197659106702848 1083_orion 4329405996008423489                  Orbital Elliptical  511.710271  MATCHED_KNOWN_SIMBAD    0.458214      16.733287            f158            NaN                   HIT_LE2AS
+6866449466924505472   1083_303 4329405996008423489          AstroSpectroSB1 Elliptical 1249.026653  MATCHED_KNOWN_SIMBAD    0.541296      17.127550            f106            NaN                   HIT_LE2AS
+6797439135002889472  s1020_p06 4329405996008423489 OrbitalPoorlyConstrained Elliptical 2179.355538 MATCHED_SIMBAD_NO_HIT    0.859115      17.280987            f213            NaN                 NO_HIT_10AS
+6866446580706448000   1083_303 4329405996008423489                  Orbital Elliptical  448.453067 MATCHED_SIMBAD_NO_HIT    0.492694      17.426398            f158            NaN                 NO_HIT_10AS
+3017263251847106304 1083_orion 4329405996008423489                  Orbital Elliptical  602.855688  MATCHED_KNOWN_SIMBAD    0.555457      17.894788            f146            NaN                   HIT_LE2AS
+3876182494009487872  s1020_p02 4329405996008423489                  Orbital Elliptical  473.630357  MATCHED_KNOWN_SIMBAD    0.978751      18.671739            f129            NaN                   HIT_LE2AS
+6590656285268005888  s1020_p15 4329405996008423489       OrbitalAlternative        NaN  194.398246 MATCHED_SIMBAD_NO_HIT    0.876895      19.719857            f106            NaN                 NO_HIT_10AS
+2621487165183899136  s1020_p07 4329405996008423489                  Orbital Elliptical  647.690530  MATCHED_KNOWN_SIMBAD    0.039244      12.153137            f213            NaN                   HIT_LE2AS
+ 694090182735273600  s1020_p04 4329405996008423489                  Orbital Elliptical 2580.477772  MATCHED_KNOWN_SIMBAD    0.015926      12.406794            f213            NaN                   HIT_LE2AS
+6835894073146626688  s1020_p11 4329405996008423489       OrbitalAlternative        NaN 3423.624217 MATCHED_SIMBAD_NO_HIT    0.033792      12.411678            f184            NaN                 NO_HIT_10AS
+6797457719323932800  s1020_p06 4329405996008423489                  Orbital Elliptical   64.886703 MATCHED_SIMBAD_NO_HIT    0.002938      12.416409            f213            NaN                 NO_HIT_10AS
+6797471566297829888  s1020_p06 4329405996008423489                  Orbital Elliptical 2625.035657  MATCHED_KNOWN_SIMBAD    0.021777      12.448773            f213            NaN                   HIT_LE2AS
+ 694491611854814848  s1020_p04 4329405996008423489                  Orbital Elliptical  546.998167 MATCHED_SIMBAD_NO_HIT    0.032873      12.606314            f213            NaN                 NO_HIT_10AS
+6829399189241025664  s1020_p12 4329405996008423489       OrbitalAlternative        NaN 2274.181279 MATCHED_SIMBAD_NO_HIT    0.050360      12.616002            f213            NaN                 NO_HIT_10AS
+1388781145495180032  s1020_p05 4329405996008423489          AstroSpectroSB1 Elliptical  825.920953 MATCHED_SIMBAD_NO_HIT    0.011774      12.618474            f213            NaN                 NO_HIT_10AS
+6565908271391681920  s1020_p17 4329405996008423489                  Orbital Elliptical 1368.979590 MATCHED_SIMBAD_NO_HIT    0.006226      12.625353            f213            NaN                 NO_HIT_10AS
+6565865046840777600  s1020_p17 4329405996008423489                  Orbital Elliptical  438.045260  MATCHED_KNOWN_SIMBAD    0.007823      12.688881            f213            NaN                   HIT_LE2AS
+6815123405144089856  s1020_p13 4329405996008423489                  Orbital Elliptical 1912.501451  MATCHED_KNOWN_SIMBAD    0.009498      12.720681            f213            NaN                   HIT_LE2AS
+2621393573551491968  s1020_p07 4329405996008423489                  Orbital Elliptical   64.984049 MATCHED_SIMBAD_NO_HIT    0.064703      12.723853            f213            NaN NO_HIT_LE2AS_NEAREST_2.43AS
+1703090395565800832  s1020_p08 4329405996008423489                  Orbital Elliptical 1506.516443  MATCHED_KNOWN_SIMBAD    0.019543      12.777541            f213            NaN                   HIT_LE2AS
+3876178675783172480  s1020_p02 4329405996008423489          AstroSpectroSB1 Elliptical  138.913004  MATCHED_KNOWN_SIMBAD    0.009442      12.814631            f184            NaN                   HIT_LE2AS
+6797450233198351104  s1020_p06 4329405996008423489                  Orbital Elliptical  308.253000 MATCHED_SIMBAD_NO_HIT    0.026033      12.828018            f213            NaN                 NO_HIT_10AS
+ 694098360353378432  s1020_p04 4329405996008423489                  Orbital Elliptical  739.633526  MATCHED_KNOWN_SIMBAD    0.036637      12.828631            f213            NaN                   HIT_LE2AS
+4413887729177440128  s1020_p00 4329405996008423489                  Orbital Elliptical  650.763325 MATCHED_SIMBAD_NO_HIT    0.031173      12.840040            f184            NaN                 NO_HIT_10AS
+3876392358996263808  s1020_p02 4329405996008423489          AstroSpectroSB1 Elliptical 2588.681649 MATCHED_SIMBAD_NO_HIT    0.039244      12.845795            f213            NaN                 NO_HIT_10AS
+1391761715362133888  s1020_p05 4329405996008423489                  Orbital Elliptical 1607.471166  MATCHED_KNOWN_SIMBAD    0.024763      12.864149            f213            NaN                   HIT_LE2AS
+6561002868984375040  s1020_p18 4329405996008423489                  Orbital Elliptical 2778.154478 MATCHED_SIMBAD_NO_HIT    0.010212      12.874550            f184            NaN                 NO_HIT_10AS
+6797382613233123712  s1020_p06 4329405996008423489          AstroSpectroSB1 Elliptical 1536.083936  MATCHED_KNOWN_SIMBAD    0.254493      12.940028            f213            NaN                   HIT_LE2AS
+1388755070750220928  s1020_p05 4329405996008423489                  Orbital Elliptical 1290.184835               MATCHED    0.006475      12.987354            f213            NaN                         NaN
+2621431227529840896  s1020_p07 4329405996008423489          AstroSpectroSB1 Elliptical  409.236377               MATCHED    0.063679      13.031509            f213            NaN                         NaN
+4413894738564073728  s1020_p00 4329405996008423489                  Orbital Elliptical 1140.248737               MATCHED    0.026702      13.059402            f213            NaN                         NaN
+4413908413739953792  s1020_p00 4329405996008423489                  Orbital Elliptical  998.745735               MATCHED    0.019549      13.062978            f184            NaN                         NaN
+6866470392005210752   1083_303 4329405996008423489                  Orbital Elliptical 1162.259205               MATCHED    0.062341      13.068544            f106            NaN                         NaN
+6565860614434561920  s1020_p17 4329405996008423489                  Orbital Elliptical   26.592732               MATCHED    0.014687      13.102812            f213            NaN                         NaN
+ 624439183427566592  s1020_p03 4329405996008423489                  Orbital Elliptical  577.396997               MATCHED    0.008173      13.114234            f213            NaN                         NaN
+ 694085754625219840  s1020_p04 4329405996008423489                  Orbital Elliptical 1280.993287               MATCHED    0.010022      13.115598            f213            NaN                         NaN
+6854461422927841664   1083_303 4329405996008423489                  Orbital Elliptical  869.956541               MATCHED    0.025712      13.141322            f106            NaN                         NaN
+6815178930481185536  s1020_p13 4329405996008423489 OrbitalPoorlyConstrained Elliptical 4969.460026               MATCHED    0.008360      13.157004            f213            NaN                         NaN
+6786386431801673344  s1020_p14 4329405996008423489                  Orbital Elliptical 1326.487265               MATCHED    0.016249      13.182183            f213            NaN                         NaN
+6829399051802074112  s1020_p12 4329405996008423489                  Orbital Elliptical  437.003610               MATCHED    0.007126      13.201999            f213            NaN                         NaN
+3209533608947693312 1083_orion 4329405996008423489                  Orbital Elliptical 1381.020730               MATCHED    0.009798      13.214618            f213            NaN                         NaN
+6866364770169521536   1083_303 4329405996008423489                  Orbital Elliptical  803.054921               MATCHED    0.008724      13.216660            f158            NaN                         NaN
+6591325131935014144  s1020_p15 4329405996008423489          AstroSpectroSB1 Elliptical   29.308016               MATCHED    0.008838      13.249584            f184            NaN                         NaN
+6836259179725752576  s1020_p11 4329405996008423489                  Orbital Elliptical  110.830232               MATCHED    0.009979      13.258277            f213            NaN                         NaN
+6895036563085893120  s1020_p10 4329405996008423489                  Orbital Elliptical 1389.037392               MATCHED    0.023091      13.258754            f184            NaN                         NaN
+3209492209759837312 1083_orion 4329405996008423489          AstroSpectroSB1 Elliptical   19.869008               MATCHED    0.008505      13.275866            f213            NaN                         NaN
+6565924454828476672  s1020_p17 4329405996008423489                  Orbital Elliptical  106.599424               MATCHED    0.008890      13.276300            f213            NaN                         NaN
+6829384311474343936  s1020_p12 4329405996008423489                  Orbital Elliptical   34.694537               MATCHED    0.013818      13.277207            f213            NaN                         NaN
+6866456613750084864   1083_303 4329405996008423489                  Orbital Elliptical 1519.785107               MATCHED    0.100406      13.286804            f106            NaN                         NaN
+6565865768395285376  s1020_p17 4329405996008423489                  Orbital Elliptical  317.290864               MATCHED    0.008348      13.290851            f184            NaN                         NaN
+ 694112555221089536  s1020_p04 4329405996008423489                  Orbital Elliptical 1936.089569               MATCHED    0.004535      13.305063            f184            NaN                         NaN
+ 694038372546112384  s1020_p04 4329405996008423489                  Orbital Elliptical  407.382658               MATCHED    0.005403      13.310534            f213            NaN                         NaN
+3209532616814106112 1083_orion 4329405996008423489                  Orbital Elliptical  859.085711               MATCHED    0.017236      13.316464            f213            NaN                         NaN
+6835881321387391872  s1020_p11 4329405996008423489                  Orbital Elliptical  305.518275               MATCHED    0.028719      13.330177            f184            NaN                         NaN
+4426739572701720704  s1020_p01 4329405996008423489 OrbitalPoorlyConstrained Elliptical 6279.129431               MATCHED    0.017940      13.350864            f213            NaN                         NaN
+6866364564011083136   1083_303 4329405996008423489                  Orbital Elliptical  564.431352               MATCHED    0.024099      13.359189            f158            NaN                         NaN
+3017388699263618944 1083_orion 4329405996008423489                  Orbital Elliptical 1994.758026               MATCHED    0.011437      13.365798            f213            NaN                         NaN
+3017209685015203072 1083_orion 4329405996008423489 OrbitalPoorlyConstrained Elliptical 1954.605857               MATCHED    0.008300      13.398535            f213            NaN                         NaN
+6895067589929809920  s1020_p10 4329405996008423489                  Orbital Elliptical   48.080930               MATCHED    0.037349      13.414161            f213            NaN                         NaN
+3017159073120567680 1083_orion 4329405996008423489                  Orbital Elliptical  516.677469               MATCHED    0.007627      13.417805            f213            NaN                         NaN
+3209574707493411712 1083_orion 4329405996008423489                  Orbital Elliptical   48.384331               MATCHED    0.004575      13.420269            f213            NaN                         NaN
+6797398762310193280  s1020_p06 4329405996008423489                  Orbital Elliptical 2151.885248               MATCHED    0.019155      13.442596            f213            NaN                         NaN
+4413900953380683008  s1020_p00 4329405996008423489                  Orbital Elliptical 1338.941135               MATCHED    0.040401      13.449808            f213            NaN                         NaN
+3209415896781127808 1083_orion 4329405996008423489 OrbitalPoorlyConstrained Elliptical 3547.165266               MATCHED    0.007751      13.450969            f213            NaN                         NaN
+6797445418537605888  s1020_p06 4329405996008423489 OrbitalPoorlyConstrained Elliptical 1882.684301               MATCHED    0.013333      13.460486            f184            NaN                         NaN
+ 694035486328024576  s1020_p04 4329405996008423489                  Orbital Elliptical 1191.053750               MATCHED    0.003634      13.498481            f184            NaN                         NaN
+3017370729118576128 1083_orion 4329405996008423489 OrbitalPoorlyConstrained Elliptical 2387.988384               MATCHED    0.005189      13.500558            f213            NaN                         NaN
+6565864600164175104  s1020_p17 4329405996008423489                  Orbital Elliptical  942.905703               MATCHED    0.018854      13.514522            f213            NaN                         NaN
+4426729402219162240  s1020_p01 4329405996008423489          AstroSpectroSB1 Elliptical 1094.059480               MATCHED    0.046505      13.515762            f213            NaN                         NaN
+ 694018546977182848  s1020_p04 4329405996008423489                  Orbital Elliptical 2762.931264               MATCHED    0.003549      13.525162            f184            NaN                         NaN
+6866446477627229440   1083_303 4329405996008423489                  Orbital Elliptical 1375.276685               MATCHED    0.008531      13.543096            f158            NaN                         NaN
+6815117014232688640  s1020_p13 4329405996008423489                  Orbital Elliptical   32.765277               MATCHED    0.004355      13.547241            f213            NaN                         NaN
+6836202108200284800  s1020_p11 4329405996008423489                  Orbital Elliptical 1484.950487               MATCHED    0.033575      13.558170            f213            NaN                         NaN
+3017245109906103424 1083_orion 4329405996008423489                  Orbital Elliptical 1848.666044               MATCHED    0.001467      13.573634            f213            NaN                         NaN
+6866460633839517440   1083_303 4329405996008423489                  Orbital Elliptical  983.609698               MATCHED    0.024412      13.574039            f158            NaN                         NaN
+2621437137404837376  s1020_p07 4329405996008423489                  Orbital Elliptical  562.450192               MATCHED    0.018559      13.584894            f184            NaN                         NaN
+3017334376517018240 1083_orion 4329405996008423489                  Orbital Elliptical 1321.095475               MATCHED    0.014733      13.604586            f213            NaN                         NaN
+6866477431454192000   1083_303 4329405996008423489                  Orbital Elliptical  620.560869               MATCHED    0.032396      13.630604            f158            NaN                         NaN
+3023394536702462080 1083_orion 4329405996008423489                  Orbital Elliptical  888.483750               MATCHED    0.003866      13.691066            f213            NaN                         NaN
+3209558008660753280 1083_orion 4329405996008423489                  Orbital Elliptical  813.221288               MATCHED    0.003250      13.698319            f213            NaN                         NaN
+3209608581899038464 1083_orion 4329405996008423489                  Orbital Elliptical 1479.589773               MATCHED    0.011368      13.728357            f213            NaN                         NaN
+4426937454732369664  s1020_p01 4329405996008423489       OrbitalAlternative        NaN  133.627174               MATCHED    0.018560      13.734248            f184            NaN                         NaN
+3017338259167461632 1083_orion 4329405996008423489                  Orbital Elliptical 1014.116229               MATCHED    0.003495      13.735188            f213            NaN                         NaN
+6786387703111997568  s1020_p14 4329405996008423489                  Orbital Elliptical  440.699496               MATCHED    0.019135      13.739049            f213            NaN                         NaN
+3209490629211890944 1083_orion 4329405996008423489                  Orbital Elliptical 1139.972758               MATCHED    0.019664      13.739491            f213            NaN                         NaN
+3017255761424158464 1083_orion 4329405996008423489                  Orbital Elliptical  321.138804               MATCHED    0.006374      13.748809            f213            NaN                         NaN
+3209574948011576192 1083_orion 4329405996008423489                  Orbital Elliptical  910.149627               MATCHED    0.002193      13.777964            f213            NaN                         NaN
+6785650411846099584  s1020_p14 4329405996008423489                  Orbital Elliptical 2165.410085               MATCHED    0.010617      13.805190            f213            NaN                         NaN
+3017400106694873728 1083_orion 4329405996008423489                  Orbital Elliptical  890.331057               MATCHED    0.003456      13.807962            f213            NaN                         NaN
+4426753458333622400  s1020_p01 4329405996008423489                  Orbital Elliptical  707.367872               MATCHED    0.039915      13.814192            f213            NaN                         NaN
+6895043121500764288  s1020_p10 4329405996008423489                  Orbital Elliptical 2060.017455               MATCHED    0.019738      13.829086            f213            NaN                         NaN
+6854440875804354304   1083_303 4329405996008423489                  Orbital Elliptical 1255.875830               MATCHED    0.021537      13.855910            f158            NaN                         NaN
+6909420919660232576  s1020_p09 4329405996008423489                  Orbital Elliptical  495.273375               MATCHED    0.010047      13.857100            f184            NaN                         NaN
+3017271635634888320 1083_orion 4329405996008423489                  Orbital Elliptical 1192.893631               MATCHED    0.007806      13.863289            f213            NaN                         NaN
+6895025980286529536  s1020_p10 4329405996008423489 OrbitalPoorlyConstrained Elliptical 2282.975391               MATCHED    0.003670      13.880564            f184            NaN                         NaN
+6797453149478731392  s1020_p06 4329405996008423489                  Orbital Elliptical  270.272174               MATCHED    0.010717      13.895843            f213            NaN                         NaN
+3017170617992636544 1083_orion 4329405996008423489 OrbitalPoorlyConstrained Elliptical 2774.366106               MATCHED    0.003573      13.906885            f213            NaN                         NaN
+3017286650840481536 1083_orion 4329405996008423489                  Orbital Elliptical 1442.559789               MATCHED    0.011089      13.913048            f213            NaN                         NaN
+6814359622519702272  s1020_p13 4329405996008423489                  Orbital Elliptical 1338.370640               MATCHED    0.009499      13.913466            f213            NaN                         NaN
+6560955864861885696  s1020_p18 4329405996008423489                  Orbital Elliptical 2244.565105               MATCHED    0.002115      13.913823            f184            NaN                         NaN
+6585185940043431808  s1020_p16 4329405996008423489                  Orbital Elliptical  630.114289               MATCHED    0.038257      13.914555            f213            NaN                         NaN
+3017222569917151104 1083_orion 4329405996008423489                  Orbital Elliptical  602.234561               MATCHED    0.005794      13.942989            f213            NaN                         NaN
+ 694027789746794240  s1020_p04 4329405996008423489                  Orbital Elliptical  215.160466               MATCHED    0.003662      13.947080            f213            NaN                         NaN
+6585575407676836480  s1020_p16 4329405996008423489                  Orbital Elliptical  112.465281               MATCHED    0.022605      13.954694            f213            NaN                         NaN
+6909320451786012416  s1020_p09 4329405996008423489       OrbitalAlternative        NaN 1576.043177               MATCHED    0.014944      13.983624            f213            NaN                         NaN
+4413882403417971584  s1020_p00 4329405996008423489                  Orbital Elliptical 1447.820971               MATCHED    0.014088      14.009463            f213            NaN                         NaN
+6589891849808739328  s1020_p15 4329405996008423489                  Orbital Elliptical  735.393907               MATCHED    0.010804      14.011873            f213            NaN                         NaN
+3016986724671125760 1083_orion 4329405996008423489                  Orbital Elliptical  492.557464               MATCHED    0.004127      14.018530            f213            NaN                         NaN
+6895090885832338688  s1020_p10 4329405996008423489                  Orbital Elliptical 1761.909475               MATCHED    0.009386      14.018983            f213            NaN                         NaN
+1703090498645015552  s1020_p08 4329405996008423489                  Orbital Elliptical 2854.830426               MATCHED    0.003891      14.026866            f213            NaN                         NaN
+ 624676231262399232  s1020_p03 4329405996008423489                  Orbital Elliptical  418.558107               MATCHED    0.003338      14.029463            f213            NaN                         NaN
+3017353927208207744 1083_orion 4329405996008423489                  Orbital Elliptical  887.372254               MATCHED    0.002017      14.046464            f213            NaN                         NaN
+6829587751189749376  s1020_p12 4329405996008423489                  Orbital Elliptical 1226.770032               MATCHED    0.010522      14.051138            f184            NaN                         NaN
+6892015547514436352  s1020_p10 4329405996008423489                  Orbital Elliptical 1117.859464               MATCHED    0.019216      14.053766            f184            NaN                         NaN
+6829387506930068864  s1020_p12 4329405996008423489                  Orbital Elliptical  950.943962               MATCHED    0.007320      14.056015            f184            NaN                         NaN
+3017139007033390592 1083_orion 4329405996008423489 OrbitalPoorlyConstrained Elliptical 7970.660177               MATCHED    0.004269      14.056581            f213            NaN                         NaN
+4413906386515388416  s1020_p00 4329405996008423489 OrbitalPoorlyConstrained Elliptical 2952.764884               MATCHED    0.007224      14.057982            f213            NaN                         NaN
+3017158248486869888 1083_orion 4329405996008423489                  Orbital Elliptical 1556.424169               MATCHED    0.004540      14.063679            f213            NaN                         NaN
+6829398875708230784  s1020_p12 4329405996008423489                  Orbital Elliptical  323.673104               MATCHED    0.007767      14.075475            f213            NaN                         NaN
+6589890441059453568  s1020_p15 4329405996008423489                  Orbital Elliptical  773.375417               MATCHED    0.004228      14.089237            f184            NaN                         NaN
+6815197102486961408  s1020_p13 4329405996008423489                  Orbital Elliptical  828.568094               MATCHED    0.005787      14.106654            f184            NaN                         NaN
+6835879710775031552  s1020_p11 4329405996008423489                  Orbital Elliptical  695.310272               MATCHED    0.009226      14.112642            f213            NaN                         NaN
+6836205574238833792  s1020_p11 4329405996008423489                  Orbital Elliptical  809.067377               MATCHED    0.009028      14.120121            f184            NaN                         NaN
+6909508575648582912  s1020_p09 4329405996008423489                  Orbital Elliptical 1525.675266               MATCHED    0.007587      14.126636            f184            NaN                         NaN
+6895065425266457344  s1020_p10 4329405996008423489                  Orbital Elliptical   98.563898               MATCHED    0.006221      14.137763            f184            NaN                         NaN
+6815139451141922688  s1020_p13 4329405996008423489                  Orbital Elliptical  828.237296               MATCHED    0.005392      14.141130            f213            NaN                         NaN
+6585573002495070080  s1020_p16 4329405996008423489                  Orbital Elliptical  415.203156               MATCHED    0.004990      14.149907            f213            NaN                         NaN
+ 694015592039682560  s1020_p04 4329405996008423489                  Orbital Elliptical 2109.946623               MATCHED    0.001744      14.160705            f184            NaN                         NaN
+6895035669732690816  s1020_p10 4329405996008423489                  Orbital Elliptical 1062.480278               MATCHED    0.005921      14.177131            f184            NaN                         NaN
+1388787403264003968  s1020_p05 4329405996008423489                  Orbital Elliptical  477.771976               MATCHED    0.004566      14.179887            f184            NaN                         NaN
+6585571456306839424  s1020_p16 4329405996008423489                  Orbital Elliptical 1362.779752               MATCHED    0.003254      14.182091            f184            NaN                         NaN
+3876151604604701184  s1020_p02 4329405996008423489 OrbitalPoorlyConstrained Elliptical 2908.109315               MATCHED    0.006313      14.187238            f184            NaN                         NaN
+3209402840080459520 1083_orion 4329405996008423489                  Orbital   Circular 1677.651504               MATCHED    0.008223      14.195840            f213            NaN                         NaN
+6815200439677478400  s1020_p13 4329405996008423489                  Orbital Elliptical 2046.353464               MATCHED    0.001896      14.201319            f213            NaN                         NaN
+6797449546003586944  s1020_p06 4329405996008423489                  Orbital Elliptical  429.555171               MATCHED    0.001219      14.202739            f213            NaN                         NaN
+6785622477378757120  s1020_p14 4329405996008423489                  Orbital Elliptical 1281.369030               MATCHED    0.034934      14.205954            f184            NaN                         NaN
+3017186389112541696 1083_orion 4329405996008423489                  Orbital Elliptical  960.258512               MATCHED    0.002854      14.214609            f213            NaN                         NaN
+6909410925272337408  s1020_p09 4329405996008423489                  Orbital Elliptical  436.111776               MATCHED    0.007405      14.220919            f213            NaN                         NaN
+1703135063225660288  s1020_p08 4329405996008423489                  Orbital Elliptical  155.826121               MATCHED    0.004671      14.234685            f213            NaN                         NaN
+6786398320271212544  s1020_p14 4329405996008423489                  Orbital Elliptical  734.629803               MATCHED    0.004070      14.236354            f184            NaN                         NaN
+6797404397307275520  s1020_p06 4329405996008423489                  Orbital Elliptical 1176.206495               MATCHED    0.015088      14.250025            f184            NaN                         NaN
+ 694043526506788352  s1020_p04 4329405996008423489                  Orbital Elliptical  434.827192               MATCHED    0.005815      14.250706            f184            NaN                         NaN
+6909429307732450816  s1020_p09 4329405996008423489 OrbitalPoorlyConstrained Elliptical 3711.487367               MATCHED    0.007616      14.261334            f184            NaN                         NaN
+1703053802444269440  s1020_p08 4329405996008423489                  Orbital Elliptical 1976.971452               MATCHED    0.004221      14.265255            f184            NaN                         NaN
+ 694024044535313792  s1020_p04 4329405996008423489                  Orbital Elliptical  485.586135               MATCHED    0.003157      14.279926            f213            NaN                         NaN
+6590646527102291712  s1020_p15 4329405996008423489                  Orbital Elliptical  110.733516               MATCHED    0.004129      14.293651            f213            NaN                         NaN
+1703032808644067968  s1020_p08 4329405996008423489                  Orbital Elliptical 1256.367971               MATCHED    0.002888      14.300826            f213            NaN                         NaN
+6560969436958610944  s1020_p18 4329405996008423489                  Orbital Elliptical 2329.681756               MATCHED    0.000911      14.311725            f184            NaN                         NaN
+6797447965455581312  s1020_p06 4329405996008423489                  Orbital Elliptical  532.208064               MATCHED    0.003964      14.317952            f213            NaN                         NaN
+3876393772040958848  s1020_p02 4329405996008423489                  Orbital Elliptical  253.905631               MATCHED    0.004075      14.327033            f184            NaN                         NaN
+6797458582614764800  s1020_p06 4329405996008423489                  Orbital Elliptical 1741.182086               MATCHED    0.008828      14.327359            f184            NaN                         NaN
+6585584513007428992  s1020_p16 4329405996008423489                  Orbital Elliptical  807.349845               MATCHED    0.008499      14.338590            f184            NaN                         NaN
+3017334513955976832 1083_orion 4329405996008423489                  Orbital Elliptical 2227.557128               MATCHED    0.001666      14.350218            f213            NaN                         NaN
+6797451057832081408  s1020_p06 4329405996008423489                  Orbital Elliptical 2031.505752               MATCHED    0.002916      14.352202            f184            NaN                         NaN
+6895063913437951232  s1020_p10 4329405996008423489                  Orbital Elliptical 1201.009706               MATCHED    0.007094      14.352470            f184            NaN                         NaN
+1388783177016204416  s1020_p05 4329405996008423489                  Orbital Elliptical  401.710864               MATCHED    0.001719      14.372872            f213            NaN                         NaN
+6797397662798586368  s1020_p06 4329405996008423489                  Orbital Elliptical 1124.343130               MATCHED    0.001868      14.376057            f213            NaN                         NaN
+6854423421057174272   1083_303 4329405996008423489                  Orbital Elliptical 1898.569653               MATCHED    0.008742      14.384577            f158            NaN                         NaN
+2621402541443227648  s1020_p07 4329405996008423489                  Orbital Elliptical  621.699997               MATCHED    0.010054      14.396332            f184            NaN                         NaN
+6909515103999048960  s1020_p09 4329405996008423489 OrbitalPoorlyConstrained Elliptical  710.712309               MATCHED    0.004673      14.397955            f184            NaN                         NaN
+6815178449444840960  s1020_p13 4329405996008423489                  Orbital Elliptical  603.091635               MATCHED    0.005770      14.407297            f184            NaN                         NaN
+3209540450834413440 1083_orion 4329405996008423489                  Orbital Elliptical 1517.441429               MATCHED    0.001479      14.411034            f213            NaN                         NaN
+6797385155853727872  s1020_p06 4329405996008423489                  Orbital Elliptical  672.236409               MATCHED    0.008562      14.413385            f213            NaN                         NaN
+3017267134497545984 1083_orion 4329405996008423489 OrbitalPoorlyConstrained Elliptical 3461.487136               MATCHED    0.004891      14.425810            f213            NaN                         NaN
+6866460565120039936   1083_303 4329405996008423489                  Orbital Elliptical 2572.064388               MATCHED    0.015437      14.435345            f158            NaN                         NaN
+6797439375521075840  s1020_p06 4329405996008423489                  Orbital Elliptical   98.582473               MATCHED    0.001290      14.444380            f213            NaN                         NaN
+3017372825062626944 1083_orion 4329405996008423489                  Orbital Elliptical  276.372916               MATCHED    0.003175      14.447524            f213            NaN                         NaN
+6909409482163384064  s1020_p09 4329405996008423489                  Orbital Elliptical 1196.628627               MATCHED    0.007456      14.450319            f213            NaN                         NaN
+1703058681527095552  s1020_p08 4329405996008423489                  Orbital     Faceon  396.847204               MATCHED    0.004137      14.453980            f213            NaN                         NaN
+6797439989698274688  s1020_p06 4329405996008423489                  Orbital Elliptical  853.059736               MATCHED    0.001930      14.457773            f184            NaN                         NaN
+6854443177906839296   1083_303 4329405996008423489                  Orbital Elliptical  692.164758               MATCHED    0.009789      14.465066            f158            NaN                         NaN
+6829414444964899968  s1020_p12 4329405996008423489                  Orbital Elliptical  796.934836               MATCHED    0.003191      14.465194            f184            NaN                         NaN
+6909303684232942848  s1020_p09 4329405996008423489                  Orbital Elliptical  835.019546               MATCHED    0.001890      14.465443            f184            NaN                         NaN
+3017222363758503680 1083_orion 4329405996008423489                  Orbital Elliptical  618.323616               MATCHED    0.008461      14.476558            f158            NaN                         NaN
+6590641166983100416  s1020_p15 4329405996008423489 OrbitalPoorlyConstrained Elliptical 6702.063895               MATCHED    0.003896      14.483048            f213            NaN                         NaN
+3209555431680366848 1083_orion 4329405996008423489                  Orbital Elliptical 1144.439172               MATCHED    0.003470      14.484197            f213            NaN                         NaN
+6815137763219259520  s1020_p13 4329405996008423489 OrbitalPoorlyConstrained Elliptical 5402.959709               MATCHED    0.008987      14.494314            f213            NaN                         NaN
+3209651742026812544 1083_orion 4329405996008423489                  Orbital Elliptical  415.562764               MATCHED    0.008365      14.505829            f213            NaN                         NaN
+6866443557049402112   1083_303 4329405996008423489 OrbitalPoorlyConstrained Elliptical 2918.109111               MATCHED    0.126338      14.516996            f158            NaN                         NaN
+4413898277617033984  s1020_p00 4329405996008423489                  Orbital Elliptical 1199.340767               MATCHED    0.021238      14.525882            f184            NaN                         NaN
+6565855563553006720  s1020_p17 4329405996008423489                  Orbital Elliptical  721.685914               MATCHED    0.009023      14.530378            f213            NaN                         NaN
+ 694032325232167808  s1020_p04 4329405996008423489                  Orbital Elliptical 1549.591774               MATCHED    0.088389      14.531508            f213            NaN                         NaN
+6797452878899114240  s1020_p06 4329405996008423489                  Orbital Elliptical  323.886639               MATCHED    0.006132      14.541901            f184            NaN                         NaN
+3017336025784448384 1083_orion 4329405996008423489                  Orbital Elliptical 1163.206151               MATCHED    0.002967      14.552362            f213            NaN                         NaN
+6866461595912181632   1083_303 4329405996008423489                  Orbital Elliptical  887.164547               MATCHED    0.009228      14.553419            f158            NaN                         NaN
+6854438539342092416   1083_303 4329405996008423489 OrbitalPoorlyConstrained Elliptical 2882.322038               MATCHED    0.006721      14.554876            f158            NaN                         NaN
+3209646416267263360 1083_orion 4329405996008423489                  Orbital Elliptical 1038.113660               MATCHED    0.017765      14.570003            f213            NaN                         NaN
+3876399235239352960  s1020_p02 4329405996008423489                  Orbital Elliptical  310.391112               MATCHED    0.005328      14.576052            f213            NaN                         NaN
+6892041596491109248  s1020_p10 4329405996008423489                  Orbital Elliptical 1747.168330               MATCHED    0.005839      14.592018            f213            NaN                         NaN
+6797484833454732672  s1020_p06 4329405996008423489                  Orbital Elliptical 1781.451845               MATCHED    0.004253      14.596403            f184            NaN                         NaN
+6565926825650506624  s1020_p17 4329405996008423489                  Orbital Elliptical  990.832401               MATCHED    0.008760      14.598306            f213            NaN                         NaN
+6797376531559402624  s1020_p06 4329405996008423489                  Orbital Elliptical 2709.953280               MATCHED    0.003770      14.612487            f184            NaN                         NaN
+6565879203053003776  s1020_p17 4329405996008423489                  Orbital Elliptical 1742.224679               MATCHED    0.001237      14.634940            f213            NaN                         NaN
+3209413285441013120 1083_orion 4329405996008423489                  Orbital Elliptical  897.415142               MATCHED    0.000621      14.634991            f062            NaN                         NaN
+1391763815600406144  s1020_p05 4329405996008423489       OrbitalAlternative        NaN    6.322042               MATCHED    0.004130      14.640596            f213            NaN                         NaN
+3017272047951715072 1083_orion 4329405996008423489                  Orbital Elliptical 1448.632670               MATCHED    0.004279      14.644693            f062            NaN                         NaN
+6815135327973249920  s1020_p13 4329405996008423489                  Orbital Elliptical 1592.318465               MATCHED    0.004270      14.647869            f213            NaN                         NaN
+6829374518948895616  s1020_p12 4329405996008423489 OrbitalPoorlyConstrained Elliptical 3947.548597               MATCHED    0.002080      14.665209            f213            NaN                         NaN
+6829568582751143808  s1020_p12 4329405996008423489                  Orbital Elliptical  334.814555               MATCHED    0.007869      14.708208            f213            NaN                         NaN
+6895092122782929152  s1020_p10 4329405996008423489                  Orbital Elliptical  592.136681               MATCHED    0.009480      14.734486            f213            NaN                         NaN
+1388754619777162368  s1020_p05 4329405996008423489                  Orbital Elliptical 4392.112280               MATCHED    0.251002      14.742873            f213            NaN                         NaN
+6815194254924586112  s1020_p13 4329405996008423489                  Orbital Elliptical 1566.851449               MATCHED    0.005794      14.750230            f213            NaN                         NaN
+ 694045622450825344  s1020_p04 4329405996008423489                  Orbital Elliptical  124.853856               MATCHED    0.003193      14.753888            f213            NaN                         NaN
+4426746139709333248  s1020_p01 4329405996008423489                  Orbital Elliptical  926.099219               MATCHED    0.028169      14.760039            f129            NaN                         NaN
+3017251603895790848 1083_orion 4329405996008423489       OrbitalAlternative        NaN 3289.752757               MATCHED    0.006257      14.763541            f213            NaN                         NaN
+
+### canary_results.json
+{
+ "nss2": {
+  "status": "PASS",
+  "source_id": "6335417064745140608",
+  "n": 1
+ },
+ "nss2s": {
+  "status": "PASS",
+  "source_id": "624405888841096576",
+  "n": 1
+ },
+ "nssm": {
+  "status": "PASS",
+  "source_id": "4426681337242696704",
+  "n": 1
+ },
+ "nssms": {
+  "status": "PASS",
+  "source_id": "6585637564443580800",
+  "n": 1
+ }
+}
+
+### flags_summary.json (skydex hits listed)
+{
+ "skydex_hit2_unique": [
+  "1388754619777162368",
+  "1388781145495180032",
+  "1703032808644067968",
+  "2621393573551491968",
+  "3017364063330465152",
+  "4413905905479046016",
+  "6785622477378757120",
+  "6797377184394405504"
+ ],
+ "simbad_canary_ok": true,
+ "simbad_canary_note": "n=3 url=https://simbad.harvard.edu/simbad/sim-tap/sync",
+ "simbad_url": "https://simbad.harvard.edu/simbad/sim-tap/sync",
+ "overlap_other_nss": {
+  "gaia4nss": [],
+  "kepnss4": []
+ },
+ "skydex_stdout_head": "skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z\n410 query position(s), radius 2.0 arcsec: 8 match(es) in 3 Skydex finding(s)\n              query  sep_arcsec                                         finding_id origin                  label                               kind                 discoverer       date reported_to                                                                                source_file\n1388754619777162368        1.22                       roman-wfi-t-dwarf-candidates  table RUC J151536.7+393459.3             brown-dwarf-candidates @pmcao, Anna Cao, Alex Cao 2026-12-12     not yet                                  findings/code/roman-wfi-t-dwarf-candidates/stageA_all.csv\n1388781145495180032        1.50                       roman-wfi-t-dw"
+}
+
+### fetch_summary.json (cells may be large; truncated note)
+{"bh_all_reused.csv": 126, "exo_joined_all_reused.csv": 9586, "nss2": {"n_rows": 1271, "boundary_dupes_removed": 64, "cells": {"s1020_p00": {"ok": true, "n": 56, "strips": 2}, "s1020_p01": {"ok": true, "n": 52, "strips": 2}, "s1020_p02": {"ok": true, "n": 30, "strips": 3}, "s1020_p03": {"ok": true, "n": 26, "strips": 3}, "s1020_p04": {"ok": true, "n": 48, "strips": 3}, "s1020_p05": {"ok": true, "n": 46, "strips": 3}, "s1020_p06": {"ok": true, "n": 95, "strips": 2}, "s1020_p07": {"ok": true, "n": 29, "strips": 2}, "s1020_p08": {"ok": true, "n": 44, "strips": 2}, "s1020_p09": {"ok": true, "n": 58, "strips": 2}, "s1020_p10": {"ok": true, "n": 62, "strips": 2}, "s1020_p11": {"ok": true, "n": 58, "strips": 2}, "s1020_p12": {"ok": true, "n": 52, "strips": 2}, "s1020_p13": {"ok": true, "n": 53, "strips": 2}, "s1020_p14": {"ok": true, "n": 46, "strips": 2}, "s1020_p15": {"ok": true, "n": 48, "strips": 2}, "s1020_p16": {"ok": true, "n": 47, "strips": 2}, "s1020_p17": {"ok": true, "n": 46, "strips": 2}, "s1020_p18": {"ok": true, "n": 43, "strips": 2}, "1083_orion": {"ok": true, "n": 312, "strips": 5}, "1083_303": {"ok": true, "n": 84, "strips": 2}}}, "nss2s": {"n_rows": 16, "boundary_dupes_removed": 0, "cells": {"s1020_p00": {"ok": true, "n": 0, "strips": 1}, "s1020_p01": {"ok": true, "n": 0, "strips": 1}, "s1020_p02": {"ok": true, "n": 0, "strips": 1}, "s1020_p03": {"ok": true, "n": 1, "strips": 1}, "s1020_p04": {"ok": true, "n": 0, "strips": 1}, "s1020_p05": {"ok": true, "n": 1, "strips": 1}, "s1020_p06": {"ok": true, "n": 2, "strips": 1}, "s1020_p07": {"ok": true, "n": 1, "strips": 1}, "s1020_p08": {"ok": true, "n": 0, "strips": 1}, "s1020_p09": {"ok": true, "n": 1, "strips": 1}, "s1020_p10": {"ok": true, "n": 0, "strips": 1}, "s1020_p11": {"ok": true, "n": 1, "strips": 1}, "s1020_p12": {"ok": true, "n": 1, "strips": 1}, "s1020_p13": {"ok": true, "n": 0, "strips": 1}, "s1020_p14": {"ok": true, "n": 1, "strips": 1}, "s1020_p15": {"ok": true, "n": 0, "strips": 1}, "s1020_p16": {"ok": true, "n": 1, "strips": 1}, "s1020_p17": {"ok": true, "n": 0, "strips": 1}, "s1020_p18": {"ok": true, "n": 2, "strips": 1}, "1083_orion": {"ok": true, "n": 4, "strips": 1}, "1083_303": {"ok": true, "n": 0, "strips": 1}}}, "nssm": {"n_rows": 7, "boundary_dupes_removed": 0, "cells": {"s1020_p00": {"ok": true, "n": 0, "strips": 1}, "s1020_p01": {"ok": true, "n": 1, "strips": 1}, "s1020_p02": {"ok": true, "n": 0, "strips": 1}, "s1020_p03": {"ok": true, "n": 0, "strips": 1}, "s1020_p04": {"ok": true, "n": 0, "strips": 1}, "s1020_p05": {"ok": true, "n": 1, "strips": 1}, "s1020_p06": {"ok": true, "n": 0, "strips": 1}, "s1020_p07": {"ok": true, "n": 0, "strips": 1}, "s1020_p08": {"ok": true, "n": 0, "strips": 1}, "s1020_p09": {"ok": true, "n": 0, "strips": 1}, "s1020_p10": {"ok": true, "n": 0, "strips": 1}, "s1020_p11": {"ok": true, "n": 1, "strips": 1}, "s1020_p12": {"ok": true, "n": 2, "strips": 1}, "s1020_p13": {"ok": true, "n": 1, "strips": 1}, "s1020_p14": {"ok": true, "n": 0, "strips": 1}, "s1020_p15": {"ok": true, "n": 0, "strips": 1}, "s1020_p16": {"ok": true, "n": 0, "strips": 1}, "s1020_p17": {"ok": true, "n": 0, "strips": 1}, "s1020_p18": {"ok": true, "n": 0, "strips": 1}, "1083_orion": {"ok": true, "n": 1, "strips": 1}, "1083_303": {"ok": true, "n": 0, "strips": 1}}}, "nssms": {"n_rows": 2, "boundary_dupes_removed": 0, "cells": {"s1020_p00": {"ok": true, "n": 0, "strips": 1}, "s1020_p01": {"ok": true, "n": 0, "strips": 1}, "s1020_p02": {"ok": true, "n": 0, "strips": 1}, "s1020_p03": {"ok": true, "n": 0, "strips": 1}, "s1020_p04": {"ok": true, "n": 0, "strips": 1}, "s1020_p05": {"ok": true, "n": 0, "strips": 1}, "s1020_p06": {"ok": true, "n": 0, "strips": 1}, "s1020_p07": {"ok": true, "n": 0, "strips": 1}, "s1020_p08": {"ok": true, "n": 0, "strips": 1}, "s1020_p09": {"ok": true, "n": 0, "strips": 1}, "s1020_p10": {"ok": true, "n": 0, "strips": 1}, "s1020_p11": {"ok": true, "n": 0, "strips": 1}, "s1020_p12": {"ok": true, "n": 0, "strips": 1}, "s1020_p13": {"ok": true, "n": 0, "strips": 1}, "s1020_p14": {"ok": true, "n": 0, "strips": 1}, "s1020_p15": {"ok": true, "n": 0, "strips": 1}, "s1020_p16": {"ok": true, "n": 1, "strips": 1}, "s1020_p17": {"ok": true, "n": 0, "strips": 1}, "s1020_p18": {"ok": true, "n": 0, "strips": 1}, "1083_orion": {"ok": true, "n": 1, "strips": 1}, "1083_303": {"ok": true, "n": 0, "strips": 1}}}}
+
+### planted_test.csv
+ roman_rid   sep_arcsec  correct_row
+       0.0 1.327436e-09          1.0
+       3.0 1.429555e-09          1.0
+       4.0 1.327464e-09          1.0
+       5.0 1.327464e-09          1.0
+       6.0 1.429552e-09          1.0
+       8.0 1.327436e-09          1.0
+       9.0 1.327408e-09          1.0
+      10.0 1.327464e-09          1.0
+      11.0 1.429555e-09          1.0
+      12.0 1.429541e-09          1.0
+      14.0 1.429555e-09          1.0
+      15.0 1.429551e-09          1.0
+      16.0 1.429555e-09          1.0
+      17.0 1.429555e-09          1.0
+      18.0 1.429555e-09          1.0
+      19.0 1.429552e-09          1.0
+      20.0 1.327436e-09          1.0
+      21.0 1.327436e-09          1.0
+      22.0 1.327440e-09          1.0
+      23.0 1.327436e-09          1.0
