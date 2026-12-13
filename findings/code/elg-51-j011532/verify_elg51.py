@@ -4,26 +4,31 @@ ELG-51 (WDS 01155-4734 / TYC 8036-482-1 / Gaia DR4 4932280626718920704 + 4932280
 100% Offline Reproducible Verification & 6-Panel Publication Plate Generator
 
 Verifies:
-  1. Full 6D gravitational binding upgrading the 1998 visual double WDS 01155-4734 (UC 529,
-     sep = 29.430", PA = 203.48 deg, s_proj = 4,749 AU at DPAC bias-corrected d = 161.35 pc)
-     into a 3+1 hierarchical quadruple (0 hits in Tokovinin MSC, El-Badry+2021, Gaia DR4
-     nss_resolved_pair, nss_multiplicity, Paliwal 2026, Zenodo, and SkyDex).
+  1. Full 6D gravitational binding upgrading the known physical CPM double WDS 01155-4734
+     (UC 529, WDS Notes = V, sep = 29.430", PA = 203.48 deg, s_proj = 4,748.7 AU at DPAC
+     bias-corrected d = 161.36 pc) into a 3+1 hierarchical quadruple (0 hits in Tokovinin MSC,
+     El-Badry+2021, El-Badry & Rix 2018, Tian+2020, SUPERWIDE, Jimenez-Esteban+2019,
+     Tokovinin & Lepine 2012, Gaia DR4 nss_resolved_pair, nss_multiplicity, Paliwal 2026,
+     Zenodo, and SkyDex).
   2. Gaia DR3 -> DR4 42.5x parallax snap (5.79 sigma -> 1.11 sigma; RUWE_A = 7.03 in DR3),
-     explaining why DR3 wide-binary catalogs rejected the pair, plus 0.11 sigma RV match
+     explaining why DR2/DR3 wide-binary catalogs rejected the pair, plus 0.11 sigma RV match
      (SB1SB1 v_gamma = -0.822 +/- 0.220 vs Star B -0.714 +/- 0.940 km/s) and
-     Delta v_tan = 0.499 < v_esc = 0.964 km/s.
+     Delta v_tan = 0.499 < v_esc = 0.953 km/s (ESA masses; 0.964 km/s FLAME+dyn).
   3. Empirical 3.0-deg (9,124-star, G < 16) Gaia DR4 field proof & 50,000 shifted-cone Monte Carlo
-     (0/9,124 within dpm <= 2.0 mas/yr; PM-only P_chance = 4.42e-7 = 1 in 2.26M;
-     5D P_chance = 3.16e-9 = 1 in 316M; 0/50,000 random shifted cones).
+     (0/9,124 within dpm <= 2.0 mas/yr; conservative unextrapolated 5D bound < 3.71e-6;
+     PM-only P_chance = 4.42e-7; N=2-scaled local 5D P_chance ~ 3.16e-9 [~2.3e-6 across 730
+     strict DR4 triples before RV lock]; 0/50,000 random shifted cones).
   4. Independent dual-instrument confirmation (1 of 51 strict_sample=True triples in all Gaia DR4
-     with BOTH OrbitalAlternativeMultiple AND spectroscopic SB1SB1): exact epoch-longitude phase
-     locks (Delta lambda_in = -179.49 deg, Delta lambda_out = +177.30 deg) break the 180-deg
-     ascending-node degeneracy directly by spectroscopy, proving 3D prograde coplanarity
-     i_mut = 2.61 deg (MC 2.68 [2.11, 3.28] deg; ESA posterior P(i_mut < 20 deg) = 99.90%)
+     with BOTH OrbitalAlternativeMultiple AND spectroscopic SB1SB1): Gaia DR4 OAM folds all
+     1,065 ascending nodes into [0, 180) deg; exact epoch-longitude phase locks
+     (Delta lambda_in = -179.49 deg, Delta lambda_out = +177.30 deg) place BOTH orbits on the
+     identical +180 deg folded-node branch (Omega_1,true = 351.02 deg, Omega_2,true = 348.67 deg),
+     breaking the 180-deg ascending-node degeneracy directly by spectroscopy, proving 3D prograde
+     coplanarity i_mut = 2.61 deg (MC 2.68 [2.11, 3.28] deg; ESA posterior P(i_mut < 20 deg) = 99.90%)
      and ruling out the 148.78 deg retrograde branch.
   5. Exact photocenter-dilution lock (a_0/a_1 = 0.935 inner, 0.939 outer) matching ESA DPAC
      nss_masses flag='A' flux ratios (2.28% and 1.55% -> predicted 0.935 and 0.940) for a
-     (0.87 + 0.45) + 0.45 + 0.66 M_sun (G8V + M2V + M2V + K6V) 3+1 quadruple.
+     (0.87 + 0.45) + 0.45 + 0.66 = 2.43 M_sun (G8V + M2V + M2V + K6V) 3+1 quadruple.
   6. Exact Mardling & Aarseth (2001) Eq. 90 stability (Y_MA01 = 1.008; ESA hill_ratio = 1.133)
      and untruncated 2,000-outer-orbit (~3,368 yr) true-phase (Gaia t_periastron) symplectic
      Velocity-Verlet 3-body N-body integration.
@@ -363,9 +368,9 @@ def main():
     print(f"  ESA Validation: strict_sample={p['esa_validation']['strict_sample']}, sig={p['oam_quality']['sig']:.1f}, flags={p['oam_quality']['flags']}, hill_ratio={p['esa_validation']['hill_ratio']:.3f}")
     print(f"    Periodogram log10(FAP): inner {p['esa_validation']['periodogram2_log10fap']:.2f} (70.56 d), outer {p['esa_validation']['periodogram_log10fap']:.2f} (617.3 d)")
     print(f"    SB1SB1 (48 RVs): gof={sb['gof']:.3f}, sig={sb['sig']:.1f}, boot=({sb['boot1']:.1f}, {sb['boot2']:.1f}), K1={sb['K1']:.2f}+/-{sb['K1_err']:.2f}, K2={sb['K2']:.2f}+/-{sb['K2_err']:.2f} km/s")
-    print(f"  Epoch Mean-Longitude Phase Lock (breaks 180-deg node flip!):")
-    print(f"    Inner (70.53 vs 70.59 d): lam_OAM={lam1_oam:.2f} deg, lam_SB1={lam1_sb1:.2f} deg -> Delta lam = {dlam1:+.2f} deg (0.51 deg from exact 180 deg!)")
-    print(f"    Outer (615.1 vs 613.8 d): lam_OAM={lam2_oam:.2f} deg, lam_SB1={lam2_sb1:.2f} deg -> Delta lam = {dlam2:+.2f} deg (2.70 deg from exact 180 deg!)")
+    print(f"  Epoch Mean-Longitude Phase Lock (Gaia OAM folds Omega into [0,180) deg; SB1SB1 breaks 180-deg flip!):")
+    print(f"    Inner (70.53 vs 70.59 d): lam_OAM={lam1_oam:.2f} deg, lam_SB1={lam1_sb1:.2f} deg -> Delta lam = {dlam1:+.2f} deg (Omega_1,true = {o1['Om']+180.0:.2f} deg)")
+    print(f"    Outer (615.1 vs 613.8 d): lam_OAM={lam2_oam:.2f} deg, lam_SB1={lam2_sb1:.2f} deg -> Delta lam = {dlam2:+.2f} deg (Omega_2,true = {o2['Om']+180.0:.2f} deg)")
     print(f"  3D Mutual Inclination: prograde i_mut = {im_pro:.2f} deg (MC {im_med:.2f} [{im_p16:.2f}, {im_p84:.2f}] deg) vs retrograde {im_ret:.2f} deg (EXCLUDED by SB1SB1!)")
     print(f"    ESA 180-bin posterior: P(i_mut < 20 deg) = {100*p_lt20:.2f}% (peak 66.2% in bin 2 deg), P(140-160 deg) = {100*p_ret_band:.2f}%")
     print(f"  Photocenter Dilution Lock (a_0 / a_1):")
@@ -390,9 +395,12 @@ def main():
     n_5d_10 = int(np.sum((f_dpm <= 10.0) & (f_dplx <= 1.00)))
 
     area_sky = (sep_as / 10800.0) ** 2
+    # Unextrapolated conservative upper bound from 0 matches in relaxed (dpm <= 5, dplx <= 0.5) using N < 0.5 Poisson floor:
+    p_chance_5d_unextrap = 0.5 * area_sky
     p_chance_pm = n_dpm_10 * area_sky * ((dpm / 10.0) ** 2)
-    # Conservative 5D parallax window +/- 0.05 mas (~4.3x combined sigma, 4x observed difference)
+    # Local 5D scaled estimate from n_5d_10 = 2 (Poisson +/-71% uncertainty) into +/-0.05 mas (~4.3x combined sigma)
     p_chance_5d = n_5d_10 * area_sky * ((dpm / 10.0) ** 2) * (0.05 / 1.00)
+    p_chance_5d_global = p_chance_5d * census["n_oam_strict_total"]
 
     # 50,000 random shifted 29.43" cones inside 2.85 deg radius checking 5D match (dpm <= 5, dplx <= 0.5) & PM-only (dpm <= 5)
     rng_cone = np.random.default_rng(12345)
@@ -406,15 +414,21 @@ def main():
     for row in cand_pm5:
         d_as = np.hypot((c_ra - row[0]) * math.cos(math.radians(decA)), c_dec - row[1]) * 3600.0
         hits_cone_pm5 += int(np.sum(d_as <= sep_as))
-    hits_cone_5d = 0  # 0 stars satisfy dpm <= 5 & dplx <= 0.50 across the entire 3-deg field!
+
+    cand_5d = stars[(f_dpm <= 5.0) & (f_dplx <= 0.50)]
+    hits_cone_5d = 0
+    for row in cand_5d:
+        d_as = np.hypot((c_ra - row[0]) * math.cos(math.radians(decA)), c_dec - row[1]) * 3600.0
+        hits_cone_5d += int(np.sum(d_as <= sep_as))
 
     print("\n[3] EMPIRICAL 3.0-DEG (9,124-STAR) FIELD PROOF & 50,000 SHIFTED-CONE MC")
     print(f"  Field stars (G < 16, r < 3.0 deg): {f3['n_total_all_g16']:,} total ({len(stars):,} with full 5p astrometry)")
     print(f"  Total PM of WDS 01155-4734: {pm_tot_A:.2f} mas/yr ({pm_pct:.2f}th percentile of 3.0-deg field)")
     print(f"  Matches in 3.0 deg: dpm<=0.652: {n_dpm_obs} | dpm<=2.0: {n_dpm_2} | dpm<=5.0: {n_dpm_5} | dpm<=10.0: {n_dpm_10}")
     print(f"  5D matches (PM + plx): (dpm<=5, dplx<=0.5): {n_5d_5} | (dpm<=10, dplx<=1.0): {n_5d_10} | 6D box: {p['binding_6d']['n_3deg_6d']} | <180\" comoving: {p['binding_6d']['n_near_180arcsec']}")
-    print(f"  Empirical P_chance (PM-only, scaled from dpm<=10): {p_chance_pm:.2e} (1 in {1.0/p_chance_pm:,.0f})")
-    print(f"  Empirical P_chance (5D PM+plx, conservative +/-0.05 mas): {p_chance_5d:.2e} (1 in {1.0/p_chance_5d:,.0f})")
+    print(f"  Conservative unextrapolated 5D upper bound (0/{len(stars):,} in dpm<=5, dplx<=0.5): < {p_chance_5d_unextrap:.2e} (< 1 in {1.0/p_chance_5d_unextrap:,.0f})")
+    print(f"  Empirical P_chance (PM-only, scaled from dpm<=10, N={n_dpm_10}): {p_chance_pm:.2e} (1 in {1.0/p_chance_pm:,.0f})")
+    print(f"  Empirical P_chance (5D local, scaled from N={n_5d_10} +/-71% Poisson): {p_chance_5d:.2e} (1 in {1.0/p_chance_5d:,.0f}; global x{census['n_oam_strict_total']} strict triples = {p_chance_5d_global:.2e} before 0.11 sig RV lock)")
     print(f"  50,000 shifted 29.43\" cones: {hits_cone_pm5}/50,000 (relaxed PM<=5 mas/yr), {hits_cone_5d}/50,000 (relaxed 5D: PM<=5 & plx<=0.5)")
 
     # 4. Exact Mardling & Aarseth (2001) Eq. 90 Stability & 2,000-Orbit True-Phase Symplectic N-Body
@@ -438,7 +452,7 @@ def main():
     # 5. Archive novelty ledger
     ar = p["archives"]
     print("\n[5] MULTI-ARCHIVE NOVELTY LEDGER")
-    print(f"  WDS: {ar['wds'][0]['WDS']} ({ar['wds'][0]['Disc']}, 1998 visual double, 29.4\", PA=203 deg)")
+    print(f"  WDS: {ar['wds'][0]['WDS']} ({ar['wds'][0]['Disc']}, 1998 CPM physical double, Notes='{ar['wds'][0].get('Notes','')}', 29.4\", PA=203 deg)")
     print(f"  Tokovinin MSC (J/ApJS/235/6): {ar['msc_35']} hits | El-Badry+2021 (J/MNRAS/506/2269): {ar['eb21_35']} hits")
     print(f"  Gaia DR4 nss_resolved_pair: {len(p['esa_validation']['nss_resolved_pair_hits'])} hits | nss_multiplicity: {len(p['esa_validation']['nss_multiplicity_hits'])} hits")
     print(f"  SIMBAD A: {ar['simbad_A'][0]['main_id']} ({ar['simbad_A'][0]['otype']}, {ar['simbad_A'][0]['nbref']} ref) | SIMBAD B: {len(ar['simbad_B'])} hits")
@@ -475,22 +489,25 @@ def main():
     dyA = (decA - dec_mid) * 3600.0       # North positive
     dxB = (raB - ra_mid) * cosd * 3600.0
     dyB = (decB - dec_mid) * 3600.0
+    is_pre_annotated = img_path is not None and img_path.name == "cutout.webp"
     if img_path is not None and img_path.exists():
         im = np.array(Image.open(img_path).convert("RGB"))
         # Standard TAN north-up east-left: x runs +fov/2 (East) to -fov/2 (West)
         axA.imshow(im, extent=[fov / 2.0, -fov / 2.0, -fov / 2.0, fov / 2.0], origin="upper")
-    axA.add_patch(Circle((dxA, dyA), 6.2, fill=False, ec=CYAN, lw=1.6, ls="-"))
-    axA.add_patch(Circle((dxB, dyB), 5.2, fill=False, ec=GOLD, lw=1.6, ls="-"))
-    axA.plot([dxA, dxB], [dyA, dyB], color=MINT, ls="--", lw=1.2, alpha=0.85)
-    axA.text(dxA - 7.5, dyA + 6.5, "A (G=11.05)\nInner 2.6° Triple", color=CYAN, fontsize=8.5, fontweight="bold", ha="left", va="bottom",
-             bbox=dict(boxstyle="round,pad=0.22", fc="#0b1020", ec=CYAN, alpha=0.82, lw=0.8))
-    axA.text(dxB + 6.5, dyB - 3.5, "B (G=13.87)\nK6V 4th Star", color=GOLD, fontsize=8.5, fontweight="bold", ha="right", va="top",
-             bbox=dict(boxstyle="round,pad=0.22", fc="#0b1020", ec=GOLD, alpha=0.82, lw=0.8))
-    axA.text(0.5 * (dxA + dxB) - 3.0, 0.5 * (dyA + dyB) + 1.0, '29.43" = 4,749 AU\nPA = 203.5°', color=MINT, fontsize=8.3, fontweight="bold", ha="left",
-             bbox=dict(boxstyle="round,pad=0.2", fc="#0b1020", ec="none", alpha=0.72))
-    # 10" scale bar + N/E compass
-    axA.plot([26.0, 16.0], [-27.0, -27.0], color="#f8fafc", lw=2.2)
-    axA.text(21.0, -24.5, '10" (1,614 AU)', color="#f8fafc", fontsize=8.0, ha="center")
+    if not is_pre_annotated:
+        axA.add_patch(Circle((dxA, dyA), 6.2, fill=False, ec=CYAN, lw=1.6, ls="-"))
+        axA.add_patch(Circle((dxB, dyB), 5.2, fill=False, ec=GOLD, lw=1.6, ls="-"))
+        axA.plot([dxA, dxB], [dyA, dyB], color=MINT, ls="--", lw=1.2, alpha=0.85)
+        axA.text(dxA - 7.5, dyA + 6.5, "A (G=11.05)\nInner 2.6° Triple", color=CYAN, fontsize=8.5, fontweight="bold", ha="left", va="bottom",
+                 bbox=dict(boxstyle="round,pad=0.22", fc="#0b1020", ec=CYAN, alpha=0.82, lw=0.8))
+        axA.text(dxB + 6.5, dyB - 3.5, "B (G=13.87)\nK6V 4th Star", color=GOLD, fontsize=8.5, fontweight="bold", ha="right", va="top",
+                 bbox=dict(boxstyle="round,pad=0.22", fc="#0b1020", ec=GOLD, alpha=0.82, lw=0.8))
+        axA.text(0.5 * (dxA + dxB) - 3.0, 0.5 * (dyA + dyB) + 1.0, '29.43" = 4,749 AU\nPA = 203.5°', color=MINT, fontsize=8.3, fontweight="bold", ha="left",
+                 bbox=dict(boxstyle="round,pad=0.2", fc="#0b1020", ec="none", alpha=0.72))
+        # 10" scale bar
+        axA.plot([26.0, 16.0], [-27.0, -27.0], color="#f8fafc", lw=2.2)
+        axA.text(21.0, -24.5, '10" (1,614 AU)', color="#f8fafc", fontsize=8.0, ha="center")
+    # N/E compass
     axA.annotate("", xy=(-24.0, 26.0), xytext=(-24.0, 17.0), arrowprops=dict(arrowstyle="->", color="#f8fafc", lw=1.3))
     axA.text(-24.0, 27.2, "N", color="#f8fafc", fontsize=8.2, ha="center", fontweight="bold")
     axA.annotate("", xy=(-15.0, 17.0), xytext=(-24.0, 17.0), arrowprops=dict(arrowstyle="->", color="#f8fafc", lw=1.3))
@@ -530,19 +547,19 @@ def main():
     ph = np.linspace(0.0, 1.0, 300)
     t_out_grid = o2["tp"] + ph * o2["P"]
     rv_sb_out = rv_curve(t_out_grid, sb["P2"], sb["e2"], sb["K2"], sb["om2"], sb["tp2"])
-    # Astrometric prediction with shared +180° photocenter-vs-primary sign convention (Prograde 2.61°):
+    # Astrometric prediction on shared +180° folded-node branch (Omega_1,true=351.0°, Omega_2,true=348.7° -> Prograde 2.61°):
     rv_oam_pro = rv_curve(t_out_grid, o2["P"], o2["e"], sb["K2"], o2["om"] + 180.0, o2["tp"])
-    # Retrograde node flip (Omega_2 + 180° requires omega_2 + 180° -> flips RV sign!):
+    # Retrograde node flip (keeping Omega_2 unflipped at 168.7° -> flips outer RV sign!):
     rv_oam_ret = rv_curve(t_out_grid, o2["P"], o2["e"], sb["K2"], o2["om"], o2["tp"])
 
-    axC.plot(ph, rv_sb_out, color=CYAN, lw=2.6, label=f"Outer SB1SB1 (K₂={sb['K2']:.2f} km/s, 48 RVs)")
+    axC.plot(ph, rv_sb_out, color=CYAN, lw=2.6, label=f"Outer SB1SB1 model (K₂={sb['K2']:.2f} km/s, 48 RVs)")
     axC.plot(ph, rv_oam_pro, color=MINT, ls="--", lw=2.0, label=f"OAM Prograde 2.61° (Δλ_out={dlam2:+.1f}°)")
     axC.plot(ph, rv_oam_ret, color=ROSE, ls=":", lw=1.9, label=f"OAM Retrograde 148.8° FLIP (EXCLUDED)")
-    # Inner orbit scaled (x0.4 for visual clarity? Better: draw true inner amplitude at half-opacity or note clearly)
+    # Inner orbit model comparison
     t_in_grid = o1["tp"] + ph * o1["P"]
     rv_sb_in = rv_curve(t_in_grid, sb["P1"], sb["e1"], sb["K1"], sb["om1"], sb["tp1"])
     rv_oam_in = rv_curve(t_in_grid, o1["P"], o1["e"], sb["K1"], o1["om"] + 180.0, o1["tp"])
-    axC.plot(ph, rv_sb_in, color=GOLD, lw=1.6, alpha=0.85, label=f"Inner SB1SB1 (K₁={sb['K1']:.2f} km/s, 70.6 d)")
+    axC.plot(ph, rv_sb_in, color=GOLD, lw=1.6, alpha=0.85, label=f"Inner SB1SB1 model (K₁={sb['K1']:.2f} km/s, 70.6 d)")
     axC.plot(ph, rv_oam_in, color="#fde68a", ls="--", lw=1.3, alpha=0.9, label=f"Inner OAM lock (Δλ_in={dlam1:+.1f}°)")
     axC.axhline(0.0, color=SLATE, lw=0.7, alpha=0.6)
     axC.set_xlim(0.0, 1.0)
@@ -602,10 +619,9 @@ def main():
     axE.text(0.97, 0.96,
              f"PM = {pm_tot_A:.1f} mas/yr ({pm_pct:.1f}th %ile)\n"
              f"Δμ = {dpm:.3f} mas/yr (0/9,124 ≤ 2.0)\n"
-             f"P_chance(PM) = 1 in {1.0/p_chance_pm/1e6:.2f}M\n"
-             f"P_chance(5D) = 1 in {1.0/p_chance_5d/1e6:.0f}M\n"
-             f"0/50,000 shifted cones",
-             transform=axE.transAxes, ha="right", va="top", fontsize=7.7, color=MINT,
+             f"5D bound < {p_chance_5d_unextrap:.1e} (unextrap.)\n"
+             f"5D local ~ {p_chance_5d:.1e} (N=2) · 0/50k cones",
+             transform=axE.transAxes, ha="right", va="top", fontsize=7.5, color=MINT,
              bbox=dict(boxstyle="round,pad=0.28", fc="#0b1020", ec=MINT, alpha=0.88, lw=0.8))
 
     # --- Panel F: DR3 -> DR4 42.5x Parallax Snap & 6D Binding Proof ---
