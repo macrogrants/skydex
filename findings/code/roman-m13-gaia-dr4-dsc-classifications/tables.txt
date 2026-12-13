@@ -1,0 +1,314 @@
+
+### stepzero.txt
+
+on-disk files mentioning both ap_class and M13/1055: ['work/muse_bulgegaia4xp/RULES.md', 'work/muse_m13apclass/RULES.md', 'code/muse_m13apclass/00_stepzero.py', 'code/muse_m13apclass/01_tap.py']
+own folder code/muse_m13apclass exists=True
+own folder work/muse_m13apclass exists=True
+own folder skydex/muse_m13apclass exists=True
+startable rows=560789 by date={0: 305780, 1: 255009}
+date1 finite frac m_f062=0.7746
+date1 finite frac m_f146=0.8362
+date1 finite frac m_f158=0.7225
+date1 finite frac m_f213=0.7793
+date1 finite frac mag=0.7197
+date1 r_arcmin quantiles [ 6.29658911 24.23162178 35.88893591] nn quantiles [1.23453081 3.54077282 6.37843513]
+date1 gaia_source_id(DR3) nonnull frac=1.0000 pm_member values={'no_pm': 226938, 'member': 22448, 'nonmember': 5623}
+gaiadr4m13 cached cone rows=73466 cols=['source_id', 'ra', 'dec', 'ra_error', 'dec_error', 'pmra', 'pmra_error', 'pmdec', 'pmdec_error', 'parallax', 'parallax_error', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag', 'bp_rp', 'ruwe', 'ref_epoch', 'visibility_periods_used', 'astrometric_params', 'phot_variable_flag']
+bulk recomputed from cache (check only): n=46820 pmra=-3.142 pmdec=-2.564 pooledMAD=0.408 max(floor0.30)=0.408
+frozen bulk used downstream = gaiadr4m13 (-3.142,-2.564), s=0.408 (disclosed pre-freeze)
+classified cone rows=73466 pm_verdict={'member': 46236, 'outlier': 12009, 'grey': 9549, 'no_pm': 5672}
+work/m13/ext/known_all.csv rows=693 cols=['src', 'name', 'ra', 'dec', 'type', 'period_d', 'mag', 'amp', 'note', 'r_arcmin']
+work/m13/ext/simbad_field_0p75deg.csv rows=3542 cols=['main_id', 'ra', 'dec', 'otype', 'sp_type']
+unit sanity DR3id rows n=39126 propagated sep median=0.032as frac<=0.3as=1.000 (expect median <<1as)
+unit sanity known-pair-style check: sep units arcsec CONFIRMED if median<1 (57x bug would give ~17as)
+
+
+### match_summary.txt
+
+denominator (gaiadr4m13 classified cone) rows=73466
+qso cone rows=1232 cols=['source_id', 'ra', 'dec', 'ref_epoch', 'pmra', 'pmdec', 'pmra_error', 'pmdec_error', 'parallax', 'parallax_error', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag', 'bp_rp', 'ruwe', 'ra_error', 'dec_error', 'gs_probq', 'gs_probg', 'gs_probs', 'q_classprob_dsc_combmod_quasar', 'q_classprob_dsc_combmod_galaxy', 'q_classlabel_dsc_joint', 'q_redshift_qsoc', 'q_redshift_qsoc_lower', 'q_redshift_qsoc_upper', 'q_redshift_qsoc_prob', 'q_redshiftalt_qsoc', 'q_vari_agn_membership_score', 'q_qso_variability', 'q_non_qso_variability', 'q_fractional_variability_g', 'q_host_galaxy_detected', 'q_flags_dsc']
+galcand cone rows=2009 cols=['source_id', 'ra', 'dec', 'ref_epoch', 'pmra', 'pmdec', 'pmra_error', 'pmdec_error', 'parallax', 'parallax_error', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag', 'bp_rp', 'ruwe', 'ra_error', 'dec_error', 'gs_probq', 'gs_probg', 'gs_probs', 'gc_classprob_dsc_combmod_galaxy', 'gc_classprob_dsc_combmod_quasar', 'gc_classlabel_dsc_joint', 'gc_redshift_ugc']
+apclass cone rows=42750 cols=['source_id', 'ra', 'dec', 'ref_epoch', 'pmra', 'pmdec', 'pmra_error', 'pmdec_error', 'parallax', 'parallax_error', 'phot_g_mean_mag', 'phot_bp_mean_mag', 'phot_rp_mean_mag', 'bp_rp', 'ruwe', 'ra_error', 'dec_error', 'gs_probq', 'gs_probg', 'gs_probs', 'ap_classlabel_dsc_joint', 'ap_classprob_dsc_allosmod_galaxy', 'ap_classprob_dsc_allosmod_quasar', 'ap_classprob_dsc_allosmod_star', 'ap_classprob_dsc_combmodalpha_galaxy', 'ap_classprob_dsc_combmodalpha_quasar', 'ap_classprob_dsc_combmodalpha_star', 'ap_classprob_dsc_combmod_galaxy', 'ap_classprob_dsc_combmod_quasar', 'ap_classprob_dsc_combmod_star', 'ap_classprob_dsc_combmodsupp_galaxy', 'ap_classprob_dsc_combmodsupp_quasar', 'ap_classprob_dsc_combmodsupp_star', 'ap_classprob_dsc_specmod_galaxy', 'ap_classprob_dsc_specmod_quasar', 'ap_classprob_dsc_specmod_star', 'ap_classprob_dsc_specmodsupp_galaxy', 'ap_classprob_dsc_specmodsupp_quasar', 'ap_classprob_dsc_specmodsupp_star']
+merge qso: rows 73466->73466 right-only=0
+merge galcand: rows 73466->73466 right-only=0
+merge apclass: rows 73466->73466 right-only=0
+master union rows=73466 in_cached_denominator=73466 DSC-only rows=0
+in_qso=1230 in_galcand=2009 in_apclass=42750
+tier AP_Q90 cone n=172
+tier AP_Q50 cone n=217
+tier AP_G90 cone n=255
+tier AP_G50 cone n=336
+tier AP_S90 cone n=41917
+tier DQ90 cone n=207
+tier DQ50 cone n=259
+tier DQ90Z cone n=160
+tier GAL90 cone n=291
+tier GAL50 cone n=388
+tier GS_Q90 cone n=153
+tier GS_G90 cone n=194
+tier GS_S90 cone n=38256
+pm_tier cone={'PM-MEMBER': 46237, 'PM-AMBIG': 20550, 'PM-MISSING': 5672, 'PM-XGAL': 1007}
+Roman date1 parent n=255009
+DSC-master Roman match<=0.3as n=48802 ring0.3-1.0 extra=3429 median sep matched=0.031as
+FUNNEL Q0 tier+APagree n=172
+FUNNEL Q1 +Roman<=0.3as n=69
+FUNNEL Q2 +PM-XGAL/AMBIG n=19
+FUNNEL Q3 +notFG/notASTROBAD n=17
+FUNNEL Q4 +no known<=2as (pool_pre) n=8
+  Q failing gates among tier+agree: RomanFail=103 PM-MEMBER=48 PM-MISSING=2 FG=6 ASTROBAD=23 knownHit=9
+FUNNEL G0 tier+APagree n=255
+FUNNEL G1 +Roman<=0.3as n=174
+FUNNEL G2 +PM-XGAL/AMBIG n=77
+FUNNEL G3 +notFG/notASTROBAD n=7
+FUNNEL G4 +no known<=2as (pool_pre) n=5
+  G failing gates among tier+agree: RomanFail=81 PM-MEMBER=96 PM-MISSING=1 FG=31 ASTROBAD=139 knownHit=2
+POOL_PRE union n=13 (Q=8 G=5 both=0) top30 cutoff prob=n/a
+pool_pre PM tiers={'PM-AMBIG': 8, 'PM-XGAL': 5} DQ90Z=5 r<2arcmin=5 nn<1as=6
+SHIFT ra+10 famQ Roman=11 +PM=1 +FGastro=1 pool_pre=1
+SHIFT ra+10 famG Roman=24 +PM=11 +FGastro=1 pool_pre=1
+SHIFT ra-10 famQ Roman=2 +PM=0 +FGastro=0 pool_pre=0
+SHIFT ra-10 famG Roman=25 +PM=12 +FGastro=2 pool_pre=1
+SHIFT dec+10 famQ Roman=9 +PM=1 +FGastro=0 pool_pre=0
+SHIFT dec+10 famG Roman=30 +PM=14 +FGastro=0 pool_pre=0
+SHIFT dec-10 famQ Roman=3 +PM=0 +FGastro=0 pool_pre=0
+SHIFT dec-10 famG Roman=20 +PM=12 +FGastro=1 pool_pre=0
+PLANTED 0.15as recovered<=0.3as 20/20 ; same +60asDec recovered 0/20
+STRATA 0-2arcmin denom=14954 AP_Q90=42 AP_G90=179 DQ90=48 GAL90=198 pool_pre=5 roman=20596
+STRATA 2-5arcmin denom=28992 AP_Q90=10 AP_G90=8 DQ90=10 GAL90=8 pool_pre=3 roman=82683
+STRATA 5-8arcmin denom=10700 AP_Q90=6 AP_G90=1 DQ90=6 GAL90=2 pool_pre=1 roman=53314
+STRATA 8-15arcmin denom=6085 AP_Q90=12 AP_G90=9 DQ90=14 GAL90=10 pool_pre=3 roman=51792
+STRATA 15-30arcmin denom=5309 AP_Q90=38 AP_G90=23 DQ90=44 GAL90=30 pool_pre=1 roman=34217
+STRATA 30-45arcmin denom=7426 AP_Q90=64 AP_G90=35 DQ90=85 GAL90=43 pool_pre=0 roman=12407
+STRATA 45-60arcmin denom=0 AP_Q90=0 AP_G90=0 DQ90=0 GAL90=0 pool_pre=0 roman=0
+ROMANmagbin F146 0-18 n=4993 DR4matched03 frac=0.9545
+ROMANmagbin F146 18-19 n=8672 DR4matched03 frac=0.8970
+ROMANmagbin F146 19-20 n=16989 DR4matched03 frac=0.8767
+ROMANmagbin F146 20-21 n=27040 DR4matched03 frac=0.6369
+ROMANmagbin F146 21-22 n=29094 DR4matched03 frac=0.0214
+ROMANmagbin F146 22-23 n=35183 DR4matched03 frac=0.0005
+ROMANmagbin F146 23-30 n=61568 DR4matched03 frac=0.0000
+
+
+### strata.csv
+
+rlo,rhi,n_gaia_denom,n_master,AP_Q90,AP_G90,AP_S90,DQ90,GAL90,DQ90_roman03,GAL90_roman03,in_qso,in_galcand,in_apclass,pool_pre,n_roman_date1
+0,2,14954,14954,42,179,3894,48,198,47,177,109,1372,4248,5,20596
+2,5,28992,28992,10,8,14075,10,8,10,7,762,165,14212,3,82683
+5,8,10700,10700,6,1,8763,6,2,4,2,104,24,8815,1,53314
+8,15,6085,6085,12,9,5362,14,10,6,3,26,55,5411,3,51792
+15,30,5309,5309,38,23,4479,44,30,6,6,69,151,4579,1,34217
+30,45,7426,7426,64,35,5344,85,43,5,0,160,242,5485,0,12407
+45,60,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+
+
+### shifted.csv
+
+shift,family,roman,pm,fgastro,pool_pre
+ra+10,Q,11,1,1,1
+ra+10,G,24,11,1,1
+ra-10,Q,2,0,0,0
+ra-10,G,25,12,2,1
+dec+10,Q,9,1,0,0
+dec+10,G,30,14,0,0
+dec-10,Q,3,0,0,0
+dec-10,G,20,12,1,0
+
+
+### dispose_summary.txt
+
+[2026-12-13T22:49:28Z] pool_pre rows=13
+[2026-12-13T22:49:28Z] fresh-SIMBAD finalists (ranked cap 30) n=13
+[2026-12-13T22:49:28Z] simbad_canary_field OK n=1
+[2026-12-13T22:49:28Z] SIMBAD CANARY on-disk-field-row PASS (SDSS J164227.89+362045.3) n=1
+[2026-12-13T22:49:28Z] simbad_1328060444054658432 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328057733932972800 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328057905742122880 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328057940096759680 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328080578859628800 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328064915114609536 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328057046747886080 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328048388087230848 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328058180620563584 OK n=0
+[2026-12-13T22:49:30Z] simbad_1328057149827076992 OK n=0
+[2026-12-13T22:49:30Z] simbad_1328057733936880640 OK n=0
+[2026-12-13T22:49:30Z] simbad_1328058696007673728 OK n=0
+[2026-12-13T22:49:30Z] simbad_1328106215529749504 OK n=0
+[2026-12-13T22:49:30Z] Skydex index VERSION: skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+[2026-12-13T22:49:32Z] match.py rc=0 out_tail='LM96] M 13 H variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-m13-periodic-variable-candidates/known_recovery.csv\n1328106215529749504        4.14 roman-m13-periodic-variable-candidates  table [FLM96] M 13 D variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-m13-periodic-variable-candidates/known_recovery.csv\n'
+[2026-12-13T22:49:32Z] Skydex matches<=5as rows=2 findings=1
+[2026-12-13T22:49:32Z] HEADLINE (pool_pre top30, SIMBAD-clean, no Skydex<=5as) n=11 ; overflow beyond cap30=0 (SIMBAD-NOT-CHECKED, excluded)
+[2026-12-13T22:49:32Z] top30 SIMBAD hits=0 NOT_CHECKED=0 SkydexHitAmongTop30=2
+
+
+### headline.csv (UNKNOWN-OBJECTS table rows passing all frozen gates incl fresh SIMBAD + Skydex)
+pool_rank,family,source_id,ra_prop,dec_prop,r_arcmin,phot_g_mean_mag,bp_rp,q_probQ,gc_probG,ap_probQ,ap_probG,ap_probS,pm_tier,D_BULK,D_ZERO,parallax,poe,FG,ASTRO_BAD,roman_sep,roman_sid,roman_det,roman_mag,roman_nn,roman_sat_frac,roman_both_dates,roman_c_f062_f146,roman_c_f146_f158,roman_c_f158_f213,known_sep,known_name,simbadfield_sep,simbadfield_name,simbad_fresh,skydex_hit5
+2,Q,1328057733932972800,250.36240050012864,36.45420792565759,2.886436184458257,19.721523,0.26974487,0.9999617,,0.9999617,2.050228e-10,3.833169e-05,PM-AMBIG,4.143306813150693,9.043881431486868,0.6698897946117458,1.5110771710718935,False,False,0.0514008163988601,23704,wfi14,19.908669,0.60528463,0.0,True,-0.0149736511161115,0.1822121133860541,-0.5449129841378699,12.393835188359107,Gaia DR3 1328057665213441536,3.435285006946867,Gaia DR3 1328057733938695424,no SIMBAD hit within 2as,False
+3,G,1328057905742122880,250.4166016724468,36.460525472182425,0.2533919446357996,16.928963,0.8884554,,0.9998018,2.0016255e-09,0.9998018,0.00019821615,PM-AMBIG,3.614008666104444,32.84340340394744,-1.157386464348689,-7.765929597131076,False,False,0.0872220670378217,75443,wfi14,16.741896,1.6616358,1.0,True,0.2437752843032825,0.2020924839696221,-0.5323650372220996,6.758638282831963,[SWL2011] X3,3.8707242937897615,[KWR2014] M13  59583,no SIMBAD hit within 2as,False
+4,G,1328057940096759680,250.43080588246752,36.46347344201935,0.4854241936810102,15.926451,0.83320713,,0.9997864,2.0015947e-09,0.9997864,0.00021356555,PM-AMBIG,3.880963495302401,111.3691785635494,-1.2378465693724665,-21.773432082032524,False,False,0.0271074658312824,61021,wfi14,15.965679,0.5374221,1.0,True,,,-0.7015748275387388,8.696993038718606,[SWL2011] X2,5.565799127434752,Cl* NGC 6205   BARN     165,no SIMBAD hit within 2as,False
+5,Q,1328080578859628800,250.20314585517536,36.36978080449946,11.856224333077266,20.781157,0.8913441,0.99903655,,0.99903655,6.825336e-07,0.000962752,PM-XGAL,5.770729317420173,1.4631133136841292,0.1437926855208851,0.2141134849083041,False,False,0.1213585746075395,1314,wfi18,20.351074,3.6511855,0.0,True,,0.4079662500944536,,182.67170882899435,[FLM96] M 13 C,40.20498010502512,[WOR95] M13  8,no SIMBAD hit within 2as,False
+6,Q,1328064915114609536,250.58131265279252,36.53000087073481,8.771668091535577,20.288353,1.1895275,0.9986351,0.001358558,0.9986351,0.001358558,6.3046937e-06,PM-XGAL,8.315315183932748,2.0570803061983973,0.3411787045625286,0.7696679225215655,False,False,0.1290693253840532,146,wfi11,19.570415,2.1894212,0.0054945056,True,0.9826194312188754,0.4258817104195742,0.3569930832355688,6.821845257287337,[FLM96] M 13 J,6.821845257287337,[FLM96] M 13 J,no SIMBAD hit within 2as,False
+7,G,1328057046747886080,250.42437376966532,36.44275132956537,1.036306451877496,17.695953,0.7449274,,0.99440163,1.9908146e-09,0.99440163,0.005598386,PM-AMBIG,7.309232218378958,54.41972385532073,-7.582758994289046,-17.250805736488232,False,False,0.0698627716286477,62109,wfi14,18.11361,0.4214678,0.0027472528,True,-0.0574076574808799,0.1784227869470775,-0.5126665729965474,17.610243119418158,V24,7.73658706761936,NGC  6205   562,no SIMBAD hit within 2as,False
+8,Q,1328048388087230848,250.7958293452205,36.450849483478166,18.057465407826747,20.73714,1.1491127,0.99250674,,0.99250674,1.03033024e-07,0.0074931313,PM-XGAL,8.322717170285943,1.8780632757510456,-1.930903917113827,-2.4473773951381927,False,False,0.033927009313451,311,wfi01,20.523033,1.6018866,0.0,True,1.5443549736683408,0.3801680208961073,0.1835358634845612,132.06910991337264,Gaia DR3 1328048040187095296,89.67979496884298,GPM 250.789509+36.475354,no SIMBAD hit within 2as,False
+9,G,1328058180620563584,250.4064245725984,36.48350213841864,1.5970760392252754,18.146713,0.669157,,0.96165264,1.3544326e-08,0.96165264,0.038347363,PM-AMBIG,25.283130526302035,55.14263699248893,-5.979390842167341,-14.286631063130024,False,False,0.151889964947452,60822,wfi14,18.84964,0.33565202,0.03434066,False,-0.1341938981030637,0.1925457120454972,-0.5244298634170512,18.891157831921795,V4,5.74504568034446,NGC  6205   359,no SIMBAD hit within 2as,False
+10,G,1328057149827076992,250.4282186600376,36.44577542608625,0.9026541833463444,17.181732,0.7905483,,0.96129656,1.9245412e-09,0.96129656,0.038703434,PM-AMBIG,8.669867299796104,30.94459326738833,-1.894045648619593,-9.388383600800449,False,False,0.0747735645235551,59880,wfi14,17.451288,0.42310783,1.0,False,0.2911068910030288,0.0297676729069245,-0.4554108141332449,11.647181707822137,V39,3.715821854155552,NGC  6205   652,no SIMBAD hit within 2as,False
+11,Q,1328057733936880640,250.3468530426894,36.45895844490373,3.616750403533862,20.525309,0.0042591095,0.9436034,,0.9436034,1.6115453e-10,0.056396637,PM-AMBIG,3.04302884619398,7.63014504908936,1.0097192141575917,1.3556399471599023,False,False,0.03509912043288,8911,wfi14,20.573084,0.6806324,0.0,True,0.2276941801343461,0.1732975423681111,-0.4611737688113493,26.786781035675645,Gaia DR3 1328057733933165056,4.177433141245295,NGC  6205    65,no SIMBAD hit within 2as,False
+12,Q,1328058696007673728,250.46196163791868,36.48801298020292,2.570062135735954,18.313606,0.752697,0.93189114,,0.93189114,5.2502514e-08,0.068108775,PM-AMBIG,3.068948975803276,59.643077268387344,-0.4241152319014449,-2.9862763098600325,False,False,0.0467997536660705,12448,wfi14,18.613472,1.1146193,0.0,True,-0.0904873518333388,0.1170598287882036,-0.5622851735554448,22.44683726954017,V1584 Her,10.031868514997033,Cl* NGC 6205     PA      10,no SIMBAD hit within 2as,False
+
+
+### finalists30.csv (ranked pool top30 with fresh SIMBAD + Skydex disposition)
+fin_rank,pool_rank,family,source_id,ra_prop,dec_prop,r_arcmin,phot_g_mean_mag,fam_prob,pm_tier,roman_sep,roman_mag,roman_nn,known_sep,known_name,simbadfield_sep,simbadfield_name,simbad_fresh,skydex_hit5,headline_pass
+1,1,Q,1328060444054658432,250.4849750935639,36.58743584195343,8.237074528793888,18.97731,1.0,PM-XGAL,0.0285709299499791,19.277096,1.4374927,3.891181113335766,[FLM96] M 13 H,3.891181113335766,[FLM96] M 13 H,no SIMBAD hit within 2as,True,False
+2,2,Q,1328057733932972800,250.36240050012864,36.45420792565759,2.886436184458257,19.721523,0.9999617,PM-AMBIG,0.0514008163988601,19.908669,0.60528463,12.393835188359107,Gaia DR3 1328057665213441536,3.435285006946867,Gaia DR3 1328057733938695424,no SIMBAD hit within 2as,False,True
+3,3,G,1328057905742122880,250.4166016724468,36.460525472182425,0.2533919446357996,16.928963,0.9998018,PM-AMBIG,0.0872220670378217,16.741896,1.6616358,6.758638282831963,[SWL2011] X3,3.8707242937897615,[KWR2014] M13  59583,no SIMBAD hit within 2as,False,True
+4,4,G,1328057940096759680,250.43080588246752,36.46347344201935,0.4854241936810102,15.926451,0.9997864,PM-AMBIG,0.0271074658312824,15.965679,0.5374221,8.696993038718606,[SWL2011] X2,5.565799127434752,Cl* NGC 6205   BARN     165,no SIMBAD hit within 2as,False,True
+5,5,Q,1328080578859628800,250.20314585517536,36.36978080449946,11.856224333077266,20.781157,0.99903655,PM-XGAL,0.1213585746075395,20.351074,3.6511855,182.67170882899435,[FLM96] M 13 C,40.20498010502512,[WOR95] M13  8,no SIMBAD hit within 2as,False,True
+6,6,Q,1328064915114609536,250.58131265279252,36.53000087073481,8.771668091535577,20.288353,0.9986351,PM-XGAL,0.1290693253840532,19.570415,2.1894212,6.821845257287337,[FLM96] M 13 J,6.821845257287337,[FLM96] M 13 J,no SIMBAD hit within 2as,False,True
+7,7,G,1328057046747886080,250.42437376966532,36.44275132956537,1.036306451877496,17.695953,0.99440163,PM-AMBIG,0.0698627716286477,18.11361,0.4214678,17.610243119418158,V24,7.73658706761936,NGC  6205   562,no SIMBAD hit within 2as,False,True
+8,8,Q,1328048388087230848,250.7958293452205,36.450849483478166,18.057465407826747,20.73714,0.99250674,PM-XGAL,0.033927009313451,20.523033,1.6018866,132.06910991337264,Gaia DR3 1328048040187095296,89.67979496884298,GPM 250.789509+36.475354,no SIMBAD hit within 2as,False,True
+9,9,G,1328058180620563584,250.4064245725984,36.48350213841864,1.5970760392252754,18.146713,0.96165264,PM-AMBIG,0.151889964947452,18.84964,0.33565202,18.891157831921795,V4,5.74504568034446,NGC  6205   359,no SIMBAD hit within 2as,False,True
+10,10,G,1328057149827076992,250.4282186600376,36.44577542608625,0.9026541833463444,17.181732,0.96129656,PM-AMBIG,0.0747735645235551,17.451288,0.42310783,11.647181707822137,V39,3.715821854155552,NGC  6205   652,no SIMBAD hit within 2as,False,True
+11,11,Q,1328057733936880640,250.3468530426894,36.45895844490373,3.616750403533862,20.525309,0.9436034,PM-AMBIG,0.03509912043288,20.573084,0.6806324,26.786781035675645,Gaia DR3 1328057733933165056,4.177433141245295,NGC  6205    65,no SIMBAD hit within 2as,False,True
+12,12,Q,1328058696007673728,250.46196163791868,36.48801298020292,2.570062135735954,18.313606,0.93189114,PM-AMBIG,0.0467997536660705,18.613472,1.1146193,22.44683726954017,V1584 Her,10.031868514997033,Cl* NGC 6205     PA      10,no SIMBAD hit within 2as,False,True
+13,13,Q,1328106215529749504,250.2958664768853,36.54167102889616,7.810395408675053,19.319273,0.9092024,PM-XGAL,0.1585393416091544,18.533947,2.777367,4.136146169248989,[FLM96] M 13 D,4.136146169248989,[FLM96] M 13 D,no SIMBAD hit within 2as,True,False
+
+
+### pixel_headline.csv
+
+pool_rank,source_id,det,sid,exp,status,bg,aper2,aper4,aper6,growth,centroid_off_pix,peak_off_pix,growth_comp_med,latent_bright_flux,latent_est_njy,latent_frac,pix_pass
+2,1328057733932972800,wfi14,23704,r0105502001001009001_0010,ok,185.30041681342266,29182.197621702348,41640.196225871914,52327.033068016724,1.7931148896442919,0.4897205864371748,0.0,,3395.2802734375,0.4074336328125,9.784623266480984e-06,False
+3,1328057905742122880,wfi14,75443,r0105502001001009001_0010,ok,2790.590919496325,428370.64423556987,595107.0164476442,871768.8290449354,2.0350806965323507,0.11979944132430666,0.0,,0.0,0.0,0.0,False
+4,1328057940096759680,wfi14,61021,r0105502001001009001_0010,ok,2422.463278950943,905438.6394803356,1306829.6117672604,1596094.3148446935,1.7627857319638474,0.32280353354769326,0.0,,387697.28125,46.52367375,3.560041288556723e-05,False
+5,1328080578859628800,wfi18,1314,r0105502001001009001_0010,ok,,0.0,0.0,0.0,,,21.213203435596427,1.5313193634089404,0.0,0.0,,False
+6,1328064915114609536,wfi11,146,r0105502001001009001_0010,ok,220.480073532623,47844.73505573503,92937.12675313487,124439.47114254344,2.600902084578002,0.16229623480123453,0.0,1.4824131443448372,0.0,0.0,0.0,False
+7,1328057046747886080,wfi14,62109,r0105502001001009001_0010,ok,739.1890004378279,161497.08604246803,329934.2820817443,401359.93100091955,2.485245652639058,0.21843021424148198,0.0,,118170.984375,14.180518125,4.297982627184721e-05,False
+8,1328048388087230848,wfi01,311,r0105502001001009001_0010,ok,136.38779294735627,17539.48980812941,28526.313944110545,31092.07307263441,1.7726897083530613,0.33886259700592586,0.0,1.6307640312605831,0.0,0.0,0.0,True
+9,1328058180620563584,wfi14,60822,r0105502001001009001_0010,ok,306.3818672368553,81973.92774776957,196061.10044930753,339677.67701723374,4.143728211516326,0.579653491269968,3.605551275463989,,128446.046875,15.413525625,7.861592936935104e-05,False
+10,1328057149827076992,wfi14,59880,r0105502001001009001_0010,ok,924.1108240101378,282210.13117998635,542412.842104517,666032.5276351499,2.3600588853784683,0.27748810947672004,0.0,,220071.5,26.40858,4.868723221510923e-05,False
+11,1328057733936880640,wfi14,8911,r0105502001001009001_0010,ok,170.43501759664892,15857.613879937162,21429.87839875561,24612.533923629842,1.5520956753001336,0.3320973647808974,0.0,,0.0,0.0,0.0,False
+12,1328058696007673728,wfi14,12448,r0105502001001009001_0010,ok,255.26907519388752,90547.21569141102,144777.5906977675,154220.50923440955,1.703205427762682,0.4522633546014101,1.0,,0.0,0.0,0.0,False
+
+
+### skydex_matches.csv
+
+query,sep_arcsec,finding_id,origin,label,kind,discoverer,date,reported_to,source_file
+1328060444054658432,3.89,roman-m13-periodic-variable-candidates,table,[FLM96] M 13 H,variable-star-candidates,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-m13-periodic-variable-candidates/known_recovery.csv
+1328106215529749504,4.14,roman-m13-periodic-variable-candidates,table,[FLM96] M 13 D,variable-star-candidates,"@pmcao, Anna Cao, Alex Cao",2026-12-11,not yet,findings/code/roman-m13-periodic-variable-candidates/known_recovery.csv
+
+
+### simbad_fresh.csv
+
+source_id,fin_rank,simbad_fresh,simbad_nhit,simbad_best,simbad_best_otype
+1328060444054658432,1,no SIMBAD hit within 2as,0,,
+1328057733932972800,2,no SIMBAD hit within 2as,0,,
+1328057905742122880,3,no SIMBAD hit within 2as,0,,
+1328057940096759680,4,no SIMBAD hit within 2as,0,,
+1328080578859628800,5,no SIMBAD hit within 2as,0,,
+1328064915114609536,6,no SIMBAD hit within 2as,0,,
+1328057046747886080,7,no SIMBAD hit within 2as,0,,
+1328048388087230848,8,no SIMBAD hit within 2as,0,,
+1328058180620563584,9,no SIMBAD hit within 2as,0,,
+1328057149827076992,10,no SIMBAD hit within 2as,0,,
+1328057733936880640,11,no SIMBAD hit within 2as,0,,
+1328058696007673728,12,no SIMBAD hit within 2as,0,,
+1328106215529749504,13,no SIMBAD hit within 2as,0,,
+
+
+### tap_log.txt (ESA TAP inventory/canary/cone log)
+
+[2026-12-13T22:31:18Z] tap_schema_tables OK n=120 cols=table_name,schema_name
+[2026-12-13T22:31:18Z] SCHEMA tables n=120 need={'gaiadr4.gaia_source': True, 'gaiadr4.ap_class': True, 'gaiadr4.qso_candidates': True, 'gaiadr4.galaxy_candidates': True}
+[2026-12-13T22:31:21Z] tap_schema_columns_gaia_source OK n=123 cols=column_name,datatype,description
+[2026-12-13T22:31:21Z] COLUMNS gaia_source (123): ag,ap_origin,astrometric_chi2_al,astrometric_excess_noise,astrometric_gof_al,astrometric_matched_transits,astrometric_n_good_obs_al,astrometric_n_obs_ac,astrometric_n_obs_al,astrometric_params,astrometric_primary_flag,astrometric_sigma5d_max,astrometry_origin,b,blended,bp_rp,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar,classprob_dsc_combmod_star,colour_origin,dec,dec_error,dec_parallax_corr,dec_pmdec_corr,dec_pmra_corr,dec_pseudocolour_corr,designation,distance_gspphot,ebpminrp,ecl_lat,ecl_lon,external_apparent_grvs,external_apparent_grvs_origin,extinction_origin,fraction_double_lined,fraction_emission_lines,g_photometry_origin,grvs_mag,grvs_mag_error,grvs_mag_invalid_reason,grvs_mag_nb_transits,has_systemic_rv,healpix29,healpix_id,ipd_frac_high_gof,ipd_frac_multi_peak,ipd_frac_odd_win,ipd_gof_harmonic_amplitude,ipd_gof_harmonic_phase,l,logg,mh,nu_eff_used_in_astrometry,parallax,parallax_error,parallax_over_error,parallax_pmdec_corr,parallax_pmra_corr,parallax_pseudocolour_corr,phot_bp_mean_flux,phot_bp_mean_flux_error,phot_bp_mean_flux_over_error,phot_bp_mean_mag,phot_bp_n_obs,phot_g_mean_flux,phot_g_mean_flux_error,phot_g_mean_flux_over_error,phot_g_mean_mag,phot_g_n_obs,phot_proc_flag,phot_rp_mean_flux,phot_rp_mean_flux_error,phot_rp_mean_flux_over_error,phot_rp_mean_mag,phot_rp_n_obs,phot_variable_best_class,phot_variable_flag,phot_variable_score,pm,pmdec,pmdec_error,pmdec_pseudocolour_corr,pmra,pmra_error,pmra_pmdec_corr,pmra_pseudocolour_corr,pseudocolour,pseudocolour_error,ra,ra_dec_corr,radial_velocity,radial_velocity_error,radial_velocity_origin,ra_error,random_index,ra_parallax_corr,ra_pmdec_corr,ra_pmra_corr,ra_pseudocolour_corr,ref_epoch,ruwe,rv_assumed_sb2,rv_expected_sig_to_noise,rv_invalid_reason,rv_nb_transits,rv_renormalised_gof,rv_single_outlier_probability,rvs_spec_sig_to_noise,rv_used_in_astrometry,solution_id,source_id,teff,tentative_parallax_bias,unreliable_astrometry,unreliable_g_photometry,vbroad,vbroad_error,vbroad_invalid_reason,vbroad_nb_transits,vbroad_origin,visibility_periods_used,winning_source_id_astro,winning_source_id_phot
+[2026-12-13T22:31:24Z] tap_schema_columns_ap_class OK n=32 cols=column_name,datatype,description
+[2026-12-13T22:31:24Z] COLUMNS ap_class (32): classlabel_dsc_joint,classlabel_oa,classlabel_uca,classprob_dsc_allosmod_galaxy,classprob_dsc_allosmod_quasar,classprob_dsc_allosmod_star,classprob_dsc_combmodalpha_galaxy,classprob_dsc_combmodalpha_quasar,classprob_dsc_combmodalpha_star,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar,classprob_dsc_combmod_star,classprob_dsc_combmodsupp_galaxy,classprob_dsc_combmodsupp_quasar,classprob_dsc_combmodsupp_star,classprob_dsc_specmod_galaxy,classprob_dsc_specmod_quasar,classprob_dsc_specmod_star,classprob_dsc_specmodsupp_galaxy,classprob_dsc_specmodsupp_quasar,classprob_dsc_specmodsupp_star,flags_dsc,flags_oa,flags_uca,neuron_oa_dist,neuron_oa_dist_percentile_rank,neuron_oa_id,neuron_uca_dist,neuron_uca_id,solution_id,som_uca_id,source_id
+[2026-12-13T22:31:27Z] tap_schema_columns_qso_candidates OK n=59 cols=column_name,datatype,description
+[2026-12-13T22:31:27Z] COLUMNS qso_candidates (59): angular_coverage_af,angular_coverage_sm,ccfratio_qsoc,classlabel_dsc,classlabel_dsc_allos,classlabel_dsc_alpha,classlabel_dsc_joint,classlabel_dsc_spec,classlabel_dsc_spec_supp,classlabel_dsc_supp,classlabel_oa,classlabel_uca,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar,ellipticity_hostgalaxy,ellipticity_hostgalaxy_error,flags_dsc,flags_qsoc,fractional_variability_g,gaia_crf_source,gmag_qsoc,gmag_qsoc_lower,gmag_qsoc_upper,host_galaxy_detected,host_galaxy_flag,intensity_hostgalaxy,intensity_hostgalaxy_error,intensity_quasar,intensity_quasar_error,l2_norm,non_qso_variability,n_sersic,n_sersic_error,n_transits_af,n_transits_sm,posangle_hostgalaxy,posangle_hostgalaxy_error,qso_variability,radius_hostgalaxy,radius_hostgalaxy_error,redshiftalt_qsoc,redshiftalt_qsoc_logprob,redshiftalt_qsoc_lower,redshiftalt_qsoc_prob,redshiftalt_qsoc_upper,redshift_qsoc,redshift_qsoc_logprob,redshift_qsoc_lower,redshift_qsoc_prob,redshift_qsoc_upper,solution_id,source_id,source_selection_flags,structure_function_index,structure_function_index_scatter,vari_agn_membership_score,vari_best_class_name,vari_best_class_prob,zscore_qsoc
+[2026-12-13T22:31:31Z] tap_schema_columns_galaxy_candidates OK n=60 cols=column_name,datatype,description
+[2026-12-13T22:31:31Z] COLUMNS galaxy_candidates (60): angular_coverage_af,angular_coverage_sm,classlabel_dsc,classlabel_dsc_allos,classlabel_dsc_alpha,classlabel_dsc_joint,classlabel_dsc_spec,classlabel_dsc_spec_supp,classlabel_dsc_supp,classlabel_oa,classlabel_uca,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar,ellipticity_combined,ellipticity_combined_error,ellipticity_de_vaucouleurs,ellipticity_de_vaucouleurs_error,ellipticity_sersic,ellipticity_sersic_error,flags_combined,flags_de_vaucouleurs,flags_dsc,flags_sersic,intensity_bulge_combined,intensity_bulge_combined_error,intensity_de_vaucouleurs,intensity_de_vaucouleurs_error,intensity_disc_combined,intensity_disc_combined_error,intensity_sersic,intensity_sersic_error,l2_combined,l2_de_vaucouleurs,l2_sersic,n_sersic,n_sersic_error,n_transits_af,n_transits_sm,posangle_combined,posangle_combined_error,posangle_de_vaucouleurs,posangle_de_vaucouleurs_error,posangle_sersic,posangle_sersic_error,radius_bulge_combined,radius_bulge_combined_error,radius_de_vaucouleurs,radius_de_vaucouleurs_error,radius_disc_combined,radius_disc_combined_error,radius_sersic,radius_sersic_error,redshift_ugc,redshift_ugc_lower,redshift_ugc_upper,solution_id,source_id,source_selection_flags,vari_best_class_name,vari_best_class_prob
+[2026-12-13T22:31:34Z] canary_3c273_qso OK n=2 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs
+[2026-12-13T22:31:34Z] K1 note: qso_candidates prob col not in canary select; using gs_probQ as path control
+[2026-12-13T22:31:34Z] K1 3C273 qso n=2 probQ>=0.5 n=0 pass=False
+[2026-12-13T22:31:37Z] canary_barnard OK n=1 cols=source_id,ra,dec,pmra,pmdec,phot_g_mean_mag
+[2026-12-13T22:31:37Z] K3 Barnard max|PM|=10395.2 pass=True
+[2026-12-13T22:31:37Z] qso_candidates selected cols=['classprob_dsc_combmod_quasar', 'classprob_dsc_combmod_galaxy', 'classlabel_dsc_joint', 'redshift_qsoc', 'redshift_qsoc_lower', 'redshift_qsoc_upper', 'redshift_qsoc_prob', 'redshiftalt_qsoc', 'vari_agn_membership_score', 'qso_variability', 'non_qso_variability', 'fractional_variability_g', 'host_galaxy_detected', 'flags_dsc'] missing=[]
+[2026-12-13T22:31:44Z] qso_0 OK n=1101 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,q_classprob_dsc_combmod_quasar,q_classprob_dsc_combmod_galaxy,q_classlabel_dsc_joint,q_redshift_qsoc,q_redshift_qsoc_lower,q_redshift_qsoc_upper,q_redshift_qsoc_prob,q_redshiftalt_qsoc,q_vari_agn_membership_score,q_qso_variability,q_non_qso_variability,q_fractional_variability_g,q_host_galaxy_detected,q_flags_dsc
+[2026-12-13T22:31:56Z] qso_1 OK n=1099 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,q_classprob_dsc_combmod_quasar,q_classprob_dsc_combmod_galaxy,q_classlabel_dsc_joint,q_redshift_qsoc,q_redshift_qsoc_lower,q_redshift_qsoc_upper,q_redshift_qsoc_prob,q_redshiftalt_qsoc,q_vari_agn_membership_score,q_qso_variability,q_non_qso_variability,q_fractional_variability_g,q_host_galaxy_detected,q_flags_dsc
+[2026-12-13T22:32:01Z] qso_2 OK n=1076 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,q_classprob_dsc_combmod_quasar,q_classprob_dsc_combmod_galaxy,q_classlabel_dsc_joint,q_redshift_qsoc,q_redshift_qsoc_lower,q_redshift_qsoc_upper,q_redshift_qsoc_prob,q_redshiftalt_qsoc,q_vari_agn_membership_score,q_qso_variability,q_non_qso_variability,q_fractional_variability_g,q_host_galaxy_detected,q_flags_dsc
+[2026-12-13T22:32:07Z] qso_3 OK n=1081 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,q_classprob_dsc_combmod_quasar,q_classprob_dsc_combmod_galaxy,q_classlabel_dsc_joint,q_redshift_qsoc,q_redshift_qsoc_lower,q_redshift_qsoc_upper,q_redshift_qsoc_prob,q_redshiftalt_qsoc,q_vari_agn_membership_score,q_qso_variability,q_non_qso_variability,q_fractional_variability_g,q_host_galaxy_detected,q_flags_dsc
+[2026-12-13T22:32:07Z] qso TOTAL unique r<=0.75 n=1232
+[2026-12-13T22:32:07Z] galaxy_candidates selected cols=['classprob_dsc_combmod_galaxy', 'classprob_dsc_combmod_quasar', 'classlabel_dsc_joint', 'redshift_ugc'] (schema n=60)
+[2026-12-13T22:32:13Z] galcand_0 OK n=1787 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,gc_classprob_dsc_combmod_galaxy,gc_classprob_dsc_combmod_quasar,gc_classlabel_dsc_joint,gc_redshift_ugc
+[2026-12-13T22:32:18Z] galcand_1 OK n=1775 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,gc_classprob_dsc_combmod_galaxy,gc_classprob_dsc_combmod_quasar,gc_classlabel_dsc_joint,gc_redshift_ugc
+[2026-12-13T22:32:23Z] galcand_2 OK n=1723 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,gc_classprob_dsc_combmod_galaxy,gc_classprob_dsc_combmod_quasar,gc_classlabel_dsc_joint,gc_redshift_ugc
+[2026-12-13T22:32:28Z] galcand_3 OK n=1767 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,gc_classprob_dsc_combmod_galaxy,gc_classprob_dsc_combmod_quasar,gc_classlabel_dsc_joint,gc_redshift_ugc
+[2026-12-13T22:32:29Z] galcand TOTAL unique r<=0.75 n=2009
+[2026-12-13T22:32:29Z] ap_class selected cols=['classlabel_dsc_joint', 'classprob_dsc_allosmod_galaxy', 'classprob_dsc_allosmod_quasar', 'classprob_dsc_allosmod_star', 'classprob_dsc_combmodalpha_galaxy', 'classprob_dsc_combmodalpha_quasar', 'classprob_dsc_combmodalpha_star', 'classprob_dsc_combmod_galaxy', 'classprob_dsc_combmod_quasar', 'classprob_dsc_combmod_star', 'classprob_dsc_combmodsupp_galaxy', 'classprob_dsc_combmodsupp_quasar', 'classprob_dsc_combmodsupp_star', 'classprob_dsc_specmod_galaxy', 'classprob_dsc_specmod_quasar', 'classprob_dsc_specmod_star', 'classprob_dsc_specmodsupp_galaxy', 'classprob_dsc_specmodsupp_quasar', 'classprob_dsc_specmodsupp_star'] (schema n=32)
+[2026-12-13T22:34:15Z] apclass_0 OK n=32769 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,ap_classlabel_dsc_joint,ap_classprob_dsc_allosmod_galaxy,ap_classprob_dsc_allosmod_quasar,ap_classprob_dsc_allosmod_star,ap_classprob_dsc_combmodalpha_galaxy,ap_classprob_dsc_combmodalpha_quasar,ap_classprob_dsc_combmodalpha_star,ap_classprob_dsc_combmod_galaxy,ap_classprob_dsc_combmod_quasar,ap_classprob_dsc_combmod_star,ap_classprob_dsc_combmodsupp_galaxy,ap_classprob_dsc_combmodsupp_quasar,ap_classprob_dsc_combmodsupp_star,ap_classprob_dsc_specmod_galaxy,ap_classprob_dsc_specmod_quasar,ap_classprob_dsc_specmod_star,ap_classprob_dsc_specmodsupp_galaxy,ap_classprob_dsc_specmodsupp_quasar,ap_classprob_dsc_specmodsupp_star
+[2026-12-13T22:36:24Z] apclass_1 OK n=32769 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,ap_classlabel_dsc_joint,ap_classprob_dsc_allosmod_galaxy,ap_classprob_dsc_allosmod_quasar,ap_classprob_dsc_allosmod_star,ap_classprob_dsc_combmodalpha_galaxy,ap_classprob_dsc_combmodalpha_quasar,ap_classprob_dsc_combmodalpha_star,ap_classprob_dsc_combmod_galaxy,ap_classprob_dsc_combmod_quasar,ap_classprob_dsc_combmod_star,ap_classprob_dsc_combmodsupp_galaxy,ap_classprob_dsc_combmodsupp_quasar,ap_classprob_dsc_combmodsupp_star,ap_classprob_dsc_specmod_galaxy,ap_classprob_dsc_specmod_quasar,ap_classprob_dsc_specmod_star,ap_classprob_dsc_specmodsupp_galaxy,ap_classprob_dsc_specmodsupp_quasar,ap_classprob_dsc_specmodsupp_star
+[2026-12-13T22:39:02Z] apclass_2 OK n=32768 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,ap_classlabel_dsc_joint,ap_classprob_dsc_allosmod_galaxy,ap_classprob_dsc_allosmod_quasar,ap_classprob_dsc_allosmod_star,ap_classprob_dsc_combmodalpha_galaxy,ap_classprob_dsc_combmodalpha_quasar,ap_classprob_dsc_combmodalpha_star,ap_classprob_dsc_combmod_galaxy,ap_classprob_dsc_combmod_quasar,ap_classprob_dsc_combmod_star,ap_classprob_dsc_combmodsupp_galaxy,ap_classprob_dsc_combmodsupp_quasar,ap_classprob_dsc_combmodsupp_star,ap_classprob_dsc_specmod_galaxy,ap_classprob_dsc_specmod_quasar,ap_classprob_dsc_specmod_star,ap_classprob_dsc_specmodsupp_galaxy,ap_classprob_dsc_specmodsupp_quasar,ap_classprob_dsc_specmodsupp_star
+[2026-12-13T22:41:17Z] apclass_3 OK n=32769 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,ap_classlabel_dsc_joint,ap_classprob_dsc_allosmod_galaxy,ap_classprob_dsc_allosmod_quasar,ap_classprob_dsc_allosmod_star,ap_classprob_dsc_combmodalpha_galaxy,ap_classprob_dsc_combmodalpha_quasar,ap_classprob_dsc_combmodalpha_star,ap_classprob_dsc_combmod_galaxy,ap_classprob_dsc_combmod_quasar,ap_classprob_dsc_combmod_star,ap_classprob_dsc_combmodsupp_galaxy,ap_classprob_dsc_combmodsupp_quasar,ap_classprob_dsc_combmodsupp_star,ap_classprob_dsc_specmod_galaxy,ap_classprob_dsc_specmod_quasar,ap_classprob_dsc_specmod_star,ap_classprob_dsc_specmodsupp_galaxy,ap_classprob_dsc_specmodsupp_quasar,ap_classprob_dsc_specmodsupp_star
+[2026-12-13T22:41:21Z] apclass TOTAL unique r<=0.75 n=42750
+[2026-12-13T22:41:21Z] TAP01 DONE failures=none canary_ok=False
+[2026-12-13T22:42:07Z] tap_schema_tables OK n=120 cols=table_name,schema_name
+[2026-12-13T22:42:07Z] SCHEMA tables n=120 need={'gaiadr4.gaia_source': True, 'gaiadr4.ap_class': True, 'gaiadr4.qso_candidates': True, 'gaiadr4.galaxy_candidates': True}
+[2026-12-13T22:42:53Z] tap_schema_columns_gaia_source OK n=123 cols=column_name,datatype,description
+[2026-12-13T22:42:53Z] COLUMNS gaia_source (123): ag,ap_origin,astrometric_chi2_al,astrometric_excess_noise,astrometric_gof_al,astrometric_matched_transits,astrometric_n_good_obs_al,astrometric_n_obs_ac,astrometric_n_obs_al,astrometric_params,astrometric_primary_flag,astrometric_sigma5d_max,astrometry_origin,b,blended,bp_rp,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar,classprob_dsc_combmod_star,colour_origin,dec,dec_error,dec_parallax_corr,dec_pmdec_corr,dec_pmra_corr,dec_pseudocolour_corr,designation,distance_gspphot,ebpminrp,ecl_lat,ecl_lon,external_apparent_grvs,external_apparent_grvs_origin,extinction_origin,fraction_double_lined,fraction_emission_lines,g_photometry_origin,grvs_mag,grvs_mag_error,grvs_mag_invalid_reason,grvs_mag_nb_transits,has_systemic_rv,healpix29,healpix_id,ipd_frac_high_gof,ipd_frac_multi_peak,ipd_frac_odd_win,ipd_gof_harmonic_amplitude,ipd_gof_harmonic_phase,l,logg,mh,nu_eff_used_in_astrometry,parallax,parallax_error,parallax_over_error,parallax_pmdec_corr,parallax_pmra_corr,parallax_pseudocolour_corr,phot_bp_mean_flux,phot_bp_mean_flux_error,phot_bp_mean_flux_over_error,phot_bp_mean_mag,phot_bp_n_obs,phot_g_mean_flux,phot_g_mean_flux_error,phot_g_mean_flux_over_error,phot_g_mean_mag,phot_g_n_obs,phot_proc_flag,phot_rp_mean_flux,phot_rp_mean_flux_error,phot_rp_mean_flux_over_error,phot_rp_mean_mag,phot_rp_n_obs,phot_variable_best_class,phot_variable_flag,phot_variable_score,pm,pmdec,pmdec_error,pmdec_pseudocolour_corr,pmra,pmra_error,pmra_pmdec_corr,pmra_pseudocolour_corr,pseudocolour,pseudocolour_error,ra,ra_dec_corr,radial_velocity,radial_velocity_error,radial_velocity_origin,ra_error,random_index,ra_parallax_corr,ra_pmdec_corr,ra_pmra_corr,ra_pseudocolour_corr,ref_epoch,ruwe,rv_assumed_sb2,rv_expected_sig_to_noise,rv_invalid_reason,rv_nb_transits,rv_renormalised_gof,rv_single_outlier_probability,rvs_spec_sig_to_noise,rv_used_in_astrometry,solution_id,source_id,teff,tentative_parallax_bias,unreliable_astrometry,unreliable_g_photometry,vbroad,vbroad_error,vbroad_invalid_reason,vbroad_nb_transits,vbroad_origin,visibility_periods_used,winning_source_id_astro,winning_source_id_phot
+[2026-12-13T22:43:51Z] tap_schema_columns_ap_class OK n=32 cols=column_name,datatype,description
+[2026-12-13T22:43:51Z] COLUMNS ap_class (32): classlabel_dsc_joint,classlabel_oa,classlabel_uca,classprob_dsc_allosmod_galaxy,classprob_dsc_allosmod_quasar,classprob_dsc_allosmod_star,classprob_dsc_combmodalpha_galaxy,classprob_dsc_combmodalpha_quasar,classprob_dsc_combmodalpha_star,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar,classprob_dsc_combmod_star,classprob_dsc_combmodsupp_galaxy,classprob_dsc_combmodsupp_quasar,classprob_dsc_combmodsupp_star,classprob_dsc_specmod_galaxy,classprob_dsc_specmod_quasar,classprob_dsc_specmod_star,classprob_dsc_specmodsupp_galaxy,classprob_dsc_specmodsupp_quasar,classprob_dsc_specmodsupp_star,flags_dsc,flags_oa,flags_uca,neuron_oa_dist,neuron_oa_dist_percentile_rank,neuron_oa_id,neuron_uca_dist,neuron_uca_id,solution_id,som_uca_id,source_id
+[2026-12-13T22:44:41Z] tap_schema_columns_qso_candidates OK n=59 cols=column_name,datatype,description
+[2026-12-13T22:44:41Z] COLUMNS qso_candidates (59): angular_coverage_af,angular_coverage_sm,ccfratio_qsoc,classlabel_dsc,classlabel_dsc_allos,classlabel_dsc_alpha,classlabel_dsc_joint,classlabel_dsc_spec,classlabel_dsc_spec_supp,classlabel_dsc_supp,classlabel_oa,classlabel_uca,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar,ellipticity_hostgalaxy,ellipticity_hostgalaxy_error,flags_dsc,flags_qsoc,fractional_variability_g,gaia_crf_source,gmag_qsoc,gmag_qsoc_lower,gmag_qsoc_upper,host_galaxy_detected,host_galaxy_flag,intensity_hostgalaxy,intensity_hostgalaxy_error,intensity_quasar,intensity_quasar_error,l2_norm,non_qso_variability,n_sersic,n_sersic_error,n_transits_af,n_transits_sm,posangle_hostgalaxy,posangle_hostgalaxy_error,qso_variability,radius_hostgalaxy,radius_hostgalaxy_error,redshiftalt_qsoc,redshiftalt_qsoc_logprob,redshiftalt_qsoc_lower,redshiftalt_qsoc_prob,redshiftalt_qsoc_upper,redshift_qsoc,redshift_qsoc_logprob,redshift_qsoc_lower,redshift_qsoc_prob,redshift_qsoc_upper,solution_id,source_id,source_selection_flags,structure_function_index,structure_function_index_scatter,vari_agn_membership_score,vari_best_class_name,vari_best_class_prob,zscore_qsoc
+[2026-12-13T22:45:16Z] tap_schema_columns_galaxy_candidates OK n=60 cols=column_name,datatype,description
+[2026-12-13T22:45:16Z] COLUMNS galaxy_candidates (60): angular_coverage_af,angular_coverage_sm,classlabel_dsc,classlabel_dsc_allos,classlabel_dsc_alpha,classlabel_dsc_joint,classlabel_dsc_spec,classlabel_dsc_spec_supp,classlabel_dsc_supp,classlabel_oa,classlabel_uca,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar,ellipticity_combined,ellipticity_combined_error,ellipticity_de_vaucouleurs,ellipticity_de_vaucouleurs_error,ellipticity_sersic,ellipticity_sersic_error,flags_combined,flags_de_vaucouleurs,flags_dsc,flags_sersic,intensity_bulge_combined,intensity_bulge_combined_error,intensity_de_vaucouleurs,intensity_de_vaucouleurs_error,intensity_disc_combined,intensity_disc_combined_error,intensity_sersic,intensity_sersic_error,l2_combined,l2_de_vaucouleurs,l2_sersic,n_sersic,n_sersic_error,n_transits_af,n_transits_sm,posangle_combined,posangle_combined_error,posangle_de_vaucouleurs,posangle_de_vaucouleurs_error,posangle_sersic,posangle_sersic_error,radius_bulge_combined,radius_bulge_combined_error,radius_de_vaucouleurs,radius_de_vaucouleurs_error,radius_disc_combined,radius_disc_combined_error,radius_sersic,radius_sersic_error,redshift_ugc,redshift_ugc_lower,redshift_ugc_upper,solution_id,source_id,source_selection_flags,vari_best_class_name,vari_best_class_prob
+[2026-12-13T22:45:56Z] canary_3c273_qso OK n=2 cols=source_id,ra,dec,ref_epoch,pmra,pmdec,pmra_error,pmdec_error,parallax,parallax_error,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,bp_rp,ruwe,ra_error,dec_error,gs_probq,gs_probg,gs_probs,q_probq,q_probg
+[2026-12-13T22:45:56Z] K1 3C273 qso n=2 probcol=q_probq probQ>=0.5 n=1 pass=True
+[2026-12-13T22:46:39Z] canary_apclass_byid OK n=1 cols=source_id,classprob_dsc_combmod_quasar,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_star,classlabel_dsc_joint
+[2026-12-13T22:46:41Z] canary_barnard :: FAILED HTTP 503 head='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T22:46:47Z] canary_barnard :: FAILED HTTP 503 head='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T22:46:58Z] canary_barnard :: FAILED HTTP 503 head='<html>\n<head>\n<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />\n<style type="text/css">\nbody { background-color: white; color: black; }\nh2 { font-weight: bold; font-variant: small-'
+[2026-12-13T22:48:04Z] canary_barnard OK n=1 cols=source_id,ra,dec,pmra,pmdec,phot_g_mean_mag
+[2026-12-13T22:48:04Z] K3 Barnard max|PM|=10395.2 pass=True
+[2026-12-13T22:48:04Z] qso_candidates selected cols=['classprob_dsc_combmod_quasar', 'classprob_dsc_combmod_galaxy', 'classlabel_dsc_joint', 'redshift_qsoc', 'redshift_qsoc_lower', 'redshift_qsoc_upper', 'redshift_qsoc_prob', 'redshiftalt_qsoc', 'vari_agn_membership_score', 'qso_variability', 'non_qso_variability', 'fractional_variability_g', 'host_galaxy_detected', 'flags_dsc'] missing=[]
+[2026-12-13T22:48:04Z] qso_0 EXISTS(n cached) n=1101
+[2026-12-13T22:48:04Z] qso_1 EXISTS(n cached) n=1099
+[2026-12-13T22:48:05Z] qso_2 EXISTS(n cached) n=1076
+[2026-12-13T22:48:05Z] qso_3 EXISTS(n cached) n=1081
+[2026-12-13T22:48:05Z] qso TOTAL unique r<=0.75 n=1232
+[2026-12-13T22:48:05Z] galaxy_candidates selected cols=['classprob_dsc_combmod_galaxy', 'classprob_dsc_combmod_quasar', 'classlabel_dsc_joint', 'redshift_ugc'] (schema n=60)
+[2026-12-13T22:48:05Z] galcand_0 EXISTS(n cached) n=1787
+[2026-12-13T22:48:06Z] galcand_1 EXISTS(n cached) n=1775
+[2026-12-13T22:48:06Z] galcand_2 EXISTS(n cached) n=1723
+[2026-12-13T22:48:06Z] galcand_3 EXISTS(n cached) n=1767
+[2026-12-13T22:48:06Z] galcand TOTAL unique r<=0.75 n=2009
+[2026-12-13T22:48:06Z] ap_class selected cols=['classlabel_dsc_joint', 'classprob_dsc_allosmod_galaxy', 'classprob_dsc_allosmod_quasar', 'classprob_dsc_allosmod_star', 'classprob_dsc_combmodalpha_galaxy', 'classprob_dsc_combmodalpha_quasar', 'classprob_dsc_combmodalpha_star', 'classprob_dsc_combmod_galaxy', 'classprob_dsc_combmod_quasar', 'classprob_dsc_combmod_star', 'classprob_dsc_combmodsupp_galaxy', 'classprob_dsc_combmodsupp_quasar', 'classprob_dsc_combmodsupp_star', 'classprob_dsc_specmod_galaxy', 'classprob_dsc_specmod_quasar', 'classprob_dsc_specmod_star', 'classprob_dsc_specmodsupp_galaxy', 'classprob_dsc_specmodsupp_quasar', 'classprob_dsc_specmodsupp_star'] (schema n=32)
+[2026-12-13T22:48:11Z] apclass_0 EXISTS(n cached) n=32769
+[2026-12-13T22:48:15Z] apclass_1 EXISTS(n cached) n=32769
+[2026-12-13T22:48:16Z] apclass_2 EXISTS(n cached) n=32768
+[2026-12-13T22:48:16Z] apclass_3 EXISTS(n cached) n=32769
+[2026-12-13T22:48:20Z] apclass TOTAL unique r<=0.75 n=42750
+[2026-12-13T22:48:20Z] TAP01 DONE failures=none canary_ok=True
+
+
+### simbad_query_log (canary/finalist cone names logged in dispose_summary)
+
+[2026-12-13T22:49:28Z] pool_pre rows=13
+[2026-12-13T22:49:28Z] fresh-SIMBAD finalists (ranked cap 30) n=13
+[2026-12-13T22:49:28Z] simbad_canary_field OK n=1
+[2026-12-13T22:49:28Z] SIMBAD CANARY on-disk-field-row PASS (SDSS J164227.89+362045.3) n=1
+[2026-12-13T22:49:28Z] simbad_1328060444054658432 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328057733932972800 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328057905742122880 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328057940096759680 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328080578859628800 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328064915114609536 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328057046747886080 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328048388087230848 OK n=0
+[2026-12-13T22:49:29Z] simbad_1328058180620563584 OK n=0
+[2026-12-13T22:49:30Z] simbad_1328057149827076992 OK n=0
+[2026-12-13T22:49:30Z] simbad_1328057733936880640 OK n=0
+[2026-12-13T22:49:30Z] simbad_1328058696007673728 OK n=0
+[2026-12-13T22:49:30Z] simbad_1328106215529749504 OK n=0
+[2026-12-13T22:49:30Z] Skydex index VERSION: skydex commit: 732db32d60d003694e5d988e3ccd8bb70e2dcbb2 2026-12-13T15:44:33Z
+[2026-12-13T22:49:32Z] match.py rc=0 out_tail='LM96] M 13 H variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-m13-periodic-variable-candidates/known_recovery.csv\n1328106215529749504        4.14 roman-m13-periodic-variable-candidates  table [FLM96] M 13 D variable-star-candidates @pmcao, Anna Cao, Alex Cao 2026-12-11     not yet findings/code/roman-m13-periodic-variable-candidates/known_recovery.csv\n'
+[2026-12-13T22:49:32Z] Skydex matches<=5as rows=2 findings=1
+[2026-12-13T22:49:32Z] HEADLINE (pool_pre top30, SIMBAD-clean, no Skydex<=5as) n=11 ; overflow beyond cap30=0 (SIMBAD-NOT-CHECKED, excluded)
+[2026-12-13T22:49:32Z] top30 SIMBAD hits=0 NOT_CHECKED=0 SkydexHitAmongTop30=2
