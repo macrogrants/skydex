@@ -1,0 +1,1700 @@
+### RULES.md (frozen 2026-12-13)
+# muse_bulgeagb frozen rules — frozen 2026-12-13 BEFORE any very-red box count in 1054
+# (step-zero inventory + AGB model colours seen; no box passer counted or listed yet)
+
+## 0. Novelty (checked first; STOP gate passed = proceed)
+- muse_lmcmira: LMC 1018 F146 long-trend Mira search (55-star bright-red parent, 0 passers P>=30d trends). Different field/program/filters/question. NOT duplicate.
+- muse_bulgepn (PR1039): bulge PN BLUE boxes in same 1054 subfields; opposite colour tail, PN positive control 0. This task is the RED tail (extreme/dust AGB). Boundary stated in draft.
+- muse_lmcrgb (PR940): LMC 1006-colour RGB/AGB CMD census. Different field. muse_carbonstars: deep fields 1049/1062/1084, excludes f158-f184>=0.80 rises. muse_miradeep: PFAC 1084 variability. muse_bulgecross (PR908): F146 variable recovery, no colour census.
+- Skydex/gh grep 2026-12-13: no bulge extreme-AGB/dust-enshrouded census entry. PROCEED.
+
+## 1. Step-zero audit (00_stepzero.py -> stepzero_audit.txt, model_colours_agb_bulge.csv)
+Exposures_1054: 942 rows. Totals F062 112, F087 42, F106 84, F129 84, F146 270, F158 84, F184 112, F213 154.
+On-disk catalogues (work/bulge/cat, read-only, NO bulk downloads):
+- f062/f184 954 det-files each (53 exp): pairing 954/954 <2arcsec same detector. COMPLETE pairs on disk.
+- f087 756 (42 exp), f213 2772 (154 exp): pairing f087-f213 756/756 <2arcsec. COMPLETE pairs.
+- f106/f129/f158: 7 det-files each ONLY (Oct12 segment 1018, 3 exposures). Other 77 exposures/filter NOT on disk; excluded (recorded limit).
+- f146: 112 scattered det-files, no complete co-pointed subset; not used as a colour filter (no F146 colour pair).
+Model colours (Planck star 2200-4000K + dust 500/800/1200K fdust 0-10 x star-at-F213 + Av grid 0/3/6/10/15, A_lam=Av*(lam/0.55)^-1.7*0.83):
+At Av=0, T2800 fdust0: F062-F184=+2.49, F087-F213=+0.98, F106-F158=+0.47, F129-F158=+0.15. T2200 dust800 fdust3: +5.00/+3.48/+1.33/+0.68. T3400 dust-free: +1.48/+0.36/+0.18/+0.03 (fails all frozen boxes: only cool/dusty AGB selected, stated).
+Comparison dust-free stars: 6000K Av0 -0.44/-0.79/-0.34/-0.20; Av6 +2.99/+1.00/+0.46/+0.13; Av10 +5.27/+2.20/+1.00/+0.36. 3500K Av6 +4.78/+2.08/+0.95/+0.35.
+EXTINCTION DEGENERACY (plain): bulge Av of order several to >10, small-scale varying. Reddening adds ~0.57*Av to F062-F184, ~0.30*Av to F087-F213, ~0.13*Av to F106-F158. A red box selects reddened normal stars as well as dusty AGB; colours alone never prove extreme-AGB status. Deliverable = measured known-LPV recovery + real-vs-control counts; scoped limits if no excess.
+
+## 2. Subfields, loose set, parent, saturation handling (02_build.py, 03_select.py)
+Matching 0.3arcsec ra_psf/dec_psf per detector pointing (bulgepn pattern, copied logic in own dir).
+- SA (F062/F184 pairs): 954 det pointings, anchor F184, colour F062-F184.
+- SB (F087/F213 pairs): 756 det pointings, anchor F213, colour F087-F213.
+- SC (Oct12 trio): 7 common (segment,det) pointings F106/F129/F158, anchor F158, colours F106-F158 + F129-F158.
+Loose matched set (staged controls only): finite psf_flux>0, S/N>=3 in every subfield filter.
+Parent (frozen, unsaturated tier): S/N>=10 in ref and primary-blue filters (SC secondary F129 S/N>=8), sharpness_ref in [0.20,1.60] (no is_extended cut), 17.5<=m_ref<=25.0 (AB=31.4-2.5log10(psf_flux/nJy)), nn_distance_ref>=0.8arcsec. No image_flags cut (OTHER_BAD_PIXEL lesson).
+SATURATION: bright tier m_ref<17.5 counted DIAGNOSTICALLY per subfield (loose rows and fraction of known-LPV loose matches there); no candidate claimed from m_ref<17.5 because catalogue fluxes there are saturation-suspect (lmcrgb/lmcmira lesson: both-unsaturated fraction ~0 below F146 17.5 in LMC exposures). Pixel saturation flag recorded for pixel sample (any saturated pixel in central 7x7 in ref filter -> pixel SAT flag, not pass).
+
+## 3. Frozen very-red boxes (all required; from sec.1 models, NOT tuned to data)
+- SA: F062-F184 >= +2.00  (T2800 dust-free Av0 passes; T3400 dust-free Av0 fails; 6000K needs Av~9)
+- SB: F087-F213 >= +1.00  (T2800 fdust>=1 passes at Av0; 6000K needs Av~6)
+- SC: F106-F158 >= +0.80 AND F129-F158 >= +0.35  (only T<=2800 dusty models pass both at Av0; 6000K Av10 fails F129)
+Colour errors propagated; sig = min over required colours of (colour-threshold)/err.
+
+## 4. Frozen controls + positive control + claim rule
+Controls per subfield (parent rows):
+(a) shifted boxes: every threshold shifted by -0.30/-0.15/+0.15/+0.30 (note sign direction for red boxes);
+(b) BLUE MIRROR: reflect primary colour about parent median: count parent with c_primary <= 2*median - threshold (SC: primary F106-F158 only; secondary cut mirrored separately reported as primary-only mirror);
+(c) shuffle x20 seed 20261213 within integer m_ref bins (SC: both colours permuted independently; single-colour shuffle is permutation-invariant = vacuous, recorded as Amendment-style note if used);
+(d) locus percentiles p50/p95/p99/p99.9 of parent primary colour (diagnostic);
+(e) per-subfield reporting throughout (no pooled claim).
+Positive controls (headline): known LPV/Mira/AGB staged loose->parent->box per subfield:
+ (i) SIMBAD box query (01_simbad.py, control object must return): ra 264.5-269.4, dec -31.3..-27.0, otypes Mi*/SR*/C* (+LPV if code exists);
+ (ii) on-disk muse_bulgecross tables (read-only): OGLE-OCVS cls lpv/o3lpv, VSX cls M/SR/SRS/SRA/SRB, VIVACE cls LPV.
+ Recovery denominators reported at each stage incl. bright-tier fraction (sec.2).
+Claim rule (frozen): NEW extreme-AGB candidate only if its subfield real >= mean(-0.15/+0.15 shifted controls)+3sigma Poisson AND real/mean>=1.5 AND pixel pass all filters (sec.5) AND no SIMBAD/OGLE/VSX/VIVACE match <2arcsec AND latent pass. Otherwise scoped limits/no-go draft. Unmatched pixel-passers never promoted on colours alone.
+
+## 5. Frozen pixel verification + latent (04_pixel.py)
+Cap 48 deduped passers (round-robin subfields by sig desc; fewer=all).
+L2 cal ranged cutouts (calcut pattern) in all subfield filters: PASS = peak S/N>=5 within central 7x7, peak within 3px of centre, in EVERY filter, AND no saturated pixel (>=60000 ADU in central 7x7; threshold recorded) in ref filter. Saturation proxy threshold stated in output header.
+Latent check (two parts, both reported): (a) catalogue-level: brightest source within 6px in preceding on-disk exposure on same detector (any filter, by time); PASS(a) if 1.2e-4*flux_back1 (+0.19x back2 where available, catalogue part uses back1 only) <20% of passer ref psf_flux. (b) pixel-level predecessor: L2 cutout at same detector pixel in preceding exposure (ref filter exposure sequence from timeline; fetched where predecessor exp identified) — central 7x7 peak recorded; PASS(b) if predecessor peak S/N<5 or <20% of passer peak above background. latent_pass = PASS(a) AND PASS(b) where (b) fetched, else PASS(a) with (b)=not fetched stated.
+Full predecessor timeline beyond back1 recorded as not checked.
+
+## 6. Disposition, draft, staging (frozen)
+Per deduped passer: nearest SIMBAD box object <2as (known Mira/SR/C*, other), nearest on-disk OGLE/VSX/VIVACE LPV <2as, pixel/latent verdicts (cap subset), Skydex match.py --csv on pixel subset (10as), +60as Dec-shifted SIMBAD control. Draft in skydex/muse_bulgeagb/, limits entry unless sec.4 claim rule passes for a named candidate.
+House credit EXACTLY: discoverer "@pmcao, Anna Cao, Alex Cao"; found_by "@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)"; measured_by "@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products".
+Draft must have claim:, reproduce: files list naming every staged file, images.figure if viewer figure. Stage limits <=95 files/<4MB/<=500KB per file/<=150KB per image; staging script fails if exceeded; planted-bad-file test; offline validator exit 0. View all figures (pixel statistics + on-kurn render check; coordinator views panels).
+Disclosure: step-zero inventory/model colours seen before freeze. No very-red box survivor counted/listed before this freeze.
+
+## Amendment A1 (2026-12-13, after first 03_select run; thresholds/parent/boxes UNCHANGED)
+First 03_select run (killed by agent before any survivor listing beyond aggregate counts) showed box_rows SC 82,876 / SA 3,038,787 / SB 4,934,266 (total 8,311,929 rows) and parent medians SC F106-F158=+3.31, SA F062-F184=+4.80, SB F087-F213=+1.38, i.e. the frozen boxes contain ~88-99% of every parent. Full <1arcsec dedupe of 8.3M rows is not a meaningful deliverable and the frozen pixel cap is 48, so: dedupe/disposition sample = top 20000 box rows by colour significance per subfield, then <1arcsec greedy dedupe (1arcsec spatial hash). Pixel selection (cap 48 round-robin by sig) proceeds from that deduped sample. All counts in the entry distinguish box_rows (full) from the deduped disposition sample. No threshold was changed after seeing counts; the claim rule (sec.4) is evaluated on full box_rows vs full-parent controls as frozen.
+Also: known-LPV staging trees are cached per subfield (implementation only).
+
+## Amendment A2 (2026-12-13, after pixel run; no threshold changed)
+Pixel part (b) predecessor is, for the co-pointed filter sequences (SC trio and the SA/SB pairs on the same detector/pointing minutes apart), usually the same source in the previous filter exposure: e.g. SC latentB peak_snr values equal the f129 pixel SNRs of the same passer. Part (b) therefore cannot separate persistence from the source itself in those sequences and is retained as a recorded diagnostic only; part (a) (1.2e-4 x brightest catalogue predecessor within 6px <20% of passer flux, all filters) is the persistence estimate. Measured: latent A pass 48/48, latent B pass 29/48, combined frozen latent_pass 29/48. Entry reports all three numbers with this interpretation. Pixel pass by subfield SC 12/16, SA 7/16, SB 1/16.
+
+### stepzero_audit.txt
+exposures_1054 rows=942
+date x filt:
+filt        F062  F087  F106  F129  F146  F158  F184  F213
+date                                                      
+2026-09-15     0     8     0     0    60     0     0     0
+2026-09-16     0     4     0     0     0     0     0    12
+2026-09-29     0     0     0     0   154     0     0     0
+2026-09-30     0    30     0     0    56     0     0    30
+2026-10-07    84     0     0     0     0     0    67     0
+2026-10-08     0     0     0     0     0     0    17    84
+2026-10-12     0     0    84    84     0    84     0     0
+2026-10-19    26     0     0     0     0     0     0    28
+2026-10-20     2     0     0     0     0     0    28     0
+filt totals {'F146': 270, 'F213': 154, 'F062': 112, 'F184': 112, 'F129': 84, 'F106': 84, 'F158': 84, 'F087': 42}
+ra_ref 264.880-269.023 dec_ref -30.977--27.337
+cat f062: 954 det-files 53 exposures
+cat f087: 756 det-files 42 exposures
+cat f106: 7 det-files 3 exposures
+  files: r0105404005001001018_0001_wfi01_f106.npz, r0105404005001001018_0001_wfi04_f106.npz, r0105404005001001018_0001_wfi05_f106.npz, r0105404005001001018_0002_wfi04_f106.npz, r0105404005001001018_0002_wfi05_f106.npz, r0105404005001001018_0003_wfi05_f106.npz, r0105404005001001018_0003_wfi08_f106.npz
+cat f129: 7 det-files 3 exposures
+  files: r0105404006001001018_0001_wfi01_f129.npz, r0105404006001001018_0001_wfi04_f129.npz, r0105404006001001018_0001_wfi05_f129.npz, r0105404006001001018_0002_wfi04_f129.npz, r0105404006001001018_0002_wfi05_f129.npz, r0105404006001001018_0003_wfi05_f129.npz, r0105404006001001018_0003_wfi08_f129.npz
+cat f146: 112 det-files 45 exposures
+cat f158: 7 det-files 3 exposures
+  files: r0105404007001001018_0001_wfi01_f158.npz, r0105404007001001018_0001_wfi04_f158.npz, r0105404007001001018_0001_wfi05_f158.npz, r0105404007001001018_0002_wfi04_f158.npz, r0105404007001001018_0002_wfi05_f158.npz, r0105404007001001018_0003_wfi05_f158.npz, r0105404007001001018_0003_wfi08_f158.npz
+cat f184: 954 det-files 53 exposures
+cat f213: 2772 det-files 154 exposures
+pairing f062-f184: 954/954 det pointings <2arcsec; f062 mjd 61320.9-61333.0, f184 mjd 61321.0-61333.0
+pairing f087-f213: 756/756 det pointings <2arcsec; f087 mjd 61299.0-61313.1, f213 mjd 61299.0-61333.0
+
+AGB model colours at Av=0 (Tstar rows, Td=800): 062-184 / 087-213 / 106-158 / 129-158
+ AGB T2200 dust800 fdust0.0 Av0: +4.08 +1.97 +0.92 +0.36
+ AGB T2200 dust800 fdust0.5 Av0: +4.30 +2.41 +1.00 +0.42
+ AGB T2200 dust800 fdust1.0 Av0: +4.48 +2.73 +1.07 +0.48
+ AGB T2200 dust800 fdust3.0 Av0: +5.00 +3.48 +1.33 +0.68
+ AGB T2200 dust800 fdust10.0 Av0: +5.91 +4.57 +1.90 +1.08
+ AGB T2800 dust800 fdust0.0 Av0: +2.49 +0.98 +0.47 +0.15
+ AGB T2800 dust800 fdust0.5 Av0: +2.69 +1.42 +0.53 +0.21
+ AGB T2800 dust800 fdust1.0 Av0: +2.86 +1.74 +0.60 +0.26
+ AGB T2800 dust800 fdust3.0 Av0: +3.35 +2.49 +0.81 +0.44
+ AGB T2800 dust800 fdust10.0 Av0: +4.24 +3.58 +1.34 +0.84
+ AGB T3400 dust800 fdust0.0 Av0: +1.48 +0.36 +0.18 +0.03
+ AGB T3400 dust800 fdust0.5 Av0: +1.67 +0.80 +0.24 +0.08
+ AGB T3400 dust800 fdust1.0 Av0: +1.83 +1.12 +0.30 +0.13
+ AGB T3400 dust800 fdust3.0 Av0: +2.31 +1.87 +0.50 +0.29
+ AGB T3400 dust800 fdust10.0 Av0: +3.18 +2.97 +0.99 +0.68
+ AGB T4000 dust800 fdust0.0 Av0: +0.79 -0.05 -0.01 -0.06
+ AGB T4000 dust800 fdust0.5 Av0: +0.98 +0.39 +0.05 -0.01
+ AGB T4000 dust800 fdust1.0 Av0: +1.13 +0.70 +0.10 +0.04
+ AGB T4000 dust800 fdust3.0 Av0: +1.60 +1.45 +0.28 +0.19
+ AGB T4000 dust800 fdust10.0 Av0: +2.46 +2.55 +0.75 +0.57
+
+AGB ranges by Av (all Tstar/Td/fdust):
+ Av=0 f062-f184: +0.79..+6.29 med +2.59
+ Av=0 f087-f213: -0.05..+4.58 med +1.79
+ Av=0 f106-f158: -0.01..+2.08 med +0.53
+ Av=0 f129-f158: -0.06..+1.08 med +0.24
+ Av=3 f062-f184: +2.51..+8.00 med +4.30
+ Av=3 f087-f213: +0.84..+5.48 med +2.69
+ Av=3 f106-f158: +0.40..+2.48 med +0.94
+ Av=3 f129-f158: +0.11..+1.25 med +0.41
+ Av=6 f062-f184: +4.22..+9.72 med +6.01
+ Av=6 f087-f213: +1.74..+6.37 med +3.59
+ Av=6 f106-f158: +0.80..+2.89 med +1.34
+ Av=6 f129-f158: +0.28..+1.42 med +0.57
+ Av=10 f062-f184: +6.50..+12.00 med +8.29
+ Av=10 f087-f213: +2.94..+7.57 med +4.78
+ Av=10 f106-f158: +1.33..+3.42 med +1.87
+ Av=10 f129-f158: +0.50..+1.64 med +0.80
+ Av=15 f062-f184: +9.36..+14.85 med +11.15
+ Av=15 f087-f213: +4.43..+9.07 med +6.28
+ Av=15 f106-f158: +2.00..+4.09 med +2.54
+ Av=15 f129-f158: +0.78..+1.92 med +1.08
+
+Comparison BB (dust-free stars):
+ BB T3500 Av0: 062-184=+1.35 087-213=+0.28 106-158=+0.15 129-158=+0.01
+ BB T3500 Av3: 062-184=+3.06 087-213=+1.18 106-158=+0.55 129-158=+0.18
+ BB T3500 Av6: 062-184=+4.78 087-213=+2.08 106-158=+0.95 129-158=+0.35
+ BB T3500 Av10: 062-184=+7.06 087-213=+3.27 106-158=+1.49 129-158=+0.57
+ BB T3500 Av15: 062-184=+9.91 087-213=+4.77 106-158=+2.16 129-158=+0.85
+ BB T4500 Av0: 062-184=+0.37 087-213=-0.31 106-158=-0.12 129-158=-0.11
+ BB T4500 Av3: 062-184=+2.08 087-213=+0.59 106-158=+0.28 129-158=+0.06
+ BB T4500 Av6: 062-184=+3.80 087-213=+1.49 106-158=+0.68 129-158=+0.23
+ BB T4500 Av10: 062-184=+6.08 087-213=+2.68 106-158=+1.22 129-158=+0.45
+ BB T4500 Av15: 062-184=+8.93 087-213=+4.18 106-158=+1.89 129-158=+0.73
+ BB T6000 Av0: 062-184=-0.44 087-213=-0.79 106-158=-0.34 129-158=-0.20
+ BB T6000 Av3: 062-184=+1.27 087-213=+0.10 106-158=+0.06 129-158=-0.04
+ BB T6000 Av6: 062-184=+2.99 087-213=+1.00 106-158=+0.46 129-158=+0.13
+ BB T6000 Av10: 062-184=+5.27 087-213=+2.20 106-158=+1.00 129-158=+0.36
+ BB T6000 Av15: 062-184=+8.12 087-213=+3.69 106-158=+1.67 129-158=+0.64
+ BB T9000 Av0: 062-184=-1.18 087-213=-1.23 106-158=-0.54 129-158=-0.29
+ BB T9000 Av3: 062-184=+0.53 087-213=-0.34 106-158=-0.14 129-158=-0.12
+ BB T9000 Av6: 062-184=+2.24 087-213=+0.56 106-158=+0.26 129-158=+0.05
+ BB T9000 Av10: 062-184=+4.52 087-213=+1.76 106-158=+0.80 129-158=+0.27
+ BB T9000 Av15: 062-184=+7.38 087-213=+3.25 106-158=+1.47 129-158=+0.55
+
+EXTINCTION/SATURATION STATEMENT: normal dust-free stars at Av>=6 reach 062-184 of several mag, overlapping dust AGB models; box alone cannot separate interstellar reddening from circumstellar dust. Bright bulge AGB tip (DM~14.5) is expected at m_ref well below 17.5 in these exposures (saturated/unreliable); unsaturated parent 17.5-25 therefore censuses only faint/heavily-obscured/foreground tail — stated limit, bright tier counted diagnostically only.
+
+### control_counts.csv
+subfield,control,n
+SC,shift_-0.30,92075
+SC,shift_-0.15,87728
+SC,shift_+0.15,78097
+SC,shift_+0.30,73808
+SC,real,82876
+SC,parent_n,93992
+SC,loose_n,2.596e+05
+SC,bright_diag_n,50913
+SC,blue_mirror_primary_n,93566
+SC,blue_mirror_both_n,93270
+SC,parent_median_primary,3.3093
+SC,parent_median_secondary,1.4117
+SC,shuffle_mean,74901
+SC,shuffle_sd,26.55
+SA,shift_-0.30,3.0482e+06
+SA,shift_-0.15,3.0447e+06
+SA,shift_+0.15,3.0289e+06
+SA,shift_+0.30,3.0132e+06
+SA,real,3.0388e+06
+SA,parent_n,3.0583e+06
+SA,loose_n,1.0922e+07
+SA,bright_diag_n,5.4664e+06
+SA,parent_median_primary,4.7967
+SA,blue_mirror_primary_n,3.0583e+06
+SA,shuffle_mean_vacuous_equals_real,3.0388e+06
+SB,shift_-0.30,5.9855e+06
+SB,shift_-0.15,5.4923e+06
+SB,shift_+0.15,4.345e+06
+SB,shift_+0.30,3.7752e+06
+SB,real,4.9343e+06
+SB,parent_n,7.0068e+06
+SB,loose_n,1.8828e+07
+SB,bright_diag_n,8.9744e+06
+SB,parent_median_primary,1.3753
+SB,blue_mirror_primary_n,4.6781e+06
+SB,shuffle_mean_vacuous_equals_real,4.9343e+06
+
+### recovery_counts.csv
+subfield,source,n_in_sample,n_matched_loose,n_in_parent,n_pass_box,n_bright_diag_matched,med_c_primary_loose,med_m_ref_loose
+SA,OGLE_OCVS_LPV,63518,247,2,2,244,7.4628,14.249
+SA,SIMBAD_MiSR_C,6410,575,32,31,488,8.0285,14.636
+SA,VIVACE_LPV,26810,2093,409,395,996,4.5067,17.586
+SA,VSX_MSR,33381,209,5,4,182,11.319,13.299
+SB,OGLE_OCVS_LPV,63518,14690,171,159,14410,2.4331,14.566
+SB,SIMBAD_MiSR_C,6410,623,11,10,589,4.3417,15.447
+SB,VIVACE_LPV,26810,1154,143,129,640,5.3751,17.255
+SB,VSX_MSR,33381,12112,149,143,11877,2.6848,14.677
+SC,OGLE_OCVS_LPV,63518,0,0,0,0,,
+SC,SIMBAD_MiSR_C,6410,34,1,1,29,6.2327,15.24
+SC,VIVACE_LPV,26810,654,87,80,434,5.5267,16.823
+SC,VSX_MSR,33381,3,0,0,3,6.923,14.491
+
+### locus_percentiles.csv
+subfield,n_parent,p50,p95,p99,p999,p9999
+SC,93992,3.3093,5.1443,5.6032,6.0955,6.2746
+SA,3058294,4.7967,6.058,6.4418,6.6991,6.8194
+SB,7006804,1.3753,3.2623,4.4603,5.9299,6.4867
+
+### known_checks.csv
+control,n
+simbad_lt2as_real,14
+simbad_lt2as_decplus60as,20
+lpv_lt2as_real,315
+lpv_lt2as_decplus60as,240
+skydex_match_lines_lt10as_pixel_subset,0
+
+### select_summary.json
+{
+ "SC": {
+  "loose": 259603,
+  "parent": 93992,
+  "box_rows": 82876,
+  "bright_diag": 50913
+ },
+ "SA": {
+  "loose": 10921916,
+  "parent": 3058294,
+  "box_rows": 3038787,
+  "bright_diag": 5466364
+ },
+ "SB": {
+  "loose": 18828022,
+  "parent": 7006804,
+  "box_rows": 4934266,
+  "bright_diag": 8974426
+ },
+ "passers_deduped": 36053
+}
+
+### known_matched_staged.csv (in-parent rows only, 1010; full staged table rebuildable by 03_select.py)
+subfield,source,cat_id,cls,ra,dec,sep_as,matched_loose,in_parent,pass_box,bright_diag,m_ref,c_primary
+SC,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira  716,Mi*,266.83,-28.869,0.7775,True,True,True,False,20.337,2.4808
+SA,SIMBAD_MiSR_C,OGLE BLG-LPV-247660,Mi*,265.59,-28.554,0.99577,True,True,True,False,18.211,5.6221
+SA,SIMBAD_MiSR_C,OGLE BLG-LPV-248457,Mi*,265.93,-27.287,0.8158,True,True,True,False,17.515,6.6343
+SA,SIMBAD_MiSR_C,[GMC2001] 17-57,Mi*,266.35,-28.943,0.88149,True,True,True,False,18.726,2.3679
+SA,SIMBAD_MiSR_C,[GMC2001] 18-22,Mi*,266.3,-28.857,0.75815,True,True,False,False,19.74,1.4679
+SA,SIMBAD_MiSR_C,2MASS J17454766-2901510,Mi*,266.45,-29.031,0.93085,True,True,True,False,17.506,2.5523
+SA,SIMBAD_MiSR_C,[RMB2008] G001.1156+00.2371,Mi*,266.83,-27.86,0.78993,True,True,True,False,19.068,3.3298
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira  352,Mi*,266.72,-27.484,0.92427,True,True,True,False,19.255,2.0801
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira  370,Mi*,267.13,-28.133,0.75209,True,True,True,False,17.739,6.331
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira  386,Mi*,267.08,-28.366,0.71559,True,True,True,False,19.03,3.3746
+SA,SIMBAD_MiSR_C,[FPF2021] 60  1 1,Mi*,267.29,-27.715,0.70473,True,True,True,False,17.765,5.0622
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1104,Mi*,267.08,-28.1,0.69103,True,True,True,False,18.102,4.3543
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1253,Mi*,267.24,-27.976,0.98619,True,True,True,False,18.373,4.0372
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1278,Mi*,265.45,-29.941,0.34808,True,True,True,False,17.501,5.3555
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1304,Mi*,266.56,-28.592,0.76269,True,True,True,False,19.273,3.0518
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1312,Mi*,266.65,-28.577,0.44861,True,True,True,False,18.399,3.5034
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1368,Mi*,267.06,-27.956,0.95888,True,True,True,False,18.835,4.9158
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1393,Mi*,267.49,-27.844,0.3937,True,True,True,False,18.191,3.9841
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1402,Mi*,266.21,-29.2,0.97326,True,True,True,False,19.644,3.9184
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1578,Mi*,266.96,-27.986,0.2886,True,True,True,False,19.24,3.1841
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1590,Mi*,266.77,-28.427,0.98719,True,True,True,False,18.743,3.4111
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1629,Mi*,266.24,-29.218,0.56659,True,True,True,False,18.913,4.965
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1659,Mi*,266.7,-28.552,0.71765,True,True,True,False,17.542,5.5384
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira  185,Mi*,266.43,-28.476,0.70701,True,True,True,False,18.472,5.0893
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira  279,Mi*,266.93,-28.344,0.89663,True,True,True,False,18.265,3.3035
+SA,SIMBAD_MiSR_C,DENIS J174141.0-281846,Mi*,265.42,-28.313,0.3697,True,True,True,False,18.176,5.1675
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira  614,Mi*,266.43,-28.934,0.78442,True,True,True,False,19.223,2.9035
+SA,SIMBAD_MiSR_C,SSTGC 438165,Mi*,266.28,-29.079,0.79833,True,True,True,False,19.279,2.927
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira  816,Mi*,265.7,-29.883,0.7559,True,True,True,False,18.053,3.4471
+SA,SIMBAD_MiSR_C,2MASS J17453740-2911368,Mi*,266.41,-29.194,0.45975,True,True,True,False,19.564,3.3263
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1131,Mi*,265.78,-29.992,0.62492,True,True,True,False,18.575,4.6529
+SA,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1163,Mi*,266.63,-28.985,0.5327,True,True,True,False,18.261,3.35
+SA,SIMBAD_MiSR_C,[WHM98] 103-7,Mi*,266.52,-28.733,0.34427,True,True,True,False,19.319,2.2945
+SB,SIMBAD_MiSR_C,OGLE BLG-LPV-254247,Mi*,268.78,-28.824,0.94937,True,True,True,False,17.984,1.543
+SB,SIMBAD_MiSR_C,OGLE BLG-LPV-107555,Mi*,268.51,-29.134,0.83708,True,True,True,False,17.523,1.4654
+SB,SIMBAD_MiSR_C,IRAS 17472-2957,Mi*,267.61,-29.967,0.88122,True,True,True,False,19.166,2.0033
+SB,SIMBAD_MiSR_C,IRAS 17488-2832,Mi*,268,-28.553,0.53944,True,True,True,False,18.339,2.9097
+SB,SIMBAD_MiSR_C,[GMC2001] 19-660,Mi*,266.34,-29.11,0.54676,True,True,True,False,17.715,4.911
+SB,SIMBAD_MiSR_C,2MASS J17454766-2901510,Mi*,266.45,-29.031,0.86745,True,True,False,False,18.999,0.035502
+SB,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1569,Mi*,266.6,-28.853,0.35459,True,True,True,False,17.535,6.4784
+SB,SIMBAD_MiSR_C,[MKN2009] 354,Mi*,266.34,-29.014,0.8002,True,True,True,False,18.046,4.1607
+SB,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1751,Mi*,266.7,-29.026,0.57689,True,True,True,False,17.555,5.5282
+SB,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira  577,Mi*,266.75,-29.117,0.8249,True,True,True,False,18.485,1.4201
+SB,SIMBAD_MiSR_C,[SMK2022] VIRAC2 Mira 1163,Mi*,266.63,-28.985,0.52429,True,True,True,False,18.266,1.6828
+SA,OGLE_OCVS_LPV,OGLE-BLG-LPV-246177,lpv,265.01,-28.784,0.96153,True,True,True,False,18.334,5.9599
+SA,OGLE_OCVS_LPV,OGLE-BLG-LPV-248457,lpv,265.93,-27.287,0.90359,True,True,True,False,17.515,6.6343
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-063225,lpv,267.61,-29.967,0.93525,True,True,True,False,18.186,1.7351
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-107555,lpv,268.51,-29.134,0.80912,True,True,True,False,17.523,1.4654
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-251362,lpv,267.28,-29.674,0.95492,True,True,True,False,17.632,3.9699
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-253169,lpv,268.19,-28.548,0.7592,True,True,True,False,17.947,3.163
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-048134,o3lpv,267.23,-29.994,0.9481,True,True,True,False,17.797,4.0329
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-049116,o3lpv,267.26,-29.831,0.66436,True,True,True,False,17.858,3.2739
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-049142,o3lpv,267.26,-29.824,0.77245,True,True,True,False,17.608,2.9318
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-051110,o3lpv,267.32,-29.865,0.82415,True,True,True,False,17.916,2.3991
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-051406,o3lpv,267.33,-29.834,0.74647,True,True,True,False,17.729,3.3822
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-051966,o3lpv,267.34,-29.941,0.55486,True,True,True,False,17.664,3.6213
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-052137,o3lpv,267.34,-29.883,0.80436,True,True,True,False,18.344,3.1542
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-052521,o3lpv,267.35,-29.852,0.81718,True,True,True,False,17.784,1.7993
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-052631,o3lpv,267.36,-30.094,0.58887,True,True,True,False,17.883,3.9487
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-052774,o3lpv,267.36,-30.056,0.95862,True,True,True,False,18.534,2.7839
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-052859,o3lpv,267.36,-29.939,0.65143,True,True,True,False,17.569,3.9424
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-053095,o3lpv,267.37,-30.088,0.78037,True,True,True,False,18.035,2.3768
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-053112,o3lpv,267.37,-29.983,0.50929,True,True,False,False,18.304,0.52079
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-053295,o3lpv,267.38,-29.948,0.45121,True,True,True,False,17.508,3.4393
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-053664,o3lpv,267.39,-29.953,0.84115,True,True,True,False,17.745,2.6424
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-053901,o3lpv,267.39,-29.874,0.94551,True,True,True,False,17.733,1.8143
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-053922,o3lpv,267.39,-29.868,0.6148,True,True,True,False,17.659,2.6036
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-054164,o3lpv,267.4,-29.924,0.96778,True,True,True,False,17.503,2.356
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-054242,o3lpv,267.4,-29.621,0.9003,True,True,True,False,17.864,3.0417
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-054275,o3lpv,267.4,-29.819,0.89097,True,True,True,False,17.841,1.1807
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-054334,o3lpv,267.4,-29.636,0.44303,True,True,True,False,17.811,3.8984
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-054373,o3lpv,267.41,-30.01,0.76237,True,True,True,False,18.006,2.6371
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-054845,o3lpv,267.42,-29.452,0.99516,True,True,True,False,17.686,1.6716
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-055271,o3lpv,267.43,-30.022,0.87188,True,True,True,False,17.826,3.6539
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-055604,o3lpv,267.44,-30.102,0.63089,True,True,True,False,17.517,3.9742
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-056511,o3lpv,267.46,-30.035,0.67915,True,True,True,False,17.893,2.9556
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-056758,o3lpv,267.46,-30.109,0.86202,True,True,True,False,17.861,2.7426
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-056782,o3lpv,267.46,-29.594,0.8866,True,True,True,False,17.778,3.8251
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-056831,o3lpv,267.46,-29.372,0.85585,True,True,True,False,17.578,4.1487
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-056894,o3lpv,267.47,-29.754,0.95738,True,True,True,False,17.828,3.1686
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-057017,o3lpv,267.47,-29.472,0.63118,True,True,True,False,17.97,3.497
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-057071,o3lpv,267.47,-30.152,0.64061,True,True,True,False,17.627,2.2336
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-057385,o3lpv,267.48,-30.033,0.65686,True,True,True,False,18.557,2.7844
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-057397,o3lpv,267.48,-29.938,0.79292,True,True,True,False,18.459,2.8054
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-057427,o3lpv,267.48,-29.678,0.5738,True,True,True,False,17.731,2.6063
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-057590,o3lpv,267.48,-30.024,0.55509,True,True,True,False,17.573,4.5993
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-057697,o3lpv,267.48,-30.069,0.92358,True,True,True,False,18.041,2.8458
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-057860,o3lpv,267.49,-29.562,0.58775,True,True,True,False,17.602,3.5544
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-057953,o3lpv,267.49,-30.12,0.38731,True,True,True,False,17.742,2.9596
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-057978,o3lpv,267.49,-29.78,0.3323,True,True,True,False,18.078,3.7248
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-058310,o3lpv,267.5,-29.96,0.49711,True,True,True,False,17.739,3.247
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-058410,o3lpv,267.5,-29.823,0.75487,True,True,True,False,17.865,3.1895
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-058919,o3lpv,267.51,-29.509,0.64754,True,True,True,False,17.634,3.5972
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-059346,o3lpv,267.52,-29.815,0.89325,True,True,True,False,18.263,2.6524
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-059381,o3lpv,267.52,-29.562,0.35,True,True,True,False,17.512,2.8056
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-060057,o3lpv,267.54,-29.906,0.84069,True,True,False,False,17.566,-0.57596
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-060072,o3lpv,267.54,-30.179,0.78381,True,True,True,False,17.755,3.4464
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-060119,o3lpv,267.54,-30.006,0.90746,True,True,True,False,18.058,1.1715
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-060376,o3lpv,267.55,-29.913,0.54357,True,True,True,False,18.455,2.7531
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-061076,o3lpv,267.56,-29.534,0.73508,True,True,True,False,17.518,1.1509
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-061293,o3lpv,267.57,-30.105,0.80992,True,True,True,False,18.101,1.4813
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-061310,o3lpv,267.57,-29.66,0.51393,True,True,True,False,17.558,3.5929
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-061521,o3lpv,267.57,-29.848,0.76081,True,True,True,False,18.009,2.7083
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-061948,o3lpv,267.58,-29.47,0.81942,True,True,True,False,17.504,3.3386
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-062032,o3lpv,267.59,-30.101,0.7889,True,True,True,False,18.216,3.3682
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-062089,o3lpv,267.59,-30.102,0.99023,True,True,True,False,18.068,1.3679
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-062498,o3lpv,267.6,-29.498,0.96458,True,True,True,False,17.524,1.9351
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-062590,o3lpv,267.6,-29.976,0.85614,True,True,True,False,17.895,2.5641
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-062629,o3lpv,267.6,-29.863,0.69525,True,True,True,False,17.744,1.395
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-062974,o3lpv,267.61,-30.203,0.73119,True,True,True,False,17.958,2.5875
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-063155,o3lpv,267.61,-29.677,0.58218,True,True,True,False,17.637,3.4001
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-063225,o3lpv,267.61,-29.967,0.93525,True,True,True,False,18.186,1.7351
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-063509,o3lpv,267.62,-29.185,0.8746,True,True,True,False,17.821,3.4208
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-063721,o3lpv,267.63,-30.215,0.77821,True,True,True,False,17.847,2.8478
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-064119,o3lpv,267.63,-29.637,0.5054,True,True,True,False,17.557,2.976
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-064340,o3lpv,267.64,-29.841,0.87033,True,True,True,False,17.759,3.2672
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-064647,o3lpv,267.65,-29.806,0.51664,True,True,False,False,18.072,0.9211
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-064865,o3lpv,267.65,-29.818,0.76203,True,True,True,False,17.771,2.6659
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-065030,o3lpv,267.65,-30.217,0.59459,True,True,True,False,18.138,2.859
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-065349,o3lpv,267.66,-29.495,0.65462,True,True,True,False,17.886,1.9329
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-066023,o3lpv,267.68,-29.171,0.81514,True,True,True,False,18.96,3.3339
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-066525,o3lpv,267.69,-30.025,0.99748,True,True,True,False,17.704,2.5434
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-066538,o3lpv,267.69,-29.948,0.50967,True,True,True,False,17.529,3.5692
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-066607,o3lpv,267.69,-29.738,0.62286,True,True,True,False,17.853,2.4352
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-066693,o3lpv,267.69,-29.396,0.57314,True,True,True,False,17.583,4.0284
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-067154,o3lpv,267.7,-30.175,0.85693,True,True,True,False,17.558,1.2857
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-067186,o3lpv,267.7,-30.022,0.61268,True,True,False,False,17.518,0.21066
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-067264,o3lpv,267.71,-30.14,0.911,True,True,True,False,17.691,1.4802
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-067281,o3lpv,267.71,-30.182,0.67301,True,True,True,False,18.361,1.7309
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-067505,o3lpv,267.71,-30.203,0.7499,True,True,True,False,17.761,1.91
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-067559,o3lpv,267.71,-30.114,0.81836,True,True,True,False,17.504,3.6513
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-067836,o3lpv,267.72,-30.07,0.76346,True,True,True,False,17.987,1.94
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-068575,o3lpv,267.74,-29.65,0.72575,True,True,True,False,17.7,3.1846
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-068784,o3lpv,267.74,-30.269,0.78094,True,True,True,False,18.127,1.9579
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-068959,o3lpv,267.75,-29.396,0.67962,True,True,True,False,17.763,2.0675
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-069335,o3lpv,267.76,-29.456,0.8775,True,True,True,False,18.168,2.8483
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-069394,o3lpv,267.76,-30.133,0.75012,True,True,True,False,17.524,2.6676
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-069749,o3lpv,267.77,-29.426,0.66883,True,True,True,False,17.78,1.9795
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-070059,o3lpv,267.77,-29.624,0.65934,True,True,True,False,17.533,1.9275
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-070071,o3lpv,267.78,-30.367,0.91392,True,True,True,False,18.46,1.8512
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-070229,o3lpv,267.78,-29.607,0.53661,True,True,True,False,17.946,2.6748
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-070487,o3lpv,267.78,-29.271,0.54037,True,True,True,False,18.043,3.1863
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-071024,o3lpv,267.8,-29.18,0.86236,True,True,True,False,18.03,4.2308
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-071071,o3lpv,267.8,-29.286,0.32041,True,True,True,False,17.655,3.4248
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-071244,o3lpv,267.8,-29.811,0.55899,True,True,True,False,17.531,3.1355
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-071504,o3lpv,267.81,-29.444,0.8359,True,True,True,False,17.513,3.7253
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-071904,o3lpv,267.82,-29.302,0.85532,True,True,True,False,17.644,2.9199
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-072188,o3lpv,267.83,-29.895,0.48588,True,True,True,False,18.302,2.5815
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-072350,o3lpv,267.83,-30.04,0.63194,True,True,True,False,17.842,1.8436
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-072862,o3lpv,267.84,-29.652,0.92998,True,True,True,False,17.664,2.5672
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-072950,o3lpv,267.84,-30.22,0.8391,True,True,True,False,17.73,2.7847
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-073596,o3lpv,267.86,-29.503,0.97902,True,True,True,False,18.117,3.2731
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-074376,o3lpv,267.87,-29.139,0.8249,True,True,True,False,17.999,3.2935
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-074460,o3lpv,267.87,-29.94,0.60557,True,True,True,False,17.569,1.8786
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-075398,o3lpv,267.89,-30.279,0.99745,True,True,True,False,18.263,2.103
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-075436,o3lpv,267.89,-29.299,0.90391,True,True,True,False,18.483,2.4648
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-075502,o3lpv,267.89,-29.331,0.77671,True,True,True,False,17.513,3.0901
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-076005,o3lpv,267.9,-29.238,0.53096,True,True,True,False,17.599,3.8982
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-077145,o3lpv,267.93,-30.036,0.98441,True,True,True,False,17.584,1.641
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-077255,o3lpv,267.93,-29.946,0.98267,True,True,True,False,18.185,1.6173
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-077489,o3lpv,267.93,-29.407,0.97519,True,True,True,False,18.097,3.3014
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-077634,o3lpv,267.94,-29.738,0.93004,True,True,True,False,18.114,2.0141
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-077691,o3lpv,267.94,-29.467,0.72358,True,True,True,False,17.594,2.6843
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-077725,o3lpv,267.94,-29.527,0.72275,True,True,True,False,17.632,1.8576
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-078230,o3lpv,267.95,-30.033,0.82249,True,True,True,False,17.508,1.7367
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-079410,o3lpv,267.97,-29.748,0.98495,True,True,True,False,17.517,1.2397
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-079427,o3lpv,267.97,-29.926,0.52737,True,True,True,False,17.588,2.3115
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-079637,o3lpv,267.98,-30.108,0.79376,True,True,True,False,18.023,1.9845
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-079755,o3lpv,267.98,-29.435,0.99787,True,True,True,False,17.726,1.9922
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-080015,o3lpv,267.98,-29.692,0.86754,True,True,False,False,18.666,0.079983
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-082127,o3lpv,268.02,-29.62,0.75084,True,True,False,False,17.529,0.96386
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-082177,o3lpv,268.02,-29.823,0.95215,True,True,True,False,18.111,2.4048
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-083531,o3lpv,268.05,-29.104,0.1074,True,True,False,False,19.346,0.50196
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-083996,o3lpv,268.06,-29.95,0.68719,True,True,True,False,17.503,3.2372
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-085120,o3lpv,268.08,-29.148,0.79305,True,True,True,False,17.682,2.4945
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-085900,o3lpv,268.09,-29.822,0.91014,True,True,True,False,17.731,1.9262
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-086417,o3lpv,268.1,-29.367,0.026431,True,True,True,False,17.505,2.5012
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-086530,o3lpv,268.1,-29.47,0.83599,True,True,True,False,17.957,1.9215
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-087108,o3lpv,268.11,-29.688,0.91249,True,True,True,False,17.789,1.9763
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-087242,o3lpv,268.12,-29.049,0.96017,True,True,True,False,17.576,1.1521
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-087792,o3lpv,268.13,-29.387,0.90051,True,True,True,False,17.981,2.2339
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-088080,o3lpv,268.13,-29.747,0.64873,True,True,True,False,17.521,1.6209
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-088609,o3lpv,268.14,-29.006,0.67971,True,True,True,False,17.897,2.0717
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-088654,o3lpv,268.14,-29.501,0.95819,True,True,True,False,17.652,1.9195
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-088828,o3lpv,268.14,-29.905,0.94193,True,True,False,False,17.634,0.29034
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-088904,o3lpv,268.14,-29.821,0.86416,True,True,True,False,17.955,1.6481
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-089398,o3lpv,268.15,-29.567,0.77372,True,True,False,False,17.625,0.96926
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-089902,o3lpv,268.16,-29.433,0.96275,True,True,True,False,18.293,2.1022
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-090260,o3lpv,268.17,-29.628,0.70251,True,True,True,False,18.36,1.6092
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-090302,o3lpv,268.17,-28.962,0.54782,True,True,True,False,17.587,2.8442
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-090963,o3lpv,268.18,-29.765,0.4624,True,True,True,False,17.56,2.4521
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-091133,o3lpv,268.19,-29.071,0.80801,True,True,True,False,17.721,1.8624
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-091428,o3lpv,268.19,-29.147,0.57233,True,True,False,False,17.76,0.67213
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-091648,o3lpv,268.2,-29.018,0.60286,True,True,True,False,17.642,2.0098
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-092046,o3lpv,268.21,-29.515,0.69945,True,True,True,False,17.895,1.3591
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-092599,o3lpv,268.22,-29.08,0.92684,True,True,True,False,17.511,1.7907
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-093608,o3lpv,268.23,-29.773,0.99466,True,True,True,False,18.17,1.1222
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-093722,o3lpv,268.24,-29.112,0.85545,True,True,True,False,18.172,1.3457
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-095023,o3lpv,268.26,-29.24,0.91746,True,True,True,False,17.737,1.0482
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-095812,o3lpv,268.28,-29.621,0.79833,True,True,True,False,17.919,1.3394
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-096622,o3lpv,268.29,-28.95,0.64628,True,True,False,False,18.649,0.90517
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-098287,o3lpv,268.32,-29.073,0.61068,True,True,True,False,18.151,1.3489
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-098355,o3lpv,268.32,-29.27,0.76528,True,True,True,False,17.579,1.725
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-098607,o3lpv,268.33,-29.32,0.68829,True,True,True,False,18.128,1.6783
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-099544,o3lpv,268.35,-29.312,0.76463,True,True,True,False,17.538,1.8335
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-099858,o3lpv,268.35,-29.148,0.97211,True,True,True,False,17.67,1.6724
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-101019,o3lpv,268.37,-29.156,0.92591,True,True,True,False,17.743,1.5004
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-101035,o3lpv,268.37,-29.539,0.83654,True,True,True,False,17.574,1.5109
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-102178,o3lpv,268.4,-29.185,0.95276,True,True,True,False,18.134,1.5562
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-103011,o3lpv,268.42,-28.937,0.97483,True,True,True,False,17.734,2.217
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-105388,o3lpv,268.47,-29.314,0.31996,True,True,True,False,17.935,2.0916
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-106622,o3lpv,268.49,-29.4,0.55193,True,True,True,False,17.672,2.2168
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-107555,o3lpv,268.51,-29.134,0.80912,True,True,True,False,17.523,1.4654
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-111316,o3lpv,268.6,-28.966,0.8766,True,True,False,False,17.965,0.84146
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-114593,o3lpv,268.68,-28.974,0.91286,True,True,True,False,18.393,1.5955
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-117208,o3lpv,268.74,-29.02,0.59102,True,True,True,False,17.876,1.4509
+SB,OGLE_OCVS_LPV,OGLE-BLG-LPV-117250,o3lpv,268.74,-29.043,0.34604,True,True,True,False,17.681,3.0966
+SA,VSX_MSR,22982,M,265.94,-29.262,0.9669,True,True,True,False,18.017,5.4947
+SA,VSX_MSR,32472,M,266.25,-28.951,0.70555,True,True,True,False,18.144,5.8369
+SA,VSX_MSR,32508,M,266.3,-28.857,0.773,True,True,False,False,19.74,1.4679
+SA,VSX_MSR,32547,M,266.35,-28.943,0.8916,True,True,True,False,18.726,2.3679
+SA,VSX_MSR,32242,M,266.52,-28.733,0.34478,True,True,True,False,19.319,2.2945
+SB,VSX_MSR,32542,M,266.34,-29.11,0.603,True,True,True,False,17.715,4.911
+SB,VSX_MSR,867295,SR,267.42,-29.452,0.98658,True,True,True,False,17.686,1.6716
+SB,VSX_MSR,9276474,SR,267.21,-29.977,0.65505,True,True,True,False,17.801,4.359
+SB,VSX_MSR,331117,SR,267.23,-29.994,0.94218,True,True,True,False,17.797,4.0329
+SB,VSX_MSR,927725,SRS,267.25,-29.86,0.98154,True,True,True,False,18.185,2.8753
+SB,VSX_MSR,950160,SRS,267.26,-29.831,0.67329,True,True,True,False,17.858,3.2739
+SB,VSX_MSR,331303,SR,267.26,-29.824,0.77706,True,True,True,False,17.608,2.9318
+SB,VSX_MSR,909234,SRS,267.32,-29.865,0.80291,True,True,True,False,17.916,2.3991
+SB,VSX_MSR,331780,SR,267.34,-29.941,0.55415,True,True,True,False,17.664,3.6213
+SB,VSX_MSR,948860,SRS,267.35,-29.852,0.8026,True,True,True,False,17.784,1.7993
+SB,VSX_MSR,331898,SR,267.36,-30.094,0.59095,True,True,True,False,17.883,3.9487
+SB,VSX_MSR,931532,SRS,267.36,-30.056,0.95564,True,True,True,False,18.534,2.7839
+SB,VSX_MSR,331946,SR,267.36,-29.939,0.63515,True,True,True,False,17.569,3.9424
+SB,VSX_MSR,908936,SRS,267.37,-30.088,0.76807,True,True,True,False,18.035,2.3768
+SB,VSX_MSR,852873,SR,267.38,-29.948,0.44158,True,True,True,False,17.508,3.4393
+SB,VSX_MSR,866327,SR,267.39,-29.953,0.83284,True,True,True,False,17.745,2.6424
+SB,VSX_MSR,878198,SR,267.39,-29.874,0.92996,True,True,True,False,17.733,1.8143
+SB,VSX_MSR,972958,SRS,267.39,-29.868,0.62726,True,True,True,False,17.659,2.6036
+SB,VSX_MSR,942532,SRS,267.4,-29.924,0.93304,True,True,True,False,17.503,2.356
+SB,VSX_MSR,852850,SR,267.4,-29.621,0.90531,True,True,True,False,17.864,3.0417
+SB,VSX_MSR,332192,SR,267.4,-29.819,0.90437,True,True,True,False,17.841,1.1807
+SB,VSX_MSR,918551,SRS,267.4,-29.636,0.43935,True,True,True,False,17.811,3.8984
+SB,VSX_MSR,912452,SRS,267.41,-30.01,0.74986,True,True,True,False,18.006,2.6371
+SB,VSX_MSR,977183,SRS,267.43,-30.022,0.87854,True,True,True,False,17.826,3.6539
+SB,VSX_MSR,903936,SR,267.44,-30.102,0.63011,True,True,True,False,17.517,3.9742
+SB,VSX_MSR,939091,SRS,267.46,-30.035,0.67427,True,True,True,False,17.893,2.9556
+SB,VSX_MSR,903593,SR,267.46,-30.109,0.84564,True,True,True,False,17.861,2.7426
+SB,VSX_MSR,332577,SR,267.46,-29.594,0.90288,True,True,True,False,17.778,3.8251
+SB,VSX_MSR,863253,SR,267.47,-29.754,0.93943,True,True,True,False,17.828,3.1686
+SB,VSX_MSR,952557,SRS,267.47,-30.104,0.67328,True,True,True,False,18.141,2.8079
+SB,VSX_MSR,880534,SR,267.47,-29.472,0.63947,True,True,True,False,17.97,3.497
+SB,VSX_MSR,983218,SRS,267.47,-29.933,0.44287,True,True,True,False,17.519,2.7788
+SB,VSX_MSR,915998,SRS,267.48,-30.033,0.66461,True,True,True,False,18.557,2.7844
+SB,VSX_MSR,940683,SRS,267.48,-29.938,0.77878,True,True,True,False,18.459,2.8054
+SB,VSX_MSR,952065,SRS,267.48,-29.678,0.59154,True,True,True,False,17.731,2.6063
+SB,VSX_MSR,332695,SR,267.48,-30.024,0.53922,True,True,True,False,17.573,4.5993
+SB,VSX_MSR,882054,SR,267.48,-30.069,0.92299,True,True,True,False,18.041,2.8458
+SB,VSX_MSR,332731,SR,267.49,-29.562,0.5793,True,True,True,False,17.602,3.5544
+SB,VSX_MSR,876828,SR,267.49,-29.78,0.32674,True,True,True,False,18.078,3.7248
+SB,VSX_MSR,880456,SR,267.5,-29.96,0.50629,True,True,True,False,17.739,3.247
+SB,VSX_MSR,962238,SRS,267.5,-29.823,0.68994,True,True,True,False,17.865,3.1895
+SB,VSX_MSR,930487,SRS,267.51,-29.509,0.62179,True,True,True,False,17.634,3.5972
+SB,VSX_MSR,912559,SRS,267.52,-29.562,0.37009,True,True,True,False,17.512,2.8056
+SB,VSX_MSR,333054,SR,267.54,-29.906,0.8341,True,True,False,False,17.566,-0.57596
+SB,VSX_MSR,845172,SR,267.54,-30.179,0.77621,True,True,True,False,17.755,3.4464
+SB,VSX_MSR,921712,SRS,267.54,-30.006,0.89989,True,True,True,False,18.058,1.1715
+SB,VSX_MSR,333229,SR,267.56,-29.534,0.71184,True,True,True,False,17.518,1.1509
+SB,VSX_MSR,865061,SR,267.57,-30.105,0.79484,True,True,True,False,18.101,1.4813
+SB,VSX_MSR,925508,SRS,267.57,-29.66,0.52084,True,True,True,False,17.558,3.5929
+SB,VSX_MSR,853558,SR,267.57,-29.848,0.74654,True,True,True,False,18.009,2.7083
+SB,VSX_MSR,333352,SR,267.58,-29.47,0.80895,True,True,True,False,17.504,3.3386
+SB,VSX_MSR,873642,SR,267.59,-30.101,0.79509,True,True,True,False,18.217,3.351
+SB,VSX_MSR,857471,SR,267.59,-30.102,0.99579,True,True,True,False,18.068,1.3679
+SB,VSX_MSR,333449,SR,267.6,-29.498,0.97237,True,True,True,False,17.524,1.9351
+SB,VSX_MSR,874999,SR,267.6,-29.976,0.86566,True,True,True,False,17.895,2.5641
+SB,VSX_MSR,948425,SRS,267.6,-29.863,0.70067,True,True,True,False,17.744,1.395
+SB,VSX_MSR,941531,SRS,267.61,-30.203,0.73204,True,True,True,False,17.958,2.5875
+SB,VSX_MSR,333558,SR,267.61,-29.677,0.57739,True,True,True,False,17.637,3.4001
+SB,VSX_MSR,134223,M,267.61,-29.967,0.9495,True,True,True,False,18.186,1.7351
+SB,VSX_MSR,333627,SR,267.63,-30.215,0.79123,True,True,True,False,17.847,2.8478
+SB,VSX_MSR,333690,SR,267.63,-29.637,0.49241,True,True,True,False,17.557,2.976
+SB,VSX_MSR,886999,SR,267.64,-29.841,0.90902,True,True,True,False,17.759,3.2672
+SB,VSX_MSR,918603,SRS,267.65,-29.818,0.79328,True,True,True,False,17.771,2.6659
+SB,VSX_MSR,921831,SRS,267.65,-30.217,0.6054,True,True,True,False,18.138,2.859
+SB,VSX_MSR,900449,SR,267.69,-29.948,0.51705,True,True,True,False,17.529,3.5692
+SB,VSX_MSR,958538,SRS,267.69,-29.738,0.5978,True,True,True,False,17.853,2.4352
+SB,VSX_MSR,876708,SR,267.69,-29.396,0.60419,True,True,True,False,17.583,4.0284
+SB,VSX_MSR,977561,SRS,267.7,-30.175,0.85213,True,True,True,False,17.558,1.2857
+SB,VSX_MSR,969326,SRS,267.7,-30.022,0.6059,True,True,False,False,17.518,0.21066
+SB,VSX_MSR,914200,SRS,267.71,-30.182,0.66559,True,True,True,False,18.361,1.7309
+SB,VSX_MSR,903388,SR,267.71,-30.203,0.77102,True,True,True,False,17.761,1.91
+SB,VSX_MSR,907843,SRS,267.71,-30.114,0.82262,True,True,True,False,17.504,3.6513
+SB,VSX_MSR,932240,SRS,267.72,-30.07,0.77521,True,True,True,False,17.987,1.94
+SB,VSX_MSR,334372,SR,267.74,-29.65,0.72731,True,True,True,False,17.7,3.1846
+SB,VSX_MSR,940429,SRS,267.74,-30.269,0.78587,True,True,True,False,18.127,1.9579
+SB,VSX_MSR,334441,SR,267.75,-30.002,0.9951,True,True,True,False,17.556,2.9826
+SB,VSX_MSR,923499,SRS,267.76,-29.456,0.86779,True,True,True,False,18.168,2.8483
+SB,VSX_MSR,857441,SR,267.76,-30.133,0.75913,True,True,True,False,17.524,2.6676
+SB,VSX_MSR,935326,SRS,267.77,-29.426,0.63301,True,True,True,False,17.78,1.9795
+SB,VSX_MSR,869930,SR,267.77,-29.624,0.65562,True,True,True,False,17.533,1.9275
+SB,VSX_MSR,884170,SR,267.78,-29.607,0.52461,True,True,True,False,17.946,2.6748
+SB,VSX_MSR,939500,SRS,267.8,-29.811,0.61595,True,True,True,False,17.531,3.1355
+SB,VSX_MSR,334830,SR,267.81,-29.444,0.88024,True,True,True,False,17.513,3.7253
+SB,VSX_MSR,845404,SR,267.83,-30.04,0.62953,True,True,True,False,17.842,1.8436
+SB,VSX_MSR,892053,SR,267.84,-29.652,0.90695,True,True,True,False,17.664,2.5672
+SB,VSX_MSR,923327,SRS,267.84,-30.22,0.84749,True,True,True,False,17.73,2.7847
+SB,VSX_MSR,335700,SR,267.93,-30.036,0.9698,True,True,True,False,17.584,1.641
+SB,VSX_MSR,335715,SR,267.93,-29.946,0.9758,True,True,True,False,18.185,1.6173
+SB,VSX_MSR,928289,SRS,267.93,-30.213,0.98394,True,True,True,False,17.936,2.1655
+SB,VSX_MSR,849360,SR,267.94,-29.738,0.9483,True,True,True,False,18.114,2.0141
+SB,VSX_MSR,871883,SR,267.94,-29.467,0.65748,True,True,True,False,17.594,2.6843
+SB,VSX_MSR,877044,SR,267.94,-29.527,0.71312,True,True,True,False,17.632,1.8576
+SB,VSX_MSR,959590,SRS,267.95,-30.033,0.82506,True,True,True,False,17.508,1.7367
+SB,VSX_MSR,857995,SR,267.95,-29.986,0.99939,True,True,True,False,18.011,1.7713
+SB,VSX_MSR,853114,SR,267.97,-29.748,0.97405,True,True,True,False,17.517,1.2397
+SB,VSX_MSR,846187,SR,267.97,-29.926,0.53931,True,True,True,False,17.588,2.3115
+SB,VSX_MSR,885958,SR,267.98,-30.108,0.80723,True,True,True,False,18.023,1.9845
+SB,VSX_MSR,882414,SR,267.98,-29.692,0.88649,True,True,False,False,18.666,0.079983
+SB,VSX_MSR,336446,SR,268.02,-29.823,0.94445,True,True,True,False,18.111,2.4048
+SB,VSX_MSR,884608,SR,268.09,-29.822,0.90758,True,True,True,False,17.731,1.9262
+SB,VSX_MSR,892626,SR,268.11,-29.688,0.90539,True,True,True,False,17.789,1.9763
+SB,VSX_MSR,882500,SR,268.14,-29.905,0.93296,True,True,False,False,17.634,0.29034
+SB,VSX_MSR,337390,SR,268.14,-29.821,0.87154,True,True,True,False,17.955,1.6481
+SB,VSX_MSR,940915,SRS,268.18,-29.765,0.47267,True,True,True,False,17.56,2.4521
+SB,VSX_MSR,878177,SR,268.22,-29.793,0.90673,True,True,True,False,17.513,1.0798
+SB,VSX_MSR,338070,SR,268.23,-29.773,0.99216,True,True,True,False,18.17,1.1222
+SB,VSX_MSR,332584,SR,267.46,-29.372,0.84718,True,True,True,False,17.578,4.1487
+SB,VSX_MSR,850713,SR,267.62,-29.185,0.88086,True,True,True,False,17.821,3.4208
+SB,VSX_MSR,871137,SR,267.68,-29.171,0.81564,True,True,True,False,18.96,3.3339
+SB,VSX_MSR,938828,SRS,267.75,-29.396,0.67198,True,True,True,False,17.763,2.0675
+SB,VSX_MSR,855038,SR,267.78,-29.271,0.55219,True,True,True,False,18.043,3.1863
+SB,VSX_MSR,334751,SR,267.8,-29.18,0.8708,True,True,True,False,18.03,4.2308
+SB,VSX_MSR,973086,SRS,267.8,-29.286,0.32583,True,True,True,False,17.655,3.4248
+SB,VSX_MSR,880830,SR,267.82,-29.302,0.84612,True,True,True,False,17.644,2.9199
+SB,VSX_MSR,950682,SRS,267.87,-29.139,0.82427,True,True,True,False,17.999,3.2935
+SB,VSX_MSR,911821,SRS,267.89,-29.299,0.89992,True,True,True,False,18.483,2.4648
+SB,VSX_MSR,869835,SR,267.89,-29.331,0.77424,True,True,True,False,17.513,3.0901
+SB,VSX_MSR,859648,SR,267.9,-29.238,0.52148,True,True,True,False,17.599,3.8982
+SB,VSX_MSR,868670,SR,267.93,-29.407,0.96056,True,True,True,False,18.097,3.3014
+SB,VSX_MSR,871911,SR,268.08,-29.148,0.80746,True,True,True,False,17.682,2.4945
+SB,VSX_MSR,899290,SR,268.13,-29.387,0.87566,True,True,True,False,17.981,2.2339
+SB,VSX_MSR,337355,SR,268.14,-29.501,0.96298,True,True,True,False,17.652,1.9195
+SB,VSX_MSR,930746,SRS,268.15,-29.567,0.79194,True,True,False,False,17.625,0.96926
+SB,VSX_MSR,884317,SR,268.16,-29.433,0.94782,True,True,True,False,18.293,2.1022
+SB,VSX_MSR,866827,SR,268.18,-29.5,0.712,True,True,True,False,17.537,2.8208
+SB,VSX_MSR,975790,SRS,268.21,-29.515,0.71949,True,True,True,False,17.895,1.3591
+SB,VSX_MSR,950344,SRS,268.26,-29.24,0.92313,True,True,True,False,17.737,1.0482
+SB,VSX_MSR,937149,SRS,268.28,-29.621,0.80806,True,True,True,False,17.919,1.3394
+SB,VSX_MSR,900512,SR,268.33,-29.32,0.68565,True,True,True,False,18.128,1.6783
+SB,VSX_MSR,877006,SR,268.35,-29.312,0.76159,True,True,True,False,17.538,1.8335
+SB,VSX_MSR,874149,SR,268.37,-29.539,0.85559,True,True,True,False,17.574,1.5109
+SB,VSX_MSR,854275,SR,268.47,-29.314,0.31894,True,True,True,False,17.935,2.0916
+SB,VSX_MSR,874618,SR,268.49,-29.4,0.4809,True,True,True,False,17.672,2.2168
+SB,VSX_MSR,337157,SR,268.12,-29.049,0.9716,True,True,True,False,17.576,1.1521
+SB,VSX_MSR,963601,SRS,268.14,-29.006,0.66143,True,True,True,False,17.897,2.0717
+SB,VSX_MSR,857520,SR,268.17,-28.962,0.54933,True,True,True,False,17.587,2.8442
+SB,VSX_MSR,846834,SR,268.17,-29.087,0.94088,True,True,True,False,17.738,1.9048
+SB,VSX_MSR,337918,SR,268.22,-29.08,0.94267,True,True,True,False,17.511,1.7907
+SB,VSX_MSR,864121,SR,268.32,-29.073,0.60803,True,True,True,False,18.151,1.3489
+SB,VSX_MSR,865764,SR,268.35,-29.148,0.96837,True,True,True,False,17.67,1.6724
+SB,VSX_MSR,939777,SRS,268.37,-29.156,0.93962,True,True,True,False,17.743,1.5004
+SB,VSX_MSR,945014,SRS,268.4,-29.185,0.94221,True,True,True,False,18.134,1.5562
+SB,VSX_MSR,891035,SR,268.42,-28.937,0.97062,True,True,True,False,17.734,2.217
+SB,VSX_MSR,915595,SRS,268.6,-28.966,0.87091,True,True,False,False,17.965,0.84146
+SB,VSX_MSR,340791,SR,268.68,-28.974,0.91482,True,True,True,False,18.393,1.5955
+SB,VSX_MSR,955745,SRS,268.74,-29.02,0.58982,True,True,True,False,17.876,1.4509
+SB,VSX_MSR,9518797,SR,268.66,-28.535,0.56203,True,True,True,False,17.804,2.5511
+SB,VSX_MSR,2363163,M,268.78,-28.824,0.952,True,True,True,False,17.984,1.543
+SB,VSX_MSR,9516046,SR,268.27,-28.32,0.84106,True,True,True,False,17.847,1.5126
+SC,VIVACE_LPV,VIVACE 431352,LPV,266.69,-28.987,0.8998,True,True,False,False,17.809,0.56653
+SC,VIVACE_LPV,VIVACE 431396,LPV,266.75,-29,0.1434,True,True,True,False,18.115,5.2912
+SC,VIVACE_LPV,VIVACE 431403,LPV,266.72,-28.989,0.26012,True,True,True,False,18.793,1.4525
+SC,VIVACE_LPV,VIVACE 431463,LPV,266.77,-29.008,0.14913,True,True,True,False,18.129,4.9356
+SC,VIVACE_LPV,VIVACE 431464,LPV,266.79,-29.006,0.27193,True,True,True,False,17.822,4.4199
+SC,VIVACE_LPV,VIVACE 431469,LPV,266.8,-29.009,0.35269,True,True,True,False,18.104,4.4759
+SC,VIVACE_LPV,VIVACE 431481,LPV,266.85,-29.009,0.32586,True,True,True,False,17.534,4.227
+SC,VIVACE_LPV,VIVACE 432039,LPV,266.88,-29.022,0.3424,True,True,True,False,18.057,4.3797
+SC,VIVACE_LPV,VIVACE 433538,LPV,266.62,-28.87,0.93696,True,True,True,False,20.865,2.7874
+SC,VIVACE_LPV,VIVACE 433560,LPV,266.61,-28.856,0.7228,True,True,True,False,17.842,4.5288
+SC,VIVACE_LPV,VIVACE 433570,LPV,266.64,-28.867,0.83003,True,True,True,False,20.192,2.4201
+SC,VIVACE_LPV,VIVACE 433770,LPV,266.64,-28.822,0.42575,True,True,True,False,17.57,5.4964
+SC,VIVACE_LPV,VIVACE 433786,LPV,266.66,-28.967,0.30477,True,True,True,False,18.053,5.7319
+SC,VIVACE_LPV,VIVACE 433806,LPV,266.7,-28.955,0.12921,True,True,True,False,18.341,5.3268
+SC,VIVACE_LPV,VIVACE 433822,LPV,266.7,-28.955,0.59633,True,True,True,False,17.805,4.2196
+SC,VIVACE_LPV,VIVACE 433831,LPV,266.68,-28.943,0.64243,True,True,True,False,18.849,4.7777
+SC,VIVACE_LPV,VIVACE 433834,LPV,266.69,-28.934,0.308,True,True,True,False,18.316,5.1501
+SC,VIVACE_LPV,VIVACE 433842,LPV,266.71,-28.964,0.24408,True,True,True,False,17.718,5.6814
+SC,VIVACE_LPV,VIVACE 433928,LPV,266.71,-28.913,0.11819,True,True,True,False,17.873,5.8413
+SC,VIVACE_LPV,VIVACE 433950,LPV,266.7,-28.893,0.43387,True,True,False,False,18.596,0.69116
+SC,VIVACE_LPV,VIVACE 433981,LPV,266.81,-28.964,0.30909,True,True,True,False,17.763,3.6546
+SC,VIVACE_LPV,VIVACE 433992,LPV,266.77,-28.945,0.38219,True,True,True,False,17.731,5.4659
+SC,VIVACE_LPV,VIVACE 434005,LPV,266.8,-28.936,0.94236,True,True,False,False,20.709,0.56981
+SC,VIVACE_LPV,VIVACE 434012,LPV,266.82,-28.962,0.21045,True,True,True,False,17.701,5.4649
+SC,VIVACE_LPV,VIVACE 434051,LPV,266.78,-28.901,0.23029,True,True,True,False,17.791,3.4415
+SC,VIVACE_LPV,VIVACE 434052,LPV,266.78,-28.901,0.28463,True,True,True,False,19.95,2.8669
+SC,VIVACE_LPV,VIVACE 434071,LPV,266.84,-28.9,0.82288,True,True,True,False,19.407,1.904
+SC,VIVACE_LPV,VIVACE 434077,LPV,266.68,-28.884,0.2828,True,True,True,False,17.775,5.5846
+SC,VIVACE_LPV,VIVACE 434099,LPV,266.67,-28.848,0.18177,True,True,True,False,18.05,4.415
+SC,VIVACE_LPV,VIVACE 434102,LPV,266.69,-28.859,0.27142,True,True,True,False,17.571,6.0047
+SC,VIVACE_LPV,VIVACE 434120,LPV,266.74,-28.875,0.19184,True,True,True,False,17.819,6.0872
+SC,VIVACE_LPV,VIVACE 434160,LPV,266.74,-28.85,0.88644,True,True,True,False,21.515,0.84462
+SC,VIVACE_LPV,VIVACE 434170,LPV,266.75,-28.852,0.69812,True,True,True,False,20.019,2.9348
+SC,VIVACE_LPV,VIVACE 434182,LPV,266.67,-28.833,0.42506,True,True,True,False,18.41,4.9274
+SC,VIVACE_LPV,VIVACE 434219,LPV,266.68,-28.813,0.62676,True,True,True,False,17.534,3.9606
+SC,VIVACE_LPV,VIVACE 434277,LPV,266.74,-28.811,0.25035,True,True,True,False,17.7,6.0979
+SC,VIVACE_LPV,VIVACE 434283,LPV,266.78,-28.883,0.88676,True,True,True,False,19.756,1.2553
+SC,VIVACE_LPV,VIVACE 434285,LPV,266.76,-28.877,0.31988,True,True,True,False,17.585,5.2486
+SC,VIVACE_LPV,VIVACE 434300,LPV,266.81,-28.88,0.34649,True,True,True,False,17.773,5.6652
+SC,VIVACE_LPV,VIVACE 434307,LPV,266.76,-28.857,0.48811,True,True,True,False,20.37,0.88553
+SC,VIVACE_LPV,VIVACE 434332,LPV,266.83,-28.869,0.7775,True,True,True,False,20.337,2.4808
+SC,VIVACE_LPV,VIVACE 434333,LPV,266.84,-28.868,0.059922,True,True,True,False,18.27,2.8609
+SC,VIVACE_LPV,VIVACE 434351,LPV,266.76,-28.828,0.28183,True,True,True,False,18.21,5.272
+SC,VIVACE_LPV,VIVACE 434392,LPV,266.79,-28.828,0.82239,True,True,True,False,18.971,4.4495
+SC,VIVACE_LPV,VIVACE 434418,LPV,266.81,-28.81,0.062173,True,True,False,False,17.626,-0.95982
+SC,VIVACE_LPV,VIVACE 434419,LPV,266.8,-28.809,0.96699,True,True,True,False,18.366,4.9892
+SC,VIVACE_LPV,VIVACE 434427,LPV,266.84,-28.837,0.071101,True,True,True,False,19.155,3.5646
+SC,VIVACE_LPV,VIVACE 434433,LPV,266.86,-28.843,0.047767,True,True,True,False,17.514,3.5536
+SC,VIVACE_LPV,VIVACE 434465,LPV,266.85,-28.817,0.32107,True,True,True,False,19.008,3.8856
+SC,VIVACE_LPV,VIVACE 434474,LPV,266.85,-28.811,0.28777,True,True,True,False,18.178,5.7284
+SC,VIVACE_LPV,VIVACE 436497,LPV,266.67,-28.782,0.97948,True,True,True,False,17.784,2.4378
+SC,VIVACE_LPV,VIVACE 436525,LPV,266.75,-28.796,0.25331,True,True,True,False,18.287,5.2739
+SC,VIVACE_LPV,VIVACE 436527,LPV,266.73,-28.787,0.088335,True,True,True,False,17.545,4.3047
+SC,VIVACE_LPV,VIVACE 436534,LPV,266.76,-28.789,0.45756,True,True,True,False,19.417,3.4657
+SC,VIVACE_LPV,VIVACE 436553,LPV,266.75,-28.783,0.8923,True,True,True,False,18.348,2.422
+SC,VIVACE_LPV,VIVACE 436560,LPV,266.74,-28.767,0.27523,True,True,True,False,18.124,4.7773
+SC,VIVACE_LPV,VIVACE 436740,LPV,266.79,-28.791,0.19438,True,True,True,False,17.971,1.6593
+SC,VIVACE_LPV,VIVACE 436782,LPV,266.8,-28.777,0.48611,True,True,True,False,18.221,1.3456
+SC,VIVACE_LPV,VIVACE 436785,LPV,266.81,-28.781,0.44492,True,True,True,False,18.496,1.4203
+SC,VIVACE_LPV,VIVACE 436801,LPV,266.8,-28.767,0.0082673,True,True,True,False,18.235,3.9305
+SC,VIVACE_LPV,VIVACE 436820,LPV,266.84,-28.792,0.41511,True,True,True,False,18.791,1.5377
+SC,VIVACE_LPV,VIVACE 436865,LPV,266.83,-28.774,0.81943,True,True,True,False,19.472,2.1782
+SC,VIVACE_LPV,VIVACE 436869,LPV,266.83,-28.772,0.94071,True,True,False,False,21.316,0.74456
+SC,VIVACE_LPV,VIVACE 436968,LPV,266.83,-28.76,0.7196,True,True,False,False,19.488,0.75097
+SC,VIVACE_LPV,VIVACE 437629,LPV,266.87,-28.859,0.34625,True,True,True,False,17.602,4.3189
+SC,VIVACE_LPV,VIVACE 437631,LPV,266.87,-28.857,0.042769,True,True,True,False,17.668,3.9266
+SC,VIVACE_LPV,VIVACE 437639,LPV,266.91,-28.861,0.10554,True,True,True,False,18.11,4.0388
+SC,VIVACE_LPV,VIVACE 437661,LPV,266.87,-28.852,0.062751,True,True,True,False,17.735,5.6335
+SC,VIVACE_LPV,VIVACE 437672,LPV,266.91,-28.847,0.38312,True,True,True,False,17.942,3.9807
+SC,VIVACE_LPV,VIVACE 437673,LPV,266.9,-28.841,0.2604,True,True,True,False,18.19,5.008
+SC,VIVACE_LPV,VIVACE 437674,LPV,266.91,-28.839,0.18942,True,True,True,False,17.944,5.7144
+SC,VIVACE_LPV,VIVACE 437700,LPV,266.95,-28.813,0.93623,True,True,True,False,18.358,4.9563
+SC,VIVACE_LPV,VIVACE 437968,LPV,266.9,-28.802,0.11241,True,True,True,False,17.643,5.4768
+SC,VIVACE_LPV,VIVACE 437976,LPV,266.89,-28.796,0.93891,True,True,True,False,20.814,2.0605
+SC,VIVACE_LPV,VIVACE 437983,LPV,266.91,-28.8,0.30045,True,True,True,False,17.796,4.3273
+SC,VIVACE_LPV,VIVACE 437989,LPV,266.92,-28.795,0.22783,True,True,True,False,17.697,4.9066
+SC,VIVACE_LPV,VIVACE 437990,LPV,266.92,-28.791,0.31309,True,True,True,False,17.989,4.8909
+SC,VIVACE_LPV,VIVACE 438019,LPV,266.92,-28.789,0.83246,True,True,True,False,18.991,3.8422
+SC,VIVACE_LPV,VIVACE 438020,LPV,266.92,-28.789,0.14929,True,True,True,False,18.649,4.5635
+SC,VIVACE_LPV,VIVACE 438051,LPV,266.93,-28.805,0.16903,True,True,True,False,19.081,4.3123
+SC,VIVACE_LPV,VIVACE 438052,LPV,266.93,-28.801,0.38279,True,True,True,False,17.984,4.6304
+SC,VIVACE_LPV,VIVACE 438055,LPV,266.94,-28.807,0.192,True,True,True,False,17.624,5.5431
+SC,VIVACE_LPV,VIVACE 438061,LPV,266.93,-28.794,0.29972,True,True,True,False,18.672,5.2295
+SC,VIVACE_LPV,VIVACE 438064,LPV,266.93,-28.795,0.19805,True,True,True,False,17.983,5.6125
+SC,VIVACE_LPV,VIVACE 438065,LPV,266.93,-28.797,0.17785,True,True,True,False,18.125,4.5315
+SC,VIVACE_LPV,VIVACE 438087,LPV,266.95,-28.776,0.15814,True,True,True,False,17.624,5.8537
+SC,VIVACE_LPV,VIVACE 438118,LPV,266.9,-28.745,0.49962,True,True,False,False,20.786,0.79947
+SA,VIVACE_LPV,VIVACE 346371,LPV,266.23,-29.848,0.55081,True,True,True,False,18.656,4.9407
+SA,VIVACE_LPV,VIVACE 346857,LPV,266.05,-29.714,0.7322,True,True,True,False,18.799,3.6098
+SA,VIVACE_LPV,VIVACE 347015,LPV,266.08,-29.669,0.67863,True,True,True,False,19.087,3.1634
+SA,VIVACE_LPV,VIVACE 347025,LPV,266.07,-29.654,0.19908,True,True,True,False,17.929,3.9452
+SA,VIVACE_LPV,VIVACE 347180,LPV,266.28,-29.794,0.99832,True,True,True,False,18.552,4.2071
+SA,VIVACE_LPV,VIVACE 347188,LPV,266.27,-29.79,0.57791,True,True,True,False,20.013,4.044
+SA,VIVACE_LPV,VIVACE 347210,LPV,266.25,-29.769,0.77794,True,True,True,False,19.707,3.6428
+SA,VIVACE_LPV,VIVACE 347887,LPV,265.91,-29.557,0.60399,True,True,True,False,19.41,4.3215
+SA,VIVACE_LPV,VIVACE 348186,LPV,265.95,-29.507,0.21933,True,True,True,False,18.066,4.8563
+SA,VIVACE_LPV,VIVACE 348707,LPV,265.91,-29.309,0.44942,True,True,False,False,19.819,1.9673
+SA,VIVACE_LPV,VIVACE 348866,LPV,266.06,-29.628,0.28651,True,True,True,False,17.888,2.9288
+SA,VIVACE_LPV,VIVACE 348902,LPV,266,-29.584,0.93467,True,True,True,False,18.952,2.3783
+SA,VIVACE_LPV,VIVACE 349223,LPV,266,-29.551,0.59673,True,True,True,False,18.793,3.2275
+SA,VIVACE_LPV,VIVACE 349318,LPV,265.99,-29.516,0.32642,True,True,True,False,17.512,5.4261
+SA,VIVACE_LPV,VIVACE 349350,LPV,266.02,-29.521,0.82099,True,True,True,False,17.883,3.8687
+SA,VIVACE_LPV,VIVACE 349563,LPV,266.03,-29.469,0.28034,True,True,True,False,17.804,5.5754
+SA,VIVACE_LPV,VIVACE 349634,LPV,266.1,-29.526,0.21454,True,True,True,False,17.621,3.0422
+SA,VIVACE_LPV,VIVACE 349710,LPV,266.17,-29.533,0.6563,True,True,True,False,17.626,2.893
+SA,VIVACE_LPV,VIVACE 349738,LPV,266.09,-29.506,0.27074,True,True,True,False,17.52,4.785
+SA,VIVACE_LPV,VIVACE 349816,LPV,266.15,-29.512,0.76901,True,True,True,False,19.889,3.829
+SA,VIVACE_LPV,VIVACE 349868,LPV,266.17,-29.484,0.72201,True,True,True,False,19.638,3.4225
+SA,VIVACE_LPV,VIVACE 350065,LPV,266.4,-29.597,0.78204,True,True,True,False,18.15,3.3549
+SA,VIVACE_LPV,VIVACE 350244,LPV,266.27,-29.53,0.47746,True,True,True,False,19.096,3.9084
+SA,VIVACE_LPV,VIVACE 350396,LPV,266.24,-29.476,0.71532,True,True,True,False,19.123,4.0358
+SA,VIVACE_LPV,VIVACE 350438,LPV,266.27,-29.498,0.81102,True,True,True,False,18.051,4.7644
+SA,VIVACE_LPV,VIVACE 350484,LPV,266.3,-29.495,0.84485,True,True,True,False,17.843,2.5403
+SA,VIVACE_LPV,VIVACE 350504,LPV,266.31,-29.491,0.42213,True,True,True,False,17.883,5.7721
+SA,VIVACE_LPV,VIVACE 350511,LPV,266.29,-29.48,0.92496,True,True,True,False,19.548,3.9256
+SA,VIVACE_LPV,VIVACE 350628,LPV,266.33,-29.503,0.97795,True,True,True,False,18.142,5.0805
+SA,VIVACE_LPV,VIVACE 350674,LPV,266.33,-29.495,0.82242,True,True,False,False,19.271,1.0265
+SA,VIVACE_LPV,VIVACE 350711,LPV,266.34,-29.498,0.66401,True,True,True,False,19.396,4.199
+SA,VIVACE_LPV,VIVACE 350776,LPV,266.41,-29.505,0.93909,True,True,True,False,17.637,6.3504
+SA,VIVACE_LPV,VIVACE 350800,LPV,266.37,-29.478,0.7116,True,True,True,False,17.752,3.0887
+SA,VIVACE_LPV,VIVACE 351003,LPV,265.99,-29.411,0.60919,True,True,True,False,18.294,3.758
+SA,VIVACE_LPV,VIVACE 351033,LPV,266.04,-29.426,0.59673,True,True,True,False,19.695,3.814
+SA,VIVACE_LPV,VIVACE 351119,LPV,266.05,-29.389,0.81878,True,True,True,False,18.987,3.8394
+SA,VIVACE_LPV,VIVACE 351233,LPV,266.11,-29.445,0.71579,True,True,True,False,20.347,3.6383
+SA,VIVACE_LPV,VIVACE 351239,LPV,266.09,-29.434,0.18783,True,True,True,False,18.354,5.2087
+SA,VIVACE_LPV,VIVACE 351326,LPV,266.19,-29.467,0.23697,True,True,True,False,17.895,3.954
+SA,VIVACE_LPV,VIVACE 351340,LPV,266.15,-29.448,0.79169,True,True,True,False,17.975,3.3068
+SA,VIVACE_LPV,VIVACE 351450,LPV,266.14,-29.407,0.87423,True,True,True,False,19.754,3.6344
+SA,VIVACE_LPV,VIVACE 351456,LPV,266.13,-29.4,0.98436,True,True,False,False,21.494,1.3127
+SA,VIVACE_LPV,VIVACE 351490,LPV,266.15,-29.412,0.91068,True,True,True,False,18.13,3.4732
+SA,VIVACE_LPV,VIVACE 351495,LPV,266.17,-29.419,0.81818,True,True,True,False,19.617,3.6034
+SA,VIVACE_LPV,VIVACE 351536,LPV,266.15,-29.407,0.2798,True,True,True,False,17.86,3.5378
+SA,VIVACE_LPV,VIVACE 351565,LPV,266.17,-29.406,0.21677,True,True,True,False,17.708,5.2783
+SA,VIVACE_LPV,VIVACE 351583,LPV,266.16,-29.395,0.32441,True,True,True,False,20.323,2.0617
+SA,VIVACE_LPV,VIVACE 351669,LPV,266.05,-29.383,0.94851,True,True,False,False,19.776,1.8323
+SA,VIVACE_LPV,VIVACE 351790,LPV,266,-29.302,0.08379,True,True,True,False,17.564,3.162
+SA,VIVACE_LPV,VIVACE 351801,LPV,266.02,-29.315,0.69104,True,True,True,False,19.759,3.71
+SA,VIVACE_LPV,VIVACE 351847,LPV,266.08,-29.329,0.8445,True,True,False,False,19.35,-1.047
+SA,VIVACE_LPV,VIVACE 352057,LPV,266.18,-29.374,0.98752,True,True,True,False,19.226,3.0313
+SA,VIVACE_LPV,VIVACE 352117,LPV,266.18,-29.359,0.77975,True,True,True,False,17.887,2.6518
+SA,VIVACE_LPV,VIVACE 352253,LPV,266.14,-29.31,0.49198,True,True,True,False,18.234,3.5808
+SA,VIVACE_LPV,VIVACE 352319,LPV,266.15,-29.303,0.66291,True,True,True,False,19.595,3.7128
+SA,VIVACE_LPV,VIVACE 352423,LPV,266.21,-29.439,0.27683,True,True,True,False,18.8,2.7914
+SA,VIVACE_LPV,VIVACE 352544,LPV,266.3,-29.456,0.53019,True,True,True,False,18.973,2.9438
+SA,VIVACE_LPV,VIVACE 352661,LPV,266.21,-29.419,0.36321,True,True,True,False,18.044,2.8936
+SA,VIVACE_LPV,VIVACE 352694,LPV,266.25,-29.432,0.29571,True,True,True,False,17.672,6.4811
+SA,VIVACE_LPV,VIVACE 352710,LPV,266.24,-29.415,0.51039,True,True,True,False,17.538,2.6976
+SA,VIVACE_LPV,VIVACE 352763,LPV,266.25,-29.399,0.90314,True,True,True,False,19.127,4.3391
+SA,VIVACE_LPV,VIVACE 352913,LPV,266.34,-29.475,0.77416,True,True,True,False,18.666,4.473
+SA,VIVACE_LPV,VIVACE 352927,LPV,266.36,-29.472,0.76542,True,True,True,False,19.438,3.9418
+SA,VIVACE_LPV,VIVACE 353129,LPV,266.32,-29.409,0.63088,True,True,True,False,20.106,3.8966
+SA,VIVACE_LPV,VIVACE 353382,LPV,266.26,-29.372,0.83924,True,True,True,False,18.893,3.5654
+SA,VIVACE_LPV,VIVACE 353420,LPV,266.3,-29.373,0.55931,True,True,True,False,18.502,2.8957
+SA,VIVACE_LPV,VIVACE 353456,LPV,266.28,-29.353,0.41748,True,True,True,False,18.146,4.479
+SA,VIVACE_LPV,VIVACE 353476,LPV,266.3,-29.358,0.86,True,True,True,False,18.784,4.9658
+SA,VIVACE_LPV,VIVACE 353501,LPV,266.22,-29.344,0.84623,True,True,True,False,18.185,3.2561
+SA,VIVACE_LPV,VIVACE 353571,LPV,266.25,-29.337,0.7227,True,True,True,False,19.476,4.061
+SA,VIVACE_LPV,VIVACE 353618,LPV,266.26,-29.323,0.67195,True,True,True,False,18.048,4.8253
+SA,VIVACE_LPV,VIVACE 353642,LPV,266.28,-29.347,0.67501,True,True,True,False,19.664,2.8924
+SA,VIVACE_LPV,VIVACE 353740,LPV,266.27,-29.312,0.79444,True,True,True,False,18.186,4.9646
+SA,VIVACE_LPV,VIVACE 353783,LPV,266.3,-29.31,0.64626,True,True,True,False,17.729,3.0714
+SA,VIVACE_LPV,VIVACE 353804,LPV,266.33,-29.388,0.57104,True,True,True,False,17.61,2.0828
+SA,VIVACE_LPV,VIVACE 353931,LPV,266.38,-29.385,0.80385,True,True,True,False,19.819,4.1689
+SA,VIVACE_LPV,VIVACE 354003,LPV,266.31,-29.336,0.74625,True,True,True,False,19.19,4.7326
+SA,VIVACE_LPV,VIVACE 354038,LPV,266.36,-29.344,0.8951,True,True,True,False,17.826,3.4699
+SA,VIVACE_LPV,VIVACE 354064,LPV,266.31,-29.324,0.38455,True,True,True,False,19.844,4.1717
+SA,VIVACE_LPV,VIVACE 354076,LPV,266.32,-29.318,0.87957,True,True,True,False,19.134,3.4108
+SA,VIVACE_LPV,VIVACE 354116,LPV,266.33,-29.318,0.7789,True,True,True,False,19.284,4.7363
+SA,VIVACE_LPV,VIVACE 354145,LPV,266.36,-29.32,0.82178,True,True,True,False,18.206,4.4972
+SA,VIVACE_LPV,VIVACE 372358,LPV,266.51,-29.536,0.95647,True,True,True,False,17.921,2.3423
+SA,VIVACE_LPV,VIVACE 372651,LPV,266.44,-29.401,0.84905,True,True,False,False,20.312,0.62849
+SA,VIVACE_LPV,VIVACE 372702,LPV,266.61,-29.475,0.39627,True,True,True,False,18.31,2.6233
+SA,VIVACE_LPV,VIVACE 372717,LPV,266.54,-29.433,0.091827,True,True,True,False,17.943,5.8599
+SA,VIVACE_LPV,VIVACE 372776,LPV,266.43,-29.369,0.60703,True,True,True,False,17.907,2.5025
+SA,VIVACE_LPV,VIVACE 372973,LPV,266.6,-29.364,0.64652,True,True,True,False,18.206,4.9377
+SA,VIVACE_LPV,VIVACE 373127,LPV,266.65,-29.364,0.93922,True,True,True,False,18.183,2.7538
+SA,VIVACE_LPV,VIVACE 373141,LPV,266.71,-29.378,0.35697,True,True,True,False,19.308,3.7235
+SA,VIVACE_LPV,VIVACE 395080,LPV,265.78,-29.12,0.87736,True,True,True,False,19.075,4.1587
+SA,VIVACE_LPV,VIVACE 395190,LPV,265.98,-29.068,0.38213,True,True,True,False,17.906,2.9593
+SA,VIVACE_LPV,VIVACE 395294,LPV,265.98,-29.294,0.68662,True,True,True,False,18.894,5.04
+SA,VIVACE_LPV,VIVACE 395478,LPV,266.06,-29.253,0.94963,True,True,True,False,17.689,2.8668
+SA,VIVACE_LPV,VIVACE 395553,LPV,266.12,-29.288,0.32025,True,True,True,False,19.445,3.6973
+SA,VIVACE_LPV,VIVACE 395713,LPV,266.16,-29.288,0.86227,True,True,True,False,17.724,2.699
+SA,VIVACE_LPV,VIVACE 395752,LPV,266.18,-29.286,0.6005,True,True,True,False,18.644,4.4558
+SA,VIVACE_LPV,VIVACE 395973,LPV,266.16,-29.256,0.59896,True,True,True,False,19.843,2.5709
+SA,VIVACE_LPV,VIVACE 395980,LPV,266.17,-29.258,0.63375,True,True,True,False,19.574,3.4467
+SA,VIVACE_LPV,VIVACE 396286,LPV,266.02,-29.145,0.70244,True,True,True,False,18.817,4.5714
+SA,VIVACE_LPV,VIVACE 396359,LPV,266.15,-29.207,0.63561,True,True,True,False,18.112,4.3559
+SA,VIVACE_LPV,VIVACE 396417,LPV,266.18,-29.205,0.93514,True,True,True,False,17.642,5.6489
+SA,VIVACE_LPV,VIVACE 396577,LPV,266.18,-29.183,0.87472,True,True,True,False,17.646,5.3742
+SA,VIVACE_LPV,VIVACE 396581,LPV,266.19,-29.18,0.7842,True,True,True,False,19.065,3.0955
+SA,VIVACE_LPV,VIVACE 396685,LPV,266.2,-29.171,0.64704,True,True,True,False,18.543,2.4333
+SA,VIVACE_LPV,VIVACE 396705,LPV,266.18,-29.159,0.81184,True,True,True,False,17.671,4.4345
+SA,VIVACE_LPV,VIVACE 396707,LPV,266.18,-29.158,0.26129,True,True,True,False,17.671,4.4345
+SA,VIVACE_LPV,VIVACE 396762,LPV,266.19,-29.153,0.88821,True,True,False,False,18.886,1.4367
+SA,VIVACE_LPV,VIVACE 396876,LPV,266.24,-29.279,0.74956,True,True,True,False,18.399,4.0529
+SA,VIVACE_LPV,VIVACE 396886,LPV,266.26,-29.279,0.80058,True,True,True,False,18.864,5.1805
+SA,VIVACE_LPV,VIVACE 396898,LPV,266.27,-29.304,0.76247,True,True,True,False,18.664,4.3635
+SA,VIVACE_LPV,VIVACE 397012,LPV,266.29,-29.278,0.9772,True,True,True,False,18.99,3.7499
+SA,VIVACE_LPV,VIVACE 397076,LPV,266.24,-29.244,0.69904,True,True,True,False,17.623,3.3926
+SA,VIVACE_LPV,VIVACE 397086,LPV,266.2,-29.233,0.79143,True,True,True,False,19.454,4.8092
+SA,VIVACE_LPV,VIVACE 397109,LPV,266.21,-29.222,0.89373,True,True,True,False,19.546,3.5999
+SA,VIVACE_LPV,VIVACE 397291,LPV,266.33,-29.301,0.38822,True,True,True,False,17.578,2.0271
+SA,VIVACE_LPV,VIVACE 397310,LPV,266.32,-29.288,0.80445,True,True,True,False,19.132,4.5647
+SA,VIVACE_LPV,VIVACE 397369,LPV,266.34,-29.29,0.97293,True,True,True,False,17.872,4.3432
+SA,VIVACE_LPV,VIVACE 397392,LPV,266.36,-29.293,0.021612,True,True,True,False,18.179,5.2819
+SA,VIVACE_LPV,VIVACE 397431,LPV,266.33,-29.283,0.61892,True,True,True,False,18.302,3.5397
+SA,VIVACE_LPV,VIVACE 397440,LPV,266.34,-29.279,0.29163,True,True,True,False,18.941,5.0783
+SA,VIVACE_LPV,VIVACE 397495,LPV,266.35,-29.279,0.89034,True,True,True,False,19.156,3.3043
+SA,VIVACE_LPV,VIVACE 397510,LPV,266.36,-29.287,0.39175,True,True,True,False,18.485,3.7364
+SA,VIVACE_LPV,VIVACE 397662,LPV,266.42,-29.303,0.89884,True,True,True,False,18.928,3.1846
+SA,VIVACE_LPV,VIVACE 397726,LPV,266.4,-29.269,0.67422,True,True,True,False,18.183,2.8745
+SA,VIVACE_LPV,VIVACE 397777,LPV,266.35,-29.265,0.39877,True,True,True,False,18.158,4.9476
+SA,VIVACE_LPV,VIVACE 397841,LPV,266.36,-29.247,0.4104,True,True,True,False,17.548,5.5974
+SA,VIVACE_LPV,VIVACE 397846,LPV,266.33,-29.242,0.8779,True,True,True,False,18.664,4.8871
+SA,VIVACE_LPV,VIVACE 397872,LPV,266.34,-29.239,0.40648,True,True,True,False,17.654,2.7152
+SA,VIVACE_LPV,VIVACE 397885,LPV,266.35,-29.232,0.27224,True,True,True,False,17.636,3.933
+SA,VIVACE_LPV,VIVACE 397972,LPV,266.4,-29.255,0.4366,True,True,True,False,18.09,2.55
+SA,VIVACE_LPV,VIVACE 398011,LPV,266.42,-29.247,0.74647,True,True,True,False,18.245,5.6369
+SA,VIVACE_LPV,VIVACE 398012,LPV,266.37,-29.242,0.61292,True,True,True,False,17.546,3.9983
+SA,VIVACE_LPV,VIVACE 398097,LPV,266.4,-29.227,0.61533,True,True,True,False,18.252,3.0738
+SA,VIVACE_LPV,VIVACE 398122,LPV,266.2,-29.218,0.2146,True,True,True,False,17.718,4.0354
+SA,VIVACE_LPV,VIVACE 398139,LPV,266.21,-29.214,0.64129,True,True,True,False,18.693,3.2622
+SA,VIVACE_LPV,VIVACE 398148,LPV,266.22,-29.219,0.28442,True,True,True,False,18.54,3.0646
+SA,VIVACE_LPV,VIVACE 398168,LPV,266.22,-29.21,0.62155,True,True,True,False,19.537,3.2237
+SA,VIVACE_LPV,VIVACE 398250,LPV,266.24,-29.207,0.86259,True,True,True,False,19.021,4.5593
+SA,VIVACE_LPV,VIVACE 398387,LPV,266.3,-29.184,0.82289,True,True,True,False,19.026,4.4902
+SA,VIVACE_LPV,VIVACE 398468,LPV,266.25,-29.172,0.47028,True,True,True,False,18.04,2.3139
+SA,VIVACE_LPV,VIVACE 398665,LPV,266.3,-29.149,0.69471,True,True,True,False,18.696,2.893
+SA,VIVACE_LPV,VIVACE 398695,LPV,266.34,-29.21,0.76068,True,True,True,False,19.331,4.1491
+SA,VIVACE_LPV,VIVACE 398839,LPV,266.39,-29.207,0.95329,True,True,True,False,18.744,5.0622
+SA,VIVACE_LPV,VIVACE 398973,LPV,266.41,-29.187,0.48097,True,True,True,False,19.131,4.3638
+SA,VIVACE_LPV,VIVACE 399126,LPV,266.39,-29.161,0.52674,True,True,False,False,19.64,1.8892
+SA,VIVACE_LPV,VIVACE 399131,LPV,266.4,-29.177,0.82946,True,True,True,False,19.13,4.0939
+SA,VIVACE_LPV,VIVACE 399170,LPV,266.41,-29.171,0.3993,True,True,True,False,18.394,3.7163
+SA,VIVACE_LPV,VIVACE 399280,LPV,266.42,-29.141,0.70593,True,True,True,False,19.628,2.8604
+SA,VIVACE_LPV,VIVACE 399511,LPV,266.17,-29.039,0.82687,True,True,True,False,19.457,3.788
+SA,VIVACE_LPV,VIVACE 399553,LPV,266.13,-28.971,0.7521,True,True,True,False,17.788,4.1185
+SA,VIVACE_LPV,VIVACE 399642,LPV,266.23,-29.116,0.28033,True,True,True,False,17.786,6.5261
+SA,VIVACE_LPV,VIVACE 399659,LPV,266.22,-29.112,0.99417,True,True,True,False,18.571,5.7624
+SA,VIVACE_LPV,VIVACE 399669,LPV,266.22,-29.107,0.12254,True,True,True,False,18.058,6.0836
+SA,VIVACE_LPV,VIVACE 399734,LPV,266.3,-29.134,0.78088,True,True,True,False,18.693,2.4927
+SA,VIVACE_LPV,VIVACE 399980,LPV,266.26,-29.065,0.49981,True,True,True,False,18.697,4.3987
+SA,VIVACE_LPV,VIVACE 400047,LPV,266.28,-29.059,0.82601,True,True,True,False,18.961,4.5555
+SA,VIVACE_LPV,VIVACE 400229,LPV,266.39,-29.13,0.58583,True,True,True,False,18.773,5.5112
+SA,VIVACE_LPV,VIVACE 400280,LPV,266.39,-29.121,0.92839,True,True,True,False,18.775,4.3791
+SA,VIVACE_LPV,VIVACE 400287,LPV,266.4,-29.138,0.69665,True,True,True,False,19.185,3.4367
+SA,VIVACE_LPV,VIVACE 400300,LPV,266.4,-29.129,0.76818,True,True,True,False,18.887,3.95
+SA,VIVACE_LPV,VIVACE 400309,LPV,266.41,-29.137,0.83167,True,True,True,False,19.218,3.1417
+SA,VIVACE_LPV,VIVACE 400312,LPV,266.41,-29.134,0.14103,True,True,True,False,17.761,6.0554
+SA,VIVACE_LPV,VIVACE 400353,LPV,266.4,-29.119,0.8813,True,True,True,False,18.278,3.9971
+SA,VIVACE_LPV,VIVACE 400374,LPV,266.41,-29.121,0.89207,True,True,True,False,18.613,5.3137
+SA,VIVACE_LPV,VIVACE 400453,LPV,266.41,-29.118,0.30128,True,True,True,False,17.837,5.7196
+SA,VIVACE_LPV,VIVACE 400629,LPV,266.37,-29.095,0.97299,True,True,True,False,17.853,6.0666
+SA,VIVACE_LPV,VIVACE 400760,LPV,266.39,-29.06,0.85945,True,True,True,False,19.337,2.5657
+SA,VIVACE_LPV,VIVACE 401088,LPV,266.27,-28.97,0.93087,True,True,True,False,18.029,2.7534
+SA,VIVACE_LPV,VIVACE 401112,LPV,266.3,-28.969,0.25139,True,True,True,False,18.28,3.4522
+SA,VIVACE_LPV,VIVACE 401437,LPV,266.41,-29.041,0.57542,True,True,True,False,17.524,3.6868
+SA,VIVACE_LPV,VIVACE 401444,LPV,266.4,-29.041,0.41137,True,True,True,False,17.524,3.6868
+SA,VIVACE_LPV,VIVACE 401469,LPV,266.41,-29.042,0.90067,True,True,True,False,18.789,4.8905
+SA,VIVACE_LPV,VIVACE 401589,LPV,266.42,-29.028,0.94474,True,True,True,False,18.829,4.0403
+SA,VIVACE_LPV,VIVACE 401743,LPV,266.33,-28.983,0.74397,True,True,True,False,17.612,2.1655
+SA,VIVACE_LPV,VIVACE 401804,LPV,266.36,-28.968,0.98269,True,True,True,False,19.32,3.3465
+SA,VIVACE_LPV,VIVACE 401876,LPV,266.37,-28.97,0.9718,True,True,True,False,17.722,4.6958
+SA,VIVACE_LPV,VIVACE 402727,LPV,266.17,-28.95,0.78231,True,True,True,False,20.025,3.4008
+SA,VIVACE_LPV,VIVACE 402735,LPV,266.16,-28.922,0.87774,True,True,True,False,17.729,3.1958
+SA,VIVACE_LPV,VIVACE 402795,LPV,266.18,-28.889,0.68047,True,True,True,False,19.996,3.084
+SA,VIVACE_LPV,VIVACE 402810,LPV,266.2,-28.883,0.43017,True,True,True,False,17.975,2.9718
+SA,VIVACE_LPV,VIVACE 402924,LPV,266.12,-28.821,0.89517,True,True,True,False,18.283,5.8883
+SA,VIVACE_LPV,VIVACE 403260,LPV,266.35,-28.928,0.64593,True,True,True,False,18.842,3.2033
+SA,VIVACE_LPV,VIVACE 403336,LPV,266.42,-28.963,0.85752,True,True,True,False,18.751,5.1227
+SA,VIVACE_LPV,VIVACE 403489,LPV,266.34,-28.916,0.7898,True,True,True,False,19.434,4.3315
+SA,VIVACE_LPV,VIVACE 403504,LPV,266.36,-28.91,0.97227,True,True,True,False,19.535,3.3281
+SA,VIVACE_LPV,VIVACE 403518,LPV,266.32,-28.888,0.94895,True,True,True,False,18.26,2.5612
+SA,VIVACE_LPV,VIVACE 403641,LPV,266.41,-28.908,0.22808,True,True,True,False,17.772,3.8959
+SA,VIVACE_LPV,VIVACE 403651,LPV,266.42,-28.912,0.29676,True,True,True,False,18.558,3.9441
+SA,VIVACE_LPV,VIVACE 403673,LPV,266.39,-28.898,0.95645,True,True,True,False,18.89,3.7972
+SA,VIVACE_LPV,VIVACE 403699,LPV,266.4,-28.899,0.10891,True,True,True,False,17.997,4.9268
+SA,VIVACE_LPV,VIVACE 403751,LPV,266.21,-28.873,0.81446,True,True,True,False,20.552,3.7026
+SA,VIVACE_LPV,VIVACE 403818,LPV,266.25,-28.847,0.93998,True,True,True,False,18.24,5.7591
+SA,VIVACE_LPV,VIVACE 403819,LPV,266.25,-28.852,0.88226,True,True,True,False,17.697,2.7558
+SA,VIVACE_LPV,VIVACE 403871,LPV,266.26,-28.853,0.80059,True,True,True,False,18.522,4.7973
+SA,VIVACE_LPV,VIVACE 404173,LPV,266.41,-28.868,0.75128,True,True,True,False,19.33,3.3776
+SA,VIVACE_LPV,VIVACE 404508,LPV,266.17,-28.663,0.92986,True,True,True,False,19.945,3.2546
+SA,VIVACE_LPV,VIVACE 404612,LPV,266.25,-28.774,0.82284,True,True,True,False,18.023,4.8683
+SA,VIVACE_LPV,VIVACE 404635,LPV,266.24,-28.771,0.25175,True,True,True,False,18.456,4.1616
+SA,VIVACE_LPV,VIVACE 404680,LPV,266.28,-28.79,0.71439,True,True,True,False,17.912,3.0563
+SA,VIVACE_LPV,VIVACE 404726,LPV,266.29,-28.784,0.70349,True,True,True,False,18.663,3.4204
+SA,VIVACE_LPV,VIVACE 404782,LPV,266.29,-28.77,0.99127,True,True,True,False,18.847,4.9125
+SA,VIVACE_LPV,VIVACE 404818,LPV,266.21,-28.733,0.81682,True,True,True,False,18.004,3.1786
+SA,VIVACE_LPV,VIVACE 404819,LPV,266.21,-28.732,0.86114,True,True,True,False,18.522,3.4939
+SA,VIVACE_LPV,VIVACE 404907,LPV,266.29,-28.745,0.97765,True,True,True,False,17.551,2.4097
+SA,VIVACE_LPV,VIVACE 404993,LPV,266.33,-28.754,0.5835,True,True,True,False,18.18,5.8984
+SA,VIVACE_LPV,VIVACE 405071,LPV,266.42,-28.756,0.981,True,True,True,False,19.397,3.248
+SA,VIVACE_LPV,VIVACE 408744,LPV,266.35,-28.589,0.78416,True,True,True,False,18.055,3.3337
+SA,VIVACE_LPV,VIVACE 408795,LPV,266.29,-28.507,0.43019,True,True,True,False,19.049,4.5525
+SA,VIVACE_LPV,VIVACE 427680,LPV,266.43,-29.293,0.51371,True,True,True,False,19.187,3.9333
+SA,VIVACE_LPV,VIVACE 427723,LPV,266.44,-29.274,0.8378,True,True,True,False,18.277,4.2053
+SA,VIVACE_LPV,VIVACE 427733,LPV,266.45,-29.27,0.64412,True,True,True,False,18.012,4.3381
+SA,VIVACE_LPV,VIVACE 427910,LPV,266.43,-29.196,0.49934,True,True,True,False,18.491,3.502
+SA,VIVACE_LPV,VIVACE 427927,LPV,266.43,-29.193,0.5183,True,True,True,False,17.699,4.5346
+SA,VIVACE_LPV,VIVACE 428064,LPV,266.42,-29.141,0.55986,True,True,True,False,18.567,3.2223
+SA,VIVACE_LPV,VIVACE 428172,LPV,266.55,-29.196,0.82274,True,True,True,False,18.496,2.8465
+SA,VIVACE_LPV,VIVACE 428239,LPV,266.56,-29.145,0.039561,True,True,True,False,17.68,6.0234
+SA,VIVACE_LPV,VIVACE 428425,LPV,266.72,-29.223,0.86842,True,True,True,False,19.086,2.8246
+SA,VIVACE_LPV,VIVACE 428630,LPV,266.45,-29.126,0.75233,True,True,True,False,17.935,2.3652
+SA,VIVACE_LPV,VIVACE 428882,LPV,266.46,-29.091,0.40015,True,True,True,False,20.354,2.5717
+SA,VIVACE_LPV,VIVACE 428908,LPV,266.46,-29.081,0.4759,True,True,True,False,19.547,3.2997
+SA,VIVACE_LPV,VIVACE 428913,LPV,266.47,-29.083,0.60888,True,True,True,False,17.686,5.1149
+SA,VIVACE_LPV,VIVACE 428934,LPV,266.43,-29.071,0.77072,True,True,True,False,19.918,3.6964
+SA,VIVACE_LPV,VIVACE 428979,LPV,266.45,-29.068,0.81906,True,True,True,False,18.326,2.5372
+SA,VIVACE_LPV,VIVACE 428981,LPV,266.45,-29.068,0.19323,True,True,True,False,17.81,3.7583
+SA,VIVACE_LPV,VIVACE 428998,LPV,266.43,-29.056,0.26994,True,True,True,False,17.636,2.396
+SA,VIVACE_LPV,VIVACE 429039,LPV,266.45,-29.06,0.42186,True,True,True,False,18.319,2.9985
+SA,VIVACE_LPV,VIVACE 429067,LPV,266.47,-29.075,0.79454,True,True,True,False,18.436,3.7961
+SA,VIVACE_LPV,VIVACE 429114,LPV,266.5,-29.095,0.45549,True,True,True,False,18.679,2.8989
+SA,VIVACE_LPV,VIVACE 429170,LPV,266.53,-29.076,0.88778,True,True,True,False,19.442,3.9483
+SA,VIVACE_LPV,VIVACE 429290,LPV,266.59,-29.129,0.77216,True,True,True,False,19.726,3.9055
+SA,VIVACE_LPV,VIVACE 429336,LPV,266.6,-29.107,0.99904,True,True,True,False,18.646,3.2507
+SA,VIVACE_LPV,VIVACE 429429,LPV,266.56,-29.089,0.63052,True,True,True,False,18.78,3.6921
+SA,VIVACE_LPV,VIVACE 429487,LPV,266.61,-29.084,0.49979,True,True,True,False,18.973,3.6887
+SA,VIVACE_LPV,VIVACE 429492,LPV,266.62,-29.1,0.97727,True,True,True,False,17.782,5.7186
+SA,VIVACE_LPV,VIVACE 429499,LPV,266.63,-29.099,0.61107,True,True,True,False,17.585,3.0042
+SA,VIVACE_LPV,VIVACE 429586,LPV,266.45,-29.052,0.41034,True,True,True,False,19.85,2.5586
+SA,VIVACE_LPV,VIVACE 429662,LPV,266.45,-29.043,0.69228,True,True,True,False,18.617,5.5575
+SA,VIVACE_LPV,VIVACE 429719,LPV,266.47,-29.048,0.07045,True,True,True,False,18.649,2.437
+SA,VIVACE_LPV,VIVACE 429724,LPV,266.46,-29.044,0.88677,True,True,True,False,17.556,3.9004
+SA,VIVACE_LPV,VIVACE 429863,LPV,266.43,-29.017,0.18514,True,True,True,False,17.767,4.6098
+SA,VIVACE_LPV,VIVACE 429895,LPV,266.45,-29.018,0.50036,True,True,True,False,18.273,4.8644
+SA,VIVACE_LPV,VIVACE 429951,LPV,266.46,-29.024,0.90591,True,True,True,False,18.552,4.9039
+SA,VIVACE_LPV,VIVACE 430193,LPV,266.45,-29.01,0.81453,True,True,True,False,18.165,3.6777
+SA,VIVACE_LPV,VIVACE 430210,LPV,266.45,-29.005,0.8315,True,True,True,False,18.388,4.4345
+SA,VIVACE_LPV,VIVACE 430343,LPV,266.45,-28.991,0.54346,True,True,True,False,19.16,4.1767
+SA,VIVACE_LPV,VIVACE 430518,LPV,266.45,-28.983,0.74102,True,True,True,False,19.369,2.9303
+SA,VIVACE_LPV,VIVACE 430555,LPV,266.46,-28.978,0.25074,True,True,True,False,17.717,4.2409
+SA,VIVACE_LPV,VIVACE 430769,LPV,266.5,-28.988,0.90606,True,True,True,False,18.547,4.6578
+SA,VIVACE_LPV,VIVACE 430793,LPV,266.49,-28.977,0.95312,True,True,True,False,18.876,3.8132
+SA,VIVACE_LPV,VIVACE 430897,LPV,266.63,-29.052,0.036746,True,True,True,False,17.778,4.7118
+SA,VIVACE_LPV,VIVACE 430958,LPV,266.6,-28.979,0.26981,True,True,True,False,18.672,4.6229
+SA,VIVACE_LPV,VIVACE 430974,LPV,266.63,-28.985,0.5327,True,True,True,False,18.261,3.35
+SA,VIVACE_LPV,VIVACE 431116,LPV,266.69,-29.073,0.69686,True,True,True,False,19.255,4.6798
+SA,VIVACE_LPV,VIVACE 431129,LPV,266.72,-29.101,0.3073,True,True,True,False,19.504,4.8011
+SA,VIVACE_LPV,VIVACE 431152,LPV,266.75,-29.075,0.47144,True,True,True,False,19.169,3.9347
+SA,VIVACE_LPV,VIVACE 431190,LPV,266.76,-29.067,0.89419,True,True,True,False,19.52,3.4304
+SA,VIVACE_LPV,VIVACE 431209,LPV,266.86,-29.088,0.45424,True,True,True,False,20.344,3.1236
+SA,VIVACE_LPV,VIVACE 431234,LPV,266.65,-29.028,0.79987,True,True,True,False,20.313,3.1062
+SA,VIVACE_LPV,VIVACE 431265,LPV,266.71,-29.041,0.92622,True,True,True,False,17.645,2.9205
+SA,VIVACE_LPV,VIVACE 431352,LPV,266.69,-28.987,0.90011,True,True,True,False,17.766,2.8206
+SA,VIVACE_LPV,VIVACE 432001,LPV,266.92,-29.039,0.71424,True,True,False,False,17.813,1.7109
+SA,VIVACE_LPV,VIVACE 432025,LPV,266.95,-29.029,0.47363,True,True,True,False,18.856,2.6415
+SA,VIVACE_LPV,VIVACE 432035,LPV,266.96,-29.031,0.38738,True,True,True,False,18.776,2.8567
+SA,VIVACE_LPV,VIVACE 432058,LPV,266.95,-29.013,0.78408,True,True,True,False,20.073,4.0032
+SA,VIVACE_LPV,VIVACE 432073,LPV,266.97,-28.998,0.87211,True,True,True,False,18.427,2.3793
+SA,VIVACE_LPV,VIVACE 432411,LPV,266.43,-28.943,0.82102,True,True,True,False,17.591,5.9811
+SA,VIVACE_LPV,VIVACE 432439,LPV,266.42,-28.933,0.68117,True,True,True,False,17.547,3.9126
+SA,VIVACE_LPV,VIVACE 432441,LPV,266.43,-28.934,0.78442,True,True,True,False,19.223,2.9035
+SA,VIVACE_LPV,VIVACE 432479,LPV,266.49,-28.964,0.95699,True,True,True,False,18.746,4.7723
+SA,VIVACE_LPV,VIVACE 432602,LPV,266.43,-28.902,0.87748,True,True,True,False,19.83,3.3943
+SA,VIVACE_LPV,VIVACE 432615,LPV,266.44,-28.886,0.52834,True,True,True,False,18.443,4.615
+SA,VIVACE_LPV,VIVACE 432616,LPV,266.46,-28.899,0.99744,True,True,True,False,18.174,2.6614
+SA,VIVACE_LPV,VIVACE 432664,LPV,266.48,-28.896,0.84242,True,True,True,False,18.142,5.4638
+SA,VIVACE_LPV,VIVACE 432764,LPV,266.62,-28.938,0.96165,True,True,True,False,19.539,3.5421
+SA,VIVACE_LPV,VIVACE 432786,LPV,266.54,-28.911,0.37413,True,True,True,False,17.504,3.3598
+SA,VIVACE_LPV,VIVACE 432856,LPV,266.59,-28.899,0.33842,True,True,True,False,18.122,3.9409
+SA,VIVACE_LPV,VIVACE 432861,LPV,266.57,-28.894,0.47949,True,True,True,False,18.186,2.7358
+SA,VIVACE_LPV,VIVACE 432913,LPV,266.6,-28.908,0.60638,True,True,True,False,18.739,3.0952
+SA,VIVACE_LPV,VIVACE 433173,LPV,266.46,-28.826,0.398,True,True,False,False,17.878,1.5899
+SA,VIVACE_LPV,VIVACE 433201,LPV,266.43,-28.803,0.90083,True,True,True,False,18.789,4.1239
+SA,VIVACE_LPV,VIVACE 433379,LPV,266.51,-28.816,0.90807,True,True,True,False,17.864,3.8077
+SA,VIVACE_LPV,VIVACE 433569,LPV,266.64,-28.862,0.98912,True,True,True,False,18.023,4.2714
+SA,VIVACE_LPV,VIVACE 433762,LPV,266.62,-28.822,0.46077,True,True,True,False,17.954,2.7153
+SA,VIVACE_LPV,VIVACE 433786,LPV,266.66,-28.967,0.80307,True,True,True,False,17.567,3.6531
+SA,VIVACE_LPV,VIVACE 433827,LPV,266.69,-28.948,0.81793,True,True,True,False,19.225,3.9575
+SA,VIVACE_LPV,VIVACE 433950,LPV,266.7,-28.893,0.42928,True,True,True,False,18.66,2.8569
+SA,VIVACE_LPV,VIVACE 433961,LPV,266.76,-28.958,0.77547,True,True,True,False,19.077,3.149
+SA,VIVACE_LPV,VIVACE 433969,LPV,266.8,-28.974,0.99343,True,True,True,False,18.064,3.4586
+SA,VIVACE_LPV,VIVACE 433970,LPV,266.79,-28.971,0.93633,True,True,True,False,18.926,3.6845
+SA,VIVACE_LPV,VIVACE 434074,LPV,266.65,-28.887,0.8024,True,True,True,False,18.181,3.6187
+SA,VIVACE_LPV,VIVACE 434206,LPV,266.67,-28.821,0.91773,True,True,True,False,17.612,5.4584
+SA,VIVACE_LPV,VIVACE 434404,LPV,266.81,-28.827,0.29021,True,True,False,False,20.011,1.5457
+SA,VIVACE_LPV,VIVACE 434628,LPV,266.48,-28.766,0.53427,True,True,True,False,18.601,4.1463
+SA,VIVACE_LPV,VIVACE 434681,LPV,266.52,-28.797,0.33505,True,True,True,False,17.678,4.4305
+SA,VIVACE_LPV,VIVACE 434769,LPV,266.52,-28.77,0.2025,True,True,True,False,18.844,4.5737
+SA,VIVACE_LPV,VIVACE 434830,LPV,266.46,-28.737,0.70264,True,True,True,False,17.67,4.7206
+SA,VIVACE_LPV,VIVACE 434833,LPV,266.47,-28.741,0.23131,True,True,True,False,17.873,3.9696
+SA,VIVACE_LPV,VIVACE 434838,LPV,266.47,-28.735,0.79233,True,True,True,False,18.999,5.3415
+SA,VIVACE_LPV,VIVACE 434967,LPV,266.49,-28.741,0.42796,True,True,True,False,18.411,4.2769
+SA,VIVACE_LPV,VIVACE 435011,LPV,266.53,-28.739,0.83098,True,True,True,False,18.601,5.1619
+SA,VIVACE_LPV,VIVACE 435035,LPV,266.52,-28.731,0.78117,True,True,True,False,17.828,4.0915
+SA,VIVACE_LPV,VIVACE 435106,LPV,266.59,-28.799,0.80047,True,True,True,False,18.656,3.0634
+SA,VIVACE_LPV,VIVACE 435167,LPV,266.55,-28.763,0.53187,True,True,True,False,19.725,2.7939
+SA,VIVACE_LPV,VIVACE 435281,LPV,266.6,-28.776,0.68795,True,True,True,False,19.315,4.7009
+SA,VIVACE_LPV,VIVACE 435354,LPV,266.54,-28.753,0.32847,True,True,True,False,17.973,4.8982
+SA,VIVACE_LPV,VIVACE 435501,LPV,266.57,-28.733,0.98151,True,True,True,False,18.641,3.6118
+SA,VIVACE_LPV,VIVACE 435598,LPV,266.65,-28.744,0.59457,True,True,True,False,17.664,2.148
+SA,VIVACE_LPV,VIVACE 435605,LPV,266.6,-28.729,0.12297,True,True,True,False,17.603,5.8693
+SA,VIVACE_LPV,VIVACE 435792,LPV,266.5,-28.674,0.6974,True,True,True,False,18.146,5.6479
+SA,VIVACE_LPV,VIVACE 435820,LPV,266.51,-28.677,0.38088,True,True,True,False,17.657,3.819
+SA,VIVACE_LPV,VIVACE 436270,LPV,266.54,-28.646,0.90543,True,True,True,False,18.396,5.4559
+SA,VIVACE_LPV,VIVACE 436329,LPV,266.57,-28.648,0.69364,True,True,True,False,18.636,4.9476
+SA,VIVACE_LPV,VIVACE 436460,LPV,266.64,-28.644,0.71567,True,True,True,False,17.97,3.6501
+SA,VIVACE_LPV,VIVACE 436495,LPV,266.67,-28.766,0.76107,True,True,True,False,19.839,3.9081
+SA,VIVACE_LPV,VIVACE 436522,LPV,266.73,-28.793,0.89754,True,True,True,False,17.735,3.7308
+SA,VIVACE_LPV,VIVACE 436649,LPV,266.69,-28.731,0.97801,True,True,True,False,19.339,2.7623
+SA,VIVACE_LPV,VIVACE 436803,LPV,266.81,-28.803,0.74955,True,True,True,False,19.075,3.5432
+SA,VIVACE_LPV,VIVACE 436782,LPV,266.8,-28.777,0.48633,True,True,True,False,17.84,5.9272
+SA,VIVACE_LPV,VIVACE 436798,LPV,266.8,-28.766,0.58028,True,True,True,False,19.518,3.5825
+SA,VIVACE_LPV,VIVACE 436864,LPV,266.82,-28.766,0.28878,True,True,True,False,17.796,5.8942
+SA,VIVACE_LPV,VIVACE 437088,LPV,266.68,-28.697,0.94761,True,True,True,False,18.125,2.581
+SA,VIVACE_LPV,VIVACE 437102,LPV,266.7,-28.688,0.68794,True,True,True,False,17.557,4.4767
+SA,VIVACE_LPV,VIVACE 437105,LPV,266.68,-28.682,0.50965,True,True,True,False,17.806,2.1066
+SA,VIVACE_LPV,VIVACE 437307,LPV,266.71,-28.646,0.53414,True,True,True,False,18.357,2.9854
+SA,VIVACE_LPV,VIVACE 437466,LPV,266.82,-28.657,0.39068,True,True,True,False,17.57,5.4643
+SA,VIVACE_LPV,VIVACE 437647,LPV,266.95,-28.875,0.82177,True,True,True,False,20.57,3.6098
+SA,VIVACE_LPV,VIVACE 437695,LPV,266.96,-28.84,0.63613,True,True,True,False,19.009,4.2777
+SA,VIVACE_LPV,VIVACE 437982,LPV,266.9,-28.799,0.68039,True,True,True,False,17.759,3.7952
+SA,VIVACE_LPV,VIVACE 437985,LPV,266.91,-28.796,0.55775,True,True,True,False,19.476,3.7738
+SA,VIVACE_LPV,VIVACE 437992,LPV,266.92,-28.789,0.24083,True,True,True,False,19.122,4.8943
+SA,VIVACE_LPV,VIVACE 438035,LPV,266.91,-28.774,0.67921,True,True,True,False,19.925,3.0506
+SA,VIVACE_LPV,VIVACE 438065,LPV,266.93,-28.797,0.97246,True,True,True,False,18.625,4.9249
+SA,VIVACE_LPV,VIVACE 438119,LPV,266.9,-28.736,0.78498,True,True,True,False,19.982,3.4852
+SA,VIVACE_LPV,VIVACE 438201,LPV,267.03,-28.746,0.8673,True,True,True,False,19.465,3.4935
+SA,VIVACE_LPV,VIVACE 438345,LPV,267.06,-28.725,0.65718,True,True,True,False,19.314,3.9865
+SA,VIVACE_LPV,VIVACE 438415,LPV,266.99,-28.642,0.88706,True,True,True,False,18.338,2.8148
+SA,VIVACE_LPV,VIVACE 438416,LPV,267,-28.65,0.55245,True,True,True,False,19.048,4.8386
+SA,VIVACE_LPV,VIVACE 438561,LPV,267.17,-28.717,0.87031,True,True,True,False,19.347,4.3014
+SA,VIVACE_LPV,VIVACE 438579,LPV,267.14,-28.675,0.72448,True,True,True,False,17.771,2.2019
+SA,VIVACE_LPV,VIVACE 442354,LPV,266.51,-28.598,0.064493,True,True,True,False,18.212,5.9999
+SA,VIVACE_LPV,VIVACE 442355,LPV,266.49,-28.594,0.81275,True,True,False,False,19.846,1.9119
+SA,VIVACE_LPV,VIVACE 442396,LPV,266.53,-28.602,0.94194,True,True,True,False,19.773,2.9391
+SA,VIVACE_LPV,VIVACE 442451,LPV,266.49,-28.58,0.68753,True,True,False,False,19.506,1.9389
+SA,VIVACE_LPV,VIVACE 442487,LPV,266.52,-28.579,0.8168,True,True,True,False,18.552,5.332
+SA,VIVACE_LPV,VIVACE 442510,LPV,266.51,-28.564,0.95433,True,True,True,False,18.063,4.3511
+SA,VIVACE_LPV,VIVACE 442569,LPV,266.55,-28.612,0.39242,True,True,True,False,18.823,3.211
+SA,VIVACE_LPV,VIVACE 442591,LPV,266.58,-28.623,0.51485,True,True,True,False,18.807,2.734
+SA,VIVACE_LPV,VIVACE 442622,LPV,266.55,-28.598,0.16411,True,True,True,False,18.657,2.079
+SA,VIVACE_LPV,VIVACE 442643,LPV,266.56,-28.601,0.68115,True,True,True,False,17.633,6.509
+SA,VIVACE_LPV,VIVACE 442663,LPV,266.55,-28.594,0.66908,True,True,True,False,18.022,3.9167
+SA,VIVACE_LPV,VIVACE 442678,LPV,266.56,-28.592,0.76269,True,True,True,False,19.273,3.0518
+SA,VIVACE_LPV,VIVACE 442715,LPV,266.57,-28.594,0.20935,True,True,True,False,18.051,4.1944
+SA,VIVACE_LPV,VIVACE 442744,LPV,266.61,-28.624,0.21467,True,True,True,False,17.676,5.0528
+SA,VIVACE_LPV,VIVACE 442809,LPV,266.62,-28.606,0.31664,True,True,True,False,18.775,4.4506
+SA,VIVACE_LPV,VIVACE 442829,LPV,266.6,-28.589,0.63617,True,True,True,False,19.38,4.2419
+SA,VIVACE_LPV,VIVACE 442842,LPV,266.61,-28.591,0.91589,True,True,True,False,19.169,3.7854
+SA,VIVACE_LPV,VIVACE 442845,LPV,266.62,-28.59,0.95631,True,True,True,False,18.913,4.0262
+SA,VIVACE_LPV,VIVACE 442862,LPV,266.64,-28.602,0.85466,True,True,True,False,19.179,4.1174
+SA,VIVACE_LPV,VIVACE 442887,LPV,266.55,-28.584,0.97407,True,True,True,False,18.468,4.1257
+SA,VIVACE_LPV,VIVACE 442944,LPV,266.57,-28.58,0.19093,True,True,True,False,17.825,3.5909
+SA,VIVACE_LPV,VIVACE 442983,LPV,266.58,-28.576,0.46925,True,True,True,False,19.302,3.9078
+SA,VIVACE_LPV,VIVACE 443050,LPV,266.57,-28.559,0.90528,True,True,True,False,18.912,3.6649
+SA,VIVACE_LPV,VIVACE 443069,LPV,266.58,-28.56,0.81583,True,True,True,False,18.227,5.015
+SA,VIVACE_LPV,VIVACE 443168,LPV,266.62,-28.581,0.9937,True,True,True,False,19.242,4.1165
+SA,VIVACE_LPV,VIVACE 443504,LPV,266.64,-28.529,0.87779,True,True,True,False,18.198,4.5508
+SA,VIVACE_LPV,VIVACE 443608,LPV,266.6,-28.497,0.99259,True,True,True,False,18.594,4.6363
+SA,VIVACE_LPV,VIVACE 443629,LPV,266.64,-28.492,0.87151,True,True,True,False,19.467,4.204
+SA,VIVACE_LPV,VIVACE 443653,LPV,266.6,-28.473,0.88024,True,True,True,False,18.564,3.3091
+SA,VIVACE_LPV,VIVACE 443754,LPV,266.67,-28.593,0.89148,True,True,True,False,18.394,5.8276
+SA,VIVACE_LPV,VIVACE 443888,LPV,266.66,-28.568,0.96871,True,True,True,False,17.637,4.5142
+SA,VIVACE_LPV,VIVACE 444028,LPV,266.71,-28.57,0.037157,True,True,True,False,18.262,2.478
+SA,VIVACE_LPV,VIVACE 444045,LPV,266.74,-28.586,0.82423,True,True,True,False,18.66,2.4173
+SA,VIVACE_LPV,VIVACE 444080,LPV,266.7,-28.565,0.96548,True,True,True,False,18.731,4.1602
+SA,VIVACE_LPV,VIVACE 444139,LPV,266.75,-28.548,0.81354,True,True,True,False,17.973,5.9619
+SA,VIVACE_LPV,VIVACE 444158,LPV,266.77,-28.617,0.90465,True,True,True,False,19.796,3.9566
+SA,VIVACE_LPV,VIVACE 444199,LPV,266.79,-28.612,0.91299,True,True,True,False,18.937,3.4683
+SA,VIVACE_LPV,VIVACE 444202,LPV,266.8,-28.611,0.95765,True,True,True,False,18,3.1784
+SA,VIVACE_LPV,VIVACE 444290,LPV,266.77,-28.56,0.72859,True,True,True,False,18.522,4.1978
+SA,VIVACE_LPV,VIVACE 444375,LPV,266.83,-28.553,0.94941,True,True,True,False,18.7,3.2873
+SA,VIVACE_LPV,VIVACE 444438,LPV,266.65,-28.528,0.36982,True,True,False,False,19.623,1.2671
+SA,VIVACE_LPV,VIVACE 444675,LPV,266.65,-28.496,0.43433,True,True,True,False,19.663,3.8019
+SA,VIVACE_LPV,VIVACE 444765,LPV,266.69,-28.485,0.97107,True,True,True,False,17.965,4.2871
+SA,VIVACE_LPV,VIVACE 444790,LPV,266.66,-28.481,0.59682,True,True,True,False,18.647,3.6892
+SA,VIVACE_LPV,VIVACE 444900,LPV,266.72,-28.504,0.99054,True,True,True,False,19.398,3.3979
+SA,VIVACE_LPV,VIVACE 444904,LPV,266.72,-28.495,0.91095,True,True,True,False,18.882,4.1112
+SA,VIVACE_LPV,VIVACE 444928,LPV,266.73,-28.504,0.75821,True,True,True,False,18.653,2.246
+SA,VIVACE_LPV,VIVACE 444941,LPV,266.75,-28.498,0.25615,True,True,True,False,17.562,4.5447
+SA,VIVACE_LPV,VIVACE 444988,LPV,266.71,-28.466,0.82837,True,True,True,False,18.903,3.7753
+SA,VIVACE_LPV,VIVACE 445021,LPV,266.75,-28.472,0.83539,True,True,True,False,19.498,4.5981
+SA,VIVACE_LPV,VIVACE 445149,LPV,266.83,-28.54,0.74298,True,True,True,False,18.132,3.1861
+SA,VIVACE_LPV,VIVACE 445163,LPV,266.84,-28.548,0.93584,True,True,True,False,19.773,4.1737
+SA,VIVACE_LPV,VIVACE 445204,LPV,266.82,-28.508,0.84123,True,True,True,False,17.636,4.6614
+SA,VIVACE_LPV,VIVACE 445237,LPV,266.86,-28.517,0.60962,True,True,True,False,20.356,3.7936
+SA,VIVACE_LPV,VIVACE 445266,LPV,266.77,-28.496,0.80441,True,True,True,False,19.55,3.927
+SA,VIVACE_LPV,VIVACE 445313,LPV,266.8,-28.499,0.6435,True,True,True,False,17.717,4.2343
+SA,VIVACE_LPV,VIVACE 445326,LPV,266.79,-28.489,0.8338,True,True,True,False,18.866,4.0123
+SA,VIVACE_LPV,VIVACE 445328,LPV,266.79,-28.486,0.80684,True,True,True,False,18.139,5.8457
+SA,VIVACE_LPV,VIVACE 445434,LPV,266.84,-28.504,0.95064,True,True,True,False,18.454,4.9866
+SA,VIVACE_LPV,VIVACE 445528,LPV,266.82,-28.478,0.64037,True,True,True,False,19.601,3.8617
+SA,VIVACE_LPV,VIVACE 446082,LPV,266.66,-28.454,0.36523,True,True,True,False,18.111,3.5946
+SA,VIVACE_LPV,VIVACE 446129,LPV,266.68,-28.459,0.7756,True,True,True,False,18.284,5.9611
+SA,VIVACE_LPV,VIVACE 446310,LPV,266.71,-28.458,0.34364,True,True,True,False,18.973,4.461
+SA,VIVACE_LPV,VIVACE 448624,LPV,266.93,-28.569,0.6859,True,True,True,False,19.396,3.3561
+SA,VIVACE_LPV,VIVACE 448759,LPV,267.02,-28.568,0.6042,True,True,True,False,18.222,2.5286
+SA,VIVACE_LPV,VIVACE 448817,LPV,267.04,-28.558,0.68897,True,True,True,False,17.975,5.0478
+SA,VIVACE_LPV,VIVACE 448840,LPV,266.89,-28.536,0.83576,True,True,True,False,19.339,3.9251
+SA,VIVACE_LPV,VIVACE 448869,LPV,266.88,-28.518,0.33979,True,True,True,False,17.815,2.4933
+SA,VIVACE_LPV,VIVACE 449583,LPV,267.1,-28.627,0.99736,True,True,True,False,19.692,4.5657
+SB,VIVACE_LPV,VIVACE 373110,LPV,266.85,-29.418,0.6468,True,True,True,False,17.95,3.7263
+SB,VIVACE_LPV,VIVACE 373224,LPV,266.85,-29.384,0.071804,True,True,True,False,18.534,5.5016
+SB,VIVACE_LPV,VIVACE 373545,LPV,266.95,-29.363,0.16334,True,True,True,False,18.467,5.7315
+SB,VIVACE_LPV,VIVACE 399220,LPV,266.37,-29.141,0.72524,True,True,True,False,18.159,3.9313
+SB,VIVACE_LPV,VIVACE 399374,LPV,266.18,-29.132,0.28928,True,True,True,False,18.161,1.5987
+SB,VIVACE_LPV,VIVACE 399739,LPV,266.3,-29.121,0.57093,True,True,True,False,17.791,5.9594
+SB,VIVACE_LPV,VIVACE 399796,LPV,266.25,-29.084,0.70768,True,True,True,False,18.662,3.4213
+SB,VIVACE_LPV,VIVACE 399824,LPV,266.25,-29.074,0.71326,True,True,True,False,18.233,3.0658
+SB,VIVACE_LPV,VIVACE 399980,LPV,266.26,-29.065,0.49587,True,True,True,False,18.77,2.1394
+SB,VIVACE_LPV,VIVACE 399993,LPV,266.27,-29.068,0.90732,True,True,True,False,18.827,4.6664
+SB,VIVACE_LPV,VIVACE 400057,LPV,266.28,-29.054,0.55005,True,True,True,False,18.272,5.1005
+SB,VIVACE_LPV,VIVACE 400059,LPV,266.28,-29.055,0.97452,True,True,True,False,17.734,4.3287
+SB,VIVACE_LPV,VIVACE 400065,LPV,266.28,-29.052,0.81802,True,True,True,False,18.322,5.6194
+SB,VIVACE_LPV,VIVACE 400297,LPV,266.4,-29.131,0.7633,True,True,True,False,18.892,4.6247
+SB,VIVACE_LPV,VIVACE 400300,LPV,266.4,-29.129,0.76593,True,True,True,False,18.198,2.7484
+SB,VIVACE_LPV,VIVACE 400309,LPV,266.41,-29.137,0.82895,True,True,True,False,18.988,1.751
+SB,VIVACE_LPV,VIVACE 400353,LPV,266.4,-29.119,0.87706,True,True,True,False,18.338,2.0018
+SB,VIVACE_LPV,VIVACE 400374,LPV,266.41,-29.121,0.88625,True,True,True,False,18.427,3.0907
+SB,VIVACE_LPV,VIVACE 400572,LPV,266.35,-29.074,0.72055,True,True,True,False,17.886,6.0149
+SB,VIVACE_LPV,VIVACE 400652,LPV,266.39,-29.092,0.91672,True,True,True,False,18.267,3.4386
+SB,VIVACE_LPV,VIVACE 400828,LPV,266.25,-29.029,0.72336,True,True,True,False,17.789,3.2147
+SB,VIVACE_LPV,VIVACE 400928,LPV,266.3,-29.036,0.57728,True,True,True,False,18.418,3.1453
+SB,VIVACE_LPV,VIVACE 400933,LPV,266.31,-29.039,0.58924,True,True,True,False,18.237,4.6697
+SB,VIVACE_LPV,VIVACE 400978,LPV,266.27,-29.018,0.87926,True,True,True,False,17.918,4.2035
+SB,VIVACE_LPV,VIVACE 401049,LPV,266.27,-28.996,0.15909,True,True,True,False,18.119,6.0181
+SB,VIVACE_LPV,VIVACE 401088,LPV,266.27,-28.97,0.9352,True,True,True,False,18.197,1.2652
+SB,VIVACE_LPV,VIVACE 401250,LPV,266.32,-29.015,0.57426,True,True,True,False,18.868,4.2276
+SB,VIVACE_LPV,VIVACE 401308,LPV,266.34,-29.014,0.6531,True,True,True,False,18.046,4.1607
+SB,VIVACE_LPV,VIVACE 401490,LPV,266.37,-29.031,0.75941,True,True,True,False,17.7,3.083
+SB,VIVACE_LPV,VIVACE 401743,LPV,266.33,-28.983,0.76079,True,True,False,False,17.875,0.69232
+SB,VIVACE_LPV,VIVACE 401770,LPV,266.33,-28.974,0.73791,True,True,True,False,17.585,4.5269
+SB,VIVACE_LPV,VIVACE 402727,LPV,266.17,-28.95,0.76565,True,True,True,False,19.929,1.3324
+SB,VIVACE_LPV,VIVACE 403518,LPV,266.32,-28.888,0.94518,True,True,True,False,18.47,1.1372
+SB,VIVACE_LPV,VIVACE 403751,LPV,266.21,-28.873,0.81609,True,True,True,False,20.289,1.7676
+SB,VIVACE_LPV,VIVACE 403794,LPV,266.23,-28.851,0.53183,True,True,True,False,19.206,4.5488
+SB,VIVACE_LPV,VIVACE 403818,LPV,266.25,-28.847,0.93825,True,True,True,False,18.276,2.8141
+SB,VIVACE_LPV,VIVACE 403819,LPV,266.25,-28.852,0.88459,True,True,False,False,17.867,0.95065
+SB,VIVACE_LPV,VIVACE 403871,LPV,266.26,-28.853,0.8058,True,True,True,False,18.299,3.1545
+SB,VIVACE_LPV,VIVACE 404038,LPV,266.3,-28.8,0.64575,True,True,True,False,18.975,3.3794
+SB,VIVACE_LPV,VIVACE 404680,LPV,266.28,-28.79,0.7226,True,True,True,False,18.089,1.3715
+SB,VIVACE_LPV,VIVACE 404726,LPV,266.29,-28.784,0.70155,True,True,True,False,18.686,1.7108
+SB,VIVACE_LPV,VIVACE 404782,LPV,266.29,-28.77,0.99578,True,True,True,False,18.559,2.9959
+SB,VIVACE_LPV,VIVACE 427815,LPV,266.64,-29.311,0.57069,True,True,True,False,19.671,3.4207
+SB,VIVACE_LPV,VIVACE 427965,LPV,266.49,-29.197,0.63117,True,True,True,False,17.798,4.3388
+SB,VIVACE_LPV,VIVACE 428049,LPV,266.43,-29.155,0.62257,True,True,True,False,17.897,3.7772
+SB,VIVACE_LPV,VIVACE 428064,LPV,266.42,-29.141,0.55634,True,True,True,False,17.852,2.3287
+SB,VIVACE_LPV,VIVACE 428172,LPV,266.55,-29.196,0.82295,True,True,True,False,18.781,1.1803
+SB,VIVACE_LPV,VIVACE 428425,LPV,266.72,-29.223,0.87117,True,True,False,False,19.114,0.99199
+SB,VIVACE_LPV,VIVACE 428560,LPV,266.84,-29.19,0.67651,True,True,True,False,20.217,2.4135
+SB,VIVACE_LPV,VIVACE 428623,LPV,266.43,-29.119,0.92011,True,True,True,False,18.862,4.6861
+SB,VIVACE_LPV,VIVACE 428630,LPV,266.45,-29.126,0.75075,True,True,True,False,18.068,1.1854
+SB,VIVACE_LPV,VIVACE 428637,LPV,266.45,-29.124,0.58538,True,True,True,False,19.145,4.6301
+SB,VIVACE_LPV,VIVACE 428640,LPV,266.45,-29.122,0.7616,True,True,True,False,18.598,5.7173
+SB,VIVACE_LPV,VIVACE 428714,LPV,266.45,-29.111,0.68051,True,True,True,False,17.599,3.3904
+SB,VIVACE_LPV,VIVACE 428725,LPV,266.45,-29.106,0.92173,True,True,False,False,18.895,0.13016
+SB,VIVACE_LPV,VIVACE 428733,LPV,266.45,-29.1,0.69907,True,True,True,False,18.097,1.8076
+SB,VIVACE_LPV,VIVACE 428825,LPV,266.44,-29.089,0.47186,True,True,True,False,19.208,2.6172
+SB,VIVACE_LPV,VIVACE 428889,LPV,266.47,-29.095,0.89267,True,True,True,False,18.757,3.8433
+SB,VIVACE_LPV,VIVACE 428913,LPV,266.47,-29.083,0.52243,True,True,True,False,17.599,2.6533
+SB,VIVACE_LPV,VIVACE 428918,LPV,266.47,-29.078,0.96352,True,True,False,False,17.894,-0.83016
+SB,VIVACE_LPV,VIVACE 428944,LPV,266.43,-29.067,0.79578,True,True,True,False,18.947,5.2377
+SB,VIVACE_LPV,VIVACE 428967,LPV,266.45,-29.071,0.69271,True,True,True,False,19.057,4.4799
+SB,VIVACE_LPV,VIVACE 428979,LPV,266.45,-29.068,0.81989,True,True,True,False,18.381,1.1753
+SB,VIVACE_LPV,VIVACE 429011,LPV,266.44,-29.064,0.98336,True,True,True,False,17.589,4.362
+SB,VIVACE_LPV,VIVACE 429049,LPV,266.45,-29.076,0.63159,True,True,True,False,18.317,4.2499
+SB,VIVACE_LPV,VIVACE 429067,LPV,266.47,-29.075,0.7924,True,True,True,False,18.557,1.8513
+SB,VIVACE_LPV,VIVACE 429085,LPV,266.47,-29.062,0.24362,True,True,True,False,18.552,5.3615
+SB,VIVACE_LPV,VIVACE 429090,LPV,266.47,-29.06,0.78202,True,True,True,False,18.474,5.0265
+SB,VIVACE_LPV,VIVACE 429183,LPV,266.59,-29.142,0.8061,True,True,True,False,18.158,3.7045
+SB,VIVACE_LPV,VIVACE 429339,LPV,266.61,-29.108,0.78297,True,True,True,False,18.478,1.8008
+SB,VIVACE_LPV,VIVACE 429499,LPV,266.63,-29.099,0.61039,True,True,True,False,17.714,1.3631
+SB,VIVACE_LPV,VIVACE 429503,LPV,266.62,-29.095,0.62713,True,True,True,False,18.321,4.7817
+SB,VIVACE_LPV,VIVACE 429505,LPV,266.63,-29.096,0.80334,True,True,True,False,19.221,2.8935
+SB,VIVACE_LPV,VIVACE 429708,LPV,266.47,-29.055,0.43952,True,True,True,False,19.046,4.3046
+SB,VIVACE_LPV,VIVACE 429881,LPV,266.44,-29.019,0.66723,True,True,True,False,18.107,4.7068
+SB,VIVACE_LPV,VIVACE 429922,LPV,266.45,-29.013,0.45721,True,True,True,False,17.622,4.7169
+SB,VIVACE_LPV,VIVACE 430069,LPV,266.49,-29.047,0.42128,True,True,True,False,18.029,5.2529
+SB,VIVACE_LPV,VIVACE 430196,LPV,266.45,-29.007,0.38055,True,True,True,False,17.83,5.8634
+SB,VIVACE_LPV,VIVACE 430409,LPV,266.45,-28.99,0.65805,True,True,False,False,17.907,0.58271
+SB,VIVACE_LPV,VIVACE 430495,LPV,266.45,-28.973,0.68242,True,True,True,False,18.198,5.3525
+SB,VIVACE_LPV,VIVACE 430537,LPV,266.47,-28.984,0.30515,True,True,True,False,18.885,5.2139
+SB,VIVACE_LPV,VIVACE 430552,LPV,266.45,-28.976,0.19414,True,True,True,False,17.598,5.8338
+SB,VIVACE_LPV,VIVACE 430660,LPV,266.5,-29,0.78097,True,True,True,False,17.848,6.3012
+SB,VIVACE_LPV,VIVACE 430769,LPV,266.5,-28.988,0.91668,True,True,True,False,18.775,2.0061
+SB,VIVACE_LPV,VIVACE 430907,LPV,266.62,-29.02,0.14061,True,True,True,False,18.796,5.4051
+SB,VIVACE_LPV,VIVACE 430937,LPV,266.62,-29.016,0.94998,True,True,True,False,19.388,3.871
+SB,VIVACE_LPV,VIVACE 430969,LPV,266.63,-28.977,0.12527,True,True,True,False,18.342,5.7958
+SB,VIVACE_LPV,VIVACE 430974,LPV,266.63,-28.985,0.52429,True,True,True,False,18.266,1.6828
+SB,VIVACE_LPV,VIVACE 430997,LPV,266.66,-29.111,0.14744,True,True,True,False,17.554,5.2936
+SB,VIVACE_LPV,VIVACE 431042,LPV,266.72,-29.108,0.73732,True,True,True,False,18.181,5.8115
+SB,VIVACE_LPV,VIVACE 431047,LPV,266.75,-29.117,0.8249,True,True,True,False,18.485,1.4201
+SB,VIVACE_LPV,VIVACE 431111,LPV,266.67,-29.07,0.99787,True,True,True,False,18.484,3.6516
+SB,VIVACE_LPV,VIVACE 431190,LPV,266.76,-29.067,0.87894,True,True,True,False,19.476,1.5709
+SB,VIVACE_LPV,VIVACE 431352,LPV,266.69,-28.987,0.89772,True,True,True,False,17.999,1.0784
+SB,VIVACE_LPV,VIVACE 431453,LPV,266.85,-29.038,0.080129,True,True,True,False,17.562,5.577
+SB,VIVACE_LPV,VIVACE 431454,LPV,266.77,-29.018,0.16479,True,True,True,False,18.281,5.6215
+SB,VIVACE_LPV,VIVACE 431485,LPV,266.84,-28.99,0.22359,True,True,True,False,18.285,5.1126
+SB,VIVACE_LPV,VIVACE 431975,LPV,267.04,-29.138,0.12053,True,True,True,False,18.572,4.5081
+SB,VIVACE_LPV,VIVACE 432001,LPV,266.92,-29.039,0.62802,True,True,True,False,19.761,3.9881
+SB,VIVACE_LPV,VIVACE 432035,LPV,266.96,-29.031,0.36887,True,True,True,False,18.795,1.4879
+SB,VIVACE_LPV,VIVACE 432062,LPV,266.96,-29.022,0.29005,True,True,True,False,18.281,4.4446
+SB,VIVACE_LPV,VIVACE 432073,LPV,266.97,-28.998,0.76816,True,True,False,False,20.68,-0.7122
+SB,VIVACE_LPV,VIVACE 432390,LPV,266.47,-28.959,0.91632,True,True,True,False,18.361,2.3023
+SB,VIVACE_LPV,VIVACE 432598,LPV,266.42,-28.903,0.93958,True,True,True,False,18.67,5.1874
+SB,VIVACE_LPV,VIVACE 432861,LPV,266.57,-28.894,0.48278,True,True,True,False,18.258,1.4396
+SB,VIVACE_LPV,VIVACE 432893,LPV,266.61,-28.911,0.70501,True,True,True,False,18.379,4.604
+SB,VIVACE_LPV,VIVACE 432913,LPV,266.6,-28.908,0.55133,True,True,True,False,18.586,1.8028
+SB,VIVACE_LPV,VIVACE 432985,LPV,266.44,-28.873,0.54883,True,True,True,False,17.739,5.2068
+SB,VIVACE_LPV,VIVACE 433071,LPV,266.48,-28.868,0.69388,True,True,True,False,18.006,3.9312
+SB,VIVACE_LPV,VIVACE 433122,LPV,266.5,-28.852,0.043777,True,True,True,False,18.024,1.2988
+SB,VIVACE_LPV,VIVACE 433230,LPV,266.47,-28.817,0.69985,True,True,True,False,18.722,4.8566
+SB,VIVACE_LPV,VIVACE 433452,LPV,266.59,-28.872,0.77305,True,True,True,False,17.533,1.0613
+SB,VIVACE_LPV,VIVACE 433615,LPV,266.57,-28.836,0.90973,True,True,False,False,18.454,-0.45363
+SB,VIVACE_LPV,VIVACE 433762,LPV,266.62,-28.822,0.46003,True,True,True,False,18.064,1.3502
+SB,VIVACE_LPV,VIVACE 433786,LPV,266.66,-28.967,0.80712,True,True,True,False,17.783,1.7228
+SB,VIVACE_LPV,VIVACE 433795,LPV,266.7,-28.974,0.76147,True,True,True,False,18.393,4.8209
+SB,VIVACE_LPV,VIVACE 433950,LPV,266.7,-28.893,0.43049,True,True,True,False,18.874,1.1495
+SB,VIVACE_LPV,VIVACE 433970,LPV,266.79,-28.971,0.93801,True,True,True,False,19.125,1.7004
+SB,VIVACE_LPV,VIVACE 433981,LPV,266.81,-28.964,0.15792,True,True,True,False,18.651,4.2657
+SB,VIVACE_LPV,VIVACE 434041,LPV,266.81,-28.926,0.98987,True,True,True,False,19.619,4.0922
+SB,VIVACE_LPV,VIVACE 434045,LPV,266.78,-28.909,0.67513,True,True,False,False,17.671,0.92133
+SB,VIVACE_LPV,VIVACE 434531,LPV,266.46,-28.79,0.56747,True,True,True,False,17.507,6.6139
+SB,VIVACE_LPV,VIVACE 434558,LPV,266.47,-28.778,0.67892,True,True,True,False,18.456,4.6199
+SB,VIVACE_LPV,VIVACE 434681,LPV,266.52,-28.797,0.78299,True,True,True,False,17.878,6.2823
+SB,VIVACE_LPV,VIVACE 435172,LPV,266.57,-28.78,0.095105,True,True,True,False,17.793,5.7317
+SB,VIVACE_LPV,VIVACE 370560,LPV,267.33,-30.014,0.20588,True,True,True,False,17.606,2.922
+SB,VIVACE_LPV,VIVACE 374341,LPV,267.91,-29.859,0.95973,True,True,True,False,18.589,1.434
+SB,VIVACE_LPV,VIVACE 374342,LPV,267.91,-29.86,0.75052,True,True,True,False,18.163,1.4982
+SB,VIVACE_LPV,VIVACE 374345,LPV,267.91,-29.858,0.34226,True,True,True,False,17.987,1.3712
+SB,VIVACE_LPV,VIVACE 375375,LPV,268.04,-29.651,0.076763,True,True,False,False,17.669,0.22064
+SB,VIVACE_LPV,VIVACE 375604,LPV,268.11,-29.47,0.16061,True,True,True,False,17.649,1.7093
+SB,VIVACE_LPV,VIVACE 380656,LPV,268.23,-29.523,0.30667,True,True,False,False,17.59,0.34859
+SB,VIVACE_LPV,VIVACE 438745,LPV,267.54,-29.258,0.78299,True,True,False,False,18.3,0.59028
+SB,VIVACE_LPV,VIVACE 438747,LPV,267.54,-29.256,0.87679,True,True,False,False,18.589,0.97712
+SB,VIVACE_LPV,VIVACE 439435,LPV,268.2,-29.329,0.89698,True,True,True,False,18.131,1.7261
+SB,VIVACE_LPV,VIVACE 441808,LPV,268.18,-28.969,0.35397,True,True,True,False,17.77,2.6885
+SB,VIVACE_LPV,VIVACE 441939,LPV,267.87,-28.803,0.095574,True,True,True,False,18.037,3.6398
+SB,VIVACE_LPV,VIVACE 471403,LPV,268.6,-28.932,0.50187,True,True,False,False,18.171,0.71222
+SB,VIVACE_LPV,VIVACE 466718,LPV,268.07,-28.604,0.27397,True,True,True,False,18.009,2.7585
+SB,VIVACE_LPV,VIVACE 466777,LPV,268,-28.553,0.56341,True,True,True,False,18.339,2.8434
+SB,VIVACE_LPV,VIVACE 467173,LPV,268.12,-28.398,0.24737,True,True,True,False,18.715,2.7932
+SB,VIVACE_LPV,VIVACE 471837,LPV,268.7,-28.88,0.1847,True,True,True,False,18.073,2.5992
+SB,VIVACE_LPV,VIVACE 475239,LPV,268.58,-28.393,0.075485,True,True,True,False,18.359,1.9564
+
+### disposition_counts_note.txt
+Full disposition.csv has 36053 rows (retained in work/, rebuildable by 05_disposition.py). Bundle includes only pixel-checked or known-match rows (367 rows below); aggregate counts are in the entry text and known_checks.csv.
+
+### disposition.csv
+subfield,ra,dec,m_ref,c_primary,c_secondary,sig,nn_as,sharp_ref,simbad_id,simbad_otype,simbad_sep,lpv_id,lpv_cls,lpv_sep,pixel_checked,pixel_pass,latent_pass,disposition
+SC,266.82,-28.992,17.529,3.687,1.5485,200.56,1.5656,0.48316,,,46.781,,,53.889,True,True,True,unmatched pixel-pass (not promoted)
+SC,266.86,-28.993,17.638,3.4389,1.4797,197.21,1.9679,0.62858,,,67.474,,,37.04,True,True,False,unmatched pixel-pass (not promoted)
+SC,266.68,-28.852,17.572,2.8582,1.8041,191.09,0.93863,0.48995,,,96.731,,,16.34,True,False,True,artefact (pixel fail)
+SC,266.96,-28.836,17.569,3.0668,1.516,190.27,0.87013,0.86264,,,125.51,,,18.778,True,True,True,unmatched pixel-pass (not promoted)
+SC,266.84,-28.984,17.541,3.0807,1.4809,190.13,0.8478,0.90436,,,44.936,,,47.956,True,True,False,unmatched pixel-pass (not promoted)
+SC,266.85,-29.006,17.525,3.1941,1.3451,190.11,1.2465,0.84432,,,22.332,,,24.376,True,False,False,artefact (pixel fail)
+SC,266.83,-29.02,17.502,3.1521,1.3435,188.83,1.5899,0.80341,,,145.6,,,22.973,True,True,False,unmatched pixel-pass (not promoted)
+SC,266.86,-29.011,17.504,3.0861,1.3464,188.32,1.233,0.79675,,,36.002,,,14.699,True,False,True,artefact (pixel fail)
+SC,266.86,-28.946,17.565,2.6135,1.9702,188.19,0.9668,0.8171,,,45.481,,,22.787,True,True,False,unmatched pixel-pass (not promoted)
+SC,266.87,-28.968,17.505,3.3867,1.4142,187.5,0.93709,0.82112,,,91.567,,,57.634,True,True,False,unmatched pixel-pass (not promoted)
+SC,266.82,-28.995,17.51,3.3745,1.4065,187.35,1.5276,0.89496,,,34.406,,,48.923,True,True,False,unmatched pixel-pass (not promoted)
+SC,266.9,-28.995,17.513,3.3007,1.3853,187.12,1.3011,0.854,,,24.739,,,34.306,True,True,False,unmatched pixel-pass (not promoted)
+SC,266.89,-28.971,17.506,3.3409,1.4233,187.06,1.1901,0.83996,,,73.158,,,62.566,True,True,False,unmatched pixel-pass (not promoted)
+SC,266.71,-28.864,17.541,3.382,1.4661,186.95,0.81181,0.89577,,,106.23,,,9.0491,True,True,False,unmatched pixel-pass (not promoted)
+SC,266.9,-28.998,17.51,3.1755,1.3474,186.74,1.0276,0.54334,,,66.807,,,17.346,True,True,False,unmatched pixel-pass (not promoted)
+SC,266.86,-28.992,17.552,3.2294,1.3459,186.68,1.0834,0.87469,,,68.736,,,41.596,True,False,True,artefact (pixel fail)
+SC,266.86,-28.843,17.514,3.5536,1.6157,181.46,0.856,0.79968,,,199.08,VIVACE 434433,LPV:VIVACE,0.047767,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.91,-28.86,17.633,2.9924,1.2297,168.22,0.87424,0.86502,,,162.56,VIVACE 437639,LPV:VIVACE,1.8304,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.91,-28.848,17.556,3.7977,1.5597,163.73,0.91805,0.85777,,,175.91,VIVACE 437672,LPV:VIVACE,1.8939,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.85,-29.009,17.665,3.4718,1.4708,162.65,1.0656,0.72583,,,29.74,VIVACE 431481,LPV:VIVACE,1.4582,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.74,-28.862,17.51,4.0535,1.7102,159.68,0.83205,0.78763,,,47.441,VIVACE 434148,LPV:VIVACE,1.553,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.77,-29.01,17.523,3.8259,1.6047,159.02,1.5581,0.86111,,,73.455,VIVACE 431462,LPV:VIVACE,1.9367,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.87,-28.857,17.615,3.9138,1.6442,155.45,1.4524,0.89511,,,125.1,VIVACE 437631,LPV:VIVACE,1.5009,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.78,-28.901,17.791,3.4415,2.5033,155.03,1.0494,0.69903,,,192.72,VIVACE 434051,LPV:VIVACE,0.23029,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.85,-28.92,17.849,3.2774,1.3639,154.33,1.5963,0.8475,,,167.47,VIVACE 434066,LPV:VIVACE,1.5263,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.78,-29.018,17.613,3.933,1.6419,153.26,0.86298,0.75659,,,33.983,VIVACE 431457,LPV:VIVACE,1.8824,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.81,-28.964,17.794,3.6849,2.126,151.38,0.92389,0.88626,,,79.476,VIVACE 433981,LPV:VIVACE,0.31098,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.87,-28.857,17.668,3.9266,1.6847,149.4,1.0831,0.81034,,,125.5,VIVACE 437631,LPV:VIVACE,0.042769,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.73,-28.787,17.545,4.3047,1.5369,149.37,1.1531,0.61237,,,16.832,VIVACE 436527,LPV:VIVACE,0.088335,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.68,-28.813,17.534,3.9606,1.6551,147.73,1.253,0.89593,,,27.863,VIVACE 434219,LPV:VIVACE,0.62676,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.81,-28.968,17.539,4.2411,1.7766,145.48,1.7693,0.87495,,,56.436,VIVACE 433977,LPV:VIVACE,1.4236,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.74,-29.026,17.607,4.1293,1.7529,143.35,1.0434,0.89619,,,85.026,VIVACE 431304,LPV:VIVACE,1.7687,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.85,-29.009,17.534,4.227,1.8003,141.36,0.90088,0.81099,,,28.658,VIVACE 431481,LPV:VIVACE,0.32586,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.88,-28.801,18.021,3.4783,1.8821,140.44,1.0488,0.83195,,,20.441,VIVACE 437958,LPV:VIVACE,1.8551,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.86,-28.971,18.037,3.3207,1.405,139.19,1.2436,0.85401,,,44.825,VIVACE 434018,LPV:VIVACE,1.7777,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.87,-28.859,17.616,4.2989,1.8301,138.03,0.82399,0.84219,,,116.34,VIVACE 437629,LPV:VIVACE,0.35835,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.93,-28.797,17.771,4.0681,1.71,136.41,0.93806,0.72279,,,71.805,VIVACE 438062,LPV:VIVACE,1.4712,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.82,-28.947,17.708,3.8803,2.836,135.3,0.95976,0.82797,,,79.504,VIVACE 434021,LPV:VIVACE,0.18616,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.83,-29.023,17.758,4.0503,1.6744,135.11,1.2082,0.812,,,122.04,VIVACE 431452,LPV:VIVACE,1.4922,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.75,-28.789,17.675,4.3448,1.8323,129.17,0.90047,0.8617,,,32.809,VIVACE 436533,LPV:VIVACE,0.71029,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.87,-28.851,17.732,4.2067,1.7791,127.93,1.9229,0.75465,,,159.77,VIVACE 434432,LPV:VIVACE,1.7195,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.84,-28.868,18.27,2.8609,1.2728,127.12,1.4295,0.89304,,,19.935,VIVACE 434333,LPV:VIVACE,0.059922,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.72,-28.858,18.221,3.1332,1.2443,126.87,0.99459,0.81169,,,57.818,VIVACE 434132,LPV:VIVACE,1.9477,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.91,-28.8,17.796,4.3273,1.8134,124.4,1.6396,0.87571,,,104.45,VIVACE 437983,LPV:VIVACE,0.30045,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.91,-28.847,17.942,3.9807,1.6396,124.14,0.89304,0.90829,,,174.37,VIVACE 437672,LPV:VIVACE,0.38312,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.77,-28.854,18.147,2.8315,1.1603,123.05,1.0237,0.80463,,,47.065,VIVACE 434314,LPV:VIVACE,1.8249,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.8,-28.977,17.706,4.496,1.8744,120.85,1.2096,0.29092,[SMK2022] VIRAC2 Mira 1267,Mi*,1.2718,,,9.0991,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SC,266.82,-29.022,18.005,3.973,1.7193,120.68,1.183,0.84488,,,93.855,VIVACE 431449,LPV:VIVACE,1.524,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.89,-28.849,18.058,3.8053,1.6085,119.67,1.5991,0.89015,,,214.85,VIVACE 437665,LPV:VIVACE,1.8989,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.74,-28.804,18.42,2.6862,1.7235,119.45,1.6312,0.39635,,,83.727,VIVACE 436524,LPV:VIVACE,1.9562,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.7,-28.954,17.777,4.2598,1.7971,119.43,0.97104,0.77118,,,77.395,VIVACE 433823,LPV:VIVACE,0.92065,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.7,-28.955,17.805,4.2196,1.7417,118.9,1.4626,0.83052,,,70.735,VIVACE 433822,LPV:VIVACE,0.59633,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.67,-28.781,17.784,2.4378,0.98358,118.52,0.86283,0.86661,,,44.12,VIVACE 436497,LPV:VIVACE,0.97948,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.86,-29.005,18.344,3.2404,1.3685,118.42,1.337,0.59636,,,64.631,VIVACE 431484,LPV:VIVACE,1.6627,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.66,-28.967,18.262,3.2228,2.3084,118.41,1.3343,0.60037,,,61.768,VIVACE 433786,LPV:VIVACE,1.2267,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.8,-28.964,17.596,4.7905,1.9895,117.85,1.2079,0.8407,,,84.882,VIVACE 433980,LPV:VIVACE,1.1825,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.71,-28.828,17.8,4.3833,1.8396,115.76,0.85125,0.74802,[SMK2022] VIRAC2 Mira 1111,Mi*,1.3221,,,25.233,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SC,266.66,-28.863,17.838,4.2378,1.7633,115.15,1.0666,0.83782,,,78.199,VIVACE 434085,LPV:VIVACE,1.0871,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.68,-28.839,17.657,4.6522,1.9936,114.3,1.2312,0.44137,,,62.04,VIVACE 434190,LPV:VIVACE,1.8959,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.94,-28.805,17.645,2.1647,0.8709,113.91,0.99195,0.84039,,,103.98,VIVACE 438053,LPV:VIVACE,0.623,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.68,-28.84,17.817,4.3423,1.8277,113.69,0.87906,0.83224,,,57.682,VIVACE 434189,LPV:VIVACE,1.5054,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.78,-28.996,17.815,4.5497,1.9445,112.98,0.93623,0.65572,,,127.04,VIVACE 431471,LPV:VIVACE,1.0955,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.84,-29.013,18.159,3.7983,1.5668,112.8,1.4684,0.80621,,,69.736,VIVACE 431479,LPV:VIVACE,1.307,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.86,-28.971,18.246,3.6602,1.5245,110.72,0.99346,0.86969,,,46.935,VIVACE 434018,LPV:VIVACE,0.80154,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.71,-28.935,17.837,4.4038,1.843,109.82,0.96897,0.88998,,,55.047,VIVACE 433873,LPV:VIVACE,0.56793,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.93,-28.801,17.886,4.4377,1.8446,109.25,0.86015,0.85462,,,88.925,VIVACE 438052,LPV:VIVACE,1.0605,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.91,-28.822,18.101,4.1065,1.7321,108.64,0.90236,0.80932,,,87.544,VIVACE 437685,LPV:VIVACE,1.9377,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.7,-28.801,17.784,4.4697,1.8845,108.59,0.9862,0.25986,,,58.634,VIVACE 436516,LPV:VIVACE,1.5076,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.68,-28.802,17.656,4.7398,1.995,107.9,0.97414,0.88361,,,77.758,VIVACE 436481,LPV:VIVACE,0.44395,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.85,-28.789,17.924,4.4825,1.8828,106.69,1.0338,0.74076,,,11.193,VIVACE 436839,LPV:VIVACE,1.2128,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.79,-29.006,17.822,4.4199,1.8054,106.57,1.0921,0.86779,,,144.75,VIVACE 431464,LPV:VIVACE,0.27193,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.93,-28.812,17.779,4.6907,2.0223,106.46,0.86144,0.85258,,,63.451,VIVACE 437697,LPV:VIVACE,1.6229,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.74,-28.853,17.9,4.5157,1.8783,106.31,2.0122,0.88867,,,81.321,VIVACE 434156,LPV:VIVACE,1.758,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.81,-29.002,18.209,3.9863,1.6924,106.21,1.2643,0.83607,,,86.66,VIVACE 431470,LPV:VIVACE,1.9423,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.92,-28.795,17.697,4.9066,2.1427,105.63,0.81063,0.80054,,,63.374,VIVACE 437989,LPV:VIVACE,0.22783,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.87,-28.858,17.922,4.4086,1.8849,105.62,1.1994,0.87251,,,117.56,VIVACE 437629,LPV:VIVACE,1.2842,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.61,-28.856,17.842,4.5288,1.8627,105.57,0.96294,0.70449,,,26.393,VIVACE 433560,LPV:VIVACE,0.7228,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.76,-28.877,17.585,5.2486,2.3048,105.38,0.88396,0.86075,,,46.819,VIVACE 434285,LPV:VIVACE,0.31988,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.8,-28.767,18.235,3.9305,1.8639,104.8,2.0358,0.87425,,,38.083,VIVACE 436801,LPV:VIVACE,0.0082673,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.8,-29.009,17.925,4.5398,1.9307,104.7,1.1136,0.64768,,,156.13,VIVACE 431469,LPV:VIVACE,1.1565,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.91,-28.861,18.11,4.0388,1.7106,104.4,1.2149,0.7768,,,162.17,VIVACE 437639,LPV:VIVACE,0.10554,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.91,-28.847,18.263,3.87,1.6172,103.94,0.94558,0.64423,,,174.82,VIVACE 437672,LPV:VIVACE,1.7396,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.83,-29.001,18.38,2.7105,1.1156,103.23,1.7156,0.89097,[SMK2022] VIRAC2 Mira 1248,Mi*,1.3157,,,28.547,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SC,266.88,-28.85,18.2,4.0842,1.7267,103.11,1.1026,0.91339,,,174.21,VIVACE 437663,LPV:VIVACE,1.7741,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.78,-28.834,17.608,5.1064,2.1574,102.54,1.3135,0.90318,,,48.156,VIVACE 434355,LPV:VIVACE,1.8762,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.9,-28.836,18,4.4283,1.8739,101.37,1.3394,0.77284,,,104.57,VIVACE 437667,LPV:VIVACE,1.5589,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.91,-28.752,18.07,2.2362,0.92693,101.29,0.83012,0.75425,,,53.439,VIVACE 438104,LPV:VIVACE,1.8993,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.75,-28.791,18.127,4.201,1.7517,100.98,0.95787,0.82039,,,20.001,VIVACE 436531,LPV:VIVACE,0.95437,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.77,-29.009,17.868,4.5215,1.8815,100.08,1.1386,0.85547,,,83.704,VIVACE 431463,LPV:VIVACE,1.4952,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.8,-28.964,18.459,3.6428,1.9524,99.892,1.2079,0.81313,,,83.541,VIVACE 433980,LPV:VIVACE,1.1713,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.74,-28.858,17.716,4.9317,2.0636,99.74,1.1295,0.91208,,,60.91,VIVACE 434152,LPV:VIVACE,1.4009,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.96,-28.829,18.063,4.3584,1.8304,99.676,1.0436,0.39564,,,89.054,VIVACE 437701,LPV:VIVACE,1.3639,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.92,-28.863,17.978,4.4966,1.889,98.438,1.6523,0.79291,,,176.3,VIVACE 437640,LPV:VIVACE,0.75934,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.71,-28.832,18.028,4.3151,1.8197,98.16,1.0123,0.4985,,,22.699,VIVACE 434232,LPV:VIVACE,1.8889,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.68,-28.84,17.902,4.4877,1.8898,97.704,1.2395,0.7939,,,59.246,VIVACE 434189,LPV:VIVACE,1.4131,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.76,-28.857,18.512,2.687,1.1042,97.643,0.97597,0.64598,,,59.248,VIVACE 434308,LPV:VIVACE,1.2647,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.76,-28.78,18.487,3.5532,1.5286,97.59,0.82731,0.84882,,,73.187,VIVACE 436751,LPV:VIVACE,1.9364,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.87,-28.859,18.277,4.0485,1.7403,97.472,1.1233,0.87647,,,115.81,VIVACE 437629,LPV:VIVACE,1.6153,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.72,-28.849,18.023,4.5386,1.8737,97.198,0.98819,0.7157,,,78.686,VIVACE 434134,LPV:VIVACE,1.6826,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.88,-29.022,18.057,4.3797,1.8389,97.153,1.277,0.86071,,,74.311,VIVACE 432039,LPV:VIVACE,0.3424,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.74,-28.811,18.265,2.4445,0.98752,96.666,1.0895,0.81301,,,71.314,VIVACE 434277,LPV:VIVACE,1.3068,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.8,-28.969,17.903,4.729,1.9537,96.582,1.4483,0.77713,,,32.467,VIVACE 433972,LPV:VIVACE,1.9995,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.62,-28.87,18.696,2.5062,1.7291,95.462,1.1588,0.9035,,,24.271,VIVACE 433538,LPV:VIVACE,1.5164,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.82,-28.966,17.978,4.6044,1.9259,94.536,1.2607,0.81794,,,84.099,VIVACE 434009,LPV:VIVACE,1.8028,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.92,-28.862,18.186,4.2762,1.8015,94.018,1.3824,0.80625,,,176.99,VIVACE 437640,LPV:VIVACE,1.3934,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.75,-28.796,18.303,4.112,1.7364,93.851,1.0102,0.825,,,38.425,VIVACE 436525,LPV:VIVACE,1.3563,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.93,-28.798,18.125,4.5315,1.9408,93.167,1.0108,0.88346,,,73.625,VIVACE 438065,LPV:VIVACE,0.17785,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.94,-28.798,17.809,5.0619,2.099,92.624,1.0049,0.89876,,,79.54,VIVACE 438067,LPV:VIVACE,0.89994,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.9,-28.804,18.246,4.2498,1.8142,92.527,1.119,0.84094,,,40.989,VIVACE 437980,LPV:VIVACE,0.50737,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.75,-28.783,18.348,2.422,0.98316,91.625,0.9828,0.90458,,,72.122,VIVACE 436553,LPV:VIVACE,0.8923,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.71,-28.954,18.379,3.8744,1.619,91.529,0.85307,0.85677,,,102.48,VIVACE 433863,LPV:VIVACE,1.0739,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.7,-28.977,17.933,4.6155,1.9251,91.519,1.045,0.78533,,,97.726,VIVACE 431361,LPV:VIVACE,0.75048,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.77,-28.947,18.051,4.5087,1.9014,91.517,0.80175,0.81036,,,71.877,VIVACE 433986,LPV:VIVACE,1.0318,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.67,-28.775,18.632,2.8589,1.1398,91.488,1.0564,0.83176,,,16.011,VIVACE 436486,LPV:VIVACE,1.6307,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.82,-29.002,18.43,4.0177,1.6716,91.363,0.99853,0.78508,,,53.413,VIVACE 431476,LPV:VIVACE,1.8084,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.79,-28.776,17.551,1.6337,0.73341,90.98,0.86944,0.88137,,,54.716,VIVACE 436778,LPV:VIVACE,1.57,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.77,-28.945,18.702,3.2132,1.403,90.487,0.96532,0.64734,,,55.92,VIVACE 433992,LPV:VIVACE,1.6592,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.82,-28.962,18.867,2.2611,1.5403,90.154,0.99629,0.88789,,,40.925,VIVACE 434010,LPV:VIVACE,1.8025,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.8,-28.976,17.92,4.8588,2.0654,89.708,1.1825,0.59677,,,27.719,VIVACE 433968,LPV:VIVACE,1.995,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.8,-28.822,18.796,2.3971,1.3359,89.426,0.81278,0.9012,,,145.56,VIVACE 434397,LPV:VIVACE,1.5345,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.72,-28.925,18.701,2.8071,1.1667,87.889,0.85287,0.86567,,,45.537,VIVACE 433924,LPV:VIVACE,0.64603,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.65,-28.821,18.093,4.503,1.884,87.783,1.0771,0.86581,,,54.586,VIVACE 434193,LPV:VIVACE,1.996,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.92,-28.788,18.854,3.0948,1.241,87.697,0.96083,0.87588,,,53.716,VIVACE 437991,LPV:VIVACE,1.9291,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.89,-28.78,18.855,3.1231,1.2579,87.297,0.80448,0.81561,,,14.463,VIVACE 438000,LPV:VIVACE,1.7031,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.67,-28.848,18.05,4.415,3.4303,87.022,1.0668,0.8384,,,109.81,VIVACE 434099,LPV:VIVACE,0.18177,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.69,-28.813,18.013,4.6029,1.9578,86.67,1.027,0.67282,[SMK2022] VIRAC2 Mira  647,Mi*,1.968,VIVACE 434221,LPV:VIVACE,1.968,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SC,266.71,-28.812,18.108,4.5859,1.937,86.566,0.99663,0.80091,,,61.443,VIVACE 434258,LPV:VIVACE,1.9809,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.88,-28.851,18.567,3.8087,1.5909,86.461,0.8423,0.87807,,,171.41,VIVACE 437663,LPV:VIVACE,1.578,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.67,-28.821,18.373,1.6155,1.1045,86.427,0.99635,0.66772,,,44.986,VIVACE 434206,LPV:VIVACE,0.92942,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.68,-28.819,17.976,4.7404,1.9686,86.415,0.93388,0.89445,,,38.91,VIVACE 434216,LPV:VIVACE,1.0016,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.74,-28.867,18.904,3.0293,1.2531,85.975,0.9323,0.87742,,,38.236,VIVACE 434137,LPV:VIVACE,1.5479,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.79,-28.791,17.971,1.6593,0.80254,84.992,1.2744,0.73326,,,75.12,VIVACE 436740,LPV:VIVACE,0.19438,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.95,-28.775,18.727,2.6089,1.0777,83.977,0.88765,0.89863,,,18.954,VIVACE 438086,LPV:VIVACE,1.6537,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.73,-28.876,18.228,4.401,1.8774,83.941,1.2407,0.59156,,,135.91,VIVACE 434113,LPV:VIVACE,1.5771,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.92,-28.791,17.989,4.8909,2.1044,83.712,1.4189,0.82147,,,50.681,VIVACE 437990,LPV:VIVACE,0.31309,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.73,-28.925,18.008,1.9047,0.82352,83.629,0.83442,0.90217,2MASS J17465576-2855289,Mi*,1.7072,VIVACE 433934,LPV:VIVACE,1.7191,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SC,266.93,-28.795,18.56,4.0726,1.7859,83.533,1.437,0.86816,,,64.351,VIVACE 437989,LPV:VIVACE,1.7277,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.71,-28.832,18.165,4.6528,1.9436,83.34,1.5625,0.80236,,,24.319,VIVACE 434232,LPV:VIVACE,0.73965,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.75,-28.87,17.517,5.5768,2.4638,83.213,1.5055,0.70221,,,26.267,VIVACE 434141,LPV:VIVACE,0.20204,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.66,-28.862,17.992,4.8126,2.0277,83.063,1.0176,0.76527,,,83.628,VIVACE 434087,LPV:VIVACE,1.7864,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.98,-28.82,17.536,5.5763,2.3632,82.757,1.7384,0.8579,,,154.85,VIVACE 437707,LPV:VIVACE,1.0719,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.82,-28.962,17.72,5.3494,2.2363,82.544,1.1607,0.78897,,,22.175,VIVACE 434012,LPV:VIVACE,0.21561,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.9,-28.802,17.643,5.4768,2.3014,82.162,0.83684,0.89747,,,36.541,VIVACE 437968,LPV:VIVACE,0.11241,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.8,-29.009,18.595,4.009,1.6643,82.074,1.1644,0.8916,,,157.75,VIVACE 431469,LPV:VIVACE,1.3198,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.8,-28.789,18.965,2.1836,1.3121,81.986,0.96607,0.67726,,,25.76,VIVACE 436745,LPV:VIVACE,1.2337,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.61,-28.856,18.068,4.7489,1.9627,81.63,1.2997,0.75978,,,26.384,VIVACE 433560,LPV:VIVACE,1.0748,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.93,-28.786,18.964,3.098,1.3048,81.348,1.0878,0.84204,,,89.246,VIVACE 438072,LPV:VIVACE,1.1117,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.71,-28.913,17.964,2.0024,0.79278,81.134,1.124,0.88513,,,46.598,VIVACE 433928,LPV:VIVACE,1.3972,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.64,-28.822,17.57,5.4964,2.3193,81.079,1.0553,0.84475,,,45.831,VIVACE 433770,LPV:VIVACE,0.42575,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.84,-28.99,18.665,3.8537,1.6563,80.865,0.81383,0.82165,,,48.033,VIVACE 431485,LPV:VIVACE,1.3883,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.94,-28.812,17.692,5.4163,2.2396,80.768,0.82519,0.85493,,,102.54,VIVACE 437699,LPV:VIVACE,0.72937,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.71,-28.956,18.49,3.9892,1.6579,80.699,0.9553,0.79814,,,81.769,VIVACE 433849,LPV:VIVACE,0.93428,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.72,-28.849,18.339,4.4432,1.8998,80.67,1.224,0.86907,,,80.633,VIVACE 434134,LPV:VIVACE,1.8657,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.9,-28.78,17.614,5.5124,2.2774,80.508,1.0998,0.72272,,,36.669,VIVACE 438001,LPV:VIVACE,1.417,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.77,-28.923,18.108,4.6948,1.9531,80.211,1.0469,0.80417,,,45.295,VIVACE 434032,LPV:VIVACE,1.7838,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.94,-28.807,17.624,5.5431,2.3539,79.768,0.88352,0.86074,,,110.71,VIVACE 438055,LPV:VIVACE,0.192,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.74,-28.767,18.124,4.7773,2.0371,79.649,1.1388,0.93325,,,17.913,VIVACE 436560,LPV:VIVACE,0.27523,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.78,-29.024,18.253,4.4502,1.8715,79.359,0.88963,0.69122,,,46.444,VIVACE 431436,LPV:VIVACE,0.98323,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.67,-28.822,18.186,4.5401,1.9195,79.202,1.2709,0.87238,,,33.036,VIVACE 434204,LPV:VIVACE,1.8412,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.63,-28.861,18.955,3.0787,1.2517,79.186,1.2171,0.90258,,,42.458,VIVACE 433564,LPV:VIVACE,1.4166,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.74,-28.766,18.092,4.8594,2.0804,78.496,1.2854,0.82263,,,16.848,VIVACE 436560,LPV:VIVACE,1.0722,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SC,266.7,-28.94,18.843,3.3958,1.3907,77.683,0.93358,0.81656,,,62.566,VIVACE 433838,LPV:VIVACE,1.5379,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.13,-28.28,17.609,3.9189,,153.17,0.9589,0.71081,,,163.03,,,162.96,True,True,False,unmatched pixel-pass (not promoted)
+SA,265.73,-28.217,17.544,3.7172,,150.74,0.92268,0.39588,,,85.118,,,85.177,True,False,True,artefact (pixel fail)
+SA,265.79,-27.766,17.512,4.5773,,147.47,1.5733,0.46678,,,53.436,,,53.307,True,True,False,unmatched pixel-pass (not promoted)
+SA,265.53,-28.405,17.633,3.7869,,146.57,1.3504,0.84553,,,26.791,,,26.456,True,False,True,artefact (pixel fail)
+SA,265.46,-27.989,17.582,4.4828,,145.9,2.4305,0.42755,,,30.27,,,30.308,True,False,True,artefact (pixel fail)
+SA,265.41,-28.607,17.649,4.1313,,145.39,1.3107,0.86385,,,133.95,,,133.76,True,True,True,unmatched pixel-pass (not promoted)
+SA,266.37,-27.818,17.523,4.2684,,145.3,1.3344,0.36921,,,159.52,,,159.38,True,False,True,artefact (pixel fail)
+SA,265.26,-28.278,17.661,4.4022,,141.24,0.88534,0.55267,,,265.08,,,265.12,True,False,True,artefact (pixel fail)
+SA,267.18,-28.484,17.525,4.8737,,140.11,0.85757,0.83973,,,63.29,,,447.19,True,True,True,unmatched pixel-pass (not promoted)
+SA,266.25,-28.944,17.694,3.8031,,140.11,1.3092,0.6792,,,42.44,,,6.4902,True,False,True,artefact (pixel fail)
+SA,265.74,-27.878,17.575,4.7495,,138.7,0.93157,0.67407,,,48.399,,,48.928,True,True,True,unmatched pixel-pass (not promoted)
+SA,265.27,-28.873,17.557,3.6996,,138.45,0.86513,0.71719,,,152.24,,,152.17,True,False,True,artefact (pixel fail)
+SA,265.98,-30.085,17.53,4.095,,138.41,1.8143,0.84569,,,127.49,,,951.5,True,True,True,unmatched pixel-pass (not promoted)
+SA,266.3,-27.045,17.678,4.8398,,138.37,2.4126,0.51855,,,65.677,,,65.576,True,False,False,artefact (pixel fail)
+SA,265.88,-27.635,17.705,4.2768,,137.13,0.95055,0.8175,,,146.13,,,146.22,True,True,True,unmatched pixel-pass (not promoted)
+SA,265.5,-27.945,17.602,4.79,,137,0.98489,0.82132,,,72.043,,,71.786,True,False,True,artefact (pixel fail)
+SA,266.36,-29.242,17.5,3.6756,,119.48,0.85783,0.79736,,,80.858,VIVACE 397877,LPV:VIVACE,1.1703,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.46,-28.79,17.537,3.6342,,119.46,1.2181,0.82973,,,33.481,VIVACE 434531,LPV:VIVACE,1.842,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.37,-29.242,17.546,3.9983,,117.9,1.1777,0.81175,,,35.825,VIVACE 398012,LPV:VIVACE,0.61292,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.47,-28.982,17.509,3.5095,,117.88,1.2912,0.72664,,,47.3,VIVACE 430542,LPV:VIVACE,1.5837,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.4,-28.807,17.511,3.8476,,116.34,1.1417,0.82303,,,31.817,VIVACE 404310,LPV:VIVACE,1.8886,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.46,-29.044,17.579,4.0238,,115.79,1.4883,0.58176,,,20.26,VIVACE 429724,LPV:VIVACE,0.89705,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.46,-29.017,17.562,3.7755,,115.69,1.102,0.61655,,,39.552,VIVACE 430051,LPV:VIVACE,1.6141,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.47,-29.369,17.556,4.0072,,115.08,0.90649,0.81035,,,55.334,VIVACE 372790,LPV:VIVACE,1.7262,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,267,-28.658,17.553,3.6526,,114.94,0.82591,0.61766,,,95.056,VIVACE 438402,LPV:VIVACE,1.8496,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,265.39,-28.077,17.546,3.8224,,114.38,0.91393,0.81669,,,2.0524,OGLE-BLG-LPV-247151,lpv:OGLE,1.9918,False,,,"known LPV lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SA,266.35,-29.23,17.596,3.967,,114.17,0.85289,0.81446,,,29.159,VIVACE 397887,LPV:VIVACE,1.317,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.17,-29.399,17.562,4.1145,,114.12,1.2629,0.84741,,,26.592,VIVACE 351576,LPV:VIVACE,1.5903,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.73,-28.793,17.514,4.4678,,113.97,1.7721,0.84476,,,60.441,VIVACE 436522,LPV:VIVACE,0.90102,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,265.02,-28.784,17.541,4.3446,,113.96,2.4741,0.85655,OGLE BLG-LPV-246177,Mi*,1.904,OGLE-BLG-LPV-246177,lpv:OGLE,1.9461,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SA,266.66,-28.463,17.598,3.8101,,113.87,1.201,0.75179,,,14.854,VIVACE 444819,LPV:VIVACE,1.205,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.39,-28.856,17.62,4.1087,,113.7,0.97356,0.85493,,,39.638,VIVACE 404182,LPV:VIVACE,1.2321,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.37,-28.909,17.561,4.1676,,113.27,0.83396,0.74039,[GMC2001] 17-95,Mi*,1.2197,32565,M:VSX,1.4319,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SA,266.42,-28.969,17.522,4.1976,,112.21,1.0211,0.25618,,,28.472,VIVACE 401903,LPV:VIVACE,1.6613,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,266.43,-28.964,17.538,4.2697,,112.04,0.96852,0.80201,,,39.733,VIVACE 432240,LPV:VIVACE,1.8093,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SA,267.35,-28.17,17.591,4.1056,,111.54,0.90532,0.66801,[SMK2022] VIRAC2 Mira  353,Mi*,1.7358,,,232.42,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SA,266.48,-29.064,17.581,3.8529,,111.23,0.81683,0.77749,,,30.14,VIVACE 429160,LPV:VIVACE,1.9989,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SB,267.35,-29.635,17.509,3.1352,,236.96,1.4643,0.68053,,,34.489,,,29.475,True,False,True,artefact (pixel fail)
+SB,267.93,-28.719,17.52,2.9813,,236.29,0.92653,0.71138,,,133.8,,,133.77,True,False,True,artefact (pixel fail)
+SB,267.45,-29.754,17.538,2.9596,,235.02,0.88504,1.2728,,,40.995,,,28.428,True,False,True,artefact (pixel fail)
+SB,267.4,-29.783,17.557,3.0049,,233.87,0.83601,0.41116,,,26.072,,,23.833,True,False,True,artefact (pixel fail)
+SB,267.61,-29.148,17.533,3.6089,,231.42,1.9679,0.77442,,,113.33,,,18.638,True,False,False,artefact (pixel fail)
+SB,267.88,-28.783,17.638,3.2156,,229.78,0.80558,0.72607,,,116.98,,,117.01,True,False,True,artefact (pixel fail)
+SB,267.36,-29.881,17.572,3.5965,,229.09,0.83447,0.81617,,,65.256,,,16.005,True,False,True,artefact (pixel fail)
+SB,267.76,-29.103,17.505,3.4714,,228.14,0.9795,0.73084,,,15.457,,,15.158,True,True,False,unmatched pixel-pass (not promoted)
+SB,267.72,-29.175,17.678,3.0792,,226.59,1.4495,0.63927,,,48.245,,,5.423,True,False,False,artefact (pixel fail)
+SB,267.49,-29.947,17.507,2.8615,,226.53,0.95225,0.60869,,,91.445,,,8.387,True,False,False,artefact (pixel fail)
+SB,267.86,-28.821,17.517,3.796,,225.82,0.87936,0.6982,,,103.25,,,103.09,True,False,True,artefact (pixel fail)
+SB,267.17,-29.863,17.502,3.9387,,225.79,1.0433,0.74473,,,74.448,,,41.007,True,False,False,artefact (pixel fail)
+SB,267.5,-29.517,17.556,3.0168,,225.07,0.96072,0.43425,,,15.927,,,13.937,True,False,True,artefact (pixel fail)
+SB,267.87,-29.132,17.587,3.229,,223.86,1.3587,0.58563,,,74.724,,,14.322,True,False,True,artefact (pixel fail)
+SB,268.03,-29.311,17.598,2.6967,,223.57,0.91494,0.48777,,,43.417,,,15.431,True,False,True,artefact (pixel fail)
+SB,267.5,-29.413,17.561,3.0752,,223.42,1.3745,0.60833,,,31.753,,,10.073,True,False,True,artefact (pixel fail)
+SB,267.52,-29.563,17.512,2.8056,,219.89,1.0411,0.93216,,,20.113,OGLE-BLG-LPV-059381,o3lpv:OGLE,0.35,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.24,-29.865,17.686,3.5526,,206.83,1.4366,0.79578,,,39.928,860475,SR:VSX,1.4261,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.95,-28.743,17.63,3.5242,,205.36,1.9603,0.24222,OGLE BLG-LPV-252729,Mi*,1.7059,2361853,M:VSX,1.6915,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SB,267.68,-29.714,17.599,3.2536,,205.34,0.82432,0.65818,,,152.16,OGLE-BLG-LPV-066196,o3lpv:OGLE,1.2207,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,268.19,-28.698,17.526,4.2695,,203.88,2.1781,0.49155,,,9.971,9513016,SR:VSX,1.4934,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.68,-30.179,17.558,2.5488,,197.33,1.6624,0.23892,,,106.05,333969,SR:VSX,0.97819,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.43,-30.101,17.586,3.2181,,189.23,1.1699,0.77249,,,20.507,903936,SR:VSX,1.2729,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,268.12,-29.318,17.526,3.0335,,186.95,0.89638,0.56856,,,33.385,OGLE-BLG-LPV-087209,o3lpv:OGLE,0.45415,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.93,-29.749,17.506,2.7812,,186.93,0.973,0.70696,,,142.09,OGLE-BLG-LPV-077248,o3lpv:OGLE,1.3396,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.47,-29.814,17.615,2.7357,,186.09,0.91752,0.97996,OGLE BLG-LPV-57119,Mi*,1.9578,135771,M:VSX,1.9185,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SB,267.22,-29.913,17.512,3.2455,,185.73,1.9255,0.78784,,,53.984,OGLE-BLG-LPV-047910,o3lpv:OGLE,1.7976,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.76,-30.133,17.524,2.6676,,185.33,1.3708,0.88751,,,29.415,OGLE-BLG-LPV-069394,o3lpv:OGLE,0.75012,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.41,-29.812,17.538,3.3456,,184.97,0.92615,0.63507,,,21.058,853113,SR:VSX,1.7826,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.79,-30.045,17.606,2.2805,,184.77,1.1843,0.73909,,,48.088,OGLE-BLG-LPV-070942,o3lpv:OGLE,1.5171,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.93,-29.75,17.61,3.0029,,184.76,1.0192,0.70303,,,137.23,OGLE-BLG-LPV-077537,o3lpv:OGLE,0.6966,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.53,-29.47,17.521,3.283,,184.74,1.14,0.52327,,,125.51,OGLE-BLG-LPV-059535,o3lpv:OGLE,1.3991,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.78,-29.112,17.502,2.9671,,184.42,1.2594,0.70039,,,28.824,OGLE-BLG-LPV-070128,o3lpv:OGLE,0.91351,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.21,-29.854,17.54,3.0012,,184.36,1.0661,0.74484,,,55.677,967509,SRS:VSX,1.1217,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.64,-29.459,17.538,3.4423,,184.13,0.98538,0.76458,,,137.19,OGLE-BLG-LPV-064468,o3lpv:OGLE,1.1238,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.9,-29.663,17.665,2.3464,,183.71,0.88222,0.69758,,,101,OGLE-BLG-LPV-075702,o3lpv:OGLE,0.40398,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.26,-29.865,17.518,3.2938,,183.4,0.8824,0.79361,,,40.446,OGLE-BLG-LPV-049241,o3lpv:OGLE,1.4246,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.23,-29.837,17.513,3.3279,,183.01,0.83039,0.75014,,,84.332,944741,SRS:VSX,1.9186,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.75,-29.149,17.502,3.2675,,182.95,1.2589,0.77516,,,127.01,844954,SR:VSX,0.91983,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,266.33,-29.051,17.503,3.219,,182.94,0.80172,0.72031,,,35.279,VIVACE 401132,LPV:VIVACE,1.8395,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SB,267.64,-29.84,17.524,3.1497,,182.92,2.1631,0.39842,OGLE BLG-LPV-64642,Mi*,1.8686,OGLE-BLG-LPV-064642,lpv:OGLE,1.7048,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SB,267.68,-29.171,17.538,2.7219,,182.8,1.6987,0.60888,,,100.78,871137,SR:VSX,1.4618,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.63,-30.215,17.851,2.9357,,182.65,1.3556,0.86341,,,81.751,OGLE-BLG-LPV-063721,o3lpv:OGLE,1.0325,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.81,-29.444,17.513,3.7253,,182.4,1.2358,0.63552,,,42.327,OGLE-BLG-LPV-071504,o3lpv:OGLE,0.8359,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,268.03,-29.191,17.505,2.9661,,182.26,1.3676,0.45691,,,84.134,OGLE-BLG-LPV-082297,o3lpv:OGLE,1.051,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,268.06,-29.95,17.503,3.2372,,182,0.94666,1.1479,,,98.079,OGLE-BLG-LPV-083996,o3lpv:OGLE,0.68719,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.59,-29.987,17.52,3.231,,181.92,0.8734,0.70565,,,151.39,333378,SR:VSX,1.5494,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.38,-29.649,17.534,3.1639,,181.9,1.3621,0.63412,,,92.005,OGLE-BLG-LPV-053301,o3lpv:OGLE,1.4553,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.89,-29.331,17.513,3.0901,,181.63,1.173,0.77256,,,91.331,869835,SR:VSX,0.77424,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.37,-30.015,17.535,3.3521,,181.38,0.8155,0.7667,,,98.369,OGLE-BLG-LPV-053045,o3lpv:OGLE,1.2389,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.47,-29.933,17.519,2.7788,,181.19,1.1586,1.0023,,,68.174,OGLE-BLG-LPV-057160,o3lpv:OGLE,0.42865,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.67,-29.446,17.537,2.8591,,180.93,1.113,0.57814,,,25.466,883379,SR:VSX,1.8111,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.87,-29.209,17.511,3.2624,,180.9,0.86967,1.0828,,,39.034,971327,SRS:VSX,1.0289,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.88,-29.167,17.531,2.9387,,180.87,0.9692,0.62604,,,71.927,897364,SR:VSX,0.30649,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.36,-29.798,17.52,3.6179,,180.8,0.91428,1.0047,,,71.257,OGLE-BLG-LPV-052874,o3lpv:OGLE,0.95706,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.92,-29.421,17.508,2.9841,,180.53,0.99349,0.53111,,,83.296,867116,SR:VSX,1.8118,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,268.17,-28.962,17.536,3.2737,,180.48,0.87898,0.68787,,,103.81,916091,SRS:VSX,1.4544,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,268.29,-29.387,17.512,2.4348,,180.36,1.148,1.0279,,,53.932,959950,SRS:VSX,1.5326,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,268.44,-28.529,17.5,2.7775,,180.24,1.609,0.60145,,,4.6693,9514392,SR:VSX,1.1966,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.38,-29.948,17.508,3.4393,,179.9,0.93506,0.74987,,,64.048,852873,SR:VSX,0.44158,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.33,-29.856,17.521,2.9547,,179.89,1.2486,0.75272,,,63.086,OGLE-BLG-LPV-051737,o3lpv:OGLE,1.603,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.3,-30.042,17.501,3.4479,,179.64,1.0917,0.7787,,,67.016,918377,SRS:VSX,0.89206,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.5,-29.496,17.539,3.1936,,179.52,1.1967,0.74475,,,89.325,OGLE-BLG-LPV-058572,o3lpv:OGLE,0.81858,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.29,-29.954,17.561,2.9127,,179.48,0.89502,0.54971,,,13.572,OGLE-BLG-LPV-050301,o3lpv:OGLE,0.60955,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.94,-30.105,17.502,2.6928,,179.39,1.2205,0.69147,,,44.395,OGLE-BLG-LPV-077980,o3lpv:OGLE,1.563,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.54,-29.917,17.546,2.9173,,179.33,1.1483,0.72742,,,41.611,OGLE-BLG-LPV-060247,o3lpv:OGLE,1.3966,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.83,-29.514,17.532,2.6903,,179.31,1.1721,0.67506,,,90.221,OGLE-BLG-LPV-072127,o3lpv:OGLE,0.92637,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.38,-29.658,17.506,2.946,,179.18,1.0217,0.74873,,,53.502,897330,SR:VSX,1.6465,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.47,-29.517,17.58,3.0843,,179.18,1.3286,0.78027,,,58.888,OGLE-BLG-LPV-056891,o3lpv:OGLE,1.8511,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.44,-30.087,17.513,3.0248,,179.17,1.0916,0.46857,,,63.345,OGLE-BLG-LPV-055673,o3lpv:OGLE,1.1019,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.4,-29.787,17.546,3.7049,,179.12,1.2039,0.50999,,,29.714,OGLE-BLG-LPV-054343,o3lpv:OGLE,1.2019,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.89,-30.01,17.548,2.7857,,179.01,1.0074,1.2752,,,113.41,OGLE-BLG-LPV-075344,o3lpv:OGLE,0.76249,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.7,-29.696,17.539,3.1291,,178.55,0.80161,0.71509,,,120.33,983683,SRS:VSX,1.3982,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.54,-29.662,17.569,2.9778,,178.42,0.90816,0.67831,,,85.767,OGLE-BLG-LPV-060229,o3lpv:OGLE,0.43612,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.27,-29.762,17.568,3.1205,,178.42,1.7852,0.74356,,,47.346,OGLE-BLG-LPV-049478,o3lpv:OGLE,1.1572,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.67,-29.743,17.589,3.0551,,178.37,0.80198,0.71816,,,62.703,878281,SR:VSX,0.35253,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.9,-29.157,17.623,2.9382,,178.11,0.94762,0.28529,,,92.357,867462,SR:VSX,1.491,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.87,-29.076,17.512,2.6813,,177.93,1.3405,0.78538,OGLE BLG-LPV-252586,Mi*,1.676,2361726,M:VSX,1.6635,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SB,267.69,-29.709,17.572,2.9455,,177.72,1.1118,0.79864,,,107.05,OGLE-BLG-LPV-066550,o3lpv:OGLE,0.97279,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.74,-29.442,17.515,2.722,,177.71,1.2321,0.6698,,,65.345,OGLE-BLG-LPV-068424,o3lpv:OGLE,0.79661,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,268.27,-29.372,17.58,2.752,,177.65,0.8943,0.29747,,,56.799,OGLE-BLG-LPV-095726,o3lpv:OGLE,1.1834,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.98,-29.159,17.521,3.3873,,177.64,1.3308,0.54447,,,71.793,OGLE-BLG-LPV-079886,o3lpv:OGLE,1.3723,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.91,-29.339,17.537,3.3049,,177.47,0.86078,0.35544,,,142.48,949766,SRS:VSX,1.2606,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.53,-29.963,17.57,3.2385,,177.39,0.85404,0.40745,,,101.61,OGLE-BLG-LPV-059851,o3lpv:OGLE,1.3812,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.38,-30.054,17.549,3.2305,,177.37,1.436,0.79937,,,94.351,OGLE-BLG-LPV-053510,o3lpv:OGLE,1.8368,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.65,-29.476,17.608,2.58,,177.11,2.2443,0.73882,,,28.75,876264,SR:VSX,1.4819,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,268.47,-29.376,17.531,2.7702,,176.97,1.5881,0.4928,,,30.771,OGLE-BLG-LPV-105785,o3lpv:OGLE,0.73145,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.46,-29.516,17.62,3.2411,,176.89,0.92398,0.76992,,,74.617,903580,SR:VSX,1.4367,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.41,-29.812,17.506,2.6329,,176.86,1.5866,0.78661,,,18.491,OGLE-BLG-LPV-054717,o3lpv:OGLE,1.9347,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.61,-30.121,17.535,3.0381,,176.83,0.87322,0.30613,,,33.691,OGLE-BLG-LPV-063043,o3lpv:OGLE,0.32745,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,266.47,-29.083,17.535,2.6858,,176.76,1.8866,0.546,,,66.314,VIVACE 428913,LPV:VIVACE,0.55361,False,,,"known LPV LPV:VIVACE (catalogue only; pixel not checked, cap 48)"
+SB,267.36,-29.798,17.587,2.992,,176.58,1.2759,0.75931,,,72.635,OGLE-BLG-LPV-052776,o3lpv:OGLE,1.4382,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.48,-29.79,17.514,2.5734,,176.54,1.2133,0.71247,,,53.23,847856,SR:VSX,1.1594,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.7,-29.681,17.628,2.8425,,176.48,0.91819,0.57537,,,242.45,OGLE-BLG-LPV-066891,o3lpv:OGLE,0.37084,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,268.13,-29.721,17.561,2.6803,,176.37,1.1465,0.53396,,,144.49,OGLE-BLG-LPV-088215,o3lpv:OGLE,0.54855,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.36,-29.864,17.543,3.0054,,176.28,1.9794,0.7786,,,76.197,929068,SRS:VSX,1.8403,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.84,-29.466,17.545,2.8639,,176.24,1.3145,0.60159,,,26.032,930466,SRS:VSX,1.8809,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.85,-29.222,17.537,3.3383,,176.11,0.93231,0.4359,,,92.995,OGLE-BLG-LPV-073131,o3lpv:OGLE,1.8158,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.63,-29.637,17.557,2.976,,176.1,0.80056,0.8125,,,116.43,333690,SR:VSX,0.49241,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.41,-29.537,17.529,2.6781,,176.08,0.84126,0.3599,,,42.044,916065,SRS:VSX,1.236,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.69,-29.399,17.578,2.8544,,176.07,1.3275,0.73101,,,62.496,OGLE-BLG-LPV-066376,o3lpv:OGLE,1.6708,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.78,-29.826,17.515,2.8895,,176.02,1.6624,0.61524,,,52.809,OGLE-BLG-LPV-070346,o3lpv:OGLE,1.5774,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.33,-29.886,17.548,3.4207,,176.01,1.5665,0.77617,,,86.557,OGLE-BLG-LPV-051493,o3lpv:OGLE,0.72436,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,268.3,-29.283,17.511,2.2569,,175.94,0.88819,0.33863,,,120.6,OGLE-BLG-LPV-097247,o3lpv:OGLE,1.2039,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.33,-30.06,17.501,3.5562,,175.93,1.0821,0.26363,,,55.52,OGLE-BLG-LPV-051688,o3lpv:OGLE,1.4624,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.29,-29.77,17.521,3.412,,175.88,1.241,0.70056,,,69.082,OGLE-BLG-LPV-050099,o3lpv:OGLE,0.95194,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.61,-29.97,17.523,2.5847,,175.63,1.1925,0.61793,,,49.622,OGLE-BLG-LPV-062911,o3lpv:OGLE,1.8038,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.62,-29.948,17.572,2.9089,,175.57,0.82997,0.66728,,,96.712,OGLE-BLG-LPV-063479,o3lpv:OGLE,1.4954,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.65,-29.454,17.619,2.9208,,175.55,1.7976,0.50239,,,76.733,333799,SR:VSX,1.9749,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.72,-29.196,17.62,2.7347,,175.49,1.3522,0.68042,,,130.99,OGLE-BLG-LPV-067898,o3lpv:OGLE,1.6089,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.78,-29.108,17.574,3.04,,175.03,1.6609,0.63368,,,42.546,OGLE-BLG-LPV-070165,o3lpv:OGLE,1.7931,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.91,-29.404,17.527,2.7583,,174.94,1.503,0.70564,,,85.268,OGLE-BLG-LPV-076423,o3lpv:OGLE,0.81718,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.45,-30.126,17.552,2.6726,,174.86,1.2715,0.73515,,,80.999,OGLE-BLG-LPV-056364,o3lpv:OGLE,1.9211,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.55,-29.662,17.554,3.4096,,174.65,1.5815,1.2305,,,73.093,937955,SRS:VSX,1.4163,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.35,-29.64,17.549,3.5042,,174.59,1.6285,0.5616,,,74.426,886036,SR:VSX,1.763,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,268.05,-29.226,17.571,2.7723,,174.59,0.974,0.34704,,,146.56,OGLE-BLG-LPV-083415,o3lpv:OGLE,0.36091,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,268.17,-28.986,17.547,3.3008,,174.59,1.5672,0.49273,,,65.993,OGLE-BLG-LPV-090151,o3lpv:OGLE,1.1474,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.58,-29.47,17.505,3.3624,,174.58,1.2686,0.59702,,,51.578,333352,SR:VSX,0.81036,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,268.11,-28.952,17.58,2.7669,,174.54,0.81718,0.80844,,,89.71,OGLE-BLG-LPV-087021,o3lpv:OGLE,0.5306,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.73,-29.322,17.55,3.0142,,174.42,1.7068,0.76013,,,20.332,OGLE-BLG-LPV-068119,o3lpv:OGLE,1.0211,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.23,-29.856,17.584,3.6299,,174.4,1.1448,0.61776,,,57.257,892631,SR:VSX,1.3927,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.98,-29.182,17.559,3.3446,,174.4,1.4071,0.66521,,,38.119,OGLE-BLG-LPV-079786,o3lpv:OGLE,1.374,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.5,-29.96,17.635,3.3468,,174.33,1.1416,1.0318,,,91.939,880456,SR:VSX,0.56487,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.6,-29.984,17.55,2.7368,,174.32,0.83687,0.33265,,,143.72,OGLE-BLG-LPV-062563,o3lpv:OGLE,0.87184,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,268.06,-29.207,17.502,2.6275,,174.22,1.0083,1.287,,,133.15,OGLE-BLG-LPV-084280,o3lpv:OGLE,1.6557,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.51,-29.509,17.687,2.8606,,174.12,1.2115,0.73783,,,56.936,930487,SRS:VSX,1.4567,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.54,-29.385,17.553,3.6705,,174.09,1.0182,0.80704,,,57.596,913566,SRS:VSX,0.80459,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.9,-30.134,17.547,2.5273,,173.96,0.96693,1.5094,,,90.344,OGLE-BLG-LPV-075789,o3lpv:OGLE,1.2614,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.31,-29.787,17.552,3.4431,,173.86,1.0458,0.73915,,,80.729,OGLE-BLG-LPV-050785,o3lpv:OGLE,1.1838,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.45,-29.588,17.535,2.5393,,173.85,1.2509,0.78248,,,8.3334,931714,SRS:VSX,1.6816,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.32,-29.781,17.577,3.3796,,173.84,0.97646,0.69889,,,101.76,331679,SR:VSX,1.7599,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.95,-29.961,17.525,2.8367,,173.76,1.7463,0.50295,,,94.08,848338,SR:VSX,1.6993,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.7,-29.681,17.531,3.3183,,173.72,0.89607,0.72662,,,244.11,OGLE-BLG-LPV-066891,o3lpv:OGLE,1.6794,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.94,-29.527,17.541,2.5271,,173.69,0.99012,0.30476,,,32.181,877044,SR:VSX,0.84678,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,268.2,-28.994,17.624,2.9075,,173.64,0.87966,0.76192,,,27.58,948656,SRS:VSX,0.28671,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.74,-29.801,17.52,3.163,,173.63,0.90839,0.57915,,,27.072,920347,SRS:VSX,1.535,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.84,-29.952,17.539,2.8856,,173.59,1.8449,0.5571,,,9.9753,OGLE-BLG-LPV-072851,o3lpv:OGLE,0.91494,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.91,-29.191,17.616,2.9017,,173.53,2.1151,0.74975,,,55.943,OGLE-BLG-LPV-076316,o3lpv:OGLE,1.6834,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.5,-29.344,17.533,3.5103,,173.5,1.4718,0.76096,,,21.515,OGLE-BLG-LPV-058173,o3lpv:OGLE,1.7327,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.92,-29.223,17.55,2.6888,,173.46,1.6399,0.75168,,,67.468,OGLE-BLG-LPV-076518,o3lpv:OGLE,1.3048,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,268.45,-29.092,17.533,2.5955,,173.19,1.0241,0.51733,,,117.78,339506,SR:VSX,1.4259,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.62,-29.351,17.502,2.7614,,173.1,1.3437,0.78086,,,31.257,OGLE-BLG-LPV-063392,o3lpv:OGLE,1.8854,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.55,-29.795,17.549,2.9028,,173.04,1.0712,0.67219,,,90.904,985470,SRS:VSX,0.86245,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.38,-29.686,17.576,3.1187,,172.99,1.3724,0.65267,,,46.844,332090,SR:VSX,1.3735,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.27,-29.762,17.586,3.2237,,172.95,1.4216,0.61558,,,39.693,OGLE-BLG-LPV-049682,o3lpv:OGLE,1.1573,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.57,-29.847,17.501,2.5618,,172.76,1.1822,0.6699,,,34.745,OGLE-BLG-LPV-061521,o3lpv:OGLE,1.7438,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.52,-29.622,17.54,2.8984,,172.66,0.98315,0.58376,,,112.45,OGLE-BLG-LPV-059278,o3lpv:OGLE,0.41506,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.44,-29.743,17.536,2.7041,,172.52,1.4984,0.78755,,,68.719,OGLE-BLG-LPV-055582,o3lpv:OGLE,1.1602,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.41,-29.82,17.625,3.4056,,172.51,1.5855,0.733,,,49.047,OGLE-BLG-LPV-054747,o3lpv:OGLE,1.9452,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.8,-29.194,17.546,3.6946,,172.47,1.08,0.84368,,,23.137,OGLE-BLG-LPV-071266,o3lpv:OGLE,0.89782,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.74,-29.288,17.51,2.694,,172.37,0.90356,0.79963,,,133.48,896071,SRS:VSX,1.8583,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.48,-29.674,17.57,2.7201,,172.27,1.2248,0.74338,,,121.51,953711,SRS:VSX,1.7867,False,,,"known LPV SRS:VSX (catalogue only; pixel not checked, cap 48)"
+SB,268.12,-29.408,17.513,2.6521,,172.17,1.0117,0.73143,,,82.257,OGLE-BLG-LPV-087381,o3lpv:OGLE,1.3324,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.63,-29.139,17.709,4.3824,,172.14,0.82993,0.38337,,,73.112,OGLE-BLG-LPV-064007,o3lpv:OGLE,0.74855,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.49,-29.471,17.549,2.7926,,172.14,1.1959,0.78543,,,64.706,332745,SR:VSX,1.737,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,268.19,-28.981,17.51,2.4549,,172.08,0.92326,0.49609,,,46.069,OGLE-BLG-LPV-091481,o3lpv:OGLE,1.3986,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,268.04,-29.137,17.867,2.754,,172.01,1.2338,0.98403,,,156.76,OGLE-BLG-LPV-083154,o3lpv:OGLE,1.5346,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.53,-29.709,17.52,3.6446,,171.97,0.85665,0.47838,,,14.941,OGLE-BLG-LPV-059795,o3lpv:OGLE,0.86706,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.57,-29.66,17.559,3.466,,171.95,1.027,0.5879,,,29.731,OGLE-BLG-LPV-061310,o3lpv:OGLE,0.54142,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.8,-29.811,17.531,3.1355,,171.9,1.0049,0.58412,,,55.063,OGLE-BLG-LPV-071244,o3lpv:OGLE,0.55899,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,268.17,-28.962,17.587,2.8442,,171.79,1.1773,0.68529,,,109.62,OGLE-BLG-LPV-090302,o3lpv:OGLE,0.54782,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.67,-29.18,17.676,3.1185,,171.76,1.2349,0.69809,,,76.356,OGLE-BLG-LPV-065935,o3lpv:OGLE,1.724,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.4,-29.984,17.504,3.8047,,171.73,0.80739,0.29662,,,41.414,OGLE-BLG-LPV-053997,o3lpv:OGLE,1.6642,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.82,-29.651,17.776,3.133,,171.69,0.96549,0.64205,,,68.72,OGLE-BLG-LPV-071841,o3lpv:OGLE,1.923,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.38,-29.664,17.638,3.1456,,171.69,0.85129,0.80313,,,65.162,896402,SR:VSX,1.3598,False,,,"known LPV SR:VSX (catalogue only; pixel not checked, cap 48)"
+SB,267.65,-30.021,17.639,3.0832,,171.68,0.90495,1.2727,,,73.31,OGLE-BLG-LPV-064836,o3lpv:OGLE,1.3472,False,,,"known LPV o3lpv:OGLE (catalogue only; pixel not checked, cap 48)"
+SB,267.49,-29.838,17.58,2.9189,,171.67,1.99,0.8323,OGLE BLG-LPV-58089,Mi*,1.2512,134241,M:VSX,1.2594,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+SB,267.94,-28.777,17.637,3.0077,,171.53,1.5191,0.75597,IRAS 17485-2845,Mi*,1.8694,OGLE-BLG-LPV-252703,lpv:OGLE,1.6221,False,,,"SIMBAD Mi* (catalogue only; pixel not checked, cap 48)"
+
+### pixel_checks.csv
+ra,dec,subfield,det,sig,snr_f106,off_f106,peak_f106,sat_f106,latent_a_pass_f106,latent_flux_f106,pred_file_f106,snr_f129,off_f129,peak_f129,sat_f129,latent_a_pass_f129,latent_flux_f129,pred_file_f129,snr_f158,off_f158,peak_f158,sat_f158,latent_a_pass_f158,latent_flux_f158,pred_file_f158,latent_b_pass,latent_b_peak_snr,latent_b_file,pixel_pass,latent_pass,snr_f062,off_f062,peak_f062,sat_f062,latent_a_pass_f062,latent_flux_f062,pred_file_f062,snr_f184,off_f184,peak_f184,sat_f184,latent_a_pass_f184,latent_flux_f184,pred_file_f184,snr_f087,off_f087,peak_f087,sat_f087,latent_a_pass_f087,latent_flux_f087,pred_file_f087,snr_f213,off_f213,peak_f213,sat_f213,latent_a_pass_f213,latent_flux_f213,pred_file_f213
+266.82,-28.992,SC,wfi04,200.56,34.66,2.8284,40.646,False,True,0,r0105403009001001028_0003_wfi04_f213.npz,70.837,0,151.56,False,True,0,r0105404005001001018_0002_wfi04_f106.npz,92.362,0,515.5,False,True,0,r0105404006001001018_0002_wfi04_f129.npz,True,0.029987,r0105404006001001018_0002_wfi04_f129.npz,True,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+266.13,-28.28,SA,wfi07,153.17,,,,,,,,,,,,,,,,,,,,,,False,33.206,r0105405011001003025_0001_wfi07_f184.npz,True,False,173.37,0,26.574,False,True,0,r0105405011001002002_0001_wfi07_f062.npz,53.827,0,186.86,False,True,92.887,r0105405011001003025_0001_wfi07_f184.npz,,,,,,,,,,,,,,
+267.35,-29.635,SB,wfi16,236.96,,,,,,,,,,,,,,,,,,,,,,True,1.3459,r0105402002001007004_0003_wfi16_f213.npz,False,True,,,,,,,,,,,,,,,0.60446,2.2361,33.283,False,True,2.6329,r0105402002001005004_0003_wfi16_f087.npz,1.529,0,176.37,False,True,44.531,r0105402002001007004_0003_wfi16_f213.npz
+266.86,-28.993,SC,wfi08,197.21,64.953,2.8284,48.957,False,True,0,r0105403009001001028_0003_wfi08_f213.npz,73.178,0,137.89,False,True,4.4209,r0105404005001001018_0003_wfi08_f106.npz,106.04,0,469.5,False,True,9.8187,r0105404006001001018_0003_wfi08_f129.npz,False,73.178,r0105404006001001018_0003_wfi08_f129.npz,True,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+265.73,-28.217,SA,wfi14,150.74,,,,,,,,,,,,,,,,,,,,,,True,0.72349,r0105403008001001024_0003_wfi14_f184.npz,False,True,95.413,3.6056,50.682,False,True,0,r0105403003001001024_0003_wfi14_f062.npz,3.3414,0,221.61,False,True,0,r0105403008001001024_0003_wfi14_f184.npz,,,,,,,,,,,,,,
+267.93,-28.719,SB,wfi18,236.29,,,,,,,,,,,,,,,,,,,,,,True,2.2087,r0105402002001007002_0002_wfi18_f213.npz,False,True,,,,,,,,,,,,,,,1.2927,3.1623,49.731,False,True,2.8497,r0105402002001005002_0002_wfi18_f087.npz,2.0279,0,214.51,False,True,43.69,r0105402002001007002_0002_wfi18_f213.npz
+266.68,-28.852,SC,wfi05,191.09,12.87,0,34.067,False,True,0,r0105404005001001018_0002_wfi05_f106.npz,5.7752,0,91.285,False,True,0,r0105404006001001018_0002_wfi05_f129.npz,3.0226,0,430.11,False,True,0,r0105404007001001018_0002_wfi05_f158.npz,True,0.024541,r0105404007001001018_0002_wfi05_f158.npz,False,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+265.79,-27.766,SA,wfi17,147.47,,,,,,,,,,,,,,,,,,,,,,False,7.4118,r0105403008001001025_0003_wfi17_f184.npz,True,False,16.609,0,16.386,False,True,3.7849,r0105403003001001025_0003_wfi17_f062.npz,21.463,0,286.57,False,True,573.73,r0105403008001001025_0003_wfi17_f184.npz,,,,,,,,,,,,,,
+267.45,-29.754,SB,wfi15,235.02,,,,,,,,,,,,,,,,,,,,,,True,1.2747,r0105402002001007005_0003_wfi15_f213.npz,False,True,,,,,,,,,,,,,,,1.2221,0,33.882,False,True,3.0139,r0105402002001005005_0003_wfi15_f087.npz,1.1335,3.1623,278.09,False,True,0,r0105402002001007005_0003_wfi15_f213.npz
+266.96,-28.836,SC,wfi05,190.27,86.522,0,22.157,False,True,0,r0105403009001001028_0003_wfi05_f213.npz,134.47,0,96.764,False,True,0,r0105404005001001018_0003_wfi05_f106.npz,173.34,0,414.95,False,True,0,r0105404006001001018_0003_wfi05_f129.npz,True,1.4244,r0105404006001001018_0003_wfi05_f129.npz,True,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+265.53,-28.405,SA,wfi13,146.57,,,,,,,,,,,,,,,,,,,,,,True,0.12888,r0105403008001001025_0001_wfi13_f184.npz,False,True,1.1605,2.8284,32.607,False,True,0,r0105403003001001025_0001_wfi13_f062.npz,5.1896,0,246.61,False,True,0,r0105403008001001025_0001_wfi13_f184.npz,,,,,,,,,,,,,,
+267.4,-29.783,SB,wfi15,233.87,,,,,,,,,,,,,,,,,,,,,,True,4.4789,r0105402002001007005_0004_wfi15_f213.npz,False,True,,,,,,,,,,,,,,,7.7064,0,39.239,False,True,3.25,r0105402002001005005_0004_wfi15_f087.npz,2.8218,3.1623,194.28,False,True,45.678,r0105402002001007005_0004_wfi15_f213.npz
+266.84,-28.984,SC,wfi08,190.13,16.607,0,28.28,False,True,0,r0105403009001001028_0003_wfi08_f213.npz,40.405,0,143.09,False,True,2.4584,r0105404005001001018_0003_wfi08_f106.npz,60.325,0,498.77,False,True,10.729,r0105404006001001018_0003_wfi08_f129.npz,False,40.405,r0105404006001001018_0003_wfi08_f129.npz,True,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+265.46,-27.989,SA,wfi17,145.9,,,,,,,,,,,,,,,,,,,,,,True,-0.036289,r0105403008001001026_0002_wfi17_f184.npz,False,True,56.983,4.2426,21.111,False,True,0,r0105403003001001026_0002_wfi17_f062.npz,50.591,0,258.98,False,True,0,r0105403008001001026_0002_wfi17_f184.npz,,,,,,,,,,,,,,
+267.61,-29.148,SB,wfi17,231.42,,,,,,,,,,,,,,,,,,,,,,False,9.7347,r0105402002001007003_0002_wfi17_f213.npz,False,False,,,,,,,,,,,,,,,4.2377,0,24.273,False,True,1.6212,r0105402002001005003_0002_wfi17_f087.npz,11.596,0,248.74,False,True,42.126,r0105402002001007003_0002_wfi17_f213.npz
+266.85,-29.006,SC,wfi08,190.11,5.5293,0,25.408,False,True,0,r0105403009001001028_0003_wfi08_f213.npz,5.5356,0,151.28,False,True,2.2468,r0105404005001001018_0003_wfi08_f106.npz,3.8271,0,450.49,False,True,12.336,r0105404006001001018_0003_wfi08_f129.npz,False,5.5356,r0105404006001001018_0003_wfi08_f129.npz,False,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+265.41,-28.607,SA,wfi11,145.39,,,,,,,,,,,,,,,,,,,,,,True,0.12022,r0105405011001003023_0001_wfi11_f184.npz,True,True,46.75,2.2361,38.836,False,True,0,r0105405011001002004_0001_wfi11_f062.npz,24.818,0,238.44,False,True,22.304,r0105405011001003023_0001_wfi11_f184.npz,,,,,,,,,,,,,,
+267.88,-28.783,SB,wfi17,229.78,,,,,,,,,,,,,,,,,,,,,,True,1.4706,r0105402002001007002_0004_wfi17_f213.npz,False,True,,,,,,,,,,,,,,,1.5878,0,27.749,False,True,1.9767,r0105402002001005002_0004_wfi17_f087.npz,1.5989,4.2426,196.47,False,True,37.017,r0105402002001007002_0004_wfi17_f213.npz
+266.83,-29.02,SC,wfi08,188.83,49.101,0,39.562,False,True,0,r0105403009001001028_0003_wfi08_f213.npz,41.07,0,159.17,False,True,2.3852,r0105404005001001018_0003_wfi08_f106.npz,35.165,0,437.28,False,True,12.617,r0105404006001001018_0003_wfi08_f129.npz,False,41.07,r0105404006001001018_0003_wfi08_f129.npz,True,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+266.37,-27.818,SA,wfi06,145.3,,,,,,,,,,,,,,,,,,,,,,True,2.0428,r0105403008001001027_0002_wfi06_f184.npz,False,True,105.19,0,28.504,False,True,0,r0105403003001001027_0002_wfi06_f062.npz,1.3378,2.8284,329.03,False,True,6.3688,r0105403008001001027_0002_wfi06_f184.npz,,,,,,,,,,,,,,
+267.36,-29.881,SB,wfi14,229.09,,,,,,,,,,,,,,,,,,,,,,True,1.4261,r0105402002001007004_0005_wfi14_f213.npz,False,True,,,,,,,,,,,,,,,0.14847,0,22.793,False,True,2.3501,r0105402002001005004_0005_wfi14_f087.npz,0.52912,2,163.54,False,True,0,r0105402002001007004_0005_wfi14_f213.npz
+266.86,-29.011,SC,wfi08,188.32,0.67316,0,33.194,False,True,0,r0105403009001001028_0003_wfi08_f213.npz,2.275,0,146.47,False,True,2.5307,r0105404005001001018_0003_wfi08_f106.npz,2.0819,0,407.23,False,True,12.565,r0105404006001001018_0003_wfi08_f129.npz,True,2.275,r0105404006001001018_0003_wfi08_f129.npz,False,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+265.26,-28.278,SA,wfi16,141.24,,,,,,,,,,,,,,,,,,,,,,True,1.1602,r0105405011001003024_0001_wfi16_f184.npz,False,True,1.4537,3.6056,18.549,False,True,0.1302,r0105405011001002003_0001_wfi16_f062.npz,0.45774,0,166.13,False,True,0,r0105405011001003024_0001_wfi16_f184.npz,,,,,,,,,,,,,,
+267.76,-29.103,SB,wfi18,228.14,,,,,,,,,,,,,,,,,,,,,,False,11.393,r0105402002001007003_0001_wfi18_f213.npz,True,False,,,,,,,,,,,,,,,13.523,2.8284,39.734,False,True,2.3446,r0105402002001005003_0001_wfi18_f087.npz,10.216,0,210.03,False,True,40.68,r0105402002001007003_0001_wfi18_f213.npz
+266.86,-28.946,SC,wfi08,188.19,8.3343,0,35.871,False,True,8.5316,r0105403009001001028_0003_wfi08_f213.npz,20.147,2.2361,101.88,False,True,3.6968,r0105404005001001018_0003_wfi08_f106.npz,58.199,0,389.16,False,True,7.9587,r0105404006001001018_0003_wfi08_f129.npz,False,20.147,r0105404006001001018_0003_wfi08_f129.npz,True,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+267.18,-28.484,SA,wfi09,140.11,,,,,,,,,,,,,,,,,,,,,,True,0.093881,r0105405011001003016_0001_wfi09_f184.npz,True,True,107.37,0,19.163,False,True,0,r0105405011001002011_0001_wfi09_f062.npz,6.3894,0,288.65,False,True,0,r0105405011001003016_0001_wfi09_f184.npz,,,,,,,,,,,,,,
+267.72,-29.175,SB,wfi17,226.59,,,,,,,,,,,,,,,,,,,,,,False,8.5771,r0105402002001007003_0002_wfi17_f213.npz,False,False,,,,,,,,,,,,,,,3.2191,2.2361,36.745,False,True,2.3007,r0105402002001005003_0002_wfi17_f087.npz,9.2788,3.1623,200.82,False,True,30.276,r0105402002001007003_0002_wfi17_f213.npz
+266.87,-28.968,SC,wfi08,187.5,9.7244,0,19.459,False,True,9.1589,r0105403009001001028_0003_wfi08_f213.npz,44.036,0,134.86,False,True,1.9164,r0105404005001001018_0003_wfi08_f106.npz,64.149,0,452.02,False,True,11.789,r0105404006001001018_0003_wfi08_f129.npz,False,44.036,r0105404006001001018_0003_wfi08_f129.npz,True,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+266.25,-28.944,SA,wfi14,140.11,,,,,,,,,,,,,,,,,,,,,,True,0.34467,r0105403008001001018_0003_wfi14_f184.npz,False,True,12.757,3.6056,42.4,False,True,0,r0105403003001001018_0003_wfi14_f062.npz,10.297,0,181.2,False,True,0,r0105403008001001018_0003_wfi14_f184.npz,,,,,,,,,,,,,,
+267.49,-29.947,SB,wfi11,226.53,,,,,,,,,,,,,,,,,,,,,,False,26.586,r0105402002001007005_0003_wfi11_f213.npz,False,False,,,,,,,,,,,,,,,19.08,3.1623,68.885,False,True,2.235,r0105402002001005005_0003_wfi11_f087.npz,22.318,0,192.7,False,True,43.467,r0105402002001007005_0003_wfi11_f213.npz
+266.82,-28.995,SC,wfi08,187.35,62.233,0,28.977,False,True,18.778,r0105403009001001028_0003_wfi08_f213.npz,100.31,0,187.35,False,True,1.9287,r0105404005001001018_0003_wfi08_f106.npz,106.31,0,568.75,False,True,11.816,r0105404006001001018_0003_wfi08_f129.npz,False,100.31,r0105404006001001018_0003_wfi08_f129.npz,True,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+265.74,-27.878,SA,wfi14,138.7,,,,,,,,,,,,,,,,,,,,,,True,0.32826,r0105405011001003025_0001_wfi14_f184.npz,True,True,30.95,2.2361,36.331,False,True,0,r0105405011001002002_0001_wfi14_f062.npz,9.7818,0,244.83,False,True,0,r0105405011001003025_0001_wfi14_f184.npz,,,,,,,,,,,,,,
+267.86,-28.821,SB,wfi17,225.82,,,,,,,,,,,,,,,,,,,,,,True,0.77378,r0105402002001007002_0001_wfi17_f213.npz,False,True,,,,,,,,,,,,,,,1.616,3.1623,30.578,False,True,2.1948,r0105402002001005002_0001_wfi17_f087.npz,0.71971,2.2361,152.62,False,True,41.588,r0105402002001007002_0001_wfi17_f213.npz
+266.9,-28.995,SC,wfi08,187.12,7.667,0,30.956,False,True,0,r0105403009001001028_0003_wfi08_f213.npz,13.783,0,148.58,False,True,2.0596,r0105404005001001018_0003_wfi08_f106.npz,16.884,0,493.47,False,True,12.021,r0105404006001001018_0003_wfi08_f129.npz,False,13.783,r0105404006001001018_0003_wfi08_f129.npz,True,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+265.27,-28.873,SA,wfi12,138.45,,,,,,,,,,,,,,,,,,,,,,True,1.7399,r0105403008001001023_0001_wfi12_f184.npz,False,True,286.3,3.1623,45.417,False,True,0,r0105403003001001023_0001_wfi12_f062.npz,1.9727,3,280.96,False,True,0,r0105403008001001023_0001_wfi12_f184.npz,,,,,,,,,,,,,,
+267.17,-29.863,SB,wfi17,225.79,,,,,,,,,,,,,,,,,,,,,,False,21.138,r0105402002001007005_0001_wfi17_f213.npz,False,False,,,,,,,,,,,,,,,2.8506,1,16.671,False,True,1.197,r0105402002001005005_0001_wfi17_f087.npz,13.818,0,244.1,False,True,43.336,r0105402002001007005_0001_wfi17_f213.npz
+266.89,-28.971,SC,wfi08,187.06,6.5306,0,34.527,False,True,10.82,r0105403009001001028_0003_wfi08_f213.npz,13.27,0,162.5,False,True,1.9977,r0105404005001001018_0003_wfi08_f106.npz,20.408,0,478.62,False,True,11.683,r0105404006001001018_0003_wfi08_f129.npz,False,13.27,r0105404006001001018_0003_wfi08_f129.npz,True,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+265.98,-30.085,SA,wfi07,138.41,,,,,,,,,,,,,,,,,,,,,,True,0.73487,r0105405011001003020_0001_wfi07_f184.npz,True,True,19.218,2.2361,70.563,False,True,0,r0105405011001002007_0001_wfi07_f062.npz,90.339,0,246.23,False,True,25.688,r0105405011001003020_0001_wfi07_f184.npz,,,,,,,,,,,,,,
+267.5,-29.517,SB,wfi17,225.07,,,,,,,,,,,,,,,,,,,,,,True,2.8295,r0105402002001007004_0001_wfi17_f213.npz,False,True,,,,,,,,,,,,,,,6.4265,0,47.335,False,True,2.0553,r0105402002001005004_0001_wfi17_f087.npz,3.7605,0,220.2,False,True,43.34,r0105402002001007004_0001_wfi17_f213.npz
+266.71,-28.864,SC,wfi05,186.95,80.267,0,29.215,False,True,1.0357,r0105404005001001018_0002_wfi05_f106.npz,65.194,0,154.28,False,True,4.0773,r0105404006001001018_0002_wfi05_f129.npz,43.444,0,521.3,False,True,33.806,r0105404007001001018_0002_wfi05_f158.npz,False,6.8373,r0105404007001001018_0002_wfi05_f158.npz,True,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+266.3,-27.045,SA,wfi15,138.37,,,,,,,,,,,,,,,,,,,,,,False,12.679,r0105405011001003027_0001_wfi15_f184.npz,False,False,42.187,3.6056,12.868,False,True,33.995,r0105405011001001028_0001_wfi15_f213.npz,45.725,0,195.2,False,True,114.9,r0105405011001003027_0001_wfi15_f184.npz,,,,,,,,,,,,,,
+267.87,-29.132,SB,wfi14,223.86,,,,,,,,,,,,,,,,,,,,,,True,4.6,r0105402002001007003_0003_wfi14_f213.npz,False,True,,,,,,,,,,,,,,,1.6084,3.1623,23.121,False,True,2.8042,r0105402002001005003_0003_wfi14_f087.npz,4.6806,3.1623,122.79,False,True,41.595,r0105402002001007003_0003_wfi14_f213.npz
+266.9,-28.998,SC,wfi08,186.74,14.787,0,26.06,False,True,0,r0105403009001001028_0003_wfi08_f213.npz,13.368,1,120.83,False,True,2.3163,r0105404005001001018_0003_wfi08_f106.npz,14.117,0,398.91,False,True,12.475,r0105404006001001018_0003_wfi08_f129.npz,False,13.368,r0105404006001001018_0003_wfi08_f129.npz,True,False,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+265.88,-27.635,SA,wfi13,137.13,,,,,,,,,,,,,,,,,,,,,,True,3.1182,r0105405011001003026_0001_wfi13_f184.npz,True,True,19.345,3,19.121,False,True,0,r0105405011001002001_0001_wfi13_f062.npz,14.313,0,146.14,False,True,0,r0105405011001003026_0001_wfi13_f184.npz,,,,,,,,,,,,,,
+268.03,-29.311,SB,wfi02,223.57,,,,,,,,,,,,,,,,,,,,,,True,1.1935,r0105402002001007003_0002_wfi02_f213.npz,False,True,,,,,,,,,,,,,,,0.80226,0,44.528,False,True,2.9594,r0105402002001005003_0002_wfi02_f087.npz,1.1814,4.2426,236.59,False,True,0,r0105402002001007003_0002_wfi02_f213.npz
+266.86,-28.992,SC,wfi08,186.68,0.27121,0,33.882,False,True,0,r0105403009001001028_0003_wfi08_f213.npz,1.213,0,170.63,False,True,2.1218,r0105404005001001018_0003_wfi08_f106.npz,6.7444,0,479.65,False,True,12.025,r0105404006001001018_0003_wfi08_f129.npz,True,1.213,r0105404006001001018_0003_wfi08_f129.npz,False,True,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+265.5,-27.945,SA,wfi16,137,,,,,,,,,,,,,,,,,,,,,,True,0.06733,r0105405011001003025_0001_wfi16_f184.npz,False,True,6.2273,2.8284,12.24,False,True,0.508,r0105405011001002002_0001_wfi16_f062.npz,0.80057,0,186.47,False,True,0,r0105405011001003025_0001_wfi16_f184.npz,,,,,,,,,,,,,,
+267.5,-29.413,SB,wfi18,223.42,,,,,,,,,,,,,,,,,,,,,,True,2.7364,r0105402002001007004_0001_wfi18_f213.npz,False,True,,,,,,,,,,,,,,,4.5083,0,39.153,False,True,2.7043,r0105402002001005004_0001_wfi18_f087.npz,2.7136,0,187.5,False,True,39.299,r0105402002001007004_0001_wfi18_f213.npz
+
+### skydex_matches.txt (first 200 lines)
+skydex commit: 70f1cc9f54a659af77409a2a2d03c6a0bfca5beb 2026-12-13T03:23:57Z
+48 query position(s), radius 10.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+
+STDERR
