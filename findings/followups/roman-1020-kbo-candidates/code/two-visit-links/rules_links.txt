@@ -1,0 +1,56 @@
+RULES D: catalogue-level link test across the two stares of field r141 (RA 140.84, Dec +26.88; program 1020, 2026-10-24 and
+2026-11-01) for the 13 objects SH-R1020-048 to -061 (052 withheld by the parent) of the Skydex entry roman-1020-kbo-candidates.
+Written 2026-12-12 06:05 UTC, before any link statistic of THIS test has been computed.
+
+What had already been seen when this was written (so that nothing here is chosen to fit it):
+ - Our own published entry roman-1020-two-visit-object-52au ("Other pairs in the same field") and its table
+   mislink_joint_fits.csv: the movers search's link test accepts five cross-date pairs of its own tracklets (S5 ids
+   1024_S5_000-1101_S5_003 = the 52 au object; 1024_S5_004-1101_S5_001; 1024_S5_005-1101_S5_000; 1024_S5_008-1101_S5_006;
+   1024_S5_020-1101_S5_002) with quick two-body joint fits of chi2/dof 0.25-0.55, rho 30-77 au; the entry text names
+   SH-R1020-048 with 049, 057 with 059, and unpublished 10-24 tracks with 060 and with 051. The S5 -> SH mapping has NOT been
+   computed yet.
+ - The parent entry (line 130) says its author's fit of one bound orbit to every cross-visit pair found no link.
+ - Our coverage table (other_objects_roman.txt): 048's T and B families fall on a detector in all 28 exposures of the
+   2026-11-01 stare; 049 and 051's in 14 of 28 of the 10-24 stare. 048's set B is at rho 34.8-38.3 au (attributable file).
+ - Brightness in the parent table: 048 median AB 25.11, 049 25.20.
+
+D1 IDENTITY. Each SH id is matched to movers tracklets (work/movers/search/1020_{1024,1101}_r141_S5_survivor_dets.csv and
+ _tracklets.csv, read only) by its detections: same exposure, position within 0.1 arcsec. A mapping holds if 80% or more of the
+ SH detections match one sid. This is bookkeeping, not a test.
+
+D2 CLOUD GATE (coarse, two-body, catalogue only). For every object X with orbit clouds (C1_ranging.py sets T and B; all 13 once
+ C2b has run) and every object Y found on the other date: propagate X's T and B samples (clib.predict, Roman's heliocentric state
+ from Y's own exposure metadata) to the mid-time of Y's attributable. Report the smallest separation of any sample from Y's
+ position and, for the samples within 10 arcsec, the smallest rate difference. GATE PASS: some sample of T or B within
+ 2.0 arcsec of Y and within 0.05 arcsec/h of Y's rate in each axis. The gate decides nothing on its own; it is reported for
+ all pairs, real and wrong alike.
+
+D3 JOINT ORBIT FIT (decisive). For EVERY cross-date pair (6 objects found 10-24 x 7 found 11-01 = 42 pairs), one N-body orbit
+ (code/movers/orbfit.py; fit procedure copied from the 52 au entry's 20_jointfit.py: grid in rho 1-300 au x bound radial
+ velocity, Gauss-Newton per node, one refinement level, least-squares polish; observer = Roman's state from the exposure
+ metadata propagated to mid-exposure, no Horizons query; no frame-offset term). Positions: the parent's published
+ detections.csv (the discoverer's measurements). Error per position: per object and axis, the rms of a straight-line fit to
+ that object's own positions, floored at 5 mas.
+ LINK criterion (all three): (a) chi2/dof <= 2; (b) mean residual of each visit below 10 mas in each axis (rule (c) of the
+ 52 au entry); (c) the best orbit is bound (e < 1). Brightness is reported alongside: the two objects' median AB magnitudes in
+ matched filters (or over all filters) must agree within 0.5 mag; a pair passing (a)-(c) but failing this is called
+ "astrometric link, brightness discrepant", not a link.
+ Controls: (i) the 42 - k wrong pairs of the same field (k = number passing) are the in-field mislink control; with each track
+ allowed only one true partner, a track that links two partners makes both links ambiguous. (ii) For every pair that passes,
+ 20 realisations with Y's positions translated by a random vector of 60-600 arcsec (seed 20261212) and one mirrored through
+ the stare centre, fitted the same way; a link is CONFIRMED only if none of its 21 control realisations passes (a)-(c).
+ Reported: chi2/dof, rms, visit means, rho, a, e, i of the best orbit; ranges are not computed in this quick fit.
+
+WHAT FOLLOWS. A confirmed link is not a new discovery of ours: it repeats the link already published in
+roman-1020-two-visit-object-52au ("not claimed and fitted only quickly") if the pair is among the five named there, and is new
+work only in that it is fitted fully and tested here. Any object in a confirmed link is removed from a pixel search of the
+other stare (the search would rediscover the partner). Nothing is sent to the Minor Planet Center or anywhere else.
+Amendments go below with date and reason.
+
+AMENDMENT D-1, 2026-12-12 06:14 UTC. After D1 (mapping, D/D1_map.txt) and before any D2 or D3 number. Mapping: 048 = 1024_S5_005,
+049 = 1101_S5_000, 057 = 1024_S5_008, 059 = 1101_S5_006, 060 = 1101_S5_001, 051 = 1101_S5_002; every SH id maps to one movers
+tracklet (92-100% of its detections). So the 52 au entry's pairs are, in SH terms, 048-049, 057-059, 060 with the unpublished
+10-24 tracklet 1024_S5_004, and 051 with the unpublished 10-24 tracklet 1024_S5_020. Because two of the claimed partners are not
+SH objects, D3 is widened: the two unpublished 10-24 tracklets (psf positions from the movers survivor_dets; Roman's state from
+the L2 wcs metadata as in C1) are added to the 10-24 side, giving 8 x 7 = 56 cross-date pairs, all fitted and judged by the
+unchanged LINK criterion; error model as for the SH objects (straight-line rms per axis, floor 5 mas).

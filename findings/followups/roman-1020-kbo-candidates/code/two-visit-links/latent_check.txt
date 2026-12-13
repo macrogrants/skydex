@@ -1,0 +1,53 @@
+2026-10-24: 28 stare exposures (2026-10-24T17:24:30 to 2026-10-24T20:05:57); before the stare: 1020 r0102003002001007001_0001 f087 (30 min before); 1020 r0102003002001007001_0004 f087 (12 min before)
+2026-11-01: 28 stare exposures (2026-11-01T10:12:27 to 2026-11-01T13:01:11); before the stare: 1048 r0104801002001001001_0001 grism (74 min before); 1048 r0104801003001001001_0001 grism (50 min before)
+
+checks made: 374 (detection, predecessor) pairs for 187 detections of 15 tracks; not made: {}
+
+per track (id, date): detections, pairs checked, pairs with a catalogued source within 6 px, brightest AB within 6 / 40 / 200 px in a preceding exposure
+  SH-R1020-048 2026-10-24: 12 detections, 24 pairs, 2 with a source within 6 px, AB 24.29 / 20.28 / 18.66
+  SH-R1020-049 2026-11-01: 25 detections, 50 pairs, 0 with a source within 6 px, AB nan / 20.84 / 16.44
+  SH-R1020-050 2026-11-01: 11 detections, 22 pairs, 1 with a source within 6 px, AB 24.38 / 20.03 / 18.71
+  SH-R1020-051 2026-10-24: 8 detections, 16 pairs, 0 with a source within 6 px, AB nan / 23.07 / 16.08
+  SH-R1020-051 2026-11-01: 15 detections, 30 pairs, 0 with a source within 6 px, AB nan / 22.24 / 15.83
+  SH-R1020-053 2026-11-01: 10 detections, 20 pairs, 0 with a source within 6 px, AB nan / 21.34 / 16.68
+  SH-R1020-054 2026-10-24: 15 detections, 30 pairs, 0 with a source within 6 px, AB nan / 22.99 / 14.28
+  SH-R1020-055 2026-10-24: 15 detections, 30 pairs, 2 with a source within 6 px, AB 21.89 / 21.61 / 15.94
+  SH-R1020-056 2026-10-24: 15 detections, 30 pairs, 2 with a source within 6 px, AB 22.44 / 21.59 / 18.14
+  SH-R1020-057 2026-10-24: 7 detections, 14 pairs, 0 with a source within 6 px, AB nan / 22.65 / 18.47
+  SH-R1020-058 2026-11-01: 7 detections, 14 pairs, 1 with a source within 6 px, AB 24.21 / 22.94 / 17.16
+  SH-R1020-059 2026-11-01: 8 detections, 16 pairs, 0 with a source within 6 px, AB nan / 18.47 / 14.33
+  SH-R1020-060 2026-10-24: 13 detections, 26 pairs, 0 with a source within 6 px, AB nan / 22.09 / 14.35
+  SH-R1020-060 2026-11-01: 18 detections, 36 pairs, 0 with a source within 6 px, AB nan / 18.77 / 15.92
+  SH-R1020-061 2026-10-24: 8 detections, 16 pairs, 1 with a source within 6 px, AB 16.46 / 16.46 / 16.46
+
+pairs with a source brighter than AB 17.5 within 40 px in the preceding exposure: 1
+          id                       exp filt  det      x      y                      prev prev_filt  back  nearest_px  brightest_ab_within6  brightest_ab_within40
+SH-R1020-061 r0102003003001007001_0001 f087    1 3077.7 3858.5 r0102003003001006001_0004      f184     1         5.0                 16.46                  16.46
+pairs with any catalogued source within 6 px: 9 of 374
+          id                       exp filt  det                      prev prev_filt  back  n_within6  brightest_ab_within6  nearest_px
+SH-R1020-048 r0102003003001002001_0001 f062   11 r0102003003001001001_0004      f213     1          1                 24.29         2.0
+SH-R1020-048 r0102003003001003001_0001 f106   11 r0102003003001002001_0004      f062     1          1                 25.06         4.3
+SH-R1020-050 r0102004003001002001_0002 f062    6 r0102004003001002001_0001      f062     1          1                 24.38         5.7
+SH-R1020-055 r0102003003001003001_0003 f106    3 r0102003003001003001_0002      f106     1          1                 22.14         3.7
+SH-R1020-055 r0102003003001004001_0003 f129    3 r0102003003001004001_0002      f129     1          1                 21.89         5.1
+SH-R1020-056 r0102003003001005001_0004 f158    7 r0102003003001005001_0002      f158     2          1                 25.89         2.8
+SH-R1020-056 r0102003003001006001_0004 f184    7 r0102003003001006001_0002      f184     2          1                 22.44         4.6
+SH-R1020-058 r0102004003001007001_0003 f087    1 r0102004003001007001_0002      f087     1          1                 24.21         5.2
+SH-R1020-061 r0102003003001007001_0001 f087    1 r0102003003001006001_0004      f184     1          1                 16.46         5.0
+
+signature tests per track (a latent stays on the pixel a star held and is absent in the first exposure after a move):
+  SH-R1020-048 2026-10-24: 12 detections, 6 in exposure 1 of a visit; successive same-detector shifts median 1876 px, smallest 1876 px, within 10 px: 0
+  SH-R1020-049 2026-11-01: 25 detections, 6 in exposure 1 of a visit; successive same-detector shifts median 1933 px, smallest 1932 px, within 10 px: 0
+  SH-R1020-050 2026-11-01: 11 detections, 5 in exposure 1 of a visit; successive same-detector shifts median 1900 px, smallest 6 px, within 10 px: 1
+  SH-R1020-051 2026-10-24: 8 detections, 4 in exposure 1 of a visit; successive same-detector shifts median 1898 px, smallest 1898 px, within 10 px: 0
+  SH-R1020-051 2026-11-01: 15 detections, 5 in exposure 1 of a visit; successive same-detector shifts median 1998 px, smallest 1997 px, within 10 px: 0
+  SH-R1020-053 2026-11-01: 10 detections, 0 in exposure 1 of a visit; successive same-detector shifts median 1897 px, smallest 1893 px, within 10 px: 0
+  SH-R1020-054 2026-10-24: 15 detections, 4 in exposure 1 of a visit; successive same-detector shifts median 1946 px, smallest 1882 px, within 10 px: 0
+  SH-R1020-055 2026-10-24: 15 detections, 3 in exposure 1 of a visit; successive same-detector shifts median 1889 px, smallest 1881 px, within 10 px: 0
+  SH-R1020-056 2026-10-24: 15 detections, 4 in exposure 1 of a visit; successive same-detector shifts median 1887 px, smallest 8 px, within 10 px: 1
+  SH-R1020-057 2026-10-24: 7 detections, 5 in exposure 1 of a visit; successive same-detector shifts median 959 px, smallest 2 px, within 10 px: 3
+  SH-R1020-058 2026-11-01: 7 detections, 0 in exposure 1 of a visit; successive same-detector shifts median 3 px, smallest 3 px, within 10 px: 1
+  SH-R1020-059 2026-11-01: 8 detections, 5 in exposure 1 of a visit; successive same-detector shifts median 1912 px, smallest 1 px, within 10 px: 1
+  SH-R1020-060 2026-10-24: 13 detections, 5 in exposure 1 of a visit; successive same-detector shifts median 1924 px, smallest 1918 px, within 10 px: 0
+  SH-R1020-060 2026-11-01: 18 detections, 5 in exposure 1 of a visit; successive same-detector shifts median 1891 px, smallest 1887 px, within 10 px: 0
+  SH-R1020-061 2026-10-24: 8 detections, 3 in exposure 1 of a visit; successive same-detector shifts median 951 px, smallest 10 px, within 10 px: 0
