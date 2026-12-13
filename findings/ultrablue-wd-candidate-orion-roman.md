@@ -70,8 +70,8 @@ summary_rows:
   value: 'no SIMBAD type (the 0.2″ match is a generic 2009 star, [DRS2009] 2055 — confirmed); no 2MASS; no AllWISE; no skydex claim'
   dim: 'the networked checker finds a VSX T-Tauri catalog entry ([H97b] 10210) at 0.5″ — stated as a caveat: a T Tauri classification is hard to reconcile with BP−RP = −0.30 and F146−F213 = −1.30 (T Tauri stars are red), so it may be a nearby mismatched entry in this crowded field, but it is not dismissed'
 - label: Admissible classes
-  value: 'magnetic CV / polar (cyclotron suppression of the NIR continuum); extreme BL-Lac-type object; exotic hot degenerate'
-  dim: the object needs a spectrum; nothing pre-empts it
+  value: 'REFRAMED by follow-up as a STATIC blue source: the variable classes (CV/polar; the T-Tauri VSX entry) are refuted'
+  dim: 'Gaia DR4 G constant at 0.020 mag over 760 transits / 66 months (Stetson 0.022); ZTF/LSST zero alerts — the exotic-degenerate and BL-Lac-type readings survive; the object still needs a spectrum'
 - label: The honest context
   value: '0 of 126 Gaia DR4 BH candidates fall in any Roman footprint (nearest 0.65° outside); all other apparent anomalies resolved to identified artifacts'
   dim: saturation-spike fragments (Wolf 1456), a saturation cascade, an HH 207 shock knot, Gaia crowding solutions (99% of the GC "high-PM" population is spurious)
@@ -104,8 +104,8 @@ reproduce:
 | 2 µm-to-optical catalog checks | 2MASS: none; AllWISE: none; SIMBAD: no type |
 
 ## Inferred
-- **The color is the discovery:** Gaia says white dwarf; Roman says nothing like one. Physical mechanisms that suppress the near-infrared continuum of a hot compact source include cyclotron beaming in magnetic cataclysmic variables (the polar class, where the optical is cyclotron-dominated and the NIR can drop steeply) — making a spectrum the single decisive next observation.
-- **The alternative classes are stated, not hidden:** an extreme BL-Lac-type object (a background compact source at 3 mas parallax would be a spurious-parallax case — RUWE 0.96 makes this less likely but not impossible) or an exotic hot degenerate.
+- **The follow-up forensics reframes the object: it is STATIC and BLUE.** Gaia DR4's own photometry shows G constant at 0.020 mag across 760 transits over 66 months (Stetson index 0.022), and ZTF/LSST return zero alerts (coverage verified) — refuting the variable classes (magnetic CV/polar, and the T-Tauri VSX entry at 0.49 arcsec) at the ≥0.1-mag level. What remains is a persistently ultrablue compact source: the exotic-degenerate and background BL-Lac-type readings survive, and the spectroscopy requirement stands.
+- **The color remains the discovery:** nothing in the catalogs produces F146−F213 = −1.30 for a hot compact source, and the follow-up removed every time-dependent explanation.
 - **The negative results bound the search:** with the black-hole candidates absent from the footprints and every other anomaly explained, this single object is what a 13,907-candidate exotic cross-match actually yields — which is itself the honest calibration of how rare such anomalies are.
 
 ## Confidence
