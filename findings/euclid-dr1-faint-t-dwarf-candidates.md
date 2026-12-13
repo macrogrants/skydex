@@ -20,7 +20,7 @@ viewer: data-plot
 images:
   cutouts:
   - src: findings/assets/euclid-dr1-faint-t-dwarf-candidates/lead.webp
-    label: No. 4 · Euclid DR1 J050617.000-303753.41 · J_E 21.51 · I_E − J_E 4.97, J_E − H_E −0.46 · columns VIS, Y, J, H, DES z, DES i · N up, E left, 6 arcsec per cell
+    label: No. 4 · Euclid DR1 J050617.000-303753.41 · J_E 21.51 · I_E − J_E 4.97, J_E − H_E −0.46 · panels VIS, Y, J (top), H, DES z, DES i (bottom) · N up, E left, 6 arcsec per panel
   - src: findings/assets/euclid-dr1-faint-t-dwarf-candidates/sheet_01.webp
     label: Candidates no. 1 to 8 (one per row) (no. 7 is the known brown dwarf CWISEP J151620.00+721747.9) · columns VIS, Y, J, H, DES z, DES i; blank cell = no DES coverage · N up, E left, 6 arcsec per
       cell
@@ -1723,7 +1723,7 @@ known_check:
     WISEA J151620.39+721745.4 (T9.0)'
   - 'Backyard Worlds discussion boards (Zooniverse Talk): not searchable from this environment; web searches for the designations of the WISE-detected candidates returned nothing relevant. Backyard Worlds
     discoveries are published in the papers and compilations above'
-  - 'Skydex findings and attached tables (upstream commit ba2d66d65e1d9d278b2285bd3f7ceab786fcf8ab 2026-12-13T14:59:15+00:00), 201,027 positions, cone of 3 arcsec: 1 match. No. 39 (Euclid DR1 J034053.210-472107.97)
+  - 'Skydex findings and attached tables (upstream commit 92287f086a8b3c223c87f37490599a1404c811a8 2026-12-13T16:52:02+00:00), 201,027 positions, cone of 3 arcsec: 1 match. No. 39 (Euclid DR1 J034053.210-472107.97)
     is RUC J034053.2-472108.0 in the stage-A list of roman-wfi-t-dwarf-candidates (0.13 arcsec), where it was not vetted and is not among that entry''s 145; its Roman colours (F106 − F129 = 0.46, F129 −
     F158 = −0.44) are independently those of a T dwarf. Open and closed Skydex pull requests searched on GitHub the same day: no other Euclid brown-dwarf entry'
   - 'VizieR cones of 60 arcsec (to catch moving objects) on 13 brown-dwarf and ultracool-dwarf catalogues: DES Y3 (Carnero Rosell et al. 2019), the 20 pc censuses (Kirkpatrick et al. 2021, 2024), Spitzer
@@ -1821,7 +1821,7 @@ reported_to: not yet
 - **Distances.** From J_E and the absolute J_E of T5 to T8 dwarfs derived from the known Euclid T dwarfs: 58 to 190 pc over the whole list, 100 to 151 pc if every object is a T6. They assume single, solar-metallicity dwarfs. The 5 new candidates with WISE detections have J − W2 = 3.0 to 4.3 (Vega, taking J ≈ J_E − 0.9), which points to types of about T7 or later and distances of a few tens of parsecs rather than ~100 pc; no WISE-based distance is quoted because the W2 detections are faint (signal-to-noise 5 to 17) and the CatWISE motions of these objects are not significant. For the rest, the J-based distances put them well beyond the 20 pc census, which is consistent with their absence from catalogues of nearby dwarfs.
 
 ## Confidence
-- **What is computed.** Each candidate passes catalogue rules that keep about three in five of the known T5 to T9 dwarfs, a visual check in six images, and the absence of a DES i detection. The rules picked out two known brown dwarfs (a T9 and a T3) that they were not tuned on. 5 new candidates have an independent mid-infrared confirmation of a T-dwarf colour. Of the 14 with spectra, 9 look like T dwarfs and 1 does not; a crude purity from that is 64% (inconclusive spectra counted as failures) to 93% (counted as T dwarfs) for the spectroscopic subset, which is brighter than the median candidate.
+- **What is computed.** Each candidate passes catalogue rules that keep about three in five of the known T5 to T9 dwarfs, a visual check in six images, and the absence of a DES i detection. The rules picked out two known brown dwarfs (a T9 and a T3) that they were not tuned on. 5 new candidates have an independent mid-infrared confirmation of a T-dwarf colour. Of the 14 with spectra, 9 look like T dwarfs and 1 does not; a crude purity from that is 64% (inconclusive spectra counted as failures) to 93% (counted as T dwarfs) for the spectroscopic subset, which is brighter than the median candidate. Expected false-positive rate for the list as a whole: roughly 10 to 35% (a judgment based on that spectroscopic subset, not a computed probability); the 5 WISE-detected candidates have a much lower rate, since none of 354 control positions has a red WISE counterpart.
 - **What is judgment.** These are photometric candidates. The visual grading is a single, non-blind inspection of six images per object. No significant motion is measured for any new candidate: most are too faint for WISE, the CatWISE motions of the WISE-detected ones are not significant, and the Euclid catalogue has no motions. Contaminants that could survive are compact galaxies or quasars with blue J − H, and residual detector artefacts in single tiles. A spectrum (JWST, or deeper ground-based near-infrared) or a second Euclid epoch would settle any of them.
 - **Not done.** The catalogue-level injection test of the pre-registration was not run, so the completeness at J_E > 21.5 is not measured; the control recovery above applies to brighter objects.
 
