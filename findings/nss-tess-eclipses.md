@@ -1,14 +1,14 @@
 ---
 id: nss-tess-eclipses
-name: 56 Known Gaia Spectroscopic Binaries with Unreported TESS Eclipses
+name: "Gaia spectroscopic binaries with TESS eclipses: 2 new, 54 previously flagged"
 batch_count: 56
-short_description: "56 binaries already known from Gaia orbits show TESS eclipses at the orbital period that no checked list reports"
-claim: "These 56 stars are already known binaries: each has a Gaia DR3 non-single-star orbit (G < 12, period 1 to 8 d). What is new is that TESS shows box-like eclipses at the Gaia period, or at half or twice it, which none of the catalogues checked on 2026-12-09 reports. Eclipses would fix the inclination and give radii; none is derived here, and all 56 are candidates."
+short_description: "TESS eclipses at the Gaia orbital period in 56 known binaries; 54 were flagged before, 2 are new"
+claim: "These 56 stars are known binaries with Gaia DR3 spectroscopic orbits (G < 12, period 1 to 8 d), and TESS shows box-like eclipses at the Gaia period or half of it. The eclipses of 54 of them were reported or flagged before this page: 30 are TESS eclipsing-binary candidates in IJspeert et al. 2024 (A&A 691, A242), 16 more were found by M. Morawski (Eclipses by appointment, October 2026) by folding TESS at Gaia periods, 2 were classified by J. Wallner (Zenodo, 2026-11-27), and 5 have TESS-SPOC FFI threshold-crossing events at the eclipse period as their only earlier record, and 1 (TIC 51997280) is in the RAVEN TESS search tables (Lafarga et al. 2026). The new-discovery claim applies only to the 2 with no earlier report found: TIC 44517396 and 53673385. No radii or inclinations are derived, and all are candidates."
 claim_type: new discovery
 status: candidate
 kind: eclipsing binary candidates
 moving: false
-discoverer: "Tim Lantin (@timlantin)"
+discoverer: "IJspeert, Tkachenko, Johnston & Aerts (2024); Michelle Morawski (@Snowstar38); Jack Wallner; Lafarga et al. 2026 (RAVEN); new eclipses in 2 stars and independent recovery: Tim Lantin (@timlantin)"
 discovered_date: "2026-12-09"
 viewer: data-plot
 images:
@@ -96,6 +96,9 @@ summary_rows:
     value: "56 candidates: 52 at the Gaia period, 4 at half, 0 at twice"
   - label: control after the same final rules
     value: "0 of 11 sign-flipped control stars survive (threshold tuned on them), against 58 real"
+  - label: earlier reports
+    value: "54 of 56: IJspeert+ 2024 30, Morawski 2026 16, Wallner 2026 2, TESS-SPOC TCE only 5, RAVEN 2026 1"
+    dim: "no earlier report found for TIC 44517396, 53673385; per star in catalog.csv, column prior_report"
   - label: status
     value: "candidates; no eclipse model, no spectroscopic confirmation"
 viewer_data:
@@ -110,7 +113,7 @@ reproduce:
   command: "bash findings/code/nss-tess-eclipses/run_funnel.sh 8 simbad && python3 findings/code/nss-tess-eclipses/11_assemble.py 8 && python3 findings/code/nss-tess-eclipses/13_final.py"
   files:
     - path: findings/code/nss-tess-eclipses/catalog.csv
-      label: "The 56 candidates: Gaia orbit, TESS ephemeris, depths, split tests, second reduction, difference image, shape statistic, catalogue flags"
+      label: "The 56 candidates: Gaia orbit, TESS ephemeris, depths, split tests, second reduction, difference image, shape statistic, catalogue flags; column prior_report added 2026-12-12"
     - path: findings/code/nss-tess-eclipses/counts.json
       label: "Counts up to the final cut, written by 11_assemble.py"
     - path: findings/code/nss-tess-eclipses/final_counts.json
@@ -174,7 +177,7 @@ reproduce:
 credit:
   observed_by: "NASA TESS; ESA Gaia"
   measured_by: "Tim Lantin, from light curves made by the MIT Quick-Look Pipeline (QLP) and the TESS Science Processing Operations Center (SPOC)"
-  found_by: "Tim Lantin (@timlantin), with AI assistance (Claude Code)"
+  found_by: "Eclipses in 54 of the 56 reported or flagged first by IJspeert, Tkachenko, Johnston & Aerts 2024 (30), Michelle Morawski (@Snowstar38; 16), Jack Wallner (2), Callahan et al. 2025 (TIC 188258837, also in Morawski) TESS-SPOC FFI TCEs (5 with no other record) and RAVEN, Lafarga et al. 2026 (TIC 51997280); TIC 44517396 and 53673385 found by Tim Lantin (@timlantin), with AI assistance (Claude Code), who independently recovered the other 54"
 data:
   survey: "NASA TESS; ESA Gaia"
   release: "Gaia DR3 (NSS orbits); TESS QLP, TESS-SPOC and SPOC light curves as held at MAST on 2026-12-09"
@@ -196,9 +199,22 @@ known_check:
     - "Kostov et al. 2025 (ApJS 279, 50; VizieR J/ApJS/279/50): table 2 (872,720 unvetted), table 3 (7,936 new EBs), table 4 (2,065 known EBs), by TIC"
     - "VizieR (Harvard mirror), 10 arcsec, each with its own positive control: J/A+A/652/A120/eb-cat, J/MNRAS/522/29/table3, J/AJ/156/241, J/ApJS/249/18, J/ApJS/237/28, J/AJ/151/68, J/ApJ/912/123, J/ApJS/258/16, J/ApJS/279/50, II/366, B/vsx/vsx, I/358/veb, J/ApJS/268/4"
     - "Skydex findings and pull requests"
-  result: "None of the 56 is listed as eclipsing, transiting or variable in the sources above. Not checked: Howard et al. 2022 and IJspeert et al. 2024 as tables (no VizieR table found; covered only through VSX and SIMBAD bibliography links); NASA ADS full-text search (no API key); an arXiv search of titles and abstracts by TIC and Gaia DR3 identifier was run, which would miss a star named only inside a paper or table. Details and positive controls are in Evidence and in the README."
+  result: "Correction (2026-12-12): the original check missed earlier reports for 54 of the 56; TIC 51997280 is in RAVEN (Lafarga et al. 2026, MNRAS; Zenodo doi:10.5281/zenodo.19661443, 2026-04-20; nsfp09_table: P 4.885996 d, depth 3.9 ppt, listed as a transit-like signal), found after the first correction. IJspeert et al. 2024 does have a VizieR table (J/A+A/691/A242/obaf-eb1, 69,057 rows); the statement below that none was found is wrong, and that table lists 30 of the 56 as TESS eclipsing-binary candidates with consistent periods. M. Morawski (github.com/Snowstar38/eclipses-by-appointment and Zenodo doi:10.5281/zenodo.23351697, both 2026-10-14) reported 16 more by folding TESS at Gaia periods. J. Wallner (Zenodo doi:10.5281/zenodo.24597044, 2026-11-27) classified TIC 468357558 and 430315358 (the latter with a KELT period from Oelkers et al. 2018). Callahan, Rowan, Kochanek & Stanek 2025 (OJAp 8; arXiv:2506.14869) flagged eclipses in TIC 188258837. TESS-SPOC FFI TCEs exist at these periods for 40 of the 56 and are the only earlier record for TIC 101217102, 458892280, 430533716, 244327024, 446227311. Only TIC 44517396 and 53673385 have no earlier report (TIC 51997280: RAVEN, see above). GitHub, Zenodo and the TESS TCE lists were not searched. Original result as first posted: None of the 56 is listed as eclipsing, transiting or variable in the sources above. Not checked: Howard et al. 2022 and IJspeert et al. 2024 as tables (no VizieR table found; covered only through VSX and SIMBAD bibliography links); NASA ADS full-text search (no API key); an arXiv search of titles and abstracts by TIC and Gaia DR3 identifier was run, which would miss a star named only inside a paper or table. Details and positive controls are in Evidence and in the README."
 reported_to: "not yet"
 ---
+
+## Prior reports
+
+Added 2026-12-12 after a novelty audit. Most of these eclipses were not new when this page was posted. The per-star prior report is in the column `prior_report` of `catalog.csv`. By group:
+
+- **IJspeert, Tkachenko, Johnston & Aerts 2024** (A&A 691, A242; VizieR J/A+A/691/A242/obaf-eb1), TESS eclipsing-binary candidates among OBAF stars, with periods consistent with ours (30): TIC 167482228, 135883056, 76171141, 353049875, 265241371, 4156054, 350346626, 144417762, 429991122, 374807170, 184783254, 297876366, 21379117, 304274584, 111152390, 244978645, 347134222, 25159790, 298310509, 350074163, 195214714, 230166988, 310959570, 343654244, 222284389, 153284528, 381495352, 17814605, 203053305, 395130914. This page first said IJspeert et al. 2024 had no VizieR table; it does. Gilang Adam (@bO-05) pointed this out in the Skydex follow-up `ijspeert-2024-layer`.
+- **Michelle Morawski (@Snowstar38)**, "Eclipses by appointment" (github.com/Snowstar38/eclipses-by-appointment, created 2026-10-14; Zenodo doi:10.5281/zenodo.23351697, 2026-10-14), who folded TESS at Gaia orbital periods, the same idea as this search, two months earlier (16): TIC 135362193, 323007878, 258860596, 415751695, 315849332, 349273287, 270181578, 327209313, 188258837, 14291901, 128460489, 239649487, 351595900, 91628894, 359299569, 123220126. TIC 188258837 was also flagged as eclipsing by Callahan, Rowan, Kochanek & Stanek 2025 (OJAp 8; arXiv:2506.14869).
+- **Jack Wallner** (Zenodo doi:10.5281/zenodo.24597044, 2026-11-27), who classified TIC 468357558 and 430315358 from TESS; the KELT period of TIC 430315358 is in Oelkers et al. 2018. His record also covers some stars of the groups above. He pointed this out in the Skydex follow-up `earlier-listing-98-catalogue`.
+- **TESS-SPOC FFI threshold-crossing events only** (5): TIC 101217102, 458892280, 430533716, 244327024, 446227311. The SPOC pipeline detected a periodic signal at the eclipse period; no classification or publication was found. TCEs exist for 40 of the 56 in all.
+- **RAVEN TESS search** (1): TIC 51997280, listed by RAVEN (Lafarga et al. 2026, MNRAS; Zenodo doi:10.5281/zenodo.19661443, 2026-04-20; nsfp09_table: P 4.885996 d, depth 3.9 ppt, listed as a transit-like signal). Our period (4.88579 d) agrees with theirs.
+- **No earlier report found** (2): TIC 44517396, 53673385. Only these are claimed as new. For TIC 44517396 and 53673385 the second reduction is our own TESSCut photometry of the same pixels, which is less independent than a SPOC light curve (see Measured).
+
+Our original check covered VizieR, VSX, SIMBAD, Gaia, Kostov et al. 2025 and arXiv titles, but did not find the IJspeert table and did not search GitHub, Zenodo or the TESS TCE lists. The pipeline below found all 56 independently; for 54 of them that is a recovery.
 
 ## Evidence
 
@@ -300,7 +316,7 @@ Median difference-image offset from the target is 3.2 arcsec (largest 7.1). Dept
 
 Second reduction: SPOC means a SPOC-family light curve from MAST; own TESSCut only means the only second reduction is our aperture photometry of the same pixels QLP used (8 stars: TIC 135883056, TIC 44517396, TIC 53673385, TIC 21379117, TIC 258860596, TIC 310959570, TIC 128460489, TIC 381495352), which is less independent. The column `second_reduction` in `catalog.csv` carries the same flag.
 
-The plotted star, TIC 374807170 (Gaia DR3 1747781484489498112, SB1), has Gaia period 3.66303 d and TESS eclipse period 3.66275 d, depth 90.7 ppt over 9 epochs. It was picked by rule (period equal to Gaia's, SPOC second reduction, no blend-capable neighbour, highest depth S/N), not by eye. 47 of the 56 also show a secondary dip above 5 sigma.
+The plotted star, TIC 374807170 (Gaia DR3 1747781484489498112, SB1; among the 30 in IJspeert et al. 2024), has Gaia period 3.66303 d and TESS eclipse period 3.66275 d, depth 90.7 ppt over 9 epochs. It was picked by rule (period equal to Gaia's, SPOC second reduction, no blend-capable neighbour, highest depth S/N), not by eye. 47 of the 56 also show a secondary dip above 5 sigma.
 
 ## Inferred
 
@@ -309,7 +325,7 @@ The plotted star, TIC 374807170 (Gaia DR3 1747781484489498112, SB1), has Gaia pe
 
 ## Confidence
 
-High that the dips are real, on target and eclipse-shaped: each is seen in two halves of the data, in odd and even epochs, in two reductions and in the pixels, at a period tied to the Gaia orbit, and each fold was looked at. Moderate to high that the eclipses are unreported: Kostov et al. 2025, VSX, Gaia DR3 and DR4, SIMBAD, the Villanova list and the other catalogues named above were checked with positive controls, but a full-text literature search was not possible. This is a judgment call, not a computed probability.
+High that the dips are real, on target and eclipse-shaped: each is seen in two halves of the data, in odd and even epochs, in two reductions and in the pixels, at a period tied to the Gaia orbit, and each fold was looked at. On novelty: 54 of the 56 were reported or flagged before (Prior reports); for the remaining 2, moderate, given that the original check missed the others. This is a judgment call, not a computed probability.
 
 ## Left out
 
@@ -333,4 +349,5 @@ Produced with AI assistance: the search, vetting and catalogue checks were writt
 
 ## Corrections
 
-None yet.
+- 2026-12-12: corrected after a novelty audit: eclipses in 53 of the 56 stars were reported or flagged first (IJspeert et al. 2024: 30; M. Morawski, Oct 2026: 16; J. Wallner, Nov 2026: 2; TESS-SPOC TCEs only: 5); the statement that IJspeert et al. 2024 has no VizieR table was wrong; only TIC 44517396, 53673385 and 51997280 are claimed as new. Renamed, claim and credits updated, and a prior_report column added to catalog.csv.
+- 2026-12-12: a second audit pass found TIC 51997280 in the RAVEN tables (Lafarga et al. 2026, Zenodo 19661443, 2026-04-20) at the same period; it is now credited there, and only TIC 44517396 and 53673385 are claimed as new.

@@ -2,14 +2,14 @@
 id: tic-121288508-eclipsing-companion
 name: TIC 121288508 (eclipsing companion candidate)
 batch_count: null
-short_description: "A V-shaped 11 ppt dip every 3.027 days on an F/G star, in TESS from 2019 to 2026; grazing eclipsing companion candidate"
-claim: "TIC 121288508 (Tmag 13.5, an F/G star about 1.1 kpc away) shows a V-shaped 10.7 ppt, 2.2 h dip every 3.0270769 d in 3 TESS QLP sectors (2023, 2025 and 2026; 19 transits, 18 at 3 sigma or more) and in the TESScut pixels of sectors 7 (2019) and 34 (2021). Difference images in all 5 sectors centre the dip within 0.2 arcsec of the Gaia position of the star; the only Gaia source closer than 27 arcsec (G 20.8 at 2.8 arcsec) is disfavoured by the centroids and too faint to make the dip. Odd and even depths agree (0.5 sigma) and there is no significant secondary eclipse (below 2.0 ppt at 3 sigma). ASAS-SN g-band photometry shows a dip of 8.9 +- 2.4 ppt at the TESS ephemeris. The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD, VizieR variable-star and eclipsing-binary (including the Kostov et al. 2025 TESS list), Villanova, Gaia eclipsing-binary, orbit and exoplanet tables and Skydex on 2026-12-11. Every limb-darkened fit with the catalogued stellar density puts the chord on the stellar limb (grazing; no non-grazing solution below 1.58 Rjup) and the host sits 0.6 to 0.7 mag above the main sequence, so this is an eclipsing companion candidate, not a planet. A blended or bound eclipsing binary is not excluded."
-claim_type: new discovery
+short_description: "Independent recovery and vetting of an 11 ppt, 3.027-day grazing eclipse on an F/G star first listed by Planodia"
+claim: "Independent recovery and vetting of a signal first listed, without vetting, by the Planodia volunteer-computing TESS search (A. Yavuz, bitboinc; automated, unvetted BLS candidate tables on Zenodo, 2026-10-27), sector 34 (doi:10.5281/zenodo.23680792): strongest peak P 3.0249 d, depth 11.3 ppt, 5 transits, listed with status 'new'. TIC 121288508 (Tmag 13.5, an F/G star about 1.1 kpc away) shows a V-shaped 10.7 ppt, 2.2 h dip every 3.0270769 d in 3 TESS QLP sectors (2023, 2025 and 2026; 19 transits, 18 at 3 sigma or more) and in the TESScut pixels of sectors 7 (2019) and 34 (2021). Difference images in all 5 sectors centre the dip within 0.2 arcsec of the Gaia position of the star; the only Gaia source closer than 27 arcsec (G 20.8 at 2.8 arcsec) is disfavoured by the centroids and too faint to make the dip. Odd and even depths agree (0.5 sigma) and there is no significant secondary eclipse (below 2.0 ppt at 3 sigma). ASAS-SN g-band photometry shows a dip of 8.9 +- 2.4 ppt at the TESS ephemeris. The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD, VizieR variable-star and eclipsing-binary (including the Kostov et al. 2025 TESS list), Villanova, Gaia eclipsing-binary, orbit and exoplanet tables and Skydex on 2026-12-11. Every limb-darkened fit with the catalogued stellar density puts the chord on the stellar limb (grazing; no non-grazing solution below 1.58 Rjup) and the host sits 0.6 to 0.7 mag above the main sequence, so this is an eclipsing companion candidate, not a planet. A blended or bound eclipsing binary is not excluded."
+claim_type: recovery
 status: candidate
 kind: eclipsing companion candidate
 moving: false
-discoverer: "Tim Lantin (@timlantin)"
-discovered_date: "2026-12-11"
+discoverer: "Planodia (A. Yavuz and bitboinc volunteers), unvetted listing; independent recovery and vetting: Tim Lantin (@timlantin)"
+discovered_date: "2026-10-27"
 viewer: data-plot
 images:
   cutout: null
@@ -114,7 +114,7 @@ reproduce:
 credit:
   observed_by: "NASA TESS; ESA Gaia"
   measured_by: "Tim Lantin, from light curves made by the MIT Quick-Look Pipeline (QLP; Huang et al. 2020; Kunimoto et al. 2021) and TESS full-frame images served by MAST TESScut; TESS Input Catalog and SPOC-calibrated full-frame images (TESS Science Processing Operations Center); ASAS-SN Sky Patrol"
-  found_by: "Tim Lantin (@timlantin), with AI assistance (Claude Code)"
+  found_by: "First listed, unvetted, by the Planodia search (A. Yavuz and the bitboinc volunteers; Zenodo, 2026-10-27); independently recovered, vetted and classified by Tim Lantin (@timlantin), with AI assistance (Claude Code)"
 data:
   survey: "NASA TESS"
   release: "QLP sectors 61, 88 and 99 and TESScut cutouts as held at MAST on 2026-12-11; Gaia DR3 and DR4"
@@ -136,9 +136,13 @@ known_check:
     - "Skydex repository findings including code/ tables (by TIC and Gaia ID), and pull requests open and closed (control TIC 349197137)"
     - "ALeRCE ZTF alert broker, object detections of ZTF19aabxbqg (0.1 arcsec), folded on the TESS ephemeris"
     - "Ground archives at the TESS ephemeris: ASAS-SN Sky Patrol V3, SuperWASP DR1 (CERIT-SC), KELT (NASA Exoplanet Archive); control WASP-4 b recovered in ASAS-SN and SuperWASP"
-  result: "No entry for TIC 121288508 or any source within the search radius in the TOI, CTOI, Exoplanet Archive, TCE, VSX, SIMBAD (nearest object a G 18.1 field star at 29.6 arcsec), VizieR, Kostov+ 2025, Villanova, Gaia eclipsing-binary, orbit, exoplanet or multiplicity, arXiv or Skydex lookups; every counted lookup's positive control passed. Gaia DR4 flags the star POSSIBLE (score 0.12) with no best class; DR3 has no variability flag. ALeRCE lists the star as ZTF19aabxbqg (3 alerts in 2019 and 2020 of mixed sign, classified stellar); none falls within 9 h of a predicted mid-transit, so they are not eclipse detections. ASAS-SN g shows the dip at 8.9 +- 2.4 ppt; SuperWASP has no object within 20 arcsec and KELT no light curve. Not checked: Gaia DR4 epoch photometry (data server HTTP 500 / no data in 3 attempts), ATLAS forced photometry, 5 VizieR planet-candidate tables and 1 variability table whose self-tests failed."
+  result: "Correction (2026-12-12): this check missed an earlier public listing: the Planodia volunteer-computing TESS search (A. Yavuz, bitboinc; automated, unvetted BLS candidate tables on Zenodo, 2026-10-27), sector 34 (doi:10.5281/zenodo.23680792): strongest peak P 3.0249 d, depth 11.3 ppt, 5 transits, listed with status 'new'. None of the sources below covers Zenodo. Original result as first posted: No entry for TIC 121288508 or any source within the search radius in the TOI, CTOI, Exoplanet Archive, TCE, VSX, SIMBAD (nearest object a G 18.1 field star at 29.6 arcsec), VizieR, Kostov+ 2025, Villanova, Gaia eclipsing-binary, orbit, exoplanet or multiplicity, arXiv or Skydex lookups; every counted lookup's positive control passed. Gaia DR4 flags the star POSSIBLE (score 0.12) with no best class; DR3 has no variability flag. ALeRCE lists the star as ZTF19aabxbqg (3 alerts in 2019 and 2020 of mixed sign, classified stellar); none falls within 9 h of a predicted mid-transit, so they are not eclipse detections. ASAS-SN g shows the dip at 8.9 +- 2.4 ppt; SuperWASP has no object within 20 arcsec and KELT no light curve. Not checked: Gaia DR4 epoch photometry (data server HTTP 500 / no data in 3 attempts), ATLAS forced photometry, 5 VizieR planet-candidate tables and 1 variability table whose self-tests failed."
 reported_to: "not yet"
 ---
+## Prior report
+
+This signal was public before our page. The Planodia volunteer-computing TESS search (A. Yavuz, bitboinc; automated, unvetted BLS candidate tables on Zenodo, 2026-10-27), sector 34 (doi:10.5281/zenodo.23680792): strongest peak P 3.0249 d, depth 11.3 ppt, 5 transits, listed with status 'new'. Those tables are automatic box-search detections with no vetting (their README notes that most strong signals are eclipsing binaries, blends or instrumental). Our period (3.0270769 d) agrees. Our novelty check did not search Zenodo and missed it. The vetting, ephemeris, centroids and eclipsing-companion classification below are ours.
+
 ## Evidence
 
 ![Sky-frame centroids per sector, depth by sector and reduction, phase 0.5, odd and even transits](assets/tic-121288508-eclipsing-companion/tic-121288508-checks.png)
@@ -204,3 +208,4 @@ Radial velocities at the two quadratures (semi-amplitude about 10 km/s for an 80
 ## Log
 
 - 2026-12-11: staged. Not submitted anywhere; nothing sent to any party.
+- 2026-12-12: corrected after a novelty audit: the Planodia volunteer TESS search (A. Yavuz, Zenodo, 2026-10-27) listed this signal first, unvetted, at the same period; the page is now a recovery, with discoverer, date, credit and known-object check updated.

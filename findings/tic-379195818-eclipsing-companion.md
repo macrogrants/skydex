@@ -2,14 +2,14 @@
 id: tic-379195818-eclipsing-companion
 name: TIC 379195818 (eclipsing companion candidate)
 batch_count: null
-short_description: "A 0.5 per cent dip every 3.594 days on an overluminous F-type star in 5 TESS sectors; eclipsing companion candidate"
-claim: "TIC 379195818 (Tmag 13.2, Teff about 6,100 K, 960 pc) shows a 5.1 ppt, 2.4 h dip every 3.593515 d in TESS QLP sectors 66, 93, 94, 103 and 104 (33 transits measured, 2023 to 2026) and in TESScut pixels of sector 13 (2019). The dip is centred on the star in difference images of the sectors with usable pixels, and Gaia DR4 G-band epochs taken during predicted transits are low by 1.10 +- 0.28 times the TESS depth, which places the dip on this Gaia source. Odd and even depths agree, there is no secondary eclipse, and the per-transit depths are consistent. The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD and Gaia DR4 eclipsing-binary, orbit and exoplanet lists checked on 2026-12-11. The host sits 0.85 mag above the main sequence at its colour, so under the pre-set screen this is framed as an eclipsing companion candidate, not a planet candidate: a limb-darkened fit allows a non-grazing 1.1 to 1.2 Rjup body, but grazing fits by larger bodies fit equally well, and the Gaia velocity scatter only limits the companion to below about 100 Mjup."
-claim_type: new discovery
+short_description: "Independent recovery of a 0.5 per cent, 3.594-day eclipse on an overluminous F star first listed by eumemic"
+claim: "Independent recovery and characterisation of an eclipsing signal first listed by eumemic (github.com/eumemic/exoplanets, results_public/candidates_allsky.csv, commit 20d5a2a, 2026-10-09T00:22:39Z: P 3.593524 d, 5.0 ppt, tier 'likely EB'). TIC 379195818 (Tmag 13.2, Teff about 6,100 K, 960 pc) shows a 5.1 ppt, 2.4 h dip every 3.593515 d in TESS QLP sectors 66, 93, 94, 103 and 104 (33 transits measured, 2023 to 2026) and in TESScut pixels of sector 13 (2019). The dip is centred on the star in difference images of the sectors with usable pixels, and Gaia DR4 G-band epochs taken during predicted transits are low by 1.10 +- 0.28 times the TESS depth, which places the dip on this Gaia source. Odd and even depths agree, there is no secondary eclipse, and the per-transit depths are consistent. The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD and Gaia DR4 eclipsing-binary, orbit and exoplanet lists checked on 2026-12-11; that check missed eumemic's earlier GitHub listing. The host sits 0.85 mag above the main sequence at its colour, so under the pre-set screen this is framed as an eclipsing companion candidate, not a planet candidate: a limb-darkened fit allows a non-grazing 1.1 to 1.2 Rjup body, but grazing fits by larger bodies fit equally well, and the Gaia velocity scatter only limits the companion to below about 100 Mjup."
+claim_type: recovery
 status: candidate
 kind: eclipsing companion candidate
 moving: false
-discoverer: "Tim Lantin (@timlantin)"
-discovered_date: "2026-12-11"
+discoverer: "eumemic (@eumemic); independent recovery: Tim Lantin (@timlantin)"
+discovered_date: "2026-10-09"
 viewer: data-plot
 images:
   cutout: null
@@ -134,7 +134,7 @@ reproduce:
 credit:
   observed_by: "NASA TESS; ESA Gaia; ASAS-SN"
   measured_by: "Tim Lantin, from light curves made by the MIT Quick-Look Pipeline (QLP) and TESS full-frame images served by MAST TESScut; SPOC calibrated the full-frame images; ASAS-SN Sky Patrol V3 light curves (Shappee et al. 2014; Kochanek et al. 2017)"
-  found_by: "Tim Lantin (@timlantin), with AI assistance (Claude Code)"
+  found_by: "First listed by eumemic (@eumemic; github.com/eumemic/exoplanets, 2026-10-09); independently recovered and characterised by Tim Lantin (@timlantin), with AI assistance (Claude Code)"
 data:
   survey: "NASA TESS"
   release: "QLP sectors 66, 93, 94, 103, 104 and TESScut cutouts as held at MAST on 2026-12-11; Gaia DR3 and DR4"
@@ -153,9 +153,13 @@ known_check:
     - "ASAS-SN Sky Patrol V3, SuperWASP DR1 and the KELT inventory at the TESS ephemeris (control WASP-4 b recovered in ASAS-SN g, V and SuperWASP; KELT control row returned)"
     - "arXiv full-text search for the TIC and Gaia identifiers (control TIC 470710327)"
     - "Skydex repository findings and follow-ups, staged batches, and pull requests open and closed, by TIC and Gaia ID (control TIC 69912980)"
-  result: "No entry for TIC 379195818 or any source within the search radius in the TOI, CTOI, Exoplanet Archive, TCE, VSX (live API and VizieR), Villanova, arXiv, Gaia DR4 table cones or 27 of 28 bracketed VizieR tables; every counted lookup's positive control passed. Not checked: VizieR J/MNRAS/503/200 (its own-row self-test failed), SIMBAD Strasbourg (down). Every Gaia DR4 vari_, nss_, two-body and exoplanet table was queried for the source itself with no row and no error. SIMBAD (CfA) has nothing within 10 arcsec; within 30 arcsec only WISE J185126.33-571459.3, a Gaia DR3 galaxy candidate 23.1 arcsec away (G 20.4, excluded as the source by the centroids). Within 150 arcsec VSX lists one RS CVn variable (Gaia DR3 6636999772668232064, G 16, about 100 arcsec, no period) and no catalogued variable at this period. On Skydex the star appears only as a sector-94 row 'V3_halves' in vetted_s94.csv of tic-219329329-transit-candidate (and the same table in tic-355579149-transit-candidate). Gaia DR3 phot_variable_flag NOT_AVAILABLE, non_single_star 0; Gaia DR4 phot_variable_flag NON_VARIABLE, no row in vari_eclipsing_binary, nss_two_body_orbit, gaia_exoplanet_candidates, vari_planetary_transit or nss_multiplicity within 21 arcsec."
+  result: "Correction (2026-12-12): this check missed an earlier public listing: eumemic (github.com/eumemic/exoplanets, results_public/candidates_allsky.csv, commit 20d5a2a, 2026-10-09T00:22:39Z: P 3.593524 d, depth 5.0 ppt, Rp 25.8 R_earth, b 1.04, tier 'likely EB'). None of the sources below covers GitHub repositories. Original result as first posted: No entry for TIC 379195818 or any source within the search radius in the TOI, CTOI, Exoplanet Archive, TCE, VSX (live API and VizieR), Villanova, arXiv, Gaia DR4 table cones or 27 of 28 bracketed VizieR tables; every counted lookup's positive control passed. Not checked: VizieR J/MNRAS/503/200 (its own-row self-test failed), SIMBAD Strasbourg (down). Every Gaia DR4 vari_, nss_, two-body and exoplanet table was queried for the source itself with no row and no error. SIMBAD (CfA) has nothing within 10 arcsec; within 30 arcsec only WISE J185126.33-571459.3, a Gaia DR3 galaxy candidate 23.1 arcsec away (G 20.4, excluded as the source by the centroids). Within 150 arcsec VSX lists one RS CVn variable (Gaia DR3 6636999772668232064, G 16, about 100 arcsec, no period) and no catalogued variable at this period. On Skydex the star appears only as a sector-94 row 'V3_halves' in vetted_s94.csv of tic-219329329-transit-candidate (and the same table in tic-355579149-transit-candidate). Gaia DR3 phot_variable_flag NOT_AVAILABLE, non_single_star 0; Gaia DR4 phot_variable_flag NON_VARIABLE, no row in vari_eclipsing_binary, nss_two_body_orbit, gaia_exoplanet_candidates, vari_planetary_transit or nss_multiplicity within 21 arcsec."
 reported_to: "not yet"
 ---
+## Prior report
+
+This signal was not new when we posted it. eumemic listed it first (github.com/eumemic/exoplanets, results_public/candidates_allsky.csv, commit 20d5a2a, 2026-10-09T00:22:39Z: P 3.593524 d, depth 5.0 ppt, Rp 25.8 R_earth, b 1.04, tier 'likely EB'). Our novelty check did not search GitHub and missed it. Our period (3.593515 +- 0.000012 d) and depth (5.1 ppt) agree with eumemic's, and eumemic's grazing fit (b 1.04) and 'likely EB' label agree with our own reading that grazing fits by a larger body fit as well as a non-grazing one. Everything below is our independent recovery and characterisation.
+
 ## Evidence
 
 ![Sky-frame centroids per sector, depth by sector and reduction, phase 0.5, odd and even transits](assets/tic-379195818-eclipsing-companion/tic-379195818-checks.png)
@@ -234,3 +238,4 @@ Two radial-velocity spectra at opposite quadratures (a 1 Mjup companion gives ab
 ## Log
 
 - 2026-12-11: staged. Not submitted anywhere; nothing sent to ExoFOP or any other party.
+- 2026-12-12: corrected after a novelty audit: eumemic listed this star first (github.com/eumemic/exoplanets, commit 20d5a2a, 2026-10-09) at the same period, as a likely eclipsing binary; the page is now a recovery, with discoverer, discovered date, credit and known-object check updated.

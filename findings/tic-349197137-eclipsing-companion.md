@@ -2,14 +2,14 @@
 id: tic-349197137-eclipsing-companion
 name: TIC 349197137 (eclipsing companion candidate)
 batch_count: null
-short_description: "A grazing 2.5 ppt dip every 1.637 days on a G8/K0 star, seen in TESS from 2018 to 2025; eclipsing companion candidate"
-claim: "TIC 349197137 (Tmag 12.7, a G8/K0 star about 455 pc away) shows a V-shaped 2.5 ppt, 1.5 h dip every 1.6369198 d in 19 TESS QLP sectors (2023 to 2025; 277 transits) and in TESScut pixels of 8 sectors from 2018 to 2021. Difference images in 17 sectors centre the dip 3 arcsec from the star, inside the scatter of known TOIs measured the same way; every other Gaia source within 42 arcsec is excluded. Odd and even depths agree (0.9 sigma) and there is no secondary eclipse (below 0.22 ppt at 3 sigma). The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD, VizieR variable-star and eclipsing-binary, Villanova, Gaia eclipsing-binary, orbit and exoplanet tables and Skydex on 2026-12-11. The host sits 0.7 mag above the main sequence and the limb-darkened fit favours a grazing geometry, so this is framed as an eclipsing companion candidate, not a planet. If the eclipser orbits this star, Gaia's velocity scatter roughly limits it to below about 34 Mjup; a blended or bound eclipsing binary is not excluded."
-claim_type: new discovery
+short_description: "Independent recovery and vetting of a grazing 2.5 ppt, 1.637-day eclipse on a G8/K0 star first listed by Planodia"
+claim: "Independent recovery and vetting of a signal first listed, without vetting, by the Planodia volunteer-computing TESS search (A. Yavuz, bitboinc; automated, unvetted BLS candidate tables on Zenodo, 2026-10-27), sectors 2, 5, 6, 32, 33 and 34 (e.g. doi:10.5281/zenodo.23680627, 23680792): strongest peak P 1.6350 to 1.6386 d, depth 2.4 to 3.2 ppt, listed with status 'new'. TIC 349197137 (Tmag 12.7, a G8/K0 star about 455 pc away) shows a V-shaped 2.5 ppt, 1.5 h dip every 1.6369198 d in 19 TESS QLP sectors (2023 to 2025; 277 transits) and in TESScut pixels of 8 sectors from 2018 to 2021. Difference images in 17 sectors centre the dip 3 arcsec from the star, inside the scatter of known TOIs measured the same way; every other Gaia source within 42 arcsec is excluded. Odd and even depths agree (0.9 sigma) and there is no secondary eclipse (below 0.22 ppt at 3 sigma). The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD, VizieR variable-star and eclipsing-binary, Villanova, Gaia eclipsing-binary, orbit and exoplanet tables and Skydex on 2026-12-11. The host sits 0.7 mag above the main sequence and the limb-darkened fit favours a grazing geometry, so this is framed as an eclipsing companion candidate, not a planet. If the eclipser orbits this star, Gaia's velocity scatter roughly limits it to below about 34 Mjup; a blended or bound eclipsing binary is not excluded."
+claim_type: recovery
 status: candidate
 kind: eclipsing companion candidate
 moving: false
-discoverer: "Tim Lantin (@timlantin)"
-discovered_date: "2026-12-11"
+discoverer: "Planodia (A. Yavuz and bitboinc volunteers), unvetted listing; independent recovery and vetting: Tim Lantin (@timlantin)"
+discovered_date: "2026-10-27"
 viewer: data-plot
 images:
   cutout: null
@@ -100,7 +100,7 @@ reproduce:
 credit:
   observed_by: "NASA TESS; ESA Gaia"
   measured_by: "Tim Lantin, from light curves made by the MIT Quick-Look Pipeline (QLP) and TESS full-frame images served by MAST TESScut; TESS Input Catalog and SPOC-calibrated full-frame images (TESS Science Processing Operations Center)"
-  found_by: "Tim Lantin (@timlantin), with AI assistance (Claude Code)"
+  found_by: "First listed, unvetted, by the Planodia search (A. Yavuz and the bitboinc volunteers; Zenodo, 2026-10-27); independently recovered, vetted and classified by Tim Lantin (@timlantin), with AI assistance (Claude Code)"
 data:
   survey: "NASA TESS"
   release: "QLP sectors 61 to 98 and TESScut cutouts as held at MAST on 2026-12-11; Gaia DR3 and DR4"
@@ -119,9 +119,13 @@ known_check:
     - "arXiv full-text search for the TIC and Gaia identifiers (control TIC 470710327)"
     - "Skydex repository findings (by TIC, Gaia ID and within 300 arcsec), staged batches, and pull requests and issues open and closed (control TIC 69912980)"
     - "Ground archives at the TESS ephemeris: ASAS-SN Sky Patrol V3, SuperWASP DR1 (CERIT-SC), KELT (NASA Exoplanet Archive); control WASP-4 b recovered in ASAS-SN and SuperWASP"
-  result: "No entry for TIC 349197137 or any source within the search radius in the TOI, CTOI, Exoplanet Archive, TCE, VSX, SIMBAD, VizieR, Villanova, Gaia eclipsing-binary, orbit, exoplanet or multiplicity, arXiv or Skydex lookups; every counted lookup's positive control passed. Gaia DR4 flags the star VARIABLE with best class SOLARLIKE (score 0.002) and lists it in vari_rotation_modulation with no valid period (segment periods about 30 d), nothing at 1.64 or 3.27 d. No earlier detection in ASAS-SN (g band 1.9 +- 0.9 ppt at the TESS ephemeris, consistent with TESS but not a detection); no SuperWASP object within 20 arcsec and no KELT light curve. Not checked: 12 VizieR planet-candidate tables (self-tests failed at both tries), Gaia DR4 epoch photometry (data server time-outs), ATLAS forced photometry."
+  result: "Correction (2026-12-12): this check missed an earlier public listing: the Planodia volunteer-computing TESS search (A. Yavuz, bitboinc; automated, unvetted BLS candidate tables on Zenodo, 2026-10-27), sectors 2, 5, 6, 32, 33 and 34 (e.g. doi:10.5281/zenodo.23680627, 23680792): strongest peak P 1.6350 to 1.6386 d, depth 2.4 to 3.2 ppt, listed with status 'new'. None of the sources below covers Zenodo. Original result as first posted: No entry for TIC 349197137 or any source within the search radius in the TOI, CTOI, Exoplanet Archive, TCE, VSX, SIMBAD, VizieR, Villanova, Gaia eclipsing-binary, orbit, exoplanet or multiplicity, arXiv or Skydex lookups; every counted lookup's positive control passed. Gaia DR4 flags the star VARIABLE with best class SOLARLIKE (score 0.002) and lists it in vari_rotation_modulation with no valid period (segment periods about 30 d), nothing at 1.64 or 3.27 d. No earlier detection in ASAS-SN (g band 1.9 +- 0.9 ppt at the TESS ephemeris, consistent with TESS but not a detection); no SuperWASP object within 20 arcsec and no KELT light curve. Not checked: 12 VizieR planet-candidate tables (self-tests failed at both tries), Gaia DR4 epoch photometry (data server time-outs), ATLAS forced photometry."
 reported_to: "not yet"
 ---
+## Prior report
+
+This signal was public before our page. The Planodia volunteer-computing TESS search (A. Yavuz, bitboinc; automated, unvetted BLS candidate tables on Zenodo, 2026-10-27), sectors 2, 5, 6, 32, 33 and 34 (e.g. doi:10.5281/zenodo.23680627, 23680792): strongest peak P 1.6350 to 1.6386 d, depth 2.4 to 3.2 ppt, listed with status 'new'. Those tables are automatic box-search detections with no vetting (their README notes that most strong signals are eclipsing binaries, blends or instrumental). Our period (1.6369198 d) agrees. Our novelty check did not search Zenodo and missed it. The vetting, ephemeris, centroids and eclipsing-companion classification below are ours.
+
 ## Evidence
 
 ![Sky-frame centroids per sector, depth by sector and reduction, phase 0.5, odd and even transits](assets/tic-349197137-eclipsing-companion/tic-349197137-checks.png)
@@ -198,3 +202,4 @@ Radial velocities at the two quadratures (a 34 Mjup companion gives about 6 km/s
 ## Log
 
 - 2026-12-11: staged. Not submitted anywhere; nothing sent to any party.
+- 2026-12-12: corrected after a novelty audit: the Planodia volunteer TESS search (A. Yavuz, Zenodo, 2026-10-27) listed this signal first, unvetted, at the same period; the page is now a recovery, with discoverer, date, credit and known-object check updated.

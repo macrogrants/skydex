@@ -2,14 +2,14 @@
 id: tic-231696754-eclipsing-companion
 name: TIC 231696754 (eclipsing companion candidate)
 batch_count: null
-short_description: "A 2.4 ppt V-shaped dip every 1.884 days on a G star, in TESS from 2018 to 2026; grazing eclipsing companion candidate"
-claim: "TIC 231696754 (Tmag 12.2, a G star about 540 pc away) shows a V-shaped 2.4 ppt, 1.8 h dip every 1.8836500 d in 7 TESS QLP sectors (2023, 2025 and 2026; 84 transits measured) and in the TESScut pixels of sectors 1, 27 and 28 (2018 and 2020). Difference images in 10 sectors centre the dip about 2 arcsec from the Gaia position of the star, within the scatter of known planets measured the same way; the only neighbour bright enough to make it (G 13.7 at 17.9 arcsec) is excluded by the centroids. Odd and even depths agree to 2.0 sigma and there is no secondary eclipse (below 0.22 ppt at 3 sigma). Gaia DR3 and DR4 (50 RVS transits, renormalised goodness of fit -1.2) and GALAH DR3 give consistent radial velocities near 61 km/s, which disfavours a stellar-mass companion of this star. The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD (no variability), VizieR variable-star and eclipsing-binary tables including Kostov et al. 2025, Gaia eclipsing-binary, orbit and exoplanet tables and Skydex on 2026-12-12. The limb-darkened fits favour a grazing chord (a non-grazing fit needs a stellar density 2 to 3 times below the catalogue value) and the host sits 0.6 to 0.7 mag above the main sequence, so this is an eclipsing companion candidate, not a planet candidate. A blended eclipsing binary within about 2 arcsec is not excluded."
-claim_type: new discovery
+short_description: "Independent recovery of a grazing 2.4 ppt, 1.884-day eclipse on a G star first listed by eumemic"
+claim: "Independent recovery and characterisation of an eclipsing signal first listed by eumemic (github.com/eumemic/exoplanets, results_public/candidates_allsky.csv, commit 20d5a2a, 2026-10-09T00:22:39Z: P 1.883643 d, 2310 ppm). TIC 231696754 (Tmag 12.2, a G star about 540 pc away) shows a V-shaped 2.4 ppt, 1.8 h dip every 1.8836500 d in 7 TESS QLP sectors (2023, 2025 and 2026; 84 transits measured) and in the TESScut pixels of sectors 1, 27 and 28 (2018 and 2020). Difference images in 10 sectors centre the dip about 2 arcsec from the Gaia position of the star, within the scatter of known planets measured the same way; the only neighbour bright enough to make it (G 13.7 at 17.9 arcsec) is excluded by the centroids. Odd and even depths agree to 2.0 sigma and there is no secondary eclipse (below 0.22 ppt at 3 sigma). Gaia DR3 and DR4 (50 RVS transits, renormalised goodness of fit -1.2) and GALAH DR3 give consistent radial velocities near 61 km/s, which disfavours a stellar-mass companion of this star. The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD (no variability), VizieR variable-star and eclipsing-binary tables including Kostov et al. 2025, Gaia eclipsing-binary, orbit and exoplanet tables and Skydex on 2026-12-12; that check missed eumemic's earlier GitHub listing. The limb-darkened fits favour a grazing chord (a non-grazing fit needs a stellar density 2 to 3 times below the catalogue value) and the host sits 0.6 to 0.7 mag above the main sequence, so this is an eclipsing companion candidate, not a planet candidate. A blended eclipsing binary within about 2 arcsec is not excluded."
+claim_type: recovery
 status: candidate
 kind: eclipsing companion candidate
 moving: false
-discoverer: "Tim Lantin (@timlantin)"
-discovered_date: "2026-12-12"
+discoverer: "eumemic (@eumemic); independent recovery: Tim Lantin (@timlantin)"
+discovered_date: "2026-10-09"
 viewer: data-plot
 images:
   cutout: null
@@ -116,7 +116,7 @@ reproduce:
 credit:
   observed_by: "NASA TESS; ESA Gaia"
   measured_by: "Tim Lantin, from light curves made by the MIT Quick-Look Pipeline (QLP; Huang et al. 2020; Kunimoto et al. 2021) and TESS full-frame images served by MAST TESScut; TESS Input Catalog and SPOC-calibrated full-frame images (TESS Science Processing Operations Center); GALAH survey DR3 (Buder et al. 2021); ASAS-SN Sky Patrol"
-  found_by: "Tim Lantin (@timlantin), with AI assistance (Claude Code)"
+  found_by: "First listed by eumemic (@eumemic; github.com/eumemic/exoplanets, 2026-10-09); independently recovered and characterised by Tim Lantin (@timlantin), with AI assistance (Claude Code)"
 data:
   survey: "NASA TESS"
   release: "QLP sectors 67, 68, 95 and 102 to 105 and TESScut cutouts as held at MAST on 2026-12-12; Gaia DR3 and DR4; GALAH DR3"
@@ -138,9 +138,15 @@ known_check:
     - "GALAH DR3 main catalogue (VizieR J/MNRAS/506/150) at 5 arcsec"
     - "Skydex repository findings including code/ tables (by TIC and Gaia IDs of the star and its neighbour), and pull requests open and any state (control TIC 349197137)"
     - "Ground archives at the TESS ephemeris: ASAS-SN Sky Patrol V3, SuperWASP DR1, KELT; control WASP-4 b recovered in ASAS-SN (S/N 18.6) and SuperWASP (S/N 36.6)"
-  result: "No entry for TIC 231696754 in the TOI, CTOI, Exoplanet Archive, TCE, VSX, VizieR, Kostov+ 2025, Villanova, Gaia eclipsing-binary, exoplanet or multiplicity, arXiv or Skydex lookups; every counted lookup's positive control passed. SIMBAD lists the star only as UCAC4 172-204862 (type *, 3 references, all GALAH data releases). The only Gaia orbit within 21 arcsec belongs to the neighbour Gaia DR3 6460664049172809728 (17.9 arcsec, G 13.7, parallax 0.50 mas, a background star): a poorly constrained 2,500-day astrometric orbit, unrelated to the 1.88-day signal, which the centroids place away from that star. Gaia DR4 flags the target NON_VARIABLE. ASAS-SN g gives 1.6 +- 1.1 ppt at the TESS ephemeris; SuperWASP has no object within 20 arcsec and KELT no light curve. Not checked: Gaia DR4 epoch photometry (HTTP 500 in 2 attempts), ATLAS forced photometry, ZTF (the field is at Dec -55.6, south of ZTF coverage), 5 VizieR planet-candidate tables and 1 variability table whose self-tests failed."
+  result: "Correction (2026-12-12): this check missed an earlier public listing: eumemic (github.com/eumemic/exoplanets, results_public/candidates_allsky.csv, commit 20d5a2a, 2026-10-09T00:22:39Z: P 1.883643 +- 0.000003 d, epoch BJD 2458327.08866, Rp 11.33 R_earth, b 0.98, duration 1.78 h, depth 2310 ppm). None of the sources below covers GitHub repositories. Original result as first posted: No entry for TIC 231696754 in the TOI, CTOI, Exoplanet Archive, TCE, VSX, VizieR, Kostov+ 2025, Villanova, Gaia eclipsing-binary, exoplanet or multiplicity, arXiv or Skydex lookups; every counted lookup's positive control passed. SIMBAD lists the star only as UCAC4 172-204862 (type *, 3 references, all GALAH data releases). The only Gaia orbit within 21 arcsec belongs to the neighbour Gaia DR3 6460664049172809728 (17.9 arcsec, G 13.7, parallax 0.50 mas, a background star): a poorly constrained 2,500-day astrometric orbit, unrelated to the 1.88-day signal, which the centroids place away from that star. Gaia DR4 flags the target NON_VARIABLE. ASAS-SN g gives 1.6 +- 1.1 ppt at the TESS ephemeris; SuperWASP has no object within 20 arcsec and KELT no light curve. Not checked: Gaia DR4 epoch photometry (HTTP 500 in 2 attempts), ATLAS forced photometry, ZTF (the field is at Dec -55.6, south of ZTF coverage), 5 VizieR planet-candidate tables and 1 variability table whose self-tests failed."
 reported_to: "not yet"
 ---
+## Prior report
+
+This signal was not new when we posted it. eumemic listed it first (github.com/eumemic/exoplanets, results_public/candidates_allsky.csv, commit 20d5a2a, 2026-10-09T00:22:39Z: P 1.883643 +- 0.000003 d, epoch BJD 2458327.08866, Rp 11.33 R_earth, b 0.98, duration 1.78 h, depth 2310 ppm). Our novelty check did not search GitHub and missed it. Our period (1.8836500 +- 0.0000036 d) is 1.5 sigma from eumemic's 1.883643 +- 0.000003 d; depth (2.4 against 2.31 ppt) and duration (1.8 against 1.78 h) agree, and eumemic's near-grazing impact parameter (b 0.98) matches our grazing-favoured fits. Everything below is our independent recovery and characterisation.
+
+The signal also appears, unvetted, in the automated candidate table of the Planodia volunteer TESS search (A. Yavuz, Zenodo, 2026-10-27), sector 27 (doi:10.5281/zenodo.23680714): P 1.88271 d, 2.3 ppt.
+
 ## Evidence
 
 ![Sky-frame centroids per sector, depth by sector and reduction, phase 0.5, odd and even transits](assets/tic-231696754-eclipsing-companion/tic-231696754-checks.png)
@@ -210,3 +216,4 @@ High-resolution imaging for close companions; multi-colour transit photometry (a
 ## Log
 
 - 2026-12-12: staged. Not submitted anywhere; nothing sent to any party.
+- 2026-12-12: corrected after a novelty audit: eumemic listed this star first (github.com/eumemic/exoplanets, commit 20d5a2a, 2026-10-09) at the same period (P 1.883643 d, 2310 ppm); the page is now a recovery, with discoverer, discovered date, credit and known-object check updated.

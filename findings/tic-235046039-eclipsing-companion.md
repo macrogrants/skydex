@@ -2,14 +2,14 @@
 id: tic-235046039-eclipsing-companion
 name: TIC 235046039 (eclipsing companion candidate)
 batch_count: null
-short_description: "A 7.7 ppt V-shaped dip every 1.589 days on a K star with a Gaia-resolved companion; eclipsing companion candidate"
-claim: "TIC 235046039 (Tmag 13.0, a K star about 420 pc away) shows a V-shaped 7.7 ppt, 1.25 h dip every 1.588813 d in TESS QLP sectors 87 and 98 (2024 and 2025; 34 transits, all individually at 3 sigma or more) and in the TESScut pixels of sectors 31 to 33 (2020) at the same depth. Difference images in 5 sectors centre the dip 0.6 arcsec from the Gaia position of the star; no other Gaia DR3 source lies within 27 arcsec. Odd and even depths agree (1.0 sigma) and there is no eclipse at phase 0.5 (below 0.61 ppt at 3 sigma). The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD, VizieR variable-star and eclipsing-binary tables including Kostov et al. 2025, Gaia eclipsing-binary, orbit and exoplanet tables and Skydex on 2026-12-12. Gaia DR4 resolves a faint companion (G 17.4, 0.65 arcsec, about 260 au; nss_resolved_pair) that TESS cannot separate, and the star has RUWE 3.5 in DR3 and sits 0.6 mag above the main sequence. The limb-darkened fits allow only a grazing chord. The dip is therefore either a grazing eclipse of the K star by a third body or an eclipse in the faint companion, which would make that companion an eclipsing binary; either way this is an eclipsing companion candidate, not a planet candidate."
-claim_type: new discovery
+short_description: "Independent recovery and vetting of a 7.7 ppt, 1.589-day eclipse on a K star (Gaia pair) first listed by Planodia"
+claim: "Independent recovery and vetting of a signal first listed, without vetting, by the Planodia volunteer-computing TESS search (A. Yavuz, bitboinc; automated, unvetted BLS candidate tables on Zenodo, 2026-10-27), sectors 4, 6, 32 and 33 (doi:10.5281/zenodo.23680623, 23680662, 23680710, 23680760): strongest peak P 1.5887 to 1.5891 d, depth 6.6 to 7.4 ppt, listed with status 'new'. TIC 235046039 (Tmag 13.0, a K star about 420 pc away) shows a V-shaped 7.7 ppt, 1.25 h dip every 1.588813 d in TESS QLP sectors 87 and 98 (2024 and 2025; 34 transits, all individually at 3 sigma or more) and in the TESScut pixels of sectors 31 to 33 (2020) at the same depth. Difference images in 5 sectors centre the dip 0.6 arcsec from the Gaia position of the star; no other Gaia DR3 source lies within 27 arcsec. Odd and even depths agree (1.0 sigma) and there is no eclipse at phase 0.5 (below 0.61 ppt at 3 sigma). The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD, VizieR variable-star and eclipsing-binary tables including Kostov et al. 2025, Gaia eclipsing-binary, orbit and exoplanet tables and Skydex on 2026-12-12. Gaia DR4 resolves a faint companion (G 17.4, 0.65 arcsec, about 260 au; nss_resolved_pair) that TESS cannot separate, and the star has RUWE 3.5 in DR3 and sits 0.6 mag above the main sequence. The limb-darkened fits allow only a grazing chord. The dip is therefore either a grazing eclipse of the K star by a third body or an eclipse in the faint companion, which would make that companion an eclipsing binary; either way this is an eclipsing companion candidate, not a planet candidate."
+claim_type: recovery
 status: candidate
 kind: eclipsing companion candidate
 moving: false
-discoverer: "Tim Lantin (@timlantin)"
-discovered_date: "2026-12-12"
+discoverer: "Planodia (A. Yavuz and bitboinc volunteers), unvetted listing; independent recovery and vetting: Tim Lantin (@timlantin)"
+discovered_date: "2026-10-27"
 viewer: data-plot
 images:
   cutout: null
@@ -119,7 +119,7 @@ reproduce:
 credit:
   observed_by: "NASA TESS; ESA Gaia"
   measured_by: "Tim Lantin, from light curves made by the MIT Quick-Look Pipeline (QLP; Huang et al. 2020; Kunimoto et al. 2021) and TESS full-frame images served by MAST TESScut; TESS Input Catalog and SPOC-calibrated full-frame images (TESS Science Processing Operations Center); Gaia DR4 non-single-star resolved-pair solution for the companion (Gaia Collaboration); ASAS-SN Sky Patrol"
-  found_by: "Tim Lantin (@timlantin), with AI assistance (Claude Code)"
+  found_by: "First listed, unvetted, by the Planodia search (A. Yavuz and the bitboinc volunteers; Zenodo, 2026-10-27); independently recovered, vetted and classified by Tim Lantin (@timlantin), with AI assistance (Claude Code)"
 data:
   survey: "NASA TESS"
   release: "QLP sectors 87 and 98 and TESScut cutouts as held at MAST on 2026-12-12; Gaia DR3 and DR4"
@@ -140,9 +140,13 @@ known_check:
     - "arXiv full-text search for the TIC and Gaia identifiers (control TIC 470710327)"
     - "Skydex repository findings including code/ tables (by TIC and the Gaia IDs of the star and its companion), and pull requests of any state (control TIC 349197137)"
     - "Ground archives at the TESS ephemeris: ASAS-SN Sky Patrol V3, SuperWASP DR1, KELT; control WASP-4 b recovered in ASAS-SN (S/N 18.6) and SuperWASP (S/N 36.6)"
-  result: "No entry for TIC 235046039 in the TOI, CTOI, Exoplanet Archive, TCE, VSX, SIMBAD (nothing within 30 arcsec), VizieR, Kostov+ 2025, Villanova, Gaia eclipsing-binary, orbit or exoplanet, arXiv or Skydex lookups; every counted lookup's positive control passed. Gaia DR4 lists the star in nss_resolved_pair and nss_multiplicity with one companion, Gaia DR4 4797018774987344384 (G 17.4, 0.65 arcsec, about 260 au); that wide pair is known from Gaia DR4, the 1.59-day eclipses are not. Gaia DR4 flags the star POSSIBLE (no class). ASAS-SN g gives 2.5 +- 2.0 ppt at the TESS ephemeris; SuperWASP has no object within 20 arcsec and KELT no light curve. Not checked: Gaia DR4 epoch photometry (HTTP 500 in 2 attempts), ATLAS forced photometry, ZTF (Dec -48, south of ZTF coverage), 5 VizieR planet-candidate tables and 1 variability table whose self-tests failed. The Skydex checker's NED match is the star's own AllWISE entry (WISEA J052936.74-482608.8, 0.1 arcsec); its OpenAlex/arXiv literature query found no work naming the TIC or Gaia identifiers (after an HTTP 429 on a first run)."
+  result: "Correction (2026-12-12): this check missed an earlier public listing: the Planodia volunteer-computing TESS search (A. Yavuz, bitboinc; automated, unvetted BLS candidate tables on Zenodo, 2026-10-27), sectors 4, 6, 32 and 33 (doi:10.5281/zenodo.23680623, 23680662, 23680710, 23680760): strongest peak P 1.5887 to 1.5891 d, depth 6.6 to 7.4 ppt, listed with status 'new'. None of the sources below covers Zenodo. Original result as first posted: No entry for TIC 235046039 in the TOI, CTOI, Exoplanet Archive, TCE, VSX, SIMBAD (nothing within 30 arcsec), VizieR, Kostov+ 2025, Villanova, Gaia eclipsing-binary, orbit or exoplanet, arXiv or Skydex lookups; every counted lookup's positive control passed. Gaia DR4 lists the star in nss_resolved_pair and nss_multiplicity with one companion, Gaia DR4 4797018774987344384 (G 17.4, 0.65 arcsec, about 260 au); that wide pair is known from Gaia DR4, the 1.59-day eclipses are not. Gaia DR4 flags the star POSSIBLE (no class). ASAS-SN g gives 2.5 +- 2.0 ppt at the TESS ephemeris; SuperWASP has no object within 20 arcsec and KELT no light curve. Not checked: Gaia DR4 epoch photometry (HTTP 500 in 2 attempts), ATLAS forced photometry, ZTF (Dec -48, south of ZTF coverage), 5 VizieR planet-candidate tables and 1 variability table whose self-tests failed. The Skydex checker's NED match is the star's own AllWISE entry (WISEA J052936.74-482608.8, 0.1 arcsec); its OpenAlex/arXiv literature query found no work naming the TIC or Gaia identifiers (after an HTTP 429 on a first run)."
 reported_to: "not yet"
 ---
+## Prior report
+
+This signal was public before our page. The Planodia volunteer-computing TESS search (A. Yavuz, bitboinc; automated, unvetted BLS candidate tables on Zenodo, 2026-10-27), sectors 4, 6, 32 and 33 (doi:10.5281/zenodo.23680623, 23680662, 23680710, 23680760): strongest peak P 1.5887 to 1.5891 d, depth 6.6 to 7.4 ppt, listed with status 'new'. Those tables are automatic box-search detections with no vetting (their README notes that most strong signals are eclipsing binaries, blends or instrumental). Our period (1.588813 d) agrees. Our novelty check did not search Zenodo and missed it. The vetting, ephemeris, centroids and eclipsing-companion classification below are ours.
+
 ## Evidence
 
 ![Sky-frame centroids per sector, depth by sector and reduction, phase 0.5, odd and even transits](assets/tic-235046039-eclipsing-companion/tic-235046039-checks.png)
@@ -208,3 +212,4 @@ High-resolution imaging resolves the 0.65-arcsec pair; then transit photometry w
 ## Log
 
 - 2026-12-12: staged. Not submitted anywhere; nothing sent to any party. Made with AI assistance (Claude Code), directed by Tim Lantin.
+- 2026-12-12: corrected after a novelty audit: the Planodia volunteer TESS search (A. Yavuz, Zenodo, 2026-10-27) listed this signal first, unvetted, at the same period; the page is now a recovery, with discoverer, date, credit and known-object check updated.

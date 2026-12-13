@@ -2,14 +2,14 @@
 id: tic-406406338-eclipsing-companion
 name: TIC 406406338 (eclipsing companion candidate)
 batch_count: null
-short_description: "A shallow V-shaped 2 ppt dip every 3.71 days on a G star with Gaia RUWE 5.7; grazing eclipsing companion candidate"
-claim: "TIC 406406338 (Tmag 11.6, a G star about 385 pc away) shows a V-shaped 2.1 ppt, 1.7 h dip every 3.712536 d in 3 TESS QLP sectors (2023 and 2025; 17 transits, 14 at 3 sigma or more) and in TESScut pixels of sectors 29 (2020) and 42 (2021). Difference images in 5 sectors centre the dip 2.4 arcsec from the Gaia position of the star, within the 0.7 to 4.5 arcsec spread of 6 known TOIs measured the same way; the nearest other Gaia source is 28.6 arcsec away and would need a 97 per cent eclipse. Per-transit depths agree (chi-square 16.6 for 16 dof), odd and even depths agree (1.5 sigma) and there is no secondary eclipse (below 0.40 ppt at 3 sigma). The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD, VizieR variable-star and eclipsing-binary tables (including the Kostov et al. 2025 TESS list), Villanova, Gaia eclipsing-binary, orbit and exoplanet tables and Skydex on 2026-12-12. Every limb-darkened fit puts the chord on the stellar limb (grazing), Gaia RUWE is 5.7 and the star sits 0.9 mag above the main sequence, so it is most likely an unresolved pair: this is an eclipsing companion candidate, not a planet. Which star of the pair is eclipsed is not known."
-claim_type: new discovery
+short_description: "Independent recovery of a grazing 2 ppt, 3.71-day eclipse on a G star (RUWE 5.7) first listed by eumemic"
+claim: "Independent recovery and characterisation of an eclipsing signal first listed by eumemic (github.com/eumemic/exoplanets, results_public/candidates_allsky.csv, commit 20d5a2a, 2026-10-09T00:22:39Z: P 3.71253 d, 1.85 ppt, tier 'likely EB'). TIC 406406338 (Tmag 11.6, a G star about 385 pc away) shows a V-shaped 2.1 ppt, 1.7 h dip every 3.712536 d in 3 TESS QLP sectors (2023 and 2025; 17 transits, 14 at 3 sigma or more) and in TESScut pixels of sectors 29 (2020) and 42 (2021). Difference images in 5 sectors centre the dip 2.4 arcsec from the Gaia position of the star, within the 0.7 to 4.5 arcsec spread of 6 known TOIs measured the same way; the nearest other Gaia source is 28.6 arcsec away and would need a 97 per cent eclipse. Per-transit depths agree (chi-square 16.6 for 16 dof), odd and even depths agree (1.5 sigma) and there is no secondary eclipse (below 0.40 ppt at 3 sigma). The star is absent from the TOI, CTOI, NASA Exoplanet Archive, MAST TCE, VSX, SIMBAD, VizieR variable-star and eclipsing-binary tables (including the Kostov et al. 2025 TESS list), Villanova, Gaia eclipsing-binary, orbit and exoplanet tables and Skydex on 2026-12-12; that check missed eumemic's earlier GitHub listing. Every limb-darkened fit puts the chord on the stellar limb (grazing), Gaia RUWE is 5.7 and the star sits 0.9 mag above the main sequence, so it is most likely an unresolved pair: this is an eclipsing companion candidate, not a planet. Which star of the pair is eclipsed is not known."
+claim_type: recovery
 status: candidate
 kind: eclipsing companion candidate
 moving: false
-discoverer: "Tim Lantin (@timlantin)"
-discovered_date: "2026-12-12"
+discoverer: "eumemic (@eumemic); independent recovery: Tim Lantin (@timlantin)"
+discovered_date: "2026-10-09"
 viewer: data-plot
 images:
   cutout: null
@@ -112,7 +112,7 @@ reproduce:
 credit:
   observed_by: "NASA TESS; ESA Gaia"
   measured_by: "Tim Lantin, from light curves made by the MIT Quick-Look Pipeline (QLP; Huang et al. 2020; Kunimoto et al. 2021) and TESS full-frame images served by MAST TESScut; TESS Input Catalog and SPOC-calibrated full-frame images (TESS Science Processing Operations Center); ASAS-SN Sky Patrol"
-  found_by: "Tim Lantin (@timlantin), with AI assistance (Claude Code)"
+  found_by: "First listed by eumemic (@eumemic; github.com/eumemic/exoplanets, 2026-10-09); independently recovered and characterised by Tim Lantin (@timlantin), with AI assistance (Claude Code)"
 data:
   survey: "NASA TESS"
   release: "QLP sectors 69, 92 and 96 and TESScut cutouts as held at MAST on 2026-12-12; Gaia DR3 and DR4"
@@ -134,9 +134,15 @@ known_check:
     - "Skydex repository findings including code/ tables (by TIC and Gaia ID; control TIC 349197137 found), and pull requests: search in all states (control TIC 349197137 -> #559) and the diffs of all 7 open pull requests"
     - "ALeRCE ZTF alert broker, detections of ZTF20acxlchd (0.7 arcsec) and ZTF24abavtnw (0.9 arcsec), folded on the TESS ephemeris"
     - "Ground archives at the TESS ephemeris: ASAS-SN Sky Patrol V3, SuperWASP DR1 (CERIT-SC), KELT (NASA Exoplanet Archive); control WASP-4 b recovered in ASAS-SN (S/N 18.6) and SuperWASP (S/N 36.6)"
-  result: "No entry for TIC 406406338 or any source within the search radius in the TOI, CTOI, Exoplanet Archive, TCE, VSX, SIMBAD, VizieR, Kostov+ 2025, Villanova, Gaia eclipsing-binary, orbit, exoplanet or multiplicity, arXiv or Skydex lookups; every counted lookup's positive control passed. Gaia DR4 flags the star VARIABLE (score 0.98) with no best class (highest classifier probabilities SOLARLIKE 0.60 and OTHER 0.55; eclipsing classes below 0.001); DR3 has no variability flag. ASAS-SN g gives 1.3 +- 1.6 ppt at the TESS ephemeris (not informative at this depth); SuperWASP has no object within 20 arcsec and KELT no light curve. ALeRCE lists two single-detection ZTF alerts on the star, neither within 24 h of a predicted mid-transit. Not checked: Gaia DR4 vari_summary row (archive time-out), Gaia DR4 epoch photometry, ATLAS forced photometry, ZTF light curves, 5 VizieR planet-candidate tables and 1 variability table (J/MNRAS/503/200) whose self-tests failed."
+  result: "Correction (2026-12-12): this check missed an earlier public listing: eumemic (github.com/eumemic/exoplanets, results_public/candidates_allsky.csv, commit 20d5a2a, 2026-10-09T00:22:39Z: P 3.71253 d, depth 1.85 ppt, Rp 31.4 R_earth, b 1.13, RUWE 5.73, tier 'likely EB'). None of the sources below covers GitHub repositories. Original result as first posted: No entry for TIC 406406338 or any source within the search radius in the TOI, CTOI, Exoplanet Archive, TCE, VSX, SIMBAD, VizieR, Kostov+ 2025, Villanova, Gaia eclipsing-binary, orbit, exoplanet or multiplicity, arXiv or Skydex lookups; every counted lookup's positive control passed. Gaia DR4 flags the star VARIABLE (score 0.98) with no best class (highest classifier probabilities SOLARLIKE 0.60 and OTHER 0.55; eclipsing classes below 0.001); DR3 has no variability flag. ASAS-SN g gives 1.3 +- 1.6 ppt at the TESS ephemeris (not informative at this depth); SuperWASP has no object within 20 arcsec and KELT no light curve. ALeRCE lists two single-detection ZTF alerts on the star, neither within 24 h of a predicted mid-transit. Not checked: Gaia DR4 vari_summary row (archive time-out), Gaia DR4 epoch photometry, ATLAS forced photometry, ZTF light curves, 5 VizieR planet-candidate tables and 1 variability table (J/MNRAS/503/200) whose self-tests failed."
 reported_to: "not yet"
 ---
+## Prior report
+
+This signal was not new when we posted it. eumemic listed it first (github.com/eumemic/exoplanets, results_public/candidates_allsky.csv, commit 20d5a2a, 2026-10-09T00:22:39Z: P 3.71253 d, depth 1.85 ppt, Rp 31.4 R_earth, b 1.13, RUWE 5.73, tier 'likely EB'). Our novelty check did not search GitHub and missed it. Our period (3.712536 +- 0.000018 d) agrees with eumemic's; our depth (2.1 ppt) is slightly deeper than eumemic's 1.85 ppt. eumemic's grazing fit (b 1.13), RUWE and 'likely EB' label match our conclusion that this is a grazing eclipse in an unresolved pair. Everything below is our independent recovery and characterisation.
+
+The signal also appears, unvetted, in the automated candidate table of the Planodia volunteer TESS search (A. Yavuz, Zenodo, 2026-10-27), sector 2 (doi:10.5281/zenodo.23680627): P 3.7114 d, 2.0 ppt.
+
 ## Evidence
 
 ![Sky-frame centroids per sector, depth by sector and reduction, phase 0.5, odd and even transits](assets/tic-406406338-eclipsing-companion/tic-406406338-checks.png)
@@ -202,3 +208,4 @@ High-resolution imaging or speckle (to resolve the pair suggested by RUWE 5.7), 
 ## Log
 
 - 2026-12-12: staged. Not submitted anywhere; nothing sent to any party.
+- 2026-12-12: corrected after a novelty audit: eumemic listed this star first (github.com/eumemic/exoplanets, commit 20d5a2a, 2026-10-09) at the same period, as a likely eclipsing binary; the page is now a recovery, with discoverer, discovered date, credit and known-object check updated.
