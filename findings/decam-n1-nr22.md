@@ -233,7 +233,3 @@ Can a new observing night recover each object at its predicted position and angu
 ## Acknowledgments
 
 We thank **Colin O. Chandler and Dmitrii E. Vavilov** for their help. The observations are credited to the original survey teams. This analysis used NSF NOIRLab's Astro Data Archive and Astro Data Lab, the public Minor Planet Center archives, and University of Washington Hyak computing resources. The archive search, analysis and preparation of this record used AI assistance.
-
-## Corrections
-
-2026-12-13 — Added Jinbo Zhang as the second author and removed his name from the acknowledgments. The measurements, analysis and candidate status are unchanged.
