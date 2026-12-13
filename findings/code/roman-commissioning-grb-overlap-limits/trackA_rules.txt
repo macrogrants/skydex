@@ -1,0 +1,37 @@
+Track A rules (present-day bursts), written 2026-12-12 by the successor agent BEFORE 13_gbm_overlap.py was first run
+and BEFORE any GBM burst was compared with any transient table. Nothing of the GBM overlap or of a cross-match had
+been seen when this was written. Already seen at this time (by the predecessor): the arcsecond/arcminute circular
+positions of the window (none inside a Roman image; trackA_bursts_summary.json).
+
+A1 Overlap. For each Fermi GBM burst with trigger time 2026-08-15 .. 2026-12-08 (HEASARC fermigbrst), the probability
+   that its true position was imaged by Roman within dt = 1, 3, 10, 30, 200 days AFTER the trigger is the sum of the
+   public HEALPix map's probability over Roman imaging footprint pixels with an exposure in (t0, t0 + dt]. Bursts
+   without a public map: Gaussian, sigma = hypot(stat radius, 3.7 deg). Sum over bursts = expected number imaged.
+   Controls: identical sums with the maps rotated by +90 and +180 deg in RA (times kept).
+A2 Cross-match set. Rows of work/transients2/summary/candidates_all.csv whose verdict does not start with "rejected"
+   and is not one of "known moving object", "known AGN", "known variable", "variable star", "variable, known to
+   Rubin" (snapshot copied to work/grb/xm_candidates_snapshot_20261212.csv at the time of the match; count reported).
+A3 Match criterion. A transient matches a GBM burst when (a) its position lies inside the burst's 90% credible region
+   (map pixels in decreasing order of probability until 0.9 is reached; Gaussian bursts: inside the 90% radius), and
+   (b) the trigger time is compatible with the change: for a brightening ("+", or "+-"), t0 lies between the two dates of
+   any listed pair (before < t0 <= after, dates taken as whole UT days, so t0 in [before day start, after day end]);
+   for a fading ("-"), t0 lies within 30 days before the first "before" date or between the two dates of a pair
+   (an afterglow seen bright at the first epoch).
+A4 Chance. The same match is run (i) with every map rotated by +90, +180, +270 deg in RA, and (ii) with all trigger
+   times shifted by +-60 and +-120 days (positions kept). The mean control count is the expected chance count; it is
+   reported next to the real count. A real match count not exceeding about 2x the control mean plus 2 is "consistent
+   with chance". No match is called an association; at most "coincident in time and region, chance expectation N".
+A5 Orphan afterglows. For fading sources with photometry at three or more epochs, fit F ~ (t - t0)^-alpha with t0 free
+   between 0 and 60 days before the first epoch; "afterglow-like" if alpha in 0.7 .. 2.5 and the fit chi2/dof < 3.
+   With two epochs only, any decline fits a power law: report "not testable".
+A6 Nothing is reported anywhere (no GCN circular, no TNS report).
+
+AMENDMENT A4a, 2026-12-12 ~09:40 UTC. Seen before writing: the output of 14_gbm_xmatch.py (431 real burst-transient pairs:
+171 transients, 6 bursts; the 7 controls gave 10, 9, 165, 0, 97, 10, 0) and 13_gbm_overlap.py. The transients cluster in a
+few fields and the time windows are weeks long, so pair counts are dominated by field multiplicity and seven controls do
+not give a usable distribution; the +-120 d shifts leave the window and give 0 by construction. Added (criterion A3
+unchanged): (i) rotations every 10 deg in RA (35); (ii) 200 random permutations of the trigger times among the 79 bursts
+(maps kept), (iii) counts of pairs, distinct transients and distinct (burst, field) pairs; real counts are compared with
+the control distributions (median, 95th percentile, fraction >= real). The criterion of A4 ("2x control mean + 2") is
+kept and printed, but the comparison with the distributions is the one reported. Per transient: the number of matching
+bursts against its control mean. Still, no match is called an association.
