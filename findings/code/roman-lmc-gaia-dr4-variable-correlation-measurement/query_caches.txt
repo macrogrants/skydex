@@ -1,0 +1,544 @@
+### canary_rrlyrae_lmc0p1deg.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_rrlyrae AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.35,-69.55,0.1))
+
+### dr4_classifier.adql.txt
+SELECT g.source_id,s.classifier_best_class_name,s.classifier_best_class_prob FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_classifier_result AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_classifier_vari_cepheid.adql.txt
+SELECT g.source_id,s.classifier_best_class_name,s.classifier_best_class_prob,s.classifier_name FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_classifier_result AS s ON g.source_id=s.source_id JOIN gaiadr4.vari_cepheid AS v ON g.source_id=v.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_classifier_vari_eclipsing_binary.adql.txt
+SELECT g.source_id,s.classifier_best_class_name,s.classifier_best_class_prob,s.classifier_name FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_classifier_result AS s ON g.source_id=s.source_id JOIN gaiadr4.vari_eclipsing_binary AS v ON g.source_id=v.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_classifier_vari_long_period_variable.adql.txt
+SELECT g.source_id,s.classifier_best_class_name,s.classifier_best_class_prob,s.classifier_name FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_classifier_result AS s ON g.source_id=s.source_id JOIN gaiadr4.vari_long_period_variable AS v ON g.source_id=v.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_classifier_vari_rotation_modulation.adql.txt
+SELECT g.source_id,s.classifier_best_class_name,s.classifier_best_class_prob,s.classifier_name FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_classifier_result AS s ON g.source_id=s.source_id JOIN gaiadr4.vari_rotation_modulation AS v ON g.source_id=v.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_classifier_vari_rrlyrae.adql.txt
+SELECT g.source_id,s.classifier_best_class_name,s.classifier_best_class_prob,s.classifier_name FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_classifier_result AS s ON g.source_id=s.source_id JOIN gaiadr4.vari_rrlyrae AS v ON g.source_id=v.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_classifier_vari_short_timescale.adql.txt
+SELECT g.source_id,s.classifier_best_class_name,s.classifier_best_class_prob,s.classifier_name FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_classifier_result AS s ON g.source_id=s.source_id JOIN gaiadr4.vari_short_timescale AS v ON g.source_id=v.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_vari_cepheid.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.pf,s.p1_o,s.type_best_classification,s.mode_best_classification,s.peak_to_peak_g FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_cepheid AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_vari_eclipsing_binary.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.frequency FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_eclipsing_binary AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_vari_long_period_variable.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.score_lpv,s.model_phot_frequency FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_long_period_variable AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_vari_rotation_modulation.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.best_rotation_period FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_rotation_modulation AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_vari_rrlyrae.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.pf,s.p1_o,s.best_classification,s.peak_to_peak_g FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_rrlyrae AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_vari_short_timescale.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.frequency FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_short_timescale AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### dr4_vari_summary.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.in_vari_rrlyrae,s.in_vari_cepheid,s.in_vari_eclipsing_binary,s.in_vari_short_timescale,s.in_vari_long_period_variable,s.in_vari_rotation_modulation,s.in_vari_agn,s.in_vari_microlensing,s.range_mag_g_fov,s.trimmed_range_mag_g_fov,s.median_mag_g_fov,s.num_selected_g_fov FROM gaiadr4.gaia_source AS g JOIN gaiadr4.vari_summary AS s ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.2826,-69.4822,0.65))
+
+### query_log.txt
+[2026-12-13T05:12:20Z] tap_schema_tables_gaiadr4 OK n=120 cols=table_name,schema_name
+[2026-12-13T05:12:20Z] CANARY-A gaiadr4 tables n=120 vari=['gaiadr4.vari_agn', 'gaiadr4.vari_cepheid', 'gaiadr4.vari_classifier_feature', 'gaiadr4.vari_classifier_result', 'gaiadr4.vari_compact_companion', 'gaiadr4.vari_eclipsing_binary', 'gaiadr4.vari_flaring_star', 'gaiadr4.vari_gvd_classifier_feature', 'gaiadr4.vari_long_period_variable', 'gaiadr4.vari_microlensing', 'gaiadr4.vari_planetary_transit', 'gaiadr4.vari_pms_oscillator', 'gaiadr4.vari_rad_vel_statistics', 'gaiadr4.vari_rotation_modulation', 'gaiadr4.vari_rrlyrae', 'gaiadr4.vari_short_timescale', 'gaiadr4.vari_summary', 'gaiadr4.vari_unsupervised', 'gaiadr4.vari_yso']
+[2026-12-13T05:12:26Z] tap_schema_columns_gaia_source OK n=123 cols=column_name,datatype,description
+[2026-12-13T05:12:35Z] tap_schema_columns_vari_agn OK n=27 cols=column_name,datatype,description
+[2026-12-13T05:12:38Z] tap_schema_columns_vari_cepheid OK n=128 cols=column_name,datatype,description
+[2026-12-13T05:12:41Z] tap_schema_columns_vari_classifier_feature OK n=44 cols=column_name,datatype,description
+[2026-12-13T05:12:44Z] tap_schema_columns_vari_classifier_result OK n=54 cols=column_name,datatype,description
+[2026-12-13T05:12:48Z] tap_schema_columns_vari_compact_companion OK n=26 cols=column_name,datatype,description
+[2026-12-13T05:12:51Z] tap_schema_columns_vari_eclipsing_binary OK n=50 cols=column_name,datatype,description
+[2026-12-13T05:12:54Z] tap_schema_columns_vari_flaring_star OK n=37 cols=column_name,datatype,description
+[2026-12-13T05:12:58Z] tap_schema_columns_vari_gvd_classifier_feature OK n=31 cols=column_name,datatype,description
+[2026-12-13T05:13:02Z] tap_schema_columns_vari_long_period_variable OK n=47 cols=column_name,datatype,description
+[2026-12-13T05:13:04Z] tap_schema_columns_vari_microlensing OK n=70 cols=column_name,datatype,description
+[2026-12-13T05:13:09Z] tap_schema_columns_vari_planetary_transit OK n=7 cols=column_name,datatype,description
+[2026-12-13T05:13:18Z] tap_schema_columns_vari_pms_oscillator OK n=11 cols=column_name,datatype,description
+[2026-12-13T05:13:24Z] tap_schema_columns_vari_rad_vel_statistics OK n=20 cols=column_name,datatype,description
+[2026-12-13T05:13:31Z] tap_schema_columns_vari_rotation_modulation OK n=83 cols=column_name,datatype,description
+[2026-12-13T05:13:38Z] tap_schema_columns_vari_rrlyrae OK n=116 cols=column_name,datatype,description
+[2026-12-13T05:13:46Z] tap_schema_columns_vari_short_timescale OK n=9 cols=column_name,datatype,description
+[2026-12-13T05:13:50Z] tap_schema_columns_vari_summary OK n=132 cols=column_name,datatype,description
+[2026-12-13T05:13:56Z] tap_schema_columns_vari_unsupervised OK n=9 cols=column_name,datatype,description
+[2026-12-13T05:13:59Z] tap_schema_columns_vari_yso OK n=12 cols=column_name,datatype,description
+[2026-12-13T05:13:59Z] COLUMNS gaia_source: ag,ap_origin,astrometric_chi2_al,astrometric_excess_noise,astrometric_gof_al,astrometric_matched_transits,astrometric_n_good_obs_al,astrometric_n_obs_ac,astrometric_n_obs_al,astrometric_params,astrometric_primary_flag,astrometric_sigma5d_max,astrometry_origin,b,blended,bp_rp,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar,classprob_dsc_combmod_star,colour_origin,dec,dec_error,dec_parallax_corr,dec_pmdec_corr,dec_pmra_corr,dec_pseudocolour_corr,designation,distance_gspphot,ebpminrp,ecl_lat,ecl_lon,external_apparent_grvs,external_apparent_grvs_origin,extinction_origin,fraction_double_lined,fraction_emission_lines,g_photometry_origin,grvs_mag,grvs_mag_error,grvs_mag_invalid_reason,grvs_mag_nb_transits,has_systemic_rv,healpix29,healpix_id,ipd_frac_high_gof,ipd_frac_multi_peak,ipd_frac_odd_win,ipd_gof_harmonic_amplitude,ipd_gof_harmonic_phase,l,logg,mh,nu_eff_used_in_astrometry,parallax,parallax_error,parallax_over_error,parallax_pmdec_corr,parallax_pmra_corr,parallax_pseudocolour_corr,phot_bp_mean_flux,phot_bp_mean_flux_error,phot_bp_mean_flux_over_error,phot_bp_mean_mag,phot_bp_n_obs,phot_g_mean_flux,phot_g_mean_flux_error,phot_g_mean_flux_over_error,phot_g_mean_mag,phot_g_n_obs,phot_proc_flag,phot_rp_mean_flux,phot_rp_mean_flux_error,phot_rp_mean_flux_over_error,phot_rp_mean_mag,phot_rp_n_obs,phot_variable_best_class,phot_variable_flag,phot_variable_score,pm,pmdec,pmdec_error,pmdec_pseudocolour_corr,pmra,pmra_error,pmra_pmdec_corr,pmra_pseudocolour_corr,pseudocolour,pseudocolour_error,ra,ra_dec_corr,radial_velocity,radial_velocity_error,radial_velocity_origin,ra_error,random_index,ra_parallax_corr,ra_pmdec_corr,ra_pmra_corr,ra_pseudocolour_corr,ref_epoch,ruwe,rv_assumed_sb2,rv_expected_sig_to_noise,rv_invalid_reason,rv_nb_transits,rv_renormalised_gof,rv_single_outlier_probability,rvs_spec_sig_to_noise,rv_used_in_astrometry,solution_id,source_id,teff,tentative_parallax_bias,unreliable_astrometry,unreliable_g_photometry,vbroad,vbroad_error,vbroad_invalid_reason,vbroad_nb_transits,vbroad_origin,visibility_periods_used,winning_source_id_astro,winning_source_id_phot
+[2026-12-13T05:13:59Z] COLUMNS vari_agn: anderson_darling,beyond1std,eta_e,fractional_variability_g,fraction_obs_near_median_mag,g_skew,half_range_g,linear_trend,max_deviation_over_median_mag,max_slope,mean_variance,non_qso_variability,pair_slope_trend,qso_variability,range_cumulative_sum,ratio_mid20,ratio_mid35,ratio_mid50,ratio_mid65,ratio_mid80,solution_id,source_id,stetson_k,stetson_l,structure_function_index,structure_function_index_scatter,trimmed_range_over_median_flux
+[2026-12-13T05:13:59Z] COLUMNS vari_cepheid: average_rv,average_rv_error,epoch_bp,epoch_bp_error,epoch_g,epoch_g_error,epoch_grvs,epoch_grvs_error,epoch_rp,epoch_rp_error,epoch_rv,epoch_rv_error,fund_freq1,fund_freq1_error,fund_freq1_harmonic_ampl_g,fund_freq1_harmonic_ampl_g_error,fund_freq1_harmonic_ampl_grvs,fund_freq1_harmonic_ampl_grvs_error,fund_freq1_harmonic_ampl_rv,fund_freq1_harmonic_ampl_rv_error,fund_freq1_harmonic_phase_g,fund_freq1_harmonic_phase_g_error,fund_freq1_harmonic_phase_grvs,fund_freq1_harmonic_phase_grvs_error,fund_freq1_harmonic_phase_rv,fund_freq1_harmonic_phase_rv_error,fund_freq2,fund_freq2_error,g_absorption,g_absorption_error,int_average_bp,int_average_bp_error,int_average_g,int_average_g_error,int_average_grvs,int_average_grvs_error,int_average_rp,int_average_rp_error,lc_quality_flag_bp,lc_quality_flag_g,lc_quality_flag_grvs,lc_quality_flag_rp,metallicity,metallicity_error,mode_best_classification,multi_mode_best_classification,num_clean_epochs_bp,num_clean_epochs_g,num_clean_epochs_grvs,num_clean_epochs_rp,num_clean_epochs_rv,num_harmonics_for_p1_g,num_harmonics_for_p1_grvs,num_harmonics_for_p1_rv,num_harmonics_for_p2_g,num_harmonics_for_p2_grvs,num_harmonics_for_p2_rv,orbit_eccentricity,orbit_eccentricity_error,orbit_k,orbit_k_error,orbit_omega,orbit_omega_error,orbit_tp,orbit_tp_error,p1_o,p1_o_error,p2_o,p2_o_error,peak_to_peak_bp,peak_to_peak_bp_error,peak_to_peak_g,peak_to_peak_g_error,peak_to_peak_grvs,peak_to_peak_grvs_error,peak_to_peak_rp,peak_to_peak_rp_error,peak_to_peak_rv,peak_to_peak_rv_error,pf,pf_error,phi21_g,phi21_g_error,phi21_grvs,phi21_grvs_error,phi21_rv,phi21_rv_error,phi31_g,phi31_g_error,phi31_grvs,phi31_grvs_error,phi31_rv,phi31_rv_error,phi_rise,r21_g,r21_g_error,r21_grvs,r21_grvs_error,r21_rv,r21_rv_error,r31_g,r31_g_error,r31_grvs,r31_grvs_error,r31_rv,r31_rv_error,reference_time_bp,reference_time_g,reference_time_grvs,reference_time_rp,reference_time_rv,rv_quality_flag,solution_id,source_id,source_orbital_period,source_orbital_period_error,type2_best_sub_classification,type_best_classification,uniformity_index_bp,uniformity_index_g,uniformity_index_grvs,uniformity_index_rp,uniformity_index_rv,zp_mag_bp,zp_mag_g,zp_mag_grvs,zp_mag_rp,zp_rv
+[2026-12-13T05:13:59Z] COLUMNS vari_classifier_feature: hybrid_frequency,hybrid_frequency_lk_statistic_bp,hybrid_frequency_lk_statistic_g_fov,hybrid_frequency_lk_statistic_rp,hybrid_frequency_ls_power_bp,hybrid_frequency_ls_power_g_fov,hybrid_frequency_ls_power_rp,ls_frequency,ls_frequency_fap_log10_g_fov,ls_frequency_lk_statistic_bp,ls_frequency_lk_statistic_g_fov,ls_frequency_lk_statistic_rp,ls_frequency_ls_power_bp,ls_frequency_ls_power_g_fov,ls_frequency_ls_power_rp,ls_frequency_sde_g_fov,median_bp_minus_g_fov_r100_arcsec,median_bp_minus_rp_r100_arcsec,median_g_fov_minus_rp_r100_arcsec,model_a1_error_g_fov,model_a1_g_fov,model_a2_error_g_fov,model_a2_g_fov,model_a3_error_g_fov,model_a3_g_fov,model_frequency,model_half_a1_error_g_fov,model_half_a1_g_fov,model_half_a2_error_g_fov,model_half_a2_g_fov,model_half_a3_error_g_fov,model_half_a3_g_fov,model_half_frequency,model_half_phi21_g_fov,model_half_phi31_g_fov,model_half_r21_g_fov,model_half_r31_g_fov,model_phi21_g_fov,model_phi31_g_fov,model_r21_g_fov,model_r31_g_fov,solution_id,source_density_r100_arcsec,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_classifier_result: classifier_best_class_name,classifier_best_class_prob,classifier_name,prob_acep,prob_acv,prob_acyg,prob_agn,prob_arrd,prob_bcep,prob_be_gcas,prob_blap,prob_blazar,prob_cep,prob_cp,prob_cv,prob_dcep,prob_dsct_sxphe,prob_ea_eb,prob_ecl,prob_ell,prob_ep,prob_ew,prob_galaxy,prob_gdor,prob_hb,prob_l,prob_lpv,prob_m,prob_microlensing,prob_n,prob_other,prob_rcb,prob_rr,prob_rrab,prob_rrc,prob_rrd,prob_rs,prob_rv,prob_s,prob_sdb,prob_sdor,prob_sn,prob_solarlike,prob_spb,prob_sxari,prob_syst,prob_t2cep,prob_wd,prob_wr,prob_yso,prob_zzlep,solution_id,source_id,used_in_training
+[2026-12-13T05:13:59Z] COLUMNS vari_compact_companion: alpha,harmonic_model_params_bp,harmonic_model_params_bp_error,harmonic_model_params_g,harmonic_model_params_g_error,harmonic_model_params_rp,harmonic_model_params_rp_error,model_mean_bp,model_mean_bp_error,model_mean_g,model_mean_g_error,model_mean_rp,model_mean_rp_error,mod_min_mass_ratio,mod_min_mass_ratio_one_sigma,mod_min_mass_ratio_three_sigma,period,period_error,solution_id,source_id,t0_bp,t0_bp_error,t0_g,t0_g_error,t0_rp,t0_rp_error
+[2026-12-13T05:13:59Z] COLUMNS vari_eclipsing_binary: bp_usable,classification_score,delta_global_ranking_bp_min_g,delta_global_ranking_rp_min_g,derived_primary_ecl_depth,derived_primary_ecl_depth_error,derived_primary_ecl_duration,derived_primary_ecl_duration_error,derived_primary_ecl_phase,derived_primary_ecl_phase_error,derived_secondary_ecl_depth,derived_secondary_ecl_depth_error,derived_secondary_ecl_duration,derived_secondary_ecl_duration_error,derived_secondary_ecl_phase,derived_secondary_ecl_phase_error,frequency,frequency_error,frequency_rv_consistency_flag,geom_model_cosine_half_period_amplitude,geom_model_cosine_half_period_amplitude_error,geom_model_cosine_half_period_phase,geom_model_cosine_half_period_phase_error,geom_model_gaussian1_depth,geom_model_gaussian1_depth_error,geom_model_gaussian1_phase,geom_model_gaussian1_phase_error,geom_model_gaussian1_sigma,geom_model_gaussian1_sigma_error,geom_model_gaussian2_depth,geom_model_gaussian2_depth_error,geom_model_gaussian2_phase,geom_model_gaussian2_phase_error,geom_model_gaussian2_sigma,geom_model_gaussian2_sigma_error,geom_model_reference_level,geom_model_reference_level_error,global_ranking,g_median,g_num_obs,g_signal_to_noise,g_skewness,model_type,num_model_parameters,reduced_chi2,reference_time,rp_usable,sample_classification,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_flaring_star: absolute_flux_bp,absolute_flux_g,absolute_flux_rp,flares_bp_amplitude,flares_bp_amplitude_error,flares_bp_minus_rp_amplitude,flares_bp_minus_rp_amplitude_error,flares_g_amplitude,flares_g_amplitude_error,flares_rp_amplitude,flares_rp_amplitude_error,flares_time,num_flares,num_outliers,num_segments,outliers_time,reference_model,reference_segment,relative_flux_bp,relative_flux_g,relative_flux_rp,segments_colour_mag_intercept,segments_colour_mag_intercept_error,segments_colour_mag_slope,segments_colour_mag_slope_error,segments_correlation_coefficient,segments_correlation_significance,segments_end_time,segments_quiet_bp_mean,segments_quiet_bp_mean_error,segments_quiet_g_mean,segments_quiet_g_mean_error,segments_quiet_rp_mean,segments_quiet_rp_mean_error,segments_start_time,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_gvd_classifier_feature: abbe_folded_mag_g_fov,abbe_mag_g_fov_left_pval,abbe_mag_g_fov_right_pval,gvd_probability,iqr_mag_g_fov_pval,is_primary,kurtosis_mag_g_fov_left_pval,kurtosis_mag_g_fov_right_pval,log_qso_var,log_range_mag_g_fov,log_std_dev_mag_g_ccd,log_std_dev_mag_g_fov,median_mag_bp_minus_rp,median_mag_g_fov,median_mag_rp,non_qso_prob,outlier_median_bp_rp_pval,outlier_median_g_fov_pval,outlier_median_g_rp_pval,pearson_bp_rp,reduced_chi_squared_mag_g_fov_pval,skewness_flux_g_fov_left_pval,skewness_mag_g_fov_left_pval,skewness_mag_g_fov_right_pval,solution_id,source_id,spearman_bp_rp_pval,spearman_g_ipd,std_dev_mag_bp_over_rp,stetson_mag_bp_rp_pval,stetson_mag_g_fov_pval
+[2026-12-13T05:13:59Z] COLUMNS vari_long_period_variable: chemical_type,median_delta_wl_rp,median_rp_flux_ratio_max_max,median_rp_flux_ratio_max_min,median_wl_rp_maximum,median_wl_rp_minimum,model_bp_amplitude,model_bp_amplitude_error,model_bp_mean_mag,model_bp_mean_mag_error,model_bp_phase,model_bp_phase_error,model_bp_qr5_residuals,model_g_amplitude,model_g_amplitude_error,model_g_mean_mag,model_g_mean_mag_error,model_g_phase,model_g_phase_error,model_g_qr5_residuals,model_phot_frequency,model_phot_frequency_error,model_phot_multiband_info,model_phot_num_frequencies,model_reference_time,model_rp_amplitude,model_rp_amplitude_error,model_rp_mean_mag,model_rp_mean_mag_error,model_rp_phase,model_rp_phase_error,model_rp_qr5_residuals,model_rv_amplitude,model_rv_amplitude_error,model_rv_frequency,model_rv_frequency_error,model_rv_mean,model_rv_mean_error,model_rv_num_frequencies,model_rv_phase,model_rv_phase_error,model_rv_qr5_residuals,num_rp_spectra_two_valid_maxima,num_rp_spectra_valid_abbe,score_lpv,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_microlensing: paczynski0_bp0,paczynski0_bp0_error,paczynski0_chi2,paczynski0_chi2_dof,paczynski0_g0,paczynski0_g0_error,paczynski0_rp0,paczynski0_rp0_error,paczynski0_te,paczynski0_te_error,paczynski0_tmax,paczynski0_tmax_error,paczynski0_u0,paczynski0_u0_error,paczynski1_bp0,paczynski1_bp0_error,paczynski1_chi2,paczynski1_chi2_dof,paczynski1_fs_bp,paczynski1_fs_bp_error,paczynski1_fs_g,paczynski1_fs_g_error,paczynski1_fs_rp,paczynski1_fs_rp_error,paczynski1_g0,paczynski1_g0_error,paczynski1_rp0,paczynski1_rp0_error,paczynski1_te,paczynski1_te_error,paczynski1_tmax,paczynski1_tmax_error,paczynski1_u0,paczynski1_u0_error,paczynski2_bp0,paczynski2_bp0_error,paczynski2_chi2,paczynski2_chi2_dof,paczynski2_g0,paczynski2_g0_error,paczynski2_parallax_east,paczynski2_parallax_east_error,paczynski2_parallax_north,paczynski2_parallax_north_error,paczynski2_rp0,paczynski2_rp0_error,paczynski2_t0_parallax,paczynski2_te,paczynski2_te_error,paczynski2_tmax,paczynski2_tmax_error,paczynski2_u0,paczynski2_u0_error,paczynski3_chi2,paczynski3_chi2_dof,paczynski3_delta_dec_source,paczynski3_delta_dec_source_error,paczynski3_delta_ra_source,paczynski3_delta_ra_source_error,paczynski3_einstein_radius,paczynski3_einstein_radius_error,paczynski3_flag_negative,paczynski3_pmdec_source,paczynski3_pmdec_source_error,paczynski3_pmra_source,paczynski3_pmra_source_error,paczynski3_varpi_source,paczynski3_varpi_source_error,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_planetary_transit: num_in_transit,solution_id,source_id,transit_depth,transit_duration,transit_period,transit_reference_time
+[2026-12-13T05:13:59Z] COLUMNS vari_pms_oscillator: membership_pms_osc,num_frequencies,pms_amplitudes_g,pms_amplitudes_g_error,pms_frequencies_g,pms_frequencies_g_error,pms_phases_g,pms_phases_g_error,sn_freq_g,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_rad_vel_statistics: abbe_rv,iqr_rv,kurtosis_rv,mad_rv,max_rv,mean_obs_time_rv,mean_rv,median_rv,min_rv,num_selected_rv,outlier_median_rv,range_rv,skewness_rv,solution_id,source_id,std_dev_over_rms_err_rv,std_dev_rv,stetson_rv,time_duration_rv,trimmed_range_rv
+[2026-12-13T05:13:59Z] COLUMNS vari_rotation_modulation: best_rotation_period,best_rotation_period_error,best_rotation_period_fap,bp_unspotted,bp_unspotted_error,cycle_period,cycle_period_error,cycle_period_fap,g_unspotted,g_unspotted_error,max_activity_index_g,max_activity_index_g_error,max_chi_square,max_fit_amplitude,max_phase_coverage,max_residuals_over_amplitude,mean_fit_amplitude,min_chi_square,min_fit_amplitude,min_phase_coverage,min_residuals_over_amplitude,num_outliers,num_segments,num_valid_segments,outliers_time,rp_unspotted,rp_unspotted_error,rv_period,rv_period_error,rv_period_fap,segments_bp_a0_term,segments_bp_a0_term_error,segments_bp_activity_index,segments_bp_activity_index_error,segments_bp_chi_square,segments_bp_cos_term,segments_bp_cos_term_error,segments_bp_rp_corr_coeff,segments_bp_rp_corr_signif,segments_bp_rp_intercept,segments_bp_rp_intercept_error,segments_bp_rp_slope,segments_bp_rp_slope_error,segments_bp_sin_term,segments_bp_sin_term_error,segments_bp_unspotted,segments_bp_unspotted_error,segments_colour_mag_intercept,segments_colour_mag_intercept_error,segments_colour_mag_slope,segments_colour_mag_slope_error,segments_correlation_coefficient,segments_correlation_significance,segments_end_time,segments_g_a0_term,segments_g_a0_term_error,segments_g_activity_index,segments_g_activity_index_error,segments_g_chi_square,segments_g_cos_term,segments_g_cos_term_error,segments_g_sin_term,segments_g_sin_term_error,segments_g_unspotted,segments_g_unspotted_error,segments_model_reference_time,segments_rotation_period,segments_rotation_period_error,segments_rotation_period_fap,segments_rp_a0_term,segments_rp_a0_term_error,segments_rp_activity_index,segments_rp_activity_index_error,segments_rp_chi_square,segments_rp_cos_term,segments_rp_cos_term_error,segments_rp_sin_term,segments_rp_sin_term_error,segments_rp_unspotted,segments_rp_unspotted_error,segments_start_time,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_rrlyrae: average_rv,average_rv_error,best_classification,blazhko_flag,epoch_bp,epoch_bp_error,epoch_g,epoch_g_error,epoch_grvs,epoch_grvs_error,epoch_rp,epoch_rp_error,epoch_rv,epoch_rv_error,fund_freq1,fund_freq1_error,fund_freq1_harmonic_ampl_g,fund_freq1_harmonic_ampl_g_error,fund_freq1_harmonic_ampl_grvs,fund_freq1_harmonic_ampl_grvs_error,fund_freq1_harmonic_ampl_rv,fund_freq1_harmonic_ampl_rv_error,fund_freq1_harmonic_phase_g,fund_freq1_harmonic_phase_g_error,fund_freq1_harmonic_phase_grvs,fund_freq1_harmonic_phase_grvs_error,fund_freq1_harmonic_phase_rv,fund_freq1_harmonic_phase_rv_error,fund_freq2,fund_freq2_error,g_absorption,g_absorption_error,int_average_bp,int_average_bp_error,int_average_g,int_average_g_error,int_average_grvs,int_average_grvs_error,int_average_rp,int_average_rp_error,lc_quality_flag_bp,lc_quality_flag_g,lc_quality_flag_grvs,lc_quality_flag_rp,mass,mass_error,metallicity,metallicity_error,num_clean_epochs_bp,num_clean_epochs_g,num_clean_epochs_grvs,num_clean_epochs_rp,num_clean_epochs_rv,num_harmonics_for_p1_g,num_harmonics_for_p1_grvs,num_harmonics_for_p1_rv,num_harmonics_for_p2_g,num_harmonics_for_p2_grvs,num_harmonics_for_p2_rv,p1_o,p1_o_error,peak_to_peak_bp,peak_to_peak_bp_error,peak_to_peak_g,peak_to_peak_g_error,peak_to_peak_grvs,peak_to_peak_grvs_error,peak_to_peak_rp,peak_to_peak_rp_error,peak_to_peak_rv,peak_to_peak_rv_error,pf,pf_error,phi21_g,phi21_g_error,phi21_grvs,phi21_grvs_error,phi21_rv,phi21_rv_error,phi31_g,phi31_g_error,phi31_grvs,phi31_grvs_error,phi31_rv,phi31_rv_error,phi_rise,r21_g,r21_g_error,r21_grvs,r21_grvs_error,r21_rv,r21_rv_error,r31_g,r31_g_error,r31_grvs,r31_grvs_error,r31_rv,r31_rv_error,reference_time_bp,reference_time_g,reference_time_grvs,reference_time_rp,reference_time_rv,rv_quality_flag,solution_id,source_id,uniformity_index_bp,uniformity_index_g,uniformity_index_grvs,uniformity_index_rp,uniformity_index_rv,zp_mag_bp,zp_mag_g,zp_mag_grvs,zp_mag_rp,zp_rv
+[2026-12-13T05:13:59Z] COLUMNS vari_short_timescale: amplitude_estimate,frequency,mean_of_fov_abbe_values,number_of_fov_transits,solution_id,source_id,variogram_char_timescales,variogram_num_points,variogram_values
+[2026-12-13T05:13:59Z] COLUMNS vari_summary: abbe_mag_bp,abbe_mag_gccd,abbe_mag_g_fov,abbe_mag_grvs,abbe_mag_rp,in_vari_agn,in_vari_cepheid,in_vari_classifier_feature,in_vari_classifier_result,in_vari_compact_companion,in_vari_eclipsing_binary,in_vari_flaring_star,in_vari_gvd_classifier_feature,in_vari_long_period_variable,in_vari_microlensing,in_vari_planetary_transit,in_vari_pms_oscillator,in_vari_rotation_modulation,in_vari_rrlyrae,in_vari_short_timescale,in_vari_unsupervised,in_vari_yso,iqr_mag_bp,iqr_mag_gccd,iqr_mag_g_fov,iqr_mag_grvs,iqr_mag_rp,kurtosis_flux_bp,kurtosis_flux_g_fov,kurtosis_flux_rp,kurtosis_mag_bp,kurtosis_mag_gccd,kurtosis_mag_g_fov,kurtosis_mag_grvs,kurtosis_mag_rp,mad_mag_bp,mad_mag_gccd,mad_mag_g_fov,mad_mag_grvs,mad_mag_rp,max_mag_bp,max_mag_gccd,max_mag_g_fov,max_mag_grvs,max_mag_rp,mean_flux_bp,mean_flux_g_fov,mean_flux_rp,mean_mag_bp,mean_mag_gccd,mean_mag_g_fov,mean_mag_grvs,mean_mag_rp,mean_obs_time_bp,mean_obs_time_gccd,mean_obs_time_g_fov,mean_obs_time_grvs,mean_obs_time_rp,median_flux_bp,median_flux_g_fov,median_flux_rp,median_mag_bp,median_mag_gccd,median_mag_g_fov,median_mag_grvs,median_mag_rp,min_mag_bp,min_mag_gccd,min_mag_g_fov,min_mag_grvs,min_mag_rp,num_selected_bp,num_selected_gccd,num_selected_g_fov,num_selected_grvs,num_selected_rp,outlier_median_bp,outlier_median_gccd,outlier_median_g_fov,outlier_median_grvs,outlier_median_rp,pearson_mag_bp_rp,pearson_mag_g_bp,pearson_mag_g_rp,range_mag_bp,range_mag_gccd,range_mag_g_fov,range_mag_grvs,range_mag_rp,skewness_flux_bp,skewness_flux_g_fov,skewness_flux_rp,skewness_mag_bp,skewness_mag_gccd,skewness_mag_g_fov,skewness_mag_grvs,skewness_mag_rp,solution_id,source_id,spearman_bp_rp,spearman_g_bp,spearman_g_rp,std_dev_flux_bp,std_dev_flux_g_fov,std_dev_flux_rp,std_dev_mag_bp,std_dev_mag_gccd,std_dev_mag_g_fov,std_dev_mag_grvs,std_dev_mag_rp,std_dev_over_rms_err_mag_bp,std_dev_over_rms_err_mag_gccd,std_dev_over_rms_err_mag_g_fov,std_dev_over_rms_err_mag_grvs,std_dev_over_rms_err_mag_rp,stetson_mag_bp,stetson_mag_bp_rp,stetson_mag_g_bp,stetson_mag_g_fov,stetson_mag_g_rp,stetson_mag_grvs,stetson_mag_rp,time_duration_bp,time_duration_gccd,time_duration_g_fov,time_duration_grvs,time_duration_rp,trimmed_range_mag_bp,trimmed_range_mag_gccd,trimmed_range_mag_g_fov,trimmed_range_mag_grvs,trimmed_range_mag_rp
+[2026-12-13T05:13:59Z] COLUMNS vari_unsupervised: latent_coordinates,latent_coordinates_error,model_name,solution_id,source_id,visualization_coordinate1,visualization_coordinate1_error,visualization_coordinate2,visualization_coordinate2_error
+[2026-12-13T05:13:59Z] COLUMNS vari_yso: amplitude_g,asymmetry_index_g,colour_label,correlation_gvs_g_rp,periodicity_asymmetry_class_g,periodicity_index_g,slope_gvs_g_rp,slope_gvs_g_rp_error,solution_id,source_id,timescale_g,timescale_method_g
+[2026-12-13T05:14:03Z] canary_rrlyrae_lmc0p1deg OK n=1 cols=n
+[2026-12-13T05:14:03Z] CANARY-C PASSED n=64
+[2026-12-13T05:14:03Z] INVENTORY DONE
+[2026-12-13T05:17:27Z] dr4_vari_summary OK n=197636
+[2026-12-13T05:18:10Z] dr4_classifier OK n=500000
+[2026-12-13T05:18:10Z] dr4_classifier duplicate source_id rows=53515 (kept in cache; dedup in match step)
+[2026-12-13T05:18:27Z] dr4_vari_rrlyrae OK n=2785
+[2026-12-13T05:18:38Z] dr4_vari_cepheid OK n=455
+[2026-12-13T05:18:47Z] dr4_vari_eclipsing_binary OK n=1134
+[2026-12-13T05:18:59Z] dr4_vari_short_timescale OK n=4324
+[2026-12-13T05:19:08Z] dr4_vari_long_period_variable OK n=17261
+[2026-12-13T05:19:22Z] dr4_vari_rotation_modulation OK n=96
+[2026-12-13T05:19:22Z] DONE cone queries fails=0
+[2026-12-13T05:20:16Z] dr4_classifier_vari_rrlyrae OK n=6459
+[2026-12-13T05:20:45Z] dr4_classifier_vari_cepheid OK n=1811
+[2026-12-13T05:21:53Z] dr4_classifier_vari_eclipsing_binary FAILED HTTP 408 '<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">\n<RESOURCE type="results">\n<INFO name="QUERY_STATUS" value="ERROR">\nJob timeout/aborted.\n</INFO>\n<INFO name="HttpErrorCode" value="4'
+[2026-12-13T05:23:00Z] dr4_classifier_vari_eclipsing_binary OK n=1753
+[2026-12-13T05:23:32Z] dr4_classifier_vari_short_timescale OK n=5453
+[2026-12-13T05:24:03Z] dr4_classifier_vari_long_period_variable OK n=32097
+[2026-12-13T05:24:23Z] dr4_classifier_vari_rotation_modulation OK n=71
+[2026-12-13T05:24:23Z] merged classifier unique sources=25099 from part rows=47644 classifiers=['Multiclass', 'MulticlassCv', 'Ovr', 'OvrCv']
+[2026-12-13T05:24:23Z] DONE02b
+
+### simbad_4657974805132033792.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.696328,-69.775572))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.696328,-69.775572,0.000556)) ORDER BY sep
+
+### simbad_4657976390067970048.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.425658,-69.788708))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.425658,-69.788708,0.000556)) ORDER BY sep
+
+### simbad_4657979345071167872.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.394884,-69.673023))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.394884,-69.673023,0.000556)) ORDER BY sep
+
+### simbad_4657981784613801856.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.702906,-69.663725))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.702906,-69.663725,0.000556)) ORDER BY sep
+
+### simbad_4657983395176296960.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.796042,-69.590845))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.796042,-69.590845,0.000556)) ORDER BY sep
+
+### simbad_4657984632017761536.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.501986,-69.646865))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.501986,-69.646865,0.000556)) ORDER BY sep
+
+### simbad_4657984670768846080.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.555787,-69.644860))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.555787,-69.644860,0.000556)) ORDER BY sep
+
+### simbad_4657984876927345024.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.609503,-69.638441))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.609503,-69.638441,0.000556)) ORDER BY sep
+
+### simbad_4657985461108273024.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.390177,-69.618560))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.390177,-69.618560,0.000556)) ORDER BY sep
+
+### simbad_4657985937750077312.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.452727,-69.577673))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.452727,-69.577673,0.000556)) ORDER BY sep
+
+### simbad_4657986491836209792.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.658371,-69.582511))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.658371,-69.582511,0.000556)) ORDER BY sep
+
+### simbad_4657986865436762368.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.571660,-69.549427))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.571660,-69.549427,0.000556)) ORDER BY sep
+
+### simbad_4657987110261060608.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.653824,-69.532840))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.653824,-69.532840,0.000556)) ORDER BY sep
+
+### simbad_4657987419548809472.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.595465,-69.498629))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.595465,-69.498629,0.000556)) ORDER BY sep
+
+### simbad_4657988622139218560.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.359459,-69.429982))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.359459,-69.429982,0.000556)) ORDER BY sep
+
+### simbad_4658078228053156992.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.755422,-69.479320))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.755422,-69.479320,0.000556)) ORDER BY sep
+
+### simbad_4658080568780246144.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.884657,-69.381589))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.884657,-69.381589,0.000556)) ORDER BY sep
+
+### simbad_4658080946700898560.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.833817,-69.363338))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.833817,-69.363338,0.000556)) ORDER BY sep
+
+### simbad_4658081320352173056.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.605066,-69.469827))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.605066,-69.469827,0.000556)) ORDER BY sep
+
+### simbad_4658081560952575232.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.730053,-69.458023))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.730053,-69.458023,0.000556)) ORDER BY sep
+
+### simbad_4658082527340264192.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.438872,-69.415721))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.438872,-69.415721,0.000556)) ORDER BY sep
+
+### simbad_4658082767766125696.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.513831,-69.385934))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.513831,-69.385934,0.000556)) ORDER BY sep
+
+### simbad_4658082973962655488.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.457516,-69.381346))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.457516,-69.381346,0.000556)) ORDER BY sep
+
+### simbad_4658083386332984448.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.768501,-69.378589))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.768501,-69.378589,0.000556)) ORDER BY sep
+
+### simbad_4658084004755970560.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.729666,-69.312859))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.729666,-69.312859,0.000556)) ORDER BY sep
+
+### simbad_4658090223923792640.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.709183,-69.279344))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.709183,-69.279344,0.000556)) ORDER BY sep
+
+### simbad_4658091014143347584.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.552341,-69.246985))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.552341,-69.246985,0.000556)) ORDER BY sep
+
+### simbad_4658092212448818432.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.788660,-69.195965))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.788660,-69.195965,0.000556)) ORDER BY sep
+
+### simbad_4658140148538152704.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.818357,-69.841815))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.818357,-69.841815,0.000556)) ORDER BY sep
+
+### simbad_4658140968834662656.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.120655,-69.817138))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.120655,-69.817138,0.000556)) ORDER BY sep
+
+### simbad_4658141106349285632.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.137194,-69.793471))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.137194,-69.793471,0.000556)) ORDER BY sep
+
+### simbad_4658164578323043456.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.158850,-69.781083))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.158850,-69.781083,0.000556)) ORDER BY sep
+
+### simbad_4658166811705743488.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.205191,-69.679853))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.205191,-69.679853,0.000556)) ORDER BY sep
+
+### simbad_4658167224021996928.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.140226,-69.638855))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.140226,-69.638855,0.000556)) ORDER BY sep
+
+### simbad_4658169148113284480.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.822864,-69.652773))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.822864,-69.652773,0.000556)) ORDER BY sep
+
+### simbad_4658170316344718208.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.591045,-69.602287))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.591045,-69.602287,0.000556)) ORDER BY sep
+
+### simbad_4658170522626523776.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.544160,-69.579904))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.544160,-69.579904,0.000556)) ORDER BY sep
+
+### simbad_4658171274108410880.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.809631,-69.572755))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.809631,-69.572755,0.000556)) ORDER BY sep
+
+### simbad_4658173099608481536.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.602127,-69.483141))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.602127,-69.483141,0.000556)) ORDER BY sep
+
+### simbad_4658173374487843328.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.238953,-69.590433))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.238953,-69.590433,0.000556)) ORDER BY sep
+
+### simbad_4658173958586181248.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.297662,-69.547998))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.297662,-69.547998,0.000556)) ORDER BY sep
+
+### simbad_4658174160359620608.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.227809,-69.505140))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.227809,-69.505140,0.000556)) ORDER BY sep
+
+### simbad_4658174164691857920.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.264460,-69.503736))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.264460,-69.503736,0.000556)) ORDER BY sep
+
+### simbad_4658174199051928832.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.172370,-69.521638))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.172370,-69.521638,0.000556)) ORDER BY sep
+
+### simbad_4658174645728433664.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.105000,-69.525007))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.105000,-69.525007,0.000556)) ORDER BY sep
+
+### simbad_4658174778830577152.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.964396,-69.508082))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.964396,-69.508082,0.000556)) ORDER BY sep
+
+### simbad_4658174783113512448.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.000849,-69.516331))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.000849,-69.516331,0.000556)) ORDER BY sep
+
+### simbad_4658174950605686272.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.956630,-69.501043))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.956630,-69.501043,0.000556)) ORDER BY sep
+
+### simbad_4658174955034991104.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.957191,-69.501308))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.957191,-69.501308,0.000556)) ORDER BY sep
+
+### simbad_4658175229912679936.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.058779,-69.463182))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.058779,-69.463182,0.000556)) ORDER BY sep
+
+### simbad_4658176295066088576.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.343587,-69.430135))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.343587,-69.430135,0.000556)) ORDER BY sep
+
+### simbad_4658176634270363520.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.207728,-69.396341))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.207728,-69.396341,0.000556)) ORDER BY sep
+
+### simbad_4658176673024097408.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.126815,-69.456267))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.126815,-69.456267,0.000556)) ORDER BY sep
+
+### simbad_4658177428938594688.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.105138,-69.383004))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.105138,-69.383004,0.000556)) ORDER BY sep
+
+### simbad_4658177974262965504.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.872840,-69.475583))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.872840,-69.475583,0.000556)) ORDER BY sep
+
+### simbad_4658178043010887296.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.809390,-69.478419))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.809390,-69.478419,0.000556)) ORDER BY sep
+
+### simbad_4658179318596903424.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.656026,-69.407185))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.656026,-69.407185,0.000556)) ORDER BY sep
+
+### simbad_4658179318654637440.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.656243,-69.407210))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.656243,-69.407210,0.000556)) ORDER BY sep
+
+### simbad_4658179318654677376.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.657322,-69.407396))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.657322,-69.407396,0.000556)) ORDER BY sep
+
+### simbad_4658274593873842688.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',79.938139,-69.310100))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',79.938139,-69.310100,0.000556)) ORDER BY sep
+
+### simbad_canary.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.699108,-69.771703))*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.699108,-69.771703,0.000556)) ORDER BY sep
+
+### simbad_query_log.txt
+[2026-12-13T05:26:26Z] simbad_canary FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:28Z] simbad_canary FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:30Z] SIMBAD CANARY FAILED object=OGLE LMC-SC5  43146 type=RR* n=None
+[2026-12-13T05:26:35Z] simbad_4658092212448818432 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:37Z] simbad_4658092212448818432 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:39Z] simbad_4658091014143347584 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:41Z] simbad_4658091014143347584 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:43Z] simbad_4658081320352173056 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:45Z] simbad_4658081320352173056 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:49Z] simbad_4657986865436762368 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:55Z] simbad_4657986865436762368 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:01Z] simbad_4657983395176296960 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:03Z] simbad_4657983395176296960 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:05Z] simbad_4658164578323043456 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:07Z] simbad_4658164578323043456 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:09Z] simbad_4658178043010887296 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:12Z] simbad_4658178043010887296 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:14Z] simbad_4658078228053156992 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:16Z] simbad_4658078228053156992 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:18Z] simbad_4658174199051928832 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:20Z] simbad_4658174199051928832 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:22Z] simbad_4658141106349285632 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:26Z] simbad_4658141106349285632 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:30Z] simbad_4658140968834662656 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:32Z] simbad_4658140968834662656 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:44Z] simbad_4658171274108410880 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:46Z] simbad_4658171274108410880 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:48Z] simbad_4658177974262965504 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:51Z] simbad_4658177974262965504 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:53Z] simbad_4658175229912679936 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:55Z] simbad_4658175229912679936 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:01Z] simbad_4657984876927345024 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:04Z] simbad_4657984876927345024 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:06Z] simbad_4657988622139218560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:08Z] simbad_4657988622139218560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:12Z] simbad_4658083386332984448 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:14Z] simbad_4658083386332984448 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:16Z] simbad_4658174645728433664 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:18Z] simbad_4658174645728433664 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:20Z] simbad_4658176673024097408 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:22Z] simbad_4658176673024097408 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:25Z] simbad_4658174778830577152 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:27Z] simbad_4658174778830577152 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:29Z] simbad_4657984632017761536 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:31Z] simbad_4657984632017761536 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:33Z] simbad_4657974805132033792 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:35Z] simbad_4657974805132033792 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:37Z] simbad_4658140148538152704 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:39Z] simbad_4658140148538152704 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:45Z] simbad_4657985937750077312 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:48Z] simbad_4657985937750077312 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:50Z] simbad_4658081560952575232 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:52Z] simbad_4658081560952575232 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:54Z] simbad_4658170316344718208 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:56Z] simbad_4658170316344718208 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:58Z] simbad_4658274593873842688 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:00Z] simbad_4658274593873842688 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:02Z] simbad_4658176634270363520 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:04Z] simbad_4658176634270363520 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:06Z] simbad_4658176295066088576 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:09Z] simbad_4658176295066088576 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:11Z] simbad_4658080568780246144 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:13Z] simbad_4658080568780246144 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:16Z] simbad_4658082527340264192 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:18Z] simbad_4658082527340264192 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:20Z] simbad_4657984670768846080 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:22Z] simbad_4657984670768846080 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:25Z] simbad_4657976390067970048 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:27Z] simbad_4657976390067970048 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:29Z] simbad_4657985461108273024 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:31Z] simbad_4657985461108273024 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:33Z] simbad_4658090223923792640 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:35Z] simbad_4658090223923792640 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:37Z] simbad_4658173099608481536 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:39Z] simbad_4658173099608481536 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:42Z] simbad_4658166811705743488 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:44Z] simbad_4658166811705743488 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:51Z] simbad_4658177428938594688 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:53Z] simbad_4658177428938594688 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:55Z] simbad_4657987110261060608 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:57Z] simbad_4657987110261060608 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:59Z] simbad_4658082767766125696 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:01Z] simbad_4658082767766125696 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:03Z] simbad_4658080946700898560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:06Z] simbad_4658080946700898560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:08Z] simbad_4658174160359620608 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:10Z] simbad_4658174160359620608 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:12Z] simbad_4658174783113512448 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:14Z] simbad_4658174783113512448 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:16Z] simbad_4658174164691857920 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:19Z] simbad_4658174164691857920 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:21Z] simbad_4658084004755970560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:23Z] simbad_4658084004755970560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:29Z] simbad_4657986491836209792 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:31Z] simbad_4657986491836209792 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:33Z] simbad_4658170522626523776 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:35Z] simbad_4658170522626523776 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:38Z] simbad_4658082973962655488 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:40Z] simbad_4658082973962655488 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:42Z] simbad_4658167224021996928 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:44Z] simbad_4658167224021996928 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:46Z] simbad_4657987419548809472 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:48Z] simbad_4657987419548809472 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:50Z] simbad_4657981784613801856 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:52Z] simbad_4657981784613801856 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:55Z] simbad_4658174950605686272 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:57Z] simbad_4658174950605686272 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:59Z] simbad_4658173958586181248 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:01Z] simbad_4658173958586181248 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:03Z] simbad_4658174955034991104 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:05Z] simbad_4658174955034991104 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:07Z] simbad_4658173374487843328 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:09Z] simbad_4658173374487843328 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:11Z] simbad_4658169148113284480 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:14Z] simbad_4658169148113284480 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:16Z] simbad_4657979345071167872 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:18Z] simbad_4657979345071167872 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:20Z] simbad_4658179318654637440 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:22Z] simbad_4658179318654637440 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:24Z] simbad_4658179318654677376 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:26Z] simbad_4658179318654677376 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:28Z] simbad_4658179318596903424 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:30Z] simbad_4658179318596903424 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:32:13Z] simbad_canary OK n=1
+[2026-12-13T05:32:13Z] SIMBAD CANARY PASSED object=OGLE LMC-SC5  43146 type=RR* n=1
+[2026-12-13T05:32:13Z] simbad_4658092212448818432 OK n=0
+[2026-12-13T05:32:13Z] simbad_4658091014143347584 OK n=0
+[2026-12-13T05:32:14Z] simbad_4658081320352173056 OK n=0
+[2026-12-13T05:32:15Z] simbad_4657986865436762368 OK n=0
+[2026-12-13T05:32:16Z] simbad_4657983395176296960 OK n=0
+[2026-12-13T05:32:16Z] simbad_4658164578323043456 OK n=0
+[2026-12-13T05:32:16Z] simbad_4658178043010887296 OK n=0
+[2026-12-13T05:32:16Z] simbad_4658078228053156992 OK n=0
+[2026-12-13T05:32:16Z] simbad_4658174199051928832 OK n=0
+[2026-12-13T05:32:16Z] simbad_4658141106349285632 OK n=0
+[2026-12-13T05:32:20Z] simbad_4658140968834662656 OK n=0
+[2026-12-13T05:32:20Z] simbad_4658171274108410880 OK n=0
+[2026-12-13T05:32:21Z] simbad_4658177974262965504 OK n=0
+[2026-12-13T05:32:21Z] simbad_4658175229912679936 OK n=0
+[2026-12-13T05:32:21Z] simbad_4657984876927345024 OK n=0
+[2026-12-13T05:32:26Z] simbad_4657988622139218560 OK n=0
+[2026-12-13T05:32:27Z] simbad_4658083386332984448 OK n=0
+[2026-12-13T05:32:28Z] simbad_4658174645728433664 OK n=0
+[2026-12-13T05:32:33Z] simbad_4658176673024097408 OK n=0
+[2026-12-13T05:32:33Z] simbad_4658174778830577152 OK n=0
+[2026-12-13T05:32:33Z] simbad_4657984632017761536 OK n=0
+[2026-12-13T05:32:37Z] simbad_4657974805132033792 OK n=1
+[2026-12-13T05:32:37Z] simbad_4658140148538152704 OK n=0
+[2026-12-13T05:32:37Z] simbad_4657985937750077312 OK n=0
+[2026-12-13T05:32:47Z] simbad_4658081560952575232 OK n=0
+[2026-12-13T05:32:47Z] simbad_4658170316344718208 OK n=0
+[2026-12-13T05:32:48Z] simbad_4658274593873842688 OK n=0
+[2026-12-13T05:32:53Z] simbad_4658176634270363520 OK n=0
+[2026-12-13T05:32:53Z] simbad_4658176295066088576 OK n=0
+[2026-12-13T05:32:53Z] simbad_4658080568780246144 OK n=0
+[2026-12-13T05:32:53Z] simbad_4658082527340264192 OK n=0
+[2026-12-13T05:32:53Z] simbad_4657984670768846080 OK n=0
+[2026-12-13T05:32:53Z] simbad_4657976390067970048 OK n=0
+[2026-12-13T05:32:53Z] simbad_4657985461108273024 OK n=0
+[2026-12-13T05:32:54Z] simbad_4658090223923792640 OK n=0
+[2026-12-13T05:32:54Z] simbad_4658173099608481536 OK n=0
+[2026-12-13T05:32:54Z] simbad_4658166811705743488 OK n=0
+[2026-12-13T05:32:54Z] simbad_4658177428938594688 OK n=0
+[2026-12-13T05:32:54Z] simbad_4657987110261060608 OK n=0
+[2026-12-13T05:32:55Z] simbad_4658082767766125696 OK n=0
+[2026-12-13T05:32:55Z] simbad_4658080946700898560 OK n=0
+[2026-12-13T05:32:59Z] simbad_4658174160359620608 OK n=0
+[2026-12-13T05:32:59Z] simbad_4658174783113512448 OK n=0
+[2026-12-13T05:32:59Z] simbad_4658174164691857920 OK n=0
+[2026-12-13T05:32:59Z] simbad_4658084004755970560 OK n=0
+[2026-12-13T05:32:59Z] simbad_4657986491836209792 OK n=0
+[2026-12-13T05:32:59Z] simbad_4658170522626523776 OK n=0
+[2026-12-13T05:33:00Z] simbad_4658082973962655488 OK n=0
+[2026-12-13T05:33:00Z] simbad_4658167224021996928 OK n=0
+[2026-12-13T05:33:00Z] simbad_4657987419548809472 OK n=0
+[2026-12-13T05:33:00Z] simbad_4657981784613801856 OK n=0
+[2026-12-13T05:33:00Z] simbad_4658174950605686272 OK n=2
+[2026-12-13T05:33:00Z] simbad_4658173958586181248 OK n=0
+[2026-12-13T05:33:00Z] simbad_4658174955034991104 OK n=2
+[2026-12-13T05:33:01Z] simbad_4658173374487843328 OK n=0
+[2026-12-13T05:33:02Z] simbad_4658169148113284480 OK n=0
+[2026-12-13T05:33:02Z] simbad_4657979345071167872 OK n=1
+[2026-12-13T05:33:02Z] simbad_4658179318654637440 OK n=1
+[2026-12-13T05:33:02Z] simbad_4658179318654677376 OK n=1
+[2026-12-13T05:33:03Z] simbad_4658179318596903424 OK n=1
+
+### tap_schema_columns_gaia_source.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.gaia_source' ORDER BY column_name
+
+### tap_schema_columns_vari_agn.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_agn' ORDER BY column_name
+
+### tap_schema_columns_vari_cepheid.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_cepheid' ORDER BY column_name
+
+### tap_schema_columns_vari_classifier_feature.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_classifier_feature' ORDER BY column_name
+
+### tap_schema_columns_vari_classifier_result.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_classifier_result' ORDER BY column_name
+
+### tap_schema_columns_vari_compact_companion.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_compact_companion' ORDER BY column_name
+
+### tap_schema_columns_vari_eclipsing_binary.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_eclipsing_binary' ORDER BY column_name
+
+### tap_schema_columns_vari_flaring_star.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_flaring_star' ORDER BY column_name
+
+### tap_schema_columns_vari_gvd_classifier_feature.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_gvd_classifier_feature' ORDER BY column_name
+
+### tap_schema_columns_vari_long_period_variable.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_long_period_variable' ORDER BY column_name
+
+### tap_schema_columns_vari_microlensing.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_microlensing' ORDER BY column_name
+
+### tap_schema_columns_vari_planetary_transit.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_planetary_transit' ORDER BY column_name
+
+### tap_schema_columns_vari_pms_oscillator.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_pms_oscillator' ORDER BY column_name
+
+### tap_schema_columns_vari_rad_vel_statistics.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_rad_vel_statistics' ORDER BY column_name
+
+### tap_schema_columns_vari_rotation_modulation.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_rotation_modulation' ORDER BY column_name
+
+### tap_schema_columns_vari_rrlyrae.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_rrlyrae' ORDER BY column_name
+
+### tap_schema_columns_vari_short_timescale.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_short_timescale' ORDER BY column_name
+
+### tap_schema_columns_vari_summary.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_summary' ORDER BY column_name
+
+### tap_schema_columns_vari_unsupervised.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_unsupervised' ORDER BY column_name
+
+### tap_schema_columns_vari_yso.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_yso' ORDER BY column_name
+
+### tap_schema_tables_gaiadr4.adql.txt
+SELECT table_name, schema_name FROM TAP_SCHEMA.tables WHERE schema_name='gaiadr4' ORDER BY table_name
+

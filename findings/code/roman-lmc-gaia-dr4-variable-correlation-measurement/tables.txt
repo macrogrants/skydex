@@ -1,0 +1,780 @@
+### tap_schema_inventory_summary
+gaiadr4 tables total=120; vari tables present (01_tap_inventory, cached raw/tap_schema_tables_gaiadr4.csv):
+gaiadr4.vari_agn,gaiadr4
+gaiadr4.vari_cepheid,gaiadr4
+gaiadr4.vari_classifier_feature,gaiadr4
+gaiadr4.vari_classifier_result,gaiadr4
+gaiadr4.vari_compact_companion,gaiadr4
+gaiadr4.vari_eclipsing_binary,gaiadr4
+gaiadr4.vari_flaring_star,gaiadr4
+gaiadr4.vari_gvd_classifier_feature,gaiadr4
+gaiadr4.vari_long_period_variable,gaiadr4
+gaiadr4.vari_microlensing,gaiadr4
+gaiadr4.vari_planetary_transit,gaiadr4
+gaiadr4.vari_pms_oscillator,gaiadr4
+gaiadr4.vari_rad_vel_statistics,gaiadr4
+gaiadr4.vari_rotation_modulation,gaiadr4
+gaiadr4.vari_rrlyrae,gaiadr4
+gaiadr4.vari_short_timescale,gaiadr4
+gaiadr4.vari_summary,gaiadr4
+gaiadr4.vari_unsupervised,gaiadr4
+gaiadr4.vari_yso,gaiadr4
+
+### counts_by_table
+table,n_cone,n_pmok,n_hull,n_hull_pmok,n_matched03
+rrlyrae,2785,2785,669,669,522
+cepheid,455,455,125,125,89
+eclipsing_binary,1134,1134,272,272,204
+short_timescale,4324,4323,1521,1521,1127
+long_period_variable,17261,17261,4992,4992,3029
+rotation_modulation,96,88,28,26,14
+
+### summary_flag_counts (vari_summary in_vari_* flags, cone+hull)
+flag,n_cone,n_hull_pmok
+in_vari_rrlyrae,491,146
+in_vari_cepheid,78,24
+in_vari_eclipsing_binary,207,60
+in_vari_short_timescale,777,294
+in_vari_long_period_variable,2984,973
+in_vari_rotation_modulation,23,5
+in_vari_agn,0,0
+in_vari_microlensing,0,0
+
+### recovery_summary
+label,n_table_cone,n_footprint_pmok,n_matched03,n_matched_parentS,n_matched_parentP,n_inbox,frac_inbox_of_matched,wilson_lo,wilson_hi,frac_inbox_of_footprint,wilson2_lo,wilson2_hi,med_roman_f158,frac_bothsat_le02,med_sep_as
+RR_HBbox,2785,669,522,283,282,288,0.5517241379310345,0.5088381925611983,0.5938543568526166,0.4304932735426009,0.3934748490184915,0.46830536863541616,19.59526252746582,0.5574712643678161,0.02098355599851987
+CEP_strip_parentPcontext,455,125,89,22,0,81,0.9101123595505618,0.8325390823024856,0.9537475710916126,0.648,0.561002553833944,0.7261720894933159,15.962589263916016,0.0,0.028973124024151444
+
+### cep_tier_split
+n_matched,n_strip,n_strip_parentP,n_strip_parentS_notP,n_strip_not_parentS
+89,81,0,22,59
+
+### recovery_strata
+label,stratum,lo,hi,n,n_matched,n_inbox
+RR_HBbox,G,0.0,18.0,0,0,0
+RR_HBbox,G,18.0,19.0,16,13,5
+RR_HBbox,G,19.0,20.0,648,508,282
+RR_HBbox,G,20.0,99.0,5,1,1
+RR_HBbox,period_d,0.0,0.3,43,35,16
+RR_HBbox,period_d,0.3,0.45,130,110,57
+RR_HBbox,period_d,0.45,0.6,327,245,143
+RR_HBbox,period_d,0.6,0.9,169,132,72
+RR_HBbox,period_d,0.9,1000000000.0,0,0,0
+CEP_strip_parentPcontext,G,0.0,18.0,122,87,79
+CEP_strip_parentPcontext,G,18.0,19.0,3,2,2
+CEP_strip_parentPcontext,G,19.0,20.0,0,0,0
+CEP_strip_parentPcontext,G,20.0,99.0,0,0,0
+CEP_strip_parentPcontext,period_d,0.0,1.0,12,8,8
+CEP_strip_parentPcontext,period_d,1.0,3.0,50,32,31
+CEP_strip_parentPcontext,period_d,3.0,10.0,52,42,36
+CEP_strip_parentPcontext,period_d,10.0,1000000000.0,9,5,4
+
+### classifier_counts_hull_pmok
+classifier,n
+(missing),59155
+LPV,4982
+RR,660
+ECL,276
+CEP,126
+ELL,54
+S,35
+SOLARLIKE,5
+BE|GCAS,4
+HB,4
+RCB,1
+SYST,1
+
+### controls_shifted
+control,n_pmok,n_matched03,frac_matched,n_matched_hull,n_in_anybox,n_candidate_analogue
+shiftRA+10,216617,8703,0.04017690208986368,7660,6110,5083
+shiftDec+10,216617,8645,0.039909148404788174,7600,6062,5057
+
+### unknown_tier_counts
+tier
+T1_RR_CEP                2
+T2_ECL                  11
+T3_SHORT               432
+T4_ROT                  11
+T5_MATCHED_OUTSIDE     129
+T6_UNMATCHED_NEAR      225
+T7_LPV                 191
+T8_N4FAIL_OR_REST     1381
+N4 pass=1000 final N1-N5 candidates=53 (see final_candidates_53)
+
+### final_candidates_passing_N1_N5 (catalogue-level, unconfirmed; not pixel-checked)
+rank,tier,source_id,dr4_tables,classifier,classifier_prob,period_d,phot_g_mean_mag,ra_prop,dec_prop,cand_subcase,roman_m_f158,roman_parentP,dist_nearest_valid_as,gate_N5
+1,T1_RR_CEP,4658092212448818432,rrlyrae,RR,0.9971389,0.5315031684406323,20.190456,80.78866014558925,-69.19596467006349,no_roman_03as,,False,63.89130246480584,pass N5 (no SIMBAD<2as)
+3,T2_ECL,4658091014143347584,eclipsing_binary,ELL,0.99614954,87.78067753591505,17.671095,80.55234069240629,-69.24698476610254,matched_outside_boxes,19.19307,True,0.0152642428427103,pass N5 (no SIMBAD<2as)
+4,T2_ECL,4658081320352173056,eclipsing_binary,ELL,0.99496984,181.16980102932635,18.927574,80.60506615574441,-69.46982665685081,matched_outside_boxes,18.20054,True,0.0204110880558493,pass N5 (no SIMBAD<2as)
+5,T2_ECL,4657986865436762368,eclipsing_binary,ELL,0.99283195,183.86733153659824,18.473146,80.57166009971542,-69.54942673846678,matched_outside_boxes,17.64508,False,0.0114418854508071,pass N5 (no SIMBAD<2as)
+6,T2_ECL,4657983395176296960,eclipsing_binary,ECL,0.99280906,1.8251717136248875,18.188349,80.79604187426042,-69.59084547967431,no_roman_03as,,False,231.62530085491943,pass N5 (no SIMBAD<2as)
+7,T2_ECL,4658164578323043456,eclipsing_binary,ECL,0.9906149,1.1809176770291714,18.493105,80.15885038118661,-69.78108256881377,no_roman_03as,,False,87.0851001903773,pass N5 (no SIMBAD<2as)
+8,T2_ECL,4658178043010887296,eclipsing_binary,ELL,0.99042964,35.724129510615846,17.31823,79.80939001964855,-69.47841872282358,matched_outside_boxes,18.930569,True,0.0079505691242952,pass N5 (no SIMBAD<2as)
+9,T2_ECL,4658078228053156992,eclipsing_binary,ECL,0.038193524,1.2366836409522497,18.197935,80.75542208519609,-69.47931988273444,no_roman_03as,,False,96.32568258361336,pass N5 (no SIMBAD<2as)
+10,T2_ECL,4658174199051928832,eclipsing_binary,ECL,0.003536284,2.595055545558297,17.814571,80.17236973935114,-69.52163818777659,matched_outside_boxes,19.598028,True,0.0219570294385563,pass N5 (no SIMBAD<2as)
+11,T2_ECL,4658141106349285632,eclipsing_binary,ECL,0.002321422,191.20992027684545,18.311152,80.13719385721966,-69.79347117303357,no_roman_03as,,False,73.53581332927165,pass N5 (no SIMBAD<2as)
+12,T2_ECL,4658140968834662656,eclipsing_binary,ECL,0.0013676286,181.8940461297839,18.696154,80.12065537308983,-69.8171382612815,no_roman_03as,,False,71.51625249329533,pass N5 (no SIMBAD<2as)
+13,T2_ECL,4658171274108410880,eclipsing_binary,ECL,0.00014317036,92.76535379139824,16.764013,79.80963149891139,-69.5727552553843,no_roman_03as,,False,27.74703215445267,pass N5 (no SIMBAD<2as)
+14,T3_SHORT,4658177974262965504,short_timescale,LPV,0.9919613,0.0182648287292579,17.045418,79.87283961000823,-69.47558259793715,no_roman_03as,,False,3.929494805060741,pass N5 (no SIMBAD<2as)
+15,T3_SHORT,4658175229912679936,short_timescale,S,0.990816,0.0833590441107904,17.508038,80.05877893141947,-69.46318156758115,matched_outside_boxes,16.453598,False,0.0943580408817348,pass N5 (no SIMBAD<2as)
+16,T3_SHORT,4657984876927345024,short_timescale,ECL,0.9870635,0.0764370899093807,19.040071,80.60950258889335,-69.63844093323847,no_roman_03as,,False,51.64948143159658,pass N5 (no SIMBAD<2as)
+17,T3_SHORT,4657988622139218560,short_timescale,ECL,0.98429906,0.0243034872756302,17.569464,80.3594586655316,-69.4299817843151,no_roman_03as,,False,25.042886183843308,pass N5 (no SIMBAD<2as)
+18,T3_SHORT,4658083386332984448,short_timescale,S,0.98143965,0.0832135745190806,17.748598,80.76850104572607,-69.37858887059295,matched_outside_boxes,17.0125,False,0.0224395231051714,pass N5 (no SIMBAD<2as)
+19,T3_SHORT,4658174645728433664,short_timescale,ECL,0.9813272,0.0148569388281367,18.9543,80.10499984176205,-69.52500692013706,no_roman_03as,,False,4.070499672241483,pass N5 (no SIMBAD<2as)
+20,T3_SHORT,4658176673024097408,short_timescale+long_period_variable,LPV,0.97782683,0.0184303532191424,17.059761,80.12681523032582,-69.45626723595544,matched_outside_boxes,15.838707,False,0.1165615943156391,pass N5 (no SIMBAD<2as)
+21,T3_SHORT,4658174778830577152,short_timescale,ECL,0.9771776,0.0147155921484358,18.295101,79.96439606940524,-69.50808161083644,matched_outside_boxes,19.852463,True,0.060573006357994,pass N5 (no SIMBAD<2as)
+22,T3_SHORT,4657984632017761536,short_timescale,ECL,0.97268736,0.0726582173051499,18.037346,80.50198607085348,-69.64686544029011,matched_outside_boxes,,False,0.1208141161233579,pass N5 (no SIMBAD<2as)
+24,T3_SHORT,4658140148538152704,short_timescale,S,0.9543181,0.0833577518998386,17.35682,79.81835747816768,-69.84181469886296,matched_outside_boxes,16.660799,False,0.015402375330674,pass N5 (no SIMBAD<2as)
+25,T3_SHORT,4657985937750077312,short_timescale,ECL,0.9195269,0.0148305314877238,16.638285,80.45272664814857,-69.57767274998906,matched_outside_boxes,17.931694,False,0.0167544789844834,pass N5 (no SIMBAD<2as)
+26,T3_SHORT,4658081560952575232,short_timescale,ECL,0.9108964,0.0559528802572418,18.047544,80.73005289750925,-69.45802342641583,no_roman_03as,,False,59.00865434105655,pass N5 (no SIMBAD<2as)
+27,T3_SHORT,4658170316344718208,short_timescale,S,0.90799266,0.0243323465272774,17.76427,79.59104467159159,-69.60228681591862,matched_outside_boxes,16.948212,False,0.0606769212285174,pass N5 (no SIMBAD<2as)
+28,T3_SHORT,4658274593873842688,short_timescale+long_period_variable,LPV,0.90163666,0.0250812300273637,17.225636,79.93813946001687,-69.31010002225376,matched_outside_boxes,15.953819,False,0.0124454732195538,pass N5 (no SIMBAD<2as)
+29,T3_SHORT,4658176634270363520,short_timescale+long_period_variable,LPV,0.89658093,0.0254650204705954,16.800531,80.20772794076768,-69.39634115170767,no_roman_03as,,False,11.0938230142504,pass N5 (no SIMBAD<2as)
+30,T3_SHORT,4658176295066088576,short_timescale,S,0.8661414,0.083138050379989,18.58545,80.34358698261842,-69.43013546690608,no_roman_03as,,False,40.73451623505367,pass N5 (no SIMBAD<2as)
+31,T3_SHORT,4658080568780246144,short_timescale,S,0.85785204,0.0240974133227044,17.76527,80.88465712687821,-69.38158869492887,no_roman_03as,,False,143.49629338690673,pass N5 (no SIMBAD<2as)
+32,T3_SHORT,4658082527340264192,short_timescale,S,0.82346433,0.0833629740036084,17.224552,80.43887176225233,-69.41572123647248,no_roman_03as,,False,31.5174423500517,pass N5 (no SIMBAD<2as)
+33,T3_SHORT,4657984670768846080,short_timescale,ECL,0.8200494,0.037036573941719,17.558447,80.55578655275396,-69.64485978302369,matched_outside_boxes,18.887535,True,0.0299044785097312,pass N5 (no SIMBAD<2as)
+34,T3_SHORT,4657976390067970048,short_timescale,S,0.81675595,0.0832149283030559,17.163712,80.42565762778048,-69.78870783482593,matched_outside_boxes,15.726415,False,0.0873194141762849,pass N5 (no SIMBAD<2as)
+35,T3_SHORT,4657985461108273024,short_timescale,S,0.7606991,0.0251897151349403,17.502337,80.39017700409391,-69.61856035347192,matched_outside_boxes,16.355675,False,0.0694949150344431,pass N5 (no SIMBAD<2as)
+36,T3_SHORT,4658090223923792640,short_timescale,ECL,0.7265636,0.0147155904963008,18.694902,80.70918301999015,-69.27934370870845,no_roman_03as,,False,73.4864319040233,pass N5 (no SIMBAD<2as)
+37,T3_SHORT,4658173099608481536,short_timescale,ECL,0.7148919,0.08343534889561,17.886772,79.60212721060488,-69.48314122970473,no_roman_03as,,False,44.50360225258697,pass N5 (no SIMBAD<2as)
+38,T3_SHORT,4658166811705743488,short_timescale+long_period_variable,LPV,0.7097689,0.0803432388306856,16.673426,80.2051908607251,-69.67985289880946,no_roman_03as,,False,106.6585699482359,pass N5 (no SIMBAD<2as)
+39,T3_SHORT,4658177428938594688,short_timescale,ECL,0.68646705,0.0832140103666745,18.857,80.10513837524445,-69.38300446319849,no_roman_03as,,False,1.8833620526716528,pass N5 (no SIMBAD<2as)
+40,T3_SHORT,4657987110261060608,short_timescale,S,0.679273,0.0147223723291466,18.082224,80.65382400134473,-69.53283950779168,matched_outside_boxes,17.078083,False,0.0366096142409687,pass N5 (no SIMBAD<2as)
+41,T3_SHORT,4658082767766125696,short_timescale,S,0.6675306,0.0834346518103012,17.990261,80.51383097847705,-69.38593365890868,matched_outside_boxes,17.272102,False,0.0268381337435901,pass N5 (no SIMBAD<2as)
+42,T3_SHORT,4658080946700898560,short_timescale+long_period_variable,LPV,0.6651554,0.018262127402972,16.90113,80.83381710333778,-69.36333834240976,no_roman_03as,,False,75.06660262635498,pass N5 (no SIMBAD<2as)
+43,T3_SHORT,4658174160359620608,short_timescale,ECL,0.6575569,0.0252087062276593,17.742716,80.22780943751559,-69.50514041598885,matched_outside_boxes,16.772629,False,0.019574607394713,pass N5 (no SIMBAD<2as)
+44,T3_SHORT,4658174783113512448,short_timescale,S,0.6532723,0.014700597795,17.66613,80.0008494896345,-69.51633074142575,no_roman_03as,,False,10.822770760578711,pass N5 (no SIMBAD<2as)
+45,T3_SHORT,4658174164691857920,short_timescale,ECL,0.65062535,0.0244782346955707,16.93386,80.26445990353051,-69.50373579734575,no_roman_03as,,False,29.685791423868483,pass N5 (no SIMBAD<2as)
+46,T3_SHORT,4658084004755970560,short_timescale,S,0.633605,0.0834346982822928,16.270733,80.72966639750659,-69.31285887863662,no_roman_03as,,False,16.8951540364656,pass N5 (no SIMBAD<2as)
+47,T3_SHORT,4657986491836209792,short_timescale+long_period_variable,LPV,0.6317946,0.025081071647876,16.67618,80.65837053161721,-69.58251143855415,no_roman_03as,,False,65.53957356700847,pass N5 (no SIMBAD<2as)
+48,T3_SHORT,4658170522626523776,short_timescale,S,0.63174355,0.0146550601226211,18.08982,79.54416041879283,-69.57990444085672,matched_outside_boxes,17.141605,False,0.0344179322640302,pass N5 (no SIMBAD<2as)
+49,T3_SHORT,4658082973962655488,short_timescale+long_period_variable,LPV,0.5999982,0.017865978445565,17.1751,80.45751614495917,-69.38134642323864,no_roman_03as,,False,44.78587123712765,pass N5 (no SIMBAD<2as)
+50,T3_SHORT,4658167224021996928,short_timescale,ECL,0.55387694,0.0520648614122422,18.190104,80.14022586724963,-69.63885512286654,no_roman_03as,,False,17.268233060517026,pass N5 (no SIMBAD<2as)
+51,T3_SHORT,4657987419548809472,short_timescale,S,0.5476968,0.0255747224837638,18.115507,80.5954653119231,-69.49862881099068,matched_outside_boxes,17.358475,False,0.0398722466952443,pass N5 (no SIMBAD<2as)
+52,T3_SHORT,4657981784613801856,short_timescale,ECL,0.5431403,0.0358233561328966,18.469223,80.70290648094887,-69.66372525694814,no_roman_03as,,False,189.2161930443555,pass N5 (no SIMBAD<2as)
+54,T3_SHORT,4658173958586181248,short_timescale,,,0.0834348177819373,13.266737,80.29766210543401,-69.5479980238997,no_roman_03as,,False,25.54284155960921,pass N5 (no SIMBAD<2as)
+56,T3_SHORT,4658173374487843328,short_timescale,,,0.0148079007254258,13.887719,80.23895268369176,-69.59043297419333,no_roman_03as,,False,86.00153470701571,pass N5 (no SIMBAD<2as)
+57,T3_SHORT,4658169148113284480,short_timescale,,,0.0231314843428959,14.053942,79.82286379984629,-69.65277264870952,no_roman_03as,,False,84.4492265065275,pass N5 (no SIMBAD<2as)
+
+
+### unknowns_rank1_30
+rank,tier,source_id,dr4_tables,classifier,classifier_prob,period_d,phot_g_mean_mag,ra_prop,dec_prop,cand_subcase,roman_m_f158,roman_parentP,dist_nearest_valid_as,gate_N5
+1,T1_RR_CEP,4658092212448818432,rrlyrae,RR,0.9971389,0.5315031684406323,20.190456,80.78866014558925,-69.19596467006349,no_roman_03as,,False,63.89130246480584,pass N5 (no SIMBAD<2as)
+2,T1_RR_CEP,4658169663607991296,rrlyrae,RR,0.6234246,0.3479058694207613,19.676136,79.81129105514735,-69.62034751021433,matched_outside_boxes,18.744751,False,78.31039878741421,
+3,T2_ECL,4658091014143347584,eclipsing_binary,ELL,0.99614954,87.78067753591505,17.671095,80.55234069240629,-69.24698476610254,matched_outside_boxes,19.19307,True,0.0152642428427103,pass N5 (no SIMBAD<2as)
+4,T2_ECL,4658081320352173056,eclipsing_binary,ELL,0.99496984,181.16980102932635,18.927574,80.60506615574441,-69.46982665685081,matched_outside_boxes,18.20054,True,0.0204110880558493,pass N5 (no SIMBAD<2as)
+5,T2_ECL,4657986865436762368,eclipsing_binary,ELL,0.99283195,183.86733153659824,18.473146,80.57166009971542,-69.54942673846678,matched_outside_boxes,17.64508,False,0.0114418854508071,pass N5 (no SIMBAD<2as)
+6,T2_ECL,4657983395176296960,eclipsing_binary,ECL,0.99280906,1.8251717136248875,18.188349,80.79604187426042,-69.59084547967431,no_roman_03as,,False,231.62530085491943,pass N5 (no SIMBAD<2as)
+7,T2_ECL,4658164578323043456,eclipsing_binary,ECL,0.9906149,1.1809176770291714,18.493105,80.15885038118661,-69.78108256881377,no_roman_03as,,False,87.0851001903773,pass N5 (no SIMBAD<2as)
+8,T2_ECL,4658178043010887296,eclipsing_binary,ELL,0.99042964,35.724129510615846,17.31823,79.80939001964855,-69.47841872282358,matched_outside_boxes,18.930569,True,0.0079505691242952,pass N5 (no SIMBAD<2as)
+9,T2_ECL,4658078228053156992,eclipsing_binary,ECL,0.038193524,1.2366836409522497,18.197935,80.75542208519609,-69.47931988273444,no_roman_03as,,False,96.32568258361336,pass N5 (no SIMBAD<2as)
+10,T2_ECL,4658174199051928832,eclipsing_binary,ECL,0.003536284,2.595055545558297,17.814571,80.17236973935114,-69.52163818777659,matched_outside_boxes,19.598028,True,0.0219570294385563,pass N5 (no SIMBAD<2as)
+11,T2_ECL,4658141106349285632,eclipsing_binary,ECL,0.002321422,191.20992027684545,18.311152,80.13719385721966,-69.79347117303357,no_roman_03as,,False,73.53581332927165,pass N5 (no SIMBAD<2as)
+12,T2_ECL,4658140968834662656,eclipsing_binary,ECL,0.0013676286,181.8940461297839,18.696154,80.12065537308983,-69.8171382612815,no_roman_03as,,False,71.51625249329533,pass N5 (no SIMBAD<2as)
+13,T2_ECL,4658171274108410880,eclipsing_binary,ECL,0.00014317036,92.76535379139824,16.764013,79.80963149891139,-69.5727552553843,no_roman_03as,,False,27.74703215445267,pass N5 (no SIMBAD<2as)
+14,T3_SHORT,4658177974262965504,short_timescale,LPV,0.9919613,0.0182648287292579,17.045418,79.87283961000823,-69.47558259793715,no_roman_03as,,False,3.929494805060741,pass N5 (no SIMBAD<2as)
+15,T3_SHORT,4658175229912679936,short_timescale,S,0.990816,0.0833590441107904,17.508038,80.05877893141947,-69.46318156758115,matched_outside_boxes,16.453598,False,0.0943580408817348,pass N5 (no SIMBAD<2as)
+16,T3_SHORT,4657984876927345024,short_timescale,ECL,0.9870635,0.0764370899093807,19.040071,80.60950258889335,-69.63844093323847,no_roman_03as,,False,51.64948143159658,pass N5 (no SIMBAD<2as)
+17,T3_SHORT,4657988622139218560,short_timescale,ECL,0.98429906,0.0243034872756302,17.569464,80.3594586655316,-69.4299817843151,no_roman_03as,,False,25.042886183843308,pass N5 (no SIMBAD<2as)
+18,T3_SHORT,4658083386332984448,short_timescale,S,0.98143965,0.0832135745190806,17.748598,80.76850104572607,-69.37858887059295,matched_outside_boxes,17.0125,False,0.0224395231051714,pass N5 (no SIMBAD<2as)
+19,T3_SHORT,4658174645728433664,short_timescale,ECL,0.9813272,0.0148569388281367,18.9543,80.10499984176205,-69.52500692013706,no_roman_03as,,False,4.070499672241483,pass N5 (no SIMBAD<2as)
+20,T3_SHORT,4658176673024097408,short_timescale+long_period_variable,LPV,0.97782683,0.0184303532191424,17.059761,80.12681523032582,-69.45626723595544,matched_outside_boxes,15.838707,False,0.1165615943156391,pass N5 (no SIMBAD<2as)
+21,T3_SHORT,4658174778830577152,short_timescale,ECL,0.9771776,0.0147155921484358,18.295101,79.96439606940524,-69.50808161083644,matched_outside_boxes,19.852463,True,0.060573006357994,pass N5 (no SIMBAD<2as)
+22,T3_SHORT,4657984632017761536,short_timescale,ECL,0.97268736,0.0726582173051499,18.037346,80.50198607085348,-69.64686544029011,matched_outside_boxes,,False,0.1208141161233579,pass N5 (no SIMBAD<2as)
+23,T3_SHORT,4657974805132033792,short_timescale,S,0.96717316,0.0795724087929903,17.157455,80.69632759294657,-69.77557240599987,no_roman_03as,,False,194.8431684313433,FAIL N5 SIMBAD hit: 2MASS J05224710-6946319 (RG*)
+24,T3_SHORT,4658140148538152704,short_timescale,S,0.9543181,0.0833577518998386,17.35682,79.81835747816768,-69.84181469886296,matched_outside_boxes,16.660799,False,0.015402375330674,pass N5 (no SIMBAD<2as)
+25,T3_SHORT,4657985937750077312,short_timescale,ECL,0.9195269,0.0148305314877238,16.638285,80.45272664814857,-69.57767274998906,matched_outside_boxes,17.931694,False,0.0167544789844834,pass N5 (no SIMBAD<2as)
+26,T3_SHORT,4658081560952575232,short_timescale,ECL,0.9108964,0.0559528802572418,18.047544,80.73005289750925,-69.45802342641583,no_roman_03as,,False,59.00865434105655,pass N5 (no SIMBAD<2as)
+27,T3_SHORT,4658170316344718208,short_timescale,S,0.90799266,0.0243323465272774,17.76427,79.59104467159159,-69.60228681591862,matched_outside_boxes,16.948212,False,0.0606769212285174,pass N5 (no SIMBAD<2as)
+28,T3_SHORT,4658274593873842688,short_timescale+long_period_variable,LPV,0.90163666,0.0250812300273637,17.225636,79.93813946001687,-69.31010002225376,matched_outside_boxes,15.953819,False,0.0124454732195538,pass N5 (no SIMBAD<2as)
+29,T3_SHORT,4658176634270363520,short_timescale+long_period_variable,LPV,0.89658093,0.0254650204705954,16.800531,80.20772794076768,-69.39634115170767,no_roman_03as,,False,11.0938230142504,pass N5 (no SIMBAD<2as)
+30,T3_SHORT,4658176295066088576,short_timescale,S,0.8661414,0.083138050379989,18.58545,80.34358698261842,-69.43013546690608,no_roman_03as,,False,40.73451623505367,pass N5 (no SIMBAD<2as)
+
+
+### simbad_disposition_top60
+source_id,rank,tier,simbad_n,simbad_main_id,gate_N5
+4658092212448818432,1,T1_RR_CEP,0,,pass N5 (no SIMBAD<2as)
+4658091014143347584,3,T2_ECL,0,,pass N5 (no SIMBAD<2as)
+4658081320352173056,4,T2_ECL,0,,pass N5 (no SIMBAD<2as)
+4657986865436762368,5,T2_ECL,0,,pass N5 (no SIMBAD<2as)
+4657983395176296960,6,T2_ECL,0,,pass N5 (no SIMBAD<2as)
+4658164578323043456,7,T2_ECL,0,,pass N5 (no SIMBAD<2as)
+4658178043010887296,8,T2_ECL,0,,pass N5 (no SIMBAD<2as)
+4658078228053156992,9,T2_ECL,0,,pass N5 (no SIMBAD<2as)
+4658174199051928832,10,T2_ECL,0,,pass N5 (no SIMBAD<2as)
+4658141106349285632,11,T2_ECL,0,,pass N5 (no SIMBAD<2as)
+4658140968834662656,12,T2_ECL,0,,pass N5 (no SIMBAD<2as)
+4658171274108410880,13,T2_ECL,0,,pass N5 (no SIMBAD<2as)
+4658177974262965504,14,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658175229912679936,15,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657984876927345024,16,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657988622139218560,17,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658083386332984448,18,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658174645728433664,19,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658176673024097408,20,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658174778830577152,21,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657984632017761536,22,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657974805132033792,23,T3_SHORT,1,2MASS J05224710-6946319,FAIL N5 SIMBAD hit: 2MASS J05224710-6946319 (RG*)
+4658140148538152704,24,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657985937750077312,25,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658081560952575232,26,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658170316344718208,27,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658274593873842688,28,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658176634270363520,29,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658176295066088576,30,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658080568780246144,31,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658082527340264192,32,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657984670768846080,33,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657976390067970048,34,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657985461108273024,35,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658090223923792640,36,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658173099608481536,37,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658166811705743488,38,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658177428938594688,39,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657987110261060608,40,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658082767766125696,41,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658080946700898560,42,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658174160359620608,43,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658174783113512448,44,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658174164691857920,45,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658084004755970560,46,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657986491836209792,47,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658170522626523776,48,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658082973962655488,49,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658167224021996928,50,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657987419548809472,51,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657981784613801856,52,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658174950605686272,53,T3_SHORT,2,NGC  1922 MACHO  78.6343.6,FAIL N5 SIMBAD hit: NGC  1922 MACHO  78.6343.6 (Cl* *)
+4658173958586181248,54,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658174955034991104,55,T3_SHORT,2,MACHO  78.6343.6 NGC  1922,FAIL N5 SIMBAD hit: MACHO  78.6343.6 NGC  1922 (* Cl*)
+4658173374487843328,56,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4658169148113284480,57,T3_SHORT,0,,pass N5 (no SIMBAD<2as)
+4657979345071167872,58,T3_SHORT,1,BI 148,FAIL N5 SIMBAD hit: BI 148 (*)
+4658179318654637440,59,T3_SHORT,1,2MASS J05183757-6924261,FAIL N5 SIMBAD hit: 2MASS J05183757-6924261 (*)
+4658179318654677376,60,T3_SHORT,1,2MASS J05183757-6924261,FAIL N5 SIMBAD hit: 2MASS J05183757-6924261 (*)
+4658179318596903424,61,T3_SHORT,1,2MASS J05183757-6924261,FAIL N5 SIMBAD hit: 2MASS J05183757-6924261 (*)
+
+### stepzero_log
+matched_all rows=1861129 cols=det,sid,ra,dec,x,y,nn,sharp,ext,mean1018,magE1,magE2,n1,n2,sat1,sat2,m_f062,m_f087,m_f106,m_f129,m_f158,m_f184,m_f213,c062_158,c087_158,c106_158,c129_158,sn_f062,sn_f087,sn_f106,sn_f129,sn_f146,sn_f158,sn_f184,sn_f213,n_f062,n_f087,n_f106,n_f129,n_f146,n_f158,n_f184,n_f213,common
+common=815526 valid=745251 parentS=684535 parentP=639434
+common ra q[0,.001,.01,.5,.99,.999,1]=[79.5186 79.5307 79.5718 80.2859 80.9433 80.9756 80.9866] dec q=[-69.9699 -69.9638 -69.9331 -69.4823 -69.1736 -69.16   -69.1565]
+common median(ra,dec)=(80.2859,-69.4823) dets=['wfi01', 'wfi02', 'wfi03', 'wfi04', 'wfi05', 'wfi06', 'wfi07', 'wfi08', 'wfi09', 'wfi10', 'wfi11', 'wfi12', 'wfi13', 'wfi14', 'wfi15', 'wfi16', 'wfi17', 'wfi18']
+valid ra q[0,.001,.01,.5,.99,.999,1]=[79.5186 79.5307 79.5718 80.2826 80.9419 80.9748 80.986 ] dec q=[-69.9699 -69.9637 -69.9331 -69.4822 -69.1737 -69.1601 -69.1568]
+valid median(ra,dec)=(80.2826,-69.4822) dets=['wfi01', 'wfi02', 'wfi03', 'wfi04', 'wfi05', 'wfi06', 'wfi07', 'wfi08', 'wfi09', 'wfi10', 'wfi11', 'wfi12', 'wfi13', 'wfi14', 'wfi15', 'wfi16', 'wfi17', 'wfi18']
+parentS ra q[0,.001,.01,.5,.99,.999,1]=[79.5186 79.5308 79.572  80.2788 80.9412 80.9746 80.986 ] dec q=[-69.9699 -69.9637 -69.9325 -69.4818 -69.1736 -69.16   -69.1568]
+parentS median(ra,dec)=(80.2788,-69.4818) dets=['wfi01', 'wfi02', 'wfi03', 'wfi04', 'wfi05', 'wfi06', 'wfi07', 'wfi08', 'wfi09', 'wfi10', 'wfi11', 'wfi12', 'wfi13', 'wfi14', 'wfi15', 'wfi16', 'wfi17', 'wfi18']
+parentP ra q[0,.001,.01,.5,.99,.999,1]=[79.5186 79.5306 79.5716 80.268  80.9369 80.9736 80.9851] dec q=[-69.9698 -69.9637 -69.9329 -69.4829 -69.1739 -69.1602 -69.1568]
+parentP median(ra,dec)=(80.2680,-69.4829) dets=['wfi01', 'wfi02', 'wfi03', 'wfi04', 'wfi05', 'wfi06', 'wfi07', 'wfi08', 'wfi09', 'wfi10', 'wfi11', 'wfi12', 'wfi13', 'wfi14', 'wfi15', 'wfi16', 'wfi17', 'wfi18']
+valid hull (decim10) centre=(80.2826,-69.4822) area_deg2=0.318 nverts=41
+hull verts projected deg: minx=-0.267 maxx=0.246 miny=-0.487 maxy=0.325
+valid radius_deg quantiles 50/90/99/100 = [0.1985 0.339  0.4618 0.498 ]
+valid m158 13-14 n=12 bothsat<=0.2 frac=0.000
+valid m158 14-15 n=693 bothsat<=0.2 frac=0.000
+valid m158 15-16 n=2329 bothsat<=0.2 frac=0.000
+valid m158 16-17 n=5291 bothsat<=0.2 frac=0.000
+valid m158 17-18 n=11198 bothsat<=0.2 frac=0.019
+valid m158 18-19 n=48991 bothsat<=0.2 frac=0.962
+valid m158 19-20 n=31116 bothsat<=0.2 frac=0.995
+valid m158 20-21 n=89089 bothsat<=0.2 frac=0.991
+valid m158 21-22 n=277679 bothsat<=0.2 frac=0.978
+valid m158 22-23 n=251293 bothsat<=0.2 frac=0.937
+valid m158 23-24 n=7053 bothsat<=0.2 frac=0.834
+HBbox(lmcrrlyr: mean1018 19-20.6, c062 -0.9..0.3) in valid=24246 parentS=22532 parentP=22389
+CEPstrip(lmcceph) in parentS=527954 parentP=499528
+DR3 gaia_vari on-disk rows=6843 pm finite=6723
+DR3 raw (no PM prop) within1as=1209 median_as=0.0450 p90=0.3284 frac<=0.3as=0.882 meddra_as=-0.0324 medddec_as=-0.0029
+DR3 PM-propagated to 2026.91 within1as=1211 median_as=0.0373 p90=0.3403 frac<=0.3as=0.879 meddra_as=-0.0120 medddec_as=0.0010
+ext_all rows=54811
+            cat            vtype     n
+104      SIMBAD              LP*  7745
+98       SIMBAD              EB*  3915
+63        OGLE3  lpv/OSARG RGB O  3465
+61        OGLE3  lpv/OSARG AGB O  3080
+27   GaiaDR3var              LPV  2867
+82        OGLE4           ecl/NC  2640
+26   GaiaDR3var              ECL  2029
+147         VSX                E  2021
+110      SIMBAD              RR*  1965
+157         VSX                L  1947
+85        OGLE4       rrlyr/RRab  1340
+66        OGLE3       rrlyr/RRab  1339
+51        OGLE3           ecl/ED  1121
+28   GaiaDR3var               RR  1006
+12        EROS2  LPV_OSARG_AGB_O   966
+17        EROS2         RRL_RRab   766
+179         VSX             SR|M   765
+5         EROS2            EB_ED   683
+167         VSX             RRAB   646
+37        MACHO          class10   574
+95       SIMBAD              Be?   569
+65        OGLE3    lpv/SRV AGB O   524
+79        OGLE4  dsct/singlemode   505
+86        OGLE4        rrlyr/RRc   502
+14        EROS2  LPV_OSARG_RGB_O   496
+36        MACHO           class1   485
+56        OGLE3          ecl/ESD   441
+16        EROS2    LPV_SRV_AGB_O   441
+130         VMC           RRL/ab   421
+23   GaiaDR3var  BE|GCAS|SDOR|WR   408
+134         VSX  BE|GCAS|SDOR|WR   391
+67        OGLE3        rrlyr/RRc   390
+7         EROS2           EB_ESD   387
+64        OGLE3    lpv/SRV AGB C   371
+8         EROS2         EB_Other   348
+81        OGLE4          ecl/ELL   334
+35        MACHO     MACHO_EB_F07   307
+168         VSX              RRC   274
+119      SIMBAD              cC*   251
+24   GaiaDR3var              CEP   245
+
+### query_log_gaia_tap
+[2026-12-13T05:12:20Z] tap_schema_tables_gaiadr4 OK n=120 cols=table_name,schema_name
+[2026-12-13T05:12:20Z] CANARY-A gaiadr4 tables n=120 vari=['gaiadr4.vari_agn', 'gaiadr4.vari_cepheid', 'gaiadr4.vari_classifier_feature', 'gaiadr4.vari_classifier_result', 'gaiadr4.vari_compact_companion', 'gaiadr4.vari_eclipsing_binary', 'gaiadr4.vari_flaring_star', 'gaiadr4.vari_gvd_classifier_feature', 'gaiadr4.vari_long_period_variable', 'gaiadr4.vari_microlensing', 'gaiadr4.vari_planetary_transit', 'gaiadr4.vari_pms_oscillator', 'gaiadr4.vari_rad_vel_statistics', 'gaiadr4.vari_rotation_modulation', 'gaiadr4.vari_rrlyrae', 'gaiadr4.vari_short_timescale', 'gaiadr4.vari_summary', 'gaiadr4.vari_unsupervised', 'gaiadr4.vari_yso']
+[2026-12-13T05:12:26Z] tap_schema_columns_gaia_source OK n=123 cols=column_name,datatype,description
+[2026-12-13T05:12:35Z] tap_schema_columns_vari_agn OK n=27 cols=column_name,datatype,description
+[2026-12-13T05:12:38Z] tap_schema_columns_vari_cepheid OK n=128 cols=column_name,datatype,description
+[2026-12-13T05:12:41Z] tap_schema_columns_vari_classifier_feature OK n=44 cols=column_name,datatype,description
+[2026-12-13T05:12:44Z] tap_schema_columns_vari_classifier_result OK n=54 cols=column_name,datatype,description
+[2026-12-13T05:12:48Z] tap_schema_columns_vari_compact_companion OK n=26 cols=column_name,datatype,description
+[2026-12-13T05:12:51Z] tap_schema_columns_vari_eclipsing_binary OK n=50 cols=column_name,datatype,description
+[2026-12-13T05:12:54Z] tap_schema_columns_vari_flaring_star OK n=37 cols=column_name,datatype,description
+[2026-12-13T05:12:58Z] tap_schema_columns_vari_gvd_classifier_feature OK n=31 cols=column_name,datatype,description
+[2026-12-13T05:13:02Z] tap_schema_columns_vari_long_period_variable OK n=47 cols=column_name,datatype,description
+[2026-12-13T05:13:04Z] tap_schema_columns_vari_microlensing OK n=70 cols=column_name,datatype,description
+[2026-12-13T05:13:09Z] tap_schema_columns_vari_planetary_transit OK n=7 cols=column_name,datatype,description
+[2026-12-13T05:13:18Z] tap_schema_columns_vari_pms_oscillator OK n=11 cols=column_name,datatype,description
+[2026-12-13T05:13:24Z] tap_schema_columns_vari_rad_vel_statistics OK n=20 cols=column_name,datatype,description
+[2026-12-13T05:13:31Z] tap_schema_columns_vari_rotation_modulation OK n=83 cols=column_name,datatype,description
+[2026-12-13T05:13:38Z] tap_schema_columns_vari_rrlyrae OK n=116 cols=column_name,datatype,description
+[2026-12-13T05:13:46Z] tap_schema_columns_vari_short_timescale OK n=9 cols=column_name,datatype,description
+[2026-12-13T05:13:50Z] tap_schema_columns_vari_summary OK n=132 cols=column_name,datatype,description
+[2026-12-13T05:13:56Z] tap_schema_columns_vari_unsupervised OK n=9 cols=column_name,datatype,description
+[2026-12-13T05:13:59Z] tap_schema_columns_vari_yso OK n=12 cols=column_name,datatype,description
+[2026-12-13T05:13:59Z] COLUMNS gaia_source: ag,ap_origin,astrometric_chi2_al,astrometric_excess_noise,astrometric_gof_al,astrometric_matched_transits,astrometric_n_good_obs_al,astrometric_n_obs_ac,astrometric_n_obs_al,astrometric_params,astrometric_primary_flag,astrometric_sigma5d_max,astrometry_origin,b,blended,bp_rp,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar,classprob_dsc_combmod_star,colour_origin,dec,dec_error,dec_parallax_corr,dec_pmdec_corr,dec_pmra_corr,dec_pseudocolour_corr,designation,distance_gspphot,ebpminrp,ecl_lat,ecl_lon,external_apparent_grvs,external_apparent_grvs_origin,extinction_origin,fraction_double_lined,fraction_emission_lines,g_photometry_origin,grvs_mag,grvs_mag_error,grvs_mag_invalid_reason,grvs_mag_nb_transits,has_systemic_rv,healpix29,healpix_id,ipd_frac_high_gof,ipd_frac_multi_peak,ipd_frac_odd_win,ipd_gof_harmonic_amplitude,ipd_gof_harmonic_phase,l,logg,mh,nu_eff_used_in_astrometry,parallax,parallax_error,parallax_over_error,parallax_pmdec_corr,parallax_pmra_corr,parallax_pseudocolour_corr,phot_bp_mean_flux,phot_bp_mean_flux_error,phot_bp_mean_flux_over_error,phot_bp_mean_mag,phot_bp_n_obs,phot_g_mean_flux,phot_g_mean_flux_error,phot_g_mean_flux_over_error,phot_g_mean_mag,phot_g_n_obs,phot_proc_flag,phot_rp_mean_flux,phot_rp_mean_flux_error,phot_rp_mean_flux_over_error,phot_rp_mean_mag,phot_rp_n_obs,phot_variable_best_class,phot_variable_flag,phot_variable_score,pm,pmdec,pmdec_error,pmdec_pseudocolour_corr,pmra,pmra_error,pmra_pmdec_corr,pmra_pseudocolour_corr,pseudocolour,pseudocolour_error,ra,ra_dec_corr,radial_velocity,radial_velocity_error,radial_velocity_origin,ra_error,random_index,ra_parallax_corr,ra_pmdec_corr,ra_pmra_corr,ra_pseudocolour_corr,ref_epoch,ruwe,rv_assumed_sb2,rv_expected_sig_to_noise,rv_invalid_reason,rv_nb_transits,rv_renormalised_gof,rv_single_outlier_probability,rvs_spec_sig_to_noise,rv_used_in_astrometry,solution_id,source_id,teff,tentative_parallax_bias,unreliable_astrometry,unreliable_g_photometry,vbroad,vbroad_error,vbroad_invalid_reason,vbroad_nb_transits,vbroad_origin,visibility_periods_used,winning_source_id_astro,winning_source_id_phot
+[2026-12-13T05:13:59Z] COLUMNS vari_agn: anderson_darling,beyond1std,eta_e,fractional_variability_g,fraction_obs_near_median_mag,g_skew,half_range_g,linear_trend,max_deviation_over_median_mag,max_slope,mean_variance,non_qso_variability,pair_slope_trend,qso_variability,range_cumulative_sum,ratio_mid20,ratio_mid35,ratio_mid50,ratio_mid65,ratio_mid80,solution_id,source_id,stetson_k,stetson_l,structure_function_index,structure_function_index_scatter,trimmed_range_over_median_flux
+[2026-12-13T05:13:59Z] COLUMNS vari_cepheid: average_rv,average_rv_error,epoch_bp,epoch_bp_error,epoch_g,epoch_g_error,epoch_grvs,epoch_grvs_error,epoch_rp,epoch_rp_error,epoch_rv,epoch_rv_error,fund_freq1,fund_freq1_error,fund_freq1_harmonic_ampl_g,fund_freq1_harmonic_ampl_g_error,fund_freq1_harmonic_ampl_grvs,fund_freq1_harmonic_ampl_grvs_error,fund_freq1_harmonic_ampl_rv,fund_freq1_harmonic_ampl_rv_error,fund_freq1_harmonic_phase_g,fund_freq1_harmonic_phase_g_error,fund_freq1_harmonic_phase_grvs,fund_freq1_harmonic_phase_grvs_error,fund_freq1_harmonic_phase_rv,fund_freq1_harmonic_phase_rv_error,fund_freq2,fund_freq2_error,g_absorption,g_absorption_error,int_average_bp,int_average_bp_error,int_average_g,int_average_g_error,int_average_grvs,int_average_grvs_error,int_average_rp,int_average_rp_error,lc_quality_flag_bp,lc_quality_flag_g,lc_quality_flag_grvs,lc_quality_flag_rp,metallicity,metallicity_error,mode_best_classification,multi_mode_best_classification,num_clean_epochs_bp,num_clean_epochs_g,num_clean_epochs_grvs,num_clean_epochs_rp,num_clean_epochs_rv,num_harmonics_for_p1_g,num_harmonics_for_p1_grvs,num_harmonics_for_p1_rv,num_harmonics_for_p2_g,num_harmonics_for_p2_grvs,num_harmonics_for_p2_rv,orbit_eccentricity,orbit_eccentricity_error,orbit_k,orbit_k_error,orbit_omega,orbit_omega_error,orbit_tp,orbit_tp_error,p1_o,p1_o_error,p2_o,p2_o_error,peak_to_peak_bp,peak_to_peak_bp_error,peak_to_peak_g,peak_to_peak_g_error,peak_to_peak_grvs,peak_to_peak_grvs_error,peak_to_peak_rp,peak_to_peak_rp_error,peak_to_peak_rv,peak_to_peak_rv_error,pf,pf_error,phi21_g,phi21_g_error,phi21_grvs,phi21_grvs_error,phi21_rv,phi21_rv_error,phi31_g,phi31_g_error,phi31_grvs,phi31_grvs_error,phi31_rv,phi31_rv_error,phi_rise,r21_g,r21_g_error,r21_grvs,r21_grvs_error,r21_rv,r21_rv_error,r31_g,r31_g_error,r31_grvs,r31_grvs_error,r31_rv,r31_rv_error,reference_time_bp,reference_time_g,reference_time_grvs,reference_time_rp,reference_time_rv,rv_quality_flag,solution_id,source_id,source_orbital_period,source_orbital_period_error,type2_best_sub_classification,type_best_classification,uniformity_index_bp,uniformity_index_g,uniformity_index_grvs,uniformity_index_rp,uniformity_index_rv,zp_mag_bp,zp_mag_g,zp_mag_grvs,zp_mag_rp,zp_rv
+[2026-12-13T05:13:59Z] COLUMNS vari_classifier_feature: hybrid_frequency,hybrid_frequency_lk_statistic_bp,hybrid_frequency_lk_statistic_g_fov,hybrid_frequency_lk_statistic_rp,hybrid_frequency_ls_power_bp,hybrid_frequency_ls_power_g_fov,hybrid_frequency_ls_power_rp,ls_frequency,ls_frequency_fap_log10_g_fov,ls_frequency_lk_statistic_bp,ls_frequency_lk_statistic_g_fov,ls_frequency_lk_statistic_rp,ls_frequency_ls_power_bp,ls_frequency_ls_power_g_fov,ls_frequency_ls_power_rp,ls_frequency_sde_g_fov,median_bp_minus_g_fov_r100_arcsec,median_bp_minus_rp_r100_arcsec,median_g_fov_minus_rp_r100_arcsec,model_a1_error_g_fov,model_a1_g_fov,model_a2_error_g_fov,model_a2_g_fov,model_a3_error_g_fov,model_a3_g_fov,model_frequency,model_half_a1_error_g_fov,model_half_a1_g_fov,model_half_a2_error_g_fov,model_half_a2_g_fov,model_half_a3_error_g_fov,model_half_a3_g_fov,model_half_frequency,model_half_phi21_g_fov,model_half_phi31_g_fov,model_half_r21_g_fov,model_half_r31_g_fov,model_phi21_g_fov,model_phi31_g_fov,model_r21_g_fov,model_r31_g_fov,solution_id,source_density_r100_arcsec,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_classifier_result: classifier_best_class_name,classifier_best_class_prob,classifier_name,prob_acep,prob_acv,prob_acyg,prob_agn,prob_arrd,prob_bcep,prob_be_gcas,prob_blap,prob_blazar,prob_cep,prob_cp,prob_cv,prob_dcep,prob_dsct_sxphe,prob_ea_eb,prob_ecl,prob_ell,prob_ep,prob_ew,prob_galaxy,prob_gdor,prob_hb,prob_l,prob_lpv,prob_m,prob_microlensing,prob_n,prob_other,prob_rcb,prob_rr,prob_rrab,prob_rrc,prob_rrd,prob_rs,prob_rv,prob_s,prob_sdb,prob_sdor,prob_sn,prob_solarlike,prob_spb,prob_sxari,prob_syst,prob_t2cep,prob_wd,prob_wr,prob_yso,prob_zzlep,solution_id,source_id,used_in_training
+[2026-12-13T05:13:59Z] COLUMNS vari_compact_companion: alpha,harmonic_model_params_bp,harmonic_model_params_bp_error,harmonic_model_params_g,harmonic_model_params_g_error,harmonic_model_params_rp,harmonic_model_params_rp_error,model_mean_bp,model_mean_bp_error,model_mean_g,model_mean_g_error,model_mean_rp,model_mean_rp_error,mod_min_mass_ratio,mod_min_mass_ratio_one_sigma,mod_min_mass_ratio_three_sigma,period,period_error,solution_id,source_id,t0_bp,t0_bp_error,t0_g,t0_g_error,t0_rp,t0_rp_error
+[2026-12-13T05:13:59Z] COLUMNS vari_eclipsing_binary: bp_usable,classification_score,delta_global_ranking_bp_min_g,delta_global_ranking_rp_min_g,derived_primary_ecl_depth,derived_primary_ecl_depth_error,derived_primary_ecl_duration,derived_primary_ecl_duration_error,derived_primary_ecl_phase,derived_primary_ecl_phase_error,derived_secondary_ecl_depth,derived_secondary_ecl_depth_error,derived_secondary_ecl_duration,derived_secondary_ecl_duration_error,derived_secondary_ecl_phase,derived_secondary_ecl_phase_error,frequency,frequency_error,frequency_rv_consistency_flag,geom_model_cosine_half_period_amplitude,geom_model_cosine_half_period_amplitude_error,geom_model_cosine_half_period_phase,geom_model_cosine_half_period_phase_error,geom_model_gaussian1_depth,geom_model_gaussian1_depth_error,geom_model_gaussian1_phase,geom_model_gaussian1_phase_error,geom_model_gaussian1_sigma,geom_model_gaussian1_sigma_error,geom_model_gaussian2_depth,geom_model_gaussian2_depth_error,geom_model_gaussian2_phase,geom_model_gaussian2_phase_error,geom_model_gaussian2_sigma,geom_model_gaussian2_sigma_error,geom_model_reference_level,geom_model_reference_level_error,global_ranking,g_median,g_num_obs,g_signal_to_noise,g_skewness,model_type,num_model_parameters,reduced_chi2,reference_time,rp_usable,sample_classification,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_flaring_star: absolute_flux_bp,absolute_flux_g,absolute_flux_rp,flares_bp_amplitude,flares_bp_amplitude_error,flares_bp_minus_rp_amplitude,flares_bp_minus_rp_amplitude_error,flares_g_amplitude,flares_g_amplitude_error,flares_rp_amplitude,flares_rp_amplitude_error,flares_time,num_flares,num_outliers,num_segments,outliers_time,reference_model,reference_segment,relative_flux_bp,relative_flux_g,relative_flux_rp,segments_colour_mag_intercept,segments_colour_mag_intercept_error,segments_colour_mag_slope,segments_colour_mag_slope_error,segments_correlation_coefficient,segments_correlation_significance,segments_end_time,segments_quiet_bp_mean,segments_quiet_bp_mean_error,segments_quiet_g_mean,segments_quiet_g_mean_error,segments_quiet_rp_mean,segments_quiet_rp_mean_error,segments_start_time,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_gvd_classifier_feature: abbe_folded_mag_g_fov,abbe_mag_g_fov_left_pval,abbe_mag_g_fov_right_pval,gvd_probability,iqr_mag_g_fov_pval,is_primary,kurtosis_mag_g_fov_left_pval,kurtosis_mag_g_fov_right_pval,log_qso_var,log_range_mag_g_fov,log_std_dev_mag_g_ccd,log_std_dev_mag_g_fov,median_mag_bp_minus_rp,median_mag_g_fov,median_mag_rp,non_qso_prob,outlier_median_bp_rp_pval,outlier_median_g_fov_pval,outlier_median_g_rp_pval,pearson_bp_rp,reduced_chi_squared_mag_g_fov_pval,skewness_flux_g_fov_left_pval,skewness_mag_g_fov_left_pval,skewness_mag_g_fov_right_pval,solution_id,source_id,spearman_bp_rp_pval,spearman_g_ipd,std_dev_mag_bp_over_rp,stetson_mag_bp_rp_pval,stetson_mag_g_fov_pval
+[2026-12-13T05:13:59Z] COLUMNS vari_long_period_variable: chemical_type,median_delta_wl_rp,median_rp_flux_ratio_max_max,median_rp_flux_ratio_max_min,median_wl_rp_maximum,median_wl_rp_minimum,model_bp_amplitude,model_bp_amplitude_error,model_bp_mean_mag,model_bp_mean_mag_error,model_bp_phase,model_bp_phase_error,model_bp_qr5_residuals,model_g_amplitude,model_g_amplitude_error,model_g_mean_mag,model_g_mean_mag_error,model_g_phase,model_g_phase_error,model_g_qr5_residuals,model_phot_frequency,model_phot_frequency_error,model_phot_multiband_info,model_phot_num_frequencies,model_reference_time,model_rp_amplitude,model_rp_amplitude_error,model_rp_mean_mag,model_rp_mean_mag_error,model_rp_phase,model_rp_phase_error,model_rp_qr5_residuals,model_rv_amplitude,model_rv_amplitude_error,model_rv_frequency,model_rv_frequency_error,model_rv_mean,model_rv_mean_error,model_rv_num_frequencies,model_rv_phase,model_rv_phase_error,model_rv_qr5_residuals,num_rp_spectra_two_valid_maxima,num_rp_spectra_valid_abbe,score_lpv,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_microlensing: paczynski0_bp0,paczynski0_bp0_error,paczynski0_chi2,paczynski0_chi2_dof,paczynski0_g0,paczynski0_g0_error,paczynski0_rp0,paczynski0_rp0_error,paczynski0_te,paczynski0_te_error,paczynski0_tmax,paczynski0_tmax_error,paczynski0_u0,paczynski0_u0_error,paczynski1_bp0,paczynski1_bp0_error,paczynski1_chi2,paczynski1_chi2_dof,paczynski1_fs_bp,paczynski1_fs_bp_error,paczynski1_fs_g,paczynski1_fs_g_error,paczynski1_fs_rp,paczynski1_fs_rp_error,paczynski1_g0,paczynski1_g0_error,paczynski1_rp0,paczynski1_rp0_error,paczynski1_te,paczynski1_te_error,paczynski1_tmax,paczynski1_tmax_error,paczynski1_u0,paczynski1_u0_error,paczynski2_bp0,paczynski2_bp0_error,paczynski2_chi2,paczynski2_chi2_dof,paczynski2_g0,paczynski2_g0_error,paczynski2_parallax_east,paczynski2_parallax_east_error,paczynski2_parallax_north,paczynski2_parallax_north_error,paczynski2_rp0,paczynski2_rp0_error,paczynski2_t0_parallax,paczynski2_te,paczynski2_te_error,paczynski2_tmax,paczynski2_tmax_error,paczynski2_u0,paczynski2_u0_error,paczynski3_chi2,paczynski3_chi2_dof,paczynski3_delta_dec_source,paczynski3_delta_dec_source_error,paczynski3_delta_ra_source,paczynski3_delta_ra_source_error,paczynski3_einstein_radius,paczynski3_einstein_radius_error,paczynski3_flag_negative,paczynski3_pmdec_source,paczynski3_pmdec_source_error,paczynski3_pmra_source,paczynski3_pmra_source_error,paczynski3_varpi_source,paczynski3_varpi_source_error,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_planetary_transit: num_in_transit,solution_id,source_id,transit_depth,transit_duration,transit_period,transit_reference_time
+[2026-12-13T05:13:59Z] COLUMNS vari_pms_oscillator: membership_pms_osc,num_frequencies,pms_amplitudes_g,pms_amplitudes_g_error,pms_frequencies_g,pms_frequencies_g_error,pms_phases_g,pms_phases_g_error,sn_freq_g,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_rad_vel_statistics: abbe_rv,iqr_rv,kurtosis_rv,mad_rv,max_rv,mean_obs_time_rv,mean_rv,median_rv,min_rv,num_selected_rv,outlier_median_rv,range_rv,skewness_rv,solution_id,source_id,std_dev_over_rms_err_rv,std_dev_rv,stetson_rv,time_duration_rv,trimmed_range_rv
+[2026-12-13T05:13:59Z] COLUMNS vari_rotation_modulation: best_rotation_period,best_rotation_period_error,best_rotation_period_fap,bp_unspotted,bp_unspotted_error,cycle_period,cycle_period_error,cycle_period_fap,g_unspotted,g_unspotted_error,max_activity_index_g,max_activity_index_g_error,max_chi_square,max_fit_amplitude,max_phase_coverage,max_residuals_over_amplitude,mean_fit_amplitude,min_chi_square,min_fit_amplitude,min_phase_coverage,min_residuals_over_amplitude,num_outliers,num_segments,num_valid_segments,outliers_time,rp_unspotted,rp_unspotted_error,rv_period,rv_period_error,rv_period_fap,segments_bp_a0_term,segments_bp_a0_term_error,segments_bp_activity_index,segments_bp_activity_index_error,segments_bp_chi_square,segments_bp_cos_term,segments_bp_cos_term_error,segments_bp_rp_corr_coeff,segments_bp_rp_corr_signif,segments_bp_rp_intercept,segments_bp_rp_intercept_error,segments_bp_rp_slope,segments_bp_rp_slope_error,segments_bp_sin_term,segments_bp_sin_term_error,segments_bp_unspotted,segments_bp_unspotted_error,segments_colour_mag_intercept,segments_colour_mag_intercept_error,segments_colour_mag_slope,segments_colour_mag_slope_error,segments_correlation_coefficient,segments_correlation_significance,segments_end_time,segments_g_a0_term,segments_g_a0_term_error,segments_g_activity_index,segments_g_activity_index_error,segments_g_chi_square,segments_g_cos_term,segments_g_cos_term_error,segments_g_sin_term,segments_g_sin_term_error,segments_g_unspotted,segments_g_unspotted_error,segments_model_reference_time,segments_rotation_period,segments_rotation_period_error,segments_rotation_period_fap,segments_rp_a0_term,segments_rp_a0_term_error,segments_rp_activity_index,segments_rp_activity_index_error,segments_rp_chi_square,segments_rp_cos_term,segments_rp_cos_term_error,segments_rp_sin_term,segments_rp_sin_term_error,segments_rp_unspotted,segments_rp_unspotted_error,segments_start_time,solution_id,source_id
+[2026-12-13T05:13:59Z] COLUMNS vari_rrlyrae: average_rv,average_rv_error,best_classification,blazhko_flag,epoch_bp,epoch_bp_error,epoch_g,epoch_g_error,epoch_grvs,epoch_grvs_error,epoch_rp,epoch_rp_error,epoch_rv,epoch_rv_error,fund_freq1,fund_freq1_error,fund_freq1_harmonic_ampl_g,fund_freq1_harmonic_ampl_g_error,fund_freq1_harmonic_ampl_grvs,fund_freq1_harmonic_ampl_grvs_error,fund_freq1_harmonic_ampl_rv,fund_freq1_harmonic_ampl_rv_error,fund_freq1_harmonic_phase_g,fund_freq1_harmonic_phase_g_error,fund_freq1_harmonic_phase_grvs,fund_freq1_harmonic_phase_grvs_error,fund_freq1_harmonic_phase_rv,fund_freq1_harmonic_phase_rv_error,fund_freq2,fund_freq2_error,g_absorption,g_absorption_error,int_average_bp,int_average_bp_error,int_average_g,int_average_g_error,int_average_grvs,int_average_grvs_error,int_average_rp,int_average_rp_error,lc_quality_flag_bp,lc_quality_flag_g,lc_quality_flag_grvs,lc_quality_flag_rp,mass,mass_error,metallicity,metallicity_error,num_clean_epochs_bp,num_clean_epochs_g,num_clean_epochs_grvs,num_clean_epochs_rp,num_clean_epochs_rv,num_harmonics_for_p1_g,num_harmonics_for_p1_grvs,num_harmonics_for_p1_rv,num_harmonics_for_p2_g,num_harmonics_for_p2_grvs,num_harmonics_for_p2_rv,p1_o,p1_o_error,peak_to_peak_bp,peak_to_peak_bp_error,peak_to_peak_g,peak_to_peak_g_error,peak_to_peak_grvs,peak_to_peak_grvs_error,peak_to_peak_rp,peak_to_peak_rp_error,peak_to_peak_rv,peak_to_peak_rv_error,pf,pf_error,phi21_g,phi21_g_error,phi21_grvs,phi21_grvs_error,phi21_rv,phi21_rv_error,phi31_g,phi31_g_error,phi31_grvs,phi31_grvs_error,phi31_rv,phi31_rv_error,phi_rise,r21_g,r21_g_error,r21_grvs,r21_grvs_error,r21_rv,r21_rv_error,r31_g,r31_g_error,r31_grvs,r31_grvs_error,r31_rv,r31_rv_error,reference_time_bp,reference_time_g,reference_time_grvs,reference_time_rp,reference_time_rv,rv_quality_flag,solution_id,source_id,uniformity_index_bp,uniformity_index_g,uniformity_index_grvs,uniformity_index_rp,uniformity_index_rv,zp_mag_bp,zp_mag_g,zp_mag_grvs,zp_mag_rp,zp_rv
+[2026-12-13T05:13:59Z] COLUMNS vari_short_timescale: amplitude_estimate,frequency,mean_of_fov_abbe_values,number_of_fov_transits,solution_id,source_id,variogram_char_timescales,variogram_num_points,variogram_values
+[2026-12-13T05:13:59Z] COLUMNS vari_summary: abbe_mag_bp,abbe_mag_gccd,abbe_mag_g_fov,abbe_mag_grvs,abbe_mag_rp,in_vari_agn,in_vari_cepheid,in_vari_classifier_feature,in_vari_classifier_result,in_vari_compact_companion,in_vari_eclipsing_binary,in_vari_flaring_star,in_vari_gvd_classifier_feature,in_vari_long_period_variable,in_vari_microlensing,in_vari_planetary_transit,in_vari_pms_oscillator,in_vari_rotation_modulation,in_vari_rrlyrae,in_vari_short_timescale,in_vari_unsupervised,in_vari_yso,iqr_mag_bp,iqr_mag_gccd,iqr_mag_g_fov,iqr_mag_grvs,iqr_mag_rp,kurtosis_flux_bp,kurtosis_flux_g_fov,kurtosis_flux_rp,kurtosis_mag_bp,kurtosis_mag_gccd,kurtosis_mag_g_fov,kurtosis_mag_grvs,kurtosis_mag_rp,mad_mag_bp,mad_mag_gccd,mad_mag_g_fov,mad_mag_grvs,mad_mag_rp,max_mag_bp,max_mag_gccd,max_mag_g_fov,max_mag_grvs,max_mag_rp,mean_flux_bp,mean_flux_g_fov,mean_flux_rp,mean_mag_bp,mean_mag_gccd,mean_mag_g_fov,mean_mag_grvs,mean_mag_rp,mean_obs_time_bp,mean_obs_time_gccd,mean_obs_time_g_fov,mean_obs_time_grvs,mean_obs_time_rp,median_flux_bp,median_flux_g_fov,median_flux_rp,median_mag_bp,median_mag_gccd,median_mag_g_fov,median_mag_grvs,median_mag_rp,min_mag_bp,min_mag_gccd,min_mag_g_fov,min_mag_grvs,min_mag_rp,num_selected_bp,num_selected_gccd,num_selected_g_fov,num_selected_grvs,num_selected_rp,outlier_median_bp,outlier_median_gccd,outlier_median_g_fov,outlier_median_grvs,outlier_median_rp,pearson_mag_bp_rp,pearson_mag_g_bp,pearson_mag_g_rp,range_mag_bp,range_mag_gccd,range_mag_g_fov,range_mag_grvs,range_mag_rp,skewness_flux_bp,skewness_flux_g_fov,skewness_flux_rp,skewness_mag_bp,skewness_mag_gccd,skewness_mag_g_fov,skewness_mag_grvs,skewness_mag_rp,solution_id,source_id,spearman_bp_rp,spearman_g_bp,spearman_g_rp,std_dev_flux_bp,std_dev_flux_g_fov,std_dev_flux_rp,std_dev_mag_bp,std_dev_mag_gccd,std_dev_mag_g_fov,std_dev_mag_grvs,std_dev_mag_rp,std_dev_over_rms_err_mag_bp,std_dev_over_rms_err_mag_gccd,std_dev_over_rms_err_mag_g_fov,std_dev_over_rms_err_mag_grvs,std_dev_over_rms_err_mag_rp,stetson_mag_bp,stetson_mag_bp_rp,stetson_mag_g_bp,stetson_mag_g_fov,stetson_mag_g_rp,stetson_mag_grvs,stetson_mag_rp,time_duration_bp,time_duration_gccd,time_duration_g_fov,time_duration_grvs,time_duration_rp,trimmed_range_mag_bp,trimmed_range_mag_gccd,trimmed_range_mag_g_fov,trimmed_range_mag_grvs,trimmed_range_mag_rp
+[2026-12-13T05:13:59Z] COLUMNS vari_unsupervised: latent_coordinates,latent_coordinates_error,model_name,solution_id,source_id,visualization_coordinate1,visualization_coordinate1_error,visualization_coordinate2,visualization_coordinate2_error
+[2026-12-13T05:13:59Z] COLUMNS vari_yso: amplitude_g,asymmetry_index_g,colour_label,correlation_gvs_g_rp,periodicity_asymmetry_class_g,periodicity_index_g,slope_gvs_g_rp,slope_gvs_g_rp_error,solution_id,source_id,timescale_g,timescale_method_g
+[2026-12-13T05:14:03Z] canary_rrlyrae_lmc0p1deg OK n=1 cols=n
+[2026-12-13T05:14:03Z] CANARY-C PASSED n=64
+[2026-12-13T05:14:03Z] INVENTORY DONE
+[2026-12-13T05:17:27Z] dr4_vari_summary OK n=197636
+[2026-12-13T05:18:10Z] dr4_classifier OK n=500000
+[2026-12-13T05:18:10Z] dr4_classifier duplicate source_id rows=53515 (kept in cache; dedup in match step)
+[2026-12-13T05:18:27Z] dr4_vari_rrlyrae OK n=2785
+[2026-12-13T05:18:38Z] dr4_vari_cepheid OK n=455
+[2026-12-13T05:18:47Z] dr4_vari_eclipsing_binary OK n=1134
+[2026-12-13T05:18:59Z] dr4_vari_short_timescale OK n=4324
+[2026-12-13T05:19:08Z] dr4_vari_long_period_variable OK n=17261
+[2026-12-13T05:19:22Z] dr4_vari_rotation_modulation OK n=96
+[2026-12-13T05:19:22Z] DONE cone queries fails=0
+[2026-12-13T05:20:16Z] dr4_classifier_vari_rrlyrae OK n=6459
+[2026-12-13T05:20:45Z] dr4_classifier_vari_cepheid OK n=1811
+[2026-12-13T05:21:53Z] dr4_classifier_vari_eclipsing_binary FAILED HTTP 408 '<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2">\n<RESOURCE type="results">\n<INFO name="QUERY_STATUS" value="ERROR">\nJob timeout/aborted.\n</INFO>\n<INFO name="HttpErrorCode" value="4'
+[2026-12-13T05:23:00Z] dr4_classifier_vari_eclipsing_binary OK n=1753
+[2026-12-13T05:23:32Z] dr4_classifier_vari_short_timescale OK n=5453
+[2026-12-13T05:24:03Z] dr4_classifier_vari_long_period_variable OK n=32097
+[2026-12-13T05:24:23Z] dr4_classifier_vari_rotation_modulation OK n=71
+[2026-12-13T05:24:23Z] merged classifier unique sources=25099 from part rows=47644 classifiers=['Multiclass', 'MulticlassCv', 'Ovr', 'OvrCv']
+[2026-12-13T05:24:23Z] DONE02b
+
+### query_log_simbad
+[2026-12-13T05:26:26Z] simbad_canary FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:28Z] simbad_canary FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:30Z] SIMBAD CANARY FAILED object=OGLE LMC-SC5  43146 type=RR* n=None
+[2026-12-13T05:26:35Z] simbad_4658092212448818432 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:37Z] simbad_4658092212448818432 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:39Z] simbad_4658091014143347584 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:41Z] simbad_4658091014143347584 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:43Z] simbad_4658081320352173056 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:45Z] simbad_4658081320352173056 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:49Z] simbad_4657986865436762368 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:26:55Z] simbad_4657986865436762368 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:01Z] simbad_4657983395176296960 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:03Z] simbad_4657983395176296960 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:05Z] simbad_4658164578323043456 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:07Z] simbad_4658164578323043456 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:09Z] simbad_4658178043010887296 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:12Z] simbad_4658178043010887296 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:14Z] simbad_4658078228053156992 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:16Z] simbad_4658078228053156992 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:18Z] simbad_4658174199051928832 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:20Z] simbad_4658174199051928832 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:22Z] simbad_4658141106349285632 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:26Z] simbad_4658141106349285632 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:30Z] simbad_4658140968834662656 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:32Z] simbad_4658140968834662656 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:44Z] simbad_4658171274108410880 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:46Z] simbad_4658171274108410880 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:48Z] simbad_4658177974262965504 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:51Z] simbad_4658177974262965504 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:53Z] simbad_4658175229912679936 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:27:55Z] simbad_4658175229912679936 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:01Z] simbad_4657984876927345024 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:04Z] simbad_4657984876927345024 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:06Z] simbad_4657988622139218560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:08Z] simbad_4657988622139218560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:12Z] simbad_4658083386332984448 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:14Z] simbad_4658083386332984448 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:16Z] simbad_4658174645728433664 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:18Z] simbad_4658174645728433664 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:20Z] simbad_4658176673024097408 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:22Z] simbad_4658176673024097408 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:25Z] simbad_4658174778830577152 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:27Z] simbad_4658174778830577152 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:29Z] simbad_4657984632017761536 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:31Z] simbad_4657984632017761536 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:33Z] simbad_4657974805132033792 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:35Z] simbad_4657974805132033792 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:37Z] simbad_4658140148538152704 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:39Z] simbad_4658140148538152704 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:45Z] simbad_4657985937750077312 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:48Z] simbad_4657985937750077312 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:50Z] simbad_4658081560952575232 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:52Z] simbad_4658081560952575232 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:54Z] simbad_4658170316344718208 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:56Z] simbad_4658170316344718208 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:28:58Z] simbad_4658274593873842688 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:00Z] simbad_4658274593873842688 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:02Z] simbad_4658176634270363520 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:04Z] simbad_4658176634270363520 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:06Z] simbad_4658176295066088576 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:09Z] simbad_4658176295066088576 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:11Z] simbad_4658080568780246144 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:13Z] simbad_4658080568780246144 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:16Z] simbad_4658082527340264192 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:18Z] simbad_4658082527340264192 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:20Z] simbad_4657984670768846080 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:22Z] simbad_4657984670768846080 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:25Z] simbad_4657976390067970048 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:27Z] simbad_4657976390067970048 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:29Z] simbad_4657985461108273024 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:31Z] simbad_4657985461108273024 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:33Z] simbad_4658090223923792640 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:35Z] simbad_4658090223923792640 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:37Z] simbad_4658173099608481536 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:39Z] simbad_4658173099608481536 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:42Z] simbad_4658166811705743488 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:44Z] simbad_4658166811705743488 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:51Z] simbad_4658177428938594688 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:53Z] simbad_4658177428938594688 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:55Z] simbad_4657987110261060608 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:57Z] simbad_4657987110261060608 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:29:59Z] simbad_4658082767766125696 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:01Z] simbad_4658082767766125696 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:03Z] simbad_4658080946700898560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:06Z] simbad_4658080946700898560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:08Z] simbad_4658174160359620608 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:10Z] simbad_4658174160359620608 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:12Z] simbad_4658174783113512448 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:14Z] simbad_4658174783113512448 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:16Z] simbad_4658174164691857920 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:19Z] simbad_4658174164691857920 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:21Z] simbad_4658084004755970560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:23Z] simbad_4658084004755970560 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:29Z] simbad_4657986491836209792 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:31Z] simbad_4657986491836209792 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:33Z] simbad_4658170522626523776 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:35Z] simbad_4658170522626523776 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:38Z] simbad_4658082973962655488 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:40Z] simbad_4658082973962655488 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:42Z] simbad_4658167224021996928 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:44Z] simbad_4658167224021996928 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:46Z] simbad_4657987419548809472 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:48Z] simbad_4657987419548809472 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:50Z] simbad_4657981784613801856 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:52Z] simbad_4657981784613801856 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:55Z] simbad_4658174950605686272 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:57Z] simbad_4658174950605686272 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:30:59Z] simbad_4658173958586181248 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:01Z] simbad_4658173958586181248 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:03Z] simbad_4658174955034991104 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:05Z] simbad_4658174955034991104 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:07Z] simbad_4658173374487843328 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:09Z] simbad_4658173374487843328 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:11Z] simbad_4658169148113284480 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:14Z] simbad_4658169148113284480 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:16Z] simbad_4657979345071167872 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:18Z] simbad_4657979345071167872 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:20Z] simbad_4658179318654637440 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:22Z] simbad_4658179318654637440 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:24Z] simbad_4658179318654677376 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:26Z] simbad_4658179318654677376 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:28Z] simbad_4658179318596903424 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:31:30Z] simbad_4658179318596903424 FAILED HTTP 400 head='<?xml version="1.0" encoding="utf-8"?>\n<VOTABLE version="1.3" xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.ivoa.net'
+[2026-12-13T05:32:13Z] simbad_canary OK n=1
+[2026-12-13T05:32:13Z] SIMBAD CANARY PASSED object=OGLE LMC-SC5  43146 type=RR* n=1
+[2026-12-13T05:32:13Z] simbad_4658092212448818432 OK n=0
+[2026-12-13T05:32:13Z] simbad_4658091014143347584 OK n=0
+[2026-12-13T05:32:14Z] simbad_4658081320352173056 OK n=0
+[2026-12-13T05:32:15Z] simbad_4657986865436762368 OK n=0
+[2026-12-13T05:32:16Z] simbad_4657983395176296960 OK n=0
+[2026-12-13T05:32:16Z] simbad_4658164578323043456 OK n=0
+[2026-12-13T05:32:16Z] simbad_4658178043010887296 OK n=0
+[2026-12-13T05:32:16Z] simbad_4658078228053156992 OK n=0
+[2026-12-13T05:32:16Z] simbad_4658174199051928832 OK n=0
+[2026-12-13T05:32:16Z] simbad_4658141106349285632 OK n=0
+[2026-12-13T05:32:20Z] simbad_4658140968834662656 OK n=0
+[2026-12-13T05:32:20Z] simbad_4658171274108410880 OK n=0
+[2026-12-13T05:32:21Z] simbad_4658177974262965504 OK n=0
+[2026-12-13T05:32:21Z] simbad_4658175229912679936 OK n=0
+[2026-12-13T05:32:21Z] simbad_4657984876927345024 OK n=0
+[2026-12-13T05:32:26Z] simbad_4657988622139218560 OK n=0
+[2026-12-13T05:32:27Z] simbad_4658083386332984448 OK n=0
+[2026-12-13T05:32:28Z] simbad_4658174645728433664 OK n=0
+[2026-12-13T05:32:33Z] simbad_4658176673024097408 OK n=0
+[2026-12-13T05:32:33Z] simbad_4658174778830577152 OK n=0
+[2026-12-13T05:32:33Z] simbad_4657984632017761536 OK n=0
+[2026-12-13T05:32:37Z] simbad_4657974805132033792 OK n=1
+[2026-12-13T05:32:37Z] simbad_4658140148538152704 OK n=0
+[2026-12-13T05:32:37Z] simbad_4657985937750077312 OK n=0
+[2026-12-13T05:32:47Z] simbad_4658081560952575232 OK n=0
+[2026-12-13T05:32:47Z] simbad_4658170316344718208 OK n=0
+[2026-12-13T05:32:48Z] simbad_4658274593873842688 OK n=0
+[2026-12-13T05:32:53Z] simbad_4658176634270363520 OK n=0
+[2026-12-13T05:32:53Z] simbad_4658176295066088576 OK n=0
+[2026-12-13T05:32:53Z] simbad_4658080568780246144 OK n=0
+[2026-12-13T05:32:53Z] simbad_4658082527340264192 OK n=0
+[2026-12-13T05:32:53Z] simbad_4657984670768846080 OK n=0
+[2026-12-13T05:32:53Z] simbad_4657976390067970048 OK n=0
+[2026-12-13T05:32:53Z] simbad_4657985461108273024 OK n=0
+[2026-12-13T05:32:54Z] simbad_4658090223923792640 OK n=0
+[2026-12-13T05:32:54Z] simbad_4658173099608481536 OK n=0
+[2026-12-13T05:32:54Z] simbad_4658166811705743488 OK n=0
+[2026-12-13T05:32:54Z] simbad_4658177428938594688 OK n=0
+[2026-12-13T05:32:54Z] simbad_4657987110261060608 OK n=0
+[2026-12-13T05:32:55Z] simbad_4658082767766125696 OK n=0
+[2026-12-13T05:32:55Z] simbad_4658080946700898560 OK n=0
+[2026-12-13T05:32:59Z] simbad_4658174160359620608 OK n=0
+[2026-12-13T05:32:59Z] simbad_4658174783113512448 OK n=0
+[2026-12-13T05:32:59Z] simbad_4658174164691857920 OK n=0
+[2026-12-13T05:32:59Z] simbad_4658084004755970560 OK n=0
+[2026-12-13T05:32:59Z] simbad_4657986491836209792 OK n=0
+[2026-12-13T05:32:59Z] simbad_4658170522626523776 OK n=0
+[2026-12-13T05:33:00Z] simbad_4658082973962655488 OK n=0
+[2026-12-13T05:33:00Z] simbad_4658167224021996928 OK n=0
+[2026-12-13T05:33:00Z] simbad_4657987419548809472 OK n=0
+[2026-12-13T05:33:00Z] simbad_4657981784613801856 OK n=0
+[2026-12-13T05:33:00Z] simbad_4658174950605686272 OK n=2
+[2026-12-13T05:33:00Z] simbad_4658173958586181248 OK n=0
+[2026-12-13T05:33:00Z] simbad_4658174955034991104 OK n=2
+[2026-12-13T05:33:01Z] simbad_4658173374487843328 OK n=0
+[2026-12-13T05:33:02Z] simbad_4658169148113284480 OK n=0
+[2026-12-13T05:33:02Z] simbad_4657979345071167872 OK n=1
+[2026-12-13T05:33:02Z] simbad_4658179318654637440 OK n=1
+[2026-12-13T05:33:02Z] simbad_4658179318654677376 OK n=1
+[2026-12-13T05:33:03Z] simbad_4658179318596903424 OK n=1
+
+### query_cache_manifest (full CSV caches live in work raw/; ADQL+logs bundled in query_caches.txt; scripts rebuild CSVs)
+canary_rrlyrae_lmc0p1deg.adql.txt (ADQL, in query_caches manifest)
+canary_rrlyrae_lmc0p1deg.csv rows=1 bytes=5
+dr4_classifier.adql.txt (ADQL, in query_caches manifest)
+dr4_classifier.csv rows=25099 bytes=927581
+dr4_classifier_allrows.csv rows=47644 bytes=1698575
+dr4_classifier_vari_cepheid.adql.txt (ADQL, in query_caches manifest)
+dr4_classifier_vari_cepheid.csv rows=1811 bytes=66487
+dr4_classifier_vari_eclipsing_binary.adql.txt (ADQL, in query_caches manifest)
+dr4_classifier_vari_eclipsing_binary.csv rows=1753 bytes=65780
+dr4_classifier_vari_long_period_variable.adql.txt (ADQL, in query_caches manifest)
+dr4_classifier_vari_long_period_variable.csv rows=32097 bytes=1169344
+dr4_classifier_vari_rotation_modulation.adql.txt (ADQL, in query_caches manifest)
+dr4_classifier_vari_rotation_modulation.csv rows=71 bytes=2261
+dr4_classifier_vari_rrlyrae.adql.txt (ADQL, in query_caches manifest)
+dr4_classifier_vari_rrlyrae.csv rows=6459 bytes=231127
+dr4_classifier_vari_short_timescale.adql.txt (ADQL, in query_caches manifest)
+dr4_classifier_vari_short_timescale.csv rows=5453 bytes=163976
+dr4_vari_cepheid.adql.txt (ADQL, in query_caches manifest)
+dr4_vari_cepheid.csv rows=455 bytes=81065
+dr4_vari_eclipsing_binary.adql.txt (ADQL, in query_caches manifest)
+dr4_vari_eclipsing_binary.csv rows=1134 bytes=170225
+dr4_vari_long_period_variable.adql.txt (ADQL, in query_caches manifest)
+dr4_vari_long_period_variable.csv rows=17261 bytes=2475801
+dr4_vari_rotation_modulation.adql.txt (ADQL, in query_caches manifest)
+dr4_vari_rotation_modulation.csv rows=96 bytes=13874
+dr4_vari_rrlyrae.adql.txt (ADQL, in query_caches manifest)
+dr4_vari_rrlyrae.csv rows=2785 bytes=461490
+dr4_vari_short_timescale.adql.txt (ADQL, in query_caches manifest)
+dr4_vari_short_timescale.csv rows=4324 bytes=627350
+dr4_vari_summary.adql.txt (ADQL, in query_caches manifest)
+dr4_vari_summary.csv rows=197636 bytes=41186354
+simbad_4657974805132033792.adql.txt (ADQL, in query_caches manifest)
+simbad_4657974805132033792.csv rows=1 bytes=109
+simbad_4657976390067970048.adql.txt (ADQL, in query_caches manifest)
+simbad_4657976390067970048.csv rows=0 bytes=25
+simbad_4657979345071167872.adql.txt (ADQL, in query_caches manifest)
+simbad_4657979345071167872.csv rows=1 bytes=84
+simbad_4657981784613801856.adql.txt (ADQL, in query_caches manifest)
+simbad_4657981784613801856.csv rows=0 bytes=25
+simbad_4657983395176296960.adql.txt (ADQL, in query_caches manifest)
+simbad_4657983395176296960.csv rows=0 bytes=25
+simbad_4657984632017761536.adql.txt (ADQL, in query_caches manifest)
+simbad_4657984632017761536.csv rows=0 bytes=25
+simbad_4657984670768846080.adql.txt (ADQL, in query_caches manifest)
+simbad_4657984670768846080.csv rows=0 bytes=25
+simbad_4657984876927345024.adql.txt (ADQL, in query_caches manifest)
+simbad_4657984876927345024.csv rows=0 bytes=25
+simbad_4657985461108273024.adql.txt (ADQL, in query_caches manifest)
+simbad_4657985461108273024.csv rows=0 bytes=25
+simbad_4657985937750077312.adql.txt (ADQL, in query_caches manifest)
+simbad_4657985937750077312.csv rows=0 bytes=25
+simbad_4657986491836209792.adql.txt (ADQL, in query_caches manifest)
+simbad_4657986491836209792.csv rows=0 bytes=25
+simbad_4657986865436762368.adql.txt (ADQL, in query_caches manifest)
+simbad_4657986865436762368.csv rows=0 bytes=25
+simbad_4657987110261060608.adql.txt (ADQL, in query_caches manifest)
+simbad_4657987110261060608.csv rows=0 bytes=25
+simbad_4657987419548809472.adql.txt (ADQL, in query_caches manifest)
+simbad_4657987419548809472.csv rows=0 bytes=25
+simbad_4657988622139218560.adql.txt (ADQL, in query_caches manifest)
+simbad_4657988622139218560.csv rows=0 bytes=25
+simbad_4658078228053156992.adql.txt (ADQL, in query_caches manifest)
+simbad_4658078228053156992.csv rows=0 bytes=25
+simbad_4658080568780246144.adql.txt (ADQL, in query_caches manifest)
+simbad_4658080568780246144.csv rows=0 bytes=25
+simbad_4658080946700898560.adql.txt (ADQL, in query_caches manifest)
+simbad_4658080946700898560.csv rows=0 bytes=25
+simbad_4658081320352173056.adql.txt (ADQL, in query_caches manifest)
+simbad_4658081320352173056.csv rows=0 bytes=25
+simbad_4658081560952575232.adql.txt (ADQL, in query_caches manifest)
+simbad_4658081560952575232.csv rows=0 bytes=25
+simbad_4658082527340264192.adql.txt (ADQL, in query_caches manifest)
+simbad_4658082527340264192.csv rows=0 bytes=25
+simbad_4658082767766125696.adql.txt (ADQL, in query_caches manifest)
+simbad_4658082767766125696.csv rows=0 bytes=25
+simbad_4658082973962655488.adql.txt (ADQL, in query_caches manifest)
+simbad_4658082973962655488.csv rows=0 bytes=25
+simbad_4658083386332984448.adql.txt (ADQL, in query_caches manifest)
+simbad_4658083386332984448.csv rows=0 bytes=25
+simbad_4658084004755970560.adql.txt (ADQL, in query_caches manifest)
+simbad_4658084004755970560.csv rows=0 bytes=25
+simbad_4658090223923792640.adql.txt (ADQL, in query_caches manifest)
+simbad_4658090223923792640.csv rows=0 bytes=25
+simbad_4658091014143347584.adql.txt (ADQL, in query_caches manifest)
+simbad_4658091014143347584.csv rows=0 bytes=25
+simbad_4658092212448818432.adql.txt (ADQL, in query_caches manifest)
+simbad_4658092212448818432.csv rows=0 bytes=25
+simbad_4658140148538152704.adql.txt (ADQL, in query_caches manifest)
+simbad_4658140148538152704.csv rows=0 bytes=25
+simbad_4658140968834662656.adql.txt (ADQL, in query_caches manifest)
+simbad_4658140968834662656.csv rows=0 bytes=25
+simbad_4658141106349285632.adql.txt (ADQL, in query_caches manifest)
+simbad_4658141106349285632.csv rows=0 bytes=25
+simbad_4658164578323043456.adql.txt (ADQL, in query_caches manifest)
+simbad_4658164578323043456.csv rows=0 bytes=25
+simbad_4658166811705743488.adql.txt (ADQL, in query_caches manifest)
+simbad_4658166811705743488.csv rows=0 bytes=25
+simbad_4658167224021996928.adql.txt (ADQL, in query_caches manifest)
+simbad_4658167224021996928.csv rows=0 bytes=25
+simbad_4658169148113284480.adql.txt (ADQL, in query_caches manifest)
+simbad_4658169148113284480.csv rows=0 bytes=25
+simbad_4658170316344718208.adql.txt (ADQL, in query_caches manifest)
+simbad_4658170316344718208.csv rows=0 bytes=25
+simbad_4658170522626523776.adql.txt (ADQL, in query_caches manifest)
+simbad_4658170522626523776.csv rows=0 bytes=25
+simbad_4658171274108410880.adql.txt (ADQL, in query_caches manifest)
+simbad_4658171274108410880.csv rows=0 bytes=25
+simbad_4658173099608481536.adql.txt (ADQL, in query_caches manifest)
+simbad_4658173099608481536.csv rows=0 bytes=25
+simbad_4658173374487843328.adql.txt (ADQL, in query_caches manifest)
+simbad_4658173374487843328.csv rows=0 bytes=25
+simbad_4658173958586181248.adql.txt (ADQL, in query_caches manifest)
+simbad_4658173958586181248.csv rows=0 bytes=25
+simbad_4658174160359620608.adql.txt (ADQL, in query_caches manifest)
+simbad_4658174160359620608.csv rows=0 bytes=25
+simbad_4658174164691857920.adql.txt (ADQL, in query_caches manifest)
+simbad_4658174164691857920.csv rows=0 bytes=25
+simbad_4658174199051928832.adql.txt (ADQL, in query_caches manifest)
+simbad_4658174199051928832.csv rows=0 bytes=25
+simbad_4658174645728433664.adql.txt (ADQL, in query_caches manifest)
+simbad_4658174645728433664.csv rows=0 bytes=25
+simbad_4658174778830577152.adql.txt (ADQL, in query_caches manifest)
+simbad_4658174778830577152.csv rows=0 bytes=25
+simbad_4658174783113512448.adql.txt (ADQL, in query_caches manifest)
+simbad_4658174783113512448.csv rows=0 bytes=25
+simbad_4658174950605686272.adql.txt (ADQL, in query_caches manifest)
+simbad_4658174950605686272.csv rows=2 bytes=144
+simbad_4658174955034991104.adql.txt (ADQL, in query_caches manifest)
+simbad_4658174955034991104.csv rows=2 bytes=142
+simbad_4658175229912679936.adql.txt (ADQL, in query_caches manifest)
+simbad_4658175229912679936.csv rows=0 bytes=25
+simbad_4658176295066088576.adql.txt (ADQL, in query_caches manifest)
+simbad_4658176295066088576.csv rows=0 bytes=25
+simbad_4658176634270363520.adql.txt (ADQL, in query_caches manifest)
+simbad_4658176634270363520.csv rows=0 bytes=25
+simbad_4658176673024097408.adql.txt (ADQL, in query_caches manifest)
+simbad_4658176673024097408.csv rows=0 bytes=25
+simbad_4658177428938594688.adql.txt (ADQL, in query_caches manifest)
+simbad_4658177428938594688.csv rows=0 bytes=25
+simbad_4658177974262965504.adql.txt (ADQL, in query_caches manifest)
+simbad_4658177974262965504.csv rows=0 bytes=25
+simbad_4658178043010887296.adql.txt (ADQL, in query_caches manifest)
+simbad_4658178043010887296.csv rows=0 bytes=25
+simbad_4658179318596903424.adql.txt (ADQL, in query_caches manifest)
+simbad_4658179318596903424.csv rows=1 bytes=99
+simbad_4658179318654637440.adql.txt (ADQL, in query_caches manifest)
+simbad_4658179318654637440.csv rows=1 bytes=99
+simbad_4658179318654677376.adql.txt (ADQL, in query_caches manifest)
+simbad_4658179318654677376.csv rows=1 bytes=98
+simbad_4658274593873842688.adql.txt (ADQL, in query_caches manifest)
+simbad_4658274593873842688.csv rows=0 bytes=25
+simbad_canary.adql.txt (ADQL, in query_caches manifest)
+simbad_canary.csv rows=1 bytes=102
+tap_schema_columns_gaia_source.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_gaia_source.csv rows=123 bytes=8226
+tap_schema_columns_vari_agn.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_agn.csv rows=27 bytes=2015
+tap_schema_columns_vari_cepheid.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_cepheid.csv rows=128 bytes=10374
+tap_schema_columns_vari_classifier_feature.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_classifier_feature.csv rows=44 bytes=4771
+tap_schema_columns_vari_classifier_result.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_classifier_result.csv rows=54 bytes=4881
+tap_schema_columns_vari_compact_companion.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_compact_companion.csv rows=26 bytes=1399
+tap_schema_columns_vari_eclipsing_binary.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_eclipsing_binary.csv rows=50 bytes=4174
+tap_schema_columns_vari_flaring_star.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_flaring_star.csv rows=37 bytes=2422
+tap_schema_columns_vari_gvd_classifier_feature.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_gvd_classifier_feature.csv rows=31 bytes=2143
+tap_schema_columns_vari_long_period_variable.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_long_period_variable.csv rows=47 bytes=4711
+tap_schema_columns_vari_microlensing.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_microlensing.csv rows=70 bytes=5026
+tap_schema_columns_vari_planetary_transit.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_planetary_transit.csv rows=7 bytes=347
+tap_schema_columns_vari_pms_oscillator.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_pms_oscillator.csv rows=11 bytes=645
+tap_schema_columns_vari_rad_vel_statistics.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_rad_vel_statistics.csv rows=20 bytes=1329
+tap_schema_columns_vari_rotation_modulation.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_rotation_modulation.csv rows=83 bytes=6271
+tap_schema_columns_vari_rrlyrae.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_rrlyrae.csv rows=116 bytes=9458
+tap_schema_columns_vari_short_timescale.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_short_timescale.csv rows=9 bytes=781
+tap_schema_columns_vari_summary.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_summary.csv rows=132 bytes=9030
+tap_schema_columns_vari_unsupervised.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_unsupervised.csv rows=9 bytes=640
+tap_schema_columns_vari_yso.adql.txt (ADQL, in query_caches manifest)
+tap_schema_columns_vari_yso.csv rows=12 bytes=787
+tap_schema_tables_gaiadr4.adql.txt (ADQL, in query_caches manifest)
+tap_schema_tables_gaiadr4.csv rows=120 bytes=4377
+
