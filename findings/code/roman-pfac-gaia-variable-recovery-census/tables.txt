@@ -1,0 +1,82 @@
+### denominators
+D_cone vari_summary rows (TAP 1.0deg cone, 2026-12-13) = 209 total returned 209; pm_ok analysed = 190
+period-known (rrlyrae/cepheid/eclipsing/short_timescale/ms_oscillator precedence in RULES) = 15
+D_master (pm-ok matched to ucd master within 0.3arcsec) = 111
+D_sample (matched to deepvar sample) = 8
+D_searched (rid in deepvar ls_all) = 8
+decomposition pm-ok rows: {'not_in_master': 79, 'master_other_cuts': 66, 'master_f158_outside_17_22': 37, 'in_sample': 8}
+expanded searchable (recomputed LS, n>=40 etc) = 31 of 111 master rows
+
+### astrometry (audit 00, on-disk gaia_source vs deepvar sample)
+raw 2016 positions: 1112 within 0.3arcsec, median sep 0.060arcsec. PM-propagated to 2026.75: 1145 within 0.3arcsec, median sep 0.0044arcsec, p90 0.014arcsec, median offset (0.0003,0.0004)arcsec. Final radius 0.3arcsec. Matched Gaia-var to sample separations (arcsec): [0.0011, 0.0033, 0.0121, 0.0279]
+
+### primary tiers (D_sample, deepvar ls_all reused)
+R_screen 0/8 (n<10, count only)
+R_amp(amp>=0.15) 0/8 (n<10, count only)
+R_period period-known in sample = 0 (undefined denominator)
+recovered_any(screen or amp-tier as defined in RULES; period tiers undefined) = 0/8
+all-sample baselines ls_all: searched=2649 screen=0 amp>=0.15=3 power>=0.30=770
+
+### shifted controls (sample, from 02_match)
+shift_ra10: matched 0 screen 0 amp15 0 period 0
+shift_dec10: matched 0 screen 0 amp15 0 period 0
+
+### expanded tiers (D_master=111 recomputed, searchable subset)
+real: n=111 searchable=31 R_screen=0 R_amp=0 R_period=0 R_fixedP=0
+shift_ra10: n=5 searchable=1 R_screen=0 R_amp=0 R_period=0 R_fixedP=0
+shift_dec10: n=8 searchable=0 R_screen=0 R_amp=0 R_period=0 R_fixedP=0
+expanded R_screen searchable 0/31 = 0.0% [0.0%, 11.0%]
+expanded R_amp searchable 0/31 = 0.0% [0.0%, 11.0%]
+period-known in master 4; with finite A_fixed 1; R_fixedP 0
+period-known searchable 0
+
+### period-known detail (all 15 in cone, pm-ok)
+src 1651510999437662208 class=nan P=0.0267894d src=short_timescale G=15.00 GaiaAmp=0.036 decomp=not_in_master masterF158=nan
+src 1652645798515915008 class=nan P=0.150763d src=short_timescale G=14.54 GaiaAmp=0.206 decomp=not_in_master masterF158=nan
+src 1651515500563500544 class=nan P=0.165084d src=short_timescale G=14.09 GaiaAmp=0.300 decomp=not_in_master masterF158=nan
+src 1652641675347363584 class=ECL P=0.261264d src=eclipsing G=16.68 GaiaAmp=0.582 decomp=not_in_master masterF158=nan
+src 1651974576731717888 class=ECL P=0.261562d src=eclipsing G=15.90 GaiaAmp=0.718 decomp=master_f158_outside_17_22 masterF158=14.998072715601978
+src 1651968842950519296 class=ECL P=0.395207d src=eclipsing G=17.13 GaiaAmp=0.513 decomp=master_f158_outside_17_22 masterF158=16.6466573458604
+src 1651494231885985024 class=ECL P=0.419184d src=eclipsing G=17.23 GaiaAmp=0.123 decomp=not_in_master masterF158=nan
+src 1652585462815366400 class=nan P=0.459571d src=short_timescale G=13.28 GaiaAmp=0.187 decomp=not_in_master masterF158=nan
+src 1652233752237682432 class=ECL P=0.472574d src=eclipsing G=19.67 GaiaAmp=0.528 decomp=not_in_master masterF158=nan
+src 1651973137917811968 class=RR P=0.498631d src=rrlyrae G=16.21 GaiaAmp=0.917 decomp=master_f158_outside_17_22 masterF158=16.600619344199995
+src 1652309073079049728 class=ECL P=0.557002d src=eclipsing G=18.33 GaiaAmp=0.151 decomp=master_f158_outside_17_22 masterF158=16.672677625142953
+src 1652226090015949312 class=RR P=0.632131d src=rrlyrae G=17.12 GaiaAmp=0.595 decomp=not_in_master masterF158=nan
+src 1651497667859169024 class=ECL P=1.40698d src=eclipsing G=15.69 GaiaAmp=0.564 decomp=not_in_master masterF158=nan
+src 1651572327273988352 class=ECL P=3.61295d src=eclipsing G=15.19 GaiaAmp=1.469 decomp=not_in_master masterF158=nan
+src 1651963100578072832 class=ECL P=23.6117d src=eclipsing G=17.27 GaiaAmp=0.211 decomp=not_in_master masterF158=nan
+
+### expanded searchable recovery by Gaia G magnitude (R_screen)
+<16: 0/7 (n<10, count only)
+16-18: 0/3 (n<10, count only)
+18-19: 0/2 (n<10, count only)
+19-20: 0/6 (n<10, count only)
+>=20: 0/13 = 0.0% [0.0%, 22.8%]
+missing: 0/0 (n<10, count only)
+### expanded searchable recovery by Roman master F158 AB (R_screen)
+<17: 0/10 = 0.0% [0.0%, 27.8%]
+17-18: 0/0 (n<10, count only)
+18-19: 0/3 (n<10, count only)
+19-20: 0/9 (n<10, count only)
+>=20: 0/9 (n<10, count only)
+missing: 0/0 (n<10, count only)
+### expanded searchable recovery by Gaia amplitude range_mag_g_fov (R_screen)
+<0.1: 0/7 (n<10, count only)
+0.1-0.3: 0/3 (n<10, count only)
+0.3-1: 0/21 = 0.0% [0.0%, 15.5%]
+>=1: 0/0 (n<10, count only)
+missing: 0/0 (n<10, count only)
+### expanded searchable recovery by class (R_screen)
+AGN: 0/21 = 0.0% [0.0%, 15.5%]
+DSCT|GDOR|SXPHE: 0/1 (n<10, count only)
+ECL: 0/2 (n<10, count only)
+RS: 0/1 (n<10, count only)
+SOLAR_LIKE: 0/6 (n<10, count only)
+### primary D_sample by class (R_screen/amp, counts)
+AGN: n=8 screen=0 amp15=0
+
+### Roman amp (expanded searchable) summary
+max roman_amp=0.1442 median=0.0166 n amp>=0.10: 5
+max roman_power=0.707
+deepvar context reused: scrambles 2000 -> 0 screen passes; sine injections A>=0.20 screen recovery 98.7-100%, A=0.10 period-precise 98-100% but screen 0%; eclipse depth0.5 screen 33-37%
