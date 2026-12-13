@@ -1,0 +1,158 @@
+### counts.csv (pooled real/invert/rot180 by kernel & threshold)
+  mode kernel  thresh     n
+invert    1.5       4    17
+invert    1.5       5    17
+invert    1.5       6    15
+invert    1.5       7    15
+invert    1.5       8    15
+invert    1.5      10    12
+invert    3.0       4     7
+invert    3.0       5     5
+invert    3.0       6     5
+invert    3.0       7     5
+invert    3.0       8     4
+invert    3.0      10     4
+invert    6.0       4     4
+invert    6.0       5     3
+invert    6.0       6     3
+invert    6.0       7     2
+invert    6.0       8     2
+invert    6.0      10     2
+invert  dedup       4    17
+invert  dedup       5    17
+invert  dedup       6    15
+invert  dedup       7    15
+invert  dedup       8    15
+invert  dedup      10    12
+  real    1.5       4 24316
+  real    1.5       5 19354
+  real    1.5       6 15772
+  real    1.5       7 13034
+  real    1.5       8 10973
+  real    1.5      10  8012
+  real    3.0       4  8994
+  real    3.0       5  6679
+  real    3.0       6  4933
+  real    3.0       7  3751
+  real    3.0       8  2990
+  real    3.0      10  1956
+  real    6.0       4  3928
+  real    6.0       5  2636
+  real    6.0       6  1801
+  real    6.0       7  1242
+  real    6.0       8   897
+  real    6.0      10   491
+  real  dedup       4 16365
+  real  dedup       5 13864
+  real  dedup       6 11801
+  real  dedup       7 10149
+  real  dedup       8  8824
+  real  dedup      10  6730
+rot180    1.5       4 24316
+rot180    1.5       5 19354
+rot180    1.5       6 15772
+rot180    1.5       7 13034
+rot180    1.5       8 10973
+rot180    1.5      10  8012
+rot180    3.0       4  8994
+rot180    3.0       5  6679
+rot180    3.0       6  4933
+rot180    3.0       7  3751
+rot180    3.0       8  2990
+rot180    3.0      10  1956
+rot180    6.0       4  3928
+rot180    6.0       5  2636
+rot180    6.0       6  1801
+rot180    6.0       7  1242
+rot180    6.0       8   897
+rot180    6.0      10   491
+rot180  dedup       4 16369
+rot180  dedup       5 13866
+rot180  dedup       6 11804
+rot180  dedup       7 10150
+rot180  dedup       8  8824
+rot180  dedup      10  6731
+
+### tile_stats summary
+tiles ok 167/167 gross 0.973 deg2 usable 0.192 deg2 snr-valid(included) 0.572 deg2
+mean usable frac 0.198; mean catalogue-masked frac of SNR-valid 0.551
+median sigma_SN (nJy/arcsec2): {'sigmaSN_1p5': 120.40137100219727, 'sigmaSN_3': 103.89002990722656, 'sigmaSN_6': 77.52941513061523}
+
+### survivors Tier-1 tally
+{'A': 9108, 'U': 1261, 'D': 853, 'H': 577, 'G': 2}
+total deduped S/N>=6 survivors 11801
+
+### injections.csv summary (full grid in attached injections.csv)
+{'total_rows': 260, 'ok': 133, 'no_position': 127, 'recovered_ge5': 13, 'recovered_ge6': 13}
+Re2_mu24: 2/8
+Re2_mu25: 0/6
+Re2_mu26: 0/6
+Re2_mu27: 0/7
+Re2_mu28: 0/6
+Re4_mu24: 0/6
+Re4_mu25: 0/7
+Re4_mu26: 1/5
+Re4_mu27: 0/6
+Re4_mu28: 0/7
+Re8_mu24: 3/8
+Re8_mu25: 2/7
+Re8_mu26: 1/6
+Re8_mu27: 0/6
+Re8_mu28: 0/6
+Re16_mu24: 0/6
+Re16_mu25: 2/8
+Re16_mu26: 1/9
+Re16_mu27: 1/6
+Re16_mu28: 0/7
+
+### finalists (Tier-1 D) verdict summary
+verdict
+rejected:catalogue_coverage_absent_nearest30_nan,tier2_fail_or_unmeasured                                                                   231
+rejected:catalogue_coverage_absent_nearest30_nan,tier2_fail_or_unmeasured,skydex_match_within_10as                                          196
+rejected:tier2_fail_or_unmeasured,skydex_match_within_10as                                                                                  121
+rejected:catalogue_coverage_absent_nearest30_nan,tier2_fail_or_unmeasured,simbad_known_cluster_or_nebula_60as                                95
+rejected:catalogue_coverage_absent_nearest30_nan,tier2_fail_or_unmeasured,simbad_known_cluster_or_nebula_60as,skydex_match_within_10as       77
+rejected:tier2_fail_or_unmeasured,simbad_known_cluster_or_nebula_60as,skydex_match_within_10as                                               46
+rejected:tier2_fail_or_unmeasured                                                                                                            35
+rejected:tier2_fail_or_unmeasured,simbad_known_cluster_or_nebula_60as                                                                        22
+rejected:skydex_match_within_10as                                                                                                             8
+rejected:catalogue_coverage_absent_nearest30_nan,simbad_known_cluster_or_nebula_60as,skydex_match_within_10as                                 6
+rejected:tier2_fail_or_unmeasured,duplicate_lmcclusters_or_oldclusters_60as                                                                   4
+rejected:catalogue_coverage_absent_nearest30_nan,skydex_match_within_10as                                                                     4
+rejected:tier2_fail_or_unmeasured,simbad_known_cluster_or_nebula_60as,duplicate_lmcclusters_or_oldclusters_60as                               2
+rejected:simbad_known_cluster_or_nebula_60as,skydex_match_within_10as,duplicate_lmcclusters_or_oldclusters_60as                               1
+rejected:catalogue_coverage_absent_nearest30_nan,simbad_known_cluster_or_nebula_60as                                                          1
+rejected:catalogue_coverage_absent_nearest30_nan                                                                                              1
+rejected:tier2_fail_or_unmeasured,skydex_match_within_10as,duplicate_lmcclusters_or_oldclusters_60as                                          1
+rejected:simbad_known_cluster_or_nebula_60as                                                                                                  1
+rejected:tier2_fail_or_unmeasured,simbad_known_cluster_or_nebula_60as,skydex_match_within_10as,duplicate_lmcclusters_or_oldclusters_60as      1
+
+Tier-2 passers (pid, ra, dec, sn, simbad/dedupe flags):
+                    pid         cell        ra        dec  sn_dedup                                              simbad_note  skydex_nearest_sep_as  lmcclusters_nearest_sep_as  oldclusters_nearest_sep_as                                                                                                         verdict
+082m68x60y29__x187_y214 082m68x60y29 80.394279 -69.833404 11.210944                                OGLE-CL LMC 396(Cl*,33as)                   8.15                        38.1                        36.7 rejected:simbad_known_cluster_or_nebula_60as,skydex_match_within_10as,duplicate_lmcclusters_or_oldclusters_60as
+082m68x60y35__x112_y192 082m68x60y35 80.414611 -69.386437 18.292028            no cluster/nebula/SNR/PN/HII rows within 60as                   3.41                       110.9                       246.5                                                                               rejected:skydex_match_within_10as
+  082m68x60y35__x18_y52 082m68x60y35 80.387359 -69.342732 15.315007            no cluster/nebula/SNR/PN/HII rows within 60as                   9.87                       250.1                       303.2                                       rejected:catalogue_coverage_absent_nearest30_nan,skydex_match_within_10as
+ 082m68x60y36__x54_y207 082m68x60y36 80.403747 -69.317162 13.064661                                        H88 290(Cl*,54as)                   4.95                       248.3                       227.2   rejected:catalogue_coverage_absent_nearest30_nan,simbad_known_cluster_or_nebula_60as,skydex_match_within_10as
+ 082m68x61y29__x99_y228 082m68x61y29 80.155007 -69.834043 12.509526            no cluster/nebula/SNR/PN/HII rows within 60as                   3.47                        63.2                        63.2                                                                               rejected:skydex_match_within_10as
+ 082m68x61y37__x88_y107 082m68x61y37 80.215632 -69.211088 18.309893            no cluster/nebula/SNR/PN/HII rows within 60as                   3.06                       181.9                       154.2                                                                               rejected:skydex_match_within_10as
+  082m68x61y37__x91_y38 082m68x61y37 80.217325 -69.190061 16.180773            no cluster/nebula/SNR/PN/HII rows within 60as                   9.60                       257.4                       136.1                                                                               rejected:skydex_match_within_10as
+ 082m68x61y38__x162_y77 082m68x61y38 80.246145 -69.129505 17.394392                                        H88 286(Cl*,50as)                   4.06                       475.7                       277.9   rejected:catalogue_coverage_absent_nearest30_nan,simbad_known_cluster_or_nebula_60as,skydex_match_within_10as
+082m68x61y38__x193_y109 082m68x61y38 80.255249 -69.139620 16.285763                                        H88 286(Cl*,32as)                   7.13                       440.2                       258.6   rejected:catalogue_coverage_absent_nearest30_nan,simbad_known_cluster_or_nebula_60as,skydex_match_within_10as
+082m68x61y38__x142_y124 082m68x61y38 80.239513 -69.143627 16.257021                                        H88 286(Cl*,57as)                   8.91                       424.6                       234.1   rejected:catalogue_coverage_absent_nearest30_nan,simbad_known_cluster_or_nebula_60as,skydex_match_within_10as
+ 082m68x61y38__x127_y94 082m68x61y38 80.235271 -69.134301 16.245378                                        H88 286(Cl*,57as)                  11.35                       458.0                       255.7                            rejected:catalogue_coverage_absent_nearest30_nan,simbad_known_cluster_or_nebula_60as
+082m68x61y38__x127_y138 082m68x61y38 80.234777 -69.147732 15.065163            no cluster/nebula/SNR/PN/HII rows within 60as                   3.82                       409.6                       219.4                                       rejected:catalogue_coverage_absent_nearest30_nan,skydex_match_within_10as
+082m68x61y38__x182_y153 082m68x61y38 80.251397 -69.152928 14.155136            no cluster/nebula/SNR/PN/HII rows within 60as                   1.65                       392.0                       223.7                                       rejected:catalogue_coverage_absent_nearest30_nan,skydex_match_within_10as
+082m68x61y38__x113_y169 082m68x61y38 80.230156 -69.157038 13.056063            no cluster/nebula/SNR/PN/HII rows within 60as                   2.60                       376.0                       193.0                                                                               rejected:skydex_match_within_10as
+  082m68x61y38__x52_y87 082m68x61y38 80.212455 -69.131323 12.452721            no cluster/nebula/SNR/PN/HII rows within 60as                   7.32                       468.9                       247.6                                       rejected:catalogue_coverage_absent_nearest30_nan,skydex_match_within_10as
+ 082m68x61y38__x48_y149 082m68x61y38 80.210539 -69.150204  9.952401            no cluster/nebula/SNR/PN/HII rows within 60as                  11.65                       401.1                       191.4                                                                rejected:catalogue_coverage_absent_nearest30_nan
+082m68x61y38__x189_y135 082m68x61y38 80.253736 -69.147512  9.324429                                        H88 286(Cl*,51as)                   5.45                       411.7                       238.1   rejected:catalogue_coverage_absent_nearest30_nan,simbad_known_cluster_or_nebula_60as,skydex_match_within_10as
+  082m68x62y30__x19_y55 082m68x62y30 79.929312 -69.704084 10.961614            no cluster/nebula/SNR/PN/HII rows within 60as                   3.42                        80.4                        80.1                                                                               rejected:skydex_match_within_10as
+082m68x62y36__x234_y118 082m68x62y36 80.045313 -69.286607 13.525160            no cluster/nebula/SNR/PN/HII rows within 60as                   6.00                        82.4                       129.7                                                                               rejected:skydex_match_within_10as
+ 082m68x62y36__x96_y117 082m68x62y36 80.003211 -69.284602  8.894715            no cluster/nebula/SNR/PN/HII rows within 60as                   4.22                        61.8                       126.5                                                                               rejected:skydex_match_within_10as
+  082m68x63y32__x80_y50 082m68x63y32 79.755485 -69.553697 16.279636 2MASS J05185567-6933019(PN,32as); [WZ2011] 405(Cl*,58as)                  13.65                        93.8                        92.0                                                                    rejected:simbad_known_cluster_or_nebula_60as
+ 082m68x63y36__x176_y49 082m68x63y36 79.821482 -69.261791 13.593394                                OGLE-CL LMC 346(Cl*,44as)                   2.28                       206.5                       170.0   rejected:catalogue_coverage_absent_nearest30_nan,simbad_known_cluster_or_nebula_60as,skydex_match_within_10as
+
+### positive_controls.csv summary
+SIMBAD clusters in footprint (approx): 139; with survivor <60as: 96
+
+SIMBAD control pass: True; catalog log date: 2026-12-13T14:57:16Z
