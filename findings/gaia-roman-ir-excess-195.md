@@ -75,8 +75,8 @@ summary_rows:
   value: '195 survive the full screen (104 Carina / 84 GC / 7 Orion)'
   dim: screened vs Gaia variability classes, SIMBAD, SPICY, Megeath+2012, AllWISE, 2MASS, prior fleet lists; 51 at ≥8σ; 85 with zero quality caveats; table irx_new_candidates_final.csv
 - label: 'Lead: (267.7402, −28.7926)'
-  value: 'F213=15.93, G=20.82, BP−RP=1.45; +4.4 mag / 19.4σ above the locus — CONFIRMED persistent by follow-up'
-  dim: 'the variability alternative is REFUTED: a dead-flat 148-epoch VVV Ks light curve (2010.3–2015.7, amp 0.22, slope −0.002 mag/yr) at Ks = 13.94 = the Roman-predicted value; G−Ks = 6.88 is an SED shape, not a phase'
+  value: 'F213=15.93, G=20.82, BP−RP=1.45; +4.4 mag / 19.4σ above the locus — CONFIRMED persistent by TWO independent follow-ups'
+  dim: 'variability refuted (flat 148-epoch VVV LC); static across 3 Roman epochs (0.02-0.03 mag); re-verified by the independent mask audit at Δ+0.05 mag; the F158 axis shows ~95% of the excess present by 1.58 µm with a red-giant-shaped NIR continuum — the dust-enshrouded-star/LPV family favored over hot-disk YSO'
 - label: The pixel-forensics kill
   value: '4 of 5 "two-axis corroborated" candidates had artifact F146 fluxes (deblend flips to 1.4 mag)'
   dim: G−F213 is the only trustworthy excess axis at this depth; the F146−F213 scale breaks +1.5-2.3 mag at F213<16.3 in deep cells (depth-dependent saturation floor)
