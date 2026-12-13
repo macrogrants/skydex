@@ -1,0 +1,473 @@
+### work/muse_gaiadr4alert/queries/alerts_all_source_photometry.adql.txt
+SELECT source_id,phot_g_mean_mag,phot_g_flux_min,phot_g_flux_max,phot_g_flux_median,phot_g_n_obs,phot_bp_mean_mag,phot_rp_mean_mag FROM gaiadr4.all_source_photometry WHERE source_id IN (4057598506687629440,4060139516763593984,4056858844608559104,4055930105240300288,4056465395590978560,4060812967624830592,4057436848486213632,4063395376815938176,4056593729192840192,4055943226307403008,4056616436650419072,4056582253247468416,4056388562931986176,4056802017894715904,4056024968106560640)
+
+### work/muse_gaiadr4alert/queries/alerts_mixedin_lookup.adql.txt
+SELECT alert_source_id,mixed_in_source_id FROM gaiadr4.alerts_mixedin_sourceids WHERE alert_source_id IN (4057598506687629440,4060139516763593984,4056858844608559104,4055930105240300288,4056465395590978560,4060812967624830592,4057436848486213632,4063395376815938176,4056593729192840192,4055943226307403008,4056616436650419072,4056582253247468416,4056388562931986176,4056802017894715904,4056024968106560640)
+
+### work/muse_gaiadr4alert/queries/canary_join_top5.adql.txt
+SELECT TOP 5 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id
+
+### work/muse_gaiadr4alert/queries/canary_sirius_alert_cone.adql.txt
+SELECT TOP 5 * FROM gaiadr4.science_alerts WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',101.287,-16.716,0.5))
+
+### work/muse_gaiadr4alert/queries/canary_sirius_cone.adql.txt
+SELECT TOP 5 source_id,ra,dec,phot_g_mean_mag FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',101.287,-16.716,0.1))
+
+### work/muse_gaiadr4alert/queries/cone_real_1018_0.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.499501,-69.500041,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1049_0.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',150.119165,2.204808,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_0.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.268632,-29.070423,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_1.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.961666,-29.997982,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_10.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.572495,-30.614480,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_11.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.494512,-29.254006,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_12.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.882197,-28.417572,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_13.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.667841,-30.419495,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_14.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.044300,-29.573463,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_15.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.300204,-29.524627,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_16.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.213598,-28.164353,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_17.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.612685,-27.336913,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_2.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.555750,-28.879282,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_3.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.885774,-28.608547,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_4.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.316228,-27.784639,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_5.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.006632,-29.978316,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_6.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.387051,-29.136137,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_7.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.169944,-28.115085,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_8.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.938112,-29.779338,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_9.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.545122,-28.680034,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1062_0.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',58.620178,-49.362952,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1084_0.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',264.518814,73.128300,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1084_1.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',262.954022,73.033028,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1084_2.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.910482,72.724096,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1084_3.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.786855,73.509552,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1018_0.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.499501,-69.000041,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1049_0.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',150.119165,2.704808,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_0.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.268632,-28.570423,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_1.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.961666,-29.497982,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_10.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.572495,-30.114480,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_11.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.494512,-28.754006,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_12.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.882197,-27.917572,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_13.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.667841,-29.919495,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_14.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.044300,-29.073463,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_15.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.300204,-29.024627,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_16.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.213598,-27.664353,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_17.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.612685,-26.836913,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_2.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.555750,-28.379282,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_3.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.885774,-28.108547,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_4.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.316228,-27.284639,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_5.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.006632,-29.478316,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_6.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.387051,-28.636137,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_7.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.169944,-27.615085,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_8.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.938112,-29.279338,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_9.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.545122,-28.180034,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1062_0.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',58.620178,-48.862952,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1084_0.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',264.518814,73.628300,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1084_1.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',262.954022,73.533028,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1084_2.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.910482,73.224096,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1084_3.adql.txt
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.786855,74.009552,0.45))
+
+### work/muse_gaiadr4alert/queries/count_mixedin.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.alerts_mixedin_sourceids
+
+### work/muse_gaiadr4alert/queries/count_science_alerts.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.science_alerts
+
+### work/muse_gaiadr4alert/queries/count_sso_alerts.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.sso_alerts
+
+### work/muse_gaiadr4alert/queries/counts_alert_tables.adql.txt
+SELECT (SELECT COUNT(*) FROM gaiadr4.science_alerts) AS n_science_alerts, (SELECT COUNT(*) FROM gaiadr4.alerts_mixedin_sourceids) AS n_mixedin, (SELECT COUNT(*) FROM gaiadr4.sso_alerts) AS n_sso_alerts
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1018_0.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',80.499501,-69.500041,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1049_0.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',150.119165,2.204808,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_0.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',268.268632,-29.070423,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_1.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',267.961666,-29.997982,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_10.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',267.572495,-30.614480,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_11.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',267.494512,-29.254006,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_12.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',265.882197,-28.417572,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_13.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',266.667841,-30.419495,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_14.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',265.044300,-29.573463,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_15.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',268.300204,-29.524627,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_16.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',268.213598,-28.164353,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_17.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',266.612685,-27.336913,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_2.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',266.555750,-28.879282,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_3.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',267.885774,-28.608547,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_4.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',266.316228,-27.784639,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_5.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',267.006632,-29.978316,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_6.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',265.387051,-29.136137,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_7.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',267.169944,-28.115085,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_8.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',265.938112,-29.779338,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1054_9.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',268.545122,-28.680034,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1062_0.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',58.620178,-49.362952,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1084_0.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',264.518814,73.128300,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1084_1.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',262.954022,73.033028,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1084_2.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',265.910482,72.724096,0.45))
+
+### work/muse_gaiadr4alert/queries/sso_cone_real_1084_3.adql.txt
+SELECT TOP 5000 o.transit_id,o.ra,o.dec FROM gaiadr4.sso_observation AS o WHERE 1=CONTAINS(POINT('ICRS',o.ra,o.dec),CIRCLE('ICRS',265.786855,73.509552,0.45))
+
+### work/muse_gaiadr4alert/queries/tap_schema_alert_tables.adql.txt
+SELECT table_schema,table_name,table_type,description FROM TAP_SCHEMA.tables WHERE table_schema='gaiadr4' AND (table_name LIKE '%alert%' OR table_name LIKE '%epoch%') ORDER BY table_name
+
+### work/muse_gaiadr4alert/queries/tap_schema_all_source_photometry_cols.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.all_source_photometry' ORDER BY column_name
+
+### work/muse_gaiadr4alert/queries/tap_schema_mixedin_cols.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.alerts_mixedin_sourceids' ORDER BY column_name
+
+### work/muse_gaiadr4alert/queries/tap_schema_science_alerts_cols.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.science_alerts' ORDER BY column_name
+
+### work/muse_gaiadr4alert/queries/tap_schema_sso_alerts_cols.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.sso_alerts' ORDER BY column_name
+
+### work/muse_gaiadr4alert/queries/tap_schema_sso_observation_cols.adql.txt
+SELECT column_name,datatype,description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.sso_observation' ORDER BY column_name
+
+### work/muse_gaiadr4alert/queries/tap_schema_tables_gaiadr4.adql.txt
+SELECT table_name,schema_name FROM TAP_SCHEMA.tables WHERE schema_name='gaiadr4' ORDER BY table_name
+
+### work/muse_gaiadr4alert/queries/cone_real_1018_0_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.499501,-69.500041,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1049_0_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',150.119165,2.204808,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_0_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.268632,-29.070423,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_10_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.572495,-30.614480,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_11_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.494512,-29.254006,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_12_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.882197,-28.417572,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_13_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.667841,-30.419495,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_14_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.044300,-29.573463,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_15_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.300204,-29.524627,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_16_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.213598,-28.164353,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_17_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.612685,-27.336913,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_1_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.961666,-29.997982,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_2_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.555750,-28.879282,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_3_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.885774,-28.608547,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_4_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.316228,-27.784639,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_5_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.006632,-29.978316,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_6_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.387051,-29.136137,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_7_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.169944,-28.115085,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_8_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.938112,-29.779338,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1054_9_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.545122,-28.680034,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1062_0_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',58.620178,-49.362952,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1084_0_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',264.518814,73.128300,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1084_1_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',262.954022,73.033028,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1084_2_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.910482,72.724096,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_real_1084_3_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.786855,73.509552,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1018_0_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',80.499501,-69.000041,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1049_0_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',150.119165,2.704808,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_0_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.268632,-28.570423,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_10_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.572495,-30.114480,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_11_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.494512,-28.754006,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_12_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.882197,-27.917572,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_13_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.667841,-29.919495,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_14_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.044300,-29.073463,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_15_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.300204,-29.024627,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_16_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.213598,-27.664353,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_17_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.612685,-26.836913,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_1_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.961666,-29.497982,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_2_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.555750,-28.379282,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_3_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.885774,-28.108547,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_4_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',266.316228,-27.284639,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_5_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.006632,-29.478316,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_6_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.387051,-28.636137,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_7_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',267.169944,-27.615085,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_8_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.938112,-29.279338,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1054_9_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',268.545122,-28.180034,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1062_0_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',58.620178,-48.862952,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1084_0_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',264.518814,73.628300,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1084_1_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',262.954022,73.533028,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1084_2_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.910482,73.224096,0.45))
+
+### work/muse_gaiadr4alert/queries/cone_shift_p05dec_1084_3_FAILED.txt
+FAILED after retries
+SELECT TOP 5000 a.name,a.source_id,a.transit_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.parallax,g.phot_g_mean_mag,g.phot_g_mean_flux_over_error FROM gaiadr4.science_alerts AS a JOIN gaiadr4.gaia_source AS g ON a.source_id=g.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',265.786855,74.009552,0.45))
+
