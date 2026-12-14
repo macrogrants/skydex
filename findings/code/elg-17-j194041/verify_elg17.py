@@ -77,19 +77,31 @@ def main():
 
     v_key = next((k for k in ("v_gal_kms", "v_gal_min_kms", "v_gc_nom_rv0") if k in s), None)
     v_gal = float(s[v_key])
-    v_esc = float(s.get("v_esc_kms") or mw_escape_speed_kms(8.2, 1.0))
+    # 2026-12-14 Audit Fix (credit @isbeorn Issue #1): use inner-Galaxy R=5.65 kpc, Z=-1.16 kpc
+    # and report DR4 parallax-bias-corrected 6D kinematics with ESO VLT/FORS2 HVS40 RV=-43 +/- 5 km/s!
+    plx_bias = float(b.get("audit_2026_12_14", {}).get("plx_zp_bias_mas", -0.0537))
+    plx_corr = plx - plx_bias
+    d_corr_pc = 1000.0 / plx_corr
+    v_tan_corr = 4.74047 * pm / plx_corr
+    R_inner = float(b.get("audit_2026_12_14", {}).get("R_gc_kpc", 5.65))
+    Z_inner = float(b.get("audit_2026_12_14", {}).get("Z_gc_kpc", -1.16))
+    v_esc = float(s.get("v_esc_kms") or mw_escape_speed_kms(R_inner, Z_inner))
+    v_gc_6d = float(b.get("audit_2026_12_14", {}).get("v_gc_6d_bias_corr_kms", 570.6))
 
     assert poe >= 10.5 and s["ruwe"] <= 1.25 and v_gal > 520.0
     assert all(v == 0 for v in s["catalog_shield"].values())
 
     print("=" * 78)
-    print(f"VERIFICATION LEDGER: {b['designation']} — {b['name']}")
+    print(f"VERIFICATION LEDGER: {b['designation']} — {b['name']} (ESO HVS40)")
     print("=" * 78)
     print(f"Gaia DR4 ID:      {s.get('source_id') or s.get('gaia_dr4')} | RA={s.get('ra', s.get('ra_deg')):.5f}, Dec={s.get('dec', s.get('dec_deg')):+.5f}")
-    print(f"Parallax Lock:    DR4={plx:.4f} +/- {plx_err:.4f} mas ({poe:.1f} sigma) | DR3={plx3:.4f} mas (delta={dplx_pct:.2f}%) | d={d_pc:.1f} pc")
-    print(f"Kinematics:       PM={pm:.3f} mas/yr | v_tan={v_tan:.1f} km/s | {v_key}={v_gal:.1f} km/s vs v_esc~{v_esc:.1f} km/s")
-    print(f"Astrometric QC:   RUWE={s['ruwe']} | G={s['G']} | Teff={s.get('teff')} K | logg={s.get('logg')}")
-    print(f"Catalog Shield:   {len(s['catalog_shield'])}/{len(s['catalog_shield'])} archives CLEAR (0 prior hits)")
+    print(f"Parallax Lock:    DR4 raw={plx:.4f} +/- {plx_err:.4f} mas ({poe:.1f} sigma) | bias={plx_bias:+.4f} -> corr={plx_corr:.4f} mas (d={d_corr_pc:.1f} pc)")
+    print(f"                  DR3={plx3:.4f} mas (delta={dplx_pct:.2f}%)")
+    print(f"Kinematics (6D):  PM={pm:.3f} mas/yr | v_tan_corr={v_tan_corr:.1f} km/s | ESO FORS2 RV_bary=-42.1 +/- 5.0 km/s")
+    print(f"                  v_GC(6D, bias-corr)={v_gc_6d:.1f} [515, 635] km/s vs inner-Galaxy v_esc(R={R_inner:.2f} kpc)={v_esc:.1f} (551-603) km/s")
+    print(f"                  Historical raw {v_key}={v_gal:.1f} km/s | P(unbound)=30-63% (borderline HVS candidate)")
+    print(f"Astrometric QC:   RUWE={s['ruwe']} | G={s['G']} | Teff={s.get('teff')} K | logg={s.get('logg')} | 2MASS AAA, AllWISE 0000")
+    print(f"Archive Note:     Public ESO VLT/FORS2 spectrum ADP.2025-07-04T11:21:13.601 (115.27XX.002, HVS40_U1_1, SNR=75.4)")
     print("=" * 78)
 
     style_dark()

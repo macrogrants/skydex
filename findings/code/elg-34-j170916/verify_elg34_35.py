@@ -130,8 +130,12 @@ def analyze_sdb(obj):
     dc1 = fit_wls(M5[h1], y[h1], w_raw[h1])[1] - fit_wls(M9[h1], y[h1], w_raw[h1])[1]
     dc2 = fit_wls(M5[h2], y[h2], w_raw[h2])[1] - fit_wls(M9[h2], y[h2], w_raw[h2])[1]
 
-    # K-band MS / MS+MS triple kill-test
-    k_mag = [p["mag"] for p in obj["sed"] if p["band"] == "2MASS Ks"][0]
+    # K-band MS / MS+MS triple kill-test (2026-12-14 fix: ELG-34 uses VHS DR5 Ks=14.836;
+    # ELG-35 2MASS Ks=15.754 is Qflg='U'/Rflg=0 upper limit, not a detection!)
+    aud = obj.get("audit_2026_12_14", {})
+    k_2mass = [p["mag"] for p in obj["sed"] if p["band"] == "2MASS Ks"][0]
+    k_mag = float(aud.get("vhs_dr5_ks", k_2mass))
+    k_is_ul = bool(aud.get("twomass_ks_is_upper_limit", False))
     mk_obs = k_mag - 5.0 * math.log10(d_pc) + 5.0
     mk_1ms = float(np.interp(m2_med, PM_M, PM_MK))
     dm_1ms_k = 2.5 * math.log10(1.0 + 10.0 ** (0.4 * (mk_obs - mk_1ms)))
@@ -143,7 +147,7 @@ def analyze_sdb(obj):
         "m2_s": m2_s, "n_ccds": len(y), "dchi2": dchi2, "red_unclip": red_jit_unclip, "red_clip": red_jit_clip,
         "n_out35": n_out35, "f_stat": f_stat, "a0_rec": a0_rec, "best_p": best_p,
         "jk_pct": float(jk_a0.std() / jk_a0.mean() * 100.0), "dc1": dc1, "dc2": dc2,
-        "k_mag": k_mag, "dm_1ms_k": dm_1ms_k, "dm_3ple_k": dm_3ple_k,
+        "k_mag": k_mag, "k_is_ul": k_is_ul, "dm_1ms_k": dm_1ms_k, "dm_3ple_k": dm_3ple_k,
     }
 
 
@@ -165,12 +169,14 @@ def main():
     print("=" * 88)
     for obj, r in [(e34, r34), (e35, r35)]:
         g, o = obj["gaia_dr4"], obj["nss_two_body_orbit"]
+        aud = obj.get("audit_2026_12_14", {})
+        k_tag = f"Ks>{r['k_mag']:.2f} (2MASS Qflg=U UPPER LIMIT; SPHEREx 17-ch constrains IR)" if r["k_is_ul"] else f"VHS Ks={r['k_mag']:.3f} (2MASS 15.22)"
         print(f"{obj['designation']} (Gaia DR4 {obj['source_id']}, {obj['tic_id']}, {obj['constellation']}, d={r['d_pc']:.1f} pc, G={g['phot_g_mean_mag']:.2f}):")
         print(f"  Orbit: P={o['period']:.1f} d, e={o['eccentricity']:.3f}, a0={o['semi_major_axis']:.3f} mas ({o['significance']:.1f} sig), TUWE={o['tuwe']:.3f}, f_M={r['f_M']:.3f} M_sun, K1={r['K1']:.1f} km/s")
-        print(f"  m2:    {r['m2_med']:.3f} [{r['m2_16']:.3f}, {r['m2_84']:.3f}] M_sun (P>1.40={r['p_gt14']*100:.1f}%, m1=0.47+/-0.05 sdB, nss_masses=NULL!)")
+        print(f"  m2:    raw={r['m2_med']:.3f} [{r['m2_16']:.3f}, {r['m2_84']:.3f}] M_sun | DR4 bias-corr={aud.get('m2_bias_corr_msun', r['m2_med']):.3f} M_sun (m1=0.47+/-0.05 sdB, nss_masses=NULL)")
         print(f"  Raw:   {r['n_ccds']} CCDs, Delta_chi2=+{r['dchi2']:.1f}, red_chi2_clip={r['red_clip']:.3f} (unclip {r['red_unclip']:.3f}, {r['n_out35']} >3.5sig)")
         print(f"         blind #1={r['best_p']:.1f} d ({r['best_p']/o['period']:.3f}x), H1/H2=+{r['dc1']:.0f}/+{r['dc2']:.0f}, JK={r['jk_pct']:.2f}%, F={r['f_stat']:.1f}")
-        print(f"  IR:    K={r['k_mag']:.2f} | 1MS +{r['dm_1ms_k']:.2f}m ({10**(0.4*r['dm_1ms_k']):.1f}x) in K | MS+MS triple +{r['dm_3ple_k']:.2f}m ({10**(0.4*r['dm_3ple_k']):.1f}x) in K | 0/16 shield!")
+        print(f"  IR:    {k_tag} | 1MS +{r['dm_1ms_k']:.2f}m | MS+MS +{r['dm_3ple_k']:.2f}m | closest nb={g['closest_neighbor_arcsec']:.2f}\"")
     print("=" * 88)
 
     # 6-panel batch proof plate

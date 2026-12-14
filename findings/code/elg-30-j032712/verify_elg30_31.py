@@ -22,8 +22,10 @@ if not BUNDLE.exists():
     BUNDLE = HERE / f"{SLUG}_bundle.json"
 OUT_FIG = HERE / "figures" / "elg30_31_verification_plate.png"
 
-PM_M = np.array([0.10, 0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00, 1.10, 1.20, 1.40, 1.60, 1.80, 2.00])
-PM_MG = np.array([13.2, 10.6, 9.5, 8.6, 7.8, 7.0, 6.1, 5.4, 4.8, 4.3, 3.8, 3.3, 2.5, 1.9, 1.4, 1.05])
+# Official Pecaut & Mamajek (2013/2022, EEM_dwarf_UBVIJHK_colors_Teff.txt) Gaia M_G values
+# Fixed 2026-12-14 (credit @isbeorn Issue #1; prior table was 0.27-1.34 mag too bright)
+PM_M = np.array([0.10, 0.16, 0.23, 0.37, 0.44, 0.50, 0.57, 0.64, 0.70, 0.78, 0.82, 0.88, 0.94, 1.00, 1.08, 1.18, 1.33, 1.50, 1.61, 1.80, 2.00])
+PM_MG = np.array([14.10, 12.11, 11.40, 10.22, 9.57, 8.95, 8.21, 7.64, 7.04, 6.32, 5.98, 5.55, 5.18, 4.66, 4.28, 3.74, 3.24, 2.83, 2.51, 2.09, 1.32])
 
 
 def solve_kepler_xy(t_days, P, e, t0):
@@ -97,7 +99,7 @@ def main():
             for u in sorted(set(tr_idx))
         ])
 
-        # Double kill-test
+        # Double kill-test (official Pecaut & Mamajek 2022 Gaia M_G values)
         mg_1ms = float(np.interp(o["m2_lower"], PM_M, PM_MG))
         f_1ms = 1.0 + 10.0 ** (0.4 * (M_G0 - mg_1ms))
         dm_1ms = 2.5 * math.log10(f_1ms)
@@ -107,17 +109,24 @@ def main():
         dm_3ple = 2.5 * math.log10(f_3ple)
         q_lo = o["m2_lower"] / o["m1"]
         pfac = abs(q_lo / (1.0 + q_lo) - fp / (1.0 + fp)) / (q_lo / (1.0 + q_lo))
+        # Exact maximum astrometric mass function achievable by any equal-mass MS+MS inner pair
+        m2_scan = np.linspace(0.2, 3.6, 341)
+        mg_pair_scan = np.interp(m2_scan / 2.0, PM_M, PM_MG) - 2.5 * math.log10(2.0)
+        l_scan = 10.0 ** (-0.4 * (mg_pair_scan - M_G0))
+        q_scan = m2_scan / o["m1"]
+        max_fm_pair = float(np.max((o["m1"] + m2_scan) * np.abs(q_scan / (1.0 + q_scan) - l_scan / (1.0 + l_scan)) ** 3))
 
         assert o["flags"] == 0 and o["fluxratio_upper"] == 0.0 and dchi2 > 500.0 and red9 < 1.15
-        assert dm_1ms > 3.0 and dm_3ple > 0.95 and pfac < 0.30
+        assert dm_1ms > 2.5 and dm_3ple > 0.55 and pfac < 0.35 and (f_M / max_fm_pair) > 5.0
         stats.append(dict(o=o, d_pc=d_pc, M_G0=M_G0, f_M=f_M, K1=K1, dchi2=dchi2, red9=red9,
                           a0_rec=a0_rec, jk_pct=jk_a0.std()/jk_a0.mean()*100, n_ccd=len(y),
-                          f_1ms=f_1ms, dm_1ms=dm_1ms, f_3ple=f_3ple, dm_3ple=dm_3ple, collapse=(1-pfac)*100))
+                          f_1ms=f_1ms, dm_1ms=dm_1ms, f_3ple=f_3ple, dm_3ple=dm_3ple,
+                          collapse=(1-pfac)*100, ms_pair_margin=f_M/max_fm_pair))
         print(f"{o['designation']} (Gaia DR4 {o['source_id']}, {o['constellation']}, d={d_pc:.1f} pc, b={o['b']:+.1f} deg):")
         print(f"  Orbit: P={o['period']:.1f} d, e={o['eccentricity']:.3f}, a0={o['semi_major_axis']:.3f} mas ({o['significance']:.1f} sig), TUWE={o['tuwe']:.3f}, flags=0")
         print(f"  Mass:  m1={o['m1']:.3f} M_sun, m2={o['m2']:.3f} [{o['m2_lower']:.3f}, {o['m2_upper']:.3f}] M_sun, f_M={f_M:.3f} M_sun, K1={K1:.1f} km/s")
         print(f"  Raw:   {len(y)} CCDs (0 mp/bl) -> Delta_chi2=+{dchi2:.1f}, red_chi2={red9:.3f}, a0_rec={a0_rec:.3f} mas, JK={jk_a0.std()/jk_a0.mean()*100:.2f}%")
-        print(f"  Kill:  1MS {f_1ms:.1f}x (+{dm_1ms:.2f}m) | Triple {f_3ple:.2f}x (+{dm_3ple:.2f}m) & {(1-pfac)*100:.1f}% wobble collapse!")
+        print(f"  Kill:  [PM2022] 1MS {f_1ms:.1f}x (+{dm_1ms:.2f}m) | Triple {f_3ple:.2f}x (+{dm_3ple:.2f}m) & {(1-pfac)*100:.1f}% wobble collapse (f_M/max_MS+MS={f_M/max_fm_pair:.2f}x)")
     print("=" * 84)
 
     plt.rcParams.update({

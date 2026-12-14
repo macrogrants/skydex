@@ -711,5 +711,58 @@
         "note": "Reclassified 2026-12-13: retracted V-shaped LRD label (own LRD fit chi2=75.1, 0 UV detection). Clean z~2.2 heavily dust-obscured compact galaxy / red AGN (chi2=4.52)."
       }
     }
-  ]
+  ],
+  "audit_2026_12_14": {
+    "credit": "Stefan Berg (@isbeorn), GitHub Issue #1 (verified directly on STScI Roman PID 1020 L3 ASDF wcsinfo & Dec 8 L4 parquets)",
+    "true_l3_pixel_scale_arcsec": 0.055,
+    "prior_buggy_pixel_scale_arcsec": 0.11,
+    "flux_inflation_factor_fixed": 4.0,
+    "mag_offset_fixed": 1.505,
+    "true_r_0p31_ap_pix": 5.636,
+    "stsci_l4_matches": {
+      "ELG-46": {
+        "label": 1258,
+        "kron_f213_ab": 23.94,
+        "true_r031_f213_ab": 24.44,
+        "emp_snr_f213": 9.4,
+        "extended": true
+      },
+      "ELG-47": {
+        "label": 196,
+        "kron_f213_ab": 22.97,
+        "true_r031_f213_ab": 23.97,
+        "emp_snr_f213": 8.7,
+        "extended": true,
+        "z9p8_secondary_killed": true
+      },
+      "ELG-48": {
+        "label": 682,
+        "kron_f213_ab": 22.63,
+        "true_r031_f213_ab": 22.92,
+        "emp_snr_f213": 82.8,
+        "extended": false
+      },
+      "ELG-49": {
+        "label": 1224,
+        "kron_f213_ab": 23.44,
+        "true_r031_f213_ab": 23.97,
+        "emp_snr_f213": 23.9,
+        "emp_snr_f087": 2.5,
+        "extended": true,
+        "single_l4_source": true
+      },
+      "ELG-50": {
+        "label": 1136,
+        "kron_f213_ab": 23.57,
+        "true_r031_f213_ab": 23.69,
+        "emp_snr_f213": 18.3,
+        "extended": false
+      }
+    },
+    "footprint_corrections": {
+      "DES_DR2": "Covers neither Field A (l=12.9, b=-30.9) nor Field B (Dec=+19.7)",
+      "eRASS1_DE": "Western Galactic hemisphere (180<l<360) only; does not cover Field A (l=12.9)",
+      "VHS_DR5": "Southern hemisphere (Dec<0) only; does not cover Field B (Dec=+19.7)"
+    }
+  }
 }

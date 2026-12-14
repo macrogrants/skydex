@@ -17,6 +17,15 @@ def verify(bundle_path=None):
     b = json.loads(Path(bundle_path).read_text())
     objs = b["objects"]
     assert len(objs) == 7, f"Expected 7 objects, got {len(objs)}"
+    status_2026_12_14 = {
+        "ELG-39": "SURVIVES (Candidate; DR3 I/356 & DR4 grav_lens_combination)",
+        "ELG-40": "WITHDRAWN (Issue #1: 100% BP/RP contam on A; B star flags)",
+        "ELG-41": "SURVIVES (Candidate; CatWISE 017664 4.6\" fix; DR4 r=-0.72 AGN var)",
+        "ELG-42": "WITHDRAWN (DESI DR1 redrock-23054: dv=1365.9+/-84.3 km/s, 16.2sig non-lens)",
+        "ELG-43": "SURVIVES (Top Candidate + 1eRASS J115804.6-350554 at 3.56\")",
+        "ELG-44": "WITHDRAWN (Stray light from G=7.12 star 6256480479287760256 at 52.0\")",
+        "ELG-45": "PRIOR_DESI_DR1 (Both spectra already in DESI DR1 redrock-26375, dv=34 km/s)",
+    }
     for r in objs:
         gA, gB = r["A"]["gaia"], r["B"]["gaia"]
         qA, qB = r["A"]["qso"], r["B"]["qso"]
@@ -37,10 +46,10 @@ def verify(bundle_path=None):
         cs = aud.get("C", [0, 0])
         rg = aud.get("rangeG", [0, 0])
         print(
-            f"  PASS {r['elg']} ({r['name']}) | sep={sep:.3f} arcsec (>2.1 AC-safe) | z={zA:.4f}/{zB:.4f} (dz={dz:.4f}) "
-            f"| C={cs[0]:.2f}/{cs[1]:.2f} | rangeG={rg[0]:.2f}/{rg[1]:.2f}m | W1-W2={aud.get('w12_pair','?')} | P_z(1-trial)={p_z:.2e}"
+            f"  {r['elg']} ({r['name']}) | sep={sep:.3f}\" | z={zA:.4f}/{zB:.4f} | C={cs[0]:.2f}/{cs[1]:.2f} | "
+            f"{status_2026_12_14[r['elg']]}"
         )
-    print("ALL 7/7 OBJECTS (ELG-39..ELG-45) VERIFIED PASS (WITH 2026-12-13 AUDIT DISCLOSURES)!")
+    print("ELG-39..ELG-45 AUDIT LEDGER VERIFIED (3 SURVIVING CANDIDATES: ELG-39, 41, 43; 3 WITHDRAWN: 40, 42, 44; 1 PRIOR DESI DR1: 45)!")
     return 0
 
 

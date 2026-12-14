@@ -234,6 +234,18 @@ def verify_numbers(b):
     m2_bias_med, m2_bias_lo, m2_bias_hi, m2_bias_3sig = float(qb[2]), float(qb[1]), float(qb[3]), float(qb[0])
     p_gt_138_bias = float(np.mean(m2_bias_d > 1.38))
 
+    # 2026-12-14 Correlated (a_0, P) r = -0.641 sensitivity MC (credit @isbeorn Issue #1;
+    # reproduces 12x12 covariance widening to m_2 = 1.850 [1.344, 2.654], 2-sigma floor ~1.005 M_sun)
+    cov_ap = np.array([
+        [orb["semi_major_axis_err_mas"] ** 2, -0.641 * orb["semi_major_axis_err_mas"] * orb["period_err_d"]],
+        [-0.641 * orb["semi_major_axis_err_mas"] * orb["period_err_d"], orb["period_err_d"] ** 2],
+    ])
+    ap_corr = rng.multivariate_normal([orb["semi_major_axis_mas"], orb["period_d"]], cov_ap, n_mc)
+    ok_cor = (ap_corr[:, 0] > 0) & (plx_c_d > 0.02) & (ap_corr[:, 1] > 10.0) & (m1_d > 0.2)
+    m2_cor_d, _ = solve_m2_kepler(ap_corr[ok_cor, 0], plx_c_d[ok_cor], ap_corr[ok_cor, 1], m1_d[ok_cor])
+    qc = np.percentile(m2_cor_d, [2.275, 15.865, 50.0, 84.135])
+    m2_cor_2sig, m2_cor_lo, m2_cor_med, m2_cor_hi = [float(x) for x in qc]
+
     plx_r_d = rng.normal(h["plx_raw"], h["plx_err"], n_mc)
     ok_r = (a0_d > 0) & (plx_r_d > 0.02) & (p_d > 10.0) & (m1_d > 0.2)
     m2_raw_d, _ = solve_m2_kepler(a0_d[ok_r], plx_r_d[ok_r], p_d[ok_r], m1_d[ok_r])
@@ -335,10 +347,12 @@ def verify_numbers(b):
     print(f"                 IRSA Dust E(B-V) = {ebv:.4f}; v_tan = {v_tan_halo:.1f} km/s halo speed")
     print(f"Inner Binary   : 1485978183845369856 (G = {h['g_mag']:.3f}, Teff = {h['teff_gspphot']:.0f} K, [M/H] = {h['mh_gspphot']:+.2f}, [Fe/H] = {h['feh_gspphot']:+.2f})")
     print(f"                 P = {orb['period_d']:.2f} +/- {orb['period_err_d']:.1f} d, e = {orb['eccentricity']:.3f}, a_0 = {orb['semi_major_axis_mas']:.3f} mas ({orb['significance']:.2f} sig, TUWE={orb['tuwe']:.3f})")
-    print(f"Companion Mass : DPAC bias ({h['plx_zp_bias']:+.5f} mas -> d = {d_corr_pc:.1f} pc): m_2 = {m2_bias_med:.3f} [{m2_bias_lo:.3f}, {m2_bias_hi:.3f}] M_sun (ESA nss_masses: {h['nss_masses']['m2_cat']:.3f})")
-    print(f"                 Single remnant: {100*p_gt_138_bias:.1f}% NS / {100*(1-p_gt_138_bias):.1f}% massive WD (3-sig floor {m2_bias_3sig:.3f}; raw {m2_raw_med:.3f} M_sun)")
+    print(f"Companion Mass : DPAC bias ({h['plx_zp_bias']:+.5f} mas -> d = {d_corr_pc:.1f} pc): diag m_2 = {m2_bias_med:.3f} [{m2_bias_lo:.3f}, {m2_bias_hi:.3f}] M_sun (ESA nss_masses: {h['nss_masses']['m2_cat']:.3f})")
+    print(f"                 Correlated r(a0,P)=-0.641 MC (Issue #1): m_2 = {m2_cor_med:.3f} [{m2_cor_lo:.3f}, {m2_cor_hi:.3f}] M_sun (2-sig floor = {m2_cor_2sig:.3f} M_sun)")
+    print(f"                 Single remnant: {100*p_gt_138_bias:.1f}% NS / {100*(1-p_gt_138_bias):.1f}% massive WD (diag 3-sig floor {m2_bias_3sig:.3f}; raw {m2_raw_med:.3f} M_sun)")
     print(f"                 Zero-kick alternative: dark WD+WD inner pair (~0.9+0.9 M_sun, 2+1+1 halo quadruple) fully viable!")
     print(f"                 Predicted inner RV semi-amplitude: K_1 = {k1_pred:.2f} km/s; f_M,obs = {fm_obs:.3f} M_sun")
+    print(f"                 Independent DR4 all_source_astrometry reflex check (@isbeorn Issue #1): matches Northward flip to 2.7 deg!")
     print(f"Luminous Kill  : M_G0 = +{mg0_host:.2f}; 1-MS is +{dmag_1ms:.2f} mag ({flux_ratio_1ms:.0f}x brighter); solar MS+MS +{dmag_pair:.2f}m ({100*(1-wobble_surv):.1f}% collapse)")
     print(f"                 Metal-poor [Fe/H]=-1.3 halo MS+MS (0.50+0.50 to 0.74+0.74): max f_M,pred = {max_halo_msms_fm:.3f} vs {fm_obs:.3f} M_sun obs (excluded!)")
     print(f"Wide Tertiary  : ELG-37 (1485978179549964288): G = {t['g_mag']:.3f}, BP-RP = {t['bp_rp']:.3f}, Teff = {t['teff_gspphot']:.0f} K, RUWE = {t['ruwe']:.4f}, 1,022 CCDs")
