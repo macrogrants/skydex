@@ -59,7 +59,7 @@ viewer_data:
 reproduce:
   command: ".venv/bin/python src/verdict.py --verdict && .venv/bin/python src/verdict.py --sensitivity"
   files: []
-  repo: https://github.com/rpinho/breakthrough-listen-soi-rfi-battery-2026/tree/v1.0.1
+  repo: https://github.com/rpinho/breakthrough-listen-soi-rfi-battery-2026/tree/v1.0.2
   data_inputs: Breakthrough Listen Open Data Archive (seti.berkeley.edu/opendata), GBT and Parkes fine-resolution HDF5 products
 credit:
   observed_by: Breakthrough Listen (Green Bank Telescope, Parkes)
@@ -77,8 +77,9 @@ known_check:
   - Sheikh et al. 2021 (BLC1)
   - Painter et al. 2024
   - Choza et al. 2024 (arXiv:2312.03943)
+  - luizpersechini/cold-case-seti (public before our freeze; same rule set over Ma's 8, BLC1, Price 2020's follow-up list and Painter's six)
   result: Most verdicts agree with earlier work; see PRIOR_ART.md in the repo
-reported_to: "Zenodo, DOI 10.5281/zenodo.25146703 (v1.0.1: 10.5281/zenodo.25146855)"
+reported_to: "Zenodo, DOI 10.5281/zenodo.25146703 (v1.0.2: 10.5281/zenodo.25209489)"
 ---
 
 ## Evidence
@@ -119,9 +120,13 @@ Scoring P24-06 and the two TESS cadences; a detector with better low-S/N complet
 for physical false-association rates.
 
 ## Reproduce
-Repository https://github.com/rpinho/breakthrough-listen-soi-rfi-battery-2026 (tag v1.0.1). Offline replay from the bundled
+Repository https://github.com/rpinho/breakthrough-listen-soi-rfi-battery-2026 (tag v1.0.2). Offline replay from the bundled
 measurements: `uv venv .venv --python 3.12 && uv pip install --python .venv/bin/python -r requirements.txt`, then the command above.
 Archive rerun instructions are in REPORT.md section 7.
 
 ## Corrections
 - 2026-12-13: first posted at v1.0.1.
+- 2026-12-14: v1.0.2 (10.5281/zenodo.25209489) corrects the prior-art credit. The public project cold-case-seti had already run one
+  written rule set over Ma's 8 signals, BLC1, Price 2020's follow-up list and all six Painter et al. signals before our battery was
+  frozen. It closes P24-06 as local and judges P24-02 and P24-03 local by a separate argument, so 2 of our 6 scored UNEXPLAINED
+  already had a public local explanation. No verdict or number changed.
