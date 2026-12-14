@@ -21,11 +21,12 @@ reproduce:
 # Strongly encouraged when you have imaging/figures: sky cutout(s) and/or figure rendered as the left-hand thumbnail on the follow-up card (tap to open full-size modal; same schema as main finding `images:`)
 # Save local images under findings/followups/<parent-id>/assets/<slug>/ (WebP/JPEG/PNG/SVG, <= 150 KB each)
 images:
-   figure: findings/followups/grb-251115a-251214b-lensed/assets/sonnenfeld-lens-models2/sie_impos.png
-   figure_caption: "SIE lens model. Posterior probability of the two images of the afterglow. Assumed uncertainties were 0.3'' for Image 1 and 0.05'' for Image 2. The position angle of the mass was kept fixed to that of the light, 47 degrees East of North."
+    figures: 
+       - src: findings/followups/grb-251115a-251214b-lensed/assets/sonnenfeld-lens-models2/sie_impos.png
+         caption: "SIE lens model. Posterior probability of the two images of the afterglow. Assumed uncertainties were 0.3'' for Image 1 and 0.05'' for Image 2. The position angle of the mass was kept fixed to that of the light, 47 degrees East of North."
 
-   figure: findings/followups/grb-251115a-251214b-lensed/assets/sonnenfeld-lens-models2/sie_dt_rmu.png
-   figure_caption: "SIE lens model. Posterior probability of the time delay (Image 2 - Image 1) and magnification ratio (flux 1 / flux 2), as a function of the distance of Image 1 from the lens. Dashed horizontal line indicate the observed values."
+       - src: findings/followups/grb-251115a-251214b-lensed/assets/sonnenfeld-lens-models2/sie_dt_rmu.png
+         caption: "SIE lens model. Posterior probability of the time delay (Image 2 - Image 1) and magnification ratio (flux 1 / flux 2), as a function of the distance of Image 1 from the lens. Dashed horizontal line indicate the observed values."
 
 # Optional: set to true later if you need to retract your own follow-up
 # withdrawn: true
