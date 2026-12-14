@@ -1,0 +1,1568 @@
+{
+  "package_title": "QSO-CoVar-CRN v2: Zero-Leak Multi-Modal Discovery of Three Unclaimed Euclid DR1 Compact Lensed Quasar Candidates and Three Silver Candidates",
+  "author": "Nikhil Vinay Sharma",
+  "orcid": "0009-0007-9457-0096",
+  "affiliation": "Independent Researcher",
+  "contact": "https://x.com/nnnnvs",
+  "date_utc": "2026-12-14",
+  "counts": {
+    "keep_gold": 3,
+    "keep_silver": 3,
+    "total_catalog": 6,
+    "known_lens_controls_recovered": 15,
+    "redteam_killed_pass2": 1,
+    "redteam_killed_pass1": 2,
+    "redteam_killed_total": 3
+  },
+  "sweep_funnel": {
+    "quaia_raw_rows": 54582,
+    "total_input_unique_qsos": 21292,
+    "euclid_mer_compact_pairs_032_250": 125,
+    "killed_euclid_phz_star_veto": 74,
+    "killed_gaia_dr3_pm_plx_veto": 19,
+    "total_surviving_pairs": 32,
+    "known_lens_controls_recovered": 15,
+    "unclaimed_entering_s3": 17,
+    "s3_40px_4band_sliced": 20,
+    "vetoed_post_4band": 7,
+    "redteam_killed_pass2": 1,
+    "final_keep_gold": 3,
+    "final_keep_silver_incl_W5M006": 3,
+    "pass2_bandwidth_mb": 722.72,
+    "benchmark_v2_mb": 421.42,
+    "sweep_v2_mb": 301.3,
+    "under_900mb_cap": true
+  },
+  "zero_leak_benchmark": {
+    "headline_metric_name": "euclid_subset_2psf_4band_no_mer",
+    "headline_roc_auc": 0.9637,
+    "with_mer_roc_auc": 0.9722,
+    "mer_only_roc_auc": 0.7479,
+    "full_237_gaia_only": {
+      "1_vodka_scalar_ruwe_aen": {
+        "n_pos": 123,
+        "n_neg": 114,
+        "roc_auc": 0.515,
+        "pr_auc": 0.6081,
+        "recall_at_1pct_fpr": 0.0894,
+        "recall_at_5pct_fpr": 0.1545,
+        "star_qso_rej_at_90tpr": 0.0976,
+        "extended_host_rej_at_90tpr": 0.0,
+        "isolated_qso_rej_at_90tpr": 0.0635,
+        "all_neg_rej_at_90tpr": 0.0702,
+        "thr_90tpr": 0.4469
+      },
+      "2_gaia_ipd_rf": {
+        "n_pos": 123,
+        "n_neg": 114,
+        "roc_auc": 0.8902,
+        "pr_auc": 0.9006,
+        "recall_at_1pct_fpr": 0.3496,
+        "recall_at_5pct_fpr": 0.5854,
+        "star_qso_rej_at_90tpr": 0.122,
+        "extended_host_rej_at_90tpr": 0.7,
+        "isolated_qso_rej_at_90tpr": 1.0,
+        "all_neg_rej_at_90tpr": 0.6579,
+        "thr_90tpr": 0.4402
+      },
+      "3_ablated_crn_no_vim": {
+        "n_pos": 123,
+        "n_neg": 114,
+        "roc_auc": 0.8813,
+        "pr_auc": 0.8939,
+        "recall_at_1pct_fpr": 0.3333,
+        "recall_at_5pct_fpr": 0.5203,
+        "star_qso_rej_at_90tpr": 0.4634,
+        "extended_host_rej_at_90tpr": 0.5,
+        "isolated_qso_rej_at_90tpr": 0.8095,
+        "all_neg_rej_at_90tpr": 0.6579,
+        "thr_90tpr": 0.3765
+      },
+      "4_full_qso_covar_crn_gaia": {
+        "n_pos": 123,
+        "n_neg": 114,
+        "roc_auc": 0.881,
+        "pr_auc": 0.8876,
+        "recall_at_1pct_fpr": 0.2358,
+        "recall_at_5pct_fpr": 0.4634,
+        "star_qso_rej_at_90tpr": 0.439,
+        "extended_host_rej_at_90tpr": 0.5,
+        "isolated_qso_rej_at_90tpr": 0.8254,
+        "all_neg_rej_at_90tpr": 0.6579,
+        "thr_90tpr": 0.3631
+      }
+    },
+    "full_237_missingness_null": {
+      "missingness_only_lr_roc_auc": 0.5171,
+      "missingness_only_rf_roc_auc": 0.5213,
+      "per_column_missingness_rates": {
+        "miss_gaia": {
+          "miss_rate_pos": 0.0081,
+          "miss_rate_neg": 0.0,
+          "abs_diff": 0.0081
+        },
+        "miss_ruwe": {
+          "miss_rate_pos": 0.2276,
+          "miss_rate_neg": 0.1667,
+          "abs_diff": 0.061
+        },
+        "miss_ipd": {
+          "miss_rate_pos": 0.1626,
+          "miss_rate_neg": 0.1667,
+          "abs_diff": 0.0041
+        },
+        "miss_bp_rp": {
+          "miss_rate_pos": 0.1057,
+          "miss_rate_neg": 0.0175,
+          "abs_diff": 0.0881
+        },
+        "miss_pm": {
+          "miss_rate_pos": 0.0732,
+          "miss_rate_neg": 0.0,
+          "abs_diff": 0.0732
+        },
+        "miss_spurious": {
+          "miss_rate_pos": 0.0163,
+          "miss_rate_neg": 0.0088,
+          "abs_diff": 0.0075
+        },
+        "miss_epochs": {
+          "miss_rate_pos": 0.1463,
+          "miss_rate_neg": 0.0789,
+          "abs_diff": 0.0674
+        }
+      }
+    },
+    "full_237_label_permutation_null": {
+      "n_permutations": 20,
+      "mean_roc_auc": 0.5178,
+      "std_roc_auc": 0.0432,
+      "min_roc_auc": 0.4464,
+      "max_roc_auc": 0.6114,
+      "null_passed": true
+    },
+    "matched_euclid_49": {
+      "n_total": 49,
+      "n_pos": 13,
+      "n_neg": 36,
+      "subclass_counts": {
+        "desi_extended_agn": 10,
+        "desi_isolated_qso": 25,
+        "lemon_gral_lens": 11,
+        "star_qso_superpos": 1,
+        "vodka_dual_lensed": 2
+      },
+      "stratified_group_5fold_metrics": {
+        "euclid_subset_gaia_only_crn": {
+          "n_pos": 13,
+          "n_neg": 36,
+          "roc_auc": 0.906,
+          "pr_auc": 0.8201,
+          "recall_at_1pct_fpr": 0.1538,
+          "recall_at_5pct_fpr": 0.6154,
+          "star_qso_rej_at_90tpr": 0.0,
+          "extended_host_rej_at_90tpr": 1.0,
+          "isolated_qso_rej_at_90tpr": 0.96,
+          "all_neg_rej_at_90tpr": 0.9444,
+          "thr_90tpr": 0.4559
+        },
+        "euclid_subset_mer_only_ablation": {
+          "n_pos": 13,
+          "n_neg": 36,
+          "roc_auc": 0.7479,
+          "pr_auc": 0.5027,
+          "recall_at_1pct_fpr": 0.0769,
+          "recall_at_5pct_fpr": 0.0769,
+          "star_qso_rej_at_90tpr": 0.0,
+          "extended_host_rej_at_90tpr": 0.3,
+          "isolated_qso_rej_at_90tpr": 0.44,
+          "all_neg_rej_at_90tpr": 0.3889,
+          "thr_90tpr": 0.4682
+        },
+        "euclid_subset_2psf_4band_no_mer": {
+          "n_pos": 13,
+          "n_neg": 36,
+          "roc_auc": 0.9637,
+          "pr_auc": 0.8084,
+          "recall_at_1pct_fpr": 0.0,
+          "recall_at_5pct_fpr": 0.8462,
+          "star_qso_rej_at_90tpr": 0.0,
+          "extended_host_rej_at_90tpr": 0.8,
+          "isolated_qso_rej_at_90tpr": 1.0,
+          "all_neg_rej_at_90tpr": 0.9167,
+          "thr_90tpr": 0.4082
+        },
+        "euclid_subset_2psf_4band_with_mer": {
+          "n_pos": 13,
+          "n_neg": 36,
+          "roc_auc": 0.9722,
+          "pr_auc": 0.8268,
+          "recall_at_1pct_fpr": 0.0,
+          "recall_at_5pct_fpr": 1.0,
+          "star_qso_rej_at_90tpr": 0.0,
+          "extended_host_rej_at_90tpr": 1.0,
+          "isolated_qso_rej_at_90tpr": 1.0,
+          "all_neg_rej_at_90tpr": 0.9722,
+          "thr_90tpr": 0.4317
+        },
+        "euclid_subset_fused_no_mer": {
+          "n_pos": 13,
+          "n_neg": 36,
+          "roc_auc": 0.9402,
+          "pr_auc": 0.7829,
+          "recall_at_1pct_fpr": 0.0,
+          "recall_at_5pct_fpr": 0.8462,
+          "star_qso_rej_at_90tpr": 0.0,
+          "extended_host_rej_at_90tpr": 0.9,
+          "isolated_qso_rej_at_90tpr": 0.96,
+          "all_neg_rej_at_90tpr": 0.9167,
+          "thr_90tpr": 0.3728
+        },
+        "euclid_subset_fused_with_mer": {
+          "n_pos": 13,
+          "n_neg": 36,
+          "roc_auc": 0.9466,
+          "pr_auc": 0.7903,
+          "recall_at_1pct_fpr": 0.0,
+          "recall_at_5pct_fpr": 0.8462,
+          "star_qso_rej_at_90tpr": 0.0,
+          "extended_host_rej_at_90tpr": 1.0,
+          "isolated_qso_rej_at_90tpr": 0.96,
+          "all_neg_rej_at_90tpr": 0.9444,
+          "thr_90tpr": 0.4232
+        }
+      },
+      "single_feature_univariate_auc_audit": {
+        "log_dbic_2vs1": {
+          "roc_auc": 0.9701,
+          "abs_auc_from_05": 0.4701,
+          "median_pos": 3.8493,
+          "median_neg": -0.0853
+        },
+        "log_dbic_2vs_sersic": {
+          "roc_auc": 0.8547,
+          "abs_auc_from_05": 0.3547,
+          "median_pos": 3.9918,
+          "median_neg": -1.215
+        },
+        "euclid_sep_in_window": {
+          "roc_auc": 0.7639,
+          "abs_auc_from_05": 0.2639,
+          "median_pos": 1.0,
+          "median_neg": 0.0
+        },
+        "euclid_flux_ratio": {
+          "roc_auc": 0.75,
+          "abs_auc_from_05": 0.25,
+          "median_pos": 0.4178,
+          "median_neg": 0.0851
+        },
+        "euclid_c2_conc": {
+          "roc_auc": 0.4797,
+          "abs_auc_from_05": 0.0203,
+          "median_pos": 0.631,
+          "median_neg": 0.606
+        },
+        "euclid_sersic_host_frac": {
+          "roc_auc": 0.7009,
+          "abs_auc_from_05": 0.2009,
+          "median_pos": 0.235,
+          "median_neg": 0.1095
+        },
+        "abs_delta_vis_h": {
+          "roc_auc": 0.3472,
+          "abs_auc_from_05": 0.1528,
+          "median_pos": 0.361,
+          "median_neg": 0.6845
+        },
+        "rms_nir_color_diff": {
+          "roc_auc": 0.2329,
+          "abs_auc_from_05": 0.2671,
+          "median_pos": 0.249,
+          "median_neg": 0.523
+        },
+        "pa_align_sin": {
+          "roc_auc": 0.2457,
+          "abs_auc_from_05": 0.2543,
+          "median_pos": 0.1117,
+          "median_neg": 0.636
+        },
+        "mer_point_like_prob": {
+          "roc_auc": 0.4434,
+          "abs_auc_from_05": 0.0566,
+          "median_pos": 0.8279,
+          "median_neg": 0.9751
+        },
+        "mer_ellipticity": {
+          "roc_auc": 0.7564,
+          "abs_auc_from_05": 0.2564,
+          "median_pos": 0.2429,
+          "median_neg": 0.1264
+        },
+        "mer_fwhm": {
+          "roc_auc": 0.6709,
+          "abs_auc_from_05": 0.1709,
+          "median_pos": 1.214,
+          "median_neg": 1.159
+        }
+      },
+      "missingness_null_audit": {
+        "missingness_only_lr_roc_auc": 0.3226,
+        "missingness_only_rf_roc_auc": 0.3376,
+        "per_column_missingness_rates": {
+          "miss_euclid_vis": {
+            "miss_rate_pos": 0.0,
+            "miss_rate_neg": 0.0,
+            "abs_diff": 0.0
+          },
+          "miss_4band_color": {
+            "miss_rate_pos": 0.0,
+            "miss_rate_neg": 0.0,
+            "abs_diff": 0.0
+          },
+          "miss_mer_ellip": {
+            "miss_rate_pos": 0.0,
+            "miss_rate_neg": 0.0,
+            "abs_diff": 0.0
+          },
+          "miss_mer_fwhm": {
+            "miss_rate_pos": 0.0,
+            "miss_rate_neg": 0.0,
+            "abs_diff": 0.0
+          },
+          "miss_mer_plp": {
+            "miss_rate_pos": 0.3846,
+            "miss_rate_neg": 0.3611,
+            "abs_diff": 0.0235
+          }
+        }
+      },
+      "label_permutation_null": {
+        "n_permutations": 20,
+        "mean_roc_auc": 0.5137,
+        "std_roc_auc": 0.1372,
+        "min_roc_auc": 0.2949,
+        "max_roc_auc": 0.7158,
+        "null_passed": true
+      }
+    },
+    "headline_2psf_no_mer_label_permutation_null": {
+      "n_permutations": 20,
+      "mean_roc_auc": 0.4739,
+      "std_roc_auc": 0.1086,
+      "null_passed": true,
+      "source": "Independent Red-Team Audit (2-PSF+4-band no-MER 20-trial group permutation)"
+    },
+    "leak_fixes_verified": {
+      "leak1_uniform_mer_wide_plus_deep": {
+        "wide": 15,
+        "deep": 72,
+        "missing": 3
+      },
+      "leak2_uniform_40px_4band_no_protocol_flags": {
+        "dropped_flags": [
+          "has_euclid_vis",
+          "has_4band_color",
+          "has_ipd",
+          "has_epochs",
+          "has_pa_align"
+        ],
+        "euclid_v2_uniformity_audit": {
+          "vodka_dual_lensed": {
+            "n": 2,
+            "vis_ok": 2,
+            "all4_ok": 2,
+            "mer_ok": 2,
+            "edge_clipped": 0
+          },
+          "lemon_gral_lens": {
+            "n": 13,
+            "vis_ok": 12,
+            "all4_ok": 11,
+            "mer_ok": 12,
+            "edge_clipped": 0
+          },
+          "star_qso_superpos": {
+            "n": 2,
+            "vis_ok": 1,
+            "all4_ok": 1,
+            "mer_ok": 1,
+            "edge_clipped": 0
+          },
+          "desi_extended_agn": {
+            "n": 10,
+            "vis_ok": 10,
+            "all4_ok": 10,
+            "mer_ok": 10,
+            "edge_clipped": 0
+          },
+          "desi_isolated_qso": {
+            "n": 25,
+            "vis_ok": 25,
+            "all4_ok": 25,
+            "mer_ok": 25,
+            "edge_clipped": 0
+          }
+        }
+      },
+      "leak3_stratified_group_kfold_30arcsec": {
+        "system_grouping": {
+          "sep_thresh_arcsec": 30.0,
+          "n_rows": 237,
+          "n_unique_groups": 233,
+          "n_multi_member_groups": 2,
+          "multi_member_groups": [
+            {
+              "group_id": "SYS_117",
+              "n_members": 3,
+              "bench_ids": [
+                "B117_lemon_",
+                "B118_lemon_",
+                "B119_lemon_"
+              ],
+              "names": [
+                "2MASSJ11344050-2103230",
+                "2MASSJ11344050-2103230",
+                "2MASSJ11344050-2103230"
+              ],
+              "subclasses": [
+                "lemon_gral_lens"
+              ]
+            },
+            {
+              "group_id": "SYS_119",
+              "n_members": 3,
+              "bench_ids": [
+                "B121_lemon_",
+                "B122_lemon_",
+                "B123_lemon_"
+              ],
+              "names": [
+                "WGD2038-4008",
+                "WGD2038-4008",
+                "WGD2038-4008"
+              ],
+              "subclasses": [
+                "lemon_gral_lens"
+              ]
+            }
+          ]
+        },
+        "full_237_group_check": {
+          "zero_group_overlap_verified": true,
+          "n_overlaps": 0,
+          "folds": [
+            {
+              "n_train": 189,
+              "n_val": 48
+            },
+            {
+              "n_train": 190,
+              "n_val": 47
+            },
+            {
+              "n_train": 189,
+              "n_val": 48
+            },
+            {
+              "n_train": 190,
+              "n_val": 47
+            },
+            {
+              "n_train": 190,
+              "n_val": 47
+            }
+          ]
+        },
+        "euclid_matched_group_check": {
+          "zero_group_overlap_verified": true,
+          "n_overlaps": 0,
+          "folds": [
+            {
+              "n_train": 39,
+              "n_val": 10
+            },
+            {
+              "n_train": 40,
+              "n_val": 9
+            },
+            {
+              "n_train": 39,
+              "n_val": 10
+            },
+            {
+              "n_train": 39,
+              "n_val": 10
+            },
+            {
+              "n_train": 39,
+              "n_val": 10
+            }
+          ]
+        }
+      }
+    },
+    "gradient_checks": {
+      "gaia_full_v2": {
+        "n_params_checked": 849,
+        "max_abs_err": 2.889432616781651e-11,
+        "max_rel_err": 7.696497959623367e-08,
+        "passed_lt_1e-6": true
+      },
+      "fused_no_mer_v2": {
+        "n_params_checked": 1002,
+        "max_abs_err": 2.1696569887930117e-11,
+        "max_rel_err": 1.1205103988423475e-07,
+        "passed_lt_1e-6": true
+      }
+    },
+    "wide_vs_deep_depth_audit": {
+      "wide_subset": {
+        "n": 14,
+        "n_pos": 13,
+        "n_neg": 1,
+        "med_vis_mag1": 19.52,
+        "med_peak_snr": 2613.1,
+        "med_mer_fwhm": 1.2298,
+        "med_dbic_2v1": 1620.7
+      },
+      "deep_subset": {
+        "n": 35,
+        "n_pos": 0,
+        "n_neg": 35,
+        "med_vis_mag1": 19.53,
+        "med_peak_snr": 10173.8,
+        "med_mer_fwhm": 1.1537,
+        "med_dbic_2v1": -6.4
+      },
+      "assessment": "Deep negatives have 3.9x higher S/N than wide positives yet show negative median dBIC (-6.4 vs +1620.7), confirming 2-PSF separation is genuine and not an SNR artifact; headline no-MER (0.9637) cleanly avoids any wide/deep MER FWHM bias."
+    },
+    "redteam_disclosed_caveats": [
+      "Matched Euclid 4-band subset (N=49) has all 13 positives in wide survey (median peak_snr=2613) and 35/36 negatives in deep survey (median peak_snr=10174); because deeper SNR makes single-PSF residuals harder (not easier) to pass, this does not inflate log_dbic_2vs1, but Preprint #23 MUST headline the no-MER score (ROC-AUC=0.9637) as primary rather than with-MER (0.9722).",
+      "Only N=1 star_qso_superpos negative falls inside Euclid DR1 (star_qso_rej_at_90tpr=0.0 on Euclid-49), and univariate log_dbic_2vs1 alone achieves ROC-AUC=0.9701; on Full-237 Gaia-only CV, gaia_ipd_rf (0.8902) slightly beats QSO-CoVar-CRN (0.8810) in overall ROC-AUC while CRN delivers 3.6x higher Star-QSO rejection at 90% TPR (43.9% vs 12.2%). Both facts must be disclosed transparently."
+    ]
+  },
+  "final_6_candidates": [
+    {
+      "cand_id": "W5G017",
+      "designation": "J113117.43+751236.9",
+      "tier": "KEEP_GOLD",
+      "physical_class": "Radio-Loud Compact Lensed QSO / Dual AGN Candidate",
+      "ra_deg": 172.8226119,
+      "dec_deg": 75.2102561,
+      "galactic_l_deg": 129.57,
+      "galactic_b_deg": 40.87,
+      "gaia_source_id_c1": "1079489898991571584",
+      "gaia_source_id_c2": null,
+      "z_best": 0.7,
+      "z_source": "Milliquas v8 (SDSS J113117.57+751236.7, VLA radio source VLAJ113117.62+751236.2)",
+      "w1_minus_w2": 1.242,
+      "wise_catalog": "quaia_unwise",
+      "astrometry": {
+        "c1_source_id": "1079489898991571584",
+        "pmra_mas_yr": "-0.131 +- 0.133",
+        "pmdec_mas_yr": "-0.183 +- 0.166",
+        "pm_sig": 1.058,
+        "plx_sig": 0.371,
+        "ruwe": 1.034
+      },
+      "euclid_2psf_vis": {
+        "tile_index": "102163551",
+        "sep_arcsec": 1.204,
+        "pa_euclid_deg": 104.21,
+        "d_pa_gaia_euclid_deg": null,
+        "vis_mag1": 18.657,
+        "vis_mag2": 20.617,
+        "flux_ratio_vis": 0.1644,
+        "dbic_2psf_vs_1psf": 1458.61,
+        "dbic_2psf_vs_sersic": 1190.75,
+        "vis_red_chi2_2psf": 0.695,
+        "c2_concentration": 0.747,
+        "min_edge_dist_px": 13.21,
+        "c1_r_rms_px": 1.5,
+        "c2_r_rms_px": 1.55,
+        "comp1_xy_sky": {
+          "x": 14.086,
+          "y": 18.702,
+          "ra": 172.823252,
+          "dec": 75.2102085
+        },
+        "comp2_xy_sky": {
+          "x": 25.791,
+          "y": 21.521,
+          "ra": 172.8219819,
+          "dec": 75.2102906
+        }
+      },
+      "euclid_forced_nir_colors": {
+        "vis_h_1": 0.496,
+        "vis_h_2": 0.885,
+        "delta_vis_h": -0.389,
+        "y_h_1": 0.263,
+        "y_h_2": 0.468,
+        "delta_y_h": -0.205,
+        "j_h_1": 0.079,
+        "j_h_2": 0.204,
+        "rms_nir_color_diff": 0.136
+      },
+      "multiband_mer_ab": {
+        "c1": {
+          "g_hsc": 18.691,
+          "r_megacam": 18.664,
+          "i_panstarrs": 18.577,
+          "z_hsc": 18.66,
+          "VIS": 18.684,
+          "Y": 18.361,
+          "J": 18.174,
+          "H": 18.065
+        },
+        "c2": {
+          "g_hsc": 20.507,
+          "r_megacam": 20.328,
+          "i_panstarrs": 20.655,
+          "z_hsc": 20.231,
+          "VIS": 21.099,
+          "Y": 19.997,
+          "J": 19.729,
+          "H": 19.502
+        },
+        "c2_optical_colors": {
+          "g_r": 0.179,
+          "r_z": 0.097,
+          "Y_H": 0.495,
+          "J_H": 0.227
+        },
+        "c2_forced_nir_colors": {
+          "VIS_H": 0.885,
+          "Y_H": 0.468,
+          "J_H": 0.204
+        }
+      },
+      "sed_model_comparison_7band_rms_mag": {
+        "pure_achromatic_lens": 0.195,
+        "reddened_lens_smc": {
+          "rms": 0.159,
+          "max_err": 0.375,
+          "dEBV": 0.067
+        },
+        "best_main_sequence_star": {
+          "rms": 0.328,
+          "max_err": 0.519,
+          "SpT": "K0V",
+          "failure_reason": "C2 is simultaneously 0.50 mag too blue in g and 0.36 mag too red in H for any stellar photosphere."
+        }
+      },
+      "euclid_phz": {
+        "c1_phz_star_prob": 0.0069,
+        "c2_phz_star_prob": 0.0036,
+        "c1_qso_phz_z": 0.7,
+        "c1_qso_logL": -6.55,
+        "c2_qso_phz_z": 0.9,
+        "c2_qso_logL": -10.14
+      },
+      "crn_v2_scores": {
+        "euclid_no_mer": 0.6555,
+        "fused_no_mer": 0.627
+      },
+      "prior_claim_audit": {
+        "status": "UNCLAIMED_NOVEL_VERIFIED",
+        "prior_claim_count": 0,
+        "simbad_15arcsec": [
+          "SDSS J113117.57+751236.7 (blu, single object)"
+        ],
+        "vizier_cfa_lens_dual_10arcsec": [
+          "J/ApJS/271/54/table4 (CatNorth single QSO)",
+          "VII/294/catalog (Milliquas v8 single radio QSO)"
+        ],
+        "vizier_words_lens_euclid_dual": [],
+        "arxiv": [],
+        "zenodo": [],
+        "skydex_findings": [],
+        "web_search": []
+      },
+      "redteam_notes": "PASS \u2014 Compact, well-resolved twin PSF cores in VIS/Y/J/H, parallel rising SEDs, clean 2-PSF residual."
+    },
+    {
+      "cand_id": "W5G011",
+      "designation": "J042955.46-482138.8",
+      "tier": "KEEP_GOLD",
+      "physical_class": "Twin-Optical Wide-Sep Lensed QSO / Dual QSO Candidate",
+      "ra_deg": 67.4810959,
+      "dec_deg": -48.3607641,
+      "galactic_l_deg": 255.04,
+      "galactic_b_deg": -43.09,
+      "gaia_source_id_c1": "4787886089673932672",
+      "gaia_source_id_c2": null,
+      "z_best": 2.0391,
+      "z_source": "Quaia (independently corroborated by Euclid C2 QSO PHZ z=2.05)",
+      "w1_minus_w2": 1.23,
+      "wise_catalog": "quaia_unwise",
+      "astrometry": {
+        "c1_source_id": "4787886089673932672",
+        "pmra_mas_yr": "-0.139 +- 0.226",
+        "pmdec_mas_yr": "-0.329 +- 0.239",
+        "pm_sig": 1.085,
+        "plx_sig": 0.102,
+        "ruwe": 1.019
+      },
+      "euclid_2psf_vis": {
+        "tile_index": "102021022",
+        "sep_arcsec": 1.973,
+        "pa_euclid_deg": 123.47,
+        "d_pa_gaia_euclid_deg": null,
+        "vis_mag1": 19.166,
+        "vis_mag2": 21.645,
+        "flux_ratio_vis": 0.102,
+        "dbic_2psf_vs_1psf": 577.73,
+        "dbic_2psf_vs_sersic": 539.57,
+        "vis_red_chi2_2psf": 0.423,
+        "c2_concentration": 0.758,
+        "min_edge_dist_px": 11.09,
+        "c1_r_rms_px": 1.54,
+        "c2_r_rms_px": 1.53,
+        "comp1_xy_sky": {
+          "x": 27.91,
+          "y": 25.77,
+          "ra": 67.4807551,
+          "dec": -48.3606121
+        },
+        "comp2_xy_sky": {
+          "x": 11.484,
+          "y": 14.84,
+          "ra": 67.4814432,
+          "dec": -48.3609144
+        }
+      },
+      "euclid_forced_nir_colors": {
+        "vis_h_1": 0.083,
+        "vis_h_2": 0.481,
+        "delta_vis_h": -0.398,
+        "y_h_1": 0.069,
+        "y_h_2": 0.356,
+        "delta_y_h": -0.287,
+        "j_h_1": 0.065,
+        "j_h_2": 0.167,
+        "rms_nir_color_diff": 0.138
+      },
+      "multiband_mer_ab": {
+        "c1": {
+          "g_decam": 19.149,
+          "r_decam": 19.039,
+          "i_decam": 18.873,
+          "z_decam": 18.841,
+          "VIS": 19.183,
+          "Y": 19.028,
+          "J": 19.081,
+          "H": 18.978
+        },
+        "c2": {
+          "g_decam": 21.787,
+          "r_decam": 21.733,
+          "i_decam": 21.54,
+          "z_decam": 21.505,
+          "VIS": 21.661,
+          "Y": 21.314,
+          "J": 21.084,
+          "H": 20.892
+        },
+        "c1_vs_c2_optical_match": {
+          "delta_g_r": 0.056,
+          "delta_r_i": -0.027,
+          "delta_i_z": -0.003,
+          "note": "Matching blue QSO colors across 4 cleanly resolved DECam bands at 1.97 arcsec separation."
+        }
+      },
+      "sed_model_comparison_7band_rms_mag": {
+        "pure_achromatic_lens": 0.314,
+        "reddened_lens_smc": {
+          "rms": 0.198,
+          "max_err": 0.31,
+          "dEBV": 0.181
+        },
+        "best_main_sequence_star": {
+          "rms": 0.243,
+          "max_err": 0.422,
+          "SpT": "G5V",
+          "failure_reason": "Star model fails by -0.27 mag in g and -0.42 mag in H (C2 rises in NIR while staying flat/blue in g-r=+0.054)."
+        }
+      },
+      "euclid_phz": {
+        "c1_phz_star_prob": 0.0123,
+        "c2_phz_star_prob": 0.0041,
+        "c1_qso_phz_z": 1.75,
+        "c1_qso_logL": -28.49,
+        "c2_qso_phz_z": 2.05,
+        "c2_qso_logL": -6.26
+      },
+      "crn_v2_scores": {
+        "euclid_no_mer": 0.5781,
+        "fused_no_mer": 0.5626
+      },
+      "prior_claim_audit": {
+        "status": "UNCLAIMED_NOVEL_VERIFIED",
+        "prior_claim_count": 0,
+        "simbad_15arcsec": [],
+        "vizier_cfa_lens_dual_10arcsec": [],
+        "vizier_words_lens_euclid_dual": [],
+        "arxiv": [],
+        "zenodo": [],
+        "skydex_findings": [],
+        "web_search": []
+      },
+      "redteam_notes": "PASS \u2014 Clean, well-resolved twin point sources in all 4 bands with matching optical colors and clean residual."
+    },
+    {
+      "cand_id": "W5G018",
+      "designation": "J183538.06+625224.2",
+      "tier": "KEEP_GOLD",
+      "physical_class": "Differentially Reddened Compact Lensed QSO Candidate (Shared Mg II i-z Excess)",
+      "ra_deg": 278.908563,
+      "dec_deg": 62.873384,
+      "galactic_l_deg": 92.61,
+      "galactic_b_deg": 25.71,
+      "gaia_source_id_c1": "2160102708593050368",
+      "gaia_source_id_c2": null,
+      "z_best": 1.8597,
+      "z_source": "SIMBAD-spec",
+      "w1_minus_w2": 1.279,
+      "wise_catalog": "quaia_unwise",
+      "astrometry": {
+        "c1_source_id": "2160102708593050368",
+        "pmra_mas_yr": "-0.660 +- 0.290",
+        "pmdec_mas_yr": "+0.060 +- 0.341",
+        "pm_sig": 1.482,
+        "plx_sig": 0.907,
+        "ruwe": 1.023
+      },
+      "euclid_2psf_vis": {
+        "tile_index": "102157313",
+        "sep_arcsec": 1.1848,
+        "pa_euclid_deg": 160.13,
+        "d_pa_gaia_euclid_deg": null,
+        "vis_mag1": 19.33,
+        "vis_mag2": 21.631,
+        "flux_ratio_vis": 0.1201,
+        "dbic_2psf_vs_1psf": 586.14,
+        "dbic_2psf_vs_sersic": 430.29,
+        "vis_red_chi2_2psf": 0.536,
+        "c2_concentration": 0.765,
+        "min_edge_dist_px": 13.35,
+        "c1_r_rms_px": 1.51,
+        "c2_r_rms_px": 1.6,
+        "comp1_xy_sky": {
+          "x": 18.033,
+          "y": 14.478,
+          "ra": 278.9086916,
+          "dec": 62.8732229
+        },
+        "comp2_xy_sky": {
+          "x": 21.979,
+          "y": 25.65,
+          "ra": 278.9084462,
+          "dec": 62.8735325
+        }
+      },
+      "euclid_forced_nir_colors": {
+        "vis_h_1": 0.502,
+        "vis_h_2": 0.867,
+        "delta_vis_h": -0.365,
+        "y_h_1": 0.367,
+        "y_h_2": 0.524,
+        "delta_y_h": -0.157,
+        "j_h_1": 0.199,
+        "j_h_2": 0.283,
+        "rms_nir_color_diff": 0.136
+      },
+      "multiband_mer_ab": {
+        "c1": {
+          "u_megacam": 19.618,
+          "g_hsc": 19.676,
+          "r_megacam": 19.428,
+          "i_panstarrs": 18.996,
+          "z_hsc": 19.063,
+          "VIS": 19.332,
+          "Y": 19.034,
+          "J": 18.97,
+          "H": 18.763
+        },
+        "c2": {
+          "u_megacam": 23.099,
+          "g_hsc": 22.619,
+          "r_megacam": 21.943,
+          "i_panstarrs": 21.441,
+          "z_hsc": 21.546,
+          "VIS": 21.823,
+          "Y": 20.915,
+          "J": 20.733,
+          "H": 20.396
+        },
+        "mg2_line_signature": "At z=1.8597, Mg II 2798A falls at 8001A inside Pan-STARRS i-band: BOTH C1 (i-z=-0.067) and C2 (i-z=-0.105) show the exact same i-band excess over z_hsc, alongside rising NIR (Y-H=+0.524, J-H=+0.283) ruling out foreground K-stars."
+      },
+      "sed_model_comparison_7band_rms_mag": {
+        "pure_achromatic_lens": 0.447,
+        "reddened_lens_smc": {
+          "rms": 0.158,
+          "max_err": 0.341
+        },
+        "best_main_sequence_star": {
+          "rms": 0.191,
+          "max_err": 0.345,
+          "SpT": "K4V",
+          "failure_reason": "K4V star underpredicts H-band flux by 0.35 mag and cannot reproduce the i-z=-0.105 emission-line dip."
+        }
+      },
+      "euclid_phz": {
+        "c1_phz_star_prob": 0.0034,
+        "c2_phz_star_prob": 0.0033,
+        "c1_qso_phz_z": 0.25,
+        "c2_qso_phz_z": 1.55,
+        "c2_qso_logL": -28.97
+      },
+      "crn_v2_scores": {
+        "euclid_no_mer": 0.5538,
+        "fused_no_mer": 0.5469
+      },
+      "prior_claim_audit": {
+        "status": "UNCLAIMED_NOVEL_VERIFIED",
+        "prior_claim_count": 0,
+        "simbad_15arcsec": [
+          "Gaia DR3 2160102708593050368 (AGN, z=1.8597, single object)"
+        ],
+        "vizier_cfa_lens_dual_10arcsec": [
+          "J/ApJS/271/54/table4 (CatNorth single QSO)"
+        ],
+        "vizier_words_lens_euclid_dual": [],
+        "arxiv": [],
+        "zenodo": [],
+        "skydex_findings": [],
+        "web_search": []
+      },
+      "redteam_notes": "PASS \u2014 Clean resolved twin cores in VIS/Y/J/H, parallel rising SEDs, clean 2-PSF residual.",
+      "dist_from_edfn_center_deg": 5.055,
+      "euclid_survey": "DR1 Wide Survey (outside Euclid Q1 EDF-N footprint)"
+    },
+    {
+      "cand_id": "W5M006",
+      "designation": "J060819.38-494132.8",
+      "tier": "KEEP_SILVER",
+      "physical_class": "SubArcsec_Lensed_QSO_or_Dual_AGN_Cand_NISPChipGap",
+      "ra_deg": 92.08075,
+      "dec_deg": -49.69244,
+      "galactic_l_deg": 257.39,
+      "galactic_b_deg": -27.09,
+      "gaia_source_id_c1": "5553169959545428992",
+      "gaia_source_id_c2": "5553169963841022464",
+      "z_best": 1.8858,
+      "z_source": "Gaia-QSOC (photometric; no spectroscopy yet)",
+      "w1_minus_w2": 1.307,
+      "wise_catalog": "CatWISE2020 (unWISE W1-W2=+1.34)",
+      "astrometry": {
+        "c1_g_mag": 19.825,
+        "c2_g_mag": 19.876,
+        "c1_bp_rp": 1.117,
+        "c2_bp_rp": 0.994,
+        "c1_pm_sig": 1.034,
+        "c2_pm_sig": 1.024,
+        "max_gaia_pm_sig": 1.034,
+        "c1_plx_sig": 0.46,
+        "c2_plx_sig": -0.45,
+        "max_gaia_plx_sig": 0.46,
+        "gaia_dr4_grav_lens_n_components": 4
+      },
+      "euclid_2psf_vis": {
+        "sep_arcsec": 0.5801,
+        "pa_euclid_deg": 39.08,
+        "d_pa_gaia_euclid_deg": 0.02,
+        "vis_mag1": 19.563,
+        "vis_mag2": 19.846,
+        "flux_ratio_vis": 0.77,
+        "dbic_2psf_vs_1psf": 4655.0,
+        "dbic_2psf_vs_sersic": 2792.0,
+        "vis_red_chi2_2psf": 0.45,
+        "c2_concentration": 0.89,
+        "min_edge_dist_px": 11.02,
+        "vis_halo_snr": 60.1,
+        "vis_halo_mag": 22.83,
+        "nisp_yjh_frac_zero": 1.0
+      },
+      "euclid_forced_nir_colors": null,
+      "multiband_mer_ab": {
+        "note": "Blended DES DR2 optical photometry; Euclid NISP Y/J/H fall in 100%-zero chip gap.",
+        "blended_des_dr2": {
+          "sep_arcsec": 0.389,
+          "g": 19.515,
+          "r": 19.049,
+          "i": 18.547,
+          "z": 18.482,
+          "Y": 18.363,
+          "g_r": 0.466,
+          "r_i": 0.503,
+          "i_z": 0.065
+        }
+      },
+      "sed_model_comparison_7band_rms_mag": null,
+      "euclid_phz": null,
+      "crn_v2_scores": {
+        "euclid_no_mer": null,
+        "fused_no_mer": null
+      },
+      "prior_claim_audit": {
+        "status": "UNCLAIMED_NOVEL_VERIFIED",
+        "prior_claim_count": 0,
+        "simbad_15arcsec": [],
+        "vizier_cfa_21cat_lens_dual": [],
+        "arxiv": [],
+        "zenodo": [],
+        "skydex": []
+      },
+      "redteam_notes": "Verified unclaimed strong sub-arcsecond lensed-quasar / dual-AGN candidate (sep=0.580 arcsec, dBIC_2vS=2792, PA_lock=0.02 deg, both Gaia DR4 components zero PM 1.02s/1.03s & zero plx -0.45s/+0.46s, twin G=19.83/19.88 & BP-RP=1.12/0.99, CatWISE W1-W2=1.307, Gaia DR4 grav_lens_component n=4, blended Euclid MER DECam g-r=0.48, r-i=0.49, i-z=0.08). Correctly held at KEEP_SILVER strictly due to 100%-zero NISP Y/J/H chip gap and lack of spectroscopy."
+    },
+    {
+      "cand_id": "W5G013",
+      "designation": "J054434.70-412527.1",
+      "tier": "KEEP_SILVER",
+      "physical_class": "SubArcsec_Dual_AGN_or_Lensed_QSO_Cand",
+      "ra_deg": 86.1445754,
+      "dec_deg": -41.4241819,
+      "galactic_l_deg": 247.27,
+      "galactic_b_deg": -29.58,
+      "gaia_source_id_c1": "4804484557725308672",
+      "gaia_source_id_c2": null,
+      "z_best": 1.4186,
+      "z_source": "SIMBAD-spec",
+      "w1_minus_w2": 1.351,
+      "wise_catalog": "quaia_unwise",
+      "astrometry": {
+        "c1_source_id": "4804484557725308672",
+        "pmra_mas_yr": "-0.425 +- 0.169 (-2.51s)",
+        "pmdec_mas_yr": "-0.556 +- 0.173 (-3.21s)",
+        "pm_sig_scalar_hypot": 2.894,
+        "pm_sig_2d_chi2": 4.08,
+        "pm_pa_deg": 217.4,
+        "pair_pa_deg": 138.03,
+        "pm_vs_pair_pa_diff_deg": 79.4,
+        "plx_mas": "-0.0607 +- 0.1423 (-0.43s)"
+      },
+      "euclid_2psf_vis": {
+        "tile_index": "102028224",
+        "sep_arcsec": 0.6991,
+        "pa_euclid_deg": 138.03,
+        "d_pa_gaia_euclid_deg": null,
+        "vis_mag1": 18.879,
+        "vis_mag2": 21.487,
+        "flux_ratio_vis": 0.0906,
+        "dbic_2psf_vs_1psf": 618.01,
+        "dbic_2psf_vs_sersic": 399.03,
+        "vis_red_chi2_2psf": 0.529,
+        "c2_concentration": 0.747,
+        "min_edge_dist_px": 16.08,
+        "c1_r_rms_px": 1.51,
+        "c2_r_rms_px": 1.7,
+        "comp1_xy_sky": {
+          "x": 17.985,
+          "y": 17.719,
+          "ra": 86.1446642,
+          "dec": -41.4242563
+        },
+        "comp2_xy_sky": {
+          "x": 22.659,
+          "y": 22.918,
+          "ra": 86.144491,
+          "dec": -41.4241119
+        }
+      },
+      "euclid_forced_nir_colors": {
+        "vis_h_1": 0.253,
+        "vis_h_2": 1.07,
+        "delta_vis_h": -0.817,
+        "y_h_1": 0.236,
+        "y_h_2": 0.132,
+        "delta_y_h": 0.104,
+        "j_h_1": 0.207,
+        "j_h_2": -0.034,
+        "rms_nir_color_diff": 0.555
+      },
+      "multiband_mer_ab": {
+        "c1": {
+          "g_decam": 19.059,
+          "r_decam": 18.771,
+          "i_decam": 18.655,
+          "z_decam": 18.728,
+          "VIS": 18.83,
+          "Y": 18.799,
+          "J": 18.781,
+          "H": 18.576
+        },
+        "c2": {
+          "g_decam": 21.399,
+          "r_decam": 21.39,
+          "i_decam": 20.82,
+          "z_decam": 20.442,
+          "VIS": 21.542,
+          "Y": 20.291,
+          "J": 20.265,
+          "H": 20.278
+        }
+      },
+      "sed_model_comparison_7band_rms_mag": {
+        "pure_achromatic_lens": 0.412,
+        "reddened_lens_smc": {
+          "rms": 0.234,
+          "max_err": 0.41
+        },
+        "best_main_sequence_star": {
+          "rms": 0.219,
+          "max_err": 0.48,
+          "SpT": "K-type"
+        }
+      },
+      "euclid_phz": {
+        "c1_phz_star_prob": 0.004,
+        "c2_phz_star_prob": 0.0045,
+        "c2_qso_phz_z": 2.0,
+        "c2_qso_logL": -16.14
+      },
+      "crn_v2_scores": {
+        "euclid_no_mer": 0.5231,
+        "fused_no_mer": 0.5449
+      },
+      "prior_claim_audit": {
+        "status": "UNCLAIMED_NOVEL_VERIFIED",
+        "prior_claim_count": 0,
+        "simbad_15arcsec": [
+          "Gaia DR3 4804484557725308672 (AGN, z=1.4186)"
+        ],
+        "vizier_cfa_lens_dual_10arcsec": [],
+        "arxiv": [],
+        "zenodo": [],
+        "skydex_findings": []
+      },
+      "redteam_notes": "Demoted from KEEP_GOLD due to four compounding risk factors: (1) C1 (4804484557725308672, confirmed z=1.4186 AGN) has Gaia DR3 pmra=-0.425+-0.169 (-2.51s), pmdec=-0.556+-0.173 (-3.21s), scalar pm_sig=2.894s (barely under 3.0s) and 2D Mahalanobis chi2 significance = 4.08s (p=2.4e-4) with PM vector PA=217 deg perpendicular (79 deg off) to the C1-C2 axis (138 deg); (2) C2 has a strong VIS-Y=+0.94 break (Delta(VIS-H)=-0.817, J-H=-0.03) while DECam g-r=+0.009 at sep=0.699 arcsec (<1.0 arcsec seeing) is susceptible to ~10% blue bleed from C1 (g=19.06); (3) C2 is slightly broader than PSF in VIS (r_rms=1.70 px vs C1 1.51 px); (4) NIR_Y has 13 masked zero pixels at 4.56-9.5 px from C2 (outside core, so core flux is intact, but degrades stamp quality). Retained in KEEP_SILVER (not killed) because C2 does not cleanly fit a star (RMS=0.219 mag, max err 0.48 mag), phz_star_prob=0.0045, and Euclid QSO PHZ fits C2 at z=2.00 (logL=-16.14).",
+      "nir_y_mask_audit": {
+        "n_zero_pixels": 13,
+        "min_dist_to_c2_px": 4.56,
+        "min_dist_to_c1_px": 7.02,
+        "core_photometry_corrupted": false
+      }
+    },
+    {
+      "cand_id": "W5G009",
+      "designation": "J051731.78-500200.2",
+      "tier": "KEEP_SILVER",
+      "physical_class": "Wide_Pair_QSO_Cand_K0V_Star_Risk",
+      "ra_deg": 79.3824356,
+      "dec_deg": -50.0333871,
+      "galactic_l_deg": 256.75,
+      "galactic_b_deg": -35.26,
+      "gaia_source_id_c1": "4773420880338441728",
+      "gaia_source_id_c2": "4773420884633967488",
+      "z_best": 1.5895,
+      "z_source": "Quaia",
+      "w1_minus_w2": 1.41,
+      "wise_catalog": "quaia_unwise",
+      "astrometry": {
+        "c1_source_id": "4773420880338441728",
+        "c1_pm_sig": 0.833,
+        "c1_plx_sig": 0.953,
+        "c2_source_id": "4773420884633967488",
+        "c2_g_mag": 20.933,
+        "c2_pm_sig": null,
+        "c2_plx_sig": null,
+        "c2_astrometry_gap": "2-parameter Gaia DR3 solution ONLY \u2014 zero proper-motion or parallax constraint on C2!"
+      },
+      "euclid_2psf_vis": {
+        "tile_index": "102019616",
+        "sep_arcsec": 1.8673,
+        "pa_euclid_deg": 55.11,
+        "d_pa_gaia_euclid_deg": 0.98,
+        "vis_mag1": 19.042,
+        "vis_mag2": 20.814,
+        "flux_ratio_vis": 0.1956,
+        "dbic_2psf_vs_1psf": 1134.95,
+        "dbic_2psf_vs_sersic": 1071.6,
+        "vis_red_chi2_2psf": 0.336,
+        "c2_concentration": 0.805,
+        "min_edge_dist_px": 11.3,
+        "c1_r_rms_px": null,
+        "c2_r_rms_px": null,
+        "comp1_xy_sky": {
+          "x": 27.704,
+          "y": 14.651,
+          "ra": 79.3820997,
+          "dec": -50.0335349
+        },
+        "comp2_xy_sky": {
+          "x": 12.375,
+          "y": 25.314,
+          "ra": 79.3827621,
+          "dec": -50.0332383
+        }
+      },
+      "euclid_forced_nir_colors": {
+        "vis_h_1": 0.268,
+        "vis_h_2": 0.347,
+        "delta_vis_h": -0.079,
+        "y_h_1": 0.213,
+        "y_h_2": 0.035,
+        "delta_y_h": 0.178,
+        "j_h_1": 0.201,
+        "j_h_2": -0.032,
+        "rms_nir_color_diff": 0.203
+      },
+      "multiband_mer_ab": {
+        "c1": {
+          "g_decam": 19.157,
+          "r_decam": 18.973,
+          "i_decam": 18.84,
+          "z_decam": 18.901,
+          "VIS": 19.083,
+          "Y": 18.93,
+          "J": 18.903,
+          "H": 18.697
+        },
+        "c2": {
+          "g_decam": 21.581,
+          "r_decam": 20.792,
+          "i_decam": 20.551,
+          "z_decam": 20.374,
+          "VIS": 21.01,
+          "Y": 20.299,
+          "J": 20.239,
+          "H": 20.218
+        }
+      },
+      "sed_model_comparison_7band_rms_mag": {
+        "pure_achromatic_lens": 0.35,
+        "reddened_lens_smc": {
+          "rms": 0.133,
+          "max_err": 0.249
+        },
+        "best_main_sequence_star": {
+          "rms": 0.085,
+          "max_err": 0.131,
+          "SpT": "K0V"
+        }
+      },
+      "euclid_phz": {
+        "c1_phz_star_prob": 0.0039,
+        "c2_phz_star_prob": 0.038,
+        "c2_qso_phz_z": 3.35
+      },
+      "crn_v2_scores": {
+        "euclid_no_mer": 0.6944,
+        "fused_no_mer": 0.8245
+      },
+      "prior_claim_audit": {
+        "status": "UNCLAIMED_NOVEL_VERIFIED",
+        "prior_claim_count": 0,
+        "simbad_15arcsec": [],
+        "vizier_cfa_lens_dual_10arcsec": [],
+        "arxiv": [],
+        "zenodo": [],
+        "skydex_findings": []
+      },
+      "redteam_notes": "HIGH K0V/K1V FOREGROUND HALO STAR CONTAMINATION RISK \u2014 Demoted from KEEP_GOLD. Cleanly resolved 7-band DECam+Euclid photometry of C2 (g-r=+0.789, r-i=+0.241, i-z=+0.177, z-Y=+0.075, Y-J=+0.060, J-H=+0.021 / forced -0.032) matches a foreground K0V/K1V star to RMS=0.085 mag (max err 0.131 mag) across all 7 bands! Dust reddening of C1 (g-r=+0.184, J-H=+0.201) cannot simultaneously redden g-r by +0.605 mag while making J-H 0.23 mag bluer (+0.25 mag residual in H). Crucially, C2 is a Gaia DR3 2-parameter source (4773420884633967488, G=20.93) with NO proper motion or parallax measurement, so Gate 1 had zero astrometric veto on C2, and C2 has the highest phz_star_prob (0.038) of all 6 candidates. Retained in KEEP_SILVER (rather than hard KILL) solely because a >3s stellar PM is not yet measured and a projected z~3.3 QSO (Euclid QSO PHZ z=3.35) remains a minor non-lens alternative; requires Gaia DR4 PM or optical spectrum before any lens claim."
+    }
+  ],
+  "known_recovered_controls": [
+    {
+      "cand_id": "W5G001",
+      "designation": "J051410.90-332622.6",
+      "ra_deg": 78.5454093,
+      "dec_deg": -33.4396079,
+      "mer_sep_arcsec": 0.6806,
+      "max_pair_phz_star_prob": 0.0035,
+      "w1_minus_w2": 1.546,
+      "prior_claim_reasons": [
+        "SIMBAD(QSO B0512-3329A:LeI)",
+        "VizieR(J/A+A/618/A56/table4,I/361/lensout)"
+      ],
+      "s3_4band_verified": true,
+      "dbic_2psf_vs_sersic": 7399.72
+    },
+    {
+      "cand_id": "W5G002",
+      "designation": "J032135.25-644957.9",
+      "ra_deg": 50.3968746,
+      "dec_deg": -64.8327603,
+      "mer_sep_arcsec": 0.6993,
+      "max_pair_phz_star_prob": 0.0049,
+      "w1_minus_w2": 1.116,
+      "prior_claim_reasons": [
+        "VizieR(J/ApJ/785/144/table3)"
+      ],
+      "s3_4band_verified": true,
+      "dbic_2psf_vs_sersic": 604.36
+    },
+    {
+      "cand_id": "W5G003",
+      "designation": "J120008.76+710701.7",
+      "ra_deg": 180.036519,
+      "dec_deg": 71.1171461,
+      "mer_sep_arcsec": 0.8627,
+      "max_pair_phz_star_prob": 0.0039,
+      "w1_minus_w2": 1.373,
+      "prior_claim_reasons": [
+        "VizieR(I/361/lensout)"
+      ],
+      "s3_4band_verified": true,
+      "dbic_2psf_vs_sersic": 308.7
+    },
+    {
+      "cand_id": "W5G004",
+      "designation": "J005722.74-534137.2",
+      "ra_deg": 14.3447609,
+      "dec_deg": -53.6936536,
+      "mer_sep_arcsec": 0.9564,
+      "max_pair_phz_star_prob": 0.0045,
+      "w1_minus_w2": 1.22,
+      "prior_claim_reasons": [
+        "VizieR(I/361/lensout)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    },
+    {
+      "cand_id": "W5G005",
+      "designation": "J024730.05-382216.6",
+      "ra_deg": 41.8752282,
+      "dec_deg": -38.3712658,
+      "mer_sep_arcsec": 1.2915,
+      "max_pair_phz_star_prob": 0.0498,
+      "w1_minus_w2": 1.24,
+      "prior_claim_reasons": [
+        "VizieR(I/361/lensout)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    },
+    {
+      "cand_id": "W5G006",
+      "designation": "J033745.44-431208.3",
+      "ra_deg": 54.4393394,
+      "dec_deg": -43.2023059,
+      "mer_sep_arcsec": 1.3201,
+      "max_pair_phz_star_prob": 0.0102,
+      "w1_minus_w2": 1.052,
+      "prior_claim_reasons": [
+        "VizieR(B/wds/wds,I/361/lensout)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    },
+    {
+      "cand_id": "W5G007",
+      "designation": "J235220.86-570650.0",
+      "ra_deg": 358.0869364,
+      "dec_deg": -57.113878,
+      "mer_sep_arcsec": 1.4279,
+      "max_pair_phz_star_prob": 0.1885,
+      "w1_minus_w2": 1.174,
+      "prior_claim_reasons": [
+        "VizieR(I/361/lensout)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    },
+    {
+      "cand_id": "W5G008",
+      "designation": "J010416.57-540333.1",
+      "ra_deg": 16.069046,
+      "dec_deg": -54.0591972,
+      "mer_sep_arcsec": 1.584,
+      "max_pair_phz_star_prob": 0.007,
+      "w1_minus_w2": 0.853,
+      "prior_claim_reasons": [
+        "VizieR(B/wds/wds)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    },
+    {
+      "cand_id": "W5G010",
+      "designation": "J061328.50-541926.7",
+      "ra_deg": 93.3687551,
+      "dec_deg": -54.3240708,
+      "mer_sep_arcsec": 1.9368,
+      "max_pair_phz_star_prob": 0.0114,
+      "w1_minus_w2": 1.217,
+      "prior_claim_reasons": [
+        "HST_Prog_17308(J0613-5419:Lensed_Quasar_Target)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    },
+    {
+      "cand_id": "W5G016",
+      "designation": "J015841.38-432503.8",
+      "ra_deg": 29.6724334,
+      "dec_deg": -43.4177352,
+      "mer_sep_arcsec": 1.1721,
+      "max_pair_phz_star_prob": 0.021,
+      "w1_minus_w2": 1.157,
+      "prior_claim_reasons": [
+        "VizieR(J/A+A/618/A56/table4)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    },
+    {
+      "cand_id": "W5G023",
+      "designation": "J035501.15-344802.3",
+      "ra_deg": 58.754812,
+      "dec_deg": -34.8006459,
+      "mer_sep_arcsec": 1.2873,
+      "max_pair_phz_star_prob": 0.0047,
+      "w1_minus_w2": 1.167,
+      "prior_claim_reasons": [
+        "SIMBAD([ASM2018] A J0355-3448:LS?)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    },
+    {
+      "cand_id": "W5G029",
+      "designation": "J173613.12+553546.9",
+      "ra_deg": 264.0546703,
+      "dec_deg": 55.5963671,
+      "mer_sep_arcsec": 1.0808,
+      "max_pair_phz_star_prob": 0.4181,
+      "w1_minus_w2": 1.273,
+      "prior_claim_reasons": [
+        "VizieR(J/AJ/143/119/table6)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    },
+    {
+      "cand_id": "W5G019",
+      "designation": "J040148.11-251438.1",
+      "ra_deg": 60.4504483,
+      "dec_deg": -25.2439124,
+      "mer_sep_arcsec": 1.3624,
+      "max_pair_phz_star_prob": 0.0061,
+      "w1_minus_w2": 1.019,
+      "prior_claim_reasons": [
+        "ExclusionTree(J0401-2514)",
+        "VizieR(J/MNRAS/520/3305/table1)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    },
+    {
+      "cand_id": "W5G020",
+      "designation": "J031538.36-352257.9",
+      "ra_deg": 48.90984,
+      "dec_deg": -35.3827612,
+      "mer_sep_arcsec": 1.4637,
+      "max_pair_phz_star_prob": 0.0043,
+      "w1_minus_w2": 1.021,
+      "prior_claim_reasons": [
+        "ExclusionTree(J0315-3522)",
+        "VizieR(J/MNRAS/520/3305/table1)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    },
+    {
+      "cand_id": "W5G021",
+      "designation": "J090751.78+622442.0",
+      "ra_deg": 136.965738,
+      "dec_deg": 62.4116695,
+      "mer_sep_arcsec": 2.1193,
+      "max_pair_phz_star_prob": 0.0032,
+      "w1_minus_w2": 0.962,
+      "prior_claim_reasons": [
+        "ExclusionTree(J0907+6224)",
+        "VizieR(J/MNRAS/520/3305/table1,J/AJ/143/119/table6)"
+      ],
+      "s3_4band_verified": false,
+      "dbic_2psf_vs_sersic": null
+    }
+  ],
+  "redteam_killed_ledger": [
+    {
+      "cand_id": "W5G015",
+      "designation": "J183516.09+632127.1",
+      "pass": "Pass 2",
+      "verdict": "KILL_STAR_CONTAMINANT",
+      "ra_deg": 278.8170584,
+      "dec_deg": 63.357516,
+      "sep_arcsec": 1.0049,
+      "z_c1": 1.5872,
+      "z_source": "DESI-DR1 (C1 QSO)",
+      "dbic_2psf_vs_sersic": 897.45,
+      "multiband_mer_ab": {
+        "c1": {
+          "u_megacam": 19.207,
+          "g_hsc": 19.112,
+          "r_megacam": 19.27,
+          "i_panstarrs": 19.046,
+          "z_hsc": 18.977,
+          "VIS": 19.204,
+          "Y": 19.154,
+          "J": 19.205,
+          "H": 19.001
+        },
+        "c2": {
+          "u_megacam": 23.009,
+          "g_hsc": 23.027,
+          "r_megacam": 21.639,
+          "i_panstarrs": 20.614,
+          "z_hsc": 19.903,
+          "VIS": 20.977,
+          "Y": 19.613,
+          "J": 19.468,
+          "H": 19.468
+        },
+        "c2_red_colors": {
+          "g_r": 1.388,
+          "r_i": 1.025,
+          "i_z": 0.711,
+          "Y_H": 0.145,
+          "J_H": 0.0,
+          "VIS_H": 1.509
+        }
+      },
+      "sed_model_comparison_7band_rms_mag": {
+        "pure_achromatic_lens": 1.228,
+        "reddened_lens_smc": {
+          "rms": 0.254,
+          "max_err": 0.504
+        },
+        "best_main_sequence_star": {
+          "rms": 0.224,
+          "max_err": 0.457,
+          "SpT": "M0V-M2V"
+        },
+        "euclid_qso_phz_c2_logL": -58.97,
+        "euclid_gal_phz_c2_z": 1.1
+      },
+      "kill_reason": "HARD KILL \u2014 Red M-dwarf (M0V-M2V) or compact z~1.05 passive foreground galaxy contaminant that bypassed Pass 2's South-only DECam optical color veto (decam_g_minus_r=[null,null] at Dec=+63.36 deg). Euclid MER northern optical+NIR photometry of C2 (g_hsc=23.027, r_megacam=21.639, i_panstarrs=20.614, z_hsc=19.903, Y=19.613, J=19.468, H=19.468) gives g-r=+1.388, r-i=+1.025, i-z=+0.711, z-Y=+0.290, Y-J=+0.145, J-H=0.000 (forced -0.086), Delta(VIS-H)=-1.218, and a catastrophic Euclid QSO PHZ fit (logL=-58.97 vs C1 -10.62; pure lens RMS=1.228 mag, reddened lens max err=0.504 mag). C2 is also slightly broader in VIS (r_rms=1.66 px vs C1 1.52 px; VIS_psf - VIS_2fwhm=+0.57 mag) with Euclid Galaxy PHZ z=1.10 (70% CI 1.02-1.18, log M*=10.37). Whether a foreground M-dwarf star or a passive z~1.05 galaxy, C2 is decisively NOT a lensed QSO image and NOT a gold dual AGN."
+    },
+    {
+      "cand_id": "W5T01",
+      "designation": "J043020.13-663202.1",
+      "pass": "Pass 1",
+      "verdict": "KILL_STAR_SUPERPOSITION_AND_EDGE_CLIP",
+      "ra_deg": 67.583875,
+      "dec_deg": -66.533917,
+      "sep_arcsec": 1.66,
+      "z_c1": 2.428,
+      "z_source": "Quaia",
+      "kill_reason": "100% confirmed QSO + foreground Milky Way halo G-type star superposition (T_eff = 5750 K) PLUS severely edge-clipped Euclid NIR_Y/J/H cutout corrupting forced 2-PSF photometry and Mid-H SNR."
+    },
+    {
+      "cand_id": "W5M020",
+      "designation": "J044510.91-373345.7",
+      "pass": "Pass 1",
+      "verdict": "KILL_STAR_SUPERPOSITION_GAIA_PM",
+      "ra_deg": 71.295458,
+      "dec_deg": -37.562694,
+      "sep_arcsec": 1.44,
+      "z_c1": 2.5678,
+      "z_source": "Euclid-NISP / DESI",
+      "kill_reason": "100% confirmed z=2.5678 QSO + foreground Milky Way G/K star superposition (Gaia DR4 PM = 5.33 mas/yr at 4.61s hypot / 5.5-8.3s directional; textbook stellar blackbody SED g-r=+0.49, J-H=-0.25 vs QSO g-r=+0.21, J-H=+0.22; no z=2.57 H-beta line in Comp 2 Euclid NISP spectrum; Mid-H SNR collapses to 2.15s in free 2-PSF fit)."
+    }
+  ]
+}
