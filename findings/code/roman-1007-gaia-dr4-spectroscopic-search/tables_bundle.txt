@@ -1,0 +1,450 @@
+### RULES.md (frozen 2026-12-14)
+# muse_gaiadr41007spec RULES — frozen 2026-12-14 14:26 UTC, BEFORE any DR4 spec count/match for program 1007
+
+Search: Gaia DR4 spectroscopic-classification catalogue (galaxy_candidates,
+qso_candidates, gum_galaxy, gum_qso; supporting ap_class, grav_lens_redshift)
+inside the frozen program-1007 cone/box, cross-checked against existing Roman
+1007 products. Method: muse_gaia4spec (RULES frozen 2026-12-13, PFAC/COSMOS/EDFS
+List-C exercise) copied/adapted to the single 1007 cone; class order, match
+radii, PM-propagation rule, shifted controls and novelty logic copied unless
+an adaptation is stated here, dated, before unblinding.
+
+## Dedup on disk first (done 2026-12-14 before this freeze)
+- Own folders code/work/skydex muse_gaiadr41007spec ABSENT on kurn (ls checked).
+- muse_gaia4spec: spec cross-match for PFAC 1084 / COSMOS 1049 / EDFS 1062 ONLY.
+- muse_gaiadr41007xp: AP-XP/GSP-Phot stellar classification for 1007 (different
+  observable: teff/logg/DSC of gaia_source stars; its headline work is NOT
+  re-claimed here; its Roman sample/box conventions are reused read-only).
+- muse_bulgegaia4xp / muse_gaia4xp / muse_gaiadr4lmcxp / muse_gaiadr4eclipticxp:
+  XP classification, other footprints. muse_kepgaia4new: cached DR4 cone survey
+  (1007nss box) reused only as disclosed fallback provenance if needed.
+- All other muse_1007* agents are other observables (orphan/nss/pm/varnative/
+  ebls/flare/colvar/brightflux/cosmic/hotpixels/psfspatial/widebin/...); a grep
+  for galaxy_candidates|qso_candidates over code/muse_1007* + skydex/muse_1007*
+  found no 1007 spec-catalogue search (hits were only a scratch Skydex mirror
+  inside work/muse_1007ebls). Skydex index will be re-checked per candidate
+  (frozen criterion N3) and --program 1007 recorded in the audit.
+Verdict: DR4 spec catalogue x Roman 1007 NOT substantively covered. Proceed.
+Seen before freeze (disclosed): AGENTS_COMMON.md; progress-muse.md tail;
+PLAN_BACKGROUND.md; muse_gaia4spec RULES/HANDOFF/code/03/04/05; gaiadr4eclipticxp
+HANDOFF/RULES A1-A3 + taplib (AIP mirror precedent); gaiadr41007xp RULES/HANDOFF/
+08_pixel/09_known + run_all gate; schemas/counts of Roman parent products
+(orphan sample 52,499 rows RA 293.70-295.05 Dec 46.13-46.75 mag 15.5-21.5;
+1007nss roman_all 3,733,400 rows cols incl is_extended/sharpness/filt/exp/det;
+1007nss footprint.csv). NO DR4 spec count, match or novelty count seen.
+
+## Machine / access (frozen)
+Kurn only, no Mac compute. Own folders ONLY code/muse_gaiadr41007spec/,
+work/muse_gaiadr41007spec/, skydex/muse_gaiadr41007spec/. 1 computing worker;
+gate in run_all.sh: start only while 1-min load <40, wait/not-start >=40,
+never start >=48 (rechecked per step); nice -n 19 ionice -c3; thread vars=1 in
+os.environ before numpy in every script; <=~20 GB/process. TAP sequential
+(1 in flight), generic UA sky-gaiadr41007spec/1.0, >=0.6 s spacing, backoff.
+No git/PRs/submissions/external reports. Read-only reuse of siblings only.
+
+## ESA outage handling (frozen, eclipticxp precedent)
+taplib tries ESA sync first; only if the ESA response is non-CSV/unavailable
+it switches ONCE to the AIP partner async TAP (https://gaia.aip.de/tap/async,
+Amendment-A2 precedent in gaiadr4eclipticxp: identical must-return control
+values) for the rest of that run; switch logged. If BOTH endpoints fail the
+canaries (01), the search stops: verdict NOT CHECKED (never a null, never
+NO-DR4-ENTRY), and the waiter draft path produces a frozen NOT-CHECKED local
+draft with rerun instructions (1026pm/kepqso precedent). Cached-cone fallback
+for gaia_source positions (1007xp A2) does NOT substitute for spec tables:
+galaxy/qso/gum rows must come through a passing canary on a live endpoint.
+
+## Footprint (frozen)
+Fetch box (1007xp/1007nss expanded box): RA 293.55-295.30, Dec 45.80-46.90.
+Tile centres RA 293.75/294.35/294.95 x Dec 46.0/46.6, radius 0.4 deg (superset
+of box; dedup by source_id; clip to box). Gum tables queried by direct box.
+ap_class/grav_lens_redshift fetched by source_id IN-lists only for DR4 spec
+entries with a Roman counterpart (supporting; chunk 1000, split-on-fail).
+
+## DR4 tables + canaries (frozen)
+Inventory first via TAP_SCHEMA (01): gaia_source, galaxy_candidates,
+qso_candidates, grav_lens_redshift, gum_galaxy, gum_qso, ap_class, vari_agn.
+Must-return controls before any footprint query: C1 gaia_source cone 0.1deg
+on 3C 273 (187.277,+2.052) >=1 row; C2 qso_candidates join same cone >=1;
+C3 galaxy_candidates join cone 1.0deg on M31 (10.684,+41.269) >=1; C4 2as
+round-trip returning the C1 source_id. A table is MATCH-READY only if listed,
+its control/cone returns rows, and its footprint fetch completes; else
+NOT CHECKED per table. Known-object positive control in-field expectation
+stated without seeing it: none frozen (1007 has no gaia4spec-style known spec
+target; C1-C4 are the path validation).
+
+## Match radii + propagation (frozen, gaia4spec copied)
+Spec entries joined to gaia_source (ra/dec/pm/ref_epoch/G). Extragalactic PM~0
+assumed except: where |pmra| or |pmdec|>10 mas/yr, propagate by
+(2026.87-ref_epoch) yr x pm (gum rows: dt=10.8 yr as in gaia4spec propagate())
+before separations; propagated flag recorded. Primary radius 1.0 arcsec,
+ring 1.0-2.0 arcsec reported separately. Nearest entry wins. Separations with
+cos(dec) scaling; sanity pair check inherited (004661-001139 ~788as) logged.
+
+## Roman samples (frozen; read-only parents)
+R-orphan: work/muse_1007orphan/sample_1007.parquet as-is (52,499 cluster rows;
+mag=F146 median, sharp_med, nn_arcsec, best_exp/best_det/best_x/best_y,
+n_det/n_visits). No new cut beyond finite ra/dec/mag at match time.
+R-all: work/muse_1007nss/roman_all.parquet per-detector-exposure rows
+(ra_psf/dec_psf/psf_flux/psf_flux_err/sharpness/is_extended/filt/exp/det).
+For each spec entry record: nearest R-orphan row (sep, mag, sharp_med, n_det,
+n_visits, nn) and nearest R-all row (sep, filt, mag=31.4-2.5log10(psf_flux),
+is_extended) plus count of R-all rows within 1.0as and is_extended fraction
+among them. R-all rows are detections, not clusters; stated everywhere.
+
+## Controls (frozen)
+Shift spec-entry positions by +60arcsec Dec and +60arcsec RA/cosdec; repeat
+Roman matching at same radii. Report real vs both shifted counts at: spec
+entries with R-orphan <=1as, with R-all <=1as, QSO-novelty pre-Skydex stage,
+and per-class catalogue counts. No post-hoc radius/control change.
+
+## Class assignment (frozen, gaia4spec order copied)
+QSO if in qso_candidates with classprob_dsc_combmod_quasar >= galaxy prob
+(or gum_qso only); GALAXY if in galaxy_candidates with galaxy prob >= quasar
+prob (or gum_galaxy only); BOTH/AMBIG if both tables present with probs tied
+within 0.1 (z then qso first if finite else ugc). STELLAR-supporting if
+ap_class star>0.9 and gal+qso<0.1 and no spec entry. z columns:
+redshift_ugc / redshift_qsoc (+lower/upper quoted). grav_lens_redshift is
+supporting only and never by itself a CONFIRM (gaia4spec A2 precedent).
+
+## Novelty criterion (frozen; gaia4spec List-C adapted to R-orphan/R-all)
+A spec entry is claimable as a potential new DR4-classified Roman cross-id
+ONLY if ALL hold:
+ N1 QSO: qso_candidates probQ>=0.5, finite redshift_qsoc, and
+    redshift_qsoc_prob>=0.5 where that column is finite in the fetched row;
+    gum_qso-only subtype allowed with finite redshift (flagged, prob n/a).
+ N2 Roman: nearest R-orphan <=1.0as with finite mag in [15.0,21.5] AND
+    nearest R-all <=1.0as (any filt).
+ N3 Skydex: no index match within 5as (match.py current index).
+ N4 ap_class (where a row <=1as exists): not stellar-dominated.
+GALAXY entries are catalogue cross-ids reported with counts/z, NOT novelty
+claims under this frozen rule. If >5 meet N1-N4, pixel-check only the 5
+brightest by R-orphan mag; truncation stated. No new redshift is measured;
+DR4 z are catalogue facts with table/column provenance.
+
+## Pixel check (frozen; capped 5, gaiadr41007xp 08 adapted)
+For each pixel-target: R-orphan best_exp/best_det/best_x/best_y; fetch that
+one L2 _cal.asdf from the public bucket (deleted after); PASS requires at the
+catalogue pixel: centroid offset <=0.30as AND aperture growth (r0.4/r0.2)
+within 0.60-1.30x same-exposure growth of a nearby brighter star (200-2000px,
+from work/muse_1007orphan/det_1007.parquet same exp/det) AND no brighter
+neighbour within 1.2as with spike-wedge asymmetry >3x. Fetch failure =
+PIXEL_NOT_CHECKED, not pass. Claim basis is the multi-exposure R-orphan
+cluster (n_det>=3 over visits), not the single stamp; the latent predecessor
+test is therefore recorded as inapplicable-by-construction for the cluster
+(a stamp is never the discovery) — stated, not silently assumed. If a target
+has n_visits==1 in R-orphan it is flagged single-visit and latent NOT CHECKED.
+
+## SIMBAD / Skydex / NED honesty (frozen)
+Skydex: match.py on novelty candidates (N3) + --program 1007 audit; index
+build/run failure = NOT CHECKED with reason. SIMBAD/NED: canary-first
+(SIMBAD Harvard TAP Sirius-field cone must return Sirius; NED TAP Antennae
+field must return rows) on pixel-pass objects; if no pixel-pass exists, on
+novelty candidates as catalogue cross-ids (labelled as such). 10as cones
+(sim 10as? frozen here: 30as query radius in parent 09_known, nearest <2as
+flagged KNOWN, 2-30as listed — copied). Failures = NOT CHECKED per row with
+canary outcome; empty cone never = absence without passing canary. Dates logged.
+
+## Draft rule (frozen)
+Draft skydex/muse_gaiadr41007spec/roman-1007-gaia-dr4-spectroscopic-search/
+(or ...-not-checked/ on the waiter path): ONLY DR4 catalogue classifications/
+redshifts as cross-ids + Roman counterpart facts; no new-object claim unless
+N1-N4 + pixel PASS all hold. Entry carries claim:, reproduce: naming EVERY
+staged file, images.figure. Staging limits enforced in stage script: <=95
+files, <4MB total, <=500KB/file, <=150KB/image; short_description <=120 chars.
+Leftover-path test as `if grep ...; then exit 1; fi` proven by planted bad
+file in scratch dry-run (must trip rc!=0; clean rc=0); offline validator
+exit 0 recorded. Figures viewed by agent (scp/read) and stated.
+House credit EXACT:
+discoverer "@pmcao, Anna Cao, Alex Cao";
+found_by "@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)";
+measured_by "@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products".
+Amendments: dated entries appended below; none at freeze time.
+
+## Amendment A1 (2026-12-14, mechanics only, after first 03_match crash; no cut/radius/verdict change)
+Seen: ESA TAP down (HTML maintenance page, logged); AIP partner async TAP fallback worked (inventory controls C1 gaia_source PASS n=5, C2 qso PASS n=2, C3 galaxy PASS n=10; C4 2as round-trip FAIL n=0 on AIP — disclosed, not hidden; tables still match-ready via listed+cone+footprint criteria, C4 failure stated in entry/logs). Fetch completed via AIP (6 gal tiles n=31-53, 6 qso tiles n=55-72, gum_galaxy n=4240, gum_qso n=60). First 03_match crashed building the R-all KDTree: roman_all contains non-finite ra_psf/dec_psf rows. Fix: drop non-finite-coordinate R-all rows before tree construction (count printed); such rows cannot match any spec entry. No sample, radius, class, novelty or pixel gate changed.
+
+## Amendment A2 (2026-12-14, mechanics only, before any novelty count is used)
+First 04_novelty run logged "Skydex parse failed FileNotFoundError -> NOT CHECKED, no novelty pass" yet still marked all 24 pre candidates novelty_pass=True: a logic bug. Root cause inspected in code/skydex/match.py: it writes --out only when matches exist, so a genuine zero-match screen produces no file. Fix: zero-match pass is granted only with rc=0 AND a "0 match(es)" stdout line (logged); missing file without that evidence, or any parse failure, grants NO pass (novelty_pass stays False, stated NOT CHECKED). Rerun of 04-07 follows, so pixel targets are selected only from genuinely N1-N4-passing objects. No novelty criterion, radius or threshold changed. Also in 07: figure dpi lowered so the PNG is under the 150 KB image limit, and the entry claim class-count formatting cleaned (no numbers changed).
+
+### audit.txt
+AUDIT muse_gaiadr41007spec (dedup on disk, sizing only; no spec count seen)
+exists code/muse_gaiadr41007spec: True
+exists work/muse_gaiadr41007spec: True
+exists skydex/muse_gaiadr41007spec: True
+exists code/muse_gaia4spec: True
+exists code/muse_gaiadr41007xp: True
+exists PLAN_BACKGROUND.md: True
+exists progress-muse.md: True
+exists AGENTS_COMMON.md: True
+glob *1007spec*: ['code/muse_gaiadr41007spec', 'work/muse_gaiadr41007spec', 'skydex/muse_gaiadr41007spec']
+glob PLAN/progress-muse: ['PLAN_BACKGROUND.md'] ['progress-muse.md']
+R-orphan n=52499 cols=['rid', 'ra', 'dec', 'mag', 'sharp_med', 'epoch_mjd', 'n_det', 'n_exp', 'n_visits', 'n_first', 'best_exp', 'best_det', 'best_x', 'best_y', 'first_exp', 'first_det', 'first_x', 'first_y', 'nn_arcsec'] ra[293.7000,295.0500] dec[46.1306,46.7499] mag[15.55,21.50]
+R-all n=3733400 cols subset ok filts=['f062', 'f087', 'f106', 'f129', 'f146', 'f158', 'f184', 'f213'] ext_frac=0.1952
+Skydex --program 1007 rc=0 n_lines=4
+SKYDEX_PROGRAM_1007_BEGIN
+skydex commit: 8bcc2c09b5a66a57faedf93712b8d8f43eb83892 2026-12-14T13:53:52Z
+roman_program                                         finding_id                                 kind                                                                             name
+         1007 roman-carina-orion-trapezium-quadruple-search-null                 multiple-star-search No Trapezium-type quadruple star in Roman's Carina and Orion images: a controlle
+         1007       roman-kepler-transit-recovery-exomoon-limits exoplanet-transit-and-exomoon-search Roman 2.13 um transit recovery of KOI-217 b and exomoon search across 41 Kepler-
+
+SKYDEX_PROGRAM_1007_END
+
+### inventory_log.txt (controls C1-C4, endpoint)
+[2026-12-14T14:30:19Z] inventory start endpoint_mode=ESA-first/AIP-fallback-once
+[2026-12-14T14:30:40Z] tap_schema_tables OK n=120 cols=table_name,schema_name,table_type,description mode=aip
+[2026-12-14T14:30:40Z] CANDIDATE gaiadr4.gaia_source listed=True
+[2026-12-14T14:30:51Z] cols_gaiadr4_gaia_source OK n=123 cols=column_name,datatype,unit,description mode=aip
+[2026-12-14T14:30:51Z] CANDIDATE gaiadr4.galaxy_candidates listed=True
+[2026-12-14T14:31:03Z] cols_gaiadr4_galaxy_candidates OK n=60 cols=column_name,datatype,unit,description mode=aip
+[2026-12-14T14:31:03Z] CANDIDATE gaiadr4.qso_candidates listed=True
+[2026-12-14T14:31:27Z] cols_gaiadr4_qso_candidates OK n=59 cols=column_name,datatype,unit,description mode=aip
+[2026-12-14T14:31:27Z] CANDIDATE gaiadr4.grav_lens_redshift listed=False
+[2026-12-14T14:32:10Z] cols_gaiadr4_grav_lens_redshift OK n=21 cols=column_name,datatype,unit,description mode=aip
+[2026-12-14T14:32:10Z] CANDIDATE gaiadr4.gum_galaxy listed=True
+[2026-12-14T14:32:30Z] cols_gaiadr4_gum_galaxy OK n=21 cols=column_name,datatype,unit,description mode=aip
+[2026-12-14T14:32:30Z] CANDIDATE gaiadr4.gum_qso listed=True
+[2026-12-14T14:32:47Z] cols_gaiadr4_gum_qso OK n=19 cols=column_name,datatype,unit,description mode=aip
+[2026-12-14T14:32:47Z] CANDIDATE gaiadr4.ap_class listed=True
+[2026-12-14T14:33:15Z] cols_gaiadr4_ap_class OK n=32 cols=column_name,datatype,unit,description mode=aip
+[2026-12-14T14:33:15Z] CANDIDATE gaiadr4.vari_agn listed=True
+[2026-12-14T14:33:25Z] cols_gaiadr4_vari_agn OK n=27 cols=column_name,datatype,unit,description mode=aip
+[2026-12-14T14:33:48Z] control_C1_3c273_gaia_source OK n=5 cols=source_id,ra,dec,phot_g_mean_mag,pmra,pmdec,parallax,ref_epoch mode=aip
+[2026-12-14T14:33:48Z] CONTROL C1 PASS n=5
+[2026-12-14T14:34:07Z] control_C4_roundtrip OK n=0 cols=source_id,ra,dec mode=aip
+[2026-12-14T14:34:07Z] CONTROL C4 FAIL n=0
+[2026-12-14T14:34:18Z] control_C2_3c273_qso OK n=2 cols=source_id,ra,dec,phot_g_mean_mag,redshift_qsoc,classprob_dsc_combmod_quasar,classprob_dsc_combmod_galaxy mode=aip
+[2026-12-14T14:34:18Z] CONTROL C2 qso PASS n=2
+[2026-12-14T14:34:41Z] control_C3_m31_galaxy OK n=10 cols=source_id,ra,dec,phot_g_mean_mag,redshift_ugc,classprob_dsc_combmod_galaxy,classprob_dsc_combmod_quasar mode=aip
+[2026-12-14T14:34:41Z] CONTROL C3 galaxy PASS n=10
+[2026-12-14T14:34:41Z] INVENTORY DONE mode=aip
+
+### fetch_log.txt
+[2026-12-14T14:34:56Z] tile_gal_01 OK n=52 mode=aip
+[2026-12-14T14:35:15Z] tile_qso_01 OK n=66 mode=aip
+[2026-12-14T14:35:35Z] tile_gal_02 OK n=45 mode=aip
+[2026-12-14T14:36:17Z] tile_qso_02 OK n=72 mode=aip
+[2026-12-14T14:36:34Z] tile_gal_03 OK n=44 mode=aip
+[2026-12-14T14:36:51Z] tile_qso_03 OK n=65 mode=aip
+[2026-12-14T14:37:02Z] tile_gal_04 OK n=31 mode=aip
+[2026-12-14T14:37:15Z] tile_qso_04 OK n=63 mode=aip
+[2026-12-14T14:37:29Z] tile_gal_05 OK n=53 mode=aip
+[2026-12-14T14:37:40Z] tile_qso_05 OK n=68 mode=aip
+[2026-12-14T14:38:02Z] tile_gal_06 OK n=39 mode=aip
+[2026-12-14T14:38:13Z] tile_qso_06 OK n=55 mode=aip
+[2026-12-14T14:38:32Z] foot_gumgalaxy OK n=4240 mode=aip
+[2026-12-14T14:38:42Z] foot_gumqso OK n=60 mode=aip
+[2026-12-14T14:38:42Z] FETCH DONE mode=aip ok={'gal1': True, 'qso1': True, 'gal2': True, 'qso2': True, 'gal3': True, 'qso3': True, 'gal4': True, 'qso4': True, 'gal5': True, 'qso5': True, 'gal6': True, 'qso6': True, 'gumgal': True, 'gumqso': True}
+
+### match_summary.txt
+spec catalogue n=4571 classes={'GALAXY': 4355, 'QSO': 216}
+tables rows gal_tiles=115 qso_tiles=162 gumgal=4240 gumqso=60
+Roman real: orph<=1as 108 rall<=1as 323 both 107
+shift_dec60: orph<=1as 30 rall<=1as 204
+shift_ra60: orph<=1as 38 rall<=1as 211
+ring1-2as orph 115
+ap_class n=61
+grav_lens_redshift n=27
+
+### novelty_summary.txt
+spec n=4571 class_counts={'GALAXY': 4355, 'QSO': 216}
+N1 QSO candidates=118 (tiles 58, gum-only 60)
+N1+N2+N4 pre-Skydex=24
+shifted N1+N2 analogue (dec60 orph+rall<=1, same N1 by source): 1
+shifted RA60 analogue: 2
+Skydex match.py rc=0 stderr_tail=''
+Skydex stdout tail: 24 query position(s), radius 5.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+Skydex zero matches: out file absent by match.py design (writes only if matches); rc=0 + 0-match stdout line = genuine N3 pass for all pre candidates
+novelty_pass N1-N4 n=24
+ NOVEL sid=4541046160881614849 class=QSO subtype=gum_qso_only z=1.566 probQ=nan ra=294.094873 dec=+46.516886 orph_mag=16.78976058959961 sep_orph=0.97 sep_rall=0.96 skydex_minsep=nan
+ NOVEL sid=2080477695720255360 class=QSO subtype=qso_candidates z=2.16796 probQ=1.0 ra=294.914034 dec=+46.688502 orph_mag=17.482563018798828 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128131315640420480 class=QSO subtype=qso_candidates z=1.2622429 probQ=1.0 ra=294.498833 dec=+46.322731 orph_mag=17.69916534423828 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2080096130822113152 class=QSO subtype=qso_candidates z=1.4102104 probQ=0.99999994 ra=294.838730 dec=+46.347197 orph_mag=17.70091438293457 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2080097436495793024 class=QSO subtype=qso_candidates z=0.39899606 probQ=1.0 ra=294.808290 dec=+46.414458 orph_mag=18.023895263671875 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2080477828859206656 class=QSO subtype=qso_candidates z=0.98377186 probQ=0.9887611 ra=294.960734 dec=+46.689772 orph_mag=18.83917999267578 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2080085028328845696 class=QSO subtype=qso_candidates z=1.9124656 probQ=0.9998886 ra=294.888520 dec=+46.137782 orph_mag=18.92360496520996 sep_orph=0.01 sep_rall=0.01 skydex_minsep=nan
+ NOVEL sid=2128109050530025088 class=QSO subtype=qso_candidates z=0.8684107 probQ=0.9999699 ra=294.351050 dec=+46.356741 orph_mag=18.99986267089844 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128134442376869504 class=QSO subtype=qso_candidates z=1.5540546 probQ=0.9999995 ra=294.443975 dec=+46.441157 orph_mag=19.09967422485352 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2080087742748270976 class=QSO subtype=qso_candidates z=1.8165286 probQ=0.9919443 ra=294.749546 dec=+46.180885 orph_mag=19.143146514892575 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128178186622034688 class=QSO subtype=qso_candidates z=1.3815367 probQ=0.9577582 ra=293.853640 dec=+46.666027 orph_mag=19.274356842041016 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128515388796356608 class=QSO subtype=qso_candidates z=2.3682199 probQ=0.99988693 ra=294.712607 dec=+46.716084 orph_mag=19.287342071533203 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128126436563199104 class=QSO subtype=qso_candidates z=0.39258447 probQ=0.9999856 ra=294.089833 dec=+46.544039 orph_mag=19.355770111083984 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128166091989650560 class=QSO subtype=qso_candidates z=1.6055762 probQ=0.9999991 ra=293.824274 dec=+46.415067 orph_mag=19.38399124145508 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128107710500088320 class=QSO subtype=qso_candidates z=0.9946261 probQ=0.95890224 ra=294.439752 dec=+46.279209 orph_mag=19.458660125732425 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128179213116832768 class=QSO subtype=qso_candidates z=2.4189107 probQ=0.99972546 ra=293.801209 dec=+46.734101 orph_mag=19.519004821777344 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128124615491590144 class=QSO subtype=qso_candidates z=1.7233208 probQ=0.99997896 ra=294.114119 dec=+46.396171 orph_mag=19.663217544555664 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128162548641163776 class=QSO subtype=qso_candidates z=2.437305 probQ=0.99996126 ra=293.848394 dec=+46.256171 orph_mag=19.68563461303711 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128515599247309568 class=QSO subtype=qso_candidates z=1.8735307 probQ=0.8083338 ra=294.799131 dec=+46.722694 orph_mag=20.132606506347656 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128179011257997440 class=QSO subtype=qso_candidates z=2.792918 probQ=0.9828916 ra=293.803990 dec=+46.699007 orph_mag=20.280580520629883 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2128175369121468800 class=QSO subtype=qso_candidates z=1.1631215 probQ=0.99990875 ra=293.807181 dec=+46.536189 orph_mag=20.290668487548828 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+ NOVEL sid=2080099669878985344 class=QSO subtype=qso_candidates z=1.5972296 probQ=0.92289376 ra=294.877515 dec=+46.511848 orph_mag=20.296764373779297 sep_orph=0.02 sep_rall=0.02 skydex_minsep=nan
+ NOVEL sid=2128519310098854912 class=QSO subtype=qso_candidates z=2.1330283 probQ=0.99060935 ra=294.623531 dec=+46.734849 orph_mag=20.32860946655273 sep_orph=0.01 sep_rall=0.01 skydex_minsep=nan
+ NOVEL sid=2128163308850519040 class=QSO subtype=qso_candidates z=1.7712207 probQ=0.5724819 ra=293.738318 dec=+46.254483 orph_mag=20.611743927001957 sep_orph=0.00 sep_rall=0.00 skydex_minsep=nan
+
+### pixel_summary.txt
+PIXEL CHECK frozen cap: 5 brightest novelty candidates by R-orphan F146 mag (truncation stated).
+pixel targets n=5 of novelty 5 shown; total novelty in novelty_summary.txt
+{'source_id': '4541046160881614849', 'ra': 294.09487334000005, 'dec': 46.516886090000014, 'z': 1.566, 'orph_mag': 16.78976058959961, 'orph_nvisits': 13.0, 'pixel_pass': True, 'pixel_status': 'MEASURED', 'best_exp': 'r0100701001001013008_0001', 'best_det': 11, 'growth': 1.3364313183463188, 'growth_star': 1.3758194363947023, 'centroid_off_arcsec': 0.04991131974642981, 'n_neighbour': 0, 'wedge_toward': nan, 'wedge_opp': nan}
+{'source_id': '2080477695720255360', 'ra': 294.9140338588145, 'dec': 46.68850220024363, 'z': 2.16796, 'orph_mag': 17.482563018798828, 'orph_nvisits': 1.0, 'pixel_pass': True, 'pixel_status': 'MEASURED', 'best_exp': 'r0100701001001014002_0003', 'best_det': 6, 'growth': 1.324362852270362, 'growth_star': 1.3765452900972017, 'centroid_off_arcsec': 0.02708932939413296, 'n_neighbour': 0, 'wedge_toward': nan, 'wedge_opp': nan}
+{'source_id': '2128131315640420480', 'ra': 294.49883340961145, 'dec': 46.32273132684873, 'z': 1.2622429, 'orph_mag': 17.69916534423828, 'orph_nvisits': 12.0, 'pixel_pass': True, 'pixel_status': 'MEASURED', 'best_exp': 'r0100701001001013005_0003', 'best_det': 8, 'growth': 1.3649675827561445, 'growth_star': 1.347747090830655, 'centroid_off_arcsec': 0.05813350231152969, 'n_neighbour': 0, 'wedge_toward': nan, 'wedge_opp': nan}
+{'source_id': '2080096130822113152', 'ra': 294.8387299787709, 'dec': 46.347197462373614, 'z': 1.4102104, 'orph_mag': 17.70091438293457, 'orph_nvisits': 5.0, 'pixel_pass': True, 'pixel_status': 'MEASURED', 'best_exp': 'r0100701001001014001_0004', 'best_det': 1, 'growth': 1.3594718237266277, 'growth_star': 1.2657714962830522, 'centroid_off_arcsec': 0.05877032352189468, 'n_neighbour': 0, 'wedge_toward': nan, 'wedge_opp': nan}
+{'source_id': '2080097436495793024', 'ra': 294.8082898060428, 'dec': 46.4144577945198, 'z': 0.39899606, 'orph_mag': 18.023895263671875, 'orph_nvisits': 4.0, 'pixel_pass': True, 'pixel_status': 'MEASURED', 'best_exp': 'r0100701001001014002_0003', 'best_det': 1, 'growth': 1.4545120975240133, 'growth_star': 1.3394051316755906, 'centroid_off_arcsec': 0.018903845876066964, 'n_neighbour': 0, 'wedge_toward': nan, 'wedge_opp': nan}
+pixel PASS 5/5
+Latent: targets rest on multi-exposure R-orphan clusters (n_det>=3); single-visit targets (orph_nvisits==1) flagged above with latent NOT CHECKED.
+
+### cones_log.txt (SIMBAD/NED canaries)
+[2026-12-14T14:56:55Z] simbad_canary_simbad_harvard_edu OK n=10
+[2026-12-14T14:56:55Z] SIMBAD CANARY pass=True url=https://simbad.harvard.edu/simbad/sim-tap/sync
+[2026-12-14T14:58:41Z] ned_canary att1 HTTP 502 head='<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>502 Proxy Error</title>\n</head><body>\n<h1>Proxy Error</h1>\n<p>The proxy server received a'
+[2026-12-14T15:00:32Z] ned_canary att2 HTTP 502 head='<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>502 Proxy Error</title>\n</head><body>\n<h1>Proxy Error</h1>\n<p>The proxy server received a'
+[2026-12-14T15:02:24Z] ned_canary att3 HTTP 502 head='<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>502 Proxy Error</title>\n</head><body>\n<h1>Proxy Error</h1>\n<p>The proxy server received a'
+[2026-12-14T15:02:33Z] ned_canary UNAVAILABLE :: HTTP 502 head='<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>502 Proxy Error</title>\n</head><body>\n<h1>Proxy Error</h1>\n<p>The proxy server received a'
+[2026-12-14T15:02:33Z] NED CANARY pass=False
+[2026-12-14T15:02:33Z] targets mode=pixel-pass n=5
+[2026-12-14T15:02:33Z] simbad_4541046160881614849 OK n=0
+[2026-12-14T15:02:33Z] 4541046160881614849 SIMBAD pass no SIMBAD within 30as | NED NOT_CHECKED NED canary failed
+[2026-12-14T15:02:34Z] simbad_2080477695720255360 OK n=0
+[2026-12-14T15:02:34Z] 2080477695720255360 SIMBAD pass no SIMBAD within 30as | NED NOT_CHECKED NED canary failed
+[2026-12-14T15:02:35Z] simbad_2128131315640420480 OK n=4
+[2026-12-14T15:02:35Z] 2128131315640420480 SIMBAD neighbour>=2as BOKS 32007(*,12.8as); 2MASS J19375940+4619401(*,18.7as); UCAC4 682-069986(*,24.7as); Cl* NGC 6811    SAN     206(dS*,25.6as) | NED NOT_CHECKED NED canary failed
+[2026-12-14T15:02:35Z] simbad_2080096130822113152 OK n=2
+[2026-12-14T15:02:35Z] 2080096130822113152 SIMBAD neighbour>=2as 2MASS J19392172+4620506(dS*,4.5as); UCAC4 682-070247(*,24.1as) | NED NOT_CHECKED NED canary failed
+[2026-12-14T15:02:36Z] simbad_2080097436495793024 OK n=2
+[2026-12-14T15:02:36Z] 2080097436495793024 SIMBAD HIT<2as WISE J193913.98+462452.3(G,0.0as); 2MASS J19391611+4624552(*,22.2as) | NED NOT_CHECKED NED canary failed
+[2026-12-14T15:02:36Z] CONES DONE n=5 simbad_url=https://simbad.harvard.edu/simbad/sim-tap/sync ned_ok=False
+
+### Roman-matched spec rows (orphan <=1as; full catalogue rebuilt by run_all.sh, not bundled)
+source_id,ra_prop,dec_prop,dr4_class,tables,prob_galaxy,prob_quasar,z,z_lower,z_upper,zprob,sep_orph_real,orph_mag,orph_sharp,sep_rall_real,rall_filt,rall_mag,rall_isext,rall_n_1as,n1_qso,n2_roman,novelty_pass,skydex_minsep
+2080085028328845696,294.88852042680423,46.137782465337935,QSO,qso_candidates,3.1641672e-08,0.9998886,1.9124656,1.9018984,1.9230713,0.6664381213556584,0.0123315576284834,18.92360496520996,0.7582148909568787,0.0065779567855451,f106,19.00933048799217,False,8,True,True,True,
+2080087742748270976,294.74954562445987,46.18088509805017,QSO,qso_candidates,5.4545563e-07,0.9919443,1.8165286,1.8036796,1.8294365,0.6573966464742342,0.0021846375564241,19.14314651489257,0.84541916847229,0.000755265732255,f129,19.269858318978194,False,16,True,True,True,
+2080091487964649472,294.98342616969614,46.236941040758765,QSO,qso_candidates,6.3338334e-08,0.75464535,1.85951,1.7945634,1.9259659,0.1621170428473261,0.0251016832390778,20.92960929870605,0.8559246063232422,0.0166585628954633,f213,21.4764587401718,False,16,False,True,False,
+2080092179452348672,294.96123893380803,46.2739529107593,QSO,qso_candidates,2.4473483e-09,2.9536159e-05,,,,,0.0734597749773982,18.118305206298828,0.8788278698921204,0.0712920405924163,f087,18.5825569606231,True,24,False,True,False,
+2080092179458444800,294.9718937650401,46.27795956334038,QSO,qso_candidates,6.2915836e-07,0.5425655,2.2870812,2.2660735,2.3082242,0.0883049834918407,0.0066816281965189,20.68341064453125,0.9108117818832396,0.0013335125591898,f129,20.580371231671165,False,24,False,True,False,
+2080093102867738752,294.9791181863389,46.32490389411269,QSO,qso_candidates,3.886779e-05,0.95331395,1.1498672,1.1296217,1.170305,0.4866307622499363,0.0055323089341422,20.041399002075195,0.8547077178955078,0.0013986730062825,f184,19.915215440822585,False,27,False,True,False,
+2080095271829311616,295.01963067136296,46.40661070065611,QSO,qso_candidates,6.760549e-08,0.9987323,2.3409102,2.3006797,2.381631,0.2938180588316447,0.00518184904194,20.699907302856445,0.8637804985046387,0.0019447027161497,f106,20.62054718065918,False,32,False,True,False,
+2080096130822113152,294.8387299787709,46.347197462373614,QSO,qso_candidates,1.8699627e-10,0.99999994,1.4102104,1.4082174,1.4122049,0.6930110289563995,0.004517174799777,17.70091438293457,0.8373969793319702,0.0007680661652939,f062,17.968378290285063,False,45,True,True,True,
+2080096607561134464,294.8323302851013,46.38630984314188,QSO,qso_candidates,7.8900854e-07,0.93546766,2.1111736,2.0904188,2.1320677,0.1801260528641405,0.0080884018603328,20.71393203735352,0.8629962801933289,0.0019458542677118,f129,20.61363290460259,False,48,False,True,False,
+2080097436495793024,294.8082898060428,46.4144577945198,QSO,qso_candidates,9.437691e-12,1.0,0.39899606,0.39841408,0.39957827,0.6841300875189267,0.0036138075140035,18.023895263671875,0.881342887878418,0.0008045087774059,f062,18.49580750122547,False,51,True,True,True,
+2080097539571476992,294.8027200066324,46.4197754432163,QSO,qso_candidates,0.00023592568,0.7000332,1.3726323,1.3185645,1.4279608,0.1123295384896684,0.043428564694677,21.00208282470703,0.8412138819694519,0.0333823639220781,f158,20.94530355979745,False,56,False,True,False,
+2080099669878985344,294.8775148686082,46.51184780122043,QSO,qso_candidates,9.606615e-06,0.92289376,1.5972296,1.2061058,2.0576963,0.6980023581620999,0.0240118637821984,20.296764373779297,0.8250008225440979,0.0161705137676214,f158,20.37703093887577,False,28,True,True,True,
+2080099876034571008,294.810800444072,46.530636341923895,QSO,qso_candidates,1.9667787e-09,0.54344445,1.6379445,1.6068252,1.6694351,0.4099182170545479,0.0137447021708337,20.84013557434082,0.884081244468689,0.0021136103667614,f158,20.845765285382853,False,56,False,True,False,
+2080475118741109888,294.8777547623872,46.554577196424255,QSO,qso_candidates,2.2689015e-05,7.9175894e-05,,,,,0.0387064128049449,20.065719604492188,0.8619223833084106,0.030660033229412,f158,20.073953920581825,False,24,False,True,False,
+2080477695720255360,294.9140338588145,46.68850220024363,QSO,qso_candidates,7.123587e-14,1.0,2.16796,2.166195,2.169726,0.6964319764453247,0.0020882288917025,17.482563018798828,0.8779625296592712,0.0021236993504702,f146,17.483622258477403,False,8,True,True,True,
+2080477828859206656,294.9607340830069,46.68977194353941,QSO,qso_candidates,4.577496e-07,0.9887611,0.98377186,0.9776696,0.9898929,0.6662106434982349,0.0038042960156514,18.83917999267578,0.8176283836364746,0.0023241327276051,f213,18.49018145929364,False,8,True,True,True,
+2128100190010554368,294.2306922590902,46.13581231726714,QSO,qso_candidates,5.08037e-09,0.89334404,1.3094283,1.288751,1.3302923,0.341465611722312,0.003193642640556,19.49060440063477,0.8871694207191467,0.0006937301899709,f158,19.48088268852907,False,8,False,True,False,
+2128103248027682048,294.597849043718,46.16822342760921,QSO,qso_candidates,6.523549e-06,0.6459881,1.0938406,1.0717812,1.116135,0.1984879153207612,0.0081877720371972,20.597362518310547,0.8222602009773254,0.0002753299393363,f213,20.956490061856982,False,21,False,True,False,
+2128105000374107904,294.3728679706238,46.13973229903093,QSO,qso_candidates,0.0005978607,0.111191146,1.5548666,1.5272435,1.5827916,0.3476350310176823,0.0291256006277081,20.67602157592773,0.8218701481819153,0.0270533827916468,f129,20.585115327958786,False,8,False,True,False,
+2128106645348137728,294.33270758063605,46.23726392236952,QSO,qso_candidates,5.0402383e-07,0.009436335,,,,,0.0238080192482675,20.50764846801757,0.8416334390640259,0.0188795846885284,f146,20.57574315413618,False,34,False,True,False,
+2128107710500088320,294.43975159752586,46.27920887734515,QSO,qso_candidates,3.094789e-08,0.95890224,0.9946261,0.9767246,1.0126896,0.560359974660831,0.0022724285923969,19.458660125732425,0.874476432800293,0.0011990572958003,f213,20.028934436856893,False,8,True,True,True,
+2128109050530025088,294.35104962543494,46.35674073245036,QSO,qso_candidates,5.9381393e-09,0.9999699,0.8684107,0.8626355,0.87420386,0.6665241856869611,0.0004042304632902,18.99986267089844,0.8854588270187378,0.000489822312414,f062,19.241451653422253,False,72,True,True,True,
+2128118881717226368,294.21493128649473,46.28724076972142,QSO,qso_candidates,3.9190672e-07,0.9992303,1.6942785,1.6590052,1.7300197,0.169145316931614,0.0030046108654401,21.003501892089844,0.864581823348999,0.0006644385616805,f106,20.861366960078627,False,84,False,True,False,
+2128122175950237568,294.1889786104886,46.42687174283392,QSO,qso_candidates,5.390976e-07,0.05110737,1.3333852,1.3073702,1.3596936,0.1435925532510979,0.0032509042239825,20.48187828063965,0.8225290775299072,0.0001117119772691,f184,20.3043740995904,False,128,False,True,False,
+2128124615491590144,294.11411890892464,46.39617107453408,QSO,qso_candidates,2.3333136e-08,0.99997896,1.7233208,1.7080312,1.7386968,0.6842258484822227,0.0016156610414354,19.663217544555664,0.8628040552139282,0.000427438932435,f158,19.575752882555022,False,88,True,True,True,
+2128126436563199104,294.089833028308,46.54403934100198,QSO,qso_candidates,1.8829128e-08,0.9999856,0.39258447,0.39125285,0.39391735,0.6920661182204438,0.0003906339848539,19.355770111083984,0.8488912582397461,0.0010567629517387,f129,19.37441824544428,False,48,True,True,True,
+2128127093686115072,294.5600957822299,46.21781027334114,QSO,qso_candidates,4.2187534e-10,3.6428068e-05,,,,,0.0421768869170442,19.788679122924805,0.8726671934127808,0.0388403658766718,f087,19.70108933362153,False,32,False,True,False,
+2128128124478254976,294.50611215057626,46.25914965072088,QSO,qso_candidates,2.0185205e-09,0.7676098,0.946127,0.9255522,0.9669216,0.1968138219699199,0.0056593228890317,21.302074432373047,0.8728712797164917,0.0004577429375243,f106,20.905774410900527,False,24,False,True,False,
+2128129120919847296,294.6743672984577,46.33218327126893,GALAXY,galaxy_candidates,1.3721836e-10,1.4955079e-12,,,,,0.0429845791898594,18.938175201416016,0.4929952323436737,0.009550444928726,f087,19.729106928063363,False,56,False,True,False,
+2128131315640420480,294.49883340961145,46.32273132684873,QSO,qso_candidates,3.078856e-13,1.0,1.2622429,1.2594993,1.2649899,0.6775611967062336,0.0019820385380576,17.69916534423828,0.8757777214050293,0.0002344217497859,f087,18.034769981031104,False,64,True,True,True,
+2128134442376869504,294.4439754435538,46.44115704850525,QSO,qso_candidates,1.6917866e-10,0.9999995,1.5540546,1.5478997,1.5602245,0.6776301375703715,0.0012823931980927,19.09967422485352,0.8502514362335205,0.0002131914625741,f062,19.568624855995168,False,104,True,True,True,
+2128137161091411072,294.6177387696856,46.50907698593231,QSO,qso_candidates,5.8333194e-06,0.5859449,1.7807902,1.7411214,1.821033,0.3755420645929944,0.0084823478734946,20.79724884033203,0.8900126218795776,0.0036914351926463,f184,20.9860033385694,False,81,False,True,False,
+2128137676490569600,294.622038575812,46.54830555989222,QSO,qso_candidates,1.9116409e-07,0.02508162,1.4984049,1.4523484,1.5453264,0.365181334889973,0.0007548739788593,20.143871307373047,0.8580490350723267,0.0005993393177836,f129,19.9976103626052,False,72,False,True,False,
+2128141043741713920,294.5040752148805,46.53546345998627,QSO,qso_candidates,1.06129924e-07,0.91368866,1.467151,1.3902072,1.5465717,0.2072329835585014,0.0165701787335523,21.00228881835937,0.871917724609375,0.009278852768013,f213,21.42955761460337,False,87,False,True,False,
+2128143139686194944,294.6332004093493,46.705779713441785,QSO,qso_candidates,7.390544e-08,0.9054481,2.1260295,2.082024,2.1706634,0.1515302406357903,0.027795908924522,21.077224731445312,0.8971689939498901,0.0212884188447534,f158,21.13300553634145,False,14,False,True,False,
+2128147640811177728,294.314027183534,46.53775139727775,QSO,qso_candidates,1.8944178e-07,0.7413583,1.8691046,1.8128349,1.9265,0.1408885042542423,0.0333533919580917,20.482666015625,0.8734944462776184,0.0286521241262865,f087,20.590504472203868,False,79,False,True,False,
+2128149977273114368,294.12999086512707,46.56645873031698,QSO,qso_candidates,5.503198e-06,0.71237445,1.9564818,1.9199364,1.9934847,0.1767093495321982,0.0054275831184597,20.894716262817383,0.836716890335083,0.0004468973261135,f213,20.748059501479347,False,48,False,True,False,
+2128150733187375360,294.0828804898588,46.62746603224191,QSO,qso_candidates,1.0858403e-05,0.75642085,0.8491581,0.8170812,0.8818013,0.4189262930978118,0.0021299503873851,20.77148056030273,0.8536996841430664,0.0020098199450436,f106,20.56183980818511,False,16,False,True,False,
+2128152897857006720,294.1643702387491,46.72680467678826,QSO,qso_candidates,2.9024088e-12,1.0338915e-13,3.9859347,3.9787676,3.9931123,0.6060765444302998,0.0005974362485625,17.15921401977539,0.8717249631881714,0.0003806778813901,f184,17.089845131558967,False,8,False,True,False,
+2128153619405950336,294.40155201189367,46.637140110162285,QSO,qso_candidates,1.5274522e-10,3.5750072e-05,,,,,0.0348319280547446,20.187450408935547,0.8518859148025513,0.0285045085696892,f062,20.721023833720984,False,48,False,True,False,
+2128154512764194176,294.3281561844132,46.66242893665896,QSO,qso_candidates,2.4480407e-08,0.039235756,1.0229164,1.0205867,1.0252489,0.6703954181719938,0.084698758779549,17.408859252929688,0.8484712839126587,0.0799193069357075,f184,17.706229518770055,False,22,False,True,False,
+2128155440478155648,294.4848095548526,46.70668684613054,QSO,qso_candidates,1.02741135e-10,0.7392482,1.3094283,1.2867292,1.3323526,0.2897961569649881,0.0157283495731633,20.96821403503418,0.9075028896331788,13.239391994121904,f158,19.22748996730944,False,0,False,False,False,
+2128162518576690944,293.8733673697214,46.251256072346536,QSO,qso_candidates,,,0.90870076,0.90558106,0.9118256,0.6745298440556434,0.0445821272072426,18.930206298828125,0.8146020174026489,0.0424530523709832,f062,19.21604384004989,False,56,False,True,False,
+2128162518582870016,293.87378465993373,46.25103799396736,QSO,qso_candidates,3.2046685e-11,1.0099729e-13,2.9139042,2.9113455,2.9164646,0.2673186629843385,0.0502985236916406,16.050212860107422,0.7379146218299866,0.0446809677700251,f087,15.988294853574892,False,56,False,True,False,
+2128162548641163776,293.84839384486366,46.25617092630654,QSO,qso_candidates,7.19671e-09,0.99996126,2.437305,2.431094,2.4435272,0.6948968211465516,0.0013351961008333,19.68563461303711,0.8503066301345825,0.0001742219857714,f087,19.96955524301549,False,44,True,True,True,
+2128163308850519040,293.73831776631766,46.25448292973412,QSO,qso_candidates,8.917697e-08,0.5724819,1.7712207,1.7475737,1.7950712,0.5804606111511812,0.003824302405427,20.61174392700196,0.8232263326644897,0.0009144662545174,f106,20.413252158618363,False,55,True,True,True,
+2128165125621742720,293.9095830128331,46.39984688900028,QSO,qso_candidates,8.815821e-11,1.05483723e-13,3.8333566,3.82027,3.8464785,0.5886299180101574,0.0585428116130586,17.654052734375,0.8778064250946045,0.05230948787493,f062,18.54692763906917,False,80,False,True,False,
+2128166091989650560,293.8242740126037,46.41506722471569,QSO,qso_candidates,8.777392e-09,0.9999991,1.6055762,1.5998161,1.6113489,0.672662382309216,0.0013671015638266,19.38399124145508,0.8563790917396545,0.0003719012261683,f158,19.27719773364497,False,62,True,True,True,
+2128169248790435328,293.7889934763346,46.47201412408223,QSO,qso_candidates,3.3481726e-10,0.96902764,1.6993203,1.6231867,1.7776635,0.144481238065264,0.0024340647579053,19.92377471923828,0.76936936378479,0.0007401750021904,f062,20.96703183835981,False,31,False,True,False,
+2128171795706572160,293.93801429086733,46.51521306072114,QSO,qso_candidates,1.2925945e-05,0.93977815,1.1106585,1.0810665,1.1406714,0.3335641239362547,0.0001423179091212,20.63015365600586,0.858664870262146,0.0005209806683054,f062,21.084121095711744,False,60,False,True,False,
+2128175369121468800,293.80718112570247,46.536188957212765,QSO,qso_candidates,1.2244193e-08,0.99990875,1.1631215,1.1320857,1.1946088,0.7181325297303147,0.0030610799216743,20.290668487548828,0.8332118391990662,0.0003678595314704,f106,20.331747295748485,False,76,True,True,True,
+2128178186622034688,293.85364015517075,46.666027329251925,QSO,qso_candidates,6.4285437e-06,0.9577582,1.3815367,1.3760183,1.3870679,0.6728849066790764,0.000805308909765,19.274356842041016,0.8354752063751221,0.0012824706833039,f184,19.31200922477316,False,32,True,True,True,
+2128178354123252992,293.84458402863714,46.69333915773352,QSO,qso_candidates,5.2890465e-09,0.9993831,1.3743745,1.3628534,1.3859516,0.4837741123677532,0.0034807254800566,20.044397354125977,0.8632247447967529,0.000857029129629,f106,20.06339809331992,False,16,False,True,False,
+2128179011257997440,293.8039899333543,46.69900684019729,QSO,qso_candidates,2.1322638e-08,0.9828916,2.792918,2.7720506,2.8139007,0.6436156025872943,0.0017273057801529,20.280580520629883,0.8721411824226379,0.0014811644031615,f184,20.262761441095115,False,16,True,True,True,
+2128179213116832768,293.8012089588136,46.73410065768199,QSO,qso_candidates,5.1411203e-10,0.99972546,2.4189107,2.4104416,2.4274008,0.6872926873532909,0.0030475625672552,19.519004821777344,0.7822858095169067,0.0004982415091334,f087,19.54241782392886,False,8,True,True,True,
+2128198110972829440,294.0615445788384,46.6982406041903,QSO,qso_candidates,2.0349814e-10,1.4906715e-11,2.7981725,2.7878058,2.8085678,0.6158849107310209,0.0387712065277047,18.390106201171875,0.8609775304794312,0.0350874550741748,f129,18.29846036571243,False,24,False,True,False,
+2128198561945341568,293.9288968747163,46.67165640543261,QSO,qso_candidates,2.0414325e-07,0.00041110243,,,,,0.0348418063684313,20.6019287109375,0.9115790724754332,0.0300373998328512,f213,20.98768393146233,False,23,False,True,False,
+2128199661461233280,294.04208255616425,46.724191633115794,GALAXY,galaxy_candidates,0.00022011546,1.05037294e-07,,,,,0.7605559978884264,18.361225128173828,0.7561681866645813,0.031095413739373,f062,18.511827074178832,True,21,False,True,False,
+2128514912052393984,294.75332816103554,46.65297856986493,QSO,qso_candidates,6.930397e-08,0.35689172,2.1487324,2.1233234,2.1743484,0.2729195284706159,0.0073656163759451,20.71165657043457,0.920214593410492,0.0020205430544778,f158,20.7367715606562,False,16,False,True,False,
+2128515388796356608,294.7126071974951,46.716083858907055,QSO,qso_candidates,8.9514e-07,0.99988693,2.3682199,2.355793,2.3806927,0.6865525625550183,0.0042901273306427,19.287342071533203,0.8957787752151489,0.0018594089220228,f062,20.097414912130983,False,8,True,True,True,
+2128515599247309568,294.7991308294462,46.72269352518845,QSO,qso_candidates,1.086118e-06,0.8083338,1.8735307,1.8543895,1.8928003,0.6317117953340843,0.0038602178094067,20.132606506347656,0.8327158689498901,0.0011425838931563,f106,19.95719059291708,False,8,True,True,True,
+2128519310098854912,294.62353054087055,46.73484850074842,QSO,qso_candidates,7.0759015e-06,0.99060935,2.1330283,2.1151345,2.1510246,0.6198833856395861,0.0070829545227757,20.32860946655273,0.8931746482849121,0.0054867990144448,f184,20.330142308149128,False,16,True,True,True,
+3388116682667982849,294.14630976721503,46.18437252262047,GALAXY,gum_galaxy,,,0.26522365,,,,0.8559088097874556,19.72935104370117,0.8997869491577148,0.8550932073410548,f129,19.659172519376057,False,7,False,True,False,
+3388120084282081281,294.72311331382195,46.5186228606913,GALAXY,gum_galaxy,,,0.14702055,,,,0.6999822324659186,18.52489471435547,0.7439897060394287,0.6944325146507435,f146,18.53571003108229,False,49,False,True,False,
+3388120144411623425,294.7780788000923,46.58445711872344,GALAXY,gum_galaxy,,,0.10584656,,,,0.8808545342165713,20.066425323486328,0.8507370352745056,0.8744579288323279,f184,19.913990457963926,False,31,False,True,False,
+3388120320505282561,294.71525254023845,46.55501205529556,GALAXY,gum_galaxy,,,0.118984014,,,,0.8678196112076746,21.4492301940918,0.8601810336112976,0.8592141926748798,f213,21.48207662015501,False,39,False,True,False,
+3388121493031354370,294.757356582914,46.39722519160528,GALAXY,gum_galaxy,,,0.09896095,,,,0.9812514173281328,20.23506164550781,0.8595869541168213,0.9726428048986868,f213,20.324012397455554,False,50,False,True,False,
+3388121686304882690,294.79174003189297,46.326196864120526,GALAXY,gum_galaxy,,,0.29039216,,,,0.9363512646359448,21.496566772460938,0.8627792596817017,0.9324907331777388,f158,21.37348249844829,False,17,False,True,False,
+3388121965477756931,294.9024519164102,46.27623893047031,GALAXY,gum_galaxy,,,0.09955183,,,,0.4397654377506139,21.009912490844727,0.8432754278182983,0.4373921050550324,f106,21.106225087208426,False,12,False,True,False,
+3388122034197233665,294.76087677119665,46.48890727807903,GALAXY,gum_galaxy,,,0.16840732,,,,0.3005621415262767,19.371456146240234,0.843440592288971,0.2951462936176036,f184,19.25931079524308,False,42,False,True,False,
+3388122167341219841,294.8222973281176,46.53103985731334,GALAXY,gum_galaxy,,,0.1864233,,,,0.8291812094533978,20.741458892822266,0.8738551139831543,0.8182718644695501,f158,20.54853062955744,False,43,False,True,False,
+3388122476578865153,295.0053805262997,46.40564112825459,GALAXY,gum_galaxy,,,0.45526686,,,,0.9283550469412843,18.84990501403809,0.8668606281280518,0.9163621615794302,f213,18.942022554275493,False,32,False,True,False,
+3388122648377556993,294.8535800187556,46.64576992730886,GALAXY,gum_galaxy,,,0.13885531,,,,0.4492034727673646,18.30139923095703,0.8741836547851562,0.4445920805553694,f146,18.32065252605494,False,16,False,True,False,
+3388122798701412353,294.91695203367965,46.64772651892357,GALAXY,gum_galaxy,,,0.50146466,,,,0.5600184886410761,17.770614624023438,0.6441373825073242,0.5553477606842512,f184,17.82956920711874,False,26,False,True,False,
+3388122798701412354,294.91850346649784,46.64511076432554,GALAXY,gum_galaxy,,,0.29424945,,,,0.6224515514695852,20.69901657104492,0.8402904272079468,0.6113047762049084,f158,20.51990313158217,False,14,False,True,False,
+3388122841651085313,294.96048863713463,46.54804559908321,GALAXY,gum_galaxy,,,0.30821034,,,,0.7773187325346684,21.187646865844727,0.8810939788818359,0.7740435393900184,f213,21.21973263495169,False,24,False,True,False,
+3388122931845398529,294.89030636300896,46.557271900600405,GALAXY,gum_galaxy,,,0.14240928,,,,0.5891309387130509,20.62725830078125,0.8992220759391785,0.5829630231016062,f158,20.46505573807073,False,28,False,True,False,
+3388124898940420097,293.885094650408,46.65259329969152,GALAXY,gum_galaxy,,,0.38910848,,,,0.7186517271443958,19.51555252075196,0.8425122499465942,0.7101198191622741,f213,19.95742003593492,False,40,False,True,False,
+3388125152343490561,294.084224201489,46.43655857311067,GALAXY,gum_galaxy,,,0.1437148,,,,0.8295247358394863,20.358680725097656,0.8559819459915161,0.8232969540685022,f106,20.422601375067536,False,96,False,True,False,
+3388125156638457858,294.06434554596893,46.465127641349234,GALAXY,gum_galaxy,,,0.1712618,,,,0.4331494205876157,20.847749710083008,0.8161069750785828,0.4245665932022928,f087,21.38465711261448,False,98,False,True,False,
+3388125251127738369,294.0052770035434,46.54958558176696,GALAXY,gum_galaxy,,,0.21757187,,,,0.5139175752034663,18.93236923217773,0.8640680313110352,0.5104397228130417,f087,19.20353350664677,False,48,False,True,False,
+3388126084351393794,294.24732742425533,46.711667722504025,GALAXY,gum_galaxy,,,0.036919218,,,,0.5830580419815219,17.6129150390625,0.8332997560501099,0.5764567682767118,f062,18.015640795941827,False,32,False,True,False,
+3388126110121197569,294.21237781905273,46.71530385834996,GALAXY,gum_galaxy,,,0.054698203,,,,0.795281714261057,21.30636215209961,0.8485220670700073,0.7901202662296155,f158,21.16579142671649,False,18,False,True,False,
+3388127012064329729,293.9592383493047,46.69783592343828,GALAXY,gum_galaxy,,,0.20581852,,,,0.6449344659588317,20.83540916442871,0.8522772192955017,0.6370950763531447,f213,20.86362934258371,False,14,False,True,False,
+3388127832403083265,294.4296865767789,46.527347620580144,GALAXY,gum_galaxy,,,0.086741716,,,,0.4410805901437782,20.88137626647949,0.8739951848983765,0.428534585267238,f213,20.989644865035707,False,110,False,True,False,
+3388128090101121025,294.61653923297337,46.50800758386674,GALAXY,gum_galaxy,,,0.44986975,,,,0.8991149618808921,19.864501953125,0.856724739074707,0.8945659945117779,f087,20.258332817231263,False,75,False,True,False,
+3388128480943144961,294.39031996269296,46.67159794240653,GALAXY,gum_galaxy,,,0.30447206,,,,0.6042730181731654,21.015804290771484,0.8476583361625671,0.6026563896855502,f213,21.211396631737188,False,21,False,True,False,
+3388128622677065729,294.0478525687573,46.328887583270806,GALAXY,gum_galaxy,,,0.14542904,,,,0.4148897721351452,20.713699340820312,0.8847129344940186,0.4083922191873516,f184,20.664988125356587,False,77,False,True,False,
+3388128734346215425,294.11037028430013,46.393171296057616,GALAXY,gum_galaxy,,,0.22526617,,,,0.984861395657904,21.488889694213867,0.8315910696983337,0.6818370618734745,f146,19.22833231846651,False,36,False,True,False,
+3388129181022814209,294.2206323674127,46.49101171090388,GALAXY,gum_galaxy,,,0.27486303,,,,0.9172309099927268,18.6984920501709,0.8534390926361084,0.9085935864475138,f146,18.664193334539824,False,120,False,True,False,
+3388129524620197889,294.18679398490224,46.374028879662674,GALAXY,gum_galaxy,,,0.2668476,,,,0.7389781992698583,15.818899154663086,0.7469868659973145,0.7285944271520846,f106,15.716904820738064,False,87,False,True,False,
+3388129558979936257,294.2006521001182,46.229256503473245,GALAXY,gum_galaxy,,,0.6179942,,,,0.6509229349195337,19.56409072875977,0.8218380212783813,0.6451004574609972,f129,19.612178118463635,False,48,False,True,False,
+3388130022836404225,294.67829638330335,46.38908133969462,GALAXY,gum_galaxy,,,0.24432987,,,,0.7157987061306268,20.473751068115234,0.8789886236190796,0.7069490358971098,f158,20.31231361339354,False,42,False,True,False,
+3388130284829409281,294.4992413389264,46.17765094623326,GALAXY,gum_galaxy,,,0.13184074,,,,0.8759421090173752,19.36857986450196,0.8695292472839355,0.8746683602378191,f106,19.23614508956713,False,24,False,True,False,
+3388130748685877249,294.6839107690918,46.20912261749051,GALAXY,gum_galaxy,,,0.31059644,,,,0.6589680609717513,20.74706077575684,0.8358283042907715,0.6542581317260148,f213,20.9537042622593,False,28,False,True,False,
+3388130774455681027,294.67990399585045,46.15797261425859,GALAXY,gum_galaxy,,,0.119016565,,,,0.6342235244640018,19.03430938720703,0.8662857413291931,0.631228467981648,f158,18.879445011695605,False,8,False,True,False,
+3388131375751102465,294.28912273473526,46.564745619175255,GALAXY,gum_galaxy,,,0.3182334,,,,0.9335504638605662,19.505733489990234,0.846257209777832,0.9260364723610804,f087,19.952916532683744,False,98,False,True,False,
+3388131517485023234,294.3714103412987,46.47864028837178,GALAXY,gum_galaxy,,,0.3292715,,,,0.5699389550339125,20.56440734863281,0.8817943334579468,0.5638970564176033,f184,20.46897896209057,False,91,False,True,False,
+3388131517485023235,294.3801195215982,46.48078033082602,GALAXY,gum_galaxy,,,0.07689339,,,,0.1401970199601805,19.33863067626953,0.8791595697402954,0.1333254299493327,f106,19.15914042256769,False,120,False,True,False,
+3388131745118289921,294.39189869374195,46.37192626309631,GALAXY,gum_galaxy,,,0.18985945,,,,0.5651178163065556,20.767147064208984,0.8905717134475708,0.552427023571438,f158,20.63297579513849,False,91,False,True,False,
+3388131835312603139,294.4999918116903,46.39634653961999,GALAXY,gum_galaxy,,,0.26123866,,,,0.8670700330442247,21.30902862548828,0.8750640153884888,0.8606710505268184,f184,21.257990138198185,False,84,False,True,False,
+3403039082681466883,293.91604109684914,46.36699840246358,GALAXY,gum_galaxy,,,0.24295199,,,,0.3722163824665665,15.756803512573242,0.7704004645347595,0.3634762794157066,f087,15.710099405706025,False,64,False,True,False,
+3403039181465714689,293.8881241560422,46.39458170679247,GALAXY,gum_galaxy,,,0.3600769,,,,0.6266402792576367,19.86026763916016,0.8145196437835693,0.6165288291068783,f213,19.833311300102004,False,70,False,True,False,
+3403040152128323585,293.73605161204523,46.45248538764117,GALAXY,gum_galaxy,,,0.18718249,,,,0.8840771023649104,18.46902084350586,0.8482913970947266,0.8779133339538059,f087,18.49214724789756,False,62,False,True,False,
+3403047870184554498,293.9556561403708,46.24323117329995,GALAXY,gum_galaxy,,,0.09154479,,,,0.4586539328364572,21.47886276245117,0.8910150527954102,0.4534840621131427,f158,21.34297925496731,False,27,False,True,False,
+3403048776422653953,293.7624471313353,46.178223612124384,GALAXY,gum_galaxy,,,0.22882532,,,,0.3684890570172702,20.27188873291016,0.8254926204681396,0.3655893074293983,f213,20.320122963530903,False,14,False,True,False,
+3403048858027032578,293.7679063112313,46.22798089328493,GALAXY,gum_galaxy,,,0.09543498,,,,0.944232777549614,19.874691009521484,0.8415839672088623,0.9397166207062184,f146,19.86065365520973,False,23,False,True,False,
+4541046160881614849,294.09487334000005,46.516886090000014,QSO,gum_qso,,,1.566,,,,0.9726524009996168,16.78976058959961,0.847561240196228,0.9600466309368352,f158,16.632470787190762,False,78,True,True,True,
+
+### class counts in frozen box
+dr4_class
+GALAXY    4355
+QSO        216
+### table presence counts
+tables
+gum_galaxy           4240
+qso_candidates        162
+galaxy_candidates     115
+gum_qso                60
+### work/muse_gaiadr41007spec/pixel_verdicts.csv
+source_id,ra,dec,z,orph_mag,orph_nvisits,pixel_pass,pixel_status,best_exp,best_det,growth,growth_star,centroid_off_arcsec,n_neighbour,wedge_toward,wedge_opp
+4541046160881614849,294.09487334000005,46.516886090000014,1.566,16.78976058959961,13.0,True,MEASURED,r0100701001001013008_0001,11,1.3364313183463188,1.3758194363947023,0.04991131974642981,0,,
+2080477695720255360,294.9140338588145,46.68850220024363,2.16796,17.482563018798828,1.0,True,MEASURED,r0100701001001014002_0003,6,1.324362852270362,1.3765452900972017,0.02708932939413296,0,,
+2128131315640420480,294.49883340961145,46.32273132684873,1.2622429,17.69916534423828,12.0,True,MEASURED,r0100701001001013005_0003,8,1.3649675827561445,1.347747090830655,0.05813350231152969,0,,
+2080096130822113152,294.8387299787709,46.347197462373614,1.4102104,17.70091438293457,5.0,True,MEASURED,r0100701001001014001_0004,1,1.3594718237266277,1.2657714962830522,0.05877032352189468,0,,
+2080097436495793024,294.8082898060428,46.4144577945198,0.39899606,18.023895263671875,4.0,True,MEASURED,r0100701001001014002_0003,1,1.4545120975240133,1.3394051316755906,0.018903845876066964,0,,
+
+### work/muse_gaiadr41007spec/cone_disposition.csv
+source_id,ra,dec,check_mode,simbad_n,simbad_minsep,simbad_verdict,ned_n,ned_minsep,ned_verdict
+4541046160881614849,294.09487334000005,46.516886090000014,pixel-pass,0,inf,pass no SIMBAD within 30as,,,NOT_CHECKED NED canary failed
+2080477695720255360,294.9140338588145,46.68850220024363,pixel-pass,0,inf,pass no SIMBAD within 30as,,,NOT_CHECKED NED canary failed
+2128131315640420480,294.49883340961145,46.32273132684873,pixel-pass,4,12.848755651760536,"neighbour>=2as BOKS 32007(*,12.8as); 2MASS J19375940+4619401(*,18.7as); UCAC4 682-069986(*,24.7as); Cl* NGC 6811    SAN     206(dS*,25.6as)",,,NOT_CHECKED NED canary failed
+2080096130822113152,294.8387299787709,46.347197462373614,pixel-pass,2,4.540461365494198,"neighbour>=2as 2MASS J19392172+4620506(dS*,4.5as); UCAC4 682-070247(*,24.1as)",,,NOT_CHECKED NED canary failed
+2080097436495793024,294.8082898060428,46.4144577945198,pixel-pass,2,0.00434670577101264,"HIT<2as WISE J193913.98+462452.3(G,0.0as); 2MASS J19391611+4624552(*,22.2as)",,,NOT_CHECKED NED canary failed
