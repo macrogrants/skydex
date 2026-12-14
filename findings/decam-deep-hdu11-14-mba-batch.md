@@ -2,7 +2,7 @@
 id: decam-deep-hdu11-14-mba-batch
 name: "DECam DEEP HDU 11–14 Sub-km MBAs (8-Object Batch)"
 batch_count: 8
-short_description: "Eight uncataloged faint (VR = 25.43–26.08) MBA-like candidates verified across 71 DECam exposures on CCDs S23, S24, S14, and S15"
+short_description: "Eight uncataloged faint (VR = 25.43–26.08) sub-km MBA candidates verified across 71 DECam exposures on 4 CCDs"
 claim: "Eight uncataloged sub-kilometer Main Belt Asteroid candidates (MBA0022–MBA0029; VR = 25.43–26.08, 23.51–26.29 arcsec/hr) detected on DECam CCDs S23 (HDU 11), S24 (HDU 12), S14 (HDU 13), and S15 (HDU 14), verified over 71 exposures (2.89 hr, S/N = 11.95–19.47), passing Gate A/B discovery-disjoint recovery (z_cal = 6.18–11.69), cleared in JPL sb_ident.api (V <= 28), and dry-run validated on MPC /submit_psv_test."
 claim_type: new discovery
 kind: main belt asteroid candidates
