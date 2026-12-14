@@ -23,14 +23,28 @@ reproduce:
     for ANT2026wgixv2wxsofz through 2026-12-14 07:48 UTC.
 
 images:
+  cutouts:
+    - src: findings/followups/roman-j100117p022656-double-transient/assets/jwst-cosmosweb-rubin-audit/cutout_jwst_roman_overlay.webp
+      label: Pre-event JWST RGB (F444W/F277W/F115W, 4.5") + Roman F062 Dec 8 diff contours (gold)
+    - src: findings/followups/roman-j100117p022656-double-transient/assets/jwst-cosmosweb-rubin-audit/cutout_jwst_rgb.webp
+      label: Pre-event JWST RGB (4.5") · A, B, Gal (z=0.771), midpoint (+) with no red lens
+    - src: findings/followups/roman-j100117p022656-double-transient/assets/jwst-cosmosweb-rubin-audit/cutout_jwst_f444w_rot180.webp
+      label: JWST F444W 180°-rotated disk residual (4.5") · zero compact deflector at × (>27.9 AB)
+    - src: findings/followups/roman-j100117p022656-double-transient/assets/jwst-cosmosweb-rubin-audit/cutout_jwst_f277w_24arcsec.webp
+      label: JWST F277W 24" environment · isolated z=0.771 spiral, no foreground galaxy cluster
+  cutout_label: JWST COSMOS-Web NIRCam + Roman WFI F062 diff contours · north up, east left · red = A, blue = B, green dashed = Gal (z=0.771)
+  fov_arcsec: 4.5
+  scale_label: 1"
+  crosshair: false
   figure: findings/followups/roman-j100117p022656-double-transient/assets/jwst-cosmosweb-rubin-audit/fig_jwst_rubin_audit.webp
   figure_caption: >-
-    (A) Pre-event 4.5" JWST COSMOS-Web RGB (F444W/F277W/F115W) showing Image A (0.57" SW) and Image B (1.24" SW)
-    on the disk of the single z_spec = 0.771 spiral COSMOS2020 1090831 with no deflector between them (F444W sky
-    3σ > 28.7 AB; Rot180 local 3σ > 27.9 AB). (B) Wider 30" JWST F277W environment (isolated spiral, no cluster)
-    with 180°-rotated F277W disk-residual inset. (C) Rubin/LSST i- and r-band second-moment variance (ixx) matching
-    the exact +(0.41")² = +0.168 arcsec² boost of an 0.82" double source, plus the live Dec 14 alert. (D) sncosmo
-    Type Ia (hsiao) χ² vs redshift showing a sharp UV-drop wall above z >= 1.2 (χ² = 140–335 vs 17.9 at z = 0.771).
+    (A) Pre-event 4.5" JWST COSMOS-Web RGB (F444W/F277W/F115W) overlaid with Roman F062 Dec 8 difference contours
+    (gold), showing Image A (0.57" SW) and Image B (1.24" SW) on the disk of the single z_spec = 0.771 spiral
+    COSMOS2020 1090831 with no deflector between them (F444W sky 3σ > 28.7 AB; Rot180 local 3σ > 27.9 AB).
+    (B) Wider full-bleed 24" JWST F277W environment (isolated spiral, no cluster) with 4.5" F444W Rot180 residual
+    inset. (C) Rubin/LSST i- and r-band second-moment variance (ixx) matching the exact +(0.41")² = +0.168 arcsec²
+    boost of an 0.82" double source, plus the live Dec 14 alert. (D) sncosmo Type Ia (hsiao) χ² vs redshift showing
+    a sharp UV-drop wall above z >= 1.2 (χ² = 140–335 vs 17.9 at z = 0.771).
 
 evidence:
   - label: Rubin 0.82" confirmation

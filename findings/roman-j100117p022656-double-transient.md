@@ -30,9 +30,10 @@ images:
     label: 2026-12-08 · F158, median of 4 exposures on WFI01 & WFI02
   - src: findings/assets/roman-j100117p022656-double-transient/f158_diff.webp
     label: F158 · 2026-12-08 minus earlier dates (both images detected)
-  cutout_label: Roman WFI (WFI01 & WFI02) · north up, east left · linear stretch per filter · galaxy 0.8–1.2 arcsec NE has Keck/DEIMOS z_spec = 0.771
-  fov_arcsec: 6.7
-  scale_label: 1" (9 Roman pixels)
+  cutout_label: Roman WFI (WFI01 & WFI02, 4.5" FOV) · north up, east left · red ring = Image A, blue ring = Image B, dashed green = Gal (z_spec = 0.771)
+  fov_arcsec: 4.5
+  scale_label: 1"
+  crosshair: false
 coords:
   ra_deg: 150.32305
   dec_deg: 2.449103

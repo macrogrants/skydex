@@ -14,6 +14,7 @@ from pathlib import Path
 import astropy.units as u
 import matplotlib
 matplotlib.use("Agg")
+import matplotlib.patheffects as pe
 import matplotlib.pyplot as plt
 import numpy as np
 import requests
@@ -59,6 +60,7 @@ def fetch_hst_and_jwst() -> dict[str, Path]:
         ("f150w", 3.0, ""),
         ("f277w", 3.0, ""),
         ("f444w", 3.0, ""),
+        ("f444w", 4.5, "_med"),
         ("f277w", 18.0, "_wide"),
     ]:
         outp = CACHE_DIR / f"jwst_{filt}{suffix}.fits"
@@ -327,11 +329,172 @@ def audit_sncosmo() -> dict:
     }
 
 
+def _rel_arcsec(ra: float, dec: float, ra0: float = RA_C, dec0: float = DEC_C) -> tuple[float, float]:
+    dra = (ra - ra0) * np.cos(np.deg2rad(dec0)) * 3600.0
+    ddec = (dec - dec0) * 3600.0
+    return float(dra), float(ddec)
+
+
+def _rot180_on_center_grid(fits_path: Path, fov_arcsec: float = 4.5, n_px: int = 181) -> np.ndarray:
+    """Evaluate F(ra, dec) - F(2*ra_G - ra, 2*dec_G - dec) on a North-up grid centered on (RA_C, DEC_C)."""
+    with fits.open(fits_path) as hdul:
+        img = np.nan_to_num(hdul[0].data, nan=0.0)
+        w = WCS(hdul[0].header)
+    d = np.linspace(-fov_arcsec / 2.0, fov_arcsec / 2.0, n_px)
+    dra_g, ddec_g = np.meshgrid(d[::-1], d)
+    cosd = np.cos(np.deg2rad(DEC_C))
+    ra_grid = RA_C + dra_g / (3600.0 * cosd)
+    dec_grid = DEC_C + ddec_g / 3600.0
+    xg1, yg1 = w.world_to_pixel(SkyCoord(ra_grid * u.deg, dec_grid * u.deg))
+    xg2, yg2 = w.world_to_pixel(SkyCoord((2.0 * RA_G - ra_grid) * u.deg, (2.0 * DEC_G - dec_grid) * u.deg))
+    im1 = map_coordinates(img, [yg1, xg1], order=1, mode="constant", cval=0.0)
+    im2 = map_coordinates(img, [yg2, xg2], order=1, mode="constant", cval=0.0)
+    return im1 - im2
+
+
+def _add_scale_compass(ax, fov: float, bar_arcsec: float = 1.0, dark_bg: bool = True) -> None:
+    fg = "white" if dark_bg else "#0f172a"
+    bg = "#0f172a" if dark_bg else "white"
+    halo = [pe.withStroke(linewidth=2.6, foreground=bg, alpha=0.90)]
+    pad = fov * 0.05
+    x0 = fov / 2.0 - pad
+    x1 = x0 - bar_arcsec
+    y0 = -fov / 2.0 + pad * 1.05
+    ax.plot([x0, x1], [y0, y0], color=fg, lw=2.6, path_effects=halo, zorder=8)
+    bar_lbl = f'{int(bar_arcsec)}"' if bar_arcsec >= 1.0 else f'{bar_arcsec:.1f}"'
+    ax.text(0.5 * (x0 + x1), y0 + fov * 0.022, bar_lbl, color=fg, fontsize=10.5, fontweight="bold", ha="center", va="bottom", path_effects=halo, zorder=8)
+
+    cx, cy = -fov / 2.0 + fov * 0.08, fov / 2.0 - fov * 0.138
+    arm = fov * 0.072
+    ax.annotate("", xy=(cx, cy + arm), xytext=(cx, cy), arrowprops=dict(arrowstyle="-|>", color=fg, lw=1.5), zorder=8)
+    ax.annotate("", xy=(cx + arm, cy), xytext=(cx, cy), arrowprops=dict(arrowstyle="-|>", color=fg, lw=1.5), zorder=8)
+    ax.text(cx, cy + arm + fov * 0.012, "N", color=fg, fontsize=9.5, fontweight="bold", ha="center", va="bottom", path_effects=halo, zorder=8)
+    ax.text(cx + arm + fov * 0.014, cy, "E", color=fg, fontsize=9.5, fontweight="bold", ha="left", va="center", path_effects=halo, zorder=8)
+
+
+def _save_fig_webp(fig, out_webp: Path, tmp_png: Path, max_bytes: int = 145_000, dpi: int = 100) -> Path:
+    fig.savefig(tmp_png, dpi=dpi)
+    plt.close(fig)
+    im = Image.open(tmp_png).convert("RGB")
+    for q in [88, 82, 76, 68, 60]:
+        im.save(out_webp, "WEBP", quality=q, method=6)
+        if out_webp.stat().st_size <= max_bytes:
+            break
+    print(f"Wrote {out_webp.name} ({out_webp.stat().st_size / 1024:.1f} KB, {im.size})")
+    return out_webp
+
+
+def _load_roman_f062_diff() -> tuple[np.ndarray | None, float]:
+    npz_p = CACHE_DIR / "roman_stamps" / "roman_stacks_4p5.npz"
+    if npz_p.exists():
+        with np.load(npz_p) as z:
+            return np.array(z["f062_diff"], dtype=float), float(z["fov"])
+    return None, 4.5
+
+
+def make_cutouts(paths: dict[str, Path], jwst_res: dict) -> list[Path]:
+    fov = 4.5
+    n_px = 181
+    chans = {}
+    for f in ["f115w", "f277w", "f444w"]:
+        im, _ = resample_north_up(paths[f"jwst_{f}"], RA_C, DEC_C, fov, n_px)
+        chans[f] = im - np.median(im[:25, :25])
+
+    def stretch(im):
+        mad = 1.4826 * np.median(np.abs(im)) + 1e-9
+        v = np.arcsinh(np.clip(im, 0, None) / (4.0 * mad))
+        return np.clip(v / np.percentile(v, 99.7), 0, 1)
+
+    rgb = np.dstack([stretch(chans["f444w"]), stretch(chans["f277w"]), stretch(chans["f115w"])])
+    dra_a, ddec_a = _rel_arcsec(RA_A, DEC_A)
+    dra_b, ddec_b = _rel_arcsec(RA_B, DEC_B)
+    dra_g, ddec_g = _rel_arcsec(RA_G, DEC_G)
+    mid_ra, mid_dec = 0.5 * (RA_A + RA_B), 0.5 * (DEC_A + DEC_B)
+    dra_m, ddec_m = _rel_arcsec(mid_ra, mid_dec)
+
+    roman_diff, r_fov = _load_roman_f062_diff()
+    created: list[Path] = []
+    halo_dark = [pe.withStroke(linewidth=2.6, foreground="#0f172a", alpha=0.92)]
+    halo_light = [pe.withStroke(linewidth=2.6, foreground="white", alpha=0.92)]
+
+    # 1. Pre-event JWST RGB (4.5")
+    for fname, with_contours in [
+        ("cutout_jwst_rgb.webp", False),
+        ("cutout_jwst_roman_overlay.webp", True),
+    ]:
+        fig = plt.figure(figsize=(5.12, 5.12), dpi=100)
+        ax = fig.add_axes([0, 0, 1, 1])
+        ax.imshow(rgb, origin="lower", extent=[fov / 2, -fov / 2, -fov / 2, fov / 2], interpolation="bilinear")
+        if with_contours and roman_diff is not None:
+            s_d = 1.4826 * np.median(np.abs(roman_diff - np.median(roman_diff)))
+            d_r = np.linspace(-r_fov / 2.0, r_fov / 2.0, roman_diff.shape[0])
+            E_r, N_r = np.meshgrid(d_r[::-1], d_r)
+            ax.contour(E_r, N_r, roman_diff, levels=[4.5 * s_d, 8.0 * s_d, 12.5 * s_d], colors=["#fde047", "#facc15", "#ffffff"], linewidths=[1.4, 1.8, 2.0], zorder=5)
+        ax.add_patch(plt.Circle((dra_a, ddec_a), 0.25, fill=False, edgecolor="#f87171", lw=1.9, zorder=6))
+        ax.text(dra_a - 0.33, ddec_a, "A", color="#f87171", fontsize=13, fontweight="bold", ha="left", va="center", path_effects=halo_dark, zorder=7)
+        ax.add_patch(plt.Circle((dra_b, ddec_b), 0.25, fill=False, edgecolor="#38bdf8", lw=1.9, zorder=6))
+        ax.text(dra_b - 0.33, ddec_b, "B", color="#38bdf8", fontsize=13, fontweight="bold", ha="left", va="center", path_effects=halo_dark, zorder=7)
+        ax.add_patch(plt.Circle((dra_g, ddec_g), 0.23, fill=False, edgecolor="#4ade80", lw=1.5, ls="--", zorder=6))
+        ax.text(dra_g + 0.28, ddec_g + 0.14, "Gal (z=0.771)", color="#4ade80", fontsize=10, fontweight="bold", ha="right", va="bottom", path_effects=halo_dark, zorder=7)
+        if not with_contours:
+            ax.plot(dra_m, ddec_m, marker="+", color="#fde047", ms=7, mew=1.5, zorder=6)
+        _add_scale_compass(ax, fov, bar_arcsec=1.0, dark_bg=True)
+        ax.set_xlim(fov / 2, -fov / 2)
+        ax.set_ylim(-fov / 2, fov / 2)
+        ax.axis("off")
+        created.append(_save_fig_webp(fig, ASSET_DIR / fname, CACHE_DIR / (fname + ".png")))
+
+    # 3. JWST F444W 180-deg rotated disk-subtracted residual on exact same 4.5" frame
+    resid4 = _rot180_on_center_grid(paths["jwst_f444w_med"], fov_arcsec=fov, n_px=n_px)
+    rmad4 = 1.4826 * np.median(np.abs(resid4)) + 1e-9
+    fig = plt.figure(figsize=(5.12, 5.12), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.imshow(resid4, origin="lower", cmap="RdBu_r", vmin=-8.0 * rmad4, vmax=8.0 * rmad4, extent=[fov / 2, -fov / 2, -fov / 2, fov / 2], interpolation="bilinear")
+    ax.add_patch(plt.Circle((dra_a, ddec_a), 0.25, fill=False, edgecolor="#dc2626", lw=2.0, zorder=6))
+    ax.text(dra_a - 0.33, ddec_a, "A", color="#dc2626", fontsize=13, fontweight="bold", ha="left", va="center", path_effects=halo_light, zorder=7)
+    ax.add_patch(plt.Circle((dra_b, ddec_b), 0.25, fill=False, edgecolor="#2563eb", lw=2.0, zorder=6))
+    ax.text(dra_b - 0.33, ddec_b, "B", color="#2563eb", fontsize=13, fontweight="bold", ha="left", va="center", path_effects=halo_light, zorder=7)
+    ax.add_patch(plt.Circle((dra_g, ddec_g), 0.22, fill=False, edgecolor="#16a34a", lw=1.5, ls="--", zorder=6))
+    ax.text(dra_g + 0.28, ddec_g + 0.14, "Gal", color="#15803d", fontsize=10.5, fontweight="bold", ha="right", va="bottom", path_effects=halo_light, zorder=7)
+    ax.plot(dra_m, ddec_m, marker="x", color="#0f172a", ms=7, mew=1.8, zorder=7)
+    f4_lim = jwst_res["deflector_limits"]["f444w"]
+    ax.text(
+        0.04, 0.96,
+        f"F444W 180° disk residual\nNo lens at × (> {f4_lim['rot180_local_3sigma_AB']:.1f} AB, 3σ)",
+        transform=ax.transAxes, ha="left", va="top", fontsize=9.5, fontweight="bold", color="#0f172a",
+        bbox=dict(boxstyle="round,pad=0.3", fc="white", ec="#94a3b8", alpha=0.88), zorder=8,
+    )
+    _add_scale_compass(ax, fov, bar_arcsec=1.0, dark_bg=False)
+    ax.set_xlim(fov / 2, -fov / 2)
+    ax.set_ylim(-fov / 2, fov / 2)
+    ax.axis("off")
+    created.append(_save_fig_webp(fig, ASSET_DIR / "cutout_jwst_f444w_rot180.webp", CACHE_DIR / "cutout_jwst_f444w_rot180.png"))
+
+    # 4. Full-bleed 24" JWST F277W environment (zero clipped mosaic corners)
+    fov_w = 24.0
+    im24, _ = resample_north_up(paths["jwst_f277w_wide"], RA_C, DEC_C, fov_w, 256)
+    med24 = np.median(im24)
+    mad24 = 1.4826 * np.median(np.abs(im24 - med24)) + 1e-9
+    z24 = np.arcsinh((im24 - med24) / (3.0 * mad24))
+    fig = plt.figure(figsize=(5.12, 5.12), dpi=100)
+    ax = fig.add_axes([0, 0, 1, 1])
+    ax.imshow(z24, origin="lower", cmap="gray_r", vmin=np.percentile(z24, 5), vmax=np.percentile(z24, 99.6), extent=[fov_w / 2, -fov_w / 2, -fov_w / 2, fov_w / 2], interpolation="bilinear")
+    ax.add_patch(plt.Rectangle((-fov / 2, -fov / 2), fov, fov, fill=False, edgecolor="#dc2626", lw=1.8, ls="--", zorder=6))
+    ax.text(-fov / 2 - 0.35, fov / 2, '4.5" zoom', color="#dc2626", fontsize=10, fontweight="bold", ha="left", va="top", path_effects=halo_light, zorder=7)
+    _add_scale_compass(ax, fov_w, bar_arcsec=5.0, dark_bg=False)
+    ax.set_xlim(fov_w / 2, -fov_w / 2)
+    ax.set_ylim(-fov_w / 2, fov_w / 2)
+    ax.axis("off")
+    created.append(_save_fig_webp(fig, ASSET_DIR / "cutout_jwst_f277w_24arcsec.webp", CACHE_DIR / "cutout_jwst_f277w_24arcsec.png"))
+
+    return created
+
+
 def make_figure(paths: dict[str, Path], jwst_res: dict, rubin_res: dict, sn_res: dict) -> Path:
     fig = plt.figure(figsize=(12.2, 8.8), dpi=150, facecolor="#f8fafc")
     gs = fig.add_gridspec(2, 2, wspace=0.26, hspace=0.30, left=0.07, right=0.97, top=0.90, bottom=0.07)
 
-    # Panel A: 4.5" JWST RGB (F444W / F277W / F115W)
+    # Panel A: 4.5" JWST RGB (F444W / F277W / F115W) + Roman F062 Dec 8 diff contours
     axA = fig.add_subplot(gs[0, 0])
     fov2, n2 = 4.5, 181
     chans = {}
@@ -346,54 +509,61 @@ def make_figure(paths: dict[str, Path], jwst_res: dict, rubin_res: dict, sn_res:
 
     rgb = np.dstack([stretch(chans["f444w"]), stretch(chans["f277w"]), stretch(chans["f115w"])])
     axA.imshow(rgb, origin="lower", extent=[fov2 / 2, -fov2 / 2, -fov2 / 2, fov2 / 2])
-    for r0, d0, col, lbl, rad in [
-        (RA_A, DEC_A, "#ef4444", "A (N, 0.57\" SW)", 0.14),
-        (RA_B, DEC_B, "#38bdf8", "B (S, 1.24\" SW)", 0.14),
-        (RA_G, DEC_G, "#4ade80", "Gal z=0.771", 0.18),
+    roman_diff, r_fov = _load_roman_f062_diff()
+    if roman_diff is not None:
+        s_d = 1.4826 * np.median(np.abs(roman_diff - np.median(roman_diff)))
+        d_r = np.linspace(-r_fov / 2.0, r_fov / 2.0, roman_diff.shape[0])
+        E_r, N_r = np.meshgrid(d_r[::-1], d_r)
+        axA.contour(E_r, N_r, roman_diff, levels=[4.0 * s_d, 8.0 * s_d, 13.0 * s_d], colors=["#fde047", "#facc15", "#ffffff"], linewidths=[1.1, 1.4, 1.6], zorder=5)
+    halo_dark = [pe.withStroke(linewidth=2.0, foreground="#0f172a", alpha=0.9)]
+    for r0, d0, col, lbl, rad, dx_t, dy_t, ha_t in [
+        (RA_A, DEC_A, "#f87171", 'A (N, 0.57" SW)', 0.23, -0.28, 0.02, "left"),
+        (RA_B, DEC_B, "#38bdf8", 'B (S, 1.24" SW)', 0.23, -0.28, 0.00, "left"),
+        (RA_G, DEC_G, "#4ade80", "Gal z=0.771", 0.22, 0.25, 0.14, "right"),
     ]:
-        dr = (r0 - RA_C) * np.cos(np.deg2rad(DEC_C)) * 3600.0
-        dd = (d0 - DEC_C) * 3600.0
-        axA.add_patch(plt.Circle((dr, dd), rad, fill=False, edgecolor=col, lw=1.7))
-        axA.text(dr - 0.18, dd + 0.17, lbl, color=col, fontsize=8, fontweight="bold")
+        dr, dd = _rel_arcsec(r0, d0)
+        ls = "--" if "Gal" in lbl else "-"
+        axA.add_patch(plt.Circle((dr, dd), rad, fill=False, edgecolor=col, lw=1.6, ls=ls, zorder=6))
+        axA.text(dr + dx_t, dd + dy_t, lbl, color=col, fontsize=8, fontweight="bold", ha=ha_t, va="center", path_effects=halo_dark, zorder=7)
     f4_lim = jwst_res["deflector_limits"]["f444w"]
     axA.text(
         0.03,
-        0.05,
-        f"No deflector between A & B\nF444W sky 3σ > {f4_lim['sky_3sigma_0p15_AB']:.1f} AB\nRot180 local 3σ > {f4_lim['rot180_local_3sigma_AB']:.1f} AB",
+        0.04,
+        f"Gold contours: Roman F062 Dec 8 diff\nNo lens between A & B\nF444W sky 3σ > {f4_lim['sky_3sigma_0p15_AB']:.1f} AB · Rot180 > {f4_lim['rot180_local_3sigma_AB']:.1f} AB",
         transform=axA.transAxes,
-        fontsize=7.5,
+        fontsize=7.2,
         color="white",
-        bbox=dict(boxstyle="round,pad=0.3", fc="#0f172a", ec="#475569", alpha=0.82),
+        bbox=dict(boxstyle="round,pad=0.3", fc="#0f172a", ec="#475569", alpha=0.84),
+        zorder=8,
     )
-    axA.set_title('A. Pre-Event JWST RGB (F444W/F277W/F115W, 4.5")', fontsize=10, fontweight="bold")
+    axA.set_title('A. Pre-Event JWST RGB + Roman F062 Diff Contours (4.5")', fontsize=9.8, fontweight="bold")
     axA.set_xlabel('ΔRA East (")', fontsize=8.5)
     axA.set_ylabel('ΔDec North (")', fontsize=8.5)
 
-    # Panel B: 30" JWST F277W Environment + Rot180 residual inset
+    # Panel B: Full-bleed 24" JWST F277W Environment + F444W Rot180 residual inset
     axB = fig.add_subplot(gs[0, 1])
-    im30, _ = resample_north_up(paths["jwst_f277w_wide"], RA_C, DEC_C, 30.0, 241)
-    med30 = np.median(im30)
-    mad30 = 1.4826 * np.median(np.abs(im30 - med30)) + 1e-9
-    z30 = np.arcsinh((im30 - med30) / (3.0 * mad30))
-    axB.imshow(z30, origin="lower", cmap="gray_r", vmin=np.percentile(z30, 5), vmax=np.percentile(z30, 99.6), extent=[15, -15, -15, 15])
-    axB.add_patch(plt.Circle((0, 0), 1.6, fill=False, edgecolor="#dc2626", lw=1.4))
-    axB.set_title('B. JWST F277W 30" Field (Isolated Spiral, No Cluster)', fontsize=10, fontweight="bold")
+    fov_w = 24.0
+    im24, _ = resample_north_up(paths["jwst_f277w_wide"], RA_C, DEC_C, fov_w, 241)
+    med24 = np.median(im24)
+    mad24 = 1.4826 * np.median(np.abs(im24 - med24)) + 1e-9
+    z24 = np.arcsinh((im24 - med24) / (3.0 * mad24))
+    axB.imshow(z24, origin="lower", cmap="gray_r", vmin=np.percentile(z24, 5), vmax=np.percentile(z24, 99.6), extent=[fov_w / 2, -fov_w / 2, -fov_w / 2, fov_w / 2])
+    axB.add_patch(plt.Rectangle((-fov2 / 2, -fov2 / 2), fov2, fov2, fill=False, edgecolor="#dc2626", lw=1.4, ls="--"))
+    axB.set_title('B. JWST F277W 24" Field (Isolated Spiral, No Cluster)', fontsize=9.8, fontweight="bold")
     axB.set_xlabel('ΔRA East (")', fontsize=8.5)
     axB.set_ylabel('ΔDec North (")', fontsize=8.5)
 
-    # Inset: Rot180 F277W residual centered on Gal
-    ins = axB.inset_axes([0.59, 0.04, 0.39, 0.39])
-    im_gal, _ = resample_north_up(paths["jwst_f277w"], RA_G, DEC_G, 4.0, 141)
-    resid = im_gal - im_gal[::-1, ::-1]
+    # Inset: Rot180 F444W residual on same 4.5" RA_C frame (zero clipped edge)
+    ins = axB.inset_axes([0.58, 0.04, 0.39, 0.39])
+    resid = _rot180_on_center_grid(paths["jwst_f444w_med"], fov_arcsec=4.5, n_px=141)
     rmad = 1.4826 * np.median(np.abs(resid)) + 1e-9
-    ins.imshow(resid, origin="lower", cmap="RdBu_r", vmin=-8 * rmad, vmax=8 * rmad, extent=[2, -2, -2, 2])
-    for r0, d0, col in [(RA_A, DEC_A, "#dc2626"), (RA_B, DEC_B, "#2563eb"), (RA_G, DEC_G, "#16a34a")]:
-        dr = (r0 - RA_G) * np.cos(np.deg2rad(DEC_G)) * 3600.0
-        dd = (d0 - DEC_G) * 3600.0
-        ins.add_patch(plt.Circle((dr, dd), 0.16, fill=False, edgecolor=col, lw=1.2))
+    ins.imshow(resid, origin="lower", cmap="RdBu_r", vmin=-8 * rmad, vmax=8 * rmad, extent=[2.25, -2.25, -2.25, 2.25])
+    for r0, d0, col, ls in [(RA_A, DEC_A, "#dc2626", "-"), (RA_B, DEC_B, "#2563eb", "-"), (RA_G, DEC_G, "#16a34a", "--")]:
+        dr, dd = _rel_arcsec(r0, d0)
+        ins.add_patch(plt.Circle((dr, dd), 0.24, fill=False, edgecolor=col, lw=1.2, ls=ls))
     ins.set_xticks([])
     ins.set_yticks([])
-    ins.set_title("F277W Rot180", fontsize=7.5, fontweight="bold", pad=2, color="#0f172a")
+    ins.set_title("F444W Rot180 (4.5\")", fontsize=7.5, fontweight="bold", pad=2, color="#0f172a")
 
     # Panel C: Rubin/LSST 2nd-moment double-source proof & Dec 6-14 centroid drift
     axC = fig.add_subplot(gs[1, 0])
@@ -479,6 +649,7 @@ def main():
     jwst_res = audit_jwst(paths)
     rubin_res = audit_rubin()
     sn_res = audit_sncosmo()
+    make_cutouts(paths, jwst_res)
     make_figure(paths, jwst_res, rubin_res, sn_res)
 
     results = {
