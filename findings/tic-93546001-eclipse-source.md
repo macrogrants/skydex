@@ -7,7 +7,7 @@ claim_type: link
 kind: eclipsing-binary
 status: candidate
 moving: false
-discoverer: "@mehulrao"
+discoverer: "Mehul Rao (@mehulrao)"
 discovered_date: "2026-12-13"
 viewer: figure
 images:
@@ -58,7 +58,7 @@ reproduce:
 credit:
   observed_by: "NASA TESS, ESA Gaia, NASA WISE and NEOWISE"
   measured_by: "AI-assisted archival analysis with OpenAI Codex"
-  found_by: "@mehulrao, using the MIT Quick-Look Pipeline light curve and public Gaia orbits"
+  found_by: "Mehul Rao (@mehulrao), using the MIT Quick-Look Pipeline light curve and public Gaia orbits"
 data:
   survey: "TESS, Gaia, NEOWISE"
   release: "Calibrated TESS full-frame images from MAST, Gaia DR4, NEOWISE-R single exposures from IRSA"
@@ -133,4 +133,4 @@ Run `uv run findings/code/tic-93546001-eclipse-source/analyze.py` from the repos
 
 ## Corrections
 
-None.
+- 14 December 2026. Added the discoverer’s full name to the credit. The measurements and conclusions are unchanged.
