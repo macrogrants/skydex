@@ -1,0 +1,134 @@
+### tiers_real_by_stratum.csv
+
+kind stratum  unique_matched  unique_sep_lt1  apclass_present  apclass_present_sep_lt1  HIGH_QSO  HIGH_GALAXY  MID_QSO  MID_GALAXY  HIGH_STAR  AMBIG_DOUBLE  HIGH_QSO_all  HIGH_GALAXY_all
+real   nn2-3            2441            2440             1685                     1685         0            0        0           0       1685             0             0                0
+real   nn3-5            6009            6007             4274                     4272         3            0        0           0       4269             0             3                0
+real    nn5+           13003           13001             8938                     8937         8            0        1           0       8928             0             8                0
+
+
+### tiers_controls_by_stratum.csv
+
+        kind stratum  unique_matched  unique_sep_lt1  apclass_present  apclass_present_sep_lt1  HIGH_QSO  HIGH_GALAXY  MID_QSO  MID_GALAXY  HIGH_STAR  AMBIG_DOUBLE  HIGH_QSO_all  HIGH_GALAXY_all
+  shift_ra60   nn2-3             133              28               89                       20         0            0        0           0         20             0             0                0
+  shift_ra60   nn3-5             367              88              259                       63         0            0        0           0         62             0             0                0
+  shift_ra60    nn5+             771             206              557                      144         0            0        0           0        144             0             0                0
+shift_dec_60   nn2-3             157              48              117                       32         0            0        0           0         32             0             0                0
+shift_dec_60   nn3-5             357              95              272                       66         0            0        0           0         66             0             1                1
+shift_dec_60    nn5+             788             190              569                      135         0            0        0           0        135             0             0                1
+
+
+### roman_denominators.csv
+
+stratum  roman_rows
+  nn2-3        2853
+  nn3-5        6910
+   nn5+       14992
+
+
+### tiers_by_detector_sep_lt1.csv
+
+ best_det  unique_sep_lt1  HIGH_QSO  HIGH_GALAXY  MID_QSO  MID_GALAXY  apclass_present
+        1            1413         2            0        0           0             1400
+        2            1023         1            0        0           0              896
+        3            1769         0            0        0           0              474
+        4             512         0            0        0           0              507
+        5            1770         1            0        0           0             1753
+        6             842         2            0        0           0              622
+        7            2738         3            0        0           0             2732
+        8             670         1            0        0           0              664
+        9            1090         0            0        0           0             1067
+       10             839         0            0        0           0              650
+       11             828         0            0        0           0              485
+       12            1966         0            0        0           0              495
+       13             913         0            0        0           0              656
+       14             582         0            0        0           0              237
+       15            1025         0            0        0           0               83
+       16            1730         0            0        1           0             1490
+       17            1025         0            0        0           0              529
+       18             713         1            0        0           0              154
+
+
+### canary_verdict.txt
+
+PASS
+
+
+
+### planted_match.txt
+
+planted200 at propagated pos: matched<2as 200/200 id-correct 200/200 mediansep 0.0000as; planted200 +60asDec: matched<2as 16/200 (guide)
+
+
+
+### dedupe_notes.json
+
+{
+ "xp1007_closeout_noapxp": "EXCLUDED per Amendment A4 (parent-set diagnostic, n=21453 = all real-matched unique; not a prior selection) file=closeout_unique_noapxp.parquet",
+ "xp1007_overlap_any_prior": "NOT_CHECKED-STRUCTURE (FileNotFoundError(2, 'No such file or directory'))",
+ "orphan1007_tables": "files=['finalists_pixel.csv', 'orphans_bright.csv', 'orphans_faint.csv', 'pixel_log.csv', 'skydex_in.csv', 'unknown_objects.csv', 'verdicts.csv']",
+ "nss1007_tables": "files=['gaia_box.csv', 'nss_systems.csv', 'roman_matches.csv']"
+}
+
+
+### headline_candidates.csv
+
+        ra       dec       mag  sharp_med  nn_arcsec stratum                  best_exp  best_det      best_x      best_y  n_det  gaia_sep  sep_lt1      gaia_source_id  gaia_phot_g_mean_mag  gaia_phot_bp_mean_mag  gaia_phot_rp_mean_mag  gaia_bp_rp  gaia_parallax  gaia_parallax_error  gaia_pmra  gaia_pmdec  gaia_ref_epoch  gaia_ruwe           ps           pg       pq     tier  hit_orphan1007_tables  sep_orphan1007_tables  hit_nss1007_tables  sep_nss1007_tables  outside_prior  hit_xp1007_closeout_noapxp  sep_xp1007_closeout_noapxp  hit_xp1007_overlap_any_prior  sep_xp1007_overlap_any_prior  catalogue_headline_eligible
+294.114119 46.396171 19.663218   0.862804   5.536430    nn5+ r0100701001001013004_0001         2 3238.106445 3871.017090     44  0.001214     True 2128124615491590144             20.301110              20.595394              19.764547    0.830847      -0.382590             0.279319   0.178648   -0.110327          2017.5   0.997720 2.097433e-05 2.333314e-08 0.999979 HIGH-QSO                  False               5.535845               False           23.865618           True                       False                         NaN                         False                           NaN                         True
+294.089833 46.544039 19.355770   0.848891   4.601933   nn3-5 r0100701001001014003_0003        18 3865.286621 3501.572021     60  0.001124     True 2128126436563199104             19.886060              20.031858              19.081602    0.950256      -0.124701             0.184750  -0.062157   -0.054183          2017.5   1.012081 1.440259e-05 1.882913e-08 0.999986 HIGH-QSO                  False              13.446325               False           30.849416           True                       False                         NaN                         False                           NaN                         True
+294.498834 46.322731 17.699165   0.875778   6.588034    nn5+ r0100701001001013005_0003         8 3047.579834 2775.512695     48  0.001905     True 2128131315640420480             18.089766              18.368732              17.589699    0.779033      -0.016027             0.065851  -0.035354   -0.052665          2017.5   1.038977 1.950959e-08 3.078856e-13 1.000000 HIGH-QSO                  False               6.593627               False           35.823473           True                       False                         NaN                         False                           NaN                         True
+294.439751 46.279209 19.458660   0.874476   5.278430    nn5+ r0100701001001013002_0003         7 1713.175659 1450.002075     36  0.002081     True 2128107710500088320             19.355116              19.625912              18.918442    0.707470      -0.076989             0.152777  -0.037704   -0.057716          2017.5   1.015983 4.109776e-02 3.094789e-08 0.958902 HIGH-QSO                  False              11.640677               False           34.709142           True                       False                         NaN                         False                           NaN                         True
+294.443976 46.441157 19.099674   0.850251   4.970245   nn3-5 r0100701001001013010_0004         5 2226.187988  974.455688     52  0.000967     True 2128134442376869504             19.095032              19.368551              18.555940    0.812611       0.111949             0.127344   0.119410    0.068013          2017.5   1.028202 4.743367e-07 1.691787e-10 1.000000 HIGH-QSO                  False               7.525664               False           65.415373           True                       False                         NaN                         False                           NaN                         True
+294.351050 46.356741 18.999863   0.885459  12.840448    nn5+ r0100701001001013012_0001         1  497.424957 1926.320679     40  0.001247     True 2128109050530025088             19.346598              19.551098              18.962050    0.589048      -0.434532             0.151293  -0.124864    0.123579          2017.5   1.040584 3.007183e-05 5.938139e-09 0.999970 HIGH-QSO                  False              12.847317               False           26.451209           True                       False                         NaN                         False                           NaN                         True
+294.749546 46.180885 19.143147   0.845419   8.834558    nn5+ r0100701001001013013_0001         7  608.694580 2658.017578      8  0.002240     True 2080087742748270976             19.664125              20.052103              19.006190    1.045913       0.284538             0.184776   0.019000   -0.054272          2017.5   0.987624 8.055085e-03 5.454556e-07 0.991944 HIGH-QSO                  False               8.835928               False           23.785254           True                       False                         NaN                         False                           NaN                         True
+294.808291 46.414459 18.023895   0.881343   4.305676   nn3-5 r0100701001001014002_0003         1 2756.211670 1735.764404      8  0.003491     True 2080097436495793024             18.497420              18.614641              17.879713    0.734928       0.006378             0.078187   0.062343   -0.025418          2017.5   1.030926 1.087744e-09 9.437691e-12 1.000000 HIGH-QSO                  False              15.074585               False           20.308365           True                       False                         NaN                         False                           NaN                         True
+294.888524 46.137780 18.923605   0.758215   9.249651    nn5+ r0100701001001013013_0003         7 3773.989014 4044.351807      4  0.011965     True 2080085028328845696             19.608555              20.029040              18.921595    1.107445       0.113515             0.177112   0.079415    0.010483          2017.5   1.000694 1.113919e-04 3.164167e-08 0.999889 HIGH-QSO                  False              11.417143               False            9.235336           True                       False                         NaN                         False                           NaN                         True
+294.914035 46.688502 17.482563   0.877962   8.459938    nn5+ r0100701001001014002_0003         6  702.800720  904.772156      4  0.002459     True 2080477695720255360             17.653185              17.846384              17.243559    0.602825      -0.091630             0.048146  -0.039547   -0.010000          2017.5   1.016699 1.545614e-11 7.123587e-14 1.000000 HIGH-QSO                  False               8.422465               False           30.097040           True                       False                         NaN                         False                           NaN                         True
+294.960735 46.689771 18.839180   0.817628  18.360899    nn5+ r0100701001001014002_0003         6 1770.896484  845.040344      4  0.005111     True 2080477828859206656             19.216350              19.466799              18.695103    0.771696       0.142621             0.132993  -0.174855   -0.024514          2017.5   1.011845 1.123840e-02 4.577496e-07 0.988761 HIGH-QSO                  False              18.326685               False           18.455314           True                       False                         NaN                         False                           NaN                         True
+
+
+### pixel_verdicts.csv
+
+     gaia_source_id     tier         ra       dec stratum           ps           pg       pq  gaia_sep    phot_g    bp_rp  ref_F146  nn_arcsec  pixel_pass pixel_status                  best_exp  best_det   growth  centroid_off_arcsec         f04  n_neighbour_candidates  growth_star  growth_ratio  nospike  noneighb_faint
+2128131315640420480 HIGH-QSO 294.498834 46.322731    nn5+ 1.950959e-08 3.078856e-13 1.000000  0.001905 18.089766 0.779033 17.699165   6.588034        True     MEASURED r0100701001001013005_0003         8 1.364968             0.058134 5357.476577                       0     1.347747      1.012777     True            True
+2080477695720255360 HIGH-QSO 294.914035 46.688502    nn5+ 1.545614e-11 7.123587e-14 1.000000  0.002459 17.653185 0.602825 17.482563   8.459938        True     MEASURED r0100701001001014002_0003         6 1.324363             0.027089 7481.662945                       0     1.376545      0.962092     True            True
+2080097436495793024 HIGH-QSO 294.808291 46.414459   nn3-5 1.087744e-09 9.437691e-12 1.000000  0.003491 18.497420 0.734928 18.023895   4.305676        True     MEASURED r0100701001001014002_0003         1 1.454512             0.018904 3473.711635                       0     1.339405      1.085939     True            True
+2128134442376869504 HIGH-QSO 294.443976 46.441157   nn3-5 4.743367e-07 1.691787e-10 1.000000  0.000967 19.095032 0.812611 19.099674   4.970245        True     MEASURED r0100701001001013010_0004         5 1.387212             0.047925 1500.152832                       0     1.365646      1.015792     True            True
+2128126436563199104 HIGH-QSO 294.089833 46.544039   nn3-5 1.440259e-05 1.882913e-08 0.999986  0.001124 19.886060 0.950256 19.355770   4.601933        True     MEASURED r0100701001001014003_0003        18 1.443139             0.044392 1431.211341                       0     1.359122      1.061817     True            True
+2128124615491590144 HIGH-QSO 294.114119 46.396171    nn5+ 2.097433e-05 2.333314e-08 0.999979  0.001214 20.301110 0.830847 19.663218   5.536430        True     MEASURED r0100701001001013004_0001         2 1.339566             0.014448  865.434146                       0     1.303872      1.027376     True            True
+2128109050530025088 HIGH-QSO 294.351050 46.356741    nn5+ 3.007183e-05 5.938139e-09 0.999970  0.001247 19.346598 0.589048 18.999863  12.840448        True     MEASURED r0100701001001013012_0001         1 1.361511             0.055176 1361.477054                       0     1.291599      1.054128     True            True
+2080085028328845696 HIGH-QSO 294.888524 46.137780    nn5+ 1.113919e-04 3.164167e-08 0.999889  0.011965 19.608555 1.107445 18.923605   9.249651       False     MEASURED r0100701001001013013_0003         7      NaN                  inf         NaN                       0     1.406253           NaN     True            True
+2080087742748270976 HIGH-QSO 294.749546 46.180885    nn5+ 8.055085e-03 5.454556e-07 0.991944  0.002240 19.664125 1.045913 19.143147   8.834558        True     MEASURED r0100701001001013013_0001         7 1.375241             0.035508 1267.767129                       0     1.352871      1.016535     True            True
+2080477828859206656 HIGH-QSO 294.960735 46.689771    nn5+ 1.123840e-02 4.577496e-07 0.988761  0.005111 19.216350 0.771696 18.839180  18.360899        True     MEASURED r0100701001001014002_0003         6 1.343175             0.007260 2161.404004                       0     1.376545      0.975758     True            True
+2128107710500088320 HIGH-QSO 294.439751 46.279209    nn5+ 4.109776e-02 3.094789e-08 0.958902  0.002081 19.355116 0.707470 19.458660   5.278430        True     MEASURED r0100701001001013002_0003         7 1.268345             0.010467  955.178687                       0     1.441251      0.880031     True            True
+
+
+### cone_disposition.csv
+
+     gaia_source_id  simbad_n  simbad_minsep                simbad_nearest                                                                                                                          simbad_verdict  ned_n  ned_minsep                     ned_verdict  skydex_rc                                                                                                                                               skydex_out
+2128131315640420480         4      12.850545                BOKS 32007 (*) HIT<=10as: BOKS 32007(*,12.9as); 2MASS J19375940+4619401(*,18.7as); UCAC4 682-069986(*,24.7as); Cl* NGC 6811    SAN     206(dS*,25.6as)    NaN         NaN NOT_CHECKED (NED canary failed)          0 skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z\n1 query position(s), radius 2.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+2080477695720255360         0            inf                           NaN                                                                                                                   pass (no SIMBAD<30as)    NaN         NaN NOT_CHECKED (NED canary failed)          0 skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z\n1 query position(s), radius 2.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+2080097436495793024         2       0.006147  WISE J193913.98+462452.3 (G)                                                         HIT<=10as: WISE J193913.98+462452.3(G,0.0as); 2MASS J19391611+4624552(*,22.2as)    NaN         NaN NOT_CHECKED (NED canary failed)          0 skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z\n1 query position(s), radius 2.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+2128134442376869504         1      11.506875   2MASS J19374599+4626380 (*)                                                                                            HIT<=10as: 2MASS J19374599+4626380(*,11.5as)    NaN         NaN NOT_CHECKED (NED canary failed)          0 skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z\n1 query position(s), radius 2.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+2128126436563199104         1      11.016575   2MASS J19362116+4632285 (*)                                                                                            HIT<=10as: 2MASS J19362116+4632285(*,11.0as)    NaN         NaN NOT_CHECKED (NED canary failed)          0 skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z\n1 query position(s), radius 2.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+2128124615491590144         1      27.533380          UCAC4 682-069581 (*)                                                                                                   HIT<=10as: UCAC4 682-069581(*,27.5as)    NaN         NaN NOT_CHECKED (NED canary failed)          0 skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z\n1 query position(s), radius 2.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+2128109050530025088         2       6.886087   2MASS J19372359+4621256 (*)                                                                 HIT<=10as: 2MASS J19372359+4621256(*,6.9as); UCAC4 682-069831(*,26.5as)    NaN         NaN NOT_CHECKED (NED canary failed)          0 skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z\n1 query position(s), radius 2.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+2080087742748270976         1      23.774746          UCAC4 681-071858 (*)                                                                                                   HIT<=10as: UCAC4 681-071858(*,23.8as)    NaN         NaN NOT_CHECKED (NED canary failed)          0 skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z\n1 query position(s), radius 2.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+2080477828859206656         0            inf                           NaN                                                                                                                   pass (no SIMBAD<30as)    NaN         NaN NOT_CHECKED (NED canary failed)          0 skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z\n1 query position(s), radius 2.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+2128107710500088320         2       0.006147 ZTF J193745.54+461645.2 (RR*)                                                        HIT<=10as: ZTF J193745.54+461645.2(RR*,0.0as); 2MASS J19374747+4616243(*,28.9as)    NaN         NaN NOT_CHECKED (NED canary failed)          0 skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z\n1 query position(s), radius 2.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+
+
+### verdicts_all_high.csv
+
+     gaia_source_id     tier         ra       dec stratum  gaia_sep           ps           pg       pq  outside_prior pixel_status  pixel_pass  simbad_minsep  ned_minsep         verdict
+2128107710500088320 HIGH-QSO 294.439751 46.279209    nn5+  0.002081 4.109776e-02 3.094789e-08 0.958902           True     MEASURED        True       0.006147         NaN    KNOWN-SIMBAD
+2128109050530025088 HIGH-QSO 294.351050 46.356741    nn5+  0.001247 3.007183e-05 5.938139e-09 0.999970           True     MEASURED        True       6.886087         NaN    KNOWN-SIMBAD
+2080097436495793024 HIGH-QSO 294.808291 46.414459   nn3-5  0.003491 1.087744e-09 9.437691e-12 1.000000           True     MEASURED        True       0.006147         NaN    KNOWN-SIMBAD
+2128124615491590144 HIGH-QSO 294.114119 46.396171    nn5+  0.001214 2.097433e-05 2.333314e-08 0.999979           True     MEASURED        True      27.533380         NaN NOT-CHECKED-NED
+2128126436563199104 HIGH-QSO 294.089833 46.544039   nn3-5  0.001124 1.440259e-05 1.882913e-08 0.999986           True     MEASURED        True      11.016575         NaN NOT-CHECKED-NED
+2128131315640420480 HIGH-QSO 294.498834 46.322731    nn5+  0.001905 1.950959e-08 3.078856e-13 1.000000           True     MEASURED        True      12.850545         NaN NOT-CHECKED-NED
+2128134442376869504 HIGH-QSO 294.443976 46.441157   nn3-5  0.000967 4.743367e-07 1.691787e-10 1.000000           True     MEASURED        True      11.506875         NaN NOT-CHECKED-NED
+2080087742748270976 HIGH-QSO 294.749546 46.180885    nn5+  0.002240 8.055085e-03 5.454556e-07 0.991944           True     MEASURED        True      23.774746         NaN NOT-CHECKED-NED
+2080477695720255360 HIGH-QSO 294.914035 46.688502    nn5+  0.002459 1.545614e-11 7.123587e-14 1.000000           True     MEASURED        True            inf         NaN NOT-CHECKED-NED
+2080477828859206656 HIGH-QSO 294.960735 46.689771    nn5+  0.005111 1.123840e-02 4.577496e-07 0.988761           True     MEASURED        True            inf         NaN NOT-CHECKED-NED
+2080085028328845696 HIGH-QSO 294.888524 46.137780    nn5+  0.011965 1.113919e-04 3.164167e-08 0.999889           True     MEASURED       False            NaN         NaN      PIXEL-FAIL
+
