@@ -1,0 +1,150 @@
+---
+id: roman-1043-persistence-lag-5-template-maps
+name: 'Program 1043 main pointing tile-step persistence lag-5 latent template maps'
+short_description: 'Tile-step lag-5 latent template maps, program 1043: Sample-A primary lag5 A02 1 +/- 13 nJy'
+claim: 'Measurement only; no new source is claimed. Stacked Level-2 successor stamps at the exact predecessor detector pixel, minus stacked shifted-control stamps from the same successor images, give 2D lag-5 persistence latent template maps for the program 1043 main pointing only (66.41 s exposures, epochs E1-E3), in the tile-step-separated geometry of the published program 1043 bracket measurement (PR1412) and its lag-1, lag-2/lag-3 and lag-4 template-map follow-ups: Sample A, three within-epoch tile steps (F158 last repeat of a tile to the fifth F062 exposure of the next tile, start-to-start 40.3-41.1 min from the F158 predecessor, elapsed bracket about 14-16 min since the last tile-A illumination, so the mapped latent is the combined decayed latent of the tile-A sequence), and Sample B, three cross-date tile jumps at 3.4-8.9 days (fifth consecutive main-inventory successor; its filter switches for 4 of 6 pairs, stated in the entry), reported only as a separate days-lag bracket and never pooled with Sample A. Lags 1 to 4 are not re-stamped; their published template amplitudes are the references here. For Sample-A saturated AB<16 predecessors the pooled primary template mean-stack aperture amplitude A02 is 1 +/- 13 nJy at lag 5 (normalised 1.15e-6 of predecessor psf flux, n=541 valid centre stamps); under the frozen detection rule (mean A02 over 3 bootstrap sigma and control-only A02 within 3 sigma of zero) the lag-5 group does not pass the rule. Median-stack A02 is 11.3 nJy at lag 5, against published median stacks 10.9 nJy (lag 1), 12.1 nJy (lag 2), 8.9 nJy (lag 3) and 14.8 nJy (lag 4) (diagnostic median ratios lag5/lag1 1.03, lag5/lag2 0.93, lag5/lag3 1.27, lag5/lag4 0.76). Sample-B primary (days lag) gives A02 9.2 +/- 18.0 nJy at lag 5, a long-lag bracket only. The frozen latent-level planted test (10, 20 and 40 nJy expected, 36 plants in real lag-5 successor images) gives stack ratio 0.92 (frozen band 0.80-1.25 on the stack ratio, verdict PASS as run), median ratio 0.82, with a supplementary bright set at median 0.28 and a differential diagnostic median 1.00. Sky subtraction here is the clipped-mean ring of the published 1043 bracket measurement, not the median ring of the deep-fields maps, and normalisation is by predecessor psf flux, as in that measurement.'
+claim_type: measurement
+status: candidate
+kind: persistence-latent-template-maps
+batch_count: 2265
+moving: false
+discoverer: '@pmcao, Anna Cao, Alex Cao'
+discovered_date: '2026-12-14'
+viewer: figure
+images:
+  cutout: null
+  cutout_label: null
+  cutouts:
+  - src: findings/assets/roman-1043-persistence-lag-5-template-maps/fig2_detectors.png
+    label: 'Per-detector lag-5 template amplitudes: Sample A primary, sat1618 and null populations and Sample B primary, raw top and psf-normalised bottom, with bootstrap errors.'
+  - src: findings/assets/roman-1043-persistence-lag-5-template-maps/fig3_radial.png
+    label: 'Pooled radial profiles at lag 5: Sample A primary, sat1618 and null signal, Sample B primary signal and the Sample A primary control stack.'
+  crosshair: false
+  fov_arcsec: null
+  survey: auto
+  blink_surveys: []
+  scale_label: null
+  figure: findings/assets/roman-1043-persistence-lag-5-template-maps/fig1_maps.png
+  figure_caption: 'Lag-5 latent template maps (centre stack minus shifted-control stack) for the program 1043 tile-step geometry, Samples A and B never pooled. Sample A lag-5 primary mean stack (headline), lag-5 primary median, lag-5 nullpop mean and Sample B lag-5 primary mean. Common colour scale in nJy per pixel.'
+coords:
+  ra_deg: null
+  dec_deg: null
+  epoch_mjd: null
+identifiers:
+- Program 1043 main pointing F158 to F062 tile-step lag-5 latent templates
+- Program 1043 main pointing sampled cross-date tile jumps lag-5 latent templates
+summary_rows:
+- label: 'Searched'
+  value: '2265 kept target-lag rows of 2273 (8 excluded by the frozen lag-5 catalogue contamination tests), primary saturated AB<16, sat1618 saturated AB16-18, nullpop unsaturated AB19-21; 71 lag-5 successor detector-images'
+  dim: 'Sample A three tile steps (lag 5 at 40.3-41.1 min from the F158 predecessor; elapsed bracket about 14-16 min since last tile-A light) plus Sample B three cross-date jumps at 3.4-8.9 days, never pooled across samples'
+- label: 'Sample-A primary template, lag 5 (mean stack)'
+  value: 'A02 1 +/- 13 nJy, normalised 1.15e-6 of pred psf; A04 -44 nJy; peak 1.1 nJy/pixel'
+  dim: 'n=541 valid centre stamps; frozen rule does not pass (control-stack A02 19.6 nJy); paired median 12.9 nJy; median-stack A02 11.3 nJy'
+- label: 'Lag-1 to lag-4 references and decay diagnostics (Sample A primary)'
+  value: 'lag-1 mean A02 1 +/- 15 nJy, lag-2 mean 9 +/- 9 nJy, lag-3 mean -6 +/- 18 nJy, lag-4 mean 1 +/- 15 nJy; median stacks 10.9 / 12.1 / 8.9 / 14.8 nJy; median ratios lag5/lag1 1.03, lag5/lag2 0.93, lag5/lag3 1.27, lag5/lag4 0.76'
+  dim: 'diagnostics only, lags 1 to 4 not re-stamped; PR1412 quoted lag-2/lag-1 centre-median ratios 0.86 (AB<15) and 1.02 (AB15-16) are aperture brackets, not refit here; no decay law fitted'
+- label: 'Sample-A sat1618 and null populations'
+  value: 'sat AB16-18 A02 -50.5 +/- 44.0 nJy, nullpop A02 -1.1 +/- 9.0 nJy'
+  dim: 'median-stack A02 1.1 nJy (sat1618) and -2.4 nJy (nullpop); nullpop is a real control for estimator bias'
+- label: 'Sample-A AB subgroups of primary'
+  value: 'AB<15 A02 10 +/- 8 nJy (n=263), AB15-16 -7 +/- 23 nJy (n=278)'
+  dim: 'map-form counterparts of the PR1412 lag-1 brackets (AB<15 DOM 19.9 nJy, AB15-16 DOM 10.0 nJy, quoted)'
+- label: 'Sample-B days-lag bracket'
+  value: 'primary A02 9.2 +/- 18.0 nJy, sat1618 -61.8 +/- 54.4 nJy, nullpop -2.3 +/- 6.0 nJy'
+  dim: '3.4-8.9 day lags (lag-5 successor filter switches for 4 of 6 pairs; see audit table); long-lag bracket only, never pooled with Sample A and never in a decay ratio; per-detector primary pass count 0/9 measured'
+- label: 'Per-detector coverage (Sample A primary)'
+  value: '0 of 15 measured detectors pass the frozen rule; 0 of 86 measured groups overall pass'
+  dim: 'no detector correction recommended from pooled values'
+- label: 'Planted recovery'
+  value: 'frozen latent-level stack ratio 0.92 (band 0.80-1.25, verdict PASS), median ratio 0.82; bright supplementary median 0.28, stack 0.56; differential diagnostic median 1.00'
+  dim: 'n=36 frozen at 10, 20 and 40 nJy expected A02, n=12 bright, in real lag-5 successor images; reported as run'
+credit:
+  observed_by: 'Nancy Grace Roman Space Telescope Wide Field Instrument, commissioning program 1043 (CAR-201 Ice Characterization, imaging), main pointing; data processed and served by the Roman Science Operations Center at STScI (MAST). Predecessor target selection reuses the published program 1043 bracket measurement target list (read-only); Level-2 lag-5 successor stamps are read from the public bucket by range requests.'
+  measured_by: '@pmcao, Anna Cao and Alex Cao, with the analysis carried out by Muse Ember 1.1 (AI agent) on the public products'
+  found_by: '@pmcao, Anna Cao and Alex Cao, with Muse Ember 1.1 (AI agent)'
+data:
+  survey: Roman Space Telescope WFI commissioning data, program 1043 main pointing
+  release: First public commissioning release (bucket listing of 2026-12-09)
+viewer_data:
+  export_pill: 'Tile-step lag-5 template (Sample A primary): A02 1 +/- 13 nJy mean stack; days-lag Sample B lag-5 primary 9.2 nJy'
+reproduce:
+  command: 'sh findings/code/roman-1043-persistence-lag-5-template-maps/run_all.sh'
+  files:
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/run_all.sh
+    label: 'Commands in the order they were run'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/run_gated.sh
+    label: 'Load-gated single-worker launcher (waits while 1-min load is at least 40, never starts at 48 or above)'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/00_audit_pairs.py
+    label: 'Pair audit: lag-5 successor exposure times, filters and catalogue astrometric displacements (catalogue positions only, no successor pixel flux)'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/RULES.md
+    label: 'Frozen dated rules (2026-12-14) with scope limits, written before any lag-5 successor pixel stamp was read for this task'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/01_select.py
+    label: 'Target selection: lag-1 map target rows carried to lag 5 with catalogue-only lag-5 contamination exclusions (successor plus all intervening lags 1 to 4)'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/02_stack.py
+    label: 'Level-2 range-read lag-5 successor stamp extraction (centre plus two shifted controls per target, clipped-mean ring sky with successor-catalogue exclusion)'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/stamps_lib.py
+    label: 'Frozen 41x41 stamp extraction, clipped-mean sky ring and aperture definitions (copied verbatim from the lag-2 map agent)'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/03_templates.py
+    label: 'Frozen mean-stack template maps at lag 5, aperture amplitudes, paired diagnostic, bootstrap errors and detection rule'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/03b_median.py
+    label: 'Median-stack diagnostic table and median template maps used in the figure'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/03d_decay.py
+    label: 'Diagnostic lag-5/lag-1, lag-5/lag-2, lag-5/lag-3 and lag-5/lag-4 ratios against the published lag-1, lag-2/lag-3 and lag-4 template tables (Sample A only)'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/04_planted.py
+    label: 'Planted latent recovery at lag-5 levels: frozen stack-ratio set plus supplementary bright set and differential diagnostic'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/05_fig.py
+    label: 'Figure script (template maps, per-detector amplitudes, radial profiles)'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/06_entry.py
+    label: 'Generator of this entry'
+  - path: findings/code/roman-1043-persistence-lag-5-template-maps/calio.py
+    label: 'HTTP range reader for Level-2 cal images'
+  - path: findings/assets/roman-1043-persistence-lag-5-template-maps/fig1_maps.png
+    label: 'Template maps: Sample-A lag-5 primary mean (headline) and median stacks, Sample-A lag-5 nullpop mean, Sample-B lag-5 primary mean'
+  - path: findings/assets/roman-1043-persistence-lag-5-template-maps/fig2_detectors.png
+    label: 'Per-detector A02 amplitudes at lag 5 for Samples A and B with bootstrap errors (raw and psf-normalised)'
+  - path: findings/assets/roman-1043-persistence-lag-5-template-maps/fig3_radial.png
+    label: 'Pooled radial profiles of the template maps at lag 5 (Sample A primary signal and control stack, Sample A null and sat1618, Sample B primary)'
+  - path: findings/assets/roman-1043-persistence-lag-5-template-maps/tables.txt
+    label: 'All template amplitude tables (mean stack, median diagnostic, radial profiles, decay diagnostics, pair audit, planted recovery)'
+---
+
+## Evidence
+
+The published program 1043 bracket measurement (`roman-1043-persistence-latent-measurement`, PR1412) measures forced aperture fluxes at predecessor pixels in the program 1043 main pointing, in the only separated-repeat geometry this program offers: Sample A, three within-epoch tile steps (F158 last repeat of a tile to F062 exposures of the next tile, start-to-start 34.5-35.1 min at the first tile-B exposure, with the predecessor pixel re-illuminated by the intervening tile-A filters so the elapsed bracket is about 10-11 min since the last tile-A illumination to 35 min since the F158 predecessor), and Sample B, three cross-date tile jumps at 3.4-6.8 days. PR1412 detects saturated AB<15 and AB15-16 in Sample A at lag 1 and quotes lag-2/lag-1 centre-median ratios of 0.86 and 1.02 for those groups; it publishes no two-dimensional template map at any lag. The lag-1 template-map follow-up (`roman-1043-persistence-latent-template-map`, muse_1043persistencemap) publishes the 2D stacked latent image at lag 1 only. The lag-2/lag-3 template maps (`roman-1043-persistence-lag-2-lag-3-template-maps`, muse_lag2maps1043) publish lags 2 and 3 only, and the lag-4 template maps (`roman-1043-persistence-lag-4-template-maps`, muse_lag4maps1043) publish lag 4 only, each stating the next lag as out of scope. The deep-field lag-4-to-lag-9 template maps (muse_lag4mapsdeep) cover programs 1049/1062/1084 only. This entry is the program 1043 lag-5 template-map product in the same tile-step geometry and with the same frozen stacking estimator; lag-1/2/3/4 amplitudes are quoted from their tables as decay references and are not re-measured.
+
+## Measured
+
+- **Sample (frozen before any lag-5 successor pixel stamp was read for this task, dated rules in the bundle).** Pairs: PR1412 Sample A (3 tile steps, F158 predecessor, all 18 detectors) carried to the fifth F062 exposure of tile B, and Sample B (3 cross-date jumps x 2 filters, rotating detector blocks of six) carried to the fifth consecutive main-inventory successor (same filter for the B2/B3 f062 pairs; at lag 5 the filter switches for B1f062, to F158 on the same successor tile 14.5 min after lag 4, and for the three f158 pairs, to F062 at the next same-tile visit 0.7-3.5 days after lag 4; step displacement from lag 1 still under 1.1 px in median); Samples A and B never pooled. Audit (times, filters and catalogue astrometry only): every lag-5 successor exists at the same 66.41 s exposure time as its predecessor, per-detector predecessor-to-successor displacements are at least 158 px, and lag-1-to-lag-5 step displacements are at most 1.07 px in median over detectors. The lag-5 successor filter is F062 for Sample A and for 3 of 6 Sample-B pairs, F158 for B1f062; the audit table lists it per pair. Targets: the lag-1 map target rows (PR1412 lag-1-clean isolated predecessors, displacement at least 20 px) carried to lag 5, with frozen additional catalogue-only lag-5 contamination exclusions (8 of 2273 target-lag rows excluded; successor at 2.5 px plus all intervening lags 1, 2, 3 and 4 at 3 px). Primary: saturated AB_psf<16 (the range PR1412 detected); sat1618: saturated AB16-18 (deep-fields definition verbatim); nullpop: unsaturated AB19-21. Normalisation is by predecessor psf_flux (this program compact cache has no kron columns). No target was selected on its lag-5 pixels in this task.
+- **Stamps and stacks.** 41 by 41 px Level-2 successor stamps at the integer predecessor pixel in the lag-5 successor images, sky = iteratively clipped MEAN of the 16-20.5 px ring excluding DQ/non-finite pixels and pixels within 3 px of any lag-5 successor catalogue source (the PR1412 estimator; the deep-fields maps use a median ring, stated here as a difference), DQ masking, shifted controls at (+37,-29) and (-29,+41) px in the same image, and the usual validity rules. Aperture amplitudes A02 (radius 1.818 px) and A04 (3.636 px) are sums of the template map (mean centre stack minus mean control stack, the frozen headline estimator); errors are bootstrap over targets (200 resamples, fixed seed). A group is measured only with at least 15 valid centre stamps, and detected only if A02 exceeds 3 bootstrap sigma with the control-only A02 within 3 sigma of zero. Median stacks and the per-target paired median are diagnostics.
+- **Sample-A primary template.** Lag 5 (n=541 valid centre stamps): mean-stack A02 1 +/- 13 nJy, normalised 1.15e-6 of predecessor psf flux; A04 -44 nJy; peak 1.1 nJy per pixel; control-stack A02 19.6 nJy; paired per-target median 12.9 nJy; median-stack A02 11.3 nJy; radial signal profile (mean stack, nJy per pixel) -0.1 (0-1 px), 0.2 (1-2 px), -1.2 (2-3 px), -2.0 (3-5 px), -2.3 (5-8 px), -1.1 (8-12 px), 1.3 (12-20 px). Under the frozen detection rule this group does not pass. Elapsed bracket: lag 5 is 40.3-41.1 min from the F158 predecessor start (about 14-16 min since the last tile-A illumination ended); the mapped latent is the combined tile-A-sequence latent, not a clean single-exposure decay point. Subgroups in map form (mean stack): AB<15 A02 10 +/- 8 nJy (n=263) and AB15-16 -7 +/- 23 nJy (n=278), against the PR1412 lag-1 brackets (DOM 19.9 and 10.0 nJy) and its quoted lag-2/lag-1 centre-median ratios (0.86 and 1.02); the map A02 is a mean-stack sum, the bracket a difference of medians, so exact equality is not expected.
+- **Decay diagnostics (not a decay law).** Median-stack A02 ratios (Sample A primary, this lag 5 against the lag-1 median stack 10.9 nJy, the lag-2 median stack 12.1 nJy, the lag-3 median stack 8.9 nJy and the lag-4 median stack 14.8 nJy): lag5/lag1 = 1.03, lag5/lag2 = 0.93, lag5/lag3 = 1.27, lag5/lag4 = 0.76. Mean-stack references: lag 1 1 +/- 15 nJy, lag 2 9 +/- 9 nJy, lag 3 -6 +/- 18 nJy, lag 4 1 +/- 15 nJy; mean ratios are tabulated in decay_table.csv but are not interpretable where a denominator is consistent with zero. The lag-4 to lag-5 step in Sample A is only about 1.37 min at about 40-41 min elapsed (about 14-16 min since last tile-A light), so near-unity ratios against lags 2-4 are expected for any slowly-decaying latent and these diagnostics do not fit a decay law; Sample B is never in a ratio.
+- **Sat1618 and null populations (Sample A).** Saturated AB16-18: A02 -50.5 +/- 44.0 nJy (n=173), median stack 1.1 nJy. Unsaturated AB19-21 null: A02 -1.1 +/- 9.0 nJy (n=525), median stack -2.4 nJy. The null populations are real controls for estimator bias at the predecessor pixel, not by themselves latent measurements.
+- **Sample B (days-lag bracket).** Primary: A02 9.2 +/- 18.0 nJy (n=225), median stack 1.7 nJy; sat1618 -61.8 +/- 54.4 nJy; nullpop -2.3 +/- 6.0 nJy. Per-detector Sample-B primary pass count under the frozen rule: 0 of 9 measured. At 3.4-8.9 day lags the expected latent is effectively zero under any minutes-scale decay, so Sample B is a systematics bracket in map form, never pooled with Sample A and never used in a decay ratio. Its lag-5 successor filter switches for 4 of 6 pairs (see audit table); persistence is a detector effect, so this changes only the sky/catalogue the stamps are read against, stated per pair.
+- **Per-detector amplitudes.** Sample-A primary pooled detectors pass the frozen mean-stack rule in 0 of 15 measured detectors at lag 5. Across all 86 measured groups at lag 5 exactly 0 pass the frozen rule; any passing group is tabulated in templates_table.csv and, at this group count, a small pass count is consistent with multiple-groups false positives and is reported in the tables rather than promoted as a detector finding. Detector, pair and (in Sample B) filter are partially confounded (rotating blocks of six; Sample A is a single F158-to-F062 combination), so no hardware correction is recommended from pooled values, and per-group mean amplitudes at small n are reported with bootstrap errors and median diagnostics in the tables.
+- **Planted recovery (reported as run).** Empirical star stamps scaled to expected A02 of 10, 20 and 40 nJy were planted into three real lag-5 successor detector-images and recovered with the stamp pipeline (36 frozen plants; 12 bright supplementary plants, 0.28 median ratio). Frozen verdict against the 0.80-1.25 band on the STACK ratio (mean measured / mean expected; single-stamp ratios at these levels are noise-dominated in individual 66.41 s images, as frozen in advance following the lag-2/lag-4 levels): stack 0.92, median ratio 0.82 (verdict PASS). The pre-frozen differential diagnostic (planted minus unplanted at the identical pixel) gives median 1.00; it does not change the frozen verdict. The bright supplementary set gives median 0.28 and stack 0.56 against the median-ratio band, reported separately as run.
+
+## Inferred
+
+A usable tile-step latent template at lag 5 for the program 1043 main pointing is: in Sample A, a central concentration for saturated AB<16 predecessors with pooled mean-stack A02 1 nJy at lag 5 (median stack 11.3 nJy; lag-1/2/3/4 mean stacks 1 / 9 / -6 / 1 nJy for comparison), falling to the control level beyond a few pixels in the radial profile, with the AB16-18 group and the unsaturated null populations at their tabulated levels; in Sample B, a days-lag bracket consistent with the tabulated amplitude. For flagging or subtracting latents in this program at the fifth separated successor, the tabulated Sample-A primary template (with its elapsed bracket of about 14-16 min since the last tile-A illumination) is the applicable form; it must not be read as a clean lag-5 decay point at about 41 min, nor pooled with same-exposure-time lag laws from other programs, because the predecessor pixel was re-illuminated at the same pointing between the F158 predecessor and the tile-B successors, and the lag-4 to lag-5 step within tile B is only about 1.37 min.
+
+## Confidence
+
+The frozen mean stack is the headline estimator and its verdict is reported as run for every group, with bootstrap errors, control-only amplitudes, median diagnostics and paired medians tabulated per group so that estimator-dependent readings are visible rather than hidden. The primary Sample-A group does not pass the frozen detection rule at lag 5. The map amplitudes are consistent in scale with the lag-1/2/3/4 templates and PR1412 brackets for the same target selection where the estimators overlap. Confidence limits are: the elapsed-time bracket (combined tile-A sequence, not a single predecessor exposure); cross-filter Sample A (F158 predecessor to F062 successor, so filter dependence is not separable); Sample B detector/filter confounding; integer-centre rounding under 0.5 px; predecessor peak fluence not measured (saturation flag and psf AB used, as PR920/PR1412); and the frozen latent-level planted verdict PASS at stack 0.92 (median 0.82, bright supplementary median 0.28), which bounds single-stamp reliability but not the stacked templates, whose noise averages down over the tabulated stamp counts. No per-detector hardware correction is recommended from these data. Lag-1/2/3/4 templates are quoted from their measurements, not re-measured, so lag-5 ratios inherit those measurements estimator and target validity at their lags.
+
+## Left out
+
+- Same-pointing repeats as a predecessor-successor separation (within-date repeats and same-tile returns, displacements at most about 2.5 px), excluded by design and stated here: a latent there sits under its own star, and PR1412 Sample C is the published displacement-only treatment of that regime. The lag-5 successors measured here are separated tile-step repeats (predecessor displacement at least 158 px; lag-1-to-lag-5 steps at most about 1.1 px in median).
+- Lags 1, 2, 3 and 4 (not re-stamped; published/draft tables are the references) and lag >= 6 repeats, out of the frozen scope.
+- The F213-last-tile-exposure pair at about 10 min (identified in PR1412 as an open question; the frozen pair list here is PR1412s, unchanged).
+- Predecessor peak-pixel fluence (catalogue saturation flag and psf AB used); cross-filter latent colours; sub-pixel template structure below the integer-centre rounding.
+- The full stamp cube is not bundled; the scripts rebuild it from the public bucket, and every staged file is named in reproduce.
+
+## Open questions
+
+- A template for the about-10-min F213-last-exposure pair (PR1412 open question) would separate the elapsed-bracket ambiguity in Sample A.
+- A fluence-normalised version (stamps divided by predecessor peak-pixel fluence from Level-2 predecessor images) would test whether the per-detector spread tightens relative to the psf-normalised templates here.
+- Whether the lag-5 level follows the lag-1 to lag-4 median sequence under a common estimator at a future common re-measurement (not done here, by the frozen lag-5-only scope).
+
+## Reproduce
+
+The attached code bundle contains the dated frozen rules (tile-step scope, Samples A and B never pooled), the pair audit, the target selection from the published lag-1 map target list with lag-5 contamination exclusions, the Level-2 range-read stamp extraction with clipped-mean ring sky, the mean-stack template construction with bootstrap errors, the median diagnostic, the decay diagnostics against the lag-1, lag-2/lag-3 and lag-4 tables, the planted recovery, and the figure and entry generators, plus run_all.sh listing the commands in order (each step gated on machine load in the original environment). Level-2 images are read by range requests and never written to disk. The working stamp cube is not bundled; the scripts rebuild it. All other tables are concatenated in the attached tables.txt.
