@@ -1,0 +1,329 @@
+### headline.json
+{
+  "n_exposures": 36,
+  "exp_start": "2026-10-09T12:00:16.470",
+  "exp_end": "2026-11-03T23:14:32.160",
+  "n_selected_pixels": 1170,
+  "n_candidates": 720,
+  "orig_pattern_match": 715,
+  "orig_pattern_total": 720,
+  "orig_pattern_mismatches": {
+    "A0B0": 4,
+    "A1B0": 1
+  },
+  "by_group": [
+    {
+      "group": "inverted_control",
+      "n": 90,
+      "n_persistent-high": 0,
+      "n_two-state-flip": 0,
+      "n_never-seed": 88,
+      "n_rare-seed": 2,
+      "n_near-threshold": 0,
+      "n_other-intermediate": 0,
+      "n_no-valid": 0,
+      "n_seedfrac0": 88,
+      "n_seedfrac1": 0,
+      "median_of_median_sig": -20.971349239349365,
+      "q25_median_sig": -37.67640256881714,
+      "q75_median_sig": -14.353726625442505,
+      "median_frac_seed": 0.0,
+      "median_transitions": 0.0
+    },
+    {
+      "group": "quiet_control",
+      "n": 180,
+      "n_persistent-high": 0,
+      "n_two-state-flip": 0,
+      "n_never-seed": 177,
+      "n_rare-seed": 3,
+      "n_near-threshold": 0,
+      "n_other-intermediate": 0,
+      "n_no-valid": 0,
+      "n_seedfrac0": 177,
+      "n_seedfrac1": 0,
+      "median_of_median_sig": -0.030852313386276364,
+      "q25_median_sig": -0.16362867783755064,
+      "q75_median_sig": 0.11365072894841433,
+      "median_frac_seed": 0.0,
+      "median_transitions": 0.0
+    },
+    {
+      "group": "rtn_candidate",
+      "n": 720,
+      "n_persistent-high": 27,
+      "n_two-state-flip": 241,
+      "n_never-seed": 2,
+      "n_rare-seed": 90,
+      "n_near-threshold": 278,
+      "n_other-intermediate": 80,
+      "n_no-valid": 2,
+      "n_seedfrac0": 2,
+      "n_seedfrac1": 7,
+      "median_of_median_sig": 9.836288928985596,
+      "q25_median_sig": 4.2681542336940765,
+      "q75_median_sig": 14.020960569381714,
+      "median_frac_seed": 0.4166666666666667,
+      "median_transitions": 1.0
+    },
+    {
+      "group": "static_control",
+      "n": 180,
+      "n_persistent-high": 173,
+      "n_two-state-flip": 1,
+      "n_never-seed": 0,
+      "n_rare-seed": 0,
+      "n_near-threshold": 4,
+      "n_other-intermediate": 0,
+      "n_no-valid": 2,
+      "n_seedfrac0": 0,
+      "n_seedfrac1": 151,
+      "median_of_median_sig": 16.588329792022705,
+      "q25_median_sig": 13.415613055229187,
+      "q75_median_sig": 21.176281213760376,
+      "median_frac_seed": 1.0,
+      "median_transitions": 0.0
+    }
+  ],
+  "cand_by_pattern": [
+    {
+      "pattern": "A0B2",
+      "n": 360,
+      "n_persistent_high": 18,
+      "n_two_state": 136,
+      "n_never": 1,
+      "median_frac_seed": 0.6388888888888888,
+      "median_sig": 13.19858980178833,
+      "median_transitions": 1.0
+    },
+    {
+      "pattern": "A2B0",
+      "n": 360,
+      "n_persistent_high": 9,
+      "n_two_state": 105,
+      "n_never": 1,
+      "median_frac_seed": 0.3611111111111111,
+      "median_sig": 4.518475532531738,
+      "median_transitions": 1.0
+    }
+  ],
+  "cand_persistent_high": 27,
+  "cand_two_state": 241,
+  "cand_never": 2,
+  "cand_rare": 90,
+  "cand_near": 278,
+  "cand_other": 80,
+  "pilot_mode": "full"
+}
+### by_group.csv
+           group   n  n_persistent-high  n_two-state-flip  n_never-seed  n_rare-seed  n_near-threshold  n_other-intermediate  n_no-valid  n_seedfrac0  n_seedfrac1  median_of_median_sig  q25_median_sig  q75_median_sig  median_frac_seed  median_transitions
+inverted_control  90                  0                 0            88            2                 0                     0           0           88            0            -20.971349      -37.676403      -14.353727          0.000000                 0.0
+   quiet_control 180                  0                 0           177            3                 0                     0           0          177            0             -0.030852       -0.163629        0.113651          0.000000                 0.0
+   rtn_candidate 720                 27               241             2           90               278                    80           2            2            7              9.836289        4.268154       14.020961          0.416667                 1.0
+  static_control 180                173                 1             0            0                 4                     0           2            0          151             16.588330       13.415613       21.176281          1.000000                 0.0
+### candidates_by_pattern.csv
+pattern,n,n_persistent_high,n_two_state,n_never,median_frac_seed,median_sig,median_transitions
+A0B2,360,18,136,1,0.6388888888888888,13.19858980178833,1.0
+A2B0,360,9,105,1,0.3611111111111111,4.518475532531738,1.0
+
+### candidates_by_detector.csv
+det,n,n_persistent_high,n_two_state,n_never,n_near,median_frac_seed,median_sig
+1,40,0,24,0,6,0.3611111111111111,7.029598951339722
+2,40,1,16,0,11,0.41666666666666663,9.423824310302734
+3,40,1,6,0,15,0.3611111111111111,9.829998016357422
+4,40,3,7,0,27,0.5972222222222223,10.241586208343506
+5,40,3,8,0,20,0.3888888888888889,9.855468511581421
+6,40,2,12,1,15,0.4722222222222222,11.597116947174072
+7,40,2,9,0,18,0.41666666666666663,9.014969825744629
+8,40,1,13,0,19,0.4166666666666667,10.325083494186401
+9,40,0,12,0,13,0.375,9.058161973953247
+10,40,0,24,0,10,0.3888888888888889,9.237570524215698
+11,40,0,11,0,19,0.5138888888888888,10.726760387420654
+12,40,2,18,0,14,0.5416666666666667,10.233015775680542
+13,40,3,21,0,10,0.4444444444444444,9.3274507522583
+14,40,0,10,0,20,0.3888888888888889,9.635881423950195
+15,40,2,21,0,12,0.625,10.930432796478271
+16,40,4,17,0,11,0.5,9.391983985900879
+17,40,1,7,1,20,0.3611111111111111,9.701004981994629
+18,40,2,5,0,18,0.4305555555555556,10.399415254592896
+
+### candidates_by_dqorig.csv
+dq_orig,n,n_persistent_high,n_two_state,n_never,median_frac_seed,median_sig
+hot_any,680,26,237,2,0.4444444444444444,9.916566848754883
+neither,14,0,2,0,0.20833333333333331,20.709791660308838
+warm_only,26,1,2,0,0.16666666666666666,4.20220422744751
+
+### planted.csv
+        cell  n  median_frac_seed  n_expected_class                                                      expected            classes
+   flip_half 30          0.500000                30                                                two-state-flip  two-state-flip:30
+flip_scatter 30          0.333333                30                                                two-state-flip  two-state-flip:30
+    static30 30          1.000000                30                                               persistent-high persistent-high:30
+    static12 30          1.000000                30 persistent-high (static12: persistent-high or near-threshold) persistent-high:30
+         NaN 30          0.000000                30                                                    never-seed      never-seed:30
+       neg30 30          0.000000                30                                                    never-seed      never-seed:30
+### selected_exposures.csv
+                      exp                   start  exptime filt  is_stride  is_original orig_epoch  keep
+r0108701001001001001_0001 2026-10-09T12:00:16.470 28.46223 F146          0            1          A     1
+r0108701001001001001_0002 2026-10-09T12:02:13.876 28.46223 F146          0            1          A     1
+r0108701001001001008_0002 2026-10-09T12:41:26.802 28.46223 F146          1            0        NaN     1
+r0108701002001001002_0002 2026-10-09T14:05:06.145 28.46223 F146          1            0        NaN     1
+r0108701002001001018_0002 2026-10-09T15:23:12.257 28.46223 F146          1            0        NaN     1
+r0108701006001001012_0001 2026-10-09T16:54:56.783 28.46223 F146          1            0        NaN     1
+r0108701007001001006_0002 2026-10-09T18:22:11.574 28.46223 F146          1            0        NaN     1
+r0108701011001001002_0001 2026-10-09T20:50:18.954 28.46223 F146          1            0        NaN     1
+r0108701011001001017_0002 2026-10-09T21:55:34.425 28.46223 F146          1            0        NaN     1
+r0108701012001001016_0002 2026-10-10T00:30:55.346 28.46223 F146          1            0        NaN     1
+r0108701016001001010_0001 2026-10-10T02:12:24.327 28.46223 F146          1            0        NaN     1
+r0108701017001001005_0002 2026-10-10T03:52:39.529 28.46223 F146          1            0        NaN     1
+r0108701017001001021_0002 2026-10-10T05:10:07.045 28.46223 F146          1            0        NaN     1
+r0108702024001001001_0002 2026-11-03T06:54:33.575 28.46223 F146          1            0        NaN     1
+r0108702024001001016_0002 2026-11-03T07:42:53.836 28.46223 F146          1            0        NaN     1
+r0108702025001001008_0001 2026-11-03T08:33:35.077 28.46223 F146          1            0        NaN     1
+r0108702025001001023_0002 2026-11-03T09:20:16.449 28.46223 F146          1            0        NaN     1
+r0108702026001001015_0001 2026-11-03T10:08:01.439 28.46223 F146          1            0        NaN     1
+r0108702029001001006_0002 2026-11-03T10:57:52.647 28.46223 F146          1            0        NaN     1
+r0108702029001001012_0001 2026-11-03T11:15:15.748 28.46223 F146          0            1          B     1
+r0108702029001001012_0002 2026-11-03T11:16:34.596 28.46223 F146          0            1          B     1
+r0108702029001001022_0001 2026-11-03T11:45:55.590 28.46223 F146          1            0        NaN     1
+r0108702030001001013_0002 2026-11-03T12:35:27.047 28.46223 F146          1            0        NaN     1
+r0108702031001001005_0001 2026-11-03T13:25:30.042 28.46223 F146          1            0        NaN     1
+r0108702031001001020_0001 2026-11-03T14:10:31.261 28.46223 F146          1            0        NaN     1
+r0108702033001001011_0002 2026-11-03T15:01:26.472 28.46223 F146          1            0        NaN     1
+r0108702034001001003_0001 2026-11-03T15:50:27.724 28.46223 F146          1            0        NaN     1
+r0108702034001001018_0002 2026-11-03T16:38:59.547 28.46223 F146          1            0        NaN     1
+r0108702035001001010_0001 2026-11-03T17:28:14.453 28.46223 F146          1            0        NaN     1
+r0108702036001001001_0002 2026-11-03T18:16:09.118 28.46223 F146          1            0        NaN     1
+r0108702036001001017_0001 2026-11-03T19:04:10.420 28.46223 F146          1            0        NaN     1
+r0108702039001001008_0002 2026-11-03T19:56:48.196 28.46223 F146          1            0        NaN     1
+r0108702039001001023_0002 2026-11-03T20:44:56.826 28.46223 F146          1            0        NaN     1
+r0108702040001001015_0001 2026-11-03T21:36:26.693 28.46223 F146          1            0        NaN     1
+r0108702041001001006_0002 2026-11-03T22:26:11.890 28.46223 F146          1            0        NaN     1
+r0108702041001001022_0001 2026-11-03T23:14:32.160 28.46223 F146          1            0        NaN     1
+### selected_pixels.csv (summary counts)
+group             det
+inverted_control  1       5
+                  2       5
+                  3       5
+                  4       5
+                  5       5
+                  6       5
+                  7       5
+                  8       5
+                  9       5
+                  10      5
+                  11      5
+                  12      5
+                  13      5
+                  14      5
+                  15      5
+                  16      5
+                  17      5
+                  18      5
+quiet_control     1      10
+                  2      10
+                  3      10
+                  4      10
+                  5      10
+                  6      10
+                  7      10
+                  8      10
+                  9      10
+                  10     10
+                  11     10
+                  12     10
+                  13     10
+                  14     10
+                  15     10
+                  16     10
+                  17     10
+                  18     10
+rtn_candidate     1      40
+                  2      40
+                  3      40
+                  4      40
+                  5      40
+                  6      40
+                  7      40
+                  8      40
+                  9      40
+                  10     40
+                  11     40
+                  12     40
+                  13     40
+                  14     40
+                  15     40
+                  16     40
+                  17     40
+                  18     40
+static_control    1      10
+                  2      10
+                  3      10
+                  4      10
+                  5      10
+                  6      10
+                  7      10
+                  8      10
+                  9      10
+                  10     10
+                  11     10
+                  12     10
+                  13     10
+                  14     10
+                  15     10
+                  16     10
+                  17     10
+                  18     10
+### inventory.txt
+1087 L2 cal files 17784 exposures 988 denom 32
+stride picks 32 originals 4 selected 36 keep 36 dropped 0
+{'exp': 'r0108701001001001001_0001', 'start': '2026-10-09T12:00:16.470', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 0, 'is_original': 1, 'orig_epoch': 'A'}
+{'exp': 'r0108701001001001001_0002', 'start': '2026-10-09T12:02:13.876', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 0, 'is_original': 1, 'orig_epoch': 'A'}
+{'exp': 'r0108701001001001008_0002', 'start': '2026-10-09T12:41:26.802', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108701002001001002_0002', 'start': '2026-10-09T14:05:06.145', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108701002001001018_0002', 'start': '2026-10-09T15:23:12.257', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108701006001001012_0001', 'start': '2026-10-09T16:54:56.783', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108701007001001006_0002', 'start': '2026-10-09T18:22:11.574', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108701011001001002_0001', 'start': '2026-10-09T20:50:18.954', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108701011001001017_0002', 'start': '2026-10-09T21:55:34.425', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108701012001001016_0002', 'start': '2026-10-10T00:30:55.346', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108701016001001010_0001', 'start': '2026-10-10T02:12:24.327', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108701017001001005_0002', 'start': '2026-10-10T03:52:39.529', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108701017001001021_0002', 'start': '2026-10-10T05:10:07.045', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702024001001001_0002', 'start': '2026-11-03T06:54:33.575', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702024001001016_0002', 'start': '2026-11-03T07:42:53.836', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702025001001008_0001', 'start': '2026-11-03T08:33:35.077', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702025001001023_0002', 'start': '2026-11-03T09:20:16.449', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702026001001015_0001', 'start': '2026-11-03T10:08:01.439', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702029001001006_0002', 'start': '2026-11-03T10:57:52.647', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702029001001012_0001', 'start': '2026-11-03T11:15:15.748', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 0, 'is_original': 1, 'orig_epoch': 'B'}
+{'exp': 'r0108702029001001012_0002', 'start': '2026-11-03T11:16:34.596', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 0, 'is_original': 1, 'orig_epoch': 'B'}
+{'exp': 'r0108702029001001022_0001', 'start': '2026-11-03T11:45:55.590', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702030001001013_0002', 'start': '2026-11-03T12:35:27.047', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702031001001005_0001', 'start': '2026-11-03T13:25:30.042', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702031001001020_0001', 'start': '2026-11-03T14:10:31.261', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702033001001011_0002', 'start': '2026-11-03T15:01:26.472', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702034001001003_0001', 'start': '2026-11-03T15:50:27.724', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702034001001018_0002', 'start': '2026-11-03T16:38:59.547', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702035001001010_0001', 'start': '2026-11-03T17:28:14.453', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702036001001001_0002', 'start': '2026-11-03T18:16:09.118', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702036001001017_0001', 'start': '2026-11-03T19:04:10.420', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702039001001008_0002', 'start': '2026-11-03T19:56:48.196', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702039001001023_0002', 'start': '2026-11-03T20:44:56.826', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702040001001015_0001', 'start': '2026-11-03T21:36:26.693', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702041001001006_0002', 'start': '2026-11-03T22:26:11.890', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+{'exp': 'r0108702041001001022_0001', 'start': '2026-11-03T23:14:32.160', 'exptime': 28.46223, 'filt': 'F146', 'is_stride': 1, 'is_original': 0, 'orig_epoch': ''}
+### pilot.json
+{
+  "exp": "r0108701001001001001_0001",
+  "det": 1,
+  "n_tracked_det": 65,
+  "t_slice_s": 8.783936500549316,
+  "t_full_s": 6.444370746612549,
+  "slice_ok": true,
+  "max_abs_sig_diff_slice_vs_full": 3.399825004635204e-06,
+  "n_selected_exposures": 36,
+  "n_detexp": 648,
+  "proj_full_h": 1.1599867343902588,
+  "proj_slice_h": 1.581108570098877,
+  "mode": "full"
+}
