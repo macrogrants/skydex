@@ -1,0 +1,228 @@
+### 02_match.log.txt
+runtime 2026-12-14T16:09:50+00:00 UTC
+unit sanity known pair sep=788.0 arcsec (expect ~788)
+qso_candidates tileunion unique n=643
+DQ50=441 DQ90=377 DQ90Z=303 DQ90-NOZ=74 cone<=1.3=643/643
+apclass_dq90_byid_all.csv n=377
+galcand_dq90_byid_all.csv n=0
+variagn_dq90_byid_all.csv n=319
+DQ90 tiers: AP-AGREE=377 AP-DISAGREE-STAR=0 AP-OTHER=0 AP-MISSING=0 AP-NOT-CHECKED=0 GAL-PRESENT(DQ90)=0 VARIAGN-PRESENT(DQ90)=319
+DQ90 PM: PM-XGAL=370 PM-MOVING=4 PM-MISSING=3 FG=0 ASTRO-BAD=0
+Roman master rows=1120645 epoch=2026.82
+Roman sample finite-m158 snr>=5 rows=654270 (pre-dedupe)
+Roman sample after 1as dedupe rows=394136
+PLANTED 0.3as recovered<=1as 20/20 (<=0.3as 0/20); shifted+60as recovered<=1as 4/20
+FUNNEL real: DQ90 matched<=1as=38; DQ90+AP-AGREE matched<=1as=38; +PM-XGAL matched<=1as=37; +ROMAN-POINT=7
+FUNNEL shift_dec60: DQ90 matched<=1as=3; DQ90+AP-AGREE matched<=1as=3; +PM-XGAL matched<=1as=3
+FUNNEL shift_ra60: DQ90 matched<=1as=7; DQ90+AP-AGREE matched<=1as=7; +PM-XGAL matched<=1as=7
+matched<=1as all-DSC=82 <=0.3as=75 ring1-2=2 many-to-one(2nd<=1as among <=2as)=0
+DQ90 matched<=1as=38 <=0.3as=38 ROMAN-POINT(DQ90)=7
+dedupe scan NOT CHECKED ned_results.csv EmptyDataError('No columns to parse from file')
+dedupe runtime scan: spec_headline_files=['headline_candidates_ranked.csv:214', 'known_verdicts.csv:100'] ids=214 spec_any ids=18435 xp_any ids=0 qsolmc_unk ids=0
+pool_pre (all gates excl disposition/Skydex incl spec-headline guard)=3 (pre-guard=7)
+DQ90 matched overlaps: spec_any=38 spec_headline=30 1061xp=0 qsolmc_unk=0
+pool_pre rows=3 top60_coned=3
+
+### known_log.txt
+SIMBAD/NED cones for headline pool top60 n=3 (pool_pre n=3); 2026-12-14T16:09:56+00:00 UTC
+SIMBAD canary Sirius: PASS via https://simbad.harvard.edu/simbad/sim-tap/sync rows=47 err=
+NED canary ULAS field: FAIL via None rows=None err=HTTP 502 head='<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>502 Proxy Error</title>\n</head><body>\n<h1>Proxy Error</h1>\n<p>The proxy server received a'
+4735786006069956864 disp=SIMBAD-CLEAN-NED-NOT-CHECKED SIMBAD[no match within 10as] NED[NOT CHECKED (canary failed)]
+4735675367712348544 disp=SIMBAD-CLEAN-NED-NOT-CHECKED SIMBAD[no match within 10as] NED[NOT CHECKED (canary failed)]
+4735767554890346880 disp=SIMBAD-CLEAN-NED-NOT-CHECKED SIMBAD[no match within 10as] NED[NOT CHECKED (canary failed)]
+Skydex csv match rc=0 head=skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z
+3 query position(s), radius 5.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+
+Skydex matches rows=0 (no output file written by match.py; rc=0 stdout above)
+Skydex matches rows=0 cols=['query']
+Skydex idcol=query hits n=0 []
+Skydex --program 1061 rc=0 chars=4884 head=skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z | roman_program                                                         finding_id                                           kind                                                                             name |          1061                                                        boscon-wd01                          white-dwarf-candidate                                                                      BOSCON WD01 |          1061                                      roman-1061-abell3128-dropouts                 photometric-dropout-candidates                                   7 Roman 1061 (Abell 3128) Photometric Dropouts |          1061                                 roman-bcg-envelope-profiles-limits                
+UNKNOWN final n=0 (pool_pre=3 top60coned=3 skydex_hits_pool=0)
+dispositions top60:
+disposition
+SIMBAD-CLEAN-NED-NOT-CHECKED    3
+dispositions pool_pre:
+disposition
+SIMBAD-CLEAN-NED-NOT-CHECKED    3
+
+### raw/tap_log.txt
+[2026-12-14T14:09:44Z] canary_schema_tables OK n=130
+[2026-12-14T14:09:44Z] CANARY gaiadr4 tables n=130 gaia_source=True qso_candidates=True galaxy_candidates=True ap_class=True vari_agn=True
+[2026-12-14T14:09:55Z] canary_cols_qso_candidates OK n=59
+[2026-12-14T14:10:05Z] canary_cols_ap_class OK n=32
+[2026-12-14T14:10:25Z] canary_3c273_qso OK n=2
+[2026-12-14T14:10:25Z] CANARY 3C273 qso rows=2 probQ>=0.5 n=1
+[2026-12-14T14:10:34Z] canary_apclass_byid OK n=1
+[2026-12-14T14:10:34Z] CANARY ap_class by-id n=1 for 3700386905605055360
+[2026-12-14T14:10:34Z] tiles n=13 (r=0.42 step 0.6 grid, centres <=1.3deg)
+[2026-12-14T14:10:46Z] qso_t00_dx-1.2_dy+0.0 OK n=70
+[2026-12-14T14:10:57Z] qso_t01_dx-0.6_dy-0.6 OK n=89
+[2026-12-14T14:11:09Z] qso_t02_dx-0.6_dy+0.0 OK n=76
+[2026-12-14T14:11:26Z] qso_t03_dx-0.6_dy+0.6 OK n=53
+[2026-12-14T14:11:49Z] qso_t04_dx+0.0_dy-1.2 OK n=56
+[2026-12-14T14:12:03Z] qso_t05_dx+0.0_dy-0.6 OK n=86
+[2026-12-14T14:12:29Z] qso_t06_dx+0.0_dy+0.0 OK n=94
+[2026-12-14T14:12:47Z] qso_t07_dx+0.0_dy+0.6 OK n=73
+[2026-12-14T14:13:03Z] qso_t08_dx+0.0_dy+1.2 OK n=80
+[2026-12-14T14:13:16Z] qso_t09_dx+0.6_dy-0.6 OK n=67
+[2026-12-14T14:13:56Z] qso_t10_dx+0.6_dy+0.0 OK n=77
+[2026-12-14T14:14:22Z] qso_t11_dx+0.6_dy+0.6 OK n=63
+[2026-12-14T14:15:21Z] qso_t12_dx+1.2_dy+0.0 OK n=48
+[2026-12-14T14:15:21Z] tiles fails=[]
+[2026-12-14T14:15:21Z] tileunion clipped<=1.3deg unique n=643 tiles_ok=13/13
+[2026-12-14T14:15:21Z] DQ90 union from tiles n=377 (tier count; supporting by-id next)
+[2026-12-14T14:16:01Z] apclass_dq90_byid_00000 OK n=377
+[2026-12-14T14:16:01Z] apclass_dq90_byid byid fails=[]
+[2026-12-14T14:16:01Z] apclass_dq90_byid by-id union n=377 of 377 ids
+[2026-12-14T14:16:39Z] galcand_dq90_byid_00000 OK n=0
+[2026-12-14T14:16:39Z] galcand_dq90_byid byid fails=[]
+[2026-12-14T14:16:39Z] galcand_dq90_byid by-id ALL FAILED :: NOT CHECKED
+[2026-12-14T14:18:06Z] variagn_dq90_byid_00000 OK n=319
+[2026-12-14T14:18:06Z] variagn_dq90_byid byid fails=[]
+[2026-12-14T14:18:06Z] variagn_dq90_byid by-id union n=319 of 377 ids
+[2026-12-14T14:18:06Z] TAP DONE
+[2026-12-14T14:43:04Z] canary_schema_tables EXISTS reuse n=130
+[2026-12-14T14:43:04Z] CANARY gaiadr4 tables n=130 gaia_source=True qso_candidates=True galaxy_candidates=True ap_class=True vari_agn=True
+[2026-12-14T14:43:04Z] canary_cols_qso_candidates EXISTS reuse n=59
+[2026-12-14T14:43:04Z] canary_cols_ap_class EXISTS reuse n=32
+[2026-12-14T14:43:04Z] canary_3c273_qso EXISTS reuse n=2
+[2026-12-14T14:43:04Z] CANARY 3C273 qso rows=2 probQ>=0.5 n=1
+[2026-12-14T14:43:04Z] canary_apclass_byid EXISTS reuse n=1
+[2026-12-14T14:43:04Z] CANARY ap_class by-id n=1 for 3700386905605055360
+[2026-12-14T14:43:04Z] tiles n=13 (r=0.42 step 0.6 grid, centres <=1.3deg)
+[2026-12-14T14:43:04Z] qso_t00_dx-1.2_dy+0.0 EXISTS reuse n=70
+[2026-12-14T14:43:04Z] qso_t01_dx-0.6_dy-0.6 EXISTS reuse n=89
+[2026-12-14T14:43:04Z] qso_t02_dx-0.6_dy+0.0 EXISTS reuse n=76
+[2026-12-14T14:43:04Z] qso_t03_dx-0.6_dy+0.6 EXISTS reuse n=53
+[2026-12-14T14:43:04Z] qso_t04_dx+0.0_dy-1.2 EXISTS reuse n=56
+[2026-12-14T14:43:04Z] qso_t05_dx+0.0_dy-0.6 EXISTS reuse n=86
+[2026-12-14T14:43:04Z] qso_t06_dx+0.0_dy+0.0 EXISTS reuse n=94
+[2026-12-14T14:43:04Z] qso_t07_dx+0.0_dy+0.6 EXISTS reuse n=73
+[2026-12-14T14:43:04Z] qso_t08_dx+0.0_dy+1.2 EXISTS reuse n=80
+[2026-12-14T14:43:04Z] qso_t09_dx+0.6_dy-0.6 EXISTS reuse n=67
+[2026-12-14T14:43:04Z] qso_t10_dx+0.6_dy+0.0 EXISTS reuse n=77
+[2026-12-14T14:43:04Z] qso_t11_dx+0.6_dy+0.6 EXISTS reuse n=63
+[2026-12-14T14:43:04Z] qso_t12_dx+1.2_dy+0.0 EXISTS reuse n=48
+[2026-12-14T14:43:04Z] tiles fails=[]
+[2026-12-14T14:43:04Z] tileunion clipped<=1.3deg unique n=643 tiles_ok=13/13
+[2026-12-14T14:43:04Z] DQ90 union from tiles n=377 (tier count; supporting by-id next)
+[2026-12-14T14:43:04Z] apclass_dq90_byid_00000 EXISTS reuse n=377
+[2026-12-14T14:43:04Z] apclass_dq90_byid byid fails=[]
+[2026-12-14T14:43:04Z] apclass_dq90_byid by-id union n=377 of 377 ids
+[2026-12-14T14:43:04Z] galcand_dq90_byid_00000 EXISTS reuse n=0
+[2026-12-14T14:43:04Z] galcand_dq90_byid byid fails=[]
+[2026-12-14T14:43:04Z] galcand_dq90_byid by-id union n=0 of 377 ids (queries OK, zero rows returned)
+[2026-12-14T14:43:04Z] variagn_dq90_byid_00000 EXISTS reuse n=319
+[2026-12-14T14:43:04Z] variagn_dq90_byid byid fails=[]
+[2026-12-14T14:43:04Z] variagn_dq90_byid by-id union n=319 of 377 ids
+[2026-12-14T14:43:04Z] TAP DONE
+[2026-12-14T15:56:51Z] canary_schema_tables EXISTS reuse n=130
+[2026-12-14T15:56:51Z] CANARY gaiadr4 tables n=130 gaia_source=True qso_candidates=True galaxy_candidates=True ap_class=True vari_agn=True
+[2026-12-14T15:56:51Z] canary_cols_qso_candidates EXISTS reuse n=59
+[2026-12-14T15:56:51Z] canary_cols_ap_class EXISTS reuse n=32
+[2026-12-14T15:56:51Z] canary_3c273_qso EXISTS reuse n=2
+[2026-12-14T15:56:51Z] CANARY 3C273 qso rows=2 probQ>=0.5 n=1
+[2026-12-14T15:56:51Z] canary_apclass_byid EXISTS reuse n=1
+[2026-12-14T15:56:51Z] CANARY ap_class by-id n=1 for 3700386905605055360
+[2026-12-14T15:56:51Z] tiles n=13 (r=0.42 step 0.6 grid, centres <=1.3deg)
+[2026-12-14T15:56:51Z] qso_t00_dx-1.2_dy+0.0 EXISTS reuse n=70
+[2026-12-14T15:56:51Z] qso_t01_dx-0.6_dy-0.6 EXISTS reuse n=89
+[2026-12-14T15:56:51Z] qso_t02_dx-0.6_dy+0.0 EXISTS reuse n=76
+[2026-12-14T15:56:51Z] qso_t03_dx-0.6_dy+0.6 EXISTS reuse n=53
+[2026-12-14T15:56:51Z] qso_t04_dx+0.0_dy-1.2 EXISTS reuse n=56
+[2026-12-14T15:56:51Z] qso_t05_dx+0.0_dy-0.6 EXISTS reuse n=86
+[2026-12-14T15:56:51Z] qso_t06_dx+0.0_dy+0.0 EXISTS reuse n=94
+[2026-12-14T15:56:51Z] qso_t07_dx+0.0_dy+0.6 EXISTS reuse n=73
+[2026-12-14T15:56:51Z] qso_t08_dx+0.0_dy+1.2 EXISTS reuse n=80
+[2026-12-14T15:56:51Z] qso_t09_dx+0.6_dy-0.6 EXISTS reuse n=67
+[2026-12-14T15:56:51Z] qso_t10_dx+0.6_dy+0.0 EXISTS reuse n=77
+[2026-12-14T15:56:51Z] qso_t11_dx+0.6_dy+0.6 EXISTS reuse n=63
+[2026-12-14T15:56:51Z] qso_t12_dx+1.2_dy+0.0 EXISTS reuse n=48
+[2026-12-14T15:56:51Z] tiles fails=[]
+[2026-12-14T15:56:51Z] tileunion clipped<=1.3deg unique n=643 tiles_ok=13/13
+[2026-12-14T15:56:51Z] DQ90 union from tiles n=377 (tier count; supporting by-id next)
+[2026-12-14T15:56:51Z] apclass_dq90_byid_00000 EXISTS reuse n=377
+[2026-12-14T15:56:51Z] apclass_dq90_byid byid fails=[]
+[2026-12-14T15:56:51Z] apclass_dq90_byid by-id union n=377 of 377 ids
+[2026-12-14T15:56:51Z] galcand_dq90_byid_00000 EXISTS reuse n=0
+[2026-12-14T15:56:51Z] galcand_dq90_byid byid fails=[]
+[2026-12-14T15:56:51Z] galcand_dq90_byid by-id union n=0 of 377 ids (queries OK, zero rows returned)
+[2026-12-14T15:56:51Z] variagn_dq90_byid_00000 EXISTS reuse n=319
+[2026-12-14T15:56:51Z] variagn_dq90_byid byid fails=[]
+[2026-12-14T15:56:51Z] variagn_dq90_byid by-id union n=319 of 377 ids
+[2026-12-14T15:56:51Z] TAP DONE
+[2026-12-14T16:09:49Z] canary_schema_tables EXISTS reuse n=130
+[2026-12-14T16:09:49Z] CANARY gaiadr4 tables n=130 gaia_source=True qso_candidates=True galaxy_candidates=True ap_class=True vari_agn=True
+[2026-12-14T16:09:49Z] canary_cols_qso_candidates EXISTS reuse n=59
+[2026-12-14T16:09:49Z] canary_cols_ap_class EXISTS reuse n=32
+[2026-12-14T16:09:49Z] canary_3c273_qso EXISTS reuse n=2
+[2026-12-14T16:09:49Z] CANARY 3C273 qso rows=2 probQ>=0.5 n=1
+[2026-12-14T16:09:49Z] canary_apclass_byid EXISTS reuse n=1
+[2026-12-14T16:09:49Z] CANARY ap_class by-id n=1 for 3700386905605055360
+[2026-12-14T16:09:49Z] tiles n=13 (r=0.42 step 0.6 grid, centres <=1.3deg)
+[2026-12-14T16:09:49Z] qso_t00_dx-1.2_dy+0.0 EXISTS reuse n=70
+[2026-12-14T16:09:49Z] qso_t01_dx-0.6_dy-0.6 EXISTS reuse n=89
+[2026-12-14T16:09:49Z] qso_t02_dx-0.6_dy+0.0 EXISTS reuse n=76
+[2026-12-14T16:09:49Z] qso_t03_dx-0.6_dy+0.6 EXISTS reuse n=53
+[2026-12-14T16:09:49Z] qso_t04_dx+0.0_dy-1.2 EXISTS reuse n=56
+[2026-12-14T16:09:49Z] qso_t05_dx+0.0_dy-0.6 EXISTS reuse n=86
+[2026-12-14T16:09:49Z] qso_t06_dx+0.0_dy+0.0 EXISTS reuse n=94
+[2026-12-14T16:09:49Z] qso_t07_dx+0.0_dy+0.6 EXISTS reuse n=73
+[2026-12-14T16:09:49Z] qso_t08_dx+0.0_dy+1.2 EXISTS reuse n=80
+[2026-12-14T16:09:49Z] qso_t09_dx+0.6_dy-0.6 EXISTS reuse n=67
+[2026-12-14T16:09:49Z] qso_t10_dx+0.6_dy+0.0 EXISTS reuse n=77
+[2026-12-14T16:09:49Z] qso_t11_dx+0.6_dy+0.6 EXISTS reuse n=63
+[2026-12-14T16:09:49Z] qso_t12_dx+1.2_dy+0.0 EXISTS reuse n=48
+[2026-12-14T16:09:49Z] tiles fails=[]
+[2026-12-14T16:09:49Z] tileunion clipped<=1.3deg unique n=643 tiles_ok=13/13
+[2026-12-14T16:09:49Z] DQ90 union from tiles n=377 (tier count; supporting by-id next)
+[2026-12-14T16:09:49Z] apclass_dq90_byid_00000 EXISTS reuse n=377
+[2026-12-14T16:09:49Z] apclass_dq90_byid byid fails=[]
+[2026-12-14T16:09:49Z] apclass_dq90_byid by-id union n=377 of 377 ids
+[2026-12-14T16:09:49Z] galcand_dq90_byid_00000 EXISTS reuse n=0
+[2026-12-14T16:09:49Z] galcand_dq90_byid byid fails=[]
+[2026-12-14T16:09:49Z] galcand_dq90_byid by-id union n=0 of 377 ids (queries OK, zero rows returned)
+[2026-12-14T16:09:49Z] variagn_dq90_byid_00000 EXISTS reuse n=319
+[2026-12-14T16:09:49Z] variagn_dq90_byid byid fails=[]
+[2026-12-14T16:09:49Z] variagn_dq90_byid by-id union n=319 of 377 ids
+[2026-12-14T16:09:49Z] TAP DONE
+
+### unknowns_final.csv (rows=0 bytes=840)
+source_id,ra,dec,ra_prop,dec_prop,ref_epoch_used,cone_sep_deg,classprob_dsc_combmod_quasar,classprob_dsc_combmod_galaxy,classlabel_dsc_joint,redshift_qsoc,redshift_qsoc_prob,vari_agn_membership_score,qso_variability,non_qso_variability,ap_probQ,ap_probG,ap_probStar,ap_label,ap_tier,gal_present,variagn_present,DQ50,DQ90,DQ90Z,pmra,pmdec,pmra_error,pmdec_error,D_ZERO,pm_tier,parallax,parallax_over_error,FG,ruwe,ASTRO_BAD,phot_g_mean_mag,bp_rp,roman_ra,roman_dec,roman_sep,roman_sep2,matched_1,matched_03,ring_1_2,sep_shift_dec60,sep_shift_ra60,m158,m062,m213,c062_158,c158_213,snr158,fwhm_f158,ext_f158,growth158,many_to_one_candidate,roman_point,in_spec_headline,in_spec_any,in_1061xp,in_qsolmc_unk,pool_pre_gate,pool_pre,pool_rank,simbad,simbad_id,simbad_sep,simbad_type,ned,ned_id,ned_sep,ned_type,disposition,skydex_hit,skydex_detail
+
+### pool_with_disposition.csv (rows=3 bytes=3416)
+source_id,ra,dec,ra_prop,dec_prop,ref_epoch_used,cone_sep_deg,classprob_dsc_combmod_quasar,classprob_dsc_combmod_galaxy,classlabel_dsc_joint,redshift_qsoc,redshift_qsoc_prob,vari_agn_membership_score,qso_variability,non_qso_variability,ap_probQ,ap_probG,ap_probStar,ap_label,ap_tier,gal_present,variagn_present,DQ50,DQ90,DQ90Z,pmra,pmdec,pmra_error,pmdec_error,D_ZERO,pm_tier,parallax,parallax_over_error,FG,ruwe,ASTRO_BAD,phot_g_mean_mag,bp_rp,roman_ra,roman_dec,roman_sep,roman_sep2,matched_1,matched_03,ring_1_2,sep_shift_dec60,sep_shift_ra60,m158,m062,m213,c062_158,c158_213,snr158,fwhm_f158,ext_f158,growth158,many_to_one_candidate,roman_point,in_spec_headline,in_spec_any,in_1061xp,in_qsolmc_unk,pool_pre_gate,pool_pre,pool_rank,simbad,simbad_id,simbad_sep,simbad_type,ned,ned_id,ned_sep,ned_type,disposition,skydex_hit,skydex_detail
+4735786006069956864,52.946691146292125,-52.65998865873132,52.94669061866416,-52.6599836247874,2017.5,0.2077475306314309,0.9949175,2.1268583e-08,unclassified,1.9599062,0.3551724710237101,,,,0.9949175,2.1268583e-08,0.0050825356,unclassified,AP-AGREE,False,False,True,True,False,-0.1236165242549842,1.944441858845144,1.1538768,1.2491308,1.5603180789725215,PM-XGAL,0.3828859078201648,0.3419197197781849,False,1.073876,False,20.899073,0.24035263,52.94669941007717,-52.65998747531541,0.0237067816933808,3.573633696567632,True,True,False,1.7812455166217456,4.286371963168208,22.153647471124696,22.198647020475917,22.55481688936621,0.0449995493512176,-0.4011694182415155,252.7489471435547,0.4267140626907348,0.0,1.3517720699310305,False,True,False,True,False,False,True,True,1,no match within 10as,,,,NOT CHECKED (canary failed),,,,SIMBAD-CLEAN-NED-NOT-CHECKED,False,
+4735675367712348544,52.250492730114765,-52.84778830175439,52.250491115583934,-52.84778363189516,2017.5,0.4100588450881743,0.9941841,2.8420818e-10,unclassified,2.201727,0.1763439219549549,,,,0.9941841,2.8420818e-10,0.0058159544,unclassified,AP-AGREE,False,False,True,True,False,-0.3766368464354991,1.8038082853014217,1.0665251,1.5664318,1.2044725515575327,PM-XGAL,2.6488710275958214,1.9569671070900412,False,0.9379021,False,20.88055,0.72332764,52.25049096204156,-52.84778909874814,0.0196835366983952,4.36905597860306,True,True,False,1.6334525024686315,1.3022969956044153,21.485020444784706,21.61870005658225,21.27789654756727,0.1336796117975502,0.207123897217432,377.7404174804688,0.4621224105358124,0.0,1.3772697448730469,False,True,False,True,False,False,True,True,2,no match within 10as,,,,NOT CHECKED (canary failed),,,,SIMBAD-CLEAN-NED-NOT-CHECKED,False,
+4735767554890346880,52.528114149223136,-52.7947297234893,52.52811581654164,-52.79472942637747,2017.5,0.279605285624669,0.9813318,6.1423657e-06,unclassified,1.1792918,0.4593718518097665,,,,0.9813318,6.1423657e-06,0.018662063,unclassified,AP-AGREE,False,False,True,True,False,0.3894263099455078,0.1147642234825654,0.83816403,0.58545893,0.5042773852409587,PM-XGAL,1.7476484041539333,1.1660477102562008,False,1.0359293,False,20.910303,0.6613388,52.52812096218308,-52.79472722635662,0.0137634973395934,3.7211711025504326,True,True,False,1.4762812894666515,2.152333456947887,21.467214092746865,21.34584219730858,21.44515799014976,-0.1213718954382834,0.0220561025971051,530.06884765625,0.5735139846801758,0.0,1.407007932662964,False,True,False,True,False,False,True,True,3,no match within 10as,,,,NOT CHECKED (canary failed),,,,SIMBAD-CLEAN-NED-NOT-CHECKED,False,
+
+### query cache manifest (work/muse_gaiadr41061qso/raw/) - every TAP cache file
+apclass_dq90_byid_00000.csv bytes=25099 rows=377
+apclass_dq90_byid_all.csv bytes=25099 rows=377
+canary_3c273_qso.csv bytes=1205 rows=2
+canary_apclass_byid.csv bytes=187 rows=1
+canary_cols_ap_class.csv bytes=3568 rows=32
+canary_cols_qso_candidates.csv bytes=5211 rows=59
+canary_schema_tables.csv bytes=3725 rows=130
+failed_tiles.txt bytes=5
+galcand_dq90_byid_00000.csv bytes=81 rows=0
+galcand_dq90_byid_all.csv bytes=81 rows=0
+qso_t00_dx-1.2_dy+0.0.csv bytes=25806 rows=70
+qso_t01_dx-0.6_dy-0.6.csv bytes=32473 rows=89
+qso_t02_dx-0.6_dy+0.0.csv bytes=27940 rows=76
+qso_t03_dx-0.6_dy+0.6.csv bytes=19778 rows=53
+qso_t04_dx+0.0_dy-1.2.csv bytes=20627 rows=56
+qso_t05_dx+0.0_dy-0.6.csv bytes=31104 rows=86
+qso_t06_dx+0.0_dy+0.0.csv bytes=33691 rows=94
+qso_t07_dx+0.0_dy+0.6.csv bytes=26942 rows=73
+qso_t08_dx+0.0_dy+1.2.csv bytes=29856 rows=80
+qso_t09_dx+0.6_dy-0.6.csv bytes=24285 rows=67
+qso_t10_dx+0.6_dy+0.0.csv bytes=28354 rows=77
+qso_t11_dx+0.6_dy+0.6.csv bytes=23209 rows=63
+qso_t12_dx+1.2_dy+0.0.csv bytes=18055 rows=48
+qso_tileunion.csv bytes=231825 rows=643
+tap_log.txt bytes=9018
+variagn_dq90_byid_00000.csv bytes=6390 rows=319
+variagn_dq90_byid_all.csv bytes=6390 rows=319
+### rebuild note
+Full per-row tables matched_all.csv (all DSC tile-union rows), candidates_dq90.csv and headline_pool_pre.csv are rebuilt by 02_match.py from the cached TAP tiles named in the manifest above and are not staged verbatim (500KB per-file staging limit); 03_known.py rebuilds pool_with_disposition.csv and unknowns_final.csv.
