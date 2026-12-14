@@ -1,0 +1,3 @@
+inputs/koi_cumulative.csv: NASA Exoplanet Archive TAP, `select kepid,kepoi_name,koi_disposition,koi_pdisposition,koi_fpflag_nt,koi_fpflag_ss,koi_fpflag_co,koi_fpflag_ec,koi_dicco_msky,koi_dicco_msky_err,koi_dikco_msky,koi_dikco_msky_err,koi_period from cumulative`, fetched 2026-12-14, rows of the 200 target KOIs.
+inputs/keb_targets.json: Kepler Eclipsing Binary Catalog (Kirk et al. 2016, VizieR J/AJ/151/68), columns KIC, Per, Morph, for the 200 target KIC ids (VizieR asu-tsv query, KIC list); 130 of the 200 are in it.
+inputs/cache_kepids.txt: Kepler IDs of the 273 stars whose Q5-Q8 PDCSAP light curves are the noise for the controls.

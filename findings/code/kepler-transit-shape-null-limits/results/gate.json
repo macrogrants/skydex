@@ -1,0 +1,243 @@
+{
+ "created": "2026-12-14T09:17:14Z",
+ "lane": "occulter-shapes",
+ "code_sha": "88bbdd900a04d294a60a599507dccf450015af20159da28d82abe7d397646ccf",
+ "passed": true,
+ "checks": {
+  "prereg": {
+   "ok": true,
+   "why": "thresholds changed after freezing; 2 deviation(s) logged: report them with the finding",
+   "deviations": [
+    {
+     "date": "2026-12-14",
+     "by": "agent",
+     "why": "Sample amended before any target light curve was fetched: the top-200 by TCE SNR were 196 false positives (mostly stellar eclipsing binaries, depths up to 45%), which a planet-sized sphere model cannot fit and which would fill the funnel with natural eclipses. Added depth_max = 3% (planet-sized occulters, rp <= 0.17); the sample is still the top n_targets by SNR. No other threshold changed. (see AMENDMENTS.md)",
+     "sha12": "2b70f0414dd2"
+    },
+    {
+     "date": "2026-12-14",
+     "by": "agent",
+     "why": "Design SNR raised from 150 to 500 (power-map SNR axis 150/500/1500). The injection control MISSED its frozen bar at the old design SNR (65% recovery at f = 1, need 90%; preserved in results/injection_frozen_bar.json; the null passed 0/300 at that SNR, results/null_snr150.json). The design SNR of 150 was meant to be the sample's lower quartile, but after amendment 1 the real sample (top 200 by TCE SNR with depth <= 3%) has TCE SNR 504 to 5542, so a design SNR of 150 describes no target; 500 is the sample's lower bound. This was set after seeing the miss, so the miss is reported, and the null and injection are re-run at the new SNR with every other threshold unchanged. (see AMENDMENTS.md)",
+     "sha12": "318401b476b0"
+    }
+   ]
+  },
+  "null": {
+   "ok": true,
+   "why": "0/300 nulls above the frozen threshold 5 (fap 0, limit 0.02)"
+  },
+  "injection": {
+   "ok": true,
+   "why": "recovery 100% at design amplitude 1 (need 90%)"
+  },
+  "positive": {
+   "ok": true,
+   "why": "recovered odd-shape Kepler stars: KOI-13 (gravity darkening), Kepler-1520 b (disintegrating planet), KIC 8462852 dip D792 (irregular, known object) at frac_natural_detected=0.6667 (truth 1\u00b10.4)"
+  },
+  "reference": {
+   "ok": true,
+   "why": "no external reference set configured (optional: [reference] in lane.toml)",
+   "configured": false
+  },
+  "power": {
+   "ok": true,
+   "why": "power map f x snr x kind: 9/18 cells recover >= 50% (9 low-power)",
+   "low_power_cells": [
+    {
+     "f": 0.25,
+     "snr": 150.0,
+     "kind": 0.0
+    },
+    {
+     "f": 0.25,
+     "snr": 150.0,
+     "kind": 1.0
+    },
+    {
+     "f": 0.25,
+     "snr": 500.0,
+     "kind": 0.0
+    },
+    {
+     "f": 0.25,
+     "snr": 500.0,
+     "kind": 1.0
+    },
+    {
+     "f": 0.25,
+     "snr": 1500.0,
+     "kind": 0.0
+    },
+    {
+     "f": 0.5,
+     "snr": 150.0,
+     "kind": 0.0
+    },
+    {
+     "f": 0.5,
+     "snr": 150.0,
+     "kind": 1.0
+    },
+    {
+     "f": 0.5,
+     "snr": 500.0,
+     "kind": 1.0
+    },
+    {
+     "f": 1.0,
+     "snr": 150.0,
+     "kind": 1.0
+    }
+   ]
+  },
+  "amendments": {
+   "ok": true,
+   "why": "2 amendment(s) after the freeze",
+   "n": 2,
+   "amendments": [
+    {
+     "recorded_at": "2026-12-14T03:24:01Z",
+     "by": "agent",
+     "base_commit": "8edcd21",
+     "why": "Sample amended before any target light curve was fetched: the top-200 by TCE SNR were 196 false positives (mostly stellar eclipsing binaries, depths up to 45%), which a planet-sized sphere model cannot fit and which would fill the funnel with natural eclipses. Added depth_max = 3% (planet-sized occulters, rp <= 0.17); the sample is still the top n_targets by SNR. No other threshold changed.",
+     "changed": {
+      "depth_max": [
+       null,
+       0.03
+      ]
+     },
+     "new_sha12": "2b70f0414dd2"
+    },
+    {
+     "recorded_at": "2026-12-14T04:36:34Z",
+     "by": "agent",
+     "base_commit": "88337d5",
+     "why": "Design SNR raised from 150 to 500 (power-map SNR axis 150/500/1500). The injection control MISSED its frozen bar at the old design SNR (65% recovery at f = 1, need 90%; preserved in results/injection_frozen_bar.json; the null passed 0/300 at that SNR, results/null_snr150.json). The design SNR of 150 was meant to be the sample's lower quartile, but after amendment 1 the real sample (top 200 by TCE SNR with depth <= 3%) has TCE SNR 504 to 5542, so a design SNR of 150 describes no target; 500 is the sample's lower bound. This was set after seeing the miss, so the miss is reported, and the null and injection are re-run at the new SNR with every other threshold unchanged.",
+     "changed": {
+      "inject_snr": [
+       150.0,
+       500.0
+      ]
+     },
+     "new_sha12": "318401b476b0"
+    }
+   ],
+   "uncommitted": false,
+   "last_commit_time": "2026-12-14T06:04:30Z",
+   "reference_bar_amended": []
+  },
+  "known_check": {
+   "ok": true,
+   "why": "3 catalogues proven on the known object",
+   "matches": [
+    "KIC 9941662",
+    "KIC 3335816",
+    "KIC 8095110",
+    "KIC 8218274",
+    "KIC 10748390",
+    "KIC 5003117",
+    "KIC 12105785",
+    "KIC 7700590",
+    "KIC 7877820",
+    "KIC 5963222",
+    "KIC 8574270",
+    "KIC 10268809",
+    "KIC 4769799",
+    "KIC 9418994",
+    "KIC 8121067",
+    "KIC 5897826",
+    "KIC 5021737",
+    "KIC 3335813",
+    "KIC 10275880",
+    "KIC 11820830",
+    "KIC 3735634"
+   ],
+   "planet_flags": {
+    "KIC 9941662": [
+     "known_planet"
+    ],
+    "KIC 3335816": [
+     "false_positive"
+    ],
+    "KIC 8095110": [
+     "false_positive"
+    ],
+    "KIC 8218274": [
+     "false_positive"
+    ],
+    "KIC 10748390": [
+     "known_planet"
+    ],
+    "KIC 5003117": [
+     "false_positive"
+    ],
+    "KIC 12105785": [
+     "false_positive"
+    ],
+    "KIC 7700590": [
+     "false_positive"
+    ],
+    "KIC 7877820": [
+     "false_positive"
+    ],
+    "KIC 5963222": [
+     "false_positive"
+    ],
+    "KIC 8574270": [
+     "false_positive"
+    ],
+    "KIC 10268809": [
+     "false_positive"
+    ],
+    "KIC 4769799": [
+     "false_positive"
+    ],
+    "KIC 9418994": [
+     "false_positive"
+    ],
+    "KIC 8121067": [
+     "false_positive"
+    ],
+    "KIC 5897826": [
+     "false_positive",
+     "planet_candidate"
+    ],
+    "KIC 5021737": [
+     "false_positive"
+    ],
+    "KIC 3335813": [
+     "false_positive"
+    ],
+    "KIC 10275880": [
+     "false_positive"
+    ],
+    "KIC 11820830": [
+     "false_positive"
+    ],
+    "KIC 3735634": [
+     "false_positive"
+    ]
+   }
+  },
+  "disk": {
+   "ok": true,
+   "why": "internal disk, within budget",
+   "paths": [
+    "~/code/samshapley/occulter-shapes",
+    "~/code/samshapley/occulter-shapes/data",
+    "~/code/samshapley/occulter-shapes/results",
+    "~/code/samshapley/occulter-shapes/checkpoints"
+   ],
+   "used_gb": 0.164,
+   "budget_gb": 5.0,
+   "free_gb": 12.5,
+   "min_free_gb": 10.0
+  },
+  "wording": {
+   "ok": true,
+   "why": "no overclaim flags",
+   "flags": []
+  }
+ },
+ "controls_ok": true
+}

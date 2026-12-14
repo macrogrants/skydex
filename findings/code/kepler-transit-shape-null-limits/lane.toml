@@ -1,0 +1,57 @@
+[lane]
+name = "occulter-shapes"
+toy = false                 # true only for the offline demo (local toy catalogues are then accepted by the gate)
+
+[ledger]
+project = "review"   # must be one of astro.py's PROJECTS
+id_prefix = "occulter-shapes"
+by = "technosig-search-2"
+
+[paths]
+data_dir = "data"             # internal disk only; /Volumes is refused
+# extra = ["~/data/occulter-shapes"] # more directories to put under the disk budget
+
+[controls]
+n_null = 300
+n_inject = 40
+injection_amps = [0.0, 0.25, 0.5, 0.75, 1.0]
+seed = 20261213
+
+[controls.power]              # power map: recovery over the lane's key parameters (pipeline.inject_at)
+n_per_cell = 15
+[controls.power.axes]
+f = [0.25, 0.5, 1.0]
+snr = [150, 500, 1500]
+kind = [0, 1]            # 0 triangle, 1 box (sub-cadence ingress: see PREREG)
+
+[anomaly]                     # the swarm's anomaly table (lanekit.anomaly); an entry is a candidate for attention, never a claim
+auto_emit = true             # true: after known_check the runner writes each candidate through lane/emit.py
+kind = "transit_shape"                # a class of lanekit.anomaly.KINDS (family A directed, B undirected/leakage, C propulsion); `lanekit anomaly checks`
+
+[limits]                      # every null result is a limit (lanekit.limits); the runner writes results/limits.{json,md} from the power map
+enabled = true
+axis = "f"                  # shape fraction f (0 sphere, 1 pure triangle/box of the same depth and t14)
+n_sample = 200                  # number of independent targets searched (the power map is per target)
+# n_found = 0                 # vetted detections to allow for; default: number of candidates
+cl = 0.95
+label = "(non-spherical shape fraction)"
+
+[reference]                   # external-reference control: agreement with an outside verdict set, bar frozen in PREREG.md
+enabled = false
+file = "data/reference.csv"   # columns id,label (no other columns are read); the pipeline must not read it
+positive_label = "signal"
+source = "name the outside reference set and its citation"
+
+[known_check]
+catalogues = ["simbad", "vizier:I/355/gaiadr3", "nasa-exoplanet-archive"]
+radius_arcsec = 5.0
+control_radius_arcsec = 15.0
+
+[known_check.known_object]    # queried first, to prove the query path works
+name = "HD 189733"
+ra = 300.18213
+dec = 22.71085
+
+[known_check.known_object.expect]   # text each catalogue must return for the known object
+"simbad" = "HD 189733"
+"vizier:I/355/gaiadr3" = "1827242816201846144"
