@@ -74,8 +74,8 @@ summary_rows:
   value: 'annual line 30.4 nHz + 63-day scan harmonics 154/185 nHz, B-mode dominated ×9–31 — and at 59k a broad B-dominated floor resolved in EVERY bin (median 5.7×10⁻¹¹, P_B/P_E = 3.4–331, split-half coherent)'
   dim: first frequency-resolved map of DR4 common-mode systematics; the noise limit crosses the foreground at N ≈ 2,715 (median) — crossed in every bin at 59k
 - label: The decisive verdict
-  value: 'more quasars alone now buy nothing — the search is systematics-limited, not statistics-limited — BUT the foreground is now modeled'
-  dim: 'the first foreground-subtracted limit: h95 = 1.84×10⁻¹¹ (median, 24 bins; E-leak verification passed, leak ≤ 5×10⁻⁴; the foreground pinned to the scan law at z = −70…−106); the binding frontier is now the E-floor — full-CRF4 threshold ~9×10⁻¹² with it modeled'
+  value: 'the foregrounds are now modeled in sequence — B-foreground, then the E-floor — with the full-CRF4 projection landing within 5% of target'
+  dim: 'the threshold-limited E-route: median h95 = 1.60×10⁻¹¹ (from 1.84×10⁻¹¹), worst bin 3.89×10⁻¹¹; GW recovery validated end-to-end (bias median 0.99); the full-CRF4 projection 9.47×10⁻¹² vs the 9.19×10⁻¹² modeled bound; the residual inventory itemized (the sub-grid red floor, a non-comb line at 18.0 nHz, structure at ~262 nHz) as the last modeling targets'
 - label: Novelty
   value: 'unoccupied as of 2026-12-12: all published Gaia GW limits are PM-based (≲6 nHz)'
   dim: the named competitor (Contaldi & Mentasti) defers real-data frequency-by-frequency analysis to future work — window is months
