@@ -1,0 +1,119 @@
+### audit2_counts.csv (substring census)
+prog,total_keys,dark_substring_keys,dark_distinct_exposures
+1049,16044,0,0
+1062,60588,0,0
+1084,121860,0,0
+1087,677869,0,0
+1054,585714,0,0
+1055,322537,0,0
+
+### audit_keys.csv (token census)
+prog,level,token,nkeys,nexposures,bytes
+1049,?,UNPARSED,10860,0,0
+1049,L2,f062,1728,24,90920333008
+1049,L2,f158,1728,24,90909388569
+1049,L4,f062,864,24,30024624092
+1049,L4,f158,864,24,30304732445
+1054,?,UNPARSED,483978,0,0
+1054,L2,f062,8064,112,420976870915
+1054,L2,f087,3024,42,168041634137
+1054,L2,f106,6048,84,315241909643
+1054,L2,f129,6048,84,315363456082
+1054,L2,f146,19440,270,1167695001920
+1054,L2,f158,6048,84,315343439201
+1054,L2,f184,8064,112,420224311160
+1054,L2,f213,11088,154,596176575950
+1054,L4,f062,4032,112,198977797131
+1054,L4,f087,1512,42,80265073919
+1054,L4,f106,3024,84,165889569199
+1054,L4,f129,3024,84,160329481778
+1054,L4,f146,9720,270,418390030831
+1054,L4,f158,3024,84,146332986241
+1054,L4,f184,4032,112,185046641636
+1054,L4,f213,5544,154,253630324607
+1055,?,UNPARSED,149737,0,0
+1055,L2,f062,864,12,45414366047
+1055,L2,f087,2016,28,105939456426
+1055,L2,f106,864,12,45388969375
+1055,L2,f129,864,12,45369772825
+1055,L2,f146,105696,1468,5537363428978
+1055,L2,f158,2016,28,105816840152
+1055,L2,f184,864,12,45368864392
+1055,L2,f213,2016,28,105846158981
+1055,L4,f062,432,12,15922872123
+1055,L4,f087,1008,28,37802928094
+1055,L4,f106,432,12,16084590145
+1055,L4,f129,432,12,16091980874
+1055,L4,f146,52848,1468,2017808241971
+1055,L4,f158,1008,28,37942725736
+1055,L4,f184,432,12,16011637849
+1055,L4,f213,1008,28,37194562477
+1062,?,UNPARSED,50220,0,0
+1062,L2,f062,1152,16,62977990574
+1062,L2,f087,1152,16,62936343822
+1062,L2,f106,1152,16,62884326438
+1062,L2,f129,1152,16,62836767942
+1062,L2,f158,1152,16,62789082883
+1062,L2,f184,1152,16,62865629083
+1062,L4,f062,576,16,20569989129
+1062,L4,f087,576,16,20583351296
+1062,L4,f106,576,16,20714238024
+1062,L4,f129,576,16,20774614250
+1062,L4,f158,576,16,20806430685
+1062,L4,f184,576,16,20701214861
+1084,?,UNPARSED,74376,0,0
+1084,L2,f087,1440,20,78616048446
+1084,L2,f106,1728,24,94224895269
+1084,L2,f129,3456,48,188325609882
+1084,L2,f158,16488,229,897955067503
+1084,L2,f184,7776,108,423896373834
+1084,L2,prism,1152,16,62673474713
+1084,L4,f087,720,20,25791350646
+1084,L4,f106,864,24,31159009541
+1084,L4,f129,1728,48,62377829926
+1084,L4,f158,8244,229,298764679489
+1084,L4,f184,3888,108,139079800868
+1087,?,UNPARSED,571165,0,0
+1087,L2,f146,71136,988,3732901265818
+1087,L4,f146,35568,988,1269476129266
+
+### audit_headers_summary
+prog 1049: title=RAPID CAR-198 Implementation type=WFI_IMAGE optical=F062 exptime=60.08694 start=2026-10-24T10:40:17.024 exp=0104901001001001001
+prog 1062: title=CAR-915: Early Demonstration of HLTDS observation strategy and performance type=WFI_IMAGE optical=F062 exptime=306.75962 start=2026-09-29T02:31:31.838 exp=0106201001001001001
+prog 1084: title=CAR-917: PFAC Deep Field type=WFI_IMAGE optical=F184 exptime=294.10974 start=2026-10-01T07:49:32.211 exp=0108402001001001001
+prog 1087: title=CAR-916.4: Kepler mega tile type=WFI_IMAGE optical=F146 exptime=28.46223 start=2026-10-09T12:00:16.470 exp=0108701001001001001
+prog 1054: title=CAR-910 Early GBTDS observations type=WFI_IMAGE optical=F146 exptime=66.41188 start=2026-09-15T22:08:36.885 exp=0105401002001001001
+prog 1055: title=CAR-912 Time series of a second crowded field type=WFI_IMAGE optical=F213 exptime=66.41188 start=2026-10-02T03:01:36.770 exp=0105501001001001001
+poscontrol 1025 dark (from audit2.txt): optical_element DARK, exposure/type WFI_FLAT, effective_exposure_time 420.60855 s, title CAR-173: Count-rate dependent nonlinearity (Direct)
+
+### audit2.txt
+TARGET prog=1049 total_keys=16044 dark_substring_keys=0 dark_distinct_exposures=0
+TARGET prog=1062 total_keys=60588 dark_substring_keys=0 dark_distinct_exposures=0
+TARGET prog=1084 total_keys=121860 dark_substring_keys=0 dark_distinct_exposures=0
+TARGET prog=1087 total_keys=677869 dark_substring_keys=0 dark_distinct_exposures=0
+TARGET prog=1054 total_keys=585714 dark_substring_keys=0 dark_distinct_exposures=0
+TARGET prog=1055 total_keys=322537 dark_substring_keys=0 dark_distinct_exposures=0
+POSITIVE-CONTROL dark programs (substring dark, whole release): {"1025": 1320, "1039": 617, "1051": 60}
+UNPARSED-BY-PRODUCT level=L3 prod=asn.json n=223416 (sky-tile names, filter token embedded, no detector token)
+UNPARSED-BY-PRODUCT level=L3 prod=coadd.asdf n=223384 (sky-tile names, filter token embedded, no detector token)
+UNPARSED-BY-PRODUCT level=L3 prod=preview.png n=223384 (sky-tile names, filter token embedded, no detector token)
+UNPARSED-BY-PRODUCT level=L3 prod=thumb.png n=223384 (sky-tile names, filter token embedded, no detector token)
+UNPARSED-BY-PRODUCT level=L4 prod=cat.parquet n=223384 (sky-tile names, filter token embedded, no detector token)
+UNPARSED-BY-PRODUCT level=L4 prod=segm.asdf n=223384 (sky-tile names, filter token embedded, no detector token)
+VISIT_INDEX filt: {"('1049', 'f062')": 12, "('1049', 'f158')": 12, "('1054', 'f062')": 84, "('1054', 'f087')": 24, "('1054', 'f106')": 56, "('1054', 'f129')": 56, "('1054', 'f146')": 180, "('1054', 'f158')": 56, "('1054', 'f184')": 84, "('1054', 'f213')": 108, "('1055', 'f062')": 2, "('1055', 'f087')": 4, "('1055', 'f106')": 2, "('1055', 'f129')": 2, "('1055', 'f146')": 260, "('1055', 'f158')": 4, "('1055', 'f184')": 2, "('1055', 'f213')": 4, "('1062', 'f062')": 16, "('1062', 'f087')": 16, "('1062', 'f106')": 16, "('1062', 'f129')": 16, "('1062', 'f158')": 16, "('1062', 'f184')": 16, "('1084', 'f087')": 10, "('1084', 'f106')": 10, "('1084', 'f129')": 14, "('1084', 'f158')": 105, "('1084', 'f184')": 24, "('1084', 'prism')": 16, "('1087', 'f146')": 988}
+VISIT_INDEX exposure_type: {"('1049', 'WFI_IMAGE')": 24, "('1054', 'WFI_IMAGE')": 648, "('1055', 'WFI_IMAGE')": 280, "('1062', 'WFI_IMAGE')": 96, "('1084', 'WFI_IMAGE')": 163, "('1084', 'WFI_SPECTRAL')": 16, "('1087', 'WFI_IMAGE')": 988}
+VISIT_INDEX note: header-derived index (first/last exposure header per visit per code/transients/41_roman_visit_index.py); target rows=2215; no dark filt, no DARK exposure_type
+HEADER poscontrol dark 1025: {"exposure/type": "WFI_FLAT", "exposure/effective_exposure_time": "420.60855", "exposure/start_time": "2026-09-18T16:11:20.477", "exposure/end_time": "2026-09-18T16:18:24.248", "instrument/optical_element": "DARK", "program/program_id": "ABSENT", "program/title": "CAR-173: Count-rate dependent nonlinearity (Direct)", "observation/visit_id": "0102501001001003001", "visit/nexposures": "6"}
+
+### planted.json summary
+{
+ "n_planted": 50,
+ "correct_nonconflict": 40,
+ "n_nonconflict": 40,
+ "conflicts_flagged": 10,
+ "n_conflict": 10,
+ "fake_keys_dark": 6,
+ "fake_keys_distinct_exposures": 3,
+ "fake_keys_ok": true,
+ "PASS": true
+}

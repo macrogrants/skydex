@@ -1,0 +1,99 @@
+import os
+os.environ.setdefault("OMP_NUM_THREADS","1"); os.environ.setdefault("OPENBLAS_NUM_THREADS","1")
+os.environ.setdefault("MKL_NUM_THREADS","1"); os.environ.setdefault("NUMEXPR_NUM_THREADS","1")
+# Frozen L2 measurement (RULES 2026-12-14). One worker; gate checked before each image.
+import sys, time
+sys.path.insert(0,"code/muse_kephalo")
+import numpy as np, pandas as pd
+from scipy.spatial import cKDTree
+from calio import read_cal
+from measlib import measure_one, BADQ
+from profilelib import EDGES_PIX, HALF, NB
+OUT="work/muse_kephalo"; SEED=20261214
+def gate():
+    while True:
+        L=float(open("/proc/loadavg").read().split()[0])
+        if L<40.0: return L
+        print(f"[gate] load {L:.2f} >=40, waiting",flush=True); time.sleep(20)
+def main():
+    rng=np.random.default_rng(SEED)
+    exps=pd.read_csv(f"{OUT}/exposures_candidate.csv",dtype={"prog":str,"exp":str,"epoch":str})
+    epoch_of={str(r.exp):str(r.epoch) for r in exps.itertuples()}
+    cand=pd.read_csv(f"{OUT}/targets_bright_candidates.csv",dtype={"prog":str,"exp":str})
+    faint=pd.read_csv(f"{OUT}/targets_faint.csv",dtype={"prog":str,"exp":str})
+    done=set()
+    if os.path.exists(f"{OUT}/measure_done.txt"):
+        for line in open(f"{OUT}/measure_done.txt"):
+            p=line.split()
+            if len(p)>=3: done.add((p[0],int(p[2])))
+    prof_path=f"{OUT}/profiles_long.csv"; star_path=f"{OUT}/stars_measured.csv"
+    example_done=set()
+    jobs={}
+    for _,r in cand.iterrows(): jobs.setdefault((str(r.exp),str(r.filt),int(r.det)),{"bright":[],"faint":[]})["bright"].append(r)
+    for _,r in faint.iterrows(): jobs.setdefault((str(r.exp),str(r.filt),int(r.det)),{"bright":[],"faint":[]})["faint"].append(r)
+    keys=sorted([k for k in jobs if (k[0],k[2]) not in done])
+    print(f"images todo {len(keys)} of {len(jobs)}",flush=True)
+    for ik,key in enumerate(keys):
+        exp,filt,det=key; epoch=epoch_of.get(exp,"?")
+        L=gate(); t0=time.time()
+        lkey=f"roman/public/1087/L2/{exp}_wfi{det:02d}_{filt.lower()}_cal.asdf"
+        try:
+            arr,meta=read_cal(lkey,names=("data","dq"),nchunk=3)
+        except Exception as e:
+            print("READ_FAIL",key,repr(e)[:160],flush=True); continue
+        data=np.asarray(arr["data"],dtype=np.float32); dq=np.asarray(arr["dq"]); njy=float(meta["njy_per_pix"])
+        cat=pd.read_parquet(f"{OUT}/cat_slim/{exp}_wfi{det:02d}_{filt.lower()}.parquet")
+        src_xy=np.c_[cat.x_psf.values.astype(float),cat.y_psf.values.astype(float)]
+        flux=cat.psf_flux.values.astype(float); magv=31.4-2.5*np.log10(np.where(flux>0,flux,np.nan))
+        tree=cKDTree(src_xy[np.isfinite(src_xy).all(axis=1)]) if len(src_xy) else None
+        samp=data[::4,::4]; sdq=dq[::4,::4]
+        ys,xs=np.mgrid[0:data.shape[0]:4,0:data.shape[1]:4]
+        pts=np.c_[xs.ravel(),ys.ravel()]
+        good=((sdq.astype(np.uint32)&BADQ)==0).ravel()&np.isfinite(samp).ravel()
+        if tree is not None and len(tree.data):
+            dd,_=tree.query(pts,k=1); good &= dd>8.0
+        bg=float(np.median(samp.ravel()[good])) if good.any() else 0.0
+        data_njy=(data.astype(np.float32)-np.float32(bg))*np.float32(njy)
+        rows=[]; srows=[]; kept=0
+        def emit(star_id,kind,r,prof,x,y):
+            for i in range(NB):
+                rows.append(dict(prog="1087",filt=filt,epoch=epoch,exp=exp,det=det,star_id=star_id,kind=kind,mag=float(r.mag),psf_flux=float(r.psf_flux),x=float(x),y=float(y),bin=i,r_lo_pix=float(EDGES_PIX[i]),r_hi_pix=float(EDGES_PIX[i+1]),mean_njy_pix=float(prof["mean"][i]),median_njy_pix=float(prof["median"][i]),n_good=int(prof["n_good"][i]),quad0=float(prof["quad"][i,0]),quad1=float(prof["quad"][i,1]),quad2=float(prof["quad"][i,2]),quad3=float(prof["quad"][i,3]),quadrot0=float(prof["quad_rot"][i,0]),quadrot1=float(prof["quad_rot"][i,1]),quadrot2=float(prof["quad_rot"][i,2]),quadrot3=float(prof["quad_rot"][i,3])))
+        for r in sorted(jobs[key]["bright"],key=lambda z:int(z.test_rank)):
+            theta=float(rng.uniform(0,2*np.pi))
+            res=measure_one(data_njy,dq,float(r.x),float(r.y),src_xy,int(r.cat_idx),theta)
+            sat=bool(res[0]) if res else True
+            srow=dict(star_id=r.star_id,kind="bright",prog="1087",filt=filt,epoch=epoch,exp=exp,det=det,test_rank=int(r.test_rank),cat_idx=int(r.cat_idx),x=float(r.x),y=float(r.y),mag=float(r.mag),psf_flux=float(r.psf_flux),saturated=sat,kept=False,offset_ok=False)
+            srows.append(srow)
+            if res is None or sat or kept>=2: continue
+            kept+=1; srow["kept"]=True
+            _,prof,stamp=res
+            emit(r.star_id,"bright",r,prof,r.x,r.y)
+            gk=epoch
+            if gk not in example_done:
+                example_done.add(gk)
+                crop=stamp[HALF-500:HALF+501,HALF-500:HALF+501]
+                np.savez_compressed(f"{OUT}/example_stamp_1087_F146_{epoch}.npz",stamp=crop,x=float(r.x),y=float(r.y),mag=float(r.mag),exp=exp,det=det)
+            ox,oy=float(r.x)+350,float(r.y)-350
+            off_ok=(1020<=ox<=3068 and 1020<=oy<=3068)
+            if off_ok and tree is not None:
+                b20=src_xy[np.isfinite(magv)&(magv<20.0)]
+                if len(b20): off_ok=float(np.min(np.hypot(b20[:,0]-ox,b20[:,1]-oy)))>=60.0
+            srow["offset_ok"]=bool(off_ok)
+            if off_ok:
+                res2=measure_one(data_njy,dq,ox,oy,src_xy,-999,theta)
+                if res2 is not None:
+                    emit(str(r.star_id)+"_off","offset",r,res2[1],ox,oy)
+        for r in jobs[key]["faint"]:
+            theta=float(rng.uniform(0,2*np.pi))
+            res=measure_one(data_njy,dq,float(r.x),float(r.y),src_xy,int(r.cat_idx),theta)
+            sat=bool(res[0]) if res else True
+            srows.append(dict(star_id=r.star_id,kind="faint",prog="1087",filt=filt,epoch=epoch,exp=exp,det=det,test_rank=int(r.test_rank),cat_idx=int(r.cat_idx),x=float(r.x),y=float(r.y),mag=float(r.mag),psf_flux=float(r.psf_flux),saturated=sat,kept=bool(res is not None and not sat),offset_ok=False))
+            if res is None or sat: continue
+            emit(r.star_id,"faint",r,res[1],r.x,r.y)
+        if rows: pd.DataFrame(rows).to_csv(prof_path,mode="a",header=not os.path.exists(prof_path),index=False)
+        if srows: pd.DataFrame(srows).to_csv(star_path,mode="a",header=not os.path.exists(star_path),index=False)
+        with open(f"{OUT}/measure_done.txt","a") as f: f.write(f"{exp} {filt} {det} bg_njy_pix={bg*njy:.3f} kept_bright={kept} secs={time.time()-t0:.1f} load={L:.2f}\n")
+        print(f"{ik+1}/{len(keys)} {filt} {exp[-16:]} wfi{det:02d} kept={kept} rows={len(rows)} {time.time()-t0:.1f}s load={L:.2f}",flush=True)
+        del data,dq,data_njy,arr
+    print("DONE")
+if __name__=="__main__": main()
