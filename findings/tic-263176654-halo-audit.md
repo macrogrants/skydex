@@ -1,7 +1,8 @@
 ---
 id: tic-263176654-halo-audit
 name: "TIC 263176654.01"
-short_description: "A 5.104-day stellar orbit matches the dips of a proposed planet around a metal-poor halo star"
+withdrawn: true
+short_description: "Withdrawn. This candidate audit did not establish a planet around a star born in another galaxy."
 claim: "Gaia velocities predict a stellar companion at the published TESS period and near eclipse phase, strongly disfavoring the planet interpretation of TIC 263176654.01."
 claim_type: link
 kind: "Exoplanet candidate audit, likely grazing stellar binary"
@@ -135,3 +136,7 @@ Resolved photometry at a predicted eclipse and precise velocities through conjun
 ## Reproduce
 
 Run the command above in a dedicated copy. See the [analysis notes](https://github.com/macrogrants/skydex/tree/main/findings/code/tic-263176654-halo-audit) for input hashes, time conversions, assumptions, local freezes and survey credits.
+
+## Corrections
+
+2026-12-14 (Tampa) · Withdrawn. Publication was authorized only for a solution to the hunt. This audit did not establish a qualifying planet and was submitted in error. The measurements remain unchanged.
