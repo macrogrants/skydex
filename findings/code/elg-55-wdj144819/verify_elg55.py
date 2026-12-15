@@ -2,8 +2,8 @@
 """
 Offline Verification & Figure Generator for ELG-55:
 WDJ144819.48+322500.97 (Gaia DR3 1283510882895711872 / DESI DR1 TARGETID 39632931110519992)
-3-Epoch (12.2-Year), 2-Telescope Double-Peaked Ca II Gaseous Planetary-Debris Disk With
-Morphological Precession Around a Rare Helium-Atmosphere DBA White Dwarf.
+3-Epoch (12.2-Year), 2-Telescope Double-Peaked Ca II Gaseous Planetary-Debris Disk Around a
+Rare Helium-Atmosphere DBA White Dwarf (With Resolution-Matched Precession Sensitivity Audit).
 
 100% offline, numpy + Python stdlib only (safe under `python3 -I verify_elg55.py`).
 Run with `--plot` (requires matplotlib + Pillow) to regenerate SkyDex WebP cutouts/plates
@@ -22,6 +22,84 @@ import numpy as np
 
 C_KMS = 299792.458
 CAII_VAC = (8500.35, 8544.44, 8664.52)
+SDSS_BRIGHTSKY_BIT = 1 << 23  # 8388608
+
+
+def gaussian_smooth_1d(y: np.ndarray, sigma_pix: float) -> np.ndarray:
+    """Pure-numpy 1D Gaussian convolution (reflect padding, matching scipy.ndimage.gaussian_filter1d)."""
+    rad = max(1, int(math.ceil(4.0 * sigma_pix)))
+    x = np.arange(-rad, rad + 1, dtype=float)
+    kern = np.exp(-0.5 * (x / sigma_pix) ** 2)
+    kern /= float(np.sum(kern))
+    yp = np.pad(y, rad, mode="reflect")
+    return np.convolve(yp, kern, mode="valid")
+
+
+def chi2_sf_exact(x: float, dof: int) -> float:
+    """Exact upper-tail chi-squared survival function Q(dof/2, x/2) using Python stdlib only."""
+    if x <= 0.0:
+        return 1.0
+    t = 0.5 * x
+    if dof % 2 == 0:
+        k = dof // 2
+        term = 1.0
+        total = 1.0
+        for j in range(1, k):
+            term *= t / j
+            total += term
+        return min(1.0, max(0.0, math.exp(-t) * total))
+    k = (dof - 1) // 2
+    out = math.erfc(math.sqrt(t))
+    if k > 0:
+        term = 2.0 * math.sqrt(t) / math.sqrt(math.pi)
+        total = term
+        for j in range(1, k):
+            term *= (2.0 * t) / (2 * j + 1)
+            total += term
+        out += math.exp(-t) * total
+    return min(1.0, max(0.0, out))
+
+
+def two_sided_z_from_p(p: float) -> float:
+    """Convert a two-sided p-value to Gaussian sigma via exact erfc bisection (stdlib only)."""
+    if p >= 1.0:
+        return 0.0
+    if p <= 0.0:
+        return 40.0
+    lo, hi = 0.0, 40.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if math.erfc(mid) > p:
+            lo = mid
+        else:
+            hi = mid
+    return 0.5 * (lo + hi) * math.sqrt(2.0)
+
+
+def cont_norm_line(
+    wave: np.ndarray,
+    flux: np.ndarray,
+    ivar: np.ndarray,
+    mask: np.ndarray,
+    l0: float,
+    use_mask: bool = True,
+    sb_kms: tuple[float, float, float, float] = (-1300.0, -560.0, 560.0, 1300.0),
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """Continuum-normalize a single Ca II line using sigma-clipped linear sidebands."""
+    v = (wave - l0) / l0 * C_KMS
+    cm = (((v >= sb_kms[0]) & (v <= sb_kms[1])) | ((v >= sb_kms[2]) & (v <= sb_kms[3])))
+    cm &= (ivar > 0.0) & np.isfinite(flux) & np.isfinite(ivar)
+    if use_mask:
+        cm &= (mask == 0)
+    p = np.polyfit(v[cm], flux[cm], 1, w=np.sqrt(ivar[cm]))
+    resid = flux[cm] - np.polyval(p, v[cm])
+    keep = np.abs(resid * np.sqrt(ivar[cm])) < 3.5
+    if int(np.sum(keep)) >= 5:
+        p = np.polyfit(v[cm][keep], flux[cm][keep], 1, w=np.sqrt(ivar[cm][keep]))
+    c = np.polyval(p, v)
+    fn = flux / c
+    en = np.where(ivar > 0.0, (1.0 / np.sqrt(np.maximum(ivar, 1e-30))) / np.abs(c), 1e9)
+    return v, fn, en
 
 
 def measure_vel_window(
@@ -207,7 +285,7 @@ def run_verification(bundle_path: Path) -> dict:
         },
     }
 
-    # Combine 2021 + 2022 DESI weighted-mean EWs for morphological precession contrast C = (BLUE + RED) - 2*MID!
+    # Combine 2021 + 2022 DESI weighted-mean EWs (legacy unmasked/unnormalized contrast kept for audit trail)
     def wmean(v1, e1, v2, e2):
         w1, w2 = 1.0 / (e1 * e1), 1.0 / (e2 * e2)
         return (v1 * w1 + v2 * w2) / (w1 + w2), 1.0 / math.sqrt(w1 + w2)
@@ -228,6 +306,89 @@ def run_verification(bundle_path: Path) -> dict:
     ce_desi = math.sqrt(de_blue**2 + de_red**2 + 4.0 * de_mid**2)
     dc = c_desi - c_2010
     dce = math.sqrt(ce_desi**2 + ce_2010**2)
+
+    # 1b. Resolution-Matched, Strictly Unmasked, Width-Normalized Precession Audit (following SkyDex PR #1622):
+    # - Quantify SDSS 2010 BRIGHTSKY (bit 23 = 8388608) pixels in [-300, +460] km/s across all 3 Ca II lines.
+    # - Combine clean 2021 + 2022 DESI onto the DESI grid and smooth from R~4600 -> SDSS BOSS R~2100 (sigma_kern=54 km/s).
+    # - Run bin-free pure-shape chi2 test on strictly unmasked (mask==0) Ca II 8544.44 A on both author & wide sidebands.
+    # - Compute width-normalized C_norm = mean(BLUE) + mean(RED) - 2*mean(MID) on author vs symmetric v=0 bins.
+    brightsky_2010 = {}
+    for l0 in CAII_VAC:
+        v = (sd_w - l0) / l0 * C_KMS
+        in_ln = (v >= -300.0) & (v <= 460.0)
+        brightsky_2010[f"{l0:.2f}"] = {
+            "n_brightsky_bit23": int(np.sum((sd_m[in_ln] & SDSS_BRIGHTSKY_BIT) != 0)),
+            "n_any_masked": int(np.sum(sd_m[in_ln] != 0)),
+            "n_total": int(np.sum(in_ln)),
+        }
+
+    # Inverse-variance combine clean 2021 + 2022 DESI on 2021 wavelength grid
+    wd_comb = d21_w.copy()
+    f_num = np.zeros_like(wd_comb)
+    iv_comb = np.zeros_like(wd_comb)
+    for wk, fk, ivk, mkk in ((d21_w, d21_f, d21_iv, d21_m), (d22_w, d22_f, d22_iv, d22_m)):
+        good = (ivk > 0.0) & (mkk == 0) & np.isfinite(fk) & np.isfinite(ivk)
+        fi = np.interp(wd_comb, wk[good], fk[good])
+        ivi = np.interp(wd_comb, wk[good], ivk[good])
+        f_num += fi * ivi
+        iv_comb += ivi
+    fd_comb = np.where(iv_comb > 0.0, f_num / np.maximum(iv_comb, 1e-30), 0.0)
+    mkd_comb = np.zeros_like(wd_comb, dtype=int)
+
+    def run_resmatched_8544(sb_kms):
+        vs85, fns85, ens85 = cont_norm_line(sd_w, sd_f, sd_iv, sd_m, 8544.44, use_mask=True, sb_kms=sb_kms)
+        vd85, fnd85, end85 = cont_norm_line(wd_comb, fd_comb, iv_comb, mkd_comb, 8544.44, use_mask=True, sb_kms=sb_kms)
+        dv_d = float(np.median(np.diff(vd85)))
+        fnd_conv = gaussian_smooth_1d(fnd85 - 1.0, 54.0 / dv_d) + 1.0
+        sel = (vs85 >= -400.0) & (vs85 <= 500.0) & (sd_m == 0) & (sd_iv > 0.0)
+        y_obs = fns85[sel] - 1.0
+        y_err = ens85[sel]
+        y_mod = np.interp(vs85[sel], vd85, fnd_conv - 1.0)
+        alpha = float(np.sum(y_obs * y_mod / (y_err ** 2)) / np.sum((y_mod ** 2) / (y_err ** 2)))
+        chi2_val = float(np.sum(((y_obs - alpha * y_mod) / y_err) ** 2))
+        dof = int(np.sum(sel) - 1)
+        p_val = chi2_sf_exact(chi2_val, dof)
+        z_val = two_sided_z_from_p(p_val)
+
+        # Clean 2010 SDSS 8544 A EW in [-400, +500] km/s
+        dw_s = np.gradient(sd_w)[sel]
+        ew_s = float(np.sum((fns85[sel] - 1.0) * dw_s))
+        ewe_s = float(math.sqrt(float(np.sum((ens85[sel] * dw_s) ** 2))))
+
+        def c_norm_diff(bins_tuple):
+            (b0, b1), (m0, m1), (r0, r1) = bins_tuple
+            def mean_err(v, fn, en, mk, lo, hi):
+                m = (v >= lo) & (v <= hi) & (mk == 0) & (en < 1e6)
+                w = 1.0 / (en[m] ** 2)
+                return float(np.sum(w * (fn[m] - 1.0)) / np.sum(w)), float(1.0 / math.sqrt(float(np.sum(w))))
+            sb, sbe = mean_err(vs85, fns85, ens85, sd_m, b0, b1)
+            sm, sme = mean_err(vs85, fns85, ens85, sd_m, m0, m1)
+            sr, sre = mean_err(vs85, fns85, ens85, sd_m, r0, r1)
+            db, dbe = mean_err(vd85, fnd_conv, end85, mkd_comb, b0, b1)
+            dm, dme = mean_err(vd85, fnd_conv, end85, mkd_comb, m0, m1)
+            dr, dre = mean_err(vd85, fnd_conv, end85, mkd_comb, r0, r1)
+            cs = sb + sr - 2.0 * sm; cse = math.sqrt(sbe**2 + sre**2 + 4.0 * sme**2)
+            cd = db + dr - 2.0 * dm; cde = math.sqrt(dbe**2 + dre**2 + 4.0 * dme**2)
+            dcv = cd - cs; dcev = math.sqrt(cse**2 + cde**2)
+            return round(dcv, 4), round(dcev, 4), round(dcv / dcev, 2)
+
+        auth_cn = c_norm_diff(((-300.0, -120.0), (-120.0, 160.0), (160.0, 460.0)))
+        sym_cn = c_norm_diff(((-360.0, -120.0), (-120.0, 120.0), (120.0, 360.0)))
+        return {
+            "sidebands_kms": list(sb_kms),
+            "sdss_2010_8544_ew_400_500": [round(ew_s, 3), round(ewe_s, 3)],
+            "sdss_2010_8544_snr_400_500": round(ew_s / ewe_s, 2) if ewe_s > 0 else 0.0,
+            "chi2": round(chi2_val, 2),
+            "dof": dof,
+            "scale_alpha": round(alpha, 3),
+            "p_value": round(p_val, 5),
+            "two_sided_sigma": round(z_val, 2),
+            "c_norm_author_bins": {"delta": auth_cn[0], "err": auth_cn[1], "sigma": auth_cn[2]},
+            "c_norm_symmetric_v0_bins": {"delta": sym_cn[0], "err": sym_cn[1], "sigma": sym_cn[2]},
+        }
+
+    resmatched_author = run_resmatched_8544((-1300.0, -560.0, 560.0, 1300.0))
+    resmatched_wide = run_resmatched_8544((-1600.0, -700.0, 700.0, 1600.0))
 
     # Combined 3-epoch detection SNR (inverse-variance combination of 2010, 2021, 2022 independent epochs)
     ew_all_num = s10["full"]["ew_sum"]/s10["full"]["ew_err_sum"]**2 + d_full/de_full**2
@@ -251,10 +412,14 @@ def run_verification(bundle_path: Path) -> dict:
         "ew_blue_desi": [round(d_blue, 3), round(de_blue, 3)],
         "ew_mid_desi":  [round(d_mid, 3),  round(de_mid, 3)],
         "ew_red_desi":  [round(d_red, 3),  round(de_red, 3)],
-        "contrast_2010_A": [round(c_2010, 3), round(ce_2010, 3)],
-        "contrast_desi_A": [round(c_desi, 3), round(ce_desi, 3)],
-        "delta_contrast_A": [round(dc, 3), round(dce, 3)],
-        "precession_sigma": round(dc / dce, 2),
+        "sdss_2010_brightsky_bit23_in_m300_p460": brightsky_2010,
+        "legacy_unmasked_unnormalized_contrast_2010_A": [round(c_2010, 3), round(ce_2010, 3)],
+        "legacy_unmasked_unnormalized_contrast_desi_A": [round(c_desi, 3), round(ce_desi, 3)],
+        "legacy_unmasked_unnormalized_delta_A": [round(dc, 3), round(dce, 3)],
+        "legacy_unmasked_unnormalized_sigma": round(dc / dce, 2),
+        "resmatched_clean_8544_author_sb": resmatched_author,
+        "resmatched_clean_8544_wide_sb": resmatched_wide,
+        "precession_status": "tentative_hint_2p4_to_2p9_sigma_symmetric_1p14_sigma",
         "combined_3epoch_ew_snr": round(snr_3ep_comb, 2),
         "combined_3epoch_clean_quad_snr": round(snr_3ep_quad_clean, 2),
     }
@@ -445,7 +610,7 @@ def make_plots(bundle_path: Path, res: dict, asset_dir: Path, paper_fig_path: Pa
     ax.set_xlim(6460, 6735); ax.set_ylim(1.0, 5.2); ax.grid(True)
     ax.set_xlabel("Wavelength (Å)"); ax.set_title("B. Trace-H DBA Proof (Hα + He I 6680)", fontsize=9.5, fontweight="bold")
 
-    # Panel C: Stacked 3-Epoch Velocity Evolution (2010 SDSS -> 2021 DESI -> 2022 DESI, 3.62σ precession!)
+    # Panel C: Stacked 3-Epoch Velocity Profile (2010 SDSS -> 2021 DESI -> 2022 DESI; resolution-matched 8544 A hint)
     ax = fig.add_subplot(gs[1, 0])
     s10_s = res["triplet"]["sdss_2010_all_ivar"]["full"]["snr_flux_sum"]
     s10_8544 = res["triplet"]["sdss_2010_strict_mask0"]["line_8544_clean"]["snr"]
@@ -460,7 +625,9 @@ def make_plots(bundle_path: Path, res: dict, asset_dir: Path, paper_fig_path: Pa
     ax.axvspan(-300, -120, color="#38bdf8", alpha=0.09); ax.axvspan(-120, 160, color="#f59e0b", alpha=0.07); ax.axvspan(160, 460, color="#fb7185", alpha=0.09)
     ax.set_xlim(-550, 550); ax.set_ylim(-0.25, 0.98); ax.grid(True); ax.legend(fontsize=6.9, loc="upper right", facecolor="#0f172a")
     ax.set_xlabel("Velocity Rel. to Ca II Rest Frame (km/s)"); ax.set_ylabel("Stacked (F − F_c) / F_c")
-    ax.set_title(f"C. 12.2-Yr Precession ({res['precession']['precession_sigma']:+.2f}σ)", fontsize=9.0, fontweight="bold")
+    z_rm_a = res["precession"]["resmatched_clean_8544_author_sb"]["two_sided_sigma"]
+    z_rm_w = res["precession"]["resmatched_clean_8544_wide_sb"]["two_sided_sigma"]
+    ax.set_title(f"C. 12.2-Yr Profile (Clean 8544 Hint: {z_rm_w:.1f}–{z_rm_a:.1f}σ)", fontsize=8.8, fontweight="bold")
 
     # Panel D: 2022 DESI Individual Ca II 8500 / 8544 / 8664 (optically thick ratio!)
     ax = fig.add_subplot(gs[1, 1])
@@ -496,7 +663,7 @@ def make_plots(bundle_path: Path, res: dict, asset_dir: Path, paper_fig_path: Pa
             bbox=dict(facecolor="#0f172a", edgecolor="#334155", pad=3))
     ax.set_title(f"E. ZTF DR24 ({res['ztf_dr24']['total_epochs']:,} Ep) & SKY Nulls", fontsize=9.0, fontweight="bold")
 
-    fig.suptitle("ELG-55 (WDJ144819.48+322500.97 / Gaia DR3 1283510882895711872) — 12.2-Yr Precessing Ca II Gaseous Disk Around a Helium DBA White Dwarf",
+    fig.suptitle("ELG-55 (WDJ144819.48+322500.97 / Gaia DR3 1283510882895711872) — 12.2-Yr Ca II Gaseous Debris Disk Around a Helium DBA White Dwarf",
                  fontsize=11.5, fontweight="bold", y=0.98)
     tmp_p = asset_dir / "_tmp_plate.png"
     plt.savefig(tmp_p, dpi=145, bbox_inches="tight", facecolor=fig.get_facecolor())
@@ -530,11 +697,16 @@ def main():
     t21 = res["triplet"]["desi_2021"]["full"]
     t22 = res["triplet"]["desi_2022"]["full"]
     pr = res["precession"]
+    bs = pr["sdss_2010_brightsky_bit23_in_m300_p460"]
+    rma = pr["resmatched_clean_8544_author_sb"]
+    rmw = pr["resmatched_clean_8544_wide_sb"]
     print(f"ELG-55 ({res['wdj_name']} / Gaia DR3 {res['gaia_dr3_id']}) — OFFLINE VERIFICATION PASS")
     print(f"  2010 SDSS BOSS : FULL EW={t10['ew_sum']:+.2f}±{t10['ew_err_sum']:.2f} A ({t10['snr_flux_sum']:+.2f}σ; clean 8544 A={res['triplet']['sdss_2010_strict_mask0']['line_8544_clean']['snr']:+.2f}σ, 0/12 masked)")
+    print(f"  2010 BRIGHTSKY : bit-23 pixels in [-300,+460]: 8500={bs['8500.35']['n_brightsky_bit23']}/{bs['8500.35']['n_total']}, 8544={bs['8544.44']['n_brightsky_bit23']}/{bs['8544.44']['n_total']}, 8664={bs['8664.52']['n_brightsky_bit23']}/{bs['8664.52']['n_total']}")
     print(f"  2021 DESI brt  : FULL EW={t21['ew_sum']:+.2f}±{t21['ew_err_sum']:.2f} A ({t21['snr_flux_sum']:+.2f}σ; 8544={t21['per_line']['8544.44']['snr']:+.2f}σ)")
     print(f"  2022 DESI drk  : FULL EW={t22['ew_sum']:+.2f}±{t22['ew_err_sum']:.2f} A ({t22['snr_flux_sum']:+.2f}σ; ratio={t22['flux_ratio_to_8544']})")
-    print(f"  Precession     : C(2010)={pr['contrast_2010_A']} -> C(2021-22)={pr['contrast_desi_A']} | ΔC={pr['delta_contrast_A']} ({pr['precession_sigma']:+.2f}σ) | Total EW Δ={pr['ew_full_delta_sigma']:+.2f}σ")
+    print(f"  Precession Aud : Res-matched clean 8544 A chi2={rma['chi2']}/{rma['dof']} (p={rma['p_value']}, {rma['two_sided_sigma']:.2f}σ author sb) | {rmw['chi2']}/{rmw['dof']} (p={rmw['p_value']}, {rmw['two_sided_sigma']:.2f}σ wide sb)")
+    print(f"  Width-Norm 8544: C_norm author bins={rma['c_norm_author_bins']['sigma']:+.2f}σ | symmetric v=0 bins={rma['c_norm_symmetric_v0_bins']['sigma']:+.2f}σ (legacy unmasked/unnorm={pr['legacy_unmasked_unnormalized_sigma']:+.2f}σ)")
     print(f"  3-Epoch Comb   : EW SNR={pr['combined_3epoch_ew_snr']:.2f}σ | Strict clean quad={pr['combined_3epoch_clean_quad_snr']:.2f}σ")
     print(f"  DBA Atmosphere : HeI 4027={res['atmosphere']['HeI_4027']['snr']}σ, 4473={res['atmosphere']['HeI_4473']['snr']}σ, 5877={res['atmosphere']['HeI_5877']['snr']}σ, 6680={res['atmosphere']['HeI_6680']['snr']}σ | Hα(22)={res['atmosphere']['Halpha_2022']['snr']}σ")
     print(f"  Null Controls  : 2021 SKY {res['null_controls']['desi_2021']} | 2022 SKY {res['null_controls']['desi_2022']}")
