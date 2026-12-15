@@ -18,7 +18,8 @@ identifiers:
 - Gaia-BHOI-059
 - Gaia DR4 2232326539342829056
 - TYC 4602-169-1
-- doi:10.5281/zenodo.25082950
+- doi:10.5281/zenodo.25240195
+- arXiv:2612.21116
 images:
   figure: findings/assets/gaia-bhoi-059-probable-black-hole/figure.webp
   figure_caption: Gaia-BHOI-059's 4.6 solar-mass B-star partner against the partner masses of Gaia DR4's 26 solid black holes.
@@ -47,7 +48,7 @@ reproduce:
   command: null
   files: []
   repo: null
-  data_inputs: 'Gaia DR4 bh_two_body_orbit, epoch astrometry and photometry (ESA Gaia archive); public Mercator/HERMES spectra obtained by DPAC; TESS; 2MASS; WISE. Full method and numbers: doi:10.5281/zenodo.25082950.'
+  data_inputs: 'Gaia DR4 bh_two_body_orbit, epoch astrometry and photometry (ESA Gaia archive); public Mercator/HERMES spectra obtained by DPAC; TESS; 2MASS; WISE. Full method and numbers: doi:10.5281/zenodo.25240195.'
 credit:
   observed_by: ESA Gaia (DPAC); Mercator/HERMES spectra obtained by DPAC; TESS; 2MASS; WISE
   measured_by: Varun Mathur (analysis with Claude via Claude Code)
@@ -65,7 +66,7 @@ known_check:
   - OpenAlex/arXiv (Skydex literature check)
   - Skydex existing findings
   result: Listed by DPAC as an uncertain-grade (confidence-level-2) candidate; Qi et al. (2026) fitted its systemic velocity; An et al. (2026, arXiv:2612.09953) reassessed the DR4 candidates and list BHOI-059 among those weakly constrained or unverified, lacking decisive RV confirmation. This work is an independent test that upgrades it to a probable black hole.
-reported_to: Zenodo preprint doi:10.5281/zenodo.25082950 (2026-12-11).
+reported_to: Zenodo preprint doi:10.5281/zenodo.25082950 (2026-12-11); arXiv:2612.21116 (announced 2026-12-15); version 2 with code and data doi:10.5281/zenodo.25240195 (2026-12-15).
 ---
 
 ## Evidence
@@ -91,6 +92,6 @@ Nothing beyond standard outlier clipping of the RV epochs.
 - Gaia DR5.
 
 ## Reproduce
-Full method and numbers in the Zenodo paper: https://doi.org/10.5281/zenodo.25082950.
+Full method and numbers in the Zenodo paper: https://doi.org/10.5281/zenodo.25240195.
 
 ## Corrections
