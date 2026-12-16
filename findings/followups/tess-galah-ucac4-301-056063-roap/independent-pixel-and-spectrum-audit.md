@@ -57,6 +57,17 @@ This is an audit of the parent finding from its raw inputs. We wrote new code fo
 - **No rotation signal and no sidebands.** The Sector 35 PDCSAP light curve has no peak above 108 ppm between 0.06 and 5 d^-1 (typical level 34 ppm). About 70% of roAp stars show rotational light variation, and many show sidebands split by the rotation frequency. Their absence is consistent with a very slow rotator, as HD 101065 is, or with a pole-on view. It gives no support either.
 - **The Gaia excess noise has no orbit behind it yet.** With nssvet, a single-star fit to the 158 usable transits leaves 0.18 mas of scatter per transit, against formal errors of 0.027 mas. A circular-orbit search finds no unique period: the best peak is at 365 d, which is degenerate with the parallax, and peaks near 47, 76 and 131 d are almost as high. The residuals carry a third scan-angle harmonic of 0.11 ± 0.03 mas. That pattern is what a marginally resolved pair, or a calibration error on a bright star, would produce. The 68 Gaia RVS velocities (median error 4.3 km/s) are consistent with a constant (chi-square 88.0 for 67 degrees of freedom, p = 0.044).
 
+## Prior literature
+
+We checked on 2026-12-16 whether the star is already known as chemically peculiar or variable. It is not.
+
+- **SIMBAD** (CfA mirror; the Strasbourg site was unavailable): UCAC4 301-056063 is a plain star with no spectral type and two references, both GALAH data releases (Buder et al. 2018, 2021).
+- **VizieR** (CfA mirror), within 30 arcsec: no entry in the Renson & Manfroid (2009) catalogue of Ap and Am stars, the AAVSO VSX (version 2026-10-18), Skiff's spectral classifications, the Ghazaryan et al. (2018, 2019) catalogues of chemically peculiar and roAp stars, the Hummerich et al. (2020) LAMOST sample, or any table of Balona (2022), which lists known and new roAp stars and delta Scuti stars above 60 d^-1 from TESS 2-min data. Within 5 arcsec: no entry in the Gaia DR3 variability tables, the ATLAS variable-star catalogue or the Fetherolf et al. (2023) TESS 2-min variability catalogue.
+- **TESS roAp searches.** The two systematic searches (Holdsworth et al. 2021, 2024) used 2-min data; their tables are not in VizieR and we did not check them directly. The star is not in LAMOST DR11, so it is outside the sample of the one published roAp search in 200-s images (arXiv:2604.19255).
+- **Other searches for HD 101065 analogues in GALAH.** The star is not among the candidates of Pinho (2026, doi:10.5281/zenodo.25245136), which required a Gaia RUWE below 1.4, and no other Skydex finding names it.
+- **Where the frequency sits.** The roAp range is usually given as 0.7 to 3.6 mHz (Holdsworth et al. 2021). At 0.752 mHz this star is at its low end, next to HD 177765 (0.707 mHz), which its discoverers describe as evolved off the zero-age main sequence. The GALAH surface gravity of the target (log g = 3.7) fits that picture.
+- **Not done.** A full-text search of ADS for the star's identifiers (the site asked for a human check) and a search of all VizieR catalogues at once (refused by the mirror).
+
 ## Checks and limits
 
 - **The data are the parent's copies.** The audit machine could not reach MAST, so the pixel files, spectra and Gaia tables are those in the parent's bundle. The FITS headers name STScI/MAST, NASA Ames and MIT/QLP as origins, but we did not download the files again or compare checksums with the archives.
