@@ -12,8 +12,14 @@ reproduce:
     - path: findings/followups/tess-galah-ucac4-301-056063-roap/code/independent-pixel-and-spectrum-audit/audit.py
       label: Pixel photometry, frequency fits, pixel maps, Sector 8 alias test, line strengths, HD 101065 cross-correlation, Gaia epoch tests, figure
     - path: findings/followups/tess-galah-ucac4-301-056063-roap/code/independent-pixel-and-spectrum-audit/audit_numbers.json
-      label: Every number quoted below, as the script wrote it
-  data_inputs: "Raw files under data/ of the parent's bundle (github.com/Belzedar94/tess-galah-ucac4-301-056063-roap, commit 6d64575): TESScut cubes for Sectors 35 and 99, TESS-SPOC and QLP light curves, GALAH DR4 spectra of the target and 12 twins, the ESO UVES spectrum of HD 101065, Gaia DR4 epoch astrometry and RVS epochs. None of the parent's code or outputs is used."
+      label: Numbers from audit.py, as the script wrote them
+    - path: findings/followups/tess-galah-ucac4-301-056063-roap/code/independent-pixel-and-spectrum-audit/longterm_photometry.py
+      label: Rotation search in ASAS-SN Sky Patrol V3 and Gaia DR4 G epoch photometry, with the lunar-phase test
+    - path: findings/followups/tess-galah-ucac4-301-056063-roap/code/independent-pixel-and-spectrum-audit/longterm_numbers.json
+      label: Numbers from longterm_photometry.py
+    - path: findings/followups/tess-galah-ucac4-301-056063-roap/code/independent-pixel-and-spectrum-audit/asassn_nightly.csv
+      label: ASAS-SN nightly median relative flux per camera and band (ppt)
+  data_inputs: "Raw files under data/ of the parent's bundle (github.com/Belzedar94/tess-galah-ucac4-301-056063-roap, commit 6d64575): TESScut cubes for Sectors 35 and 99, TESS-SPOC and QLP light curves, GALAH DR4 spectra of the target and 12 twins, the ESO UVES spectrum of HD 101065, Gaia DR4 epoch astrometry and RVS epochs. None of the parent's code or outputs is used. Also the ASAS-SN Sky Patrol V3 light curve of star 116304087 (release 85548276addd484b, serve id db0f41e10a70de2f, fetched 2026-12-16)."
 evidence:
   - label: Pulsation, Sector 99 (200 s)
     value: "64.9674 ± 0.0020 d^-1, 449 ± 32 ppm (14 sigma) in a 3x3-pixel aperture; amplitude at the 79.03 d^-1 alias 47 ppm (noise level 40 ppm)"
@@ -31,6 +37,8 @@ evidence:
     value: "Target minus twin median correlates with the HD 101065 spectrum at r = 0.69 (5655-5870 A) and 0.63 (6480-6735 A); the twins reach at most 0.11"
   - label: Temperature check
     value: "H-alpha and H-beta wing levels of the target lie inside the range of the twins (Teff 6375-6455 K) in all six windows"
+  - label: Rotation, long timescales
+    value: "Gaia G (151 epochs, 5.2 yr): no significant period at 0.5-2000 d, amplitudes of 1.5-2 ppt excluded. ASAS-SN (12.6 yr): only a 29.5 d lunar systematic of 5.7 ppt, absent in Gaia G (0.29 ± 0.23 ppt)"
   - label: Gaia DR4 epoch astrometry
     value: "Unmodelled scatter 0.18 mas per transit (formal errors 0.027 mas); no unique orbital period (best peak at 365 d); third scan-angle harmonic 0.11 ± 0.03 mas"
 ---
@@ -54,7 +62,8 @@ This is an audit of the parent finding from its raw inputs. We wrote new code fo
 ## What does not fit
 
 - **Sector 8 (2019).** At 1800-s cadence the signal should appear aliased and reduced to 0.21 of its amplitude, so 74-98 ppm. The QLP light curve gives 15 ± 34 ppm. That is 1.7 to 2.4 sigma below the prediction: not a contradiction, but the 2019 data do not add a third epoch, and the amplitude may have been lower then.
-- **No rotation signal and no sidebands.** The Sector 35 PDCSAP light curve has no peak above 108 ppm between 0.06 and 5 d^-1 (typical level 34 ppm). About 70% of roAp stars show rotational light variation, and many show sidebands split by the rotation frequency. Their absence is consistent with a very slow rotator, as HD 101065 is, or with a pole-on view. It gives no support either.
+- **No rotation signal and no sidebands.** The Sector 35 PDCSAP light curve has no peak above 108 ppm between 0.06 and 5 d^-1 (typical level 34 ppm). On longer timescales, the Gaia DR4 G-band epochs (151 of 170 after 5-sigma clipping; 5.2 yr, scatter 1.4 ppt) show no significant period between 0.5 and 2000 d (false-alarm probability 0.56); injected sinusoids of 1.5 to 2 ppt would have been found. ASAS-SN (see below) is less sensitive and adds nothing. About 70% of roAp stars show rotational light variation (Holdsworth et al. 2024), and many show sidebands split by the rotation frequency. Their absence is consistent with a very slow rotator, as HD 101065 is, or with a pole-on view. It gives no support either.
+- **ASAS-SN shows a 29.5 d signal, but it is the Moon.** The Sky Patrol V3 light curve (4,379 good g and V measurements on 1,607 camera-nights over 12.6 yr) has a strong peak at 29.54 d with an amplitude of 5.7 ± 0.4 ppt. It is not stellar: the period is the synodic month, the star is brightest at new moon and faintest at full moon in each of the five cameras, and Gaia G shows 0.29 ± 0.23 ppt at that period. With this systematic and season-to-season camera offsets of up to 15 ppt, ASAS-SN only excludes rotational amplitudes above 6 to 8 ppt.
 - **The Gaia excess noise has no orbit behind it yet.** With nssvet, a single-star fit to the 158 usable transits leaves 0.18 mas of scatter per transit, against formal errors of 0.027 mas. A circular-orbit search finds no unique period: the best peak is at 365 d, which is degenerate with the parallax, and peaks near 47, 76 and 131 d are almost as high. The residuals carry a third scan-angle harmonic of 0.11 ± 0.03 mas. That pattern is what a marginally resolved pair, or a calibration error on a bright star, would produce. The 68 Gaia RVS velocities (median error 4.3 km/s) are consistent with a constant (chi-square 88.0 for 67 degrees of freedom, p = 0.044).
 
 ## Prior literature
