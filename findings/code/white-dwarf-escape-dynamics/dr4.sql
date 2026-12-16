@@ -1,0 +1,1 @@
+SELECT g.source_id,g.ra,g.dec,g.parallax,g.parallax_error,g.tentative_parallax_bias,g.pmra,g.pmdec,g.pmra_error,g.pmdec_error,g.pmra_pmdec_corr,g.parallax_pmra_corr,g.parallax_pmdec_corr,g.unreliable_astrometry,g.blended,g.visibility_periods_used,g.phot_g_mean_mag,g.bp_rp,g.ruwe FROM TAP_UPLOAD.list AS u JOIN gaiadr4.gaia_source AS g ON g.source_id=u.id
