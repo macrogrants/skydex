@@ -1,0 +1,2 @@
+from twist import *
+m=np.load('map1_200.npz');zz=m['z'];print('score at peak',zz[194,341],zz[193:196,341]);l,dr,nr,nt=grid(bins[-1]);r=np.array([l+dr*194.5]);p=np.array([341*2*np.pi/nt]);v,_=inputs([prep(k) for k in range(6)],r,p,1);print(v.ravel(),test(v,m['cen'],m['sd']))
