@@ -14,7 +14,7 @@ discovered_date: '2026-12-10'
 viewer: figure
 images:
   figure: findings/assets/fashi-zoa-pps-5spirals/figure1.webp
-  figure_caption: Multi-panel verification figure for FASHI ZoA Perseus–Pisces 5-Spiral Sample (Project Wren / 162097).
+  figure_caption: Multi-panel verification figure for FASHI ZoA Perseus–Pisces 5-Spiral Sample (162097).
   survey: auto
 coords:
   ra_deg: 68.8959
@@ -43,7 +43,7 @@ reproduce:
   data_inputs: FAST All Sky HI Survey (FASHI) + 2MASS / VHS / WISE (FASHI DR1 + 2MASS + AllWISE + Pan-STARRS1)
 credit:
   observed_by: FAST FASHI Survey / 2MASS / WISE Teams
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: FAST All Sky HI Survey (FASHI) + 2MASS / VHS / WISE
@@ -58,7 +58,7 @@ known_check:
   - 2MZoA (Schröder+2019 & 2025)
   - Ramatsoku+2016 (WSRT 3C 129)
   result: Blank optical ID (OID) for all 5; blind 21-cm HI detections only
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-10, ms_id=162097
+reported_to: Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-10, ms_id=162097
 batch_count: 5
 ---
 
@@ -67,8 +67,8 @@ First 2MASX/unWISE near-infrared counterpart identifications, 2MTF Ks-band & W50
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-10`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-10, ms_id=162097
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-10, ms_id=162097
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 - Cross-link note: Submitted to RNAAS on 2026-12-10 (ms_id=162097). Deep NIR counterpart, extinction, and Tully-Fisher validation of five obscured Zone-of-Avoidance HI spirals, complementing `fashi-zoa-465-galaxies` (2026-11-09, @Paulhb7).
 
 ## Methods & Results
