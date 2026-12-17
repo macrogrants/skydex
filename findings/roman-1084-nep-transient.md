@@ -15,7 +15,7 @@ discovered_date: '2026-12-11'
 viewer: figure
 images:
   figure: findings/assets/roman-1084-nep-transient/figure1.webp
-  figure_caption: Multi-panel verification figure for ROMAN-1084-T1 (Project Wren / AAS84925 (ms_id=162142)).
+  figure_caption: Multi-panel verification figure for ROMAN-1084-T1 (AAS84925 (ms_id=162142)).
   survey: auto
 coords:
   ra_deg: 263.02828
@@ -44,7 +44,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -56,7 +56,7 @@ known_check:
   - status
   - summary
   result: novel_roman_nep_transient
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84925 (ms_id=162142) — Under review at RNAAS (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
+reported_to: Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84925 (ms_id=162142) (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
 ---
 
 ## Plain-language summary
@@ -64,8 +64,8 @@ Uncataloged 61-day five-band extragalactic transient discovered across 135 multi
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-11`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84925 (ms_id=162142) — Under review at RNAAS (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84925 (ms_id=162142) (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 - Priority & cross-link note: Originally discovered and received by RNAAS on `2026-12-10` (`AAS84925`, `ms_id=162142`), two days prior to the independent Skydex report `roman-pfac-changing-sources-2026` (`2026-12-12` by `@pmcao`, where this source corresponds to lead transient `P1084_F07`). Cross-linked here to preserve both independent multi-band analyses.
 

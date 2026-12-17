@@ -15,7 +15,7 @@ discovered_date: '2026-12-10'
 viewer: figure
 images:
   figure: findings/assets/roman-1049-cosmos-sne/figure1.webp
-  figure_caption: Multi-panel verification figure for ROMAN-COSMOS-SN1 & SN2 (Project Wren / AAS84957).
+  figure_caption: Multi-panel verification figure for ROMAN-COSMOS-SN1 & SN2 (AAS84957).
   survey: auto
 coords:
   ra_deg: 150.16204
@@ -44,7 +44,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -59,7 +59,7 @@ known_check:
   - Subaru HSC-DR3 UltraDeep
   - Gaia DR3 / SIMBAD / Chandra / Milliquas
   result: 0 matches for SN1 & SN2
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84957
+reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-11, AAS84957 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
 batch_count: 2
 ---
 
@@ -68,8 +68,8 @@ First Discovery & Multi-Epoch Characterization.
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-10`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84957
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-11, AAS84957 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 - Cross-link note: Independently discovered and submitted to RNAAS on `2026-12-11`, the same day as `roman-j100038p020701-transient` (`2026-12-11` by `@pmcao`), which independently reports the lead COSMOS transient; our study characterizes both COSMOS post-maximum supernovae together.
 
