@@ -15,7 +15,7 @@ discovered_date: '2026-12-15'
 viewer: figure
 images:
   figure: findings/assets/roman-fornax-a/figure1.webp
-  figure_caption: Multi-panel verification figure for NGC 1316 (Fornax A) Merger Cluster Halo, SH2 & FDSLSB173 (Project Wren / AAS85265).
+  figure_caption: Multi-panel verification figure for NGC 1316 (Fornax A) Merger Cluster Halo, SH2 & FDSLSB173 (AAS85265).
   survey: auto
   cutout: findings/assets/roman-fornax-a/cutout.webp
   cutout_label: NGC 1316 (Fornax A) Merger Cluster Halo, SH2 & FDSLSB173 cutout (N up, E left)
@@ -46,7 +46,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -60,7 +60,7 @@ known_check:
   - MAST HST/JWST Footprints
   - Venhola et al. (2022)
   result: 193 confirmed NGC 1316 clusters (Washington C−R); 0 space 2.13 μm
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-15, AAS85265 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
+reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-15, AAS85265 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
 ---
 
 ## Plain-language summary
@@ -68,8 +68,8 @@ First space-based 2.13 μm (F213) census of 106 velocity-confirmed NGC 1316 (For
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-15`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-15, AAS85265 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-15, AAS85265 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
 Analyzing public NASA Roman Space Telescope Wide Field Instrument commissioning imaging (PID 1060; F062, F158, and F213) of the giant elliptical merger remnant NGC 1316 (Fornax A; d = 20.0 Mpc), I present the first space-based 2.13 μm census of 106 velocity-confirmed star clusters (93 in the outer halo at r ≥ 15 kpc). Roman F062 − F213 correlates tightly with Washington C − R (Spearman ρ = 0.416, p = 1.70×10⁻⁵), cleanly separating metal-poor blue halo globular clusters (+0.484 mag) from metal-rich/intermediate-age merger clusters (+0.934 mag; Mann–Whitney p = 3.57×10⁻⁴), while flat F158 − F213 colors (−0.308 vs. −0.264 mag, p = 0.21) disfavor a < 1 Gyr TP-AGB burst. On nine drizzled 0.055"/pix Level-3 coadds, neighbor-masked 2D empirical-PSF-convolved Plummer fits resolve four isolated outer-halo clusters at 32.6–54.5 kpc (r_eff = 6.6–14.9 pc, Δχ² = 627–4,515; vs. 0.20 pc for all 74 leave-one-out Gaia DR3 control stars), including three ([RBD2012] 3579, 4308, and 1752) with zero prior HST or JWST science observations. At 36.8 kpc, first space-based 2.13 μm imaging of the merger cluster ring SH2 resolves 192 knots around an evacuated r ≤ 1.0" near-infrared core (1.67× peak-ring/core contrast in both F158 and F213), contrasting starkly with the smooth centrally peaked exponential profile (h = 1.70"–1.98", 165–192 pc; F062 = 20.88) of the previously unimaged 56.5 kpc diffuse dwarf [VPS2022] FDSLSB173 and directly confirming Richtler et al. (2017)'s merger-gas-cloud origin for SH2.

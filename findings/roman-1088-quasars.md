@@ -15,7 +15,7 @@ discovered_date: '2026-12-14'
 viewer: figure
 images:
   figure: findings/assets/roman-1088-quasars/figure1.webp
-  figure_caption: Multi-panel verification figure for R1088-Q1..Q6 (Roman PID 1088 AGN & Quasars) (Project Wren / AAS85173).
+  figure_caption: Multi-panel verification figure for R1088-Q1..Q6 (Roman PID 1088 AGN & Quasars) (AAS85173).
   survey: auto
   cutout: findings/assets/roman-1088-quasars/cutout.webp
   cutout_label: R1088-Q1..Q6 (Roman PID 1088 AGN & Quasars) cutout (N up, E left)
@@ -46,7 +46,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -58,7 +58,7 @@ known_check:
   - SIMBAD, NED, Milliquas v8 & SDSS DR16Q
   - Quaia (Storey-Fisher et al. 2024)
   result: 0 prior spectroscopic redshifts across all 6 confirmed AGN/quasars (R1088-Q1..Q6)
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-14, AAS85173
+reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-14, AAS85173 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
 batch_count: 6
 ---
 
@@ -67,8 +67,8 @@ First Multi-Line Roman G150+P127 Spectroscopic Confirmation & Virial SMBH Masses
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-14`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-14, AAS85173
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-14, AAS85173 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
 Using public NASA Roman Space Telescope Wide Field Instrument (WFI) commissioning programs PID 1088 (3×3 G150 grism mosaic and 2×2 P127 prism mosaic) and PID 1084 (5-band 0.055″/px drizzled F087–F184 imaging) in the PFAC Deep Field (α ≈ 264.8°, δ ≈ +73.1°, b = +31.3°), I register Level-2 slitless traces directly against 11–27 isolated Gaia DR3 stars per tile (rms = 0.48–0.94 px) and measure a 7.3% focal-plane G150 dispersion gradient (10.153–10.938 Å/px across WFI01, WFI04, WFI05, WFI06, WFI08) from on-orbit PID 1014 SMP SMC 20 tilted-trace calibrations. Cross-aligning independent mosaic tiles in both 1D and 2D confirms six broad-line AGN and quasars (R1088-Q1 through R1088-Q6; z = 0.332–1.539) with zero prior spectroscopic redshifts in SIMBAD, NED, Milliquas v8, or SDSS DR16Q (plus independent Gaia-edge-calibrated P127 Hα confirmation for z < 0.7). Combining 2D PSF+Sérsic host decomposition (Landt et al. 2013; Kim et al. 2010) and broad Hα virial estimators (Greene & Ho 2005; Reines et al. 2013) reveals supermassive black holes spanning 4.3×10⁷ to 2.1×10⁹ M☉ along the canonical λ_Edd = 0.041–0.130 SDSS DR7 Type 1 locus.

@@ -15,7 +15,7 @@ discovered_date: '2026-12-16'
 viewer: figure
 images:
   figure: findings/assets/roman-ngc1433/figure1.webp
-  figure_caption: Multi-panel verification figure for NGC 1433 (Roman PID 1089) (Project Wren / AAS85343).
+  figure_caption: Multi-panel verification figure for NGC 1433 (Roman PID 1089) (AAS85343).
   survey: auto
   cutout: findings/assets/roman-ngc1433/cutout.webp
   cutout_label: NGC 1433 (Roman PID 1089) cutout (N up, E left)
@@ -46,7 +46,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -60,7 +60,7 @@ known_check:
   - Combes et al. (2013, A&A 558, A124)
   - Lee et al. (2023, ApJL 944, L17)
   result: Optical morphology & resonance rings of NGC 1433; no continuous 0.62–2.13 μm Roman WFI photometry.
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-16, AAS85343 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
+reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-16, AAS85343 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
 ---
 
 ## Plain-language summary
@@ -68,8 +68,8 @@ First homogeneous 7-band 0.62–2.13 μm Roman WFI multi-ring radial SED, multi-
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-16`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-16, AAS85343 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-16, AAS85343 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
 Unseamed seven-band 0.62–2.13 μm Roman WFI commissioning frames (PID 1089, wfi02; Visit 1 + Visit 2 repeatability |Δμ| ≤ 0.014 mag) map the entire ~6.5' double-barred resonant spiral NGC 1433 (d = 18.63 ± 1.86 Mpc, 1" = 90.32 pc) out to r_ell = 200" (18.1 kpc). Across five dynamical zones, F062 − F213 shifts blueward by −0.44 mag from the nucleus (+0.429 ± 0.085) to the outer pseudoring R₁' (−0.007 ± 0.085), while F158 − F213 stays flat (−0.630 to −0.694 mag) around the 1.58 μm H⁻ stellar bump. Azimuthal m = 2 Fourier profiles resolve the 64° secondary-to-primary bar twist (PA₂ = 31.8°–34.3° to 96.6°–98.2°) and 5%–15% optical dust suppression of bar strength (4.5σ–10.1σ in paired differences). Strictly 180° point-symmetric leading-minus-trailing bar strips recover a seven-band dust-lane attenuation curve (ΔA_V = 0.050 ± 0.008 mag, χ² = 1.25/5 under Wang & Chen 2019; independent Visit 2 check +4.6σ).

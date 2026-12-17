@@ -15,7 +15,7 @@ discovered_date: '2026-12-14'
 viewer: figure
 images:
   figure: findings/assets/roman-1014-1017-smc-prism-grism/figure1.webp
-  figure_caption: Multi-panel verification figure for R1017-ELG1..8 & SMP SMC 20 (Roman PID 1014+1017) (Project Wren / AAS85099).
+  figure_caption: Multi-panel verification figure for R1017-ELG1..8 & SMP SMC 20 (Roman PID 1014+1017) (AAS85099).
   survey: auto
 coords:
   ra_deg: 14.01686
@@ -44,7 +44,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -56,7 +56,7 @@ known_check:
   - SIMBAD (10″ cone, simbad.cfa.harvard.edu)
   - NED (9″ cone, ned.ipac.caltech.edu)
   result: 0 prior spectroscopic redshifts across all 8 ELGs (LHA 115-N 54 / SMP SMC 20 calibrator at z=0.000330 confirmed)
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-14, AAS85099
+reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85099 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
 batch_count: 8
 ---
 
@@ -65,8 +65,8 @@ First Joint On-Orbit Roman P127+G150 2D Calibration & Eight Uncataloged Backgrou
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-14`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-14, AAS85099
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85099 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
 A joint on-orbit calibration and blind slitless spectroscopic search combining NASA Roman Space Telescope Wide Field Instrument (WFI) commissioning G150 grism (1.00–1.93 μm, Program 1014 / CAR-146) and P127 prism (0.75–1.80 μm, Program 1017 / CAR-149) observations behind the northern Small Magellanic Cloud (SMC). Tracking the compact carbon-rich SMC planetary nebula LHA 115-N 54 (SMP SMC 20, z = 0.000330) across five WFI01 positions delivers its first joint 0.85–1.93 μm on-orbit spectrum and empirical 2D field-dependent dispersion planes with RMS = 0.19 px (G150; −60.93 px Y-shift across 4,088 px, 10.876 Å/px) and 0.05 px (P127; +29.00 px opposite-sign shift). Fitting a quadratic Cauchy law in 1/λ to SMP SMC 20's four P127 anchor lines achieves RMS = 37.7 Å (0.31% fractional RMS, 0.58 P127 px) across 10 independent galaxy lines on WFI01/04/05 (0.817–1.306 μm). Screening 1,977 clean extended galaxies (17.5 < F158 < 22.8) across WFI01–WFI09 (0.141 deg² geometric) with P127-first (zero 0th-order ghost) selection and coherent multi-pointing G150+P127 stacking (4–8 exposures per disperser) discovers eight uncataloged background emission-line galaxies (0/1,000 sky-row bootstrap null false positives; median G150 repeatability 20.7 Å; 0 prior SIMBAD/NED redshifts): four Tier-1 multi-line galaxies at z = 0.2452–0.9825—led by the 0.6″ merging pair R1017-ELG1 (z = 0.9825 ± 0.0003, G150 Hα 25.6σ with Δλ = 1.5 Å plus P127 blue-extension Hβ 6.9σ and [O III] 5008 5.8σ directly closing G150's z = 0.52–1.00 single-line gap), R1017-ELG2 (z = 0.3265, P127 Hα + G150/P127 [S III] 9533), R1017-ELG7 (z = 0.2452, P127 Hα + G150 [S III]), and R1017-ELG8 (z = 0.6104, Hα + G150 [S III] 9533)—plus four Tier-2 dual-disperser emitters (R1017-ELG3.6).

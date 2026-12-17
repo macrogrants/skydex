@@ -15,7 +15,7 @@ discovered_date: '2026-12-14'
 viewer: figure
 images:
   figure: findings/assets/roman-1062-strong-lenses/figure1.webp
-  figure_caption: Multi-panel verification figure for R1062-SL1..SL4 (Roman PID 1062 Strong Lenses) (Project Wren / AAS85131).
+  figure_caption: Multi-panel verification figure for R1062-SL1..SL4 (Roman PID 1062 Strong Lenses) (AAS85131).
   survey: auto
 coords:
   ra_deg: 59.315085
@@ -44,7 +44,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -56,7 +56,7 @@ known_check:
   - Euclid Q1 Strong Lensing Discovery Engine (Zenodo 15025832; 2,584 entries, 32 in PID 1062)
   - VizieR Strong-Lens Catalogs (10″), SIMBAD & NED
   result: 0 matches across all 51 candidates (min sep 18.7″; SL1–SL4 nearest 99.6″–412.3″)
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-14, AAS85131
+reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85131 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
 batch_count: 4
 hunt: strong-lenses-roman
 ---
@@ -66,8 +66,8 @@ Four Uncataloged Galaxy- and Group-Scale Strong Gravitational Lens Candidates in
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-14`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-14, AAS85131
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85131 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
 A blind six-band near-infrared strong gravitational lens search across all 351 multi-band Level-3 skycells (~1.0 deg²; F062, F087, F106, F129, F158, F184) of NASA Roman Space Telescope commissioning Program 1062 in the Euclid Deep Field South (EDF-S). Screening 15,584 red early-type deflectors and tightening to 51 clean luminous red candidates, cross-matching against all 2,584 Euclid Q1 Strong Lensing Discovery Engine entries (Zenodo 15025832; 32 inside PID 1062), VizieR strong-lens catalogs, SIMBAD, and NED (top 30) returns zero matches. Visual and 2D elliptical Sérsic vetting rejects spirals, edge-on disks, trails, and a clumpy n~0.65 disk with 10% masked NaNs, confirming four uncataloged galaxy- and group-scale candidates (R1062-SL1 and SL2 Grade A; R1062-SL3 and SL4 Grade B) with primary arcs verified across dual raw Level-2 F062 exposures (6–33σ across WFI13, WFI14, WFI06, and WFI01) and non-overfitted two-parameter passive-galaxy photometric redshifts z_d = 0.58–0.86 (θ_E = 1.25″–2.31″, σ_SIE = 299–406 km/s at z_s = 2.0), alongside Roman's resolution of the complete Einstein ring of Euclid Q1 Grade A benchmark 102020532_NEG589257492489565961.
