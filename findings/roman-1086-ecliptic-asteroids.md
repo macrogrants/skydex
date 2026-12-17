@@ -57,7 +57,7 @@ known_check:
   - status
   - summary
   result: uncataloged_candidates_jpl_20261210
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84922 (ms_id=162135) — Accepted & CC BY licensed at RNAAS (2026-12-15)
+reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84922 (ms_id=162135) — Under review at RNAAS (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
 batch_count: 8
 ---
 
@@ -66,7 +66,7 @@ Eight raw-L2-pixel-verified uncataloged sub-km to km-scale Solar System asteroid
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-10`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84922 (ms_id=162135) — Accepted & CC BY licensed at RNAAS (2026-12-15)
+- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84922 (ms_id=162135) — Under review at RNAAS (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
 
 ## Methods & Results

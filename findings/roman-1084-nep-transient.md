@@ -56,7 +56,7 @@ known_check:
   - status
   - summary
   result: novel_roman_nep_transient
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84925 (ms_id=162142) — Accepted & CC BY licensed at RNAAS (2026-12-15)
+reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84925 (ms_id=162142) — Under review at RNAAS (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
 ---
 
 ## Plain-language summary
@@ -64,7 +64,7 @@ Uncataloged 61-day five-band extragalactic transient discovered across 135 multi
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-11`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84925 (ms_id=162142) — Accepted & CC BY licensed at RNAAS (2026-12-15)
+- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84925 (ms_id=162142) — Under review at RNAAS (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
 
 ## Methods & Results
