@@ -15,7 +15,7 @@ discovered_date: '2026-12-10'
 viewer: figure
 images:
   figure: findings/assets/roman-1086-ecliptic-asteroids/figure1.webp
-  figure_caption: Multi-panel verification figure for Roman PID 1086 Asteroids (R1086-01 to R1086-08) (Project Wren / AAS84922 (ms_id=162135)).
+  figure_caption: Multi-panel verification figure for Roman PID 1086 Asteroids (R1086-01 to R1086-08) (AAS84922 (ms_id=162135)).
   survey: auto
 coords:
   ra_deg: 313.217765
@@ -45,7 +45,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -57,7 +57,7 @@ known_check:
   - status
   - summary
   result: uncataloged_candidates_jpl_20261210
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84922 (ms_id=162135) — Under review at RNAAS (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
+reported_to: Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84922 (ms_id=162135) (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
 batch_count: 8
 ---
 
@@ -66,8 +66,8 @@ Eight raw-L2-pixel-verified uncataloged sub-km to km-scale Solar System asteroid
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-10`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84922 (ms_id=162135) — Under review at RNAAS (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84922 (ms_id=162135) (intake acknowledged 2026-12-14; CC BY 4.0 license signed 2026-12-15)
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
 A blind constant-velocity moving-object search across all 432 public Level-4 F106 catalogs (1.68 million detections; 2026 October 9, 05:44–07:10 UTC) of NASA Nancy Grace Roman Space Telescope commissioning Program 1086 near the ecliptic (λ = 310.16°, β = −1.72°, ε = 114.2°) recovers 53 prograde Solar System tracklets against a 10-trial time-scrambled null mean of 1.20. Twenty-two tracklets are confirmed known JPL asteroids displaced along Roman's Sun–Earth L2 parallax ray (PA = 262.9°); fitting 21 well-constrained orbits recovers Roman's exact projected baseline B_⊥ = 1,215.0″·AU (8.81×10⁵ km), matching JPL Horizons -211 (8.84×10⁵ km) to 0.35% (RMS = 5.2″) with 11–39 mas external astrometric accuracy. From 30 uncataloged faint candidates (F106 = 23.4–24.7 AB), we verify eight multi-detector asteroids (R1086-01 through R1086-08; H_V ≈ 18.7–20.9, D ≈ 200–1,100 m) directly in raw calibrated Level-2 (_cal.asdf) pixels, confirming blank-sky blinks, 2–3 independent WFI detector transitions, and velocity-aligned intra-exposure trailing.

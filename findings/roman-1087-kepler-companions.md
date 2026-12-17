@@ -15,7 +15,7 @@ discovered_date: '2026-12-14'
 viewer: figure
 images:
   figure: findings/assets/roman-1087-kepler-companions/figure1.webp
-  figure_caption: Multi-panel verification figure for Kepler-827, 1906, 1752, 1134, 1254 & 620 (Roman PID 1087) (Project Wren / AAS85123).
+  figure_caption: Multi-panel verification figure for Kepler-827, 1906, 1752, 1134, 1254 & 620 (Roman PID 1087) (AAS85123).
   survey: auto
 coords:
   ra_deg: 294.965989
@@ -44,7 +44,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -57,7 +57,7 @@ known_check:
   - Gaia DR3, WDS, 2MASS, KIC, CatWISE, SIMBAD (5″)
   - Pan-STARRS DR1 (0.7″ cone)
   result: 0 detections across all 6 hosts (5 Robo-AO LP600 Nc=0; Kepler-1906 never previously imaged)
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-14, AAS85123
+reported_to: Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-14, AAS85123
 batch_count: 11
 ---
 
@@ -66,8 +66,8 @@ First NASA Roman High-Resolution NIR Survey of 1,265 Kepler Exoplanet Hosts & Si
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-14`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-14, AAS85123
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-14, AAS85123
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
 A blind near-infrared high-resolution imaging survey of 1,265 confirmed NASA Kepler exoplanet host stars using NASA Roman Space Telescope Wide Field Instrument (WFI) commissioning Program 1087 (CAR-916.4 Kepler Mega Tile; F146 0.93–2.00 μm, 0.11″/px native Level-2 scale across 44,328 skycells in 29 projection cells). Screening 4,379 Level-4 visit catalogs and clustering multi-visit detections within 0.35″ yields 150 unique close sources around 141 hosts (0.18″–2.50″), blindly recovering 65 known adaptive-optics/speckle companions around 62 hosts (57 deduplicated Furlan et al. 2017 pairs across 56 hosts: 53 PA-matched with Δρ = +0.064″, MAD = 0.12″, ΔPA = −0.8°, plus 4 known 180° speckle PA-ambiguity flips). Calibrating r = 2.5 px encircled energy directly on 188 genuinely unsaturated (dq & 3 == 0), isolated field point sources (field PSF FWHM = 1.38 ± 0.07 px; EE = 0.730) and measuring aperture-integrated 5σ contrast curves anchored to unsaturated 2MASS host fluxes (ΔF146 = 6.06–7.32 mag at 1.10″–2.45″), strict multi-exposure (>=2 raw Level-2 frames) and point-source (FWHM < 2.0 px) vetting rejects single-exposure artifact Kepler-1013 (3.31 px) and extended background galaxy Kepler-375 (2.84 px, r50 = 0.41″) and confirms six uncataloged stellar companions around Kepler-827 (1.225″, ΔF146 = +3.14, M0.5V), Kepler-1906 (1.726″, +5.13, M4V, zero prior AO), Kepler-1752 (2.191″, +5.56, M6V, 2 visits 24 d apart), Kepler-1134 (2.250″, +6.75, M8.5V, 3 L2 exposures), Kepler-1254 (2.280″, +4.42, M5V, 3-planet super-Earth host with corroborating PS1 y-band excess), and Kepler-620 (2.382″, +5.77, M4.5V, 2 visits 24 d apart), collectively hosting eight confirmed exoplanets.

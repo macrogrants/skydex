@@ -15,7 +15,7 @@ discovered_date: '2026-12-15'
 viewer: figure
 images:
   figure: findings/assets/roman-lmc-leavitt/figure1.webp
-  figure_caption: Multi-panel verification figure for LMC Bar 424-Star Roman Leavitt Law & Crowding Audit (Project Wren / AAS85299).
+  figure_caption: Multi-panel verification figure for LMC Bar 424-Star Roman Leavitt Law & Crowding Audit (AAS85299).
   survey: auto
   cutout: findings/assets/roman-lmc-leavitt/cutout.webp
   cutout_label: LMC Bar 424-Star Roman Leavitt Law & Crowding Audit cutout (N up, E left)
@@ -46,7 +46,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -60,7 +60,7 @@ known_check:
   - Cusano et al. (2021)
   - NASA Roman PID 1041
   result: Geometric LMC DEB distance μ = 18.477 ± 0.026 mag
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-15, AAS85299 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
+reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-15, AAS85299 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
 batch_count: 424
 ---
 
@@ -69,8 +69,8 @@ First NASA Roman Space Telescope (PID 1041, 0.62–2.13 μm across all 18 WFI de
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-15`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-15, AAS85299 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-15, AAS85299 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
 Analyzing public NASA Roman Space Telescope Wide Field Instrument commissioning data (PID 1041; two 66.4 s passes per band in F062, F146, and F213 across all 18 detectors, 0.28 deg²) in the dense Large Magellanic Cloud Bar, I present the first empirical Roman 0.62–2.13 μm Period–Luminosity (Leavitt Law) calibration and sub-arcsecond crowding audit of 424 unique pulsating standard candles (96 Classical Cepheids [61 F, 32 1O, 3 multi-mode], 321 RR Lyrae [227 RRab, 90 RRc, 4 RRd], 6 Type II Cepheids, and 1 Anomalous Cepheid). In F213 (2.13 μm; 7.7–9.2 mmag repeatability), Roman recovers tight Leavitt relations across two decades in period (0.25–13.3 d): Fundamental Cepheids follow slope −3.368 ± 0.081 (RMS = 0.092 mag; M_F213(10 d) = −3.74 AB; hybrid Wesenheit W(F213, G_BP−G_RP) RMS = 0.080 mag), First-Overtone Cepheids −3.428 ± 0.094 (0.086 mag; W_hyb = 0.077 mag), Type II Cepheids −2.374 ± 0.325 (0.255 mag; W_213 = 0.192 mag), RRab −2.523 ± 0.175 (0.125 mag; W_213 = 0.119 mag), and RRc −2.346 ± 0.175 (0.071 mag; W_213 = 0.067 mag). Summing resolved 0.12"–1.20" PSF neighbors directly proves that 71.0% (225/317) of single-mode RR Lyrae and 20.4% (19/93) of Cepheids suffer ≥ 0.05 mag F213 blending inside a 1.2" ground-seeing disk, with Roman 0.11" resolution slashing RRab Wesenheit scatter from 0.177 to 0.119 mag (p = 5.9×10⁻¹⁰) and RRc scatter 2.57× from 0.173 to 0.067 mag (p = 2.4×10⁻⁸), verified directly on raw Level-2 pixels of OGLE-LMC-CEP-1600 and three RRab blends (−1.30 to −1.69 mag). Across the 25.9 min F062 and 17.7 min F146 inter-pass baselines, RRab stars also exhibit a coherent multi-band pulsation correlation (ρ = +0.254, p = 1.11×10⁻⁴; null field control ρ = +0.093, p = 0.18).

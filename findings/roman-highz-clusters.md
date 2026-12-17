@@ -15,7 +15,7 @@ discovered_date: '2026-12-17'
 viewer: figure
 images:
   figure: findings/assets/roman-highz-clusters/figure1.webp
-  figure_caption: Multi-panel verification figure for RCL1A–RCL6 (Roman PID 1020 High-z Clusters) (Project Wren / AAS85406).
+  figure_caption: Multi-panel verification figure for RCL1A–RCL6 (Roman PID 1020 High-z Clusters) (AAS85406).
   survey: auto
   cutout: findings/assets/roman-highz-clusters/cutout.webp
   cutout_label: RCL1A–RCL6 (Roman PID 1020 High-z Clusters) cutout (N up, E left)
@@ -46,7 +46,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -60,7 +60,7 @@ known_check:
   - Zou+2021/2022 / WHL15 / redMaPPer / ACT-DR5 / Planck PSZ2 / eRASS1 / Abell / NED
   - Tinker et al. (2008) & Planck (2020)
   result: MOO J1026+0951 blindly recovered at 3.2" (13.5σ, Roman z = 1.20 vs 1.28); 0 MaDCoWS counterparts for RCL1A–RCL6.
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-17, AAS85406
+reported_to: Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-17, AAS85406
 batch_count: 7
 ---
 
@@ -69,8 +69,8 @@ First blind seven-band NASA Roman WFI discovery of seven uncataloged z = 1.20–
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-17`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-17, AAS85406
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-17, AAS85406
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 - Context note: Submitted to RNAAS on 2026-12-17 (AAS85406). Complements `roman-commissioning-galaxy-cluster-search-limits` (which searched PIDs 1049/1062/1084 with 0 surviving clusters) by scanning six seven-band PID 1020 fields (2.26 deg^2) and uncovering 7 uncataloged z=1.20-1.52 clusters plus 3 blindly recovered high-z benchmarks.
 
 ## Methods & Results

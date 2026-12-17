@@ -15,7 +15,7 @@ discovered_date: '2026-12-15'
 viewer: figure
 images:
   figure: findings/assets/roman-wd-ir-excess/figure1.webp
-  figure_caption: Multi-panel verification figure for Roman Multi-Program White Dwarf Survey (37 WDs) (Project Wren / AAS85241).
+  figure_caption: Multi-panel verification figure for Roman Multi-Program White Dwarf Survey (37 WDs) (AAS85241).
   survey: auto
   cutout: findings/assets/roman-wd-ir-excess/cutout.webp
   cutout_label: Roman Multi-Program White Dwarf Survey (37 WDs) cutout (N up, E left)
@@ -46,7 +46,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -60,7 +60,7 @@ known_check:
   - PS1 DR2 (2011.5–2012.0)
   - AllWISE (6" beam)
   result: 37 Gaia WDs (P_WD > 0.75); 0 prior Roman studies
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-15, AAS85241
+reported_to: Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-15, AAS85241
 batch_count: 37
 ---
 
@@ -69,8 +69,8 @@ First multi-program NASA Roman 0.62–2.13 μm white dwarf survey (37 WDs across
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-15`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-15, AAS85241
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-15, AAS85241
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 - Cross-link note: Submitted to RNAAS on 2026-12-15 (AAS85241). Multi-program 37-WD Roman 0.62-2.13 um survey capturing real-time eclipse ingress in MGAB-V3367 and a 0.26" conjunction, complementing `roman-white-dwarf-infrared-excess-search` (2026-12-12) and its follow-up `j1346-ztf-eclipses`.
 
 ## Methods & Results

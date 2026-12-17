@@ -15,7 +15,7 @@ discovered_date: '2026-12-11'
 viewer: figure
 images:
   figure: findings/assets/roman-1020-six-tdwarfs/figure1.webp
-  figure_caption: Multi-panel verification figure for ROMAN-1020-T1..T6 (Project Wren / AAS84945).
+  figure_caption: Multi-panel verification figure for ROMAN-1020-T1..T6 (AAS84945).
   survey: auto
 coords:
   ra_deg: 248.961009
@@ -44,7 +44,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -59,7 +59,7 @@ known_check:
   - AllWISE / CatWISE2020
   - Literature / 2026 arXiv
   result: 0 matches within 30" for all 6
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84945
+reported_to: Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84945
 batch_count: 6
 ---
 
@@ -68,8 +68,8 @@ First Identification & Classification.
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-11`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84945
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-11, AAS84945
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 - Priority & overlap note: Originally discovered and submitted to RNAAS on 2026-12-11 (AAS84945), one day prior to `roman-wfi-t-dwarf-candidates` (2026-12-12) by @pmcao; both independent searches confirm methane T-dwarf candidates in Roman PID 1020.
 
 ## Methods & Results

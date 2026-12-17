@@ -15,7 +15,7 @@ discovered_date: '2026-12-12'
 viewer: figure
 images:
   figure: findings/assets/roman-1054-gc-ebs/figure1.webp
-  figure_caption: Multi-panel verification figure for RGC-EB01..EB10 (CXOGC 174542.2-290131) (Project Wren / AAS85067).
+  figure_caption: Multi-panel verification figure for RGC-EB01..EB10 (CXOGC 174542.2-290131) (AAS85067).
   survey: auto
 coords:
   ra_deg: 266.425878
@@ -44,7 +44,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -58,7 +58,7 @@ known_check:
   - Chandra GC Catalogs (Muno+09, Zhu+18)
   - Raw Roman L2 Sub-Pixel Audit
   result: 0 / 10 prior variables (9/10 completely undetected in Gaia DR3; EB10 has G = 21.0)
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-12, AAS85067
+reported_to: Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-12, AAS85067
 batch_count: 10
 ---
 
@@ -67,8 +67,8 @@ First Discovery & Chandra X-Ray Binary Counterpart Identification.
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-12`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-12, AAS85067
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-12, AAS85067
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 - Cross-link note: Submitted to RNAAS on 2026-12-12 (AAS85067), the same day as `roman-1054-bulge-ir-variables` by @RUTURAJROCks; coordinate matching shows 0 exact (<=2") overlaps (at least 9/10 of our Galactic Center eclipsing binaries are distinct).
 
 ## Methods & Results

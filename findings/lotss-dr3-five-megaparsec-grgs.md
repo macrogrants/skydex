@@ -15,7 +15,7 @@ discovered_date: '2026-12-10'
 viewer: figure
 images:
   figure: findings/assets/lotss-dr3-five-megaparsec-grgs/figure1.webp
-  figure_caption: Multi-panel verification figure for LoTSS-DR3 3-GRG Sample (GRG-1 to GRG-3; AAS84900) (Project Wren / AAS84900).
+  figure_caption: Multi-panel verification figure for LoTSS-DR3 3-GRG Sample (GRG-1 to GRG-3; AAS84900) (AAS84900).
   survey: auto
 coords:
   ra_deg: 174.22574
@@ -44,7 +44,7 @@ reproduce:
   data_inputs: LOFAR Two-metre Sky Survey (LoTSS-DR3) + DESI Legacy DR10 (LoTSS-DR3 / DESI Legacy DR10 / AllWISE)
 credit:
   observed_by: LOFAR Surveys Key Science Project / DESI Legacy Imaging Surveys
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: LOFAR Two-metre Sky Survey (LoTSS-DR3) + DESI Legacy DR10
@@ -56,7 +56,7 @@ known_check:
   - status
   - summary
   result: novel_in_lotss_dr3
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84900 — Under editorial revision at RNAAS (revised version uploaded 2026-12-13)
+reported_to: Under editorial revision at Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84900 (revised manuscript uploaded 2026-12-13)
 batch_count: 3
 ---
 
@@ -65,8 +65,8 @@ Three newly identified spectroscopically confirmed Giant Radio Galaxies in 1,100
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-10`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84900 — Under editorial revision at RNAAS (revised version uploaded 2026-12-13)
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Under editorial revision at Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84900 (revised manuscript uploaded 2026-12-13)
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
 Three newly identified, spectroscopically confirmed giant radio galaxies (GRG-1 through GRG-3) discovered across 1,100 deg² of the LOFAR LoTSS-DR3 144 MHz sky lying completely outside LoTSS-DR2 (RA 150–220°, Dec +2° to +18°). Following the RNAAS editor's review of AAS84900, cross-matching all five initially vetted single-island systems against Manik et al. (2026; 2,333 LoTSS-DR3 GRGs), Lao et al. (2026; 5,595 TGSS ADR1 candidates), Bhukta et al. (2024), and 18 earlier catalogs recovered two previously cataloged TGSS systems (ILTJ112103.63+032333.3 in Lao+2026 and ILTJ101620.22+101253.4 in Bhukta+2024 & Lao+2026) and confirmed three genuinely new discoveries (z = 0.5573–0.6033; primary peak-to-peak LLS = 0.71–0.94 Mpc; 3σ outer envelopes 1.20–1.36 Mpc at 6″/9″ and 1.26–1.69 Mpc at 20″).

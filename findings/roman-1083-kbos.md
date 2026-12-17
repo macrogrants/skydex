@@ -15,7 +15,7 @@ discovered_date: '2026-12-12'
 viewer: figure
 images:
   figure: findings/assets/roman-1083-kbos/figure1.webp
-  figure_caption: Multi-panel verification figure for ROMAN-1083-KBO01..KBO12 (Project Wren / AAS85025).
+  figure_caption: Multi-panel verification figure for ROMAN-1083-KBO01..KBO12 (AAS85025).
   survey: auto
 coords:
   ra_deg: 303.431282
@@ -45,7 +45,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -58,7 +58,7 @@ known_check:
   - NASA JPL sb_ident (1.1°×1.1°, 8,334 bodies)
   - Raw Roman L2 Single-Frame Pixels
   result: 0 / 12 (43 known MPC MBAs recovered at 0.59″; nearest KBO 2020 KY53 is 40.0′ away)
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-12, AAS85025
+reported_to: Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-12, AAS85025
 batch_count: 12
 ---
 
@@ -67,8 +67,8 @@ First Discovery, Curvature Proof & 13.8 hr NIR Rotational Characterization.
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-12`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-12, AAS85025
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-12, AAS85025
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 - Cross-link note: Submitted to RNAAS on 2026-12-12 (AAS85025). Independent rotational lightcurve (13.8 hr) and NIR color study in Roman PID 1083, complementing earlier PID 1083 TNO tracklet reports on Skydex (`roman-1083-tnos-mpc-2026-12-10`, `roman-1083-13-ultrafaint-tnos`).
 
 ## Methods & Results

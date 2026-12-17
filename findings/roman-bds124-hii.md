@@ -15,7 +15,7 @@ discovered_date: '2026-12-16'
 viewer: figure
 images:
   figure: findings/assets/roman-bds124-hii/figure1.webp
-  figure_caption: Multi-panel verification figure for MWP2G0288010+0017290 / [BDS2003] 124 Scutum H II Bubble (Project Wren / AAS85305).
+  figure_caption: Multi-panel verification figure for MWP2G0288010+0017290 / [BDS2003] 124 Scutum H II Bubble (AAS85305).
   survey: auto
   cutout: findings/assets/roman-bds124-hii/cutout.webp
   cutout_label: MWP2G0288010+0017290 / [BDS2003] 124 Scutum H II Bubble cutout (N up, E left)
@@ -46,7 +46,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -61,7 +61,7 @@ known_check:
   - Urquhart et al. (2018) / Csengeri et al. (2014)
   - NASA Roman PID 1053
   result: 2MASS infrared embedded star cluster catalog entry [BDS2003] 124
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-16, AAS85305 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
+reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-16, AAS85305 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
 ---
 
 ## Plain-language summary
@@ -69,8 +69,8 @@ First sub-arcsecond space-based imaging (NASA Roman PID 1053, 0.055"/px, F062/F1
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-16`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-16, AAS85305 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-16, AAS85305 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
 Using public NASA Roman Space Telescope Wide Field Instrument commissioning mosaics (PID 1053, skycell 280m03x41y56, obs 1–3 at 0.055"/px in F062, F129, and F184; zero prior HST or JWST imaging in MAST), I present the first sub-arcsecond space-based 0.62–1.84 μm study of the obscured inner-Galaxy H II bubble MWP2G0288010+0017290 (WISE G028.801+00.170; [BDS2003] 124; d = 7.9 kpc, V_LSR = 106–108 km/s) and its northwest sibling MWP2G0288151+0019400. Matched 3σ-clipped star-masked photometry reveals a luminous limb-brightened F184 (Pa-α, higher Brackett lines, and Pfund+/free-free continuum) shell emitting 291.7 ± 64.7 mJy (+2.24 MJy/sr; 2.10× rim-to-cavity contrast peaking at +3.28 MJy/sr at r = 20"–25") and F129 = 19.8 ± 11.3 mJy, versus complete optical opacity in F062 (0.4 ± 1.2 mJy; 3σ < 3.6 mJy). Combining Case-B nebular F129/F184 = 0.068 ± 0.042 (intrinsic 0.478) with optically thin radio free-free continuum (NVSS 1.645 Jy, Parkes 5 GHz 1.61 Jy, log Q_0 = 49.0 matching an O6 V star; VLA 6 cm shell sum 541.6 mJy) yields A_V ≈ 15–19 mag under Wang & Chen (2019) (10–18 mag under Cardelli et al. 1989). Along the NW rim, Roman resolves a 12.8" (0.49 pc) photoevaporated dark dust pillar protruding from AGAL028.806+00.181 (1,230–1,690 M_sun), plunging from +3.92 to +1.16 MJy/sr in 1.1" (0.04 pc). Uniform r = 0.275" forced photometry of 14,197 active-silicon stars isolates a +3.4σ overall (+5.1σ faint F184 = 19.5–22.2; +10.4σ obs 4–6-confirmed F184-only) embedded cluster excess inside r ≤ 40" against a +0.0σ Gaia DR3 foreground null control (d_med = 1.51 kpc), plus three compact, unsaturated, optically dark extreme-red Spitzer-detected YSO candidates (Y1–Y3; F129 − F184 = 4.75–7.71 mag).

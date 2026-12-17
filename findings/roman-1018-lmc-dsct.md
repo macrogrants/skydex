@@ -15,7 +15,7 @@ discovered_date: '2026-12-13'
 viewer: figure
 images:
   figure: findings/assets/roman-1018-lmc-dsct/figure1.webp
-  figure_caption: Multi-panel verification figure for R1018-DSCT01..53 (LMC Bar 1.46 μm P–L) (Project Wren / AAS85072).
+  figure_caption: Multi-panel verification figure for R1018-DSCT01..53 (LMC Bar 1.46 μm P–L) (AAS85072).
   survey: auto
   cutout: findings/assets/roman-1018-lmc-dsct/cutout.webp
   cutout_label: R1018-DSCT01..53 (LMC Bar 1.46 μm P–L) cutout (N up, E left)
@@ -46,7 +46,7 @@ reproduce:
   data_inputs: NASA Roman Space Telescope WFI Commissioning (Public Commissioning S3 Archive (stpubdata.s3.amazonaws.com/roman/public/))
 credit:
   observed_by: NASA Roman Space Telescope / STScI Commissioning Team
-  measured_by: Wilson Ching Wai Fung (Project Wren)
+  measured_by: Wilson Ching Wai Fung
   found_by: Wilson Ching Wai Fung (@wilsoncwfung)
 data:
   survey: NASA Roman Space Telescope WFI Commissioning
@@ -59,7 +59,7 @@ known_check:
   - AAVSO VSX / Gaia DR3 Var / MACHO / SIMBAD
   - Raw Roman L2 Sub-Pixel Audit
   result: 0 / 53 new hits (42 known OGLE-IV DSCT blindly recovered & separated cleanly)
-reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-13, AAS85072
+reported_to: Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-13, AAS85072
 batch_count: 53
 ---
 
@@ -68,8 +68,8 @@ First Discovery (53 Extragalactic Pulsators) & Empirical Roman F146 Dual-Sequenc
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-13`
-- **Formal submission record:** Research Notes of the AAS (RNAAS), submitted 2026-12-13, AAS85072
-- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`), Project Wren.
+- **Formal submission record:** Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-13, AAS85072
+- **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
 An exposure-level 1.46 μm (F146, 0.93–2.00 μm) time-series search of 475,236 unflagged stars across six core Wide Field Instrument detectors targeting the crowded Large Magellanic Cloud (LMC) Bar (d = 49.59 ± 0.54 kpc) in NASA Roman Space Telescope commissioning program PID 1018 (CAR-166; 864 × 66.41 s exposures spanning 6.88 hr in Epoch 1 and 21.21 hr in Epoch 2 across a 12.30-day baseline; 0.0147–0.0180 mag faint-control RMS) discovered 53 previously uncataloged extragalactic δ Scuti pulsators (R1018-DSCT01 through R1018-DSCT53; P = 0.9242–2.4658 hr, F146 = 20.850–22.375 AB, median 0.54 mag fainter than ground-based OGLE-IV) alongside 42 blindly recovered OGLE-IV LMC δ Scuti benchmarks (median two-epoch period accuracy 0.0083%; breaking a 2.003 d⁻¹ diurnal alias on OGLE-LMC-DSCT-08847). All 53/53 new pulsators pass sub-pixel-registered raw Level-2 Max − Min difference-imaging verification (S/N = 8.9–48.3, median 23.1; centroid lock 3.3–55.9 mas, median 15.5 mas = 0.14 px) and show 0/53 variable matches across all six OGLE-IV OCVS LMC catalogs, AAVSO VSX, Gaia DR3 Variables, MACHO, and SIMBAD. Excluding one faint/reddened outlier (R1018-DSCT48), the 94-star sample resolves parallel Fundamental (N = 66, F146 = −3.87±0.15 log₁₀(P/0.070 d) + 21.568±0.014, σ = 0.112 mag, M_F146(0.070 d) = +3.021±0.036 AB) and First-Overtone (N = 28, ΔF146 = −0.463 mag, implied P₁O/P_F = 0.759, σ = 0.113 mag) sequences independently corroborated by non-parametric waveform symmetry (t_rise/P: 0.372 vs 0.295, Mann–Whitney p = 2.3×10⁻⁸), plus five alias-free extragalactic double-mode F/1O Petersen beat pulsators (3 brand-new: R1018-DSCT16, DSCT30, DSCT39 + 2 OGLE-IV stars upgraded from singlemode: OGLE-LMC-DSCT-08808 and 08872; P₁O/P_F = 0.7731–0.7801, ΔBIC = 105–307).
