@@ -1,0 +1,210 @@
+{
+  "target": "RL00k6W",
+  "slug": "rl00k6w-decam-3opp-tno",
+  "classification": "High-inclination detached/scattered trans-Neptunian object (candidate 3-opposition linkage)",
+  "oppositions": [
+    2019,
+    2020,
+    2026
+  ],
+  "n_obs": 13,
+  "n_w84": 3,
+  "n_x05": 10,
+  "arc_days": 2603.780065,
+  "arc_years": 7.128761,
+  "orbit_3opp_nbody_barycentric": {
+    "frame": "ICRF / Barycentric J2000 ecliptic osculating (8-planet DE440s N-body)",
+    "epoch_mjd_tdb": 60585.867527705646,
+    "epoch_jd_tdb": 2460586.3675277056,
+    "a_au": 60.236929963642886,
+    "a_sigma_au": 0.022406924341590504,
+    "e": 0.3717056808107922,
+    "e_sigma": 0.00035078540971117476,
+    "q_au": 37.846520901555,
+    "q_sigma_au": 0.01480393996346784,
+    "Q_au": 82.62733902573078,
+    "inc_deg": 28.152928987470936,
+    "inc_sigma_deg": 0.0003581055605538192,
+    "node_deg": 155.55254720915676,
+    "node_sigma_deg": 0.00026384571807462994,
+    "peri_deg": 46.41437506988548,
+    "peri_sigma_deg": 0.047968567619623814,
+    "M0_deg": 330.155873150579,
+    "M0_sigma_deg": 0.023634151832804682,
+    "n_deg_per_day": 0.002109604343738163,
+    "period_yr": 467.51359483225616,
+    "state_r_au": [
+      -34.19643922496258,
+      27.7113907270178,
+      5.588814429363905
+    ],
+    "state_v_au_per_day": [
+      -0.0010867856601194036,
+      -0.002672912531176382,
+      0.00033488981657433885
+    ],
+    "rms_2d_as": 0.142444,
+    "rms_ra_as": 0.087522,
+    "rms_dec_as": 0.112384,
+    "max_resid_as": 0.302149
+  },
+  "orbit_2opp_2020_2026_branch_check": {
+    "n_obs": 12,
+    "a_au": 60.108393550824566,
+    "e": 0.36963754263619,
+    "q_au": 37.890074666888765,
+    "inc_deg": 28.15256010839693,
+    "rms_2d_as": 0.1466,
+    "note": "Zero branch shift when adding 2019-02-24 N11 (da = +0.129 AU, de = +0.0021, di = +0.0004 deg, RMS improves 0.1466 -> 0.1424 arcsec)."
+  },
+  "cold_start_looo": {
+    "hold_out_2019": {
+      "train_oppositions": [
+        2020,
+        2026
+      ],
+      "blind_sep_as": 1.702392710590468,
+      "dra_cosdec_as": 1.7023354824364565,
+      "ddec_as": 0.013958735952712686,
+      "lov_sigma_major_as": 4.586746864698676,
+      "lov_sigma_minor_as": 0.2007096537412231,
+      "lov_pa_major_deg": -91.85640550166163,
+      "along_lov_as": -1.701894206677882,
+      "along_lov_sigma": 0.3710460282376379,
+      "cross_lov_as": 0.041195270940046866,
+      "cross_lov_sigma": 0.20524807936323944,
+      "mahalanobis_2d_sigma": 0.4240305757291856
+    },
+    "hold_out_2020": {
+      "train_oppositions": [
+        2019,
+        2026
+      ],
+      "train_rms_as": 0.1524,
+      "blind_err_2020a_as": 1.2267674704276397,
+      "blind_err_2020b_as": 1.2856336917986562
+    }
+  },
+  "null_and_control_tests": {
+    "2020_S3_shifted_orbit_nulls": {
+      "trials": 2000,
+      "hits_moving_pair": 0,
+      "p_upper_bound": 0.0005,
+      "thresholds": "F1 >= 8.0 sigma and F2 >= 6.0 sigma within 1.5 arcsec of exact motion vector, blank (< 3.5 sigma) at reciprocal positions"
+    },
+    "2019_N11_lov_strip_and_nulls": {
+      "lov_strip": "40 x 4 arcsec along 2020+2026 LOV",
+      "dr10_absent_sources_ge_3sigma_in_strip": 1,
+      "p_lov_needle_approx": 3e-05,
+      "photometric_match_mag": 0.01,
+      "bayes_factor_lower_bound": 10000
+    }
+  },
+  "w84_detections_psf_audit": {
+    "2019": {
+      "expnum": 826990,
+      "program": "2019A-0272",
+      "pi": "A. Zenteno",
+      "observer": "A. Diaz, A. Zenteno",
+      "ccd": "N11",
+      "filter": "i",
+      "exptime_s": 82.0,
+      "utc_mid": "2019-02-24T05:10:55.016Z",
+      "mjd_mid_utc": 58538.21591454028,
+      "ra_psf_deg": 133.4199610463225,
+      "dec_psf_deg": 5.975783890850193,
+      "wcs_rms_as": 0.016716306022004933,
+      "mf_snr_emp": 5.545489432497197,
+      "fwhm_ratio_gauss": 0.56,
+      "rchi2_psf_7x7": 1.7008657152177713,
+      "dr10_cal_mag": 23.25,
+      "expected_mag_from_x05": 23.24,
+      "frame_5sigma_depth": 23.43,
+      "oc_ra_as": 0.003676,
+      "oc_dec_as": -0.020716
+    },
+    "2020a": {
+      "expnum": 927033,
+      "program": "2019B-0408",
+      "pi": "S. Sheppard",
+      "observer": "C. Trujillo",
+      "ccd": "S3",
+      "filter": "VR",
+      "exptime_s": 390.0,
+      "utc_mid": "2020-01-27T07:16:57.852Z",
+      "mjd_mid_utc": 58875.30344736196,
+      "ra_psf_deg": 135.15861293174896,
+      "dec_psf_deg": 5.987724561538244,
+      "wcs_rms_as": 0.029558987132252346,
+      "mf_snr_emp": 17.68912404720686,
+      "fwhm_ratio_gauss": 1.06,
+      "rchi2_psf_7x7": 1.0164708268233864,
+      "dr10_cal_mag": 23.45,
+      "expected_mag_from_x05": 23.5,
+      "frame_5sigma_depth": 24.98,
+      "oc_ra_as": 0.02761,
+      "oc_dec_as": -0.007561
+    },
+    "2020b": {
+      "expnum": 927048,
+      "program": "2019B-0408",
+      "pi": "S. Sheppard",
+      "observer": "C. Trujillo",
+      "ccd": "S3",
+      "filter": "VR",
+      "exptime_s": 390.0,
+      "utc_mid": "2020-01-27T09:02:59.922Z",
+      "mjd_mid_utc": 58875.37708242671,
+      "ra_psf_deg": 135.15725491242222,
+      "dec_psf_deg": 5.988193353098035,
+      "wcs_rms_as": 0.051157484474676204,
+      "mf_snr_emp": 8.85481245710035,
+      "fwhm_ratio_gauss": 1.09,
+      "rchi2_psf_7x7": 0.7733593503658314,
+      "dr10_cal_mag": 23.37,
+      "expected_mag_from_x05": 23.5,
+      "frame_5sigma_depth": 24.24,
+      "oc_ra_as": -0.032377,
+      "oc_dec_as": 0.029941
+    }
+  },
+  "photometry_and_size": {
+    "x05_median_r": 23.34,
+    "x05_median_i": 23.06,
+    "x05_median_z": 22.8,
+    "H_r": 6.777,
+    "H_i": 6.493,
+    "H_z": 6.301,
+    "H_V_est": 7.027,
+    "V_minus_r_assumed": 0.25,
+    "albedo_range_pV": [
+      0.2,
+      0.04
+    ],
+    "diameter_km_range": [
+      116.82,
+      261.23
+    ],
+    "note": "Per-observation IAU H-G (G=0.15) medians across the 10 X05 ITF rows: H_r=6.78, H_i=6.49, H_z=6.30, H_V~7.03 -> D=117-261 km."
+  },
+  "caveats_and_omitted_data": {
+    "2019_N11_psf_caveat": "Single-frame 5.55-sigma detection has a noisy, compact core profile (2D Gaussian FWHM = 0.56x star PSF; 7x7 reduced chi2 = 1.70), though sky-needle probability (~3e-5) and 0.01 mag band-matched brightness parity yield a >10,000:1 Bayes factor.",
+    "omitted_2018_11_11_N27": "Omitted from claimed detections because the 3-opp predicted position sits 0.24 arcsec from a static Legacy Survey DR10 galaxy (objid 3282) inside a bright-star halo."
+  },
+  "known_object_checks": {
+    "checked_utc": "2026-12-17",
+    "mpc_wamo": "10/10 X05 RL00k6W observations confirmed status='I' (unlinked ITF), iau_desig=null",
+    "mpchecker": "0 matching distant objects within 15 arcmin across 2019, 2020, and 2026 epochs",
+    "skybot": "0 matching distant objects within 900 arcsec across 2019, 2020, and 2026 epochs",
+    "catalogs_checked": [
+      "MPC WAMO (live)",
+      "MPC MPChecker (live, 15 arcmin)",
+      "IMCCE SkyBoT (live, 900 arcsec)",
+      "MPC Distant.txt (9,581 objects)",
+      "MPC Unusual.txt (43,471 objects)",
+      "MPC CometEls.txt (985 comets)",
+      "MPC ITF full crossmatch (8.96M lines)",
+      "arXiv, Rubin Community Forum, SkyDex existing findings & PRs"
+    ]
+  }
+}
