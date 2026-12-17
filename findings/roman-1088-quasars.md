@@ -76,7 +76,7 @@ Using public NASA Roman Space Telescope Wide Field Instrument (WFI) commissionin
 | Metric | Value |
 | --- | --- |
 | `survey_programs` | NASA Roman PID 1088 (G150 3×3 + P127 2×2) + PID 1084 (5-band 0.055″/px L3) |
-| `confirmed_sample` | 6 broad-line AGN/quasars (R1088-Q1..Q6), z = 0.332–1.539, multi-tile confirmed |
+| `confirmed_sample` | 6 broad-line AGN/quasars (R1088-Q1.Q6), z = 0.332–1.539, multi-tile confirmed |
 | `virial_smbh_masses` | log(M_BH/M☉) = 7.63–9.33 (4.3×10⁷–2.1×10⁹ M☉; 1.7 dex span) |
 | `eddington_ratios` | λ_Edd = 0.041–0.130 (log L_bol = 44.43–46.35; matches SDSS DR7 locus) |
 | `calibration_precision` | Gaia DR3 trace rms = 0.48–0.94 px; SMP SMC 20 5-chip G150 gradient 7.3% (10.153–10.938 Å/px) |
@@ -85,7 +85,7 @@ Using public NASA Roman Space Telescope Wide Field Instrument (WFI) commissionin
 | `independent_p127` | Gaia-edge-calibrated P127 Hα confirms Q1–Q4 (2.5–8.6 px residuals, zero circular shifts) |
 
 ## Prior-Art Audit & Caveats
-- **SIMBAD, NED, Milliquas v8 & SDSS DR16Q:** 0 prior spectroscopic redshifts across all 6 confirmed AGN/quasars (R1088-Q1..Q6)
+- **SIMBAD, NED, Milliquas v8 & SDSS DR16Q:** 0 prior spectroscopic redshifts across all 6 confirmed AGN/quasars (R1088-Q1.Q6)
 - **Quaia (Storey-Fisher et al. 2024):** Non-spectroscopic spectrophotometric z_Quaia for Q3 (0.62±0.11), Q4 (0.64±0.07), Q6 (1.56±0.09); Q1, Q2, Q5 uncataloged
 
 **Caveats:** Single-epoch virial SMBH masses carry ~0.3–0.4 dex systematic uncertainty beyond formal statistical errors. For host-resolved Seyfert 1 galaxies Q1 and Q2, PSF-convolved 2D PSF+Sérsic F129/F184 decomposition corrects the rest 1 μm continuum for bulge starlight (f_AGN = 0.79 and 0.23; host-free Kim et al. 2010 Paβ gives log M_BH = 7.92 for Q1, and two-component broad+narrow He I gives log M_BH = 8.01 for Q2). Three targets (Q3, Q4, Q6) have prior non-spectroscopic Quaia spectrophotometric redshift estimates (0.62±0.11, 0.64±0.07, 1.56±0.09) that agree closely with our multi-line Roman spectroscopic redshifts. Minor Milky Way extinction at b = +31.3° is neglected (few-percent effect on rest-4400 Å radio loudness).

@@ -20,7 +20,7 @@ images:
 coords:
   ra_deg: 303.431282
   dec_deg: -19.993767
-  epoch_mjd: 61350.0
+  epoch_mjd: 61313.5
 identifiers:
 - ROMAN-1083-KBO01..KBO12
 - AAS85025
@@ -59,7 +59,7 @@ known_check:
   - Raw Roman L2 Single-Frame Pixels
   result: 0 / 12 (43 known MPC MBAs recovered at 0.59″; nearest KBO 2020 KY53 is 40.0′ away)
 reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-12, AAS85025
-batch_count: 6
+batch_count: 12
 ---
 
 ## Plain-language summary

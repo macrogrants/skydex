@@ -61,7 +61,7 @@ batch_count: 3
 ---
 
 ## Plain-language summary
-Three newly identified spectroscopically confirmed Giant Radio Galaxies in 1,100 deg² of LoTSS-DR3-exclusive sky (0% LoTSS-DR2 overlap; 0 matches across 21 published GRG/GRQ catalogs including Manik et al. 2026 and Lao et al. 2026)..
+Three newly identified spectroscopically confirmed Giant Radio Galaxies in 1,100 deg² of LoTSS-DR3-exclusive sky (0% LoTSS-DR2 overlap; 0 matches across 21 published GRG/GRQ catalogs including Manik et al. 2026 and Lao et al. 2026).
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-10`

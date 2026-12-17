@@ -1,6 +1,6 @@
 ---
 id: roman-fornax-a
-name: 'NASA Roman 0.62–2.13 μm Imaging of the NGC 1316 (Fornax A) Merger System: Outer-Halo Extended Star Clusters, the SH2 Cluster Ring,'
+name: 'NASA Roman 0.62–2.13 μm Imaging of Fornax A (NGC 1316): Outer-Halo Clusters, the SH2 Ring & FDSLSB173'
 short_description: First space 2.13 μm census of 106 Fornax A star clusters, four resolved outer-halo extended clusters/UCDs, 192...
 claim: First space-based 2.13 μm (F213) census of 106 velocity-confirmed NGC 1316 (Fornax A) star clusters (93 at r ≥ 15 kpc), neighbor-masked 2D empirical-PSF Plummer resolution of four isolated outer-halo extended clusters/UCDs (r_eff = 6.6–14.9 pc vs 0.20 pc...
 claim_type: new discovery

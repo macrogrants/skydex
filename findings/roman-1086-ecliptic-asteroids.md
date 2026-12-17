@@ -20,7 +20,7 @@ images:
 coords:
   ra_deg: 313.217765
   dec_deg: -18.861554
-  epoch_mjd: 61350.0
+  epoch_mjd: 61322.27
 identifiers:
 - Roman PID 1086 Asteroids (R1086-01 to R1086-08)
 - AAS84922 (ms_id=162135)
