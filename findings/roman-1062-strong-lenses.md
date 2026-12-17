@@ -58,6 +58,7 @@ known_check:
   result: 0 matches across all 51 candidates (min sep 18.7″; SL1–SL4 nearest 99.6″–412.3″)
 reported_to: Research Notes of the AAS (RNAAS), submitted 2026-12-14, AAS85131
 batch_count: 4
+hunt: strong-lenses-roman
 ---
 
 ## Plain-language summary
