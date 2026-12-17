@@ -1,0 +1,32 @@
+{
+  "project": "Project Wren",
+  "finding_id": "roman-ngc300",
+  "canonical_name": "NGC 300 (Roman PID 1089)",
+  "title": "Near-Infrared TRGB Calibration, Color-Magnitude Slope & Disk-to-Halo Break Across NGC 300 (Roman PID 1089)",
+  "discovered_date": "2026-12-16",
+  "reported_to": "Research Notes of the AAS (RNAAS), submitted 2026-12-16, AAS85354 (administratively withdrawn 2026-12-16 under RNAAS 1-at-a-time queue rule; queued for sequential resubmission)",
+  "ra_deg": 13.7228,
+  "dec_deg": -37.6844,
+  "object_class": "Nearby Resolved Spiral Galaxy & Stellar Halo",
+  "metrics": {
+    "distance_mpc": 1.88,
+    "clean_resolved_stars": 190920,
+    "trgb_slope_f158": -0.406,
+    "trgb_slope_f184": -0.464,
+    "trgb_M_f158_ab": -4.35,
+    "trgb_M_f184_ab": -4.41,
+    "trgb_radial_std_mag": 0.023,
+    "halo_trgb_sigma": 4.4,
+    "r_break_kpc": 7.58,
+    "rd_disk_halo_kpc": "0.91 / 6.32",
+    "delta_chi2_break": 476.9,
+    "halo_color_floor_mag": 1.269
+  },
+  "prior_art_audit": {
+    "Bland-Hawthorn et al. (2005, ApJ 629, 239)": "Ground-based outer disk to 14.4 kpc modeled as single exponential; Roman resolves clear R_break = 7.58 kpc (Δχ² = 477).",
+    "Vlajić et al. (2009, ApJ 697, 361)": "Outer-disk abundance flattening beyond ~9 kpc; Roman extends continuous RGB color floor (+1.269 mag) out to 17 kpc.",
+    "Jang et al. (2020, A&A 640, L19)": "Sparse HST pointings indicating outer halo break; Roman maps all 190,920 stars across 0.28 deg² continuously.",
+    "Madore et al. (2018) / Hoyt et al. (2018)": "NIR JHK TRGB color slopes in IC 1613 & LMC; here calibrated directly in Roman WFI F158 & F184 passbands."
+  },
+  "caveats": "Commissioning romancal 1.2.0 ePSF-to-aper08 offsets (+0.03 to +0.07 mag on outer lateral chips wfi04/13) were empirically removed across the 16 outer detectors while leaving crowded core chips wfi01/10 unperturbed. Maximum-likelihood TRGB fits are restricted strictly to T₁₅₈ ≤ 22.75 to avoid faint completeness roll-off beyond 22.85 mag. Absolute AB zero points carry the ±0.07 mag uncertainty of NGC 300's Cepheid distance modulus."
+}
