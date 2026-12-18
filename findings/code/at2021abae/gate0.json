@@ -1,0 +1,2463 @@
+{
+ "date": "2026-12-18",
+ "utc": "2026-12-18T18:06:59Z",
+ "target": {
+  "name": "AT2021abae",
+  "ra": 166.31848,
+  "dec": 32.62331
+ },
+ "control": {
+  "name": "AT2019dsg",
+  "ra": 314.26237,
+  "dec": 14.20446,
+  "names": [
+   "AT 2019dsg",
+   "ZTF19aapreis"
+  ],
+  "lit_names": [
+   "AT2019dsg"
+  ]
+ },
+ "cone_arcsec": 10.0,
+ "manual_checks": [
+  {
+   "source": "ADS full text (manual web UI)",
+   "date": "2026-12-17",
+   "by": "Andrew Montague (@montnyc)",
+   "query": "full:\"ZTF21achaksc\" OR full:\"2021abae\" OR full:\"ATLAS21bmhe\" OR full:\"Gaia21evo\" OR full:\"J110516.51+323725\"",
+   "result": "only the TNS discovery report",
+   "hits": [
+    "2021TNSTR3462....1F (ALeRCE TNS discovery report, no analysis)"
+   ],
+   "status": "not found",
+   "control": "AT2019dsg: many hits",
+   "control_ok": true
+  }
+ ],
+ "not_checked": [
+  {
+   "source": "CDS Strasbourg native services",
+   "reason": "unreachable on the run date; mirrors used",
+   "status": "replaced by mirrors"
+  },
+  {
+   "source": "VizieR all-catalog cone",
+   "reason": "CDS offline; both mirrors failed it",
+   "observed": {
+    "single_query_reasons": {
+     "HTTP 504 gateway timeout": 1,
+     "read timeout": 1
+    },
+    "batch_reasons": {
+     "HTTP 504 gateway timeout": 15,
+     "read timeout": 4,
+     "request interrupted by the server": 2,
+     "catalog wildcard not accepted": 7
+    },
+    "n_batches_ok": 13,
+    "n_batches": 27,
+    "batches_failed": [
+     "I/*",
+     "II/*",
+     "IV/*",
+     "V/*",
+     "B/*",
+     "J/A+A/*",
+     "J/ApJ/*",
+     "J/ApJS/*",
+     "J/AJ/*",
+     "J/MNRAS/*",
+     "J/A+AS/*",
+     "J/NewA/*",
+     "J/Ap&SS/*",
+     "J/RMxAA/*"
+    ]
+   }
+  },
+  {
+   "source": "ExoFOP",
+   "reason": "ExoFOP lists TESS exoplanet candidates; it does not cover extragalactic transients",
+   "status": "not applicable (TESS exoplanet candidates)"
+  }
+ ],
+ "simbad": {
+  "mirror": "https://simbad.idia.ac.za/simbad/sim-tap/sync",
+  "target": {
+   "names": {
+    "status": "not found",
+    "rows": [],
+    "queried": [
+     "AT 2021abae",
+     "SN 2021abae",
+     "AT2021abae",
+     "ZTF21achaksc",
+     "Gaia21evo",
+     "ATLAS21bmhe"
+    ]
+   },
+   "cone": {
+    "status": "found",
+    "radius_arcsec": 10.0,
+    "objects": [
+     {
+      "main_id": "SDSS J110516.51+323725.0",
+      "otype": "G",
+      "nbref": 3,
+      "sep": 1.4994928137564143
+     }
+    ],
+    "n_objects": 1,
+    "refs": [
+     {
+      "bibcode": "2014ApJ...788...45T",
+      "title": "Luminosity and redshift dependence of the covering factor of active galactic nuclei viewed with WISE and Sloan Digital Sky Survey.",
+      "oid": 12279718,
+      "flag": false,
+      "flag_agn": true
+     },
+     {
+      "bibcode": "2017A&A...599A..71D",
+      "title": "Aperture-free star formation rate of SDSS star-forming galaxies.",
+      "oid": 12279718,
+      "flag": false,
+      "flag_agn": false
+     },
+     {
+      "bibcode": "2022A&A...666A.186D",
+      "title": "Mass-metallicity and star formation rate in galaxies: A complex relation tuned to stellar age.",
+      "oid": 12279718,
+      "flag": false,
+      "flag_agn": false
+     }
+    ],
+    "n_refs": 3,
+    "n_refs_flagged": 0,
+    "otypes": [
+     "G"
+    ],
+    "n_refs_flagged_agn": 1
+   }
+  },
+  "control": {
+   "names": {
+    "status": "found",
+    "rows": [
+     {
+      "id": "AT 2019dsg",
+      "main_id": "2MASX J20570298+1412165",
+      "otype": "G",
+      "oid": 11122223
+     },
+     {
+      "id": "ZTF19aapreis",
+      "main_id": "2MASX J20570298+1412165",
+      "otype": "G",
+      "oid": 11122223
+     }
+    ],
+    "queried": [
+     "AT 2019dsg",
+     "ZTF19aapreis"
+    ]
+   },
+   "cone": {
+    "status": "found",
+    "radius_arcsec": 10.0,
+    "objects": [
+     {
+      "main_id": "2MASX J20570298+1412165",
+      "otype": "G",
+      "nbref": 162,
+      "sep": 0.24509157826977906
+     }
+    ],
+    "n_objects": 1,
+    "refs": [
+     {
+      "bibcode": "2003A&A...412...45P",
+      "title": "HYPERLEDA. I. Identification and designation of galaxies.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2019ATel12752....1N",
+      "title": "ePESSTO+ classification of optical transients.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2019ATel12777....1P",
+      "title": "Swift discovers X-rays from the newly discovered tidal disruption flare candidate AT2019dsg.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2019ATel12798....1S",
+      "title": "A possible radio detection of the TDE candidate AT2019DSG by AMI-LA.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2019ATel12825....1P",
+      "title": "NICER X-ray observations of the young tidal disruption flare candidate AT2019dsg.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2019ATel12960....1P",
+      "title": "Unambiguous radio detection of the tidal disruption event AT2019dsg with e-MERLIN.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2019ATel13160....1S",
+      "title": "Candidate Counterparts to IceCube-191001A with ZTF.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2020ApJ...892L...1L",
+      "title": "Optical polarimetry of the tidal disruption event AT2019DSG.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2020ApJ...894L..10H",
+      "title": "Examining a peak-luminosity/decline-rate relationship for tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2020MNRAS.497L...1W",
+      "title": "Fainter harder brighter softer: a correlation between {alpha}_ox_, X-ray spectral state, and Eddington ratio in tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2020MNRAS.498.3730M",
+      "title": "Polarimetry of the superluminous transient ASASSN-15lh.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2020ApJ...902..108M",
+      "title": "High-energy neutrino and gamma-ray emission from Tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2020ApJ...904...73R",
+      "title": "Measuring stellar and black hole masses of tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021MNRAS.500.1673H",
+      "title": "Discovery and follow-up of ASASSN-19dj: an X-ray and UV luminous TDE in an extreme post-starburst galaxy.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021ApJ...908L..20H",
+      "title": "Tidal disruption event hosts are green and centrally concentrated: signatures of a post-merger system.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021ApJ...908....4V",
+      "title": "Seventeen tidal disruption events from the first half of ZTF survey observations: entering a new era of population studies.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021MNRAS.501.3272M",
+      "title": "FINK, a new generation of broker for the LSST community.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2021MNRAS.502.3385M",
+      "title": "Limits on mass outflow from optical tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021ApJ...908..179L",
+      "title": "Elliptical accretion disk as a model for tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021ApJ...910...83H",
+      "title": "A Swift fix for nuclear outbursts.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021MNRAS.504..792C",
+      "title": "Accretion disc cooling and narrow absorption lines in the tidal disruption event AT 2019dsg.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021NatAs...5..472W",
+      "title": "A concordance scenario for the observed neutrino from a tidal disruption event.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021NatAs...5..491H",
+      "title": "Delayed radio flares from a tidal disruption event.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021NatAs...5..510S",
+      "title": "A tidal disruption event coincident with a high-energy neutrino.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021MNRAS.504.4730M",
+      "title": "Hard X-ray emission from a Compton scattering corona in large black hole mass tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021MNRAS.504.5144M",
+      "title": "A maximum X-ray luminosity scale of disc-dominated tidal destruction events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021MNRAS.505.1629M",
+      "title": "An upper observable black hole mass scale for tidal destruction events with thermal X-ray spectra.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021MNRAS.507.4196M",
+      "title": "Radio constraint on outflows from tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021MNRAS.507.6196I",
+      "title": "Host galaxy line diagnostics for the candidate tidal disruption events XMMSL1 J111527.3+180638 and PTF09axc.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021ApJ...919..127C",
+      "title": "Radio observations of an ordinary outflow from the tidal disruption event AT2019dsg.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021ApJ...920...50A",
+      "title": "Search for neutrinos from the tidal disruption events AT2019dsg and AT2019fdr with the ANTARES telescope.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021ApJ...920...56F",
+      "title": "A family tree of optical transients from narrow-line Seyfert 1 galaxies.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021ApJ...921...20H",
+      "title": "On the origin of late-time X-ray flares in UV/optically selected tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2021ApJ...921...45B",
+      "title": "The IceCube pie chart: relative source contributions to the cosmic neutrino flux.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2022MNRAS.510.2671P",
+      "title": "The spectra of IceCube neutrino (SIN) candidate sources - II. Source characterization.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2022MNRAS.510.3650M",
+      "title": "Radio emission from outflow-cloud interaction and its constraint on tidal disruption event outflow.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.510.5426P",
+      "title": "Optical line spectra of tidal disruption events from reprocessing in optically thick outflows.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022ApJ...926...59A",
+      "title": "Search for High-energy Neutrinos from Ultraluminous Infrared Galaxies with IceCube.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2022ApJ...927...74M",
+      "title": "High-resolution VLBI Observations of and Modeling the Radio Emission from the Tidal Disruption Event AT2019dsg.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.511.5085M",
+      "title": "What powers the radio emission in TDE AT2019dsg: A long-lived jet or the disruption itself?",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.511.5328G",
+      "title": "AT2019azh: an unusually long-lived, radio-bright thermal tidal disruption event.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022ApJ...925..220R",
+      "title": "FIRST J153350.8+272729: The Radio Afterglow of a Decades-old Tidal Disruption Event.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.513.2422L",
+      "title": "The prospects of finding tidal disruption events with 2.5-m Wide-Field Survey Telescope based on mock observations.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022ApJ...929..163P",
+      "title": "Is the High-energy Neutrino Event IceCube-200530A Associated with a Hydrogen-rich Superluminous Supernova?.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022ApJ...930L...4W",
+      "title": "Discovery of ATLAS17jrp as an Optical-, X-Ray-, and Infrared-bright Tidal Disruption Event in a Star-forming Galaxy.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022ApJ...930...12H",
+      "title": "The Curious Case of ASASSN-20hx: A Slowly Evolving, UV- and X-Ray-Luminous, Ambiguous Nuclear Transient.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.514.4406W",
+      "title": "Could TDE outflows produce the PeV neutrino events?",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022ApJ...932L..25L",
+      "title": "GB6 J2113+1121: A Multiwavelength Flaring {gamma}-Ray Blazar Temporally and Spatially Coincident with the Neutrino Event IceCube-191001A.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2022ApJ...933..176S",
+      "title": "A Late-time Radio Flare Following a Possible Transition in Accretion State in the Tidal Disruption Event AT 2019azh.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.515..138P",
+      "title": "Spectropolarimetry of the tidal disruption event AT 2019qiz: a quasi-spherical reprocessing layer.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.515.1146R",
+      "title": "The bulge masses of TDE host galaxies and their scaling with black hole mass.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.515.1699S",
+      "title": "Radio emission from simulated tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.515.2778H",
+      "title": "Exploration of the origin of the 2020 X-ray outburst in OJ 287.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022A&A...663A.129N",
+      "title": "Observing the inner parsec-scale region of candidate neutrino-emitting blazars.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2022ApJ...935...16E",
+      "title": "Extragalactic Millimeter Transients in the Era of Next-generation CMB Surveys.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.515.5604N",
+      "title": "Systematic light-curve modelling of TDEs: statistical differences between the spectroscopic classes.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022A&A...664A.158R",
+      "title": "Energetic nuclear transients in luminous and ultraluminous infrared galaxies.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022ApJ...934..136X",
+      "title": "Quasi-perpendicular Shock Acceleration and Tidal Disruption Event Radio Flares.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.516.2455N",
+      "title": "ASAS-SN follow-up of IceCube high-energy neutrino alerts.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022ApJ...937....8Y",
+      "title": "The Tidal Disruption Event AT2021ehb: Evidence of Relativistic Disk Reflection, and Rapid Evolution of the Disk-Corona System.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022ApJ...938...28C",
+      "title": "A Mildly Relativistic Outflow Launched Two Years after Disruption in Tidal Disruption Event AT2018hyz.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022MNRAS.517...76O",
+      "title": "The nuclear transient AT 2017gge: a tidal disruption event in a dusty and gas-rich environment and the awakening of a dormant SMBH.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022ApJ...939L..33L",
+      "title": "The Luminosity Function of Tidal Disruption Flares for the ZTF-I Survey.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2022NatAs...6.1193L",
+      "title": "An asymmetric electron-scattering photosphere around optical tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023MNRAS.518..847G",
+      "title": "Radio observations of the tidal disruption event AT2020opy: a luminous non-relativistic outflow encountering a dense circumnuclear medium.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023ApJ...942....9H",
+      "title": "The Final Season Reimagined: 30 Tidal Disruption Events from the ZTF-I Survey.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023ApJ...942L..39M",
+      "title": "Constraints on the Hosts of UHECR Accelerators.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2023A&A...669A.140P",
+      "title": "The rise and fall of the iron-strong nuclear transient PS16dtm.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023ApJ...943L..18C",
+      "title": "Linear and Circular Polarimetry of the Optically Bright Relativistic Tidal Disruption Event AT 2022cmc.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023MNRAS.519.5828M",
+      "title": "From X-rays to physical parameters: a comprehensive analysis of thermal tidal disruption event X-ray spectra.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023A&A...670A.150C",
+      "title": "Modeling continuum polarization levels of tidal disruption events based on the collision-induced outflow model.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023MNRAS.520.2417W",
+      "title": "The radio detection and accretion properties of the peculiar nuclear transient AT 2019avd.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023MNRAS.520.3549M",
+      "title": "The rebrightening of a ROSAT-selected tidal disruption event: repeated weak partial disruption flares from a quiescent galaxy?",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023PASP..135c4101G",
+      "title": "A Census of Archival X-Ray Spectra for Modeling Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023MNRAS.521.4180B",
+      "title": "Radio emission of tidal disruption events from wind-cloud interaction.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023MNRAS.521.5046S",
+      "title": "Neutrino follow-up with the Zwicky transient facility: results from the first 24 campaigns.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023ApJ...948...42W",
+      "title": "Interpretation of the Observed Neutrino Emission from Three Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023A&A...672A.167H",
+      "title": "Discovery of the luminous X-ray ignition eRASSt J234402.9-352640 I. Tidal disruption event or a rapid increase in accretion in an active galactic nucleus?",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023ApJ...948L..19S",
+      "title": "Scary Barbie: An Extremely Energetic, Long-duration Tidal Disruption Event Candidate without a Detected Host Galaxy at {\\em z} = 0.995.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023ApJ...948..119D",
+      "title": "A Flat-spectrum Radio Transient at 122 Mpc Consistent with an Emerging Pulsar Wind Nebula.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023MNRAS.522.3992W",
+      "title": "Multiwavelength observations of the extraordinary accretion event AT2021lwx.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2023MNRAS.522.4028M",
+      "title": "Synchrotron afterglow model for AT 2022cmc: jetted tidal disruption event or engine-powered supernova?",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023MNRAS.522.4565M",
+      "title": "Generalized equipartition method from an arbitrary viewing angle.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2023MNRAS.522.5084G",
+      "title": "A radio-emitting outflow produced by the tidal disruption event AT2020vwl.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023ApJ...949..113G",
+      "title": "Identifying Tidal Disruption Events with an Expansion of the FLEET Machine-learning Algorithm.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023MNRAS.519.2812C",
+      "title": "Jets from SANE super-Eddington accretion discs: morphology, spectra, and their potential as targets for ngEHT.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2023A&A...674L..11P",
+      "title": "Estimating source distances for high-energy neutrinos: A method for improving electromagnetic follow-up searches.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2023ApJ...953L..12J",
+      "title": "Two Candidate Obscured Tidal Disruption Events Coincident with High-energy Neutrinos.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023ApJ...954....5H",
+      "title": "Disk Wind-Driven Expanding Radio-emitting Shell in Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023ApJ...954...17Z",
+      "title": "Choked Jets in Expanding Envelope as the Origin of the Neutrino Emission Associated with Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023MNRAS.525.4057H",
+      "title": "AT2018dyk revisited: a tidal disruption event candidate with prominent infrared echo and delayed X-ray emission in a LINER galaxy.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023ApJ...955L...6Y",
+      "title": "Tidal Disruption Event Demographics with the Zwicky Transient Facility: Volumetric Rates, Luminosity Function, and Implications for the Local Black Hole Mass Function.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2023A&A...677A..53R",
+      "title": "Flavor composition of neutrinos from choked gamma-ray bursts.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2023ApJ...956...30Y",
+      "title": "Electromagnetic Cascade Emission from Neutrino-coincident Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024MNRAS.527.2452M",
+      "title": "Fundamental scaling relationships revealed in the optical light curves of tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024MNRAS.527.7672S",
+      "title": "An off-axis relativistic jet seen in the long lasting delayed radio flare of the TDE AT 2018hyz.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...961L..19S",
+      "title": "Tidal Disruption Events through the Lens of the Cooling Envelope Model.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...961..239N",
+      "title": "Probing the Subparsec Dust of a Supermassive Black Hole with the Tidal Disruption Event AT 2020mot.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024MNRAS.528.6176R",
+      "title": "AT2020ohl: its nature and probable implications.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2024MNRAS.528.7123G",
+      "title": "A radio flare associated with the nuclear transient eRASSt J234403-352640: an outflow launched by a potential tidal disruption event.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...963...66Z",
+      "title": "AT2022cmc: A Tidal Disruption Event with a Two-component Jet in a Bondi-profile Circumnuclear Medium.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024MNRAS.529L.169Z",
+      "title": "A candidate for central tidal disruption event in the broad line AGN SDSS J1605 with double-peaked broad H \u03b2.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024MNRAS.529.2559V",
+      "title": "Establishing accretion flares from supermassive black holes as a source of high-energy neutrinos.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024MNRAS.529.3020H",
+      "title": "The Atacama cosmology telescope: flux upper limits from a targeted search for extragalactic transients.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...965L..14S",
+      "title": "tdescore: An Accurate Photometric Classifier for Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...966..136W",
+      "title": "ASASSN-18ap: A Dusty Tidal Disruption Event Candidate with an Early Bump in the Light Curve.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...966..160G",
+      "title": "A Systematic Analysis of the X-Ray Emission in Optically Selected Tidal Disruption Events: Observational Evidence for the Unification of the Optically and X-Ray-selected Populations.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024MNRAS.531.1256M",
+      "title": "Transient fading X-ray emission detected during the optical rise of a tidal disruption event.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...969..136Y",
+      "title": "AT2021lwx: Another Neutrino-coincident Tidal Disruption Event with a Strong Dust Echo?",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...970L...8Y",
+      "title": "Choked Precessing Jets in Tidal Disruption Events and High-energy Neutrinos.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...971...49M",
+      "title": "Late-time Radio Flares in Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...971..185C",
+      "title": "Ubiquitous Late Radio Emission from Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024MNRAS.534.1528M",
+      "title": "Multimessenger signatures of delayed choked jets in tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...973..104D",
+      "title": "An Untargeted Search for Radio-emitting Tidal Disruption Events in the VAST Pilot Survey.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...974...18C",
+      "title": "The Peculiar Radio Evolution of the Tidal Disruption Event ASASSN-19bt.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJS..275....4K",
+      "title": "AM^3^: An Open-source Tool for Time-dependent Lepto-hadronic Modeling of Astrophysical Sources.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2024ApJ...974..162Y",
+      "title": "Structured Jet Model for Multiwavelength Observations of the Jetted Tidal Disruption Event AT 2022cmc.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...974..241A",
+      "title": "Radio Afterglows from Tidal Disruption Events: An Unbiased Sample from ASKAP RACS.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2024ApJ...977...63L",
+      "title": "Simulations of the Collision between a Debris Stream and an Outer Dusty Torus: A Possible Channel for Forming a Fast-rise and Long-delay Radio Outburst in Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...979..109Z",
+      "title": "Interaction of an Outflow with Surrounding Gaseous Clouds as the Origin of Late-time Radio Flares in Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...979..235G",
+      "title": "Reverberation Evidence for Stream Collision and Delayed Disk Formation in Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...981..103S",
+      "title": "Two 100 TeV Neutrinos Coincident with the Seyfert Galaxy NGC 7469.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2025ApJ...981..122G",
+      "title": "A Second Radio Flare from the Tidal Disruption Event AT2020vwl: A Delayed Outflow Ejection?",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025A&A...695A.228N",
+      "title": "Flaires A comprehensive catalog of dust echo-like infrared flares.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...982..196Y",
+      "title": "Revisiting X-Ray Afterglows of Jetted Tidal Disruption Events with the External Reverse Shock.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...983...29H",
+      "title": "Eight Years of Light from ASASSN-15oi: Toward Understanding the Late-time Evolution of TDEs.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025MNRAS.540..498O",
+      "title": "The case of AT2022wtn: a tidal disruption event in an interacting galaxy.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...985L..48Y",
+      "title": "A Massive Black Hole 0.8 kpc from the Host Nucleus Revealed by the Offset Tidal Disruption Event AT2024tvd.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...987L..20M",
+      "title": "The Double Tidal Disruption Event AT 2022dbl Implies that at Least Some \u201cStandard\u201d Optical Tidal Disruption Events Are Partial Disruptions.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025MNRAS.541.1218R",
+      "title": "Evidence for a steeper SMBH-bulge mass relationship extended to low masses using TDE host galaxies.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...988L..24H",
+      "title": "Radio Emission from Tidal Disruption Events Produced by the Collision between Super-Eddington Outflows and the Circumnuclear Medium.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...989...54H",
+      "title": "A Luminous Red Optical Flare and Hard X-Ray Emission in the Tidal Disruption Event AT 2024kmq.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...990...18L",
+      "title": "Investigating the Correlation between ZTF Tidal Disruption Events and IceCube High-energy Neutrinos.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...990...22L",
+      "title": "Insights from the \u201cRed Devil\u201d AT 2022fpx: A Dust-reddened Family of Tidal Disruption Events Excluded by Their Apparent Red Color?",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025A&A...701A.224B",
+      "title": "A new Bowen fluorescence flare and extreme coronal line emitter discovered by SRG/eROSITA.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...991...20J",
+      "title": "AT2022sxl: A Candidate Repeating Tidal Disruption Event in Possible Association with Two High-energy Neutrino Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...991...96D",
+      "title": "Cosmic-Ray Constraints on the Flux of Ultrahigh-energy Neutrino Event KM3-230213A.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2025PASP..137i4204M",
+      "title": "The La Silla Schmidt Southern Survey.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2025ApJ...992..114G",
+      "title": "A Time-dependent Solution for GSN 069 Disk Evolution and the Nature of Long-lived Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...992L..18S",
+      "title": "The First Radio-bright Off-nuclear Tidal Disruption Event AT 2024tvd Reveals the Fastest-evolving Double-peaked Radio Emission.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...992L..21M",
+      "title": "Tidal Disruption Event Demographics in Supermassive Black Hole Binaries over Cosmic Times.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJS..281....7Y",
+      "title": "Distinguishing Tidal Disruption Events and Changing-look Active Galactic Nuclei via Variation in Mid-infrared Color.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...993..198Y",
+      "title": "Optically Overluminous Tidal Disruption Events: Outflow Properties and Implications for Extremely Relativistic Disruptions.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...993..207B",
+      "title": "The 6 yr Radio Light Curve of the Tidal Disruption Event AT2019azh.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025MNRAS.544.2225M",
+      "title": "Fitting transients with discs (FITTED): a public light curve and spectral fitting package based on evolving relativistic discs.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025A&A...703A..81F",
+      "title": "Polarimetric diversity in tidal disruption events: Comparative study of low-polarised sources with AT2020mot.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025ApJ...994..251P",
+      "title": "Ultrahigh-energy Cosmic Rays from Neutrino-emitting Tidal Disruption Events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025A&A...704A...3K",
+      "title": "Identifying tidal disruption events among radio transient galaxies.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2025A&A...704A.250J",
+      "title": "Optical polarisation of stellar-fed active and quiescent supermassive black holes.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2026ApJ...997....9Z",
+      "title": "Discovery of a Years-delayed Radio Flare from an Unusually Slowly Evolving Tidal Disruption Event Candidate.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2026A&A...705A...4B",
+      "title": "Line-force-driven wind from a thin disk in a tidal disruption event.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2026A&A...705A.250W",
+      "title": "Revisiting the unification of tidal disruption events with polarimetry.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2026ApJ...997..141A",
+      "title": "Prompt Searches for Very-high-energy {\\em \u03b3}-Ray Counterparts to IceCube Astrophysical Neutrino Alerts.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2026ApJ...998L..29W",
+      "title": "Testing the Association of Supermassive Black Hole Infrared Flares and High-energy Neutrinos.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2026ApJ...998..111C",
+      "title": "Continued Rapid Radio Brightening of the Tidal Disruption Event AT2018hyz.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2026ApJ...998..199W",
+      "title": "Delayed Radio Emission in Tidal Disruption Events from Collisions of Outflows Driven by Disk Instabilities.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2026A&A...706A.324V",
+      "title": "Back from the dead: AT2019aalc as a candidate repeating tidal disruption event in an active galactic nucleus.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2026ApJ...999..181Z",
+      "title": "TTC: Transformer-based TDE Classifier for the Wide Field Survey Telescope (WFST).",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2026ApJ...999..245K",
+      "title": "Blazar PKS 0446+11-Neutrino Connection Study Using a Lepto-hadronic Model.",
+      "oid": 11122223,
+      "flag": false
+     },
+     {
+      "bibcode": "2026ApJ..1000..139A",
+      "title": "The Multiwavelength Context of Delayed Radio Emission in Tidal Disruption Events: Evidence for Accretion-driven Outflows.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2026MNRAS.545f2093P",
+      "title": "MUSE IFU observations of galaxies hosting tidal disruption events.",
+      "oid": 11122223,
+      "flag": true
+     },
+     {
+      "bibcode": "2026A&A...707A.171L",
+      "title": "Repeating flares, X-ray outbursts and delayed infrared emission: A comprehensive compilation of optical tidal disruption events TDECat.",
+      "oid": 11122223,
+      "flag": true
+     }
+    ],
+    "n_refs": 162,
+    "n_refs_flagged": 142,
+    "otypes": [
+     "G"
+    ]
+   }
+  },
+  "control_ok": true,
+  "status": "not found",
+  "rule": "found = any alias resolves, or any object in the cone has a non-galaxy otype, or any reference title of a cone object matches variability/transient words",
+  "agn_note": "references with AGN words are host context (see Toba 2014 in results.json), not transient reports"
+ },
+ "vizier": {
+  "mirrors": [
+   "https://vizier.cfa.harvard.edu",
+   "https://vizier.idia.ac.za"
+  ],
+  "target": {
+   "radius_arcsec": 10.0,
+   "all_catalog_single_query": {
+    "status": "could not check",
+    "errors": [
+     "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+     "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTPSConnectionPool(host='vizier.idia.ac.za', port=443): Read timed out. (read timeout=150)"
+    ]
+   },
+   "batches": {
+    "I/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTPSConnectionPool(host='vizier.idia.ac.za', port=443): Read timed out. (read timeout=150)"
+     ]
+    },
+    "II/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "III/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "IV/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: VizieR error: error; (pipe) Request has been interrupted",
+      "https://vizier.idia.ac.za: VizieR error: (pipe) Request has been interrupted; (pipe) Request has been interrupted; (pipe) Request has been interrupted"
+     ]
+    },
+    "V/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTPSConnectionPool(host='vizier.idia.ac.za', port=443): Read timed out. (read timeout=150)"
+     ]
+    },
+    "VI/*": {
+     "tables": [
+      "VI/42/out"
+     ],
+     "n_tables": 1,
+     "n_rows": 1,
+     "descriptions": {
+      "VI/42": "Identification of a Constellation From Position (Roman 1987)"
+     },
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "VII/*": {
+     "tables": [
+      "VII/281/glade2",
+      "VII/292/north",
+      "VII/292/south",
+      "VII/214/aps",
+      "VII/275/glade1",
+      "VII/291/gladep"
+     ],
+     "n_tables": 6,
+     "n_rows": 6,
+     "descriptions": {
+      "VII/281": "GLADE v2.3 catalog (Dalya+, 2018)",
+      "VII/292": "DESI Legacy Imaging Surveys DR8 photometric redshifts (Duncan, 2022)",
+      "VII/214": "APS Galaxies in the North Galactic Pole (Cabanela, 1999)",
+      "VII/275": "GLADE catalog (Dalya+, 2016)",
+      "VII/291": "GLADE+ (Galaxy List for the Advanced Detector Era) (Dalya+, 2022)"
+     },
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "VIII/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "IX/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "B/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTPSConnectionPool(host='vizier.idia.ac.za', port=443): Read timed out. (read timeout=150)"
+     ]
+    },
+    "J/A+A/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "J/ApJ/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "J/ApJS/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "J/AJ/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "J/MNRAS/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "J/PASP/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/PASJ/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/AcA/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.idia.ac.za"
+    },
+    "J/other/*": {
+     "tables": [
+      "J/other/KNIT/28.3/galclsv2"
+     ],
+     "n_tables": 1,
+     "n_rows": 1,
+     "descriptions": {
+      "J/other/KNIT/28.3": "Galaxies at 0.02&lt;z&lt;0.1 morphological catalog (Vavilova+, 2022)"
+     },
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/A+AS/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: VizieR error: ***filter(0,3669) not found for column 'F1476'; ***filter(0,3669) not found for column 'F1476'",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTPSConnectionPool(host='vizier.idia.ac.za', port=443): Read timed out. (read timeout=150)"
+     ]
+    },
+    "J/AZh/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/PAZh/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/ARep/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/NewA/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: VizieR error: Table or Catalog not found: J/NewA/*",
+      "https://vizier.idia.ac.za: VizieR error: Table or Catalog not found: J/NewA/*;  --POSTGRES MSG db=0;  Report from: stdb_pg,     Status: STDB_ERR ; ERROR:  syntax error at or near &quot;COMMIT&quot; LINE 1: ...catid FROM METAcat"
+     ]
+    },
+    "J/Ap&SS/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: VizieR error: Table or Catalog not found: J/Ap&amp;SS/*",
+      "https://vizier.idia.ac.za: VizieR error: Table or Catalog not found: J/Ap&amp;SS/*;  --POSTGRES MSG db=0;  Report from: stdb_pg,     Status: STDB_ERR ; ERROR:  syntax error at or near &quot;COMMIT&quot; LINE 1: ...atid FROM MET"
+     ]
+    },
+    "J/RMxAA/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: VizieR error: Table or Catalog not found: J/RMxAA/*",
+      "https://vizier.idia.ac.za: VizieR error: Table or Catalog not found: J/RMxAA/*;  --POSTGRES MSG db=0;  Report from: stdb_pg,     Status: STDB_ERR ; ERROR:  syntax error at or near &quot;COMMIT&quot; LINE 1: ...atid FROM METAcat"
+     ]
+    },
+    "J/BaltA/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    }
+   },
+   "n_batches": 27,
+   "n_batches_ok": 13,
+   "batches_failed": [
+    "I/*",
+    "II/*",
+    "IV/*",
+    "V/*",
+    "B/*",
+    "J/A+A/*",
+    "J/ApJ/*",
+    "J/ApJS/*",
+    "J/AJ/*",
+    "J/MNRAS/*",
+    "J/A+AS/*",
+    "J/NewA/*",
+    "J/Ap&SS/*",
+    "J/RMxAA/*"
+   ],
+   "tables_with_rows": [
+    "J/other/KNIT/28.3/galclsv2",
+    "VI/42/out",
+    "VII/214/aps",
+    "VII/275/glade1",
+    "VII/281/glade2",
+    "VII/291/gladep",
+    "VII/292/north",
+    "VII/292/south"
+   ],
+   "n_tables_with_rows": 8,
+   "descriptions": {
+    "J/other/KNIT/28.3/galclsv2": "Galaxies at 0.02&lt;z&lt;0.1 morphological catalog (Vavilova+, 2022)",
+    "VI/42/out": "Identification of a Constellation From Position (Roman 1987)",
+    "VII/214/aps": "APS Galaxies in the North Galactic Pole (Cabanela, 1999)",
+    "VII/275/glade1": "GLADE catalog (Dalya+, 2016)",
+    "VII/281/glade2": "GLADE v2.3 catalog (Dalya+, 2018)",
+    "VII/291/gladep": "GLADE+ (Galaxy List for the Advanced Detector Era) (Dalya+, 2022)",
+    "VII/292/north": "DESI Legacy Imaging Surveys DR8 photometric redshifts (Duncan, 2022)",
+    "VII/292/south": "DESI Legacy Imaging Surveys DR8 photometric redshifts (Duncan, 2022)"
+   },
+   "flagged_variability_transient_ir": [],
+   "complete": false,
+   "status": "could not check (partial)"
+  },
+  "control": {
+   "radius_arcsec": 10.0,
+   "all_catalog_single_query": {
+    "status": "could not check",
+    "errors": [
+     "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+     "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 502: "
+    ]
+   },
+   "batches": {
+    "I/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 502: "
+     ]
+    },
+    "II/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "III/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "IV/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: VizieR error: error; (pipe) Request has been interrupted",
+      "https://vizier.idia.ac.za: VizieR error: (pipe) Request has been interrupted; (pipe) Request has been interrupted; (pipe) Request has been interrupted"
+     ]
+    },
+    "V/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "VI/*": {
+     "tables": [
+      "VI/42/out"
+     ],
+     "n_tables": 1,
+     "n_rows": 1,
+     "descriptions": {
+      "VI/42": "Identification of a Constellation From Position (Roman 1987)"
+     },
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "VII/*": {
+     "tables": [
+      "VII/281/glade2",
+      "VII/233/xsc",
+      "VII/237/pgc",
+      "VII/275/glade1",
+      "VII/291/gladep"
+     ],
+     "n_tables": 5,
+     "n_rows": 5,
+     "descriptions": {
+      "VII/281": "GLADE v2.3 catalog (Dalya+, 2018)",
+      "VII/233": "2MASS All-Sky Extended Source Catalog (XSC) (IPAC/UMass, 2003-2006)",
+      "VII/237": "HYPERLEDA. I. Catalog of galaxies (Paturel+, 2003)",
+      "VII/275": "GLADE catalog (Dalya+, 2016)",
+      "VII/291": "GLADE+ (Galaxy List for the Advanced Detector Era) (Dalya+, 2022)"
+     },
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "VIII/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "IX/*": {
+     "tables": [
+      "IX/65/xmm4d11s",
+      "IX/69/xmm4d13s",
+      "IX/66/xmm411st",
+      "IX/68/xmm4d12s"
+     ],
+     "n_tables": 4,
+     "n_rows": 4,
+     "descriptions": {
+      "IX/65": "XMM-Newton Serendipitous Source Catalogue 4XMM-DR11 (Webb+, 2022)",
+      "IX/69": "XMM-Newton Serendipitous Source Catalogue 4XMM-DR13 (Webb+, 2023)",
+      "IX/66": "4XMM-DR11s serendipitous source catalogue from stacks (Traulsen+, 2022)",
+      "IX/68": "XMM-Newton Serendipitous Source Catalogue 4XMM-DR12 (Webb+, 2023)"
+     },
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "B/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTPSConnectionPool(host='vizier.idia.ac.za', port=443): Read timed out. (read timeout=150)"
+     ]
+    },
+    "J/A+A/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "J/ApJ/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "J/ApJS/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "J/AJ/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "J/MNRAS/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: https://vizier.cfa.harvard.edu/viz-bin/votable: HTTP 504: <html>\r\n<head><title>504 Gateway Time-out</title></head>\r\n<body>\r\n<center><h1>504 Gateway Time-out</h1></center>\r\n<hr><center>nginx/1.29.0</ce",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "J/PASP/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/PASJ/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/AcA/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: VizieR error: error; (pipe) Request has been interrupted",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTPSConnectionPool(host='vizier.idia.ac.za', port=443): Read timed out. (read timeout=150)"
+     ]
+    },
+    "J/other/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/A+AS/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: VizieR error: ***filter(0,3669) not found for column 'F1476'; ***filter(0,3669) not found for column 'F1476'",
+      "https://vizier.idia.ac.za: https://vizier.idia.ac.za/viz-bin/votable: HTTP 504: <!DOCTYPE HTML PUBLIC \"-//W3C//DTD HTML 4.01//EN\" \"http://www.w3.org/TR/html4/strict.dtd\">\n<html><head>\n<title>504 Gateway Timeout</title>\n</head><"
+     ]
+    },
+    "J/AZh/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/PAZh/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/ARep/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    },
+    "J/NewA/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: VizieR error: Table or Catalog not found: J/NewA/*",
+      "https://vizier.idia.ac.za: VizieR error: Table or Catalog not found: J/NewA/*;  --POSTGRES MSG db=0;  Report from: stdb_pg,     Status: STDB_ERR ; ERROR:  syntax error at or near &quot;COMMIT&quot; LINE 1: ...catid FROM METAcat"
+     ]
+    },
+    "J/Ap&SS/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: VizieR error: Table or Catalog not found: J/Ap&amp;SS/*",
+      "https://vizier.idia.ac.za: VizieR error: Table or Catalog not found: J/Ap&amp;SS/*;  --POSTGRES MSG db=0;  Report from: stdb_pg,     Status: STDB_ERR ; ERROR:  syntax error at or near &quot;COMMIT&quot; LINE 1: ...atid FROM MET"
+     ]
+    },
+    "J/RMxAA/*": {
+     "status": "could not check",
+     "errors": [
+      "https://vizier.cfa.harvard.edu: VizieR error: Table or Catalog not found: J/RMxAA/*",
+      "https://vizier.idia.ac.za: VizieR error: Table or Catalog not found: J/RMxAA/*;  --POSTGRES MSG db=0;  Report from: stdb_pg,     Status: STDB_ERR ; ERROR:  syntax error at or near &quot;COMMIT&quot; LINE 1: ...atid FROM METAcat"
+     ]
+    },
+    "J/BaltA/*": {
+     "tables": [],
+     "n_tables": 0,
+     "n_rows": 0,
+     "descriptions": {},
+     "status": "ok",
+     "mirror": "https://vizier.cfa.harvard.edu"
+    }
+   },
+   "n_batches": 27,
+   "n_batches_ok": 12,
+   "batches_failed": [
+    "I/*",
+    "II/*",
+    "IV/*",
+    "V/*",
+    "B/*",
+    "J/A+A/*",
+    "J/ApJ/*",
+    "J/ApJS/*",
+    "J/AJ/*",
+    "J/MNRAS/*",
+    "J/AcA/*",
+    "J/A+AS/*",
+    "J/NewA/*",
+    "J/Ap&SS/*",
+    "J/RMxAA/*"
+   ],
+   "tables_with_rows": [
+    "IX/65/xmm4d11s",
+    "IX/66/xmm411st",
+    "IX/68/xmm4d12s",
+    "IX/69/xmm4d13s",
+    "VI/42/out",
+    "VII/233/xsc",
+    "VII/237/pgc",
+    "VII/275/glade1",
+    "VII/281/glade2",
+    "VII/291/gladep"
+   ],
+   "n_tables_with_rows": 10,
+   "descriptions": {
+    "IX/65/xmm4d11s": "XMM-Newton Serendipitous Source Catalogue 4XMM-DR11 (Webb+, 2022)",
+    "IX/66/xmm411st": "4XMM-DR11s serendipitous source catalogue from stacks (Traulsen+, 2022)",
+    "IX/68/xmm4d12s": "XMM-Newton Serendipitous Source Catalogue 4XMM-DR12 (Webb+, 2023)",
+    "IX/69/xmm4d13s": "XMM-Newton Serendipitous Source Catalogue 4XMM-DR13 (Webb+, 2023)",
+    "VI/42/out": "Identification of a Constellation From Position (Roman 1987)",
+    "VII/233/xsc": "2MASS All-Sky Extended Source Catalog (XSC) (IPAC/UMass, 2003-2006)",
+    "VII/237/pgc": "HYPERLEDA. I. Catalog of galaxies (Paturel+, 2003)",
+    "VII/275/glade1": "GLADE catalog (Dalya+, 2016)",
+    "VII/281/glade2": "GLADE v2.3 catalog (Dalya+, 2018)",
+    "VII/291/gladep": "GLADE+ (Galaxy List for the Advanced Detector Era) (Dalya+, 2022)"
+   },
+   "flagged_variability_transient_ir": [],
+   "complete": false,
+   "status": "could not check (partial)"
+  },
+  "curated": [
+   {
+    "catalog": "B/vsx",
+    "label": "AAVSO VSX",
+    "status": "not found",
+    "target_tables": [],
+    "target_errors": null,
+    "control": "RR Lyr",
+    "control_ok": true,
+    "control_tables": [
+     "B/vsx/vsx"
+    ]
+   },
+   {
+    "catalog": "B/gcvs",
+    "label": "GCVS",
+    "status": "not found",
+    "target_tables": [],
+    "target_errors": null,
+    "control": "RR Lyr",
+    "control_ok": true,
+    "control_tables": [
+     "B/gcvs/gcvs_cat"
+    ]
+   },
+   {
+    "catalog": "II/366",
+    "label": "ASAS-SN variable stars",
+    "status": "not found",
+    "target_tables": [],
+    "target_errors": null,
+    "control": "RR Lyr",
+    "control_ok": true,
+    "control_tables": [
+     "II/366/catv2021"
+    ]
+   },
+   {
+    "catalog": "I/358",
+    "label": "Gaia DR3 variability",
+    "status": "not found",
+    "target_tables": [],
+    "target_errors": null,
+    "control": "RR Lyr",
+    "control_ok": true,
+    "control_tables": [
+     "I/358/varisum",
+     "I/358/vclassre",
+     "I/358/veprv",
+     "I/358/vrvstat",
+     "I/358/vrrlyr"
+    ]
+   },
+   {
+    "catalog": "II/328",
+    "label": "AllWISE",
+    "status": "found",
+    "target_tables": [
+     "II/328/allwise"
+    ],
+    "target_errors": null,
+    "control": "AT2019dsg",
+    "control_ok": true,
+    "control_tables": [
+     "II/328/allwise"
+    ]
+   },
+   {
+    "catalog": "J/ApJS/252/32",
+    "label": "MIRONG mid-IR outbursts in nearby galaxies",
+    "status": "not found",
+    "target_tables": [],
+    "target_errors": null,
+    "control": null,
+    "control_ok": null,
+    "control_tables": null
+   }
+  ],
+  "control_ok": true,
+  "status": "could not check (mirrors failed the all-catalog query)",
+  "curated_status": "not found",
+  "all_catalog_failure": {
+   "single_query_reasons": {
+    "HTTP 504 gateway timeout": 1,
+    "read timeout": 1
+   },
+   "batch_reasons": {
+    "HTTP 504 gateway timeout": 15,
+    "read timeout": 4,
+    "request interrupted by the server": 2,
+    "catalog wildcard not accepted": 7
+   },
+   "n_batches_ok": 13,
+   "n_batches": 27,
+   "batches_failed": [
+    "I/*",
+    "II/*",
+    "IV/*",
+    "V/*",
+    "B/*",
+    "J/A+A/*",
+    "J/ApJ/*",
+    "J/ApJS/*",
+    "J/AJ/*",
+    "J/MNRAS/*",
+    "J/A+AS/*",
+    "J/NewA/*",
+    "J/Ap&SS/*",
+    "J/RMxAA/*"
+   ]
+  }
+ },
+ "arxiv": {
+  "target": [
+   {
+    "query": "all:\"AT2021abae\"",
+    "status": "not found",
+    "n": 0,
+    "ids": [],
+    "titles": []
+   },
+   {
+    "query": "all:\"AT 2021abae\"",
+    "status": "not found",
+    "n": 0,
+    "ids": [],
+    "titles": []
+   },
+   {
+    "query": "all:\"2021abae\"",
+    "status": "not found",
+    "n": 0,
+    "ids": [],
+    "titles": []
+   },
+   {
+    "query": "all:\"ZTF21achaksc\"",
+    "status": "not found",
+    "n": 0,
+    "ids": [],
+    "titles": []
+   },
+   {
+    "query": "all:\"ATLAS21bmhe\"",
+    "status": "not found",
+    "n": 0,
+    "ids": [],
+    "titles": []
+   },
+   {
+    "query": "all:\"Gaia21evo\"",
+    "status": "not found",
+    "n": 0,
+    "ids": [],
+    "titles": []
+   },
+   {
+    "query": "all:\"SDSS J110516.51+323725.0\"",
+    "status": "not found",
+    "n": 0,
+    "ids": [],
+    "titles": []
+   },
+   {
+    "query": "all:\"WISEA J110516.50+323725.1\"",
+    "status": "not found",
+    "n": 0,
+    "ids": [],
+    "titles": []
+   },
+   {
+    "query": "all:\"J110516.51+323725.0\"",
+    "status": "not found",
+    "n": 0,
+    "ids": [],
+    "titles": []
+   }
+  ],
+  "control": [
+   {
+    "query": "all:\"AT2019dsg\"",
+    "status": "found",
+    "n": 34,
+    "ids": [
+     "http://arxiv.org/abs/2610.28182v1",
+     "http://arxiv.org/abs/2610.20163v1",
+     "http://arxiv.org/abs/2607.06770v1",
+     "http://arxiv.org/abs/2603.20378v1",
+     "http://arxiv.org/abs/2507.06934v1",
+     "http://arxiv.org/abs/2504.20148v4",
+     "http://arxiv.org/abs/2503.09426v4",
+     "http://arxiv.org/abs/2410.19047v3",
+     "http://arxiv.org/abs/2408.15048v1",
+     "http://arxiv.org/abs/2405.03139v3"
+    ],
+    "titles": [
+     "Hidden engines in tidal disruption events: multimessenger signatures in a lepto-hadronic framework",
+     "Search for High-Energy Neutrinos from Infrared Flares",
+     "A Self-Consistent Framework for Synchrotron Equipartition Analysis",
+     "Probing the statistical correlation of optical tidal disruption events with high-energy neutrinos",
+     "Search for High Energy Neutrinos from Infrared Flares",
+     "A Time-Dependent Solution for GSN 069 Disk Evolution and the Nature of Long-Lived Tidal Disruption Events",
+     "Investigating the Correlation between ZTF Tidal Disruption Events and IceCube High-energy Neutrinos",
+     "Ultra-High-Energy Cosmic Rays from Neutrino-Emitting Tidal Disruption Events",
+     "Fitting transients with discs (FitTeD): a public light curve and spectral fitting package based on evolving relativistic discs",
+     "Choked precessing jets in tidal disruption events and high-energy neutrinos"
+    ]
+   }
+  ],
+  "control_ok": true,
+  "status": "not found"
+ },
+ "openalex": {
+  "target": [
+   {
+    "query": "\"AT2021abae\"",
+    "status": "not found",
+    "n": 0,
+    "n_astronomy_relevant": 0,
+    "n_irrelevant": 0,
+    "titles": [],
+    "ids": [],
+    "rule": "a hit counts only if its title matches astronomy/transient words; irrelevant hits are listed"
+   },
+   {
+    "query": "\"AT 2021abae\"",
+    "status": "not found",
+    "n": 3,
+    "n_astronomy_relevant": 0,
+    "n_irrelevant": 3,
+    "titles": [
+     "Korea Pathfinder Lunar Orbiter Flight Dynamics Simulation and Rehearsal Results for Its Operational Readiness Checkout",
+     "Assessing the impact of artifact correction and artifact rejection on the performance of SVM- and LDA-based decoding of EEG signals",
+     "Adolescent Cyberviolence in South Korea: A Multi\u2010Year, National Population\u2010Based Study of Cyberviolence Prevalence (2017\u20132024)"
+    ],
+    "ids": [
+     "https://openalex.org/W4377080267",
+     "https://openalex.org/W4410990021",
+     "https://openalex.org/W7128394288"
+    ],
+    "rule": "a hit counts only if its title matches astronomy/transient words; irrelevant hits are listed"
+   },
+   {
+    "query": "\"2021abae\"",
+    "status": "not found",
+    "n": 3,
+    "n_astronomy_relevant": 0,
+    "n_irrelevant": 3,
+    "titles": [
+     "Korea Pathfinder Lunar Orbiter Flight Dynamics Simulation and Rehearsal Results for Its Operational Readiness Checkout",
+     "Assessing the impact of artifact correction and artifact rejection on the performance of SVM- and LDA-based decoding of EEG signals",
+     "Adolescent Cyberviolence in South Korea: A Multi\u2010Year, National Population\u2010Based Study of Cyberviolence Prevalence (2017\u20132024)"
+    ],
+    "ids": [
+     "https://openalex.org/W4377080267",
+     "https://openalex.org/W4410990021",
+     "https://openalex.org/W7128394288"
+    ],
+    "rule": "a hit counts only if its title matches astronomy/transient words; irrelevant hits are listed"
+   },
+   {
+    "query": "\"ZTF21achaksc\"",
+    "status": "not found",
+    "n": 0,
+    "n_astronomy_relevant": 0,
+    "n_irrelevant": 0,
+    "titles": [],
+    "ids": [],
+    "rule": "a hit counts only if its title matches astronomy/transient words; irrelevant hits are listed"
+   },
+   {
+    "query": "\"ATLAS21bmhe\"",
+    "status": "not found",
+    "n": 0,
+    "n_astronomy_relevant": 0,
+    "n_irrelevant": 0,
+    "titles": [],
+    "ids": [],
+    "rule": "a hit counts only if its title matches astronomy/transient words; irrelevant hits are listed"
+   },
+   {
+    "query": "\"Gaia21evo\"",
+    "status": "not found",
+    "n": 0,
+    "n_astronomy_relevant": 0,
+    "n_irrelevant": 0,
+    "titles": [],
+    "ids": [],
+    "rule": "a hit counts only if its title matches astronomy/transient words; irrelevant hits are listed"
+   },
+   {
+    "query": "\"SDSS J110516.51+323725.0\"",
+    "status": "not found",
+    "n": 0,
+    "n_astronomy_relevant": 0,
+    "n_irrelevant": 0,
+    "titles": [],
+    "ids": [],
+    "rule": "a hit counts only if its title matches astronomy/transient words; irrelevant hits are listed"
+   },
+   {
+    "query": "\"WISEA J110516.50+323725.1\"",
+    "status": "not found",
+    "n": 0,
+    "n_astronomy_relevant": 0,
+    "n_irrelevant": 0,
+    "titles": [],
+    "ids": [],
+    "rule": "a hit counts only if its title matches astronomy/transient words; irrelevant hits are listed"
+   },
+   {
+    "query": "\"J110516.51+323725.0\"",
+    "status": "not found",
+    "n": 0,
+    "n_astronomy_relevant": 0,
+    "n_irrelevant": 0,
+    "titles": [],
+    "ids": [],
+    "rule": "a hit counts only if its title matches astronomy/transient words; irrelevant hits are listed"
+   }
+  ],
+  "control": [
+   {
+    "query": "\"AT2019dsg\"",
+    "status": "found",
+    "n": 249,
+    "n_astronomy_relevant": 21,
+    "n_irrelevant": 228,
+    "titles": [
+     "Radio Observations of an Ordinary Outflow from the Tidal Disruption Event AT2019dsg",
+     "Optical Polarimetry of the Tidal Disruption Event AT2019DSG",
+     "What powers the radio emission in TDE AT2019dsg: A long-lived jet or the disruption itself?",
+     "Neutrino emission from an off-axis jet driven by the tidal disruption event AT2019dsg",
+     "The observation of a neutrino from the Tidal Disruption Event AT2019dsg: a concordance model",
+     "Search for Neutrinos from the Tidal Disruption Events AT2019dsg and AT2019fdr with the ANTARES Telescope",
+     "A possible radio detection of the TDE candidate AT2019DSG by AMI-LA",
+     "NICER X-ray observations of the young tidal disruption flare candidate AT2019dsg",
+     "Unambiguous radio detection of the tidal disruption event AT2019dsg with e-MERLIN",
+     "A tidal disruption event coincident with a high-energy neutrino",
+     "High-resolution VLBI Observations of and Modeling the Radio Emission from the Tidal Disruption Event AT2019dsg",
+     "A pure hadronic model description of the observed neutrino emission from the tidal disruption event AT2019dsg",
+     "Swift discovers X-rays from the newly discovered tidal disruption flare candidate AT2019dsg",
+     "Neutrinos from tidal disruption events",
+     "Could TDE outflows produce the PeV neutrino events?",
+     "GB6 J2113+1121: A Multiwavelength Flaring \u03b3-Ray Blazar Temporally and Spatially Coincident with the Neutrino Event IceCube-191001A",
+     "A high-energy neutrino coincident with a Tidal Disruption Event",
+     "Theoretical interpretation of the observed neutrino emission from Tidal Disruption Events",
+     "Choked Jets in Expanding Envelope as the Origin of the Neutrino Emission Associated with Tidal Disruption Events",
+     "Multi-messenger Observations of Tidal Disruption Events",
+     "Multi-messenger observations of Tidal Disruption Events",
+     "Hidden engines in tidal disruption events: Multimessenger signatures in a lepto-hadronic framework",
+     "Choked jet model for the neutrino emission associated with Tidal Disruption Events",
+     "Electromagnetic Cascade Emission from Neutrino-coincident Tidal Disruption Events",
+     "Photospheric Temperatures of Tidal Disruption Flares Against the Radiation Temperature Ceiling"
+    ],
+    "ids": [
+     "https://openalex.org/W3135882471",
+     "https://openalex.org/W3011959984",
+     "https://openalex.org/W3196542587",
+     "https://openalex.org/W3095953693",
+     "https://openalex.org/W7223777214",
+     "https://openalex.org/W3152385899",
+     "https://openalex.org/W2977521324",
+     "https://openalex.org/W3000654221",
+     "https://openalex.org/W3108345311",
+     "https://openalex.org/W3131502547",
+     "https://openalex.org/W4220920385",
+     "https://openalex.org/W4281685520",
+     "https://openalex.org/W3036274428",
+     "https://openalex.org/W3131645169",
+     "https://openalex.org/W4226494224",
+     "https://openalex.org/W4283367696",
+     "https://openalex.org/W3025294297",
+     "https://openalex.org/W3177365304",
+     "https://openalex.org/W4386031156",
+     "https://openalex.org/W4383176542",
+     "https://openalex.org/W4320915521",
+     "https://openalex.org/W7223112727",
+     "https://openalex.org/W4385891680",
+     "https://openalex.org/W4387368409",
+     "https://openalex.org/W7225878178"
+    ],
+    "rule": "a hit counts only if its title matches astronomy/transient words; irrelevant hits are listed"
+   }
+  ],
+  "control_ok": true,
+  "status": "not found"
+ },
+ "closed": {
+  "simbad": true,
+  "arxiv": true,
+  "openalex": true,
+  "zenodo": true,
+  "vizier": false,
+  "ned": true,
+  "skydex_main": true,
+  "skydex_prs": true,
+  "tns": true
+ },
+ "any_found": false,
+ "date_local": "2026-12-18",
+ "ned": {
+  "status": "not found",
+  "control_ok": true,
+  "test": "ned_names"
+ },
+ "skydex_main": {
+  "status": "not found",
+  "n_findings": 1579,
+  "hits": [],
+  "control": {
+   "names": [
+    "FRB20200511C"
+   ],
+   "ra": null,
+   "dec": null
+  },
+  "control_hits": [
+   "frb-20200511c-20211128e.md"
+  ],
+  "control_ok": true,
+  "rule": "skydex_search on every findings/*.md: any name, or any ra_deg/dec_deg within 60.0 arcsec"
+ },
+ "skydex_prs": {
+  "status": "not found",
+  "n_open_prs": 15,
+  "n_diffs_read": 15,
+  "failed": [],
+  "hits": [],
+  "control": {
+   "pr": 2176,
+   "names": [
+    "2193239588173870464"
+   ],
+   "ra": 319.7752846,
+   "dec": 63.1173974,
+   "found": true,
+   "found_in_prs": [
+    2176
+   ]
+  },
+  "control_ok": true,
+  "rule": "skydex_search on every open PR diff (any name, or any ra_deg/dec_deg within 60.0 arcsec); control = a fixed object from an open PR, searched with the same function"
+ },
+ "extra_utc": "2026-12-18T13:27:23Z",
+ "ned_names": {
+  "target": [
+   {
+    "name": "AT 2021abae",
+    "result_code": 2,
+    "resolved": false,
+    "preferred": null,
+    "type": null
+   },
+   {
+    "name": "SN 2021abae",
+    "result_code": 2,
+    "resolved": false,
+    "preferred": null,
+    "type": null
+   },
+   {
+    "name": "AT2021abae",
+    "result_code": 2,
+    "resolved": false,
+    "preferred": null,
+    "type": null
+   },
+   {
+    "name": "ZTF21achaksc",
+    "result_code": 2,
+    "resolved": false,
+    "preferred": null,
+    "type": null
+   },
+   {
+    "name": "Gaia21evo",
+    "result_code": 2,
+    "resolved": false,
+    "preferred": null,
+    "type": null
+   },
+   {
+    "name": "ATLAS21bmhe",
+    "result_code": 2,
+    "resolved": false,
+    "preferred": null,
+    "type": null
+   }
+  ],
+  "control": [
+   {
+    "name": "AT 2019dsg",
+    "result_code": 3,
+    "resolved": true,
+    "preferred": "AT 2019dsg",
+    "type": "G"
+   },
+   {
+    "name": "ZTF19aapreis",
+    "result_code": 3,
+    "resolved": true,
+    "preferred": "AT 2019dsg",
+    "type": "G"
+   }
+  ],
+  "rule": "found = any alias resolves in NED ObjectLookup (ResultCode 3)",
+  "control_ok": true,
+  "status": "not found"
+ },
+ "ir_catalogs": [
+  {
+   "catalog": "J/ApJS/241/38",
+   "label": "Szalai et al. 2019 Spitzer SNe",
+   "paper": "Szalai et al. 2019, ApJS 241, 38",
+   "target": {
+    "n_rows": 0,
+    "mirror": "https://vizier.cfa.harvard.edu"
+   },
+   "control_position": [
+    148.8532083,
+    69.0204722
+   ],
+   "control": {
+    "n_rows": 1,
+    "mirror": "https://vizier.cfa.harvard.edu"
+   },
+   "control_ok": true,
+   "status": "not found",
+   "rule": "found = at least one row within 10.0 arcsec (same rule for the control)"
+  },
+  {
+   "catalog": "J/ApJS/252/32",
+   "label": "MIRONG (Jiang et al. 2021) mid-IR outbursts in nearby galaxies",
+   "paper": "Jiang et al. 2021, ApJS 252, 32",
+   "target": {
+    "n_rows": 0,
+    "mirror": "https://vizier.cfa.harvard.edu"
+   },
+   "control_position": [
+    0.1935831,
+    14.6369
+   ],
+   "control": {
+    "n_rows": 1,
+    "mirror": "https://vizier.cfa.harvard.edu"
+   },
+   "control_ok": true,
+   "status": "not found",
+   "rule": "found = at least one row within 10.0 arcsec (same rule for the control)"
+  },
+  {
+   "catalog": null,
+   "label": "WISE Transient Pipeline (WTP) IR TDEs",
+   "paper": "Masterson et al. 2024 (arXiv:2401.01403)",
+   "status": "could not check",
+   "reason": "journal volume not confirmed, so its VizieR id could not be identified (CDS search offline)"
+  },
+  {
+   "catalog": null,
+   "label": "BTS SNe Ia-CSM with NEOWISE",
+   "paper": "Sharma et al. 2023, ApJ (doi:10.3847/1538-4357/acbc16; arXiv:2301.04637)",
+   "status": "could not check",
+   "reason": "journal volume not confirmed, so its VizieR id could not be identified (CDS search offline)"
+  },
+  {
+   "catalog": null,
+   "label": "Fox et al. 2011 Spitzer SNe IIn",
+   "paper": "Fox et al. 2011, ApJ 741, 7",
+   "status": "not in VizieR",
+   "volume_check": {
+    "volume": "J/ApJ/741/*",
+    "n_tables_in_volume": 447,
+    "article_present": false,
+    "mirror": "https://vizier.cfa.harvard.edu"
+   }
+  },
+  {
+   "catalog": null,
+   "label": "Fox et al. 2013 WISE/Spitzer SNe IIn",
+   "paper": "Fox et al. 2013, AJ 146, 2",
+   "status": "not in VizieR",
+   "volume_check": {
+    "volume": "J/AJ/146/*",
+    "n_tables_in_volume": 1961,
+    "article_present": false,
+    "mirror": "https://vizier.cfa.harvard.edu"
+   }
+  },
+  {
+   "catalog": null,
+   "label": "Tinyanont et al. 2016 SPIRITS SNe",
+   "paper": "Tinyanont et al. 2016, ApJ 833, 231",
+   "status": "not in VizieR",
+   "volume_check": {
+    "volume": "J/ApJ/833/*",
+    "n_tables_in_volume": 1186,
+    "article_present": false,
+    "mirror": "https://vizier.cfa.harvard.edu"
+   }
+  },
+  {
+   "catalog": null,
+   "label": "Sun et al. 2022 mid-IR SLSNe",
+   "paper": "Sun et al. 2022, MNRAS (doi:10.1093/mnras/stac1121; arXiv:2204.09419)",
+   "status": "could not check",
+   "reason": "journal volume not confirmed, so its VizieR id could not be identified (CDS search offline)"
+  }
+ ],
+ "ir_catalogs_status": "not found",
+ "tns": {
+  "target": {
+   "classification_reports_no_data": true,
+   "spectra_no_data": true,
+   "bytes": 55490,
+   "astronotes_note": "AstroNotes are not parsed here; they are covered only by the manual ADS full-text search"
+  },
+  "control": {
+   "classification_reports_no_data": false,
+   "spectra_no_data": false,
+   "bytes": 96511,
+   "astronotes_note": "AstroNotes are not parsed here; they are covered only by the manual ADS full-text search"
+  },
+  "control_ok": true,
+  "status": "not found",
+  "rule": "found = the TNS page lists a classification report or a spectrum (control: AT2019dsg is classified)"
+ },
+ "earlier_checks": [
+  {
+   "source": "GitHub code search (gh CLI, authenticated, by the author)",
+   "date": "2026-12-17",
+   "result": "only optical metadata dumps (ALeRCE discovery CSVs, ZTF ID lists, Open Supernova Catalog JSON); no IR analysis",
+   "status": "searched, no control"
+  },
+  {
+   "source": "Published WISE transient tables (Masterson+2024 WTP, MIRONG I and II, BTS Ia-CSM, NEOWISE SN papers)",
+   "date": "2026-12-17",
+   "result": "not found by name or position in the tables read"
+  }
+ ],
+ "r4_utc": "2026-12-18T13:27:53Z",
+ "ned_cone_context": {
+  "target": {
+   "status": "not found",
+   "n_objects": 1,
+   "objects": [
+    {
+     "prefname": "WISEA J110516.50+323725.1",
+     "prefphytype": "G",
+     "ra": 166.3187865,
+     "dec": 32.6236434,
+     "z": 0.08224847,
+     "n_notes": 0,
+     "n_class": 0
+    }
+   ],
+   "types": [
+    "G"
+   ]
+  },
+  "control": {
+   "status": "not found",
+   "n_objects": 1,
+   "objects": [
+    {
+     "prefname": "AT 2019dsg",
+     "prefphytype": "G",
+     "ra": 314.2623723,
+     "dec": 14.2045204,
+     "z": 0.0512,
+     "n_notes": 0,
+     "n_class": 0
+    }
+   ],
+   "types": [
+    "G"
+   ]
+  },
+  "control_ok": false,
+  "note": "the NED cone only shows the host galaxy (type G); its control cannot fail, so it is context only"
+ },
+ "vizier_and_ir_catalogs_utc": "2026-12-18T00:25:39Z",
+ "any_found_rule": "any of FINAL_SOURCES has status found, or any queried IR catalog has a row",
+ "zenodo": {
+  "target": [
+   {
+    "query": "\"AT2021abae\"",
+    "status": "not found",
+    "n": 0,
+    "first_title": null
+   },
+   {
+    "query": "\"AT 2021abae\"",
+    "status": "not found",
+    "n": 0,
+    "first_title": null
+   },
+   {
+    "query": "\"ZTF21achaksc\"",
+    "status": "not found",
+    "n": 0,
+    "first_title": null
+   },
+   {
+    "query": "\"ATLAS21bmhe\"",
+    "status": "not found",
+    "n": 0,
+    "first_title": null
+   },
+   {
+    "query": "\"Gaia21evo\"",
+    "status": "not found",
+    "n": 0,
+    "first_title": null
+   },
+   {
+    "query": "\"J110516.51+323725.0\"",
+    "status": "not found",
+    "n": 0,
+    "first_title": null
+   }
+  ],
+  "control": [
+   {
+    "query": "\"AT2019dsg\"",
+    "status": "found",
+    "n": 6,
+    "first_title": "A high-energy neutrino coincident with a Tidal Disruption Event"
+   }
+  ],
+  "rule": "found = hits.total >= 1 for the exact quoted name (zenodo.org/api/records, q=\"<name>\", size=1); control AT2019dsg must be found by the same rule",
+  "control_ok": true,
+  "status": "not found"
+ }
+}

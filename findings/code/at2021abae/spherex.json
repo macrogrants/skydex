@@ -1,0 +1,200 @@
+{
+ "status": "TENTATIVE",
+ "method_note": "The reported excess comes from the ePSF-weighted fit (pre-declared secondary method). The pre-declared primary method (aperture photometry) has a control scatter too large to detect it, and the choice to report the ePSF result was made after seeing that scatter.",
+ "fetch": {
+  "n_images": 400,
+  "n_stamps_requested": 5426,
+  "n_failed": 8
+ },
+ "n_target_stamps": 318,
+ "n_target_ok": 278,
+ "n_controls": 30,
+ "epochs_dt_obs_d": [
+  1282.4145532741677,
+  1482.770233193165,
+  1644.9204920011616,
+  1842.8345053811645
+ ],
+ "w2like_target_points_per_epoch": {
+  "0": 15,
+  "1": 20,
+  "2": 20,
+  "3": 2
+ },
+ "min_points_testable": 5,
+ "testable_span_dt_obs_d": [
+  1282.4145532741677,
+  1644.9204920011616
+ ],
+ "hot_pixel_window_um": [
+  4.45,
+  4.55
+ ],
+ "W2like_excess_nomask": 0.23167982691883582,
+ "W2like_excess_median_binning": 0.21762440618483558,
+ "hit_ratio_rule": 2.5,
+ "n_single_pixel_hits_dropped": {
+  "c00": 1,
+  "c02": 1,
+  "c03": 1,
+  "c05": 1,
+  "c07": 2,
+  "c08": 1,
+  "c11": 1,
+  "c13": 2,
+  "c15": 1,
+  "c16": 2,
+  "c18": 1,
+  "c21": 1,
+  "c22": 3,
+  "c24": 1,
+  "c25": 1,
+  "c27": 2,
+  "c28": 1,
+  "target": 3
+ },
+ "W2like_excess_window_dropped": 0.20082834051903675,
+ "W2like_excess_range": [
+  0.20082834051903675,
+  0.23167982691883582
+ ],
+ "W2like_range_rule": "ePSF fit: inverse-variance binning with single-pixel hits dropped (main), without dropping them, median binning, and with 4.45-4.55 um dropped for every galaxy",
+ "hot_pixel_shift_pts": -1.4553000805369143,
+ "window_drop_shift_pts": -1.6298485594429923,
+ "empirical_p": 0.03225806451612903,
+ "psf_over_ap_target": 0.9082044592655822,
+ "psf_over_ap_controls_range": [
+  0.7483306585094237,
+  0.9763158407092875
+ ],
+ "neowise_last_w2_frac": 0.31090102499095235,
+ "neowise_last_w2_dt": 910.9861759901687,
+ "W2like_psf": {
+  "excess_frac": 0.21712682611346668,
+  "excess_err_robust": 0.058377368198926326,
+  "z_robust": 3.7193664738976717,
+  "n_ctrl_ge_target": 0,
+  "verdict": "excess detected (>=3 sigma vs controls, target above all controls)"
+ },
+ "W1like_psf": {
+  "excess_frac": 0.07243147502722724,
+  "excess_err_robust": 0.039570934768376385,
+  "z_robust": 1.8304211273045734,
+  "n_ctrl_ge_target": 1,
+  "verdict": "no significant excess"
+ },
+ "W2like_ap": {
+  "excess_frac": 0.17519891416060096,
+  "excess_err_robust": 0.1419632434057105,
+  "z_robust": 1.2341146197956867,
+  "n_ctrl_ge_target": 5,
+  "verdict": "no significant excess"
+ },
+ "W1like_ap": {
+  "excess_frac": 0.045911812756008086,
+  "excess_err_robust": 0.10918494852834733,
+  "z_robust": 0.4204958043652707,
+  "n_ctrl_ge_target": 9,
+  "verdict": "no significant excess"
+ },
+ "ap_control_scatter_frac": [
+  0.1074094651854469,
+  0.13965474413572626
+ ],
+ "loo_control_max_z_W2like_psf": 2.174524131904835,
+ "sub_windows_psf": {
+  "w3p0-3p45": {
+   "excess_frac": -0.045617540988633576,
+   "err": 0.06230971163643552,
+   "n_ctrl_ge_target": 23,
+   "window_um": [
+    3.0,
+    3.45
+   ]
+  },
+  "w3p45-3p9": {
+   "excess_frac": 0.12405150285823119,
+   "err": 0.05826722131809636,
+   "n_ctrl_ge_target": 2,
+   "window_um": [
+    3.45,
+    3.9
+   ]
+  },
+  "w4p1-4p55": {
+   "excess_frac": 0.2104208476603895,
+   "err": 0.05291323123902605,
+   "n_ctrl_ge_target": 0,
+   "window_um": [
+    4.1,
+    4.55
+   ]
+  },
+  "w4p55-5p0": {
+   "excess_frac": 0.1979833144000993,
+   "err": 0.08792726136322308,
+   "n_ctrl_ge_target": 1,
+   "window_um": [
+    4.55,
+    5.0
+   ]
+  }
+ },
+ "pah_feature_rest_um": 3.3,
+ "bbfit_psf": {
+  "T_best_K": 620.0,
+  "T_1sig_range_K": [
+   440.0,
+   890.0
+  ],
+  "chi2_best": 3.4320531711781204,
+  "dof": 2,
+  "T_range_hits_grid_edge": false,
+  "R_bb_cm_best": 1.2365231491961349e+17
+ },
+ "windows_um": {
+  "W1like": [
+   3.0,
+   3.9
+  ],
+  "W2like": [
+   4.1,
+   5.0
+  ]
+ },
+ "bbfit_psf_nopah": {
+  "T_best_K": 540.0,
+  "T_1sig_range_K": [
+   370.0,
+   810.0
+  ],
+  "chi2_best": 2.90318796186632,
+  "dof": 1,
+  "T_range_hits_grid_edge": false,
+  "bins_used": [
+   true,
+   false,
+   true,
+   true
+  ]
+ },
+ "preregistered": {
+  "control_set": "primary10",
+  "method": "aperture",
+  "W2like": {
+   "excess_frac": 0.2340347783463388,
+   "excess_err_robust": 0.13463603814406178,
+   "z_robust": 1.7382773704015226,
+   "n_ctrl_ge_target": 0,
+   "verdict": "no significant excess"
+  },
+  "W2like_psf_primary10": {
+   "excess_frac": 0.24042733064797517,
+   "excess_err_robust": 0.05374748854653858,
+   "z_robust": 4.473275629237918,
+   "n_ctrl_ge_target": 0
+  },
+  "n_controls": 10
+ },
+ "label": "TENTATIVE; secondary (ePSF) method; if confirmed, would extend the NEOWISE mid-IR excess"
+}

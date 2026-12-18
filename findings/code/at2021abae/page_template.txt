@@ -1,0 +1,241 @@
+---
+id: at2021abae
+name: AT2021abae
+short_description: Candidate supernova, off-centre in its galaxy, whose surrounding dust glowed brightly in the infrared
+subtitle: M_r ⟦14⟧ · W1 +⟦15⟧% at +⟦16⟧ d (obs) · T_dust ≈ ⟦2⟧–⟦3⟧ K · ⟦0⟧ ± ⟦1⟧ kpc off-nucleus · no public spectrum
+claim: 'AT2021abae, a ZTF transient without a public spectrum or classification, is a candidate interacting supernova ⟦0⟧
+  ± ⟦1⟧ kpc from the centre of a star-forming galaxy. New here (no prior report found): its host brightened by ⟦12⟧% in the
+  mid-infrared by +⟦13⟧ d (obs) as nearby dust was heated to ⟦2⟧–⟦3⟧ K; its dust reaches ⟦6⟧–⟦7⟧× the peak dust luminosity
+  of ⟦8⟧ (ours at +⟦9⟧ d rest, ⟦10⟧ at ⟦11⟧ d). Undecided: what heats that dust, because the late optical light is not measured.'
+claim_type: new discovery
+status: candidate
+kind: supernova-candidate
+uat:
+- Type II supernovae
+- Circumstellar dust
+- Infrared excess
+- Transient sources
+moving: false
+discoverer: Andrew Montague (@montnyc)
+discovered_date: '⟦24⟧'
+viewer: data-plot
+coords:
+  ra_deg: ⟦25⟧
+  dec_deg: ⟦26⟧
+  epoch_mjd: ⟦27⟧
+identifiers:
+- ⟦28⟧
+- ⟦29⟧
+- ⟦30⟧
+- ⟦31⟧
+host:
+  name: ⟦32⟧
+  aliases:
+  - ⟦33⟧
+  z: ⟦34⟧
+  class: ⟦35⟧ (BPT; WHAN marginal)
+images:
+  crosshair: false
+  cutouts:
+  - src: findings/assets/at2021abae/cutout.webp
+    label: Legacy Surveys DR10 grz (asinh) · transient (red), host nucleus (cyan)
+  - src: findings/assets/at2021abae/neowise_w1_diff.webp
+    label: NEOWISE W1 before / after / difference · forced photometry at the transient position S/N ⟦36⟧
+  - src: findings/assets/at2021abae/wise_lightcurve.webp
+    label: NEOWISE W1/W2 change vs ⟦37⟧ control galaxies
+  - src: findings/assets/at2021abae/ztf_colour.webp
+    label: ZTF light curve, g−r colour and blackbody temperature (rest frame)
+  cutout_label: Legacy DR10 grz cutout; NEOWISE stacks; light curves
+  fov_arcsec: ⟦38⟧
+  scale_label: ⟦39⟧" = ⟦40⟧ kpc
+summary_rows:
+- label: class
+  value: candidate interacting SN (IIn-like)
+  dim: 'photometric only · Superphot+ p(IIn) ⟦41⟧ (IIn purity ⟦42⟧) · ALeRCE LC: ⟦17⟧ ⟦18⟧ / ⟦19⟧ ⟦20⟧; stamp: ⟦21⟧ ⟦22⟧ ·
+    Ia-CSM not excluded'
+- label: peak
+  value: M_r ⟦43⟧
+  dim: z ⟦44⟧ · discovered by ZTF, reported to TNS by ALeRCE
+- label: offset
+  value: ⟦45⟧" = ⟦0⟧ ± ⟦1⟧ kpc
+  dim: ⟦46⟧σ with the g−r position difference as systematic
+- label: W1 excess
+  value: +⟦47⟧%
+  dim: z_scat ⟦48⟧ at +⟦49⟧ d (obs) · ⟦50⟧/⟦51⟧ controls as high
+- label: W2 excess
+  value: +⟦52⟧%
+  dim: z_scat ⟦53⟧ · best control z_scat ⟦54⟧
+- label: dust
+  value: T ≈ ⟦2⟧–⟦3⟧ K
+  dim: β = ⟦55⟧ to blackbody · L ≈ ⟦56⟧–⟦57⟧ erg/s at +⟦58⟧ d (rest)
+- label: dust L rank
+  value: rank ⟦59⟧–⟦60⟧ (⟦61⟧–⟦62⟧ with excluded entries)
+  dim: up to ⟦63⟧ ranked (⟦64⟧ published objects plus ours), over H0, dust-model, subset (all, mid-IR fits) and epoch-matched
+    variants; up to ⟦65⟧ with the excluded entries added back · margins < ⟦23⟧×
+- label: E_IR
+  value: ≥ ⟦66⟧ erg
+  dim: minimum over three dust models at p16, +⟦67⟧ to +⟦68⟧ d (rest)
+- label: SPHEREx (tentative)
+  value: ⟦69⟧–⟦70⟧ µm +⟦71⟧ ± ⟦72⟧%
+  dim: +⟦73⟧ to +⟦74⟧ d (obs) · ⟦75⟧σ vs controls · empirical p ≈ ⟦76⟧, the floor for ⟦5⟧ controls · pre-registered aperture
+    ⟦77⟧σ · secondary (ePSF) method
+- label: prior reports
+  value: No prior report found
+  dim: see the list of sources not checked below
+viewer_data:
+  export_pill: M_r ⟦78⟧ · W1 +⟦79⟧% · T_dust ≈ ⟦2⟧–⟦3⟧ K
+  plot:
+    mode: timeseries
+    x_label: observed days from ZTF r-band peak
+    y_label: 'flux density (µJy): ZTF difference flux; NEOWISE excess over the pre-peak baseline'
+    y_suffix: ' µJy'
+    series:
+    - label: ZTF g
+      color: '#16a34a'
+      style: points
+      points: ⟦80⟧
+    - label: ZTF r
+      color: '#dc2626'
+      style: points
+      points: ⟦81⟧
+    - label: NEOWISE W1 excess
+      color: '#7c3aed'
+      style: points
+      points: ⟦82⟧
+    - label: NEOWISE W2 excess
+      color: '#0ea5e9'
+      style: points
+      points: ⟦83⟧
+reproduce:
+  command: uv run --no-project --with requests --with pandas --with numpy --with scipy --with astropy --with matplotlib --with
+    pillow python -I findings/code/at2021abae/reproduce.py --images --validate --assets findings/assets/at2021abae
+  files:
+  - path: findings/code/at2021abae/README.md
+    label: Detailed tables behind this page, and the follow-on commands
+  - path: findings/code/at2021abae/reproduce.py
+    label: Live end-to-end analysis, echo tests, ZTF data-release late light, validation, figures
+  - path: findings/code/at2021abae/results.json
+    label: Every number in this page (with gate0.json and spherex.json)
+  - path: findings/code/at2021abae/spherex.py
+    label: TENTATIVE SPHEREx late-time check (reproducible from its own cache)
+  - path: findings/code/at2021abae/spherex.json
+    label: SPHEREx results
+  - path: findings/code/at2021abae/gate0.py
+    label: Prior-report queries with positive controls
+  - path: findings/code/at2021abae/gate0.json
+    label: Prior-report results
+  - path: findings/code/at2021abae/make_finding.py
+    label: Renders this page; every number and yes/no word is read from the JSON
+  - path: findings/code/at2021abae/page_template.txt
+    label: This page with every number as a placeholder
+  - path: findings/code/at2021abae/readme_template.txt
+    label: README with placeholders
+  - path: findings/code/at2021abae/numbers_map.json
+    label: Placeholder -> JSON path, rounding, display
+  - path: findings/code/at2021abae/check_numbers.py
+    label: Re-runs make_finding and diffs every output; recomputes derived values and flags from raw inputs
+  - path: findings/code/at2021abae/tamper_tests.py
+    label: Plain and coordinated tamper tests that must all fail
+  - path: findings/code/at2021abae/FREEZE.txt
+    label: SHA-256 of the code and cuts, with dated amendments (post hoc)
+  - path: findings/code/at2021abae/sn_ir_luminosity_table.csv
+    label: Compilation of published SN dust luminosities (paper and table per row)
+  data_inputs: ALeRCE ZTF API; ZTF public data-release light curves (IRSA); SDSS SkyServer DR18; ⟦84⟧; IRSA TAP (NEOWISE-R,
+    AllWISE, SPHEREx obscore), IRSA IBE NEOWISE-R L1b frames, IRSA SPHEREx level-2 byte-range reads, IRSA DUST; NOIRLab Data
+    Lab; SVO filter profiles; eROSITA-DE upper limits; VizieR mirrors; Legacy Survey viewer
+credit:
+  observed_by: ZTF (Palomar Oschin Schmidt telescope; discovery and TNS report via ALeRCE); NEOWISE-R and AllWISE; SPHEREx;
+    SDSS; DESI Legacy Imaging Surveys DR10; eROSITA-DE
+  measured_by: Andrew Montague (@montnyc)
+  found_by: ZTF/ALeRCE (transient discovery); Andrew Montague (@montnyc) (mid-IR dust excess and classification analysis)
+data:
+  survey: ZTF, NEOWISE-R, SPHEREx, SDSS, Legacy Surveys DR10
+  release: ALeRCE alerts; ZTF public data release; NEOWISE-R single exposures; SPHEREx level-2; SDSS DR18; Legacy Surveys
+    DR10
+  usage_rules: Public archive data; figures are derived from public images and catalogs.
+known_check:
+  date: '⟦85⟧'
+  sources:
+  - SIMBAD
+  - NED names
+  - TNS
+  - arXiv
+  - OpenAlex
+  - Zenodo
+  - Skydex main
+  - Skydex open PRs
+  - ⟦86⟧
+  - VizieR ⟦87⟧, ⟦88⟧, ⟦89⟧, ⟦90⟧
+  - ⟦91⟧
+  - ⟦92⟧
+  result: No prior report found; see the page for sources not checked
+reported_to: not yet
+---
+
+## Plain-language summary
+
+A candidate supernova exploded ⟦102⟧ megaparsecs away, off to one side of a star-forming galaxy, and was seen fading for about ⟦103⟧ days. Months later the same spot glowed in the infrared as dust there was heated to about ⟦2⟧–⟦3⟧ K. The long-lasting light and the dust point to an explosion running into gas the star shed earlier; no public spectrum confirms the type.
+
+## Introduction
+
+Interacting supernovae run into gas their progenitors shed before exploding, and some heat or form dust that glows in the mid-infrared for years, as ⟦104⟧ did. Such dust glows are measured for few supernovae, mostly with Spitzer.
+
+## Methods
+
+ZTF found AT2021abae on ⟦105⟧ (⟦106⟧ of ⟦107⟧ alert detections, after removing duplicates) and ALeRCE reported it to TNS; it was never classified. NEOWISE visits are compared with the pre-peak median and with ⟦108⟧ control galaxies. After removing the supernova's blackbody, the excess is fitted with blackbody, β = ⟦109⟧ and β = ⟦110⟧ dust.
+
+## Results
+
+| Quantity | Value |
+| --- | --- |
+| Offset | ⟦111⟧ ± ⟦112⟧" = ⟦0⟧ ± ⟦1⟧ kpc (⟦113⟧σ) |
+| Peak | M_r ⟦114⟧, M_g ⟦115⟧ |
+| Colour | g−r ⟦116⟧ at the g peak (⟦117⟧ K), reddening ⟦118⟧ ± ⟦119⟧ mag per ⟦120⟧ d (rest) |
+| W1 / W2 excess | +⟦121⟧% (z_scat ⟦122⟧) / +⟦123⟧% (z_scat ⟦124⟧; best control ⟦125⟧); still present at the last NEOWISE visit (+⟦126⟧ d, obs; z_scat ⟦127⟧) |
+| Dust at peak L | blackbody ⟦130⟧ K (⟦131⟧–⟦132⟧), ⟦133⟧ erg/s; β = ⟦128⟧ ⟦134⟧ K (⟦135⟧–⟦136⟧), ⟦137⟧ erg/s; β = ⟦129⟧ ⟦138⟧ K (⟦139⟧–⟦140⟧), ⟦141⟧ erg/s at +⟦142⟧ d (rest) |
+| E_IR | ≥ ⟦143⟧ erg (p16 minimum over three models; blackbody ⟦144⟧) |
+| vs ⟦145⟧ | ⟦146⟧× (blackbody) to ⟦147⟧× (β = ⟦148⟧) at ⟦149⟧ d (⟦150⟧ K), not all within ⟦151⟧×; ours at +⟦152⟧ d (rest) |
+
+**Timeline.** A ⟦153⟧ early W2 excess at +⟦154⟧ d (obs; z_scat ⟦155⟧ vs a null of ⟦156⟧; ⟦157⟧ of ⟦158⟧ controls as high); W1 then rose between +⟦159⟧ and +⟦160⟧ d (obs).
+
+**Mechanism (undecided).** An echo of the optical peak at its measured colour is excluded for blackbody and β = ⟦161⟧ grains. L_dust/L_opt is ⟦163⟧–⟦164⟧ if L_opt stayed at its last alert value; it is ⟦165⟧–⟦166⟧× (≥ ⟦167⟧× at p16) if the optical kept fading, which needs shock or X-ray heating, unseen UV or an echo by β = ⟦162⟧ grains. ZTF data-release photometry measures the host nucleus ⟦168⟧–⟦169⟧″ away and fails its method check (rms pull ⟦170⟧ / ⟦171⟧ in g / r; limit ⟦172⟧), so it does not constrain the late light.
+
+**SPHEREx (tentative).** At +⟦173⟧ to +⟦174⟧ d (obs), ePSF photometry puts the host ⟦175⟧ ± ⟦176⟧% above its pre-explosion W2 level at ⟦177⟧–⟦178⟧ µm, above all ⟦4⟧ controls (⟦179⟧σ; empirical p ≈ ⟦180⟧, the floor for ⟦5⟧ controls). ePSF was chosen after seeing the aperture scatter; the pre-registered aperture test gives ⟦181⟧ ± ⟦182⟧% (⟦183⟧σ). If confirmed, it would extend the NEOWISE excess.
+
+## Tests that could have killed it
+
+| Test | Result |
+| --- | --- |
+| Catalog artefact | W1 peak z_scat ⟦184⟧–⟦185⟧ vs leave-one-out nulls ⟦186⟧–⟦187⟧ |
+| Pixels | difference image S/N ⟦188⟧ at the transient position |
+| Survey drift | ⟦189⟧ of ⟦190⟧ controls reach the W1 excess |
+| On the nucleus | light centroid moves ⟦191⟧ ± ⟦192⟧" toward the transient (⟦193⟧" predicted); difference-image centroid χ² ⟦194⟧ (transient) vs ⟦195⟧ (nucleus) |
+| Validation battery | known positive ⟦196⟧ ⟦197⟧; ⟦198⟧ of ⟦199⟧ controls also pass (⟦200⟧%): non-discriminating, not relied on |
+| Injection-recovery | ⟦201⟧ |
+
+## Alternatives considered
+
+AGN flare: ⟦202⟧ host, narrow lines, X-ray/radio limits, off-nuclear (a weak AGN is not excluded). Tidal disruption: off-nuclear, ⟦203⟧ K at the earliest colour, cooling. SLSN: ALeRCE's light-curve classifier ranks ⟦204⟧ first (⟦205⟧), but M_g ⟦206⟧ is ⟦207⟧ mag fainter than the M_g ⟦208⟧ lower edge of SLSNe-I and ⟦209⟧ mag fainter than the PTF mean (⟦210⟧). SN Ia-CSM: not excluded (Superphot+ has no such class; README).
+
+## Prior reports
+
+No prior report found (⟦227⟧). Searched with a passing positive control: SIMBAD; NED names; TNS; arXiv; OpenAlex; Zenodo; Skydex main; Skydex open PRs; ⟦211⟧; VizieR ⟦212⟧, ⟦213⟧, ⟦214⟧, ⟦215⟧; ⟦216⟧; ⟦217⟧. Not searched, or no control:
+
+- ⟦228⟧: ⟦218⟧; ⟦219⟧; ⟦223⟧; Gaia alerts light curve
+- ⟦229⟧: ⟦220⟧; ⟦221⟧; ⟦222⟧
+- ⟦230⟧: VizieR all-catalog cone
+- ⟦231⟧: ⟦224⟧
+- ⟦232⟧: ⟦225⟧
+- ⟦233⟧: ⟦226⟧
+
+## Discussion and follow-up
+
+A spectrum would settle the class. ZTF forced photometry (it needs an account) would settle the late optical light. Caveats: late alert photometry is biased bright; WISE colour corrections are not applied; cooler dust is missed.
+
+## Reproduce
+
+```bash
+python -I findings/code/at2021abae/reproduce.py --images --validate --assets findings/assets/at2021abae
+```
+
+Dependencies: this page's reproduce field. Follow-on commands: README.md.

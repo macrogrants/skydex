@@ -1,0 +1,50 @@
+FREEZE: AT2021abae NEOWISE excess pipeline
+written 2026-12-18 16:32 UTC (post hoc: after earlier runs of the known-positive stage)
+
+File hashes (SHA-256):
+  6e5d4f53e3814ab7069fca47f7311be24530cb3a13366a4ebab7d17e0c739eff  reproduce.py
+  32787a40e44f53528f3c279ee41800d52df56182d590e901f8a91b66eb2b47e3  gate0.py
+
+Cut and statistic functions in reproduce.py (SHA-256 of each function's source text):
+  7d80c1cdab32da7b488be5059ceb32d3ddf3433b5fe40a2954ee85c9e5a4bc44  moon_str
+  576fb05b497fab10de970016df4bab5b5b0bd23e67d03ddb3f6eae4a91436ba7  flag_table
+  e758a66327ded7b96ffc5c84b34be17956ebd2fbfce4fa63c15f9d68c6442644  apply_cuts
+  7390f9122a7fd8d9aba5f92866b4b741600931150d167bbc7ae41e1bb6b07bab  visit_groups
+  ba33f39630d5b87f83ff7294e9e24a092af17b4dd7d78f9ed5abd0cd39db6f9a  visits
+  64375f6dc89143bcfd372fb305a656ab1fb1e826df94513bac1334d229595639  zscores
+  77290d01b5c5139bd23f3f329388b2303d2702d6022fedb0d637c488474a04c8  ctrl_stats
+  1d8f0b49cc07c0e762ca262518db204402f57bbb4fa91a4ce8a1c98fb92429c3  neowise_fetch
+  0909dbf2ad5c476118f3ca2e351eb6e1665240ab8561ecc58e472dd972ae6b47  stage_validate
+  0860a1c497d48c38908ae768e0eb512d15c6b8326cbb44860d5722df76591c10  loo_null
+
+Cut constants:
+  WISE_F0_JY = {1: 309.540, 2: 171.787}
+  KNOWN_POSITIVES = [{"name": "SN 2018crl", "ztf": "ZTF18aaykjei", "z": 0.097}, {"name": "SN 2019ibk", "ztf": "ZTF19abidbqp", "z": 0.04016}]
+  KNOWN_POSITIVE_RULE = "PASS if at least one post-peak NEOWISE visit (0 < dt <= 1000 d) has W1 or W2 z_scat >= 3 with the same cuts and code"
+  GAP_DAYS = 30.0
+  PRE_GAP_DAYS = 45.0
+  FLOOR = {1: 0.015, 2: 0.020}
+  HI_WINDOW_D = (300.0, 1000.0)
+  CTRL_CONE_ARCSEC = 4.0
+  TARGET_CONE_ARCSEC = 6.0
+
+Pre-registered known-positive test: objects KNOWN_POSITIVES above, rule KNOWN_POSITIVE_RULE above.
+POST HOC: this file was written after earlier runs of the known-positive stage, so it documents the frozen code; it
+does not prove the test was blind. The cut functions are byte-identical to the round-1 draft, written before any
+known-positive object was looked at. Round 3 added an impostor control and leave-one-out nulls without changing cuts.
+Injection-recovery: NOT TESTED.
+
+AMENDMENT 2026-12-18 (round 4): stage_validate and loo_null are now hashed above. The single impostor was replaced by the
+whole control battery (every control through the same frozen rule); the rule itself and the cuts are unchanged.
+
+AMENDMENT 2026-12-18 (round 5): the reproduce.py and gate0.py file hashes changed (ZTF data-release method check with an
+rms-pull limit, energy ratios for all three dust models, SLSN peak check, Skydex open-PR positive control). The cut and
+statistic function hashes above are unchanged from round 4.
+
+AMENDMENT 2026-12-18 (round 6): the reproduce.py and gate0.py file hashes changed again (rank stress test with the
+excluded entries and the top-band flag, word flags, a bounded TAP busy-retry, ZTF DR detections above the pre-explosion
+maximum, a fixed Skydex open-PR control searched with the target's own function). The cut and statistic function hashes
+above are unchanged from round 4.
+
+AMENDMENT 2026-12-18 18:09 UTC: the gate0.py file hash changed (Zenodo prior-report query with an AT2019dsg positive control; ExoFOP
+listed as not applicable). reproduce.py and the cut and statistic function hashes are unchanged.
