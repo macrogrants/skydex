@@ -1,0 +1,640 @@
+{
+  "package": "five-extreme-detached-tnos-decam-multifacility",
+  "date_utc": "2026-12-18",
+  "integrator": "10-body (Sun + 8 planets + Pluto) barycentric N-body with IAU 2006A topocentric parallax & light-time",
+  "weighting_scheme": {
+    "mpc_disc_as": "max(rmsRA, rmsDec, 0.08) from MPC ADES_DF (X05/T09)",
+    "itf_as": "0.30 arcsec (2002 695 USNO-A2.0 cat=c), 0.15 arcsec (T09), 0.12 arcsec (W84)",
+    "decam_new": "per-frame ADES rmsRA (= rmsDec) from Gaia DR3 quadratic WCS LOO + centroid budget (0.060-0.122 arcsec)"
+  },
+  "quarantined_frames": [
+    {
+      "object": "2026 EO139",
+      "utc_mid": "2018-02-07T09:08:16.75Z",
+      "expnum": "718754",
+      "ccd": "S3",
+      "band": "z",
+      "reason": "Mandatory quarantine: elongated low-aperture detection (ell=0.63-0.74, snr_ap=2.54, psf_pass=False)."
+    },
+    {
+      "object": "2026 EO139",
+      "utc_mid": "2021-02-19T03:07:59.98Z",
+      "expnum": "966410",
+      "ccd": "S25",
+      "band": "i",
+      "reason": "Strict-purity quarantine: low empirical SNR and sharp peak (SNR_emp=4.24-4.57, pk_ratio=2.80, psf_pass=False)."
+    },
+    {
+      "object": "2015 FN494",
+      "utc_mid": "2016-03-09T03:04:10.15Z",
+      "expnum": "524698",
+      "ccd": "N13",
+      "band": "i",
+      "reason": "Quarantined weak fourth intra-night frame (SNR_opt_fix=3.99, snr_ap=2.99, pk_ratio=2.62, ell=0.52); 3 crisp r/r/i frames kept."
+    },
+    {
+      "object": "2026 DT67",
+      "utc_mid": "2017-01-26T06:35:08.29Z",
+      "expnum": "613094",
+      "ccd": "S10",
+      "band": "i",
+      "reason": "Quarantined spiky frame (+0.25 arcsec Dec jump 89s after 613093, ell=0.60, pk_ratio=2.71); removing drops W84 RMS_1D from 0.0976 to 0.0473 arcsec."
+    }
+  ],
+  "fn494_intranight_motion_proof": {
+    "night_utc": "2016-03-09",
+    "ccd": "N13",
+    "exposures": "524692-524702 (10 consecutive r -> i -> z frames over 53 min, 02:34-03:27 UTC)",
+    "total_motion_arcsec": 2.67,
+    "total_motion_px": 10.2,
+    "measured_rate_as_hr": {
+      "ra": -3.62,
+      "dec": 0.13
+    },
+    "predicted_rate_as_hr": {
+      "ra": -3.05,
+      "dec": 0.4
+    },
+    "shift_stack_snr": 7.54,
+    "static_stack_snr": 6.29,
+    "anti_velocity_null_snr": 5.01,
+    "final_z_frame_0327_snr": 5.58,
+    "neighbor_galaxy_sep_arcsec": "2.34-3.52 (resolved; static galaxy fixed within 0.34 arcsec)"
+  },
+  "dr10_self_coadd_ghost_verification": [
+    {
+      "object": "2026 EO139",
+      "utc_mid": "2016-01-12T07:50:08.41Z",
+      "expnum": "510608",
+      "ccd": "N10",
+      "band": "r",
+      "dr10_same_night_pair": "exp=510609 (125s g, +91s later, coadded into DR10 g)",
+      "dr10_cross_band_blank": "z = -1.0 sigma (blank static sky)"
+    },
+    {
+      "object": "2015 FN494",
+      "utc_mid": "2016-03-09T02:34:28.76Z & 02:43:47.64Z",
+      "expnum": "524692, 524694",
+      "ccd": "N13",
+      "band": "r",
+      "dr10_same_night_pair": "coadded into DR10 r (+2.2/+1.9 sigma)",
+      "dr10_cross_band_blank": "g = -1.4/-1.6, i = +0.3/-0.3, z = -0.9/-1.2 sigma (blank static sky)"
+    },
+    {
+      "object": "2026 DT67",
+      "utc_mid": "2016-01-17T05:55:23.76Z",
+      "expnum": "512256",
+      "ccd": "N31",
+      "band": "r",
+      "dr10_same_night_pair": "exp=512257 (98s g, +80s later, coadded into DR10 g = +3.3 sigma)",
+      "dr10_cross_band_blank": "r = +0.2, z = +0.1 sigma (blank static sky)"
+    },
+    {
+      "object": "2026 DT67",
+      "utc_mid": "2017-01-26T06:33:39.09Z",
+      "expnum": "613093",
+      "ccd": "S10",
+      "band": "i",
+      "dr10_same_night_pair": "coadded into DR10 i (+4.8 sigma)",
+      "dr10_cross_band_blank": "g = +0.4, r = -0.9, z = -1.5 sigma (blank static sky)"
+    },
+    {
+      "object": "2026 DT67",
+      "utc_mid": "2017-03-31T01:12:02.97Z",
+      "expnum": "635534",
+      "ccd": "N21",
+      "band": "r",
+      "dr10_same_night_pair": "coadded into DR10 r (+6.0 sigma)",
+      "dr10_cross_band_blank": "g = -0.1, i = -0.4, z = -2.0 sigma (blank static sky)"
+    }
+  ],
+  "itf_alias_note": "Live MPC WAMO confirmed 2026 GT132 ITF tracklet H284296 (T09, n=4) carries internal MPC ITF alias RL025bC (both status I, iau_desig null, 0 prior claims across all archives).",
+  "skybot_summary": "Live IMCCE SkyBoT 60-arcsec cones across all 26 archival DECam and ITF epochs: 0 known TNOs/distant objects within 60 arcsec and 0 Solar System objects of any class within 21.5 arcsec of any new W84 detection.",
+  "mpc_submit_psv_test_receipts": [
+    {
+      "file": "2026_EO139_W84_clean4.psv",
+      "designation": "2026 EO139",
+      "stn": "W84",
+      "endpoint": "https://minorplanetcenter.net/submit_psv_test",
+      "http_status": 200,
+      "response": "[Archival DECam W84 precovery of 2026 EO139 (clean test)].  Submission ID is 2026-12-18T18:30:20.122_000014mv"
+    },
+    {
+      "file": "2015_FN494_W84_clean3.psv",
+      "designation": "2015 FN494",
+      "stn": "W84",
+      "endpoint": "https://minorplanetcenter.net/submit_psv_test",
+      "http_status": 200,
+      "response": "[Archival DECam W84 precovery of 2015 FN494 (clean test)].  Submission ID is 2026-12-18T18:30:20.585_000014mw"
+    },
+    {
+      "file": "2026_DT67_W84_clean4.psv",
+      "designation": "2026 DT67",
+      "stn": "W84",
+      "endpoint": "https://minorplanetcenter.net/submit_psv_test",
+      "http_status": 200,
+      "response": "[Archival DECam W84 precovery of 2026 DT67 (clean test)].  Submission ID is 2026-12-18T18:30:21.065_000014mx"
+    },
+    {
+      "file": "2026_FW37_W84_clean3.psv",
+      "designation": "2026 FW37",
+      "stn": "W84",
+      "endpoint": "https://minorplanetcenter.net/submit_psv_test",
+      "http_status": 200,
+      "response": "[Archival DECam W84 precovery of 2026 FW37 (clean test)].  Submission ID is 2026-12-18T18:30:21.538_000014my"
+    },
+    {
+      "file": "2026_GT132_W84_clean3.psv",
+      "designation": "2026 GT132",
+      "stn": "W84",
+      "endpoint": "https://minorplanetcenter.net/submit_psv_test",
+      "http_status": 200,
+      "response": "[Archival DECam W84 precovery of 2026 GT132 (clean test)].  Submission ID is 2026-12-18T18:30:22.035_000014mz"
+    }
+  ],
+  "init_10body_j2016_tdb": {
+    "t_ref_tdb": 57388.5,
+    "r10_au": [
+      [
+        0.003738305051,
+        0.001353996824,
+        0.000411243376
+      ],
+      [
+        0.273993407043,
+        0.167849484641,
+        0.061334091637
+      ],
+      [
+        -0.712257286356,
+        -0.077745604033,
+        0.010126048923
+      ],
+      [
+        -0.171680380183,
+        0.889065841319,
+        0.385243773511
+      ],
+      [
+        -1.645117719448,
+        0.1340741656,
+        0.105800324773
+      ],
+      [
+        -5.173530945086,
+        1.413145638715,
+        0.731537206536
+      ],
+      [
+        -3.707261377546,
+        -8.647416209675,
+        -3.411737969665
+      ],
+      [
+        18.86945512576,
+        6.102631571902,
+        2.405490889611
+      ],
+      [
+        27.95588144923,
+        -9.717132632989,
+        -4.673263334537
+      ],
+      [
+        8.534574910279,
+        -29.622501945025,
+        -11.81521514752
+      ]
+    ],
+    "v10_au_d": [
+      [
+        8.5665e-07,
+        6.339094e-06,
+        2.718044e-06
+      ],
+      [
+        -0.020926469716,
+        0.021157160833,
+        0.013470723363
+      ],
+      [
+        0.001809316131,
+        -0.018396430279,
+        -0.008391820665
+      ],
+      [
+        -0.017207649298,
+        -0.002868958071,
+        -0.001243696728
+      ],
+      [
+        -0.000859362349,
+        -0.011575317039,
+        -0.005286280457
+      ],
+      [
+        -0.002301463909,
+        -0.006323245511,
+        -0.002654393009
+      ],
+      [
+        0.004876632462,
+        -0.001850347982,
+        -0.000974229639
+      ],
+      [
+        -0.00132040469,
+        0.003228718194,
+        0.001432748762
+      ],
+      [
+        0.001107888078,
+        0.002738534985,
+        0.001093468336
+      ],
+      [
+        0.003095788258,
+        0.000515876833,
+        -0.000771709088
+      ]
+    ]
+  },
+  "objects": {
+    "2026 EO139": {
+      "packed_id": "K26ED9O",
+      "itf_id": "MB48734",
+      "itf_alias": null,
+      "itf_stn": "695",
+      "facilities": [
+        "695",
+        "W84",
+        "X05"
+      ],
+      "opps": [
+        2002,
+        2015,
+        2016,
+        2017,
+        2023,
+        2026
+      ],
+      "disc_opp": 2026,
+      "n_obs": 17,
+      "n_disc": 11,
+      "n_itf": 2,
+      "n_decam_new": 4,
+      "arc_days": 8866.8614,
+      "arc_yr": 24.27614,
+      "t_ep_tdb": 61152.11473932,
+      "state6_bary_icrf": [
+        -39.16041804032147,
+        10.845804137771012,
+        -8.854807946691638,
+        0.00020905548643214414,
+        -0.0021719119038089117,
+        -0.0026386157534304937
+      ],
+      "rms_1d_as": 0.166342,
+      "rms_new_w84_1d_as": 0.159363,
+      "chi2_dof": 1.8131,
+      "H_V_disc": 7.7266,
+      "H_V_w84_new": 7.5536,
+      "H_V_itf": 7.163,
+      "D_km_p020": 84.66,
+      "D_km_p004": 189.31,
+      "cold_start_loopo": {
+        "2002": {
+          "n_held": 2,
+          "pred_2d_med_as": 2.307929,
+          "pred_2d_max_as": 2.315631,
+          "mahal_sigma": 2.891
+        },
+        "2015": {
+          "n_held": 1,
+          "pred_2d_med_as": 0.428241,
+          "pred_2d_max_as": 0.428241,
+          "mahal_sigma": 3.779
+        },
+        "2016": {
+          "n_held": 1,
+          "pred_2d_med_as": 0.357373,
+          "pred_2d_max_as": 0.357373,
+          "mahal_sigma": 3.154
+        },
+        "2017": {
+          "n_held": 1,
+          "pred_2d_med_as": 0.383997,
+          "pred_2d_max_as": 0.383997,
+          "mahal_sigma": 3.465
+        },
+        "2023": {
+          "n_held": 1,
+          "pred_2d_med_as": 0.104509,
+          "pred_2d_max_as": 0.104509,
+          "mahal_sigma": 0.974
+        }
+      },
+      "multi_delta_da_au": 8.8344e-05,
+      "nulls_2000": {
+        "local_2000": 0,
+        "global_2000": 2
+      },
+      "wamo": {
+        "n_found": 2,
+        "not_found": 0,
+        "pure_I": true
+      },
+      "psv_file": "2026_EO139_W84_clean4.psv"
+    },
+    "2015 FN494": {
+      "packed_id": "K15Fn4N",
+      "itf_id": "H275909",
+      "itf_alias": null,
+      "itf_stn": "T09",
+      "facilities": [
+        "T09",
+        "W84"
+      ],
+      "opps": [
+        2015,
+        2016,
+        2017
+      ],
+      "disc_opp": 2015,
+      "n_obs": 43,
+      "n_disc": 37,
+      "n_itf": 3,
+      "n_decam_new": 3,
+      "arc_days": 802.7861,
+      "arc_yr": 2.19791,
+      "t_ep_tdb": 57042.4145276,
+      "state6_bary_icrf": [
+        -32.920849444378085,
+        19.39402532078134,
+        1.133114072253772,
+        -0.001514265584651575,
+        -0.0017219973906481083,
+        -0.0027897715087167765
+      ],
+      "rms_1d_as": 0.108651,
+      "rms_new_w84_1d_as": 0.137106,
+      "chi2_dof": 1.2579,
+      "H_V_disc": 8.7422,
+      "H_V_w84_new": 8.6923,
+      "H_V_itf": 8.4661,
+      "D_km_p020": 53.04,
+      "D_km_p004": 118.59,
+      "cold_start_loopo": {
+        "2016": {
+          "n_held": 3,
+          "pred_2d_med_as": 0.331185,
+          "pred_2d_max_as": 0.665836,
+          "mahal_sigma": 1.768
+        },
+        "2017": {
+          "n_held": 3,
+          "pred_2d_med_as": 1.78904,
+          "pred_2d_max_as": 1.875656,
+          "mahal_sigma": 2.004
+        }
+      },
+      "multi_delta_da_au": 2.9863e-06,
+      "nulls_2000": {
+        "local_2000": 0,
+        "global_2000": 0
+      },
+      "wamo": {
+        "n_found": 3,
+        "not_found": 0,
+        "pure_I": true
+      },
+      "psv_file": "2015_FN494_W84_clean3.psv"
+    },
+    "2026 DT67": {
+      "packed_id": "K26D67T",
+      "itf_id": "s241532",
+      "itf_alias": null,
+      "itf_stn": "T09",
+      "facilities": [
+        "W84",
+        "T09",
+        "X05"
+      ],
+      "opps": [
+        2016,
+        2017,
+        2021,
+        2023,
+        2026
+      ],
+      "disc_opp": 2026,
+      "n_obs": 19,
+      "n_disc": 13,
+      "n_itf": 2,
+      "n_decam_new": 4,
+      "arc_days": 3786.7527,
+      "arc_yr": 10.36756,
+      "t_ep_tdb": 61140.16720781,
+      "state6_bary_icrf": [
+        -43.91749019273533,
+        13.300237999223395,
+        7.815793399790904,
+        -0.0003586465068173067,
+        -0.0021826919867861203,
+        -0.0005396444392761195
+      ],
+      "rms_1d_as": 0.073662,
+      "rms_new_w84_1d_as": 0.047319,
+      "chi2_dof": 0.4556,
+      "H_V_disc": 6.6993,
+      "H_V_w84_new": 6.597,
+      "H_V_itf": 6.607,
+      "D_km_p020": 135.88,
+      "D_km_p004": 303.83,
+      "cold_start_loopo": {
+        "2016": {
+          "n_held": 1,
+          "pred_2d_med_as": 0.144577,
+          "pred_2d_max_as": 0.144577,
+          "mahal_sigma": 1.055
+        },
+        "2017": {
+          "n_held": 2,
+          "pred_2d_med_as": 0.13195,
+          "pred_2d_max_as": 0.140985,
+          "mahal_sigma": 0.898
+        },
+        "2021": {
+          "n_held": 1,
+          "pred_2d_med_as": 0.240305,
+          "pred_2d_max_as": 0.240305,
+          "mahal_sigma": 1.458
+        },
+        "2023": {
+          "n_held": 2,
+          "pred_2d_med_as": 0.17712,
+          "pred_2d_max_as": 0.182478,
+          "mahal_sigma": 1.069
+        }
+      },
+      "multi_delta_da_au": 2.9671e-08,
+      "nulls_2000": {
+        "local_2000": 0,
+        "global_2000": 0
+      },
+      "wamo": {
+        "n_found": 2,
+        "not_found": 0,
+        "pure_I": true
+      },
+      "psv_file": "2026_DT67_W84_clean4.psv"
+    },
+    "2026 FW37": {
+      "packed_id": "K26F37W",
+      "itf_id": "RL021SJ",
+      "itf_alias": null,
+      "itf_stn": "W84",
+      "facilities": [
+        "W84",
+        "X05"
+      ],
+      "opps": [
+        2013,
+        2014,
+        2021,
+        2026
+      ],
+      "disc_opp": 2026,
+      "n_obs": 23,
+      "n_disc": 17,
+      "n_itf": 3,
+      "n_decam_new": 3,
+      "arc_days": 4761.0848,
+      "arc_yr": 13.03514,
+      "t_ep_tdb": 61172.18779684,
+      "state6_bary_icrf": [
+        -27.113623313210656,
+        -18.495252754797054,
+        -14.100459067634839,
+        0.002455565368656653,
+        -0.0019424272056556876,
+        -0.001184139280996611
+      ],
+      "rms_1d_as": 0.062947,
+      "rms_new_w84_1d_as": 0.02298,
+      "chi2_dof": 0.3671,
+      "H_V_disc": 7.6334,
+      "H_V_w84_new": 7.9468,
+      "H_V_itf": 7.6434,
+      "D_km_p020": 88.38,
+      "D_km_p004": 197.61,
+      "cold_start_loopo": {
+        "2013": {
+          "n_held": 2,
+          "pred_2d_med_as": 0.056278,
+          "pred_2d_max_as": 0.067167,
+          "mahal_sigma": 0.492
+        },
+        "2014": {
+          "n_held": 3,
+          "pred_2d_med_as": 0.089168,
+          "pred_2d_max_as": 0.095872,
+          "mahal_sigma": 0.642
+        },
+        "2021": {
+          "n_held": 1,
+          "pred_2d_med_as": 0.053565,
+          "pred_2d_max_as": 0.053565,
+          "mahal_sigma": 0.662
+        }
+      },
+      "multi_delta_da_au": 1.3224e-08,
+      "nulls_2000": {
+        "local_2000": 0,
+        "global_2000": 0,
+        "n_local_pool": 7,
+        "n_global_pool": 77
+      },
+      "wamo": {
+        "n_found": 3,
+        "not_found": 0,
+        "pure_I": true
+      },
+      "psv_file": "2026_FW37_W84_clean3.psv"
+    },
+    "2026 GT132": {
+      "packed_id": "K26GD2T",
+      "itf_id": "H284296",
+      "itf_alias": "RL025bC",
+      "itf_stn": "T09",
+      "facilities": [
+        "T09",
+        "W84",
+        "X05"
+      ],
+      "opps": [
+        2017,
+        2020,
+        2021,
+        2026
+      ],
+      "disc_opp": 2026,
+      "n_obs": 15,
+      "n_disc": 8,
+      "n_itf": 4,
+      "n_decam_new": 3,
+      "arc_days": 3389.693,
+      "arc_yr": 9.28047,
+      "t_ep_tdb": 61184.59432395,
+      "state6_bary_icrf": [
+        -38.716574563948704,
+        -17.2869922711936,
+        -0.14906556746362437,
+        0.001204430237106775,
+        -0.0023255234983996062,
+        -0.0009457964165354522
+      ],
+      "rms_1d_as": 0.074898,
+      "rms_new_w84_1d_as": 0.048441,
+      "chi2_dof": 0.7611,
+      "H_V_disc": 7.4025,
+      "H_V_w84_new": 7.2746,
+      "H_V_itf": 7.3467,
+      "D_km_p020": 98.29,
+      "D_km_p004": 219.78,
+      "cold_start_loopo": {
+        "2017": {
+          "n_held": 4,
+          "pred_2d_med_as": 0.597157,
+          "pred_2d_max_as": 0.62875,
+          "mahal_sigma": 0.696
+        },
+        "2020": {
+          "n_held": 1,
+          "pred_2d_med_as": 0.083445,
+          "pred_2d_max_as": 0.083445,
+          "mahal_sigma": 0.758
+        },
+        "2021": {
+          "n_held": 2,
+          "pred_2d_med_as": 0.105092,
+          "pred_2d_max_as": 0.115272,
+          "mahal_sigma": 0.89
+        }
+      },
+      "multi_delta_da_au": 0.00026635,
+      "nulls_2000": {
+        "local_2000": 0,
+        "global_2000": 0,
+        "n_local_pool": 17,
+        "n_global_pool": 168
+      },
+      "wamo": {
+        "n_found": 4,
+        "not_found": 0,
+        "pure_I": true
+      },
+      "psv_file": "2026_GT132_W84_clean3.psv"
+    }
+  }
+}
