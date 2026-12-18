@@ -59,7 +59,7 @@ known_check:
   - MASH-I / MASH-II / Cappellaro+94
   - Radio (MAGPIS / NVSS)
   result: 0 observations for all 3 PNe (first space imaging)
-reported_to: Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-15, AAS85233
+reported_to: "Zenodo DOI 10.5281/zenodo.25378591; prior RNAAS submission AAS85233 (2026-12-15) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 3
 ---
 
@@ -68,7 +68,7 @@ First sub-arcsecond space imaging (F062/F129/F184 Pa-alpha) of three obscured Ga
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-15`
-- **Formal submission record:** Under review at Research Notes of the AAS (RNAAS), submitted 2026-12-15, AAS85233
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378591; prior RNAAS submission AAS85233 (2026-12-15) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

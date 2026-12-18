@@ -56,7 +56,7 @@ known_check:
   - SIMBAD (10″ cone, simbad.cfa.harvard.edu)
   - NED (9″ cone, ned.ipac.caltech.edu)
   result: 0 prior spectroscopic redshifts across all 8 ELGs (LHA 115-N 54 / SMP SMC 20 calibrator at z=0.000330 confirmed)
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85099 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378225; prior RNAAS submission AAS85099 (2026-12-14) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 8
 ---
 
@@ -65,7 +65,7 @@ First Joint On-Orbit Roman P127+G150 2D Calibration & Eight Uncataloged Backgrou
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-14`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85099 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378225; prior RNAAS submission AAS85099 (2026-12-14) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

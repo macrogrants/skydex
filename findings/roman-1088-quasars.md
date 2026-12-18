@@ -58,7 +58,7 @@ known_check:
   - SIMBAD, NED, Milliquas v8 & SDSS DR16Q
   - Quaia (Storey-Fisher et al. 2024)
   result: 0 prior spectroscopic redshifts across all 6 confirmed AGN/quasars (R1088-Q1..Q6)
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-14, AAS85173 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378608; prior RNAAS submission AAS85173 (2026-12-14) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 6
 ---
 
@@ -67,7 +67,7 @@ First Multi-Line Roman G150+P127 Spectroscopic Confirmation & Virial SMBH Masses
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-14`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-14, AAS85173 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378608; prior RNAAS submission AAS85173 (2026-12-14) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

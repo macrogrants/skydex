@@ -56,7 +56,7 @@ known_check:
   - Euclid Q1 Strong Lensing Discovery Engine (Zenodo 15025832; 2,584 entries, 32 in PID 1062)
   - VizieR Strong-Lens Catalogs (10″), SIMBAD & NED
   result: 0 matches across all 51 candidates (min sep 18.7″; SL1–SL4 nearest 99.6″–412.3″)
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85131 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378601; prior RNAAS submission AAS85131 (2026-12-14) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 4
 hunt: strong-lenses-roman
 ---
@@ -66,7 +66,7 @@ Four Uncataloged Galaxy- and Group-Scale Strong Gravitational Lens Candidates in
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-14`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85131 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378601; prior RNAAS submission AAS85131 (2026-12-14) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

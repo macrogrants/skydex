@@ -59,7 +59,7 @@ known_check:
   - OzDES / WINGS / Martini+2007
   - Blind Cross-Detector Benchmarks
   result: 0 / 8 new ELGs & 0 / 1 new AGN (R1061-AGN1 also absent from 4XMM, CSC 2.1, eRASS1)
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85085 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378335; prior RNAAS submission AAS85085 (2026-12-13) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 12
 ---
 
@@ -68,7 +68,7 @@ First On-Orbit Roman G150 Discovery (8 New ELGs, 1 Red Type 1 AGN & 19-Yr Quasar
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-13`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85085 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378335; prior RNAAS submission AAS85085 (2026-12-13) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

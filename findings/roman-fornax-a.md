@@ -60,7 +60,7 @@ known_check:
   - MAST HST/JWST Footprints
   - Venhola et al. (2022)
   result: 193 confirmed NGC 1316 clusters (Washington C−R); 0 space 2.13 μm
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-15, AAS85265 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378620; prior RNAAS submission AAS85265 (2026-12-15) administratively withdrawn 2026-12-16 under 1-at-a-time policy"
 ---
 
 ## Plain-language summary
@@ -68,7 +68,7 @@ First space-based 2.13 μm (F213) census of 106 velocity-confirmed NGC 1316 (For
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-15`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-15, AAS85265 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378620; prior RNAAS submission AAS85265 (2026-12-15) administratively withdrawn 2026-12-16 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

@@ -59,7 +59,7 @@ known_check:
   - MAST HST / JWST Archive
   - Gaia DR3 Foreground Separation
   result: '0 prior cluster entries at R1059-EC1 (3 SPICY YSOs: 7402, 7400, 7406); Spitzer/Herschel EGO [OPG2012] J104040.5−585319 (Ohlendorf+2012) inside AGAL G286.726−00.194 (Contreras+2013) at R1059-OUT1'
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85096 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378595; prior RNAAS submission AAS85096 (2026-12-13) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 ---
 
 ## Plain-language summary
@@ -67,7 +67,7 @@ First Discovery (Compact Embedded Protostellar Group R1059-EC1) & First Sub-Arcs
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-13`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-13, AAS85096 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378595; prior RNAAS submission AAS85096 (2026-12-13) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

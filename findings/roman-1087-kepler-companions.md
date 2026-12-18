@@ -57,7 +57,7 @@ known_check:
   - Gaia DR3, WDS, 2MASS, KIC, CatWISE, SIMBAD (5″)
   - Pan-STARRS DR1 (0.7″ cone)
   result: 0 detections across all 6 hosts (5 Robo-AO LP600 Nc=0; Kepler-1906 never previously imaged)
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-14, AAS85123 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378424; prior RNAAS submission AAS85123 (2026-12-14) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 11
 ---
 
@@ -66,7 +66,7 @@ First NASA Roman High-Resolution NIR Survey of 1,265 Kepler Exoplanet Hosts & Si
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-14`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-14, AAS85123 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378424; prior RNAAS submission AAS85123 (2026-12-14) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
