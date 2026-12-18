@@ -79,7 +79,7 @@ viewer_data:
     x_label: X-Ray Hardness Ratio (HR)
     y_label: Roman Optical-NIR Color (F062 - F_NIR, AB mag)
     series:
-    - name: Novel Dual-Nucleus + Dark AGN (N=2)
+    - label: Novel Dual-Nucleus + Dark AGN (N=2)
       color: '#ff7f0e'
       points:
       - x: 0.27
@@ -88,7 +88,7 @@ viewer_data:
       - x: 1.0
         y: 3.368
         label: 2CXO J032211.3-371748 (1.06" dual (PA 332.1 deg, F158+F213))
-    - name: Novel Optically Dark Hard X-Ray AGN (N=7)
+    - label: Novel Optically Dark Hard X-Ray AGN (N=7)
       color: '#d62728'
       points:
       - x: 1.0
@@ -112,7 +112,7 @@ viewer_data:
       - x: 0.22
         y: 2.688
         label: 5XMM J033020.5-523130 (F213=20.058, P_ch=0.00032)
-    - name: COSMOS z=1.0-2.3 Blind Controls (N=3)
+    - label: COSMOS z=1.0-2.3 Blind Controls (N=3)
       color: '#2ca02c'
       points:
       - x: 0.97
