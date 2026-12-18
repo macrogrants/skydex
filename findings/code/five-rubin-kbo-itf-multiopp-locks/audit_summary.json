@@ -1,0 +1,175 @@
+{
+  "slug": "five-rubin-kbo-itf-multiopp-locks",
+  "audit_date_utc": "2026-12-18",
+  "batch_count": 5,
+  "n_obs_total": 126,
+  "propagator": "10-body (Sun + 8 planets + Pluto) + 1PN GR from JPL DE441 MJD 57000.0 TDB, 4-step light-time, analytic Moon + IAU ERA/precession + MPC ObsCodes",
+  "anti_scoop_summary": {
+    "mpc_get_obs_all_1opp_x05_only": true,
+    "wamo_all_itf_status_I_and_iau_desig_null": true,
+    "skydex_main_and_prs_incl_pr2200_hits": 0,
+    "gct407_467rows_exact_1param_M0_hits": 0,
+    "arxiv_2611_14330_v4_v5_hits": 0,
+    "skybot_300as_and_mpc_distant_9697_interlopers_within_120as": 0,
+    "prior_art_disclosure_2025_OT345": {
+      "citation": "G. Cerati (2026, arXiv:2611.38833v1, Table 2 & rubin_alert_associations.csv)",
+      "scope": "4 unsubmitted June 2026 Rubin/Fink alert detections (no pre-2025 archival CFHT, DECam, or ITF data)",
+      "independent_3opp_validation": {
+        "cross_track_miss_21p24yr_as": 0.19,
+        "cross_track_sigma": 0.11,
+        "along_track_sigma": 2.14,
+        "three_opp_rms_1d_as": 0.1078,
+        "three_opp_a_au": 45.3321,
+        "three_opp_e": 0.12766,
+        "three_opp_q_au": 39.5449,
+        "three_opp_i_deg": 1.4875
+      }
+    }
+  },
+  "objects": {
+    "2025 OT345": {
+      "itf_tracklet": "AK5434",
+      "stn": "568",
+      "wamo_live_2026_12_18": {
+        "n_lines": 3,
+        "all_status_I": true,
+        "iau_desig": null
+      },
+      "nulls_2000": {
+        "local_2000": 0,
+        "global_tight_2000": 0,
+        "global_n3_tight_2000": 0,
+        "local_pool": 5,
+        "global_box": 20
+      },
+      "raw_2004_cfhtls_pixel_verification": {
+        "exposures": [
+          "758324p",
+          "758340p",
+          "758357p"
+        ],
+        "date_utc": "2004-08-19",
+        "filter_header": "g.MP9401",
+        "exptime_s": 90.0,
+        "ap4_snr": [
+          8.88,
+          7.43,
+          8.39
+        ],
+        "dr10_static_blank": true,
+        "dr10_cal_g_mag": [
+          23.773,
+          23.856,
+          23.761
+        ],
+        "median_g_cal": 23.773,
+        "resolves_mpc_r_band_label": true,
+        "auditor1_H_V_rubin_vs_raw_g": {
+          "H_V_rubin": 7.14,
+          "H_V_raw_g": 6.75,
+          "delta_H": -0.39
+        },
+        "usno_b1_to_gaia3_ra_offset_as": [
+          -0.967,
+          -0.864,
+          -0.847
+        ]
+      }
+    },
+    "2026 EM127": {
+      "itf_tracklet": "S010560",
+      "stn": "W84",
+      "wamo_live_2026_12_18": {
+        "n_lines": 3,
+        "all_status_I": true,
+        "iau_desig": null
+      },
+      "nulls_2000": {
+        "local_2000": 0,
+        "global_tight_2000": 0,
+        "global_n3_tight_2000": 0,
+        "local_pool": 128,
+        "global_box": 40
+      },
+      "auditor1_H_V": {
+        "H_V_rubin": 6.53,
+        "H_V_itf": 6.95,
+        "delta_H": 0.42
+      }
+    },
+    "2026 GK26": {
+      "itf_tracklet": "RL021S7",
+      "stn": "W84",
+      "wamo_live_2026_12_18": {
+        "n_lines_w84": 3,
+        "n_lines_807": 3,
+        "all_status_I": true,
+        "iau_desig": null
+      },
+      "nulls_2000": {
+        "local_2000": 0,
+        "global_tight_2000": 0,
+        "global_n3_tight_2000": 0,
+        "local_pool": 121,
+        "global_box": 2
+      },
+      "duplicate_807_comparison": {
+        "note": "RL021S7 appears in MPC ITF under both W84 and 807 from the same 3 CTIO Blanco/DECam exposures on 2013-03-17; W84 is primary (cleaner re-reduction).",
+        "a_au_807": 60.01417,
+        "e_807": 0.46763,
+        "q_au_807": 31.949737,
+        "Q_au_807": 88.0786,
+        "i_deg_807": 15.37237,
+        "rms_1d_807_as": 0.07278,
+        "chi2_dof_807": 0.652
+      },
+      "auditor1_H_V": {
+        "H_V_rubin": 7.05,
+        "delta_H_w84": 0.16,
+        "delta_H_807": -0.29
+      }
+    },
+    "2026 GF25": {
+      "itf_tracklet": "RL021PV",
+      "stn": "T09",
+      "wamo_live_2026_12_18": {
+        "n_lines": 4,
+        "all_status_I": true,
+        "iau_desig": null
+      },
+      "nulls_2000": {
+        "local_2000": 0,
+        "global_tight_2000": 1,
+        "global_n3_tight_2000": 0,
+        "local_pool": 1201,
+        "global_box": 250
+      },
+      "auditor1_H_V": {
+        "H_V_rubin": 7.34,
+        "H_V_itf": 7.52,
+        "delta_H": 0.18
+      }
+    },
+    "2025 LE6": {
+      "itf_tracklet": "HvvC1ie",
+      "stn": "W84",
+      "wamo_live_2026_12_18": {
+        "n_lines": 10,
+        "all_status_I": true,
+        "iau_desig": null
+      },
+      "nulls_2000": {
+        "local_2000": 0,
+        "global_tight_2000": 0,
+        "global_n3_tight_2000": 0,
+        "local_pool": 23,
+        "global_box": 23
+      },
+      "auditor1_H_V": {
+        "H_V_rubin": 7.11,
+        "H_V_itf": 7.25,
+        "delta_H": 0.14
+      }
+    }
+  }
+}
