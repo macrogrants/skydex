@@ -60,7 +60,7 @@ known_check:
   - Jang et al. (2020, A&A 640, L19)
   - Madore et al. (2018) / Hoyt et al. (2018)
   result: Ground-based outer disk to 14.4 kpc modeled as single exponential; Roman resolves clear R_break = 7.58 kpc (Δχ² = 477).
-reported_to: "Zenodo DOI 10.5281/zenodo.25343611; prior RNAAS submission AAS85354 (2026-12-16) administratively withdrawn 2026-12-16 under 1-at-a-time policy"
+reported_to: "Submitted to New Astronomy (Elsevier, 2026-12-18); Zenodo DOI 10.5281/zenodo.25343611; prior RNAAS submission AAS85354 (2026-12-16) administratively withdrawn 2026-12-16 under 1-at-a-time policy"
 ---
 
 ## Plain-language summary
@@ -68,7 +68,7 @@ First direct Roman WFI F158 & F184 near-infrared TRGB color-magnitude calibratio
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-16`
-- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25343611; prior RNAAS submission AAS85354 (2026-12-16) administratively withdrawn 2026-12-16 under 1-at-a-time policy
+- **Formal submission record:** Submitted to New Astronomy (Elsevier, 2026-12-18); Zenodo DOI 10.5281/zenodo.25343611; prior RNAAS submission AAS85354 (2026-12-16) administratively withdrawn 2026-12-16 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

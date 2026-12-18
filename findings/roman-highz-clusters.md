@@ -60,7 +60,7 @@ known_check:
   - Zou+2021/2022 / WHL15 / redMaPPer / ACT-DR5 / Planck PSZ2 / eRASS1 / Abell / NED
   - Tinker et al. (2008) & Planck (2020)
   result: MOO J1026+0951 blindly recovered at 3.2" (13.5σ, Roman z = 1.20 vs 1.28); 0 MaDCoWS counterparts for RCL1A–RCL6.
-reported_to: "Zenodo DOI 10.5281/zenodo.25378623; prior RNAAS submission AAS85406 (2026-12-17) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
+reported_to: "Submitted to New Astronomy (Elsevier, 2026-12-18); Zenodo DOI 10.5281/zenodo.25378623; prior RNAAS submission AAS85406 (2026-12-17) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 7
 ---
 
@@ -69,7 +69,7 @@ First blind seven-band NASA Roman WFI discovery of seven uncataloged z = 1.20–
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-17`
-- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378623; prior RNAAS submission AAS85406 (2026-12-17) administratively withdrawn 2026-12-17 under 1-at-a-time policy
+- **Formal submission record:** Submitted to New Astronomy (Elsevier, 2026-12-18); Zenodo DOI 10.5281/zenodo.25378623; prior RNAAS submission AAS85406 (2026-12-17) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 - Context note: Submitted to RNAAS on 2026-12-17 (AAS85406). Complements `roman-commissioning-galaxy-cluster-search-limits` (which searched PIDs 1049/1062/1084 with 0 surviving clusters) by scanning six seven-band PID 1020 fields (2.26 deg^2) and uncovering 7 uncataloged z=1.20-1.52 clusters plus 3 blindly recovered high-z benchmarks.
 

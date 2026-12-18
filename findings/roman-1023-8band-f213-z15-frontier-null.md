@@ -21,7 +21,7 @@ uat:
   - "High-redshift galaxies"
   - "Lyman-break galaxies"
   - "Luminosity function"
-reported_to: "Zenodo DOI 10.5281/zenodo.25378241; Skydex primary open release (hunt: redshift-frontier-z14)"
+reported_to: "Submitted to New Astronomy (Elsevier, 2026-12-18); Zenodo DOI 10.5281/zenodo.25378241; Skydex open hunt redshift-frontier-z14"
 reproduce:
   command: "python findings/code/roman-1023-8band-f213-z15-frontier-null/reproduce_uvlf_limits.py"
   files:
