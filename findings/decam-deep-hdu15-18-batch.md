@@ -2,7 +2,7 @@
 id: decam-deep-hdu15-18-batch
 name: "DECam DEEP HDU 15–18 KBO0005 & Sub-km MBAs (6-Object Batch)"
 batch_count: 6
-short_description: "One uncataloged KBO (KBO0005 on S16) and five sub-km MBAs (MBA0030–MBA0034 on S17–S19) verified across 69 DECam exposures"
+short_description: "One uncataloged KBO (KBO0005, S16) and five sub-km MBAs (MBA0030–MBA0034, S17–S19) verified across 69 DECam exposures"
 claim: "One uncataloged Kuiper Belt Object candidate (KBO0005 on S16 / HDU 15; 3.00 arcsec/hr, 69f S/N = 10.72, z_cal = 9.82) and five uncataloged sub-kilometer Main Belt Asteroid candidates (MBA0030–MBA0034 on S17–S19 / HDU 16–18; 23.86–27.88 arcsec/hr, 69f S/N = 8.00–12.22, z_cal = 5.51–11.25) verified across 69 DECam exposures (2.81 hr), cleared in JPL sb_ident.api (V <= 28), and dry-run validated on MPC /submit_psv_test."
 claim_type: new discovery
 kind: kuiper belt object and main belt asteroid candidates
