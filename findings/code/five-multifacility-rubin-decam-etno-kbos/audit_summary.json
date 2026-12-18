@@ -1,0 +1,607 @@
+{
+  "package": "five-multifacility-rubin-decam-etno-kbos",
+  "date_utc": "2026-12-18",
+  "integrator": "10-body (Sun + 8 planets + Pluto) barycentric N-body with IAU 2006A topocentric parallax & light-time",
+  "weighting_scheme": {
+    "mpc_disc_as": "max(rmsRA, rmsDec, 0.08) from MPC ADES_DF (X05/G37)",
+    "itf_as": "0.10 arcsec (T09/W84), 0.15 arcsec (2005 568 cat=o)",
+    "decam_new": "per-frame ADES rmsRA (= rmsDec) from Gaia DR3 quadratic WCS LOO + centroid budget (0.045-0.085 arcsec)"
+  },
+  "quarantined_frames": [
+    {
+      "object": "2025 NX191",
+      "utc_mid": "2018-09-04T01:08:06.37Z",
+      "expnum": "768669",
+      "ccd": "N17",
+      "band": "g",
+      "reason": "Cold 3-opp LOOpO outlier (0.360 arcsec = 3.93 sigma); removing it drops global RMS_1D from 0.0930 to 0.0824 arcsec."
+    },
+    {
+      "object": "2026 DF70",
+      "utc_mid": "2018-07-15T00:30:11.79Z",
+      "expnum": "755631",
+      "ccd": "N4",
+      "band": "i",
+      "reason": "Diffuse 2.1-sigma-peak smudge near empirical noise floor (SNR_emp=5.13 vs maxNeg=4.59, res_2d=0.152 arcsec)."
+    }
+  ],
+  "excluded_low_snr_frames_not_in_psv": [
+    {
+      "object": "2026 HD20",
+      "utc_mid": "2021-03-17T08:12:01.89Z",
+      "expnum": "974357",
+      "ccd": "N22",
+      "band": "i",
+      "reason": "Weak elongated forced-photometry detection (SNR_opt=4.54, SNR_emp=3.07, ell=0.65); excluded from PSV."
+    },
+    {
+      "object": "2026 ET175",
+      "utc_mid": "2018-05-15T23:51:33.51Z",
+      "expnum": "746582",
+      "ccd": "N31",
+      "band": "g",
+      "reason": "Diffuse lower-SNR g-band frame (SNR_emp=4.65, FWHM/star=1.69); excluded in favor of 9.5-14.5 sigma r/i detections."
+    }
+  ],
+  "dr10_self_coadd_ghost_verification": [
+    {
+      "object": "2026 HD20",
+      "utc_mid": "2019-02-26T08:54:03.99Z",
+      "expnum": "827825",
+      "ccd": "N9",
+      "band": "i",
+      "dr10_same_band_snr": 5.42,
+      "dr10_cross_band_snr": {
+        "g": -0.86,
+        "r": 0.88,
+        "z": -1.34
+      },
+      "conclusion": "Blank static sky in DR10 g/r/z; DR10 i signal is a self-coadd ghost of exposure 827825."
+    },
+    {
+      "object": "2026 ET175",
+      "utc_mid": "2018-05-15T00:05:02.83Z",
+      "expnum": "746310",
+      "ccd": "S20",
+      "band": "r",
+      "dr10_same_band_snr": 5.96,
+      "dr10_cross_band_snr": {
+        "g": -1.17,
+        "i": 0.51,
+        "z": 1.2
+      },
+      "conclusion": "Blank static sky in DR10 g/i/z; DR10 r signal is a self-coadd ghost of 2018-05-15 r exposures."
+    },
+    {
+      "object": "2026 ET175",
+      "utc_mid": "2018-05-15T00:11:32.21Z",
+      "expnum": "746312",
+      "ccd": "N31",
+      "band": "r",
+      "dr10_same_band_snr": 4.38,
+      "dr10_cross_band_snr": {
+        "g": -1.28,
+        "i": 0.81,
+        "z": 2.74
+      },
+      "conclusion": "Blank static sky in DR10 g/i; DR10 r signal is a self-coadd ghost of 2018-05-15 r exposures."
+    }
+  ],
+  "skybot_summary": "Live IMCCE SkyBoT 180-arcsec cones at all ITF and new DECam epochs: 0 other known Solar System objects within 60 arcsec (2026 HD20 itself returned at 35.17 arcsec on 2013-03-16 and 19.33 arcsec on 2021-03-23).",
+  "mpc_submit_psv_test_receipts": [
+    {
+      "file": "2025_NW193_W84_clean4.psv",
+      "designation": "2025 NW193",
+      "stn": "W84",
+      "endpoint": "https://minorplanetcenter.net/submit_psv_test",
+      "http_status": 200,
+      "response": "[T38_clean4_2025_NW193].  Submission ID is 2026-12-18T14:01:54.308_000014hz"
+    },
+    {
+      "file": "2025_NX191_W84_clean1.psv",
+      "designation": "2025 NX191",
+      "stn": "W84",
+      "endpoint": "https://minorplanetcenter.net/submit_psv_test",
+      "http_status": 200,
+      "response": "[T38_clean1_2025_NX191].  Submission ID is 2026-12-18T14:01:54.694_000014i0"
+    },
+    {
+      "file": "2026_DF70_W84_clean2.psv",
+      "designation": "2026 DF70",
+      "stn": "W84",
+      "endpoint": "https://minorplanetcenter.net/submit_psv_test",
+      "http_status": 200,
+      "response": "[T38_clean2_2026_DF70].  Submission ID is 2026-12-18T14:01:55.083_000014i1"
+    },
+    {
+      "file": "2026_HD20_W84_clean2.psv",
+      "designation": "2026 HD20",
+      "stn": "W84",
+      "endpoint": "https://minorplanetcenter.net/submit_psv_test",
+      "http_status": 200,
+      "response": "[T38_clean2_2026_HD20].  Submission ID is 2026-12-18T14:01:55.460_000014i2"
+    },
+    {
+      "file": "2026_ET175_W84_clean3.psv",
+      "designation": "2026 ET175",
+      "stn": "W84",
+      "endpoint": "https://minorplanetcenter.net/submit_psv_test",
+      "http_status": 200,
+      "response": "[T38_clean3_2026_ET175].  Submission ID is 2026-12-18T14:01:55.838_000014i3"
+    }
+  ],
+  "init_10body_j2016_tdb": {
+    "t_ref_tdb": 57388.5,
+    "r10_au": [
+      [
+        0.003738305051,
+        0.001353996824,
+        0.000411243376
+      ],
+      [
+        0.273993407043,
+        0.167849484641,
+        0.061334091637
+      ],
+      [
+        -0.712257286356,
+        -0.077745604033,
+        0.010126048923
+      ],
+      [
+        -0.171680380183,
+        0.889065841319,
+        0.385243773511
+      ],
+      [
+        -1.645117719448,
+        0.1340741656,
+        0.105800324773
+      ],
+      [
+        -5.173530945086,
+        1.413145638715,
+        0.731537206536
+      ],
+      [
+        -3.707261377546,
+        -8.647416209675,
+        -3.411737969665
+      ],
+      [
+        18.86945512576,
+        6.102631571902,
+        2.405490889611
+      ],
+      [
+        27.95588144923,
+        -9.717132632989,
+        -4.673263334537
+      ],
+      [
+        8.534574910279,
+        -29.622501945025,
+        -11.81521514752
+      ]
+    ],
+    "v10_au_d": [
+      [
+        8.5665e-07,
+        6.339094e-06,
+        2.718044e-06
+      ],
+      [
+        -0.020926469716,
+        0.021157160833,
+        0.013470723363
+      ],
+      [
+        0.001809316131,
+        -0.018396430279,
+        -0.008391820665
+      ],
+      [
+        -0.017207649298,
+        -0.002868958071,
+        -0.001243696728
+      ],
+      [
+        -0.000859362349,
+        -0.011575317039,
+        -0.005286280457
+      ],
+      [
+        -0.002301463909,
+        -0.006323245511,
+        -0.002654393009
+      ],
+      [
+        0.004876632462,
+        -0.001850347982,
+        -0.000974229639
+      ],
+      [
+        -0.00132040469,
+        0.003228718194,
+        0.001432748762
+      ],
+      [
+        0.001107888078,
+        0.002738534985,
+        0.001093468336
+      ],
+      [
+        0.003095788258,
+        0.000515876833,
+        -0.000771709088
+      ]
+    ]
+  },
+  "objects": {
+    "2025 NW193": {
+      "packed_id": "K25NJ3W",
+      "itf_id": "H359486",
+      "itf_stn": "T09",
+      "facilities": [
+        "T09",
+        "W84",
+        "X05"
+      ],
+      "opps": [
+        2016,
+        2017,
+        2024,
+        2025
+      ],
+      "n_obs": 27,
+      "n_disc": 19,
+      "n_itf": 4,
+      "n_decam_new": 4,
+      "arc_days": 3316.8325,
+      "arc_yr": 9.08099,
+      "t_ep_tdb": 60875.26379743,
+      "state6_bary_icrf": [
+        33.15744276926848,
+        -4.967323658248614,
+        2.4250263289194467,
+        0.0003098324595474088,
+        0.0036794230026234425,
+        0.00011935762198042421
+      ],
+      "rms_1d_as": 0.05876,
+      "rms_new_w84_1d_as": 0.05434,
+      "chi2_dof": 0.5247,
+      "H_V_disc": 7.5911,
+      "H_V_w84_new": 7.552,
+      "H_V_itf": 7.9224,
+      "D_km_p020": 90.11,
+      "D_km_p004": 201.5,
+      "cold_start_loopo": {
+        "2016": {
+          "n_held": 4,
+          "pred_2d_med_as": 0.1878,
+          "pred_2d_max_as": 0.2637,
+          "mahal_sigma": 2.26
+        },
+        "2017": {
+          "n_held": 2,
+          "pred_2d_med_as": 0.1365,
+          "pred_2d_max_as": 0.1576,
+          "mahal_sigma": 1.54
+        },
+        "2024": {
+          "n_held": 2,
+          "pred_2d_med_as": 0.0687,
+          "pred_2d_max_as": 0.0885,
+          "mahal_sigma": 1.35
+        }
+      },
+      "multi_delta_da_au": 1.7783e-06,
+      "nulls_2000": {
+        "local_pool": 4737,
+        "local_vel_matched": 0,
+        "local_hits_2000": 0,
+        "global_box_tight": 9,
+        "global_box_loose": 160,
+        "global_tight_hits_2000": 0,
+        "global_loose_hits_2000": 6,
+        "global_n3_tight_hits_2000": 0
+      },
+      "wamo": {
+        "n_found": 4,
+        "not_found": 0,
+        "pure_I": true
+      },
+      "psv_file": "2025_NW193_W84_clean4.psv"
+    },
+    "2025 NX191": {
+      "packed_id": "K25NJ1X",
+      "itf_id": "AK8586",
+      "itf_stn": "568",
+      "facilities": [
+        "568",
+        "W84",
+        "X05"
+      ],
+      "opps": [
+        2005,
+        2019,
+        2025
+      ],
+      "n_obs": 17,
+      "n_disc": 13,
+      "n_itf": 3,
+      "n_decam_new": 1,
+      "arc_days": 7355.9429,
+      "arc_yr": 20.13947,
+      "t_ep_tdb": 60880.25180701,
+      "state6_bary_icrf": [
+        40.023041113039575,
+        -16.30827776608615,
+        -9.349031729689814,
+        0.0022146071548366153,
+        0.0019908810521558473,
+        0.0004073824224381108
+      ],
+      "rms_1d_as": 0.0824,
+      "rms_new_w84_1d_as": 0.03073,
+      "chi2_dof": 0.3462,
+      "H_V_disc": 7.1983,
+      "H_V_w84_new": 7.5126,
+      "H_V_itf": 7.6057,
+      "D_km_p020": 107.98,
+      "D_km_p004": 241.45,
+      "cold_start_loopo": {
+        "2005": {
+          "n_held": 3,
+          "pred_2d_med_as": 264.442,
+          "pred_2d_max_as": 264.513,
+          "mahal_sigma": 1.73
+        },
+        "2019": {
+          "n_held": 1,
+          "pred_2d_med_as": 17.6954,
+          "pred_2d_max_as": 17.6954,
+          "mahal_sigma": 1.6
+        }
+      },
+      "multi_delta_da_au": 6.49046e-05,
+      "nulls_2000": {
+        "local_pool": 4,
+        "local_vel_matched": 0,
+        "local_hits_2000": 0,
+        "global_box_tight": 6,
+        "global_box_loose": 35,
+        "global_tight_hits_2000": 7,
+        "global_loose_hits_2000": 26,
+        "global_n3_tight_hits_2000": 5
+      },
+      "wamo": {
+        "n_found": 3,
+        "not_found": 0,
+        "pure_I": true
+      },
+      "psv_file": "2025_NX191_W84_clean1.psv"
+    },
+    "2026 DF70": {
+      "packed_id": "K26D70F",
+      "itf_id": "RL021Rg",
+      "itf_stn": "W84",
+      "facilities": [
+        "W84",
+        "X05"
+      ],
+      "opps": [
+        2017,
+        2024,
+        2026
+      ],
+      "n_obs": 51,
+      "n_disc": 41,
+      "n_itf": 8,
+      "n_decam_new": 2,
+      "arc_days": 3310.9791,
+      "arc_yr": 9.06497,
+      "t_ep_tdb": 61149.19678878,
+      "state6_bary_icrf": [
+        -38.211637152952186,
+        -20.526256977070236,
+        -7.216000699043898,
+        0.001255290088390851,
+        -0.0021268064223697704,
+        -0.0010492849578605458
+      ],
+      "rms_1d_as": 0.06377,
+      "rms_new_w84_1d_as": 0.04547,
+      "chi2_dof": 0.4656,
+      "H_V_disc": 7.2386,
+      "H_V_w84_new": 7.4856,
+      "H_V_itf": 7.9353,
+      "D_km_p020": 106.0,
+      "D_km_p004": 237.02,
+      "cold_start_loopo": {
+        "2017": {
+          "n_held": 8,
+          "pred_2d_med_as": 27.1315,
+          "pred_2d_max_as": 27.2264,
+          "mahal_sigma": 1.03
+        },
+        "2024": {
+          "n_held": 2,
+          "pred_2d_med_as": 5.9607,
+          "pred_2d_max_as": 6.0266,
+          "mahal_sigma": 0.79
+        }
+      },
+      "multi_delta_da_au": 3.26e-08,
+      "nulls_2000": {
+        "local_pool": 43,
+        "local_vel_matched": 9,
+        "local_hits_2000": 0,
+        "global_box_tight": 386,
+        "global_box_loose": 1046,
+        "global_tight_hits_2000": 6,
+        "global_loose_hits_2000": 19,
+        "global_n3_tight_hits_2000": 4
+      },
+      "wamo": {
+        "n_found": 8,
+        "not_found": 0,
+        "pure_I": true
+      },
+      "psv_file": "2026_DF70_W84_clean2.psv"
+    },
+    "2026 HD20": {
+      "packed_id": "K26H20D",
+      "itf_id": "RL00jwx",
+      "itf_stn": "W84",
+      "facilities": [
+        "W84",
+        "X05"
+      ],
+      "opps": [
+        2013,
+        2019,
+        2021,
+        2026
+      ],
+      "n_obs": 18,
+      "n_disc": 13,
+      "n_itf": 3,
+      "n_decam_new": 2,
+      "arc_days": 4866.7668,
+      "arc_yr": 13.32448,
+      "t_ep_tdb": 61158.12003302,
+      "state6_bary_icrf": [
+        -24.479414100864336,
+        -15.314565975352378,
+        -20.75324790283686,
+        0.0033012418288917854,
+        -0.0002630173302306585,
+        -0.0016356304668214468
+      ],
+      "rms_1d_as": 0.06838,
+      "rms_new_w84_1d_as": 0.07879,
+      "chi2_dof": 0.7928,
+      "H_V_disc": 8.2632,
+      "H_V_w84_new": 7.8234,
+      "H_V_itf": 8.0652,
+      "D_km_p020": 66.13,
+      "D_km_p004": 147.86,
+      "cold_start_loopo": {
+        "2013": {
+          "n_held": 3,
+          "pred_2d_med_as": 1.3133,
+          "pred_2d_max_as": 1.3455,
+          "mahal_sigma": 3.23
+        },
+        "2019": {
+          "n_held": 1,
+          "pred_2d_med_as": 0.227,
+          "pred_2d_max_as": 0.227,
+          "mahal_sigma": 3.45
+        },
+        "2021": {
+          "n_held": 1,
+          "pred_2d_med_as": 0.2036,
+          "pred_2d_max_as": 0.2036,
+          "mahal_sigma": 2.88
+        }
+      },
+      "multi_delta_da_au": 2.55658e-05,
+      "nulls_2000": {
+        "local_pool": 139,
+        "local_vel_matched": 2,
+        "local_hits_2000": 0,
+        "global_box_tight": 13,
+        "global_box_loose": 88,
+        "global_tight_hits_2000": 0,
+        "global_loose_hits_2000": 0,
+        "global_n3_tight_hits_2000": 0
+      },
+      "wamo": {
+        "n_found": 3,
+        "not_found": 0,
+        "pure_I": true
+      },
+      "psv_file": "2026_HD20_W84_clean2.psv"
+    },
+    "2026 ET175": {
+      "packed_id": "K26EH5T",
+      "itf_id": "H462433",
+      "itf_stn": "T09",
+      "facilities": [
+        "G37",
+        "T09",
+        "W84",
+        "X05"
+      ],
+      "opps": [
+        2018,
+        2019,
+        2022,
+        2026
+      ],
+      "n_obs": 30,
+      "n_disc": 24,
+      "n_itf": 3,
+      "n_decam_new": 3,
+      "arc_days": 2980.9859,
+      "arc_yr": 8.16149,
+      "t_ep_tdb": 61185.5570216,
+      "state6_bary_icrf": [
+        -40.39547852453106,
+        -6.108145656307926,
+        0.26888292985393547,
+        0.0003308488605162983,
+        -0.0024684506928330883,
+        -0.0012485273880760714
+      ],
+      "rms_1d_as": 0.09301,
+      "rms_new_w84_1d_as": 0.03403,
+      "chi2_dof": 0.8739,
+      "H_V_disc": 7.1838,
+      "H_V_w84_new": 7.0787,
+      "H_V_itf": 7.2435,
+      "D_km_p020": 108.7,
+      "D_km_p004": 243.07,
+      "cold_start_loopo": {
+        "2018": {
+          "n_held": 2,
+          "pred_2d_med_as": 0.3253,
+          "pred_2d_max_as": 0.3436,
+          "mahal_sigma": 2.27
+        },
+        "2019": {
+          "n_held": 3,
+          "pred_2d_med_as": 0.2289,
+          "pred_2d_max_as": 0.2464,
+          "mahal_sigma": 2.05
+        },
+        "2022": {
+          "n_held": 1,
+          "pred_2d_med_as": 0.2651,
+          "pred_2d_max_as": 0.2651,
+          "mahal_sigma": 2.8
+        }
+      },
+      "multi_delta_da_au": 6.63142e-05,
+      "nulls_2000": {
+        "local_pool": 4458,
+        "local_vel_matched": 11,
+        "local_hits_2000": 0,
+        "global_box_tight": 37,
+        "global_box_loose": 975,
+        "global_tight_hits_2000": 0,
+        "global_loose_hits_2000": 0,
+        "global_n3_tight_hits_2000": 0
+      },
+      "wamo": {
+        "n_found": 3,
+        "not_found": 0,
+        "pure_I": true
+      },
+      "psv_file": "2026_ET175_W84_clean3.psv"
+    }
+  }
+}
