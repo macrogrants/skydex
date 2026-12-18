@@ -22,7 +22,7 @@ uat:
   - "Neutron stars"
   - "Transient sources"
   - "Time domain astronomy"
-reported_to: "Skydex (primary open release; hunt: kilonovae-in-tess)"
+reported_to: "Zenodo DOI 10.5281/zenodo.25381431; Skydex open hunt kilonovae-in-tess"
 reproduce:
   command: "python findings/code/tess-cvz-extended-kilonova-null/reproduce_rate_limit.py"
   files:
