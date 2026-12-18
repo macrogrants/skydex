@@ -60,7 +60,7 @@ known_check:
   - Mackey & Gilmore (2003, 2004)
   - Wagner-Kaiser et al. (2018)
   result: Optical LMC cluster catalog listing 114 entries overlapping the 18 PID 1041 WFI detector bounding boxes.
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-16, AAS85340 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378631; prior RNAAS submission AAS85340 (2026-12-16) administratively withdrawn 2026-12-16 under 1-at-a-time policy"
 batch_count: 20
 ---
 
@@ -69,7 +69,7 @@ First homogeneous 0.62–2.13 μm Roman WFI census of six LMC bar star clusters 
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-16`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-16, AAS85340 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378631; prior RNAAS submission AAS85340 (2026-12-16) administratively withdrawn 2026-12-16 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

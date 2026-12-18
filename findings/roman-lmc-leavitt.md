@@ -60,7 +60,7 @@ known_check:
   - Cusano et al. (2021)
   - NASA Roman PID 1041
   result: Geometric LMC DEB distance μ = 18.477 ± 0.026 mag
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-15, AAS85299 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25344183; prior RNAAS submission AAS85299 (2026-12-15) administratively withdrawn 2026-12-16 under 1-at-a-time policy"
 batch_count: 424
 ---
 
@@ -69,7 +69,7 @@ First NASA Roman Space Telescope (PID 1041, 0.62–2.13 μm across all 18 WFI de
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-15`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-15, AAS85299 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25344183; prior RNAAS submission AAS85299 (2026-12-15) administratively withdrawn 2026-12-16 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

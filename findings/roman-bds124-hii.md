@@ -61,7 +61,7 @@ known_check:
   - Urquhart et al. (2018) / Csengeri et al. (2014)
   - NASA Roman PID 1053
   result: 2MASS infrared embedded star cluster catalog entry [BDS2003] 124
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-16, AAS85305 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378616; prior RNAAS submission AAS85305 (2026-12-16) administratively withdrawn 2026-12-16 under 1-at-a-time policy"
 ---
 
 ## Plain-language summary
@@ -69,7 +69,7 @@ First sub-arcsecond space-based imaging (NASA Roman PID 1053, 0.055"/px, F062/F1
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-16`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-16, AAS85305 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378616; prior RNAAS submission AAS85305 (2026-12-16) administratively withdrawn 2026-12-16 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

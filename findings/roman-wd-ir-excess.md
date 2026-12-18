@@ -60,7 +60,7 @@ known_check:
   - PS1 DR2 (2011.5–2012.0)
   - AllWISE (6" beam)
   result: 37 Gaia WDs (P_WD > 0.75); 0 prior Roman studies
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-15, AAS85241 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378638; submitted to JAAVSO (2026-12-18); prior RNAAS submission AAS85241 (2026-12-15) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 37
 ---
 
@@ -69,7 +69,7 @@ First multi-program NASA Roman 0.62–2.13 μm white dwarf survey (37 WDs across
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-15`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-15, AAS85241 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378638; submitted to JAAVSO (2026-12-18); prior RNAAS submission AAS85241 (2026-12-15) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 - Cross-link note: Submitted to RNAAS on 2026-12-15 (AAS85241). Multi-program 37-WD Roman 0.62-2.13 um survey capturing real-time eclipse ingress in MGAB-V3367 and a 0.26" conjunction, complementing `roman-white-dwarf-infrared-excess-search` (2026-12-12) and its follow-up `j1346-ztf-eclipses`.
 

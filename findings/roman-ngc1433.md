@@ -60,7 +60,7 @@ known_check:
   - Combes et al. (2013, A&A 558, A124)
   - Lee et al. (2023, ApJL 944, L17)
   result: Optical morphology & resonance rings of NGC 1433; no continuous 0.62–2.13 μm Roman WFI photometry.
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-16, AAS85343 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378634; prior RNAAS submission AAS85343 (2026-12-16) administratively withdrawn 2026-12-16 under 1-at-a-time policy"
 ---
 
 ## Plain-language summary
@@ -68,7 +68,7 @@ First homogeneous 7-band 0.62–2.13 μm Roman WFI multi-ring radial SED, multi-
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-16`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-16, AAS85343 (administratively withdrawn 2026-12-16 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378634; prior RNAAS submission AAS85343 (2026-12-16) administratively withdrawn 2026-12-16 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results
