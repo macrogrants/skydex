@@ -19,7 +19,7 @@ identifiers:
   - "NGC 1672"
   - "SN 2018fhw"
 uat:
-  - "Kilonovae"
+  - "Neutron stars"
   - "Transient sources"
   - "Time domain astronomy"
 reported_to: "Skydex (primary open release; hunt: kilonovae-in-tess)"
