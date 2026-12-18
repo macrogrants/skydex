@@ -28,12 +28,6 @@ identifiers:
 - ZTF21achaksc
 - ATLAS21bmhe
 - Gaia21evo
-host:
-  name: SDSS J110516.51+323725.0
-  aliases:
-  - WISEA J110516.50+323725.1
-  z: 0.08225
-  class: star-forming (BPT; WHAN marginal)
 images:
   crosshair: false
   cutouts:
@@ -53,6 +47,9 @@ summary_rows:
   value: candidate interacting SN (IIn-like)
   dim: 'photometric only · Superphot+ p(IIn) 0.823 (IIn purity 0.51) · ALeRCE LC: SLSN 0.47 / SNII 0.39; stamp: SN 0.80 ·
     Ia-CSM not excluded'
+- label: host
+  value: SDSS J110516.51+323725.0
+  dim: z 0.08225 · star-forming (BPT; WHAN marginal) · WISEA J110516.50+323725.1
 - label: peak
   value: M_r -19.24
   dim: z 0.08225 · discovered by ZTF, reported to TNS by ALeRCE

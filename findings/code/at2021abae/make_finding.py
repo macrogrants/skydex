@@ -327,8 +327,6 @@ def build_page(n, R, G, X):
         "coords": {"ra_deg": f(R["target"]["ra"], 5, yaml_num=True), "dec_deg": f(R["target"]["dec"], 5, yaml_num=True),
                    "epoch_mjd": f(zt["t_peak_mjd_r"], 2, yaml_num=True)},
         "identifiers": [s(x) for x in R["target"]["aliases"]],
-        "host": {"name": s(R["target"]["host_sdss"]), "aliases": [s(R["target"]["host_wise"])], "z": f(z, 5, yaml_num=True),
-                 "class": f"{s(host['class_N2_BPT'])} (BPT; WHAN marginal)"},
         "images": {"crosshair": False,
                    "cutouts": [{"src": f"findings/assets/{FID}/cutout.webp", "label": "Legacy Surveys DR10 grz (asinh) · transient (red), host nucleus (cyan)"},
                                {"src": f"findings/assets/{FID}/neowise_w1_diff.webp",
@@ -342,6 +340,8 @@ def build_page(n, R, G, X):
             {"label": "class", "value": cls_word.replace("supernova", "SN"),
              "dim": f"photometric only · Superphot+ p(IIn) {f(sp['probabilities']['SN IIn'], 3)} (IIn purity {f(perf['purity'], 2)}) · {alerce} · "
                     "Ia-CSM not excluded"},
+            {"label": "host", "value": s(R["target"]["host_sdss"]),
+             "dim": f"z {f(z, 5)} · {s(host['class_N2_BPT'])} (BPT; WHAN marginal) · {s(R['target']['host_wise'])}"},
             {"label": "peak", "value": f"M_r {f(zt['peak_r']['M'], 2)}", "dim": f"z {f(z, 5)} · discovered by ZTF, reported to TNS by ALeRCE"},
             {"label": "offset", "value": f"{f(off['all']['off'], 2)}\" = {kpc} kpc", "dim": f"{f(off['sigma'], 1)}σ with the g−r position difference as systematic"},
             {"label": "W1 excess", "value": f"+{f(w1f['peak_frac_excess'], 1, 100)}%",
