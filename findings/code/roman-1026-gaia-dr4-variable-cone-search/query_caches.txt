@@ -1,0 +1,130 @@
+### canary_d_eclipsing_count.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.vari_eclipsing_binary AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### canary_d_eclipsing_rows.adql.txt
+SELECT g.source_id,s.frequency FROM gaiadr4.vari_eclipsing_binary AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### canary_e_apxp_identical.adql.txt
+SELECT source_id,teff_gspphot,logg_gspphot FROM gaiadr4.ap_xp WHERE source_id=3836258810193119360
+### canary_rrlyrae_1026_0p1deg.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.vari_rrlyrae AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.1))
+### canary_rrlyrae_1026_2p0deg.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.vari_rrlyrae AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,2.0))
+### dr3_vari_summary_all.adql.txt
+SELECT g.source_id FROM gaiadr3.vari_summary AS s JOIN gaiadr3.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr3_vari_summary_count.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr3.vari_summary AS s JOIN gaiadr3.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_cepheid_all.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.pf,s.p1_o,s.type_best_classification,s.mode_best_classification,s.peak_to_peak_g FROM gaiadr4.vari_cepheid AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_cepheid_count.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.vari_cepheid AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_eclipsing_binary_all.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.frequency FROM gaiadr4.vari_eclipsing_binary AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_eclipsing_binary_count.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.vari_eclipsing_binary AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_long_period_variable_all.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.score_lpv,s.model_phot_frequency FROM gaiadr4.vari_long_period_variable AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_long_period_variable_count.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.vari_long_period_variable AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_rotation_modulation_all.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.best_rotation_period FROM gaiadr4.vari_rotation_modulation AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_rotation_modulation_count.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.vari_rotation_modulation AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_rrlyrae_all.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.pf,s.p1_o,s.best_classification,s.peak_to_peak_g FROM gaiadr4.vari_rrlyrae AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_rrlyrae_count.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.vari_rrlyrae AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_short_timescale_all.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.frequency FROM gaiadr4.vari_short_timescale AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_short_timescale_count.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.vari_short_timescale AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_summary_all.adql.txt
+SELECT g.source_id,g.ra,g.dec,g.ref_epoch,g.pmra,g.pmdec,g.phot_g_mean_mag,g.bp_rp,g.ruwe,s.in_vari_rrlyrae,s.in_vari_cepheid,s.in_vari_eclipsing_binary,s.in_vari_short_timescale,s.in_vari_long_period_variable,s.in_vari_rotation_modulation,s.in_vari_agn,s.in_vari_microlensing,s.in_vari_flaring_star,s.in_vari_yso,s.range_mag_g_fov,s.trimmed_range_mag_g_fov,s.median_mag_g_fov,s.num_selected_g_fov FROM gaiadr4.vari_summary AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### dr4_vari_summary_count.adql.txt
+SELECT COUNT(*) AS n FROM gaiadr4.vari_summary AS s JOIN gaiadr4.gaia_source AS g ON g.source_id=s.source_id WHERE 1=CONTAINS(POINT('ICRS',g.ra,g.dec),CIRCLE('ICRS',282.25,38.33334,0.80))
+### ned_canary.adql.txt
+SELECT TOP 5 ra,dec FROM ned.objects WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.699108,-69.771703,0.000556) )
+### simbad_2097088567634215424.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.424528,38.139566) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.424528,38.139566,0.000556)) ORDER BY sep
+### simbad_2097091728727638912.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.178786,38.164835) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.178786,38.164835,0.000556)) ORDER BY sep
+### simbad_2097091728730115456.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.178931,38.164778) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.178931,38.164778,0.000556)) ORDER BY sep
+### simbad_2097092312847699456.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.279714,38.170942) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.279714,38.170942,0.000556)) ORDER BY sep
+### simbad_2097100490463067008.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.550459,38.158756) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.550459,38.158756,0.000556)) ORDER BY sep
+### simbad_2097100657960967168.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.552936,38.179675) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.552936,38.179675,0.000556)) ORDER BY sep
+### simbad_2097111141982442880.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.791933,38.429677) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.791933,38.429677,0.000556)) ORDER BY sep
+### simbad_2097112207136531968.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.468277,38.172287) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.468277,38.172287,0.000556)) ORDER BY sep
+### simbad_2097113581523781504.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.489055,38.258488) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.489055,38.258488,0.000556)) ORDER BY sep
+### simbad_2097116429084049664.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.374959,38.255627) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.374959,38.255627,0.000556)) ORDER BY sep
+### simbad_2097119388321856896.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.522044,38.439321) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.522044,38.439321,0.000556)) ORDER BY sep
+### simbad_2097124233044976256.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.703700,38.500399) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.703700,38.500399,0.000556)) ORDER BY sep
+### simbad_2097126599566462720.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.582418,38.518063) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.582418,38.518063,0.000556)) ORDER BY sep
+### simbad_2097280707291403520.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.144339,38.247153) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.144339,38.247153,0.000556)) ORDER BY sep
+### simbad_2097284207684733568.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.084710,38.318776) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.084710,38.318776,0.000556)) ORDER BY sep
+### simbad_2097287093902856192.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.128779,38.399023) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.128779,38.399023,0.000556)) ORDER BY sep
+### simbad_2097289537744190720.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',281.805675,38.260644) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.805675,38.260644,0.000556)) ORDER BY sep
+### simbad_2097294760422940160.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',281.779595,38.377582) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.779595,38.377582,0.000556)) ORDER BY sep
+### simbad_2097298054658784640.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',281.910519,38.430779) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.910519,38.430779,0.000556)) ORDER BY sep
+### simbad_2097307817123389056.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.369298,38.453765) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.369298,38.453765,0.000556)) ORDER BY sep
+### simbad_2097307817123389440.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.372059,38.457137) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.372059,38.457137,0.000556)) ORDER BY sep
+### simbad_2097308122062141184.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.462286,38.481925) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.462286,38.481925,0.000556)) ORDER BY sep
+### simbad_2097309775629645824.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.238285,38.433936) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.238285,38.433936,0.000556)) ORDER BY sep
+### simbad_2097310462823232640.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.236972,38.472085) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.236972,38.472085,0.000556)) ORDER BY sep
+### simbad_2097310531542710400.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.226036,38.491795) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.226036,38.491795,0.000556)) ORDER BY sep
+### simbad_2097311184378071424.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.182645,38.507028) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.182645,38.507028,0.000556)) ORDER BY sep
+### simbad_2097313108523493120.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.294518,38.595286) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.294518,38.595286,0.000556)) ORDER BY sep
+### simbad_2097313383401395712.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.263507,38.611623) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.263507,38.611623,0.000556)) ORDER BY sep
+### simbad_2097314856570856320.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.506597,38.575183) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.506597,38.575183,0.000556)) ORDER BY sep
+### simbad_2097324241078642560.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',282.068965,38.583552) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',282.068965,38.583552,0.000556)) ORDER BY sep
+### simbad_2097349907803122048.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',281.844253,38.567515) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',281.844253,38.567515,0.000556)) ORDER BY sep
+### simbad_canary.adql.txt
+SELECT main_id, otype, ra, dec, DISTANCE(POINT('ICRS',ra,dec),POINT('ICRS',80.699108,-69.771703) )*3600 AS sep FROM basic WHERE 1=CONTAINS(POINT('ICRS',ra,dec),CIRCLE('ICRS',80.699108,-69.771703,0.000556)) ORDER BY sep
+### tap_schema_columns_gaiadr4_gaia_source.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.gaia_source' ORDER BY column_name
+### tap_schema_columns_gaiadr4_vari_cepheid.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_cepheid' ORDER BY column_name
+### tap_schema_columns_gaiadr4_vari_classifier_result.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_classifier_result' ORDER BY column_name
+### tap_schema_columns_gaiadr4_vari_eclipsing_binary.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_eclipsing_binary' ORDER BY column_name
+### tap_schema_columns_gaiadr4_vari_long_period_variable.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_long_period_variable' ORDER BY column_name
+### tap_schema_columns_gaiadr4_vari_rotation_modulation.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_rotation_modulation' ORDER BY column_name
+### tap_schema_columns_gaiadr4_vari_rrlyrae.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_rrlyrae' ORDER BY column_name
+### tap_schema_columns_gaiadr4_vari_short_timescale.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_short_timescale' ORDER BY column_name
+### tap_schema_columns_gaiadr4_vari_summary.adql.txt
+SELECT column_name, datatype, description FROM TAP_SCHEMA.columns WHERE table_name='gaiadr4.vari_summary' ORDER BY column_name
+### tap_schema_tables_gaiadr3_all.adql.txt
+SELECT table_name FROM TAP_SCHEMA.tables WHERE schema_name='gaiadr3' ORDER BY table_name
+### tap_schema_tables_gaiadr4.adql.txt
+SELECT table_name, schema_name FROM TAP_SCHEMA.tables WHERE schema_name='gaiadr4' ORDER BY table_name

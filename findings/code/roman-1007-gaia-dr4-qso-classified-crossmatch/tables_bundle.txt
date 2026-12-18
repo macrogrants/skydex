@@ -1,0 +1,243 @@
+### 02_match.log.txt
+unit sanity known pair sep=788.0 arcsec (expect ~788)
+qso_candidates coneunion unique n=411
+DQ50=270 DQ90=179 DQ90Z=118 DQ90-NOZ=61
+apclass_dq90_byid_all.csv n=179
+galcand_dq90_byid_all.csv ABSENT :: NOT CHECKED
+variagn_dq90_byid_all.csv ABSENT :: NOT CHECKED
+DQ90 tiers: AP-AGREE=179 AP-DISAGREE-STAR=0 AP-OTHER=0 AP-MISSING=0 AP-NOT-CHECKED=0 GAL-PRESENT(DQ90)=0 VARIAGN-PRESENT(DQ90)=0
+DQ90 PM: PM-XGAL=170 PM-MOVING=7 PM-MISSING=2 FG=1 ASTRO-BAD=0
+Roman sample rows=52499 cols=['rid', 'ra', 'dec', 'mag', 'sharp_med', 'epoch_mjd', 'n_det', 'n_exp', 'n_visits', 'n_first', 'best_exp', 'best_det', 'best_x', 'best_y', 'first_exp', 'first_det', 'first_x', 'first_y', 'nn_arcsec']
+Roman epoch median epoch_mjd=61358.97973 -> 2026.8712 (2026-11-14T23:30:48.856499200)
+PLANTED 0.3as recovered<=1as 20/20 (<=0.3as 0/20); shifted+60as recovered<=1as 0/20
+FUNNEL real: DQ90=179; DQ90+AP-AGREE=179; +PM-XGAL=170; +ROMAN-POINT=25
+FUNNEL shift_dec60: DQ90=179; DQ90+AP-AGREE=179; +PM-XGAL=170; +ROMAN-POINT=1
+FUNNEL shift_ra60: DQ90=179; DQ90+AP-AGREE=179; +PM-XGAL=170; +ROMAN-POINT=1
+matched<=1as all-DSC=60 <=0.3as=60 ring1-2=0 many-to-one(2nd<=1as among <=2as)=0
+DQ90 matched<=1as=30 <=0.3as=30 ROMAN-POINT(DQ90)=25
+Roman sample mag range 15.55-21.50 sharp_med(matched DQ90) median=0.861
+kepleragn unknowns_pre_simbad n=5506 (unknowns_pre_simbad.csv)
+1007orphan unknown_objects rids n=33
+gaiadr4kepqso headline_pool_pre (overlap only) NOT CHECKED FileNotFoundError(2, 'No such file or directory') (headline_pool_pre.csv)
+1007nss disposition (overlap only) n=211 (disposition.csv)
+1007xp table (overlap only) NOT CHECKED FileNotFoundError(2, 'No such file or directory') (classified_unique_dedupe.csv)
+1007xp table (overlap only) NOT CHECKED FileNotFoundError(2, 'No such file or directory') (apxp_matched.csv)
+1007xp classified tables absent/unreadable :: overlap NOT CHECKED for that list only (logged)
+1007varnative unknown_objects n=35 position-match<=1as among matched=0
+pool_pre (all gates excl disposition/Skydex/pixel, dedupe_ok=True)=11; gate-but-dedupe-fail=14
+DQ90 matched overlaps: kepleragn_unk=17 orphan_unk=0 kepqso_pool=0 nss=0 xp_any=0 varnative=0
+pool_pre rows=11 top60_coned=11
+
+### known_log.txt
+SIMBAD/NED cones for headline pool top60 n=11 (pool_pre n=11); 2026-12-14T16:21:25+00:00 UTC
+SIMBAD canary Sirius: PASS via https://simbad.harvard.edu/simbad/sim-tap/sync rows=47 err=
+NED canary ULAS field: FAIL via None rows=None err=HTTP 502 head='<!DOCTYPE HTML PUBLIC "-//IETF//DTD HTML 2.0//EN">\n<html><head>\n<title>502 Proxy Error</title>\n</head><body>\n<h1>Proxy Error</h1>\n<p>The proxy server received a'
+2080097436495793024 disp=KNOWN-GALAXY SIMBAD[WISE J193913.98+462452.3 type=G z=0.39709434] NED[NOT CHECKED (canary failed)]
+2128166091989650560 disp=SIMBAD-CLEAN-NED-NOT-CHECKED SIMBAD[no match within 10as] NED[NOT CHECKED (canary failed)]
+2128109050530025088 disp=FIELD-NEIGHBOUR (>2as only) SIMBAD[2MASS J19372359+4621256 type=* z=nan] NED[NOT CHECKED (canary failed)]
+2128118881717226368 disp=SIMBAD-CLEAN-NED-NOT-CHECKED SIMBAD[no match within 10as] NED[NOT CHECKED (canary failed)]
+2128179011257997440 disp=SIMBAD-CLEAN-NED-NOT-CHECKED SIMBAD[no match within 10as] NED[NOT CHECKED (canary failed)]
+2128169248790435328 disp=SIMBAD-CLEAN-NED-NOT-CHECKED SIMBAD[no match within 10as] NED[NOT CHECKED (canary failed)]
+2128107710500088320 disp=KNOWN-OTHER<=2as SIMBAD[ZTF J193745.54+461645.2 type=RR* z=nan] NED[NOT CHECKED (canary failed)]
+2128171795706572160 disp=SIMBAD-CLEAN-NED-NOT-CHECKED SIMBAD[no match within 10as] NED[NOT CHECKED (canary failed)]
+2080096607561134464 disp=FIELD-NEIGHBOUR (>2as only) SIMBAD[UCAC4 682-070248 type=* z=nan] NED[NOT CHECKED (canary failed)]
+2128141043741713920 disp=SIMBAD-CLEAN-NED-NOT-CHECKED SIMBAD[no match within 10as] NED[NOT CHECKED (canary failed)]
+2128143139686194944 disp=SIMBAD-CLEAN-NED-NOT-CHECKED SIMBAD[no match within 10as] NED[NOT CHECKED (canary failed)]
+Skydex csv match rc=0 head=skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z
+11 query position(s), radius 5.0 arcsec: 0 match(es) in 0 Skydex finding(s)
+
+Skydex match.py wrote no output file (rc=0: 0 matches in stdout evidence) -> 0 hits
+Skydex matches rows=0 cols=[]
+Skydex idcol=None hits n=0 []
+Skydex --program 1007 rc=0 chars=626 head=skydex commit: 6811e07d310a36a405aadf2d179b64be067b9074 2026-12-14T15:04:33Z | roman_program                                         finding_id                                 kind                                                                             name |          1007 roman-carina-orion-trapezium-quadruple-search-null                 multiple-star-search No Trapezium-type quadruple star in Roman's Carina and Orion images: a controlle |          1007       roman-kepler-transit-recovery-exomoon-limits exoplanet-transit-and-exomoon-search Roman 2.13 um transit recovery of KOI-217 b and exomoon search across 41 Kepler- | 
+UNKNOWN prepixel n=0 (pool_pre=11 top60coned=11 skydex_hits_pool=0)
+dispositions top60:
+disposition
+SIMBAD-CLEAN-NED-NOT-CHECKED    7
+FIELD-NEIGHBOUR (>2as only)     2
+KNOWN-GALAXY                    1
+KNOWN-OTHER<=2as                1
+dispositions pool_pre:
+disposition
+SIMBAD-CLEAN-NED-NOT-CHECKED    7
+FIELD-NEIGHBOUR (>2as only)     2
+KNOWN-GALAXY                    1
+KNOWN-OTHER<=2as                1
+
+### 06_pixel.log.txt
+prepixel unknowns=0 pixel_set=0 verdicts=0 pass=0 final=0
+
+### raw/tap_log.txt
+[2026-12-14T14:06:42Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:07:02Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:07:02Z] PREFLIGHT attempt 1/18 failed; spaced retry in 120s
+[2026-12-14T14:09:04Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:09:24Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:09:24Z] PREFLIGHT attempt 2/18 failed; spaced retry in 120s
+[2026-12-14T14:11:26Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:11:46Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:11:46Z] PREFLIGHT attempt 3/18 failed; spaced retry in 120s
+[2026-12-14T14:13:48Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:14:08Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:14:08Z] PREFLIGHT attempt 4/18 failed; spaced retry in 120s
+[2026-12-14T14:16:10Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:16:30Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:16:30Z] PREFLIGHT attempt 5/18 failed; spaced retry in 120s
+[2026-12-14T14:18:32Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:18:52Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:18:52Z] PREFLIGHT attempt 6/18 failed; spaced retry in 120s
+[2026-12-14T14:20:54Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:21:14Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:21:14Z] PREFLIGHT attempt 7/18 failed; spaced retry in 120s
+[2026-12-14T14:23:16Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:23:36Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:23:36Z] PREFLIGHT attempt 8/18 failed; spaced retry in 120s
+[2026-12-14T14:25:38Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:25:58Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:25:58Z] PREFLIGHT attempt 9/18 failed; spaced retry in 120s
+[2026-12-14T14:28:00Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:28:20Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:28:20Z] PREFLIGHT attempt 10/18 failed; spaced retry in 120s
+[2026-12-14T14:30:22Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:30:42Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:30:42Z] PREFLIGHT attempt 11/18 failed; spaced retry in 120s
+[2026-12-14T14:32:44Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:33:04Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:33:04Z] PREFLIGHT attempt 12/18 failed; spaced retry in 120s
+[2026-12-14T14:35:06Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:35:26Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:35:26Z] PREFLIGHT attempt 13/18 failed; spaced retry in 120s
+[2026-12-14T14:37:28Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:37:48Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:37:48Z] PREFLIGHT attempt 14/18 failed; spaced retry in 120s
+[2026-12-14T14:39:50Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:40:10Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:40:10Z] PREFLIGHT attempt 15/18 failed; spaced retry in 120s
+[2026-12-14T14:42:12Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:42:32Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:42:32Z] PREFLIGHT attempt 16/18 failed; spaced retry in 120s
+[2026-12-14T14:44:34Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:44:54Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:44:54Z] PREFLIGHT attempt 17/18 failed; spaced retry in 120s
+[2026-12-14T14:46:56Z] canary_schema_tables :: FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G'
+[2026-12-14T14:47:16Z] canary_schema_tables FAILED HTTP 200 head='<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="theme-color" content="#060b1a">\n    <title>G' :: NOT CHECKED
+[2026-12-14T14:47:16Z] PREFLIGHT attempt 18/18 failed; spaced retry in 120s
+[2026-12-14T14:47:16Z] ESA TAP SERVICE DOWN after preflight :: Gaia DSC counts NOT CHECKED (no cone query sent)
+[2026-12-14T14:47:16Z] TAP DONE (NOT CHECKED empty path)
+[2026-12-14T15:26:41Z] ESA TAP http 200 non-CSV head: '<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="them'
+[2026-12-14T15:26:41Z] TAP endpoint: ESA unavailable, switching to AIP partner async TAP (Amendment A1)
+[2026-12-14T15:28:03Z] AIP TAP result http 504: '<!DOCTYPE html>\n<head>\n    <title>Leibniz-Institut f&uuml;r Astrophysik Potsdam - Supercomputing and E-Science</title>\n    <style type="text/css">\n        body {\n            height: 80%;\n            w'
+[2026-12-14T15:28:03Z] canary_schema_tables try0 failed
+[2026-12-14T15:29:16Z] canary_schema_tables OK n=130 via aip
+[2026-12-14T15:29:16Z] CANARY gaiadr4 tables n=130 gaia_source=True qso_candidates=True galaxy_candidates=True ap_class=True vari_agn=True
+[2026-12-14T15:30:29Z] canary_cols_qso_candidates OK n=59 via aip
+[2026-12-14T15:30:43Z] canary_cols_ap_class OK n=32 via aip
+[2026-12-14T15:30:55Z] canary_3c273_qso OK n=2 via aip
+[2026-12-14T15:30:55Z] CANARY 3C273 qso rows=2 probQ>=0.5 n=1 via aip
+[2026-12-14T15:30:55Z] IDENTICAL work/muse_gaiadr4qsolmc/raw/canary_3c273_qso.csv row 3700387073107750272 all 30 cols match
+[2026-12-14T15:30:55Z] IDENTICAL work/muse_gaiadr4qsolmc/raw/canary_3c273_qso.csv row 3700386905605055360 all 30 cols match
+[2026-12-14T15:31:58Z] canary_apclass_byid OK n=1 via aip
+[2026-12-14T15:31:58Z] IDENTICAL work/muse_gaiadr4qsolmc/raw/canary_apclass_byid.csv row 3700386905605055360 all 4 cols match
+[2026-12-14T15:31:58Z] CANARY identical-row gate PASS via aip; proceeding to cone
+[2026-12-14T15:32:32Z] qso_cone_main OK n=411 via aip
+[2026-12-14T15:32:32Z] coneunion unique n=411 (centre 294.425,46.35 r=1.0 deg) via aip
+[2026-12-14T15:32:32Z] DQ90 union from cone n=179 (tier count; supporting by-id next)
+[2026-12-14T15:34:29Z] apclass_dq90_byid_00000 OK n=179 via aip
+[2026-12-14T15:34:29Z] apclass_dq90_byid byid fails=[] oks=1
+[2026-12-14T15:34:29Z] apclass_dq90_byid by-id union n=179 of 179 ids
+[2026-12-14T15:36:23Z] AIP TAP result http 504: '<!DOCTYPE html>\n<head>\n    <title>Leibniz-Institut f&uuml;r Astrophysik Potsdam - Supercomputing and E-Science</title>\n    <style type="text/css">\n        body {\n            height: 80%;\n            w'
+[2026-12-14T15:36:23Z] galcand_dq90_byid_00000 try0 failed
+[2026-12-14T15:39:39Z] AIP TAP err: ChunkedEncodingError(ProtocolError('Response ended prematurely'))
+[2026-12-14T15:39:39Z] galcand_dq90_byid_00000 try1 failed
+[2026-12-14T15:42:11Z] AIP TAP err: ChunkedEncodingError(ProtocolError('Response ended prematurely'))
+[2026-12-14T15:42:11Z] galcand_dq90_byid_00000 try2 failed
+[2026-12-14T15:46:09Z] AIP TAP result http 504: '<!DOCTYPE html>\n<head>\n    <title>Leibniz-Institut f&uuml;r Astrophysik Potsdam - Supercomputing and E-Science</title>\n    <style type="text/css">\n        body {\n            height: 80%;\n            w'
+[2026-12-14T15:46:09Z] galcand_dq90_byid_00000 try3 failed
+[2026-12-14T15:46:09Z] galcand_dq90_byid_00000 FAILED :: NOT CHECKED
+[2026-12-14T15:46:09Z] galcand_dq90_byid byid fails=[0] oks=0
+[2026-12-14T15:46:09Z] galcand_dq90_byid by-id ALL FAILED :: NOT CHECKED
+[2026-12-14T15:47:09Z] AIP TAP submit http 504: '<!DOCTYPE html>\n<head>\n    <title>Leibniz-Institut f&uuml;r Astrophysik Potsdam - Supercomputing and E-Science</title>\n    <style type="text/css">\n        body {\n            height: 80%;\n            w'
+[2026-12-14T15:47:09Z] variagn_dq90_byid_00000 try0 failed
+[2026-12-14T15:48:25Z] AIP TAP err: ChunkedEncodingError(ProtocolError('Response ended prematurely'))
+[2026-12-14T15:48:25Z] variagn_dq90_byid_00000 try1 failed
+[2026-12-14T15:50:19Z] AIP TAP err: ChunkedEncodingError(ProtocolError('Response ended prematurely'))
+[2026-12-14T15:50:19Z] variagn_dq90_byid_00000 try2 failed
+[2026-12-14T15:52:19Z] AIP TAP err: ChunkedEncodingError(ProtocolError('Response ended prematurely'))
+[2026-12-14T15:52:19Z] variagn_dq90_byid_00000 try3 failed
+[2026-12-14T15:52:19Z] variagn_dq90_byid_00000 FAILED :: NOT CHECKED
+[2026-12-14T15:52:19Z] variagn_dq90_byid byid fails=[0] oks=0
+[2026-12-14T15:52:19Z] variagn_dq90_byid by-id ALL FAILED :: NOT CHECKED
+[2026-12-14T15:52:19Z] TAP DONE via aip
+[2026-12-14T15:54:30Z] canary_schema_tables EXISTS reuse n=130
+[2026-12-14T15:54:30Z] CANARY gaiadr4 tables n=130 gaia_source=True qso_candidates=True galaxy_candidates=True ap_class=True vari_agn=True
+[2026-12-14T15:54:30Z] canary_cols_qso_candidates EXISTS reuse n=59
+[2026-12-14T15:54:30Z] canary_cols_ap_class EXISTS reuse n=32
+[2026-12-14T15:54:30Z] canary_3c273_qso EXISTS reuse n=2
+[2026-12-14T15:54:30Z] CANARY 3C273 qso rows=2 probQ>=0.5 n=1 via None
+[2026-12-14T15:54:30Z] IDENTICAL work/muse_gaiadr4qsolmc/raw/canary_3c273_qso.csv row 3700387073107750272 all 30 cols match
+[2026-12-14T15:54:30Z] IDENTICAL work/muse_gaiadr4qsolmc/raw/canary_3c273_qso.csv row 3700386905605055360 all 30 cols match
+[2026-12-14T15:54:30Z] canary_apclass_byid EXISTS reuse n=1
+[2026-12-14T15:54:30Z] IDENTICAL work/muse_gaiadr4qsolmc/raw/canary_apclass_byid.csv row 3700386905605055360 all 4 cols match
+[2026-12-14T15:54:30Z] CANARY identical-row gate PASS via None; proceeding to cone
+[2026-12-14T15:54:30Z] qso_cone_main EXISTS reuse n=411
+[2026-12-14T15:54:30Z] coneunion unique n=411 (centre 294.425,46.35 r=1.0 deg) via None
+[2026-12-14T15:54:30Z] DQ90 union from cone n=179 (tier count; supporting by-id next)
+[2026-12-14T15:54:30Z] apclass_dq90_byid_00000 EXISTS reuse n=179
+[2026-12-14T15:54:30Z] apclass_dq90_byid byid fails=[] oks=1
+[2026-12-14T15:54:30Z] apclass_dq90_byid by-id union n=179 of 179 ids
+[2026-12-14T15:54:32Z] ESA TAP http 200 non-CSV head: '<!doctype html>\n<html lang="en">\n\n<head>\n    <meta charset="utf-8">\n    <meta name="viewport" content="width=device-width,initial-scale=1">\n    <meta name="them'
+[2026-12-14T15:54:32Z] TAP endpoint: ESA unavailable, switching to AIP partner async TAP (Amendment A1)
+[2026-12-14T15:55:43Z] AIP TAP err: ChunkedEncodingError(ProtocolError('Response ended prematurely'))
+[2026-12-14T15:55:43Z] galcand_dq90_byid_00000 try0 failed
+[2026-12-14T15:56:48Z] AIP TAP submit http 504: '<!DOCTYPE html>\n<head>\n    <title>Leibniz-Institut f&uuml;r Astrophysik Potsdam - Supercomputing and E-Science</title>\n    <style type="text/css">\n        body {\n            height: 80%;\n            w'
+[2026-12-14T15:56:48Z] galcand_dq90_byid_00000 try1 failed
+[2026-12-14T15:58:08Z] AIP TAP submit http 504: '<!DOCTYPE html>\n<head>\n    <title>Leibniz-Institut f&uuml;r Astrophysik Potsdam - Supercomputing and E-Science</title>\n    <style type="text/css">\n        body {\n            height: 80%;\n            w'
+[2026-12-14T15:58:08Z] galcand_dq90_byid_00000 try2 failed
+[2026-12-14T16:00:11Z] AIP TAP result http 504: '<!DOCTYPE html>\n<head>\n    <title>Leibniz-Institut f&uuml;r Astrophysik Potsdam - Supercomputing and E-Science</title>\n    <style type="text/css">\n        body {\n            height: 80%;\n            w'
+[2026-12-14T16:00:11Z] galcand_dq90_byid_00000 try3 failed
+[2026-12-14T16:00:11Z] galcand_dq90_byid_00000 FAILED :: NOT CHECKED
+[2026-12-14T16:00:11Z] galcand_dq90_byid byid fails=[0] oks=0
+[2026-12-14T16:00:11Z] galcand_dq90_byid by-id ALL FAILED :: NOT CHECKED
+[2026-12-14T16:01:11Z] AIP TAP submit http 504: '<!DOCTYPE html>\n<head>\n    <title>Leibniz-Institut f&uuml;r Astrophysik Potsdam - Supercomputing and E-Science</title>\n    <style type="text/css">\n        body {\n            height: 80%;\n            w'
+[2026-12-14T16:01:11Z] variagn_dq90_byid_00000 try0 failed
+[2026-12-14T16:02:27Z] AIP TAP err: ChunkedEncodingError(ProtocolError('Response ended prematurely'))
+[2026-12-14T16:02:27Z] variagn_dq90_byid_00000 try1 failed
+[2026-12-14T16:06:16Z] AIP TAP err: ChunkedEncodingError(ProtocolError('Response ended prematurely'))
+[2026-12-14T16:06:16Z] variagn_dq90_byid_00000 try2 failed
+[2026-12-14T16:08:07Z] AIP TAP submit http 504: '<!DOCTYPE html>\n<head>\n    <title>Leibniz-Institut f&uuml;r Astrophysik Potsdam - Supercomputing and E-Science</title>\n    <style type="text/css">\n        body {\n            height: 80%;\n            w'
+[2026-12-14T16:08:07Z] variagn_dq90_byid_00000 try3 failed
+[2026-12-14T16:08:07Z] variagn_dq90_byid_00000 FAILED :: NOT CHECKED
+[2026-12-14T16:08:07Z] variagn_dq90_byid byid fails=[0] oks=0
+[2026-12-14T16:08:07Z] variagn_dq90_byid by-id ALL FAILED :: NOT CHECKED
+[2026-12-14T16:08:07Z] TAP DONE via aip
+
+### unknowns_prepixel.csv (rows=0 bytes=973)
+source_id,ra,dec,ra_prop,dec_prop,ref_epoch_used,classprob_dsc_combmod_quasar,classprob_dsc_combmod_galaxy,classlabel_dsc_joint,redshift_qsoc,redshift_qsoc_prob,vari_agn_membership_score,qso_variability,non_qso_variability,ap_probQ,ap_probG,ap_probStar,ap_label,ap_tier,gal_present,variagn_present,DQ50,DQ90,DQ90Z,pmra,pmdec,pmra_error,pmdec_error,D_ZERO,pm_tier,parallax,parallax_over_error,FG,ruwe,ASTRO_BAD,phot_g_mean_mag,bp_rp,roman_rid,roman_ra,roman_dec,roman_sep,roman_sep2,matched_1,matched_03,ring_1_2,sep_shift_dec60,sep_shift_ra60,m_f146,roman_sharp,roman_nn,roman_n_det,roman_n_exp,roman_n_visits,roman_best_exp,roman_best_det,roman_best_x,roman_best_y,many_to_one_candidate,roman_point,point_shift_dec60,point_shift_ra60,in_kepleragn_unk,in_orphan_unk,dedupe_pass,in_kepqso_pool,in_1007nss,in_1007xp_any,in_varnative_unk,pool_pre_gate,pool_pre,pool_rank,simbad,simbad_id,simbad_sep,simbad_type,ned,ned_id,ned_sep,ned_type,disposition,skydex_hit,skydex_detail
+
+### pool_with_disposition.csv (rows=11 bytes=10684)
+source_id,ra,dec,ra_prop,dec_prop,ref_epoch_used,classprob_dsc_combmod_quasar,classprob_dsc_combmod_galaxy,classlabel_dsc_joint,redshift_qsoc,redshift_qsoc_prob,vari_agn_membership_score,qso_variability,non_qso_variability,ap_probQ,ap_probG,ap_probStar,ap_label,ap_tier,gal_present,variagn_present,DQ50,DQ90,DQ90Z,pmra,pmdec,pmra_error,pmdec_error,D_ZERO,pm_tier,parallax,parallax_over_error,FG,ruwe,ASTRO_BAD,phot_g_mean_mag,bp_rp,roman_rid,roman_ra,roman_dec,roman_sep,roman_sep2,matched_1,matched_03,ring_1_2,sep_shift_dec60,sep_shift_ra60,m_f146,roman_sharp,roman_nn,roman_n_det,roman_n_exp,roman_n_visits,roman_best_exp,roman_best_det,roman_best_x,roman_best_y,many_to_one_candidate,roman_point,point_shift_dec60,point_shift_ra60,in_kepleragn_unk,in_orphan_unk,dedupe_pass,in_kepqso_pool,in_1007nss,in_1007xp_any,in_varnative_unk,pool_pre_gate,pool_pre,pool_rank,simbad,simbad_id,simbad_sep,simbad_type,ned,ned_id,ned_sep,ned_type,disposition,skydex_hit,skydex_detail
+2080097436495793024,294.8082898060428,46.4144577945198,294.8082900414314,46.41445772835364,2017.5,1.0,9.437691e-12,quasar,0.39899606,0.6841300875189267,0.433185172972947,0.14851294,1.7375998,1.0,9.437691e-12,1.087744e-09,quasar,AP-AGREE,False,False,True,True,True,0.0623430725672081,-0.0254181688756671,0.04175797,0.045144573,1.346512830404836,PM-XGAL,0.0063782179186082,0.0815762051005922,False,1.0309256,False,18.49742,0.73492813,37661.0,294.8082907088642,46.41445858195277,0.0034906825288738,4.307495135570103,True,True,False,8.03931276165234,3.567629844146289,18.023895263671875,0.881342887878418,4.305675519154943,8.0,8.0,4.0,r0100701001001014002_0003,1.0,2756.211669921875,1735.764404296875,False,True,False,False,False,False,True,False,False,False,False,True,True,1,WISE J193913.98+462452.3 type=G z=0.39709434,WISE J193913.98+462452.3,0.005292517261757293,G,NOT CHECKED (canary failed),,,,KNOWN-GALAXY,False,
+2128166091989650560,293.8242740126037,46.41506722471569,293.82427417291325,46.415067358869706,2017.5,0.9999991,8.777392e-09,quasar,1.6055762,0.672662382309216,,,,0.9999991,8.777392e-09,8.733373e-07,quasar,AP-AGREE,False,False,True,True,True,0.0424577804683325,0.0515361544607488,0.08821698,0.10110124,0.701057223156071,PM-XGAL,-0.3627791254037451,-2.221766253946848,False,1.0255622,False,19.436546,0.80070686,12668.0,293.82427411373874,46.41506759800656,0.0008733202764107,7.333560227472322,True,True,False,5.667774281986334,7.867262081192145,19.38399124145508,0.8563790917396545,7.333013671090427,44.0,44.0,11.0,r0100701001001013012_0001,17.0,1930.57080078125,1648.2972412109375,False,True,False,False,False,False,True,False,False,False,False,True,True,2,no match within 10as,,,,NOT CHECKED (canary failed),,,,SIMBAD-CLEAN-NED-NOT-CHECKED,False,
+2128109050530025088,294.35104962543494,46.35674073245036,294.35104915448284,46.356741054139526,2017.5,0.9999699,5.9381393e-09,quasar,0.8684107,0.6665241856869611,0.4699787011020631,-0.2596458,0.78304476,0.9999699,5.9381393e-09,3.007183e-05,quasar,AP-AGREE,False,False,True,True,True,-0.1248644216630615,0.1235790290661519,0.08131109,0.09264581,2.034069582967048,PM-XGAL,-0.4345319572820691,-2.872122782726104,False,1.0405838,False,19.346598,0.5890484,26985.0,294.3510495274816,46.35674082214494,0.0012465332623818,12.83193620951751,True,True,False,4.534686252672586,5.846865483777409,18.99986267089844,0.8854588270187378,12.840447699256297,40.0,40.0,10.0,r0100701001001013012_0001,1.0,497.4249572753906,1926.3206787109373,False,True,False,False,False,False,True,False,False,False,False,True,True,3,2MASS J19372359+4621256 type=* z=nan,2MASS J19372359+4621256,6.88611029872024,*,NOT CHECKED (canary failed),,,,FIELD-NEIGHBOUR (>2as only),False,
+2128118881717226368,294.21493128649473,46.28724076972142,294.2149298634512,46.28724043989182,2017.5,0.9992303,3.9190672e-07,unclassified,1.6942785,0.169145316931614,,,,0.9992303,3.9190672e-07,0.0007692348,unclassified,AP-AGREE,False,False,True,True,False,-0.3777738184394943,-0.1267062332726016,0.72019494,0.57127386,0.5695082842843208,PM-XGAL,-0.2943608960900222,-0.3549955401258575,False,1.0172352,False,20.809607,0.47463226,19272.0,294.21493047425287,46.28724138845102,0.0037359348870788,8.761600960075905,True,True,False,4.032851471802411,3.0677340947551595,21.003501892089844,0.864581823348999,8.769192802835272,48.0,48.0,12.0,r0100701001001014001_0002,17.0,2681.97705078125,3935.884033203125,False,True,False,False,False,False,True,False,False,False,False,True,True,4,no match within 10as,,,,NOT CHECKED (canary failed),,,,SIMBAD-CLEAN-NED-NOT-CHECKED,False,
+2128179011257997440,293.8039899333543,46.69900684019729,293.8039892613953,46.69900773310089,2017.5,0.9828916,2.1322638e-08,unclassified,2.792918,0.6436156025872943,0.7860064445087394,-0.21582414,0.44540736,0.9828916,2.1322638e-08,0.01710838,unclassified,AP-AGREE,False,False,True,True,True,-0.1770386875099854,0.3430148459760137,0.2903798,0.3202246,1.232523287050169,PM-XGAL,-0.0323213798186399,-0.0624250112332023,False,1.0186474,False,20.609941,0.73586655,15411.0,293.80399004138553,46.69900731418526,0.0024533446013522,4.168147504234296,True,True,False,5.385212982501523,9.7135730620359,20.280580520629883,0.8721411824226379,4.169340548629791,8.0,8.0,2.0,r0100701001001013001_0001,12.0,797.906005859375,1690.7403564453125,False,True,False,False,False,False,True,False,False,False,False,True,True,5,no match within 10as,,,,NOT CHECKED (canary failed),,,,SIMBAD-CLEAN-NED-NOT-CHECKED,False,
+2128169248790435328,293.7889934763346,46.47201412408223,293.7889921128591,46.4720131483714,2017.5,0.96902764,3.3481726e-10,unclassified,1.6993203,0.144481238065264,,,,0.96902764,3.3481726e-10,0.030972343,unclassified,AP-AGREE,False,False,True,True,False,-0.3607375280960656,-0.3748257928185499,0.32902128,0.5140878,1.3166939034254534,PM-XGAL,-0.0294233192249758,-0.0421842484193814,False,1.0454283,False,20.771917,1.0038929,12904.0,293.78899305199275,46.47201473360305,0.0061641219729416,6.797356037159425,True,True,False,15.049482140922526,3.979448134313787,19.92377471923828,0.76936936378479,6.802574614875383,40.0,40.0,10.0,r0100701001001013011_0001,18.0,3265.516357421875,3050.61962890625,False,True,False,False,False,False,True,False,False,False,False,True,True,6,no match within 10as,,,,NOT CHECKED (canary failed),,,,SIMBAD-CLEAN-NED-NOT-CHECKED,False,
+2128107710500088320,294.43975159752586,46.27920887734515,294.4397514555195,46.27920872710318,2017.5,0.95890224,3.094789e-08,unclassified,0.9946261,0.560359974660831,,,,0.95890224,3.094789e-08,0.04109776,unclassified,AP-AGREE,False,False,True,True,True,-0.0377037996218471,-0.0577164480135164,0.08494821,0.09351224,0.7602256076560637,PM-XGAL,-0.0769888859320224,-0.503931138224194,False,1.0159829,False,19.355116,0.70746994,8584.0,294.4397506900988,46.27920896011955,0.0020759688275083,5.274241184467018,True,True,False,3.256191356042674,7.761921135142562,19.458660125732425,0.874476432800293,5.278430460649148,36.0,36.0,9.0,r0100701001001013002_0003,7.0,1713.1756591796875,1450.0020751953125,False,True,False,False,False,False,True,False,False,False,False,True,True,7,ZTF J193745.54+461645.2 type=RR* z=nan,ZTF J193745.54+461645.2,0.006148946112754055,RR*,NOT CHECKED (canary failed),,,,KNOWN-OTHER<=2as,False,
+2128171795706572160,293.93801429086733,46.51521306072114,293.9380158511755,46.51521409571492,2017.5,0.93977815,1.2925945e-05,unclassified,1.1106585,0.3335641239362547,,,,0.93977815,1.2925945e-05,0.060208943,unclassified,AP-AGREE,False,False,True,True,False,0.4124861623397237,0.3975997330753206,0.41941014,0.4457954,1.3276745516268025,PM-XGAL,-0.3062753793200269,-0.4813617999921714,False,1.0186365,False,20.832428,1.0461884,14294.0,293.93801431460633,46.51521302473736,0.0054219014467919,8.629939565019667,True,True,False,12.150639082091583,1.0501460453771692,20.63015365600586,0.858664870262146,8.632591927290177,36.0,36.0,9.0,r0100701001001013006_0004,12.0,1738.6280517578125,3727.0234375,False,True,False,False,False,False,True,False,False,False,False,True,True,8,no match within 10as,,,,NOT CHECKED (canary failed),,,,SIMBAD-CLEAN-NED-NOT-CHECKED,False,
+2080096607561134464,294.8323302851013,46.38630984314188,294.83232900824936,46.386308694929,2017.5,0.93546766,7.8900854e-07,unclassified,2.1111736,0.1801260528641405,,,,0.93546766,7.8900854e-07,0.06453149,unclassified,AP-AGREE,False,False,True,True,False,-0.3383509448208757,-0.4410936021165897,0.25472865,0.26974633,2.106717804755182,PM-XGAL,-0.1702526269389755,-0.3512076249041115,False,1.0034043,False,20.605593,0.8165493,40823.0,294.8323287495821,46.38630786155349,0.0030680168764356,7.237130072223948,True,True,False,1.1394672445245924,6.620547349954656,20.71393203735352,0.8629962801933289,7.243987903166907,24.0,24.0,6.0,r0100701001001013014_0003,5.0,2879.835205078125,3932.698486328125,False,True,False,False,False,False,True,False,False,False,False,True,True,9,UCAC4 682-070248 type=* z=nan,UCAC4 682-070248,9.890985884566005,*,NOT CHECKED (canary failed),,,,FIELD-NEIGHBOUR (>2as only),False,
+2128141043741713920,294.5040752148805,46.53546345998627,294.5040726983968,46.53545970745245,2017.5,0.91368866,1.06129924e-07,unclassified,1.467151,0.2072329835585014,,,,0.91368866,1.06129924e-07,0.08631121,unclassified,AP-AGREE,False,False,True,True,False,-0.6650146813190896,-1.4415607807968498,0.8002159,0.9175173,1.777402170478792,PM-XGAL,2.142903775537636,1.2651138751249,False,0.9401728,False,21.029436,0.020231247,20979.0,294.5040736742254,46.53545898146122,0.0035625395602448,10.963562985844652,True,True,False,5.101472781752702,2.551153156691118,21.00228881835937,0.871917724609375,10.974703152920108,44.0,44.0,11.0,r0100701001001014001_0003,12.0,340.0257263183594,3140.6064453125,False,True,False,False,False,False,True,False,False,False,False,True,True,10,no match within 10as,,,,NOT CHECKED (canary failed),,,,SIMBAD-CLEAN-NED-NOT-CHECKED,False,
+2128143139686194944,294.6332004093493,46.705779713441785,294.63318834735605,46.70577658637482,2017.5,0.9054481,7.390544e-08,unclassified,2.1260295,0.1515302406357903,,,,0.9054481,7.390544e-08,0.09455182,unclassified,AP-AGREE,False,False,True,True,False,-3.1775327351619937,-1.2012835375832631,1.35323,1.0895846,2.5940623913668515,PM-XGAL,-1.5123301962370763,-0.6659029518497344,False,1.0561216,False,21.00182,0.07075691,53268.0,294.6331952928761,46.70577284573336,0.0218690472145524,8.93758609177111,True,True,False,15.630636415149532,4.430903685451988,21.077224731445312,0.8971689939498901,8.959303723885418,8.0,8.0,2.0,r0100701001001014002_0003,12.0,3299.719482421875,1205.7330322265625,False,True,False,False,False,False,True,False,False,False,False,True,True,11,no match within 10as,,,,NOT CHECKED (canary failed),,,,SIMBAD-CLEAN-NED-NOT-CHECKED,False,
+
+### query cache manifest (work/muse_gaiadr41007qso/raw/) - every TAP cache file
+apclass_dq90_byid_00000.csv bytes=12191 rows=179
+apclass_dq90_byid_all.csv bytes=12191 rows=179
+canary_3c273_qso.csv bytes=1205 rows=2
+canary_apclass_byid.csv bytes=187 rows=1
+canary_cols_ap_class.csv bytes=3568 rows=32
+canary_cols_qso_candidates.csv bytes=5211 rows=59
+canary_schema_tables.csv bytes=3725 rows=130
+qso_cone_main.csv bytes=145303 rows=411
+qso_coneunion.csv bytes=145291 rows=411
+tap_log.txt bytes=20222
+### rebuild note
+Full per-row tables matched_all.csv (all DSC cone-union rows), candidates_dq90.csv and headline_pool_pre.csv are rebuilt by 02_match.py from the cached TAP cone named in the manifest above and are not staged verbatim (500KB per-file staging limit); 03_known.py rebuilds pool_with_disposition.csv/unknowns_prepixel.csv and 06_pixel.py rebuilds pixel_verdicts.csv/unknowns_final.csv.
