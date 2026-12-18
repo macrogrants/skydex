@@ -59,7 +59,7 @@ known_check:
   - AllWISE / CatWISE2020
   - Literature / 2026 arXiv
   result: 0 matches within 30" for all 6
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-11, AAS84945 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378239; prior RNAAS submission AAS84945 (2026-12-11) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 6
 ---
 
@@ -68,7 +68,7 @@ First Identification & Classification.
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-11`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-11, AAS84945 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378239; prior RNAAS submission AAS84945 (2026-12-11) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 - Priority & overlap note: Originally discovered and submitted to RNAAS on 2026-12-11 (AAS84945), one day prior to `roman-wfi-t-dwarf-candidates` (2026-12-12) by @pmcao; both independent searches confirm methane T-dwarf candidates in Roman PID 1020.
 

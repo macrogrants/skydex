@@ -58,7 +58,7 @@ known_check:
   - NASA JPL sb_ident (1.1°×1.1°, 8,334 bodies)
   - Raw Roman L2 Single-Frame Pixels
   result: 0 / 12 (43 known MPC MBAs recovered at 0.59″; nearest KBO 2020 KY53 is 40.0′ away)
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-12, AAS85025 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378604; submitted to Minor Planet Bulletin (2026-12-18); prior RNAAS submission AAS85025 (2026-12-12) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 12
 ---
 
@@ -67,7 +67,7 @@ First Discovery, Curvature Proof & 13.8 hr NIR Rotational Characterization.
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-12`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-12, AAS85025 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378604; submitted to Minor Planet Bulletin (2026-12-18); prior RNAAS submission AAS85025 (2026-12-12) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 - Cross-link note: Submitted to RNAAS on 2026-12-12 (AAS85025). Independent rotational lightcurve (13.8 hr) and NIR color study in Roman PID 1083, complementing earlier PID 1083 TNO tracklet reports on Skydex (`roman-1083-tnos-mpc-2026-12-10`, `roman-1083-13-ultrafaint-tnos`).
 

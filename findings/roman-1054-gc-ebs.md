@@ -58,7 +58,7 @@ known_check:
   - Chandra GC Catalogs (Muno+09, Zhu+18)
   - Raw Roman L2 Sub-Pixel Audit
   result: 0 / 10 prior variables (9/10 completely undetected in Gaia DR3; EB10 has G = 21.0)
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-12, AAS85067 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378307; submitted to JAAVSO (2026-12-18); prior RNAAS submission AAS85067 (2026-12-12) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 10
 ---
 
@@ -67,7 +67,7 @@ First Discovery & Chandra X-Ray Binary Counterpart Identification.
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-12`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-12, AAS85067 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378307; submitted to JAAVSO (2026-12-18); prior RNAAS submission AAS85067 (2026-12-12) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 - Cross-link note: Submitted to RNAAS on 2026-12-12 (AAS85067), the same day as `roman-1054-bulge-ir-variables` by @RUTURAJROCks; coordinate matching shows 0 exact (<=2") overlaps (at least 9/10 of our Galactic Center eclipsing binaries are distinct).
 

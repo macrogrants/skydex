@@ -56,7 +56,7 @@ known_check:
   - status
   - summary
   result: novel_in_lotss_dr3
-reported_to: Under editorial revision at Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84900
+reported_to: "Zenodo DOI 10.5281/zenodo.25378589; prior RNAAS submission AAS84900R1 (2026-12-10) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 3
 ---
 
@@ -65,7 +65,7 @@ Three newly identified spectroscopically confirmed Giant Radio Galaxies in 1,100
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-10`
-- **Formal submission record:** Under editorial revision at Research Notes of the AAS (RNAAS), submitted 2026-12-10, AAS84900
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378589; prior RNAAS submission AAS84900R1 (2026-12-10) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

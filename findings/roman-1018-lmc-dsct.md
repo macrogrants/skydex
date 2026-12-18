@@ -59,7 +59,7 @@ known_check:
   - AAVSO VSX / Gaia DR3 Var / MACHO / SIMBAD
   - Raw Roman L2 Sub-Pixel Audit
   result: 0 / 53 new hits (42 known OGLE-IV DSCT blindly recovered & separated cleanly)
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-12, AAS85072 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378230; submitted to JAAVSO (2026-12-18); prior RNAAS submission AAS85072 (2026-12-13) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 53
 ---
 
@@ -68,7 +68,7 @@ First Discovery (53 Extragalactic Pulsators) & Empirical Roman F146 Dual-Sequenc
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-13`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-12, AAS85072 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378230; submitted to JAAVSO (2026-12-18); prior RNAAS submission AAS85072 (2026-12-13) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

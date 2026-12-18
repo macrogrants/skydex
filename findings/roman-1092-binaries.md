@@ -59,7 +59,7 @@ known_check:
   - AAVSO VSX (15" API)
   - ASAS-SN (107 field variables)
   result: 0 / 10 (9 undetected, B07 NON_VARIABLE at G=20.96)
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-11, AAS84963 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378457; submitted to JAAVSO (2026-12-18); prior RNAAS submission AAS84963 (2026-12-11) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 10
 ---
 
@@ -68,7 +68,7 @@ First Discovery & Multi-Cycle Characterization.
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-11`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-11, AAS84963 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378457; submitted to JAAVSO (2026-12-18); prior RNAAS submission AAS84963 (2026-12-11) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

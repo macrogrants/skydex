@@ -60,7 +60,7 @@ known_check:
   - Spitzer SEIP (slphotdr4, 5")
   - CASDA RACS Radio (15")
   result: 0 / 6
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-12, AAS85018 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378333; prior RNAAS submission AAS85018 (2026-12-11) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 6
 ---
 
@@ -69,7 +69,7 @@ First Optical/NIR Discovery & Sub-Arcsecond Characterization.
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-11`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-12, AAS85018 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378333; prior RNAAS submission AAS85018 (2026-12-11) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 ## Methods & Results

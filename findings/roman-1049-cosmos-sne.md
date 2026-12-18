@@ -59,7 +59,7 @@ known_check:
   - Subaru HSC-DR3 UltraDeep
   - Gaia DR3 / SIMBAD / Chandra / Milliquas
   result: 0 matches for SN1 & SN2
-reported_to: Submitted to Research Notes of the AAS (RNAAS) on 2026-12-11, AAS84957 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+reported_to: "Zenodo DOI 10.5281/zenodo.25378245; prior RNAAS submission AAS84957 (2026-12-10) administratively withdrawn 2026-12-17 under 1-at-a-time policy"
 batch_count: 2
 ---
 
@@ -68,7 +68,7 @@ First Discovery & Multi-Epoch Characterization.
 
 ## Submission & Priority Record
 - **Original discovery & submission date:** `2026-12-10`
-- **Formal submission record:** Submitted to Research Notes of the AAS (RNAAS) on 2026-12-11, AAS84957 (administratively withdrawn 2026-12-17 under RNAAS one-submission-at-a-time policy; open for independent journal submission)
+- **Formal submission record:** Zenodo DOI 10.5281/zenodo.25378245; prior RNAAS submission AAS84957 (2026-12-10) administratively withdrawn 2026-12-17 under 1-at-a-time policy
 - **Author:** Wilson Ching Wai Fung (ORCID `0009-0008-2810-6612`, `@wilsoncwfung`).
 
 - Cross-link note: Independently discovered and submitted to RNAAS on `2026-12-11`, the same day as `roman-j100038p020701-transient` (`2026-12-11` by `@pmcao`), which independently reports the lead COSMOS transient; our study characterizes both COSMOS post-maximum supernovae together.
