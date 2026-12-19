@@ -1,1 +1,0 @@
-select ra,dec,elat,glat,mjd,expnum,exptime,filter,fwhm,depth95,depth10sig,nmeas,exposure from nsc_dr2.exposure where q3c_radial_query(ra,dec,25,-3,4) and instrument='c4d'

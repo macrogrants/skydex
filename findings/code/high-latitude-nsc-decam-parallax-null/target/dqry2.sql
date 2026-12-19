@@ -1,1 +1,0 @@
-select * from des_dr2.main where coadd_object_id=1401722521
