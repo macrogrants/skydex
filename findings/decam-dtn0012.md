@@ -3,7 +3,7 @@ id: decam-dtn0012
 name: DTN0012
 short_description: "47-81 km cold classical Kuiper belt object, 5 seasons in archival DECam images"
 subtitle: "TNO candidate · a = 45.8 AU · e = 0.130 · i = 1.6 deg · DECam 2019-2025"
-claim: "Candidate cold classical Kuiper belt object (DTN0012) found by an AI-run shift-and-stack search of public CTIO DECam (W84) images and seen on 10 nights from 2019 to 2025. One orbit fits all 18 reported positions: a = 45.8 AU, e = 0.130, i = 1.6 deg (barycentric), H_V ~ 9.3 (roughly 47-81 km for albedo 0.15 to 0.05)."
+claim: "Candidate cold classical Kuiper belt object (DTN0012) found by an AI-run shift-and-stack search of public CTIO DECam (W84) images and seen on 8 nights from 2019 to 2025. One orbit fits all 18 reported positions: a = 45.8 AU, e = 0.130, i = 1.6 deg (barycentric), H_V ~ 9.3 (roughly 47-81 km for albedo 0.15 to 0.05)."
 claim_type: discovery
 status: reported
 kind: trans-neptunian-object
@@ -43,7 +43,7 @@ summary_rows:
     value: "a 45.8 AU · e 0.130 · i 1.6 deg"
     dim: "q 39.8 AU · Q 51.7 AU · P ~ 310 yr · cold classical Kuiper belt object"
   - label: data
-    value: "10 nights, 2019, 2020, 2021, 2022, 2025"
+    value: "8 nights, 2019, 2020, 2021, 2022, 2025"
     dim: "18 positions reported to the MPC · residuals rms 0.19\", max 0.26\""
   - label: brightness
     value: "H_V ~ 9.3"
@@ -133,7 +133,7 @@ reported_to: "IAU Minor Planet Center, 2026-12-19, submission 2026-12-19T13:19:5
 
 ## Evidence
 - An AI-run shift-and-stack search (Claude, Anthropic, working under my direction) found it in public CTIO DECam (W84) images from the DEEP survey and from 2025 DECam fields near Neptune.
-- It is seen on 10 nights in 5 seasons (2019, 2020, 2021, 2022, 2025). Each later season was linked with a fixed rule (orbit chi2 and bound-orbit limits); the same linking run on 24 shifted copies of the sky gave no false links in the checks made for this set.
+- It is seen on 8 nights in 5 seasons (2019, 2020, 2021, 2022, 2025). Each later season was linked with a fixed rule (orbit chi2 and bound-orbit limits); the same linking run on 24 shifted copies of the sky gave no false links in the checks made for this set.
 - One n-body orbit fits all 18 reported positions: chi2 9.7 for 24 degrees of freedom, rms 0.19", largest residual 0.26".
 - It moves at about 2.5-3"/h, as a body beyond Neptune should; main-belt asteroids in these fields move 20-35"/h.
 - The cutouts show the object in the circle on each stacked night and the same sky empty on another night.
