@@ -2,14 +2,14 @@
 id: tess-1230-uncovered-galaxies-kilonova-null
 name: "1,230 TESS galaxies never searched before: kilonova null with end-to-end injections"
 batch_count: 1230
-short_description: "No kilonova in 470 galaxy-years of TESS data on 1,230 nearby galaxies, plus 18 GW alerts and 6 short GRBs"
+short_description: "No kilonova in 470 galaxy-years of TESS data on 1,230 nearby galaxies, plus 37 GW alerts and 6 short GRBs"
 claim: >-
   A whole-galaxy TESS FFI difference-imaging search of 1,230 nearby (≤ 60 Mpc) GLADE+ galaxies that none of the three
   earlier kilonovae-in-tess entries covered (6,475 galaxy-sectors, 470 galaxy-years, 577 northern) finds 0 kilonova
   candidates. Two numbers are given, both measured end to end with 17,810 injections pushed through the full vetting
   chain: the pre-registered vetoes give a weak limit, R95 < 1.08 per MWEG per year for AT2017gfo-like events, and a
   clearly labelled post-hoc variant gives R95 < 0.089 per MWEG per year (< 1.0e6 Gpc^-3 yr^-1). A targeted 0–10 day
-  pass on 18 LVK alerts and 6 short GRBs is also null, and the native-cadence channel recovers the AT2026angk GRB
+  pass on 37 LVK alerts (including GW190425) and 6 short GRBs is also null, and the native-cadence channel recovers the AT2026angk GRB
   afterglow at z = 30.
 claim_type: null-result
 kind: kilonova search
@@ -59,7 +59,7 @@ summary_rows:
   - label: R95 AT2017gfo-like
     value: "< 1.08 (pre-registered) · < 0.089 (post hoc) MWEG⁻¹ yr⁻¹"
   - label: targeted
-    value: "18 LVK alerts (10,431 galaxy-days) + 6 short GRBs: 0 candidates"
+    value: "37 LVK alerts (22,207 galaxy-days) + 6 short GRBs: 0 candidates"
   - label: positive control
     value: "AT2026angk recovered, native z = 30.4"
 
@@ -125,7 +125,7 @@ reported_to: "not yet"
 ---
 
 ## Plain-language summary
-Kilonovae, the glow from merging neutron stars, should occasionally go off in nearby galaxies that the TESS satellite happens to be watching. We checked 1,230 nearby galaxies that nobody had searched before, plus galaxies in the days after 18 gravitational-wave alerts and 6 short gamma-ray bursts, and found none. This sets a limit on how common they are, and we are explicit about how much that limit depends on our vetting choices.
+Kilonovae, the glow from merging neutron stars, should occasionally go off in nearby galaxies that the TESS satellite happens to be watching. We checked 1,230 nearby galaxies that nobody had searched before, plus galaxies in the days after 37 gravitational-wave alerts and 6 short gamma-ray bursts, and found none. This sets a limit on how common they are, and we are explicit about how much that limit depends on our vetting choices.
 
 ## Introduction
 Three earlier `kilonovae-in-tess` entries searched 414 galaxies, mostly southern, using the nuclear pixels: [`tess-ffi-nearby-galaxy-kilonova-search-and-rate-bound`](https://skydex.org/tess-ffi-nearby-galaxy-kilonova-search-and-rate-bound), [`tess-cvz-extended-kilonova-null`](https://skydex.org/tess-cvz-extended-kilonova-null) and [`tess-sn2026aaoq-335gal-kilonova-null`](https://skydex.org/tess-sn2026aaoq-335gal-kilonova-null). Separately, TESSELLATE (Roxburgh, Ridden-Harper et al. 2025, built on TESSreduce, Ridden-Harper et al. 2021) recently found the first TESS short-GRB optical counterpart, AT2026angk (GCN 46441; Freeburn et al.). Our search differs in three ways: it targets the days-long kilonova timescale rather than minutes-long afterglows, it is galaxy-targeted and stacks from native cadence up to 12 h, and it searches every pixel box within 95″ of each galaxy rather than only the nucleus.
@@ -146,13 +146,16 @@ No kilonova candidate survives.
 | End-to-end efficiency, M = −16 / −15 / −14 | 1.7% / 1.8% / 0.5% | 24% / 12% / 2.7% |
 | R95, AT2017gfo-like (MWEG⁻¹ yr⁻¹) | < 1.08 | < 0.089 (< 1.0×10⁶ Gpc⁻³ yr⁻¹) |
 
-- **Targeted pass:** 18 LVK alerts (12 ADVOK, 6 later retracted; 1,514 galaxy-sectors, 10,431 galaxy-days in 0–10 d windows) and 6 short GRBs. 686 window triggers, 2 automatic survivors, both rejected; one of them precedes GW230529.
+- **Targeted pass:** 37 LVK alerts and 6 short GRBs. First pass (18 significant alerts: 12 ADVOK, 6 later retracted): 1,514 galaxy-sectors, 10,431 galaxy-days in 0–10 d windows, 686 window triggers, 2 automatic survivors, both rejected; one of them precedes GW230529. Second pass (19 alerts, added 2026-12-19, see Corrections): 1,854 galaxy-sectors, 11,776 galaxy-days, 638 window triggers; 0 pre-registered survivors (0.7 expected from null windows), 2 post-hoc survivors (3.1 expected), both rejected.
 - **AT2026angk:** the native-cadence channel detects it at z = 30.4, 0.16 h after the GRB.
 
 ## Discussion
 - **The pre-registered vetoes are the weak link.** At ~10k noise triggers, "another galaxy triggered within a day" and "this pixel triggered in another sector" delete ~95% of real injected events. The honest pre-registered limit is therefore weaker than the earlier best (< 0.266). The post-hoc limit is ~3× tighter, but it should be read as a post-hoc variant.
 - **Supernova controls failed.** The unchanged pipeline recovered none of SN 2020fqv, SN 2023bee or SN 2018fhw (gap-straddling or weeks-long rises), so the kilonova efficiency rests on the injections. Injections use a Gaussian PSF, not the SPOC PRF.
-- **GW-pass depth.** GW galaxies at ~100–145 Mpc are only probed for events brighter than M ≈ −17.
+- **GW-pass depth.** GW galaxies at ~100–145 Mpc are only probed for events brighter than M ≈ −17. GW190425 (~157 Mpc) is probed only weakly: median 6 h depth 19.4 mag against an expected AT2017gfo-like peak of ~20.0 mag, with 1.4% of its sky probability on TESS silicon.
 - **Decisive next step.** A coincidence veto that models CCD-wide systematics instead of counting other galaxies' triggers, plus an automatic TESS-centred asteroid veto.
 - **Data and code.** Full tables, figures and scripts: Zenodo, doi:10.5281/zenodo.25416381.
 - **AI assistance.** Code, analysis and this text were produced with AI assistance (Anthropic Claude), under the direction of Danielius Stasiulis.
+
+## Corrections
+- 2026-12-19: The first version said the targeted pass covered "18 LVK alerts". Those were the significant public alerts that passed our filter, not every alert with a neutron star. GW190425 (S190425z) should have been among them but was dropped by a software error: its sky-map file was gzip-compressed and our reader failed. A second pass with the same pipeline and vetoes now reads its multi-order sky map correctly and adds 19 alerts: GW190425; GW200105 and GW200115; the sub-solar-mass candidate S251112cm, whose southern lobe falls on TESS Sector 98 (1.2% of its probability, 8 galaxies at 28–103 Mpc, 200 s cadence, 3 days of pre-merger baseline); S250818k; and 14 other low-significance O4 alerts with nonzero NS probability and mean distance ≤ 150 Mpc. Totals: 37 alerts, 3,368 galaxy-sectors, 22,207 galaxy-days. The result is unchanged: 0 pre-registered survivors, and every post-hoc survivor was rejected. For GW190425 the one post-hoc survivor rises before the merger time and repeats at the next orbit start. For S251112cm, single-frame spikes near the merger time come from a detector-wide burst of particle hits on 11–12 Nov 2025 seen in all eight cutouts, not from a source. For S230825bf the survivor starts 9 days after the merger, at the galaxy core, just before a data gap. The AT2026angk positive control, re-run with the same code, is unchanged.
