@@ -1,9 +1,9 @@
 ---
 id: decam-dtn0006
 name: DTN0006
-short_description: "12-21 km Centaur candidate on a tilted orbit, about 20 AU from the Sun, seen on 6 nights in 2019"
+short_description: "12-21 km Centaur candidate on a tilted orbit, 19.5 AU from the Sun, seen on 6 nights in 2019"
 subtitle: "Centaur candidate · r ~ 19.5 AU · a ~ 22 AU · e ~ 0.27 · i ~ 27 deg · DECam 2019 (one season)"
-claim: "Candidate Centaur (DTN0006), about 19 AU from the Sun, found by an AI-run shift-and-stack search of public CTIO DECam (W84) images and seen on 6 nights in August-September 2019. One season gives a first orbit: a = 22 +/- 4 AU, e = 0.27 +/- 0.13, i = 27 +/- 2 deg. H_V ~ 12.3 (roughly 12-21 km for albedo 0.15 to 0.05)."
+claim: "Candidate Centaur (DTN0006), 19.5 AU from the Sun in 2019, found by an AI-run shift-and-stack search of public CTIO DECam (W84) images and seen on 6 nights in August-September 2019. One season gives a first orbit: a = 22 +/- 4 AU, e = 0.27 +/- 0.13, i = 27 +/- 2 deg. H_V ~ 12.3 (roughly 12-21 km for albedo 0.15 to 0.05)."
 claim_type: discovery
 status: reported
 kind: centaur
@@ -122,7 +122,7 @@ reported_to: "IAU Minor Planet Center, 2026-12-16, submission 2026-12-16T06:59:4
 - An AI-run shift-and-stack search (Claude, Anthropic, working under my direction) found it in public CTIO DECam (W84) images.
 - It is seen on 6 nights in 2019 (28, 29, 30 Aug and 27, 28, 29 Sep UTC). Three nights give three positions each from separate groups of exposures, every group stacked along one path; four shorter visits give one position each.
 - One orbit fits all 13 positions with rms 0.18" (largest residual 0.48").
-- Its motion over a month fixes its distance at about 19 AU, much farther than any main-belt asteroid and closer than the Kuiper belt.
+- Its motion over a month fixes its distance at about 19.5 AU, much farther than any main-belt asteroid and closer than the Kuiper belt.
 - The cutouts show the object in the circle on the stacked nights and the same sky empty on another night.
 
 ## Measured
@@ -162,6 +162,6 @@ The four shorter 2019 visits were sent to the MPC separately (submission 2026-12
 - Recovery would need a large telescope and stacking.
 
 ## Reproduce
-`findings/code/decam-dtn0006/astrometry.psv` holds the exact MPC report lines for this object; `orbit.json` holds the fitted state vector and covariance. The images are public in the NOIRLab Astro Data Archive under the programs listed above. Orbit fits, cutouts, check tables and code for all four objects: Zenodo doi:10.5281/zenodo.25419876.
+`findings/code/decam-dtn0006/astrometry.psv` holds the MPC report lines for this object: the 9 lines of submission CQ1t exactly, and the 4 CQ8b lines rebuilt as described under Left out; `orbit.json` holds the fitted state vector and covariance. The images are public in the NOIRLab Astro Data Archive under the programs listed above. Orbit fits, cutouts, check tables and code for all four objects: Zenodo doi:10.5281/zenodo.25419876.
 
 ## Corrections
