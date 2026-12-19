@@ -19,7 +19,7 @@ identifiers:
   - "TESS TNO-5"
   - DTN0003
   - "arXiv:2611.18452"
-  - "Zenodo doi:ZENODO_DOI_TBD"
+  - "Zenodo doi:10.5281/zenodo.25420941"
 images:
   crosshair: false
   cutouts:
@@ -77,7 +77,7 @@ reproduce:
       label: "Our TESS measurements: per half-sector time, position (stored WCS), sky rate, S/N, track score"
     - path: findings/code/tess-dtn0003/orbit.json
       label: "Joint orbit fit of all six detections: barycentric state vector and covariance"
-  repo: "https://doi.org/ZENODO_DOI_TBD"
+  repo: "https://doi.org/10.5281/zenodo.25420941"
   data_inputs: "TESS full-frame images (MAST), sectors 19, 60 and 73, camera 1"
 credit:
   observed_by: "NASA TESS"
@@ -141,6 +141,6 @@ Identification as TESS TNO-5: 95%, a judgment. It rests on the same three sector
 - A comparison of positions once Han et al. or the MPC publish astrometry for TESS TNO-5.
 
 ## Reproduce
-`findings/code/tess-dtn0003/tess_measurements.csv` holds our measurements; `orbit.json` the joint fit with covariance. The TESS full-frame images are public at MAST. Code, all fits (sectors 19+60, 60+73, all three), the control test and stamps: Zenodo doi:ZENODO_DOI_TBD.
+`findings/code/tess-dtn0003/tess_measurements.csv` holds our measurements; `orbit.json` the joint fit with covariance. The TESS full-frame images are public at MAST. Code, all fits (sectors 19+60, 60+73, all three), the control test and stamps: Zenodo doi:10.5281/zenodo.25420941.
 
 ## Corrections
