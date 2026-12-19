@@ -159,7 +159,7 @@ Positions reported to the MPC (ADES PSV in `findings/code/decam-dtn0013/astromet
 - Brightness: H_V ~ 8.5 from stacked VR fluxes with V - VR = 0.25 assumed. Size roughly 68-118 km for albedo 0.15 to 0.05.
 
 ## Confidence
-Real: 99.9%, a judgment based on the multi-season orbit fit and the shifted-sky controls. First to find it: about 50%, a judgment; the DEEP team has reported unpublished finds in these fields (11 YOSO objects), and other teams' private lists cannot be checked.
+Real: 99.99%, a judgment based on the multi-season orbit fit and the shifted-sky controls. First to find it: about 50%, a judgment; the DEEP team has reported unpublished finds in these fields (11 YOSO objects), and other teams' private lists cannot be checked.
 
 ## Left out
 Nights where the object fell in a CCD gap, on a chip edge or below the detection limit are not reported. Magnitudes are diagnostic and are not in the MPC report.
