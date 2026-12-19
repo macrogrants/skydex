@@ -124,7 +124,7 @@ def q_to_claim(ti, cinv, a1, omega=None, n=36, return_params=False):
     for ci in np.linspace(-0.995, 0.995, 41):
         inc = math.acos(ci)
         a0 = a1 / math.sin(inc)
-        for O in np.linspace(0, math.pi, n, endpoint=False):
+        for O in np.linspace(0, TAU, 2 * n, endpoint=False):   # full circle: with omega fixed, Omega + 180 deg is a different orbit
             for w in ws:
                 dv = ti - thiele(a0, inc, w, O)
                 q = float(dv @ cinv @ dv)
@@ -171,7 +171,7 @@ def ti_fit(d, order, colour, P=P_DAYS, e=E, M0=None):
     M0 = m0_from_tp(TP_JD, P) if M0 is None else M0
     Mb = background(d, order, colour)
     M = np.hstack([Mb, orbit_basis(d, P, e, M0)])
-    beta, cov, jit = fit(M, d['w'], d['s'], jitter_from=Mb)
+    beta, cov, jit = fit(M, d['w'], d['s'])          # jitter by ML on background + orbit, as in the hostile review
     return beta[-4:], cov[-4:, -4:], jit
 
 
@@ -195,7 +195,7 @@ def calibration(d, a1, n=40, seed=1):
     qs = []
     for _ in range(n):
         inc = math.acos(rng.uniform(-0.99, 0.99))
-        O = rng.uniform(0, math.pi)
+        O = rng.uniform(0, TAU)
         inj = dict(d, w=d['w'] + B @ thiele(a1 / math.sin(inc), inc, math.radians(OMEGA_DEG), O))
         ti, cov, _ = ti_fit(inj, 2, True)
         qs.append(q_to_claim(ti, np.linalg.inv(cov), a1, omega=OMEGA_DEG))
