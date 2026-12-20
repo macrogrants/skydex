@@ -15,8 +15,9 @@ Checks:
      SARC 0.01 arcsec quadrature floor) across all 66 rows in residuals.csv.
   5. Exact Keplerian identities q = a(1-e), Q = a(1+e), n = deg(sqrt(MU_SSB/a^3)),
      and r(epoch) = a(1 - e cos E) from M0 for all 4 orbits in orbits.csv.
-  6. Exact Bowell et al. (1989) IAU HG (G = 0.15) H_V and diameter checks and
-     short-arc / prior-literature consistency in diagnostics.json.
+  6. Exact Bowell et al. (1989) IAU HG (G = 0.15) H_V and diameter checks,
+     short-arc / prior-literature consistency in diagnostics.json, and
+     consistency of batch_count = 3 (3 novel objects + 1 confirmation).
 """
 from __future__ import annotations
 
@@ -212,6 +213,14 @@ def verify_psvs(residuals: list[dict[str, str]]) -> None:
         need("software", "objectDetection", "LSST Science Pipelines")
         need("fundingSource")
 
+        if fname == "2025_MX397_X05.psv":
+            comment_lines = [v for k, v in blocks.get("comment", ("", []))[1] if k == "line"]
+            check(bool(comment_lines), f"{fname}: missing '# comment' '! line'")
+            joined_comment = " ".join(comment_lines)
+            check("unclaimed" not in joined_comment.lower(), f"{fname}: comment must not say unclaimed")
+            check("cerati" in joined_comment.lower() and "alfaro" in joined_comment.lower(),
+                  f"{fname}: comment must credit Cerati and Alfaro")
+
         check(col_line is not None, f"{fname}: missing column line")
         cols = [c.strip() for c in col_line.split("|")]
         check(all(c in cols for c in REQUIRED_COLS), f"{fname}: missing required column")
@@ -340,14 +349,33 @@ def verify_orbits(orbits: list[dict[str, str]]) -> None:
         check(abs(r_calc - r_tab) < 5e-4, f"{lbl}: Kepler r(epoch) mismatch ({r_calc:.6f} vs {r_tab:.6f})")
 
 
-def verify_photometry_and_diagnostics(catalog: list[dict[str, str]], diag: dict) -> None:
+def verify_photometry_and_diagnostics(
+    catalog: list[dict[str, str]],
+    diag: dict,
+    residuals: list[dict[str, str]],
+) -> None:
+    md_text = MD_PATH.read_text(encoding="utf-8")
+    m_batch = re.search(r"^batch_count:\s*(\d+)\s*$", md_text, flags=re.MULTILINE)
+    check(m_batch is not None and int(m_batch.group(1)) == 3, "finding frontmatter batch_count != 3")
+
     check(diag["n_objects"] == 4, "diagnostics n_objects != 4")
+    check(diag["n_novel_objects"] == 3, "diagnostics n_novel_objects != 3")
+    check(diag["n_independent_confirmations"] == 1, "diagnostics n_independent_confirmations != 1")
     check(diag["total_new_x05_detections"] == 32, "diagnostics total_new_x05_detections != 32")
     check(diag["total_joint_observations"] == 66, "diagnostics total_joint_observations != 66")
     check(diag["sarc_compliance"]["format_and_header_pass"] is True, "SARC format pass flag")
     check(diag["sarc_compliance"]["submitted_to_mpc_or_sarc"] is False, "dry-run flag")
 
     cat_by_obj = {r["object"]: r for r in catalog}
+    novel_cat = [r for r in catalog if r["category"] != "independent_confirmation_prior_2026_alerts"]
+    conf_cat = [r for r in catalog if r["category"] == "independent_confirmation_prior_2026_alerts"]
+    check(len(novel_cat) == 3, f"Expected 3 novel catalog rows, got {len(novel_cat)}")
+    check(len(conf_cat) == 1 and conf_cat[0]["object"] == "2025 MX397",
+          "2025 MX397 must be the sole independent_confirmation_prior_2026_alerts row")
+    check(sum(1 for d in diag["objects"].values() if d.get("counted_as_novel") is True) == 3,
+          "Expected exactly 3 objects with counted_as_novel=true")
+    check(diag["objects"]["2025 MX397"].get("counted_as_novel") is False,
+          "2025 MX397 must have counted_as_novel=false")
 
     # Honest short-arc bounds & regime rejections for NVST7802 and NVST7803
     d2 = diag["objects"]["NVST7802"]
@@ -372,9 +400,29 @@ def verify_photometry_and_diagnostics(catalog: list[dict[str, str]], diag: dict)
         check(abs(d_lo - float(cat_by_obj[obj]["D_km_pV_0p20"])) < 1.5, f"{obj}: D(pV=0.20) mismatch")
         check(abs(d_hi - float(cat_by_obj[obj]["D_km_pV_0p04"])) < 3.5, f"{obj}: D(pV=0.04) mismatch")
 
+    # Prior literature credit verification for 2025 MX397
+    mx_dsids = {
+        r["obsSubID"].removeprefix("LSST-AP-DS-")
+        for r in residuals
+        if r["object"] == "2025 MX397" and r["obsSubID"].startswith("LSST-AP-DS-")
+    }
+    mx_prior = diag["objects"]["2025 MX397"]["prior_literature_claims"]
+    cerati = mx_prior["cerati_2026"]
+    alfaro = mx_prior["alfaro_2026"]
+    check(cerati["arxiv_id"] == "2611.38833v1", "2025 MX397 Cerati arXiv citation")
+    check(set(cerati["matched_diaSourceIds"]) == mx_dsids and len(mx_dsids) == 5,
+          "2025 MX397 Cerati 5/5 diaSourceId parity")
+    check(abs(float(cerati["this_work_2opp_a_au"]) - float(cerati["prior_a_au"])) < 0.01,
+          "2025 MX397 orbit agreement with Cerati")
+    check(alfaro["url"] == "https://community.lsst.org/t/13100", "2025 MX397 Alfaro citation")
+    check(set(alfaro["matched_diaSourceIds"]).issubset(mx_dsids) and len(alfaro["matched_diaSourceIds"]) == 3,
+          "2025 MX397 Alfaro 3/5 diaSourceId parity")
+
     # Prior literature comparison for 2025 MC351
     lit = diag["objects"]["2025 MC351"]["prior_literature_comparison"]
-    check(lit["arxiv_id"] == "2611.38833", "2025 MC351 arXiv citation")
+    check(lit["arxiv_id"] == "2611.38833v1", "2025 MC351 arXiv citation")
+    check(lit["ancillary_file"] == "anc/table1_archival.csv", "2025 MC351 archival ancillary citation")
+    check(len(lit["absent_from_prior_2026_alert_lists"]) == 3, "2025 MC351 alert-list absence checks")
     check(abs(float(lit["this_work_2opp_a_au"]) - float(lit["prior_a_au"])) < 0.02,
           "2025 MC351 orbit confirmation vs Cerati")
 
@@ -390,12 +438,13 @@ def main() -> int:
     verify_psvs(residuals)
     verify_residuals_and_catalog(residuals, catalog)
     verify_orbits(orbits)
-    verify_photometry_and_diagnostics(catalog, diag)
+    verify_photometry_and_diagnostics(catalog, diag, residuals)
 
     print(
         "PASS: four-live-rubin-tnos-and-second-opp-locks-2026 verified "
-        "(pure LF, 3 WebPs <=148 KB, 4 SARC v0.16.0 PSVs / 32 new X05 obs, "
-        "66 residuals & chi2/dof, 4 Keplerian r(epoch) orbits, Bowell HG photometry)."
+        "(pure LF, batch_count=3 novel + 1 confirmation, 3 WebPs <=148 KB, "
+        "4 SARC v0.16.0 PSVs / 32 X05 obs, 66 residuals & chi2/dof, "
+        "4 Keplerian r(epoch) orbits, Bowell HG photometry, prior-credit parity)."
     )
     return 0
 
