@@ -2,16 +2,16 @@
 id: tyc-1551-2162-1-eccentric-eclipsing-binary
 name: TYC 1551-2162-1
 batch_count: null
-short_description: Twin eccentric detached eclipsing binary (P = 26.643 d, e = 0.598) resolving a failed Gaia DR4
-  photometric period
-subtitle: TESS S26, S52-53, S79-80 | P = 26.64304 d | Min I 36.0% (0.49 mag), Min II 5.4% at phi = 0.6836 | Gaia
-  DR4 SB2
-claim: First determination of the true eclipsing ephemeris, 36.0% (0.49 mag) periastron primary eclipse, and 5.4%
-  apastron secondary eclipse (phase 0.68364 +/- 0.00032) of the twin eccentric spectroscopic binary TYC 1551-2162-1
-  (TIC 43733152, Gaia DR3 4548894459853316224; G = 10.37, Tmag = 10.03). Across five TESS sectors (S26, S52, S53,
-  S79, S80; 2020-2024), five full eclipses yield P = 26.643040 +/- 0.000206 d and Min I = BJD_TDB 2460467.2374 +/-
-  0.0023, reconciling TESS photometry with the Gaia DR4 SB2 orbit (P = 26.6444 +/- 0.0024 d, e = 0.598, q = 0.996;
-  0.58 sigma agreement) while correcting the spurious 75.52 d photometric period listed in Gaia DR4 vari_eclipsing_binary.
+short_description: Eccentric twin detached eclipsing binary (P = 26.643 d, e = 0.598) correcting the 75.52 d Gaia DR4 photometric period
+subtitle: TESS S26, S52-53, S79-80 | P = 26.64304 d | Min I 36.0% (0.49 mag), Min II 5.4% at phi = 0.6836 | Gaia DR4 SB2
+claim: >-
+  Determines the eclipsing ephemeris, 36.0% (0.49 mag) periastron primary eclipse, and 5.4% (0.060 mag)
+  apastron secondary eclipse (phase 0.68364 +/- 0.00032) of the eccentric twin spectroscopic binary TYC 1551-2162-1
+  (TIC 43733152, Gaia DR3 4548894459853316224; G = 10.366, Tmag = 10.031). Five full eclipses across five TESS
+  sectors (S26, S52, S53, S79, S80; 2020-2024) yield P = 26.643040 +/- 0.000206 d and
+  Min I = BJD_TDB 2460467.2374 +/- 0.0023, agreeing with the independent Gaia DR4 SB2 orbital period
+  (P = 26.64442 +/- 0.00236 d, e = 0.5979 +/- 0.0117, q = 0.9963) at 0.58 sigma and correcting the erroneous
+  75.516 d photometric period published in Gaia DR4 vari_eclipsing_binary.
 claim_type: new discovery
 status: candidate
 kind: eclipsing-binary-variable-star
@@ -37,7 +37,7 @@ images:
   scale_label: null
   figure: findings/assets/tyc-1551-2162-1-eccentric-eclipsing-binary/lightcurve.webp
   figure_caption: Phase-folded TESS light curve of TYC 1551-2162-1 across Sectors 26, 52-53, and 79-80 (left) and
-    zoomed comparison of the deep periastron primary eclipse (36.0%) and grazing apastron secondary eclipse (5.4%
+    zoomed comparison of the periastron primary eclipse (36.0%) and grazing apastron secondary eclipse (5.4%
     at phi = 0.6836) (right).
 coords:
   ra_deg: 265.30378
@@ -51,7 +51,7 @@ identifiers:
 summary_rows:
 - label: period
   value: 26.643040 d
-  dim: +/- 0.000206 d (5 eclipses over 4.1 yr; DR4 SB2 26.6444 +/- 0.0024 d)
+  dim: +/- 0.000206 d (5 eclipses over 4.1 yr; Gaia DR4 SB2 26.64442 +/- 0.00236 d)
 - label: epoch (Min I)
   value: BJD_TDB 2460467.2374
   dim: +/- 0.0023 d (HJD_UTC 2460467.2365)
@@ -60,13 +60,13 @@ summary_rows:
   dim: e = 0.5979 +/- 0.0117, q = 0.9963 (Gaia DR4 SB2)
 - label: primary eclipse
   value: 36.0% (0.49 mag)
-  dim: near periastron (S79 & S80); missed in Gaia DR4 vari_eb
+  dim: near periastron (S79 & S80); missed in Gaia DR4 vari_eclipsing_binary
 - label: secondary eclipse
   value: 5.4% (0.060 mag)
-  dim: phase 0.68364 +/- 0.00032 (DR4 SB2 predicts ~0.696)
-- label: dynamical masses
-  value: 1.45 + 1.45 M_sun
-  dim: M1 sin^3 i = 1.453 M_sun, M2 sin^3 i = 1.447 M_sun (a sin i = 53.5 R_sun)
+  dim: phase 0.68364 +/- 0.00032 (Gaia DR4 SB2 predicts ~0.696)
+- label: minimum masses
+  value: 1.453 + 1.447 M_sun
+  dim: M1 sin^3 i = 1.453 M_sun, M2 sin^3 i = 1.447 M_sun (a sin i = 53.53 R_sun)
 - label: contamination
   value: < 0.59% total
   dim: 7 Gaia neighbors < 25" (brightest dG = +5.72 at 21.3")
@@ -538,49 +538,48 @@ viewer_data:
         - 10.0306
 ---
 
-## Evidence
+## Summary and Evidence
 
-TYC 1551-2162-1 (TIC 43733152, Gaia DR3 4548894459853316224; G = 10.366, BP-RP = 0.627, parallax = 1.939 mas, RUWE = 0.974, Teff = 6379 K) is a bright, highly eccentric twin detached eclipsing binary characterized across five TESS sectors (S26, S52, S53, S79, S80; 20,811 combined normalized cadences spanning 4.1 years from 2020 to 2024).
+TYC 1551-2162-1 (TIC 43733152, Gaia DR3 4548894459853316224; G = 10.366, BP - RP = 0.627, parallax = 1.939 mas, d ~ 516 pc, RUWE = 0.974, Teff = 6379 K) is a bright eccentric detached eclipsing binary observed across five TESS sectors (S26, S52, S53, S79, and S80; 20,811 combined normalized cadences spanning 4.1 years from 2020 to 2024).
 
-- **Ephemeris and eclipse geometry.** Combining two deep periastron primary eclipses in Sectors 79 and 80 (depth 36.0% / 0.49 mag; BTJD 3467.2371 and 3493.8811) with three grazing apastron secondary eclipses in Sectors 26, 52, and 53 (depth 5.4% / 0.060 mag) yields P = 26.643040 +/- 0.000206 d, Min I = BJD_TDB 2460467.2374 +/- 0.0023, and secondary phase phi_II = 0.68364 +/- 0.00032 (linear fit chi2_r = 0.049, O-C residuals < 0.8 min).
-- **Reconciliation with Gaia DR4 SB2 and correction of Gaia DR4 vari_eclipsing_binary.** Gaia DR4 nss_two_body_orbit provides an elliptical SB2 orbit (72 good RVS transits per component, significance = 53.9, P = 26.64442 +/- 0.00236 d, e = 0.5979 +/- 0.0117, omega = 243.83 +/- 1.17 deg, K1 = 63.29 +/- 1.17 km/s, K2 = 63.52 +/- 0.94 km/s, q = 0.9963), agreeing with our TESS period to 0.58 sigma (fixing the 35-sigma Gaia DR3 SB2 period error of 26.780 d). Gaia DR4 did not obtain an EclipsingSpectroSB2 solution, and its vari_eclipsing_binary table published an incorrect photometric period of P = 75.516 d (frequency = 0.013242 d^-1, frequency_rv_consistency_flag = -2, primary depth 0.074 mag, secondary undetected at 0.017 +/- 0.020 mag) due to sparse sampling of the narrow periastron eclipse.
-- **Contamination control.** A Gaia DR3 cone search within 25" (1.2 TESS pixels) finds 7 faint stars contributing only 0.59% combined flux (brightest neighbor G = 16.09, dG = +5.72 at 21.3"), ruling out any blend origin for the 36.0% primary and 5.4% secondary eclipses. Aperture-radius checks in S26, S52-53, and S79-80 confirm the eclipses are centered on TYC 1551-2162-1.
-- **Novelty (checked 2026-12-20).** Zero matches in AAVSO VSX (B/vsx/vsx, 15"), Prsa et al. (2022) TESS EB catalog, Gaia DR3 vari_eclipsing_binary (I/358/veb), ASAS-SN (II/366), NASA ADS full-text (0 articles across all identifiers), OpenAlex astronomy, arXiv, and Skydex upstream/main (1,804 findings, 60" cone search). Previously flagged only as an unperiodized automatic EB candidate in IJspeert et al. (2024, J/A+A/691/A242) and with the wrong 75.52 d period in Gaia DR4 vari_eclipsing_binary.
+- **Ephemeris and eclipse geometry:** Combining two periastron primary eclipses in Sectors 79 and 80 (depth 36.0% / 0.49 mag; BTJD 3467.2371 and 3493.8811) with three grazing apastron secondary eclipses in Sectors 26, 52, and 53 (depth 5.4% / 0.060 mag) yields P = 26.643040 +/- 0.000206 d, Min I = BJD_TDB 2460467.2374 +/- 0.0023 (HJD_UTC 2460467.2365), and secondary phase phi_II = 0.68364 +/- 0.00032 (linear fit chi2_r = 0.049, O - C residuals < 0.8 min).
+- **Agreement with Gaia DR4 SB2 and correction of Gaia DR4 `vari_eclipsing_binary`:** Gaia DR4 `nss_two_body_orbit` reports a double-lined spectroscopic orbit (SB2; 72 good RVS transits per component, significance = 53.9, P = 26.64442 +/- 0.00236 d, e = 0.5979 +/- 0.0117, omega = 243.83 +/- 1.17 deg, K1 = 63.29 +/- 1.17 km/s, K2 = 63.52 +/- 0.94 km/s, q = 0.9963). The TESS photometric period agrees with the Gaia DR4 SB2 period to 0.58 sigma and supersedes the earlier Gaia DR3 SB2 period of 26.780 d. Gaia DR4 did not produce an `EclipsingSpectroSB2` solution, and `gaiadr4.vari_eclipsing_binary` instead lists an incorrect photometric period of P = 75.516 d (`frequency = 0.013242 d^-1`, `frequency_rv_consistency_flag = -2`, primary depth 0.074 mag, secondary 0.017 +/- 0.020 mag), consistent with sparse Gaia photometric sampling of the narrow periastron eclipse.
+- **Contamination and localization:** A Gaia DR3 cone search within 25" (1.2 TESS pixels) finds 7 faint neighbors contributing 0.59% combined flux (brightest neighbor G = 16.09, dG = +5.72 at 21.3"), excluding a background blend origin for either eclipse. Aperture-radius checks in S26, S52-53, and S79-80 confirm that both eclipses are centered on TYC 1551-2162-1.
 
-## Measured
+## Measured and Inferred Parameters
 
 - **Orbital period (TESS 5-sector baseline):** P = 26.643040 +/- 0.000206 d (Gaia DR4 SB2: 26.64442 +/- 0.00236 d).
 - **Reference epoch (Min I):** BJD_TDB 2460467.2374 +/- 0.0023 (HJD_UTC 2460467.2365).
-- **Eclipse depths:** primary 36.0% (0.49 mag, S79/S80); secondary 5.4% (0.060 mag, S26/S52/S53).
+- **Eclipse depths:** Primary 36.0% (0.49 mag, S79/S80); secondary 5.4% (0.060 mag, S26/S52/S53).
 - **Secondary phase:** phi_II = 0.68364 +/- 0.00032 (Gaia DR4 SB2 e = 0.598, omega = 243.8 deg predicts phi_II ~ 0.696).
-- **Gaia DR3/DR4 astrometry & photometry:** G = 10.366, BP-RP = 0.627, parallax = 1.939 mas (d ~ 516 pc), RUWE = 0.974.
+- **Minimum dynamical masses (from Gaia DR4 SB2):** M1 sin^3 i = 1.453 M_sun, M2 sin^3 i = 1.447 M_sun (q = 0.9963), projected semi-major axis a sin i = 53.53 R_sun.
+- **Physical interpretation:** The pronounced depth contrast between equal-mass twin stars (36.0% vs. 5.4%) follows directly from the orbital eccentricity (e = 0.598): primary conjunction occurs near periastron at small projected separation, whereas secondary conjunction occurs near apastron at wide separation, producing a grazing eclipse.
 
-## Inferred
+## Comparison with Published Catalogs and Literature
 
-- Combining the Gaia DR4 SB2 semi-amplitudes and eccentricity yields minimum dynamical masses M1 sin^3 i = 1.453 M_sun and M2 sin^3 i = 1.447 M_sun (mass ratio q = 0.9963) and projected semi-major axis a sin i = 53.53 R_sun.
-- The extreme depth contrast between equal-mass twin stars (36.0% vs 5.4%) is a direct geometric consequence of the high eccentricity (e = 0.598): primary conjunction occurs near periastron (small projected separation, deep eclipse) while secondary conjunction occurs near apastron (wide separation, grazing eclipse).
+Cross-checks performed on 2026-12-20:
 
-## Confidence
+| Catalog / Source | Result |
+|---|---|
+| `gaiadr4.nss_two_body_orbit` (SB2) | Present: P = 26.64442 +/- 0.00236 d, e = 0.5979, q = 0.9963 (0.58 sigma agreement with TESS) |
+| `gaiadr4.vari_eclipsing_binary` | Present with erroneous period P = 75.516 d (`frequency_rv_consistency_flag = -2`), corrected here |
+| IJspeert et al. (2024, `J/A+A/691/A242`) | Flagged as an unperiodized automated EB candidate (no ephemeris) |
+| `gaiadr3.vari_eclipsing_binary` (`I/358/veb`) | Absent (0 matches) |
+| Prsa et al. (2022) TESS EB catalog | Absent (0 matches) |
+| AAVSO VSX (`B/vsx/vsx`, 15" cone) | Absent (0 matches) |
+| ASAS-SN variable catalog (`II/366`) | Absent (0 matches) |
+| NASA ADS / OpenAlex / arXiv | 0 published articles matching any identifier |
+| `macrogrants/skydex` (`upstream/main`) | 0 matches within 60" across 1,804 findings |
 
-High for eclipsing detection, true 26.64304 d ephemeris, on-target localization, and physical match to the Gaia DR4 SB2 orbit. Moderate for exact component radii and inclination pending a full eccentric photometric-spectroscopic model (e.g. PHOEBE/ellc).
+## Limitations and Follow-Up
 
-## Left out
-
-- Joint eccentric light-curve + Gaia DR4 RVS radial-velocity modeling to measure absolute radii, inclination, and apsidal motion rate.
-- Direct third-light dilution modeling (Gaia neighbors < 0.59% within 25").
-
-## Open questions
-
-- Does the twin ~1.45 M_sun F-type pair exhibit measurable apsidal motion over a decade-long baseline?
-- Can high-resolution ground-based spectroscopy refine individual metallicities and rotational velocities to test pseudo-synchronization at periastron?
+1. **No Joint Light-Curve + RV Fit Yet:** Absolute stellar radii, orbital inclination, and individual effective temperatures have not yet been fitted with a full eccentric binary code (e.g., PHOEBE or `ellc`).
+2. **Small Eclipse Sample and Phase Residual:** Only two primary eclipses (S79-S80) and three secondary eclipses (S26, S52-S53) are covered by TESS so far, and the observed secondary phase (`0.68364 +/- 0.00032`) differs slightly from the ~0.696 value implied by the Gaia DR4 SB2 `(e, omega)`. A joint photometric-spectroscopic fit and future eclipse timings are needed to refine `(e, omega)` and test for apsidal motion.
+3. **Ground-Based Spectroscopy:** High-resolution spectra would provide individual metallicities and projected rotational velocities to test pseudo-synchronization near periastron.
 
 ## Reproduce
 
 1. Retrieve TESS-SPOC (S52, S53) and TESScut FFI photometry (S26, S79, S80) for TIC 43733152 from MAST.
-2. Fold on P = 26.643040 d and T0 = BJD_TDB 2460467.2374 to recover the 36.0% primary eclipse at phi = 0 and 5.4% secondary eclipse at phi = 0.6836.
-3. Cross-check against ESA Gaia TAP gaiadr4.nss_two_body_orbit and gaiadr4.vari_eclipsing_binary for source_id = 4548894459853316224.
-4. Machine-readable parameters are stored in findings/code/tyc-1551-2162-1-eccentric-eclipsing-binary/summary.json.
-
-## Corrections
-
-None yet.
+2. Phase-fold on P = 26.643040 d and T0 = BJD_TDB 2460467.2374 to recover the 36.0% primary eclipse at phi = 0 and 5.4% secondary eclipse at phi = 0.6836.
+3. Cross-check against ESA Gaia TAP `gaiadr4.nss_two_body_orbit` and `gaiadr4.vari_eclipsing_binary` for `source_id = 4548894459853316224`.
+4. Machine-readable parameters are stored in `findings/code/tyc-1551-2162-1-eccentric-eclipsing-binary/summary.json`.
