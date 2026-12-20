@@ -28,7 +28,7 @@ images:
 summary_rows:
   - label: NEA candidates
     value: "8 · mag 23.2-24.6 · 0.59-1.75 deg/day"
-    dim: "26-81 sigma per night · 93-100% of bound one-night orbits are NEAs · real 85-92% (estimate)"
+    dim: "26-81 sigma per night · 93-100% of bound one-night orbits are NEAs · real 65-90% (estimate)"
   - label: unidentified
     value: "6 · mag 22.3-23.0 · 0.09-0.25 deg/day"
     dim: "single 120 s exposures, 6-16 detections each · main-belt-like digest2 classes · real ~99%"
@@ -79,7 +79,7 @@ reported_to: "IAU Minor Planet Center, 2026-12-20: submissions 2026-12-20T15:07:
 | trkSub | name | night (UTC) | mag | rate (deg/day) | PA (deg) | S/N | NEA share of orbits | real (estimate) |
 |---|---|---|---|---|---|---|---|---|
 | DNEA001 | A1 | 2020-10-20 | 24.5 | 0.73 | 322 | 29 | 94% | 85% |
-| DNEA002 | A2 | 2020-10-20 | 23.2 | 1.42 | 303 | 81 | 97% | 92% |
+| DNEA002 | A2 | 2020-10-20 | 23.2 | 1.42 | 303 | 81 | 97% | 65% |
 | DNEA004 | A4 | 2020-10-20 | 23.9 | 1.04 | 325 | 44 | 95% | 90% |
 | DNEA006 | A6 | 2020-10-20 | 23.7 | 1.16 | 306 | 47 | 96% | 90% |
 | DNEA007 | A7 | 2020-10-20 | 24.3 | 1.16 | 58 | 29 | 100% | 88% |
@@ -105,7 +105,8 @@ All times are mid-exposure UTC. The positions are in the two PSV files.
 
 ## Confidence
 Real:
-- NEA candidates 85-92% each. This is a judgment from the controls, a planted-fake test in side fields and the expected number of real objects.
+- NEA candidates 85-90% each, except A2 at 65%. This is a judgment from the controls, a planted-fake test in side fields and the expected number of real objects.
+- A2 was lowered from 92% on 20 Dec 2026. It should fall inside DEEP side-field frames on the next two nights for 84-96% of its allowed orbits, at S/N 5 or more, and planted copies of it there were found 2 of 2 times. The real A2 is not there.
 - Unidentified minor planets about 99%.
 
 First to find: about 90%, a judgment. These objects are not in MPCORB or the ITF, but the DEEP team's private lists cannot be checked.
