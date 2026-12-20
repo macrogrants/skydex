@@ -147,7 +147,7 @@ data:
   release: "Public archive data as of 2026"
   usage_rules: "Public archival data; credit to the original programmes and to NOIRLab, CADC and ESO"
 known_check:
-  date: "2026-12-19"
+  date: "2026-12-20"
   sources:
     - "MPC orbit file (MPCORB) and unlinked-observation file (ITF), JPL"
     - "Skydex positions and orbits, including Cerati's GCT catalogue and web list"
