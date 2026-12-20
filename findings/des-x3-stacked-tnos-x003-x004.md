@@ -70,6 +70,9 @@ summary_rows:
   - label: nights
     value: "X003 8 of 10 confirmed · X004 7 of 8"
     dim: "open: X003 2013-11-05 and 2013-11-30, X004 2014-11-28; none refuted"
+  - label: blind
+    value: "X003 found again by a separate blind search of 2013"
+    dim: "2013-10-02, 10-09, 10-10 · within 0.2″ of the positions here · X004 stood in that search's field on two nights only, one short of what its list needs"
   - label: MPC
     value: "positions submitted 2026-12-19"
     dim: "X003 16 positions on 8 nights, X004 14 on 7; pending, not designated"
@@ -117,7 +120,7 @@ reproduce:
     - path: findings/code/des-x3-stacked-tnos-x003-x004/orbits.json
       label: "The two orbits for the viewer"
     - path: findings/code/des-x3-stacked-tnos-x003-x004/exposures.csv
-      label: "Every exposure behind every position: band, time, programme, PI, observers as in the image header"
+      label: "Every exposure behind every position: band, the time in the archive's file name (about 50 s after the exposure ends, not its start), programme, PI, observers as in the image header"
     - path: findings/code/des-x3-stacked-tnos-x003-x004/acknowledgements.md
       label: "The providers' acknowledgement texts, verbatim"
   repo: null
@@ -171,3 +174,10 @@ X003 moves on a long orbit (a 86.8 au) that twenty nights of 2013 to 2015 fit to
 ## Discussion
 
 X004's orbit is too loose to find it again. The brightness rests on colours we assumed. The survey's own team has the same images and may know these bodies; its published tables do not list them. One deep night near X003's predicted place in October 2027 would settle it; every open night and doubt is in `what_is_sure.md`.
+
+## Update, 2026-12-20
+
+A separate search of the field's season of 2013, by another AI session that was not given the places, has found X003 by itself on three nights (2013-10-02, 10-09 and 10-10), within 0.2″ of the places measured by the check; its list was fixed before it was compared with anything. X003 was near that search's limit: of 40 copies planted nearby at the brightness measured there (about V 25.4), 11 were found the same way. X004 stood in that search's field on two nights only, and its list needs three; it is in the single-night lists of both, within 0.4″. That search is not finished and has not itself been checked by a further session.
+
+Corrected: in `exposures.csv` the column formerly named `start_utc` holds the time in the archive's file name, which is about 50 s after the end of the exposure, not its start. It is now named `time_in_file_name_utc`. No position rests on it: the positions use the true mid-times of the exposures.
+

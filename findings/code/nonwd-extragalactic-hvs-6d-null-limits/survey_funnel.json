@@ -1,0 +1,82 @@
+{
+  "schema": "nonwd-hvs-survey-funnel/v1",
+  "total_spectra_audited": 97069853,
+  "surveys": [
+    {
+      "name": "Gaia DR4 RVS (all-sky)",
+      "spectra_scanned": 84325724,
+      "sky_area_deg2": 41252.96,
+      "empirical_rv_ceiling_kms": 1000.0,
+      "wd_excluded": 4193,
+      "nonwd_raw_triggers": 436962,
+      "clean_nonwd_candidates": 561,
+      "shortlist_entered": 26,
+      "notes": "Zero stars with |RV| > 1000 km/s in GaiaSourceWithRv; hard pipeline window [-1000, +1000] km/s."
+    },
+    {
+      "name": "DESI DR1 MWS (bright + dark + wall-bypass)",
+      "spectra_scanned": 4427829,
+      "sky_area_deg2": 14000.0,
+      "empirical_rv_ceiling_kms": 1460.0,
+      "redrock_star_ceiling_kms": 587.6,
+      "wd_excluded": 42,
+      "nonwd_raw_triggers": 2127,
+      "clean_nonwd_candidates": 2127,
+      "shortlist_entered": 20,
+      "notes": "Redrock STAR templates cap at |z*c| <= 587.6 km/s; Track B PSF Gaia-star wall-bypass extends to 1460 km/s."
+    },
+    {
+      "name": "LAMOST DR7 LRS AFGK",
+      "spectra_scanned": 6179327,
+      "sky_area_deg2": 16000.0,
+      "empirical_rv_ceiling_kms": 500.0,
+      "wd_excluded": 1,
+      "nonwd_raw_triggers": 151,
+      "clean_nonwd_candidates": 148,
+      "shortlist_entered": 8,
+      "notes": "Zero stars with |RV| > 500 km/s in LAMOST DR7 AFGK catalog."
+    },
+    {
+      "name": "SDSS-V MWM / APOGEE DR19",
+      "spectra_scanned": 1095480,
+      "sky_area_deg2": 12000.0,
+      "empirical_rv_ceiling_kms": 1200.0,
+      "wd_excluded": 382,
+      "nonwd_raw_triggers": 2652,
+      "clean_nonwd_candidates": 261,
+      "shortlist_entered": 10,
+      "notes": "High-resolution H-band spectroscopy; Cygnus-X and LMC dusty single-visit FERRE grid-edge artifacts audited."
+    },
+    {
+      "name": "SDSS / BOSS / eBOSS DR18 Optical",
+      "spectra_scanned": 1041493,
+      "sky_area_deg2": 14555.0,
+      "empirical_rv_ceiling_kms": 3500.0,
+      "wd_excluded": 25,
+      "nonwd_raw_triggers": 3102,
+      "clean_nonwd_candidates": 832,
+      "shortlist_entered": 10,
+      "notes": "Carries primary spectroscopic sensitivity above 1500 km/s up to 3500 km/s."
+    }
+  ],
+  "funnel_totals": {
+    "shortlist_6d_modeled": 74,
+    "best_model_counts_74": {
+      "M0": 28,
+      "M1": 25,
+      "M3": 19,
+      "M2": 2
+    },
+    "m2_m3_forensically_audited": 21,
+    "vetted_discoveries": 0,
+    "prior_art_excluded_master_count": 2981,
+    "rejection_breakdown": {
+      "REJECTED_PIPELINE_RV_BLUNDER": 3,
+      "REJECTED_SUPERPOSED_BLEND": 1,
+      "REJECTED_PRIOR_ART_OR_LMC": 2,
+      "REJECTED_BINARY_OR_EMISSION": 4,
+      "REJECTED_BOUND_HALO_ZP": 8,
+      "REJECTED_EXTRAGALACTIC_GC_OR_GALAXY": 3
+    }
+  }
+}

@@ -1,0 +1,757 @@
+{
+  "challenge_id": "o4a_lower_mass_gap_blind_40",
+  "observing_run": "O4a_4KHZ_R1",
+  "gwosc_doi": "10.7935/kt51-6n86",
+  "campaign_metadata": {
+    "gps_start": 1387257856,
+    "gps_end": 1387442176,
+    "utc_start": "2023-12-22 05:23:58.000",
+    "utc_end": "2023-12-24 08:35:58.000",
+    "n_chunks_scanned": 40,
+    "hl_clean_sec_total": 148642,
+    "hl_clean_hours": 41.2894,
+    "t_obs_yr": 0.00471028,
+    "n_templates": 3404,
+    "template_mc_range_msun": [
+      1.8,
+      5.9991
+    ],
+    "template_q_range": [
+      0.1501,
+      0.9975
+    ],
+    "template_ff_median": 0.9495,
+    "total_zero_lag_coincidences": 190,
+    "n_coinc_ge_7p5": 37,
+    "n_coinc_ge_8p0": 10,
+    "n_slides": 240,
+    "t_bg_yr": 1.130519,
+    "max_bg_rho_coh": 9.235,
+    "min_measurable_far_per_yr": 0.8845,
+    "n_zerolag_m3_passes": 0,
+    "prior_o4a_separation_days": 27.97,
+    "prior_o4a_overlap_sec": 0
+  },
+  "sha256_commitments": {
+    "truth_key_file_sha256": "5bf7e8da08df65f32fc989c41c30afe31d2658c22d1d0754cc2da7b30e0cd602",
+    "truth_key_file_match": true,
+    "truth_key_canonical_sha256": "8d1b73bf688fe8b765bc4908e944be83f410b75f9e44069cc1edcdc6505ab3ba",
+    "truth_key_canonical_match": true,
+    "predictions_file_sha256": "bbcc5b683aa2d51aae78a1e179909e91c40f58e9d1458eb70d851c622cef9cba",
+    "predictions_canonical_sha256": "c8e60d1b69729e91bf1eb1544815c2926083a7a7a85400a9d7cfb7188616facb",
+    "predictions_canonical_match": true
+  },
+  "frozen_before_unblinding": true,
+  "metrics": {
+    "n_total": 40,
+    "tp": 15,
+    "fp": 0,
+    "tn": 20,
+    "fn": 5,
+    "tpr": 0.75,
+    "fpr": 0.0,
+    "precision": 1.0,
+    "recall": 0.75,
+    "f1": 0.857143,
+    "roc_auc": 0.9825,
+    "roc_auc_mwu": 0.9825
+  },
+  "generator_split": {
+    "IMRPhenomXAS": {
+      "n_total": 12,
+      "n_tp": 8,
+      "n_fn": 4,
+      "tpr": 0.6667,
+      "median_score": 28.242,
+      "median_dBIC": 28.242,
+      "median_rho_rw": 12.046,
+      "tp_median_rel_mc_err_pct": 0.136,
+      "fn_ids": [
+        "BLIND_05",
+        "BLIND_13",
+        "BLIND_19",
+        "BLIND_28"
+      ]
+    },
+    "TaylorF2": {
+      "n_total": 8,
+      "n_tp": 7,
+      "n_fn": 1,
+      "tpr": 0.875,
+      "median_score": 33.477,
+      "median_dBIC": 33.477,
+      "median_rho_rw": 13.733,
+      "tp_median_rel_mc_err_pct": 0.163,
+      "fn_ids": [
+        "BLIND_25"
+      ]
+    }
+  },
+  "impostor_classes_grouped": {
+    "real_o4a_glitches": {
+      "n_total": 7,
+      "n_tn": 7,
+      "n_fp": 0,
+      "fpr": 0.0,
+      "max_score": -40.004,
+      "max_dBIC": -8.08,
+      "winner_counts": {
+        "M4_heavy_bbh": 1,
+        "M1_glitch_burst": 6
+      }
+    },
+    "timeslide_coincidences": {
+      "n_total": 5,
+      "n_tn": 5,
+      "n_fp": 0,
+      "fpr": 0.0,
+      "max_score": -37.727,
+      "max_dBIC": -5.029,
+      "winner_counts": {
+        "M1_glitch_burst": 2,
+        "M2_incoherent_coinc": 3
+      }
+    },
+    "single_detector_chirps": {
+      "n_total": 4,
+      "n_tn": 4,
+      "n_fp": 0,
+      "fpr": 0.0,
+      "max_score": -57.506,
+      "max_dBIC": -7.726,
+      "winner_counts": {
+        "M1_glitch_burst": 4
+      }
+    },
+    "heavy_m4_bbhs": {
+      "n_total": 4,
+      "n_tn": 4,
+      "n_fp": 0,
+      "fpr": 0.0,
+      "max_score": -78.305,
+      "max_dBIC": -51.243,
+      "winner_counts": {
+        "M4_heavy_bbh": 4
+      }
+    }
+  },
+  "sim_vs_real_gap": {
+    "blind_synthetic": {
+      "n_positives": 20,
+      "tp": 15,
+      "tpr": 0.75,
+      "n_negatives": 20,
+      "fp": 0,
+      "fpr": 0.0,
+      "roc_auc": 0.9825
+    },
+    "real_sky_controls": {
+      "in_band_massgap_positive_tpr": 1.0,
+      "in_band_massgap_positive_counts": "1/1 (GW230529_181500, L1-only)",
+      "out_of_band_real_o4a_bbh_fpr": 0.0,
+      "out_of_band_real_o4a_bbh_counts": "0/7",
+      "real_o4a_glitch_fpr": 0.0,
+      "real_o4a_glitch_counts": "0/30",
+      "combined_real_negative_fpr": 0.0,
+      "combined_real_negative_counts": "0/37",
+      "blind_o4a_zerolag_ge_7p5_fpr": 0.0,
+      "blind_o4a_zerolag_ge_7p5_counts": "0/37"
+    },
+    "gap_metrics": {
+      "tpr_gap_blind_minus_real": -0.25,
+      "fpr_gap_real_minus_blind": 0.0
+    },
+    "scientific_caveat": "Zero false positives across both blind synthetic impostors (0/20) and real O4a negative controls (0/30 real glitches, 0/7 out-of-band real O4a BBHs, 0/37 blind zero-lag triggers), giving FPR_gap = 0.000. On positives, blind synthetic TPR is 15/20 (0.750) because the challenge intentionally probes near-threshold and asymmetric H1/L1 SNR injections (all 5 FNs occur at low single-detector SNR or TaylorF2/IMRPhenomD phase mismatch near threshold), whereas real-sky in-band recovery is 1/1 (1.000) on GW230529_181500 (SNR=11.8, L1-only). Because only one confirmed lower-mass-gap merger exists in GWTC-4.1 (and it was L1-only), real-sky H1+L1 mass-gap TPR remains statistically bounded by N=1 and calibrated via the N=600 real-O4a-noise IMRPhenomXAS <VT> injection suite."
+  },
+  "zero_leakage_sentinels": {
+    "n_checked": 17,
+    "n_passed": 17,
+    "max_param_diff": 0.0,
+    "sentinel_value": 1000000.0,
+    "targets": [
+      {
+        "target": "TRIG_001_gps1387406476",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_002_gps1387390011",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_003_gps1387266830",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_004_gps1387359788",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_005_gps1387385169",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_006_gps1387312816",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_007_gps1387339915",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_008_gps1387368680",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_009_gps1387367696",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_010_gps1387303995",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_011_gps1387437230",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_015_gps1387407556",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_018_gps1387284720",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_019_gps1387289710",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "TRIG_027_gps1387263135",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "GW230627_015337",
+        "max_param_diff": 0.0,
+        "passed": true
+      },
+      {
+        "target": "GW231224_024321",
+        "max_param_diff": 0.0,
+        "passed": true
+      }
+    ]
+  },
+  "trig_003_perturbation_reversal": {
+    "trigger_id": "TRIG_003_gps1387266830",
+    "gps": 1387266830.1597,
+    "far_per_yr": 319.322,
+    "baseline_winner": "M3_massgap_coherent",
+    "baseline_dBIC": 10.238,
+    "baseline_rho_rw": 7.78,
+    "frozen_m3_pass": false,
+    "failed_checks": [
+      "rho_net_rw_ok"
+    ],
+    "psd_8s_mean_winner": "M0_gaussian_null",
+    "psd_8s_mean_dBIC": -11.128,
+    "psd_8s_mean_rho_rw": 6.007,
+    "all_perturbations_favor_M3": false
+  },
+  "items": [
+    {
+      "id": "BLIND_00",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": true,
+      "score": 29.327,
+      "outcome": "TP",
+      "winner": "M2_incoherent_coinc",
+      "dBIC_vs_best_rival": 29.327,
+      "rho_net_rw": 11.35
+    },
+    {
+      "id": "BLIND_01",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "TaylorF2",
+      "predicted_positive": true,
+      "score": 42.78,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 42.78,
+      "rho_net_rw": 11.507
+    },
+    {
+      "id": "BLIND_02",
+      "label": 0,
+      "category": "impostor_unphysical_timeslide",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -37.727,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -5.029,
+      "rho_net_rw": 9.056
+    },
+    {
+      "id": "BLIND_03",
+      "label": 0,
+      "category": "impostor_unphysical_timeslide",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -81.637,
+      "outcome": "TN",
+      "winner": "M2_incoherent_coinc",
+      "dBIC_vs_best_rival": -33.671,
+      "rho_net_rw": 10.073
+    },
+    {
+      "id": "BLIND_04",
+      "label": 0,
+      "category": "impostor_single_detector_H1",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -57.506,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -7.726,
+      "rho_net_rw": 14.81
+    },
+    {
+      "id": "BLIND_05",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -31.857,
+      "outcome": "FN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": 6.355,
+      "rho_net_rw": 9.833
+    },
+    {
+      "id": "BLIND_06",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": true,
+      "score": 17.742,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 17.742,
+      "rho_net_rw": 14.655
+    },
+    {
+      "id": "BLIND_07",
+      "label": 0,
+      "category": "impostor_heavy_out_of_band_bbh",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -275.417,
+      "outcome": "TN",
+      "winner": "M4_heavy_bbh",
+      "dBIC_vs_best_rival": -242.841,
+      "rho_net_rw": 6.652
+    },
+    {
+      "id": "BLIND_08",
+      "label": 0,
+      "category": "impostor_real_o4a_glitch_scattered_light",
+      "generator": "real_o4a_glitch",
+      "predicted_positive": false,
+      "score": -839017.6847,
+      "outcome": "TN",
+      "winner": "M4_heavy_bbh",
+      "dBIC_vs_best_rival": -829297.638,
+      "rho_net_rw": 3.892
+    },
+    {
+      "id": "BLIND_09",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "TaylorF2",
+      "predicted_positive": true,
+      "score": 32.413,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 32.413,
+      "rho_net_rw": 10.958
+    },
+    {
+      "id": "BLIND_10",
+      "label": 0,
+      "category": "impostor_real_o4a_glitch_blip",
+      "generator": "real_o4a_glitch",
+      "predicted_positive": false,
+      "score": -20816.7542,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -9364.355,
+      "rho_net_rw": 4.484
+    },
+    {
+      "id": "BLIND_11",
+      "label": 0,
+      "category": "impostor_heavy_out_of_band_bbh",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -141.892,
+      "outcome": "TN",
+      "winner": "M4_heavy_bbh",
+      "dBIC_vs_best_rival": -122.172,
+      "rho_net_rw": 7.152
+    },
+    {
+      "id": "BLIND_12",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": true,
+      "score": 35.063,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 35.063,
+      "rho_net_rw": 15.451
+    },
+    {
+      "id": "BLIND_13",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -43.558,
+      "outcome": "FN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -9.784,
+      "rho_net_rw": 6.724
+    },
+    {
+      "id": "BLIND_14",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "TaylorF2",
+      "predicted_positive": true,
+      "score": 34.985,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 34.985,
+      "rho_net_rw": 17.341
+    },
+    {
+      "id": "BLIND_15",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": true,
+      "score": 34.068,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 34.068,
+      "rho_net_rw": 10.918
+    },
+    {
+      "id": "BLIND_16",
+      "label": 0,
+      "category": "impostor_real_o4a_glitch_blip",
+      "generator": "real_o4a_glitch",
+      "predicted_positive": false,
+      "score": -5960.5348,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -2118.351,
+      "rho_net_rw": 3.981
+    },
+    {
+      "id": "BLIND_17",
+      "label": 0,
+      "category": "impostor_real_o4a_glitch_whistle_chirplike",
+      "generator": "real_o4a_glitch",
+      "predicted_positive": false,
+      "score": -93734.1149,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -91744.579,
+      "rho_net_rw": 3.688
+    },
+    {
+      "id": "BLIND_18",
+      "label": 0,
+      "category": "impostor_real_o4a_glitch_whistle_chirplike",
+      "generator": "real_o4a_glitch",
+      "predicted_positive": false,
+      "score": -615.3726,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -434.444,
+      "rho_net_rw": 4.461
+    },
+    {
+      "id": "BLIND_19",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": 24.422,
+      "outcome": "FN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": 24.702,
+      "rho_net_rw": 14.564
+    },
+    {
+      "id": "BLIND_20",
+      "label": 0,
+      "category": "impostor_mismatched_mc_timeslide",
+      "generator": "TaylorF2",
+      "predicted_positive": false,
+      "score": -51.089,
+      "outcome": "TN",
+      "winner": "M2_incoherent_coinc",
+      "dBIC_vs_best_rival": -30.163,
+      "rho_net_rw": 10.253
+    },
+    {
+      "id": "BLIND_21",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": true,
+      "score": 27.156,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 27.156,
+      "rho_net_rw": 12.741
+    },
+    {
+      "id": "BLIND_22",
+      "label": 0,
+      "category": "impostor_single_detector_L1",
+      "generator": "TaylorF2",
+      "predicted_positive": false,
+      "score": -77.522,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -10.72,
+      "rho_net_rw": 11.748
+    },
+    {
+      "id": "BLIND_23",
+      "label": 0,
+      "category": "impostor_unphysical_timeslide",
+      "generator": "TaylorF2",
+      "predicted_positive": false,
+      "score": -62.247,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -9.369,
+      "rho_net_rw": 11.169
+    },
+    {
+      "id": "BLIND_24",
+      "label": 0,
+      "category": "impostor_single_detector_H1",
+      "generator": "TaylorF2",
+      "predicted_positive": false,
+      "score": -72.163,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -10.225,
+      "rho_net_rw": 12.972
+    },
+    {
+      "id": "BLIND_25",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "TaylorF2",
+      "predicted_positive": false,
+      "score": -20.811,
+      "outcome": "FN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -0.113,
+      "rho_net_rw": 9.38
+    },
+    {
+      "id": "BLIND_26",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "TaylorF2",
+      "predicted_positive": true,
+      "score": 31.419,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 31.419,
+      "rho_net_rw": 13.786
+    },
+    {
+      "id": "BLIND_27",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": true,
+      "score": 34.643,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 34.643,
+      "rho_net_rw": 15.212
+    },
+    {
+      "id": "BLIND_28",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -58.439,
+      "outcome": "FN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -11.729,
+      "rho_net_rw": 6.689
+    },
+    {
+      "id": "BLIND_29",
+      "label": 0,
+      "category": "impostor_real_o4a_glitch_scattered_light",
+      "generator": "real_o4a_glitch",
+      "predicted_positive": false,
+      "score": -40.004,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -8.08,
+      "rho_net_rw": 7.304
+    },
+    {
+      "id": "BLIND_30",
+      "label": 0,
+      "category": "impostor_mismatched_mc_timeslide",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -52.848,
+      "outcome": "TN",
+      "winner": "M2_incoherent_coinc",
+      "dBIC_vs_best_rival": -20.828,
+      "rho_net_rw": 9.563
+    },
+    {
+      "id": "BLIND_31",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": true,
+      "score": 39.325,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 39.325,
+      "rho_net_rw": 11.074
+    },
+    {
+      "id": "BLIND_32",
+      "label": 0,
+      "category": "impostor_real_o4a_glitch_blip",
+      "generator": "real_o4a_glitch",
+      "predicted_positive": false,
+      "score": -14199.3545,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -13899.309,
+      "rho_net_rw": 3.925
+    },
+    {
+      "id": "BLIND_33",
+      "label": 0,
+      "category": "impostor_heavy_out_of_band_bbh",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -279.6011,
+      "outcome": "TN",
+      "winner": "M4_heavy_bbh",
+      "dBIC_vs_best_rival": -231.72,
+      "rho_net_rw": 6.591
+    },
+    {
+      "id": "BLIND_34",
+      "label": 0,
+      "category": "impostor_heavy_out_of_band_bbh",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -78.305,
+      "outcome": "TN",
+      "winner": "M4_heavy_bbh",
+      "dBIC_vs_best_rival": -51.243,
+      "rho_net_rw": 6.064
+    },
+    {
+      "id": "BLIND_35",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "TaylorF2",
+      "predicted_positive": true,
+      "score": 30.373,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 30.373,
+      "rho_net_rw": 14.329
+    },
+    {
+      "id": "BLIND_36",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "TaylorF2",
+      "predicted_positive": true,
+      "score": 34.941,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 34.941,
+      "rho_net_rw": 13.68
+    },
+    {
+      "id": "BLIND_37",
+      "label": 0,
+      "category": "impostor_single_detector_L1",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": false,
+      "score": -73.228,
+      "outcome": "TN",
+      "winner": "M1_glitch_burst",
+      "dBIC_vs_best_rival": -10.51,
+      "rho_net_rw": 10.047
+    },
+    {
+      "id": "BLIND_38",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "TaylorF2",
+      "predicted_positive": true,
+      "score": 34.541,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 34.541,
+      "rho_net_rw": 16.643
+    },
+    {
+      "id": "BLIND_39",
+      "label": 1,
+      "category": "positive_massgap_coherent",
+      "generator": "IMRPhenomXAS",
+      "predicted_positive": true,
+      "score": 29.576,
+      "outcome": "TP",
+      "winner": "M3_massgap_coherent",
+      "dBIC_vs_best_rival": 29.576,
+      "rho_net_rw": 15.573
+    }
+  ]
+}

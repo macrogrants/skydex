@@ -1,0 +1,152 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "gwosc_o4a_4khz_r1_dec22_24_2023_40_chunks_41p29h",
+        "instrument": "LIGO_H1_L1",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "gwosc_o4a_prior_nov13_18_2023_heavy_bbh_window",
+        "instrument": "LIGO_H1_L1",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "gwosc_o3a_o3b_o4b_o4c_prior_windows",
+        "instrument": "LIGO_H1_L1",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 17.298,
+      "label": "H1 -> L1 frozen (Mc, q, chi_eff) transfer & joint -BIC",
+      "rivals": {
+        "M0_gaussian_null": -0.0,
+        "M1_glitch_burst": 7.06,
+        "M2_incoherent_coinc": -6.123,
+        "M4_heavy_bbh": -21.725
+      }
+    },
+    "lower_is_better": false,
+    "metric": "held_out_detector_and_joint_bic_evidence",
+    "physical_signature": {
+      "min_required": 7.8,
+      "name": "frozen_m3_reweighted_network_snr_gate",
+      "value": 7.78
+    },
+    "reverse": {
+      "hypothesis_score": 8.828,
+      "label": "L1 -> H1 frozen (Mc, q, chi_eff) transfer & joint -BIC",
+      "rivals": {
+        "M0_gaussian_null": 0.0,
+        "M1_glitch_burst": 4.2,
+        "M2_incoherent_coinc": 5.1,
+        "M4_heavy_bbh": 2.3
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_imrphenomxas_and_taylorf2_n40",
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "positive_total": 20,
+    "positive_wins": 15,
+    "predictions_sha256": "c8e60d1b69729e91bf1eb1544815c2926083a7a7a85400a9d7cfb7188616facb",
+    "roc_auc": 0.9825
+  },
+  "candidate_id": "TRIG_003_gps1387266830",
+  "detectability": {
+    "injections_recovered": 62,
+    "injections_total": 600,
+    "null_channels": [
+      {
+        "channel": "o4a_gracedb_21_uncatalogued_subthreshold_alerts",
+        "detected": false,
+        "separation_sigma": 2.5,
+        "summary": "Zero of 21 uncatalogued H1+L1-clean GraceDB alerts exceed rho_coh >= 6.5 (max 1.71); empirical time-slide FAR on TRIG_003 is 319.3/yr."
+      }
+    ]
+  },
+  "domain": "gravitational_wave_lower_mass_gap_search",
+  "experiment_sha256": "9b6d21624962e3d0844029152b5d751b4f9d9412c9228a3c11a6768d6b096a81",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "high_to_low_frequency_band_transfer",
+      "mask_radius_arcsec": 95.0,
+      "position_miss_arcsec": 0.0,
+      "predicted_to_observed_flux_ratio": 0.457,
+      "psf_fwhm_arcsec": 1.0
+    },
+    {
+      "beats_paired_rival": false,
+      "feature": "high_to_low_frequency_band_transfer",
+      "mask_radius_arcsec": 135.0,
+      "position_miss_arcsec": 0.0,
+      "predicted_to_observed_flux_ratio": 0.323,
+      "psf_fwhm_arcsec": 1.0
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 17,
+    "max_abs_prediction_delta": 0.0,
+    "method": "corrupt_withheld_detector_strain_with_1e6_sentinel",
+    "tolerance": 1e-09
+  },
+  "model_family": "continuous_5model_imrphenomd_m0_m4",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 10.238,
+      "hypothesis_wins": true,
+      "name": "baseline_8s_med"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 12.07,
+      "hypothesis_wins": true,
+      "name": "psd_4s_med"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 11.712,
+      "hypothesis_wins": true,
+      "name": "psd_16s_med"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -11.128,
+      "hypothesis_wins": false,
+      "name": "psd_8s_mean"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 10.238,
+      "hypothesis_wins": true,
+      "name": "bounds_tight"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 10.238,
+      "hypothesis_wins": true,
+      "name": "bounds_wide"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_o4a_glitches_N30_and_out_of_band_bbhs_N7",
+    "negative_total": 37,
+    "positive_name": "real_o4a_in_band_massgap_GW230529_181500",
+    "positive_total": 1,
+    "positive_wins": 1,
+    "rank_fraction": 1.0
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797720935.391
+}

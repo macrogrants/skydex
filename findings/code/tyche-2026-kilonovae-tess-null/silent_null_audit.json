@@ -1,0 +1,65 @@
+{
+  "standard": "arXiv:2612.27051 Silent-NULL & Pipeline-Integrity Audit",
+  "audit_date_utc": "2026-12-20",
+  "findings": [
+    {
+      "id": "SN-01",
+      "category": "Catalog Silent-NULL (HECATE AGNh)",
+      "severity": "HIGH",
+      "quantified_impact": "1609/2015 (79.9%) filtered HECATE galaxies and 1569/1980 (79.2%) swept galaxy-sectors have AGNh='?' (unknown).",
+      "concrete_examples": [
+        "NGC 3516 (Sy1 AGN, AGNh='?')",
+        "NGC 3783 (Sy1 AGN, AGNh='?')",
+        "NGC 2974 (Sy2 AGN, AGNh='?')"
+      ],
+      "mitigation": "Never treat HECATE AGNh!='Y' as AGN-free. All surviving and borderline triggers are cross-checked against live SIMBAD TAP and ALeRCE ZTF."
+    },
+    {
+      "id": "SN-02",
+      "category": "Silent Status-String Mismatch (Caught & Fixed)",
+      "severity": "HIGH",
+      "quantified_impact": "Hunt #2 originally checked status=='SURVIVOR_FOR_7GATE' while analyze_tpf_cube() emitted 'PASS_PIPELINE', masking 3 triggers (NGC3516_S0041, NGC3783_S0090, NGC6869_S0041) in the initial summary counter.",
+      "mitigation": "Fixed in Hunt #3 (catching NGC3166_S0035 immediately) and retroactively audited all 4 PASS_PIPELINE triggers across Hunts #1-#3; all 4 are deterministically refuted as TESS sector-start/pre-gap systematics (and/or known Sy1 AGNs)."
+    },
+    {
+      "id": "SN-03",
+      "category": "On-Chip / Dark-Strip Guard (Referee-Mandated Purge)",
+      "severity": "HIGH",
+      "quantified_impact": "126 off-chip/edge-strip rows (including 125 floored at sigma_local=1.0 e-/s -> T_5sigma=18.69 mag and 1 partial edge strip NGC1407_S0107), 2 dead cubes in raw_cal25 (NGC1350_S0097, NGC5101_S0010), and 2 special-pointing Sector 1751 rows (NGC3226/NGC3227) were detected and purged.",
+      "mitigation": "Enforced center 3x3 median >= 10 e-/s, 5x5 zero/NaN fraction < 0.05, and mad_targ >= 0.25 e-/s in analyze_tpf_cube(); re-ran 400-injection calibration on 25 verified on-chip cubes (eliminating phantom recoveries at T=17.5-18.0 mag)."
+    },
+    {
+      "id": "SN-04",
+      "category": "External Archive Mirror Outage (SIMBAD CDS 404)",
+      "severity": "MEDIUM",
+      "quantified_impact": "Strasbourg CDS SIMBAD TAP returned HTTP 404 HTML during initial vetting pass.",
+      "mitigation": "Switched to Harvard CfA SIMBAD TAP mirror (simbad.cfa.harvard.edu) and explicitly distinguished empty responses from zero-match verdicts."
+    },
+    {
+      "id": "SN-05",
+      "category": "Prior-Art Overlap Disclosure (6 Merged Skydex Entries)",
+      "severity": "MEDIUM",
+      "quantified_impact": "174/384 (45.3%) unique galaxies overlap with the 6 existing merged kilonovae-in-tess Skydex entries; 210 galaxies (1,020 galaxy-sectors) are strictly net-new.",
+      "mitigation": "Explicitly cited all 6 prior Skydex entries and reported exact overlap and net-new counts in known_check, Introduction, and Discussion."
+    },
+    {
+      "id": "SN-06",
+      "category": "Anti-Echo-Chamber Rule (LLM vs. Deterministic Physics)",
+      "severity": "MEDIUM",
+      "quantified_impact": "Independent LLM vetting (tyche-astro-v4.9) disagreed with deterministic sector-boundary flags on 1-2 edge triggers across passes.",
+      "mitigation": "Deterministic physical gates (dt_from_sector_start=0.000 d, multi-galaxy same-sector BTJD coincidence <=0.1 d, SIMBAD Sy1/Sy2) strictly govern all verdicts; AI agreement is never treated as independent scientific confirmation."
+    }
+  ],
+  "summary_totals": {
+    "clean_onchip_galaxy_sectors": 1980,
+    "unique_galaxies": 384,
+    "prior_skydex_overlap_galaxies": 174,
+    "net_new_galaxies": 210,
+    "net_new_galaxy_sectors": 1020,
+    "purged_offchip_or_floored": 126,
+    "purged_special_sector_1751": 2,
+    "raw_triggers_audited": 23,
+    "pass_pipeline_audited": 4,
+    "surviving_real_kilonovae": 0
+  }
+}

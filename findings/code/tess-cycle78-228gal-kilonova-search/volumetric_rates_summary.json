@@ -1,0 +1,1736 @@
+{
+  "schema_version": "tess-cycle78-volumetric-rate-limits/v1",
+  "constants": {
+    "n_MWEG_mpc3": 0.0116,
+    "n_MWEG_gpc3": 11600000.0,
+    "n_MWEG_reference": "Kopparapu+2008 / Gehrels+2016 / Mo+2023",
+    "M_K_MW_used": -23.4,
+    "M_K_MW_sensitivity_note": "Kochanek+2001 / Mo+2023 fiducial M_K,MW = -23.40. Adopting M_K* = -23.55 rescales E_eff by 0.8710 and R_KN upper limits by 1.1482x.",
+    "mk2355_rate_multiplier": 1.1482,
+    "poisson_90cl_numerator": 2.3026,
+    "poisson_95cl_numerator": 2.9957,
+    "n_detections_vetted": 0
+  },
+  "survey_exposure_summary": {
+    "n_onchip_galaxy_sectors": 272,
+    "n_unique_galaxies": 228,
+    "n_sectors_covered": 23,
+    "sector_range": [
+      87,
+      109
+    ],
+    "raw_mweg_yr_clean2h": 75.3468,
+    "raw_mweg_yr_clean4h": 76.427,
+    "raw_mweg_yr_stored_sum": 75.3468,
+    "total_clean_galaxy_sector_years": 17.7928,
+    "survey_depth_5sig_4h_quantiles": {
+      "p10": 14.975,
+      "p25": 15.784,
+      "median": 16.468,
+      "p75": 17.12,
+      "p90": 17.521
+    },
+    "efficiency_grid_48hosts_depth_quantiles": {
+      "p10": 14.898,
+      "median": 16.42,
+      "p90": 17.392
+    }
+  },
+  "m3_conditional_efficiency_calibration": {
+    "n_representative_real_pixel_cubes": 180,
+    "p_m3_given_stage1_overall": 0.6154,
+    "by_morphology": {
+      "blue_fast": 0.5,
+      "fiducial_17gfo": 0.6667,
+      "red_equatorial": 0.6667
+    }
+  },
+  "geometric_shell_crosscheck": [
+    {
+      "shell": "15-40 Mpc",
+      "v_shell_mpc3": 253945.4,
+      "expected_allsky_mweg": 2945.8,
+      "monitored_unique_galaxies": 52,
+      "monitored_galaxy_sectors": 74,
+      "monitored_mweg": 64.86,
+      "sky_luminosity_fraction_monitored": 0.02202,
+      "raw_mweg_yr": 6.0775,
+      "median_depth_5sig_4h": 16.624
+    },
+    {
+      "shell": "40-50 Mpc",
+      "v_shell_mpc3": 255516.2,
+      "expected_allsky_mweg": 2964.0,
+      "monitored_unique_galaxies": 17,
+      "monitored_galaxy_sectors": 20,
+      "monitored_mweg": 29.55,
+      "sky_luminosity_fraction_monitored": 0.00997,
+      "raw_mweg_yr": 2.4329,
+      "median_depth_5sig_4h": 16.797
+    },
+    {
+      "shell": "50-70 Mpc",
+      "v_shell_mpc3": 913156.3,
+      "expected_allsky_mweg": 10592.6,
+      "monitored_unique_galaxies": 50,
+      "monitored_galaxy_sectors": 56,
+      "monitored_mweg": 183.03,
+      "sky_luminosity_fraction_monitored": 0.01728,
+      "raw_mweg_yr": 14.3167,
+      "median_depth_5sig_4h": 16.494
+    },
+    {
+      "shell": "70-100 Mpc",
+      "v_shell_mpc3": 2752035.2,
+      "expected_allsky_mweg": 31923.6,
+      "monitored_unique_galaxies": 69,
+      "monitored_galaxy_sectors": 82,
+      "monitored_mweg": 423.99,
+      "sky_luminosity_fraction_monitored": 0.01328,
+      "raw_mweg_yr": 35.48,
+      "median_depth_5sig_4h": 16.12
+    },
+    {
+      "shell": "100-120 Mpc",
+      "v_shell_mpc3": 3049439.3,
+      "expected_allsky_mweg": 35373.5,
+      "monitored_unique_galaxies": 40,
+      "monitored_galaxy_sectors": 40,
+      "monitored_mweg": 283.14,
+      "sky_luminosity_fraction_monitored": 0.008,
+      "raw_mweg_yr": 17.0398,
+      "median_depth_5sig_4h": 16.584
+    }
+  ],
+  "headline_benchmarks": {
+    "fiducial_at2017gfo_M-16.0_depth_M3": {
+      "eff_mweg_yr": 2.2192,
+      "weighted_efficiency": 0.02945,
+      "v_eff_gpc3_yr": 1.913144e-07,
+      "r90_mweg_yr": 1.0376,
+      "r95_mweg_yr": 1.3499,
+      "r90_gpc3_yr": 12035605.3,
+      "r95_gpc3_yr": 15658683.6
+    },
+    "fiducial_at2017gfo_M-16.0_dist_M3": {
+      "eff_mweg_yr": 1.7884,
+      "weighted_efficiency": 0.02374,
+      "v_eff_gpc3_yr": 1.54176e-07,
+      "r90_mweg_yr": 1.2875,
+      "r95_mweg_yr": 1.6751,
+      "r90_gpc3_yr": 14934786.8,
+      "r95_gpc3_yr": 19430605.7
+    },
+    "fiducial_at2017gfo_M-16.5_depth_M3": {
+      "eff_mweg_yr": 3.587,
+      "weighted_efficiency": 0.04761,
+      "v_eff_gpc3_yr": 3.092208e-07,
+      "r90_mweg_yr": 0.6419,
+      "r95_mweg_yr": 0.8352,
+      "r90_gpc3_yr": 7446410.4,
+      "r95_gpc3_yr": 9688003.3
+    },
+    "blue_fast_M-16.0_depth_M3": {
+      "eff_mweg_yr": 1.9878,
+      "weighted_efficiency": 0.02638,
+      "v_eff_gpc3_yr": 1.713662e-07,
+      "r90_mweg_yr": 1.1583,
+      "r95_mweg_yr": 1.507,
+      "r90_gpc3_yr": 13436632.4,
+      "r95_gpc3_yr": 17481461.8
+    },
+    "red_equatorial_M-16.0_depth_M3": {
+      "eff_mweg_yr": 1.6016,
+      "weighted_efficiency": 0.02126,
+      "v_eff_gpc3_yr": 1.38068e-07,
+      "r90_mweg_yr": 1.4377,
+      "r95_mweg_yr": 1.8705,
+      "r90_gpc3_yr": 16677182.9,
+      "r95_gpc3_yr": 21697515.2
+    },
+    "fiducial_M-16.0_core_15_50_fraction_of_veff": 0.8411,
+    "fiducial_M-16.0_outer_50_120_fraction_of_veff": 0.1589
+  },
+  "rate_upper_limits_grid": [
+    {
+      "morphology": "blue_fast",
+      "m_abs_peak": -14.5,
+      "p_m3_given_stage1": 0.5,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 0.4203,
+        "weighted_efficiency": 0.00558,
+        "v_eff_gpc3_yr": 3.623059e-08,
+        "r90_mweg_yr": 5.4788,
+        "r95_mweg_yr": 7.128,
+        "r90_gpc3_yr": 63553622.7,
+        "r95_gpc3_yr": 82685169.5
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 0.8405,
+        "weighted_efficiency": 0.01116,
+        "v_eff_gpc3_yr": 7.246118e-08,
+        "r90_mweg_yr": 2.7394,
+        "r95_mweg_yr": 3.564,
+        "r90_gpc3_yr": 31776811.4,
+        "r95_gpc3_yr": 41342584.7
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 0.3244,
+        "weighted_efficiency": 0.00431,
+        "v_eff_gpc3_yr": 2.796814e-08,
+        "r90_mweg_yr": 7.0973,
+        "r95_mweg_yr": 9.2338,
+        "r90_gpc3_yr": 82328854.5,
+        "r95_gpc3_yr": 107112309.2
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 0.6489,
+        "weighted_efficiency": 0.00861,
+        "v_eff_gpc3_yr": 5.593628e-08,
+        "r90_mweg_yr": 3.5487,
+        "r95_mweg_yr": 4.6169,
+        "r90_gpc3_yr": 41164427.2,
+        "r95_gpc3_yr": 53556154.6
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 0.35,
+        "r90_per_galaxy_yr": 6.5781,
+        "r95_per_galaxy_yr": 8.5584
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 0.6735,
+          "eff_m3_mweg_yr": 0.3368,
+          "weighted_eff_m3": 0.05541,
+          "fraction_of_total_v_eff": 0.8013
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.045,
+          "eff_m3_mweg_yr": 0.0225,
+          "weighted_eff_m3": 0.00925,
+          "fraction_of_total_v_eff": 0.0536
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 0.7186,
+          "eff_m3_mweg_yr": 0.3593,
+          "weighted_eff_m3": 0.04222,
+          "fraction_of_total_v_eff": 0.8549
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.0447,
+          "eff_m3_mweg_yr": 0.0223,
+          "weighted_eff_m3": 0.00156,
+          "fraction_of_total_v_eff": 0.0531
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.063,
+          "eff_m3_mweg_yr": 0.0315,
+          "weighted_eff_m3": 0.00089,
+          "fraction_of_total_v_eff": 0.0749
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.0144,
+          "eff_m3_mweg_yr": 0.0072,
+          "weighted_eff_m3": 0.00042,
+          "fraction_of_total_v_eff": 0.0171
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 0.122,
+          "eff_m3_mweg_yr": 0.061,
+          "weighted_eff_m3": 0.00091,
+          "fraction_of_total_v_eff": 0.1451
+        }
+      }
+    },
+    {
+      "morphology": "blue_fast",
+      "m_abs_peak": -15.0,
+      "p_m3_given_stage1": 0.5,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 0.7378,
+        "weighted_efficiency": 0.00979,
+        "v_eff_gpc3_yr": 6.360288e-08,
+        "r90_mweg_yr": 3.1209,
+        "r95_mweg_yr": 4.0604,
+        "r90_gpc3_yr": 36202529.5,
+        "r95_gpc3_yr": 47100576.8
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 1.4756,
+        "weighted_efficiency": 0.01958,
+        "v_eff_gpc3_yr": 1.272058e-07,
+        "r90_mweg_yr": 1.5605,
+        "r95_mweg_yr": 2.0302,
+        "r90_gpc3_yr": 18101264.7,
+        "r95_gpc3_yr": 23550288.4
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 0.878,
+        "weighted_efficiency": 0.01165,
+        "v_eff_gpc3_yr": 7.569092e-08,
+        "r90_mweg_yr": 2.6225,
+        "r95_mweg_yr": 3.4119,
+        "r90_gpc3_yr": 30420888.2,
+        "r95_gpc3_yr": 39578488.0
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 1.756,
+        "weighted_efficiency": 0.02331,
+        "v_eff_gpc3_yr": 1.513818e-07,
+        "r90_mweg_yr": 1.3112,
+        "r95_mweg_yr": 1.706,
+        "r90_gpc3_yr": 15210444.1,
+        "r95_gpc3_yr": 19789244.0
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 0.5642,
+        "r90_per_galaxy_yr": 4.0809,
+        "r95_per_galaxy_yr": 5.3094
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 1.1077,
+          "eff_m3_mweg_yr": 0.5539,
+          "weighted_eff_m3": 0.09113,
+          "fraction_of_total_v_eff": 0.7507
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.0921,
+          "eff_m3_mweg_yr": 0.046,
+          "weighted_eff_m3": 0.01892,
+          "fraction_of_total_v_eff": 0.0624
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 1.1998,
+          "eff_m3_mweg_yr": 0.5999,
+          "weighted_eff_m3": 0.07049,
+          "fraction_of_total_v_eff": 0.8131
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.0949,
+          "eff_m3_mweg_yr": 0.0475,
+          "weighted_eff_m3": 0.00331,
+          "fraction_of_total_v_eff": 0.0643
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.1474,
+          "eff_m3_mweg_yr": 0.0737,
+          "weighted_eff_m3": 0.00208,
+          "fraction_of_total_v_eff": 0.0999
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.0335,
+          "eff_m3_mweg_yr": 0.0167,
+          "weighted_eff_m3": 0.00098,
+          "fraction_of_total_v_eff": 0.0227
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 0.2758,
+          "eff_m3_mweg_yr": 0.1379,
+          "weighted_eff_m3": 0.00206,
+          "fraction_of_total_v_eff": 0.1869
+        }
+      }
+    },
+    {
+      "morphology": "blue_fast",
+      "m_abs_peak": -15.5,
+      "p_m3_given_stage1": 0.5,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 1.2346,
+        "weighted_efficiency": 0.01639,
+        "v_eff_gpc3_yr": 1.0643e-07,
+        "r90_mweg_yr": 1.8651,
+        "r95_mweg_yr": 2.4265,
+        "r90_gpc3_yr": 21634744.1,
+        "r95_gpc3_yr": 28147451.1
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 2.4692,
+        "weighted_efficiency": 0.03277,
+        "v_eff_gpc3_yr": 2.128599e-07,
+        "r90_mweg_yr": 0.9325,
+        "r95_mweg_yr": 1.2133,
+        "r90_gpc3_yr": 10817372.1,
+        "r95_gpc3_yr": 14073725.5
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 1.3158,
+        "weighted_efficiency": 0.01746,
+        "v_eff_gpc3_yr": 1.134289e-07,
+        "r90_mweg_yr": 1.75,
+        "r95_mweg_yr": 2.2768,
+        "r90_gpc3_yr": 20299806.2,
+        "r95_gpc3_yr": 26410656.8
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 2.6316,
+        "weighted_efficiency": 0.03493,
+        "v_eff_gpc3_yr": 2.268578e-07,
+        "r90_mweg_yr": 0.875,
+        "r95_mweg_yr": 1.1384,
+        "r90_gpc3_yr": 10149903.1,
+        "r95_gpc3_yr": 13205328.4
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 0.8636,
+        "r90_per_galaxy_yr": 2.6662,
+        "r95_per_galaxy_yr": 3.4689
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 1.698,
+          "eff_m3_mweg_yr": 0.849,
+          "weighted_eff_m3": 0.13969,
+          "fraction_of_total_v_eff": 0.6877
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.1816,
+          "eff_m3_mweg_yr": 0.0908,
+          "weighted_eff_m3": 0.03732,
+          "fraction_of_total_v_eff": 0.0735
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 1.8796,
+          "eff_m3_mweg_yr": 0.9398,
+          "weighted_eff_m3": 0.11043,
+          "fraction_of_total_v_eff": 0.7612
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.2008,
+          "eff_m3_mweg_yr": 0.1004,
+          "weighted_eff_m3": 0.00701,
+          "fraction_of_total_v_eff": 0.0813
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.3137,
+          "eff_m3_mweg_yr": 0.1569,
+          "weighted_eff_m3": 0.00442,
+          "fraction_of_total_v_eff": 0.1271
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.0751,
+          "eff_m3_mweg_yr": 0.0375,
+          "weighted_eff_m3": 0.0022,
+          "fraction_of_total_v_eff": 0.0304
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 0.5896,
+          "eff_m3_mweg_yr": 0.2948,
+          "weighted_eff_m3": 0.00441,
+          "fraction_of_total_v_eff": 0.2388
+        }
+      }
+    },
+    {
+      "morphology": "blue_fast",
+      "m_abs_peak": -16.0,
+      "p_m3_given_stage1": 0.5,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 1.9878,
+        "weighted_efficiency": 0.02638,
+        "v_eff_gpc3_yr": 1.713662e-07,
+        "r90_mweg_yr": 1.1583,
+        "r95_mweg_yr": 1.507,
+        "r90_gpc3_yr": 13436632.4,
+        "r95_gpc3_yr": 17481461.8
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 3.9757,
+        "weighted_efficiency": 0.05277,
+        "v_eff_gpc3_yr": 3.427325e-07,
+        "r90_mweg_yr": 0.5792,
+        "r95_mweg_yr": 0.7535,
+        "r90_gpc3_yr": 6718316.2,
+        "r95_gpc3_yr": 8740730.9
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 2.6316,
+        "weighted_efficiency": 0.03493,
+        "v_eff_gpc3_yr": 2.268589e-07,
+        "r90_mweg_yr": 0.875,
+        "r95_mweg_yr": 1.1384,
+        "r90_gpc3_yr": 10149854.0,
+        "r95_gpc3_yr": 13205264.5
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 5.2631,
+        "weighted_efficiency": 0.06985,
+        "v_eff_gpc3_yr": 4.537179e-07,
+        "r90_mweg_yr": 0.4375,
+        "r95_mweg_yr": 0.5692,
+        "r90_gpc3_yr": 5074927.0,
+        "r95_gpc3_yr": 6602632.2
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 1.2544,
+        "r90_per_galaxy_yr": 1.8356,
+        "r95_per_galaxy_yr": 2.3881
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 2.4174,
+          "eff_m3_mweg_yr": 1.2087,
+          "weighted_eff_m3": 0.19888,
+          "fraction_of_total_v_eff": 0.608
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.3384,
+          "eff_m3_mweg_yr": 0.1692,
+          "weighted_eff_m3": 0.06956,
+          "fraction_of_total_v_eff": 0.0851
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 2.7558,
+          "eff_m3_mweg_yr": 1.3779,
+          "weighted_eff_m3": 0.16191,
+          "fraction_of_total_v_eff": 0.6932
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.4149,
+          "eff_m3_mweg_yr": 0.2075,
+          "weighted_eff_m3": 0.01449,
+          "fraction_of_total_v_eff": 0.1044
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.6443,
+          "eff_m3_mweg_yr": 0.3221,
+          "weighted_eff_m3": 0.00908,
+          "fraction_of_total_v_eff": 0.1621
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.1606,
+          "eff_m3_mweg_yr": 0.0803,
+          "weighted_eff_m3": 0.00471,
+          "fraction_of_total_v_eff": 0.0404
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 1.2199,
+          "eff_m3_mweg_yr": 0.6099,
+          "weighted_eff_m3": 0.00913,
+          "fraction_of_total_v_eff": 0.3068
+        }
+      }
+    },
+    {
+      "morphology": "blue_fast",
+      "m_abs_peak": -16.5,
+      "p_m3_given_stage1": 0.5,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 3.1216,
+        "weighted_efficiency": 0.04143,
+        "v_eff_gpc3_yr": 2.691053e-07,
+        "r90_mweg_yr": 0.7376,
+        "r95_mweg_yr": 0.9597,
+        "r90_gpc3_yr": 8556447.5,
+        "r95_gpc3_yr": 11132194.9
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 6.2432,
+        "weighted_efficiency": 0.08286,
+        "v_eff_gpc3_yr": 5.382105e-07,
+        "r90_mweg_yr": 0.3688,
+        "r95_mweg_yr": 0.4798,
+        "r90_gpc3_yr": 4278223.7,
+        "r95_gpc3_yr": 5566097.4
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 2.0349,
+        "weighted_efficiency": 0.02701,
+        "v_eff_gpc3_yr": 1.754239e-07,
+        "r90_mweg_yr": 1.1315,
+        "r95_mweg_yr": 1.4722,
+        "r90_gpc3_yr": 13125832.4,
+        "r95_gpc3_yr": 17077101.6
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 4.0698,
+        "weighted_efficiency": 0.05401,
+        "v_eff_gpc3_yr": 3.508479e-07,
+        "r90_mweg_yr": 0.5658,
+        "r95_mweg_yr": 0.7361,
+        "r90_gpc3_yr": 6562916.2,
+        "r95_gpc3_yr": 8538550.8
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 1.7459,
+        "r90_per_galaxy_yr": 1.3188,
+        "r95_per_galaxy_yr": 1.7158
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 3.2065,
+          "eff_m3_mweg_yr": 1.6033,
+          "weighted_eff_m3": 0.2638,
+          "fraction_of_total_v_eff": 0.5136
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.5813,
+          "eff_m3_mweg_yr": 0.2907,
+          "weighted_eff_m3": 0.11947,
+          "fraction_of_total_v_eff": 0.0931
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 3.7879,
+          "eff_m3_mweg_yr": 1.8939,
+          "weighted_eff_m3": 0.22254,
+          "fraction_of_total_v_eff": 0.6067
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.8337,
+          "eff_m3_mweg_yr": 0.4168,
+          "weighted_eff_m3": 0.02912,
+          "fraction_of_total_v_eff": 0.1335
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 1.2876,
+          "eff_m3_mweg_yr": 0.6438,
+          "weighted_eff_m3": 0.01815,
+          "fraction_of_total_v_eff": 0.2062
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.3341,
+          "eff_m3_mweg_yr": 0.167,
+          "weighted_eff_m3": 0.0098,
+          "fraction_of_total_v_eff": 0.0535
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 2.4554,
+          "eff_m3_mweg_yr": 1.2277,
+          "weighted_eff_m3": 0.01837,
+          "fraction_of_total_v_eff": 0.3933
+        }
+      }
+    },
+    {
+      "morphology": "fiducial_17gfo",
+      "m_abs_peak": -14.5,
+      "p_m3_given_stage1": 0.6667,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 0.4008,
+        "weighted_efficiency": 0.00532,
+        "v_eff_gpc3_yr": 3.454772e-08,
+        "r90_mweg_yr": 5.7456,
+        "r95_mweg_yr": 7.4752,
+        "r90_gpc3_yr": 66649402.4,
+        "r95_gpc3_yr": 86712871.8
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 0.6011,
+        "weighted_efficiency": 0.00798,
+        "v_eff_gpc3_yr": 5.181899e-08,
+        "r90_mweg_yr": 3.8306,
+        "r95_mweg_yr": 4.9837,
+        "r90_gpc3_yr": 44435156.6,
+        "r95_gpc3_yr": 57811471.6
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 0.2396,
+        "weighted_efficiency": 0.00318,
+        "v_eff_gpc3_yr": 2.065686e-08,
+        "r90_mweg_yr": 9.6093,
+        "r95_mweg_yr": 12.502,
+        "r90_gpc3_yr": 111468274.6,
+        "r95_gpc3_yr": 145023568.8
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 0.3594,
+        "weighted_efficiency": 0.00477,
+        "v_eff_gpc3_yr": 3.098375e-08,
+        "r90_mweg_yr": 6.4065,
+        "r95_mweg_yr": 8.3351,
+        "r90_gpc3_yr": 74315898.7,
+        "r95_gpc3_yr": 96687213.3
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 0.3892,
+        "r90_per_galaxy_yr": 5.9158,
+        "r95_per_galaxy_yr": 7.6967
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 0.5584,
+          "eff_m3_mweg_yr": 0.3723,
+          "weighted_eff_m3": 0.06126,
+          "fraction_of_total_v_eff": 0.929
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.0169,
+          "eff_m3_mweg_yr": 0.0112,
+          "weighted_eff_m3": 0.00462,
+          "fraction_of_total_v_eff": 0.0281
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 0.5753,
+          "eff_m3_mweg_yr": 0.3836,
+          "weighted_eff_m3": 0.04507,
+          "fraction_of_total_v_eff": 0.9571
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.0089,
+          "eff_m3_mweg_yr": 0.0059,
+          "weighted_eff_m3": 0.00041,
+          "fraction_of_total_v_eff": 0.0148
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.0146,
+          "eff_m3_mweg_yr": 0.0097,
+          "weighted_eff_m3": 0.00027,
+          "fraction_of_total_v_eff": 0.0242
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.0024,
+          "eff_m3_mweg_yr": 0.0016,
+          "weighted_eff_m3": 9e-05,
+          "fraction_of_total_v_eff": 0.0039
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 0.0258,
+          "eff_m3_mweg_yr": 0.0172,
+          "weighted_eff_m3": 0.00026,
+          "fraction_of_total_v_eff": 0.0429
+        }
+      }
+    },
+    {
+      "morphology": "fiducial_17gfo",
+      "m_abs_peak": -15.0,
+      "p_m3_given_stage1": 0.6667,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 0.7618,
+        "weighted_efficiency": 0.01011,
+        "v_eff_gpc3_yr": 6.567328e-08,
+        "r90_mweg_yr": 3.0225,
+        "r95_mweg_yr": 3.9324,
+        "r90_gpc3_yr": 35061217.9,
+        "r95_gpc3_yr": 45615696.2
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 1.1427,
+        "weighted_efficiency": 0.01517,
+        "v_eff_gpc3_yr": 9.850499e-08,
+        "r90_mweg_yr": 2.0151,
+        "r95_mweg_yr": 2.6217,
+        "r90_gpc3_yr": 23375314.0,
+        "r95_gpc3_yr": 30411984.7
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 0.7667,
+        "weighted_efficiency": 0.01018,
+        "v_eff_gpc3_yr": 6.609454e-08,
+        "r90_mweg_yr": 3.0033,
+        "r95_mweg_yr": 3.9073,
+        "r90_gpc3_yr": 34837751.9,
+        "r95_gpc3_yr": 45324960.2
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 1.15,
+        "weighted_efficiency": 0.01526,
+        "v_eff_gpc3_yr": 9.913685e-08,
+        "r90_mweg_yr": 2.0023,
+        "r95_mweg_yr": 2.605,
+        "r90_gpc3_yr": 23226329.2,
+        "r95_gpc3_yr": 30218151.0
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 0.6777,
+        "r90_per_galaxy_yr": 3.3975,
+        "r95_per_galaxy_yr": 4.4203
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 1.0261,
+          "eff_m3_mweg_yr": 0.6841,
+          "weighted_eff_m3": 0.11256,
+          "fraction_of_total_v_eff": 0.898
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.0452,
+          "eff_m3_mweg_yr": 0.0301,
+          "weighted_eff_m3": 0.01237,
+          "fraction_of_total_v_eff": 0.0395
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 1.0712,
+          "eff_m3_mweg_yr": 0.7142,
+          "weighted_eff_m3": 0.08392,
+          "fraction_of_total_v_eff": 0.9375
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.0245,
+          "eff_m3_mweg_yr": 0.0163,
+          "weighted_eff_m3": 0.00114,
+          "fraction_of_total_v_eff": 0.0214
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.0402,
+          "eff_m3_mweg_yr": 0.0268,
+          "weighted_eff_m3": 0.00076,
+          "fraction_of_total_v_eff": 0.0352
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.0067,
+          "eff_m3_mweg_yr": 0.0045,
+          "weighted_eff_m3": 0.00026,
+          "fraction_of_total_v_eff": 0.0059
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 0.0714,
+          "eff_m3_mweg_yr": 0.0476,
+          "weighted_eff_m3": 0.00071,
+          "fraction_of_total_v_eff": 0.0625
+        }
+      }
+    },
+    {
+      "morphology": "fiducial_17gfo",
+      "m_abs_peak": -15.5,
+      "p_m3_given_stage1": 0.6667,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 1.338,
+        "weighted_efficiency": 0.01776,
+        "v_eff_gpc3_yr": 1.153473e-07,
+        "r90_mweg_yr": 1.7209,
+        "r95_mweg_yr": 2.2389,
+        "r90_gpc3_yr": 19962199.1,
+        "r95_gpc3_yr": 25971419.9
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 2.0069,
+        "weighted_efficiency": 0.02664,
+        "v_eff_gpc3_yr": 1.730122e-07,
+        "r90_mweg_yr": 1.1473,
+        "r95_mweg_yr": 1.4927,
+        "r90_gpc3_yr": 13308798.2,
+        "r95_gpc3_yr": 17315145.6
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 1.0642,
+        "weighted_efficiency": 0.01412,
+        "v_eff_gpc3_yr": 9.174352e-08,
+        "r90_mweg_yr": 2.1636,
+        "r95_mweg_yr": 2.8149,
+        "r90_gpc3_yr": 25098067.1,
+        "r95_gpc3_yr": 32653338.2
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 1.5963,
+        "weighted_efficiency": 0.02119,
+        "v_eff_gpc3_yr": 1.376084e-07,
+        "r90_mweg_yr": 1.4425,
+        "r95_mweg_yr": 1.8767,
+        "r90_gpc3_yr": 16732881.3,
+        "r95_gpc3_yr": 21769980.6
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 1.0936,
+        "r90_per_galaxy_yr": 2.1055,
+        "r95_per_galaxy_yr": 2.7393
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 1.6956,
+          "eff_m3_mweg_yr": 1.1304,
+          "weighted_eff_m3": 0.186,
+          "fraction_of_total_v_eff": 0.8448
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.1155,
+          "eff_m3_mweg_yr": 0.077,
+          "weighted_eff_m3": 0.03165,
+          "fraction_of_total_v_eff": 0.0576
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 1.8111,
+          "eff_m3_mweg_yr": 1.2074,
+          "weighted_eff_m3": 0.14188,
+          "fraction_of_total_v_eff": 0.9024
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.0672,
+          "eff_m3_mweg_yr": 0.0448,
+          "weighted_eff_m3": 0.00313,
+          "fraction_of_total_v_eff": 0.0335
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.1101,
+          "eff_m3_mweg_yr": 0.0734,
+          "weighted_eff_m3": 0.00207,
+          "fraction_of_total_v_eff": 0.0549
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.0186,
+          "eff_m3_mweg_yr": 0.0124,
+          "weighted_eff_m3": 0.00073,
+          "fraction_of_total_v_eff": 0.0092
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 0.1959,
+          "eff_m3_mweg_yr": 0.1306,
+          "weighted_eff_m3": 0.00195,
+          "fraction_of_total_v_eff": 0.0976
+        }
+      }
+    },
+    {
+      "morphology": "fiducial_17gfo",
+      "m_abs_peak": -16.0,
+      "p_m3_given_stage1": 0.6667,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 2.2192,
+        "weighted_efficiency": 0.02945,
+        "v_eff_gpc3_yr": 1.913144e-07,
+        "r90_mweg_yr": 1.0376,
+        "r95_mweg_yr": 1.3499,
+        "r90_gpc3_yr": 12035605.3,
+        "r95_gpc3_yr": 15658683.6
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 3.3287,
+        "weighted_efficiency": 0.04418,
+        "v_eff_gpc3_yr": 2.869573e-07,
+        "r90_mweg_yr": 0.6917,
+        "r95_mweg_yr": 0.9,
+        "r90_gpc3_yr": 8024138.1,
+        "r95_gpc3_yr": 10439644.3
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 1.7884,
+        "weighted_efficiency": 0.02374,
+        "v_eff_gpc3_yr": 1.54176e-07,
+        "r90_mweg_yr": 1.2875,
+        "r95_mweg_yr": 1.6751,
+        "r90_gpc3_yr": 14934786.8,
+        "r95_gpc3_yr": 19430605.7
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 2.6825,
+        "weighted_efficiency": 0.0356,
+        "v_eff_gpc3_yr": 2.312524e-07,
+        "r90_mweg_yr": 0.8584,
+        "r95_mweg_yr": 1.1168,
+        "r90_gpc3_yr": 9957022.4,
+        "r95_gpc3_yr": 12954384.8
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 1.6345,
+        "r90_per_galaxy_yr": 1.4087,
+        "r95_per_galaxy_yr": 1.8328
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 2.5294,
+          "eff_m3_mweg_yr": 1.6864,
+          "weighted_eff_m3": 0.27748,
+          "fraction_of_total_v_eff": 0.7599
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.2703,
+          "eff_m3_mweg_yr": 0.1802,
+          "weighted_eff_m3": 0.07408,
+          "fraction_of_total_v_eff": 0.0812
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 2.7998,
+          "eff_m3_mweg_yr": 1.8666,
+          "weighted_eff_m3": 0.21933,
+          "fraction_of_total_v_eff": 0.8411
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.1825,
+          "eff_m3_mweg_yr": 0.1217,
+          "weighted_eff_m3": 0.0085,
+          "fraction_of_total_v_eff": 0.0548
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.2955,
+          "eff_m3_mweg_yr": 0.197,
+          "weighted_eff_m3": 0.00555,
+          "fraction_of_total_v_eff": 0.0888
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.051,
+          "eff_m3_mweg_yr": 0.034,
+          "weighted_eff_m3": 0.00199,
+          "fraction_of_total_v_eff": 0.0153
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 0.5289,
+          "eff_m3_mweg_yr": 0.3527,
+          "weighted_eff_m3": 0.00528,
+          "fraction_of_total_v_eff": 0.1589
+        }
+      }
+    },
+    {
+      "morphology": "fiducial_17gfo",
+      "m_abs_peak": -16.5,
+      "p_m3_given_stage1": 0.6667,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 3.587,
+        "weighted_efficiency": 0.04761,
+        "v_eff_gpc3_yr": 3.092208e-07,
+        "r90_mweg_yr": 0.6419,
+        "r95_mweg_yr": 0.8352,
+        "r90_gpc3_yr": 7446410.4,
+        "r95_gpc3_yr": 9688003.3
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 5.3802,
+        "weighted_efficiency": 0.07141,
+        "v_eff_gpc3_yr": 4.63808e-07,
+        "r90_mweg_yr": 0.428,
+        "r95_mweg_yr": 0.5568,
+        "r90_gpc3_yr": 4964521.8,
+        "r95_gpc3_yr": 6458991.8
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 4.2848,
+        "weighted_efficiency": 0.05687,
+        "v_eff_gpc3_yr": 3.69383e-07,
+        "r90_mweg_yr": 0.5374,
+        "r95_mweg_yr": 0.6991,
+        "r90_gpc3_yr": 6233598.0,
+        "r95_gpc3_yr": 8110098.0
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 6.4269,
+        "weighted_efficiency": 0.0853,
+        "v_eff_gpc3_yr": 5.540468e-07,
+        "r90_mweg_yr": 0.3583,
+        "r95_mweg_yr": 0.4661,
+        "r90_gpc3_yr": 4155939.8,
+        "r95_gpc3_yr": 5407002.3
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 2.3149,
+        "r90_per_galaxy_yr": 0.9947,
+        "r95_per_galaxy_yr": 1.2941
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 3.449,
+          "eff_m3_mweg_yr": 2.2994,
+          "weighted_eff_m3": 0.37835,
+          "fraction_of_total_v_eff": 0.641
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.5519,
+          "eff_m3_mweg_yr": 0.3679,
+          "weighted_eff_m3": 0.15123,
+          "fraction_of_total_v_eff": 0.1026
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 4.0008,
+          "eff_m3_mweg_yr": 2.6674,
+          "weighted_eff_m3": 0.31342,
+          "fraction_of_total_v_eff": 0.7436
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.4818,
+          "eff_m3_mweg_yr": 0.3212,
+          "weighted_eff_m3": 0.02244,
+          "fraction_of_total_v_eff": 0.0895
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.7592,
+          "eff_m3_mweg_yr": 0.5061,
+          "weighted_eff_m3": 0.01427,
+          "fraction_of_total_v_eff": 0.1411
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.1384,
+          "eff_m3_mweg_yr": 0.0923,
+          "weighted_eff_m3": 0.00541,
+          "fraction_of_total_v_eff": 0.0257
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 1.3793,
+          "eff_m3_mweg_yr": 0.9196,
+          "weighted_eff_m3": 0.01376,
+          "fraction_of_total_v_eff": 0.2564
+        }
+      }
+    },
+    {
+      "morphology": "red_equatorial",
+      "m_abs_peak": -14.5,
+      "p_m3_given_stage1": 0.6667,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 0.3419,
+        "weighted_efficiency": 0.00454,
+        "v_eff_gpc3_yr": 2.947477e-08,
+        "r90_mweg_yr": 6.7345,
+        "r95_mweg_yr": 8.7618,
+        "r90_gpc3_yr": 78120539.9,
+        "r95_gpc3_yr": 101637165.7
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 0.5128,
+        "weighted_efficiency": 0.00681,
+        "v_eff_gpc3_yr": 4.420995e-08,
+        "r90_mweg_yr": 4.4899,
+        "r95_mweg_yr": 5.8415,
+        "r90_gpc3_yr": 52082963.9,
+        "r95_gpc3_yr": 67761498.3
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 0.2396,
+        "weighted_efficiency": 0.00318,
+        "v_eff_gpc3_yr": 2.065686e-08,
+        "r90_mweg_yr": 9.6093,
+        "r95_mweg_yr": 12.502,
+        "r90_gpc3_yr": 111468274.6,
+        "r95_gpc3_yr": 145023568.8
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 0.3594,
+        "weighted_efficiency": 0.00477,
+        "v_eff_gpc3_yr": 3.098375e-08,
+        "r90_mweg_yr": 6.4065,
+        "r95_mweg_yr": 8.3351,
+        "r90_gpc3_yr": 74315898.7,
+        "r95_gpc3_yr": 96687213.3
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 0.2752,
+        "r90_per_galaxy_yr": 8.3678,
+        "r95_per_galaxy_yr": 10.8867
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 0.3869,
+          "eff_m3_mweg_yr": 0.2579,
+          "weighted_eff_m3": 0.04244,
+          "fraction_of_total_v_eff": 0.7544
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.0297,
+          "eff_m3_mweg_yr": 0.0198,
+          "weighted_eff_m3": 0.00813,
+          "fraction_of_total_v_eff": 0.0579
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 0.4166,
+          "eff_m3_mweg_yr": 0.2777,
+          "weighted_eff_m3": 0.03263,
+          "fraction_of_total_v_eff": 0.8123
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.0354,
+          "eff_m3_mweg_yr": 0.0236,
+          "weighted_eff_m3": 0.00165,
+          "fraction_of_total_v_eff": 0.069
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.0486,
+          "eff_m3_mweg_yr": 0.0324,
+          "weighted_eff_m3": 0.00091,
+          "fraction_of_total_v_eff": 0.0947
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.0123,
+          "eff_m3_mweg_yr": 0.0082,
+          "weighted_eff_m3": 0.00048,
+          "fraction_of_total_v_eff": 0.024
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 0.0963,
+          "eff_m3_mweg_yr": 0.0642,
+          "weighted_eff_m3": 0.00096,
+          "fraction_of_total_v_eff": 0.1877
+        }
+      }
+    },
+    {
+      "morphology": "red_equatorial",
+      "m_abs_peak": -15.0,
+      "p_m3_given_stage1": 0.6667,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 0.5961,
+        "weighted_efficiency": 0.00791,
+        "v_eff_gpc3_yr": 5.138828e-08,
+        "r90_mweg_yr": 3.8627,
+        "r95_mweg_yr": 5.0255,
+        "r90_gpc3_yr": 44807592.2,
+        "r95_gpc3_yr": 58296021.6
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 0.8941,
+        "weighted_efficiency": 0.01187,
+        "v_eff_gpc3_yr": 7.707857e-08,
+        "r90_mweg_yr": 2.5753,
+        "r95_mweg_yr": 3.3505,
+        "r90_gpc3_yr": 29873221.7,
+        "r95_gpc3_yr": 38865957.6
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 1.1733,
+        "weighted_efficiency": 0.01557,
+        "v_eff_gpc3_yr": 1.011426e-07,
+        "r90_mweg_yr": 1.9626,
+        "r95_mweg_yr": 2.5534,
+        "r90_gpc3_yr": 22765721.5,
+        "r95_gpc3_yr": 29618886.5
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 1.7598,
+        "weighted_efficiency": 0.02336,
+        "v_eff_gpc3_yr": 1.517064e-07,
+        "r90_mweg_yr": 1.3084,
+        "r95_mweg_yr": 1.7023,
+        "r90_gpc3_yr": 15177906.5,
+        "r95_gpc3_yr": 19746911.6
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 0.443,
+        "r90_per_galaxy_yr": 5.1976,
+        "r95_per_galaxy_yr": 6.7622
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 0.6337,
+          "eff_m3_mweg_yr": 0.4225,
+          "weighted_eff_m3": 0.06952,
+          "fraction_of_total_v_eff": 0.7088
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.0565,
+          "eff_m3_mweg_yr": 0.0377,
+          "weighted_eff_m3": 0.01549,
+          "fraction_of_total_v_eff": 0.0632
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 0.6902,
+          "eff_m3_mweg_yr": 0.4602,
+          "weighted_eff_m3": 0.05407,
+          "fraction_of_total_v_eff": 0.772
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.0693,
+          "eff_m3_mweg_yr": 0.0462,
+          "weighted_eff_m3": 0.00323,
+          "fraction_of_total_v_eff": 0.0775
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.1077,
+          "eff_m3_mweg_yr": 0.0718,
+          "weighted_eff_m3": 0.00202,
+          "fraction_of_total_v_eff": 0.1205
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.0268,
+          "eff_m3_mweg_yr": 0.0179,
+          "weighted_eff_m3": 0.00105,
+          "fraction_of_total_v_eff": 0.03
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 0.2039,
+          "eff_m3_mweg_yr": 0.1359,
+          "weighted_eff_m3": 0.00203,
+          "fraction_of_total_v_eff": 0.228
+        }
+      }
+    },
+    {
+      "morphology": "red_equatorial",
+      "m_abs_peak": -15.5,
+      "p_m3_given_stage1": 0.6667,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 0.9959,
+        "weighted_efficiency": 0.01322,
+        "v_eff_gpc3_yr": 8.585112e-08,
+        "r90_mweg_yr": 2.3121,
+        "r95_mweg_yr": 3.0081,
+        "r90_gpc3_yr": 26820677.4,
+        "r95_gpc3_yr": 34894505.7
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 1.4937,
+        "weighted_efficiency": 0.01982,
+        "v_eff_gpc3_yr": 1.287702e-07,
+        "r90_mweg_yr": 1.5415,
+        "r95_mweg_yr": 2.0055,
+        "r90_gpc3_yr": 17881345.6,
+        "r95_gpc3_yr": 23264167.0
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 1.4645,
+        "weighted_efficiency": 0.01944,
+        "v_eff_gpc3_yr": 1.262469e-07,
+        "r90_mweg_yr": 1.5723,
+        "r95_mweg_yr": 2.0456,
+        "r90_gpc3_yr": 18238743.9,
+        "r95_gpc3_yr": 23729152.9
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 2.1966,
+        "weighted_efficiency": 0.02915,
+        "v_eff_gpc3_yr": 1.893609e-07,
+        "r90_mweg_yr": 1.0483,
+        "r95_mweg_yr": 1.3638,
+        "r90_gpc3_yr": 12159770.6,
+        "r95_gpc3_yr": 15820226.2
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 0.6835,
+        "r90_per_galaxy_yr": 3.3689,
+        "r95_per_galaxy_yr": 4.383
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 0.9832,
+          "eff_m3_mweg_yr": 0.6555,
+          "weighted_eff_m3": 0.10786,
+          "fraction_of_total_v_eff": 0.6582
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.1052,
+          "eff_m3_mweg_yr": 0.0701,
+          "weighted_eff_m3": 0.02882,
+          "fraction_of_total_v_eff": 0.0704
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 1.0884,
+          "eff_m3_mweg_yr": 0.7256,
+          "weighted_eff_m3": 0.08526,
+          "fraction_of_total_v_eff": 0.7286
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.1358,
+          "eff_m3_mweg_yr": 0.0906,
+          "weighted_eff_m3": 0.00633,
+          "fraction_of_total_v_eff": 0.0909
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.2135,
+          "eff_m3_mweg_yr": 0.1423,
+          "weighted_eff_m3": 0.00401,
+          "fraction_of_total_v_eff": 0.1429
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.0561,
+          "eff_m3_mweg_yr": 0.0374,
+          "weighted_eff_m3": 0.00219,
+          "fraction_of_total_v_eff": 0.0375
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 0.4054,
+          "eff_m3_mweg_yr": 0.2703,
+          "weighted_eff_m3": 0.00404,
+          "fraction_of_total_v_eff": 0.2714
+        }
+      }
+    },
+    {
+      "morphology": "red_equatorial",
+      "m_abs_peak": -16.0,
+      "p_m3_given_stage1": 0.6667,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 1.6016,
+        "weighted_efficiency": 0.02126,
+        "v_eff_gpc3_yr": 1.38068e-07,
+        "r90_mweg_yr": 1.4377,
+        "r95_mweg_yr": 1.8705,
+        "r90_gpc3_yr": 16677182.9,
+        "r95_gpc3_yr": 21697515.2
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 2.4023,
+        "weighted_efficiency": 0.03188,
+        "v_eff_gpc3_yr": 2.070916e-07,
+        "r90_mweg_yr": 0.9585,
+        "r95_mweg_yr": 1.247,
+        "r90_gpc3_yr": 11118677.9,
+        "r95_gpc3_yr": 14465733.4
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 0.7746,
+        "weighted_efficiency": 0.01028,
+        "v_eff_gpc3_yr": 6.677975e-08,
+        "r90_mweg_yr": 2.9724,
+        "r95_mweg_yr": 3.8672,
+        "r90_gpc3_yr": 34480287.2,
+        "r95_gpc3_yr": 44859887.9
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 1.1619,
+        "weighted_efficiency": 0.01542,
+        "v_eff_gpc3_yr": 1.001646e-07,
+        "r90_mweg_yr": 1.9817,
+        "r95_mweg_yr": 2.5783,
+        "r90_gpc3_yr": 22988007.5,
+        "r95_gpc3_yr": 29908087.3
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 1.0063,
+        "r90_per_galaxy_yr": 2.2881,
+        "r95_per_galaxy_yr": 2.9769
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 1.4336,
+          "eff_m3_mweg_yr": 0.9558,
+          "weighted_eff_m3": 0.15726,
+          "fraction_of_total_v_eff": 0.5968
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.189,
+          "eff_m3_mweg_yr": 0.126,
+          "weighted_eff_m3": 0.05178,
+          "fraction_of_total_v_eff": 0.0787
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 1.6225,
+          "eff_m3_mweg_yr": 1.0817,
+          "weighted_eff_m3": 0.12711,
+          "fraction_of_total_v_eff": 0.6754
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.2603,
+          "eff_m3_mweg_yr": 0.1735,
+          "weighted_eff_m3": 0.01212,
+          "fraction_of_total_v_eff": 0.1083
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.4081,
+          "eff_m3_mweg_yr": 0.2721,
+          "weighted_eff_m3": 0.00767,
+          "fraction_of_total_v_eff": 0.1699
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.1113,
+          "eff_m3_mweg_yr": 0.0742,
+          "weighted_eff_m3": 0.00436,
+          "fraction_of_total_v_eff": 0.0463
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 0.7798,
+          "eff_m3_mweg_yr": 0.5199,
+          "weighted_eff_m3": 0.00778,
+          "fraction_of_total_v_eff": 0.3246
+        }
+      }
+    },
+    {
+      "morphology": "red_equatorial",
+      "m_abs_peak": -16.5,
+      "p_m3_given_stage1": 0.6667,
+      "depth_conditioned_end_to_end_M3": {
+        "eff_mweg_yr": 2.5075,
+        "weighted_efficiency": 0.03328,
+        "v_eff_gpc3_yr": 2.161648e-07,
+        "r90_mweg_yr": 0.9183,
+        "r95_mweg_yr": 1.1947,
+        "r90_gpc3_yr": 10651987.0,
+        "r95_gpc3_yr": 13858554.6
+      },
+      "depth_conditioned_stage1_only": {
+        "eff_mweg_yr": 3.7611,
+        "weighted_efficiency": 0.04992,
+        "v_eff_gpc3_yr": 3.242311e-07,
+        "r90_mweg_yr": 0.6122,
+        "r95_mweg_yr": 0.7965,
+        "r90_gpc3_yr": 7101679.7,
+        "r95_gpc3_yr": 9239498.4
+      },
+      "survey_averaged_dist_end_to_end_M3": {
+        "eff_mweg_yr": 2.8327,
+        "weighted_efficiency": 0.0376,
+        "v_eff_gpc3_yr": 2.442014e-07,
+        "r90_mweg_yr": 0.8128,
+        "r95_mweg_yr": 1.0575,
+        "r90_gpc3_yr": 9429043.2,
+        "r95_gpc3_yr": 12267468.0
+      },
+      "survey_averaged_dist_stage1_only": {
+        "eff_mweg_yr": 4.2489,
+        "weighted_efficiency": 0.05639,
+        "v_eff_gpc3_yr": 3.662837e-07,
+        "r90_mweg_yr": 0.5419,
+        "r95_mweg_yr": 0.7051,
+        "r90_gpc3_yr": 6286343.1,
+        "r95_gpc3_yr": 8178720.9
+      },
+      "galaxy_count_crosscheck_M3": {
+        "eff_galaxy_yr": 1.4236,
+        "r90_per_galaxy_yr": 1.6174,
+        "r95_per_galaxy_yr": 2.1043
+      },
+      "distance_shells": {
+        "15-40": {
+          "n_galaxy_sectors": 74,
+          "raw_mweg_yr": 6.0775,
+          "eff_s1_mweg_yr": 1.9639,
+          "eff_m3_mweg_yr": 1.3093,
+          "weighted_eff_m3": 0.21544,
+          "fraction_of_total_v_eff": 0.5222
+        },
+        "40-50": {
+          "n_galaxy_sectors": 20,
+          "raw_mweg_yr": 2.4329,
+          "eff_s1_mweg_yr": 0.3221,
+          "eff_m3_mweg_yr": 0.2147,
+          "weighted_eff_m3": 0.08825,
+          "fraction_of_total_v_eff": 0.0856
+        },
+        "15-50": {
+          "n_galaxy_sectors": 94,
+          "raw_mweg_yr": 8.5104,
+          "eff_s1_mweg_yr": 2.286,
+          "eff_m3_mweg_yr": 1.5241,
+          "weighted_eff_m3": 0.17908,
+          "fraction_of_total_v_eff": 0.6078
+        },
+        "50-70": {
+          "n_galaxy_sectors": 56,
+          "raw_mweg_yr": 14.3166,
+          "eff_s1_mweg_yr": 0.4896,
+          "eff_m3_mweg_yr": 0.3264,
+          "weighted_eff_m3": 0.0228,
+          "fraction_of_total_v_eff": 0.1302
+        },
+        "70-100": {
+          "n_galaxy_sectors": 82,
+          "raw_mweg_yr": 35.48,
+          "eff_s1_mweg_yr": 0.7705,
+          "eff_m3_mweg_yr": 0.5137,
+          "weighted_eff_m3": 0.01448,
+          "fraction_of_total_v_eff": 0.2049
+        },
+        "100-120": {
+          "n_galaxy_sectors": 40,
+          "raw_mweg_yr": 17.0398,
+          "eff_s1_mweg_yr": 0.215,
+          "eff_m3_mweg_yr": 0.1434,
+          "weighted_eff_m3": 0.00841,
+          "fraction_of_total_v_eff": 0.0572
+        },
+        "50-120": {
+          "n_galaxy_sectors": 178,
+          "raw_mweg_yr": 66.8363,
+          "eff_s1_mweg_yr": 1.4751,
+          "eff_m3_mweg_yr": 0.9835,
+          "weighted_eff_m3": 0.01471,
+          "fraction_of_total_v_eff": 0.3922
+        }
+      }
+    }
+  ],
+  "literature_comparison": {
+    "lvk_gwtc3_bns_rate_gpc3_yr": [
+      10.0,
+      1700.0
+    ],
+    "lvk_o4a_bns_rate_gpc3_yr": [
+      10.0,
+      250.0
+    ],
+    "mo_2023_tess_s1_26_r90_gpc3_yr_approx": 1100000.0,
+    "prior_northern_49gal_r95_gpc3_yr_fiducial": 19800000.0,
+    "prior_southern_158gal_r95_gpc3_yr_fiducial_M-15.8": 7340000.0,
+    "cycle78_228gal_r90_gpc3_yr_fiducial_M-16.0_depth_M3": 12035605.3,
+    "cycle78_228gal_r95_gpc3_yr_fiducial_M-16.0_depth_M3": 15658683.6,
+    "cycle78_228gal_r90_gpc3_yr_fiducial_M-16.5_depth_M3": 7446410.4,
+    "cycle78_228gal_r95_gpc3_yr_fiducial_M-16.5_depth_M3": 9688003.3,
+    "ratio_to_lvk_gwtc3_upper_1700": 7079.8,
+    "ratio_to_lvk_o4a_upper_250": 48142.4,
+    "honest_horizon_assessment": "With 0 vetted kilonovae across 272 brand-new Cycle 7-8 galaxy-sectors (75.35 raw MWEG-yr), the depth-conditioned end-to-end M3 effective exposure for fiducial AT 2017gfo-like kilonovae (M_TESS = -16.0) is 2.219 MWEG-yr (V_eff = 1.913e-07 Gpc^3 yr), yielding R_KN(90% CL) < 12.04e6 Gpc^-3 yr^-1 and R_KN(95% CL) < 15.66e6 Gpc^-3 yr^-1 (for bright M=-16.5: R_90 < 7.45e6 Gpc^-3 yr^-1). Crucially, 84.1% of the constraining 4D spacetime volume originates in the 15-50 Mpc core horizon, while the 50-120 Mpc outer shells contribute only 15.9% (effectively unconstraining at our Cycle 7-8 survey's median 16.47 mag [p75 17.12 mag] 4-hr 5-sigma depth). Like all single-instrument TESS untargeted searches (Mo+2023 ~1.1e6 Gpc^-3 yr^-1), this blind TESS Cycle 7-8 upper limit remains ~7080x above the LVK GWTC-3 upper bound (1,700 Gpc^-3 yr^-1) and ~48142x above LVK O4a (~250 Gpc^-3 yr^-1), ruling out only extreme rapidly fading non-standard optical transient populations."
+  }
+}

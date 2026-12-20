@@ -1,9 +1,9 @@
 ---
 id: sky-hunt-itf-links-2026-12
 name: Y001
-batch_count: 107
-short_description: "107 candidate asteroids and Kuiper belt objects linked from unclaimed survey sightings"
-claim: "107 candidate links of tracklets in the Minor Planet Center Isolated Tracklet File, each joining unlinked tracklets into one bound orbit: 64 seen again at the predicted position in Subaru HSC-SSP PDR3 images not used to form the link, 28 spanning 5 or more nights and 3 or more apparitions, and 15 backed by independent DECam detections."
+batch_count: 110
+short_description: "110 candidate asteroids and Kuiper belt objects linked from unclaimed survey sightings"
+claim: "110 candidate links of tracklets in the Minor Planet Center Isolated Tracklet File, each joining unlinked tracklets into one bound orbit: 67 seen again at the predicted position in Subaru HSC-SSP PDR3 images not used to form the link, 28 spanning 5 or more nights and 3 or more apparitions, and 15 backed by independent DECam detections."
 claim_type: link of existing observations
 kind: small-body-candidates
 moving: true
@@ -122,19 +122,22 @@ identifiers:
   - "D016 (ITF: P105Rog|F51 N226692|W84 N286309|W84 N221855|W84 P114m2I|F51 P116aHZ|F51 C07YWR5|V00 P21nOQ7|F52)"
   - "D017 (ITF: P100WyM|F51 H304668|T09 P11I9xE|F51 P21J9U8|F52 P21Y8te|F52 P221vro|F52 C18D5C5|V00)"
   - "D018 (ITF: P21XIou|F52 P21ZKZd|F52 P21ZVqQ|F52 P22f04Y|F52 C1H81Q5|V00)"
+  - "NW012 (ITF: H475015|T09 H453275|T09 H419411|T09 H460340|T09)"
+  - "NW036 (ITF: H389327|T09 H402636|T09 H494872|T09 H494877|T09)"
+  - "NW035 (ITF: H381655|T09 H386040|T09 H495203|T09 H495205|T09)"
 summary_rows:
   - label: links
-    value: "107 links of unlinked MPC ITF tracklets"
-    dim: "41 Jupiter Trojan, 31 distant (a > 30 au), 22 main belt, 7 Hilda/outer belt, 6 Centaur"
+    value: "110 links of unlinked MPC ITF tracklets"
+    dim: "41 Jupiter Trojan, 31 distant (a > 30 au), 24 main belt, 7 Centaur, 7 Hilda/outer belt"
   - label: lead (Y001)
     value: "a 32.5 au · e 0.397 · i 25.2°"
     dim: "4 T09 tracklets, 2015-2019, seen on 12 more HSC PDR3 nights"
   - label: evidence
-    value: "64 by images, 28 by 5+ nights over 3+ apparitions, 15 by independent DECam data"
+    value: "67 by images, 28 by 5+ nights over 3+ apparitions, 15 by independent DECam data"
     dim: "image test: 5 sigma within 2 px of the predicted spot on held-out nights; chance odds calibrated on random spots"
   - label: MPC
-    value: "all sent to the MPC identifications service 2026-11-19 to 2026-12-19"
-    dim: "all still unlinked on 2026-12-19; 11 other links we sent have been designated"
+    value: "all sent to the MPC identifications service 2026-11-19 to 2026-12-20"
+    dim: "all still unlinked on 2026-12-20; 11 other links we sent have been designated"
 viewer_data:
   el: {a: 32.541, e: 0.3966, i: 25.187, node: 174.804, peri: 303.072, M0: 16.01919, n: 0.00530955, epoch: 2458487.97897}
   obs_jd: [2457106.88283, 2457106.89581, 2457106.91076, 2457106.92361, 2457780.04133, 2457780.0562, 2457780.06962, 2457780.0857, 2458487.97817, 2458488.0184, 2458488.02109, 2458494.89055, 2458494.91531, 2458494.95812, 2458494.99834, 2458495.01443]
@@ -157,25 +160,25 @@ data:
   release: "ITF 2026-12-14; HSC-SSP PDR3; NSC DR2"
   usage_rules: "Public data. HSC-SSP acknowledgement required in publications; no HSC pixels are redistributed here"
 known_check:
-  date: "2026-12-19"
+  date: "2026-12-20"
   sources:
-    - "MPCORB (about 1.6M orbits) and JPL Horizons positions, checked when each link was sent (2026-11-19 to 2026-12-19)"
-    - "MPC observation-status service, every observation of every link, 2026-12-19"
-    - "Skydex findings (main branch, 2026-12-19): tracklet match; Cerati GCT/OrbitSift, Huang et al. and Barbaste lists: match on 2026-12-15"
-  result: "No known object at the links' positions when sent; all observations still unlinked at the MPC on 2026-12-19. 12 links match objects also found by others (see Measured)"
-reported_to: "MPC identifications service, 2026-11-19 to 2026-12-19 (per-link dates in catalog.csv); receipt acknowledged, no decision yet"
+    - "MPCORB (about 1.6M orbits) and JPL Horizons positions, checked when each link was sent (2026-11-19 to 2026-12-20)"
+    - "MPC observation-status service, every observation of every link, 2026-12-20"
+    - "Skydex findings (main branch, 2026-12-20): tracklet match; Cerati GCT/OrbitSift, Huang et al. and Barbaste lists: match on 2026-12-15"
+  result: "No known object at the links' positions when sent; all observations still unlinked at the MPC on 2026-12-20. 12 links match objects also found by others (see Measured)"
+reported_to: "MPC identifications service, 2026-11-19 to 2026-12-20 (per-link dates in catalog.csv); receipt acknowledged, no decision yet"
 ---
 
 ## Evidence
 Each link joins tracklets that the MPC still lists as unlinked, fitted as one orbit with planetary perturbations. A good fit alone is weak evidence, so every link here also has one of these (column basis):
-- **Independent images (64 links).** HSC-SSP PDR3 exposures on nights not used in the link were searched at the predicted position. A pass is a 5 sigma source within 2 pixels. Chance odds come from random positions in the same exposures (column image_chance) and are better than 1 in 1,000 for every link listed. 36 are graded confirmed, 28 strong support.
+- **Independent images (67 links).** HSC-SSP PDR3 exposures on nights not used in the link were searched at the predicted position. A pass is a 5 sigma source within 2 pixels. Chance odds come from random positions in the same exposures (column image_chance) and are better than 1 in 1,000 for every link listed. 36 are graded confirmed, 31 strong support.
 - **Long baselines (28 links).** 5 to 11 nights spread over 3 to 6 apparitions, with no independent image check.
 - **Independent DECam data (15 links).** L012, D001, D002, D004, D005, D006, D007, D008, D009, D010, D011, D012, D013, D014, D015; see the note column.
 
 11 other links from the same search have been designated by the MPC: 2016 RK112, 2016 GV407, 2018 AB89, 2025 UC151, 2025 QO242, 2020 RT197, 2020 SM135, 2026 VX57, 2016 NQ217, 2016 NT217, 2024 RO218 (see Accepted by the MPC).
 
 ## Accepted by the MPC
-Links we reported whose observations now carry an MPC designation. They are not counted in the 107 links above. The MPC service does not say whose report led to the designation.
+Links we reported whose observations now carry an MPC designation. They are not counted in the 110 links above. The MPC service does not say whose report led to the designation.
 - A = 2016 RK112: H496438|T09 H496436|T09 H495527|T09 (we reported it 2026-11-19)
 - C = 2016 GV407: H370030|T09 H473993|T09 H474000|T09 (we reported it 2026-11-19)
 - T001 = 2018 AB89: P100Op3|F51 P10fOrI|F51 P10pVUd|F51 P10G2MQ|F51 P10GwuS|F51 P10MGr2|F51 P10Z9r3|F51 P10Zn92|F51 P11Hbds|F51 P11YFDo|F51 P21Zwql|F52 P22eMf5|F52 PDOB609|Z84 C1HUDN5|V00 P12t02Z|F51 (we reported it 2026-12-07); 3 of its observations are still unlinked
@@ -242,3 +245,4 @@ itf_lines.txt and the orbits in catalog.csv can be refitted with any orbit fitte
 - 2026-12-17: credited COIAS volunteers dkbk (Q020, Q025, S252) and Mira-Ao (pairs inside V009, V051, Z012), whose public lists predate our reports.
 - 2026-12-17: added D006 to D015 (nine Jupiter Trojans and one Hilda), all with independent DECam detections; now 105 links.
 - 2026-12-19: added D016, D017, D018 (Jupiter Trojans, 5 to 8 nights over 3 to 5 apparitions, reported to the MPC 2026-12-19); G004 and D003 moved to Accepted by the MPC (2016 NT217, 2024 RO218); now 107 links.
+- 2026-12-20: added NW012, NW036, NW035 (4 nights each in July 2015, each seen again in HSC images on 2015-07-14, reported to the MPC 2026-12-20); the orbit of NW012 rests on a 9-day arc and is poorly constrained; now 110 links.

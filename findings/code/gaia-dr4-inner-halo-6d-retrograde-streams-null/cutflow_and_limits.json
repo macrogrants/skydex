@@ -1,0 +1,112 @@
+{
+  "catalog": "ESA Gaia DR4 GaiaSourceWithRv + ApRvs + ApChem (1,788 disjoint HEALPix regions)",
+  "selection_footprint": {
+    "abs_b_min_deg": 15.0,
+    "f_sky_abs_b_gt_15": 0.741181,
+    "g_mag_max": 16.5,
+    "r_gc_min_kpc": 3.0,
+    "r_gc_max_kpc": 25.0,
+    "parallax_zp_bias_mean_mas": -0.0669,
+    "gspphot_retrograde_agreement_count": 256466,
+    "gspphot_retrograde_agreement_frac": 0.97988
+  },
+  "cutflow": {
+    "gaia_source_with_rv_total": 84325724,
+    "abs_b_gt_15_deg": 26563885,
+    "ruwe_lt_1p4_and_reliable": 21912412,
+    "clean_rv": 21190432,
+    "phot_g_lt_16p5": 20564945,
+    "clean_zp_corrected_parallax_gt_3sigma": 20277181,
+    "retrograde_all_rgc": 307742,
+    "clean_retrograde_3_25_kpc": 261732,
+    "bound_valid_actions_pot1": 258156,
+    "bound_valid_actions_pot2": 259102,
+    "broad_metal_poor_mh_lt_m05_bound": 142883,
+    "primary_metal_poor_mh_lt_m10_bound": 51207
+  },
+  "disk_sign_verification": {
+    "vphi_mode_kms": 225.0,
+    "vphi_median_kms": 216.72,
+    "lz_mode_kpckms": 1850.0,
+    "lz_median_kpckms": 1735.9
+  },
+  "gd1_benchmark": {
+    "delta_bic_m3_vs_rival": 134.21,
+    "n_mem_p50": 27,
+    "arc_contig_deg": 53.57,
+    "sigma_phi2_deg": 0.939,
+    "sigma_v_kms": 5.43,
+    "pm_align_frac": 1.0,
+    "pot1_vs_pot2_med_sky_diff_deg": 0.107,
+    "pot1_vs_pot2_max_sky_diff_deg": 0.421,
+    "raw_uncorrected_parallax_dbic": -125.1,
+    "gspphot_distance_dbic": 127.41,
+    "calibrated_1p5x_err_dbic": 126.56,
+    "calibrated_1p5x_perturbations_pass": "6/6 (0 bound hits)",
+    "nominal_uninflated_sigma_mh_bound_hits": "5/6 nominal fits hit sigma_mh=0.25 upper bound due to uninflated ap_xp giant errors (empirical MAD=0.48 dex); resolved cleanly by 1.5x empirical error calibration",
+    "concealment_5deg": {
+      "mask_half_width_deg": 5.0,
+      "n_wings_stars": 4958,
+      "n_gap_stars": 717,
+      "wings_winner_bic": "M3",
+      "wings_dBIC_M3_vs_rival": 83.21,
+      "gap_dLL_M3_vs_M0": 42.3,
+      "gap_dLL_M3_vs_best_rival": 39.2,
+      "gap_best_rival": "M1",
+      "m3_beats_rival_in_gap": true,
+      "n_pred_gap": 2.78,
+      "n_obs_gap_soft": 7.85,
+      "n_obs_ref_members_in_gap": 8,
+      "predicted_to_observed_flux_ratio": 0.354,
+      "track_position_miss_deg": 0.592,
+      "rv_miss_kms": 13.43,
+      "pm_miss_masyr": 0.33
+    },
+    "concealment_10deg": {
+      "mask_half_width_deg": 10.0,
+      "n_wings_stars": 4308,
+      "n_gap_stars": 1367,
+      "wings_winner_bic": "M3",
+      "wings_dBIC_M3_vs_rival": 128.44,
+      "gap_dLL_M3_vs_M0": 47.84,
+      "gap_dLL_M3_vs_best_rival": 41.58,
+      "gap_best_rival": "M1",
+      "m3_beats_rival_in_gap": true,
+      "n_pred_gap": 6.24,
+      "n_obs_gap_soft": 7.11,
+      "n_obs_ref_members_in_gap": 9,
+      "predicted_to_observed_flux_ratio": 0.878,
+      "track_position_miss_deg": 0.209,
+      "rv_miss_kms": 8.97,
+      "pm_miss_masyr": 0.441
+    },
+    "sentinel_leakage_folds": 10,
+    "sentinel_leakage_max_delta": 0.0
+  },
+  "blind_challenge": {
+    "n_total": 36,
+    "positive_wins": 17,
+    "positive_total": 18,
+    "negative_false_positives": 0,
+    "negative_total": 18,
+    "roc_auc": 1.0,
+    "predictions_sha256": "949ae86e520fc82f798f4d7556b5e72820261bd7d55544dcca2a5b674de0d2ac"
+  },
+  "real_controls": {
+    "detectable_bright_positive_wins": 1,
+    "detectable_bright_positive_total": 1,
+    "sparse_known_streams_n_le_12_wins": 0,
+    "sparse_known_streams_n_le_12_total": 15,
+    "all_real_negatives_fp": 0,
+    "all_real_negatives_total": 20
+  },
+  "upper_limits_95cl": {
+    "regime": "GD-1-class bright cold retrograde 1D streams (G < 16.5, N_RVS >= 15, sigma_v < 15 km/s, sigma_phi2 < 1.5 deg, [M/H] < -1.0, 3 < R_gc < 25 kpc, |b| > 15 deg)",
+    "uncatalogued_detections": 0,
+    "poisson_95cl_zero_obs": 2.995732,
+    "blind_completeness": 0.944444,
+    "n95_footprint_abs_b_gt_15": 3.172,
+    "n95_all_sky": 4.2796,
+    "sparse_regime_note": "Below N_RVS ~ 15 bright RVS giants (e.g., 15 known sparse streams/GC outer tails with <= 12 bright RVS stars in 3k-15k-star strips, 0/15 recovered), the G < 16.5 RVS census is unconstraining rather than ruling out existence."
+  }
+}

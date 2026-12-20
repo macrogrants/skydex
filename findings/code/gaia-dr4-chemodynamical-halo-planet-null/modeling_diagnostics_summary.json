@@ -1,0 +1,702 @@
+{
+  "schema": "chemodynamical-halo-modeling-diagnostics/v1",
+  "em_multistart_disk_fit": {
+    "status": "converged",
+    "n_train_disk": 2025,
+    "n_starts": 5,
+    "start_log_likelihoods": [
+      13389.336,
+      13389.335,
+      13389.343,
+      13389.335,
+      13389.334
+    ],
+    "best_log_likelihood": 13389.343,
+    "fitted_thin_fraction": 0.9251,
+    "M0_mu": {
+      "E_rel_1e4": -0.1296,
+      "L_z_1e3": 1.8063,
+      "L_perp_1e3": 0.1244,
+      "sqrt_J_R": 4.7688,
+      "sqrt_J_z": 1.8172,
+      "e": 0.136,
+      "fe_h": 0.0063,
+      "alpha_fe": 0.0159,
+      "al_fe": 0.0929,
+      "mg_mn": 0.0065
+    },
+    "M1_mu": {
+      "E_rel_1e4": -0.5297,
+      "L_z_1e3": 1.5465,
+      "L_perp_1e3": 0.3081,
+      "sqrt_J_R": 10.5507,
+      "sqrt_J_z": 4.489,
+      "e": 0.3167,
+      "fe_h": -0.2777,
+      "alpha_fe": 0.1563,
+      "al_fe": 0.2228,
+      "mg_mn": 0.2849
+    },
+    "bound_hit": false
+  },
+  "host_5fold_cv_and_leakage": {
+    "n_cv_hosts": 2034,
+    "n_folds": 5,
+    "forward_kin_to_chem": {
+      "M0": {
+        "mean_nll": -3.5814,
+        "median_nll": -4.3383,
+        "rmse_by_feature": {
+          "fe_h": 0.1956,
+          "alpha_fe": 0.0611,
+          "al_fe": 0.1052,
+          "mg_mn": 0.1335
+        }
+      },
+      "M1": {
+        "mean_nll": -1.9298,
+        "median_nll": -2.1976,
+        "rmse_by_feature": {
+          "fe_h": 0.3285,
+          "alpha_fe": 0.1522,
+          "al_fe": 0.1527,
+          "mg_mn": 0.3163
+        }
+      },
+      "M2": {
+        "mean_nll": 1.5796,
+        "median_nll": 1.6116,
+        "rmse_by_feature": {
+          "fe_h": 0.5163,
+          "alpha_fe": 0.2527,
+          "al_fe": 0.132,
+          "mg_mn": 0.3816
+        }
+      },
+      "M3": {
+        "mean_nll": 5.4945,
+        "median_nll": 5.3236,
+        "rmse_by_feature": {
+          "fe_h": 1.3266,
+          "alpha_fe": 0.1684,
+          "al_fe": 0.3537,
+          "mg_mn": 0.457
+        }
+      },
+      "mixture": {
+        "mean_nll": -3.7361,
+        "median_nll": -4.2657,
+        "rmse_by_feature": {
+          "fe_h": 0.1937,
+          "alpha_fe": 0.061,
+          "al_fe": 0.1038,
+          "mg_mn": 0.1326
+        }
+      }
+    },
+    "reverse_chem_to_kin": {
+      "M0": {
+        "mean_nll": -1.9893,
+        "median_nll": -3.7773,
+        "rmse_by_feature": {
+          "E_rel_1e4": 0.5978,
+          "L_z_1e3": 0.2139,
+          "L_perp_1e3": 0.0983,
+          "sqrt_J_R": 2.9125,
+          "sqrt_J_z": 1.3785,
+          "e": 0.0851
+        }
+      },
+      "M1": {
+        "mean_nll": 3.0565,
+        "median_nll": 2.9347,
+        "rmse_by_feature": {
+          "E_rel_1e4": 0.6229,
+          "L_z_1e3": 0.2297,
+          "L_perp_1e3": 0.2068,
+          "sqrt_J_R": 6.3522,
+          "sqrt_J_z": 3.0264,
+          "e": 0.1771
+        }
+      },
+      "M2": {
+        "mean_nll": 10.431,
+        "median_nll": 10.718,
+        "rmse_by_feature": {
+          "E_rel_1e4": 1.1913,
+          "L_z_1e3": 1.1483,
+          "L_perp_1e3": 0.4283,
+          "sqrt_J_R": 14.7819,
+          "sqrt_J_z": 6.7035,
+          "e": 0.5202
+        }
+      },
+      "M3": {
+        "mean_nll": 19.5174,
+        "median_nll": 19.9267,
+        "rmse_by_feature": {
+          "E_rel_1e4": 0.6599,
+          "L_z_1e3": 1.7502,
+          "L_perp_1e3": 0.5914,
+          "sqrt_J_R": 23.1402,
+          "sqrt_J_z": 9.39,
+          "e": 0.6563
+        }
+      },
+      "mixture": {
+        "mean_nll": -2.595,
+        "median_nll": -3.5458,
+        "rmse_by_feature": {
+          "E_rel_1e4": 0.6023,
+          "L_z_1e3": 0.2748,
+          "L_perp_1e3": 0.1133,
+          "sqrt_J_R": 3.5095,
+          "sqrt_J_z": 1.5958,
+          "e": 0.1082
+        }
+      }
+    },
+    "leakage_invariance_check": {
+      "sentinel_value": 99999.0,
+      "folds_checked": 2,
+      "max_abs_param_diff": 0.0,
+      "max_abs_prediction_delta": 0.0,
+      "tolerance": 1e-12,
+      "passed": true
+    }
+  },
+  "blind_unsupervised_diagnostics": {
+    "real": {
+      "n_items": 100,
+      "predicted_counts_joint": {
+        "M0": 0,
+        "M1": 24,
+        "M2": 26,
+        "M3": 50,
+        "M4": 0
+      },
+      "predicted_positive_joint": 50,
+      "predicted_positive_kin_only": 31,
+      "predicted_positive_chem_only": 50,
+      "perturbation_stable_3pot_among_pred_pos": 50,
+      "perturbation_stable_all_among_pred_pos": 50,
+      "bidirectional_transfer_all_items": {
+        "forward_kin_to_chem_mean_nll": {
+          "M0": 29.3774,
+          "M1": 15.554,
+          "M2": 0.3745,
+          "M3": -0.0434,
+          "mixture": -2.8178
+        },
+        "reverse_chem_to_kin_mean_nll": {
+          "M0": 424.9105,
+          "M1": 75.4524,
+          "M2": 9.8554,
+          "M3": 11.1834,
+          "mixture": 7.7306
+        },
+        "forward_mixture_rmse": {
+          "fe_h": 0.2756,
+          "alpha_fe": 0.0593,
+          "al_fe": 0.1523,
+          "mg_mn": 0.1085
+        },
+        "reverse_mixture_rmse": {
+          "E_rel_1e4": 1.7152,
+          "L_z_1e3": 0.8731,
+          "L_perp_1e3": 0.5169,
+          "sqrt_J_R": 10.5368,
+          "sqrt_J_z": 7.9955,
+          "e": 0.2455
+        }
+      },
+      "bidirectional_transfer_predicted_M3_subset": {
+        "n": 50,
+        "forward_kin_to_chem_mean_nll": {
+          "M0": 55.8678,
+          "M1": 33.8548,
+          "M2": 4.2091,
+          "M3": -2.7804
+        },
+        "reverse_chem_to_kin_mean_nll": {
+          "M0": 671.1486,
+          "M1": 136.8269,
+          "M2": 12.5865,
+          "M3": 9.7261
+        }
+      }
+    },
+    "synthetic": {
+      "n_items": 60,
+      "predicted_counts_joint": {
+        "M0": 0,
+        "M1": 8,
+        "M2": 17,
+        "M3": 25,
+        "M4": 10
+      },
+      "predicted_positive_joint": 25,
+      "predicted_positive_kin_only": 22,
+      "predicted_positive_chem_only": 25,
+      "perturbation_stable_3pot_among_pred_pos": 25,
+      "perturbation_stable_all_among_pred_pos": 25,
+      "bidirectional_transfer_all_items": {
+        "forward_kin_to_chem_mean_nll": {
+          "M0": 34.5799,
+          "M1": 20.3455,
+          "M2": 2.3876,
+          "M3": 1.8628,
+          "mixture": -1.697
+        },
+        "reverse_chem_to_kin_mean_nll": {
+          "M0": 555.8719,
+          "M1": 90.1089,
+          "M2": 11.4683,
+          "M3": 10.9262,
+          "mixture": 9.6496
+        },
+        "forward_mixture_rmse": {
+          "fe_h": 0.4705,
+          "alpha_fe": 0.103,
+          "al_fe": 0.1967,
+          "mg_mn": 0.1692
+        },
+        "reverse_mixture_rmse": {
+          "E_rel_1e4": 2.5221,
+          "L_z_1e3": 0.7129,
+          "L_perp_1e3": 0.7171,
+          "sqrt_J_R": 14.8815,
+          "sqrt_J_z": 12.2605,
+          "e": 0.2704
+        }
+      },
+      "bidirectional_transfer_predicted_M3_subset": {
+        "n": 25,
+        "forward_kin_to_chem_mean_nll": {
+          "M0": 73.6681,
+          "M1": 48.3807,
+          "M2": 9.6057,
+          "M3": -1.6889
+        },
+        "reverse_chem_to_kin_mean_nll": {
+          "M0": 950.245,
+          "M1": 155.1553,
+          "M2": 13.4474,
+          "M3": 9.4688
+        }
+      }
+    }
+  },
+  "perturbation_stability_summary": {
+    "novel_candidates_evaluated": 4,
+    "novel_delta_bic_gt0_MW2014": 2,
+    "novel_delta_bic_gt0_McM17": 2,
+    "novel_delta_bic_gt0_PW22": 2,
+    "novel_stable_all_3_potentials": 1,
+    "novel_stable_tight_and_wide_bounds": 2,
+    "novel_stable_plxp1_all_potentials": 2,
+    "novel_stable_all_perturbations": 1
+  },
+  "feature_concealment_top_novel": [
+    {
+      "host_uid": "H12539",
+      "hostname": "KIC 5858919",
+      "chem_tier": "Tier3_HighRes_FeH_Alpha",
+      "best_substructure": "Sequoia",
+      "delta_bic_min_3pot": 26.25,
+      "concealment_and_out_of_fit_predictions": {
+        "al_fe_obs": null,
+        "mg_mn_obs": null,
+        "M3_pred_al_fe_R1_1sig": [
+          -0.254,
+          0.146
+        ],
+        "M3_pred_al_fe_R2_2sig_pot": [
+          -0.256,
+          0.147
+        ],
+        "M2_pred_al_fe_R1_1sig": [
+          0.025,
+          0.118
+        ],
+        "M3_pred_mg_mn_R1_1sig": [
+          0.492,
+          0.138
+        ],
+        "M3_pred_mg_mn_R2_2sig_pot": [
+          0.486,
+          0.142
+        ],
+        "M2_pred_mg_mn_R1_1sig": [
+          0.277,
+          0.129
+        ],
+        "Lz_obs_kpc_kms": -2335.3,
+        "e_obs": 0.392,
+        "M3_pred_Lz_from_chem_R1": [
+          -136.8,
+          986.3
+        ],
+        "M3_pred_Lz_from_chem_R2": [
+          -141.3,
+          990.3
+        ],
+        "M2_pred_Lz_from_chem_R1": [
+          -28.7,
+          487.1
+        ],
+        "M3_pred_e_from_chem_R1": [
+          0.737,
+          0.218
+        ],
+        "M3_pred_e_from_chem_R2": [
+          0.736,
+          0.218
+        ]
+      }
+    },
+    {
+      "host_uid": "H11440",
+      "hostname": "EPIC 204276894",
+      "chem_tier": "Tier4_GaiaDR4_GSPSpec_Clean",
+      "best_substructure": "GSE",
+      "delta_bic_min_3pot": -0.03,
+      "concealment_and_out_of_fit_predictions": {
+        "al_fe_obs": null,
+        "mg_mn_obs": null,
+        "M3_pred_al_fe_R1_1sig": [
+          -0.235,
+          0.137
+        ],
+        "M3_pred_al_fe_R2_2sig_pot": [
+          -0.229,
+          0.138
+        ],
+        "M2_pred_al_fe_R1_1sig": [
+          0.107,
+          0.128
+        ],
+        "M3_pred_mg_mn_R1_1sig": [
+          0.495,
+          0.135
+        ],
+        "M3_pred_mg_mn_R2_2sig_pot": [
+          0.48,
+          0.141
+        ],
+        "M2_pred_mg_mn_R1_1sig": [
+          0.389,
+          0.145
+        ],
+        "Lz_obs_kpc_kms": 174.0,
+        "e_obs": 0.886,
+        "M3_pred_Lz_from_chem_R1": [
+          -115.3,
+          956.4
+        ],
+        "M3_pred_Lz_from_chem_R2": [
+          -126.5,
+          967.8
+        ],
+        "M2_pred_Lz_from_chem_R1": [
+          101.2,
+          530.4
+        ],
+        "M3_pred_e_from_chem_R1": [
+          0.747,
+          0.216
+        ],
+        "M3_pred_e_from_chem_R2": [
+          0.743,
+          0.216
+        ]
+      }
+    },
+    {
+      "host_uid": "H13201",
+      "hostname": "KIC 9292100",
+      "chem_tier": "Tier5_Kinematics_Only",
+      "best_substructure": "GSE",
+      "delta_bic_min_3pot": -1.69,
+      "concealment_and_out_of_fit_predictions": {
+        "al_fe_obs": null,
+        "mg_mn_obs": null,
+        "M3_pred_al_fe_R1_1sig": [
+          -0.22,
+          0.141
+        ],
+        "M3_pred_al_fe_R2_2sig_pot": [
+          -0.22,
+          0.141
+        ],
+        "M2_pred_al_fe_R1_1sig": [
+          0.146,
+          0.133
+        ],
+        "M3_pred_mg_mn_R1_1sig": [
+          0.462,
+          0.151
+        ],
+        "M3_pred_mg_mn_R2_2sig_pot": [
+          0.462,
+          0.151
+        ],
+        "M2_pred_mg_mn_R1_1sig": [
+          0.397,
+          0.151
+        ],
+        "Lz_obs_kpc_kms": -272.9,
+        "e_obs": 0.881,
+        "M3_pred_Lz_from_chem_R1": null,
+        "M3_pred_Lz_from_chem_R2": null,
+        "M2_pred_Lz_from_chem_R1": null,
+        "M3_pred_e_from_chem_R1": null,
+        "M3_pred_e_from_chem_R2": null
+      }
+    },
+    {
+      "host_uid": "H11902",
+      "hostname": "EPIC 215381481",
+      "chem_tier": "Tier2_HighRes_Partial_Al_or_MgMn",
+      "best_substructure": "Helmi",
+      "delta_bic_min_3pot": -101.3,
+      "concealment_and_out_of_fit_predictions": {
+        "al_fe_obs": null,
+        "mg_mn_obs": 0.509,
+        "M3_pred_al_fe_R1_1sig": [
+          -0.261,
+          0.146
+        ],
+        "M3_pred_al_fe_R2_2sig_pot": [
+          -0.264,
+          0.145
+        ],
+        "M2_pred_al_fe_R1_1sig": [
+          0.093,
+          0.12
+        ],
+        "M3_pred_mg_mn_R1_1sig": [
+          0.591,
+          0.142
+        ],
+        "M3_pred_mg_mn_R2_2sig_pot": [
+          0.565,
+          0.145
+        ],
+        "M2_pred_mg_mn_R1_1sig": [
+          0.373,
+          0.134
+        ],
+        "Lz_obs_kpc_kms": 1929.5,
+        "e_obs": null,
+        "M3_pred_Lz_from_chem_R1": [
+          -51.5,
+          1015.8
+        ],
+        "M3_pred_Lz_from_chem_R2": [
+          -112.2,
+          1048.1
+        ],
+        "M2_pred_Lz_from_chem_R1": [
+          -48.4,
+          481.0
+        ],
+        "M3_pred_e_from_chem_R1": [
+          0.679,
+          0.217
+        ],
+        "M3_pred_e_from_chem_R2": [
+          0.686,
+          0.219
+        ]
+      }
+    }
+  ],
+  "forward_modelled_M3_vs_M2_separation": {
+    "kinematics_only_6D": {
+      "GSE": {
+        "mahalanobis_sigma": 1.553,
+        "bhattacharyya_dist": 0.556,
+        "effective_separation_sigma": 2.11,
+        "bayes_error_upper_bound": 0.2867,
+        "constraining_ge_2sigma": true
+      },
+      "Sequoia": {
+        "mahalanobis_sigma": 3.956,
+        "bhattacharyya_dist": 2.206,
+        "effective_separation_sigma": 4.201,
+        "bayes_error_upper_bound": 0.0551,
+        "constraining_ge_2sigma": true
+      },
+      "Helmi": {
+        "mahalanobis_sigma": 3.529,
+        "bhattacharyya_dist": 1.97,
+        "effective_separation_sigma": 3.969,
+        "bayes_error_upper_bound": 0.0698,
+        "constraining_ge_2sigma": true
+      },
+      "Thamnos": {
+        "mahalanobis_sigma": 2.502,
+        "bhattacharyya_dist": 0.94,
+        "effective_separation_sigma": 2.742,
+        "bayes_error_upper_bound": 0.1954,
+        "constraining_ge_2sigma": true
+      },
+      "Wukong": {
+        "mahalanobis_sigma": 2.126,
+        "bhattacharyya_dist": 0.959,
+        "effective_separation_sigma": 2.769,
+        "bayes_error_upper_bound": 0.1917,
+        "constraining_ge_2sigma": true
+      }
+    },
+    "kinematics_plus_FeH_gspspec": {
+      "GSE": {
+        "mahalanobis_sigma": 2.065,
+        "bhattacharyya_dist": 0.811,
+        "effective_separation_sigma": 2.548,
+        "bayes_error_upper_bound": 0.2221,
+        "constraining_ge_2sigma": true
+      },
+      "Sequoia": {
+        "mahalanobis_sigma": 4.327,
+        "bhattacharyya_dist": 2.618,
+        "effective_separation_sigma": 4.576,
+        "bayes_error_upper_bound": 0.0365,
+        "constraining_ge_2sigma": true
+      },
+      "Helmi": {
+        "mahalanobis_sigma": 4.048,
+        "bhattacharyya_dist": 2.487,
+        "effective_separation_sigma": 4.461,
+        "bayes_error_upper_bound": 0.0416,
+        "constraining_ge_2sigma": true
+      },
+      "Thamnos": {
+        "mahalanobis_sigma": 3.151,
+        "bhattacharyya_dist": 1.43,
+        "effective_separation_sigma": 3.382,
+        "bayes_error_upper_bound": 0.1196,
+        "constraining_ge_2sigma": true
+      },
+      "Wukong": {
+        "mahalanobis_sigma": 3.332,
+        "bhattacharyya_dist": 1.813,
+        "effective_separation_sigma": 3.808,
+        "bayes_error_upper_bound": 0.0816,
+        "constraining_ge_2sigma": true
+      }
+    },
+    "kinematics_plus_FeH_alpha_highres": {
+      "GSE": {
+        "mahalanobis_sigma": 3.013,
+        "bhattacharyya_dist": 1.43,
+        "effective_separation_sigma": 3.383,
+        "bayes_error_upper_bound": 0.1196,
+        "constraining_ge_2sigma": true
+      },
+      "Sequoia": {
+        "mahalanobis_sigma": 4.878,
+        "bhattacharyya_dist": 3.27,
+        "effective_separation_sigma": 5.114,
+        "bayes_error_upper_bound": 0.019,
+        "constraining_ge_2sigma": true
+      },
+      "Helmi": {
+        "mahalanobis_sigma": 4.584,
+        "bhattacharyya_dist": 3.083,
+        "effective_separation_sigma": 4.966,
+        "bayes_error_upper_bound": 0.0229,
+        "constraining_ge_2sigma": true
+      },
+      "Thamnos": {
+        "mahalanobis_sigma": 3.663,
+        "bhattacharyya_dist": 1.885,
+        "effective_separation_sigma": 3.884,
+        "bayes_error_upper_bound": 0.0759,
+        "constraining_ge_2sigma": true
+      },
+      "Wukong": {
+        "mahalanobis_sigma": 3.93,
+        "bhattacharyya_dist": 2.375,
+        "effective_separation_sigma": 4.359,
+        "bayes_error_upper_bound": 0.0465,
+        "constraining_ge_2sigma": true
+      }
+    },
+    "full_6D_plus_FeH_alpha_Al_MgMn": {
+      "GSE": {
+        "mahalanobis_sigma": 3.56,
+        "bhattacharyya_dist": 1.907,
+        "effective_separation_sigma": 3.906,
+        "bayes_error_upper_bound": 0.0743,
+        "constraining_ge_2sigma": true
+      },
+      "Sequoia": {
+        "mahalanobis_sigma": 5.328,
+        "bhattacharyya_dist": 3.873,
+        "effective_separation_sigma": 5.567,
+        "bayes_error_upper_bound": 0.0104,
+        "constraining_ge_2sigma": true
+      },
+      "Helmi": {
+        "mahalanobis_sigma": 5.033,
+        "bhattacharyya_dist": 3.652,
+        "effective_separation_sigma": 5.405,
+        "bayes_error_upper_bound": 0.013,
+        "constraining_ge_2sigma": true
+      },
+      "Thamnos": {
+        "mahalanobis_sigma": 4.144,
+        "bhattacharyya_dist": 2.427,
+        "effective_separation_sigma": 4.407,
+        "bayes_error_upper_bound": 0.0441,
+        "constraining_ge_2sigma": true
+      },
+      "Wukong": {
+        "mahalanobis_sigma": 4.444,
+        "bhattacharyya_dist": 2.986,
+        "effective_separation_sigma": 4.887,
+        "bayes_error_upper_bound": 0.0252,
+        "constraining_ge_2sigma": true
+      }
+    },
+    "chemistry_only_FeH_alpha_Al_MgMn": {
+      "GSE": {
+        "mahalanobis_sigma": 3.352,
+        "bhattacharyya_dist": 1.445,
+        "effective_separation_sigma": 3.4,
+        "bayes_error_upper_bound": 0.1179,
+        "constraining_ge_2sigma": true
+      },
+      "Sequoia": {
+        "mahalanobis_sigma": 3.825,
+        "bhattacharyya_dist": 1.885,
+        "effective_separation_sigma": 3.883,
+        "bayes_error_upper_bound": 0.0759,
+        "constraining_ge_2sigma": true
+      },
+      "Helmi": {
+        "mahalanobis_sigma": 3.386,
+        "bhattacharyya_dist": 1.488,
+        "effective_separation_sigma": 3.451,
+        "bayes_error_upper_bound": 0.1129,
+        "constraining_ge_2sigma": true
+      },
+      "Thamnos": {
+        "mahalanobis_sigma": 3.442,
+        "bhattacharyya_dist": 1.588,
+        "effective_separation_sigma": 3.564,
+        "bayes_error_upper_bound": 0.1022,
+        "constraining_ge_2sigma": true
+      },
+      "Wukong": {
+        "mahalanobis_sigma": 3.861,
+        "bhattacharyya_dist": 1.97,
+        "effective_separation_sigma": 3.97,
+        "bayes_error_upper_bound": 0.0697,
+        "constraining_ge_2sigma": true
+      }
+    }
+  }
+}

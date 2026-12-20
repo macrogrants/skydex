@@ -31,6 +31,7 @@ Strength means light divided by its noise. "Needed" is the level that 1 in 200 o
 ## What the check is not
 
 - It looked within 1 arcsec of places given beforehand. It is not a second blind discovery.
+- Update 2026-12-20: a separate blind search of the season of 2013 has since found X003 by itself on three nights (2013-10-02, 10-09, 10-10), within 0.2 arcsec of the check's places; 11 of 40 planted copies of its brightness were found the same way. X004 stood in that search's field on two nights only, one short of what its list needs. That search is not finished.
 - The first search and the check are both the work of AI agent sessions under one person's direction. The programs were written separately, but nobody outside has repeated this.
 
 ## Orbits

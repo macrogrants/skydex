@@ -1,0 +1,206 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "roman_pid1084_tierA_36_untouched_skycells_4band",
+        "instrument": "Roman_WFI",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "roman_pid1084_tierB_26_ultradeep_skycells_5band",
+        "instrument": "Roman_WFI",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "roman_pid1055_outer_m13_22_untouched_skycells_7_8band",
+        "instrument": "Roman_WFI",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "roman_pid1055_prior_roman_pid1089_skycells",
+        "instrument": "Roman_WFI",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "roman_pid1060_1061_benchmark_positive_control_cutouts",
+        "instrument": "Roman_WFI",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 17870.94,
+      "label": "Roman Blue (F087+F106) -> Red (F158+F184)",
+      "rivals": {
+        "M0_sersic_deflector": 0.0,
+        "M1_warped_ring_or_2arm_spiral": 15377.13,
+        "M2_two_unlensed_clumps": 11099.94,
+        "M4_diffraction_6fold_or_cr": 4387.46
+      }
+    },
+    "lower_is_better": false,
+    "metric": "held_out_dchi2_eff_vs_M0",
+    "physical_signature": {
+      "min_required": 1.0,
+      "name": "opposite_parity_jacobian_sign_flip",
+      "value": 0.0
+    },
+    "reverse": {
+      "hypothesis_score": 15292.29,
+      "label": "Roman Red (F158+F184) -> Blue (F087+F106)",
+      "rivals": {
+        "M0_sersic_deflector": 0.0,
+        "M1_warped_ring_or_2arm_spiral": 14816.4,
+        "M2_two_unlensed_clumps": 14851.68,
+        "M4_diffraction_6fold_or_cr": 1298.26
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "roman-4prog-blind-epl32",
+    "frozen_before_unblinding": true,
+    "generator": "independent_epl_tm15_gamma182_220_shear_2clump_vs_4impostors_n32",
+    "negative_false_positives": 0,
+    "negative_total": 16,
+    "positive_total": 16,
+    "positive_wins": 8,
+    "predictions_sha256": "31dcfc214dc202377c0c697cc29b2f2e2d6354faf388e3de4be0e268325d87e1",
+    "roc_auc": 0.80859375
+  },
+  "candidate_id": "P1084_0718",
+  "dec_deg": 73.107314,
+  "detectability": {
+    "injections_recovered": 8,
+    "injections_total": 16,
+    "null_channels": [
+      {
+        "channel": "roman_4prog_0p46224deg2_682deflectors_epl_0p55_1p85arcsec",
+        "detected": false,
+        "separation_sigma": 2.5,
+        "summary": "0/682 virgin deflectors survive parity-gated 5-model + visual vetting across 0.46224 deg^2; blind EPL+shear completeness=50.0% (ROC-AUC=0.809) yields calibrated 95% CL upper limits."
+      },
+      {
+        "channel": "POS_1055_LENSCAT_J1638_unobserved_skycell_corner",
+        "detected": false,
+        "separation_sigma": 0.0,
+        "summary": "Unconstraining null: 0.000 valid exposure coverage at target pixel (ix=4080, iy=1131) in edge skycell 249p38x44y26."
+      }
+    ],
+    "upper_limits_95cl_full_deg2_epl_overall": 12.96,
+    "upper_limits_95cl_full_deg2_real_ctrl_conservative": 25.92
+  },
+  "domain": "strong_gravitational_lensing",
+  "experiment_sha256": "a1f9ec68af690f5dde9c6d9d164dbdacb1154c70fef007d84ed8d6d704466b3c",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": false,
+      "feature": "P1084_0718_counter_image",
+      "mask_radius_arcsec": 0.55,
+      "position_miss_arcsec": 0.246,
+      "predicted_to_observed_flux_ratio": 1.137,
+      "psf_fwhm_arcsec": 0.0814
+    },
+    {
+      "beats_paired_rival": false,
+      "feature": "P1084_0718_counter_image",
+      "mask_radius_arcsec": 0.75,
+      "position_miss_arcsec": 0.473,
+      "predicted_to_observed_flux_ratio": 1.187,
+      "psf_fwhm_arcsec": 0.0814
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 10,
+    "max_abs_prediction_delta": 0.0,
+    "method": "corrupt_held_out_band_plus_1e5_mjy_sr_bidirectional_5targets",
+    "tolerance": 1e-09
+  },
+  "model_family": "roman_wfi_5model_sie_shear_vs_m0_m1_m2_m4_bidirectional_parity",
+  "perturbations": [
+    {
+      "bidir_beats_all_min": 457.95,
+      "bound_detail": null,
+      "bound_hit": false,
+      "hypothesis_wins": false,
+      "name": "1_baseline_mask_040_180",
+      "opposite_parity": false
+    },
+    {
+      "bidir_beats_all_min": 448.39,
+      "bound_detail": null,
+      "bound_hit": false,
+      "hypothesis_wins": false,
+      "name": "2_tighter_inner_mask_055",
+      "opposite_parity": false
+    },
+    {
+      "bidir_beats_all_min": 540.81,
+      "bound_detail": null,
+      "bound_hit": false,
+      "hypothesis_wins": false,
+      "name": "3_wider_outer_mask_195",
+      "opposite_parity": false
+    },
+    {
+      "bidir_beats_all_min": -379.0,
+      "bound_detail": null,
+      "bound_hit": false,
+      "hypothesis_wins": false,
+      "name": "4_alt_1sersic_foreground",
+      "opposite_parity": false
+    },
+    {
+      "bidir_beats_all_min": 499.84,
+      "bound_detail": null,
+      "bound_hit": false,
+      "hypothesis_wins": false,
+      "name": "5_psf_broadened_p15pct",
+      "opposite_parity": false
+    },
+    {
+      "bidir_beats_all_min": 309.54,
+      "bound_detail": null,
+      "bound_hit": false,
+      "hypothesis_wins": false,
+      "name": "6_psf_sharpened_m15pct",
+      "opposite_parity": false
+    },
+    {
+      "bidir_beats_all_min": -731.91,
+      "bound_detail": null,
+      "bound_hit": false,
+      "hypothesis_wins": false,
+      "name": "7a_bounds_tight_tE_045_200",
+      "opposite_parity": false
+    },
+    {
+      "bidir_beats_all_min": -684.24,
+      "bound_detail": null,
+      "bound_hit": false,
+      "hypothesis_wins": false,
+      "name": "7b_bounds_wide_tE_030_230",
+      "opposite_parity": false
+    }
+  ],
+  "ra_deg": 263.854986,
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_roman_nonlens_impostors_n40",
+    "negative_total": 40,
+    "positive_name": "active_roman_confirmed_lenses_n4",
+    "positive_total": 4,
+    "positive_wins": 1,
+    "rank_fraction": 0.9
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797703058.4386485,
+  "skycell": "261p72x39y66",
+  "tier": "1084_TierB_5band",
+  "visual_verdict": "VETO_SPIRAL_BAR_IMPOSTOR"
+}

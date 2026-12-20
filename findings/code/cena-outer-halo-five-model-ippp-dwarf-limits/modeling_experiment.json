@@ -1,0 +1,552 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "clean_gr_area_deg2": 11.159,
+        "clean_griz_area_deg2": 10.51,
+        "excluded": false,
+        "id": "sweep-190m045-195m040",
+        "instrument": "DECam_LS_DR10.1_South",
+        "tag": "CenA_FarWest_dw1251",
+        "used_in_prior_stack": false
+      },
+      {
+        "clean_gr_area_deg2": 16.898,
+        "clean_griz_area_deg2": 16.844,
+        "excluded": false,
+        "id": "sweep-190m040-195m035",
+        "instrument": "DECam_LS_DR10.1_South",
+        "tag": "CenA_NW_Outer",
+        "used_in_prior_stack": false
+      },
+      {
+        "clean_gr_area_deg2": 17.097,
+        "clean_griz_area_deg2": 17.011,
+        "excluded": false,
+        "id": "sweep-195m040-200m035",
+        "instrument": "DECam_LS_DR10.1_South",
+        "tag": "CenA_NNW_KKs53",
+        "used_in_prior_stack": false
+      },
+      {
+        "clean_gr_area_deg2": 15.879,
+        "clean_griz_area_deg2": 15.879,
+        "excluded": false,
+        "id": "sweep-200m040-205m035",
+        "instrument": "DECam_LS_DR10.1_South",
+        "tag": "CenA_N_NGC5102",
+        "used_in_prior_stack": false
+      },
+      {
+        "clean_gr_area_deg2": 16.343,
+        "clean_griz_area_deg2": 16.285,
+        "excluded": false,
+        "id": "sweep-205m040-210m035",
+        "instrument": "DECam_LS_DR10.1_South",
+        "tag": "CenA_NE_ESO383",
+        "used_in_prior_stack": false
+      },
+      {
+        "clean_gr_area_deg2": 4.079,
+        "clean_griz_area_deg2": 4.049,
+        "excluded": false,
+        "id": "sweep-195m045-200m040",
+        "instrument": "DECam_LS_DR10.1_South",
+        "tag": "CenA_West_Outer",
+        "used_in_prior_stack": false
+      },
+      {
+        "clean_gr_area_deg2": 5.849,
+        "clean_griz_area_deg2": 4.999,
+        "excluded": false,
+        "id": "sweep-205m045-210m040",
+        "instrument": "DECam_LS_DR10.1_South",
+        "tag": "CenA_East_Outer",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_ngc5128_inner_r_lt_3p5deg",
+        "instrument": "DECam_LS_DR10_Euclid",
+        "prior_skydex_slug": "euclid-decam-lv-resolved-dwarf-limits",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "prior_ngc5253_inner_r_lt_3p5deg",
+        "instrument": "DECam_LS_DR10_Euclid",
+        "prior_skydex_slug": "euclid-decam-lv-resolved-dwarf-limits",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "prior_cena_north_deep_dec_m32p7_m31p2",
+        "instrument": "DECam_LS_DR10",
+        "prior_skydex_slug": "decam-lsdr10-five-model-lv-resolved-dwarf-limits",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "prior_sculptor_outer_halo_ra0_20",
+        "instrument": "DECam_LS_DR10",
+        "prior_skydex_slug": "sculptor-outer-halo-five-model-ippp-dwarf-limits",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "prior_m81_group_lt_10deg",
+        "instrument": "Euclid_DR1",
+        "prior_skydex_slug": "euclid-dr1-m81-three-resolved-dwarfs",
+        "used_in_prior_stack": true
+      }
+    ],
+    "prior_art_overlap_deg2": 0.0
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": -1245.9913,
+      "label": "g_to_rz",
+      "rivals": {
+        "M0": -1254.2805,
+        "M1": -1128.1164,
+        "M2": -1238.8803,
+        "M4": -1258.3032
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_negative_log_likelihood",
+    "physical_signature": {
+      "min_required": 6.0,
+      "name": "dBIC_M3_vs_best_rival_top_novel_peak",
+      "value": -6.6003
+    },
+    "reverse": {
+      "hypothesis_score": 439.82,
+      "label": "rz_to_g",
+      "rivals": {
+        "M0": 449.6868,
+        "M1": 447.4556,
+        "M2": 445.7163,
+        "M4": 438.9521
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "cena_outer_halo_lv_resolved_ufd_blind",
+    "frozen_before_unblinding": true,
+    "generator": "independent_non_exp_sersic_king_parsec_v1",
+    "negative_false_positives": 0,
+    "negative_total": 16,
+    "positive_total": 16,
+    "positive_wins": 10,
+    "predictions_sha256": "a9e2466922597e080904ffc60da6067d9cb1958c3033d1b0f278b26980b9ada8",
+    "roc_auc": 0.93359375
+  },
+  "candidate_id": "cena-outer-halo-5model-ippp-null",
+  "detectability": {
+    "completeness_contours": {
+      "M_V_50pct_by_reff": {
+        "150": -7.75,
+        "250": -8.12,
+        "400": -8.67,
+        "600": -9.3,
+        "800": -9.75
+      },
+      "M_V_90pct_by_reff": {
+        "150": -8.5,
+        "250": -8.75,
+        "400": -9.5,
+        "600": -10.0,
+        "800": -10.75
+      }
+    },
+    "injections_dbic_gt_6": 264,
+    "injections_recovered": 248,
+    "injections_total": 400,
+    "null_channels": [
+      {
+        "channel": "NGC5128_OuterHalo_85p54deg2_3p5_10p5deg_MV_le_m9p0_reff_le_250pc",
+        "detected": false,
+        "separation_sigma": 10.0,
+        "summary": "100% completeness (100/100 real-sky trials) at D=3.8 Mpc for M_V<=-9.0, r_eff<=250 pc; 0/30 peaks pass M3 -> 95% CL Sigma_95<=0.0343 deg^-2 (g,r) / 0.0350 deg^-2 (g,r,i,z); N_95<=3.00 in surveyed 27.9% zone (<=10.75 full 232-696 kpc annulus)."
+      },
+      {
+        "channel": "NGC5102_Halo_28p49deg2_30_250kpc_MV_le_m9p0_reff_le_250pc",
+        "detected": false,
+        "separation_sigma": 10.0,
+        "summary": "100% completeness at M_V<=-9.0, r_eff<=250 pc across 60.1% azimuthal coverage of NGC 5102 (D=3.66 Mpc) -> 95% CL N_95<=3.00 surveyed (<=4.98 full 30-250 kpc annulus)."
+      },
+      {
+        "channel": "ESO383_087_Halo_23p01deg2_30_250kpc_MV_le_m9p0_reff_le_250pc",
+        "detected": false,
+        "separation_sigma": 10.0,
+        "summary": "100% completeness at M_V<=-9.0, r_eff<=250 pc across 43.1% azimuthal coverage of ESO 383-087 (D=3.45 Mpc) -> 95% CL N_95<=3.00 surveyed (<=6.95 full 30-250 kpc annulus)."
+      },
+      {
+        "channel": "CenA_OuterHalo_87p30deg2_MV_m8p5_reff_150_250pc",
+        "detected": false,
+        "separation_sigma": 4.5,
+        "summary": "80-90% completeness (17/20 trials) at D=3.8 Mpc for M_V=-8.5, r_eff=150-250 pc -> 95% CL Sigma_95<=0.0381-0.0429 deg^-2 (g,r)."
+      },
+      {
+        "channel": "CenA_OuterHalo_ultraLSB_MV_m7p5_m8p0_reff_ge_600pc",
+        "detected": false,
+        "separation_sigma": 0.0,
+        "summary": "0% completeness (0/40 trials) for ultra-LSB diffuse dwarfs (M_V=-7.5 to -8.0, r_eff>=600 pc, mu_0,V>=28.0 mag/arcsec^2) at D=3.8 Mpc in ground-based LS-DR10; explicitly unconstraining null."
+      },
+      {
+        "channel": "CenA_OuterHalo_faint_diffuse_MV_m8p5_reff_600_800pc",
+        "detected": false,
+        "separation_sigma": 0.0,
+        "summary": "0% completeness (0/20 trials) for M_V=-8.5, r_eff=600-800 pc at D=3.8 Mpc in ground-based LS-DR10; explicitly unconstraining null."
+      }
+    ],
+    "per_host_halo_limits": {
+      "ESO_383_087_halo": {
+        "azimuthal_coverage_fraction": 0.4313,
+        "clean_surveyed_area_deg2": 23.008,
+        "distance_mpc": 3.45,
+        "full_annulus_area_deg2": 53.351,
+        "host": "ESO 383-087",
+        "n95_full_annulus_reff250pc_by_MV": {
+          "-10.0": 6.95,
+          "-10.5": 6.95,
+          "-11.0": 6.95,
+          "-7.5": null,
+          "-8.0": 17.37,
+          "-8.5": 8.68,
+          "-9.0": 6.95,
+          "-9.5": 6.95
+        },
+        "n95_full_annulus_reff400pc_by_MV": {
+          "-10.0": 6.95,
+          "-10.5": 6.95,
+          "-11.0": 6.95,
+          "-7.5": null,
+          "-8.0": 69.47,
+          "-8.5": 17.37,
+          "-9.0": 9.92,
+          "-9.5": 7.72
+        },
+        "n95_in_surveyed_zone_reff250pc_by_MV": {
+          "-10.0": 3.0,
+          "-10.5": 3.0,
+          "-11.0": 3.0,
+          "-7.5": null,
+          "-8.0": 7.49,
+          "-8.5": 3.74,
+          "-9.0": 3.0,
+          "-9.5": 3.0
+        },
+        "r_in_deg": 0.4982,
+        "r_out_deg": 4.1519,
+        "radial_zone": "30-250 kpc (0.50-4.15 deg at 3.45 Mpc)"
+      },
+      "NGC_5102_halo": {
+        "azimuthal_coverage_fraction": 0.601,
+        "clean_surveyed_area_deg2": 28.492,
+        "distance_mpc": 3.66,
+        "full_annulus_area_deg2": 47.407,
+        "host": "NGC 5102",
+        "n95_full_annulus_reff250pc_by_MV": {
+          "-10.0": 4.98,
+          "-10.5": 4.98,
+          "-11.0": 4.98,
+          "-7.5": null,
+          "-8.0": 12.46,
+          "-8.5": 6.23,
+          "-9.0": 4.98,
+          "-9.5": 4.98
+        },
+        "n95_full_annulus_reff400pc_by_MV": {
+          "-10.0": 4.98,
+          "-10.5": 4.98,
+          "-11.0": 4.98,
+          "-7.5": null,
+          "-8.0": 49.84,
+          "-8.5": 12.46,
+          "-9.0": 7.12,
+          "-9.5": 5.54
+        },
+        "n95_in_surveyed_zone_reff250pc_by_MV": {
+          "-10.0": 3.0,
+          "-10.5": 3.0,
+          "-11.0": 3.0,
+          "-7.5": null,
+          "-8.0": 7.49,
+          "-8.5": 3.74,
+          "-9.0": 3.0,
+          "-9.5": 3.0
+        },
+        "r_in_deg": 0.4696,
+        "r_out_deg": 3.9136,
+        "radial_zone": "30-250 kpc (0.47-3.91 deg at 3.66 Mpc)"
+      },
+      "NGC_5128_outer_halo": {
+        "azimuthal_coverage_fraction": 0.2787,
+        "clean_surveyed_area_deg2": 85.544,
+        "distance_mpc": 3.8,
+        "full_annulus_area_deg2": 306.92,
+        "host": "NGC 5128",
+        "n95_full_annulus_reff250pc_by_MV": {
+          "-10.0": 10.75,
+          "-10.5": 10.75,
+          "-11.0": 10.75,
+          "-7.5": null,
+          "-8.0": 26.87,
+          "-8.5": 13.44,
+          "-9.0": 10.75,
+          "-9.5": 10.75
+        },
+        "n95_full_annulus_reff400pc_by_MV": {
+          "-10.0": 10.75,
+          "-10.5": 10.75,
+          "-11.0": 10.75,
+          "-7.5": null,
+          "-8.0": 107.48,
+          "-8.5": 26.87,
+          "-9.0": 15.35,
+          "-9.5": 11.94
+        },
+        "n95_in_surveyed_zone_reff250pc_by_MV": {
+          "-10.0": 3.0,
+          "-10.5": 3.0,
+          "-11.0": 3.0,
+          "-7.5": null,
+          "-8.0": 7.49,
+          "-8.5": 3.74,
+          "-9.0": 3.0,
+          "-9.5": 3.0
+        },
+        "r_in_deg": 3.5,
+        "r_out_deg": 10.5,
+        "radial_zone": "3.5-10.5 deg (232-696 kpc at 3.8 Mpc)"
+      }
+    }
+  },
+  "domain": "local_volume_resolved_dwarf_galaxies",
+  "experiment_sha256": "ab397d6f24e04111471ce7f9422921285bf3075decd3549c617b110c7f081b3b",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "core_loss_best_rival": 19952.542,
+      "core_loss_m3": 2264.146,
+      "feature": "KKs 53_central_core",
+      "mask_radius_arcsec": 10.0,
+      "n_rgb_core_bg_expected": 0.64,
+      "n_rgb_core_m3_predicted": 11.39,
+      "n_rgb_core_obs": 9,
+      "name": "KKs 53",
+      "paired_rival": "M0",
+      "position_miss_arcsec": 0.793,
+      "position_miss_over_r_eff": 0.034,
+      "predicted_to_observed_flux_ratio": 1.1817,
+      "predicted_to_observed_rgb_ratio": 1.3628,
+      "psf_fwhm_arcsec": 1.264,
+      "r_eff_full_arcsec": 23.62,
+      "r_eff_outer_fit_arcsec": 25.81,
+      "target_id": "pos_05_KKs_53"
+    },
+    {
+      "beats_paired_rival": true,
+      "core_loss_best_rival": 21862.623,
+      "core_loss_m3": 7417.122,
+      "feature": "KKs 53_central_core",
+      "mask_radius_arcsec": 18.0,
+      "n_rgb_core_bg_expected": 2.08,
+      "n_rgb_core_m3_predicted": 16.52,
+      "n_rgb_core_obs": 28,
+      "name": "KKs 53",
+      "paired_rival": "M1",
+      "position_miss_arcsec": 2.369,
+      "position_miss_over_r_eff": 0.1,
+      "predicted_to_observed_flux_ratio": 0.7854,
+      "predicted_to_observed_rgb_ratio": 0.6372,
+      "psf_fwhm_arcsec": 1.264,
+      "r_eff_full_arcsec": 23.62,
+      "r_eff_outer_fit_arcsec": 28.63,
+      "target_id": "pos_05_KKs_53"
+    },
+    {
+      "beats_paired_rival": false,
+      "core_loss_best_rival": 1398.206,
+      "core_loss_m3": 1435.539,
+      "feature": "KKs 58_central_core",
+      "mask_radius_arcsec": 10.0,
+      "n_rgb_core_bg_expected": 0.42,
+      "n_rgb_core_m3_predicted": 10.45,
+      "n_rgb_core_obs": 3,
+      "name": "KKs 58",
+      "paired_rival": "M2",
+      "position_miss_arcsec": 0.087,
+      "position_miss_over_r_eff": 0.003,
+      "predicted_to_observed_flux_ratio": 1.2023,
+      "predicted_to_observed_rgb_ratio": 4.0528,
+      "psf_fwhm_arcsec": 1.129,
+      "r_eff_full_arcsec": 25.55,
+      "r_eff_outer_fit_arcsec": 26.14,
+      "target_id": "pos_06_KKs_58"
+    },
+    {
+      "beats_paired_rival": true,
+      "core_loss_best_rival": 3240.362,
+      "core_loss_m3": 3138.297,
+      "feature": "KKs 58_central_core",
+      "mask_radius_arcsec": 18.0,
+      "n_rgb_core_bg_expected": 1.37,
+      "n_rgb_core_m3_predicted": 15.26,
+      "n_rgb_core_obs": 18,
+      "name": "KKs 58",
+      "paired_rival": "M2",
+      "position_miss_arcsec": 0.158,
+      "position_miss_over_r_eff": 0.006,
+      "predicted_to_observed_flux_ratio": 1.1088,
+      "predicted_to_observed_rgb_ratio": 0.9176,
+      "psf_fwhm_arcsec": 1.129,
+      "r_eff_full_arcsec": 25.55,
+      "r_eff_outer_fit_arcsec": 27.65,
+      "target_id": "pos_06_KKs_58"
+    },
+    {
+      "beats_paired_rival": false,
+      "core_loss_best_rival": 166.205,
+      "core_loss_m3": 177.702,
+      "feature": "KKs 54_central_core",
+      "mask_radius_arcsec": 10.0,
+      "n_rgb_core_bg_expected": 0.88,
+      "n_rgb_core_m3_predicted": 16.47,
+      "n_rgb_core_obs": 15,
+      "name": "KKs 54",
+      "paired_rival": "M1",
+      "position_miss_arcsec": 0.478,
+      "position_miss_over_r_eff": 0.017,
+      "predicted_to_observed_flux_ratio": 1.3558,
+      "predicted_to_observed_rgb_ratio": 1.1665,
+      "psf_fwhm_arcsec": 1.25,
+      "r_eff_full_arcsec": 27.47,
+      "r_eff_outer_fit_arcsec": 23.06,
+      "target_id": "pos_17_KKs_54"
+    },
+    {
+      "beats_paired_rival": true,
+      "core_loss_best_rival": 903.613,
+      "core_loss_m3": 275.478,
+      "feature": "KKs 54_central_core",
+      "mask_radius_arcsec": 18.0,
+      "n_rgb_core_bg_expected": 2.85,
+      "n_rgb_core_m3_predicted": 24.47,
+      "n_rgb_core_obs": 43,
+      "name": "KKs 54",
+      "paired_rival": "M2",
+      "position_miss_arcsec": 0.68,
+      "position_miss_over_r_eff": 0.025,
+      "predicted_to_observed_flux_ratio": 1.1358,
+      "predicted_to_observed_rgb_ratio": 0.6094,
+      "psf_fwhm_arcsec": 1.25,
+      "r_eff_full_arcsec": 27.47,
+      "r_eff_outer_fit_arcsec": 20.81,
+      "target_id": "pos_17_KKs_54"
+    }
+  ],
+  "leakage_check": {
+    "folds": [
+      {
+        "fold": "g_to_rz",
+        "max_abs_delta": 0.0,
+        "passed": true,
+        "target_id": "pos_17_KKs_54"
+      },
+      {
+        "fold": "rz_to_g",
+        "max_abs_delta": 0.0,
+        "passed": true,
+        "target_id": "pos_17_KKs_54"
+      },
+      {
+        "fold": "g_to_rz",
+        "max_abs_delta": 0.0,
+        "passed": true,
+        "target_id": "pos_05_KKs_53"
+      },
+      {
+        "fold": "rz_to_g",
+        "max_abs_delta": 0.0,
+        "passed": true,
+        "target_id": "pos_05_KKs_53"
+      },
+      {
+        "fold": "g_to_rz",
+        "max_abs_delta": 0.0,
+        "passed": true,
+        "target_id": "CENA_OH_0032"
+      },
+      {
+        "fold": "rz_to_g",
+        "max_abs_delta": 0.0,
+        "passed": true,
+        "target_id": "CENA_OH_0032"
+      }
+    ],
+    "folds_checked": 6,
+    "max_abs_prediction_delta": 0.0,
+    "passed": true,
+    "tolerance": 1e-09
+  },
+  "model_family": "joint_5model_ippp_lsb_decam_lsdr10_gaiadr4_wssa",
+  "perturbations": [
+    {
+      "best_model_bic": "M0",
+      "bound_detail": "r_eff@lo(4.0)",
+      "bound_hit": true,
+      "dBIC_M3_vs_best_rival": -20.8577,
+      "hypothesis_wins": false,
+      "name": "mask_1p5x"
+    },
+    {
+      "best_model_bic": "M0",
+      "bound_detail": "e@hi(0.68)",
+      "bound_hit": true,
+      "dBIC_M3_vs_best_rival": -6.8294,
+      "hypothesis_wins": false,
+      "name": "bg_annulus_120_280"
+    },
+    {
+      "best_model_bic": "M0",
+      "bound_detail": "e@hi(0.62)",
+      "bound_hit": true,
+      "dBIC_M3_vs_best_rival": -7.8222,
+      "hypothesis_wins": false,
+      "name": "bounds_tighter"
+    },
+    {
+      "best_model_bic": "M0",
+      "bound_detail": "e@hi(0.7)",
+      "bound_hit": true,
+      "dBIC_M3_vs_best_rival": -6.0137,
+      "hypothesis_wins": false,
+      "name": "bounds_wider"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_bg_fg_clusters_brightstars_cirrus_19_dbic_gt_6",
+    "negative_total": 19,
+    "note": "Frozen 5-model IPPP+LSB dBIC(M3 vs best rival) > 6.0 threshold yields 5/21 (23.81%) real TPR and 0/19 (0.00%) real FPR (separation=0.2381, dBIC ROC-AUC=0.8446, composite-score ROC-AUC=0.7419; raw DECam diffuse-LSB detects 20/21 real dwarfs). Under strict composite predicted_positive (requiring bidirectional g<->rz transfer + LF + dBIC>6), real controls yield 0/21 vs 0/19 because bright Cen A dwarfs suffer Tractor PSF crowding or color-transfer mismatch.",
+    "positive_name": "real_lv_dwarfs_all_21_dbic_gt_6",
+    "positive_total": 21,
+    "positive_wins": 5,
+    "rank_fraction": 0.844612
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797705642.4833307,
+  "survey_summary": {
+    "clean_effective_gr_area_deg2": 87.3,
+    "clean_effective_griz_area_deg2": 85.58,
+    "m3_survivors": 0,
+    "novel_outer_halo_peaks_fitted": 30,
+    "scientific_outcome": "null_result_with_calibrated_completeness_limits",
+    "target": "Centaurus A Group Untouched Outer Halo (NGC 5128 3.5-10.5 deg / 230-690 kpc + NGC 5102 3.66 Mpc + ESO 383-087 3.45 Mpc)",
+    "top_novel_peak_dBIC_M3_vs_best_rival": -6.6003,
+    "top_novel_peak_id": "CENA_OH_0032"
+  }
+}

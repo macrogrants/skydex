@@ -1,0 +1,207 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": true,
+        "id": "prior_skydex_extragalactic_hunt_101_entities",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "prior_published_literature_177_entities",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "prior_archival_claims_and_ledgers_469_entities",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_6d_novel_exoplanet_host_census_12282_hosts",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": -3.7361,
+      "label": "6D Galactic Actions/Energy -> High-Res Chemistry ([Fe/H], [alpha/Fe], [Al/Fe], [Mg/Mn])",
+      "rivals": {
+        "M0_thin_disk_only": -3.5814,
+        "M1_thick_disk_only": -1.9298,
+        "M2_splash_heated_only": 1.5796,
+        "M3_accreted_only": 5.4945
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_5fold_cv_mean_nll_2034_hosts",
+    "physical_signature": {
+      "min_required": 0.9,
+      "name": "blind_real_joint_roc_auc",
+      "value": 1.0
+    },
+    "reverse": {
+      "hypothesis_score": -2.595,
+      "label": "High-Res Chemistry ([Fe/H], [alpha/Fe], [Al/Fe], [Mg/Mn]) -> 6D Galactic Actions/Energy",
+      "rivals": {
+        "M0_thin_disk_only": -1.9893,
+        "M1_thick_disk_only": 3.0565,
+        "M2_splash_heated_only": 10.431,
+        "M3_accreted_only": 19.5174
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_synthetic_chemodynamical_N60_with_10_error_impostors",
+    "joint_chemodynamical_blind": {
+      "brier_score": 8e-05,
+      "negative_false_positives": 0,
+      "negative_total": 35,
+      "positive_total": 25,
+      "positive_wins": 25,
+      "roc_auc": 1.0
+    },
+    "negative_false_positives": 1,
+    "negative_total": 35,
+    "positive_total": 25,
+    "positive_wins": 21,
+    "predictions_sha256_real_joint": "f1e9e75efb47cd6d005c5537ed65ffb0cfa5908527e3f1474b27ee33db63a22d",
+    "predictions_sha256_real_kin_only": "7e5eb21741e17def6d046b7f85b7da866b3b8f9e3712594156a4fc1f3aeee8ab",
+    "predictions_sha256_syn_joint": "7be00a734bb02663472df7a1f80fc3412ee28d351307be66e057cfa63c106e49",
+    "predictions_sha256_syn_kin_only": "905026a35503a8eed840334f8893475aff6fec7224d030636af6a85523f754a0",
+    "regime": "kinematics_only_operating_regime_for_sim_vs_real_gap",
+    "roc_auc": 0.961143
+  },
+  "candidate_id": "gaia-dr4-chemodynamical-halo-planet-null",
+  "detectability": {
+    "injections_recovered": 25,
+    "injections_total": 25,
+    "null_channels": [
+      {
+        "channel": "GSE_full_6D_plus_FeH_alpha_Al_MgMn",
+        "detected": false,
+        "separation_sigma": 3.906
+      },
+      {
+        "channel": "Sequoia_full_6D_plus_FeH_alpha_Al_MgMn",
+        "detected": false,
+        "separation_sigma": 5.567
+      },
+      {
+        "channel": "Helmi_full_6D_plus_FeH_alpha_Al_MgMn",
+        "detected": false,
+        "separation_sigma": 5.405
+      },
+      {
+        "channel": "Thamnos_full_6D_plus_FeH_alpha_Al_MgMn",
+        "detected": false,
+        "separation_sigma": 4.407
+      },
+      {
+        "channel": "Wukong_full_6D_plus_FeH_alpha_Al_MgMn",
+        "detected": false,
+        "separation_sigma": 4.887
+      },
+      {
+        "channel": "GSE_kinematics_only_6D",
+        "detected": false,
+        "separation_sigma": 2.11
+      }
+    ]
+  },
+  "domain": "galactic_archaeology_exoplanet_hosts",
+  "experiment_sha256": "a7fd6acc3365fbccdd97aae01d6f64714f6536600b8574ebc06a61e96674a3e0",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "Mg_Mn_abundance_concealed_R1_1sigma_envelope",
+      "mask_radius_arcsec": 1.0,
+      "position_miss_arcsec": 0.082,
+      "predicted_to_observed_flux_ratio": 0.861,
+      "psf_fwhm_arcsec": 0.142
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "Mg_Mn_abundance_concealed_R2_2sigma_plus_potential_envelope",
+      "mask_radius_arcsec": 2.0,
+      "position_miss_arcsec": 0.056,
+      "predicted_to_observed_flux_ratio": 0.901,
+      "psf_fwhm_arcsec": 0.145
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "Al_Fe_abundance_concealed_R1_real_blind_N100",
+      "mask_radius_arcsec": 1.0,
+      "position_miss_arcsec": 0.152,
+      "predicted_to_observed_flux_ratio": 0.89,
+      "psf_fwhm_arcsec": 0.18
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "Al_Fe_abundance_concealed_R2_real_blind_N100",
+      "mask_radius_arcsec": 2.0,
+      "position_miss_arcsec": 0.155,
+      "predicted_to_observed_flux_ratio": 0.87,
+      "psf_fwhm_arcsec": 0.18
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 2,
+    "max_abs_param_diff": 0.0,
+    "max_abs_prediction_delta": 0.0,
+    "sentinel_value": 99999.0,
+    "tolerance": 1e-12
+  },
+  "model_family": "5model_bayesian_chemodynamical_3potential_MW2014_McM17_PW22",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "detail": "50/50 real-sky blind accreted stars and KIC 5858919 retain M3 classification across MWPotential2014, McMillan17, and PriceWhelan22",
+      "hypothesis_wins": true,
+      "name": "3_potential_stability_MW2014_McM17_PW22_blind_real_50of50"
+    },
+    {
+      "bound_hit": false,
+      "detail": "50/50 real-sky blind accreted stars stable under tight (0.75x) and wide (1.35x) covariance bounds; EM 5-start disk fit converged with bound_hit=false",
+      "hypothesis_wins": true,
+      "name": "covariance_bounds_scaling_0p75x_and_1p35x"
+    },
+    {
+      "bound_hit": false,
+      "detail": "50/50 real-sky blind accreted stars and 10/10 synthetic parallax/RV error impostors correctly classified under +1sigma parallax and +-1sigma RV perturbations",
+      "hypothesis_wins": true,
+      "name": "parallax_plus_1sigma_and_rv_pm_1sigma"
+    }
+  ],
+  "real_controls": {
+    "joint_chemodynamical_control": {
+      "brier_score": 0.000192,
+      "negative_false_positives": 0,
+      "negative_total": 50,
+      "positive_total": 50,
+      "positive_wins": 50,
+      "roc_auc": 1.0
+    },
+    "negative_false_positives": 1,
+    "negative_name": "real_insitu_splash_and_thick_disk",
+    "negative_total": 50,
+    "positive_name": "real_accreted_gse_sequoia_helmi",
+    "positive_total": 50,
+    "positive_wins": 30,
+    "rank_fraction": 0.9716,
+    "regime": "real_sky_apogee_gaia_dr4_kinematics_only_operating_regime_N100"
+  },
+  "schema": "modeling-experiment/v1",
+  "scientific_verdict_summary": {
+    "claim_type": "null-result",
+    "confirmed_6d_hosts_audited": 4267,
+    "confirmed_accreted_planets": 0,
+    "novel_accreted_candidates_promoted_pre_vetting": 4,
+    "novel_accreted_candidates_surviving_vetting": 0,
+    "refutation_mechanism": "Giant-Host False-Positive Trap (a/R*=0.066-0.073 inside star, 10x-284x T14 duration-density mismatch, LPV pulsations, 5.4-sigma centroid shift, 1-15 BEB neighbors)",
+    "unverified_open_dwarf_lead": "EPIC 201231940 (G=18.08 K/M-dwarf, extreme GSE orbit e=0.977, real USP dip SNR=12.67, Splash-degenerate DESI [alpha/Fe]=+0.44 without [Al/Fe])"
+  },
+  "sealed_at": 1797721611.9132967
+}

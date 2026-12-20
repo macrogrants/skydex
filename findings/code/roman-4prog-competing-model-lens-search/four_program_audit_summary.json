@@ -1,0 +1,171 @@
+{
+  "search_id": "roman-4prog-competing-model-lens-search",
+  "nominal_skycell_area_deg2": 0.005835,
+  "programs_audited": {
+    "1018": {
+      "field_name": "LMC Bar (+ 1 secondary pointing at RA=138.3, Dec=-69.72)",
+      "viable_for_multiband_strong_lensing": false,
+      "exclusion_reason": "Single-filter ONLY (F146, 0 multi-band skycells) + extreme LMC bar stellar crowding (1,833.9 sources/arcmin^2, 1.601B catalog rows) + high dust E(B-V)_SandF=0.665 (A_V=2.06 mag).",
+      "gal_b_med_deg": -33.113,
+      "filters": [
+        "F146"
+      ],
+      "n_exposures_det": 15529,
+      "med_density_per_arcmin2": 1833.9,
+      "ebv_SandF": 0.6649,
+      "Av_SandF_3p1": 2.061,
+      "l3_multiband_skycells": 0,
+      "searched_skycells": 0,
+      "valid_area_deg2": 0.0,
+      "deflectors_screened": 0
+    },
+    "1054": {
+      "field_name": "Galactic Center / Bulge (6 fields, b = -0.22 to -1.41 deg)",
+      "viable_for_multiband_strong_lensing": false,
+      "exclusion_reason": "Galactic plane |b| < 1.5 deg: extreme Galactic dust extinction E(B-V)_SandF = 4.70-36.47 (A_V = 14.6-113.1 mag) totally extinguishes background extragalactic blue arcs + extreme bulge crowding (830.2 median, 3,488.3 max sources/arcmin^2, 921.7M rows, only 1 extragalactic object in SIMBAD).",
+      "gal_b_med_deg": -0.928,
+      "filters": [
+        "F062",
+        "F087",
+        "F106",
+        "F129",
+        "F146",
+        "F158",
+        "F184",
+        "F213"
+      ],
+      "n_exposures_det": 16956,
+      "med_density_per_arcmin2": 830.2,
+      "max_density_per_arcmin2": 3488.3,
+      "ebv_SandF_median_field": 4.7035,
+      "Av_SandF_median_field": 14.581,
+      "ebv_SandF_inner_field": 36.4744,
+      "Av_SandF_inner_field": 113.071,
+      "searched_skycells": 0,
+      "valid_area_deg2": 0.0,
+      "deflectors_screened": 0
+    },
+    "1055": {
+      "field_name": "M13 Globular Cluster + clean outer extragalactic halo (b = +40.91 deg)",
+      "viable_for_multiband_strong_lensing": true,
+      "gal_b_med_deg": 40.912,
+      "filters": [
+        "F062",
+        "F087",
+        "F106",
+        "F129",
+        "F146",
+        "F158",
+        "F184",
+        "F213"
+      ],
+      "n_exposures_det": 28798,
+      "med_density_per_arcmin2": 122.7,
+      "ebv_SandF": 0.0145,
+      "Av_SandF_3p1": 0.045,
+      "prior_excluded_skycells_roman_pid1089": [
+        "249p38x32y29",
+        "249p38x33y28",
+        "249p38x33y29",
+        "249p38x33y30",
+        "249p38x33y31"
+      ],
+      "untouched_outer_m13_multiband_skycells_available": 101,
+      "untouched_outer_m13_f062_red_skycells_available": 66,
+      "spectroscopic_galaxies_in_field": {
+        "desi_dr1_clean_galaxies": 612,
+        "sdss_dr19_galaxies": 164
+      },
+      "searched_tier": "1055_Outer_M13",
+      "searched_skycells": 22,
+      "valid_area_deg2": 0.11949,
+      "deflectors_screened": 82,
+      "virgin_shortlist_5model_fitted": 20
+    },
+    "1084": {
+      "field_name": "Roman PFAC Deep Field (NEP-adjacent, b = +31.27 deg, 294s exposures)",
+      "viable_for_multiband_strong_lensing": true,
+      "gal_b_med_deg": 31.274,
+      "filters": [
+        "F087",
+        "F106",
+        "F129",
+        "F158",
+        "F184"
+      ],
+      "n_exposures_det": 7722,
+      "med_density_per_arcmin2": 123.8,
+      "extended_source_frac": 0.7407,
+      "ebv_SandF": 0.0287,
+      "Av_SandF_3p1": 0.089,
+      "dedup_deep_br_skycells_available": 308,
+      "untouched_4band_skycells_available": 192,
+      "deep_5band_skycells_available": 100,
+      "tiers_searched": {
+        "1084_TierA_4band": {
+          "bands": [
+            "F106",
+            "F129",
+            "F158",
+            "F184"
+          ],
+          "searched_skycells": 36,
+          "valid_area_deg2": 0.203788,
+          "deflectors_screened": 324,
+          "virgin_shortlist_5model_fitted": 30
+        },
+        "1084_TierB_5band": {
+          "bands": [
+            "F087",
+            "F106",
+            "F129",
+            "F158",
+            "F184"
+          ],
+          "searched_skycells": 26,
+          "valid_area_deg2": 0.138958,
+          "deflectors_screened": 276,
+          "virgin_shortlist_5model_fitted": 30
+        }
+      }
+    }
+  },
+  "totals_searched": {
+    "n_skycells_streamed": 84,
+    "total_valid_area_deg2": 0.462236,
+    "total_deflectors_screened": 682,
+    "virgin_shortlist_5model_fitted": 80,
+    "active_positive_controls_fitted": 4,
+    "excluded_unobserved_positive_control": "POS_1055_LENSCAT_J1638",
+    "real_negative_controls_fitted": 40,
+    "total_real_sky_5model_fitted": 124,
+    "new_virgin_strong_lenses_claimed": 0
+  },
+  "prior_art_deduplication": {
+    "prior_skydex_pid1055_slug": "roman-pid1089-competing-model-lens-search",
+    "prior_skydex_pid1055_excluded_skycells": [
+      "249p38x32y29",
+      "249p38x33y28",
+      "249p38x33y29",
+      "249p38x33y30",
+      "249p38x33y31"
+    ],
+    "prior_skydex_pid1084_slug": "roman-j173416p731800-lens-candidate",
+    "prior_skydex_pid1084_separated_to_controls": [
+      "POS_1084_J173416",
+      "NEG_1084_RG04",
+      "NEG_1084_B1",
+      "NEG_1084_B2",
+      "NEG_1084_B3",
+      "NEG_1084_B4"
+    ],
+    "catalog_counts_checked_30arcsec": {
+      "prior_skydex_roman_coords": 97,
+      "lenscat_entries": 32838,
+      "euclid_q1_entries": 2584,
+      "euclid_dr1_eclipse_entries": 26662,
+      "simbad_lens_hits_4prog": 0,
+      "total_exclusion_coords_loaded": 62241
+    }
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "finding_id": "tyche-2026-toi-hj-outer-giants",
+  "hunt": "hot-jupiter-outer-giant-companions",
+  "population_controls": {
+    "toi_hj_pc": {
+      "lane": "TOI_HJ_PC",
+      "unique_targets": 2232,
+      "nss_accel_all": 141,
+      "nss_accel_clean_sig5": 99,
+      "nss_accel_clean_rate_pct": 4.44,
+      "nss_orbit_outer_p100d": 65,
+      "nss_orbit_short_lt100d": 17,
+      "gaia_exoplanet_cand": 7,
+      "nss_resolved_pair": 29,
+      "silent_null_ipd_among_nss": 174,
+      "silent_null_plx_among_nss": 117,
+      "silent_null_sb2_among_nss": 0
+    },
+    "toi_hj_confirmed_pos_ctrl": {
+      "lane": "TOI_HJ_CONFIRMED_POS_CTRL",
+      "unique_targets": 580,
+      "nss_accel_all": 32,
+      "nss_accel_clean_sig5": 27,
+      "nss_accel_clean_rate_pct": 4.66,
+      "nss_orbit_outer_p100d": 9,
+      "nss_orbit_short_lt100d": 4,
+      "gaia_exoplanet_cand": 24,
+      "nss_resolved_pair": 5,
+      "silent_null_ipd_among_nss": 35,
+      "silent_null_plx_among_nss": 32,
+      "silent_null_sb2_among_nss": 2
+    },
+    "toi_small_planet_pc_ctrl": {
+      "lane": "TOI_SMALL_PLANET_PC_CTRL",
+      "unique_targets": 420,
+      "nss_accel_all": 13,
+      "nss_accel_clean_sig5": 11,
+      "nss_accel_clean_rate_pct": 2.62,
+      "nss_orbit_outer_p100d": 16,
+      "nss_orbit_short_lt100d": 2,
+      "gaia_exoplanet_cand": 6,
+      "nss_resolved_pair": 3,
+      "silent_null_ipd_among_nss": 25,
+      "silent_null_plx_among_nss": 13,
+      "silent_null_sb2_among_nss": 0
+    },
+    "clean_accel_ratio_hj_pc_vs_sp_pc": 1.694,
+    "fisher_one_sided_p": 0.051433
+  },
+  "silent_null_audit": {
+    "nss_accel_upload_chunks": {
+      "chunks_total": 11,
+      "chunks_failed": 0
+    },
+    "nss_orbit_upload_chunks": {
+      "chunks_total": 11,
+      "chunks_failed": 0
+    },
+    "gaia_dr4_nss_null_gaia_source_parallax_count": 117,
+    "gaia_dr4_nss_null_gaia_source_ipd_count": 174,
+    "mitigation": "Parallax taken from gaiadr4.nss_acceleration_astro; blend vetting enforced via nss_acceleration_astro.blended, nss_resolved_pair, rv_assumed_sb2, CfA VizieR <5/21 arcsec neighbors, ExoFOP SG3 stellar_companions, and raw Gaia DR4 FoV1/FoV2 + 2psi/3psi harmonics."
+  },
+  "vetting_thresholds": {
+    "cos_fov_min": 0.85,
+    "dchi2_refocus_min": 15.0,
+    "dchi2_harmonics_min": 15.0,
+    "tess_flatness_wc_min": 0.55,
+    "tess_oe_snr_max": 3.5,
+    "tess_sec_snr_max": 3.5
+  },
+  "counts": {
+    "gold_airtight": 5,
+    "silver_held": 2,
+    "vetoed": 5,
+    "frozen_gold_transits": 661
+  }
+}

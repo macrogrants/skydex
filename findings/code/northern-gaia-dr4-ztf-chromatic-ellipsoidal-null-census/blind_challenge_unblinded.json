@@ -1,0 +1,473 @@
+{
+  "schema": "north-ztf-gaia-blind-unblinded-summary/v1",
+  "challenge_id": "s39a_north_ztf_gaia_chromatic_ellipsoidal_v1",
+  "generator": "independent_3d_roche_mesh_s39a_v1",
+  "frozen_before_unblinding": true,
+  "sha256_digests": {
+    "truth_key_file_sha256": "1cfede2b67c7c369e66cacab0613fc0d8bb2c40641faaed2af4fc62e21133232",
+    "truth_key_canonical_sha256": "49c12f14989b4ff20a93afd7af44bb9d83db39f0227de15719f71049abb1da18",
+    "predictions_file_sha256": "4dca483d129d8ef8742dcd58692231bd85b8eca71d5fc22c022291bd70d53acc",
+    "predictions_canonical_sha256": "8292a6af40b510e15fbce4b39169c12bff8abca9db4a77756e097c1eead8a648",
+    "all_digests_verified": true
+  },
+  "summary_metrics": {
+    "positive_wins": 15,
+    "positive_total": 15,
+    "positive_tpr": 1.0,
+    "negative_false_positives": 0,
+    "negative_total": 15,
+    "negative_fpr": 0.0,
+    "roc_auc": 1.0,
+    "score_separation": {
+      "max_negative_score": -50.2811,
+      "max_positive_score": 133.542,
+      "min_negative_score": -359.2261,
+      "min_positive_score": 84.9372,
+      "score_gap_min_pos_minus_max_neg": 135.2183
+    },
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 1.0,
+      "fpr_gap": 0.03333333333333333,
+      "real_fpr": 0.03333333333333333,
+      "real_tpr": 0.0,
+      "tpr_gap": 1.0
+    }
+  },
+  "sentinel_leakage_audit": {
+    "method": "replace_hidden_target_mags_with_plus_999_sentinel",
+    "blind_challenge_folds_checked": 150,
+    "blind_challenge_max_abs_delta": 0.0,
+    "real_census_120_folds_checked": 488,
+    "real_controls_40_folds_checked": 192,
+    "gaia_bh4_folds_checked": 1,
+    "total_folds_checked": 831,
+    "global_max_abs_delta": 0.0
+  },
+  "per_class_binary_confusion": {
+    "M0_spotted_rscvn": {
+      "n": 4,
+      "predicted_negative": 4,
+      "predicted_positive": 0
+    },
+    "M1_blue_diluted_algol": {
+      "n": 5,
+      "predicted_negative": 5,
+      "predicted_positive": 0
+    },
+    "M2_dark_compact": {
+      "n": 15,
+      "predicted_negative": 0,
+      "predicted_positive": 15
+    },
+    "M3_overcontact_wuma": {
+      "n": 3,
+      "predicted_negative": 3,
+      "predicted_positive": 0
+    },
+    "M4_alias_blend": {
+      "n": 3,
+      "predicted_negative": 3,
+      "predicted_positive": 0
+    }
+  },
+  "per_class_winning_model_matrix": {
+    "M0_spotted_rscvn": {
+      "M0": 4,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0
+    },
+    "M1_blue_diluted_algol": {
+      "M0": 0,
+      "M1": 5,
+      "M2": 0,
+      "M3": 0,
+      "M4": 0
+    },
+    "M2_dark_compact": {
+      "M0": 0,
+      "M1": 0,
+      "M2": 15,
+      "M3": 0,
+      "M4": 0
+    },
+    "M3_overcontact_wuma": {
+      "M0": 0,
+      "M1": 1,
+      "M2": 0,
+      "M3": 2,
+      "M4": 0
+    },
+    "M4_alias_blend": {
+      "M0": 2,
+      "M1": 0,
+      "M2": 0,
+      "M3": 0,
+      "M4": 1
+    }
+  },
+  "per_system_scores": [
+    {
+      "id": "BLIND_001",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 121.7151,
+      "delta_bic_m2": 54.23,
+      "P_days": 7.58023,
+      "M2_msun": 1.95,
+      "noiseless_A2_ztf_g": 0.0637
+    },
+    {
+      "id": "BLIND_002",
+      "true_class": "M3_overcontact_wuma",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M3",
+      "score": -50.2811,
+      "delta_bic_m2": -676.57,
+      "P_days": 0.46738,
+      "M2_msun": 0.813,
+      "noiseless_A2_ztf_g": 0.12278
+    },
+    {
+      "id": "BLIND_003",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 131.1345,
+      "delta_bic_m2": 140.66,
+      "P_days": 0.53918,
+      "M2_msun": 1.558,
+      "noiseless_A2_ztf_g": 0.06677
+    },
+    {
+      "id": "BLIND_004",
+      "true_class": "M0_spotted_rscvn",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M0",
+      "score": -358.2445,
+      "delta_bic_m2": -1797.01,
+      "P_days": 5.11977,
+      "M2_msun": 1.64,
+      "noiseless_A2_ztf_g": 0.011
+    },
+    {
+      "id": "BLIND_005",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 123.5302,
+      "delta_bic_m2": 97.79,
+      "P_days": 6.5063,
+      "M2_msun": 2.174,
+      "noiseless_A2_ztf_g": 0.06456
+    },
+    {
+      "id": "BLIND_006",
+      "true_class": "M4_alias_blend",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M0",
+      "score": -116.7071,
+      "delta_bic_m2": -554.44,
+      "P_days": 1.84687,
+      "M2_msun": 1.859,
+      "noiseless_A2_ztf_g": 0.00837
+    },
+    {
+      "id": "BLIND_007",
+      "true_class": "M0_spotted_rscvn",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M0",
+      "score": -229.9011,
+      "delta_bic_m2": -141.42,
+      "P_days": 1.90086,
+      "M2_msun": 1.201,
+      "noiseless_A2_ztf_g": 0.00475
+    },
+    {
+      "id": "BLIND_008",
+      "true_class": "M3_overcontact_wuma",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M1",
+      "score": -72.8083,
+      "delta_bic_m2": -143.15,
+      "P_days": 0.4526,
+      "M2_msun": 0.614,
+      "noiseless_A2_ztf_g": 0.08203
+    },
+    {
+      "id": "BLIND_009",
+      "true_class": "M1_blue_diluted_algol",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M1",
+      "score": -111.6245,
+      "delta_bic_m2": -48.89,
+      "P_days": 6.39408,
+      "M2_msun": 1.433,
+      "noiseless_A2_ztf_g": 0.00957
+    },
+    {
+      "id": "BLIND_010",
+      "true_class": "M1_blue_diluted_algol",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M1",
+      "score": -179.7645,
+      "delta_bic_m2": -1671.52,
+      "P_days": 1.52697,
+      "M2_msun": 1.535,
+      "noiseless_A2_ztf_g": 0.016
+    },
+    {
+      "id": "BLIND_011",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 129.839,
+      "delta_bic_m2": 123.45,
+      "P_days": 1.43285,
+      "M2_msun": 1.451,
+      "noiseless_A2_ztf_g": 0.07168
+    },
+    {
+      "id": "BLIND_012",
+      "true_class": "M1_blue_diluted_algol",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M1",
+      "score": -155.8135,
+      "delta_bic_m2": -3127.7,
+      "P_days": 0.82514,
+      "M2_msun": 2.41,
+      "noiseless_A2_ztf_g": 0.08211
+    },
+    {
+      "id": "BLIND_013",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 84.9372,
+      "delta_bic_m2": 15.44,
+      "P_days": 1.06729,
+      "M2_msun": 1.335,
+      "noiseless_A2_ztf_g": 0.01934
+    },
+    {
+      "id": "BLIND_014",
+      "true_class": "M1_blue_diluted_algol",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M1",
+      "score": -167.1087,
+      "delta_bic_m2": -800.85,
+      "P_days": 1.682,
+      "M2_msun": 2.572,
+      "noiseless_A2_ztf_g": 0.01735
+    },
+    {
+      "id": "BLIND_015",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 131.0199,
+      "delta_bic_m2": 139.05,
+      "P_days": 1.47123,
+      "M2_msun": 5.555,
+      "noiseless_A2_ztf_g": 0.07449
+    },
+    {
+      "id": "BLIND_016",
+      "true_class": "M1_blue_diluted_algol",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M1",
+      "score": -211.0527,
+      "delta_bic_m2": -5343.15,
+      "P_days": 3.93636,
+      "M2_msun": 2.674,
+      "noiseless_A2_ztf_g": 0.2389
+    },
+    {
+      "id": "BLIND_017",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 127.652,
+      "delta_bic_m2": 99.0,
+      "P_days": 3.78956,
+      "M2_msun": 5.056,
+      "noiseless_A2_ztf_g": 0.07348
+    },
+    {
+      "id": "BLIND_018",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 131.7207,
+      "delta_bic_m2": 149.21,
+      "P_days": 1.16501,
+      "M2_msun": 5.483,
+      "noiseless_A2_ztf_g": 0.08634
+    },
+    {
+      "id": "BLIND_019",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 127.1942,
+      "delta_bic_m2": 94.53,
+      "P_days": 0.91588,
+      "M2_msun": 2.157,
+      "noiseless_A2_ztf_g": 0.05681
+    },
+    {
+      "id": "BLIND_020",
+      "true_class": "M0_spotted_rscvn",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M0",
+      "score": -193.0259,
+      "delta_bic_m2": -617.24,
+      "P_days": 1.66295,
+      "M2_msun": 1.277,
+      "noiseless_A2_ztf_g": 0.00259
+    },
+    {
+      "id": "BLIND_021",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 121.7904,
+      "delta_bic_m2": 122.85,
+      "P_days": 1.03946,
+      "M2_msun": 5.364,
+      "noiseless_A2_ztf_g": 0.06469
+    },
+    {
+      "id": "BLIND_022",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 132.1489,
+      "delta_bic_m2": 155.79,
+      "P_days": 4.73483,
+      "M2_msun": 1.301,
+      "noiseless_A2_ztf_g": 0.07149
+    },
+    {
+      "id": "BLIND_023",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 133.542,
+      "delta_bic_m2": 179.22,
+      "P_days": 4.60312,
+      "M2_msun": 3.865,
+      "noiseless_A2_ztf_g": 0.08087
+    },
+    {
+      "id": "BLIND_024",
+      "true_class": "M3_overcontact_wuma",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M3",
+      "score": -67.8688,
+      "delta_bic_m2": -1261.79,
+      "P_days": 0.44986,
+      "M2_msun": 0.775,
+      "noiseless_A2_ztf_g": 0.11647
+    },
+    {
+      "id": "BLIND_025",
+      "true_class": "M0_spotted_rscvn",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M0",
+      "score": -359.2261,
+      "delta_bic_m2": -567.91,
+      "P_days": 1.66234,
+      "M2_msun": 1.082,
+      "noiseless_A2_ztf_g": 0.00153
+    },
+    {
+      "id": "BLIND_026",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 120.3734,
+      "delta_bic_m2": 47.3,
+      "P_days": 4.33695,
+      "M2_msun": 2.936,
+      "noiseless_A2_ztf_g": 0.07615
+    },
+    {
+      "id": "BLIND_027",
+      "true_class": "M4_alias_blend",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M0",
+      "score": -155.4873,
+      "delta_bic_m2": -3809.32,
+      "P_days": 0.90913,
+      "M2_msun": 2.48,
+      "noiseless_A2_ztf_g": 0.05792
+    },
+    {
+      "id": "BLIND_028",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 131.4491,
+      "delta_bic_m2": 145.19,
+      "P_days": 0.8456,
+      "M2_msun": 5.512,
+      "noiseless_A2_ztf_g": 0.0635
+    },
+    {
+      "id": "BLIND_029",
+      "true_class": "M4_alias_blend",
+      "true_positive": false,
+      "predicted_positive": false,
+      "winning_model": "M4",
+      "score": -278.2423,
+      "delta_bic_m2": -2566.1,
+      "P_days": 1.86514,
+      "M2_msun": 1.624,
+      "noiseless_A2_ztf_g": 0.05292
+    },
+    {
+      "id": "BLIND_030",
+      "true_class": "M2_dark_compact",
+      "true_positive": true,
+      "predicted_positive": true,
+      "winning_model": "M2",
+      "score": 131.7829,
+      "delta_bic_m2": 150.15,
+      "P_days": 1.30885,
+      "M2_msun": 2.223,
+      "noiseless_A2_ztf_g": 0.06975
+    }
+  ]
+}

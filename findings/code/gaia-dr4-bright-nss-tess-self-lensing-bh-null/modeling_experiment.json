@@ -1,0 +1,214 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "tess_s1_s104_125_strictly_novel_bright_nss_targets",
+        "instrument": "TESS_SPOC_TESS-SPOC_QLP_SAP",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_faint_and_short_period_ellipsoidal_10_overlapping_orbits",
+        "instrument": "Gaia_DR4_NSS",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "prior_slb_registry_7_overlapping_bh_two_body_targets_flagged",
+        "instrument": "TESS_SPOC_QLP",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": false,
+        "id": "mast_tesscut_11x11_pixel_forensics_5_passers_plus_slb5",
+        "instrument": "TESS_FFI_TESSCut",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 3446.929,
+      "label": "TESS SLB6 Odd Cycles -> Even Cycles (4,175 cadences)",
+      "rivals": {
+        "M0_smooth_poly_spot_null": 3453.828,
+        "M1_fred_stellar_flare": 3463.768,
+        "M4_tess_step_ramp_systematic": 3466.783
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_cycle_weighted_chi2",
+    "physical_signature": {
+      "min_required": 0.5,
+      "name": "slb6_observed_over_expected_lensing_amplitude_ratio",
+      "value": 0.938
+    },
+    "reverse": {
+      "hypothesis_score": 5113.106,
+      "label": "TESS SLB6 Even Cycles -> Odd Cycles (5,401 cadences)",
+      "rivals": {
+        "M0_smooth_poly_spot_null": 5204.002,
+        "M1_fred_stellar_flare": 5134.65,
+        "M4_tess_step_ramp_systematic": 5140.143
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "agol2002_2d_limb_darkened_polar_quadrature_v1",
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "positive_total": 20,
+    "positive_wins": 11,
+    "predictions_sha256": "a68f9699f2f5ccdca912efca96b19b7e240231f9b6b9379449170cdf98213286",
+    "roc_auc": 0.8125
+  },
+  "candidate_id": "gaia-dr4-bright-nss-tess-self-lensing-bh-null",
+  "detectability": {
+    "injections_recovered": 96,
+    "injections_total": 288,
+    "null_channels": [
+      {
+        "channel": "bright_ms_subgiant_65_targets_r_le_2rsun_10msun_edgeon",
+        "detected": false,
+        "separation_sigma": 8.96,
+        "summary": "51/65 (78.5%) bright MS/subgiants rule out 10 M_sun edge-on BHs and 37/65 (56.9%) rule out 5 M_sun (up to 8.96x on TIC 293321936 and 6.59x on TIC 180625528)."
+      },
+      {
+        "channel": "bright_giant_69_targets_r_gt_2rsun_10msun_edgeon",
+        "detected": false,
+        "separation_sigma": 0.45,
+        "summary": "56/69 (81.2%) bright giants (R > 2 R_sun) are unconstraining at 10 M_sun because finite-source magnification scales as R_star^-2."
+      }
+    ]
+  },
+  "domain": "gravitational_self_lensing_compact_binaries",
+  "experiment_scope": "Pipeline calibration benchmark on confirmed TESS SLB6 (TIC 382044802, 15 cycles) plus whole-sky bright (G < 13.5) Gaia DR4 NSS x TESS (S1-S104) self-lensing BH null audit (134 covered targets, 356 conjunction windows, 5/5 initial passers refuted).",
+  "experiment_sha256": "26f418fda06da22f61507427d660f82b2e9ac92294cbf8fd9c9f61bf1512c0da",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "slb6_central_pulse_core",
+      "mask_radius_arcsec": 0.25,
+      "position_miss_arcsec": 0.0,
+      "predicted_to_observed_flux_ratio": 0.941,
+      "psf_fwhm_arcsec": 1.0
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "slb6_central_pulse_core",
+      "mask_radius_arcsec": 0.45,
+      "position_miss_arcsec": 0.0,
+      "predicted_to_observed_flux_ratio": 0.908,
+      "psf_fwhm_arcsec": 1.0
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 11,
+    "max_abs_parameter_delta": 0.0,
+    "max_abs_prediction_delta": 0.0,
+    "method": "replace_hidden_fold_flux_with_1e6_sentinel_across_11_positive_and_science_targets",
+    "tolerance": 1e-09
+  },
+  "model_family": "continuous_5model_agol_slb_vs_fred_flare_kumar_heartbeat_systematic_null",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 19.657,
+      "hypothesis_wins": true,
+      "name": "slb6_baseline_poly_deg2"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 16.747,
+      "hypothesis_wins": true,
+      "name": "slb6_baseline_poly_deg3"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 17.116,
+      "hypothesis_wins": true,
+      "name": "slb6_bounds_tighter"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 17.116,
+      "hypothesis_wins": true,
+      "name": "slb6_bounds_wider"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_tess_heartbeats_flares_systematics",
+    "negative_total": 24,
+    "positive_name": "confirmed_kepler_tess_self_lensing_binaries_manifest",
+    "positive_total": 7,
+    "positive_wins": 6,
+    "rank_fraction": 0.9643
+  },
+  "refuted_science_passers_summary": [
+    {
+      "cause": "Known VSX contact EB (ASAS J133426-6352.4, P=27.07 d, 13.5 d ellipsoidal harmonic); 15.1-sigma TESSCut centroid shift, 134 arcsec off-target diff peak, negative bg-sub flux; fails B->A transfer (-135.7) and poly perturbations.",
+      "dbic_best_rival": 14.97,
+      "gaia_dr4_source_id": 5864966688135985920,
+      "gams_p_tr": null,
+      "tesscut_bg_sigma": -3.48,
+      "tesscut_centroid_sigma": 15.14,
+      "tic_id": 316570267,
+      "transfer_a_to_b_dchi2_rival": 47.79,
+      "transfer_b_to_a_dchi2_rival": -135.69,
+      "verdict": "vetoed"
+    },
+    {
+      "cause": "Severe TESS scattered-light/background contamination (+100.8-sigma bg annulus, r=-0.76, 47.6-sigma centroid shift, 107 arcsec off-target peak, negative bg-sub flux); fails bidirectional transfer (-1.8 / -210.4), concealment (0.014 at +/-45%), and poly perturbations.",
+      "dbic_best_rival": 5.34,
+      "gaia_dr4_source_id": 6729921974248772480,
+      "gams_p_tr": 0.001888,
+      "tesscut_bg_sigma": 100.82,
+      "tesscut_centroid_sigma": 47.56,
+      "tic_id": 314941330,
+      "transfer_a_to_b_dchi2_rival": -1.81,
+      "transfer_b_to_a_dchi2_rival": -210.39,
+      "verdict": "vetoed"
+    },
+    {
+      "cause": "Hot B-star pulsator (Teff=32,697 K, NSV 8104); 18.3-sigma TESSCut centroid shift; 15.9x above nominal SLB amplitude; fails bidirectional transfer (-5.2 / -27.8), concealment (0.0), and all perturbations.",
+      "dbic_best_rival": 4.36,
+      "gaia_dr4_source_id": 5970357660807157632,
+      "gams_p_tr": null,
+      "tesscut_bg_sigma": -2.72,
+      "tesscut_centroid_sigma": 18.29,
+      "tic_id": 344963729,
+      "transfer_a_to_b_dchi2_rival": -5.15,
+      "transfer_b_to_a_dchi2_rival": -27.76,
+      "verdict": "vetoed"
+    },
+    {
+      "cause": "GAMS DR4 hierarchical triple (P_TR=1.000); fails bidirectional transfer (-57.3 / -100.8), off-phase null (1/6 off-phase pass), poly3/tighter perturbations (dur bound hit), and +/-25% concealment (pred/obs=6.83).",
+      "dbic_best_rival": 17.01,
+      "gaia_dr4_source_id": 4660192386982447232,
+      "gams_p_tr": 1.0,
+      "tesscut_bg_sigma": -2.13,
+      "tesscut_centroid_sigma": 1.17,
+      "tic_id": 373844472,
+      "transfer_a_to_b_dchi2_rival": -57.32,
+      "transfer_b_to_a_dchi2_rival": -100.79,
+      "verdict": "vetoed"
+    },
+    {
+      "cause": "GAMS DR4 hierarchical triple (P_TR=0.997); TESSCut -25.4-sigma background anomaly and 18.3-sigma centroid shift; fails bidirectional transfer (-606.8 / -1759.2), concealment (0.0), and nominal M4 systematic rival (dBIC=-2464.2).",
+      "dbic_best_rival": 56.88,
+      "gaia_dr4_source_id": 2241281133839154304,
+      "gams_p_tr": 0.997216,
+      "tesscut_bg_sigma": -25.44,
+      "tesscut_centroid_sigma": 18.28,
+      "tic_id": 256514937,
+      "transfer_a_to_b_dchi2_rival": -606.75,
+      "transfer_b_to_a_dchi2_rival": -1759.21,
+      "verdict": "vetoed"
+    }
+  ],
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797703590.9943259
+}

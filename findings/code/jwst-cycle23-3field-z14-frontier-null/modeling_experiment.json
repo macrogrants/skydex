@@ -1,0 +1,239 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "jwst_go4598_bullet_8band_48cal",
+        "instrument": "JWST/NIRCam",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "jwst_go4212_spt0615_8band_24cal",
+        "instrument": "JWST/NIRCam",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "jwst_go5398_poppies_f138_8band_12cal",
+        "instrument": "JWST/NIRCam",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_93_excluded_jwst_fields_dja_venus",
+        "instrument": "JWST/NIRCam",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "published_SJ0615_3584_kokorev26_prior_art",
+        "instrument": "JWST/NIRCam",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 5.4,
+      "label": "Odd bands (F090W,F150W,F277W,F410M) -> Even bands (F115W,F200W,F356W,F444W)",
+      "rivals": {
+        "M1_brown_dwarf": 6.431,
+        "M2a_dusty_balmer": 13.161,
+        "M2b_extreme_elg": 13.675
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_4band_sed_chi2_on_live_infield_benchmark_SJ0615_3584",
+    "physical_signature": {
+      "min_required": 3.0,
+      "name": "SJ0615_3584_infield_dBIC_z14_vs_lowz_bd",
+      "value": 5.18
+    },
+    "reverse": {
+      "hypothesis_score": 9.408,
+      "label": "Even bands (F115W,F200W,F356W,F444W) -> Odd bands (F090W,F150W,F277W,F410M)",
+      "rivals": {
+        "M1_brown_dwarf": 15.285,
+        "M2a_dusty_balmer": 15.015,
+        "M2b_extreme_elg": 15.537
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "jwst_cycle23_3field_z14_real3fields_blind40",
+    "frozen_before_unblinding": true,
+    "generator": "blind_injection_engine.py (Inoue14+ME98+SVO+4xSersic+BandPSF on 3 real JWST mosaics)",
+    "median_abs_dz_tp": 0.193,
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "original_pre_unblinding_sha256": "89d65c564c6b0ddec76d6b5d3a3efdbac7d2d93a99990d2b247b946aae0255a4",
+    "per_class_breakdown": {
+      "H1_lbg_z14_20": {
+        "called_positive": 2,
+        "n": 20,
+        "rate": 0.1
+      },
+      "H2_dusty_balmer": {
+        "called_positive": 0,
+        "n": 4,
+        "rate": 0.0
+      },
+      "H3_extreme_elg": {
+        "called_positive": 0,
+        "n": 4,
+        "rate": 0.0
+      },
+      "H4_brown_dwarf": {
+        "called_positive": 0,
+        "n": 4,
+        "rate": 0.0
+      },
+      "H5_single_dither_artifact": {
+        "called_positive": 0,
+        "n": 4,
+        "rate": 0.0
+      },
+      "H6_mover_or_spike_ridge": {
+        "called_positive": 0,
+        "n": 4,
+        "rate": 0.0
+      }
+    },
+    "positive_total": 20,
+    "positive_wins": 2,
+    "predictions_sha256": "f7d8d3afe226549d7421d3f17232f09a29f080cd3874a31e0269ea3242cad622",
+    "roc_auc": 0.6875,
+    "sim_vs_real_gap_explanation": "FPR=0/20 (0.0%) across all 5 hard impostor classes (dusty Balmer, extreme ELGs, T/Y brown dwarfs, Half-A-only CR/snowballs, movers/spike ridges). Strict discovery-gate TPR=2/20 (10.0%) across m_UV=27.2-29.5 on these 1-6 ks Cycle 2-3 fields because 4 high-S/N positives (dBIC=+3.65 to +6.00) failed only the strict lyman_break>=2.5 mag gate (requiring 1-sigma blue depth >30.5-31.5 AB), 2 bright positives were vetoed by M4 spike score in crowded cluster fields, and 8 faint m_UV=28.6-29.4 positives fell below field depth; exact 2,520-injection completeness C_full(z,m_UV) fully calibrates all 95% CL limits."
+  },
+  "candidate_id": "jwst_cycle23_3field_z14_frontier_null",
+  "detectability": {
+    "bright_regime_m_le_28p0": {
+      "mean_C_clean": 0.3944,
+      "mean_C_full": 0.3055,
+      "mean_f_unblended": 0.7746,
+      "mean_sim_vs_real_gap": 0.0889
+    },
+    "injections_recovered": 349,
+    "injections_total": 2520,
+    "null_channels": [
+      {
+        "channel": "JWST_3field_32p75arcmin2_bright_z14p5_18p5_mUV_le_27p5",
+        "detected": false,
+        "separation_sigma": 6.5,
+        "summary": "Constraining bright-end null calibrated by 2,520 real-sky injections; full-footprint completeness & foreground blending accounted for in Phi_95."
+      },
+      {
+        "channel": "JWST_3field_32p75arcmin2_faint_z14p5_19p5_mUV_ge_29p0",
+        "detected": false,
+        "separation_sigma": 0.4,
+        "summary": "Unconstraining faint-end regime below 5-sigma depth & break>=2.5 mag limit of 1-6 ks Cycle 2-3 mosaics; explicitly flagged as unconstraining."
+      }
+    ]
+  },
+  "domain": "high_redshift_galaxies_z14_frontier",
+  "experiment_sha256": "4cec4f8145e059ccefc3589d71c49fab11dcd23ade9e4ecfbda0742d20f2b64b",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "SJ0615_3584_heldout_F356W_flux",
+      "mask_radius_arcsec": 0.126,
+      "position_miss_arcsec": 0.013,
+      "predicted_to_observed_flux_ratio": 1.0565,
+      "psf_fwhm_arcsec": 0.162
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "SJ0615_3584_heldout_F356W_flux",
+      "mask_radius_arcsec": 0.189,
+      "position_miss_arcsec": 0.013,
+      "predicted_to_observed_flux_ratio": 1.0593,
+      "psf_fwhm_arcsec": 0.162
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "SJ0615_3584_heldout_F277W_flux",
+      "mask_radius_arcsec": 0.126,
+      "position_miss_arcsec": 0.013,
+      "predicted_to_observed_flux_ratio": 0.8062,
+      "psf_fwhm_arcsec": 0.162
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "SJ0615_3584_heldout_F277W_flux",
+      "mask_radius_arcsec": 0.189,
+      "position_miss_arcsec": 0.013,
+      "predicted_to_observed_flux_ratio": 0.8285,
+      "psf_fwhm_arcsec": 0.162
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 22,
+    "max_abs_prediction_delta": 0.0,
+    "method": "corrupt_heldout_band_by_plus_1e6_nJy_before_training_fit",
+    "summary": "Bitwise 0.0 max parameter & prediction delta across all 9 real positive benchmarks (2 bands each = 18 folds) + 4 folds on live in-field SJ0615-3584.",
+    "tolerance": 1e-09
+  },
+  "model_family": "continuous_5model_bayesian_sed_plus_image_M0_M4",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 0.513,
+      "hypothesis_wins": true,
+      "name": "alternate_sky_annulus_bright25_masked_r2"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -0.716,
+      "hypothesis_wins": true,
+      "name": "wider_aperture_r3_0p38arcsec_std_sky"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -0.35,
+      "hypothesis_wins": true,
+      "name": "wider_aperture_r3_alt_sky"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 0.995,
+      "hypothesis_wins": true,
+      "name": "tighter_parameter_bounds_sweep"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -0.277,
+      "hypothesis_wins": true,
+      "name": "wider_parameter_bounds_sweep"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_physical_impostors_elg_balmer_browndwarf",
+    "negative_total": 22,
+    "positive_name": "real_spectroscopic_z10_to_14p44_galaxies",
+    "positive_total": 9,
+    "positive_wins": 6,
+    "rank_fraction": 1.0,
+    "z_gt_14_sed_wins": "2/2 (MoM-z14 dBIC=+3.75, JADES-GS-z14-0 dBIC=+160.71) + live in-field SJ0615-3584 dBIC=+5.18"
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797704181.7473145,
+  "search_outcome": "calibrated_null_0_novel_z14_survivors_with_infield_SJ0615_3584_benchmark_recovery",
+  "survey_summary": {
+    "fields": [
+      "bullet_p4598",
+      "spt0615_p4212",
+      "poppies_p5398_f138"
+    ],
+    "infield_published_benchmark_recovered": "SJ0615-3584 (Kokorev+2026, arXiv:2612.02562; z_fit=15.10, dBIC=+5.18, P(z>14)=0.835)",
+    "min_edge_clearance_arcmin": 1011.82,
+    "n_blind_neg_detections": 5802,
+    "n_blind_pos_detections": 27890,
+    "n_excluded_prior_fields": 93,
+    "n_fields": 3,
+    "n_novel_z14_survivors": 0,
+    "n_strict_dropouts_evaluated": 437,
+    "total_area_8band_arcmin2": 32.7517
+  }
+}
