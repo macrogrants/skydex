@@ -1,19 +1,21 @@
 ---
 id: euclid-dr1-l011037-dspl
-name: "EUCL-DR1-L011037 (J104915.44+781317.0): Silver Double-Source-Plane Strong Lens Candidate in Euclid DR1"
+name: "EUCL-DR1-L011037 (J104915.44+781317.0): Double-Source-Plane Strong Lens Candidate in Euclid DR1"
 batch_count: null
-short_description: "Silver double-source-plane strong lens candidate in Euclid DR1 (theta_E1=1.05\", theta_E2=2.06\", beta=0.507)"
-subtitle: "Euclid DR1 Wide (VIS, Y, J, H) | z_phot = 0.95 | beta = 0.5072 +/- 0.0076 | dBIC = +1233.5 vs unlensed arc | 10.7 sigma East counter-image"
+short_description: "Double-source-plane strong lens candidate in Euclid DR1 (theta_E1 = 1.05\", theta_E2 = 2.06\", beta = 0.507)"
+subtitle: "Euclid DR1 Wide (VIS, Y, J, H) | z_phot = 0.95 | beta = 0.5072 +/- 0.0076 | dBIC = +1233.5 vs 1-Sersic unlensed arc | 10.7 sigma East residual"
 claim: >-
-  Identifies EUCL-DR1-L011037 (EUCL-DR1 J104915.439+781317.02; z_phot = 0.95, VIS = 21.53), previously listed only as an
-  ECLIPSE DR1 Grade B single-lens candidate, as a Silver double-source-plane strong gravitational lens (DSPL) candidate.
-  Lenstronomy modeling on 5,856 edge-masked VIS pixels with explicit light and SIS mass perturbation for the red East
-  companion at 3.77" (theta_E_pert = 0.182" +/- 0.130") yields theta_E1 = 1.047" +/- 0.025", theta_E2 = 2.064" +/- 0.068",
-  and beta = 0.5072 +/- 0.0076, outperforming the single-lens + unlensed-arc null model by dBIC = +1233.5 (+2144.8 vs
-  single-source lens). A 10.7 sigma VIS residual matches the predicted East counter-image (-1.3", 0.0"), and 4-band
-  PSF-matched photometry separates the outer West arc from the deflector (18.6 sigma in VIS-H) and inner ring (4.8 sigma
-  in VIS-H, 9.3 sigma in J-H). Spectroscopy remains needed because a two-Sersic unlensed model reaches dBIC = -133.1 and
-  the East counter-image lies close to the inner ring.
+  Evaluates EUCL-DR1-L011037 (EUCL-DR1 J104915.439+781317.02; z_phot = 0.95, VIS = 21.53), previously cataloged
+  in the Euclid DR1 ECLIPSE catalog as a Grade B single-lens candidate, as a candidate double-source-plane strong
+  gravitational lens (DSPL). Lenstronomy modeling of 5,856 edge-masked VIS pixels with explicit light and an SIS
+  mass perturber for the red East companion at 3.77" (theta_E_pert = 0.182" +/- 0.130") yields
+  theta_E1 = 1.047" +/- 0.025", theta_E2 = 2.064" +/- 0.068", and beta = 0.5072 +/- 0.0076. This DSPL model
+  improves BIC over a single-source lens (dBIC = +2144.8) and over a single-source lens plus one unlensed Sersic
+  arc (dBIC = +1233.5), and a 10.7 sigma VIS residual excess is present in a 28-pixel aperture at the predicted
+  East counter-image position (-1.3", 0.0"). Four-band PSF-matched Euclid photometry separates the outer West arc
+  from the deflector (18.6 sigma in VIS - H) and from the inner ring (4.8 sigma in VIS - H, 9.3 sigma in J - H).
+  Spectroscopic confirmation is required because a two-component unlensed Sersic model along the West arc achieves
+  a lower BIC (dBIC = -133.1) and the candidate East counter-image lies close to the inner ring.
 claim_type: new discovery
 status: candidate
 kind: strong-gravitational-lens-dspl
@@ -32,12 +34,12 @@ images:
   crosshair: false
   fov_arcsec: 9.0
   scale_label: "ESA Euclid DR1 Wide (VIS 0.10\"/px, NISP Y/J/H) · 9.0\" x 9.0\" (N up, E left)"
-  cutout_label: "Euclid DR1 H/Y/VIS RGB cutout and 8-panel lenstronomy referee stress-test (with East companion SIS perturber)"
+  cutout_label: "Euclid DR1 H/Y/VIS RGB cutout and 8-panel lenstronomy model comparison with East companion SIS perturber"
   cutouts:
     - src: findings/assets/euclid-dr1-l011037-dspl/euclid_rgb_cutout.webp
-      label: "Euclid DR1 H/Y/VIS RGB cutout (9.0\" x 9.0\", N up, E left): red deflector, inner blue ring (1.05\"), outer West arc (2.06\"), red East companion (3.77\")"
+      label: "Euclid DR1 H/Y/VIS RGB cutout (9.0\" x 9.0\", N up, E left): red deflector, inner blue ring (1.05\"), outer West arc (2.06\"), and red East companion (3.77\")"
     - src: findings/assets/euclid-dr1-l011037-dspl/l011037_perturber_test.webp
-      label: "8-panel lenstronomy referee stress-test with explicit East companion light + SIS perturber (dBIC = +1233.5 vs H0b_pert, 10.7 sigma East counter-image)"
+      label: "8-panel lenstronomy model comparison including explicit East companion light and SIS mass perturber (dBIC = +1233.5 vs H0b_pert; 10.7 sigma residual at predicted East counter-image)"
 coords:
   ra_deg: 162.3143322554
   dec_deg: 78.221394657
@@ -50,19 +52,19 @@ identifiers:
 summary_rows:
   - label: Einstein radii
     value: "1.047\" / 2.064\""
-    dim: "+/- 0.025\" (S1) and +/- 0.068\" (S2); East SIS pert 0.182\" +/- 0.130\""
+    dim: "+/- 0.025\" (S1) and +/- 0.068\" (S2); East SIS perturber 0.182\" +/- 0.130\""
   - label: scaling factor beta
     value: "0.5072 +/- 0.0076"
-    dim: "Cosmologically viable at z_d = 0.95 (Planck 2018)"
+    dim: "Consistent with Planck 2018 flat LCDM at z_d = 0.95"
   - label: model selection (VIS)
     value: "dBIC = +1233.5"
     dim: "H1_pert vs H0b_pert (+2144.8 vs H0a_pert; -133.1 vs H0b2_pert)"
   - label: East counter-image
     value: "10.7 sigma (VIS)"
-    dim: "Obs 0.132 +/- 0.012 vs pred 0.101 at (-1.3\", 0.0\")"
+    dim: "Observed 0.132 +/- 0.012 vs predicted 0.101 at (-1.3\", 0.0\")"
   - label: 4-band color contrast
-    value: "9.3 sigma (J-H)"
-    dim: "S2 vs S1: +0.516 +/- 0.055 mag (J-H), +0.341 +/- 0.071 (VIS-H, 4.8 sigma)"
+    value: "9.3 sigma (J - H)"
+    dim: "S2 vs S1: +0.516 +/- 0.055 mag (J - H), +0.341 +/- 0.071 (VIS - H, 4.8 sigma)"
   - label: deflector photo-z
     value: "z_phot = 0.95"
     dim: "Euclid DR1 PHZ median (VIS Sersic = 21.53, H = 19.26)"
@@ -117,33 +119,46 @@ reproduce:
 reported_to: "not yet"
 ---
 
-## Summary & Novelty
+## Summary
 
-**Author:** Samuel De Queiroz (ORCID [0009-0003-7113-7784](https://orcid.org/0009-0003-7113-7784), `@seryn33`).
+From a search of the 8,949 Grade B strong-lens candidates in the Euclid DR1 ECLIPSE catalog, **EUCL-DR1-L011037** (`EUCL-DR1 J104915.439+781317.02`; RA = 162.314332 deg, Dec = +78.221395 deg, Euclid MER ID `1623143322782214000`, Tile `102164596`) is evaluated as a candidate double-source-plane strong gravitational lens (DSPL). The red early-type deflector has a Euclid DR1 PHZ median photometric redshift of `z_phot = 0.950` (`phz_flags = 0`, Sersic magnitudes `VIS = 21.53`, `Y = 20.12`, `J = 19.67`, `H = 19.26`). While ECLIPSE DR1 catalogs the system as a Grade B single lens, the presence of a second, outer tangential arc to the West with distinct near-infrared colors motivates testing a two-source-plane lensing geometry.
 
-From a systematic scan of all 8,949 Grade B strong-lens candidates in the Euclid DR1 ECLIPSE catalog, **EUCL-DR1-L011037** (`EUCL-DR1 J104915.439+781317.02`, `RA = 162.314332 deg`, `Dec = +78.221395 deg`, MER ID `1623143322782214000`, Tile `102164596`) is identified as a **Silver double-source-plane strong lens (DSPL) candidate**. The red early-type deflector sits at `z_phot = 0.95` (Euclid PHZ median `0.950`, `phz_flags = 0`, Sersic `VIS = 21.53`, `Y = 20.12`, `J = 19.67`, `H = 19.26`).
+![EUCL-DR1-L011037 8-panel lenstronomy model comparison](findings/assets/euclid-dr1-l011037-dspl/l011037_perturber_test.webp)
 
-**Novelty checks:** Cataloged in ECLIPSE DR1 only as a Grade B single lens; absent from all 88 published Euclid DSPLs (nearest known DSPL at `9,065"` / `2.52 deg`), NASA ADS (0 hits), and Skydex (0 matches). A 30" NED cone search returns only unreferenced WISEA IR sources (closest `WISEA J104915.66+781317.3` at `0.78"`, 0 references, 0 redshifts). CDS SIMBAD TAP returned HTTP 404 during final verification.
+## 4-Band PSF-Matched Photometry and Lenstronomy Modeling
 
-![EUCL-DR1-L011037 8-panel lenstronomy referee stress-test](findings/assets/euclid-dr1-l011037-dspl/l011037_perturber_test.webp)
+PSF-matched aperture photometry across Euclid `VIS`, `Y`, `J`, and `H` (full values in `findings/code/euclid-dr1-l011037-dspl/l011037_perturber_test.json`) yields:
+- Deflector: `VIS - H = 2.485 +/- 0.007`
+- Red East companion at `(-3.465", +1.405")` (`3.766"` separation): `VIS - H = 2.313 +/- 0.010`
+- Inner blue ring (Source 1): `VIS - H = 0.964 +/- 0.032`, `J - H = 0.051 +/- 0.024`
+- Outer West arc (Source 2): `VIS - H = 1.305 +/- 0.063`, `J - H = 0.567 +/- 0.050`
 
-## 4-Band PSF-Matched Photometry & Lenstronomy Modeling
+The outer West arc is bluer than the deflector by `-1.180 +/- 0.063` mag in `VIS - H` (`18.6 sigma`), and redder than the inner ring by `+0.341 +/- 0.071` mag in `VIS - H` (`4.8 sigma`) and `+0.516 +/- 0.055` mag in `J - H` (`9.3 sigma`), consistent with two distinct background sources.
 
-PSF-matched aperture photometry across Euclid `VIS`, `Y`, `J`, and `H` (full table in `findings/code/euclid-dr1-l011037-dspl/l011037_perturber_test.json`) yields `VIS - H = 2.485 +/- 0.007` for the deflector, `2.313 +/- 0.010` for the red East companion at `(-3.465", +1.405")` (`3.766"` separation), `0.964 +/- 0.032` (`J - H = 0.051 +/- 0.024`) for the inner blue ring (Source 1), and `1.305 +/- 0.063` (`J - H = 0.567 +/- 0.050`) for the outer West arc (Source 2). The outer West arc is **`18.6 sigma` bluer** than the deflector in `VIS - H` (`-1.180 +/- 0.063` mag) and distinct from Source 1 by **`4.8 sigma`** in `VIS - H` (`+0.341 +/- 0.071`) and **`9.3 sigma`** in `J - H` (`+0.516 +/- 0.055`), supporting two separate background sources.
+To test whether the outer West arc can be explained without a second source plane, we modeled `5,856` edge-masked VIS pixels in `lenstronomy` using an SIE + external shear deflector together with explicit light and an SIS mass perturber for the red East companion:
 
-To guard against companion-induced false positives, we modeled `5,856` edge-masked VIS pixels in `lenstronomy` with explicit light and an SIS mass perturber for the red East companion alongside the SIE + external shear deflector:
-
-| Model | Free params (k) | chi2 | red chi2 | BIC | dBIC (H1 vs null) |
+| Model | Free params (k) | chi2 | red chi2 | BIC | dBIC (vs H1_pert) |
 |---|---:|---:|---:|---:|---:|
-| `H0a_pert` (S1 + East SIS) | 15 | 9537.7 | 1.633 | 9667.9 | **`+2144.8`** |
-| `H0b_pert` (S1 + 1 unlensed Sersic + East SIS) | 22 | 8565.7 | 1.468 | 8756.6 | **`+1233.5`** |
-| **`H1_pert` (DSPL S1+S2 + East SIS)** | **23** | **7323.6** | **1.256** | **7523.1** | **baseline** |
-| `H0b2_pert` (S1 + 2 unlensed Sersic + East SIS) | 29 | 7138.4 | 1.225 | 7390.0 | `-133.1` (caveat) |
+| `H0a_pert` (S1 + East SIS) | 15 | 9537.7 | 1.633 | 9667.9 | +2144.8 |
+| `H0b_pert` (S1 + 1 unlensed Sersic + East SIS) | 22 | 8565.7 | 1.468 | 8756.6 | +1233.5 |
+| `H1_pert` (DSPL S1 + S2 + East SIS) | 23 | 7323.6 | 1.256 | 7523.1 | baseline |
+| `H0b2_pert` (S1 + 2 unlensed Sersic + East SIS) | 29 | 7138.4 | 1.225 | 7390.0 | -133.1 |
 
-The `H1_pert` fit gives `theta_E1 = 1.047" +/- 0.025"`, `theta_E2 = 2.064" +/- 0.068"`, `beta = 0.5072 +/- 0.0076`, `theta_E_pert(S1) = 0.182" +/- 0.130"`, `e_mass = 0.094`, and `gamma_ext = 0.043`. Under Planck 2018 flat LCDM at `z_d = 0.95`, `beta = 0.5072` is cosmologically viable (e.g., `(z_s1, z_s2) = (1.29, 2.0)` or `(1.45, 3.0)`). In the VIS residual after subtracting the deflector, East companion, and S1, a **`10.7 sigma`** excess (`0.132 +/- 0.012` vs `0.101` predicted) is detected in the 28-pixel aperture at the predicted East counter-image position `(-1.3", 0.0")`.
+The `H1_pert` fit yields `theta_E1 = 1.047" +/- 0.025"`, `theta_E2 = 2.064" +/- 0.068"`, `beta = 0.5072 +/- 0.0076`, `theta_E_pert(S1) = 0.182" +/- 0.130"`, `e_mass = 0.094`, and `gamma_ext = 0.043`. Under Planck 2018 flat LCDM at `z_d = 0.95`, `beta = 0.5072` corresponds to physically viable source redshift pairs (for example `(z_s1, z_s2) = (1.29, 2.0)` or `(1.45, 3.0)`). In the VIS residual after subtracting the deflector, East companion, and Source 1, a `10.7 sigma` flux excess (`0.132 +/- 0.012` vs. `0.101` predicted) is measured in a 28-pixel aperture at the predicted East counter-image position `(-1.3", 0.0")`.
 
-## Honest Caveats
+## Comparison with Published Catalogs and Literature
 
-1. **Two-component unlensed null (`H0b2_pert`):** Two unlensed Sersic profiles placed end-to-end along the West arc (`k = 29`) achieve `dBIC = -133.1` relative to `H1_pert`, though they do not predict the East counter-image.
-2. **Counter-image proximity:** The predicted East counter-image at `r ~ 1.3"` sits close to the inner ring (`1.05"`), so residual S1 contamination cannot be fully excluded from imaging alone.
-3. **Spectroscopy required:** Because `z_d = 0.95` is photometric and both source redshifts are unmeasured, `EUCL-DR1-L011037` remains a **Silver DSPL candidate** pending spectroscopic confirmation.
+| Catalog / Source | Result |
+|---|---|
+| Euclid DR1 ECLIPSE strong-lens catalog | Listed as a Grade B single-lens candidate (`EUCL-DR1-L011037`); not classified as a DSPL |
+| Published Euclid DSPL catalogs (88 systems) | Absent; nearest published Euclid DSPL lies `9,065"` (`2.52 deg`) away |
+| NED (30" cone search) | Unreferenced IR sources only; closest is `WISEA J104915.66+781317.3` at `0.78"` (0 references, 0 redshifts) |
+| NASA ADS | 0 matches |
+| `macrogrants/skydex` (`upstream/main`) | 0 matches |
+| CDS SIMBAD | Unchecked at verification time (TAP endpoint returned HTTP 404); should be re-queried before submission |
+
+## Limitations and Follow-Up
+
+1. **Two-Component Unlensed Null (`H0b2_pert`):** Placing two unlensed Sersic profiles end-to-end along the West arc (`k = 29`) yields a lower BIC (`dBIC = -133.1`) than `H1_pert` (`k = 23`), although this model does not account for the predicted East counter-image.
+2. **Counter-Image Proximity:** The predicted East counter-image at `r ~ 1.3"` sits close to the inner Einstein ring (`1.05"`), so residual light from Source 1 cannot be excluded from VIS imaging alone.
+3. **Lack of Spectroscopy:** Both the deflector redshift (`z_phot = 0.95`, photometric) and the two background source redshifts are unmeasured. Spectroscopic redshifts for the deflector, inner ring, and outer West arc are required to confirm or refute the DSPL interpretation.
