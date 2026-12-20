@@ -1,7 +1,7 @@
 ---
 id: roman-1089-ngc300-resolved-ufd-census
 name: "First Space-Resolved NASA Roman WFI Ultra-Faint Dwarf Census Around NGC 300 (M_V ~ -5.4)"
-short_description: "First NASA Roman WFI (170 skycells, 526k stars) NGC 300 UFD census: 0/10 survivors, M_V,50=-5.44 to -6.08, 2 outer-disk GCs"
+short_description: "First NASA Roman WFI (170 skycells, 526k stars) NGC 300 UFD census: M_V,50=-5.44 to -6.08 & 2 outer-disk GCs"
 claim: "Using 170 overlapping dual-band (F062+F158, 0.055 arcsec/px) NASA Nancy Grace Roman Space Telescope WFI Level-4 skycells (PID 1089; 0.3987 deg^2; 837,702 deduplicated sources; 526,315 point-source stars; F158_TRGB=21.80 AB; outer-halo turnover F158=27.10 AB = 5.30 mag below TRGB), I perform the first space-resolved ultra-faint dwarf (UFD) satellite census around NGC 300 (d=2.02 Mpc, mu=26.53 mag). Over the uniform-depth, bright-star-vetoed outer halo (A_halo=0.2408 deg^2; deprojected r_ell=14.5-44.3 arcmin = 8.5-26.0 kpc; projected R_proj=6.0-18.2 kpc; 8,400 metal-poor RGB stars), a five-model gradient-aware Inhomogeneous Poisson Point Process (IPPP) scan on a 3.0 arcsec grid paired with a 500-trial global look-elsewhere Monte Carlo null (Z_99=5.77) and a joint Plummer profile gate (Delta BIC >= +15) yields 0/10 surviving UFD candidates (max real Delta BIC=+13.41 vs +41.7 to +186.6 median for 2D injected UFD benchmarks). From 1,500 live 2D star-level Plummer injections across M_V in [-4.0, -8.5] and r_h in [30, 500] pc evaluated under the full joint gate (conservative RGB frequency eta_RGB,eff=0.85e-3 L_V,sun^-1), Roman WFI achieves 50% completeness down to M_V,50=-5.44 (r_h=30 pc), -5.79 (60 pc), -6.08 (100 pc), -6.42 (180 pc), -7.17 (300 pc), and -8.08 (500 pc) — 2.42 to 3.06 mag fainter than ground-based DECam (M_V~-8.5) — setting 95% CL surface-density upper limits Sigma_95 < 12.4-14.1 deg^-2 at M_V=-7.0 (r_h=30-100 pc). Direct 0.055 arcsec/px Roman L3 pixel vetting resolves a 43-star clump (V01) into a bright M-dwarf PSF with 6-fold spikes and isolates a shallow southwest corner tile, while a companion empirical-PSF-convolved 2D Sersic and DESI Legacy Surveys DR10 color search finds two uncatalogued outer-disk globular cluster candidates (NGC300-ROMAN-GC1, r_e=2.13 pc, g-r=+0.53; NGC300-ROMAN-GC2, r_e=5.85 pc, g-r=+0.82; 0 matches in Olsen+2004/Nantais+2010) requiring spectroscopic radial-velocity confirmation."
 claim_type: null-result
 kind: local-volume-resolved-dwarf-limits
@@ -14,7 +14,7 @@ discovered_date: "2026-12-20"
 uat:
   - "Dwarf galaxies"
   - "Dwarf spheroidal galaxies"
-  - "Galaxy halos"
+  - "Galaxy stellar halos"
   - "Globular star clusters"
   - "Red giant branch"
 
@@ -97,42 +97,32 @@ reported_to: "Zenodo archival preprint (10.5281/zenodo.25450092); flagship manus
 
 ## Summary
 
-Ground-based optical resolved-star searches in the nearby Sculptor Group ($d pprox 2.0$\,Mpc) are seeing-limited to $M_V \lesssim -8.5$, leaving the ultra-faint dwarf (UFD; $M_V \gtrsim -7.5$) regime largely unexplored beyond the Local Group. Directly addressing the space-resolution open question of the prior DECam Sculptor outer-halo audit (`sculptor-outer-halo-five-model-ippp-dwarf-limits`, which excluded $\delta = -40^\circ$ to $-35^\circ$ around NGC~300), I present the **first space-resolved NASA Roman Space Telescope WFI ultra-faint dwarf satellite census** in the Local Volume using public commissioning imaging of **NGC 300** (PID 1089; $d = 2.02$\,Mpc, $\mu = 26.53$\,mag, $E(B-V) = 0.011$\,mag).
+Ground-based optical resolved-star searches in the Sculptor Group (d ≈ 2.0 Mpc) are seeing-limited to M_V ≲ −8.5, leaving the ultra-faint dwarf (UFD; M_V ≳ −7.5) regime largely unexplored beyond the Local Group. Directly addressing the space-resolution open question of the prior DECam Sculptor outer-halo audit (`sculptor-outer-halo-five-model-ippp-dwarf-limits`, which excluded Dec = −40° to −35° around NGC 300), I present the **first space-resolved NASA Roman Space Telescope WFI ultra-faint dwarf satellite census** around **NGC 300** (PID 1089; d = 2.02 Mpc, μ = 26.53 mag, E(B−V) = 0.011 mag).
 
-Across **170 overlapping dual-band (`F062` + `F158`, `0.055"/px`) Level-4 skycells** covering `0.3987 deg²`, I assemble a deduplicated catalog of **837,702 unique sources** containing **526,315 point-source stars** and **167,559 extended background galaxies**. The space-resolved outer-disk CMD reveals a sharp red giant branch tip at `F158_TRGB = 21.80 AB` and an outer-halo stellar turnover at `F158 = 27.10 AB` (**5.30 mag below the TRGB**).
+Across **170 dual-band (`F062` + `F158`, `0.055"/px`) Level-4 skycells** (`0.3987 deg²`), I assemble **837,702 unique sources** (**526,315 point-source stars**, **167,559 galaxies**), reaching `F158 = 27.10 AB` (**5.30 mag below the empirical TRGB at `21.80 AB`**).
 
-## Five-Model Gradient-Aware IPPP Audit & 1,500-Trial 2D Completeness
+## Five-Model Gradient-Aware IPPP Audit & 1,500-Trial 2D Limits
 
-Inside the uniform-depth, bright-star-vetoed outer halo (`A_halo = 0.2408 deg²`; deprojected `r_ell = 14.5'–44.3' = 8.5–26.0 kpc`; projected `R_proj = 6.0–18.2 kpc`; **8,400 metal-poor RGB stars** spanning `21.90 <= F158 <= 25.40 AB`), I mask both `12"` halos around 270 bright outer-halo stars (`F158 < 18.2 AB`) and a single-exposure southwest corner tile (`0.0223 deg²`) where median `S/N_F158(24–25)` drops from `~46` to `34.7`. NGC 300's smooth outer halo follows an exponential profile with scale length `h_r = 8.77' = 5.2 kpc` plus a `0.18 stars/arcmin²` foreground floor.
+Over the uniform-depth, bright-star-vetoed outer halo (`A_halo = 0.2408 deg²`; deprojected `r_ell = 14.5'–44.3' = 8.5–26.0 kpc`; projected `R_proj = 6.0–18.2 kpc`; **8,400 metal-poor RGB stars** in `21.90 <= F158 <= 25.40 AB`), I mask `12"` halos around 270 bright stars (`F158 < 18.2 AB`) and a single-exposure southwest corner tile (`0.0223 deg²`, median `S/N_F158 = 34.7` vs `~46`). NGC 300's smooth outer halo follows an exponential profile (`h_r = 8.77' = 5.2 kpc`) plus a `0.18 stars/arcmin²` floor.
 
-Evaluating a **gradient-aware multi-scale Poisson matched filter** on a `3.0"` grid (`r_h = 30–500 pc`) paired with a **500-trial global look-elsewhere Monte Carlo null** (`Z_99 = 5.77`, 5th–99th percentile `4.72–5.77`) and a continuous **strict outer-halo Plummer IPPP profile gate** (`Delta BIC >= +15` with `1.0"` sub-sampled footprint integration) yields:
+A gradient-aware `3.0"` Poisson matched-filter scan (`r_h = 30–500 pc`) paired with a **500-trial global Monte Carlo null** (`Z_99 = 5.77`) and a continuous **strict outer-halo Plummer IPPP gate** (`Delta BIC >= +15`, `1.0"` integration) finds **`0/10` surviving UFD candidates**: diffuse `500 pc` disk asymmetries (`P01–P03`) collapse to `Delta BIC = -12.93 to -12.42`, and the highest real peak (`P04`) reaches `Delta BIC = +13.41` (`Z = 5.39 < 5.77`), vs `+41.7` to `+186.6` median for 2D injected UFD benchmarks. Direct `0.055"/px` Roman L3 cutouts resolve a 43-star clump (`V01`, `8.7 kpc`) into a bright M dwarf with 6-fold diffraction spikes (`H3` veto) and confirm blank sky at `P05` (`8.3 kpc`).
 
-- **Zero surviving UFD candidates (`0/10` pass the joint gate):** Diffuse `500 pc` outer-disk asymmetries (`P01–P03`, `Z_local = 5.50–6.28`) collapse to `Delta BIC = -12.93 to -12.42` under the continuous Plummer fit, and the highest real outer-halo peak reaches only `Delta BIC = +13.41` (`P04`, `Z_local = 5.39 < 5.77`), cleanly separated from 2D injected UFD benchmarks (`Delta BIC = +41.7` median at `M_V = -5.5, 30 pc` up to `+186.6` at `M_V = -8.0, 300 pc`).
-- **Direct `0.055"/px` Roman L3 pixel vetting:** Three-band (`F062+F158+F184`) cutouts resolve a dense 43-star L4 clump (`V01`, `8.7 kpc`) into a bright red foreground M dwarf with 6-fold diffraction spikes (`H3` veto), while outer-halo peak `P05` (`8.3 kpc`) shows blank sky with zero unresolved diffuse light.
-- **1,500-trial live 2D star-level joint-gate completeness (`eta_RGB,eff = 0.85e-3 L_V,sun^-1`, `+0.29/-0.33 mag` IMF/isochrone systematic):**
+From **1,500 live 2D star-level Plummer injections** evaluated under the full joint gate (`eta_RGB,eff = 0.85e-3 L_V,sun^-1`, `+0.29/-0.33 mag` systematic), Roman WFI reaches **2.42–3.06 mag fainter** than ground-based DECam (`M_V,50 = -8.5`):
 
-| Scale `r_h` (pc) | `M_V,50` (mag) | `M_V,90` (mag) | `C(-6.0)` | `C(-7.0)` | `C(-8.0)` | `Sigma_95(-7.0)` (`deg^-2`) | `Sigma_95(-8.0)` (`deg^-2`) |
-|---:|---:|---:|---:|---:|---:|---:|---:|
-| 30 | -5.44 | -6.62 | 80% | 96% | 92% | < 13.0 | < 13.5 |
-| 60 | -5.79 | -6.45 | 72% | 100% | 96% | < 12.4 | < 13.0 |
-| 100 | -6.08 | -7.25 | 44% | 88% | 92% | < 14.1 | < 13.5 |
-| 180 | -6.42 | -7.35 | 16% | 76% | 88% | < 16.4 | < 14.1 |
-| 300 | -7.17 | — | 12% | 36% | 76% | < 34.6 | < 16.4 |
-| 500 | -8.08 | — | 0% | 4% | 48% | — | < 25.9 |
+| `r_h` (pc) | `M_V,50` | `M_V,90` | `C(-6.0)` | `C(-7.0)` | `C(-8.0)` | `Sigma_95(-7.0)` (`deg^-2`) |
+|---:|---:|---:|---:|---:|---:|---:|
+| 30 | -5.44 | -6.62 | 80% | 96% | 92% | < 13.0 |
+| 60 | -5.79 | -6.45 | 72% | 100% | 96% | < 12.4 |
+| 100 | -6.08 | -7.25 | 44% | 88% | 92% | < 14.1 |
+| 180 | -6.42 | -7.35 | 16% | 76% | 88% | < 16.4 |
+| 300 | -7.17 | — | 12% | 36% | 76% | < 34.6 |
+| 500 | -8.08 | — | 0% | 4% | 48% | — |
 
-At matched `r_h = 100 pc`, Roman WFI reaches **2.42 mag fainter** than ground-based DECam (`M_V,50 = -8.5`), rising to **3.06 mag fainter** for compact `30 pc` UFDs, entering the Boötes I / Hercules regime at `2.0 Mpc`.
+## Two Uncatalogued Outer-Disk Globular Cluster Candidates
 
-## Companion Search: Two Uncatalogued Outer-Disk Globular Cluster Candidates
+A companion Roman + Gaia DR3 + LS-DR10 morphological/color search (`r_ell >= 8.0'`, `0.35 <= g-r <= 0.90`) with direct `0.055"/px` L3 vetting isolates two spike-free, empirical-PSF-deconvolved spheroids with **0 matches within `18"`** in Olsen et al. (2004) or Nantais et al. (2010):
 
-Screening all `837,702` Roman sources at `r_ell >= 8.0'` for bright (`16.5 <= F158 <= 20.4 AB`), round (`e <= 0.16`), extended (`0.50" <= FWHM <= 1.35"`), non-Gaia-stellar objects with DESI Legacy Surveys DR10 colors consistent with old stellar populations (`0.35 <= g-r <= 0.90`, `0.15 <= r-z <= 0.72`) and direct `0.055"/px` Roman L3 visual vetting isolates **two clean, spike-free outer-disk globular cluster candidates** with **0 matches within `18"`** in Olsen et al. (2004) or Nantais et al. (2010):
+- **`NGC300-ROMAN-GC1`** (`13.68550, -37.85100`, `R_proj = 6.0 kpc`, `r_ell = 14.4'`): `F158 = 19.64 AB`, `g-r = +0.53`, `r-z = +0.69`, PSF-deconv `r_e = 2.13 pc` (`q = 0.93`), `NED = None`.
+- **`NGC300-ROMAN-GC2`** (`13.75468, -37.85588`, `R_proj = 6.1 kpc`, `r_ell = 13.9'`): `F158 = 18.33 AB`, `g-r = +0.82`, `r-z = +0.61`, PSF-deconv `r_e = 5.85 pc` (`n = 3.97, q = 0.86`), `NED = WISEA J005501.10-375121.1`.
 
-| Candidate ID | RA (deg) | Dec (deg) | `R_proj` (kpc) | `r_ell` (`'`) | `F158` (AB) | `g-r` | `r-z` | PSF-deconv `r_e` (pc) | `q` | NED ID |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| `NGC300-ROMAN-GC1` | 13.68550 | -37.85100 | 6.0 | 14.4 | 19.64 | +0.53 | +0.69 | 2.13 | 0.93 | `None` |
-| `NGC300-ROMAN-GC2` | 13.75468 | -37.85588 | 6.1 | 13.9 | 18.33 | +0.82 | +0.61 | 5.85 | 0.86 | `WISEA J005501.10-375121.1` |
-
-Both objects are clearly resolved well beyond an empirical isolated-star Roman `F158` PSF via neighbor-masked 2D PSF-convolved Sérsic fits (`NGC300-ROMAN-GC1` shows blue metal-poor GC colors `g-r = +0.53` and `r_e = 2.13 pc`, while `GC2` has `n = 3.97, r_e = 5.85 pc` and could also be a compact `z <= 0.05` early-type galaxy), motivating optical radial-velocity spectroscopy to confirm NGC 300 membership (`v_helio ~ +144 km/s`).
-
-## Verification & Open Archive
-
-Run `python3 findings/code/roman-1089-ngc300-resolved-ufd-census/reproduce.py` (pure Python stdlib, zero network calls) to independently verify all outer-halo masking areas, the 500-trial MC global threshold, all 10 real peaks vs. injected UFD benchmarks, all 1,500-trial 2D joint-gate completeness curves, exact Poisson 95% CL upper limits, and both outer-disk GC candidate properties. The full 9-page manuscript, LaTeX source, vector figures, and frozen tables are openly archived on Zenodo ([DOI: 10.5281/zenodo.25450092](https://doi.org/10.5281/zenodo.25450092)).
+Both await optical radial-velocity spectroscopy to confirm NGC 300 membership (`v_helio ~ +144 km/s`). Run `python3 findings/code/roman-1089-ngc300-resolved-ufd-census/reproduce.py` to verify all frozen tables and bounds; full 9-page manuscript and data archive are on Zenodo ([DOI: 10.5281/zenodo.25450092](https://doi.org/10.5281/zenodo.25450092)).
