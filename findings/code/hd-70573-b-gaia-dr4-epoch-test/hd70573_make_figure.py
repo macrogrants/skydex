@@ -61,8 +61,14 @@ def panel_a(ax):
 def panel_b(ax):
     res = json.loads((HERE / 'results.json').read_text())
     rows = [('published elements,\n18 background × binning fits', res['locked_sigma_range'])]
+    groups = {}                                   # one row per K level, spanning every eccentricity tested
     for k, v in res['adverse'].items():
-        rows.append((f'{k.replace("sigma", "σ").replace(",", ", ")}\nphase and ω free', [v['sigma'], v['sigma']]))
+        klabel, e = k.split(',e=')
+        groups.setdefault(klabel, []).append((float(e), v['sigma']))
+    for klabel, pts in groups.items():
+        es, sig = [e for e, _ in pts], [s for _, s in pts]
+        rows.append((f'{klabel.replace("sigma", "σ")}, e = {min(es):g}–{max(es):g}\nphase and ω free',
+                     [min(sig), max(sig)]))
     y = np.arange(len(rows))[::-1]
     for yi, (label, (lo, hi)) in zip(y, rows):
         if hi > lo:

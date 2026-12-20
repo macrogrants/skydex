@@ -5,14 +5,15 @@ Inputs (same directory): transits_<rule>.csv, the binned DR4 along-scan transits
 For each background (5-, 7-, 9-parameter, ESA orthogonal polynomials, with and without the colour term) and each
 binning rule, fit background + 4 Thiele-Innes constants at the published period/eccentricity/periastron, then compute
 q = min over (i, Omega, omega) of the Mahalanobis distance from the fitted constants to the claimed orbit family
-(a0 = a1 sin i / sin i). q is chi-square with 2 dof. Adverse cases lower K by 1 or 3 sigma, set e = 0.5 and free the
-phase. Calibration injects the claimed orbit into the real transits at isotropic orientations.
+(a0 = a1 sin i / sin i). q is chi-square with 2 dof. Adverse cases lower K by 1 or 3 sigma, set e = 0.3, 0.4 or 0.5
+(the range the finding claims) and free the phase. Calibration injects the claimed orbit into the real transits at isotropic orientations.
 
     python3 hd70573_reproduce.py            # writes results.json next to this file
 """
 from __future__ import annotations
 
 import csv
+import itertools
 import json
 import math
 from pathlib import Path
@@ -25,6 +26,7 @@ YEAR = 365.25
 JD_J2017_5 = 2457936.875
 TA_YR, TB_YR = 1.5, 2.0                      # ESA DR4 Eq. 11.5 orthogonalisation constants
 RULES = ('include_dropped_flagged', 'esa_full_span', 'esa_timecut')
+ADVERSE_E = (0.3, 0.4, 0.5)          # the eccentricity range the finding claims to exclude
 
 # Setiawan et al. (2007, ApJ 660, L145)
 P_DAYS, P_ERR, E, TP_JD, OMEGA_DEG, K_MS, K_ERR = 851.8, 11.6, 0.40, 2452106.54, 269.6, 148.5, 16.5
@@ -214,18 +216,21 @@ def main():
                 out['locked'][f'{rule}|{2 * order + 3}p|colour={colour}'] = dict(
                     n=len(d['t']), q=round(q, 2), sigma=round(sig, 2), a0_free_mas=round(a0, 4), jitter_mas=round(jit, 4))
     d = load('esa_timecut')                  # stress corners on 9p + colour, ESA time cut
-    for label, K, e in (('K-1sigma,e=0.5', K_MS - K_ERR, 0.5), ('K-3sigma,e=0.5', K_MS - 3 * K_ERR, 0.5)):
+    for (klabel, K), e in itertools.product((('K-1sigma', K_MS - K_ERR), ('K-3sigma', K_MS - 3 * K_ERR)), ADVERSE_E):
+        label = f'{klabel},e={e}'
         a1x = a1sini_mas(K=K, e=e)
         q = free_phase(d, 3, True, a1x, e=e)
         sig, p = sigma_from_q(q)
         out['adverse'][label] = dict(a1sini_mas=round(a1x, 4), q=round(q, 2), sigma=round(sig, 2), p=float(f'{p:.2g}'))
+    worst = min(out['adverse'], key=lambda k: out['adverse'][k]['sigma'])
+    out['adverse_worst'] = dict(case=worst, **out['adverse'][worst])
     qs = calibration(load(RULES[0]), a1)
     out['calibration'] = dict(n=len(qs), q_median=round(float(np.median(qs)), 2), q_max=round(max(qs), 2),
                               false_exclusions_at_3sigma=int(sum(sigma_from_q(q)[0] >= 3 for q in qs)))
     sigmas = [v['sigma'] for v in out['locked'].values()]
     out['locked_sigma_range'] = [min(sigmas), max(sigmas)]
     (HERE / 'results.json').write_text(json.dumps(out, indent=1))
-    print(json.dumps({k: out[k] for k in ('a1sini_mas_predicted', 'locked_sigma_range', 'adverse', 'calibration')}, indent=1))
+    print(json.dumps({k: out[k] for k in ('a1sini_mas_predicted', 'locked_sigma_range', 'adverse', 'adverse_worst', 'calibration')}, indent=1))
 
 
 if __name__ == '__main__':
