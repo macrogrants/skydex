@@ -5,9 +5,10 @@ short_description: "Gaia DR4 epochs are inconsistent with the proposed 852-day c
 claim: >-
   Gaia DR4 epoch astrometry of HD 70573 (Gaia DR4 3090083696499829376) is
   inconsistent with the 852-day, m sin i = 6.1 MJ companion of Setiawan et al.
-  (2007). The predicted ≥0.18 mas reflex orbit is excluded at more than 7σ at
-  the published elements, and at ≥3.6σ allowing a 3σ lower RV amplitude,
-  e = 0.3–0.5 and any phase. The 95% upper limit is 0.10 mas (M2 ≲ 3.5 MJ).
+  (2007). The predicted ≥0.18 mas reflex orbit is excluded at 7.0–9.6σ at the
+  published elements (8.8σ or more once ESA's detected acceleration is
+  modelled), and at ≥3.6σ allowing a 3σ lower RV amplitude, e = 0.3–0.5, and
+  free phase and ω. The 95% upper limit is 0.10 mas (M2 about 3.5 MJ).
   This supports Soto, Jenkins & Jones (2015), who found no 852-day signal in
   reanalysed velocities.
 claim_type: reanalysis
@@ -29,9 +30,10 @@ images:
     claimed 851.8-day orbit predicts at its best-matching orientation. A real
     companion would follow the red slope-1 line; the fitted slope is
     0.04 ± 0.10. (B) Exclusion of the claimed orbit in this package's
-    reproduce script: 18 background and binning combinations at the published
-    elements, and the two most adverse cases (velocity amplitude lowered by 1σ
-    and 3σ, e = 0.5, phase and ω free). The grey band is the worst of 40
+    reproduce script: all 36 fits at the published elements (three backgrounds
+    with and without a colour term, three binning rules, two noise treatments),
+    the subset that models ESA's acceleration, and the adverse cases (velocity
+    amplitude lowered by 1σ and 3σ, e = 0.3–0.5, phase and ω free). The grey band is the worst of 40
     injections of the claimed orbit into the same transits.
 
 coords:
@@ -52,11 +54,11 @@ summary_rows:
     value: "0.03 mas best fit; < 0.10 mas (95%)"
     dim: "59 binned DR4 along-scan transits, 2.2 orbital cycles"
   - label: exclusion at published elements
-    value: "more than 7σ"
-    dim: "5-, 7- and 9-parameter backgrounds, with and without colour term, three binning rules"
+    value: "7.0–9.6σ"
+    dim: "8.8σ or more with ESA's acceleration modelled; 5-, 7- and 9-parameter backgrounds, with and without colour term, three binning rules, two noise treatments"
   - label: most adverse case
     value: "3.6σ (p = 3.2 × 10⁻⁴)"
-    dim: "K − 3σ, e = 0.5, phase and ω free"
+    dim: "K − 3σ, e = 0.5 (the weakest of e = 0.3–0.5), phase and ω free"
   - label: method validation
     value: "0 false refutations"
     dim: "27 known planets and 78 planet-free stars and binaries not used in tuning"
@@ -65,7 +67,7 @@ reproduce:
   command: "python3 findings/code/hd-70573-b-gaia-dr4-epoch-test/hd70573_reproduce.py"
   files:
     - path: "findings/code/hd-70573-b-gaia-dr4-epoch-test/hd70573_reproduce.py"
-      label: "numpy-only script: predicted amplitude, claim-manifold exclusion for 18 background × binning fits, adverse cases, injection calibration"
+      label: "numpy-only script: predicted amplitude, claim-manifold exclusion for 36 fits (18 background × binning, two noise treatments), adverse cases at e = 0.3–0.5, injection calibration"
     - path: "findings/code/hd-70573-b-gaia-dr4-epoch-test/hd70573_make_figure.py"
       label: "Regenerates figure.webp (numpy, matplotlib, Pillow)"
     - path: "findings/code/hd-70573-b-gaia-dr4-epoch-test/transits_include_dropped_flagged.csv"
@@ -86,7 +88,7 @@ credit:
   found_by: "Setiawan et al. (2007) proposed the companion; Soto, Jenkins & Jones (2015) questioned it"
 
 known_check:
-  date: "2026-12-18"
+  date: "2026-12-20"
   sources:
     - "arXiv API (HD 70573, HD 70573 b, HIP 41184, Gaia DR4 3090083696499829376)"
     - "Zenodo (same four terms, records since 2026-12-02)"
@@ -122,11 +124,11 @@ Setiawan et al. (2007) reported HD 70573 b (P = 852 d, m sin i = 6.1 MJ, e = 0.4
 
 ## Methods
 
-We fitted the 59 binned DR4 along-scan transits jointly with the published RV orbit, leaving inclination, node, ω and phase free. We tested 5-, 7- and 9-parameter backgrounds, including ESA's JerkColour acceleration and chromaticity term, under three binning rules. Completeness comes from injecting the claimed orbit into the star's own data. The method was validated on 27 known planets and 78 planet-free stars and binaries it was not tuned on, with no false refutations.
+We fitted 51–59 binned DR4 along-scan transits, depending on the binning rule, jointly with the published RV orbit. At the published elements, period, eccentricity, ω and periastron time were fixed, and inclination and node were left free. The stress tests also freed ω and phase, lowered the RV amplitude by 1σ and 3σ, and set e = 0.3, 0.4 and 0.5. We tested 5-, 7- and 9-parameter backgrounds, including ESA's JerkColour acceleration and chromaticity term, under three binning rules and two treatments of excess noise. Completeness comes from injecting the claimed orbit into the star's own data. The method was validated on 27 known planets and 78 planet-free stars and binaries it was not tuned on, with no false refutations.
 
 ## Results
 
-The claimed orbit is excluded at 7.1–9.6σ at the published elements, and at ≥3.6σ in the most adverse case tried. Injected copies are recovered in ≥95% of trials at every inclination. The best-fit amplitude is 0.03 mas; the 95% upper limit is 0.10 mas (55% of the prediction). DR4 also carries ESA's significant acceleration for this star (≈0.065 mas/yr², JerkColour), which may point to an unrecognised outer companion.
+The claimed orbit is excluded at 7.0–9.6σ at the published elements. The lowest values come from 5-parameter backgrounds that omit ESA's detected acceleration; with the acceleration modelled, the exclusion is 8.8σ or more. In the most adverse case tried, it is excluded at ≥3.6σ. In the full pipeline, injected copies were recovered in all 72 trials at every inclination, and in the bundled script, none of 40 injections at random orientations was excluded (worst 1.2σ). The best-fit amplitude is 0.03 mas; the 95% upper limit is 0.10 mas (55% of the prediction). DR4 also carries ESA's significant acceleration for this star (≈0.065 mas/yr², JerkColour), which may point to an unrecognised outer companion.
 
 ## Discussion
 

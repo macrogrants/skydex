@@ -6,7 +6,8 @@ For each background (5-, 7-, 9-parameter, ESA orthogonal polynomials, with and w
 binning rule, fit background + 4 Thiele-Innes constants at the published period/eccentricity/periastron, then compute
 q = min over (i, Omega, omega) of the Mahalanobis distance from the fitted constants to the claimed orbit family
 (a0 = a1 sin i / sin i). q is chi-square with 2 dof. Adverse cases lower K by 1 or 3 sigma, set e = 0.3, 0.4 or 0.5
-(the range the finding claims) and free the phase. Calibration injects the claimed orbit into the real transits at isotropic orientations.
+(the range the finding claims) and free the phase. Each locked fit is run with two excess-noise treatments (jitter fit with the orbit, or on the background alone).
+Calibration injects the claimed orbit into the real transits at isotropic orientations.
 
     python3 hd70573_reproduce.py            # writes results.json next to this file
 """
@@ -169,16 +170,18 @@ def sigma_from_q(q):
     return 0.5 * (lo + hi), p
 
 
-def ti_fit(d, order, colour, P=P_DAYS, e=E, M0=None):
+def ti_fit(d, order, colour, P=P_DAYS, e=E, M0=None, noise='joint'):
+    """noise='joint': excess-noise jitter fit by ML on background + orbit (as in the hostile review).
+    noise='background': jitter fit on the background alone, so any unmodelled signal inflates the errors (stricter)."""
     M0 = m0_from_tp(TP_JD, P) if M0 is None else M0
     Mb = background(d, order, colour)
     M = np.hstack([Mb, orbit_basis(d, P, e, M0)])
-    beta, cov, jit = fit(M, d['w'], d['s'])          # jitter by ML on background + orbit, as in the hostile review
+    beta, cov, jit = fit(M, d['w'], d['s'], jitter_from=Mb if noise == 'background' else None)
     return beta[-4:], cov[-4:, -4:], jit
 
 
-def locked(d, order, colour, a1):
-    ti, cov, jit = ti_fit(d, order, colour)
+def locked(d, order, colour, a1, noise='joint'):
+    ti, cov, jit = ti_fit(d, order, colour, noise=noise)
     q = q_to_claim(ti, np.linalg.inv(cov), a1, omega=OMEGA_DEG)
     a0_free = math.sqrt(0.5 * float(ti @ ti) + math.sqrt(max(0.0, 0.25 * float(ti @ ti) ** 2 - (ti[0] * ti[3] - ti[1] * ti[2]) ** 2)))
     return q, a0_free, jit
@@ -206,15 +209,18 @@ def calibration(d, a1, n=40, seed=1):
 
 def main():
     a1 = a1sini_mas()
-    out = dict(source_id=3090083696499829376, a1sini_mas_predicted=round(a1, 4), locked={}, adverse={})
-    for rule in RULES:
-        d = load(rule)
-        for order in (1, 2, 3):
-            for colour in (False, True):
-                q, a0, jit = locked(d, order, colour, a1)
-                sig, p = sigma_from_q(q)
-                out['locked'][f'{rule}|{2 * order + 3}p|colour={colour}'] = dict(
-                    n=len(d['t']), q=round(q, 2), sigma=round(sig, 2), a0_free_mas=round(a0, 4), jitter_mas=round(jit, 4))
+    out = dict(source_id=3090083696499829376, a1sini_mas_predicted=round(a1, 4), locked={},
+               locked_background_jitter={}, adverse={})
+    for key, noise in (('locked', 'joint'), ('locked_background_jitter', 'background')):
+        for rule in RULES:
+            d = load(rule)
+            for order in (1, 2, 3):
+                for colour in (False, True):
+                    q, a0, jit = locked(d, order, colour, a1, noise=noise)
+                    sig, p = sigma_from_q(q)
+                    out[key][f'{rule}|{2 * order + 3}p|colour={colour}'] = dict(
+                        n=len(d['t']), q=round(q, 2), sigma=round(sig, 2), a0_free_mas=round(a0, 4),
+                        jitter_mas=round(jit, 4))
     d = load('esa_timecut')                  # stress corners on 9p + colour, ESA time cut
     for (klabel, K), e in itertools.product((('K-1sigma', K_MS - K_ERR), ('K-3sigma', K_MS - 3 * K_ERR)), ADVERSE_E):
         label = f'{klabel},e={e}'
@@ -229,8 +235,13 @@ def main():
                               false_exclusions_at_3sigma=int(sum(sigma_from_q(q)[0] >= 3 for q in qs)))
     sigmas = [v['sigma'] for v in out['locked'].values()]
     out['locked_sigma_range'] = [min(sigmas), max(sigmas)]
+    both = [v['sigma'] for k in ('locked', 'locked_background_jitter') for v in out[k].values()]
+    out['locked_sigma_range_both_noise'] = [min(both), max(both)]
+    accel = [v['sigma'] for k in ('locked', 'locked_background_jitter') for n, v in out[k].items() if '|5p|' not in n]
+    out['locked_sigma_min_acceleration_modelled'] = min(accel)   # 7p/9p backgrounds model ESA's detected acceleration
     (HERE / 'results.json').write_text(json.dumps(out, indent=1))
-    print(json.dumps({k: out[k] for k in ('a1sini_mas_predicted', 'locked_sigma_range', 'adverse', 'adverse_worst', 'calibration')}, indent=1))
+    print(json.dumps({k: out[k] for k in ('a1sini_mas_predicted', 'locked_sigma_range', 'locked_sigma_range_both_noise',
+                                     'locked_sigma_min_acceleration_modelled', 'adverse_worst', 'calibration')}, indent=1))
 
 
 if __name__ == '__main__':

@@ -60,7 +60,11 @@ def panel_a(ax):
 
 def panel_b(ax):
     res = json.loads((HERE / 'results.json').read_text())
-    rows = [('published elements,\n18 background × binning fits', res['locked_sigma_range'])]
+    fits = {**{f'j|{k}': v for k, v in res['locked'].items()},
+            **{f'b|{k}': v for k, v in res['locked_background_jitter'].items()}}
+    accel = [v['sigma'] for k, v in fits.items() if '|5p|' not in k]
+    rows = [(f'published elements,\nall {len(fits)} fits', res['locked_sigma_range_both_noise']),
+            ("published elements,\nESA's acceleration modelled", [min(accel), max(accel)])]
     groups = {}                                   # one row per K level, spanning every eccentricity tested
     for k, v in res['adverse'].items():
         klabel, e = k.split(',e=')
