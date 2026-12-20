@@ -12,7 +12,7 @@ claim: >-
   Min I = BJD_TDB 2460467.2374 +/- 0.0023, agreeing with the independent Gaia DR4 SB2 orbital period
   (P = 26.64442 +/- 0.00236 d, e = 0.5979 +/- 0.0117, q = 0.9963) at 0.58 sigma and correcting the erroneous
   75.516 d photometric period published in Gaia DR4 vari_eclipsing_binary.
-claim_type: new discovery
+claim_type: confirmation
 status: candidate
 kind: eclipsing-binary-variable-star
 uat:
@@ -539,6 +539,8 @@ viewer_data:
 ---
 
 ## Summary and Evidence
+
+Prior catalog credit: Gaia DR4 already published the double-lined spectroscopic orbit (`gaiadr4.nss_two_body_orbit`, P = 26.64442 +/- 0.00236 d, e = 0.5979) and an eclipsing-binary entry with an erroneous photometric period (`gaiadr4.vari_eclipsing_binary`, P = 75.516 d); this finding confirms the SB2 orbital period photometrically with TESS and corrects the Gaia DR4 eclipsing period.
 
 TYC 1551-2162-1 (TIC 43733152, Gaia DR3 4548894459853316224; G = 10.366, BP - RP = 0.627, parallax = 1.939 mas, d ~ 516 pc, RUWE = 0.974, Teff = 6379 K) is a bright eccentric detached eclipsing binary observed across five TESS sectors (S26, S52, S53, S79, and S80; 20,811 combined normalized cadences spanning 4.1 years from 2020 to 2024).
 

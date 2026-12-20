@@ -16,7 +16,7 @@ claim: >-
   from the deflector (18.6 sigma in VIS - H) and from the inner ring (4.8 sigma in VIS - H, 9.3 sigma in J - H).
   Spectroscopic confirmation is required because a two-component unlensed Sersic model along the West arc achieves
   a lower BIC (dBIC = -133.1) and the candidate East counter-image lies close to the inner ring.
-claim_type: new discovery
+claim_type: confirmation
 status: candidate
 kind: strong-gravitational-lens-dspl
 uat:
@@ -120,6 +120,8 @@ reported_to: "not yet"
 ---
 
 ## Summary
+
+Prior catalog credit: this system is already cataloged as a Grade B strong-lens candidate (`EUCL-DR1-L011037`) in the Euclid DR1 ECLIPSE catalog; this finding evaluates a double-source-plane lensing interpretation of that cataloged candidate.
 
 From a search of the 8,949 Grade B strong-lens candidates in the Euclid DR1 ECLIPSE catalog, **EUCL-DR1-L011037** (`EUCL-DR1 J104915.439+781317.02`; RA = 162.314332 deg, Dec = +78.221395 deg, Euclid MER ID `1623143322782214000`, Tile `102164596`) is evaluated as a candidate double-source-plane strong gravitational lens (DSPL). The red early-type deflector has a Euclid DR1 PHZ median photometric redshift of `z_phot = 0.950` (`phz_flags = 0`, Sersic magnitudes `VIS = 21.53`, `Y = 20.12`, `J = 19.67`, `H = 19.26`). While ECLIPSE DR1 catalogs the system as a Grade B single lens, the presence of a second, outer tangential arc to the West with distinct near-infrared colors motivates testing a two-source-plane lensing geometry.
 
