@@ -21,6 +21,7 @@ identifiers:
   - "DMBA003, DMBA004, DMBA005, DMBA006, DMBA009, DMBA010 (unidentified minor planets)"
   - "MPC submission 2026-12-20T15:07:39.389_0000CRDO"
   - "MPC submission 2026-12-20T15:07:40.820_0000CRDP"
+  - "Zenodo doi:10.5281/zenodo.25455523"
 images:
   figure: findings/assets/decam-nea-onenight-2020/figure.webp
   figure_caption: "Top row and first panel of the second row: the eight NEA candidates, each in the stack of its whole night along its own motion (difference images, 4x4 binned, 1.05\"/px, about 19\" across). The faster ones trail within each 120 s exposure. Rest of the second row: the six unidentified minor planets, each in one 120 s VR exposure (0.27\"/px, 10.8\" across; red circle marks the reported position)."
@@ -47,7 +48,7 @@ reproduce:
       label: "ADES PSV as reported to the MPC: 8 NEA candidates, 40 positions"
     - path: findings/code/decam-nea-onenight-2020/astrometry_unidentified.psv
       label: "ADES PSV as reported to the MPC: 6 unidentified minor planets, 30 positions"
-  repo: null
+  repo: "https://doi.org/10.5281/zenodo.25455523"
   data_inputs: "DECam InstCal images from the NOIRLab Astro Data Archive, program 2019A-0337 (DEEP)"
 credit:
   observed_by: "CTIO 4-m Blanco DECam: DEEP program 2019A-0337 (PI D. Trilling)"
@@ -120,6 +121,6 @@ Magnitudes are diagnostic and not in the MPC reports.
 - **Second night.** No other DECam exposure from 8-31 Oct 2020 covers more than 3% of any NEA candidate's possible orbits on a chip, except faint side fields. Unless another survey imaged these objects, they cannot be recovered. A further check: the companion two-night object NEA-A3 falls on a chip for 68% of its orbits on the adjacent DEEP night.
 
 ## Reproduce
-The PSV files are the exact MPC reports. The images are public in the NOIRLab Astro Data Archive under program 2019A-0337. The stamps, checks (ranging, controls, frame screens, known-object checks) and code are in the Zenodo package (DOI to be added).
+The PSV files are the exact MPC reports. The images are public in the NOIRLab Astro Data Archive under program 2019A-0337. The stamps, checks (ranging, controls, frame screens, known-object checks) and code are in the Zenodo package (doi:10.5281/zenodo.25455523).
 
 ## Corrections

@@ -23,6 +23,7 @@ identifiers:
   - NEA-A3
   - DNEA003
   - "MPC submission 2026-12-20T14:04:39.070_0000CRDG"
+  - "Zenodo doi:10.5281/zenodo.25453924"
 images:
   crosshair: false
   cutouts:
@@ -88,7 +89,7 @@ reproduce:
       label: "ADES PSV astrometry as reported to the MPC (10 DECam positions, 2 nights)"
     - path: findings/code/decam-nea-a3/orbit.json
       label: "Fitted heliocentric state vector and covariance"
-  repo: null
+  repo: "https://doi.org/10.5281/zenodo.25453924"
   data_inputs: "DECam InstCal images from the NOIRLab Astro Data Archive: program 2019A-0337 (DEEP); program 2020B-0040 frames for the third-night search"
 credit:
   observed_by: "CTIO 4-m Blanco DECam: DEEP program 2019A-0337 (PI D. Trilling)"
@@ -146,6 +147,6 @@ Magnitudes are diagnostic and are not in the MPC report. A third night was searc
 - Later returns (2021-2026) are too faint for surveys (at most ~5% of possible orbits brighter than V 24 at elongation above 60 deg, October 2024 only), so recovery is unlikely.
 
 ## Reproduce
-`findings/code/decam-nea-a3/astrometry.psv` is the exact MPC report for this object; `orbit.json` holds the fitted state vector and covariance. The images are public in the NOIRLab Astro Data Archive under program 2019A-0337. Stacks, check tables and code are in the Zenodo package (DOI to be added).
+`findings/code/decam-nea-a3/astrometry.psv` is the exact MPC report for this object; `orbit.json` holds the fitted state vector and covariance. The images are public in the NOIRLab Astro Data Archive under program 2019A-0337. Stacks, check tables and code are in the Zenodo package (doi:10.5281/zenodo.25453924).
 
 ## Corrections
