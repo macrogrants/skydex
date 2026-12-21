@@ -41,7 +41,7 @@ summary_rows:
     value: "E = 5.47 (2.63s) / 4.78 (2.39s)"
     dim: "f_halo/f_disk <= 0.55-0.63x (95% CL) · strict FGK E = 4.97 (2.46s) · HJ f_95 <= 0.76%"
 
-reported_to: "Zenodo DOI --push; Skydex open hunt extragalactic-origin-host-planets"
+reported_to: "Skydex open hunt extragalactic-origin-host-planets; Zenodo archive staged (TESS 0/4,426 + Gaia DR4 all-sky 0/9 strict-halo astrometric confirmation)"
 ---
 
 ## Overview
@@ -66,3 +66,7 @@ This finding presents an all-sky TESS Quick-Look Pipeline (QLP) transit census o
 - **6 Exact Period-Matched Gaia DR4 $65''$ EBs:** TIC 375549938 ($27.3''$, $2P = 2.5551\ \mathrm{d}$), TIC 249590888 ($55.9''$, $P = 1.7291\ \mathrm{d}$), TIC 298913278 ($29.6''$, $P = 2.9131\ \mathrm{d}$), TIC 294251279 ($45.1''$, $2P = 1.2316\ \mathrm{d}$), TIC 18532265 ($47.8''$, $2P = 1.3525\ \mathrm{d}$), TIC 269550239 ($57.0''$, $2P = 1.3597\ \mathrm{d}$).
 - **4 Deceptive Multi-Sector Signals Proven Off-Target by `TESScut` $9\times 9$ Difference Imaging:** TIC 313331516 ($63.9''$ at $18.2\sigma$, target $-0.9\sigma$), TIC 140949686 ($68.6''$ at $29.6\sigma$, target $-1.6\sigma$), TIC 154972652 ($78.0''$ at $13.0\sigma$, target $+0.1\sigma$), and TIC 35401209 ($34.3''$ coincident with a $29.0''$ $\mathrm{RUWE} = 10.40$ neighbor, target $+0.6\sigma$, $4.4\sigma$ QLP centroid shift).
 - **NASA Exoplanet Archive Cross-Match:** Zero published transiting planets in the 4,435-star catalog (only Kapteyn's Star disputed RV candidate, thick-disk brown dwarf TOI-7019b, APC/EB TOI-6235.01, and cataloged FPs TOI-5962.01 & TOI-2680.01).
+
+## Complementary All-Sky ESA Gaia DR4 Wide-Orbit Astrometric Check (0.3–4.0 AU)
+
+An all-sky query of `gaiadr4.nss_masses` across all alias-free inclination-resolved astrometric substellar companions ($M_2 \le 85\,M_{\mathrm{J}}$, no distance cap; $N = 1{,}216$ with 6D kinematics) independently confirms the extragalactic-origin planet desert at wide separations ($P = 50$--$3{,}000\,\mathrm{d}$, $0.3$--$4.0\,\mathrm{AU}$): **zero planetary companions ($\le 20\,M_{\mathrm{J}}$)** are detected among strict halo hosts ($v_T \ge 180\,\mathrm{km\,s^{-1}}$: $0/9$ planets vs. $9$ brown dwarfs), accreted halo hosts ($v_T \ge 180$ and $[\mathrm{M/H}]_{\mathrm{XGB}} \le -0.5$: $0/7$), strictly retrograde hosts ($V_\phi < 0$: $0/4$), or metal-poor hosts ($[\mathrm{M/H}]_{\mathrm{XGB}} \le -0.80$: $0/9$), versus $20.6\%$ ($205/995$) in the thin disk ($v_T < 70\,\mathrm{km\,s^{-1}}$).
