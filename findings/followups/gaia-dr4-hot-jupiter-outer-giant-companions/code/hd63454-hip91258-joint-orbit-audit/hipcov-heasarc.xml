@@ -1,0 +1,140 @@
+<?xml version="1.0"?>
+<VOTABLE xmlns="http://www.ivoa.net/xml/VOTable/v1.3" xsi:schemaLocation="http://www.ivoa.net/xml/VOTable/v1.3 http://www.ivoa.net/xml/VOTable/v1.3" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" version="1.4">
+ <RESOURCE type="results">
+  <INFO name="QUERY_STATUS" value="OK">No errors detected in query preprocessing</INFO>
+  <TABLE>
+   <DESCRIPTION>Query result for:&#xA;SELECT * FROM hipnewcat WHERE hip_number IN (37284,91258,113421)</DESCRIPTION>
+   <FIELD datatype="char" arraysize="*" name="__row"/>
+   <FIELD datatype="int" ucd="meta.id" name="hip_number" width="6">
+    <DESCRIPTION>Hipparcos Identifier</DESCRIPTION>
+    <VALUES null="-2147483648"/>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.id;meta.main" name="name">
+    <DESCRIPTION>Catalog Source Designation</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="short" ucd="meta.id;stat.fit" name="new_solution_type" width="3">
+    <DESCRIPTION>Solution Type New Reduction [0,159]</DESCRIPTION>
+    <VALUES null="-32768"/>
+   </FIELD>
+   <FIELD datatype="short" ucd="meta.id;stat.fit" name="old_solution_type" width="1">
+    <DESCRIPTION>Solution Type Old Reduction [0,5]</DESCRIPTION>
+    <VALUES null="-32768"/>
+   </FIELD>
+   <FIELD datatype="short" ucd="meta.number" name="number_components" width="1">
+    <DESCRIPTION>Number of Components</DESCRIPTION>
+    <VALUES null="-32768"/>
+   </FIELD>
+   <FIELD unit="deg" datatype="double" ucd="pos.eq.ra;meta.main" precision="F7" name="ra">
+    <DESCRIPTION>Right Ascension (ICRS, Epoch 1991.25)</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="deg" datatype="double" ucd="pos.eq.dec;meta.main" precision="F7" name="dec">
+    <DESCRIPTION>Declination (ICRS, Epoch 1991.25)</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="deg" datatype="double" ucd="pos.galactic.lon" precision="F7" name="lii">
+    <DESCRIPTION>Galactic Longitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="deg" datatype="double" ucd="pos.galactic.lat" precision="F7" name="bii">
+    <DESCRIPTION>Galactic Latitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mas" datatype="double" ucd="pos.parallax" precision="F2" name="parallax" width="7">
+    <DESCRIPTION>Parallax</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mas/yr" datatype="double" ucd="pos.pm;pos.eq.ra" precision="F2" name="pm_ra" width="8">
+    <DESCRIPTION>Proper Motion in Right Ascension</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mas/yr" datatype="double" ucd="pos.pm;pos.eq.dec" precision="F2" name="pm_dec" width="8">
+    <DESCRIPTION>Proper Motion in Declination</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mas" datatype="double" ucd="stat.error;pos.eq.ra;meta.main" precision="F2" name="ra_error" width="6">
+    <DESCRIPTION>Formal Error in Right Ascension</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mas" datatype="double" ucd="stat.error;pos.eq.dec;meta.main" precision="F2" name="dec_error" width="6">
+    <DESCRIPTION>Formal Error in Declination</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mas" datatype="double" ucd="stat.error;pos.parallax" precision="F2" name="parallax_error" width="6">
+    <DESCRIPTION>Formal Error in Parallax</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mas/yr" datatype="double" ucd="stat.error;pos.pm;pos.eq.ra" precision="F2" name="pm_ra_error" width="6">
+    <DESCRIPTION>Formal Error in Proper Motion in Right Ascension</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mas/yr" datatype="double" ucd="stat.error;pos.pm;pos.eq.dec" precision="F2" name="pm_dec_error" width="6">
+    <DESCRIPTION>Formal Error in Proper Motion in Declination</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="short" ucd="meta.number;obs" name="n_obs_hip_mag" width="3">
+    <DESCRIPTION>Number of Field Transits Used</DESCRIPTION>
+    <VALUES null="-32768"/>
+   </FIELD>
+   <FIELD datatype="double" ucd="stat.fit.goodness" precision="F2" name="quality_fit" width="5">
+    <DESCRIPTION>Goodness of Fit</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="percent" datatype="short" ucd="stat.value;arith.ratio" name="reject_percent" width="2">
+    <DESCRIPTION>Percentage Rejected Data</DESCRIPTION>
+    <VALUES null="-32768"/>
+   </FIELD>
+   <FIELD datatype="double" ucd="meta.code" precision="F1" name="cosmic_dispersion" width="6">
+    <DESCRIPTION>Cosmic Dispersion Added (Stochastic Solution)</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="short" ucd="meta.note" name="suppl_cat_flag" width="4">
+    <DESCRIPTION>Flag Indicates Entry in One of the Supplemental Catalogs</DESCRIPTION>
+    <VALUES null="-32768"/>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="phot.mag;em.opt.V" precision="F4" name="hip_mag" width="7">
+    <DESCRIPTION>Hipparcos Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="stat.error;phot.mag;em.IR.H" precision="F4" name="hip_mag_error" width="6">
+    <DESCRIPTION>Error in Mean Hipparcos Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="stat.variance;phot.mag" precision="F3" name="scat_hip_mag" width="5">
+    <DESCRIPTION>Scatter of Mean Hipparcos Magnitude</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="short" ucd="meta.code;src.var" name="var_data_annex" width="1">
+    <DESCRIPTION>Reference to Variability Annex [0,2]</DESCRIPTION>
+    <VALUES null="-32768"/>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="phot.color;em.opt.B;em.opt.V" precision="F3" name="bv_color" width="6">
+    <DESCRIPTION>B-V Color Index</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="stat.error;phot.color;em.opt.B;em.opt.V" precision="F3" name="bv_color_error" width="5">
+    <DESCRIPTION>Formal Error in B-V Color Index</DESCRIPTION>
+   </FIELD>
+   <FIELD unit="mag" datatype="double" ucd="phot.color;em.opt.V;em.opt.I" precision="F3" name="vi_color" width="6">
+    <DESCRIPTION>V-I Color Index</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="char" arraysize="*" ucd="meta.code;stat.fit" name="ut_weight_matrix">
+    <DESCRIPTION>Upper-Triangular Weight Matrix</DESCRIPTION>
+   </FIELD>
+   <FIELD datatype="double" name="__x_ra_dec"/>
+   <FIELD datatype="double" name="__y_ra_dec"/>
+   <FIELD datatype="double" name="__z_ra_dec"/>
+   <DATA>
+    <BINARY>
+     <STREAM encoding="base64">
+AAAABDExNzkAAJGkAAAACUhJUCAzNzI4NAAFAAAAAUBctdfAlx08wFOR2RoI7/lA
+ciWq2AAGtsA4I2sZfoE6QDzzMzMzMzPANNHrhR64UsBEUeuFHrhSP+euFHrh
+R64/564UeuFHrj/p64UeuFHsP+szMzMzMzM/7hR64UeuFAB9P8mZmZmZmZoA
+AAAAAAAAAAAAAABAIwBOpKjBVT9dfb9If8uSP5Jul41P3zsAAD/wGJN0vGp/
+P464UeuFHrg/8PXCj1wo9gAAAGYxLjAzICAgMC4wMSAgIDEuMDEgIC0wLjMy
+ICAtMC4xMSAgIDEuMDEgICAwLjAyICAgMC4wMiAgIDAuMTYgICAxLjAyICAg
+MC4wMiAgIDAuMTUgIC0wLjA2ICAgMC4yNCAgIDEuMDA/x5jYpdu2P7+12Rh7
+4Zuiv+9VLiSSQO8AAAAGMTExMTkyAAFkegAAAAlISVAgOTEyNTgABQAAAAFA
+cXOL/Z8B10BO2f4r/9VmQFbXOXQqdEhAOVt/P1BM9EA2Qo9cKPXDwEOmZmZm
+ZmbAbRij1wo9cT/nXCj1wo9cP+PXCj1wo9c/5R64UeuFHz/muFHrhR64P+gA
+AAAAAAAAaD/0o9cKPXCkAAAAAAAAAAAAAAAAQCGX2/SH/Lk/Wjbi6xxDLT+R
+aHKwIMScAAA/6hR64UeuFD+XjU/fO2RaP+rhR64UeuEAAABmMS4xMCAgLTAu
+MzUgICAxLjA1ICAgMC4yNiAgIDAuMTggICAxLjAxICAgMC42MiAgLTAuMDIg
+ICAwLjEzICAgMS4wMiAgLTAuMTUgIC0wLjQzICAtMC4xMiAgLTAuMzAgICAx
+LjAwv93yTzm6Oo8/s3KXgM6T3T/sLRQZZnzaAAAABTU4NTg0AAG7DQAAAApI
+SVAgMTEzNDIxAAUAAAABQHWJCUyA0mjAAymrLlHZzkBRnlkbBBJewEqpeawo
+6FdASS4UeuFHrsAZZmZmZmZmwC+ZmZmZmZo/1mZmZmZmZj/QAAAAAAAAP9hR
+64UeuFI/3XCj1wo9cT/T1wo9cKPXAEU/xwo9cKPXCgAAAAAAAAAAAAAAAEAZ
+P+XJHRTkP019v0h/y5I/eJN0vGp++gAAP+fO2RaHKwI/eJN0vGp++j/pR64U
+euFIAAAAZjEuMDYgIC0wLjc3ICAgMS4wNSAgLTAuNDMgICAwLjUwICAgMS4w
+MyAgLTAuMDcgIC0wLjQ3ICAtMC4xNCAgIDEuMDAgIC0wLjY0ICAtMC43MiAg
+LTAuNzQgIC0wLjI2ICAgMS4wML/RBMXahb7hP+7RoXOnlmy/pWYWolleTg==
+
+     </STREAM>
+    </BINARY>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>
