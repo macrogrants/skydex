@@ -1,0 +1,128 @@
+Roman J173322.183+730554.98 | Spectroscopy of a previously published candidate
+Follow-up analysis by @whoynes with Claude agents, Skylog, Python and a Codex review.
+
+SCOPE AND REPRODUCTION
+
+Run python3 findings/code/roman-j173322-grism/check.py from the Skydex checkout.
+This re-filters the two reduced 1-D windows, verifies the main numbers and
+checks six coordinate pairs. The inputs include empirical noise estimates and
+saved quality decisions. This package does not recreate the instrument model,
+registration, full-spectrum search or off-target calibration from raw pixels.
+To redo the catalogue comparison, also supply the following two arguments.
+
+1. findings/code/roman-j173416p731800-lens-candidate/graded_1084.csv
+2. The file roman_lens_candidates.csv from https://doi.org/10.5281/zenodo.25235257
+
+Keep only Cao rows marked real. Use great-circle distances at 1 arcsec.
+The same six pairs occur at 0.3 and 2 arcsec. These catalogues use different
+selection and grading rules. A difference in grade does not identify a mistake.
+Cao's main Skydex object J173416.971+731800.94 is different. See also prior
+work on other line emitters in this field at
+https://skydex.org/roman-pfac-grism-prism-line-synthesis
+
+DATA AND IMAGE DISPLAY
+
+STScI/MAST Roman WFI public commissioning observations, December 2026.
+Search by fileSetName in exposures.csv, level 2 calibrated detector products.
+pa_aperture is in degrees and exposure_time in seconds. The used_repeat flag
+applies to grism rows only. The original grism aperture used all 34 frames.
+Program 1084 level 3 images at RA 263.342433, Dec +73.098607 degrees
+
+r01084_p_v06001001001001_261p72x41y66_f106
+r01084_p_v05001001001001_261p72x41y66_f129
+r01084_p_v05002001001001_261p72x41y66_f158
+r01084_p_v06001001002001_261p72x41y66_f184
+
+The display resamples the F184/F158/F106 images onto a common grid around
+the F158 light peak. North up, east left, 6.4 arcsec across, asinh stretch.
+The second plate subtracts the F158 image rotated 180 degrees. A dark mirror
+of a white structure is a consequence of this operation, not evidence for a
+second source. Asymmetric galaxy light can also produce a positive residual.
+
+ORIGINAL SEARCH
+
+We targeted this object because of its catalogue grade and grism coverage.
+The original search also extracted J173416 with no accepted line in its knot
+aperture. J175305 stopped at registration. Three further planned targets were
+not extracted in that run. We report no population frequency or completeness.
+A fixed arc aperture, a model for overlapping spectra, continuum subtraction,
+matched filtering and two telescope orientations were used. A peak had to
+exceed a threshold set with control apertures, repeat within two 10-Angstrom
+bins with compatible fluxes, and pass a spatial test. The last test combines
+centering across the trace with comparisons at the central and neighbouring
+traces. Failure alone does not identify the contaminant. A split by alternating
+dithers did not calibrate and was excluded from decisions.
+
+rolls.csv gives the first aperture's filtered S/N on a common grid. Neighbouring
+samples are correlated. lines.csv lists four proposed identifications, including
+three weak features that failed spatial attribution. The first columns give
+fitted wavelengths and stacked S/N. Flags 1/0 indicate pass/fail. The weak
+[O II] candidate passed the angle check but failed spatial attribution.
+A comparison galaxy with known z = 0.1159 at (264.0899, +73.08186) showed
+lines at the deeper angle but no accepted detection at both angles. This
+limits conclusions from non-detections. The central galaxy's continuum
+redshift estimates also failed their own control tests and were discarded.
+
+SECOND REDUCTION
+
+The second code path used the same target and overlapping exposures and
+saved its answer before comparison. Its aperture is centred on the northern
+imaging feature at (263.342543, +73.098818) degrees. The trace registration
+was revised to use the central continuum for cross-trace centering and
+relative stellar throughput edges for wavelength shifts. Ten deep frames
+with centroid uncertainty above 0.5 detector pixel were dropped.
+The absolute wavelength zero point in this reduction is model-dependent.
+
+pixel-check.csv gives zero-based calibrated detector positions of the two
+reported bins, including registration shifts. The final column sums the
+central 7 x 7 samples in a rectified, continuum-subtracted grid before
+combining exposures. It is a diagnostic, not a calibrated line flux.
+The numeric cutouts were checked again using the saved registration.
+
+Rows were background-subtracted with clipped medians. After rectification
+with bilinear sampling, subtract a 31-bin running median, clip outliers
+across frames and form an inverse-variance stack. Extract with a Gaussian
+of width 2 pixels across the arc trace. The search tried Gaussian line
+widths of 1.5 and 3 wavelength bins. The narrow template won at both peaks.
+repeat1.csv and repeat2.csv store the corresponding 1-D flux before line
+filtering, with empirical matched-filter noise in DN/s. The script redoes
+the narrow-template convolution around the selected bins. These sampled
+peaks are distinct from fitted sub-bin centroids.
+
+The repeat searched 1.003 to 1.897 micrometres. The noise scale was 1.4826
+times the median absolute deviation at 200 offset positions in the same
+field, excluding the inner 3 arcsec. There were heavy tails. A deep peak
+of at least 5 occurred in 18.5 percent of these positions. The calibrated
+deep threshold was 23.01. The other angle required S/N at least 2.5 within
+the registration window, and flux agreement including a 20 percent scale
+term. None passed jointly. These samples were used for calibration and may
+overlap. Zero passes is not an independent false-positive probability.
+
+LIMITATIONS AND FALSIFICATION
+
+The first fitted primary wavelength was 1.6031 micrometres. The repeat found
+1.5928 and 1.5990 at the two angles. The mean deep offset over four proposed
+features is about 105 Angstrom. The spacing estimate assumes [O III] 5008.24
+and an [O II] blend at 3728.48 Angstrom. A constant additive offset cancels
+in the spacing, but the identification and the wavelength scale still matter.
+Reference wavelengths at https://classic.sdss.org/dr6/algorithms/linestable.php
+The repeat tested the weak lines after seeing the primary. There is only
+one accepted northern line and no secure source redshift.
+
+Position checks in tests.json use arcsec on the sky and pixels on the
+detector. The northern grism centroid differs from the chosen imaging point
+by 0.26 arcsec. Its cross-trace offset favours the arc over the galaxy centre.
+The nominal southern window initially selected the northern peak itself.
+We moved the lower boundary from 0 to +50 Angstrom after inspection. In the
+grism-only frame the inferred southern position misses the preselected point
+by 0.17 arcsec, or 2.9 sigma. Anchoring to the imaging arc makes the miss
+0.33 arcsec. The tolerance was 0.15 arcsec or 2 sigma, whichever is larger.
+A later match to an extended ridge is exploratory.
+
+The fixed southern prism box also missed. The fitted peaks in an exploratory
+search at four angles were 3.0 to 6.4 pixels from prediction along dispersion.
+A separate star-forming region, an unrelated object, an overlapping spectrum
+or residual calibration error remains possible. Spatially resolved spectra
+of both arcs and the central galaxy could test line identities and distance
+ordering. Different redshifts for the two arcs would rule out repeated images
+of a single emitting region. Equal redshifts alone would not establish lensing.
