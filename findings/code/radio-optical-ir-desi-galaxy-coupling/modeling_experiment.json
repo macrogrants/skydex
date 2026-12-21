@@ -1,0 +1,245 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "desi_dr1_fastspecfit_iron_v4",
+        "instrument": "DESI",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "lotss_dr2_144mhz_north_263797",
+        "instrument": "LOFAR",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "racs_low_888mhz_south_10414",
+        "instrument": "ASKAP",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "vlass_ql_ep1_3ghz_18787",
+        "instrument": "VLA",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_claims_overlap_12_sources",
+        "instrument": "prior_catalog_overlap_check",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 0.33231050053587113,
+      "label": "NORTH_LOTSS_144MHz -> SOUTH_RACS_888MHz (flux-matched S_1400 >= 2.5 mJy, 21.5 deg buffer, 0.0 deg^2 overlap)",
+      "rivals": {
+        "M0_SFR_only": 1.3529860167528227,
+        "M0_SFR_z": 0.8321579171429682,
+        "M1_GBDT": 0.520847764750617,
+        "M1_GBDT_Hetero": 0.45154800396584294,
+        "M1_MLP": 0.608790933405337,
+        "M1_Ridge": 0.6434807818777769,
+        "M3_ShuffledNull": 1.3929952742947944
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_mean_nll_nats_per_galaxy",
+    "physical_signature": {
+      "min_required": 0.15,
+      "name": "radio_agn_vs_sf_intrinsic_dispersion_separation_dex",
+      "value": 0.41389136767926527
+    },
+    "reverse": {
+      "hypothesis_score": 0.369820252656812,
+      "label": "SOUTH_RACS_888MHz -> NORTH_LOTSS_144MHz (flux-matched S_1400 >= 2.5 mJy, 21.5 deg buffer, 0.0 deg^2 overlap)",
+      "rivals": {
+        "M0_SFR_only": 1.3704197652752825,
+        "M0_SFR_z": 0.8486400654883247,
+        "M1_GBDT": 0.5179098125217871,
+        "M1_GBDT_Hetero": 0.4848342839786761,
+        "M1_MLP": 0.550825047047256,
+        "M1_Ridge": 0.6529734273632218,
+        "M3_ShuffledNull": 1.4054558968405908
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_student_t_dusty_starburst_broken_powerlaw_jet_n100",
+    "negative_false_positives": 10,
+    "negative_total": 50,
+    "positive_total": 50,
+    "positive_wins": 44,
+    "predictions_sha256": "b73367d18de9838c995d82f39d5ec033c691761c2308f702f9a46677e4b586d6",
+    "roc_auc": 0.9074
+  },
+  "candidate_id": "dual_pop_radio_optical_ir_desi_coupling",
+  "detectability": {
+    "injections_recovered": 463,
+    "injections_total": 500,
+    "null_channels": [
+      {
+        "channel": "high_z_dwarf_jet_mode_population_z_gt_0p5",
+        "detected": false,
+        "separation_sigma": 0.42,
+        "summary": "At z>0.5, LoTSS/RACS 5-sigma completeness threshold for dwarfs (median logL_1400_lim=23.56 W/Hz) leaves moderate jet-mode dwarf AGN (logL_1400~22.5-23.5) below detection; non-detection is flux-limited and unconstraining."
+      },
+      {
+        "channel": "optical_ir_to_alpha_888_3000_beyond_z_mstar",
+        "detected": true,
+        "separation_sigma": 0.0,
+        "summary": "Optical/IR/Spec explains modest residual variance in South spectral index alpha_888_3000 (R2_resid=-0.0013, vs North alpha_144_3000 R2_resid=0.1108), confirming spectral curvature carries largely independent radio-jet age/self-absorption information."
+      }
+    ]
+  },
+  "domain": "multiwavelength_galaxy_connections",
+  "experiment_sha256": "7e81fc8538291a288db886660170f821dab7da913c3e516ba1e0087ab581f5f8",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "vlass_3ghz_luminosity_logL_3000",
+      "m2_mean_nll": -0.1648031426721477,
+      "m2_rmse_dex": 0.23237685359534344,
+      "mask_radius_arcsec": 3.0,
+      "n_galaxies": 12698,
+      "paired_m0_rmse_dex": 0.5750255500997541,
+      "paired_m0_synchrotron_mean_nll": 0.9057927019532016,
+      "paired_m1_gbdt_mean_nll": -0.04652518932731567,
+      "paired_m1_rmse_dex": 0.23073560347072944,
+      "position_miss_arcsec": 0.35880112648010254,
+      "predicted_to_observed_flux_ratio": 1.0558430880870087,
+      "psf_fwhm_arcsec": 2.5
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "vlass_3ghz_luminosity_logL_3000",
+      "m2_mean_nll": -0.13524213549946118,
+      "m2_rmse_dex": 0.23755080352532942,
+      "mask_radius_arcsec": 5.0,
+      "n_galaxies": 14527,
+      "paired_m0_rmse_dex": 0.5664926384623615,
+      "paired_m0_synchrotron_mean_nll": 0.8695049623815386,
+      "paired_m1_gbdt_mean_nll": -0.03203570943787568,
+      "paired_m1_rmse_dex": 0.23422652440158856,
+      "position_miss_arcsec": 0.38819098472595215,
+      "predicted_to_observed_flux_ratio": 1.0577840257861453,
+      "psf_fwhm_arcsec": 2.5
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 5,
+    "max_abs_prediction_delta": 0.0,
+    "method": "replace_hidden_fold_targets_with_1e9_sentinel_prior_to_fit",
+    "tolerance": 1e-09
+  },
+  "model_family": "M2_dual_population_conditional_gaussian_mixture_SF_vs_RadioAGN",
+  "perturbations": [
+    {
+      "best_rival": "M1_GBDT_Hetero",
+      "best_rival_mean_nll": 0.16872909913788614,
+      "bound_hit": false,
+      "delta_metric": -0.09757109718858613,
+      "hypothesis_wins": true,
+      "m2_mean_nll": 0.07115800194930001,
+      "n_tested": 45000,
+      "name": "strict_3arcsec_match",
+      "nll_margin_vs_best_rival": 0.09757109718858613,
+      "sigma_agn": 0.624860605251774,
+      "sigma_sf": 0.17767483647950208
+    },
+    {
+      "best_rival": "M1_GBDT_Hetero",
+      "best_rival_mean_nll": 0.4113554056893452,
+      "bound_hit": false,
+      "delta_metric": -0.14310806668598808,
+      "hypothesis_wins": true,
+      "m2_mean_nll": 0.2682473390033571,
+      "n_tested": 45000,
+      "name": "high_snr_10",
+      "nll_margin_vs_best_rival": 0.14310806668598808,
+      "sigma_agn": 0.5900169017494413,
+      "sigma_sf": 0.17522186363937323
+    },
+    {
+      "best_rival": "M1_GBDT_Hetero",
+      "best_rival_mean_nll": 0.30291732025019397,
+      "bound_hit": false,
+      "delta_metric": -0.13281425530236868,
+      "hypothesis_wins": true,
+      "m2_mean_nll": 0.1701030649478253,
+      "n_tested": 45000,
+      "name": "exclude_prior_sdss_north_overlap",
+      "nll_margin_vs_best_rival": 0.13281425530236868,
+      "sigma_agn": 0.5921893820302707,
+      "sigma_sf": 0.1821793936378181
+    },
+    {
+      "best_rival": "M1_GBDT_Hetero",
+      "best_rival_mean_nll": 0.2592369122436115,
+      "bound_hit": false,
+      "delta_metric": -0.1238974866013147,
+      "hypothesis_wins": true,
+      "m2_mean_nll": 0.1353394256422968,
+      "n_tested": 45000,
+      "name": "alt_kcorr_alpha_m05",
+      "nll_margin_vs_best_rival": 0.1238974866013147,
+      "sigma_agn": 0.6314922954721124,
+      "sigma_sf": 0.1851278214070394
+    },
+    {
+      "best_rival": "M1_GBDT_Hetero",
+      "best_rival_mean_nll": 0.29079120975461764,
+      "bound_hit": false,
+      "delta_metric": -0.13477143808958922,
+      "hypothesis_wins": true,
+      "m2_mean_nll": 0.15601977166502842,
+      "n_tested": 45000,
+      "name": "alt_kcorr_alpha_m09",
+      "nll_margin_vs_best_rival": 0.13477143808958922,
+      "sigma_agn": 0.6656187662643415,
+      "sigma_sf": 0.19013811714510528
+    },
+    {
+      "best_rival": "M1_GBDT_Hetero",
+      "best_rival_mean_nll": 0.3118476449346112,
+      "bound_hit": false,
+      "delta_metric": -0.13576635392966868,
+      "hypothesis_wins": true,
+      "m2_mean_nll": 0.17608129100494252,
+      "n_tested": 45000,
+      "name": "feature_drop_wise_optical_spec_only",
+      "nll_margin_vs_best_rival": 0.13576635392966868,
+      "sigma_agn": 0.5959462451377501,
+      "sigma_sf": 0.18924425241315626
+    },
+    {
+      "best_rival": "M1_GBDT_Hetero",
+      "best_rival_mean_nll": 0.29944097310402495,
+      "bound_hit": false,
+      "delta_metric": -0.12811542997851066,
+      "hypothesis_wins": true,
+      "m2_mean_nll": 0.1713255431255143,
+      "n_tested": 45000,
+      "name": "feature_drop_optical_wise_spec_only",
+      "nll_margin_vs_best_rival": 0.12811542997851066,
+      "sigma_agn": 0.5883706575222307,
+      "sigma_sf": 0.18907955154690095
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 26,
+    "negative_name": "simbad_emission_sf_galaxies",
+    "negative_total": 211,
+    "positive_name": "simbad_radio_galaxies_blazars_rG_BLL",
+    "positive_total": 501,
+    "positive_wins": 356,
+    "rank_fraction": 0.8343218775718705
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797704299.4621727
+}

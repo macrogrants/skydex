@@ -1,6 +1,6 @@
 ---
 id: "sfjc-archival-tno-precoveries"
-name: "SFJC archival precoveries (lead: 2026 GE27)"
+name: "SDO Hunter Phoenix precoveries (lead: 2026 GE27)"
 batch_count: 7
 short_description: "Years-older sightings of 7 recently found bodies beyond Neptune, from public archives"
 claim: "Our archival positions (2013-2017) of 7 trans-Neptunian objects designated by others in 2025-2026; each link has a chance below 1%, passes the two-arc rule (when ours and theirs are single oppositions, one spans 2 weeks or more and our motion fits, chi2 <= 13.8) and extends the observed arc by years."
@@ -83,13 +83,13 @@ reproduce:
 credit:
   observed_by: "Archival public programmes on DECam/Blanco 4 m (W84); programme IDs per body in catalog.csv; the bodies were discovered and designated by others (MPC)"
   measured_by: "J. Cody on stacked images (3 bodies); NOIRLab Source Catalog DR2 single-exposure positions (4 bodies)"
-  found_by: "J. Cody (SDO Hunter: the link to the designated orbit)"
+  found_by: "J. Cody (SDO Hunter Phoenix: the link to the designated orbit)"
 data:
   survey: "Archival DECam images and NOIRLab Source Catalog DR2"
   release: "Public archive data as of 2026"
   usage_rules: "Public archival data; credit to the original programmes and NOIRLab"
 known_check:
-  date: "2026-12-18"
+  date: "2026-12-20"
   sources:
     - "MPC orbits (MPCORB) of the designated bodies"
     - "Skydex positions"
@@ -118,3 +118,5 @@ The link chances come from one orbit fitted through our positions and the publis
 
 ## Corrections
 - 2026-12-18: first posting: 7 objects.
+- 2026-12-19: Bitcoin dating updated for 2026 EY139, 2026 GE27, 2026 GZ25; renamed from "SFJC archival precoveries" to "SDO Hunter Phoenix precoveries" (the address is unchanged).
+- 2026-12-20: catalogue values recomputed for 2026 EY139, 2026 GE27, 2026 GZ25.

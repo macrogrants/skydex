@@ -1,0 +1,185 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "decam_ls_dr10_grz_native",
+        "instrument": "Blanco/DECam",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "panstarrs1_3pi_gri_independent",
+        "instrument": "Pan-STARRS1",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "sdss_2p5m_gri_independent",
+        "instrument": "SDSS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "allwise_w3_12um_cirrus_veto",
+        "instrument": "WISE",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 2515.192,
+      "label": "DECam g -> DECam r (frozen 2D geometry)",
+      "rivals": {
+        "H0_smooth_double_sersic": 3508.182,
+        "H2_psf_wing_or_ghost": 3226.93,
+        "H3_compact_clump": 3190.854,
+        "H3_galactic_cirrus": 3166.532
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_band_chi2",
+    "physical_signature": {
+      "min_required": 5.0,
+      "name": "panstarrs1_and_sdss_independent_facility_min_snr",
+      "value": 19.98
+    },
+    "reverse": {
+      "hypothesis_score": 1753.301,
+      "label": "DECam r -> DECam g (frozen 2D geometry)",
+      "rivals": {
+        "H0_smooth_double_sersic": 2422.928,
+        "H2_psf_wing_or_ghost": 2182.862,
+        "H3_compact_clump": 2322.067,
+        "H3_galactic_cirrus": 2197.533
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_3d_abel_shells_and_cubic_bezier_streams_on_real_lsdr10_etgs_n44",
+    "negative_false_positives": 0,
+    "negative_total": 22,
+    "positive_total": 22,
+    "positive_wins": 8,
+    "predictions_sha256": "4311c6b6a69300571f3f2adf805f774751c3709b6ab6a0cea36dc532a6823d8b",
+    "roc_auc": 0.8388
+  },
+  "candidate_id": "PGC032280",
+  "detectability": {
+    "injections_recovered": 6,
+    "injections_total": 14,
+    "null_channels": [
+      {
+        "channel": "AllWISE_W3_12um_dust_cirrus_veto_PGC032280",
+        "detected": false,
+        "separation_sigma": 0.2,
+        "summary": "Zero mid-IR 12um excess along tidal stream (+0.20 sigma), consistent with stellar debris rather than Galactic cirrus."
+      },
+      {
+        "channel": "PanSTARRS1_r_diffuse_shell_PGC214300",
+        "detected": false,
+        "separation_sigma": 1.94,
+        "summary": "PGC 214300 outer shell (mu_g0=27.90 mag/arcsec^2) lies below PS1 3pi diffuse limit (observed 1.94 sigma; confirmed in DECam z=12.8s and SDSS r+i=12.1s)."
+      }
+    ]
+  },
+  "domain": "extragalactic_tidal_features",
+  "experiment_sha256": "938b899178523f5eb865fca1cf1ed6c992267cbea53ee97efafd6c03bb59178f",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "west_tidal_stream_decam_r",
+      "mask_radius_arcsec": 6.89,
+      "position_miss_arcsec": 2.088,
+      "predicted_to_observed_flux_ratio": 0.891,
+      "psf_fwhm_arcsec": 3.978
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "west_tidal_stream_decam_r",
+      "mask_radius_arcsec": 11.27,
+      "position_miss_arcsec": 1.306,
+      "predicted_to_observed_flux_ratio": 0.898,
+      "psf_fwhm_arcsec": 3.978
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 2,
+    "max_abs_param_diff": 0.0,
+    "max_abs_prediction_delta": 0.0,
+    "method": "add_+1e4_nmgy_sentinel_to_heldout_r_band_prior_to_g_fit",
+    "tolerance": 1e-09
+  },
+  "model_family": "five_model_continuous_2d_varpro_decam_ps1_sdss",
+  "perturbations": [
+    {
+      "bi_dchi2_riv": 127.42,
+      "bi_snr": 18.19,
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "mask_dilation_1p5x"
+    },
+    {
+      "bi_dchi2_riv": 669.59,
+      "bi_snr": 32.24,
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "host_1sersic_vs_2sersic"
+    },
+    {
+      "bi_dchi2_riv": 435.93,
+      "bi_snr": 33.24,
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "sky_annulus_shift_flat"
+    },
+    {
+      "bi_dchi2_riv": 362.27,
+      "bi_snr": 26.9,
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "psf_core_radius_6p5as"
+    },
+    {
+      "bi_dchi2_riv": 155.14,
+      "bi_snr": 15.17,
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "cutout_box_1p5x"
+    },
+    {
+      "bi_dchi2_riv": 330.01,
+      "bi_snr": 22.61,
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "correlated_noise_1p2x"
+    },
+    {
+      "bi_dchi2_riv": 488.96,
+      "bi_snr": 28.57,
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "parameter_bounds_wide"
+    }
+  ],
+  "portfolio_discoveries": [
+    "PGC 032280",
+    "PGC 2806983",
+    "PGC 1655517",
+    "PGC 214300",
+    "PGC 050114"
+  ],
+  "real_controls": {
+    "negative_false_positives": 1,
+    "negative_name": "real_northern_smooth_etg_brightstar_cirrus_controls",
+    "negative_total": 20,
+    "positive_name": "well_contained_lsdr10_known_shell_stream_hosts",
+    "positive_total": 6,
+    "positive_wins": 2,
+    "rank_fraction": 0.9917
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797660366.726905
+}

@@ -1,0 +1,1179 @@
+{
+  "slug": "eleven-multi-opp-archival-tno-locks-cfht-decam",
+  "date_utc": "2026-12-20",
+  "n_objects": 11,
+  "n_psvs": 17,
+  "n_pixel_detections": 19,
+  "n_itf_tracklets": 5,
+  "n_itf_obs_total": 25,
+  "dynamical_model": "DE441 10-body barycentric (Sun + 8 planets + Moon) + 1PN Solar GR, DOP853 (rtol=1e-11, atol=1e-13), cold-start",
+  "photometry_model": "Bowell et al. (1989) IAU HG phase function (G = 0.15), albedo range p_V = 0.20-0.04",
+  "psv_lint_status": "17/17 archcheck --strict-public 0E/0W, pure LF (CR=0), 0 X05 rows, single # observers block",
+  "prior_2026_x05_bridge_credits": {
+    "cerati_2026": "G. Cerati (arXiv:2611.38833v1 Table 2 / anc/table2_alerts.csv & anc/rubin_alert_associations.csv) for all 11 objects (2026 X05 alert bridge only; zero pre-2025 archival observations)",
+    "belzedar94_2026": "D. Jimenez Alba (@Belzedar94, Belzedar94/rubin-fink-146-tno-recoveries & SkyDex findings/rubin-fink-146-tno-recoveries.md, 2026-12-14) for 7 objects: 2025 LD3, 2025 MA352, 2025 OF345, 2025 NR190, 2025 NL192, 2025 MG352, 2025 NC189 (2-opp 2025+2026 X05 only; zero pre-2025 archival observations)",
+    "lsst_community_t13100": "E. Alfaro (@EzeAlfaro) and V. Sibilev (@recoil77, community.lsst.org/t/13100, 2026-12-11..14) for 4 objects: 2025 NR190, 2025 ND560, 2025 NN191, 2025 NC189 (2026 X05 alerts only; zero pre-2025 archival observations)"
+  },
+  "provenance_and_transparency_notes": {
+    "2025_NJ552_cerati_table1_not_confirmed": "G. Cerati (arXiv:2611.38833v1 anc/table1_not_confirmed.csv) listed 2025 NJ552 with reason 'only one archival night kept by the joint fit' and published zero archival astrometry rows. Live MPC WAMO (2026-12-20) confirms the 2019 W84 ITF tracklet RL00k7V (n=9, submitted 2019-09-03) remains unlinked (status='I', iau_desig=null) and shares the RL00k7V trksub string with 2025 NJ552's 2025 X05 tracklet; our double 2017-07-27 CFHT/MegaCam (568) w-band pixel detection is completely novel and locks the 4-opposition 8.96 yr orbit.",
+    "2025_OL344_observer_and_skybot": "Raw DECam FITS header for proposal 2019B-0403 records surname-only OBSERVER='Martinez-Vazquez', resolved to PI Clara E. Martinez-Vazquez ('C. E. Martinez-Vazquez') in 2025_OL344_W84_2019_g1_ades2022.psv. The 69-min intra-night DECam pair measures (-2.61, -0.87) arcsec/hr, matching the DE441 ephemeris to 0.151 arcsec/hr and definitively ruling out main-belt asteroid 2023 SV81 (14.8 arcsec in frame 1, 25.8 arcsec in frame 2).",
+    "cfht_568_pi_vs_qobserve": "For CFHT/MegaCam queue-service observations (generic QSO header string), 2025 ND560 (16AD81) and 2025 NJ552 (17AH09) credit program PI R. Wainscoat (FITS PI_NAME; queue observers P. Forshay and C. Wipper), while 2025 NN191 (19AQ97, generic PI_NAME) credits queue observer C. Crowder (QOBSERVE).",
+    "decam_2021_08_18_verbatim_fits_observer": "DECam exposures 1026565 (2025 NL192) and 1026596 (2025 MG352) on 2021-08-18 preserve the verbatim raw FITS observer string 'W. Cerry' (recorded as 'William Cerry' in the header)."
+  },
+  "viewer_flagship_2025_LD3_obs_jd": [
+    2458643.897202,
+    2460831.80876,
+    2460835.810529,
+    2460835.814138,
+    2460835.817709,
+    2460835.829931,
+    2460835.837304,
+    2460835.841027,
+    2460836.797171,
+    2460836.800739,
+    2460836.804306,
+    2460836.807884,
+    2460836.823761,
+    2460836.827396,
+    2460847.749725,
+    2460847.773871,
+    2460857.835582,
+    2460858.718813,
+    2460861.742291,
+    2460861.799639,
+    2460874.738649,
+    2460874.759354,
+    2460875.88269,
+    2460875.883845,
+    2460875.884832,
+    2460875.891285,
+    2460875.892198,
+    2460876.719696,
+    2460876.721558,
+    2460877.640816,
+    2460879.606474,
+    2460879.606918,
+    2460879.641255,
+    2460879.642045,
+    2460880.742746,
+    2460894.865231,
+    2460894.879964,
+    2460901.837896,
+    2460901.849967,
+    2460901.864851,
+    2460901.875914,
+    2460902.642665,
+    2460902.687835,
+    2460904.703789,
+    2460904.845533,
+    2460914.831338,
+    2460914.842559,
+    2460915.676463,
+    2460921.752428,
+    2460921.760547,
+    2460921.778529,
+    2460939.651466,
+    2460939.652456,
+    2460939.666,
+    2460939.680388,
+    2460940.503257,
+    2460940.60026,
+    2460940.601208,
+    2460940.625909,
+    2461218.831497,
+    2461230.793177,
+    2461230.819903,
+    2461230.836781,
+    2461231.741397,
+    2461232.847313,
+    2461233.792776
+  ],
+  "itf_tracklets": [
+    {
+      "desig": "2025 MA352",
+      "packed": "K25MZ2A",
+      "trk_id": "H007109",
+      "stn": "568",
+      "year": 2017,
+      "n_obs": 7,
+      "wamo_status": "I",
+      "wamo_iau_desig": null,
+      "wamo_submission_ids": [
+        "2024-01-03T13:53:47.001_0000Fivh"
+      ],
+      "dt_hr": 5.0129,
+      "dv_tot_ashr": 0.008,
+      "dv_sigma": 0.19,
+      "bridge_sep_as": 8.056,
+      "bridge_maha_sig": 0.366,
+      "p_false_3sig_box": 1.4635064616942687e-06,
+      "p_false_actual_sep": 2.0824769916236954e-08
+    },
+    {
+      "desig": "2025 NN191",
+      "packed": "K25NJ1N",
+      "trk_id": "S045843",
+      "stn": "W84",
+      "year": 2015,
+      "n_obs": 3,
+      "wamo_status": "I",
+      "wamo_iau_desig": null,
+      "wamo_submission_ids": [
+        "2017-08-17T21:22:08.000_0000Cbs0"
+      ],
+      "dt_hr": 3.5246,
+      "dv_tot_ashr": 0.0347,
+      "dv_sigma": 0.58,
+      "bridge_sep_as": 4.954,
+      "bridge_maha_sig": 0.227,
+      "p_false_3sig_box": 3.750618637744837e-06,
+      "p_false_actual_sep": 1.8438491714172554e-08
+    },
+    {
+      "desig": "2025 MG352",
+      "packed": "K25MZ2G",
+      "trk_id": "S044414",
+      "stn": "W84",
+      "year": 2015,
+      "n_obs": 3,
+      "wamo_status": "I",
+      "wamo_iau_desig": null,
+      "wamo_submission_ids": [
+        "2017-08-17T21:22:08.000_0000Cbs0"
+      ],
+      "dt_hr": 3.6254,
+      "dv_tot_ashr": 0.0146,
+      "dv_sigma": 0.25,
+      "bridge_sep_as": 44.914,
+      "bridge_maha_sig": 0.713,
+      "p_false_3sig_box": 2.296643640021271e-06,
+      "p_false_actual_sep": 1.0361889342567907e-07
+    },
+    {
+      "desig": "2025 NJ552",
+      "packed": "K25Nt2J",
+      "trk_id": "RL00k7V",
+      "stn": "W84",
+      "year": 2019,
+      "n_obs": 9,
+      "wamo_status": "I",
+      "wamo_iau_desig": null,
+      "wamo_submission_ids": [
+        "2019-09-03T18:30:03.000_0000DFcJ"
+      ],
+      "dt_hr": 3.6031,
+      "dv_tot_ashr": 0.0397,
+      "dv_sigma": 0.68,
+      "bridge_sep_as": 1.29,
+      "bridge_maha_sig": 0.937,
+      "p_false_3sig_box": 1.0969375548345471e-06,
+      "p_false_actual_sep": 3.1091496204045485e-09
+    },
+    {
+      "desig": "2025 NC189",
+      "packed": "K25NI9C",
+      "trk_id": "RNT27",
+      "stn": "W84",
+      "year": 2015,
+      "n_obs": 3,
+      "wamo_status": "I",
+      "wamo_iau_desig": null,
+      "wamo_submission_ids": [
+        "2025-12-02T05:20:07.037_0000BdM5"
+      ],
+      "dt_hr": 0.5158,
+      "dv_tot_ashr": 0.447,
+      "dv_sigma": 1.09,
+      "bridge_sep_as": 77.993,
+      "bridge_maha_sig": 0.624,
+      "p_false_3sig_box": 4.2904909954299114e-05,
+      "p_false_actual_sep": 2.6819838688360082e-06
+    }
+  ],
+  "objects": {
+    "2025 LD3": {
+      "packed": "K25L03D",
+      "opp_years": [
+        2019,
+        2025,
+        2026
+      ],
+      "arc_yr": 7.09,
+      "n_mpc_2025": 58,
+      "n_x05_2026_bridge": 7,
+      "n_new_pixels": 1,
+      "n_itf_obs": 0,
+      "itf_trk_id": null,
+      "tightening_a_factor": 31.4,
+      "joint_rms_1d_as": 0.091,
+      "joint_chi2_dof": 0.358,
+      "standalone_rms_1d_as": 0.0958,
+      "blind_2026_med_as": 0.426,
+      "blind_2026_maha_sig": 0.291,
+      "blind_2026_eqwt_as": null,
+      "blind_2026_eqwt_sigma": null,
+      "looo": [
+        {
+          "held_year": 2019,
+          "n_held": 1,
+          "train_rms_as": 0.0916,
+          "med_sep_as": 26.448,
+          "med_sig_maj_as": 33.592,
+          "med_sig_min_as": 0.341,
+          "med_maha_sigma": 0.811,
+          "max_maha_sigma": 0.811
+        },
+        {
+          "held_year": 2025,
+          "n_held": 58,
+          "train_rms_as": 0.0238,
+          "med_sep_as": 11.152,
+          "med_sig_maj_as": 41.57,
+          "med_sig_min_as": 0.057,
+          "med_maha_sigma": 0.407,
+          "max_maha_sigma": 1.317
+        },
+        {
+          "held_year": 2026,
+          "n_held": 7,
+          "train_rms_as": 0.0958,
+          "med_sep_as": 0.426,
+          "med_sig_maj_as": 1.557,
+          "med_sig_min_as": 0.026,
+          "med_maha_sigma": 0.291,
+          "max_maha_sigma": 0.478
+        }
+      ],
+      "looo_max_sigma": 0.811,
+      "H_mpc": 6.74,
+      "H_V_hg": 6.999,
+      "diam_hv_km_pv_0p20_0p04": [
+        118.4,
+        264.7
+      ],
+      "vel_and_pfalse": {
+        "type": "PIXEL_ONLY",
+        "n_arch_obs": 1,
+        "bridge_med_sep_as": 26.448,
+        "bridge_sig_maj_as": 33.592,
+        "bridge_sig_min_as": 0.341,
+        "bridge_maha_sig": 0.811
+      },
+      "prior_2026_x05_credit": "G. Cerati (arXiv:2611.38833v1 Table 2); D. Jimenez Alba (@Belzedar94, findings/rubin-fink-146-tno-recoveries.md)"
+    },
+    "2025 MA352": {
+      "packed": "K25MZ2A",
+      "opp_years": [
+        2017,
+        2019,
+        2021,
+        2025,
+        2026
+      ],
+      "arc_yr": 8.97,
+      "n_mpc_2025": 28,
+      "n_x05_2026_bridge": 5,
+      "n_new_pixels": 3,
+      "n_itf_obs": 7,
+      "itf_trk_id": "H007109",
+      "tightening_a_factor": 43.2,
+      "joint_rms_1d_as": 0.0749,
+      "joint_chi2_dof": 0.238,
+      "standalone_rms_1d_as": 0.077,
+      "blind_2026_med_as": 0.116,
+      "blind_2026_maha_sig": 0.721,
+      "blind_2026_eqwt_as": null,
+      "blind_2026_eqwt_sigma": null,
+      "looo": [
+        {
+          "held_year": 2017,
+          "n_held": 7,
+          "train_rms_as": 0.0781,
+          "med_sep_as": 0.111,
+          "med_sig_maj_as": 0.247,
+          "med_sig_min_as": 0.085,
+          "med_maha_sigma": 0.411,
+          "max_maha_sigma": 0.543
+        },
+        {
+          "held_year": 2019,
+          "n_held": 2,
+          "train_rms_as": 0.0757,
+          "med_sep_as": 0.109,
+          "med_sig_maj_as": 0.098,
+          "med_sig_min_as": 0.065,
+          "med_maha_sigma": 0.83,
+          "max_maha_sigma": 1.044
+        },
+        {
+          "held_year": 2021,
+          "n_held": 1,
+          "train_rms_as": 0.0749,
+          "med_sep_as": 0.175,
+          "med_sig_maj_as": 0.08,
+          "med_sig_min_as": 0.036,
+          "med_maha_sigma": 1.369,
+          "max_maha_sigma": 1.369
+        },
+        {
+          "held_year": 2025,
+          "n_held": 28,
+          "train_rms_as": 0.0361,
+          "med_sep_as": 0.128,
+          "med_sig_maj_as": 0.066,
+          "med_sig_min_as": 0.057,
+          "med_maha_sigma": 0.806,
+          "max_maha_sigma": 1.751
+        },
+        {
+          "held_year": 2026,
+          "n_held": 5,
+          "train_rms_as": 0.077,
+          "med_sep_as": 0.116,
+          "med_sig_maj_as": 0.058,
+          "med_sig_min_as": 0.029,
+          "med_maha_sigma": 0.721,
+          "max_maha_sigma": 0.767
+        }
+      ],
+      "looo_max_sigma": 1.369,
+      "H_mpc": 5.96,
+      "H_V_hg": 6.282,
+      "diam_hv_km_pv_0p20_0p04": [
+        164.7,
+        368.2
+      ],
+      "vel_and_pfalse": {
+        "type": "ITF:H007109",
+        "n_obs": 7,
+        "dt_hr": 5.0129,
+        "v_obs_ashr": [
+          -2.9662,
+          -0.9263
+        ],
+        "v_pred_bridge_ashr": [
+          -2.9684,
+          -0.934
+        ],
+        "dv_ashr": [
+          0.0023,
+          0.0077
+        ],
+        "dv_tot_ashr": 0.008,
+        "sig_v_ashr": 0.0423,
+        "dv_sigma": 0.19,
+        "bridge_sep_as": 8.056,
+        "bridge_sig_maj_as": 62.909,
+        "bridge_sig_min_as": 0.579,
+        "bridge_maha_sig": 0.366,
+        "area_3sig_deg2": 7.944544444678054e-05,
+        "p_false_3sig_box": 1.4635064616942687e-06,
+        "p_false_actual_sep": 2.0824769916236954e-08
+      },
+      "prior_2026_x05_credit": "G. Cerati (arXiv:2611.38833v1 Table 2); D. Jimenez Alba (@Belzedar94, rubin-fink-146-tno-recoveries)"
+    },
+    "2025 OF345": {
+      "packed": "K25OY5F",
+      "opp_years": [
+        2019,
+        2025,
+        2026
+      ],
+      "arc_yr": 7.11,
+      "n_mpc_2025": 54,
+      "n_x05_2026_bridge": 6,
+      "n_new_pixels": 1,
+      "n_itf_obs": 0,
+      "itf_trk_id": null,
+      "tightening_a_factor": 104.8,
+      "joint_rms_1d_as": 0.123,
+      "joint_chi2_dof": 0.186,
+      "standalone_rms_1d_as": 0.1295,
+      "blind_2026_med_as": 0.736,
+      "blind_2026_maha_sig": 0.978,
+      "blind_2026_eqwt_as": null,
+      "blind_2026_eqwt_sigma": null,
+      "looo": [
+        {
+          "held_year": 2019,
+          "n_held": 1,
+          "train_rms_as": 0.1236,
+          "med_sep_as": 8.014,
+          "med_sig_maj_as": 19.683,
+          "med_sig_min_as": 0.396,
+          "med_maha_sigma": 0.86,
+          "max_maha_sigma": 0.86
+        },
+        {
+          "held_year": 2025,
+          "n_held": 54,
+          "train_rms_as": 0.0115,
+          "med_sep_as": 0.258,
+          "med_sig_maj_as": 6.632,
+          "med_sig_min_as": 0.104,
+          "med_maha_sigma": 0.29,
+          "max_maha_sigma": 0.897
+        },
+        {
+          "held_year": 2026,
+          "n_held": 6,
+          "train_rms_as": 0.1295,
+          "med_sep_as": 0.736,
+          "med_sig_maj_as": 0.774,
+          "med_sig_min_as": 0.028,
+          "med_maha_sigma": 0.978,
+          "max_maha_sigma": 0.989
+        }
+      ],
+      "looo_max_sigma": 0.978,
+      "H_mpc": 5.82,
+      "H_V_hg": 6.115,
+      "diam_hv_km_pv_0p20_0p04": [
+        177.8,
+        397.6
+      ],
+      "vel_and_pfalse": {
+        "type": "PIXEL_ONLY",
+        "n_arch_obs": 1,
+        "bridge_med_sep_as": 8.014,
+        "bridge_sig_maj_as": 19.683,
+        "bridge_sig_min_as": 0.396,
+        "bridge_maha_sig": 0.86
+      },
+      "prior_2026_x05_credit": "G. Cerati (arXiv:2611.38833v1 Table 2); D. Jimenez Alba (@Belzedar94, rubin-fink-146-tno-recoveries)"
+    },
+    "2025 NR190": {
+      "packed": "K25NJ0R",
+      "opp_years": [
+        2019,
+        2021,
+        2025,
+        2026
+      ],
+      "arc_yr": 6.93,
+      "n_mpc_2025": 31,
+      "n_x05_2026_bridge": 6,
+      "n_new_pixels": 2,
+      "n_itf_obs": 0,
+      "itf_trk_id": null,
+      "tightening_a_factor": 597.7,
+      "joint_rms_1d_as": 0.0828,
+      "joint_chi2_dof": 0.234,
+      "standalone_rms_1d_as": 0.088,
+      "blind_2026_med_as": 0.066,
+      "blind_2026_maha_sig": 0.403,
+      "blind_2026_eqwt_as": null,
+      "blind_2026_eqwt_sigma": null,
+      "looo": [
+        {
+          "held_year": 2019,
+          "n_held": 1,
+          "train_rms_as": 0.0836,
+          "med_sep_as": 0.111,
+          "med_sig_maj_as": 0.259,
+          "med_sig_min_as": 0.142,
+          "med_maha_sigma": 0.461,
+          "max_maha_sigma": 0.461
+        },
+        {
+          "held_year": 2021,
+          "n_held": 1,
+          "train_rms_as": 0.0838,
+          "med_sep_as": 0.051,
+          "med_sig_maj_as": 0.092,
+          "med_sig_min_as": 0.066,
+          "med_maha_sigma": 0.372,
+          "max_maha_sigma": 0.372
+        },
+        {
+          "held_year": 2025,
+          "n_held": 31,
+          "train_rms_as": 0.0175,
+          "med_sep_as": 0.119,
+          "med_sig_maj_as": 0.191,
+          "med_sig_min_as": 0.055,
+          "med_maha_sigma": 0.521,
+          "max_maha_sigma": 1.514
+        },
+        {
+          "held_year": 2026,
+          "n_held": 6,
+          "train_rms_as": 0.088,
+          "med_sep_as": 0.066,
+          "med_sig_maj_as": 0.11,
+          "med_sig_min_as": 0.032,
+          "med_maha_sigma": 0.403,
+          "max_maha_sigma": 0.795
+        }
+      ],
+      "looo_max_sigma": 0.521,
+      "H_mpc": 6.03,
+      "H_V_hg": 6.238,
+      "diam_hv_km_pv_0p20_0p04": [
+        168.0,
+        375.7
+      ],
+      "vel_and_pfalse": {
+        "type": "PIXEL_ONLY",
+        "n_arch_obs": 2,
+        "bridge_med_sep_as": 4.564,
+        "bridge_sig_maj_as": 42.159,
+        "bridge_sig_min_as": 0.364,
+        "bridge_maha_sig": 0.846
+      },
+      "prior_2026_x05_credit": "G. Cerati (arXiv:2611.38833v1 Table 2); D. Jimenez Alba (@Belzedar94); E. Alfaro (community.lsst.org/t/13100)"
+    },
+    "2025 ND560": {
+      "packed": "K25Nu0D",
+      "opp_years": [
+        2016,
+        2021,
+        2025,
+        2026
+      ],
+      "arc_yr": 10.02,
+      "n_mpc_2025": 10,
+      "n_x05_2026_bridge": 4,
+      "n_new_pixels": 2,
+      "n_itf_obs": 0,
+      "itf_trk_id": null,
+      "tightening_a_factor": 4475.7,
+      "joint_rms_1d_as": 0.0741,
+      "joint_chi2_dof": 0.267,
+      "standalone_rms_1d_as": 0.0807,
+      "blind_2026_med_as": 0.078,
+      "blind_2026_maha_sig": 0.479,
+      "blind_2026_eqwt_as": null,
+      "blind_2026_eqwt_sigma": null,
+      "looo": [
+        {
+          "held_year": 2016,
+          "n_held": 1,
+          "train_rms_as": 0.076,
+          "med_sep_as": 0.343,
+          "med_sig_maj_as": 1.007,
+          "med_sig_min_as": 0.22,
+          "med_maha_sigma": 0.781,
+          "max_maha_sigma": 0.781
+        },
+        {
+          "held_year": 2021,
+          "n_held": 1,
+          "train_rms_as": 0.075,
+          "med_sep_as": 0.12,
+          "med_sig_maj_as": 0.197,
+          "med_sig_min_as": 0.05,
+          "med_maha_sigma": 0.95,
+          "max_maha_sigma": 0.95
+        },
+        {
+          "held_year": 2025,
+          "n_held": 10,
+          "train_rms_as": 0.0322,
+          "med_sep_as": 0.122,
+          "med_sig_maj_as": 0.137,
+          "med_sig_min_as": 0.063,
+          "med_maha_sigma": 0.735,
+          "max_maha_sigma": 1.429
+        },
+        {
+          "held_year": 2026,
+          "n_held": 4,
+          "train_rms_as": 0.0807,
+          "med_sep_as": 0.078,
+          "med_sig_maj_as": 0.081,
+          "med_sig_min_as": 0.048,
+          "med_maha_sigma": 0.479,
+          "max_maha_sigma": 0.689
+        }
+      ],
+      "looo_max_sigma": 0.95,
+      "H_mpc": 6.12,
+      "H_V_hg": 6.349,
+      "diam_hv_km_pv_0p20_0p04": [
+        159.7,
+        357.0
+      ],
+      "vel_and_pfalse": {
+        "type": "PIXEL_ONLY",
+        "n_arch_obs": 2,
+        "bridge_med_sep_as": 71.614,
+        "bridge_sig_maj_as": 122.572,
+        "bridge_sig_min_as": 0.604,
+        "bridge_maha_sig": 0.847
+      },
+      "prior_2026_x05_credit": "G. Cerati (arXiv:2611.38833v1 Table 2); E. Alfaro & V. Sibilev (community.lsst.org/t/13100)"
+    },
+    "2025 NL192": {
+      "packed": "K25NJ2L",
+      "opp_years": [
+        2018,
+        2019,
+        2021,
+        2025,
+        2026
+      ],
+      "arc_yr": 7.84,
+      "n_mpc_2025": 25,
+      "n_x05_2026_bridge": 7,
+      "n_new_pixels": 3,
+      "n_itf_obs": 0,
+      "itf_trk_id": null,
+      "tightening_a_factor": 421.8,
+      "joint_rms_1d_as": 0.1078,
+      "joint_chi2_dof": 0.48,
+      "standalone_rms_1d_as": 0.1105,
+      "blind_2026_med_as": 0.095,
+      "blind_2026_maha_sig": 0.607,
+      "blind_2026_eqwt_as": null,
+      "blind_2026_eqwt_sigma": null,
+      "looo": [
+        {
+          "held_year": 2018,
+          "n_held": 1,
+          "train_rms_as": 0.109,
+          "med_sep_as": 0.079,
+          "med_sig_maj_as": 0.181,
+          "med_sig_min_as": 0.094,
+          "med_maha_sigma": 0.577,
+          "max_maha_sigma": 0.577
+        },
+        {
+          "held_year": 2019,
+          "n_held": 1,
+          "train_rms_as": 0.1092,
+          "med_sep_as": 0.061,
+          "med_sig_maj_as": 0.085,
+          "med_sig_min_as": 0.074,
+          "med_maha_sigma": 0.492,
+          "max_maha_sigma": 0.492
+        },
+        {
+          "held_year": 2021,
+          "n_held": 1,
+          "train_rms_as": 0.1084,
+          "med_sep_as": 0.131,
+          "med_sig_maj_as": 0.093,
+          "med_sig_min_as": 0.045,
+          "med_maha_sigma": 1.102,
+          "max_maha_sigma": 1.102
+        },
+        {
+          "held_year": 2025,
+          "n_held": 25,
+          "train_rms_as": 0.0689,
+          "med_sep_as": 0.149,
+          "med_sig_maj_as": 0.07,
+          "med_sig_min_as": 0.05,
+          "med_maha_sigma": 0.796,
+          "max_maha_sigma": 2.198
+        },
+        {
+          "held_year": 2026,
+          "n_held": 7,
+          "train_rms_as": 0.1105,
+          "med_sep_as": 0.095,
+          "med_sig_maj_as": 0.082,
+          "med_sig_min_as": 0.034,
+          "med_maha_sigma": 0.607,
+          "max_maha_sigma": 1.851
+        }
+      ],
+      "looo_max_sigma": 1.102,
+      "H_mpc": 6.54,
+      "H_V_hg": 6.742,
+      "diam_hv_km_pv_0p20_0p04": [
+        133.2,
+        297.9
+      ],
+      "vel_and_pfalse": {
+        "type": "PIXEL_ONLY",
+        "n_arch_obs": 3,
+        "bridge_med_sep_as": 17.302,
+        "bridge_sig_maj_as": 46.125,
+        "bridge_sig_min_as": 0.425,
+        "bridge_maha_sig": 1.331
+      },
+      "prior_2026_x05_credit": "G. Cerati (arXiv:2611.38833v1 Table 2); D. Jimenez Alba (@Belzedar94, rubin-fink-146-tno-recoveries)"
+    },
+    "2025 NN191": {
+      "packed": "K25NJ1N",
+      "opp_years": [
+        2015,
+        2019,
+        2021,
+        2025,
+        2026
+      ],
+      "arc_yr": 10.85,
+      "n_mpc_2025": 31,
+      "n_x05_2026_bridge": 4,
+      "n_new_pixels": 2,
+      "n_itf_obs": 3,
+      "itf_trk_id": "S045843",
+      "tightening_a_factor": 104.4,
+      "joint_rms_1d_as": 0.0952,
+      "joint_chi2_dof": 0.306,
+      "standalone_rms_1d_as": 0.098,
+      "blind_2026_med_as": 0.084,
+      "blind_2026_maha_sig": 0.531,
+      "blind_2026_eqwt_as": null,
+      "blind_2026_eqwt_sigma": null,
+      "looo": [
+        {
+          "held_year": 2015,
+          "n_held": 3,
+          "train_rms_as": 0.0975,
+          "med_sep_as": 0.128,
+          "med_sig_maj_as": 0.982,
+          "med_sig_min_as": 0.135,
+          "med_maha_sigma": 0.395,
+          "max_maha_sigma": 0.674
+        },
+        {
+          "held_year": 2019,
+          "n_held": 1,
+          "train_rms_as": 0.0956,
+          "med_sep_as": 0.114,
+          "med_sig_maj_as": 0.094,
+          "med_sig_min_as": 0.077,
+          "med_maha_sigma": 0.878,
+          "max_maha_sigma": 0.878
+        },
+        {
+          "held_year": 2021,
+          "n_held": 1,
+          "train_rms_as": 0.0957,
+          "med_sep_as": 0.116,
+          "med_sig_maj_as": 0.079,
+          "med_sig_min_as": 0.054,
+          "med_maha_sigma": 0.921,
+          "max_maha_sigma": 0.921
+        },
+        {
+          "held_year": 2025,
+          "n_held": 31,
+          "train_rms_as": 0.0347,
+          "med_sep_as": 0.302,
+          "med_sig_maj_as": 0.268,
+          "med_sig_min_as": 0.064,
+          "med_maha_sigma": 0.983,
+          "max_maha_sigma": 1.834
+        },
+        {
+          "held_year": 2026,
+          "n_held": 4,
+          "train_rms_as": 0.098,
+          "med_sep_as": 0.084,
+          "med_sig_maj_as": 0.07,
+          "med_sig_min_as": 0.03,
+          "med_maha_sigma": 0.531,
+          "max_maha_sigma": 0.73
+        }
+      ],
+      "looo_max_sigma": 0.983,
+      "H_mpc": 6.74,
+      "H_V_hg": 6.941,
+      "diam_hv_km_pv_0p20_0p04": [
+        121.6,
+        271.8
+      ],
+      "vel_and_pfalse": {
+        "type": "ITF:S045843",
+        "n_obs": 3,
+        "dt_hr": 3.5246,
+        "v_obs_ashr": [
+          -3.0201,
+          -0.5959
+        ],
+        "v_pred_bridge_ashr": [
+          -3.051,
+          -0.5802
+        ],
+        "dv_ashr": [
+          0.0309,
+          -0.0157
+        ],
+        "dv_tot_ashr": 0.0347,
+        "sig_v_ashr": 0.0602,
+        "dv_sigma": 0.58,
+        "bridge_sep_as": 4.954,
+        "bridge_sig_maj_as": 111.969,
+        "bridge_sig_min_as": 0.833,
+        "bridge_maha_sig": 0.227,
+        "area_3sig_deg2": 0.00020359976018217537,
+        "p_false_3sig_box": 3.750618637744837e-06,
+        "p_false_actual_sep": 1.8438491714172554e-08
+      },
+      "prior_2026_x05_credit": "G. Cerati (arXiv:2611.38833v1 Table 2); E. Alfaro (community.lsst.org/t/13100)"
+    },
+    "2025 MG352": {
+      "packed": "K25MZ2G",
+      "opp_years": [
+        2015,
+        2021,
+        2025,
+        2026
+      ],
+      "arc_yr": 10.86,
+      "n_mpc_2025": 36,
+      "n_x05_2026_bridge": 10,
+      "n_new_pixels": 1,
+      "n_itf_obs": 3,
+      "itf_trk_id": "S044414",
+      "tightening_a_factor": 351.2,
+      "joint_rms_1d_as": 0.1012,
+      "joint_chi2_dof": 0.396,
+      "standalone_rms_1d_as": 0.1063,
+      "blind_2026_med_as": 0.107,
+      "blind_2026_maha_sig": 0.669,
+      "blind_2026_eqwt_as": null,
+      "blind_2026_eqwt_sigma": null,
+      "looo": [
+        {
+          "held_year": 2015,
+          "n_held": 3,
+          "train_rms_as": 0.1035,
+          "med_sep_as": 0.459,
+          "med_sig_maj_as": 0.77,
+          "med_sig_min_as": 0.214,
+          "med_maha_sigma": 0.569,
+          "max_maha_sigma": 0.675
+        },
+        {
+          "held_year": 2021,
+          "n_held": 1,
+          "train_rms_as": 0.1021,
+          "med_sep_as": 0.096,
+          "med_sig_maj_as": 0.124,
+          "med_sig_min_as": 0.061,
+          "med_maha_sigma": 0.616,
+          "max_maha_sigma": 0.616
+        },
+        {
+          "held_year": 2025,
+          "n_held": 36,
+          "train_rms_as": 0.0634,
+          "med_sep_as": 0.145,
+          "med_sig_maj_as": 0.164,
+          "med_sig_min_as": 0.042,
+          "med_maha_sigma": 0.771,
+          "max_maha_sigma": 1.953
+        },
+        {
+          "held_year": 2026,
+          "n_held": 10,
+          "train_rms_as": 0.1063,
+          "med_sep_as": 0.107,
+          "med_sig_maj_as": 0.063,
+          "med_sig_min_as": 0.028,
+          "med_maha_sigma": 0.669,
+          "max_maha_sigma": 1.188
+        }
+      ],
+      "looo_max_sigma": 0.771,
+      "H_mpc": 6.32,
+      "H_V_hg": 6.534,
+      "diam_hv_km_pv_0p20_0p04": [
+        146.6,
+        327.9
+      ],
+      "vel_and_pfalse": {
+        "type": "ITF:S044414",
+        "n_obs": 3,
+        "dt_hr": 3.6254,
+        "v_obs_ashr": [
+          -2.325,
+          -0.4965
+        ],
+        "v_pred_bridge_ashr": [
+          -2.3354,
+          -0.4864
+        ],
+        "dv_ashr": [
+          0.0104,
+          -0.0101
+        ],
+        "dv_tot_ashr": 0.0146,
+        "sig_v_ashr": 0.0585,
+        "dv_sigma": 0.25,
+        "bridge_sep_as": 44.914,
+        "bridge_sig_maj_as": 110.611,
+        "bridge_sig_min_as": 0.517,
+        "bridge_maha_sig": 0.713,
+        "area_3sig_deg2": 0.00012467172471936633,
+        "p_false_3sig_box": 2.296643640021271e-06,
+        "p_false_actual_sep": 1.0361889342567907e-07
+      },
+      "prior_2026_x05_credit": "G. Cerati (arXiv:2611.38833v1 Table 2); D. Jimenez Alba (@Belzedar94, rubin-fink-146-tno-recoveries)"
+    },
+    "2025 NJ552": {
+      "packed": "K25Nt2J",
+      "opp_years": [
+        2017,
+        2019,
+        2025,
+        2026
+      ],
+      "arc_yr": 8.96,
+      "n_mpc_2025": 11,
+      "n_x05_2026_bridge": 4,
+      "n_new_pixels": 2,
+      "n_itf_obs": 9,
+      "itf_trk_id": "RL00k7V",
+      "tightening_a_factor": 23566.8,
+      "joint_rms_1d_as": 0.0963,
+      "joint_chi2_dof": 0.282,
+      "standalone_rms_1d_as": 0.1008,
+      "blind_2026_med_as": 0.139,
+      "blind_2026_maha_sig": 0.812,
+      "blind_2026_eqwt_as": null,
+      "blind_2026_eqwt_sigma": null,
+      "looo": [
+        {
+          "held_year": 2017,
+          "n_held": 2,
+          "train_rms_as": 0.0953,
+          "med_sep_as": 0.191,
+          "med_sig_maj_as": 0.264,
+          "med_sig_min_as": 0.111,
+          "med_maha_sigma": 1.022,
+          "max_maha_sigma": 1.167
+        },
+        {
+          "held_year": 2019,
+          "n_held": 9,
+          "train_rms_as": 0.1044,
+          "med_sep_as": 0.136,
+          "med_sig_maj_as": 0.147,
+          "med_sig_min_as": 0.054,
+          "med_maha_sigma": 0.505,
+          "max_maha_sigma": 0.902
+        },
+        {
+          "held_year": 2025,
+          "n_held": 11,
+          "train_rms_as": 0.0657,
+          "med_sep_as": 0.17,
+          "med_sig_maj_as": 0.517,
+          "med_sig_min_as": 0.066,
+          "med_maha_sigma": 0.667,
+          "max_maha_sigma": 1.532
+        },
+        {
+          "held_year": 2026,
+          "n_held": 4,
+          "train_rms_as": 0.1008,
+          "med_sep_as": 0.139,
+          "med_sig_maj_as": 0.153,
+          "med_sig_min_as": 0.049,
+          "med_maha_sigma": 0.812,
+          "max_maha_sigma": 1.268
+        }
+      ],
+      "looo_max_sigma": 1.022,
+      "H_mpc": 6.63,
+      "H_V_hg": 6.791,
+      "diam_hv_km_pv_0p20_0p04": [
+        130.3,
+        291.3
+      ],
+      "vel_and_pfalse": {
+        "type": "ITF:RL00k7V",
+        "n_obs": 9,
+        "dt_hr": 3.6031,
+        "v_obs_ashr": [
+          -2.2759,
+          -0.5508
+        ],
+        "v_pred_bridge_ashr": [
+          -2.2454,
+          -0.5762
+        ],
+        "dv_ashr": [
+          -0.0306,
+          0.0254
+        ],
+        "dv_tot_ashr": 0.0397,
+        "sig_v_ashr": 0.0589,
+        "dv_sigma": 0.68,
+        "bridge_sep_as": 1.29,
+        "bridge_sig_maj_as": 50.574,
+        "bridge_sig_min_as": 0.54,
+        "bridge_maha_sig": 0.937,
+        "area_3sig_deg2": 5.954650276931987e-05,
+        "p_false_3sig_box": 1.0969375548345471e-06,
+        "p_false_actual_sep": 3.1091496204045485e-09
+      },
+      "prior_2026_x05_credit": "G. Cerati (arXiv:2611.38833v1 Table 2; table1_not_confirmed.csv zero published archival positions)"
+    },
+    "2025 OL344": {
+      "packed": "K25OY4L",
+      "opp_years": [
+        2019,
+        2025,
+        2026
+      ],
+      "arc_yr": 7.26,
+      "n_mpc_2025": 25,
+      "n_x05_2026_bridge": 6,
+      "n_new_pixels": 2,
+      "n_itf_obs": 0,
+      "itf_trk_id": null,
+      "tightening_a_factor": 76.6,
+      "joint_rms_1d_as": 0.1087,
+      "joint_chi2_dof": 0.349,
+      "standalone_rms_1d_as": 0.1198,
+      "blind_2026_med_as": 3.893,
+      "blind_2026_maha_sig": 0.617,
+      "blind_2026_eqwt_as": 0.569,
+      "blind_2026_eqwt_sigma": 0.22,
+      "looo": [
+        {
+          "held_year": 2019,
+          "n_held": 2,
+          "train_rms_as": 0.1108,
+          "med_sep_as": 1.681,
+          "med_sig_maj_as": 6.029,
+          "med_sig_min_as": 0.377,
+          "med_maha_sigma": 0.38,
+          "max_maha_sigma": 0.486
+        },
+        {
+          "held_year": 2025,
+          "n_held": 25,
+          "train_rms_as": 0.0417,
+          "med_sep_as": 0.736,
+          "med_sig_maj_as": 4.925,
+          "med_sig_min_as": 0.053,
+          "med_maha_sigma": 0.287,
+          "max_maha_sigma": 1.766
+        },
+        {
+          "held_year": 2026,
+          "n_held": 6,
+          "train_rms_as": 0.1198,
+          "med_sep_as": 3.893,
+          "med_sig_maj_as": 6.386,
+          "med_sig_min_as": 0.038,
+          "med_maha_sigma": 0.617,
+          "max_maha_sigma": 0.66
+        }
+      ],
+      "looo_max_sigma": 0.617,
+      "H_mpc": 6.57,
+      "H_V_hg": 6.736,
+      "diam_hv_km_pv_0p20_0p04": [
+        133.6,
+        298.7
+      ],
+      "vel_and_pfalse": {
+        "type": "INTRA_NIGHT_PIX_PAIR",
+        "n_obs": 2,
+        "dt_hr": 1.1503,
+        "v_obs_ashr": [
+          -2.6136,
+          -0.8735
+        ],
+        "v_pred_bridge_ashr": [
+          -2.5209,
+          -0.9922
+        ],
+        "dv_tot_ashr": 0.1506,
+        "bridge_sep_as": 1.681,
+        "bridge_sig_maj_as": 6.029,
+        "bridge_maha_sig": 0.38
+      },
+      "prior_2026_x05_credit": "G. Cerati (arXiv:2611.38833v1 Table 2)"
+    },
+    "2025 NC189": {
+      "packed": "K25NI9C",
+      "opp_years": [
+        2015,
+        2025,
+        2026
+      ],
+      "arc_yr": 11.12,
+      "n_mpc_2025": 28,
+      "n_x05_2026_bridge": 6,
+      "n_new_pixels": 0,
+      "n_itf_obs": 3,
+      "itf_trk_id": "RNT27",
+      "tightening_a_factor": 56.5,
+      "joint_rms_1d_as": 0.1376,
+      "joint_chi2_dof": 0.656,
+      "standalone_rms_1d_as": 0.1492,
+      "blind_2026_med_as": 1.083,
+      "blind_2026_maha_sig": 0.33,
+      "blind_2026_eqwt_as": null,
+      "blind_2026_eqwt_sigma": null,
+      "looo": [
+        {
+          "held_year": 2015,
+          "n_held": 3,
+          "train_rms_as": 0.1414,
+          "med_sep_as": 77.993,
+          "med_sig_maj_as": 138.632,
+          "med_sig_min_as": 0.711,
+          "med_maha_sigma": 0.624,
+          "max_maha_sigma": 0.627
+        },
+        {
+          "held_year": 2025,
+          "n_held": 28,
+          "train_rms_as": 0.0434,
+          "med_sep_as": 5.974,
+          "med_sig_maj_as": 26.257,
+          "med_sig_min_as": 0.06,
+          "med_maha_sigma": 0.377,
+          "max_maha_sigma": 1.7
+        },
+        {
+          "held_year": 2026,
+          "n_held": 6,
+          "train_rms_as": 0.1492,
+          "med_sep_as": 1.083,
+          "med_sig_maj_as": 3.875,
+          "med_sig_min_as": 0.031,
+          "med_maha_sigma": 0.33,
+          "max_maha_sigma": 0.466
+        }
+      ],
+      "looo_max_sigma": 0.624,
+      "H_mpc": 6.29,
+      "H_V_hg": 6.641,
+      "diam_hv_km_pv_0p20_0p04": [
+        139.6,
+        312.1
+      ],
+      "vel_and_pfalse": {
+        "type": "ITF:RNT27",
+        "n_obs": 3,
+        "dt_hr": 0.5158,
+        "v_obs_ashr": [
+          -2.7048,
+          -0.3296
+        ],
+        "v_pred_bridge_ashr": [
+          -2.2583,
+          -0.3069
+        ],
+        "dv_ashr": [
+          -0.4464,
+          -0.0228
+        ],
+        "dv_tot_ashr": 0.447,
+        "sig_v_ashr": 0.4113,
+        "dv_sigma": 1.09,
+        "bridge_sep_as": 77.993,
+        "bridge_sig_maj_as": 138.632,
+        "bridge_sig_min_as": 0.711,
+        "bridge_maha_sig": 0.624,
+        "area_3sig_deg2": 0.00021512167781637708,
+        "p_false_3sig_box": 4.2904909954299114e-05,
+        "p_false_actual_sep": 2.6819838688360082e-06
+      },
+      "prior_2026_x05_credit": "G. Cerati (arXiv:2611.38833v1 Table 2); D. Jimenez Alba (@Belzedar94); E. Alfaro (community.lsst.org/t/13100)"
+    }
+  }
+}

@@ -1,0 +1,199 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "gaia_dr4_fov1_1dal_transits",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_fov2_1dal_transits",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_rvs_single_epochs",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_epoch_photometry_g",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_skydex_8_submissions_55_sids",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "cross_domain_chemodynamical_transfer": {
+      "chemistry_to_kinematics_5fold_auc": 1.0,
+      "kinematics_to_chemistry_5fold_auc": 0.8244
+    },
+    "forward": {
+      "hypothesis_score": 0.011615,
+      "label": "Gaia DR4 FoV1 -> FoV2 (blind continuous multi-start Keplerian)",
+      "rivals": {
+        "scan_angle_harmonics_2psi_3psi": 1.01347,
+        "secular_7p_acceleration": 0.802887,
+        "single_star_5p_null": 1.0
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_fov_normalized_weighted_sse",
+    "physical_signature": {
+      "min_required": 0.85,
+      "name": "fov1_fov2_thiele_innes_cosine",
+      "value": 0.9988
+    },
+    "reverse": {
+      "hypothesis_score": 0.019496,
+      "label": "Gaia DR4 FoV2 -> FoV1 (blind continuous multi-start Keplerian)",
+      "rivals": {
+        "scan_angle_harmonics_2psi_3psi": 1.019064,
+        "secular_7p_acceleration": 0.988544,
+        "single_star_5p_null": 1.0
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_campbell_gaia_scanlaw_chemodyn_n50",
+    "negative_false_positives": 0,
+    "negative_total": 25,
+    "positive_total": 25,
+    "positive_wins": 21,
+    "predictions_sha256": "07c7c1f7513aa8e50fdf0390953919a16fc52af2fc77fcc37c369357685b393f",
+    "roc_auc": 1.0
+  },
+  "candidate_id": "gaia-dr4-5585699462029000960-and-7-halo-subdwarfs",
+  "detectability": {
+    "injections_recovered": 21,
+    "injections_total": 25,
+    "null_channels": [
+      {
+        "channel": "gaia_dr4_rvs_luminous_twin_veto_5585699462029000960",
+        "detected": false,
+        "note": "Flat RVS epochs (K1=-1.42+/-1.58 km/s) exclude equal-mass luminous twin (K1=11.80 km/s) at 6.6 sigma.",
+        "separation_sigma": 6.6
+      },
+      {
+        "channel": "gaia_dr4_rvs_luminous_twin_veto_1567100220461469056",
+        "detected": false,
+        "note": "Flat RVS epochs (K1=+1.17+/-1.98 km/s) exclude equal-mass luminous twin (K1=14.12 km/s) at 6.5 sigma.",
+        "separation_sigma": 6.5
+      }
+    ]
+  },
+  "domain": "extragalactic_accreted_halo_substellar_companions",
+  "experiment_sha256": "88ad25ea7efd19dd2862601b724a76efe3b38c9ae44fccdb8b06133395769370",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "chi2_best_rival": 21241.3,
+      "chi2_kep": 724.0,
+      "feature": "peak_orbital_excursion_window",
+      "feature_scale_a0_mas": 1.374,
+      "mask_radius_arcsec": 0.12,
+      "n_concealed_transits": 22,
+      "position_miss_arcsec": 0.0002,
+      "position_miss_mas": 0.2002,
+      "predicted_to_observed_flux_ratio": 0.8485,
+      "psf_fwhm_arcsec": 0.001374,
+      "train_sigma_cal_mas": 0.0548
+    },
+    {
+      "beats_paired_rival": true,
+      "chi2_best_rival": 43533.1,
+      "chi2_kep": 2047.5,
+      "feature": "peak_orbital_excursion_window",
+      "feature_scale_a0_mas": 1.374,
+      "mask_radius_arcsec": 0.18,
+      "n_concealed_transits": 39,
+      "position_miss_arcsec": 0.000253,
+      "position_miss_mas": 0.2526,
+      "predicted_to_observed_flux_ratio": 0.8484,
+      "psf_fwhm_arcsec": 0.001374,
+      "train_sigma_cal_mas": 0.0425
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 2,
+    "max_abs_prediction_delta": 0.0,
+    "sentinel_value": 1000000000.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "joint_3potential_chemodyn_plus_raw_1dal_fov_keplerian_rvs",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": -28.88,
+      "detail": "ecc=0.959, zmax=0.33 kpc, dBIC=+28.9",
+      "hypothesis_wins": true,
+      "name": "galactic_potential_MWPotential2014"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -28.88,
+      "detail": "ecc=0.958, zmax=0.37 kpc, dBIC=+28.9",
+      "hypothesis_wins": true,
+      "name": "galactic_potential_Cautun2020"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -30.35,
+      "detail": "V_phi=12.1, dBIC=+30.4",
+      "hypothesis_wins": true,
+      "name": "solar_motion_R0_8p275_Vc_220"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -28.83,
+      "detail": "worst dBIC=+28.8",
+      "hypothesis_wins": true,
+      "name": "parallax_zero_point_pm20uas"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -26.02,
+      "detail": "dBIC=+26.0",
+      "hypothesis_wins": true,
+      "name": "feh_systematic_plus0p15dex"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -0.79127,
+      "detail": "fwd/rev SSE=0.0116/0.0195",
+      "hypothesis_wins": true,
+      "name": "astrom_error_inflation_1p2x"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -0.7946,
+      "detail": "fwd/rev SSE=0.0063/0.0156",
+      "hypothesis_wins": true,
+      "name": "outlier_trim5pct_and_wide_bounds"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -9.84144,
+      "detail": "early->late/late->early SSE=0.0996/0.1762",
+      "hypothesis_wins": true,
+      "name": "early_vs_late_baseline_split"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 7,
+    "negative_name": "real_thin_disk_planet_hosts_plus_gse_single_star_astrom_nulls",
+    "negative_total": 72,
+    "positive_name": "real_gaia_dr4_gse_halo_stars",
+    "positive_total": 60,
+    "positive_wins": 58,
+    "rank_fraction": 0.89222
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797652495.317419
+}

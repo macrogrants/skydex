@@ -1,0 +1,394 @@
+{
+  "schema": "chemodynamical-halo-blind-summary/v1",
+  "all_sha256_verified": true,
+  "frozen_prediction_sha256": {
+    "real_joint": "f1e9e75efb47cd6d005c5537ed65ffb0cfa5908527e3f1474b27ee33db63a22d",
+    "real_kin_only": "7e5eb21741e17def6d046b7f85b7da866b3b8f9e3712594156a4fc1f3aeee8ab",
+    "real_chem_only": "fbc01a971105d60fa5ee2bf03ac5a312548e164b5c57901e739d8de47d85a150",
+    "synthetic_joint": "7be00a734bb02663472df7a1f80fc3412ee28d351307be66e057cfa63c106e49",
+    "synthetic_kin_only": "905026a35503a8eed840334f8893475aff6fec7224d030636af6a85523f754a0",
+    "synthetic_chem_only": "1b35ba6b9bf22660ccb6aabf3002b16107f740568c3847c35c9d6f77bb3786e3"
+  },
+  "challenges": {
+    "real_joint": {
+      "n_items": 100,
+      "confusion_matrix": {
+        "TP": 50,
+        "FP": 0,
+        "TN": 50,
+        "FN": 0
+      },
+      "metrics": {
+        "TPR": 1.0,
+        "FPR": 0.0,
+        "precision": 1.0,
+        "F1": 1.0,
+        "accuracy": 1.0,
+        "ROC_AUC": 1.0,
+        "Brier_score": 0.000192
+      },
+      "by_subtype": {
+        "accreted_gse": {
+          "n": 28,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 28,
+          "correct_rate": 1.0
+        },
+        "accreted_helmi": {
+          "n": 10,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 10,
+          "correct_rate": 1.0
+        },
+        "accreted_sequoia": {
+          "n": 12,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 12,
+          "correct_rate": 1.0
+        },
+        "insitu_splash_heated": {
+          "n": 30,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        },
+        "insitu_thick_disk": {
+          "n": 20,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        }
+      }
+    },
+    "real_kin_only": {
+      "n_items": 100,
+      "confusion_matrix": {
+        "TP": 30,
+        "FP": 1,
+        "TN": 49,
+        "FN": 20
+      },
+      "metrics": {
+        "TPR": 0.6,
+        "FPR": 0.02,
+        "precision": 0.9677,
+        "F1": 0.7407,
+        "accuracy": 0.79,
+        "ROC_AUC": 0.9716,
+        "Brier_score": 0.121343
+      },
+      "by_subtype": {
+        "accreted_gse": {
+          "n": 28,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 16,
+          "correct_rate": 0.5714
+        },
+        "accreted_helmi": {
+          "n": 10,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 7,
+          "correct_rate": 0.7
+        },
+        "accreted_sequoia": {
+          "n": 12,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 7,
+          "correct_rate": 0.5833
+        },
+        "insitu_splash_heated": {
+          "n": 30,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 1,
+          "correct_rate": 0.9667
+        },
+        "insitu_thick_disk": {
+          "n": 20,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        }
+      }
+    },
+    "real_chem_only": {
+      "n_items": 100,
+      "confusion_matrix": {
+        "TP": 50,
+        "FP": 0,
+        "TN": 50,
+        "FN": 0
+      },
+      "metrics": {
+        "TPR": 1.0,
+        "FPR": 0.0,
+        "precision": 1.0,
+        "F1": 1.0,
+        "accuracy": 1.0,
+        "ROC_AUC": 1.0,
+        "Brier_score": 0.000198
+      },
+      "by_subtype": {
+        "accreted_gse": {
+          "n": 28,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 28,
+          "correct_rate": 1.0
+        },
+        "accreted_helmi": {
+          "n": 10,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 10,
+          "correct_rate": 1.0
+        },
+        "accreted_sequoia": {
+          "n": 12,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 12,
+          "correct_rate": 1.0
+        },
+        "insitu_splash_heated": {
+          "n": 30,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        },
+        "insitu_thick_disk": {
+          "n": 20,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        }
+      }
+    },
+    "synthetic_joint": {
+      "n_items": 60,
+      "confusion_matrix": {
+        "TP": 25,
+        "FP": 0,
+        "TN": 35,
+        "FN": 0
+      },
+      "metrics": {
+        "TPR": 1.0,
+        "FPR": 0.0,
+        "precision": 1.0,
+        "F1": 1.0,
+        "accuracy": 1.0,
+        "ROC_AUC": 1.0,
+        "Brier_score": 8e-05
+      },
+      "by_subtype": {
+        "accreted_gse": {
+          "n": 13,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 13,
+          "correct_rate": 1.0
+        },
+        "accreted_helmi": {
+          "n": 6,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 6,
+          "correct_rate": 1.0
+        },
+        "accreted_sequoia": {
+          "n": 6,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 6,
+          "correct_rate": 1.0
+        },
+        "error_impostor_parallax": {
+          "n": 5,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        },
+        "error_impostor_rv": {
+          "n": 5,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        },
+        "insitu_splash_heated": {
+          "n": 15,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        },
+        "insitu_thick_disk": {
+          "n": 10,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        }
+      }
+    },
+    "synthetic_kin_only": {
+      "n_items": 60,
+      "confusion_matrix": {
+        "TP": 21,
+        "FP": 1,
+        "TN": 34,
+        "FN": 4
+      },
+      "metrics": {
+        "TPR": 0.84,
+        "FPR": 0.0286,
+        "precision": 0.9545,
+        "F1": 0.8936,
+        "accuracy": 0.9167,
+        "ROC_AUC": 0.961143,
+        "Brier_score": 0.078706
+      },
+      "by_subtype": {
+        "accreted_gse": {
+          "n": 13,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 9,
+          "correct_rate": 0.6923
+        },
+        "accreted_helmi": {
+          "n": 6,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 6,
+          "correct_rate": 1.0
+        },
+        "accreted_sequoia": {
+          "n": 6,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 6,
+          "correct_rate": 1.0
+        },
+        "error_impostor_parallax": {
+          "n": 5,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        },
+        "error_impostor_rv": {
+          "n": 5,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        },
+        "insitu_splash_heated": {
+          "n": 15,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 1,
+          "correct_rate": 0.9333
+        },
+        "insitu_thick_disk": {
+          "n": 10,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        }
+      }
+    },
+    "synthetic_chem_only": {
+      "n_items": 60,
+      "confusion_matrix": {
+        "TP": 25,
+        "FP": 0,
+        "TN": 35,
+        "FN": 0
+      },
+      "metrics": {
+        "TPR": 1.0,
+        "FPR": 0.0,
+        "precision": 1.0,
+        "F1": 1.0,
+        "accuracy": 1.0,
+        "ROC_AUC": 1.0,
+        "Brier_score": 0.000146
+      },
+      "by_subtype": {
+        "accreted_gse": {
+          "n": 13,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 13,
+          "correct_rate": 1.0
+        },
+        "accreted_helmi": {
+          "n": 6,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 6,
+          "correct_rate": 1.0
+        },
+        "accreted_sequoia": {
+          "n": 6,
+          "true_class": "positive_accreted",
+          "n_predicted_positive": 6,
+          "correct_rate": 1.0
+        },
+        "error_impostor_parallax": {
+          "n": 5,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        },
+        "error_impostor_rv": {
+          "n": 5,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        },
+        "insitu_splash_heated": {
+          "n": 15,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        },
+        "insitu_thick_disk": {
+          "n": 10,
+          "true_class": "negative_non_accreted",
+          "n_predicted_positive": 0,
+          "correct_rate": 1.0
+        }
+      }
+    }
+  },
+  "sim_vs_real_gap": {
+    "joint": {
+      "real_TPR": 1.0,
+      "synthetic_TPR": 1.0,
+      "delta_TPR_sim_minus_real": 0.0,
+      "real_FPR": 0.0,
+      "synthetic_FPR": 0.0,
+      "delta_FPR_sim_minus_real": 0.0,
+      "real_ROC_AUC": 1.0,
+      "synthetic_ROC_AUC": 1.0,
+      "delta_ROC_AUC_sim_minus_real": 0.0,
+      "real_Brier": 0.000192,
+      "synthetic_Brier": 8e-05,
+      "delta_Brier_sim_minus_real": -0.000112
+    },
+    "kin_only": {
+      "real_TPR": 0.6,
+      "synthetic_TPR": 0.84,
+      "delta_TPR_sim_minus_real": 0.24,
+      "real_FPR": 0.02,
+      "synthetic_FPR": 0.0286,
+      "delta_FPR_sim_minus_real": 0.0086,
+      "real_ROC_AUC": 0.9716,
+      "synthetic_ROC_AUC": 0.961143,
+      "delta_ROC_AUC_sim_minus_real": -0.010457,
+      "real_Brier": 0.121343,
+      "synthetic_Brier": 0.078706,
+      "delta_Brier_sim_minus_real": -0.042637
+    },
+    "chem_only": {
+      "real_TPR": 1.0,
+      "synthetic_TPR": 1.0,
+      "delta_TPR_sim_minus_real": 0.0,
+      "real_FPR": 0.0,
+      "synthetic_FPR": 0.0,
+      "delta_FPR_sim_minus_real": 0.0,
+      "real_ROC_AUC": 1.0,
+      "synthetic_ROC_AUC": 1.0,
+      "delta_ROC_AUC_sim_minus_real": 0.0,
+      "real_Brier": 0.000198,
+      "synthetic_Brier": 0.000146,
+      "delta_Brier_sim_minus_real": -5.2e-05
+    }
+  }
+}

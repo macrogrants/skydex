@@ -1,0 +1,286 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "gaia_dr4_rvs_allsky_84325724",
+        "instrument": "Gaia DR4 RVS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "desi_dr1_mws_bright_dark_4427829",
+        "instrument": "DESI DR1 MWS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "sdss_dr18_optical_1041493",
+        "instrument": "SDSS/BOSS/eBOSS DR18",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "sdss5_mwm_apogee_dr19_1095480",
+        "instrument": "APOGEE DR19",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "lamost_dr7_afgk_6179327",
+        "instrument": "LAMOST DR7 LRS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "exclusion_master_2981_prior_hvs_and_skydex_submissions",
+        "instrument": "Prior Skydex & Literature HVS Catalog",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "gaia_dr4_wd_d6_frontier_disjoint_cmd_cut",
+        "instrument": "WD-only D6 Frontier Audit",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "additional_bidirectional_checks": {
+      "gaia_rvs_vs_optical_spec": {
+        "J01020100_7122208_abs_diff_kms": 5.23,
+        "J01020100_7122208_agreement": true,
+        "gaia_2061047916511132288_abs_diff_kms": 744.43,
+        "gaia_2061047916511132288_caught_as_M0_blunder": true
+      },
+      "potential_transfer_mw14_vs_pw22": {
+        "hvs_class_agreement": 13,
+        "median_delta_bic_mw14_calibrators": 28.13,
+        "median_delta_bic_pw22_calibrators": 25.78,
+        "stars_tested": 13
+      }
+    },
+    "forward": {
+      "hypothesis_score": 445.11,
+      "label": "Gaia DR4 Proper Motion -> Held-Out Spectroscopic RV (S5-HVS1 calibrator, km/s)",
+      "rivals": {
+        "M0_zero_rv_null": 1017.0,
+        "M1_bound_halo": 965.62,
+        "M4_disk_runaway": 1081.45
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_kinematic_prediction_abs_error",
+    "physical_signature": {
+      "min_required": 0.5,
+      "name": "real_control_separation_tpr_minus_fpr",
+      "value": 0.7368
+    },
+    "reverse": {
+      "hypothesis_score": 31.866,
+      "label": "Spectroscopic RV -> Held-Out Gaia DR4 Proper Motion (S5-HVS1 calibrator, mas/yr)",
+      "rivals": {
+        "M0_zero_pm_null": 35.319,
+        "M1_bound_halo": 33.418,
+        "M4_disk_runaway": 32.9
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "nonwd-extragalactic-hvs-n40",
+    "frozen_before_unblinding": true,
+    "generator": "independent-4comp-mw-oblate-nfw-plus-moving-lmc-rk4-v1",
+    "m3_vs_m2_exact_recovery": "12/12 M3, 8/8 M2, 0 confusion",
+    "m3_vs_m2_predictions_sha256": "56684f0621b497334c24b390df513ed68a2d882b82ff66a29bfa10a979990752",
+    "negative_false_positives": 3,
+    "negative_total": 20,
+    "positive_total": 20,
+    "positive_wins": 20,
+    "predictions_sha256": "254f70e2d9f95a707768e7b66c333f75e2ecec0f264fca7fb395284a6f75c72b",
+    "roc_auc": 1.0,
+    "sealed_truth_sha256": "215f18da537fdb243112b8c30073835b3c32fe31738870f646f8fcebb85e3ff9",
+    "simulation_vs_real_gap": {
+      "blind_fpr_dbic_gt_0": 0.15,
+      "blind_fpr_strict_gate": 0.0,
+      "blind_tpr": 1.0,
+      "fpr_gap": -0.15,
+      "real_fpr": 0.0,
+      "real_tpr": 0.7368421052631579,
+      "tpr_gap": 0.26315789473684215
+    },
+    "strict_gate_negative_false_positives": 0,
+    "strict_gate_positive_wins": 20
+  },
+  "candidate_id": "nonwd-extragalactic-hvs-6d-null-limits",
+  "competing_models": {
+    "M0": "Spurious RV / astrometric blunder or unresolved binary (M0a RV blunder/binary, M0b parallax blunder)",
+    "M1": "Bound Galactic halo star (v_GC < v_esc across MWPotential2014, McMillan17, PriceWhelan22)",
+    "M2": "Unbound Galactic Center (Sgr A*) Hills-ejection HVS (r_min,GC < 1.5 kpc)",
+    "M3": "Unbound non-GC / extragalactic / LMC / supernova runaway HVS (v_GC > v_esc, r_min,GC >= 1.5 kpc)",
+    "M4": "Bound or marginal Galactic disk runaway star (Z=0 crossing within R < 25 kpc)"
+  },
+  "detectability": {
+    "all_nonwd_injections_recovered": 3306,
+    "fiducial_volume_kpc3": 33510.3,
+    "fiducial_volume_radius_kpc": 20.0,
+    "injections_recovered": 5987,
+    "injections_total": 100000,
+    "null_channels": [
+      {
+        "N_95_luminous": 45.2,
+        "R_95_luminous_yr": 1.4728e-06,
+        "Sigma_95_luminous_deg2": 0.0010953,
+        "channel": "nonwd_nongc_700_1000_kms",
+        "completeness_all_20kpc": 0.03488,
+        "completeness_luminous_20kpc": 0.0663,
+        "detected": false,
+        "separation_sigma": 5.08,
+        "summary": "0/21 vetted survivors; calibrated 95% CL upper bound Sigma_95 < 1.095e-3 deg^-2 (luminous non-WD <20 kpc)."
+      },
+      {
+        "N_95_luminous": 43.0,
+        "R_95_luminous_yr": 2.0622e-06,
+        "Sigma_95_luminous_deg2": 0.0010428,
+        "channel": "nonwd_nongc_1000_1500_kms",
+        "completeness_all_20kpc": 0.03828,
+        "completeness_luminous_20kpc": 0.06964,
+        "detected": false,
+        "separation_sigma": 5.08,
+        "summary": "0/21 vetted survivors; sensitivity carried by DESI wall-bypass + SDSS DR18 + APOGEE DR19 above Gaia 1000 km/s wall."
+      },
+      {
+        "N_95_luminous": 51.9,
+        "R_95_luminous_yr": 3.4857e-06,
+        "Sigma_95_luminous_deg2": 0.001259,
+        "channel": "nonwd_nongc_1500_2000_kms",
+        "completeness_all_20kpc": 0.03304,
+        "completeness_luminous_20kpc": 0.05768,
+        "detected": false,
+        "separation_sigma": 5.08,
+        "summary": "0/21 vetted survivors; sensitivity carried by SDSS DR18 optical + high-PM low-RV Gaia tail."
+      },
+      {
+        "N_95_luminous": 65.3,
+        "R_95_luminous_yr": 6.263e-06,
+        "Sigma_95_luminous_deg2": 0.0015835,
+        "channel": "nonwd_nongc_2000_3000_kms",
+        "completeness_all_20kpc": 0.02604,
+        "completeness_luminous_20kpc": 0.04586,
+        "detected": false,
+        "separation_sigma": 5.08,
+        "summary": "0/21 vetted survivors; calibrated 95% CL upper bound Sigma_95 < 1.584e-3 deg^-2 (luminous non-WD <20 kpc)."
+      }
+    ]
+  },
+  "domain": "nonwd_extragalactic_hypervelocity_stars",
+  "experiment_sha256": "85fbef239179f2bb492207f7f6c54ad9aabf04d8e08c9e07adaa332d4e3428a2",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "us708_concealed_rv_from_gaia_pm",
+      "mask_radius_arcsec": 1.0,
+      "note": "1x_nominal scale: pred RV=689.4 vs obs 917.0 km/s (err 227.6 vs M1 rival 885.1 km/s).",
+      "position_miss_arcsec": 0.248,
+      "predicted_to_observed_flux_ratio": 0.752,
+      "psf_fwhm_arcsec": 1.0
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "us708_concealed_rv_from_gaia_pm",
+      "mask_radius_arcsec": 2.0,
+      "note": "2x_broadened scale: pred RV=626.1 vs obs 917.0 km/s (err 290.9 vs M1 rival 892.2 km/s); ratio retention 90.8%.",
+      "position_miss_arcsec": 0.317,
+      "predicted_to_observed_flux_ratio": 0.683,
+      "psf_fwhm_arcsec": 1.0
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "s5_hvs1_concealed_rv_from_gaia_pm",
+      "mask_radius_arcsec": 1.0,
+      "note": "1x_nominal scale: pred RV=1462.1 vs obs 1017.0 km/s (err 445.1 vs M1 rival 965.6 km/s).",
+      "position_miss_arcsec": 0.438,
+      "predicted_to_observed_flux_ratio": 1.438,
+      "psf_fwhm_arcsec": 1.0
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "s5_hvs1_concealed_rv_from_gaia_pm",
+      "mask_radius_arcsec": 2.0,
+      "note": "2x_broadened scale: pred RV=1148.9 vs obs 1017.0 km/s (err 131.9 vs M1 rival 972.5 km/s); ratio retention 78.6%.",
+      "position_miss_arcsec": 0.13,
+      "predicted_to_observed_flux_ratio": 1.13,
+      "psf_fwhm_arcsec": 1.0
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 12,
+    "max_abs_prediction_delta": 0.0,
+    "method": "replace_concealed_rv_and_pm_with_extreme_sentinels_plus_minus_9e5",
+    "tolerance": 1e-09
+  },
+  "model_family": "6d_3potential_mc10k_5model_continuous_delta_bic_m0_m4",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 28.17,
+      "hypothesis_wins": true,
+      "name": "distance_prior_L2.50_kpc_vs_L1.35",
+      "note": "US 708 remains M3 (Delta_BIC=28.17); LAMOST-HVS1 remains M3 (23.49); 0/21 vetted shortlist survivors.",
+      "vetted_shortlist_survivors": 0
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 1.0,
+      "hypothesis_wins": true,
+      "name": "inverse_parallax_snr5_distance_check",
+      "note": "P_unbound=1.000 preserved across S5-HVS1, HVS3, US 708, LAMOST-HVS1; 0/21 vetted shortlist survivors.",
+      "vetted_shortlist_survivors": 0
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 27.97,
+      "hypothesis_wins": true,
+      "name": "gaia_parallax_zp_minus_0.030mas",
+      "note": "US 708 Delta_BIC=27.97, S5-HVS1=113.16; outer-halo K giant 1803730786507192448 collapses to 486 km/s (< v_esc).",
+      "vetted_shortlist_survivors": 0
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 28.52,
+      "hypothesis_wins": true,
+      "name": "gaia_parallax_zp_plus_0.030mas",
+      "note": "US 708 Delta_BIC=28.52, S5-HVS1=147.44; 0/21 vetted shortlist survivors.",
+      "vetted_shortlist_survivors": 0
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 28.42,
+      "hypothesis_wins": true,
+      "name": "halo_M200_minus_20pct",
+      "note": "US 708 Delta_BIC=28.42, S5-HVS1=142.01; 0/21 vetted shortlist survivors.",
+      "vetted_shortlist_survivors": 0
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 28.42,
+      "hypothesis_wins": true,
+      "name": "halo_M200_plus_20pct",
+      "note": "US 708 Delta_BIC=28.42, S5-HVS1=117.89; 0/21 vetted shortlist survivors.",
+      "vetted_shortlist_survivors": 0
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_gaia_dr4_bound_halo_spurious_rv_and_sb1_impostors_23stars",
+    "negative_total": 23,
+    "non_wd_subset_positive_total": 16,
+    "non_wd_subset_positive_wins": 11,
+    "non_wd_subset_roc_auc": 1.0,
+    "positive_name": "confirmed_known_hvs_gaia_dr4_19stars",
+    "positive_total": 19,
+    "positive_wins": 14,
+    "rank_fraction": 1.0
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797706510.374293
+}

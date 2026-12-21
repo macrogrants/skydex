@@ -1,0 +1,195 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "ls_dr10_decam_grz_39627334755553826",
+        "instrument": "DECam_LS_DR10",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "desi_dr1_expid_107250",
+        "instrument": "DESI_DR1",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 0.9594720354791519,
+      "label": "DECam g -> r,z",
+      "rivals": {
+        "H0_smooth_disk_bulge": 1.1872065089191968,
+        "H2_single_companion": 1.064558445664062,
+        "H3_ring_spiral_harmonic": 1.0568817167216258
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_band_reduced_chi2",
+    "physical_signature": {
+      "min_required": 0.1,
+      "name": "opposite_side_counterimage_flux_fraction",
+      "value": 0.4543111756422414
+    },
+    "reverse": {
+      "hypothesis_score": 0.5487174912429609,
+      "label": "DECam r,z -> g",
+      "rivals": {
+        "H0_smooth_disk_bulge": 0.7133907818104628,
+        "H2_single_companion": 0.6331329236681975,
+        "H3_ring_spiral_harmonic": 0.5771827455274554
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_spemd_powerlaw_sersic_moffat_n40",
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "positive_total": 20,
+    "positive_wins": 10,
+    "predictions_sha256": "f0765f2f7e883bca9607f490b14f891df50d0efebd6afe68b721ed4027041ebb",
+    "roc_auc": 0.745
+  },
+  "candidate_id": "DESI_J061.8752-18.9453",
+  "detectability": {
+    "injections_recovered": 4,
+    "injections_total": 10,
+    "null_channels": [
+      {
+        "channel": "DESI_DR1_central_1p5arcsec_fiber_expid_107250",
+        "detected": false,
+        "separation_sigma": 1.042,
+        "summary": "Arc radius theta_E=1.24\" lies outside 0.75\" DESI fiber radius (spillover~57.9%); 5-sigma [O II] limit 3.29e-17 erg/s/cm2 leaves background z_s unconstraining (1.04 sigma)."
+      }
+    ]
+  },
+  "domain": "strong_gravitational_lensing",
+  "experiment_sha256": "171413c25680a5f530781b05c68d33c3d74fbc87cc7f6884647e18318093a8fc",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "concealed_chi2_h1": 8.39,
+      "concealed_chi2_h3": 38.5,
+      "feature": "counter_image_g",
+      "mask_radius_arcsec": 0.75,
+      "position_miss_arcsec": 0.0,
+      "predicted_to_observed_flux_ratio": 0.9222,
+      "psf_fwhm_arcsec": 1.18
+    },
+    {
+      "beats_paired_rival": true,
+      "concealed_chi2_h1": 22.93,
+      "concealed_chi2_h3": 74.5,
+      "feature": "counter_image_g",
+      "mask_radius_arcsec": 1.05,
+      "position_miss_arcsec": 0.262,
+      "predicted_to_observed_flux_ratio": 0.8382,
+      "psf_fwhm_arcsec": 1.18
+    },
+    {
+      "beats_paired_rival": true,
+      "concealed_chi2_h1": 14.11,
+      "concealed_chi2_h3": 35.82,
+      "feature": "primary_arc_g",
+      "mask_radius_arcsec": 0.75,
+      "position_miss_arcsec": 0.3705,
+      "predicted_to_observed_flux_ratio": 0.7772,
+      "psf_fwhm_arcsec": 1.18
+    },
+    {
+      "beats_paired_rival": true,
+      "concealed_chi2_h1": 29.28,
+      "concealed_chi2_h3": 97.06,
+      "feature": "primary_arc_g",
+      "mask_radius_arcsec": 1.05,
+      "position_miss_arcsec": 0.3705,
+      "predicted_to_observed_flux_ratio": 0.7751,
+      "psf_fwhm_arcsec": 1.18
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 2,
+    "max_abs_prediction_delta": 0.0,
+    "method": "replace_heldout_bands_with_1e9_sentinels_before_fit",
+    "tolerance": 1e-09
+  },
+  "model_family": "joint_decam_lsdr10_grz_sie_shear_vs_disk_companion_ring",
+  "perturbations": [
+    {
+      "bound_detail": "g1=0.249, g2=0.249",
+      "bound_hit": true,
+      "delta_metric": -81.428,
+      "hypothesis_wins": true,
+      "name": "psf_fwhm_minus_15pct",
+      "opp_flux_frac": 0.4448,
+      "theta_E": 1.3183
+    },
+    {
+      "bound_detail": "q_lens=0.251",
+      "bound_hit": true,
+      "delta_metric": -120.449,
+      "hypothesis_wins": true,
+      "name": "psf_fwhm_plus_15pct",
+      "opp_flux_frac": 0.4296,
+      "theta_E": 1.5535
+    },
+    {
+      "bound_detail": "q_lens=0.251",
+      "bound_hit": true,
+      "delta_metric": -56.587,
+      "hypothesis_wins": true,
+      "name": "bulge_mask_0p6_arcsec",
+      "opp_flux_frac": 0.4208,
+      "theta_E": 1.7599
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "delta_metric": -31.476,
+      "hypothesis_wins": true,
+      "name": "aperture_compact_4p0_arcsec",
+      "opp_flux_frac": 0.4326,
+      "theta_E": 1.6185
+    },
+    {
+      "bound_detail": "g2=0.250",
+      "bound_hit": true,
+      "delta_metric": -59.082,
+      "hypothesis_wins": true,
+      "name": "dust_lane_midplane_masked",
+      "opp_flux_frac": 0.3979,
+      "theta_E": 1.4238
+    },
+    {
+      "bound_detail": "q_lens=0.251, g1=0.120, g2=0.120",
+      "bound_hit": true,
+      "delta_metric": -57.637,
+      "hypothesis_wins": true,
+      "name": "shear_prior_tight_0p12",
+      "opp_flux_frac": 0.4118,
+      "theta_E": 1.805
+    },
+    {
+      "bound_detail": "g1=0.249",
+      "bound_hit": true,
+      "delta_metric": -61.221,
+      "hypothesis_wins": true,
+      "name": "error_map_inflated_1p2x",
+      "opp_flux_frac": 0.4492,
+      "theta_E": 1.2516
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_polar_rings_ring_galaxies_and_desi_edgeon_spirals",
+    "negative_total": 25,
+    "positive_name": "confirmed_decam_resolved_and_swells_lenses",
+    "positive_total": 18,
+    "positive_wins": 6,
+    "rank_fraction": 0.7511
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797655553.3691523
+}

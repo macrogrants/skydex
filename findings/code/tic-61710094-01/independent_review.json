@@ -1,0 +1,445 @@
+{
+ "tic": 61710094,
+ "date": "2026-12-19",
+ "verdict": "survives with caveats",
+ "cause": null,
+ "p_false_alarm": [
+  1e-06,
+  1e-09,
+  0.0001
+ ],
+ "p_astro_fp": [
+  0.0015,
+  0.0002,
+  0.02
+ ],
+ "p_planet": [
+  0.9985,
+  0.98,
+  0.9998
+ ],
+ "p_astro_fp_split": {
+  "planet_on_a_bound_companion": [
+   0.001,
+   0.0001,
+   0.015
+  ],
+  "eclipsing_binary_on_a_bound_companion": [
+   1e-05,
+   0.0,
+   0.001
+  ],
+  "background_eclipsing_binary_including_the_two_gaia_neighbours": [
+   0.0001,
+   1e-06,
+   0.001
+  ],
+  "eclipsing_star_or_brown_dwarf_on_the_target": [
+   1e-05,
+   0.0,
+   0.0001
+  ]
+ },
+ "p_planet_diluted_by_unseen_companion": [
+  0.015,
+  0.007,
+  0.13
+ ],
+ "label": "planet candidate, not validated",
+ "numbers": {
+  "period_d": {
+   "ours": 1.8389597,
+   "yours": 1.8389590394941009,
+   "err": 2.2312707825822287e-06,
+   "agree": true
+  },
+  "epoch_btjd": {
+   "ours": 3168.8768,
+   "yours": 3168.8771677649347,
+   "err": 0.000977121105279366,
+   "agree": true
+  },
+  "depth_model_minimum_ppm": {
+   "ours": 897.0,
+   "yours": 893.7169290730296,
+   "err": 82.06367510464662,
+   "agree": true
+  },
+  "depth_box_ppm": {
+   "ours": 759.0,
+   "yours": 821.1341888577812,
+   "err": 57.44753225683955,
+   "agree": true,
+   "note": "ours is the pipeline's box mean (759 +- 49); the two boxes differ in width"
+  },
+  "duration_T14_h": {
+   "ours": 0.941,
+   "yours": 0.9455155859054432,
+   "err": 0.05765257556799125,
+   "agree": true
+  },
+  "calibrated_snr": {
+   "ours": 13.6,
+   "yours": 14.29084472861547,
+   "err": 1.0,
+   "agree": true,
+   "note": "ours on 300 null ephemerides, yours on 3000; 0 nulls as high in both"
+  },
+  "radius_rearth": {
+   "ours": 1.08,
+   "yours": 1.0668743565594097,
+   "err": 0.05903162841480758,
+   "agree": true,
+   "range_95_ours": [
+    0.96,
+    1.2
+   ],
+   "range_95_yours": [
+    0.9518299880373771,
+    1.1806199897135758
+   ],
+   "density_range_gcc_with_prior": [
+    10.261759008352785,
+    12.339919576334825
+   ],
+   "density_range_gcc_free_95": [
+    0.1414459442203961,
+    25.968945792961808
+   ],
+   "radius_range_rearth_density_free_95": [
+    0.9966941629633208,
+    9.993953307530589
+   ]
+  },
+  "impact_parameter": {
+   "ours": 0.59,
+   "yours": 0.5810474445459831,
+   "err": 0.08496128126101438,
+   "agree": true
+  },
+  "stellar_radius_rsun": {
+   "ours": 0.348,
+   "yours": 0.34780303533605006,
+   "err": 0.010405496920888704,
+   "agree": true,
+   "note": "the draft's +-0.014 is a pipeline floor, not the TIC error (+-0.010)"
+  },
+  "stellar_mass_msun": {
+   "ours": 0.332,
+   "yours": 0.3317364481492803,
+   "err": 0.010413435363081059,
+   "agree": true,
+   "note": "the draft's +-0.023 is a pipeline floor, not the TIC error (+-0.020)"
+  },
+  "ffi_recovery_significance": {
+   "ours": null,
+   "yours": null,
+   "err": null,
+   "agree": true,
+   "note": "not possible: there is no FFI-only sector; replaced by the sector-106 hold-out below"
+  },
+  "holdout_sector106_z": {
+   "ours": 8.1,
+   "yours": 7.16865767837556,
+   "err": 1.0,
+   "agree": true,
+   "yours_calibrated": 6.160078500205882,
+   "nulls_ge_real": 0,
+   "n_nulls": 2000,
+   "note": "ours = 963/119 from the draft's sector-106 depth; yours = fixed ephemeris from sectors 1-95, formal z"
+  },
+  "holdout_sector106_depth_ppm": {
+   "ours": 963.0,
+   "yours": 951.0,
+   "err": 141.0,
+   "agree": true,
+   "note": "model-depth scale; box depth 853 +- 133 ppm"
+  },
+  "pixel_dip_on_target_z": {
+   "ours": 12.4,
+   "yours": 12.127773265352234,
+   "err": 1.0,
+   "agree": true
+  },
+  "localisation_radius_arcsec": {
+   "ours": 6.7,
+   "yours": 6.96419413859206,
+   "err": 1.0,
+   "agree": true,
+   "yours_95pc_contour": 5.220153254455275,
+   "yours_95pc_injection": 4.952260094890539
+  },
+  "best_pixel_position_offset_arcsec": {
+   "ours": 4.2,
+   "yours": 1.5,
+   "err": 3.640054944640259,
+   "agree": true,
+   "note": "the two offsets agree within the 68 % radius; what differs is how far the target is from the best point (next entry)"
+  },
+  "target_dchi2_from_best_pixel_position": {
+   "ours": 13.5,
+   "yours": 1.1261511741662389,
+   "err": null,
+   "agree": false,
+   "note": "ours from a circular Gaussian on a 3 arcsec grid; yours from the TESS PRF on a 0.5 arcsec grid"
+  },
+  "neighbour_G19_dchi2": {
+   "ours": 30.0,
+   "yours": 8.683564978366917,
+   "err": 7.0,
+   "agree": false,
+   "note": "ours is measured from an off-target best point of a Gaussian-PSF map; yours is neighbour minus target with the PRF; likelihood ratio target:neighbour 41 to 50"
+  },
+  "transits_dipping_in_pixels": {
+   "ours": "57 of 59",
+   "yours": "50 of 54",
+   "err": null,
+   "agree": false,
+   "note": "different cadence masks; the pixel test of the pipeline keeps scattered-light cadences"
+  },
+  "per_transit_chi2_p_value": {
+   "ours": 0.09,
+   "yours": 0.6892754217248166,
+   "err": null,
+   "agree": false,
+   "note": "ours uses white-noise errors; yours uses null-calibrated errors (0.66-0.90 over eight detrendings)"
+  },
+  "odd_even_sigma": {
+   "ours": 1.7,
+   "yours": 1.343750825950584,
+   "err": null,
+   "agree": false,
+   "note": "same depths within errors (ours 1006 +- 74 vs 819 +- 79; yours 985 +- 87 vs 815 +- 92); the significance differs",
+   "yours_null_calibrated_range_eight_detrendings": [
+    0.8883930540485473,
+    1.4107226661789694
+   ],
+   "yours_wide_templates_null_calibrated": {
+    "1.10": 2.2212153915760227,
+    "1.20": 2.6008176855156893,
+    "1.30": 2.4146125231135507,
+    "1.40": 2.5677934376468206,
+    "1.50": 2.4802804522026936,
+    "1.55": 2.6864215433344643,
+    "1.60": 2.5342256696880225,
+    "1.70": 2.4849680770899383
+   },
+   "p_difference_this_large_at_any_width": [
+    0.03195,
+    0.026333333333333334
+   ],
+   "duration_by_parity_h": [
+    1.600000000000001,
+    0.9000000000000004
+   ],
+   "p_duration_difference_permutation": 0.017
+  },
+  "mass_limit_mjup_at_P": {
+   "ours": 3.03,
+   "yours": 3.057430548098039,
+   "err": 0.1,
+   "agree": true,
+   "yours_bayes_99.73": 1.6184877327770963,
+   "note": "same convention (|K| + 3 sigma, circular)"
+  },
+  "mass_limit_mjup_at_2P": {
+   "ours": 3.29,
+   "yours": 3.3156457526336354,
+   "err": 0.1,
+   "agree": true
+  },
+  "fpp_triceratops_no_companion_information": {
+   "ours": 0.066,
+   "yours": 0.06358998689558665,
+   "err": 0.005,
+   "agree": true,
+   "yours_range_over_folds_flux_star_seeds": [
+    0.05629390294744119,
+    0.07878476989549887
+   ]
+  },
+  "fpp_triceratops_with_gaia_companion_limits": {
+   "ours": null,
+   "yours": 0.01313113146661693,
+   "err": null,
+   "agree": true,
+   "yours_rv_astrometry_only": [
+    0.01313113146661693,
+    0.013112558841372524,
+    0.013149704091861336
+   ],
+   "yours_with_assumed_resolution_envelope": [
+    0.0023398861400810156,
+    0.0023318744430403937,
+    0.0023478978371216375
+   ],
+   "note": "not computed by the pipeline; not a validation (no measured contrast curve)"
+  },
+  "nfpp_triceratops": {
+   "ours": 0.0023,
+   "yours": 0.00026418420783066803,
+   "err": null,
+   "agree": false,
+   "yours_with_the_pipeline_error_bar": 0.00037970335379031574,
+   "note": "not explained by the error per bin (156 ppm here, 174 ppm in the pipeline); cause not found; both neighbours are excluded by other evidence"
+  }
+ },
+ "corrections": [
+  {
+   "where": "line 57, line 270",
+   "kind": "not reproduced",
+   "text": "the G 19.2 star 4.1-6.1 arcsec away is excluded (dchi2 >= 30)",
+   "fix": "disfavoured by the pixels (dchi2 = 8.7 with the PRF, 2.7 sigma, odds 41:1 to 50:1) and excluded by the 56-97 % eclipse of under an hour it would need (fit dchi2 >= 43)"
+  },
+  {
+   "where": "line 270",
+   "kind": "not reproduced",
+   "text": "best position 4.2 arcsec from the target (target dchi2 13.5)",
+   "fix": "best position 1.5 arcsec from the target (target dchi2 1.1) with the TESS PRF"
+  },
+  {
+   "where": "line 56, line 270",
+   "kind": "wrong",
+   "text": "57 of 59 transits dip at the target",
+   "fix": "50 of 54 transits dip at the target; or state that the pixel test adds 5 transits from scattered-light cadences"
+  },
+  {
+   "where": "line 276",
+   "kind": "wrong",
+   "text": "the only neighbour bright enough is excluded by the pixels",
+   "fix": "the G 17.6 star is excluded by the pixels; the G 19.2 star is disfavoured by the pixels (2.7 sigma) and excluded by the eclipse it would need"
+  },
+  {
+   "where": "line 54, line 268",
+   "kind": "wrong",
+   "text": "R* = 0.348 +- 0.014 Rsun, M* = 0.332 +- 0.023 Msun (TIC 8.2)",
+   "fix": "TIC 8.2 values; errors floored at 4 % and 7 % by the pipeline (TIC: +-0.010, +-0.020; referee: 0.348 +- 0.010, 0.332 +- 0.010)"
+  },
+  {
+   "where": "lines 44, 47, 267",
+   "kind": "wrong",
+   "text": "897 ppm; sector 106: 963 +- 119 ppm; SPOC 2-min 759 +- 49 ppm",
+   "fix": "label the scales: 897 ppm at mid-transit (model), box mean 760-820 ppm; sector 106: 853 +- 133 ppm (box), 951 +- 141 ppm (model scale)"
+  },
+  {
+   "where": "lines 28-30",
+   "kind": "wrong",
+   "text": "ra_deg 335.473734, dec_deg -31.5232949, epoch_mjd: null",
+   "fix": "epoch_mjd: 57936.375 (Gaia epoch 2017.5); the star moves 263 mas/yr"
+  },
+  {
+   "where": "line 3",
+   "kind": "overstated",
+   "text": "name: LP 931-48 b (TIC 61710094.01)",
+   "fix": "TIC 61710094.01 (LP 931-48); a planet letter is for confirmed planets"
+  },
+  {
+   "where": "line 5, line 263",
+   "kind": "overstated",
+   "text": "the dip is on the target in difference images; it comes from the star itself",
+   "fix": "the dip is at the star's position to within 5 arcsec (95 %)"
+  },
+  {
+   "where": "line 6, line 243",
+   "kind": "wrong",
+   "text": "first listed by eumemic/exoplanets 2026-10-08; First public listing: eumemic/exoplanets (2026-10-08)",
+   "fix": "first proposed as a candidate (one of 50 new CTOIs) by Valizadegan et al. 2025, ExoMiner++, arXiv:2502.09790, Table 16 (TCE 61710094-1-S1-36, score 0.873); the repository listing of 2026-10-08 came more than a year later"
+  },
+  {
+   "where": "line 5, line 268",
+   "kind": "overstated",
+   "text": "The duration fits the star",
+   "fix": "The duration is what a planet on this star gives at b = 0.6; it is too long for a planet on a companion below 0.17 Msun and for any grazing stellar eclipse on an M dwarf (dchi2 >= 25). With the density free the fit cannot tell."
+  },
+  {
+   "where": "line 267",
+   "kind": "understated",
+   "text": "Depths per transit are consistent (p = 0.09)",
+   "fix": "p = 0.7 with null-calibrated errors (chi2 47.4 for 53 dof; 0.66-0.90 over eight detrendings)"
+  },
+  {
+   "where": "line 269, line 276",
+   "kind": "understated",
+   "text": "Odd 1006 +- 74 vs even 819 +- 79 ppm (1.7 sigma; odd deeper in 3 of 5 sectors). Earlier reviews found 2.1-3.0 sigma with other detrending. / The odd/even difference is the open question. At 1.7 sigma it is below a 3 sigma flag",
+   "fix": "Odd 985 +- 87 vs even 815 +- 92 ppm (1.3 sigma) at the transit's width, whatever the detrending. With templates of 1.1-1.7 h the difference is 2.2-2.7 sigma (chance 3 % allowing for the width), as earlier reviews found: the odd transits look longer (1.6 against 0.9 h). The pattern differs between early and late sectors and a circular binary gives equal durations, so it is probably noise; it stays open, second to the unseen-companion question."
+  },
+  {
+   "where": "line 276",
+   "kind": "understated",
+   "text": "A faint eclipsing binary bound to the M dwarf, or behind it within about 1 arcsec, is not excluded.",
+   "fix": "A planet on an unseen bound companion above 0.17 Msun is not excluded. An eclipsing binary bound to the star does not fit the transit shape (dchi2 >= 25), and the 1977 blue plate shows nothing behind the star to BP = 21.4."
+  },
+  {
+   "where": "line 62, line 272",
+   "kind": "understated",
+   "text": "FPP 0.066",
+   "fix": "FPP 0.066 with no information on companions; 0.013 with the Gaia DR4 epoch RVs and astrometry as a prior on companions, 0.002 if Gaia is also trusted to resolve a companion; not a validation (no measured contrast curve)"
+  },
+  {
+   "where": "line 239, line 241",
+   "kind": "missing",
+   "text": "DSS plates listed as an input, no result given",
+   "fix": "1977 SERC-J plate: nothing brighter than BP = 21.4 (3 sigma) where the star is now; 1954 POSS-I red plate: nothing there. The pipeline's own plate limits failed their positive control."
+  },
+  {
+   "where": "line 271",
+   "kind": "missing",
+   "text": "Gaia DR4 epoch astrometry not used",
+   "fix": "93 astrometric transits show no acceleration (3 sigma 0.054 mas/yr2) and no orbit; with the RVs and the absence of a second Gaia source they leave a 1-2 % chance of any stellar companion"
+  },
+  {
+   "where": "line 272",
+   "kind": "missing",
+   "text": "planet on the target 0.93",
+   "fix": "planet on the target 0.93, of which 0.11 with an unseen companion that would make the planet larger"
+  },
+  {
+   "where": "lines 59-60",
+   "kind": "missing",
+   "text": "< 3.0 M_Jup (3 sigma)",
+   "fix": "minimum mass, circular orbit; up to 4.0 M_Jup for e <= 0.6"
+  },
+  {
+   "where": "line 5, line 53",
+   "kind": "missing",
+   "text": "M3.5 dwarf",
+   "fix": "M3-M3.5 (photometric; no spectrum found)"
+  },
+  {
+   "where": "line 267",
+   "kind": "missing",
+   "text": "depth by reduction lists three products",
+   "fix": "add: QLP is 23 % shallow and TARS 49 % shallow (nothing in TARS sector 95); cause not established"
+  },
+  {
+   "where": "line 276",
+   "kind": "missing",
+   "text": "no statement on future data",
+   "fix": "TESS does not return before late 2028 (no sector listed to sector 134); next season July-November 2027, transit times known to 3.4 min"
+  },
+  {
+   "where": "line 63, line 272",
+   "kind": "not reproduced",
+   "text": "NFPP 0.0023",
+   "fix": "0.0003 (0.0004 with the pipeline's error bar); cause of the difference not found; both neighbours are excluded by other evidence"
+  }
+ ],
+ "decisive_followup": "One high-resolution image: speckle in I on a 4 m class telescope in the south (or K-band adaptive optics on an 8 m), 0.1-1.5 arcsec, contrast 2.5 mag at 0.15 arcsec and 5 mag beyond 0.5 arcsec. Dec -31.5, I = 11, V = 13.5: feasible June-November. Clean: no host but the target is left outside 2.4 AU, FPP below 0.015, radius 1.07 +- 0.06 Rearth stands. Companion found: host ambiguous, planet 1.1-1.5 Rearth, FPP tens of per cent. Free route: CTOI on ExoFOP, then TOI and TFOP imaging (SG3), spectrum (SG2), photometry (SG1). A single spectrum at R >= 40,000 would close the remaining gap (an equal pair inside 0.1 arcsec).",
+ "caveats": [
+  "No high-resolution image exists; companion limits come from Gaia DR4 epoch RVs and astrometry, a population prior and, for separations of 0.25-1 arcsec, an assumed Gaia resolution envelope.",
+  "The planet radius assumes the star is alone in the aperture; an unseen companion (1-2 %, up to 13 %) would make it larger.",
+  "There is no FFI-only sector; hold-out tests use 2-min data split by sector.",
+  "TESS pixels localise the dip to 5 arcsec (95 %) only.",
+  "The stellar type is photometric; no spectrum was found. The star is 0.22-0.25 mag above the main sequence at its colour.",
+  "One community reduction (TARS) shows half the depth and nothing in sector 95; unexplained.",
+  "The odd transits look longer than the even ones (1.3 sigma at the transit's width, 2.2-2.7 sigma with wider templates, 3 % chance allowing for the width); not the signature of a circular binary and not stable between sectors, so probably noise, but open.",
+  "Not validated: the Gaia-based TRICERATOPS variants are sensitivity tests, not a validation."
+ ],
+ "prior_work": {
+  "read_after_numbers_were_fixed": true,
+  "independent_of_search_data": false,
+  "summary": "SPOC TCE (runs S1-36, S1-69, S1-96); Valizadegan et al. 2025 (ExoMiner++, arXiv:2502.09790, Table 16: one of 50 new CTOIs, score 0.873; 2.0 catalogue 0.935-0.974); eumemic/exoplanets (2026-10-08); Mukesh, Zenodo (2026-11-01; FPP 0.13); Sarang0218 (2026-11-16; FPP 0.074; odd/even 2.5 sigma); exofinder candidate with three reviews (odd/even 2.1-3.0 sigma); ExoFOP community note and file (2026-12-12; FPP 0.08-0.09); AClaybrook (2026-12-15; FPP 0.068). All re-analyse the same TESS 2-min photons; none has imaging, spectroscopy or other new data on the signal. ExoFOP on 2026-12-19: no TOI, no CTOI, no imaging, no spectroscopy.",
+  "one_script_written_after_reading": "r31_parity"
+ },
+ "script": "scripts/verdict.py"
+}

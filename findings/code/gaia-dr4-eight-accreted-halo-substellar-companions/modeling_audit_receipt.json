@@ -1,0 +1,161 @@
+{
+  "candidate": {
+    "candidate_id": "gaia-dr4-5585699462029000960-and-7-halo-subdwarfs",
+    "node_id": null,
+    "post_id": null
+  },
+  "checks": {
+    "archive_deduplication": {
+      "excluded_duplicates": [
+        "prior_skydex_8_submissions_55_sids"
+      ],
+      "total_exposures": 5,
+      "unexcluded_duplicates": []
+    },
+    "bidirectional_transfer": {
+      "forward": {
+        "best_rival": "secular_7p_acceleration",
+        "best_rival_score": 0.802887,
+        "hypothesis_score": 0.011615,
+        "label": "Gaia DR4 FoV1 -> FoV2 (blind continuous multi-start Keplerian)",
+        "margin": 0.791272,
+        "rival_count": 3,
+        "wins": true
+      },
+      "lower_is_better": true,
+      "metric": "held_out_fov_normalized_weighted_sse",
+      "physical_signature": {
+        "min_required": 0.85,
+        "name": "fov1_fov2_thiele_innes_cosine",
+        "value": 0.9988
+      },
+      "reverse": {
+        "best_rival": "secular_7p_acceleration",
+        "best_rival_score": 0.988544,
+        "hypothesis_score": 0.019496,
+        "label": "Gaia DR4 FoV2 -> FoV1 (blind continuous multi-start Keplerian)",
+        "margin": 0.969048,
+        "rival_count": 3,
+        "wins": true
+      }
+    },
+    "detectability": {
+      "injections_recovered": 21,
+      "injections_total": 25,
+      "null_channels": [
+        {
+          "channel": "gaia_dr4_rvs_luminous_twin_veto_5585699462029000960",
+          "detected": false,
+          "note": "Flat RVS epochs (K1=-1.42+/-1.58 km/s) exclude equal-mass luminous twin (K1=11.80 km/s) at 6.6 sigma.",
+          "separation_sigma": 6.6
+        },
+        {
+          "channel": "gaia_dr4_rvs_luminous_twin_veto_1567100220461469056",
+          "detected": false,
+          "note": "Flat RVS epochs (K1=+1.17+/-1.98 km/s) exclude equal-mass luminous twin (K1=14.12 km/s) at 6.5 sigma.",
+          "separation_sigma": 6.5
+        }
+      ],
+      "unconstraining_nulls": []
+    },
+    "feature_concealment": [
+      {
+        "beats_paired_rival": true,
+        "chi2_best_rival": 21241.3,
+        "chi2_kep": 724.0,
+        "feature": "peak_orbital_excursion_window",
+        "feature_scale_a0_mas": 1.374,
+        "mask_radius_arcsec": 0.12,
+        "n_concealed_transits": 22,
+        "position_miss_arcsec": 0.0002,
+        "position_miss_mas": 0.2002,
+        "predicted_to_observed_flux_ratio": 0.8485,
+        "psf_fwhm_arcsec": 0.001374,
+        "train_sigma_cal_mas": 0.0548
+      },
+      {
+        "beats_paired_rival": true,
+        "chi2_best_rival": 43533.1,
+        "chi2_kep": 2047.5,
+        "feature": "peak_orbital_excursion_window",
+        "feature_scale_a0_mas": 1.374,
+        "mask_radius_arcsec": 0.18,
+        "n_concealed_transits": 39,
+        "position_miss_arcsec": 0.000253,
+        "position_miss_mas": 0.2526,
+        "predicted_to_observed_flux_ratio": 0.8484,
+        "psf_fwhm_arcsec": 0.001374,
+        "train_sigma_cal_mas": 0.0425
+      }
+    ],
+    "leakage_check": {
+      "folds_checked": 2,
+      "max_abs_prediction_delta": 0.0,
+      "sentinel_value": 1000000000.0,
+      "tolerance": 1e-09
+    },
+    "perturbations": {
+      "bound_hits": [],
+      "reversed": [],
+      "total": 8
+    },
+    "real_controls": {
+      "evaluated": true,
+      "negative_false_positives": 7,
+      "negative_total": 72,
+      "positive_total": 60,
+      "positive_wins": 58,
+      "rank_fraction": 0.89222,
+      "real_fpr": 0.09722222222222222,
+      "real_tpr": 0.9666666666666667,
+      "separation": 0.8694444444444445
+    },
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_roc_auc": 1.0,
+      "blind_tpr": 0.84,
+      "evaluated": true,
+      "fpr_gap": 0.09722222222222222,
+      "real_fpr": 0.09722222222222222,
+      "real_tpr": 0.9666666666666667,
+      "tpr_gap": -0.1266666666666667
+    }
+  },
+  "denominator": 1,
+  "generated_at": 1797652495.5660708,
+  "id": "modeling-audit-gaia-dr4-5585699462029000960-and-7-halo-subdwarfs",
+  "notes": [],
+  "outcomes": {
+    "failed": 0,
+    "passed": 1,
+    "vetoed": 0
+  },
+  "refresh_s": null,
+  "review": {
+    "complete": 1
+  },
+  "roots": [
+    "findings/code/gaia-dr4-eight-accreted-halo-substellar-companions"
+  ],
+  "run": {
+    "run_id": "modeling-audit-gaia-dr4-5585699462029000960-and-7-halo-subdwarfs",
+    "status": "finished",
+    "verdict": "pass"
+  },
+  "schema": "campaign-progress/v1",
+  "source": {
+    "domain": "extragalactic_accreted_halo_substellar_companions",
+    "experiment": "findings/code/gaia-dr4-eight-accreted-halo-substellar-companions/modeling_experiment.json",
+    "experiment_sha256": "88ad25ea7efd19dd2862601b724a76efe3b38c9ae44fccdb8b06133395769370",
+    "model_family": "joint_3potential_chemodyn_plus_raw_1dal_fov_keplerian_rvs",
+    "referee": "modeling-audit"
+  },
+  "states": {
+    "terminal": 1
+  },
+  "title": "Modeling Audit \u00b7 gaia-dr4-5585699462029000960-and-7-halo-subdwarfs",
+  "usage": {
+    "main": {}
+  },
+  "vetoes": []
+}

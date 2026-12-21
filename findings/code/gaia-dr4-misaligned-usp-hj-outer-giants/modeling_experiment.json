@@ -1,0 +1,246 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "gaia_dr4_epoch_astrometry_505_targets",
+        "instrument": "Gaia-DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_epoch_rvs_single_flagship",
+        "instrument": "Gaia-DR4-RVS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_nss_tables_872_hosts_17340_ctrls",
+        "instrument": "Gaia-DR4-NSS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "nasa_exoplanet_archive_and_tepcat_obliquities",
+        "instrument": "NEA-TEPCat",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_published_skydex_and_literature_hj_accelerators_n16",
+        "instrument": "Gaia-DR4",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "additional_transfers": {
+      "toi1937a_even_odd_vs_m0": {
+        "forward_margin": 11.461,
+        "reverse_margin": 6.098
+      },
+      "toi1937a_fov1_fov2_vs_m0": {
+        "cos_fov": 0.9804,
+        "forward_margin": 0.292,
+        "reverse_margin": 9.265
+      },
+      "toi1937a_fov1_fov2_vs_m3": {
+        "forward_margin": 8.153,
+        "reverse_margin": 13.429
+      },
+      "wasp64_even_odd_vs_m0": {
+        "forward_margin": 7.258,
+        "reverse_margin": 9.053
+      }
+    },
+    "forward": {
+      "hypothesis_score": 96.2154,
+      "label": "WASP-64 FoV1 -> FoV2",
+      "rivals": {
+        "scan_angle_2psi_3psi_blend_m3": 88.2005,
+        "scan_angle_2psi_chromatic_m3b": 87.2239,
+        "single_star_5p_m0": 87.9513,
+        "student_t_outlier_jitter_m4": 88.0509
+      }
+    },
+    "lower_is_better": false,
+    "metric": "held_out_log_likelihood_sum",
+    "physical_signature": {
+      "min_required": 0.7,
+      "name": "fov1_fov2_acceleration_vector_cosine",
+      "value": 0.8935
+    },
+    "reverse": {
+      "hypothesis_score": 110.2353,
+      "label": "WASP-64 FoV2 -> FoV1",
+      "rivals": {
+        "scan_angle_2psi_3psi_blend_m3": 106.3981,
+        "scan_angle_2psi_chromatic_m3b": 106.5621,
+        "single_star_5p_m0": 107.0018,
+        "student_t_outlier_jitter_m4": 106.992
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_campbell_3d_newton_raphson_on_real_ctrl_quiet_residuals",
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "positive_total": 20,
+    "positive_wins": 12,
+    "predictions_sha256": "84fd75451847ce15bba0ffd5455589895da6b7172f87d74796a0da81ce64177e",
+    "roc_auc": 0.9875,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 0.6,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.4090909090909091,
+      "tpr_gap": 0.19090909090909086
+    }
+  },
+  "candidate_id": "gaia-dr4-misaligned-usp-hj-outer-giants",
+  "detectability": {
+    "injections_recovered": 483,
+    "injections_total": 2520,
+    "null_channels": [
+      {
+        "channel": "global_misaligned_vs_aligned_5_13MJ_excess_gt_20pct",
+        "detected": false,
+        "separation_sigma": 2.01,
+        "summary": "2,520 real-epoch injections rule out a >+20% massive (5-13 M_J, 2-7 AU) misaligned excess at 95.5% CL (one-sided 95% upper bound +19.43%)."
+      },
+      {
+        "channel": "wasp64_gaia_dr4_rvs_close_stellar_binary_lt_5au",
+        "detected": false,
+        "separation_sigma": 3.0,
+        "summary": "44 Gaia DR4 RVS epochs (0 SB2) place a 3-sigma slope ceiling of 1,396 m/s/yr, ruling out close stellar companions (<5 AU) while remaining consistent with the 6.0 M_J planetary orbit."
+      }
+    ]
+  },
+  "domain": "exoplanet_astrometry_outer_giants",
+  "experiment_sha256": "3bfa4c843a35dc09ad9ebb3a577ea6371771b3cdb44fc6c03ed2f1675ae648b4",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "concealment_window_yr": 1.0,
+      "dlnL_vs_M0": 26.573,
+      "feature": "wasp64_late_baseline_m1_7p",
+      "mask_radius_arcsec": 1.0,
+      "position_miss_arcsec": 0.02815,
+      "predicted_to_observed_flux_ratio": 0.79,
+      "psf_fwhm_arcsec": 0.02784
+    },
+    {
+      "beats_paired_rival": true,
+      "concealment_window_yr": 1.1,
+      "dlnL_vs_M0": 30.854,
+      "feature": "wasp64_late_baseline_m1_7p",
+      "mask_radius_arcsec": 1.1,
+      "position_miss_arcsec": 0.02649,
+      "predicted_to_observed_flux_ratio": 0.719,
+      "psf_fwhm_arcsec": 0.02781
+    },
+    {
+      "beats_paired_rival": true,
+      "concealment_window_yr": 1.5,
+      "dlnL_vs_M0": 57.511,
+      "feature": "wasp64_final_1p5yr_m2_circ",
+      "mask_radius_arcsec": 1.5,
+      "position_miss_arcsec": 0.03877,
+      "predicted_to_observed_flux_ratio": 0.494,
+      "psf_fwhm_arcsec": 0.02783
+    },
+    {
+      "beats_paired_rival": true,
+      "concealment_window_yr": 1.0,
+      "dlnL_vs_M0": 15.512,
+      "feature": "toi1937a_final_1p0yr_m2_circ",
+      "mask_radius_arcsec": 1.0,
+      "position_miss_arcsec": 0.04495,
+      "predicted_to_observed_flux_ratio": 0.892,
+      "psf_fwhm_arcsec": 0.03331
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 4,
+    "max_abs_prediction_delta": 0.0,
+    "method": "replace_hidden_fov2_along_scan_positions_with_plus_1e4_mas_sentinel",
+    "tolerance": 1e-09
+  },
+  "model_family": "5model_continuous_1dal_epoch_astrometry",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 27.45,
+      "hypothesis_wins": true,
+      "name": "wasp64_simultaneous_scan_angle_fov_marginalization"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 2.68,
+      "hypothesis_wins": true,
+      "name": "wasp64_refocus_2018_12_03_step_marginalization"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 6.06,
+      "hypothesis_wins": true,
+      "name": "wasp64_transit_error_inflation_1p5x"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 24.64,
+      "hypothesis_wins": true,
+      "name": "wasp64_sigma_clip_3s_4s_5s"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 21.2,
+      "hypothesis_wins": true,
+      "name": "wasp64_leave_one_transit_out_jackknife"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 14.71,
+      "hypothesis_wins": true,
+      "name": "wasp64_keplerian_bounds_tighter_0p6_8yr"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 14.71,
+      "hypothesis_wins": true,
+      "name": "wasp64_keplerian_bounds_wider_0p4_15yr"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 26.47,
+      "hypothesis_wins": true,
+      "name": "toi1937a_off_pa_30deg_blend_removal"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 41.46,
+      "hypothesis_wins": true,
+      "name": "toi1937a_pa_aligned_blend_marginalization"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 36.24,
+      "hypothesis_wins": true,
+      "name": "toi1937a_keplerian_bounds_tighter_and_wider"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "matched_quiet_and_wide_binary_field_controls",
+    "negative_total": 93,
+    "positive_name": "confirmed_outer_giant_hj_hosts",
+    "positive_total": 22,
+    "positive_wins": 9,
+    "rank_fraction": 0.8798
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797700850.062251,
+  "summary": "Whole-sky 872-host Gaia DR4 astrometric census vs 17,340 20:1 matched field controls plus 5-model continuous raw 66-month 1D-AL epoch modeling across 505 hosts and controls, yielding zero-overlap USP hot-Jupiter companions WASP-64 (6.0 M_J planetary regime) and TOI-1937 A (13.2 M_J planet/BD-boundary inner third body in a 1,053 AU binary)."
+}

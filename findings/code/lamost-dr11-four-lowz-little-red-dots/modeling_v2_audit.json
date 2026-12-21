@@ -1,0 +1,192 @@
+{
+  "denominators": {
+    "lamost_dr11_lrs_qso_total": 19052,
+    "lamost_dr11_lrs_qso_lowz_005_037_unique": 776,
+    "lamost_dr11_lrs_galaxy_compact_gaia_lowz": 1733,
+    "southern_6dfgs_agn_qso_lowz": 3646,
+    "southern_ozdes_dr2_nonradio_lowz": 1346,
+    "combined_stage0_spectroscopic_pool": 7501,
+    "lamost_qso_xray_quiet_non_sdss_compact_red_stage1": 99,
+    "lamost_qso_intrinsically_red_low_ebv_fits_fetched": 90,
+    "lamost_qso_strictly_non_sdss_non_desi": 88,
+    "lamost_qso_0of6_xray_0of4_radio_fitted": 64,
+    "five_model_winner_counts": {
+      "H1_lowz_lrd_agn": 5,
+      "H2_normal_type1_qso": 57,
+      "H3_narrow_starburst_or_sy2": 2,
+      "H4_red_galaxy_or_mstar": 0,
+      "H5_artifact_skyline_blend": 0
+    },
+    "rejected_post_model": [
+      {
+        "name": "LAMOST J031046.44+093150.9",
+        "obsid": "254714123",
+        "z": 0.2682,
+        "reason": "Blue Ha-free optical continuum (beta_opt_gri=-1.33), low Balmer decrement (Ha/Hb=2.4), no Balmer break (BB=0.70), higher Galactic dust (E(B-V)=0.221), and failed 2/9 perturbations -> dusty normal QSO."
+      }
+    ],
+    "final_candidates_count": 4
+  },
+  "exclusions_checked": {
+    "total_unique_prior_lowz_lrds": 55,
+    "sources": [
+      "Lin+2025 (arXiv:2507.10659)",
+      "Lin+2026 (arXiv:2605.21574 / Zenodo 20309302)",
+      "Skydex sdssv-euclid-six-lowz-little-red-dots",
+      "Skydex desi-j132643-lowz-lrd-candidate",
+      "Skydex desi-dr1-seven-lowz-little-red-dots",
+      "Skydex sdss-dr17-four-lowz-little-red-dots"
+    ],
+    "min_separation_deg_final4": 4.939
+  },
+  "blind_synthetic_challenge": {
+    "n_total": 40,
+    "n_pos": 16,
+    "n_neg": 24,
+    "tp": 16,
+    "fn": 0,
+    "fp": 0,
+    "tn": 24,
+    "tpr": 1.0,
+    "fpr": 0.0,
+    "roc_auc": 1.0,
+    "frozen_sha256": "2b322b8fa382b41689c9c35acdc05c71b36a079c684bcf36343854e5447d377a",
+    "by_true_class": {
+      "IMP_SY2_OUTFLOW": {
+        "n": 6,
+        "pred_pos": 0
+      },
+      "IMP_ARTIFACT_MSTAR": {
+        "n": 6,
+        "pred_pos": 0
+      },
+      "IMP_PASSIVE_GAL": {
+        "n": 6,
+        "pred_pos": 0
+      },
+      "LRD_SYN": {
+        "n": 16,
+        "pred_pos": 16
+      },
+      "IMP_QSO": {
+        "n": 6,
+        "pred_pos": 0
+      }
+    }
+  },
+  "real_sky_controls": {
+    "positive_controls": [
+      {
+        "desig": "J1022+0841 (Lin+2025)",
+        "z": 0.22269575,
+        "winner": "H1_lowz_lrd_agn",
+        "margin_h1": 251.67,
+        "beta_opt_phot": 1.548,
+        "fwhm_ha": 1841.313,
+        "oiii_snr": 76.131
+      },
+      {
+        "desig": "J1047+0739 (Lin+2025)",
+        "z": 0.16828404,
+        "winner": "H1_lowz_lrd_agn",
+        "margin_h1": 163.63,
+        "beta_opt_phot": 0.05,
+        "fwhm_ha": 2047.131,
+        "oiii_snr": 143.349
+      },
+      {
+        "desig": "J1025+1402 (The Egg) (Lin+2025)",
+        "z": 0.100427166,
+        "winner": "H1_lowz_lrd_agn",
+        "margin_h1": 179.2,
+        "beta_opt_phot": 0.865,
+        "fwhm_ha": 1645.597,
+        "oiii_snr": 131.722
+      },
+      {
+        "desig": "zenodo_20309302_master_table.ecsv (arXiv:2605.21574)",
+        "z": 0.19607446,
+        "winner": "H1_lowz_lrd_agn",
+        "margin_h1": 70.61,
+        "beta_opt_phot": 0.308,
+        "fwhm_ha": 2746.863,
+        "oiii_snr": 97.568
+      }
+    ],
+    "negative_controls_summary": {
+      "total": 23,
+      "false_positives_calibrated_v21": 0,
+      "false_positives_pre_mdwarf_guard": 6,
+      "classes": {
+        "IMP_NORMAL_QSO": {
+          "n": 3,
+          "fp": 0
+        },
+        "IMP_STARBURST_SY2": {
+          "n": 8,
+          "fp": 0
+        },
+        "IMP_RED_PASSIVE_GAL": {
+          "n": 6,
+          "fp": 0
+        },
+        "IMP_MSTAR": {
+          "n": 6,
+          "fp_calibrated": 0,
+          "fp_pre_guard": 6
+        }
+      }
+    }
+  },
+  "calibration_3c273": {
+    "eRASS1_Main": true,
+    "4XMM_DR14": true,
+    "CSC21": false,
+    "2RXS": true,
+    "FIRST": true,
+    "NVSS": true
+  },
+  "modeling_audit_receipts": [
+    {
+      "candidate_id": "LAMOST_J080823",
+      "desig": "J080823.21+011100.6",
+      "experiment_sha256": "c21e27ebe9888e610ca21319ea0dba480877827f995e139d6f1cf62fa9dc6fc8",
+      "verdict": "open_lead",
+      "promotion_unlocked": false,
+      "vetoes": [
+        "CONCEALMENT_FAILURE"
+      ],
+      "unconstraining_nulls": []
+    },
+    {
+      "candidate_id": "LAMOST_J123237",
+      "desig": "J123237.97+051019.6",
+      "experiment_sha256": "193d437df40fa29e2cd6acb3e47e7a3ef5e671b7b97b5e541ba5111302c75ae5",
+      "verdict": "pass",
+      "promotion_unlocked": true,
+      "vetoes": [],
+      "unconstraining_nulls": []
+    },
+    {
+      "candidate_id": "LAMOST_J010923",
+      "desig": "J010923.43+090227.1",
+      "experiment_sha256": "81541741d8faf1e4bc872271748c1681016cc48d1fbe074d80f67beaef2c8e8b",
+      "verdict": "open_lead",
+      "promotion_unlocked": false,
+      "vetoes": [
+        "CONCEALMENT_FAILURE",
+        "CONCEALMENT_FAILURE"
+      ],
+      "unconstraining_nulls": []
+    },
+    {
+      "candidate_id": "LAMOST_J230841",
+      "desig": "J230841.99+072339.8",
+      "experiment_sha256": "133cfe501aee5b755cdca2c2b25962b29d09857c5481a6744a27cec8f0e06318",
+      "verdict": "pass",
+      "promotion_unlocked": true,
+      "vetoes": [],
+      "unconstraining_nulls": []
+    }
+  ]
+}

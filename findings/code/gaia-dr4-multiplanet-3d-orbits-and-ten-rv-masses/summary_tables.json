@@ -1,0 +1,388 @@
+{
+  "rvc_multi_audit": {
+    "n_rows": 149,
+    "n_hosts": 81,
+    "n_orbital_components_with_a0": 150,
+    "n_deviate_gt_30pct": 116,
+    "frac_deviate_gt_30pct": 0.7733,
+    "n_unphysical_sini_gt_1p05": 30,
+    "frac_unphysical_sini_gt_1p05": 0.2,
+    "n_zeroed_t0_or_w": 49,
+    "frac_zeroed_t0_or_w": 0.3267
+  },
+  "two_planet_3d_systems": [
+    {
+      "host": "HD 12661",
+      "pl1": "HD 12661 b",
+      "pl2": "HD 12661 c",
+      "lnL": 122.277,
+      "bic_2p": -199.78,
+      "bic_1p_best": -161.37,
+      "dBIC_2p_vs_1p": 38.41,
+      "i1_deg": 40.28,
+      "Om1_deg": 144.31,
+      "M1_mj": 4.32,
+      "i2_deg": 33.5,
+      "Om2_deg": 131.73,
+      "M2_mj": 3.482,
+      "mutual_inc_deg": 10.12,
+      "rms_2p_mas": 0.06037,
+      "fov_2p_dlnL": {
+        "FoV1->FoV2": 42.88,
+        "FoV2->FoV1": 25.78
+      },
+      "dmut_p16_p50_p84": [
+        7.54,
+        13.07,
+        19.14
+      ],
+      "i1_p16_p84": [
+        36.09,
+        46.63
+      ],
+      "i2_p16_p84": [
+        31.65,
+        35.24
+      ],
+      "M1_p16_p84": [
+        3.841,
+        4.742
+      ],
+      "M2_p16_p84": [
+        3.331,
+        3.663
+      ]
+    },
+    {
+      "host": "HD 156279",
+      "pl1": "HD 156279 b",
+      "pl2": "HD 156279 c",
+      "lnL": 105.658,
+      "bic_2p": -168.97,
+      "bic_1p_best": -121.71,
+      "dBIC_2p_vs_1p": 47.27,
+      "i1_deg": 72.1,
+      "Om1_deg": 304.02,
+      "M1_mj": 9.915,
+      "i2_deg": 62.48,
+      "Om2_deg": 281.7,
+      "M2_mj": 9.705,
+      "mutual_inc_deg": 22.68,
+      "rms_2p_mas": 0.0531,
+      "fov_2p_dlnL": {
+        "FoV1->FoV2": 20.33,
+        "FoV2->FoV1": 28.93
+      },
+      "dmut_p16_p50_p84": [
+        18.36,
+        23.72,
+        28.65
+      ],
+      "i1_p16_p84": [
+        68.26,
+        75.76
+      ],
+      "i2_p16_p84": [
+        60.74,
+        63.91
+      ],
+      "M1_p16_p84": [
+        9.733,
+        10.159
+      ],
+      "M2_p16_p84": [
+        9.582,
+        9.866
+      ]
+    }
+  ],
+  "blind_synthetic_challenge": {
+    "n_total": 32,
+    "n_pos": 16,
+    "n_neg": 16,
+    "TP": 15,
+    "FN": 1,
+    "TN": 16,
+    "FP": 0,
+    "TPR": 0.9375,
+    "FPR": 0.0,
+    "ROC_AUC": 0.9922,
+    "median_abs_dinc_deg": 0.66,
+    "median_rel_dmass_pct": 0.89,
+    "by_class": {
+      "true_3d_orbit": {
+        "n": 16,
+        "det": 15
+      },
+      "scan_angle_blend": {
+        "n": 5,
+        "det": 0
+      },
+      "two_transit_glitch": {
+        "n": 3,
+        "det": 0
+      },
+      "fov_step_offset": {
+        "n": 4,
+        "det": 0
+      },
+      "heavy_tail_jitter": {
+        "n": 4,
+        "det": 0
+      }
+    },
+    "predictions_sha256": "0e8470c1c605c7c00ef397496e5e88657c11db7783f26b55a85e1969dde63aef"
+  },
+  "real_sky_negative_controls": [
+    {
+      "hostname": "BD+05 4868 A",
+      "source_id": 2700378125204437760,
+      "group": "NEG_QUIET",
+      "N_tr": 74,
+      "dBIC_H0": -23.18,
+      "dBIC_H3": -4.23,
+      "dBIC_H4": -19.06,
+      "dBIC_min": -23.18,
+      "H3_vs_H0": -18.96,
+      "FoV1_to_2": -5.765,
+      "FoV2_to_1": -4.23,
+      "Even_to_Odd": -8.772,
+      "Odd_to_Even": -5.569,
+      "false_positive": false
+    },
+    {
+      "hostname": "DS Tuc A",
+      "source_id": 6387058411482257536,
+      "group": "NEG_QUIET",
+      "N_tr": 88,
+      "dBIC_H0": -30.71,
+      "dBIC_H3": -15.93,
+      "dBIC_H4": -27.1,
+      "dBIC_min": -30.71,
+      "H3_vs_H0": -14.78,
+      "FoV1_to_2": -12.586,
+      "FoV2_to_1": -22.335,
+      "Even_to_Odd": -4.765,
+      "Odd_to_Even": -6.638,
+      "false_positive": false
+    },
+    {
+      "hostname": "GJ 1061",
+      "source_id": 4848140361962951552,
+      "group": "NEG_QUIET",
+      "N_tr": 83,
+      "dBIC_H0": -7.29,
+      "dBIC_H3": 2.25,
+      "dBIC_H4": -3.67,
+      "dBIC_min": -7.29,
+      "H3_vs_H0": -9.54,
+      "FoV1_to_2": -2.3,
+      "FoV2_to_1": 0.261,
+      "Even_to_Odd": -5.475,
+      "Odd_to_Even": -5.195,
+      "false_positive": false
+    },
+    {
+      "hostname": "GJ 3082",
+      "source_id": 4915139584039259392,
+      "group": "NEG_QUIET",
+      "N_tr": 98,
+      "dBIC_H0": -22.88,
+      "dBIC_H3": -35.46,
+      "dBIC_H4": -18.27,
+      "dBIC_min": -35.46,
+      "H3_vs_H0": 12.58,
+      "FoV1_to_2": -3.841,
+      "FoV2_to_1": -4.815,
+      "Even_to_Odd": -4.215,
+      "Odd_to_Even": -9.003,
+      "false_positive": false
+    },
+    {
+      "hostname": "GJ 341",
+      "source_id": 5299440441521812992,
+      "group": "NEG_QUIET",
+      "N_tr": 72,
+      "dBIC_H0": -14.13,
+      "dBIC_H3": -8.3,
+      "dBIC_H4": -10.28,
+      "dBIC_min": -14.13,
+      "H3_vs_H0": -5.83,
+      "FoV1_to_2": -6.83,
+      "FoV2_to_1": -21.978,
+      "Even_to_Odd": -7.676,
+      "Odd_to_Even": -4.893,
+      "false_positive": false
+    },
+    {
+      "hostname": "GJ 3942",
+      "source_id": 1428030622526979968,
+      "group": "NEG_QUIET",
+      "N_tr": 72,
+      "dBIC_H0": -26.63,
+      "dBIC_H3": -14.27,
+      "dBIC_H4": -22.23,
+      "dBIC_min": -26.63,
+      "H3_vs_H0": -12.36,
+      "FoV1_to_2": -2.247,
+      "FoV2_to_1": -2.998,
+      "Even_to_Odd": -15.792,
+      "Odd_to_Even": -8.062,
+      "false_positive": false
+    },
+    {
+      "hostname": "K2-130",
+      "source_id": 4083382672829717504,
+      "group": "NEG_BLEND_IPD0_H1.06",
+      "N_tr": 81,
+      "dBIC_H0": -21.31,
+      "dBIC_H3": -3.77,
+      "dBIC_H4": -16.93,
+      "dBIC_min": -21.31,
+      "H3_vs_H0": -17.54,
+      "FoV1_to_2": -3.396,
+      "FoV2_to_1": -6.006,
+      "Even_to_Odd": -8.465,
+      "Odd_to_Even": -5.057,
+      "false_positive": false
+    },
+    {
+      "hostname": "K2-36",
+      "source_id": 3811989156889528320,
+      "group": "NEG_BLEND_IPD0_H0.93",
+      "N_tr": 78,
+      "dBIC_H0": -16.46,
+      "dBIC_H3": -3.68,
+      "dBIC_H4": -12.73,
+      "dBIC_min": -16.46,
+      "H3_vs_H0": -12.79,
+      "FoV1_to_2": -1.565,
+      "FoV2_to_1": -5.235,
+      "Even_to_Odd": -1.268,
+      "Odd_to_Even": -3.876,
+      "false_positive": false
+    },
+    {
+      "hostname": "TOI-4511",
+      "source_id": 30392773430255360,
+      "group": "NEG_BLEND_IPD0_H0.77",
+      "N_tr": 57,
+      "dBIC_H0": -22.34,
+      "dBIC_H3": -8.83,
+      "dBIC_H4": -18.84,
+      "dBIC_min": -22.34,
+      "H3_vs_H0": -13.51,
+      "FoV1_to_2": -12.477,
+      "FoV2_to_1": -9.382,
+      "Even_to_Odd": -11.008,
+      "Odd_to_Even": -8.096,
+      "false_positive": false
+    },
+    {
+      "hostname": "K2-174",
+      "source_id": 46217666333897600,
+      "group": "NEG_BLEND_IPD0_H0.75",
+      "N_tr": 75,
+      "dBIC_H0": -22.22,
+      "dBIC_H3": -1.45,
+      "dBIC_H4": -20.98,
+      "dBIC_min": -22.22,
+      "H3_vs_H0": -20.77,
+      "FoV1_to_2": -3.798,
+      "FoV2_to_1": -4.514,
+      "Even_to_Odd": -2.806,
+      "Odd_to_Even": -11.747,
+      "false_positive": false
+    },
+    {
+      "hostname": "TOI-4552",
+      "source_id": 5948579462188230144,
+      "group": "NEG_BLEND_IPD4_H0.67",
+      "N_tr": 76,
+      "dBIC_H0": -9.33,
+      "dBIC_H3": -0.46,
+      "dBIC_H4": -4.85,
+      "dBIC_min": -9.33,
+      "H3_vs_H0": -8.87,
+      "FoV1_to_2": -1.956,
+      "FoV2_to_1": -1.866,
+      "Even_to_Odd": -3.264,
+      "Odd_to_Even": -5.28,
+      "false_positive": false
+    },
+    {
+      "hostname": "GJ 1002",
+      "source_id": 2441630500517079808,
+      "group": "NEG_BLEND_IPD0_H0.75",
+      "N_tr": 56,
+      "dBIC_H0": -11.03,
+      "dBIC_H3": -6.69,
+      "dBIC_H4": -6.94,
+      "dBIC_min": -11.03,
+      "H3_vs_H0": -4.34,
+      "FoV1_to_2": -15.882,
+      "FoV2_to_1": -10.609,
+      "Even_to_Odd": -2.007,
+      "Odd_to_Even": -1.175,
+      "false_positive": false
+    },
+    {
+      "hostname": "GJ 625",
+      "source_id": 1428427236986209024,
+      "group": "NEG_QUIET",
+      "N_tr": 64,
+      "dBIC_H0": -17.19,
+      "dBIC_H3": -14.03,
+      "dBIC_H4": -12.83,
+      "dBIC_min": -17.19,
+      "H3_vs_H0": -3.16,
+      "FoV1_to_2": -9.467,
+      "FoV2_to_1": -0.242,
+      "Even_to_Odd": -17.37,
+      "Odd_to_Even": -17.67,
+      "false_positive": false
+    },
+    {
+      "hostname": "HD 102117",
+      "source_id": 5341673851394297600,
+      "group": "NEG_QUIET",
+      "N_tr": 96,
+      "dBIC_H0": -23.35,
+      "dBIC_H3": -8.82,
+      "dBIC_H4": -19.13,
+      "dBIC_min": -23.35,
+      "H3_vs_H0": -14.53,
+      "FoV1_to_2": -6.92,
+      "FoV2_to_1": -4.418,
+      "Even_to_Odd": -6.972,
+      "Odd_to_Even": -7.085,
+      "false_positive": false
+    }
+  ],
+  "etv_circumbinary_null_tests": [
+    {
+      "host": "DE CVn",
+      "source_id": 1550299304833675392,
+      "n_transits": 117,
+      "rms_h0_mas": 0.1084,
+      "a0_pred_etv_mas": 2.954,
+      "a0_fit_mas": 0.106,
+      "dBIC_etv4ti": -17.59
+    },
+    {
+      "host": "RR Cae",
+      "source_id": 4788741548375134336,
+      "n_transits": 68,
+      "rms_h0_mas": 0.1677,
+      "a0_pred_etv_mas": 1.703,
+      "a0_fit_mas": 1.087,
+      "dBIC_etv4ti": -6.19
+    }
+  ],
+  "prior_skydex_exclusion": {
+    "n_prior_submissions_checked": 11,
+    "n_excluded_source_ids": 145,
+    "n_excluded_host_names": 332,
+    "overlap_with_gold_10": 0
+  }
+}

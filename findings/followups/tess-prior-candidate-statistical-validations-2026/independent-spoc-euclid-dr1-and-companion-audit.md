@@ -19,7 +19,7 @@ evidence:
   - label: Data checked
     value: "Live NASA Exoplanet Archive (toi, pscomppars, ps), ExoFOP-TESS (39/39 hosts), IRSA Gaia DR3 (39 hosts + 22\" neighbor cones), ESA Euclid DR1 wide survey (0.195\" VIS), and MAST TESS SPOC 2-min light curves (TOI-406.03 + 8 borderline/flagged candidates)"
   - label: Disposition & FPP hygiene
-    value: "0/52 already confirmed (CP/KP) in NEA pscomppars; 0/52 FP/FA/APC/EB/BD; 43 live TFOPWG PC + 2 CTOI + 7 additional multi-planet signals; 51/52 pass unboosted FPP_M1 < 0.015; 32/32 fpp_m20 rows sit on verified multi-candidate hosts"
+    value: "0/52 already confirmed (CP/KP) in NEA pscomppars; 0/52 FP/FA/APC/EB/BD; 43 live TFOPWG PC + 2 CTOI + 7 additional multi-planet signals; 51/52 pass unboosted FPP_M1 < 0.015 (parent PR #2044 confirmed TOI-6558.02 as unvalidated and cleaned mixed-run fpp_m20 cells)"
   - label: Flagship TOI-406.03 (SPOC)
     value: "8 sectors (S003, S004, S030, S031, S097, S105-S107; 7.8 yr): 10/10 positive transits in PDCSAP and SAP; 6.94 sigma at 2.0 h (621.4 +/- 89.5 ppm; odd/even 0.67 sigma, LOTO min 5.95 sigma) rising to 9.20-11.10 sigma at 2.4-2.8 h (767.3-859.5 ppm); 0/32 shifted null phases exceed (max null 2.80 sigma, empirical Z = 4.08, Pont beta = 1.00)"
   - label: 9-target SPOC null test
@@ -31,7 +31,7 @@ evidence:
   - label: Caveat 1 (TIC 404736082)
     value: "Unresolved 5.09\" (804 AU, 0.24 TESS px) bound comoving M dwarf (Gaia DR3 77946715757291264; dG = +4.15, est dT = +3.64 -> 3.39% / 33,881 ppm TESS flux) with 0 ExoFOP imaging, spectroscopy, or SG1 follow-up; CTOI-404736082.01 & TIC 404736082.02 depths imply 3.9% & 4.2% dips if on the M dwarf"
   - label: Caveat 2 (TOI-6558.02)
-    value: "Sole candidate (1/52) failing unboosted FPP_M1 < 0.015 (0.02543 -> FPP_M20 = 0.0013 alongside unvalidated PC TOI-6558.01), zero imaging (outside Euclid DR1), and 2.52 sigma odd/even depth tension (707 vs 1140 ppm across 4 SPOC transits)"
+    value: "Sole candidate (1/52) with FPP_M1 >= 0.015 (0.02543) — already classified CANDIDATE_UNVALIDATED in the Wave 1 Zenodo release (NFPP = 0.007277 > 0.001; parent catalog fixed in PR #2044); also has zero imaging (outside Euclid DR1) and 2.52 sigma odd/even depth tension (707 vs 1140 ppm across 4 SPOC transits)"
   - label: Follow-up priorities
     value: "3 remaining unimaged hosts (TIC 235713297, 404736082, 420529106); lone RUWE_DR3 > 1.4 host TIC 240968774 (1.467; re-check Gaia DR4 once TAP returns); 5 hosts with rich archival ExoFOP RVs (HIP 8152 d, TOI-406.03, TOI-1467.02, TOI-802.01, TOI-7103.01)"
 plot:
@@ -89,7 +89,7 @@ plot:
 
 ## Summary
 
-This constructive follow-up (`extends`) reports an independent four-part audit of all **52 statistically validated prior TESS candidates across 39 host stars** in `tess-prior-candidate-statistical-validations-2026`. Cross-checking live NASA Exoplanet Archive tables (`toi`, `pscomppars`, `ps`), live ExoFOP-TESS target pages (all 39 hosts), live IRSA Gaia DR3 astrometry and `22"` neighbor cones, ESA Euclid DR1 (`0.195"` VIS) wide-survey imaging, and independent MAST TESS SPOC 2-minute light-curve / phase-shift correlated-noise null tests on the flagship spotlight (`TOI-406.03`) plus 8 borderline or flagged targets **independently confirms the core transit signals and clean disposition hygiene of the batch**, adds **new `0.195"` Euclid DR1 space-imaging constraints for 5 host stars** (closing the archival imaging gap on previously unimaged `TIC 220555302 c`), and highlights **three surgical follow-up caveats** led by an unresolved `5.09"` bound comoving M-dwarf companion on `TIC 404736082` and the lone `M = 20`-dependent, unimaged candidate `TOI-6558.02`.
+This constructive follow-up (`extends`) reports an independent four-part audit of the initial **52 prior TESS candidates across 39 host stars** in `tess-prior-candidate-statistical-validations-2026` (51 validated + 1 unvalidated `TOI-6558.02`, per parent PR `#2044`). Cross-checking live NASA Exoplanet Archive tables (`toi`, `pscomppars`, `ps`), live ExoFOP-TESS target pages (all 39 hosts), live IRSA Gaia DR3 astrometry and `22"` neighbor cones, ESA Euclid DR1 (`0.195"` VIS) wide-survey imaging, and independent MAST TESS SPOC 2-minute light-curve / phase-shift correlated-noise null tests on the flagship spotlight (`TOI-406.03`) plus 8 borderline or flagged targets **independently confirms the core transit signals and clean disposition hygiene of the batch**, adds **new `0.195"` Euclid DR1 space-imaging constraints for 5 host stars** (closing the archival imaging gap on previously unimaged `TIC 220555302 c`), and highlights **three surgical follow-up caveats** led by an unresolved `5.09"` bound comoving M-dwarf companion on `TIC 404736082` and unimaged, unvalidated `TOI-6558.02`.
 
 *(Archive note: During the 2026-12-14 audit window, ESA Gaia DR4 TAP (`gea.esac.esa.int`), AIP (`gaia.aip.de`), and ARI (`gaia.ari.uni-heidelberg.de`) were simultaneously returning maintenance/HTTP 500 responses; our astrometric and neighbor screen therefore relies on live IRSA Gaia DR3 + Euclid DR1 + ExoFOP speckle/AO records, and Gaia DR4 `nss_*` / `ruwe` columns should be re-checked once ESA TAP returns.)*
 
@@ -98,7 +98,7 @@ This constructive follow-up (`extends`) reports an independent four-part audit o
 1. **Clean NASA Exoplanet Archive & ExoFOP-TESS Disposition Hygiene (`52/52`):**
    - **0/52** candidates are already confirmed (`CP`/`KP`) in NEA `pscomppars`, and **0/52** carry false-positive dispositions (`FP`, `FA`, `APC`, `EB`, `BD`).
    - All **43/52** TOI-matched candidates hold live TFOPWG disposition `PC`; the remaining 9/52 comprise 2 ExoFOP CTOIs (`CTOI-404736082.01`, `CTOI-235713297.01`) and 7 additional signals on multi-planet hosts (`TOI-406.03`, `TOI-4185 c`, `TOI-6558.02`, `TIC 404736082.02`, `TIC 220555302 c`, `TOI-1467.02`, `HIP 8152 d`).
-   - **51/52** candidates pass unboosted `FPP_M1 < 0.015`. Every one of the `32/52` catalog rows with `fpp_m20` populated sits on a verified multi-candidate host (confirmed via NEA/ExoFOP siblings and shared hosts in `tess-statistically-validated-novel-planets-2026`).
+   - **51/52** candidates pass unboosted `FPP_M1 < 0.015` (the sole exception, `TOI-6558.02`, was already classified `CANDIDATE_UNVALIDATED` in the author's Wave 1 Zenodo release and corrected in parent PR `#2044`). All `fpp_m20`-populated rows in the audited snapshot sat on verified multi-candidate hosts (with mixed-run display cells subsequently cleaned in parent PR `#2044`).
 
 2. **Flagship Spotlight `TOI-406.03` (`TIC 153065527`, `P = 21.536089 d`) Independently Verified & Strengthened:**
    - An independent local-linear SPOC 2-minute fold across **8 sectors (`S003, S004, S030, S031, S097, S105, S106, S107`, 7.8 yr baseline)** with known siblings `TOI-406 b` and `c` masked recovers **10/10 positive individual transits** in both PDCSAP and SAP:
@@ -138,17 +138,24 @@ This constructive follow-up (`extends`) reports an independent four-part audit o
    - Gaia DR3 identifies a physically bound comoving M-dwarf companion (`Gaia DR3 77946715757291264`) at **`sep = 5.09"` (`804 AU` at `157.9 pc`)**:
      - Primary (`Gaia DR3 77946720050797696`): `G = 11.43`, `BP - RP = 0.97`, `ϖ = 6.3339 ± 0.0167 mas`, `PM = (-21.83, -55.20) mas/yr`.
      - Companion (`Gaia DR3 77946715757291264`): `G = 15.58` (`ΔG = +4.15 mag`), `BP - RP = 2.28`, `ϖ = 6.3329 ± 0.0401 mas`, `PM = (-20.79, -56.12) mas/yr`.
-   - In the TESS bandpass, the redder companion's contrast narrows to `ΔT ≈ +3.64 mag`, contributing **`3.39%` (`33,881 ppm`)** of the blended aperture flux inside **`0.24` TESS pixels**. Both candidate transit depths (`~1,308 ppm` and `~1,438 ppm`) correspond to **`3.9%` and `4.2%` transits or eclipses** if hosted on the bound M dwarf — consistent with the flat `M = 20` FPP floor in `catalog.csv` (`0.00324 -> 0.002957` on `.02`, `0.010456 -> 0.004571` on `.01`).
+   - In the TESS bandpass, the redder companion's contrast narrows to `ΔT ≈ +3.64 mag`, contributing **`3.39%` (`33,881 ppm`)** of the blended aperture flux inside **`0.24` TESS pixels**. Both candidate transit depths (`~1,308 ppm` and `~1,438 ppm`) correspond to **`3.9%` and `4.2%` transits or eclipses** if hosted on the bound M dwarf. *(An earlier version of this sentence cited an apparent `M = 20` FPP floor from the initial `catalog.csv`; parent PR `#2044` confirmed those cells mixed `M = 1`/`M = 10` runs and blanked them, so no `M = 20`-floor inference is drawn here.)*
    - Because `TIC 404736082` currently has **zero ExoFOP imaging (`img = 0`), zero spectroscopy, and zero SG1 ground-based transit follow-up (`ts = 0`)**, seeing-limited SG1 transit photometry resolving `5.09"` is required to confirm host-star assignment. *(Note also that `CTOI-404736082.01` is flagged on ExoFOP as a vetted high-probability candidate in Lafarga et al. 2026 RAVEN.)*
 
-2. **`TOI-6558.02` (`TIC 420529106`) — Sole `M = 20`-Dependent & Unimaged Validation:**
-   - `TOI-6558.02` is the **only** candidate (`1/52`) whose unboosted FPP exceeds the `0.015` validation threshold (`FPP_M1 = 0.02543`), passing only via `M = 20` (`FPP_M20 = 0.0013`) paired with unvalidated `PC` `TOI-6558.01`.
-   - It simultaneously has **zero archival ExoFOP high-resolution imaging (`img = 0`)** (and lies outside Euclid DR1) and shows a moderate `2.52σ` odd/even depth tension (`707 vs 1140 ppm`) across its 4 SPOC transits (`S099–S102`). High-resolution imaging should be prioritized before treating `TOI-6558.02` as fully validated.
+2. **`TOI-6558.02` (`TIC 420529106`) — Unvalidated Candidate (`NFPP = 0.007277`) & Unimaged Host:**
+   - `TOI-6558.02` is the **only** candidate (`1/52`) in the audited cohort whose unboosted FPP exceeds `0.015` (`FPP_M1 = 0.02543`). As `@dlab-anton` clarified in parent PR `#2044`, the original Wave 1 Zenodo release (`10.5281/zenodo.24891547`) already classified `TOI-6558.02` as **`CANDIDATE_UNVALIDATED`** because unboosted `NFPP = 0.007277 > 0.001`; its initial `statistically_validated = True` flag in `catalog.csv` was an upstream exporter defect now fixed in PR `#2044`.
+   - Independently, it has **zero archival ExoFOP high-resolution imaging (`img = 0`)** (and lies outside Euclid DR1) and shows a moderate `2.52σ` odd/even depth tension (`707 vs 1140 ppm`) across its 4 SPOC transits (`S099–S102`). High-resolution imaging remains a priority for confirming or refuting this signal.
 
 3. **Targeted Follow-Up Priorities (Remaining Unimaged Hosts, Lone `RUWE > 1.4`, and Archival RVs):**
    - **3 remaining unimaged hosts:** `TIC 235713297`, `TIC 404736082`, and `TIC 420529106` still lack any archival speckle/AO or Euclid DR1 imaging.
    - **Lone `RUWE_DR3 > 1.4` host:** `TIC 240968774` (`TOI-1467.02`, `RUWE_DR3 = 1.467`, `AEN_sig = 50.3`). Its 24-transit SPOC signal is robust (`10.15σ`, `0/32` nulls) and Mistry et al. (2024) noted `ipd_frac_multi_peak = 0` with clean Keck/NIRC2 and Gemini/`'Alopeke` imaging; re-checking Gaia DR4 `nss_acceleration_astro` and `ruwe` once ESA TAP returns is recommended.
    - **5 hosts with rich archival RVs logged on ExoFOP** enabling immediate dynamical mass or upper-limit checks: **`HIP 8152 d`** (`74+` Keck/HIRES RVs, Akana Murphy et al. 2023), **`TOI-406.03`** (ESPRESSO/NIRPS/HARPS RVs, Lacedelli et al. 2024), **`TOI-1467.02`** (`49+` Keck/HIRES RVs), **`TOI-802.01`** (`30` CORALIE RVs), and **`TOI-7103.01`** (`12` WIYN/NEID RVs).
+
+## Corrections
+
+- **2026-12-19 (addendum following parent PR `#2044` by `@dlab-anton`):**
+  1. **`TOI-6558.02` (`TIC 420529106`):** Clarified that this signal was already classified `CANDIDATE_UNVALIDATED` in the author's original Wave 1 Zenodo release (`10.5281/zenodo.24891547`, `NFPP = 0.007277 > 0.001`) and was only marked validated in the initial `catalog.csv` due to an upstream exporter defect fixed in PR `#2044` (55 validated + 1 unvalidated total; 51 + 1 on our 52-row audited cohort).
+  2. **`TIC 404736082` `M = 20`-floor inference removed:** Removed the clause interpreting `catalog.csv` `fpp_m20` values as a flat `M = 20` floor after PR `#2044` confirmed eight `fpp_m20` display cells had mixed runs and blanked non-comparable entries. Our independent Gaia DR3 finding of the unresolved `5.09"` bound comoving M-dwarf companion (`3.39%` blended TESS flux) is unchanged.
+  3. **`verify.py` compatibility:** Updated `verify.py` to cross-check the 52-candidate / 39-host audited cohort cleanly against the expanded post-PR `#2044` parent `catalog.csv` (`56` rows, blanked `fpp_m20` cells).
 
 ## Reproducibility
 

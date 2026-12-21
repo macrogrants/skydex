@@ -1,0 +1,150 @@
+{
+  "catalog_counts": {
+    "total_unique_hosts": 508,
+    "total_gaia_dr4_matched_hosts": 502,
+    "matched_controls_total": 4940,
+    "pop_a_imaging_hosts_matched": 84,
+    "pop_b_circumbinary_hosts_matched": 44,
+    "pop_b_binary_cb_hosts_matched": 436
+  },
+  "comparisons": {
+    "pop_a_imaging_all": {
+      "n_hosts": 84,
+      "n_ctrl": 830,
+      "has_nss_acc": {
+        "kh": 17,
+        "nh": 84,
+        "rh_pct": 20.24,
+        "kc": 63,
+        "nc": 830,
+        "rc_pct": 7.59,
+        "ratio": 2.666,
+        "fisher_p": 0.0007462897634017556
+      },
+      "has_nss_res": {
+        "kh": 1,
+        "nh": 84,
+        "rh_pct": 1.19,
+        "kc": 80,
+        "nc": 830,
+        "rc_pct": 9.64,
+        "ratio": 0.124,
+        "fisher_p": 0.004362618223818587
+      },
+      "has_substellar_nss": {
+        "kh": 21,
+        "nh": 84,
+        "rh_pct": 25.0,
+        "kc": 100,
+        "nc": 830,
+        "rc_pct": 12.05,
+        "ratio": 2.075,
+        "fisher_p": 0.0020069189753474563
+      }
+    },
+    "pop_b_circumbinary": {
+      "n_hosts": 44,
+      "n_ctrl": 410,
+      "has_nss_multi": {
+        "kh": 4,
+        "nh": 44,
+        "rh_pct": 9.09,
+        "kc": 5,
+        "nc": 410,
+        "rc_pct": 1.22,
+        "ratio": 7.455,
+        "fisher_p": 0.006779,
+        "caveat": "Close-binary pre-selection elevates NssMultipleOrbits vs field controls; empirical catalog yield only."
+      }
+    },
+    "pop_b_stype": {
+      "n_hosts": 392,
+      "n_ctrl": 3880,
+      "has_nss_2b_astro": {
+        "kh": 19,
+        "nh": 392,
+        "rh_pct": 4.85,
+        "kc": 411,
+        "nc": 3880,
+        "rc_pct": 10.59,
+        "ratio": 0.458,
+        "fisher_p": 0.000137
+      },
+      "elevated_ruwe_140": {
+        "kh": 20,
+        "nh": 392,
+        "rh_pct": 5.1,
+        "kc": 485,
+        "nc": 3880,
+        "rc_pct": 12.5,
+        "ratio": 0.408,
+        "fisher_p": 3.47e-06
+      }
+    }
+  },
+  "physics_checks": {
+    "kointreau4_photocenter_degeneracy": [
+      {
+        "delta_G_mag": null,
+        "flux_beta": 0.0,
+        "q_m2_over_m1": 0.085,
+        "M2_Msun": 0.0334,
+        "M2_Mjup": 35.0
+      },
+      {
+        "delta_G_mag": 5.0,
+        "flux_beta": 0.0099,
+        "q_m2_over_m1": 0.0965,
+        "M2_Msun": 0.0379,
+        "M2_Mjup": 39.7
+      },
+      {
+        "delta_G_mag": 3.0,
+        "flux_beta": 0.0594,
+        "q_m2_over_m1": 0.1575,
+        "M2_Msun": 0.0619,
+        "M2_Mjup": 64.8
+      },
+      {
+        "delta_G_mag": 2.0,
+        "flux_beta": 0.1368,
+        "q_m2_over_m1": 0.2678,
+        "M2_Msun": 0.1052,
+        "M2_Mjup": 110.2
+      },
+      {
+        "delta_G_mag": 1.0,
+        "flux_beta": 0.2847,
+        "q_m2_over_m1": 0.5488,
+        "M2_Msun": 0.2157,
+        "M2_Mjup": 225.9
+      }
+    ],
+    "bebop4_esa_rvc_3d": {
+      "i1_rad": 1.57409,
+      "Omega1_rad": 4.04775,
+      "i2_rad": 1.53952,
+      "Omega2_rad": 3.92798,
+      "i1_deg": 90.19,
+      "Omega1_deg": 231.92,
+      "i2_deg": 88.21,
+      "Omega2_deg": 225.06,
+      "Delta_i_3D_deg": 7.14,
+      "M_true_Mjup": 20.9,
+      "a_outer_AU": 3.6
+    },
+    "kepler517_wide_companion_m3": {
+      "sep_arcsec": 6.5,
+      "dist_pc": 295.08,
+      "a_proj_AU": 1918.02,
+      "m_comp_Msun": 0.311,
+      "g_obs_mas_yr2": 0.04714
+    },
+    "kepler453_wide_field_star": {
+      "sep_arcsec": 8.53,
+      "dist_pc": 439.76,
+      "m_assumed_Msun": 0.5,
+      "g_obs_mas_yr2": 0.04545
+    }
+  }
+}

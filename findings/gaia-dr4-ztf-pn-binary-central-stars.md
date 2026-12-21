@@ -26,7 +26,7 @@ summary_rows:
 - {label: IPHASX J190319.0+142524, value: P = 0.2133701 d · G = 20.62 · Gaia semi-amplitude 0.39 mag, dim: 'heated companion (irradiation); confidence: good'}
 - {label: Hen 2-112, value: P = 1.0501967 d · G = 18.42 · Gaia semi-amplitude 0.325 mag, dim: 'heated companion (irradiation), 0.65 mag peak to peak; confidence: strong'}
 - {label: PHR J1007-5304, value: P = 1.1808216 d · G = 18.67 · Gaia semi-amplitude 0.288 mag, dim: 'heated companion (irradiation), 0.58 mag peak to peak; confidence: strong'}
-- {label: H 1-7, value: P = 0.0536754 d · G = 17.03 · Gaia semi-amplitude 0.083 mag, dim: 'double-humped with unequal minima (eclipsing or ellipsoidal); confidence: strong'}
+- {label: H 1-7, value: P = 0.0536754 d · G = 17.03 · Gaia semi-amplitude 0.083 mag, dim: 'double-humped with unequal minima (eclipsing or ellipsoidal); confidence: strong; period also in Gaia DR4''s short-timescale table (corrected 2026-12-19)'}
 - {label: blind benchmark, value: 'Gaia+ZTF: 25 of 48 known close binaries recovered; Gaia+TESS: 15 of 22', dim: 'same code, periods hidden; none at a wrong period'}
 - {label: nulls, value: 'shuffled pairs: 1.1 chance passes per run vs 38 real; field stars: 7 of 707', dim: 'central stars: 33 of 782'}
 viewer_data:
@@ -161,7 +161,7 @@ data: {survey: Gaia DR4 epoch photometry x ZTF public data release x TESS full-f
 known_check:
   date: '2026-12-14'
   sources: ['D. Jones list of binary central stars, all tables (drdjones.net/bcspn)', 'SIMBAD (Harvard mirror): object type and full reference list', AAVSO VSX (VizieR B/vsx copy; the AAVSO site itself blocked scripted access), ZTF periodic variables (Chen et al. 2020), Gaia DR3 variability classifier, Gaia DR4 variability tables, 'arXiv full text: 2410.03589, 2501.06056, 2502.18651 (ZTF central-star surveys), 2101.01800 and 2209.00352 (Gaia DR2/DR3), 2302.08008, 2104.07934 (K2), 2409.06332 and 1911.09991 (TESS)', web search by nebula name and PN G number, skydex.org/llms.txt]
-  result: 'No earlier period or binary claim for any of the seven. Two had been flagged as variable without a period: PHR J1007-5304 is in the Gaia DR2 variability-candidate table of Chornay et al. (2021), and Hen 2-112 is NSV 20150 in VSX. Gaia DR4 itself classes Pa 50 and IPHASX J190319.0+142524 as ''ECL'' with no period and no link to the nebulae. A fourth TESS pass, BRAN 229 (0.306 d), is a known eclipsing binary (WRAY 15-327, Gaia DR3) whose link to the nebula is unclear (Chornay & Walton 2022) and is not claimed. NED, OpenAlex and Zenodo were not queried by hand; CDS Strasbourg was down, so SIMBAD and VizieR were read from mirrors.'
+  result: 'No earlier period or binary claim for any of the seven. Two had been flagged as variable without a period: PHR J1007-5304 is in the Gaia DR2 variability-candidate table of Chornay et al. (2021), and Hen 2-112 is NSV 20150 in VSX. Gaia DR4 itself classes Pa 50 and IPHASX J190319.0+142524 as ''ECL'' with no period and no link to the nebulae. A fourth TESS pass, BRAN 229 (0.306 d), is a known eclipsing binary (WRAY 15-327, Gaia DR3) whose link to the nebula is unclear (Chornay & Walton 2022) and is not claimed. NED, OpenAlex and Zenodo were not queried by hand; CDS Strasbourg was down, so SIMBAD and VizieR were read from mirrors. Corrected 2026-12-19: H 1-7''s period is in Gaia DR4''s vari_short_timescale table; see Corrections.'
 reported_to: not yet
 ---
 
@@ -244,4 +244,4 @@ Code, frozen rules and tables are in `findings/code/gaia-dr4-ztf-pn-binary-centr
 
 ## Corrections
 
-None yet.
+- 2026-12-19: Gaia DR4's `vari_short_timescale` table already gives H 1-7 a period of 0.053675 d, the same as mine. My check of the Gaia DR4 variability tables missed that table, so the Known check line "No earlier period ... for any of the seven" was wrong for H 1-7: its photometric period is Gaia DR4's, and what this entry adds for it is the TESS confirmation, the unequal minima and the link to the nebula. The same table lists Hen 2-112 (0.0802 d) and PHR J1007-5304 (0.0145 d) with periods unrelated to mine. Gaia DR4's `vari_classifier_feature` table also lists a Lomb-Scargle frequency matching my period for all seven stars: it comes from the same Gaia photometry and is a classifier input, not a vetted period, so the independent evidence here is the second survey.

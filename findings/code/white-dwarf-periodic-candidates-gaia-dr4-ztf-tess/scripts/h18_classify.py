@@ -17,6 +17,10 @@ MANUAL = {  # found by Gaia id in the Skydex repository (origin/main, 2026-12-18
     5671975077144346112: ("known binary in the timing table of the hot-subdwarf entry (3.2673 d)", 3.267307),
     1879989790567353344: ("known binary in the timing table of the hot-subdwarf entry (0.7725 d)", 0.772499),
 }
+_sk = ROOT / "results/skydex_known.csv"   # stars already claimed on Skydex, found by searching the repository for each Gaia id: source_id,label,period_d
+if _sk.exists():
+    for _r in pd.read_csv(_sk, dtype={"source_id": "int64"}).itertuples():
+        MANUAL[int(_r.source_id)] = (_r.label, float(_r.period_d))
 # table -> (label, period column, unit in days)
 PER = {"J/MNRAS/499/5508/table1": ("Sahoo+ 2020", "Period", 1), "J/MNRAS/499/5508/table3": ("Sahoo+ 2020", "Period", 1), "J/MNRAS/499/5508/table4": ("Sahoo+ 2020", "Period", 1),
        "J/MNRAS/499/5508/table5": ("Sahoo+ 2020", "Period", 1), "J/MNRAS/499/5508/table6": ("Sahoo+ 2020", "Period", 1), "J/MNRAS/499/5508/tablea1": ("Sahoo+ 2020", "Period", 1),
@@ -38,14 +42,20 @@ FLAG = {"J/A+A/648/A44/tabled1": "Gaia DR2 large-amplitude variable (Mowlavi+ 20
 OA_VAR = ("Measuring White Dwarf Variability from Sparsely Sampled Gaia", "Gaia DR3 variable white dwarfs vetted by ZTF", "Photometric White Dwarf Rotation",
           "Magnetism, Rotation, Pulsations", "eclipsing white dwarf M dwarf", "Blue Short-period ATLAS Variable", "Short-Period Variable White Dwarfs",
           "Spurious Parallaxes Dominate", "symmetric about the stellar rotation", "search for close binary systems in the SALT survey", "DAe white dwarfs",
-          "ultra-high excitation lines", "GW Vir Instability Strip", "Paradigma")   # titles of variability papers that name the star (OpenAlex or Zenodo full text)
+          "ultra-high excitation lines", "GW Vir Instability Strip", "Paradigma",
+          "ELM Survey", "Redback and Black Widow", "Short-period Close White Dwarf Binary")   # titles of variability papers that name the star (OpenAlex or Zenodo full text)
 TARGET_LISTS = ("J/A+A/650/A205", "J/A+A/652/A120/oba-cat", "J/A+A/691/A242/tessobaf", "J/A+A/691/A223", "J/A+A/707/A6", "J/A+A/686/A25", "J/A+A/699/A153")  # input or spectroscopic lists, no variability claim
 unhandled = set()
+D4 = pd.read_csv(ROOT / "results/dr4_periods.csv", dtype={"source_id": "int64"}).set_index("source_id")   # from w14_dr4_periods.py
 rows = []
 for r in u.itertuples():
     per, var, flag = [], [], []
     if r.source_id in MANUAL:
         per.append((MANUAL[r.source_id][0], MANUAL[r.source_id][1]))
+    for c, lab in (("dr4_short_period", "Gaia DR4 short-timescale table"), ("dr4_rotation_modulation", "Gaia DR4 rotation-modulation table"), ("dr4_compact_companion", "Gaia DR4 compact-companion table")):
+        x = D4.at[r.source_id, c] if r.source_id in D4.index else np.nan
+        if x == x:
+            per.append((lab, float(x)))
     for c, lab in (("dr4_eb", "Gaia DR4 eclipsing-binary table"), ("dr3_eb", "Gaia DR3 eclipsing-binary table"), ("dr3_short", "Gaia DR3 short-timescale table")):
         x = getattr(r, c)
         if pd.notna(x):
@@ -92,7 +102,7 @@ for r in u.itertuples():
         flag.append("Gaia DR4 class " + r.dr4_class)
     lit = [p for _, p in per if p == p and p > 0]
     ratio = min((x / r.P_gaia for x in lit), key=lambda q: min(abs(q / k - 1) for k in (1, 2, 0.5)), default=np.nan)
-    rows.append(dict(source_id=r.source_id, verdict="published period" if per else "reported variable, no period" if var else "no published period found",
+    rows.append(dict(source_id=r.source_id, dr4_feature_period=D4.dr4_feature_period.get(r.source_id, np.nan), dr4_feature_matches=bool(D4.dr4_feature_matches.get(r.source_id, False)), verdict="published period" if per else "reported variable, no period" if var else "no published period found",
                      lit_period=" | ".join(f"{a}: {p:.5f} d" if p == p else a for a, p in dict(per).items()), lit_ratio=ratio,
                      lit_variable=" | ".join(dict.fromkeys(var)), lit_flag=" | ".join(dict.fromkeys(flag))))
 o = u.merge(pd.DataFrame(rows), on="source_id")

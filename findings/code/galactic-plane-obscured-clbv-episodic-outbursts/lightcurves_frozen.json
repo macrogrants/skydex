@@ -1,0 +1,1768 @@
+{
+  "schema_version": "galactic_plane_clbv_lightcurves_v1",
+  "description": "Visit-binned NEOWISE-R W1/W2, archival 2MASS/GLIMPSE/AllWISE/VIRAC baselines, M3 episodic fit parameters, and forensic audit metrics for the 4 Galactic-plane candidate LBV outburst survivors plus the rejected Galactic-Centre control.",
+  "gaia_dr4_obmt_bug_checked": "OBMT 2227.8-2242.6 (MJD 57149.5-57155.0, May 8-12 2015, G>=12.8) checked: 0 affected epochs across all 4 kept targets.",
+  "survey_exposure_totals": {
+    "track_A_gc_vvv_neowise_stars": 23570,
+    "track_A_gc_neowise_star_years": 235700.0,
+    "track_A_gc_vvv_star_years": 2596698.8,
+    "track_A_gc_vetted_events": 0,
+    "track_B_confirmed_massive_clean_parent": 1830,
+    "track_B_neowise_clean_stars": 232,
+    "track_B_neowise_star_years": 2320.0,
+    "track_B_neowise_strict_keep_events": 2,
+    "track_B_neowise_dbic6_events": 3,
+    "track_B_neowise_all_clbv_events": 4,
+    "track_B_optical_gaia_asassn_star_years": 9900.0,
+    "track_B_optical_vetted_events": 0,
+    "C_blind_synthetic": 0.8666666666666667,
+    "C_real_sky_conservative": 0.3
+  },
+  "targets": {
+    "TB_00093": {
+      "cand_id": "TB_00093",
+      "name": "[GKM2010] MN81",
+      "verdict": "KEEP",
+      "verdict_tier": "LEAD_CANDIDATE",
+      "known_host": true,
+      "ra_deg": 278.431125,
+      "dec_deg": -8.393139,
+      "l_deg": 23.44994,
+      "b_deg": 0.08163,
+      "identifiers": {
+        "twomass": "2MASS J18334346-0823353",
+        "allwise": "WISEA J183343.47-082335.4",
+        "gaia_dr4": "4156400209244873728",
+        "simbad": "[GKM2010] MN81"
+      },
+      "host_classification": "Spectroscopically observed candidate LBV: SpType = Beq ('LBV?', Flagey et al. 2014, AJ 148, 34) inside 25\" MIPSGAL circumstellar shell MGE 023.4499+00.0820 (F24 = 1.70 Jy; Mizuno+2010; Gvaramadze+2010 MN81)",
+      "neowise_n_raw_frames": 266,
+      "neowise_visit_summary": {
+        "n_visits": 21,
+        "w1_peak_mag": 7.6655,
+        "w1_faint_mag": 8.529,
+        "w1_quiescent_med_mag": 8.468,
+        "w1_ptp_mag": 0.8635,
+        "w2_peak_mag": 6.7845,
+        "w2_faint_mag": 7.666,
+        "w2_quiescent_med_mag": 7.617,
+        "w2_ptp_mag": 0.8815,
+        "w1_w2_min_mag": 0.818,
+        "w1_w2_max_mag": 0.9485,
+        "w1_w2_ptp_mag": 0.1305,
+        "peak_mjd": 57110.678,
+        "peak_year": 2015.24
+      },
+      "archival_epochs": {
+        "twomass_1999": {
+          "J": 14.428,
+          "H": 12.026,
+          "Ks": 9.807
+        },
+        "glimpse_2004_2006": {
+          "I1_3p6": 8.14,
+          "I2_4p5": 7.637,
+          "I3_5p8": 7.241,
+          "I4_8p0": 7.142
+        },
+        "allwise_2010": {
+          "W1": 8.505,
+          "W2": 7.655,
+          "W3": 6.771,
+          "W4": 2.795
+        },
+        "virac_2010_2015": null,
+        "flagey2014_nir": {
+          "K": 10.1,
+          "SpType": "Beq (LBV?)"
+        }
+      },
+      "m3_model_fit": {
+        "delta_bic": 26.63,
+        "best_rival": "M4",
+        "bics": {
+          "M0": -26.8,
+          "M1": -30.86,
+          "M2": -12.88,
+          "M3": -57.78,
+          "M4": -31.15
+        },
+        "event_mode": "outburst",
+        "t_peak_mjd": 57254.43,
+        "tau_rise_d": 263.9,
+        "tau_decay_d": 587.03,
+        "fwhm_d": 1056.2,
+        "baselines": {
+          "W1": 8.4883,
+          "W2": 7.6357
+        },
+        "amplitudes": {
+          "W1": -0.7486,
+          "W2": -0.8057
+        }
+      },
+      "crossband_holdout": {
+        "w1_to_w2_dbic_vs_best_rival": 52.01,
+        "w2_to_w1_dbic_vs_best_rival": 50.57,
+        "w1_to_w2_rmse_gain": 3.53,
+        "w2_to_w1_rmse_gain": 3.49,
+        "leakage_max_diff": 0.0
+      },
+      "forensics": {
+        "centroid_shift_arcsec": 0.0359,
+        "w1rchi2_med": 2.55,
+        "w2rchi2_med": 2.65,
+        "w1_ptp_rchi2_lt_3": 0.797,
+        "w2_ptp_rchi2_lt_3": 0.814,
+        "parity_offset_w1": -0.057,
+        "parity_offset_w2": -0.0657,
+        "parity_r_w1": 0.9149,
+        "parity_r_w2": 0.9305,
+        "parity_pass": true,
+        "vvv_15nbr_frac_dim": 0.0,
+        "glimpse_allwise_w1_diff_mag": 0.365
+      },
+      "neowise_visits": [
+        {
+          "mjd": 56748.738,
+          "n": 12,
+          "w1": 8.09,
+          "w2": 7.2005,
+          "w1_w2": 0.8935,
+          "w1_mad": 0.023,
+          "w2_mad": 0.013,
+          "w1rchi2_med": 2.56,
+          "w2rchi2_med": 1.93
+        },
+        {
+          "mjd": 56928.493,
+          "n": 8,
+          "w1": 8.13,
+          "w2": 7.2465,
+          "w1_w2": 0.875,
+          "w1_mad": 0.0115,
+          "w2_mad": 0.01,
+          "w1rchi2_med": 1.75,
+          "w2rchi2_med": 1.78
+        },
+        {
+          "mjd": 57110.678,
+          "n": 6,
+          "w1": 7.6655,
+          "w2": 6.7845,
+          "w1_w2": 0.8805,
+          "w1_mad": 0.0155,
+          "w2_mad": 0.011,
+          "w1rchi2_med": 1.9,
+          "w2rchi2_med": 3.0
+        },
+        {
+          "mjd": 57290.305,
+          "n": 10,
+          "w1": 7.745,
+          "w2": 6.852,
+          "w1_w2": 0.92,
+          "w1_mad": 0.0325,
+          "w2_mad": 0.036,
+          "w1rchi2_med": 2.1,
+          "w2rchi2_med": 2.74
+        },
+        {
+          "mjd": 57474.902,
+          "n": 10,
+          "w1": 7.928,
+          "w2": 6.972,
+          "w1_w2": 0.9485,
+          "w1_mad": 0.022,
+          "w2_mad": 0.016,
+          "w1rchi2_med": 2.32,
+          "w2rchi2_med": 2.16
+        },
+        {
+          "mjd": 57649.153,
+          "n": 10,
+          "w1": 7.907,
+          "w2": 7.0235,
+          "w1_w2": 0.8815,
+          "w1_mad": 0.02,
+          "w2_mad": 0.01,
+          "w1rchi2_med": 2.51,
+          "w2rchi2_med": 2.07
+        },
+        {
+          "mjd": 57841.874,
+          "n": 6,
+          "w1": 8.02,
+          "w2": 7.1195,
+          "w1_w2": 0.9,
+          "w1_mad": 0.0115,
+          "w2_mad": 0.014,
+          "w1rchi2_med": 2.66,
+          "w2rchi2_med": 1.38
+        },
+        {
+          "mjd": 58009.684,
+          "n": 7,
+          "w1": 8.318,
+          "w2": 7.431,
+          "w1_w2": 0.889,
+          "w1_mad": 0.011,
+          "w2_mad": 0.002,
+          "w1rchi2_med": 1.78,
+          "w2rchi2_med": 1.58
+        },
+        {
+          "mjd": 58206.151,
+          "n": 7,
+          "w1": 8.379,
+          "w2": 7.554,
+          "w1_w2": 0.818,
+          "w1_mad": 0.012,
+          "w2_mad": 0.008,
+          "w1rchi2_med": 3.08,
+          "w2rchi2_med": 3.51
+        },
+        {
+          "mjd": 58370.112,
+          "n": 9,
+          "w1": 8.191,
+          "w2": 7.339,
+          "w1_w2": 0.853,
+          "w1_mad": 0.014,
+          "w2_mad": 0.011,
+          "w1rchi2_med": 2.74,
+          "w2rchi2_med": 2.19
+        },
+        {
+          "mjd": 58573.011,
+          "n": 8,
+          "w1": 8.266,
+          "w2": 7.397,
+          "w1_w2": 0.8605,
+          "w1_mad": 0.0245,
+          "w2_mad": 0.012,
+          "w1rchi2_med": 2.05,
+          "w2rchi2_med": 2.04
+        },
+        {
+          "mjd": 58737.339,
+          "n": 7,
+          "w1": 8.444,
+          "w2": 7.585,
+          "w1_w2": 0.863,
+          "w1_mad": 0.014,
+          "w2_mad": 0.004,
+          "w1rchi2_med": 2.7,
+          "w2rchi2_med": 2.57
+        },
+        {
+          "mjd": 58937.588,
+          "n": 7,
+          "w1": 8.368,
+          "w2": 7.533,
+          "w1_w2": 0.837,
+          "w1_mad": 0.033,
+          "w2_mad": 0.023,
+          "w1rchi2_med": 2.47,
+          "w2rchi2_med": 2.49
+        },
+        {
+          "mjd": 59101.502,
+          "n": 7,
+          "w1": 8.468,
+          "w2": 7.617,
+          "w1_w2": 0.837,
+          "w1_mad": 0.008,
+          "w2_mad": 0.007,
+          "w1rchi2_med": 3.74,
+          "w2rchi2_med": 2.47
+        },
+        {
+          "mjd": 59301.607,
+          "n": 5,
+          "w1": 8.507,
+          "w2": 7.656,
+          "w1_w2": 0.863,
+          "w1_mad": 0.016,
+          "w2_mad": 0.007,
+          "w1rchi2_med": 3.03,
+          "w2rchi2_med": 3.69
+        },
+        {
+          "mjd": 59465.631,
+          "n": 7,
+          "w1": 8.48,
+          "w2": 7.623,
+          "w1_w2": 0.857,
+          "w1_mad": 0.008,
+          "w2_mad": 0.015,
+          "w1rchi2_med": 3.42,
+          "w2rchi2_med": 3.72
+        },
+        {
+          "mjd": 59668.777,
+          "n": 7,
+          "w1": 8.399,
+          "w2": 7.558,
+          "w1_w2": 0.873,
+          "w1_mad": 0.017,
+          "w2_mad": 0.016,
+          "w1rchi2_med": 2.73,
+          "w2rchi2_med": 2.37
+        },
+        {
+          "mjd": 59832.614,
+          "n": 8,
+          "w1": 8.4965,
+          "w2": 7.621,
+          "w1_w2": 0.869,
+          "w1_mad": 0.0165,
+          "w2_mad": 0.0085,
+          "w1rchi2_med": 3.36,
+          "w2rchi2_med": 3.49
+        },
+        {
+          "mjd": 60032.877,
+          "n": 9,
+          "w1": 8.529,
+          "w2": 7.666,
+          "w1_w2": 0.851,
+          "w1_mad": 0.012,
+          "w2_mad": 0.014,
+          "w1rchi2_med": 2.79,
+          "w2rchi2_med": 2.27
+        },
+        {
+          "mjd": 60196.776,
+          "n": 8,
+          "w1": 8.522,
+          "w2": 7.6555,
+          "w1_w2": 0.8655,
+          "w1_mad": 0.008,
+          "w2_mad": 0.011,
+          "w1rchi2_med": 2.87,
+          "w2rchi2_med": 2.71
+        },
+        {
+          "mjd": 60397.093,
+          "n": 7,
+          "w1": 8.458,
+          "w2": 7.603,
+          "w1_w2": 0.835,
+          "w1_mad": 0.015,
+          "w2_mad": 0.016,
+          "w1rchi2_med": 2.7,
+          "w2rchi2_med": 3.67
+        }
+      ]
+    },
+    "TB_00102": {
+      "cand_id": "TB_00102",
+      "name": "[GKM2010] MN90",
+      "verdict": "KEEP",
+      "verdict_tier": "CO_LEAD_CANDIDATE",
+      "known_host": true,
+      "ra_deg": 281.483083,
+      "dec_deg": -3.141583,
+      "l_deg": 29.50868,
+      "b_deg": -0.20878,
+      "identifiers": {
+        "twomass": "2MASS J18455593-0308297",
+        "allwise": "WISEA J184555.94-030829.6",
+        "gaia_dr4": null,
+        "simbad": "[GKM2010] MN90"
+      },
+      "host_classification": "Candidate LBV inside 34\"-60\" MIPSGAL/SOFIA circumstellar dust shell MGE 029.5086-00.2090 / MN90 (F24 = 7.00 Jy, 70 um detected; Mizuno+2010; Gvaramadze+2010; Arneson+2018 ApJ 864, 151: provisional d=4.8 kpc, r_d=0.47 pc, L~10^5 L_sun; optically obscured, no MK spectrum yet)",
+      "neowise_n_raw_frames": 294,
+      "neowise_visit_summary": {
+        "n_visits": 20,
+        "w1_peak_mag": 6.685,
+        "w1_faint_mag": 7.486,
+        "w1_quiescent_med_mag": 7.3335,
+        "w1_ptp_mag": 0.801,
+        "w2_peak_mag": 5.989,
+        "w2_faint_mag": 6.707,
+        "w2_quiescent_med_mag": 6.5325,
+        "w2_ptp_mag": 0.718,
+        "w1_w2_min_mag": 0.5255,
+        "w1_w2_max_mag": 0.954,
+        "w1_w2_ptp_mag": 0.4285,
+        "peak_mjd": 59835.679,
+        "peak_year": 2022.7
+      },
+      "archival_epochs": {
+        "twomass_1999": {
+          "J": 15.447,
+          "H": 11.505,
+          "Ks": 9.373
+        },
+        "glimpse_2004_2006": {
+          "I1_3p6": 7.389,
+          "I2_4p5": 6.717,
+          "I3_5p8": 6.316,
+          "I4_8p0": 6.1
+        },
+        "allwise_2010": {
+          "W1": 7.52,
+          "W2": 6.566,
+          "W3": 5.827,
+          "W4": 1.237
+        },
+        "virac_2010_2015": null
+      },
+      "m3_model_fit": {
+        "delta_bic": 27.76,
+        "best_rival": "M2",
+        "bics": {
+          "M0": 8.15,
+          "M1": 5.71,
+          "M2": 3.12,
+          "M3": -24.65,
+          "M4": 5.87
+        },
+        "event_mode": "outburst",
+        "t_peak_mjd": 59835.72,
+        "tau_rise_d": 610.1,
+        "tau_decay_d": 100.33,
+        "fwhm_d": 743.1,
+        "baselines": {
+          "W1": 7.3566,
+          "W2": 6.5247
+        },
+        "amplitudes": {
+          "W1": -0.6959,
+          "W2": -0.5061
+        }
+      },
+      "crossband_holdout": {
+        "w1_to_w2_dbic_vs_best_rival": 27.43,
+        "w2_to_w1_dbic_vs_best_rival": 26.87,
+        "w1_to_w2_rmse_gain": 1.9,
+        "w2_to_w1_rmse_gain": 2.28,
+        "leakage_max_diff": 0.0
+      },
+      "forensics": {
+        "centroid_shift_arcsec": 0.0571,
+        "w1rchi2_med": 3.31,
+        "w2rchi2_med": 4.73,
+        "w1_ptp_rchi2_lt_3": 0.644,
+        "w2_ptp_rchi2_lt_3": 0.392,
+        "parity_offset_w1": -0.0518,
+        "parity_offset_w2": 0.0368,
+        "parity_r_w1": 0.7738,
+        "parity_r_w2": 0.6607,
+        "parity_pass": true,
+        "vvv_15nbr_frac_dim": 0.0,
+        "glimpse_allwise_w1_diff_mag": 0.131
+      },
+      "neowise_visits": [
+        {
+          "mjd": 56934.116,
+          "n": 15,
+          "w1": 7.332,
+          "w2": 6.437,
+          "w1_w2": 0.93,
+          "w1_mad": 0.052,
+          "w2_mad": 0.024,
+          "w1rchi2_med": 2.26,
+          "w2rchi2_med": 3.36
+        },
+        {
+          "mjd": 57113.861,
+          "n": 9,
+          "w1": 7.486,
+          "w2": 6.539,
+          "w1_w2": 0.954,
+          "w1_mad": 0.046,
+          "w2_mad": 0.022,
+          "w1rchi2_med": 1.36,
+          "w2rchi2_med": 2.06
+        },
+        {
+          "mjd": 57293.421,
+          "n": 5,
+          "w1": 7.224,
+          "w2": 6.326,
+          "w1_w2": 0.893,
+          "w1_mad": 0.04,
+          "w2_mad": 0.056,
+          "w1rchi2_med": 1.92,
+          "w2rchi2_med": 2.41
+        },
+        {
+          "mjd": 57480.766,
+          "n": 21,
+          "w1": 7.192,
+          "w2": 6.362,
+          "w1_w2": 0.839,
+          "w1_mad": 0.038,
+          "w2_mad": 0.029,
+          "w1rchi2_med": 2.46,
+          "w2rchi2_med": 3.77
+        },
+        {
+          "mjd": 57652.43,
+          "n": 10,
+          "w1": 7.1835,
+          "w2": 6.412,
+          "w1_w2": 0.783,
+          "w1_mad": 0.012,
+          "w2_mad": 0.034,
+          "w1rchi2_med": 2.3,
+          "w2rchi2_med": 3.57
+        },
+        {
+          "mjd": 57845.18,
+          "n": 11,
+          "w1": 7.368,
+          "w2": 6.483,
+          "w1_w2": 0.919,
+          "w1_mad": 0.041,
+          "w2_mad": 0.038,
+          "w1rchi2_med": 2.93,
+          "w2rchi2_med": 2.66
+        },
+        {
+          "mjd": 58012.827,
+          "n": 7,
+          "w1": 7.467,
+          "w2": 6.564,
+          "w1_w2": 0.892,
+          "w1_mad": 0.029,
+          "w2_mad": 0.029,
+          "w1rchi2_med": 2.4,
+          "w2rchi2_med": 4.65
+        },
+        {
+          "mjd": 58209.422,
+          "n": 13,
+          "w1": 7.271,
+          "w2": 6.539,
+          "w1_w2": 0.735,
+          "w1_mad": 0.027,
+          "w2_mad": 0.045,
+          "w1rchi2_med": 2.28,
+          "w2rchi2_med": 2.93
+        },
+        {
+          "mjd": 58373.352,
+          "n": 10,
+          "w1": 7.2225,
+          "w2": 6.3095,
+          "w1_w2": 0.8885,
+          "w1_mad": 0.0785,
+          "w2_mad": 0.0875,
+          "w1rchi2_med": 2.77,
+          "w2rchi2_med": 6.44
+        },
+        {
+          "mjd": 58576.445,
+          "n": 14,
+          "w1": 7.2925,
+          "w2": 6.513,
+          "w1_w2": 0.775,
+          "w1_mad": 0.0705,
+          "w2_mad": 0.0405,
+          "w1rchi2_med": 3.25,
+          "w2rchi2_med": 5.86
+        },
+        {
+          "mjd": 58740.643,
+          "n": 10,
+          "w1": 7.285,
+          "w2": 6.495,
+          "w1_w2": 0.7985,
+          "w1_mad": 0.103,
+          "w2_mad": 0.0505,
+          "w1rchi2_med": 8.96,
+          "w2rchi2_med": 7.07
+        },
+        {
+          "mjd": 58940.791,
+          "n": 11,
+          "w1": 7.029,
+          "w2": 6.283,
+          "w1_w2": 0.736,
+          "w1_mad": 0.087,
+          "w2_mad": 0.054,
+          "w1rchi2_med": 5.82,
+          "w2rchi2_med": 4.16
+        },
+        {
+          "mjd": 59104.708,
+          "n": 7,
+          "w1": 7.335,
+          "w2": 6.556,
+          "w1_w2": 0.788,
+          "w1_mad": 0.058,
+          "w2_mad": 0.025,
+          "w1rchi2_med": 13.26,
+          "w2rchi2_med": 8.35
+        },
+        {
+          "mjd": 59304.809,
+          "n": 12,
+          "w1": 6.9725,
+          "w2": 6.207,
+          "w1_w2": 0.7355,
+          "w1_mad": 0.0485,
+          "w2_mad": 0.097,
+          "w1rchi2_med": 6.29,
+          "w2rchi2_med": 18.95
+        },
+        {
+          "mjd": 59468.932,
+          "n": 8,
+          "w1": 6.8035,
+          "w2": 6.1145,
+          "w1_w2": 0.691,
+          "w1_mad": 0.1235,
+          "w2_mad": 0.0925,
+          "w1rchi2_med": 5.36,
+          "w2rchi2_med": 7.53
+        },
+        {
+          "mjd": 59671.845,
+          "n": 9,
+          "w1": 6.726,
+          "w2": 5.989,
+          "w1_w2": 0.803,
+          "w1_mad": 0.184,
+          "w2_mad": 0.068,
+          "w1rchi2_med": 4.29,
+          "w2rchi2_med": 6.45
+        },
+        {
+          "mjd": 59835.679,
+          "n": 6,
+          "w1": 6.685,
+          "w2": 6.219,
+          "w1_w2": 0.5255,
+          "w1_mad": 0.107,
+          "w2_mad": 0.0615,
+          "w1rchi2_med": 7.28,
+          "w2rchi2_med": 22.15
+        },
+        {
+          "mjd": 60036.093,
+          "n": 12,
+          "w1": 6.822,
+          "w2": 6.0295,
+          "w1_w2": 0.816,
+          "w1_mad": 0.217,
+          "w2_mad": 0.044,
+          "w1rchi2_med": 5.43,
+          "w2rchi2_med": 5.94
+        },
+        {
+          "mjd": 60200.274,
+          "n": 8,
+          "w1": 7.2945,
+          "w2": 6.526,
+          "w1_w2": 0.7515,
+          "w1_mad": 0.076,
+          "w2_mad": 0.03,
+          "w1rchi2_med": 2.7,
+          "w2rchi2_med": 3.95
+        },
+        {
+          "mjd": 60402.943,
+          "n": 14,
+          "w1": 7.4655,
+          "w2": 6.707,
+          "w1_w2": 0.764,
+          "w1_mad": 0.051,
+          "w2_mad": 0.0275,
+          "w1rchi2_med": 4.04,
+          "w2rchi2_med": 4.91
+        }
+      ]
+    },
+    "TB_00052": {
+      "cand_id": "TB_00052",
+      "name": "[GKM2010] MN39",
+      "verdict": "KEEP_AS_OPEN_LEAD",
+      "verdict_tier": "OPEN_LEAD_EDGE_PEAKED",
+      "known_host": true,
+      "ra_deg": 242.610625,
+      "dec_deg": -51.357028,
+      "l_deg": 331.39696,
+      "b_deg": 0.16837,
+      "identifiers": {
+        "twomass": "2MASS J16102654-5121253",
+        "allwise": "WISEA J161026.54-512125.3",
+        "gaia_dr4": null,
+        "simbad": "[GKM2010] MN39"
+      },
+      "host_classification": "Candidate LBV inside 25\"-35\" round MIPSGAL circumstellar shell MGE 331.3971+00.1685 / MN39 (F24 = 1.00 Jy; Mizuno+2010; Gvaramadze+2010; heavily obscured A_V~56; no published MK spectrum yet)",
+      "neowise_n_raw_frames": 303,
+      "neowise_visit_summary": {
+        "n_visits": 21,
+        "w1_peak_mag": 7.696,
+        "w1_faint_mag": 9.225,
+        "w1_quiescent_med_mag": 9.1725,
+        "w1_ptp_mag": 1.529,
+        "w2_peak_mag": 5.475,
+        "w2_faint_mag": 7.443,
+        "w2_quiescent_med_mag": 7.3565,
+        "w2_ptp_mag": 1.968,
+        "w1_w2_min_mag": 1.7785,
+        "w1_w2_max_mag": 2.2505,
+        "w1_w2_ptp_mag": 0.472,
+        "peak_mjd": 56720.564,
+        "peak_year": 2014.17
+      },
+      "archival_epochs": {
+        "twomass_1999": {
+          "J": 17.65,
+          "H": 15.361,
+          "Ks": 11.256
+        },
+        "glimpse_2004_2006": {
+          "I1_3p6": 7.017,
+          "I2_4p5": 6.005,
+          "I3_5p8": 5.351,
+          "I4_8p0": 5.295
+        },
+        "allwise_2010": {
+          "W1": 8.183,
+          "W2": 6.312,
+          "W3": 6.166,
+          "W4": 3.064,
+          "W1_W2": 1.871
+        },
+        "virac_2010_2015": {
+          "H": 15.578,
+          "Ks": 10.56,
+          "note": "-0.70 mag brighter in Ks than 2MASS 1999 during 2010-2015 peak window"
+        }
+      },
+      "m3_model_fit": {
+        "delta_bic": 17.75,
+        "best_rival": "M2",
+        "bics": {
+          "M0": 18.09,
+          "M1": 26.5,
+          "M2": 12.58,
+          "M3": -5.16,
+          "M4": 24.11
+        },
+        "event_mode": "outburst",
+        "t_peak_mjd": 56720.56,
+        "tau_rise_d": 1200.0,
+        "tau_decay_d": 725.14,
+        "fwhm_d": 2466.6,
+        "baselines": {
+          "W1": 9.2237,
+          "W2": 7.4678
+        },
+        "amplitudes": {
+          "W1": -1.5101,
+          "W2": -1.9855
+        }
+      },
+      "crossband_holdout": {
+        "w1_to_w2_dbic_vs_best_rival": 22.88,
+        "w2_to_w1_dbic_vs_best_rival": 30.25,
+        "w1_to_w2_rmse_gain": 3.35,
+        "w2_to_w1_rmse_gain": 3.74,
+        "leakage_max_diff": 0.0
+      },
+      "forensics": {
+        "centroid_shift_arcsec": 0.0465,
+        "w1rchi2_med": 2.01,
+        "w2rchi2_med": 3.24,
+        "w1_ptp_rchi2_lt_3": 1.383,
+        "w2_ptp_rchi2_lt_3": 1.453,
+        "parity_offset_w1": -0.0079,
+        "parity_offset_w2": -0.0088,
+        "parity_r_w1": 0.9694,
+        "parity_r_w2": 0.9702,
+        "parity_pass": true,
+        "vvv_15nbr_frac_dim": 0.0,
+        "glimpse_allwise_w1_diff_mag": 1.166
+      },
+      "neowise_visits": [
+        {
+          "mjd": 56720.564,
+          "n": 7,
+          "w1": 7.696,
+          "w2": 5.475,
+          "w1_w2": 2.184,
+          "w1_mad": 0.036,
+          "w2_mad": 0.069,
+          "w1rchi2_med": 7.72,
+          "w2rchi2_med": 6.86
+        },
+        {
+          "mjd": 56899.511,
+          "n": 13,
+          "w1": 7.843,
+          "w2": 5.709,
+          "w1_w2": 2.186,
+          "w1_mad": 0.02,
+          "w2_mad": 0.122,
+          "w1rchi2_med": 2.46,
+          "w2rchi2_med": 7.49
+        },
+        {
+          "mjd": 57082.646,
+          "n": 6,
+          "w1": 8.0655,
+          "w2": 5.9195,
+          "w1_w2": 2.138,
+          "w1_mad": 0.009,
+          "w2_mad": 0.0365,
+          "w1rchi2_med": 3.24,
+          "w2rchi2_med": 4.44
+        },
+        {
+          "mjd": 57261.303,
+          "n": 10,
+          "w1": 7.865,
+          "w2": 5.6045,
+          "w1_w2": 2.2505,
+          "w1_mad": 0.014,
+          "w2_mad": 0.0475,
+          "w1rchi2_med": 4.02,
+          "w2rchi2_med": 10.97
+        },
+        {
+          "mjd": 57449.644,
+          "n": 10,
+          "w1": 7.8555,
+          "w2": 5.601,
+          "w1_w2": 2.242,
+          "w1_mad": 0.024,
+          "w2_mad": 0.068,
+          "w1rchi2_med": 3.46,
+          "w2rchi2_med": 3.45
+        },
+        {
+          "mjd": 57620.287,
+          "n": 12,
+          "w1": 8.2895,
+          "w2": 6.201,
+          "w1_w2": 2.1025,
+          "w1_mad": 0.0105,
+          "w2_mad": 0.0415,
+          "w1rchi2_med": 2.63,
+          "w2rchi2_med": 4.81
+        },
+        {
+          "mjd": 57813.888,
+          "n": 7,
+          "w1": 8.346,
+          "w2": 6.359,
+          "w1_w2": 1.982,
+          "w1_mad": 0.014,
+          "w2_mad": 0.018,
+          "w1rchi2_med": 2.24,
+          "w2rchi2_med": 2.96
+        },
+        {
+          "mjd": 57980.706,
+          "n": 14,
+          "w1": 8.4205,
+          "w2": 6.546,
+          "w1_w2": 1.8675,
+          "w1_mad": 0.013,
+          "w2_mad": 0.0365,
+          "w1rchi2_med": 2.91,
+          "w2rchi2_med": 9.82
+        },
+        {
+          "mjd": 58178.049,
+          "n": 8,
+          "w1": 8.685,
+          "w2": 6.8385,
+          "w1_w2": 1.8525,
+          "w1_mad": 0.011,
+          "w2_mad": 0.024,
+          "w1rchi2_med": 1.43,
+          "w2rchi2_med": 2.8
+        },
+        {
+          "mjd": 58341.18,
+          "n": 9,
+          "w1": 8.854,
+          "w2": 7.036,
+          "w1_w2": 1.824,
+          "w1_mad": 0.01,
+          "w2_mad": 0.008,
+          "w1rchi2_med": 1.63,
+          "w2rchi2_med": 3.29
+        },
+        {
+          "mjd": 58545.117,
+          "n": 7,
+          "w1": 9.015,
+          "w2": 7.209,
+          "w1_w2": 1.809,
+          "w1_mad": 0.007,
+          "w2_mad": 0.013,
+          "w1rchi2_med": 1.41,
+          "w2rchi2_med": 2.87
+        },
+        {
+          "mjd": 58708.319,
+          "n": 8,
+          "w1": 9.1905,
+          "w2": 7.359,
+          "w1_w2": 1.827,
+          "w1_mad": 0.018,
+          "w2_mad": 0.008,
+          "w1rchi2_med": 1.43,
+          "w2rchi2_med": 2.14
+        },
+        {
+          "mjd": 58909.342,
+          "n": 9,
+          "w1": 9.194,
+          "w2": 7.377,
+          "w1_w2": 1.819,
+          "w1_mad": 0.014,
+          "w2_mad": 0.013,
+          "w1rchi2_med": 1.72,
+          "w2rchi2_med": 2.02
+        },
+        {
+          "mjd": 59072.459,
+          "n": 6,
+          "w1": 9.225,
+          "w2": 7.443,
+          "w1_w2": 1.7785,
+          "w1_mad": 0.0125,
+          "w2_mad": 0.008,
+          "w1rchi2_med": 2.09,
+          "w2rchi2_med": 2.52
+        },
+        {
+          "mjd": 59273.701,
+          "n": 9,
+          "w1": 9.155,
+          "w2": 7.338,
+          "w1_w2": 1.807,
+          "w1_mad": 0.018,
+          "w2_mad": 0.014,
+          "w1rchi2_med": 1.32,
+          "w2rchi2_med": 2.64
+        },
+        {
+          "mjd": 59436.573,
+          "n": 10,
+          "w1": 9.0955,
+          "w2": 7.297,
+          "w1_w2": 1.797,
+          "w1_mad": 0.0175,
+          "w2_mad": 0.013,
+          "w1rchi2_med": 1.98,
+          "w2rchi2_med": 2.65
+        },
+        {
+          "mjd": 59640.542,
+          "n": 8,
+          "w1": 8.8945,
+          "w2": 7.0855,
+          "w1_w2": 1.819,
+          "w1_mad": 0.014,
+          "w2_mad": 0.0125,
+          "w1rchi2_med": 1.72,
+          "w2rchi2_med": 2.57
+        },
+        {
+          "mjd": 59803.616,
+          "n": 13,
+          "w1": 9.027,
+          "w2": 7.214,
+          "w1_w2": 1.806,
+          "w1_mad": 0.017,
+          "w2_mad": 0.013,
+          "w1rchi2_med": 1.94,
+          "w2rchi2_med": 2.5
+        },
+        {
+          "mjd": 60004.924,
+          "n": 7,
+          "w1": 9.215,
+          "w2": 7.424,
+          "w1_w2": 1.791,
+          "w1_mad": 0.02,
+          "w2_mad": 0.009,
+          "w1rchi2_med": 1.59,
+          "w2rchi2_med": 2.75
+        },
+        {
+          "mjd": 60167.675,
+          "n": 10,
+          "w1": 9.197,
+          "w2": 7.4035,
+          "w1_w2": 1.8,
+          "w1_mad": 0.008,
+          "w2_mad": 0.0165,
+          "w1rchi2_med": 2.56,
+          "w2rchi2_med": 5.31
+        },
+        {
+          "mjd": 60368.917,
+          "n": 6,
+          "w1": 9.1725,
+          "w2": 7.3565,
+          "w1_w2": 1.806,
+          "w1_mad": 0.0105,
+          "w2_mad": 0.005,
+          "w1rchi2_med": 2.44,
+          "w2rchi2_med": 2.79
+        }
+      ]
+    },
+    "TB_00060": {
+      "cand_id": "TB_00060",
+      "name": "[GKM2010] MN47",
+      "verdict": "KEEP_AS_OPEN_LEAD",
+      "verdict_tier": "OPEN_LEAD_EDGE_PEAKED",
+      "known_host": true,
+      "ra_deg": 251.572292,
+      "dec_deg": -45.146639,
+      "l_deg": 339.99755,
+      "b_deg": 0.15647,
+      "identifiers": {
+        "twomass": "2MASS J16461734-4508478",
+        "allwise": "WISEA J164617.35-450847.8",
+        "gaia_dr4": "5943244597387923456",
+        "simbad": "[GKM2010] MN47"
+      },
+      "host_classification": "Candidate LBV inside 24\"-45\" elliptical MIPSGAL circumstellar shell MGE 339.9975+00.1564 / MN47 (F24 = 2.00 Jy; Mizuno+2010; Gvaramadze+2010; A_V~26; no published MK spectrum yet)",
+      "neowise_n_raw_frames": 307,
+      "neowise_visit_summary": {
+        "n_visits": 21,
+        "w1_peak_mag": 7.2975,
+        "w1_faint_mag": 8.817,
+        "w1_quiescent_med_mag": 8.7165,
+        "w1_ptp_mag": 1.5195,
+        "w2_peak_mag": 6.4245,
+        "w2_faint_mag": 7.858,
+        "w2_quiescent_med_mag": 7.7205,
+        "w2_ptp_mag": 1.4335,
+        "w1_w2_min_mag": 0.88,
+        "w1_w2_max_mag": 1.082,
+        "w1_w2_ptp_mag": 0.202,
+        "peak_mjd": 56725.107,
+        "peak_year": 2014.18
+      },
+      "archival_epochs": {
+        "twomass_1999": {
+          "J": 15.38,
+          "H": 11.867,
+          "Ks": 9.847
+        },
+        "glimpse_2004_2006": {
+          "I1_3p6": 8.091,
+          "I2_4p5": 7.562,
+          "I3_5p8": 7.252,
+          "I4_8p0": 7.148
+        },
+        "allwise_2010": {
+          "W1": 7.9,
+          "W2": 6.985,
+          "W3": 6.348,
+          "W4": 1.88
+        },
+        "virac_2010_2015": {
+          "J": 14.668,
+          "Ks": 8.778,
+          "note": "-0.71 mag brighter in J (unsaturated) and -1.07 mag in Ks vs 2MASS 1999 (Ks=8.78 near VVV saturation, J=14.67 completely unsaturated)"
+        }
+      },
+      "m3_model_fit": {
+        "delta_bic": 5.73,
+        "best_rival": "M1",
+        "bics": {
+          "M0": -21.57,
+          "M1": -27.23,
+          "M2": 6.64,
+          "M3": -32.96,
+          "M4": -11.11
+        },
+        "event_mode": "outburst",
+        "t_peak_mjd": 56756.33,
+        "tau_rise_d": 17.74,
+        "tau_decay_d": 302.92,
+        "fwhm_d": 279.3,
+        "baselines": {
+          "W1": 8.6581,
+          "W2": 7.68
+        },
+        "amplitudes": {
+          "W1": -1.5812,
+          "W2": -1.4798
+        }
+      },
+      "crossband_holdout": {
+        "w1_to_w2_dbic_vs_best_rival": 32.39,
+        "w2_to_w1_dbic_vs_best_rival": 39.33,
+        "w1_to_w2_rmse_gain": 3.11,
+        "w2_to_w1_rmse_gain": 3.13,
+        "leakage_max_diff": 0.0
+      },
+      "forensics": {
+        "centroid_shift_arcsec": 0.0715,
+        "w1rchi2_med": 2.58,
+        "w2rchi2_med": 2.4,
+        "w1_ptp_rchi2_lt_3": 1.196,
+        "w2_ptp_rchi2_lt_3": 1.064,
+        "parity_offset_w1": 0.003,
+        "parity_offset_w2": 0.0236,
+        "parity_r_w1": 0.9563,
+        "parity_r_w2": 0.9303,
+        "parity_pass": true,
+        "vvv_15nbr_frac_dim": 0.0,
+        "glimpse_allwise_w1_diff_mag": 0.191
+      },
+      "neowise_visits": [
+        {
+          "mjd": 56725.107,
+          "n": 6,
+          "w1": 7.2975,
+          "w2": 6.4245,
+          "w1_w2": 0.8965,
+          "w1_mad": 0.055,
+          "w2_mad": 0.0505,
+          "w1rchi2_med": 4.86,
+          "w2rchi2_med": 7.8
+        },
+        {
+          "mjd": 56907.406,
+          "n": 11,
+          "w1": 7.591,
+          "w2": 6.71,
+          "w1_w2": 0.88,
+          "w1_mad": 0.059,
+          "w2_mad": 0.009,
+          "w1rchi2_med": 3.31,
+          "w2rchi2_med": 3.05
+        },
+        {
+          "mjd": 57087.341,
+          "n": 12,
+          "w1": 8.241,
+          "w2": 7.315,
+          "w1_w2": 0.931,
+          "w1_mad": 0.01,
+          "w2_mad": 0.011,
+          "w1rchi2_med": 2.16,
+          "w2rchi2_med": 2.22
+        },
+        {
+          "mjd": 57266.389,
+          "n": 9,
+          "w1": 8.208,
+          "w2": 7.232,
+          "w1_w2": 0.975,
+          "w1_mad": 0.009,
+          "w2_mad": 0.009,
+          "w1rchi2_med": 1.22,
+          "w2rchi2_med": 2.16
+        },
+        {
+          "mjd": 57454.493,
+          "n": 9,
+          "w1": 8.414,
+          "w2": 7.348,
+          "w1_w2": 1.058,
+          "w1_mad": 0.014,
+          "w2_mad": 0.01,
+          "w1rchi2_med": 2.37,
+          "w2rchi2_med": 2.37
+        },
+        {
+          "mjd": 57625.268,
+          "n": 9,
+          "w1": 8.615,
+          "w2": 7.542,
+          "w1_w2": 1.082,
+          "w1_mad": 0.01,
+          "w2_mad": 0.011,
+          "w1rchi2_med": 2.13,
+          "w2rchi2_med": 1.86
+        },
+        {
+          "mjd": 57818.765,
+          "n": 10,
+          "w1": 8.7165,
+          "w2": 7.662,
+          "w1_w2": 1.034,
+          "w1_mad": 0.009,
+          "w2_mad": 0.009,
+          "w1rchi2_med": 2.35,
+          "w2rchi2_med": 2.29
+        },
+        {
+          "mjd": 57985.552,
+          "n": 8,
+          "w1": 8.727,
+          "w2": 7.7205,
+          "w1_w2": 1.0055,
+          "w1_mad": 0.0065,
+          "w2_mad": 0.0215,
+          "w1rchi2_med": 2.38,
+          "w2rchi2_med": 2.32
+        },
+        {
+          "mjd": 58182.662,
+          "n": 13,
+          "w1": 8.781,
+          "w2": 7.813,
+          "w1_w2": 0.968,
+          "w1_mad": 0.023,
+          "w2_mad": 0.018,
+          "w1rchi2_med": 3.79,
+          "w2rchi2_med": 2.24
+        },
+        {
+          "mjd": 58346.09,
+          "n": 9,
+          "w1": 8.817,
+          "w2": 7.858,
+          "w1_w2": 0.95,
+          "w1_mad": 0.009,
+          "w2_mad": 0.011,
+          "w1rchi2_med": 3.06,
+          "w2rchi2_med": 3.12
+        },
+        {
+          "mjd": 58549.826,
+          "n": 8,
+          "w1": 8.709,
+          "w2": 7.773,
+          "w1_w2": 0.926,
+          "w1_mad": 0.0125,
+          "w2_mad": 0.021,
+          "w1rchi2_med": 2.53,
+          "w2rchi2_med": 1.96
+        },
+        {
+          "mjd": 58713.39,
+          "n": 7,
+          "w1": 8.765,
+          "w2": 7.774,
+          "w1_w2": 0.982,
+          "w1_mad": 0.028,
+          "w2_mad": 0.01,
+          "w1rchi2_med": 2.75,
+          "w2rchi2_med": 2.93
+        },
+        {
+          "mjd": 58914.05,
+          "n": 9,
+          "w1": 8.657,
+          "w2": 7.719,
+          "w1_w2": 0.935,
+          "w1_mad": 0.021,
+          "w2_mad": 0.007,
+          "w1rchi2_med": 2.59,
+          "w2rchi2_med": 2.38
+        },
+        {
+          "mjd": 59077.431,
+          "n": 7,
+          "w1": 8.562,
+          "w2": 7.626,
+          "w1_w2": 0.957,
+          "w1_mad": 0.015,
+          "w2_mad": 0.015,
+          "w1rchi2_med": 1.72,
+          "w2rchi2_med": 1.5
+        },
+        {
+          "mjd": 59280.696,
+          "n": 23,
+          "w1": 8.68,
+          "w2": 7.718,
+          "w1_w2": 0.96,
+          "w1_mad": 0.016,
+          "w2_mad": 0.017,
+          "w1rchi2_med": 2.36,
+          "w2rchi2_med": 2.17
+        },
+        {
+          "mjd": 59441.705,
+          "n": 17,
+          "w1": 8.738,
+          "w2": 7.785,
+          "w1_w2": 0.958,
+          "w1_mad": 0.022,
+          "w2_mad": 0.012,
+          "w1rchi2_med": 4.6,
+          "w2rchi2_med": 3.46
+        },
+        {
+          "mjd": 59645.276,
+          "n": 11,
+          "w1": 8.65,
+          "w2": 7.678,
+          "w1_w2": 0.971,
+          "w1_mad": 0.014,
+          "w2_mad": 0.019,
+          "w1rchi2_med": 2.55,
+          "w2rchi2_med": 2.2
+        },
+        {
+          "mjd": 59808.574,
+          "n": 11,
+          "w1": 8.478,
+          "w2": 7.525,
+          "w1_w2": 0.947,
+          "w1_mad": 0.008,
+          "w2_mad": 0.013,
+          "w1rchi2_med": 1.78,
+          "w2rchi2_med": 1.95
+        },
+        {
+          "mjd": 60009.606,
+          "n": 11,
+          "w1": 8.512,
+          "w2": 7.58,
+          "w1_w2": 0.929,
+          "w1_mad": 0.014,
+          "w2_mad": 0.014,
+          "w1rchi2_med": 4.13,
+          "w2rchi2_med": 2.58
+        },
+        {
+          "mjd": 60172.569,
+          "n": 8,
+          "w1": 8.56,
+          "w2": 7.5795,
+          "w1_w2": 0.9805,
+          "w1_mad": 0.016,
+          "w2_mad": 0.0115,
+          "w1rchi2_med": 2.67,
+          "w2rchi2_med": 2.38
+        },
+        {
+          "mjd": 60376.673,
+          "n": 8,
+          "w1": 8.468,
+          "w2": 7.5205,
+          "w1_w2": 0.9385,
+          "w1_mad": 0.018,
+          "w2_mad": 0.012,
+          "w1rchi2_med": 1.93,
+          "w2rchi2_med": 2.31
+        }
+      ]
+    },
+    "TA_VIRAC2_13558742002368": {
+      "cand_id": "TA_VIRAC2_13558742002368",
+      "name": "2MASS J17452590-2915489",
+      "verdict": "REJECT",
+      "verdict_tier": "REJECTED_FORENSIC_VETO",
+      "known_host": false,
+      "ra_deg": 266.357928,
+      "dec_deg": -29.263632,
+      "l_deg": 359.6991,
+      "b_deg": -0.13557,
+      "identifiers": {
+        "twomass": "2MASS J17452590-2915489",
+        "allwise": "J174525.91-291549.1",
+        "gaia_dr4": null,
+        "simbad": null
+      },
+      "host_classification": "Uncataloged Galactic-Centre Nuclear Disc red giant / probable AGB or OH-IR / 'old smoker'-like dusty giant (VIRAC2 PM = -3.26 +/- 0.63, -5.13 +/- 0.69 mas/yr matches Sgr A* at d=8.2 kpc; NO massive-star spectrum or shell).",
+      "neowise_n_raw_frames": 238,
+      "neowise_visit_summary": {
+        "n_visits": 16,
+        "w1_peak_mag": 10.341,
+        "w1_faint_mag": 11.585,
+        "w1_quiescent_med_mag": 11.24,
+        "w1_ptp_mag": 1.244,
+        "w2_peak_mag": 8.0055,
+        "w2_faint_mag": 8.389,
+        "w2_quiescent_med_mag": 8.3377,
+        "w2_ptp_mag": 0.3835,
+        "w1_w2_min_mag": 2.177,
+        "w1_w2_max_mag": 3.329,
+        "w1_w2_ptp_mag": 1.152,
+        "peak_mjd": 58926.866,
+        "peak_year": 2020.21
+      },
+      "archival_epochs": {
+        "twomass_1999": {
+          "J": 17.353,
+          "H": 14.979,
+          "Ks": 10.855
+        },
+        "glimpse_2004_2006": {
+          "I1_3p6": 9.015,
+          "I2_4p5": 7.933,
+          "I3_5p8": 7.342,
+          "I4_8p0": 7.71
+        },
+        "allwise_2010": {
+          "W1": 10.778,
+          "W2": 8.282,
+          "W3": 9.024,
+          "W4": 7.667
+        },
+        "virac_2010_2015": null
+      },
+      "m3_model_fit": {
+        "delta_bic": 19.36,
+        "best_rival": "M4",
+        "bics": {
+          "M0": 36.75,
+          "M1": 21.51,
+          "M2": 20.28,
+          "M3": 0.15,
+          "M4": 19.51
+        },
+        "event_mode": "outburst",
+        "t_peak_mjd": 59290.83,
+        "tau_rise_d": 383.66,
+        "tau_decay_d": 250.01,
+        "fwhm_d": 818.3,
+        "baselines": {
+          "Ks": 10.9868,
+          "W1": 11.1752,
+          "W2": 8.3317
+        },
+        "amplitudes": {
+          "Ks": -2.1888,
+          "W1": -0.9491,
+          "W2": -0.2762
+        }
+      },
+      "crossband_holdout": {
+        "w1_to_w2_dbic_vs_best_rival": 39.89,
+        "w2_to_w1_dbic_vs_best_rival": 15.47,
+        "w1_to_w2_rmse_gain": 1.97,
+        "w2_to_w1_rmse_gain": 1.65,
+        "leakage_max_diff": 0.0
+      },
+      "forensics": {
+        "centroid_shift_arcsec": 0.0763,
+        "w1rchi2_med": 1.23,
+        "w2rchi2_med": 1.85,
+        "w1_ptp_rchi2_lt_3": 1.294,
+        "w2_ptp_rchi2_lt_3": null,
+        "parity_offset_w1": 0.1197,
+        "parity_offset_w2": -0.0072,
+        "parity_r_w1": 0.7187,
+        "parity_r_w2": 0.8951,
+        "parity_pass": false,
+        "vvv_15nbr_frac_dim": 0.4,
+        "glimpse_allwise_w1_diff_mag": 1.763
+      },
+      "neowise_visits": [
+        {
+          "mjd": 56735.014,
+          "n": 6,
+          "w1": 11.257,
+          "w2": 8.384,
+          "w1_w2": 2.8925,
+          "w1_mad": 0.166,
+          "w2_mad": 0.009
+        },
+        {
+          "mjd": 56917.341,
+          "n": 6,
+          "w1": 11.0395,
+          "w2": 8.3295,
+          "w1_w2": 2.727,
+          "w1_mad": 0.49,
+          "w2_mad": 0.0155
+        },
+        {
+          "mjd": 57099.848,
+          "n": 6,
+          "w1": 10.913,
+          "w2": 8.2875,
+          "w1_w2": 2.624,
+          "w1_mad": 0.251,
+          "w2_mad": 0.016
+        },
+        {
+          "mjd": 57463.993,
+          "n": 7,
+          "w1": 11.255,
+          "w2": 8.289,
+          "w1_w2": 2.959,
+          "w1_mad": 0.358,
+          "w2_mad": 0.007
+        },
+        {
+          "mjd": 57635.36,
+          "n": 6,
+          "w1": 10.7985,
+          "w2": 8.2855,
+          "w1_w2": 2.513,
+          "w1_mad": 0.1985,
+          "w2_mad": 0.014
+        },
+        {
+          "mjd": 57828.618,
+          "n": 3,
+          "w1": 11.585,
+          "w2": 8.309,
+          "w1_w2": 3.329,
+          "w1_mad": 0.122,
+          "w2_mad": 0.019
+        },
+        {
+          "mjd": 58359.573,
+          "n": 3,
+          "w1": 11.265,
+          "w2": 8.389,
+          "w1_w2": 2.876,
+          "w1_mad": 0.396,
+          "w2_mad": 0.024
+        },
+        {
+          "mjd": 58559.767,
+          "n": 5,
+          "w1": 11.14,
+          "w2": 8.298,
+          "w1_w2": 2.835,
+          "w1_mad": 0.084,
+          "w2_mad": 0.03
+        },
+        {
+          "mjd": 58723.337,
+          "n": 4,
+          "w1": 10.838,
+          "w2": 8.226,
+          "w1_w2": 2.612,
+          "w1_mad": 0.1025,
+          "w2_mad": 0.012
+        },
+        {
+          "mjd": 58926.866,
+          "n": 5,
+          "w1": 10.341,
+          "w2": 8.164,
+          "w1_w2": 2.177,
+          "w1_mad": 0.117,
+          "w2_mad": 0.014
+        },
+        {
+          "mjd": 59290.989,
+          "n": 4,
+          "w1": 10.388,
+          "w2": 8.0055,
+          "w1_w2": 2.378,
+          "w1_mad": 0.1955,
+          "w2_mad": 0.0415
+        },
+        {
+          "mjd": 59454.582,
+          "n": 5,
+          "w1": 10.38,
+          "w2": 8.131,
+          "w1_w2": 2.241,
+          "w1_mad": 0.082,
+          "w2_mad": 0.046
+        },
+        {
+          "mjd": 59655.002,
+          "n": 8,
+          "w1": 10.564,
+          "w2": 8.164,
+          "w1_w2": 2.385,
+          "w1_mad": 0.228,
+          "w2_mad": 0.018
+        },
+        {
+          "mjd": 60022.089,
+          "n": 5,
+          "w1": 11.225,
+          "w2": 8.346,
+          "w1_w2": 2.879,
+          "w1_mad": 0.148,
+          "w2_mad": 0.022
+        },
+        {
+          "mjd": 60185.726,
+          "n": 5,
+          "w1": 10.871,
+          "w2": 8.371,
+          "w1_w2": 2.48,
+          "w1_mad": 0.124,
+          "w2_mad": 0.035
+        },
+        {
+          "mjd": 60386.098,
+          "n": 9,
+          "w1": 10.704,
+          "w2": 8.231,
+          "w1_w2": 2.48,
+          "w1_mad": 0.293,
+          "w2_mad": 0.017
+        }
+      ],
+      "vvv_ks_60d_bins": [
+        {
+          "mjd": 55423.146,
+          "n": 2,
+          "ks": 11.0479,
+          "ks_err": 0.0427
+        },
+        {
+          "mjd": 55806.15,
+          "n": 11,
+          "ks": 11.0708,
+          "ks_err": 0.1341
+        },
+        {
+          "mjd": 55849.025,
+          "n": 3,
+          "ks": 10.8874,
+          "ks_err": 0.0806
+        },
+        {
+          "mjd": 56035.8,
+          "n": 18,
+          "ks": 11.1544,
+          "ks_err": 0.2381
+        },
+        {
+          "mjd": 56126.993,
+          "n": 33,
+          "ks": 11.0266,
+          "ks_err": 0.0461
+        },
+        {
+          "mjd": 56168.148,
+          "n": 13,
+          "ks": 11.0685,
+          "ks_err": 0.083
+        },
+        {
+          "mjd": 56213.027,
+          "n": 2,
+          "ks": 10.9217,
+          "ks_err": 0.0482
+        },
+        {
+          "mjd": 56375.891,
+          "n": 8,
+          "ks": 11.1053,
+          "ks_err": 0.1873
+        },
+        {
+          "mjd": 56479.184,
+          "n": 25,
+          "ks": 10.8756,
+          "ks_err": 0.0549
+        },
+        {
+          "mjd": 56573.023,
+          "n": 9,
+          "ks": 10.8978,
+          "ks_err": 0.0407
+        },
+        {
+          "mjd": 56833.071,
+          "n": 21,
+          "ks": 10.8466,
+          "ks_err": 0.0424
+        },
+        {
+          "mjd": 56893.036,
+          "n": 4,
+          "ks": 11.0292,
+          "ks_err": 0.1362
+        },
+        {
+          "mjd": 56937.023,
+          "n": 1,
+          "ks": 10.8679,
+          "ks_err": 0.0346
+        },
+        {
+          "mjd": 57172.122,
+          "n": 12,
+          "ks": 10.9471,
+          "ks_err": 0.0635
+        },
+        {
+          "mjd": 57245.061,
+          "n": 9,
+          "ks": 10.9435,
+          "ks_err": 0.14
+        },
+        {
+          "mjd": 57589.162,
+          "n": 2,
+          "ks": 11.8015,
+          "ks_err": 0.3343
+        },
+        {
+          "mjd": 57931.141,
+          "n": 4,
+          "ks": 10.9722,
+          "ks_err": 0.1676
+        },
+        {
+          "mjd": 58264.102,
+          "n": 6,
+          "ks": 10.6044,
+          "ks_err": 0.0575
+        },
+        {
+          "mjd": 58355.053,
+          "n": 13,
+          "ks": 10.733,
+          "ks_err": 0.1028
+        }
+      ],
+      "vvv_yearly_medians": {
+        "2010": {
+          "n": 2,
+          "ks_med": 11.048,
+          "ks_mad": 0.038
+        },
+        "2011": {
+          "n": 14,
+          "ks_med": 11.055,
+          "ks_mad": 0.205
+        },
+        "2012": {
+          "n": 66,
+          "ks_med": 11.043,
+          "ks_mad": 0.098
+        },
+        "2013": {
+          "n": 42,
+          "ks_med": 10.896,
+          "ks_mad": 0.104
+        },
+        "2014": {
+          "n": 26,
+          "ks_med": 10.851,
+          "ks_mad": 0.073
+        },
+        "2015": {
+          "n": 21,
+          "ks_med": 10.944,
+          "ks_mad": 0.1
+        },
+        "2016": {
+          "n": 2,
+          "ks_med": 11.802,
+          "ks_mad": 0.05
+        },
+        "2017": {
+          "n": 4,
+          "ks_med": 10.972,
+          "ks_mad": 0.248
+        },
+        "2018": {
+          "n": 19,
+          "ks_med": 10.697,
+          "ks_mad": 0.134
+        }
+      }
+    }
+  }
+}

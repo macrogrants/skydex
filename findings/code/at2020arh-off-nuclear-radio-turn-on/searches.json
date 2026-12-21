@@ -1,0 +1,53 @@
+{
+  "target": "AT 2020arh / ZTF20aahirup",
+  "date": "2026-12-18",
+  "positive_controls": [
+    {
+      "service": "ALeRCE / TNS / NED",
+      "control": "AT 2020arh / ZTF20aahirup",
+      "result": "Recovered 10 positive ZTF alerts, TNS 2020TNSTR.243, WISEA J235857.45+181257.4"
+    },
+    {
+      "service": "Blank-sky ASKAP RACS_0011+18",
+      "control": "200 off-source positions",
+      "result": "0/200 at |delta_sigma|>=5 (max 2.89), 0/200 late SNR>=5 (max 3.01)"
+    }
+  ],
+  "queries": [
+    {
+      "service": "NASA ADS (prior prep record)",
+      "radius_arcsec": null,
+      "result": "Only 2020TNSTR.243....1F (TNS discovery report) plus 2 coincidental numeric hits; zero radio papers"
+    },
+    {
+      "service": "arXiv API (live 2026-12-18) + web search",
+      "radius_arcsec": null,
+      "result": "0 hits across AT 2020arh, ZTF20aahirup, SDSS J235857.46+181257.5, 235857+1812, J2358+1812"
+    },
+    {
+      "service": "NED live conesearch",
+      "radius_arcsec": 60,
+      "result": "6 objects; nearest WISEA J235857.45+181257.4 (UvS, 2.11 arcsec); zero radio sources"
+    },
+    {
+      "service": "SIMBAD CfA mirror (live 2026-12-18)",
+      "radius_arcsec": 60,
+      "result": "GAP: timed out on both sim-tap/sync and sim-coo (including M87 control); prior IDIA SIMBAD 15 arcsec check returned 0 objects"
+    },
+    {
+      "service": "VizieR IDIA (NVSS, FIRST, RACS-DR1, AllWISE, 2MASS, Gaia DR3)",
+      "radius_arcsec": 90,
+      "result": "0 NVSS (90 arcsec), 0 FIRST (60 arcsec), 0 RACS-DR1 (60 arcsec), 0 Gaia DR3 (6 arcsec); AllWISE J235857.45+181257.4 (2.11 arcsec, W1-W2=-0.199)"
+    },
+    {
+      "service": "SDSS DR18 & Legacy DR10 TAP",
+      "radius_arcsec": 12,
+      "result": "Host SDSS J235857.46+181257.5 (z_phot=0.0598+-0.0205) = DR10 3598p182-81 (z_phot=0.0582, 68% 0.0479-0.0717); secondary DR10 EXP clump 3598p182-57 at 2.78 arcsec W (z_phot=0.179)"
+    },
+    {
+      "service": "Skydex internal corpus (live check_finding.py + prior open-PR audit)",
+      "radius_arcsec": 60,
+      "result": "0 matches across published entries and open PRs"
+    }
+  ]
+}

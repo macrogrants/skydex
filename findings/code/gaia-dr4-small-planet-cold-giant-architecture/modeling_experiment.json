@@ -1,0 +1,198 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "gaia_dr4_epoch_astrometry_6491962300492857472",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_epoch_astrometry_5578799133210115328",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_epoch_astrometry_2599975224481836672",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_epoch_astrometry_2052368955838887808",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_epoch_astrometry_1061028965618200704",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_epoch_astrometry_2107563271311787136",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_epoch_astrometry_2130443730330509312",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_epoch_astrometry_5044287532642519680",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 70.83816952006721,
+      "label": "Gaia DR4 FoV1 -> FoV2",
+      "rivals": {
+        "H0_single_star_5p": 54.87904509628254,
+        "H3_scan_angle_harmonic_fov": 51.86924460671622,
+        "H4_student_t_outlier_jitter": 55.06678091794163
+      }
+    },
+    "lower_is_better": false,
+    "metric": "held_out_1d_al_log_likelihood",
+    "physical_signature": {
+      "min_required": 0.9,
+      "name": "fov1_fov2_acceleration_vector_cosine",
+      "value": 0.998
+    },
+    "reverse": {
+      "hypothesis_score": 71.43345090486706,
+      "label": "Gaia DR4 FoV2 -> FoV1",
+      "rivals": {
+        "H0_single_star_5p": 59.569932279782584,
+        "H3_scan_angle_harmonic_fov": 57.78754771672559,
+        "H4_student_t_outlier_jitter": 59.65568320109599
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "s33d-se-cj-astrometry-blind-v1",
+    "frozen_before_unblinding": true,
+    "negative_false_positives": 0,
+    "negative_total": 22,
+    "positive_total": 22,
+    "positive_wins": 21,
+    "predictions_sha256": "6adfd8622881841d8af1da4b35b2d57ba01f8929dcc262a133657b536a65664f",
+    "roc_auc": 1.0
+  },
+  "candidate_id": "L-168-9-and-6-SE-CJ-companions",
+  "detectability": {
+    "injections_recovered": 21,
+    "injections_total": 22,
+    "null_channels": [
+      {
+        "channel": "gaia_dr4_rvs_sb2_stellar_binary",
+        "detected": false,
+        "separation_sigma": 5.0
+      },
+      {
+        "channel": "cmd_luminous_twin_excess_H2",
+        "detected": false,
+        "separation_sigma": 3.0
+      }
+    ]
+  },
+  "domain": "gaia_dr4_exoplanet_astrometry",
+  "experiment_sha256": "468b50ac5ff9ea8212970d7874ae450f89fb8cedc78c902cca7b5f9bf59294de",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "dlnL_vs_H0": 14.6,
+      "dlnL_vs_H3": 18.52,
+      "feature": "final_epoch_astrometric_curvature",
+      "mask_radius_arcsec": 0.75,
+      "n_concealed": 15,
+      "position_miss_arcsec": 0.0908,
+      "predicted_to_observed_flux_ratio": 0.893,
+      "psf_fwhm_arcsec": 0.15,
+      "window_yr": 0.75
+    },
+    {
+      "beats_paired_rival": true,
+      "dlnL_vs_H0": 55.27,
+      "dlnL_vs_H3": 78.82,
+      "feature": "final_epoch_astrometric_curvature",
+      "mask_radius_arcsec": 1.25,
+      "n_concealed": 27,
+      "position_miss_arcsec": 0.0857,
+      "predicted_to_observed_flux_ratio": 0.995,
+      "psf_fwhm_arcsec": 0.164,
+      "window_yr": 1.25
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 8,
+    "max_abs_prediction_delta": 0.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "five_model_continuous_1d_al_gaia_dr4",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "clip_3sigma"
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "clip_5sigma"
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "err_inflate_1p2x"
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "plx_zp_plus20uas"
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "plx_zp_minus20uas"
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "mstar_pm10pct"
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "leave_worst_vis_period_out"
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "h3_order_234psi_fov"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_total": 24,
+    "positive_total": 15,
+    "positive_wins": 11
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797657584.1193037,
+  "suite_summary": {
+    "benchmark": "TOI-929 (Masuda 2026)",
+    "discoveries": [
+      "L 168-9",
+      "TOI-2518",
+      "K2-58",
+      "Kepler-1698",
+      "TIC 153919886",
+      "Kepler-1361",
+      "Kepler-140"
+    ],
+    "n_benchmark_confirmations": 1,
+    "n_new_discoveries": 7
+  }
+}

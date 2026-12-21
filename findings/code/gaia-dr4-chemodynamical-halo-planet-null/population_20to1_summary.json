@@ -1,0 +1,613 @@
+{
+  "schema": "chemodynamical-halo-population-20to1/v1",
+  "census_counts": {
+    "master_hosts_total": 13779,
+    "gaia_dr4_matched": 13747,
+    "has_6d_all": 12282,
+    "clean_nonfp_6d_plx_snr_ge5": 10952,
+    "confirmed_6d_all": 4267,
+    "confirmed_6d_plx_snr_ge5": 4256,
+    "confirmed_6d_accreted_M3": 0,
+    "hosts_with_any_highres_chemistry": 7155,
+    "hosts_with_clean_mg_mn_al": 2219,
+    "exclusion_ledger_unique_entities": 747,
+    "novel_promoted_candidates_pre_vetting": 4,
+    "novel_vetted_survivors": 0,
+    "novel_unverified_open_dwarf_leads": 1
+  },
+  "matching_covariates": [
+    "log10(dist_pc)",
+    "phot_g_mean_mag",
+    "teff",
+    "logg",
+    "primary_catalog_source"
+  ],
+  "clean_nonfp_population_counts": {
+    "accreted_M3_clean_rv": 7,
+    "kinematic_halo_vT180_clean_rv": 26,
+    "insitu_thick_splash": 751,
+    "insitu_thin_disk": 10097
+  },
+  "comparisons": {
+    "accreted_M3_vs_thin_disk": {
+      "covariate_balance_20to1": {
+        "n_treated": 7,
+        "n_ctrl_pool": 10097,
+        "n_matched_controls": 140,
+        "achieved_ratio": 20.0,
+        "without_replacement": true,
+        "catalog_exact_match_rate": 0.8929,
+        "covariates_smd": {
+          "match_log10_dist": {
+            "treated_mean": 3.376,
+            "ctrl_unmatched_mean": 2.595,
+            "ctrl_matched_mean": 2.888,
+            "smd_before": 1.347,
+            "smd_after": 0.84
+          },
+          "match_gmag": {
+            "treated_mean": 13.382,
+            "ctrl_unmatched_mean": 12.706,
+            "ctrl_matched_mean": 12.838,
+            "smd_before": 0.418,
+            "smd_after": 0.336
+          },
+          "match_teff": {
+            "treated_mean": 5028.976,
+            "ctrl_unmatched_mean": 5713.227,
+            "ctrl_matched_mean": 5388.576,
+            "smd_before": -0.704,
+            "smd_after": -0.37
+          },
+          "match_logg": {
+            "treated_mean": 2.873,
+            "ctrl_unmatched_mean": 4.271,
+            "ctrl_matched_mean": 3.65,
+            "smd_before": -1.189,
+            "smd_after": -0.661
+          }
+        }
+      },
+      "unmatched_raw": {
+        "nss_any": {
+          "g1_k": 1,
+          "g1_n": 7,
+          "g1_rate": 0.1429,
+          "g1_ci95": [
+            0.0036,
+            0.5787
+          ],
+          "g2_k": 2589,
+          "g2_n": 10097,
+          "g2_rate": 0.2564,
+          "g2_ci95": [
+            0.2479,
+            0.265
+          ],
+          "odds_ratio": 0.4833,
+          "fisher_p_two_sided": 0.686037
+        },
+        "giant_planet_Rp_ge_6Re": {
+          "g1_k": 6,
+          "g1_n": 6,
+          "g1_rate": 1.0,
+          "g1_ci95": [
+            0.5407,
+            1.0
+          ],
+          "g2_k": 4777,
+          "g2_n": 9683,
+          "g2_rate": 0.4933,
+          "g2_ci95": [
+            0.4833,
+            0.5033
+          ],
+          "odds_ratio": null,
+          "fisher_p_two_sided": 0.014449
+        }
+      },
+      "matched_20to1": {
+        "nss_any": {
+          "g1_k": 1,
+          "g1_n": 7,
+          "g1_rate": 0.1429,
+          "g1_ci95": [
+            0.0036,
+            0.5787
+          ],
+          "g2_k": 59,
+          "g2_n": 140,
+          "g2_rate": 0.4214,
+          "g2_ci95": [
+            0.3385,
+            0.5077
+          ],
+          "odds_ratio": 0.2288,
+          "fisher_p_two_sided": 0.240856
+        },
+        "giant_planet_Rp_ge_6Re": {
+          "g1_k": 6,
+          "g1_n": 6,
+          "g1_rate": 1.0,
+          "g1_ci95": [
+            0.5407,
+            1.0
+          ],
+          "g2_k": 93,
+          "g2_n": 118,
+          "g2_rate": 0.7881,
+          "g2_ci95": [
+            0.7033,
+            0.858
+          ],
+          "odds_ratio": null,
+          "fisher_p_two_sided": 0.346678
+        }
+      }
+    },
+    "accreted_M3_vs_thick_splash": {
+      "covariate_balance_20to1": {
+        "n_treated": 7,
+        "n_ctrl_pool": 751,
+        "n_matched_controls": 140,
+        "achieved_ratio": 20.0,
+        "without_replacement": true,
+        "catalog_exact_match_rate": 0.9929,
+        "covariates_smd": {
+          "match_log10_dist": {
+            "treated_mean": 3.376,
+            "ctrl_unmatched_mean": 2.738,
+            "ctrl_matched_mean": 3.017,
+            "smd_before": 1.028,
+            "smd_after": 0.578
+          },
+          "match_gmag": {
+            "treated_mean": 13.382,
+            "ctrl_unmatched_mean": 13.275,
+            "ctrl_matched_mean": 13.617,
+            "smd_before": 0.066,
+            "smd_after": -0.146
+          },
+          "match_teff": {
+            "treated_mean": 5028.976,
+            "ctrl_unmatched_mean": 5446.505,
+            "ctrl_matched_mean": 5404.194,
+            "smd_before": -0.483,
+            "smd_after": -0.434
+          },
+          "match_logg": {
+            "treated_mean": 2.873,
+            "ctrl_unmatched_mean": 4.134,
+            "ctrl_matched_mean": 3.798,
+            "smd_before": -1.029,
+            "smd_after": -0.755
+          }
+        }
+      },
+      "unmatched_raw": {
+        "nss_any": {
+          "g1_k": 1,
+          "g1_n": 7,
+          "g1_rate": 0.1429,
+          "g1_ci95": [
+            0.0036,
+            0.5787
+          ],
+          "g2_k": 143,
+          "g2_n": 751,
+          "g2_rate": 0.1904,
+          "g2_ci95": [
+            0.1629,
+            0.2204
+          ],
+          "odds_ratio": 0.7086,
+          "fisher_p_two_sided": 1.0
+        },
+        "giant_planet_Rp_ge_6Re": {
+          "g1_k": 6,
+          "g1_n": 6,
+          "g1_rate": 1.0,
+          "g1_ci95": [
+            0.5407,
+            1.0
+          ],
+          "g2_k": 321,
+          "g2_n": 711,
+          "g2_rate": 0.4515,
+          "g2_ci95": [
+            0.4145,
+            0.4889
+          ],
+          "odds_ratio": null,
+          "fisher_p_two_sided": 0.008775
+        }
+      },
+      "matched_20to1": {
+        "nss_any": {
+          "g1_k": 1,
+          "g1_n": 7,
+          "g1_rate": 0.1429,
+          "g1_ci95": [
+            0.0036,
+            0.5787
+          ],
+          "g2_k": 29,
+          "g2_n": 140,
+          "g2_rate": 0.2071,
+          "g2_ci95": [
+            0.1433,
+            0.2838
+          ],
+          "odds_ratio": 0.6379,
+          "fisher_p_two_sided": 1.0
+        },
+        "giant_planet_Rp_ge_6Re": {
+          "g1_k": 6,
+          "g1_n": 6,
+          "g1_rate": 1.0,
+          "g1_ci95": [
+            0.5407,
+            1.0
+          ],
+          "g2_k": 84,
+          "g2_n": 122,
+          "g2_rate": 0.6885,
+          "g2_ci95": [
+            0.5984,
+            0.7693
+          ],
+          "odds_ratio": null,
+          "fisher_p_two_sided": 0.178143
+        }
+      }
+    },
+    "kinematic_halo_vT180_vs_thin_disk": {
+      "covariate_balance_20to1": {
+        "n_treated": 26,
+        "n_ctrl_pool": 10097,
+        "n_matched_controls": 520,
+        "achieved_ratio": 20.0,
+        "without_replacement": true,
+        "catalog_exact_match_rate": 0.9115,
+        "covariates_smd": {
+          "match_log10_dist": {
+            "treated_mean": 3.251,
+            "ctrl_unmatched_mean": 2.595,
+            "ctrl_matched_mean": 2.734,
+            "smd_before": 1.008,
+            "smd_after": 0.794
+          },
+          "match_gmag": {
+            "treated_mean": 13.157,
+            "ctrl_unmatched_mean": 12.706,
+            "ctrl_matched_mean": 12.533,
+            "smd_before": 0.225,
+            "smd_after": 0.311
+          },
+          "match_teff": {
+            "treated_mean": 4930.976,
+            "ctrl_unmatched_mean": 5713.227,
+            "ctrl_matched_mean": 5431.176,
+            "smd_before": -0.789,
+            "smd_after": -0.504
+          },
+          "match_logg": {
+            "treated_mean": 2.951,
+            "ctrl_unmatched_mean": 4.271,
+            "ctrl_matched_mean": 3.86,
+            "smd_before": -1.179,
+            "smd_after": -0.812
+          }
+        }
+      },
+      "unmatched_raw": {
+        "nss_any": {
+          "g1_k": 4,
+          "g1_n": 26,
+          "g1_rate": 0.1538,
+          "g1_ci95": [
+            0.0436,
+            0.3487
+          ],
+          "g2_k": 2589,
+          "g2_n": 10097,
+          "g2_rate": 0.2564,
+          "g2_ci95": [
+            0.2479,
+            0.265
+          ],
+          "odds_ratio": 0.5273,
+          "fisher_p_two_sided": 0.269545
+        },
+        "giant_planet_Rp_ge_6Re": {
+          "g1_k": 18,
+          "g1_n": 23,
+          "g1_rate": 0.7826,
+          "g1_ci95": [
+            0.563,
+            0.9254
+          ],
+          "g2_k": 4777,
+          "g2_n": 9683,
+          "g2_rate": 0.4933,
+          "g2_ci95": [
+            0.4833,
+            0.5033
+          ],
+          "odds_ratio": 3.6972,
+          "fisher_p_two_sided": 0.006012
+        }
+      },
+      "matched_20to1": {
+        "nss_any": {
+          "g1_k": 4,
+          "g1_n": 26,
+          "g1_rate": 0.1538,
+          "g1_ci95": [
+            0.0436,
+            0.3487
+          ],
+          "g2_k": 150,
+          "g2_n": 520,
+          "g2_rate": 0.2885,
+          "g2_ci95": [
+            0.2499,
+            0.3295
+          ],
+          "odds_ratio": 0.4485,
+          "fisher_p_two_sided": 0.180582
+        },
+        "giant_planet_Rp_ge_6Re": {
+          "g1_k": 18,
+          "g1_n": 23,
+          "g1_rate": 0.7826,
+          "g1_ci95": [
+            0.563,
+            0.9254
+          ],
+          "g2_k": 295,
+          "g2_n": 468,
+          "g2_rate": 0.6303,
+          "g2_ci95": [
+            0.5848,
+            0.6742
+          ],
+          "odds_ratio": 2.1112,
+          "fisher_p_two_sided": 0.182949
+        }
+      }
+    },
+    "kinematic_halo_vT180_vs_thick_splash": {
+      "covariate_balance_20to1": {
+        "n_treated": 26,
+        "n_ctrl_pool": 751,
+        "n_matched_controls": 520,
+        "achieved_ratio": 20.0,
+        "without_replacement": true,
+        "catalog_exact_match_rate": 0.7038,
+        "covariates_smd": {
+          "match_log10_dist": {
+            "treated_mean": 3.251,
+            "ctrl_unmatched_mean": 2.738,
+            "ctrl_matched_mean": 2.883,
+            "smd_before": 0.747,
+            "smd_after": 0.535
+          },
+          "match_gmag": {
+            "treated_mean": 13.157,
+            "ctrl_unmatched_mean": 13.275,
+            "ctrl_matched_mean": 13.587,
+            "smd_before": -0.059,
+            "smd_after": -0.215
+          },
+          "match_teff": {
+            "treated_mean": 4930.976,
+            "ctrl_unmatched_mean": 5446.505,
+            "ctrl_matched_mean": 5433.081,
+            "smd_before": -0.581,
+            "smd_after": -0.566
+          },
+          "match_logg": {
+            "treated_mean": 2.951,
+            "ctrl_unmatched_mean": 4.134,
+            "ctrl_matched_mean": 4.014,
+            "smd_before": -1.01,
+            "smd_after": -0.907
+          }
+        }
+      },
+      "unmatched_raw": {
+        "nss_any": {
+          "g1_k": 4,
+          "g1_n": 26,
+          "g1_rate": 0.1538,
+          "g1_ci95": [
+            0.0436,
+            0.3487
+          ],
+          "g2_k": 143,
+          "g2_n": 751,
+          "g2_rate": 0.1904,
+          "g2_ci95": [
+            0.1629,
+            0.2204
+          ],
+          "odds_ratio": 0.773,
+          "fisher_p_two_sided": 0.801688
+        },
+        "giant_planet_Rp_ge_6Re": {
+          "g1_k": 18,
+          "g1_n": 23,
+          "g1_rate": 0.7826,
+          "g1_ci95": [
+            0.563,
+            0.9254
+          ],
+          "g2_k": 321,
+          "g2_n": 711,
+          "g2_rate": 0.4515,
+          "g2_ci95": [
+            0.4145,
+            0.4889
+          ],
+          "odds_ratio": 4.3738,
+          "fisher_p_two_sided": 0.002254
+        }
+      },
+      "matched_20to1": {
+        "nss_any": {
+          "g1_k": 4,
+          "g1_n": 26,
+          "g1_rate": 0.1538,
+          "g1_ci95": [
+            0.0436,
+            0.3487
+          ],
+          "g2_k": 95,
+          "g2_n": 520,
+          "g2_rate": 0.1827,
+          "g2_ci95": [
+            0.1504,
+            0.2186
+          ],
+          "odds_ratio": 0.8134,
+          "fisher_p_two_sided": 1.0
+        },
+        "giant_planet_Rp_ge_6Re": {
+          "g1_k": 18,
+          "g1_n": 23,
+          "g1_rate": 0.7826,
+          "g1_ci95": [
+            0.563,
+            0.9254
+          ],
+          "g2_k": 248,
+          "g2_n": 487,
+          "g2_rate": 0.5092,
+          "g2_ci95": [
+            0.4639,
+            0.5545
+          ],
+          "odds_ratio": 3.4694,
+          "fisher_p_two_sided": 0.010495
+        }
+      }
+    },
+    "thick_splash_vs_thin_disk_1to1": {
+      "covariate_balance_1to1": {
+        "n_treated": 751,
+        "n_ctrl_pool": 10097,
+        "n_matched_controls": 751,
+        "achieved_ratio": 1.0,
+        "without_replacement": true,
+        "catalog_exact_match_rate": 0.9987,
+        "covariates_smd": {
+          "match_log10_dist": {
+            "treated_mean": 2.738,
+            "ctrl_unmatched_mean": 2.595,
+            "ctrl_matched_mean": 2.714,
+            "smd_before": 0.278,
+            "smd_after": 0.046
+          },
+          "match_gmag": {
+            "treated_mean": 13.275,
+            "ctrl_unmatched_mean": 12.706,
+            "ctrl_matched_mean": 13.212,
+            "smd_before": 0.267,
+            "smd_after": 0.03
+          },
+          "match_teff": {
+            "treated_mean": 5446.505,
+            "ctrl_unmatched_mean": 5713.227,
+            "ctrl_matched_mean": 5457.509,
+            "smd_before": -0.265,
+            "smd_after": -0.011
+          },
+          "match_logg": {
+            "treated_mean": 4.134,
+            "ctrl_unmatched_mean": 4.271,
+            "ctrl_matched_mean": 4.165,
+            "smd_before": -0.269,
+            "smd_after": -0.061
+          }
+        }
+      },
+      "unmatched_raw": {
+        "nss_any": {
+          "g1_k": 143,
+          "g1_n": 751,
+          "g1_rate": 0.1904,
+          "g1_ci95": [
+            0.1629,
+            0.2204
+          ],
+          "g2_k": 2589,
+          "g2_n": 10097,
+          "g2_rate": 0.2564,
+          "g2_ci95": [
+            0.2479,
+            0.265
+          ],
+          "odds_ratio": 0.6821,
+          "fisher_p_two_sided": 4.1e-05
+        },
+        "giant_planet_Rp_ge_6Re": {
+          "g1_k": 321,
+          "g1_n": 711,
+          "g1_rate": 0.4515,
+          "g1_ci95": [
+            0.4145,
+            0.4889
+          ],
+          "g2_k": 4777,
+          "g2_n": 9683,
+          "g2_rate": 0.4933,
+          "g2_ci95": [
+            0.4833,
+            0.5033
+          ],
+          "odds_ratio": 0.8453,
+          "fisher_p_two_sided": 0.032537
+        }
+      },
+      "matched_1to1": {
+        "nss_any": {
+          "g1_k": 143,
+          "g1_n": 751,
+          "g1_rate": 0.1904,
+          "g1_ci95": [
+            0.1629,
+            0.2204
+          ],
+          "g2_k": 180,
+          "g2_n": 751,
+          "g2_rate": 0.2397,
+          "g2_ci95": [
+            0.2096,
+            0.2719
+          ],
+          "odds_ratio": 0.7461,
+          "fisher_p_two_sided": 0.023673
+        },
+        "giant_planet_Rp_ge_6Re": {
+          "g1_k": 321,
+          "g1_n": 711,
+          "g1_rate": 0.4515,
+          "g1_ci95": [
+            0.4145,
+            0.4889
+          ],
+          "g2_k": 340,
+          "g2_n": 709,
+          "g2_rate": 0.4795,
+          "g2_ci95": [
+            0.4422,
+            0.517
+          ],
+          "odds_ratio": 0.8933,
+          "fisher_p_two_sided": 0.312102
+        }
+      }
+    }
+  }
+}

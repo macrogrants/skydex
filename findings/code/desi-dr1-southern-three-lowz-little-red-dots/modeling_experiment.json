@@ -1,0 +1,183 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "DESI_DR1_main_dark_hp40908_B",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "DESI_DR1_main_dark_hp40908_R",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "DESI_DR1_main_dark_hp40908_Z",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "LS_DR10_DECam_grz_unWISE_W1W2",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 2.8052,
+      "label": "Blue (B+R cameras + g,r) -> Red (Z camera + z)",
+      "rivals": {
+        "H2_narrow_sf_outflow": 12.6843,
+        "H3_normal_blue_qso": 12.1333,
+        "H4_star_artifact": 13.2621
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_norm_rmse",
+    "physical_signature": {
+      "min_required": 2.5,
+      "name": "broad_ha_fwhm_over_oiii_fwhm_ratio",
+      "value": 11.882
+    },
+    "reverse": {
+      "hypothesis_score": 11.0288,
+      "label": "Red (Z camera + z,W1,W2 + Ha) -> Blue (B+R cameras + g,r + Hb/[O III])",
+      "rivals": {
+        "H2_narrow_sf_outflow": 15.5486,
+        "H3_normal_blue_qso": 17.5708,
+        "H4_star_artifact": 16.4331
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_pvoigt_env_n44",
+    "negative_false_positives": 0,
+    "negative_total": 22,
+    "positive_total": 22,
+    "positive_wins": 22,
+    "predictions_sha256": "3fc73c6dd28f35cf45920de0c6116c23e3e716f9c9d6743295002bd7b41d6c0c",
+    "roc_auc": 1.0
+  },
+  "candidate_id": "DESI_J08582884m0628",
+  "detectability": {
+    "injections_recovered": 22,
+    "injections_total": 22,
+    "null_channels": [
+      {
+        "channel": "eRASS1_DE",
+        "detected": false,
+        "log_Lx_over_Lbb_ul": -1.91,
+        "separation_sigma": 4.03
+      }
+    ]
+  },
+  "domain": "low_z_little_red_dot_agn",
+  "experiment_sha256": "084ee6c668506d5ff3f1cc4279c1df542fde851d4f5bc3c01e10afc9315837ec",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "broad_ha_blue_wing",
+      "mask_label": "blue_ha_wing_tight",
+      "mask_radius_arcsec": 0.4,
+      "position_miss_arcsec": 0.076,
+      "predicted_to_observed_flux_ratio": 1.187,
+      "psf_fwhm_arcsec": 1.0
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "broad_ha_blue_wing",
+      "mask_label": "blue_ha_wing_wide",
+      "mask_radius_arcsec": 0.75,
+      "position_miss_arcsec": 0.063,
+      "predicted_to_observed_flux_ratio": 1.06,
+      "psf_fwhm_arcsec": 1.0
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "withheld_wise_w2",
+      "mask_label": "w2_band_withheld",
+      "mask_radius_arcsec": 1.0,
+      "position_miss_arcsec": 0.0,
+      "predicted_to_observed_flux_ratio": 1.138,
+      "psf_fwhm_arcsec": 1.0
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 2,
+    "max_abs_prediction_delta": 0.0,
+    "sentinel_value": 1000000000.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "four_model_continuous_desi_dr1_3cam_sed_joint",
+  "perturbations": [
+    {
+      "bound_detail": null,
+      "bound_hit": false,
+      "delta_metric": -3931.99,
+      "hypothesis_wins": true,
+      "name": "continuum_windows_shifted"
+    },
+    {
+      "bound_detail": null,
+      "bound_hit": false,
+      "delta_metric": -4032.84,
+      "hypothesis_wins": true,
+      "name": "nii_doublet_free"
+    },
+    {
+      "bound_detail": null,
+      "bound_hit": false,
+      "delta_metric": -2277.33,
+      "hypothesis_wins": true,
+      "name": "broad_lorentzian"
+    },
+    {
+      "bound_detail": null,
+      "bound_hit": false,
+      "delta_metric": -2768.39,
+      "hypothesis_wins": true,
+      "name": "flux_err_inflated_1p2x"
+    },
+    {
+      "bound_detail": null,
+      "bound_hit": false,
+      "delta_metric": -3985.88,
+      "hypothesis_wins": true,
+      "name": "dust_law_smc"
+    },
+    {
+      "bound_detail": null,
+      "bound_hit": false,
+      "delta_metric": -3876.29,
+      "hypothesis_wins": true,
+      "name": "ha_core_masked"
+    },
+    {
+      "bound_detail": null,
+      "bound_hit": false,
+      "delta_metric": -3986.43,
+      "hypothesis_wins": true,
+      "name": "bounds_tight"
+    },
+    {
+      "bound_detail": null,
+      "bound_hit": false,
+      "delta_metric": -3986.43,
+      "hypothesis_wins": true,
+      "name": "bounds_wide"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "desi_dr1_blue_qso_outflow_type2_mdwarf",
+    "negative_total": 24,
+    "positive_name": "lin2025_2026_desi_dr1_lowz_lrds",
+    "positive_total": 10,
+    "positive_wins": 8,
+    "rank_fraction": 1.0
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797663252.4284298
+}

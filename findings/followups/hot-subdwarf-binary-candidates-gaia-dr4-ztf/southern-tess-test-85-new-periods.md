@@ -1,11 +1,11 @@
 ---
 parent: hot-subdwarf-binary-candidates-gaia-dr4-ztf
 id: southern-tess-test-85-new-periods
-title: 'Southern sky: TESS confirms 85 more hot subdwarf candidates with Gaia-only periods'
+title: 'Southern sky: TESS confirms 55 more hot subdwarf candidates with Gaia-only periods (corrected from 85)'
 kind: follow-up
 author: '@joce, with Claude (Anthropic)'
 date: '2026-12-17'
-summary: 'The frozen TESS test on the southern stars: 257 of 480 Gaia-only periods confirmed, 0 false passes in 2,778 mismatched pairings. 34 have published periods, 21 are reported variables, 85 have no published period.'
+summary: 'Corrected 2026-12-19: of the 85 stars first reported here as having no published period, 30 have a matching period in Gaia DR4''s short-timescale table; 55 remain. See Corrections.'
 reproduce:
   command: python3 findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/southern-tess-test-85-new-periods/25_tierA3_tess.py results/tierB.csv data/gaia_epoch data/tess results/tierA3_tess.csv 4 adaptive
   files:
@@ -25,6 +25,7 @@ reproduce:
   - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/southern-tess-test-85-new-periods/h16b_openalex_retry.py, label: Retry of rate-limited OpenAlex lookups}
   - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/southern-tess-test-85-new-periods/h18_classify.py, label: Sorts stars by what was already published}
   - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/southern-tess-test-85-new-periods/h19_followup_south.py, label: Builds this entry}
+  - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/southern-tess-test-85-new-periods/dr4_period_audit.csv, label: 'Correction of 2026-12-19: Gaia DR4 periods for every star, and which stars are still claimed'}
   data_inputs: Gaia DR4 EPOCH_PHOTOMETRY; TESS full-frame cutouts (MAST TESScut); VSX; SIMBAD; Gaia DR3 and DR4 variability tables; 28 VizieR catalogues (listed in h15_vizier_lit.py); Zenodo; OpenAlex; the Skydex repository.
 plot:
   mode: phase
@@ -293,3 +294,7 @@ The twelve brightest of the 85:
 5 of the 85 are spectroscopically classified hot subdwarfs; the rest are candidates by colour and parallax. 2 have a Gaia neighbour within 3 arcsec less than 2.5 mag fainter, and for 4 low-amplitude stars a second period method (phase-dispersion minimisation) on the Gaia data alone prefers another period; both are flagged in the table file. No star fails the split-half test. I did not run the scan-angle check of the frozen rules: TESS shares nothing with Gaia's scan law, so a TESS match in frequency and phase rules that artefact out.
 
 Caveats: a period does not prove a binary; pulsation and rotation give the same signal. SIMBAD's bibliography service was down on 2026-12-17, so reference lists were not read, and a period published only in a paper's text or figures would have been missed. 223 stars fail the TESS test; many are faint or crowded in TESS's 21-arcsec pixels, and a miss is not a refutation.
+
+## Corrections
+
+- 2026-12-19: I had checked Gaia DR3's short-timescale table but not DR4's. Gaia DR4's `vari_short_timescale` table gives a matching period for 30 of the 85 stars claimed here; those are no longer claimed, which leaves 55. Gaia DR4's `vari_classifier_feature` table also lists a matching Lomb-Scargle frequency for 83 of the 85: it comes from the same Gaia photometry and is a classifier input, not a vetted period, so the Gaia-side period was already public and what this entry adds is the second survey. `dr4_period_audit.csv` lists every star with both Gaia DR4 values and whether it is still claimed.

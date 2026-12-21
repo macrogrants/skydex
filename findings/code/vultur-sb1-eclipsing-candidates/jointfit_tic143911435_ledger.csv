@@ -1,0 +1,79 @@
+kind,name,value,note
+prior,J_MS_blackbody800nm,0.00281778,T2_MS=2078K T1=6319K k_MS=0.09470
+fetch,spoc_search_rows,0,bounded 120s
+fetch,qlp_s7,1093,cols_sap=True
+fetch,qlp_s8,968,cols_sap=True
+fetch,qlp_s34,3489,cols_sap=True
+fetch,qlp_s35,3353,cols_sap=True
+fetch,qlp_s61,10713,cols_sap=True
+fetch,qlp_s62,10837,cols_sap=True
+fetch,qlp_s88,11730,cols_sap=True
+fetch,qlp_s89,11424,cols_sap=True
+fetch,route_used,QLP SAP (MAST HLSP local cache),
+phot,s7_sap,1012,mad=0.00099 cad=0.02083d
+phot,s8_sap,682,mad=0.00123 cad=0.02083d
+phot,s34_sap,3009,mad=0.00176 cad=0.00694d
+phot,s35_sap,1999,mad=0.00170 cad=0.00694d
+phot,s61_sap,9326,mad=0.00307 cad=0.00231d
+phot,s62_sap,10038,mad=0.00289 cad=0.00231d
+phot,s88_sap,11424,mad=0.00286 cad=0.00231d
+phot,s89_sap,11056,mad=0.00281 cad=0.00231d
+box,deep_sap,0.116569,err=0.000913 n=1130 w=0.12 off=-0.17
+box,shal_sap,2.8e-05,err=0.000090 n=1230
+control,wrongP,4e-06,ratio_vs_deep=0.000 pass<0.5
+control,phase025,-0.000358,ratio_vs_deep=-0.003 pass<0.5
+phot,s7_ksp,1012,mad=0.00083 cad=0.02083d
+phot,s8_ksp,683,mad=0.00098 cad=0.02083d
+phot,s34_ksp,3009,mad=0.00151 cad=0.00694d
+phot,s35_ksp,1999,mad=0.00169 cad=0.00694d
+phot,s61_ksp,9326,mad=0.00282 cad=0.00231d
+phot,s62_ksp,10038,mad=0.00256 cad=0.00231d
+phot,s88_ksp,11424,mad=0.00259 cad=0.00231d
+phot,s89_ksp,11056,mad=0.00259 cad=0.00231d
+control,kspsap_deep,0.116841,ratio_vs_sap=1.002 flag if diff>50%
+control,aperture_r1.0_deep,0.099439,n=1275 sectors=8
+control,aperture_r1.5_deep,0.103627,n=1275 sectors=8
+control,aperture_r2.0_deep,0.105568,n=1275 sectors=8
+control,aperture_r3.0_deep,0.104985,n=1275 sectors=8
+bins,n_bins,2233,"sectors=[7, 8, 34, 35, 61, 62, 88, 89]"
+fit,chi2_best,3789.44,nbins=2233 dof=2203 chi2/dof=1.720
+fit,k,0.384941,
+fit,b_pri,0.560138,
+fit,aR1,6.120756,
+fit,s_pri,1.701925,
+fit,u1,0.200516,
+fit,u2,0.7976,
+fit,off_pri,-0.153647,
+fit,b_sec,0.63036,
+fit,s_sec,1.005407,
+fit,J,0.276506,
+fit,off_sec,0.142292,
+fit,dP,-3.5e-05,
+derived,R1_fit_Rsun,2.2155,catalogue R1=1.8892
+derived,R2_Rsun_at_R1cat,0.7272,at R1_fit=0.8528 ratio_MS_cat=4.065
+derived,T2_blackbody_K,4398.9,J=0.27651 Jk2=0.04097
+derived,J_T2_3600K,0.110437,
+fit,chi2_MS_constrained,1125897.78,dchi2=1122108.34 rescaled=652340.24 k_ms_fit=0.1319 b=0.000
+fit,chi2_MSk_Jfree_diag,1060932.74,dchi2=1057143.30 J=0.5999
+profile,chi2_J0,135046.23,dchi2_vs_best=131256.79
+profile_k,k=0.06,1456422.97,b=0.009 aR=7.272 J=0.5957 s_pri=1.249
+profile_k,k=0.08,1368693.6,b=0.057 aR=9.448 J=0.5987 s_pri=0.942
+profile_k,k=0.0947,1292088.68,b=0.018 aR=6.618 J=0.5950 s_pri=1.381
+profile_k,k=0.11,1202748.67,b=0.046 aR=9.144 J=0.5996 s_pri=0.952
+profile_k,k=0.14,1004386.3,b=0.074 aR=7.029 J=0.5950 s_pri=1.354
+profile_k,k=0.18,721094.54,b=0.027 aR=6.077 J=0.5781 s_pri=1.622
+profile_k,k=0.22,445159.16,b=0.008 aR=5.194 J=0.5699 s_pri=1.899
+profile_k,k=0.26,216018.24,b=0.022 aR=8.492 J=0.4952 s_pri=1.193
+profile_k,k=0.3,58708.08,b=0.027 aR=9.706 J=0.3785 s_pri=1.098
+profile_k,k=0.34,3284.58,b=0.143 aR=8.398 J=0.3416 s_pri=1.374
+profile_k,k=0.38,423.21,b=0.519 aR=8.976 J=0.2994 s_pri=1.193
+profile_k,k=0.42,685.12,b=0.654 aR=7.440 J=0.2458 s_pri=1.398
+profile_k,k=0.46,559.08,b=0.750 aR=9.462 J=0.1856 s_pri=1.126
+profile_k,k=0.52,1458.78,b=0.817 aR=7.632 J=0.3227 s_pri=1.401
+profile_k,k=0.6,1360.38,b=0.906 aR=9.720 J=0.3849 s_pri=1.115
+dilution_sens,f_dil=0.0,0.3681,k J=0.5734 chi2=3966.3
+dilution_sens,f_dil=0.1,0.3942,k J=0.2298 chi2=4268.1
+dilution_sens,f_dil=0.25,0.4033,k J=0.3861 chi2=4021.9
+control,canary_sec_box,0.002894,injected 0.0030 ratio=0.965 pass 0.7-1.3
+control,inject_oversized_k_rec,0.3004,k_inj=0.3800 b_rec=0.801 J_rec=0.1137 dchi2_MS=138490.6
+control,inject_MS_k_rec,0.0941,k_inj=0.0947 b_rec=0.425 J_rec=0.4423 dchi2_MS=2.3

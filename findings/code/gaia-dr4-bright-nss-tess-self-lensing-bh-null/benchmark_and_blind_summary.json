@@ -1,0 +1,1326 @@
+{
+  "schema": "bright-nss-tess-slb-benchmark-summary/v1",
+  "epoch_convention": {
+    "gaia_dr4_ref_epoch": "J2017.5",
+    "gaia_dr4_ref_bjd": 2457936.875,
+    "gaia_dr4_ref_btjd": 936.875,
+    "obmt_photometry_mask_note": "Mask Gaia DR4 epoch photometry OBMT 2227.8-2242.6 (CCD row 3, G>=12.8).",
+    "bh_epoch_verification": [
+      {
+        "name": "Gaia-BH1",
+        "source_id": 4373465352415301632,
+        "period_d": 185.424604,
+        "t_periastron_j2017p5_d": 9.594135,
+        "t_peri_bjd_j2017p5": 2457946.4691
+      },
+      {
+        "name": "Gaia-BH2",
+        "source_id": 5870569352746779008,
+        "period_d": 1276.854337,
+        "t_periastron_j2017p5_d": -499.159509,
+        "t_peri_bjd_j2017p5": 2457437.7155
+      },
+      {
+        "name": "Gaia-BH3",
+        "source_id": 4318465066420528000,
+        "period_d": 4399.62654,
+        "t_periastron_j2017p5_d": 240.858345,
+        "t_peri_bjd_j2017p5": 2458177.7333
+      }
+    ]
+  },
+  "selection_funnel": {
+    "gaia_dr4_nss_two_body_orbit_total": 5901111,
+    "gaia_dr4_bh_two_body_orbit_total": 126,
+    "gaia_dr4_nss_multiple_orbits_total": 16681,
+    "wide_20_1000d_dark_all_g": 27727,
+    "bright_g_lt_13p5_disjoint_unique": 19155,
+    "prior_faint_and_ellipsoidal_excluded_rows": 10,
+    "shortlist_queried_mast": 380,
+    "harvested_tess_lcs": 140,
+    "harvested_by_subsample": {
+      "B_Astro_edgeon_M2": 50,
+      "A_SB1_high_fM": 45,
+      "B_BhTwoBodyOrbit": 25,
+      "C_MultiOrbit": 20
+    },
+    "harvested_13p0_to_13p5_gap": 59,
+    "harvested_orbital_270_mirror_branch": 23,
+    "covered_targets_quality0_fit": 134,
+    "covered_strictly_novel_non_gams": 125,
+    "covered_prior_slb_overlap": 7,
+    "covered_gams_dr4_matches": 49,
+    "science_conjunction_windows_fit": 356,
+    "conj90_windows_fit": 312,
+    "conj270_windows_fit": 44,
+    "offphase_null_windows_fit": 762,
+    "offphase_null_false_positives": 6,
+    "empirical_far_per_window": 0.00787
+  },
+  "real_positive_controls": {
+    "manifest_passed": 6,
+    "manifest_total": 7,
+    "manifest_tpr": 0.8571,
+    "exact_epoch_recovered": 7,
+    "slb5_exact_epoch_kawahara2026": {
+      "tic_id": 272090787,
+      "period_d": 79.611,
+      "epochs_btjd": [
+        1488.755,
+        1647.977
+      ],
+      "n_cycles": 2,
+      "stacked_amp_ppm": 1155.6,
+      "stacked_rms_ppm": 568.1,
+      "stacked_snr": 14.95
+    },
+    "controls": [
+      {
+        "id": "TIC_272090787",
+        "name": "TESS SLB5 (Kawahara+2026)",
+        "mission": "TESS",
+        "period_d": 79.6,
+        "n_cycles": 3,
+        "m3_amp_ppm": 670.58,
+        "m3_snr_amp": 4.01,
+        "delta_bic_vs_m0": -13.679,
+        "delta_bic_vs_best_rival": -13.679,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "id": "TIC_382044802",
+        "name": "TESS SLB6 (Kawahara+2026)",
+        "mission": "TESS",
+        "period_d": 21.705295,
+        "n_cycles": 15,
+        "m3_amp_ppm": 283.21,
+        "m3_snr_amp": 11.37,
+        "delta_bic_vs_m0": 92.715,
+        "delta_bic_vs_best_rival": 17.116,
+        "best_rival": "M4",
+        "passed_slb_gate": true
+      },
+      {
+        "id": "KIC_3342467",
+        "name": "KOI-3278 / SLB1 (Kruse & Agol 2014)",
+        "mission": "Kepler",
+        "period_d": 88.18052,
+        "n_cycles": 15,
+        "m3_amp_ppm": 981.93,
+        "m3_snr_amp": 17.77,
+        "delta_bic_vs_m0": 283.643,
+        "delta_bic_vs_best_rival": 42.102,
+        "best_rival": "M1",
+        "passed_slb_gate": true
+      },
+      {
+        "id": "KIC_12254688",
+        "name": "KIC 12254688 / SLB2 (Kawahara+2018)",
+        "mission": "Kepler",
+        "period_d": 418.718,
+        "n_cycles": 3,
+        "m3_amp_ppm": 646.93,
+        "m3_snr_amp": 31.46,
+        "delta_bic_vs_m0": 962.494,
+        "delta_bic_vs_best_rival": 86.862,
+        "best_rival": "M2",
+        "passed_slb_gate": true
+      },
+      {
+        "id": "KIC_3835482",
+        "name": "KIC 3835482 / SLB3 (Kawahara+2018)",
+        "mission": "Kepler",
+        "period_d": 683.27,
+        "n_cycles": 2,
+        "m3_amp_ppm": 1086.13,
+        "m3_snr_amp": 46.32,
+        "delta_bic_vs_m0": 2119.895,
+        "delta_bic_vs_best_rival": 220.384,
+        "best_rival": "M2",
+        "passed_slb_gate": true
+      },
+      {
+        "id": "KIC_6233093",
+        "name": "KIC 6233093 / SLB4 (Kawahara+2018)",
+        "mission": "Kepler",
+        "period_d": 727.978,
+        "n_cycles": 2,
+        "m3_amp_ppm": 1088.85,
+        "m3_snr_amp": 25.33,
+        "delta_bic_vs_m0": 614.71,
+        "delta_bic_vs_best_rival": 65.515,
+        "best_rival": "M2",
+        "passed_slb_gate": true
+      },
+      {
+        "id": "KIC_8145411",
+        "name": "KIC 8145411 (Masuda+2019)",
+        "mission": "Kepler",
+        "period_d": 455.826,
+        "n_cycles": 2,
+        "m3_amp_ppm": 748.72,
+        "m3_snr_amp": 10.54,
+        "delta_bic_vs_m0": 87.064,
+        "delta_bic_vs_best_rival": 9.678,
+        "best_rival": "M2",
+        "passed_slb_gate": true
+      }
+    ]
+  },
+  "real_negative_controls": {
+    "n_total": 24,
+    "n_false_positives": 0,
+    "fpr": 0.0,
+    "by_category": {
+      "heartbeat": {
+        "fp": 0,
+        "total": 9,
+        "fpr": 0.0
+      },
+      "flare": {
+        "fp": 0,
+        "total": 8,
+        "fpr": 0.0
+      },
+      "systematic": {
+        "fp": 0,
+        "total": 7,
+        "fpr": 0.0
+      }
+    },
+    "controls": [
+      {
+        "tic_id": 240918551,
+        "category": "heartbeat",
+        "label": "TIC 240918551 (TESS eccentric heartbeat)",
+        "delta_bic_vs_best_rival": -342.234,
+        "best_rival": "M4",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 370133522,
+        "category": "heartbeat",
+        "label": "iot Ori / TIC 370133522 (e=0.76 bright heartbeat)",
+        "delta_bic_vs_best_rival": -1.749,
+        "best_rival": "M4",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 366576758,
+        "category": "heartbeat",
+        "label": "kap Cnc / TIC 366576758 (bright eccentric heartbeat)",
+        "delta_bic_vs_best_rival": -18.087,
+        "best_rival": "M4",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 150442264,
+        "category": "heartbeat",
+        "label": "TIC 150442264 (Kolaczek-Szymanski+2021 TESS heartbeat)",
+        "delta_bic_vs_best_rival": -61.184,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 298969838,
+        "category": "heartbeat",
+        "label": "TIC 298969838 (Kolaczek-Szymanski+2021 TESS heartbeat)",
+        "delta_bic_vs_best_rival": -19.754,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 350153977,
+        "category": "heartbeat",
+        "label": "TIC 350153977 (Kolaczek-Szymanski+2021 TESS heartbeat)",
+        "delta_bic_vs_best_rival": -14.01,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 229055595,
+        "category": "heartbeat",
+        "label": "HD 209295 / TIC 229055595 (classic heartbeat)",
+        "delta_bic_vs_best_rival": -176.752,
+        "best_rival": "M2",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 201248411,
+        "category": "heartbeat",
+        "label": "TIC 201248411 (Kolaczek-Szymanski+2021 TESS heartbeat)",
+        "delta_bic_vs_best_rival": -19.222,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 308538095,
+        "category": "heartbeat",
+        "label": "TIC 308538095 (Kolaczek-Szymanski+2021 TESS heartbeat)",
+        "delta_bic_vs_best_rival": -15.336,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 154101678,
+        "category": "flare",
+        "label": "EV Lac / TIC 154101678 (bright active M-dwarf flares)",
+        "delta_bic_vs_best_rival": -24.747,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 388857263,
+        "category": "flare",
+        "label": "Proxima Cen / TIC 388857263 (bright M-dwarf FRED flares)",
+        "delta_bic_vs_best_rival": -106359.779,
+        "best_rival": "M1",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 95431211,
+        "category": "flare",
+        "label": "AD Leo / TIC 95431211 (bright M-dwarf FRED flares)",
+        "delta_bic_vs_best_rival": 2.006,
+        "best_rival": "M4",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 266744225,
+        "category": "flare",
+        "label": "YZ CMi / TIC 266744225 (bright M-dwarf FRED flares)",
+        "delta_bic_vs_best_rival": -690.654,
+        "best_rival": "M1",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 283410775,
+        "category": "flare",
+        "label": "V374 Peg / TIC 283410775 (bright M-dwarf FRED flares)",
+        "delta_bic_vs_best_rival": -30.814,
+        "best_rival": "M1",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 353367071,
+        "category": "flare",
+        "label": "EQ Peg / TIC 353367071 (bright M-dwarf FRED flares)",
+        "delta_bic_vs_best_rival": -53.664,
+        "best_rival": "M2",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 273589987,
+        "category": "flare",
+        "label": "GJ 1243 / TIC 273589987 (super-flare M dwarf in TESS)",
+        "delta_bic_vs_best_rival": -15.658,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 149248196,
+        "category": "flare",
+        "label": "AB Dor / TIC 149248196 (bright K-dwarf flare star)",
+        "delta_bic_vs_best_rival": -18.013,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 25065471,
+        "category": "systematic",
+        "label": "TIC 25065471 (TESS CVZ orbit-edge / momentum-dump ramp)",
+        "delta_bic_vs_best_rival": -1.812,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 300141548,
+        "category": "systematic",
+        "label": "TIC 300141548 (TESS S4 safe-mode thermal recovery bump impostor)",
+        "delta_bic_vs_best_rival": -33.753,
+        "best_rival": "M4",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 261136679,
+        "category": "systematic",
+        "label": "pi Men / TIC 261136679 (TESS S1 momentum-dump & Earthshine scattered light)",
+        "delta_bic_vs_best_rival": -30.882,
+        "best_rival": "M2",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 369711521,
+        "category": "systematic",
+        "label": "TIC 369711521 (Eccentric EB + out-of-eclipse systematic)",
+        "delta_bic_vs_best_rival": -3056.138,
+        "best_rival": "M4",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 349268681,
+        "category": "systematic",
+        "label": "TIC 349268681 (Eccentric EB + momentum-dump control)",
+        "delta_bic_vs_best_rival": -17.878,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 301185877,
+        "category": "systematic",
+        "label": "HR 1099 / TIC 301185877 (RS CVn / momentum-dump control)",
+        "delta_bic_vs_best_rival": -14908.375,
+        "best_rival": "M0",
+        "passed_slb_gate": false
+      },
+      {
+        "tic_id": 231663901,
+        "category": "systematic",
+        "label": "WASP-126 / TIC 231663901 (TESS S1-S2 scattered-light & EB control)",
+        "delta_bic_vs_best_rival": -166.082,
+        "best_rival": "M4",
+        "passed_slb_gate": false
+      }
+    ]
+  },
+  "blind_challenge": {
+    "challenge_id": "bright_nss_slb_blind_v1",
+    "generator": "agol2002_2d_limb_darkened_polar_quadrature_v1",
+    "frozen_before_unblinding": true,
+    "predictions_sha256": "a68f9699f2f5ccdca912efca96b19b7e240231f9b6b9379449170cdf98213286",
+    "positive_wins": 11,
+    "positive_total": 20,
+    "positive_tpr": 0.55,
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "negative_fpr": 0.0,
+    "roc_auc": 0.8125,
+    "bh_only_roc_auc": 0.7643,
+    "ns_only_roc_auc": 0.925,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 0.55,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.8571428571428571,
+      "tpr_gap": -0.30714285714285705
+    },
+    "by_class": {
+      "fred_flare": {
+        "total": 7,
+        "predicted_positive": 0,
+        "rate": 0.0,
+        "median_score": -29.314
+      },
+      "kumar_heartbeat": {
+        "total": 7,
+        "predicted_positive": 0,
+        "rate": 0.0,
+        "median_score": -24.024
+      },
+      "slb_bh": {
+        "total": 14,
+        "predicted_positive": 7,
+        "rate": 0.5,
+        "median_score": 32.466
+      },
+      "slb_ns": {
+        "total": 6,
+        "predicted_positive": 4,
+        "rate": 0.6667,
+        "median_score": 22.174
+      },
+      "systematic_ramp": {
+        "total": 6,
+        "predicted_positive": 0,
+        "rate": 0.0,
+        "median_score": -13.902
+      }
+    },
+    "by_mass_regime": {
+      "BH_10_15Msun": {
+        "total": 6,
+        "tp": 4,
+        "fn": 2,
+        "recall": 0.6667,
+        "median_score": 80.894
+      },
+      "BH_5_7.5Msun": {
+        "total": 8,
+        "tp": 3,
+        "fn": 5,
+        "recall": 0.375,
+        "median_score": -13.016
+      },
+      "NS_1.4Msun": {
+        "total": 6,
+        "tp": 4,
+        "fn": 2,
+        "recall": 0.6667,
+        "median_score": 22.174
+      }
+    },
+    "combined_impostor_fp": 0,
+    "combined_impostor_total": 44,
+    "cases": [
+      {
+        "id": "BLIND_001",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": true,
+        "score": 87.912,
+        "outcome": "TP",
+        "m2_msun": 5.0,
+        "period_d": 481.1,
+        "peak_amp_ppm": 9171.33,
+        "host_rms_ppm": 3388.9
+      },
+      {
+        "id": "BLIND_002",
+        "truth_positive": false,
+        "class": "systematic_ramp",
+        "predicted_positive": false,
+        "score": -15.35,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 2977.22,
+        "host_rms_ppm": 10885.7
+      },
+      {
+        "id": "BLIND_003",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": true,
+        "score": 32.466,
+        "outcome": "TP",
+        "m2_msun": 12.0,
+        "period_d": 94.89,
+        "peak_amp_ppm": 5615.12,
+        "host_rms_ppm": 5421.4
+      },
+      {
+        "id": "BLIND_004",
+        "truth_positive": false,
+        "class": "kumar_heartbeat",
+        "predicted_positive": false,
+        "score": -34.398,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": 26.83,
+        "peak_amp_ppm": 551.85,
+        "host_rms_ppm": 20711.7
+      },
+      {
+        "id": "BLIND_005",
+        "truth_positive": true,
+        "class": "slb_ns",
+        "predicted_positive": false,
+        "score": -21.75,
+        "outcome": "FN",
+        "m2_msun": 1.4,
+        "period_d": 288.33,
+        "peak_amp_ppm": 4849.7,
+        "host_rms_ppm": 10878.6
+      },
+      {
+        "id": "BLIND_006",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": false,
+        "score": -18.6,
+        "outcome": "FN",
+        "m2_msun": 5.0,
+        "period_d": 47.42,
+        "peak_amp_ppm": 9613.77,
+        "host_rms_ppm": 9384.8
+      },
+      {
+        "id": "BLIND_007",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": false,
+        "score": -502.449,
+        "outcome": "FN",
+        "m2_msun": 7.5,
+        "period_d": 25.11,
+        "peak_amp_ppm": 2048.88,
+        "host_rms_ppm": 3564.5
+      },
+      {
+        "id": "BLIND_008",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": false,
+        "score": -13.016,
+        "outcome": "FN",
+        "m2_msun": 5.0,
+        "period_d": 84.24,
+        "peak_amp_ppm": 1543.63,
+        "host_rms_ppm": 12343.3
+      },
+      {
+        "id": "BLIND_009",
+        "truth_positive": false,
+        "class": "fred_flare",
+        "predicted_positive": false,
+        "score": -29.314,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 2491.5,
+        "host_rms_ppm": 11042.8
+      },
+      {
+        "id": "BLIND_010",
+        "truth_positive": false,
+        "class": "fred_flare",
+        "predicted_positive": false,
+        "score": -34.028,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 567.31,
+        "host_rms_ppm": 704.7
+      },
+      {
+        "id": "BLIND_011",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": false,
+        "score": -19.85,
+        "outcome": "FN",
+        "m2_msun": 5.0,
+        "period_d": 779.87,
+        "peak_amp_ppm": 8959.48,
+        "host_rms_ppm": 12343.3
+      },
+      {
+        "id": "BLIND_012",
+        "truth_positive": false,
+        "class": "fred_flare",
+        "predicted_positive": false,
+        "score": -35.51,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 3349.5,
+        "host_rms_ppm": 7482.6
+      },
+      {
+        "id": "BLIND_013",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": false,
+        "score": -48.44,
+        "outcome": "FN",
+        "m2_msun": 10.0,
+        "period_d": 161.67,
+        "peak_amp_ppm": 6755.97,
+        "host_rms_ppm": 9762.9
+      },
+      {
+        "id": "BLIND_014",
+        "truth_positive": false,
+        "class": "systematic_ramp",
+        "predicted_positive": false,
+        "score": -9.004,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 681.72,
+        "host_rms_ppm": 12283.0
+      },
+      {
+        "id": "BLIND_015",
+        "truth_positive": false,
+        "class": "fred_flare",
+        "predicted_positive": false,
+        "score": -17.825,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 479.99,
+        "host_rms_ppm": 1155.4
+      },
+      {
+        "id": "BLIND_016",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": true,
+        "score": 149.993,
+        "outcome": "TP",
+        "m2_msun": 15.0,
+        "period_d": 39.93,
+        "peak_amp_ppm": 6014.89,
+        "host_rms_ppm": 887.9
+      },
+      {
+        "id": "BLIND_017",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": true,
+        "score": 1134.837,
+        "outcome": "TP",
+        "m2_msun": 10.0,
+        "period_d": 459.67,
+        "peak_amp_ppm": 11483.64,
+        "host_rms_ppm": 1452.6
+      },
+      {
+        "id": "BLIND_018",
+        "truth_positive": false,
+        "class": "kumar_heartbeat",
+        "predicted_positive": false,
+        "score": -17.004,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": 19.37,
+        "peak_amp_ppm": 532.8,
+        "host_rms_ppm": 1907.7
+      },
+      {
+        "id": "BLIND_019",
+        "truth_positive": false,
+        "class": "kumar_heartbeat",
+        "predicted_positive": false,
+        "score": -24.024,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": 55.48,
+        "peak_amp_ppm": 8244.18,
+        "host_rms_ppm": 1200.7
+      },
+      {
+        "id": "BLIND_020",
+        "truth_positive": false,
+        "class": "systematic_ramp",
+        "predicted_positive": false,
+        "score": -13.902,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 1948.24,
+        "host_rms_ppm": 986.3
+      },
+      {
+        "id": "BLIND_021",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": true,
+        "score": 309.621,
+        "outcome": "TP",
+        "m2_msun": 7.5,
+        "period_d": 94.64,
+        "peak_amp_ppm": 11703.26,
+        "host_rms_ppm": 1969.9
+      },
+      {
+        "id": "BLIND_022",
+        "truth_positive": true,
+        "class": "slb_ns",
+        "predicted_positive": true,
+        "score": 43.529,
+        "outcome": "TP",
+        "m2_msun": 1.4,
+        "period_d": 764.97,
+        "peak_amp_ppm": 4635.64,
+        "host_rms_ppm": 837.1
+      },
+      {
+        "id": "BLIND_023",
+        "truth_positive": true,
+        "class": "slb_ns",
+        "predicted_positive": false,
+        "score": -0.536,
+        "outcome": "FN",
+        "m2_msun": 1.4,
+        "period_d": 78.3,
+        "peak_amp_ppm": 1530.29,
+        "host_rms_ppm": 8997.8
+      },
+      {
+        "id": "BLIND_024",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": true,
+        "score": 69.056,
+        "outcome": "TP",
+        "m2_msun": 5.0,
+        "period_d": 310.42,
+        "peak_amp_ppm": 3442.37,
+        "host_rms_ppm": 1895.2
+      },
+      {
+        "id": "BLIND_025",
+        "truth_positive": true,
+        "class": "slb_ns",
+        "predicted_positive": true,
+        "score": 22.174,
+        "outcome": "TP",
+        "m2_msun": 1.4,
+        "period_d": 47.03,
+        "peak_amp_ppm": 1649.53,
+        "host_rms_ppm": 700.2
+      },
+      {
+        "id": "BLIND_026",
+        "truth_positive": true,
+        "class": "slb_ns",
+        "predicted_positive": true,
+        "score": 20.332,
+        "outcome": "TP",
+        "m2_msun": 1.4,
+        "period_d": 466.79,
+        "peak_amp_ppm": 3180.73,
+        "host_rms_ppm": 3206.6
+      },
+      {
+        "id": "BLIND_027",
+        "truth_positive": true,
+        "class": "slb_ns",
+        "predicted_positive": true,
+        "score": 23.32,
+        "outcome": "TP",
+        "m2_msun": 1.4,
+        "period_d": 229.38,
+        "peak_amp_ppm": 3473.8,
+        "host_rms_ppm": 3001.6
+      },
+      {
+        "id": "BLIND_028",
+        "truth_positive": false,
+        "class": "fred_flare",
+        "predicted_positive": false,
+        "score": -20.063,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 7162.18,
+        "host_rms_ppm": 3583.1
+      },
+      {
+        "id": "BLIND_029",
+        "truth_positive": false,
+        "class": "kumar_heartbeat",
+        "predicted_positive": false,
+        "score": -10.354,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": 66.18,
+        "peak_amp_ppm": 4673.12,
+        "host_rms_ppm": 579.9
+      },
+      {
+        "id": "BLIND_030",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": false,
+        "score": -13.707,
+        "outcome": "FN",
+        "m2_msun": 5.0,
+        "period_d": 863.43,
+        "peak_amp_ppm": 7712.81,
+        "host_rms_ppm": 5801.5
+      },
+      {
+        "id": "BLIND_031",
+        "truth_positive": false,
+        "class": "systematic_ramp",
+        "predicted_positive": false,
+        "score": -4.597,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 476.95,
+        "host_rms_ppm": 705.8
+      },
+      {
+        "id": "BLIND_032",
+        "truth_positive": false,
+        "class": "kumar_heartbeat",
+        "predicted_positive": false,
+        "score": -31.224,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": 71.66,
+        "peak_amp_ppm": 2193.78,
+        "host_rms_ppm": 6912.8
+      },
+      {
+        "id": "BLIND_033",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": true,
+        "score": 80.894,
+        "outcome": "TP",
+        "m2_msun": 15.0,
+        "period_d": 40.69,
+        "peak_amp_ppm": 4327.26,
+        "host_rms_ppm": 890.6
+      },
+      {
+        "id": "BLIND_034",
+        "truth_positive": false,
+        "class": "kumar_heartbeat",
+        "predicted_positive": false,
+        "score": -176.111,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": 41.02,
+        "peak_amp_ppm": 2404.86,
+        "host_rms_ppm": 1079.2
+      },
+      {
+        "id": "BLIND_035",
+        "truth_positive": false,
+        "class": "systematic_ramp",
+        "predicted_positive": false,
+        "score": -24.733,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 583.04,
+        "host_rms_ppm": 12283.0
+      },
+      {
+        "id": "BLIND_036",
+        "truth_positive": false,
+        "class": "fred_flare",
+        "predicted_positive": false,
+        "score": -180.806,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 5575.14,
+        "host_rms_ppm": 3564.5
+      },
+      {
+        "id": "BLIND_037",
+        "truth_positive": false,
+        "class": "kumar_heartbeat",
+        "predicted_positive": false,
+        "score": -22.859,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": 46.15,
+        "peak_amp_ppm": 7646.72,
+        "host_rms_ppm": 5898.0
+      },
+      {
+        "id": "BLIND_038",
+        "truth_positive": true,
+        "class": "slb_bh",
+        "predicted_positive": false,
+        "score": -14.577,
+        "outcome": "FN",
+        "m2_msun": 10.0,
+        "period_d": 78.49,
+        "peak_amp_ppm": 8197.67,
+        "host_rms_ppm": 8058.0
+      },
+      {
+        "id": "BLIND_039",
+        "truth_positive": false,
+        "class": "fred_flare",
+        "predicted_positive": false,
+        "score": -13.165,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 3520.41,
+        "host_rms_ppm": 3564.5
+      },
+      {
+        "id": "BLIND_040",
+        "truth_positive": false,
+        "class": "systematic_ramp",
+        "predicted_positive": false,
+        "score": -25.76,
+        "outcome": "TN",
+        "m2_msun": null,
+        "period_d": null,
+        "peak_amp_ppm": 2723.56,
+        "host_rms_ppm": 3059.2
+      }
+    ]
+  },
+  "v21_verification": {
+    "leakage_tests_checked": 11,
+    "max_abs_param_diff": 0.0,
+    "max_abs_pred_diff": 0.0,
+    "slb6_v21": {
+      "id": "TIC_382044802",
+      "label": "TESS SLB6 (Kawahara+2026)",
+      "nominal": {
+        "n_cycles": 15,
+        "m3_amp_ppm": 283.21,
+        "m3_dur_hr": 5.773,
+        "m3_snr_amp": 11.37,
+        "delta_bic_vs_m0": 92.715,
+        "delta_bic_vs_best_rival": 17.116,
+        "best_rival": "M4",
+        "m3_hit_bound": false,
+        "m3_bounds_hit": [],
+        "passed_slb_gate": true
+      },
+      "bidirectional_transfer": {
+        "split_mode": "odd_vs_even_cycles",
+        "A_to_B": {
+          "train_m3_amp_ppm": 350.74,
+          "train_m3_dur_hr": 5.565,
+          "train_m3_dt0_d": -0.0348,
+          "test_n_points": 4175,
+          "test_chi2_m0": 3453.828,
+          "test_chi2_m1": 3463.768,
+          "test_chi2_m3": 3446.929,
+          "test_chi2_m4": 3466.783,
+          "heldout_dchi2_vs_m0": 6.898,
+          "heldout_dchi2_vs_rival": 6.898
+        },
+        "B_to_A": {
+          "train_m3_amp_ppm": 198.16,
+          "train_m3_dur_hr": 5.901,
+          "train_m3_dt0_d": -0.02439,
+          "test_n_points": 5401,
+          "test_chi2_m0": 5204.002,
+          "test_chi2_m1": 5134.65,
+          "test_chi2_m3": 5113.106,
+          "test_chi2_m4": 5140.143,
+          "heldout_dchi2_vs_m0": 90.896,
+          "heldout_dchi2_vs_rival": 21.544
+        },
+        "bidirectional_vs_m0_passed": true,
+        "bidirectional_vs_rival_passed": true
+      },
+      "perturbation_stress": {
+        "all_variants_passed_gate": true,
+        "any_bound_hit": false,
+        "variants": {
+          "baseline_poly_deg2": {
+            "delta_bic_vs_m0": 89.037,
+            "delta_bic_vs_best_rival": 19.657,
+            "best_rival": "M1",
+            "m3_amp_ppm": 267.11,
+            "m3_dur_hr": 5.74,
+            "m3_hit_bound": false,
+            "m3_bounds_hit": [],
+            "passed_slb_gate": true
+          },
+          "baseline_poly_deg3": {
+            "delta_bic_vs_m0": 96.966,
+            "delta_bic_vs_best_rival": 16.747,
+            "best_rival": "M4",
+            "m3_amp_ppm": 279.09,
+            "m3_dur_hr": 5.762,
+            "m3_hit_bound": false,
+            "m3_bounds_hit": [],
+            "passed_slb_gate": true
+          },
+          "bounds_tighter": {
+            "delta_bic_vs_m0": 92.715,
+            "delta_bic_vs_best_rival": 17.116,
+            "best_rival": "M4",
+            "m3_amp_ppm": 283.21,
+            "m3_dur_hr": 5.773,
+            "m3_hit_bound": false,
+            "m3_bounds_hit": [],
+            "passed_slb_gate": true
+          },
+          "bounds_wider": {
+            "delta_bic_vs_m0": 92.715,
+            "delta_bic_vs_best_rival": 17.116,
+            "best_rival": "M4",
+            "m3_amp_ppm": 283.21,
+            "m3_dur_hr": 5.773,
+            "m3_hit_bound": false,
+            "m3_bounds_hit": [],
+            "passed_slb_gate": true
+          }
+        }
+      },
+      "leakage_invariance": {
+        "sentinel_value": 1000000.0,
+        "max_abs_param_diff": 0.0,
+        "max_abs_pred_diff": 0.0,
+        "zero_leakage_verified": true
+      },
+      "feature_concealment": {
+        "mask_pm25pct": {
+          "n_concealed_pts": 131,
+          "wing_fit_amp_ppm": 277.75,
+          "wing_fit_dur_hr": 5.788,
+          "obs_concealed_mean_ppm": 293.71,
+          "pred_concealed_mean_ppm": 276.43,
+          "pred_over_obs_ratio": 0.941,
+          "concealed_dchi2_vs_null": 53.28,
+          "prediction_accurate": true
+        },
+        "mask_pm45pct": {
+          "n_concealed_pts": 234,
+          "wing_fit_amp_ppm": 268.37,
+          "wing_fit_dur_hr": 5.812,
+          "obs_concealed_mean_ppm": 291.11,
+          "pred_concealed_mean_ppm": 264.22,
+          "pred_over_obs_ratio": 0.908,
+          "concealed_dchi2_vs_null": 92.21,
+          "prediction_accurate": true
+        }
+      }
+    },
+    "koi3278_v21": {
+      "id": "KIC_3342467",
+      "label": "KOI-3278 / SLB1 (Kruse & Agol 2014)",
+      "nominal": {
+        "n_cycles": 15,
+        "m3_amp_ppm": 981.93,
+        "m3_dur_hr": 4.556,
+        "m3_snr_amp": 17.77,
+        "delta_bic_vs_m0": 283.643,
+        "delta_bic_vs_best_rival": 42.102,
+        "best_rival": "M1",
+        "m3_hit_bound": false,
+        "m3_bounds_hit": [],
+        "passed_slb_gate": true
+      },
+      "bidirectional_transfer": {
+        "split_mode": "odd_vs_even_cycles",
+        "A_to_B": {
+          "train_m3_amp_ppm": 1063.43,
+          "train_m3_dur_hr": 4.61,
+          "train_m3_dt0_d": 0.00305,
+          "test_n_points": 1561,
+          "test_chi2_m0": 910.455,
+          "test_chi2_m1": 814.894,
+          "test_chi2_m3": 788.92,
+          "test_chi2_m4": 821.438,
+          "heldout_dchi2_vs_m0": 121.534,
+          "heldout_dchi2_vs_rival": 25.974
+        },
+        "B_to_A": {
+          "train_m3_amp_ppm": 923.0,
+          "train_m3_dur_hr": 4.388,
+          "train_m3_dt0_d": -0.00144,
+          "test_n_points": 1624,
+          "test_chi2_m0": 1059.508,
+          "test_chi2_m1": 904.577,
+          "test_chi2_m3": 876.324,
+          "test_chi2_m4": 905.299,
+          "heldout_dchi2_vs_m0": 183.185,
+          "heldout_dchi2_vs_rival": 28.253
+        },
+        "bidirectional_vs_m0_passed": true,
+        "bidirectional_vs_rival_passed": true
+      },
+      "perturbation_stress": {
+        "all_variants_passed_gate": false,
+        "any_bound_hit": false,
+        "variants": {
+          "baseline_poly_deg2": {
+            "delta_bic_vs_m0": 405.262,
+            "delta_bic_vs_best_rival": -111.324,
+            "best_rival": "M4",
+            "m3_amp_ppm": 1098.88,
+            "m3_dur_hr": 4.739,
+            "m3_hit_bound": false,
+            "m3_bounds_hit": [],
+            "passed_slb_gate": false
+          },
+          "baseline_poly_deg3": {
+            "delta_bic_vs_m0": 419.847,
+            "delta_bic_vs_best_rival": -7.316,
+            "best_rival": "M4",
+            "m3_amp_ppm": 1121.52,
+            "m3_dur_hr": 4.685,
+            "m3_hit_bound": false,
+            "m3_bounds_hit": [],
+            "passed_slb_gate": false
+          },
+          "bounds_tighter": {
+            "delta_bic_vs_m0": 283.643,
+            "delta_bic_vs_best_rival": 42.102,
+            "best_rival": "M1",
+            "m3_amp_ppm": 981.93,
+            "m3_dur_hr": 4.556,
+            "m3_hit_bound": false,
+            "m3_bounds_hit": [],
+            "passed_slb_gate": true
+          },
+          "bounds_wider": {
+            "delta_bic_vs_m0": 283.643,
+            "delta_bic_vs_best_rival": 42.102,
+            "best_rival": "M1",
+            "m3_amp_ppm": 981.91,
+            "m3_dur_hr": 4.556,
+            "m3_hit_bound": false,
+            "m3_bounds_hit": [],
+            "passed_slb_gate": true
+          }
+        }
+      },
+      "leakage_invariance": {
+        "sentinel_value": 1000000.0,
+        "max_abs_param_diff": 0.0,
+        "max_abs_pred_diff": 0.0,
+        "zero_leakage_verified": true
+      },
+      "feature_concealment": {
+        "mask_pm25pct": {
+          "n_concealed_pts": 28,
+          "wing_fit_amp_ppm": 1018.27,
+          "wing_fit_dur_hr": 4.653,
+          "obs_concealed_mean_ppm": 974.9,
+          "pred_concealed_mean_ppm": 1013.75,
+          "pred_over_obs_ratio": 1.04,
+          "concealed_dchi2_vs_null": 110.09,
+          "prediction_accurate": true
+        },
+        "mask_pm45pct": {
+          "n_concealed_pts": 55,
+          "wing_fit_amp_ppm": 1000.06,
+          "wing_fit_dur_hr": 4.53,
+          "obs_concealed_mean_ppm": 954.72,
+          "pred_concealed_mean_ppm": 988.19,
+          "pred_over_obs_ratio": 1.035,
+          "concealed_dchi2_vs_null": 193.11,
+          "prediction_accurate": true
+        }
+      }
+    },
+    "slb5_pair_v21": {
+      "id": "TIC_272090787",
+      "label": "TESS SLB5 repeating pair (1488.755, 1647.977)",
+      "nominal": {
+        "n_cycles": 2,
+        "m3_amp_ppm": 1281.25,
+        "m3_dur_hr": 4.906,
+        "m3_snr_amp": 9.44,
+        "delta_bic_vs_m0": 60.605,
+        "delta_bic_vs_best_rival": -0.507,
+        "best_rival": "M4",
+        "m3_hit_bound": false,
+        "m3_bounds_hit": [],
+        "passed_slb_gate": false
+      },
+      "bidirectional_transfer": {
+        "split_mode": "odd_vs_even_cycles",
+        "A_to_B": {
+          "train_m3_amp_ppm": 1372.36,
+          "train_m3_dur_hr": 4.886,
+          "train_m3_dt0_d": 0.00096,
+          "test_n_points": 718,
+          "test_chi2_m0": 153.659,
+          "test_chi2_m1": 147.14,
+          "test_chi2_m3": 150.736,
+          "test_chi2_m4": 154.131,
+          "heldout_dchi2_vs_m0": 2.923,
+          "heldout_dchi2_vs_rival": -3.596
+        },
+        "B_to_A": {
+          "train_m3_amp_ppm": 1000.02,
+          "train_m3_dur_hr": 4.684,
+          "train_m3_dt0_d": -0.02192,
+          "test_n_points": 544,
+          "test_chi2_m0": 576.565,
+          "test_chi2_m1": 502.913,
+          "test_chi2_m3": 512.729,
+          "test_chi2_m4": 510.469,
+          "heldout_dchi2_vs_m0": 63.836,
+          "heldout_dchi2_vs_rival": -9.816
+        },
+        "bidirectional_vs_m0_passed": false,
+        "bidirectional_vs_rival_passed": false
+      },
+      "perturbation_stress": {
+        "all_variants_passed_gate": false,
+        "any_bound_hit": true,
+        "variants": {
+          "baseline_poly_deg2": {
+            "delta_bic_vs_m0": 139.652,
+            "delta_bic_vs_best_rival": -59.003,
+            "best_rival": "M4",
+            "m3_amp_ppm": 1357.41,
+            "m3_dur_hr": 8.899,
+            "m3_hit_bound": true,
+            "m3_bounds_hit": [
+              "b_hi"
+            ],
+            "passed_slb_gate": false
+          },
+          "baseline_poly_deg3": {
+            "delta_bic_vs_m0": 55.17,
+            "delta_bic_vs_best_rival": -1.833,
+            "best_rival": "M2",
+            "m3_amp_ppm": 1236.39,
+            "m3_dur_hr": 4.895,
+            "m3_hit_bound": false,
+            "m3_bounds_hit": [],
+            "passed_slb_gate": false
+          },
+          "bounds_tighter": {
+            "delta_bic_vs_m0": 60.605,
+            "delta_bic_vs_best_rival": -0.507,
+            "best_rival": "M4",
+            "m3_amp_ppm": 1281.25,
+            "m3_dur_hr": 4.906,
+            "m3_hit_bound": false,
+            "m3_bounds_hit": [],
+            "passed_slb_gate": false
+          },
+          "bounds_wider": {
+            "delta_bic_vs_m0": 60.605,
+            "delta_bic_vs_best_rival": -0.507,
+            "best_rival": "M4",
+            "m3_amp_ppm": 1281.26,
+            "m3_dur_hr": 4.906,
+            "m3_hit_bound": false,
+            "m3_bounds_hit": [],
+            "passed_slb_gate": false
+          }
+        }
+      },
+      "leakage_invariance": {
+        "sentinel_value": 1000000.0,
+        "max_abs_param_diff": 0.0,
+        "max_abs_pred_diff": 0.0,
+        "zero_leakage_verified": true
+      },
+      "feature_concealment": {
+        "mask_pm25pct": {
+          "n_concealed_pts": 15,
+          "wing_fit_amp_ppm": 944.37,
+          "wing_fit_dur_hr": 7.271,
+          "obs_concealed_mean_ppm": 1503.94,
+          "pred_concealed_mean_ppm": 927.82,
+          "pred_over_obs_ratio": 0.617,
+          "concealed_dchi2_vs_null": 41.55,
+          "prediction_accurate": true
+        },
+        "mask_pm45pct": {
+          "n_concealed_pts": 27,
+          "wing_fit_amp_ppm": 932.68,
+          "wing_fit_dur_hr": 7.842,
+          "obs_concealed_mean_ppm": 1258.81,
+          "pred_concealed_mean_ppm": 914.05,
+          "pred_over_obs_ratio": 0.726,
+          "concealed_dchi2_vs_null": 56.6,
+          "prediction_accurate": true
+        }
+      }
+    }
+  },
+  "completeness_5model": {
+    "total_trials": 288,
+    "total_detected_5model": 96,
+    "overall_completeness": 0.3333,
+    "bh_m2_ge_5_completeness": 0.3935,
+    "ns_1p4_completeness": 0.1528
+  },
+  "followup_2027_2029": {
+    "targets_clean_ms_subgiant": 25,
+    "windows_total": 947,
+    "windows_90_deg": 447,
+    "windows_270_deg": 500
+  }
+}

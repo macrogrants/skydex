@@ -1,0 +1,131 @@
+{
+  "date": "2026-12-19",
+  "scope": "Published late-time (more than about 100 d after the trigger) radio limits at the 28 positions, ASKAP/RACS work at these positions, and Skydex duplicates. Read-only; nothing was posted.",
+  "literature_check": {
+    "service": "NASA ADS (read-only API), about 60 queries by event name (with and without the space), full text and abstracts; arXiv full text read where a paper was found",
+    "result_by_event": {
+      "no post-trigger RACS epoch, no claim (3)": {
+        "GRB250221A": "early VLA/ATCA (GCN 39433, 39501)",
+        "GRB250520A": "early VLA/MeerKAT (GCNs 40518, 40545, 40546)",
+        "GRB250821A": "no radio GCN found"
+      },
+      "deeper published late-time limit (11)": {
+        "GW170817": "VLA 3 GHz <3.3 uJy at 4.5 yr (2022ApJ...938...12B); also 2021ApJ...914L..20B, 2021ApJ...922..154M, GCN 32094, GCN 36390",
+        "GRB200411A": "MeerKAT ~1.3 GHz to 863 d, rms 7 uJy (2024MNRAS.532.2820C, Table 1)",
+        "GRB200522A": "MeerKAT ~1.3 GHz to 816.6 d, rms 18 uJy (2024MNRAS.532.2820C); VLA at 288 d (2021MNRAS.505L..41B; value not read)",
+        "GRB200907B": "MeerKAT ~1.3 GHz to 710.6 d, rms 15 uJy (2024MNRAS.532.2820C)",
+        "GRB210323A": "MeerKAT ~1.3 GHz to 518.1 d, rms 9 uJy (2024MNRAS.532.2820C)",
+        "GRB210919A": "MeerKAT ~1.3 GHz to 335.4 d, rms 18 uJy (2024MNRAS.532.2820C)",
+        "GRB211211A": "VLA 6 GHz at 197.4-608.4 d, 3-sigma <6.9-13.2 uJy (2026ApJ...998...93S)",
+        "GRB220730A": "MeerKAT ~1.3 GHz to 276.6 d, rms 7 uJy (2024MNRAS.532.2820C)",
+        "GRB230217A": "MeerKAT ~1.3 GHz to 156.0 d, rms 8 uJy (2024MNRAS.532.2820C)",
+        "GRB210726A": "VLA <16 µJy at 151 d (arXiv:2308.10936; 2024ApJ...970..139S)",
+        "GRB211106A": "ATCA late-time data at 117 d (arXiv:2205.03419)"
+      },
+      "unresolved (1)": {
+        "GRB230307A": "no late-time radio limit found in ADS (early ATCA detection, GCN 33475); paper supplements (e.g. 2024Natur.626..737L) not read"
+      },
+      "no published late-time radio limit found (13)": [
+        "GRB170127B",
+        "GRB170428A",
+        "GRB170728A",
+        "GRB180204A",
+        "GRB180402A",
+        "GRB180727A",
+        "GRB180805A",
+        "GRB181123B",
+        "GRB190627A",
+        "GRB211023B",
+        "GRB231117A",
+        "GRB241113A",
+        "GRB250322A"
+      ]
+    },
+    "early-time only (not late-time)": "GRB180805A MWA 185 MHz rapid response (2021PASA...38...26A); GRB181123B ATCA (2021MNRAS.503.4372A) and LOFAR (2021MNRAS.506.5268R) early searches; early GCN afterglow limits/detections for several events",
+    "askap_racs_prior_work": "2021MNRAS.503.1847L (RACS/VAST pilot vs long GRBs); 2022MNRAS.510.3794D (GW190814); 2019ApJ...887L..13D (S190814bv); 2025MNRAS.538.2676G (RACS limits for O2/O3 GW events; no GW170817 or GRB name found by text search of arXiv:2503.13884); 2025ApJ...988..227C (RACS/VLASS used only to check MeerKAT variables). None reports a limit at these positions.",
+    "GRB231117A_latest_published_radio": "latest published radio epoch 40.4 d: MeerKAT < 18.3 µJy; GMRT 0.55 GHz < 167 µJy at 31.4 d (arXiv:2407.13822 Table 3); arXiv:2508.14650 text to about 50 d"
+  },
+  "own_ads_lookups": {
+    "bibcode_checks": [
+      "2011Natur.478...82N",
+      "2014MNRAS.437.1821M",
+      "2016ApJ...831..141F",
+      "2020ApJ...902...82S",
+      "2024MNRAS.532.2820C",
+      "2026ApJ...998...93S",
+      "2022ApJ...938...12B",
+      "2017ApJ...848L..31H",
+      "2020PASA...37...48M",
+      "2021PASA...38...58H",
+      "2023PASA...40...34D",
+      "2025PASA...42...38D",
+      "2022Natur.612..223R",
+      "2024Natur.626..737L",
+      "2025MNRAS.538.2676G",
+      "2021MNRAS.503.1847L",
+      "2021ApJ...906..127F",
+      "2020ApJ...898L..32P",
+      "2017GCN.21059....1I",
+      "2022GCN.31453....1R"
+    ],
+    "sub_GHz_full_text": {
+      "query": "full:\"GRB <name>\" full:(uGMRT OR GMRT OR LOFAR OR MWA OR \"Murchison Widefield\")",
+      "hit_counts": {
+        "170127B": 0,
+        "170428A": 0,
+        "170728A": 0,
+        "180204A": 0,
+        "180402A": 0,
+        "180727A": 0,
+        "180805A": 3,
+        "181123B": 7,
+        "190627A": 4,
+        "200411A": 2,
+        "200522A": 5,
+        "200907B": 1,
+        "210323A": 4,
+        "210726A": 7,
+        "210919A": 3,
+        "211023B": 0,
+        "211106A": 1,
+        "211211A": 12,
+        "220730A": 2,
+        "230217A": 3,
+        "230307A": 10,
+        "231117A": 4,
+        "241113A": 0,
+        "250322A": 0
+      },
+      "result": "hits are MeerKAT L-band campaign papers, early-time coherent-emission searches (MWA, LOFAR for GRB180805A/181123B), reviews and white papers; no late-time sub-GHz limit at any of the 24 GRB positions"
+    },
+    "GW170817_low_frequency": {
+      "queries": [
+        "abs:\"GW170817\" abs:(uGMRT OR GMRT) year:2018-2026 (4)",
+        "abs:\"GW170817\" abs:(LOFAR OR MWA OR \"ASKAP\") year:2018-2026 (7)",
+        "abs:\"GW170817\" abs:\"late-time\" abs:radio year:2020-2026 (29, first 12 titles read)"
+      ],
+      "result": "LOFAR 144 MHz 3-sigma limits of 6.6 and 19.5 mJy/beam at 130-138 and 371-374 d (2020MNRAS.494.5110B), shallower than RACS; GMRT 0.4-1.4 GHz afterglow detections in the first months. So no 'first sub-GHz limit' claim is made for GW170817."
+    },
+    "abs:(\"211211A\" OR \"230307A\") abs:radio": "27 hits, first 12 titles read; only 2026ApJ...998...93S is a late-time radio study"
+  },
+  "paper_tables_read": {
+    "arXiv:2407.11883 (2024MNRAS.532.2820C) Table 1": "MeerKAT ~1.3 GHz epochs, 1-sigma rms and forced-fit fluxes for GRB 200411A, 200522A, 200907B, 210323A, 210919A, 220730A, 230217A (values as in racs_events.csv)",
+    "arXiv:2510.09744 (2026ApJ...998...93S)": "VLA 6 GHz 3-sigma limits <10.2, <13.2, <6.9, <8.4 uJy at 197.4, 259.3, 377.0, 608.4 d for GRB 211211A",
+    "2022ApJ...938...12B abstract": "VLA 3 GHz, 4.5 yr after GW170817: <3.3 uJy"
+  },
+  "skydex": {
+    "clone": "origin/main at b4937aac (2026-12-19)",
+    "method": "git grep of the 28 event names (with and without the space) in findings/",
+    "result": "no radio limit at any of the 28 positions; the TESS kilonova null entries (e.g. tess-1230-uncovered-galaxies-kilonova-null) are optical only; radio entries concern TDEs and supernovae",
+    "position_match": "1,418 findings with coordinates on origin/main e7e8a7ae; only position within 300″: tess-ffi-nearby-galaxy-kilonova-search-and-rate-bound (NGC 4993, optical, 10″)"
+  },
+  "unchecked": [
+    "numeric value of the VLA 288 d limit for GRB 200522A (2021MNRAS.505L..41B)",
+    "published 3 GHz survey (VLASS) limits at these positions: not searched",
+    "radio GCNs/ATels not indexed by event name in ADS; VAST/EMU survey pages; papers newer than the ADS index",
+    "full text of 2019ApJ...887..206K, 2016ApJ...831..141F, 2020ApJ...890..102L and 2021ApJ...908...63G for overlap with these events",
+    "any late-time radio data for GRB 230307A beyond ADS (paper supplements not read)",
+    "late (>100 d) data for GRB 230217A inside 2024ApJ...975L..13A"
+  ],
+  "vlass_exclusion": "GRB231117A: no VLASS limit; afterglow ~3″ outside the XRT 90% circle (GCN 35083, 35163)"
+}

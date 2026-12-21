@@ -1,0 +1,237 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "hlv_hours": 1.804,
+        "id": "O3b_stretch_8_1256992768_1257000960",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "hlv_hours": 12.65,
+        "id": "O3b_stretch_48_1258840064_1258897408",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "hlv_hours": 22.194,
+        "id": "O3b_stretch_73_1260437504_1260519424",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "hlv_hours": 18.998,
+        "id": "O3b_stretch_93_1261740032_1261809664",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "hlv_hours": 9.013,
+        "id": "O3b_stretch_146_1265176576_1265209344",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "hlv_hours": 43.788,
+        "id": "O3b_stretch_147_1265217536_1265393664",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "hlv_hours": 9.256,
+        "id": "O3b_stretch_161_1266122752_1266159616",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "hlv_hours": 6.405,
+        "id": "O3b_stretch_163_1266196480_1266221056",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "hlv_hours": 3.083,
+        "id": "O3b_stretch_172_1266614272_1266626560",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "hlv_hours": 12.992,
+        "id": "O3b_stretch_196_1267920896_1267974144",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "hlv_hours": 7.81,
+        "id": "O3b_stretch_204_1268428800_1268457472",
+        "used_in_prior_stack": false
+      }
+    ],
+    "release": "GWOSC O3b_4KHZ_R1 (doi:10.7935/pr1e-j706)"
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 81.584,
+      "label": "H1 -> L1 (with H1+L1 -> V1 sky-ring lock)",
+      "rivals": {
+        "H0_colored_gaussian_null": 0.0,
+        "H2_incoherent_blip_sg": 34.429,
+        "H3_single_det_glitch": 0.0,
+        "H4_scattered_light_arch": 12.63
+      }
+    },
+    "lower_is_better": false,
+    "metric": "held_out_detector_whitened_dlogL",
+    "physical_signature": {
+      "min_required": 0.85,
+      "name": "coherent_3det_sky_power_fraction",
+      "value": 0.9886
+    },
+    "reverse": {
+      "hypothesis_score": 79.029,
+      "label": "L1 -> H1 (with H1+V1 -> L1 & L1+V1 -> H1 LOO)",
+      "rivals": {
+        "H0_colored_gaussian_null": 0.0,
+        "H2_incoherent_blip_sg": 40.35,
+        "H3_single_det_glitch": 0.0,
+        "H4_scattered_light_arch": 12.63
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "o3b-3det-imrphenomxas-challenge",
+    "frozen_before_unblinding": true,
+    "generator": "IMRPhenomXAS (Pratten et al. 2020) + real O3b H1+L1+V1 strain/glitches",
+    "negative_false_positives": 0,
+    "negative_total": 24,
+    "positive_total": 24,
+    "positive_wins": 17,
+    "predictions_sha256": "808293b4bb394e149f0eb567966cf038b46ff4f86b55409cf89e5c9052f7950a",
+    "roc_auc": 0.9878472222222222
+  },
+  "candidate_id": "gwosc-o3b-3det-gw200224-benchmark",
+  "detectability": {
+    "injections_recovered": 160,
+    "injections_total": 450,
+    "null_channels": [
+      {
+        "channel": "O3b_115h_3det_uncataloged_IMBH_180Msun",
+        "detected": false,
+        "r_missed_95_gpc3_yr": 7.5,
+        "separation_sigma": 9.62
+      }
+    ]
+  },
+  "domain": "gravitational_wave_3det_bbh_imbh_search",
+  "experiment_sha256": "ddcebdc46716ba7c8c4e8837a94bc53c557529124e8144b17914803ba8518cc7",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "held_out_L1_merger_signal",
+      "mask_radius_arcsec": 10.0,
+      "position_miss_arcsec": 0.15,
+      "predicted_to_observed_flux_ratio": 0.986,
+      "psf_fwhm_arcsec": 1.0
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "held_out_L1_merger_signal",
+      "mask_radius_arcsec": 20.0,
+      "position_miss_arcsec": 0.15,
+      "predicted_to_observed_flux_ratio": 0.99,
+      "psf_fwhm_arcsec": 1.0
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "held_out_V1_virgo_sky_ring_signal",
+      "mask_radius_arcsec": 27.3,
+      "position_miss_arcsec": 0.25,
+      "predicted_to_observed_flux_ratio": 0.9876,
+      "psf_fwhm_arcsec": 1.0
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 8,
+    "max_abs_prediction_delta": 0.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "coherent_3det_imrphenomd_vs_4rivals_o3b_hlv",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "min_dlnB": 16.345,
+      "name": "psd_win_4s",
+      "rho_coh_rw": 18.162
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "min_dlnB": 13.72,
+      "name": "psd_win_16s",
+      "rho_coh_rw": 16.626
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "min_dlnB": 17.557,
+      "name": "psd_mean_8s",
+      "rho_coh_rw": 17.856
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "min_dlnB": 17.998,
+      "name": "f_low_28hz",
+      "rho_coh_rw": 18.713
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "min_dlnB": 16.3,
+      "name": "f_high_300hz",
+      "rho_coh_rw": 18.797
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "min_dlnB": 16.307,
+      "name": "taper_1.0s",
+      "rho_coh_rw": 18.783
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "min_dlnB": 17.615,
+      "name": "psd_inflate_1.2x",
+      "rho_coh_rw": 17.162
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "min_dlnB": 16.338,
+      "name": "bounds_tighter",
+      "rho_coh_rw": 18.8
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "min_dlnB": 16.338,
+      "name": "bounds_wider",
+      "rho_coh_rw": 18.8
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_O3b_physical_glitches_H1_L1_V1",
+    "negative_total": 65,
+    "positive_model_wins_all_snr": 6,
+    "positive_name": "GWTC-3_confident_O3b_HLV_events_FAR_le_1yr",
+    "positive_total": 13,
+    "positive_wins": 5,
+    "rank_fraction": 0.987847
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797658941.1793287
+}

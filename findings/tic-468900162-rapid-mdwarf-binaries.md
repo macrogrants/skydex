@@ -3,7 +3,7 @@ id: tic-468900162-rapid-mdwarf-binaries
 name: TIC 468900162
 batch_count: 2
 short_description: "Two uncataloged rapid beating M-dwarf binaries: 2-hour near-breakup pair TIC 468900162 and X-ray binary 4XMM J184249.7"
-claim: "Joint Gaia DR4 variability screening and multi-sector 200-second TESS FFI photometry identify two uncataloged close M-dwarf binaries showing twin on-target beating modulations: isolated 170 pc pair TIC 468900162 (P1 = 2.10650 ± 0.00004 hr, P2 = 1.95989 ± 0.00004 hr, near breakup) and 73 pc X-ray binary 4XMM J184249.7-321246 (P1 = 11.0514 ± 0.0002 hr, P2 = 11.6918 ± 0.0003 hr)."
+claim: "Joint Gaia DR4 variability screening, multi-sector 200-second TESS FFI photometry, and Gaia DR4 R=11,500 RVS spectroscopy identify two uncataloged close M-dwarf binaries showing twin on-target beating modulations: isolated 170 pc M2/M3V pair TIC 468900162 (P1 = 2.10650 ± 0.00004 hr, P2 = 1.95989 ± 0.00004 hr, Teff_RVS = 3,536 K, 0/28 valid narrow-line RVs) and 73 pc M3/M4V X-ray binary 4XMM J184249.7-321246 (P1 = 11.0514 ± 0.0002 hr, P2 = 11.6918 ± 0.0003 hr, Teff_RVS = 3,363 K, Ca II chromospheric emission fill-in, and 216.3 km/s RVS range)."
 claim_type: new discovery
 kind: binary-variable
 uat:
@@ -43,15 +43,15 @@ summary_rows:
   - label: TIC 468900162 P1 / P2
     value: "2.1065 / 1.9599 hr"
     dim: "P_beat = 28.16 hr · RUWE 16.3 · d = 170 pc"
-  - label: TIC 468900162 centroids
-    value: "0.05–0.08 / 0.06–0.23 px"
-    dim: "S70+S71 (r = 0.966, 6.4% contam)"
+  - label: TIC 468900162 RVS
+    value: "Teff 3,536 K (M3V)"
+    dim: "SNR 11.1 · 0/28 valid RVs · 8664 FWHM 182 km/s"
   - label: 4XMM J184249 P1 / P2
     value: "11.051 / 11.692 hr"
     dim: "P_beat = 8.41 d · RUWE 6.3 · d = 73 pc"
-  - label: 4XMM J184249 centroids
-    value: "0.02–0.17 / 0.10–0.30 px"
-    dim: "S92+S94 (r = 0.984, 4XMM + 2RXS X-ray)"
+  - label: 4XMM J184249 RVS
+    value: "Teff 3,363 K (M4V)"
+    dim: "SNR 46.4 · Ca II fill-in · −90.6 km/s 4.2-hr jump"
 
 viewer_data:
   plot:
@@ -231,28 +231,31 @@ reproduce:
       label: Pre-whitened phase-binned 200-s TESS light curves for all four periods (S70+S71 and S92+S94)
     - path: findings/code/tic-468900162-rapid-mdwarf-binaries/gaia_dr4_epochs_pair.csv
       label: Raw Gaia DR4 VOParquet EpochPhotometry for both targets
-  data_inputs: "MAST TESSCut 200-s FFI cutouts (Sectors 70–71 for TIC 468900162; Sectors 92 & 94 for 4XMM J184249.7-321246) and ESA Gaia DR4 bulk VOParquet EpochPhotometry."
+    - path: findings/code/tic-468900162-rapid-mdwarf-binaries/gaia_dr4_mdwarf_rvs_epochs.csv
+      label: Gaia DR4 RvsEpochParametersSingle radial velocities and nearest Gaia G-band offsets for both targets
+  data_inputs: "MAST TESSCut 200-s FFI cutouts (Sectors 70–71 for TIC 468900162; Sectors 92 & 94 for 4XMM J184249.7-321246), ESA Gaia DR4 bulk VOParquet EpochPhotometry, RvsEpochParametersSingle, and RvsMeanSpectrum, plus MAST HST ACS/WFC M70-field archival frames (programs 12516, 13297)."
 
 credit:
-  observed_by: "NASA TESS Mission (MAST/TESSCut) and ESA Gaia Mission (DR4); XMM-Newton 4XMM-DR13"
+  observed_by: "NASA TESS Mission (MAST/TESSCut), ESA Gaia Mission (DR4), XMM-Newton 4XMM-DR13, and NASA/ESA HST ACS/WFC"
   measured_by: "Maddie D. Reese (@maddiedreese)"
   found_by: "Maddie D. Reese (@maddiedreese)"
 
 data:
-  survey: "TESS 200-s FFI + Gaia DR4"
+  survey: "TESS 200-s FFI + Gaia DR4 (Photometry & RVS)"
   release: "TESS Sectors 70, 71, 92, 94 and Gaia DR4 (2026)"
   usage_rules: "Public NASA/MAST and ESA Gaia archive data; Pan-STARRS1 and SkyMapper cutouts via CDS HiPS2FITS."
 
 known_check:
-  date: "2026-12-18"
+  date: "2026-12-20"
   sources:
     - "SIMBAD (CfA & CDS TAP; 0 hits for TIC 468900162; 1RXS J184249.3-321251 listed only as X-ray source X with 0 references)"
     - "AAVSO VSX (B/vsx/vsx, 20 arcsec)"
     - "ASAS-SN (II/366/catalog), ATLAS (J/AJ/156/241), ZTF variables (J/ApJS/249/18), Prsa+22 TESS EBs"
     - "NASA Exoplanet Archive (TOI & confirmed planets)"
     - "ALeRCE/ZTF alerts (3 unclassified ZTF detections on TIC 468900162; 0 on 4XMM J184249.7)"
+    - "ESO Phase-3 + raw TAP, ExoFOP-TESS, SDSS DR18, NOIRLab SPARCL, MAST spectroscopy/HST (0 external ground/space spectra; 16 saturated HST ACS/WFC M70 frames on 4XMM J184249.7; Gemini 0 hits on TIC 468900162 and rate-limited on 4XMM J184249.7)"
     - "OpenAlex, arXiv, Skydex llms.txt, and GitHub Code Search"
-  result: "0 prior variability, period, binary-star, literature, Skydex, or GitHub hits for either target. SIMBAD has 0 entries for TIC 468900162 and lists 4XMM J184249.7-321246 only as an unreferenced ROSAT X-ray source (1RXS J184249.3-321251, otype X). Gaia DR4 flags both only generically as vari_short_timescale (class S) with no published period."
+  result: "0 prior variability, period, binary-star, ground-spectrum, literature, Skydex, or GitHub hits for either target. SIMBAD has 0 entries for TIC 468900162 and lists 4XMM J184249.7-321246 only as an unreferenced ROSAT X-ray source (1RXS J184249.3-321251, otype X). Gaia DR4 flags both only generically as vari_short_timescale (class S) with no published period or NSS orbit."
 
 reported_to: "not yet"
 ---
@@ -269,10 +272,17 @@ We extracted orbit-detrended 200-second aperture photometry from TESSCut cutouts
 ## Results
 Both beating periods localize cleanly onto each target in every sector (`0.045–0.226 px` for `TIC 468900162`, cross-sector correlation `r = 0.966`, only `6.4%` PRF contamination; `0.024–0.295 px` for `4XMM J184249.7-321246`, `r = 0.984`, `27.5%` contamination, with 4XMM-DR13 flux `2.82e-13 erg s^-1 cm^-2`). Both stars exhibit high Gaia DR4 astrometric perturbation (`RUWE = 16.31` with `IPD_mp = 19%` on `TIC 468900162`; `RUWE = 6.29` on `4XMM J184249.7-321246`) and rare achromatic `+0.3` to `+0.99 mag` Gaia epoch drops (`6/55` and `4/68` epochs >0.20 mag, `Δ(BP−RP) ≈ 0.00`), consistent with Gaia's 1D scan window partially resolving close (~0.1–0.3″) M+M binaries; `TIC 468900162` also shows independent Gaia DR4 two-harmonic power at `P1` (`P_2h = 0.386`, `p = 0.0012`).
 
-| Target (Gaia DR4 ID) | Dist (pc) | G / BP−RP | P1 (hr) | P2 (hr) | P_beat | Undil. A1 / A2 (ppt) | WCS centroids P1 / P2 (px) |
-|---|---|---|---|---|---|---|---|
-| `TIC 468900162` (`3302561745884137600`) | 170 | 14.75 / 2.66 | 2.10650 ± 0.00004 | 1.95989 ± 0.00004 | 28.16 hr | 5.66 / 4.74 | 0.08, 0.05 / 0.23, 0.06 |
-| `4XMM J184249.7` (`6736910431485570560`) | 73 | 12.66 / 2.94 | 11.0514 ± 0.0002 | 11.6918 ± 0.0003 | 8.41 d | 18.09 / 14.42 | 0.02, 0.17 / 0.10, 0.30 |
+**Gaia DR4 `R = 11,500` RVS spectroscopy and archival HST imaging:** Direct extraction of Gaia DR4 `RvsMeanSpectrum` and `RvsEpochParametersSingle` confirms both stars as cool M dwarfs. For **`4XMM J184249.7-321246`** (`SNR = 46.4`), Gaia `ap_rvs` yields `Teff = 3,363 K` (M3/M4V), replacing the extinction-corrupted `ap_xp` value (`6,490 K`), and all three Ca II infrared triplet cores show severe chromospheric emission fill-in (depths `9.7–16.4%`, `EW = 0.36–0.58 Å`). Its 14 valid RVS epochs span `216.3 km/s` (`−88.1` to `+128.2 km/s`, median `−16.5 km/s`), including a `−90.6 km/s` shift in `4.23 hr` (`+2.4 ± 6.2` to `−88.1 ± 3.7 km/s`, `SNR = 12.1`) at quiet Gaia brightness (`ΔG = −0.031 mag`), ruling out a simple flare artifact. Sixteen archival HST ACS/WFC frames from the NGC 6681 / M70 field (`F475W`, `F606W`, `F814W`; programs 12516, 13297) cover the star; inspection of the `F475W` (730 s) and `F606W` (182 s) FITS cutouts confirms core saturation inside `~0.5″`—excluding bright companions beyond `~0.6″` while leaving the inner `RUWE = 6.29` pair unresolved. For **`TIC 468900162`** (`SNR = 11.1`, 28 transits), Gaia `ap_rvs` confirms an M2/M3V dwarf (`Teff = 3,536 K`), `0/28` transits pass Gaia's narrow-line single-star RV validator (raw unvalidated `std = 442.5 km/s`), and Ca II 8664 Å is broadened to `FWHM = 181.7 km/s`, consistent with extreme rotational or double-lined smearing.
+
+| Target (Gaia DR4 ID) | Dist (pc) | G / Teff_RVS (K) | P1 / P2 (hr) | P_beat | Undil. A1 / A2 (ppt) | Gaia DR4 RVS summary |
+|---|---|---|---|---|---|---|
+| `TIC 468900162` (`3302561745884137600`) | 170 | 14.75 / 3,536 | 2.1065 / 1.9599 | 28.16 hr | 5.66 / 4.74 | SNR 11.1; 0/28 valid RVs; Ca II 8664 FWHM 182 km/s |
+| `4XMM J184249.7` (`6736910431485570560`) | 73 | 12.66 / 3,363 | 11.051 / 11.692 | 8.41 d | 18.09 / 14.42 | SNR 46.4; Ca II fill-in; 14 RVs (−88..+128 km/s), −90.6 km/s in 4.2 hr |
+
+![Gaia DR4 RVS Ca II spectra and 4XMM J184249.7 radial-velocity epochs](findings/assets/tic-468900162-rapid-mdwarf-binaries/mdwarf_rvs_confirmation.webp)
 
 ## Discussion
-In both systems, the twin frequencies can arise either from two rapidly rotating M dwarfs in a close binary (strongly favored by `RUWE = 16.3` / `6.3` and Gaia's achromatic scan-angle binary drops) or from strong differential rotation on a single star. Notably, Gaia DR4 reports a large radial-velocity scatter (`σ_RV = 67.2 km s^-1`, 15 transits) on `4XMM J184249.7-321246`, which may reflect double-lined spectral blending or a short-period spectroscopic orbit rather than a single star; Gaia's `ap_xp` temperature (`6,490 K`, `A_G = 4.25`) is clearly an extinction-degeneracy misfit given its `BP−RP = 2.94` and `M_G = 8.35` M4 locus. High-resolution optical/NIR spectroscopy (to test for SB2 lines and measure `v sin i` near breakup) plus adaptive-optics or speckle imaging to resolve the sub-arcsecond pairs will determine whether the two periods belong to separate components or a single differentially rotating star.
+**What remains open:** In both systems, twin frequencies could reflect two rapidly rotating M dwarfs in a close binary (favored by `RUWE = 16.3` / `6.3`, achromatic scan-angle drops, and `4XMM`'s non-flare RV jump) or differential rotation on one active star. Neither system has a solved spectroscopic orbital period: `4XMM J184249.7-321246`'s 14 valid RVs do not phase-fold uniquely onto `11.05 hr`, `11.69 hr`, or any single period (leaving open an unresolved short-period SB2 inner binary vs. CCF peak switching across filled-in lines), and `TIC 468900162`'s low-SNR (`11.1`) broadened spectrum yields zero valid per-epoch RVs. Positive-controlled archive checks confirm zero ground optical/NIR spectra in ESO (Phase-3 + raw), ExoFOP-TESS, SDSS DR18, NOIRLab SPARCL, or MAST spectroscopy (plus zero Gemini hits on `TIC 468900162`; Gemini rate-limited queries on `4XMM`). Ground red/NIR high-resolution spectroscopy and sub-arcsecond speckle/AO imaging are needed to separate SB2 lines, solve orbits, and resolve both inner pairs.
+
+## Corrections
+- **2026-12-20:** Added Gaia DR4 `R = 11,500` RVS spectra and per-epoch radial velocities (`gaia_dr4_mdwarf_rvs_epochs.csv`), calibrated ground-spectroscopy null checks, and inspection of 16 archival HST ACS/WFC frames on `4XMM J184249.7-321246`. Confirmed M-dwarf temperatures (`3,363 K` on `4XMM`, replacing the `6,490 K` XP misfit; `3,536 K` on `TIC 468900162`), documented Ca II emission fill-in, `4XMM`'s quiet-photometry `−90.6 km/s` 4.23-hr jump, `TIC 468900162`'s `0/28` valid RVs, and HST core saturation (`~0.5″`), while noting both RV orbits remain unsolved.

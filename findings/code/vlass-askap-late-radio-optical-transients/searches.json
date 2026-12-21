@@ -1,0 +1,107 @@
+{
+  "bundle": "vlass-askap-late-radio-optical-transients",
+  "generated_utc": "2026-12-19T03:33:03Z",
+  "note": "Consolidated from prior archival novelty, catalog, optical forced-photometry, and Skydex duplicate checks; no TNS queries, CASDA client calls, or credential reads performed during batch assembly.",
+  "sources_checked": [
+    "Skydex findings index (local cone check <= 60\" and <= 120\", incl. unpushed vlass-j064756p0422-radio-brightening.md)",
+    "TNS pre-certified matches (prior runs)",
+    "ALeRCE ZTF broker light curves and ATLAS forced photometry (c/o 30-day binned summaries)",
+    "SIMBAD (CfA mirror), NED, VizieR (FIRST, NVSS, RACS, VLASS1QL, Milliquas, VSX, AllWISE, Gaia DR3)",
+    "NASA ADS & arXiv prior-record summaries (optical discovery reports only; zero prior radio detections claimed)",
+    "CSIRO CASDA native scheduling-block forced photometry (read-only local forced.csv files)",
+    "Blank-sky false-alarm controls (200 positions each across FLASH SB89221, RACS_0011+18, RACS_2004+37, RACS_1545+04)"
+  ],
+  "local_dedup_summary": {
+    "n_rows_checked": 11,
+    "skydex_hits_within_120_arcsec": 0,
+    "j064756p0422_hits_within_60_arcsec": 0,
+    "note": "Live check_finding.py run results recorded in BATCHES_REPORT.md."
+  },
+  "novelty_records": [
+    "outputs/verify/p5_screen/SCREEN.csv (H235, H062, H002, H044, H048, H030, H102, H141, H024)",
+    "outputs/verify/pass6_prep/TIER1_PREP_SUMMARY.md (J039 / AT 2019aaam)",
+    "outputs/verify/casda_api/F081_F082_ASKAP_READOUT.md and outputs/verify/atlas_api/SN_BATCH_READOUT.md (F082 / AT 2025nfh)"
+  ],
+  "gaps": [
+    "Ten of eleven optical transients lack spectroscopic classifications; host redshifts are unavailable for H062, H002, H044, H030, J039, F082, and H024."
+  ],
+  "rows": [
+    {
+      "id": "H235",
+      "optical_transient": "AT 2022ho",
+      "ra_deg": 236.538653,
+      "dec_deg": -20.630519,
+      "source_forced_csv": "casda_api/P5R020/forced.csv"
+    },
+    {
+      "id": "H062",
+      "optical_transient": "AT 2020fyx",
+      "ra_deg": 266.494603,
+      "dec_deg": 19.176146,
+      "source_forced_csv": "casda_api/P5R016/forced.csv"
+    },
+    {
+      "id": "H002",
+      "optical_transient": "AT 2022rx",
+      "ra_deg": 198.204465,
+      "dec_deg": -9.010541,
+      "source_forced_csv": "casda_api/P5R007/forced.csv"
+    },
+    {
+      "id": "H044",
+      "optical_transient": "AT 2020mxi",
+      "ra_deg": 278.718294,
+      "dec_deg": 12.824676,
+      "source_forced_csv": "casda_api/P5R005/forced.csv"
+    },
+    {
+      "id": "H048",
+      "optical_transient": "AT 2021ahvo",
+      "ra_deg": 150.807529,
+      "dec_deg": 28.662317,
+      "source_forced_csv": "casda_api/P5R011/forced.csv"
+    },
+    {
+      "id": "J039",
+      "optical_transient": "AT 2019aaam",
+      "ra_deg": 324.027211,
+      "dec_deg": 18.090142,
+      "source_forced_csv": "casda_api/p6_J039/forced.csv"
+    },
+    {
+      "id": "H030",
+      "optical_transient": "AT 2021acpc",
+      "ra_deg": 98.315573,
+      "dec_deg": 28.51485,
+      "source_forced_csv": "casda_api/P5R013/forced.csv"
+    },
+    {
+      "id": "F082",
+      "optical_transient": "AT 2025nfh",
+      "ra_deg": 340.492785,
+      "dec_deg": 15.583003,
+      "source_forced_csv": "casda_api/F082_flash/forced.csv"
+    },
+    {
+      "id": "H102",
+      "optical_transient": "SN 2021aadd",
+      "ra_deg": 319.447466,
+      "dec_deg": 13.594605,
+      "source_forced_csv": "casda_api/P5R006/forced.csv"
+    },
+    {
+      "id": "H141",
+      "optical_transient": "AT 2019df",
+      "ra_deg": 11.436523,
+      "dec_deg": 31.262636,
+      "source_forced_csv": "casda_api/P5R026/forced.csv"
+    },
+    {
+      "id": "H024",
+      "optical_transient": "AT 2019csp",
+      "ra_deg": 275.520742,
+      "dec_deg": 27.395539,
+      "source_forced_csv": "casda_api/p5s_H024/forced.csv"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+All positions are from existing observation reports. James Mifflin proposes the associations and tests with AI assistance, including OpenAI Codex. Original observers and measurers retain credit for the astrometry. Site codes, observation IDs and labels are carried through in positions.csv. The reporting teams can be traced via the MPC observations and the cited parent datasets.
+
+The Minor Planet Center (MPC) get-obs and Where Are My Observations (WAMO) data were checked on 21 December 2026 UTC. For proposed isolated measurements I matched the observation records to status I. This describes a snapshot. It cannot establish who first proposed an association, whether a submission is waiting, or whether the MPC will assign it. The replay uses only the saved inputs. The selection and duplicate checks are separate from the orbit replay.
+
+Reading the tables
+------------------
+P marks the primary MPC designation. I marks isolated positions. D denotes an earlier MPC designation under test and C a position measured by Gioele Cerati when applicable. The reference column gives the MPC observation ID where available. For C the source label is the image identifier. Source_label for D gives the earlier designation or number. An empty magnitude means none was used. Magnitudes and band codes follow the source tables and do not enter the solution. The subset code combines role and UTC date. Dates counted in catalog.csv are UTC dates, which can split a local observing night. Time in the dynamics is TDB. Angles in positions.csv are degrees.
+
+The script fits six barycentric ICRF coordinates in au and au/day by least squares against topocentric tangent-plane angles with equal coordinate weights. It includes Newtonian gravity of the Sun and nine planetary system barycenters using the JPL DE440s positions, observatory rotation, and light travel time. Integration steps of three days and one day were compared. The residuals are computed minus measured, in arcseconds. Radial RMS means the square root of the mean squared two-dimensional offset per observation. The other elements are heliocentric osculating values at epoch (JD TDB), referred to the J2000 ecliptic. Distances use au, angles use degrees and Tp is JD TDB. These are descriptive fits, with uncertain long-term elements.
+
+Prediction tests
+----------------
+Each experiment in design.json states exactly which sets of positions enter that fit and which sets are scored after fitting. The solver starts near the joint solution. All tests are retrospective checks after selection. They do not establish a blind recovery rate. One cannot infer a discovery probability from the fit RMS.
+
+The optional scaled_prediction_rms in tests.csv allows for extrapolation from a short arc. For a fit Jacobian A and excluded-coordinate Jacobian B, form T = B times the pseudoinverse of A after column scaling. For m held-out coordinates and residual vector y in arcsec, this diagnostic is sqrt(y' inv(I + T T') y / m) / 0.25. The 0.25 arcsec scale is illustrative. This local linear approximation ignores image and night correlations, nonlinear branches and selection. The unscaled prediction errors and individual residuals are the primary checks.
+
+The scripts check all saved residuals in a full SkyDex checkout. Use the DE440s planetary kernel from https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp and the command on the entry. The underlying integration routine is in findings/code/mifflin-decam-subaru-links/gravity.c.
+
+Parent state
+------------
+The 2025 NR549 record in David Jiménez Alba's rubin_146_tno_recoveries.csv supplies x, y, z_p, vx, vy, vz and t0. The parent_state test treats them as equatorial barycentric au and au/day at MJD 60931.1790677146 TDB. This is an interpretation of the stored state. It reproduces the 11 shared positions to about 0.167 arcsec radial RMS in this model. The fit rows in that frozen comparison serve as reference data only. No orbit parameters are adjusted. None of the tests add the six individual 2026 positions from the parent solution.
+
+The 2023 measurements carry the original t75502b label at both sites. This work proposes the association with a published designation and does not claim separate discoveries of those observations. Omission by date uses UTC, so the two October positions are nearly 24 hours apart despite their shared calendar date.

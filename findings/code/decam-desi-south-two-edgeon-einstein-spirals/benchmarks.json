@@ -1,0 +1,86 @@
+{
+  "footprint": {
+    "survey": "DECam Legacy Surveys DR10 South x DESI DR1",
+    "dec_cut_deg": "< -6.0",
+    "dec_range_deg": [
+      -19.426,
+      -6.002
+    ],
+    "disjoint_from_hsc_pdr3": true,
+    "total_desi_south_edgeon_spirals": 61044,
+    "untouched_after_15arcsec_known_exclusion": 61038,
+    "known_lens_entries_checked": 40452,
+    "cutouts_fetched_wave1_wave2": 739,
+    "bilateral_2d_screened": 140,
+    "visual_finalists_full_audited": 5,
+    "promoted_open_lead_candidates": 2
+  },
+  "blind_challenge": {
+    "challenge_id": "sprint33b_decam_edgeon_blind_n40",
+    "generator": "independent_spemd_powerlaw_sersic_moffat_n40",
+    "frozen_before_unblinding": true,
+    "predictions_sha256": "f0765f2f7e883bca9607f490b14f891df50d0efebd6afe68b721ed4027041ebb",
+    "positive_wins": 10,
+    "positive_total": 20,
+    "positive_tpr": 0.5,
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "negative_fpr": 0.0,
+    "roc_auc": 0.745,
+    "impostor_breakdown": {
+      "single_companion": "0/6",
+      "polar_ring": "0/6",
+      "spiral_m2_arms": "0/4",
+      "null_edgeon_host": "0/4"
+    }
+  },
+  "real_controls_decam_resolved": {
+    "positive_name": "confirmed_decam_resolved_and_swells_lenses",
+    "positive_wins": 6,
+    "positive_total": 18,
+    "negative_name": "real_polar_rings_ring_galaxies_and_desi_edgeon_spirals",
+    "negative_false_positives": 0,
+    "negative_total": 25,
+    "rank_fraction": 0.7511
+  },
+  "real_controls_hst_swells_seeing_limit": {
+    "positive_wins": 1,
+    "positive_total": 15,
+    "positive_tpr": 0.0667,
+    "note": "Most HST SWELLS lenses have theta_E = 0.6\"-0.9\" below DECam 1.18\" seeing; only wide-separation SWELLS J0955+0101 passes."
+  },
+  "simulation_vs_real_gap": {
+    "blind_tpr": 0.5,
+    "real_tpr": 0.3333333333333333,
+    "tpr_gap": 0.16666666666666669,
+    "blind_fpr": 0.0,
+    "real_fpr": 0.0,
+    "fpr_gap": 0.0
+  },
+  "vetoed_finalists": [
+    {
+      "desiname": "DESI J068.4639-06.9414",
+      "ra": 68.463964,
+      "dec": -6.941444,
+      "z_l": 0.4003,
+      "theta_E": 1.075,
+      "reason": "ONE_WAY_TRANSFER_ONLY (g->r,z win 1.306 vs 1.496, r,z->g loss 1.019 vs 0.885) and 0/10 raw-frame injection recovery at small 1.08\" radius"
+    },
+    {
+      "desiname": "DESI J047.3292-11.3417",
+      "ra": 47.329263,
+      "dec": -11.341759,
+      "z_l": 0.3562,
+      "theta_E": 0.917,
+      "reason": "H2 single companion beat H1 SIE by dBIC=+263.6 on full convergence; 0/7 perturbations won; red colors (g-r=1.44/1.74)"
+    },
+    {
+      "desiname": "DESI J156.6526-06.6124",
+      "ra": 156.652698,
+      "dec": -6.612491,
+      "z_l": 0.4138,
+      "theta_E": 1.569,
+      "reason": "Opposite-side counter-image SNR_g=0.77 sigma (g-r=3.29 vs primary 0.74); 7/7 perturbation bound hits on beta_x/beta_y"
+    }
+  ]
+}

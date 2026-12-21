@@ -1,10 +1,10 @@
 ---
 id: decam-six-rubin-tno-precoveries
-name: "2026 EX122 + 5 Rubin TNO Archival DECam Precoveries"
+name: "Six Rubin TNOs: Independent DECam Astrometry and Orbits (Five First Precovered by Cerati)"
 batch_count: 6
-short_description: "Archival DECam precoveries extend six Rubin trans-Neptunian objects to 7–12 year arcs, led by extreme TNO 2026 EX122."
-claim: "Fifty-four Gaia-DR3-calibrated archival CTIO DECam (W84) observations from 2013–2018 precover six single-opposition Vera C. Rubin Observatory (X05) trans-Neptunian objects, extending 24–96 day arcs to 7.0–12.4 year two-observatory orbits (W84 2D RMS = 0.065″–0.152″, reduced chi2 = 0.47–1.23). In particular, 11 DECam z-band detections in March 2018 lock 2026 EX122 into an extreme TNO orbit (barycentric MJD 60000.0 TDB: a = 155.48 ± 0.32 AU, e = 0.7788, q = 34.387 AU, i = 3.0804°, 8.08 yr), and all 54 W84 observations were accepted by the MPC (2026-12-18T18:20:17.884_0000CQia)."
-claim_type: precovery
+short_description: "Independent DECam astrometry for six Rubin TNOs (7–12 yr orbits); Cerati precovered five first; NA191 not in his list"
+claim: "Fifty-four Gaia-DR3-calibrated archival CTIO DECam (W84) observations from 2013–2018 independently measure six single-opposition Vera C. Rubin Observatory (X05) trans-Neptunian objects, extending their 24–96 day X05 arcs to 7.0–12.4 year two-observatory orbits (W84 2D RMS = 0.065″–0.152″, reduced chi2 = 0.47–1.23). Five of them (2026 EX122, 2025 NK190, 2026 KO6, 2026 DF69, 2025 MF350) were first identified as DECam precoveries by Cerati (arXiv:2611.38833; Skydex rubin-discoveries-decam-precoveries, entry dated 2026-11-28, on Skydex since 2026-12-18), whose positions already gave 2026 EX122 a ≈ 155.8 AU; 2025 NA191 is not in his list. Our 11 DECam z-band detections from March 2018 give 2026 EX122 a consistent extreme TNO orbit (barycentric MJD 60000.0 TDB: a = 155.48 ± 0.32 AU, e = 0.7788, q = 34.387 AU, i = 3.0804°, 8.08 yr). All 54 W84 observations were accepted for processing by the MPC (2026-12-18T18:20:17.884_0000CQia); MPC WAMO (2026-12-19) flags all 54 as near-duplicates and does not name the source."
+claim_type: measurement
 status: reported
 kind: tno-precovery-batch
 uat:
@@ -52,20 +52,23 @@ images:
       label: "2025 NA191 · DECam r · 2018-08-09 · r=23.30 · SNR 9.5"
       crosshair: [0.50, 0.50]
 summary_rows:
+  - label: Prior work
+    value: "5 of 6 first precovered by Cerati (arXiv:2611.38833)"
+    dim: "Skydex rubin-discoveries-decam-precoveries (dated 2026-11-28, on Skydex since 2026-12-18) · his 2026 EX122 a ≈ 155.8 AU · 2025 NA191 not in his list"
   - label: Lead eTNO (2026 EX122)
     value: "a 155.48 ± 0.32 AU · q 34.387 AU · e 0.7788"
     dim: "24 d -> 8.08 yr (MJD 60000.0 · 11 W84 + 18 X05 · RMS 0.098″)"
   - label: Full sample (6 TNOs)
     value: "54 clean W84 obs (2013–2018) across 6 X05 TNOs"
-    dim: "Arcs extended from 24–96 d to 6.96–12.41 yr"
+    dim: "Arcs from 24–96 d (X05 alone) to 6.96–12.41 yr"
   - label: Fit quality
     value: "W84 2D RMS 0.065″–0.152″ · red. chi2 0.47–1.23"
-    dim: "8-planet DOP853 joint W84 + X05 fits (zero prior W84)"
+    dim: "8-planet DOP853 joint W84 + X05 fits (zero W84 positions in published MPC records)"
   - label: MPC status
-    value: "Accepted for processing (54/54 unique IDs)"
-    dim: "Submission 2026-12-18T18:20:17.884_0000CQia"
+    value: "Flagged near-duplicate (54/54, MPC WAMO 2026-12-19)"
+    dim: "Submission 2026-12-18T18:20:17.884_0000CQia (accepted for processing 2026-12-18; WAMO does not name the source)"
 viewer_data:
-  export_pill: "6 Rubin TNO DECam Precoveries · Lead 2026 EX122 (a = 155.48 AU) · 7.0–12.4 yr arcs"
+  export_pill: "6 Rubin TNOs · independent DECam astrometry (5 first precovered by Cerati) · Lead 2026 EX122 (a = 155.48 AU) · 7.0–12.4 yr arcs"
   el:
     a: 155.479169
     e: 0.778832
@@ -116,7 +119,7 @@ reproduce:
 credit:
   observed_by: "CTIO Blanco 4 m / DECam (MPC W84) via NOIRLab Archive; Vera C. Rubin Observatory (MPC X05) via IAU MPC"
   measured_by: "Josh Ludan, with AI agents (Claude, Gemini)"
-  found_by: "Josh Ludan (@JMRLudan), with AI agents (Claude, Gemini)"
+  found_by: "Josh Ludan (@JMRLudan), with AI agents (Claude, Gemini); DECam precoveries of 2026 EX122, 2025 NK190, 2026 KO6, 2026 DF69 and 2025 MF350 first identified by Gioele Cerati (arXiv:2611.38833)"
 data:
   survey: "CTIO DECam (NOIRLab Astro Data Archive) + IAU MPC (X05)"
   release: "Public NOIRLab InstCal FITS + Public MPC Observations + ESA Gaia DR3 + Pan-STARRS1 DR2"
@@ -125,28 +128,33 @@ known_check:
   date: "2026-12-18"
   sources: "IAU MPC observations database, MPC MPCORB, MPC ITF, Skydex"
   result: |
-    All six TNOs had 100% X05-only single-opposition arcs (24–96 d) with zero prior W84 archival
+    All six TNOs had 100% X05-only single-opposition arcs (24–96 d) with zero published W84 archival
     observations in the MPC database or ITF, and zero matches in Skydex (1,585 findings, 635 follow-ups,
-    14 open PRs). All 54 W84 precovery observations were accepted by MPC with unique observation IDs
+    14 open PRs). All 54 W84 precovery observations were accepted for processing by the MPC with unique observation IDs
     (2026-12-18T18:20:17.884_0000CQia). See findings/code/decam-six-rubin-tno-precoveries/searches.json.
-reported_to: "IAU Minor Planet Center, 2026-12-18, Submission ID 2026-12-18T18:20:17.884_0000CQia (54/54 W84 obs accepted; Helpdesk archival verification ticket MPCHLP-7560 filed; orbit updates pending)"
+    Recheck 2026-12-19: the Skydex check above did not find Gioele Cerati's rubin-discoveries-decam-precoveries
+    (arXiv:2611.38833; entry dated 2026-11-28, on Skydex since 2026-12-18 08:24 UTC, about 11 h before this
+    entry), which lists DECam precoveries of 2026 EX122, 2025 NK190, 2026 KO6, 2026 DF69 and 2025 MF350 as
+    secure and marks them not sent to the MPC; 2025 NA191 is not in it. MPC WAMO (2026-12-19) flags all 54
+    of our observations, including the 4 of 2025 NA191, as near-duplicates and does not name the source.
+reported_to: "IAU Minor Planet Center, 2026-12-18, Submission ID 2026-12-18T18:20:17.884_0000CQia (54/54 W84 obs accepted for processing; Helpdesk archival verification ticket MPCHLP-7560 filed; orbit updates pending). MPC WAMO 2026-12-19: all 54 flagged near-duplicate (source not named)."
 ---
 
 ## Plain-language summary
 
-Fifty-four archival Dark Energy Camera images from `2013–2018` reach up to twelve years before discovery to lock down the orbits of six faint icy worlds found by the Vera C. Rubin Observatory. The flagship target, `2026 EX122`, collapses from an unconstrained `24`-day tracklet into a confirmed extreme trans-Neptunian object reaching `277 AU`.
+Fifty-four archival Dark Energy Camera images from `2013–2018`, up to twelve years before discovery, give independent orbits for six faint icy worlds found by the Vera C. Rubin Observatory. Cerati (arXiv:2611.38833) first identified DECam precoveries of five; his positions had already turned `2026 EX122`'s `24`-day tracklet into an extreme trans-Neptunian orbit (`a ≈ 155.8 AU`). Ours agrees, reaching `277 AU`.
 
 ## Introduction
 
-Single-opposition Rubin (`X05`) TNOs with `24–96`-day arcs carry large semi-major axis errors (`U = 8–9`), leaving extreme orbits virtually unbound (`2026 EX122` had `a = 284 ± 969 AU` from `X05` alone). Linking public archival CTIO DECam (`W84`) exposures supplies decade-scale baselines immediately.
+Single-opposition Rubin (`X05`) TNOs with `24–96`-day arcs carry large semi-major axis errors (`U = 8–9`), leaving extreme orbits virtually unbound (`2026 EX122` had `a = 284 ± 969 AU` from `X05` alone).
 
 ## Methods
 
-We matched moving tracklets discovered independently in archival DECam (`W84`) catalogs against fresh `MPCORB` orbits, vetted every stamp in single-exposure FITS cutouts, and re-measured Gaia-DR3 centroids (`0.012″–0.015″` plate RMS) and `PS1_DR2`/`Gaia3` magnitudes. Joint `W84 + X05` orbits were fitted with an 8-planet `DOP853` integrator (`GM_SSB` barycentric elements at `MJD 60000.0 TDB`) after auditing MPC and ITF records to confirm zero prior `W84` data.
+We matched moving tracklets discovered independently in archival DECam (`W84`) catalogs against fresh `MPCORB` orbits, vetted every stamp in single-exposure cutouts, and re-measured Gaia-DR3 centroids (`0.012″–0.015″` plate RMS) and `PS1_DR2`/`Gaia3` magnitudes. Joint `W84 + X05` orbits were fitted with an 8-planet `DOP853` integrator (`GM_SSB` barycentric elements at `MJD 60000.0 TDB`) after auditing MPC and ITF records, which held zero published `W84` data.
 
 ## Results
 
-All six TNOs link across two observatories (`W84` + `X05`), extending arcs from `24–96` days to `6.96–12.41` years (`W84` 2D RMS `0.065″–0.152″`, reduced `χ² = 0.47–1.23`). Eleven `2018 March` `z`-band detections cut the semi-major axis uncertainty of `2026 EX122` by `~3,000×` to `a = 155.48 ± 0.32 AU` (`e = 0.7788`, `q = 34.387 AU`, `i = 3.080°`, `Q = 276.6 AU`, `P = 1937 yr`, `H_V ≈ 7.55`), just past its `2026.0` perihelion.
+All six TNOs link across two observatories (`W84` + `X05`), extending arcs from `24–96` days to `6.96–12.41` years (`W84` 2D RMS `0.065″–0.152″`, reduced `χ² = 0.47–1.23`). Eleven `2018 March` `z`-band detections cut the semi-major axis uncertainty of `2026 EX122` by `~3,000×` relative to the `X05`-only orbit, to `a = 155.48 ± 0.32 AU` (`e = 0.7788`, `q = 34.387 AU`, `i = 3.080°`, `Q = 276.6 AU`, `P = 1937 yr`, `H_V ≈ 7.55`), consistent with Cerati's `a ≈ 155.8 AU`, just past its `2026.0` perihelion.
 
 | Object | `W84` (`Yr`) | Arc Upgrade | `a` (AU, `MJD 60000`) | `e` / `q` (AU) / `i` | `W84` RMS (`χ²/dof`) |
 |---|---|---|---|---|---|
@@ -155,8 +163,12 @@ All six TNOs link across two observatories (`W84` + `X05`), extending arcs from 
 | **`2026 KO6`** | `15` (`2014`) | `48d→12.21yr` | `39.298±0.004` | `0.157`/`33.11`/`8.41°` | `0.069″` (`41.4/48`) |
 | **`2026 DF69`** | `5` (`2017`) | `96d→9.34yr` | `42.270±0.002` | `0.156`/`35.66`/`4.10°` | `0.065″` (`22.9/30`) |
 | **`2025 MF350`** | `6` (`2018`) | `68d→6.98yr` | `46.208±0.002` | `0.095`/`41.82`/`5.50°` | `0.152″` (`48.4/44`) |
-| **`2025 NA191`** | `4` (`2018`) | `33d→6.96yr` | `42.824±0.007` | `0.151`/`36.38`/`15.75°` | `0.124″` (`37.6/38`) |
+| **`2025 NA191`** (not in Cerati's list) | `4` (`2018`) | `33d→6.96yr` | `42.824±0.007` | `0.151`/`36.38`/`15.75°` | `0.124″` (`37.6/38`) |
 
 ## Discussion
 
-This sample locks one low-inclination extreme TNO (`2026 EX122`), a candidate `3:2` Plutino (`2026 KO6`), and four excited Kuiper belt objects (`2025 NK190`, `2026 DF69`, `2025 MF350`, `2025 NA191`). Four contaminated `W84` frames were excluded during vetting (two on `2026 EX122` for a `1.88″` static neighbor and a `3.9σ` outlier; two on `2026 KO6` for blending and elongation), and all six orbits currently connect two oppositions pending MPC archival verification and official orbit updates. Routine `2027` Rubin (`X05`) observations — e.g. `2026 EX122` near `2027-03-15` (`RA = 200.964°`, `Dec = -9.781°`, `1σ = ±2.3″`, `r ≈ 22.7`) — will verify every `7–12`-year linkage and tighten `2026 EX122` below `0.1 AU`.
+This sample includes one low-inclination extreme TNO (`2026 EX122`), a candidate `3:2` Plutino (`2026 KO6`), and four excited Kuiper belt objects (`2025 NK190`, `2026 DF69`, `2025 MF350`, `2025 NA191`). Four contaminated `W84` frames were excluded during vetting (two on `2026 EX122` for a `1.88″` static neighbor and a `3.9σ` outlier; two on `2026 KO6` for blending and elongation), and all six orbits currently connect two oppositions. Routine `2027` Rubin (`X05`) observations — e.g. `2026 EX122` near `2027-03-15` (`RA = 200.964°`, `Dec = -9.781°`, `1σ = ±2.3″`, `r ≈ 22.7`) — will verify every `7–12`-year linkage and tighten `2026 EX122` below `0.1 AU`.
+
+## Corrections
+
+- **2026-12-19 (Reframed):** Five of the six objects (all but `2025 NA191`, which is not in his list) were first identified as DECam precoveries by Gioele Cerati (arXiv:2611.38833; Skydex `rubin-discoveries-decam-precoveries`, entry dated `2026-11-28`, on Skydex since `2026-12-18`). This entry is now an independent measurement. MPC WAMO flags all `54` of our observations as near-duplicates and does not name the source.

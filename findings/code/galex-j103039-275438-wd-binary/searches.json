@@ -1,0 +1,73 @@
+{
+  "id": "galex-j103039-275438-wd-binary",
+  "decision": "CATALOGUE-BATCH",
+  "novelty_status": "KEEP-NEW-MEASUREMENT (first published period; TESS+ZTF variability & spectroscopy already in Kosakowski+2023 Table A2)",
+  "date": "2026-12-18",
+  "identifiers": [
+    "GALEX J103039.6-275438",
+    "WDJ103039.63-275438.60",
+    "Gaia DR3 5467851842959399808",
+    "Gaia DR4 5467851842959399808",
+    "TIC 874589139",
+    "PS1 74501576651297321",
+    "VHS J103039.63-275438.9",
+    "WISEA J103039.63-275437.9"
+  ],
+  "period_d": 0.167008592,
+  "sigma_p_d": 1.49e-07,
+  "sources_queried": [
+    {
+      "source": "Kosakowski et al. (2023, ApJ 950, 141, arXiv:2305.03079, J/ApJ/950/141/tablea2)",
+      "result": "HIT",
+      "detail": "Table A2: Flag=a,b (TESS high-cadence + ZTF periodic photometric variability), pure-H Teff=32,020±800 K, log g=7.75±0.16, G=18.31, BP-RP=-0.04±0.02, plx=1.31±0.18 mas, spectrum at Zenodo doi:10.5281/zenodo.7849976; NOT in orbit_table (no period published)."
+    },
+    {
+      "source": "Gaia DR4 TAP (vari_*/NSS)",
+      "result": "NO_PERIOD",
+      "detail": "VARIABLE, best_class=ECL (prob=0.9180, prob_ell=0.0203, prob_wd=0.0027, score=0.99988); absent from vari_short_timescale, vari_eclipsing_binary, vari_compact_companion, and nss_two_body_orbit."
+    },
+    {
+      "source": "Gaia DR3 variability & NSS",
+      "result": "CLEAR",
+      "detail": "phot_variable_flag=NOT_AVAILABLE."
+    },
+    {
+      "source": "Gentile Fusillo et al. (2021, J/MNRAS/508/3877)",
+      "result": "HIT",
+      "detail": "WDJ103039.63-275438.60, Pwd=0.9340, TeffH=13,101±2,217 K, loggH=6.16±0.33, MassH=0.119±0.030 Msun (severely companion-reddened vs Kosakowski+2023 spec)."
+    },
+    {
+      "source": "B/vsx/vsx, Chen+2020, Wang+2023/2026, local TESS EB, TOI, eRASS1, Fermi 4FGL, OpenAlex, arXiv, Skydex local clone",
+      "result": "CLEAR",
+      "detail": "No period published."
+    }
+  ],
+  "unavailable_sources": [
+    {
+      "source": "SIMBAD live TAP/sim-id",
+      "status": "unavailable",
+      "detail": "HTTP 404 on simbad.cds.unistra.fr / simbad.u-strasbg.fr; timeout on simbad.harvard.edu (per REVIEW.md 2026-12-18)."
+    },
+    {
+      "source": "tapvizier.cds.unistra.fr / broad VizieR-4",
+      "status": "unavailable",
+      "detail": "Timeout / HTTP 403; Harvard CfA VizieR asu-tsv queries succeeded for specific tables."
+    },
+    {
+      "source": "NASA ADS API",
+      "status": "not_queried",
+      "detail": "No API token configured."
+    },
+    {
+      "source": "ESA Gaia DR4 vari_summary",
+      "status": "unavailable",
+      "detail": "Timed out on ESA TAP; vari_short_timescale, vari_eclipsing_binary, vari_compact_companion, vari_rotation_modulation, vari_classifier_result, and nss_two_body_orbit succeeded."
+    },
+    {
+      "source": "Zenodo doi:10.5281/zenodo.7849976",
+      "status": "not_downloaded",
+      "detail": "Public spectrum not inspected for emission lines, TiO bands, or RV shifts."
+    }
+  ],
+  "notes": "SIMBAD local audit recorded 2 bibcodes (>=1 is Kosakowski+2023). First published period of a known TESS+ZTF variable."
+}

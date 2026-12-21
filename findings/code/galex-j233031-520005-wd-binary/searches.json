@@ -1,0 +1,75 @@
+{
+  "id": "galex-j233031-520005-wd-binary",
+  "decision": "CATALOGUE-BATCH",
+  "novelty_status": "KEEP-NEW-MEASUREMENT (resolves Chen+2020 +1 d^-1 alias 0.24681 d -> 0.327831744 d; WD+M already in Wang+2026)",
+  "date": "2026-12-18",
+  "identifiers": [
+    "GALEX J233031.2+520005",
+    "WDJ233031.35+520005.28",
+    "ZTFJ233031.33+520005.0",
+    "Gaia DR3 1991625199004379520",
+    "Gaia DR4 1991625199004379520",
+    "TIC 25771075",
+    "LAMOST J233031.33+520005.0",
+    "2MASS 23303136+5200053",
+    "AllWISE J233031.35+520005.1",
+    "SDSS J233031.35+520005.2"
+  ],
+  "period_d": 0.327831744,
+  "sigma_p_d": 7.48e-07,
+  "sources_queried": [
+    {
+      "source": "Chen et al. (2020, ApJS 249, 18, J/ApJS/249/18)",
+      "result": "HIT_ALIAS",
+      "detail": "ZTFJ233031.33+520005.0 (0.06 arcsec): Per-r=0.2468100 d (rAmp=0.071 mag, Nr=101, log FAP-r=-9.235), Per-g=1.0701400 d (log FAP-g=-1.159). 1/0.2468100 - 1/0.327831744 = +1.00135 d^-1 diurnal alias."
+    },
+    {
+      "source": "Wang et al. (2026, ApJ 1001, 81, arXiv:2603.10481)",
+      "result": "HIT",
+      "detail": "tab:wd+M_candidates, obsid 689016105^Y: WD+M candidate, Teff,1=36,367 K, log g,1=7.91, Mass=0.616 Msun, Age=0.0049 Gyr, D=270.38 pc, VOSA Teff,2=32,000 K, log g,2=7.25, M companion log(L/Lsun)=-2.629, Teff,comp=3,800 K, chi2_red=3.4 (no period)."
+    },
+    {
+      "source": "Gaia DR4 TAP (vari_*/NSS)",
+      "result": "NO_PERIOD",
+      "detail": "VARIABLE, best_class=ECL (prob=0.8681, prob_wd=0.4612, score=0.99936); absent from vari_short_timescale, vari_eclipsing_binary, vari_compact_companion, and nss_two_body_orbit."
+    },
+    {
+      "source": "Gaia DR3 variability & NSS",
+      "result": "CLEAR",
+      "detail": "phot_variable_flag=NOT_AVAILABLE."
+    },
+    {
+      "source": "Gentile Fusillo et al. (2021, J/MNRAS/508/3877)",
+      "result": "HIT",
+      "detail": "WDJ233031.35+520005.28, Pwd=0.9927, TeffH=19,726±873 K, loggH=7.13±0.08, MassH=0.319±0.025 Msun (companion-reddened bias vs LAMOST spec)."
+    },
+    {
+      "source": "Kosakowski+2023, B/vsx/vsx, local TESS EB, TOI, eRASS1, Fermi 4FGL, Skydex local clone",
+      "result": "CLEAR",
+      "detail": "Zero matches."
+    }
+  ],
+  "unavailable_sources": [
+    {
+      "source": "SIMBAD live TAP/sim-id",
+      "status": "unavailable",
+      "detail": "HTTP 404 on simbad.cds.unistra.fr / simbad.u-strasbg.fr; timeout on simbad.harvard.edu (per REVIEW.md 2026-12-18)."
+    },
+    {
+      "source": "tapvizier.cds.unistra.fr / broad VizieR-4",
+      "status": "unavailable",
+      "detail": "Timeout / HTTP 403; Harvard CfA VizieR asu-tsv queries succeeded for specific tables."
+    },
+    {
+      "source": "NASA ADS API",
+      "status": "not_queried",
+      "detail": "No API token configured."
+    },
+    {
+      "source": "ESA Gaia DR4 vari_summary",
+      "status": "unavailable",
+      "detail": "Timed out on ESA TAP; vari_short_timescale, vari_eclipsing_binary, vari_compact_companion, vari_rotation_modulation, vari_classifier_result, and nss_two_body_orbit succeeded."
+    }
+  ],
+  "notes": "SIMBAD local audit recorded 4 bibcodes (live list unavailable). Low Galactic latitude b=-8.9 deg; extinction not yet applied."
+}

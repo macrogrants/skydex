@@ -1,0 +1,233 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "FASHI_DR2_20260018265",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "LS_DR10_DECam_grz",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "PS1_DR2_gr_independent",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 0.872711,
+      "label": "DECam LS-DR10 g -> r (frozen geometry)",
+      "rivals": {
+        "H0_dark_tilted_sky": 1.0,
+        "H2_compact_dwarf": 0.936323,
+        "H3_cirrus_quadratic": 0.986176,
+        "H3_cirrus_wing": 0.99572
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_bic_norm_sse",
+    "physical_signature": {
+      "min_required": 5.0,
+      "name": "independent_ps1_dr2_min_oos_snr",
+      "value": 10.82
+    },
+    "reverse": {
+      "hypothesis_score": 0.875469,
+      "label": "DECam LS-DR10 r -> g (frozen geometry)",
+      "rivals": {
+        "H0_dark_tilted_sky": 1.0,
+        "H2_compact_dwarf": 0.929731,
+        "H3_cirrus_quadratic": 0.999815,
+        "H3_cirrus_wing": 0.999966
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_clumpy_asymmetric_hii_knots_plus_hard_impostors_n40",
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "positive_total": 20,
+    "positive_wins": 12,
+    "predictions_sha256": "0f6d39edde34ca417b5022020951239c2b7f5777ede3a5a4d83f6a444d922ec5",
+    "roc_auc": 0.9275,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 0.6,
+      "fpr_gap": 0.14285714285714285,
+      "real_fpr": 0.14285714285714285,
+      "real_tpr": 0.875,
+      "tpr_gap": -0.275
+    }
+  },
+  "candidate_id": "FASHI_J022428_p235541",
+  "detectability": {
+    "dark_halo_forward_injection_limits": {
+      "J020836.23-103006.0": {
+        "mhi_lg_lim_re10": 173.8,
+        "mu0_50pct_re10_g0": 28.1924694,
+        "mu3sig_10a_g0": 28.96
+      },
+      "J021718.17+093239.2": {
+        "mhi_lg_lim_re10": 44.5,
+        "mu0_50pct_re10_g0": 26.3617774,
+        "mu3sig_10a_g0": 27.37
+      },
+      "J095135.74-051842.3": {
+        "mhi_lg_lim_re10": 64.7,
+        "mu0_50pct_re10_g0": 27.098795600000003,
+        "mu3sig_10a_g0": 27.93
+      },
+      "J103555.24-091617.6": {
+        "mhi_lg_lim_re10": 51.0,
+        "mu0_50pct_re10_g0": 27.332900600000002,
+        "mu3sig_10a_g0": 28.17
+      },
+      "J163400.61+085138.2": {
+        "mhi_lg_lim_re10": 24.8,
+        "mu0_50pct_re10_g0": 26.636443999999997,
+        "mu3sig_10a_g0": 27.83
+      }
+    },
+    "null_channels": [
+      {
+        "channel": "FASHI_J020836_DECam_g_re10_mu28.19",
+        "detected": false,
+        "separation_sigma": 5.0
+      },
+      {
+        "channel": "FASHI_J103555_DECam_g_re10_mu27.33",
+        "detected": false,
+        "separation_sigma": 5.0
+      },
+      {
+        "channel": "FASHI_J095135_DECam_g_re10_mu27.10",
+        "detected": false,
+        "separation_sigma": 5.0
+      },
+      {
+        "channel": "FASHI_J163400_DECam_g_re10_mu26.64",
+        "detected": false,
+        "separation_sigma": 5.0
+      },
+      {
+        "channel": "FASHI_J021718_DECam_g_re10_mu26.36",
+        "detected": false,
+        "separation_sigma": 5.0
+      }
+    ]
+  },
+  "domain": "hi_dark_galaxies_and_lsb_udgs",
+  "experiment_sha256": "c3d5a1c072a4166bc101586b312a36fcd2418436039757093a96280205e6c8c3",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "dilate_factor": 1.0,
+      "feature": "concealed_r_band_flux_and_centroid",
+      "mask_radius_arcsec": 2.2,
+      "observed_r_flux_nmg": 56.316,
+      "position_miss_arcsec": 0.217,
+      "predicted_r_flux_nmg": 55.186,
+      "predicted_to_observed_flux_ratio": 0.98,
+      "psf_fwhm_arcsec": 1.35,
+      "raw_pred_over_obs": 0.98
+    },
+    {
+      "beats_paired_rival": true,
+      "dilate_factor": 1.5,
+      "feature": "concealed_r_band_flux_and_centroid",
+      "mask_radius_arcsec": 3.3,
+      "observed_r_flux_nmg": 94.467,
+      "position_miss_arcsec": 0.258,
+      "predicted_r_flux_nmg": 88.517,
+      "predicted_to_observed_flux_ratio": 0.937,
+      "psf_fwhm_arcsec": 1.35,
+      "raw_pred_over_obs": 0.937
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 23,
+    "max_abs_prediction_delta": 0.0,
+    "sentinel_value": 1000000000.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "continuous_2d_sersic_vs_dark_compact_cirrus_lsdr10_ps1",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": -0.022872,
+      "hypothesis_wins": true,
+      "n_fitted": 0.923,
+      "name": "mask_dilate_1p5x",
+      "oos_gr": 27.25,
+      "oos_rg": 18.48,
+      "re_arcsec_fitted": 6.545
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -0.064316,
+      "hypothesis_wins": true,
+      "n_fitted": 0.413,
+      "name": "sky_annulus_shift",
+      "oos_gr": 40.71,
+      "oos_rg": 32.85,
+      "re_arcsec_fitted": 8.959
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -0.064299,
+      "hypothesis_wins": true,
+      "n_fitted": 0.413,
+      "name": "psf_fwhm_plus15",
+      "oos_gr": 41.49,
+      "oos_rg": 22.14,
+      "re_arcsec_fitted": 8.948
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -0.058301,
+      "hypothesis_wins": true,
+      "n_fitted": 1.0,
+      "name": "sersic_n1_fixed",
+      "oos_gr": 40.64,
+      "oos_rg": 21.77,
+      "re_arcsec_fitted": 6.991
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -0.091209,
+      "hypothesis_wins": true,
+      "n_fitted": 0.413,
+      "name": "cutout_box_55arcsec",
+      "oos_gr": 40.67,
+      "oos_rg": 21.89,
+      "re_arcsec_fitted": 8.999
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -0.064309,
+      "hypothesis_wins": true,
+      "n_fitted": 0.413,
+      "name": "err_inflate_1p2x",
+      "oos_gr": 34.58,
+      "oos_rg": 18.45,
+      "re_arcsec_fitted": 8.959
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 1,
+    "negative_name": "blank_sky_cirrus_starwing_artifacts",
+    "negative_total": 7,
+    "positive_name": "leisman17_fashi_dr2_huds",
+    "positive_total": 8,
+    "positive_wins": 7,
+    "rank_fraction": 0.9643
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797652589.0178711
+}

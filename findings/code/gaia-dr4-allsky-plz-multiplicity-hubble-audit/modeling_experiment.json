@@ -1,0 +1,343 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "gaia_dr4_allsky_vari_cepheid_rrlyrae_lpv",
+        "instrument": "Gaia_DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_allsky_aprvs_apchem_nss_spurious",
+        "instrument": "Gaia_DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_crf4_2m_qso_zp_calibration",
+        "instrument": "Gaia_DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "twomass_fp_psc_j2000_pm_propagated",
+        "instrument": "2MASS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "allwise_p3as_psd_j2010_pm_propagated",
+        "instrument": "WISE",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "gaia_dr4_nss_pulsation_rows_not_binaries",
+        "instrument": "Gaia_DR4",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": -3.07998852472338,
+      "label": "Optical Gaia W_G -> NIR 2MASS W_JK (cross-band systematic transfer, N=576)",
+      "rivals": {
+        "H2_no_metallicity_pl": -3.0455782591982867,
+        "H3_no_binary_bias": -3.0743609952321767,
+        "H4_extinction_crowding_confounder": -3.037525317544027,
+        "H5_fixed_lindegren21_zp_null": -2.7547925036728502
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_mean_student_t_abl_nll",
+    "physical_signature": {
+      "min_required": 5.0,
+      "name": "opposite_sign_pop1_pop2_gamma_z_separation_sigma",
+      "value": 13.477499949545328
+    },
+    "reverse": {
+      "hypothesis_score": -3.040164179169406,
+      "label": "NIR 2MASS W_JK -> Optical Gaia W_G (cross-band systematic transfer, N=576)",
+      "rivals": {
+        "H2_no_metallicity_pl": -2.9919609252251345,
+        "H3_no_binary_bias": -3.0330946899485904,
+        "H4_extinction_crowding_confounder": -2.9914717776725297,
+        "H5_fixed_lindegren21_zp_null": -2.7738720699951447
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "gamma_recovery": {
+      "neg_impostor_mean_gamma_est": -0.005444321589529609,
+      "pos_gamma_bias": 0.009455314250722668,
+      "pos_gamma_rms": 0.03601880345347284
+    },
+    "generator": "independent_3d_galactic_disk_dust_impostor_n32",
+    "negative_false_positives": 0,
+    "negative_total": 16,
+    "positive_total": 16,
+    "positive_wins": 12,
+    "predictions_sha256": "0aaef320e6875e1b7d39dde661c908dbcd3da063f539abaf84e67d11e3c939d8",
+    "roc_auc": 0.9921875
+  },
+  "candidate_id": "gaia-dr4-allsky-plz-multiplicity-hubble-audit",
+  "detectability": {
+    "injections_recovered": 18,
+    "injections_total": 20,
+    "null_channels": [
+      {
+        "channel": "MW_Cepheid_W_W1_population_binary_bias_vs_150mmag_H0_tension",
+        "detected": false,
+        "separation_sigma": 38.98242574722598,
+        "summary": "MW Cepheid MIR W_W1 population binary shift +1.24+/-3.88 mmag (+0.042+/-0.131 km/s/Mpc) rules out a 150 mmag Hubble-tension binary bias at 39.0 sigma."
+      }
+    ]
+  },
+  "domain": "cosmology_distance_ladder",
+  "experiment_sha256": "34f9297bebb2e1622bcb03d03cdebbf70c16331f79615b092f5928e29a455480",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "delta_mu_H1_mag": 0.0022817022461225633,
+      "feature": "LMC_DEB_Cepheid_WJK",
+      "mask_radius_arcsec": 0.0,
+      "mu_deb_truth": 18.477,
+      "mu_pred_H1": 18.479281702246123,
+      "mu_pred_H2_no_gamma": 18.537248287079827,
+      "mu_pred_H5_L21_zp": 19.155064911825512,
+      "mu_se_H1": 0.005430295949260675,
+      "n_stars": 811,
+      "position_miss_arcsec": 0.0022817022461225633,
+      "predicted_to_observed_flux_ratio": 1.001051314960266,
+      "psf_fwhm_arcsec": 0.06909324377257811,
+      "r_min_deg": 0.0
+    },
+    {
+      "beats_paired_rival": true,
+      "delta_mu_H1_mag": 0.004201308152953942,
+      "feature": "LMC_DEB_Cepheid_WJK",
+      "mask_radius_arcsec": 5400.0,
+      "mu_deb_truth": 18.477,
+      "mu_pred_H1": 18.481201308152954,
+      "mu_pred_H2_no_gamma": 18.53880664737053,
+      "mu_pred_H5_L21_zp": 19.156471044693927,
+      "mu_se_H1": 0.007124950499054385,
+      "n_stars": 539,
+      "position_miss_arcsec": 0.004201308152953942,
+      "predicted_to_observed_flux_ratio": 1.001936646787518,
+      "psf_fwhm_arcsec": 0.0697064097274173,
+      "r_min_deg": 1.5
+    },
+    {
+      "beats_paired_rival": true,
+      "delta_mu_H1_mag": -0.04083649894280583,
+      "feature": "SMC_DEB_Cepheid_WG_varimet",
+      "mask_radius_arcsec": 0.0,
+      "mu_deb_truth": 18.977,
+      "mu_pred_H1": 18.936163501057194,
+      "mu_pred_H2_no_gamma": 19.11990743386194,
+      "mu_pred_H5_L21_zp": 19.685920320101985,
+      "mu_se_H1": 0.007311992856810284,
+      "n_stars": 470,
+      "position_miss_arcsec": 0.04083649894280583,
+      "predicted_to_observed_flux_ratio": 0.9813698249490374,
+      "psf_fwhm_arcsec": 0.0887290913889754,
+      "r_min_deg": 0.0
+    },
+    {
+      "beats_paired_rival": true,
+      "delta_mu_H1_mag": -0.06281917593528519,
+      "feature": "SMC_DEB_Cepheid_WG_varimet",
+      "mask_radius_arcsec": 2880.0,
+      "mu_deb_truth": 18.977,
+      "mu_pred_H1": 18.914180824064715,
+      "mu_pred_H2_no_gamma": 19.099950829507563,
+      "mu_pred_H5_L21_zp": 19.673969107218092,
+      "mu_se_H1": 0.009971244340566232,
+      "n_stars": 262,
+      "position_miss_arcsec": 0.06281917593528519,
+      "predicted_to_observed_flux_ratio": 0.9714851464149079,
+      "psf_fwhm_arcsec": 0.0897590861994376,
+      "r_min_deg": 0.8
+    },
+    {
+      "beats_paired_rival": true,
+      "delta_mu_H1_mag": 0.009624241658283239,
+      "feature": "LMC_DEB_RRab_WG_outer",
+      "mask_radius_arcsec": 7200.0,
+      "mu_deb_truth": 18.477,
+      "mu_pred_H1": 18.486624241658284,
+      "mu_pred_H2_no_gamma": 18.466054873173253,
+      "mu_pred_H5_L21_zp": 18.95774594139128,
+      "mu_se_H1": 0.0013068509237094024,
+      "n_stars": 11848,
+      "position_miss_arcsec": 0.009624241658283239,
+      "predicted_to_observed_flux_ratio": 1.0044419634766426,
+      "psf_fwhm_arcsec": 0.06378904834459784,
+      "r_min_deg": 2.0
+    },
+    {
+      "beats_paired_rival": true,
+      "delta_mu_H1_mag": -0.013124922743166678,
+      "feature": "LMC_DEB_RRab_WG_outer",
+      "mask_radius_arcsec": 10800.0,
+      "mu_deb_truth": 18.477,
+      "mu_pred_H1": 18.463875077256834,
+      "mu_pred_H2_no_gamma": 18.443642023389895,
+      "mu_pred_H5_L21_zp": 18.93584486139108,
+      "mu_se_H1": 0.0015056464435956982,
+      "n_stars": 8073,
+      "position_miss_arcsec": 0.013124922743166678,
+      "predicted_to_observed_flux_ratio": 0.9939739794429171,
+      "psf_fwhm_arcsec": 0.06380657596372563,
+      "r_min_deg": 3.0
+    }
+  ],
+  "hemisphere_transfer_summary": {
+    "east_to_west_3view": {
+      "H1_joint_plz_binary_zp": -2.387052113854985,
+      "H2_no_metallicity_pl": -2.365764289685107,
+      "H3_no_binary_bias": -2.3853976144352274,
+      "H4_extinction_crowding_confounder": -2.374074949808649,
+      "H5_fixed_lindegren21_zp_null": -1.9974344606648724
+    },
+    "note": "H1 beats H2 (no metallicity), H4 (extinction/crowding confounder), and H5 (L21 ZP) in BOTH East->West and West->East; H3 (no binary bias) ties H1 in NIR/MIR because MW Cepheid & RRab binary bias vanishes in NIR/MIR (+1.2+/-3.9 mmag pop-avg).",
+    "west_to_east_3view": {
+      "H1_joint_plz_binary_zp": -2.408219844134271,
+      "H2_no_metallicity_pl": -2.357836699721385,
+      "H3_no_binary_bias": -2.4145291128619215,
+      "H4_extinction_crowding_confounder": -2.3573271280842927,
+      "H5_fixed_lindegren21_zp_null": -2.189665059007186
+    }
+  },
+  "leakage_check": {
+    "folds_checked": 4,
+    "max_abs_prediction_delta": 0.0,
+    "method": "replace_hidden_fold_parallax_mag_metallicity_with_999_sentinel",
+    "tolerance": 1e-09
+  },
+  "legacy_extinction_law_trap": {
+    "bound_hit": false,
+    "cep_dmb_mmag": 21.124011200629017,
+    "cep_gamma": -0.08744644773874502,
+    "cep_gamma_se": 0.023460254625984334,
+    "cep_n": 933,
+    "delta_metric": 0.01336543629310194,
+    "delta_mu_vs_deb": 0.1158349610595586,
+    "hypothesis_wins": false,
+    "implied_dh0_kms_mpc": -3.8962436357526338,
+    "mu_lmc_cardelli": 18.59283496105956,
+    "name": "legacy_Cardelli_1989_RJK_0.686_trap",
+    "rrl_gamma": 0.1219215630935448,
+    "rrl_gamma_se": 0.007405848802728937,
+    "rrl_n": 5335
+  },
+  "model_family": "student_t_abl_joint_plz_binary_qso_zp_three_candles",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "cep_dmb_mmag": 24.67490478394791,
+      "cep_gamma": -0.12629045756934965,
+      "cep_gamma_se": 0.021670709183161472,
+      "cep_n": 925,
+      "delta_metric": -0.027966472305976264,
+      "hypothesis_wins": true,
+      "name": "plx_err_lt_0.03_mas",
+      "rrl_gamma": 0.19055310172261797,
+      "rrl_gamma_se": 0.008121099682673664,
+      "rrl_n": 5317
+    },
+    {
+      "bound_hit": false,
+      "cep_dmb_mmag": 12.8152683926272,
+      "cep_gamma": -0.12072697263355994,
+      "cep_gamma_se": 0.02159877388987857,
+      "cep_n": 933,
+      "delta_metric": -0.02490894666212018,
+      "hypothesis_wins": true,
+      "name": "ruwe_threshold_1.15",
+      "rrl_gamma": 0.18707337198731605,
+      "rrl_gamma_se": 0.00826676388594202,
+      "rrl_n": 5335
+    },
+    {
+      "bound_hit": false,
+      "cep_dmb_mmag": 122.6571533069045,
+      "cep_gamma": -0.26110645963650564,
+      "cep_gamma_se": 0.052640603031158466,
+      "cep_n": 272,
+      "delta_metric": -0.04465114674432846,
+      "hypothesis_wins": true,
+      "name": "low_dust_cut",
+      "rrl_gamma": 0.1897677479416794,
+      "rrl_gamma_se": 0.009909724204125142,
+      "rrl_n": 3480
+    },
+    {
+      "bound_hit": false,
+      "cep_dmb_mmag": 5.333643833335012,
+      "cep_gamma": -0.10597867151437153,
+      "cep_gamma_se": 0.02367058994501959,
+      "cep_n": 810,
+      "delta_metric": -0.021399418852803276,
+      "hypothesis_wins": true,
+      "name": "period_break_P_gt_4d",
+      "rrl_gamma": 0.18655397575356447,
+      "rrl_gamma_se": 0.00853493540653235,
+      "rrl_n": 5152
+    },
+    {
+      "bound_hit": false,
+      "cep_dmb_mmag": 24.11366268771191,
+      "cep_gamma": -0.12794709823211897,
+      "cep_gamma_se": 0.021423897802525786,
+      "cep_n": 933,
+      "delta_metric": -0.029130921972135626,
+      "hypothesis_wins": true,
+      "name": "ext_law_AG17_RJK_0.428",
+      "rrl_gamma": 0.18991699863425204,
+      "rrl_gamma_se": 0.008165181420715265,
+      "rrl_n": 5335
+    },
+    {
+      "bound_hit": false,
+      "cep_dmb_mmag": 22.38541241464125,
+      "cep_gamma": -0.11275906884546245,
+      "cep_gamma_se": 0.02190121679163229,
+      "cep_n": 933,
+      "delta_metric": -0.013194711399679537,
+      "hypothesis_wins": true,
+      "name": "ext_law_Breuval_RJK_0.528",
+      "rrl_gamma": 0.1689057228578784,
+      "rrl_gamma_se": 0.00972870182674216,
+      "rrl_n": 5335
+    },
+    {
+      "bound_hit": false,
+      "cep_dmb_mmag": 29.263166586820827,
+      "cep_gamma": -0.32255274708030673,
+      "cep_gamma_se": 0.06153555806047868,
+      "cep_n": 828,
+      "delta_metric": -0.023861342702232058,
+      "hypothesis_wins": true,
+      "name": "alt_tracer_vari_met_wide_bounds",
+      "rrl_gamma": 0.18992310986504327,
+      "rrl_gamma_se": 0.008165220775000839,
+      "rrl_n": 5335
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_extinction_stratified_metallicity_nulls",
+    "negative_total": 20,
+    "positive_name": "real_mw_cepheids_and_rrab_slices",
+    "positive_total": 20,
+    "positive_wins": 13,
+    "rank_fraction": 0.86
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797645246.0961175
+}

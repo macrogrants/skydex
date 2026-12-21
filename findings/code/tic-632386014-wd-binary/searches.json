@@ -1,0 +1,77 @@
+{
+  "id": "tic-632386014-wd-binary",
+  "decision": "CATALOGUE-BATCH",
+  "novelty_status": "CLEAR (all reachable catalogs + 3 SIMBAD bibcodes resolved via CfA sim-id: non-variability WD/XP catalog papers)",
+  "date": "2026-12-18",
+  "identifiers": [
+    "TIC 632386014",
+    "WDJ020936.77-250539.95",
+    "Gaia DR3 5121265024601961472",
+    "Gaia DR4 5121265024601961472",
+    "AllWISE J020936.81-250540.3",
+    "WISEA J020936.80-250539.9",
+    "PS1 77880324032497070"
+  ],
+  "period_d": 0.109415885,
+  "sigma_p_d": 1.16e-07,
+  "sources_queried": [
+    {
+      "source": "Kosakowski+2023, Wang+2023/2026, RM2019, Lai+2021, Chen+2020",
+      "result": "CLEAR",
+      "detail": "Zero hits."
+    },
+    {
+      "source": "B/vsx/vsx, ATLAS (J/AJ/156/241), ASAS-SN (II/366/catalog, J/ApJS/258/16), local TESS EB, TOI, eRASS1, Fermi 4FGL",
+      "result": "CLEAR",
+      "detail": "Zero hits."
+    },
+    {
+      "source": "Gaia DR4 TAP (vari_*/NSS)",
+      "result": "NO_PERIOD",
+      "detail": "VARIABLE, best_class=WD (prob_wd=0.9271, prob_ecl=0.0514, prob_ell=0.0400, score=0.99984); absent from vari_short_timescale, vari_eclipsing_binary, vari_compact_companion, and nss_two_body_orbit."
+    },
+    {
+      "source": "Gaia DR3 variability & NSS",
+      "result": "CLEAR",
+      "detail": "phot_variable_flag=NOT_AVAILABLE."
+    },
+    {
+      "source": "Gentile Fusillo et al. (2021, J/MNRAS/508/3877)",
+      "result": "HIT",
+      "detail": "WDJ020936.77-250539.95, Pwd=0.9934, TeffH=11,770±625 K, loggH=7.13±0.10, MassH=0.289±0.022 Msun (likely companion-reddened)."
+    },
+    {
+      "source": "OpenAlex, arXiv, Skydex local clone",
+      "result": "CLEAR",
+      "detail": "Zero hits."
+    },
+    {
+      "source": "CfA SIMBAD sim-id (Gaia DR3 5121265024601961472)",
+      "result": "CLEAR_NON_VAR",
+      "detail": "Resolved 2026-12-18: otype WD*, SpT DA (Gaia DR3 XP), 3 bibcodes total — 2019MNRAS.482.4570G (Gentile Fusillo+2019), 2021MNRAS.508.3877G (Gentile Fusillo+2021), and 2024A&A...682A...5V (Vincent+2024, Gaia XP DA classification). None reports variability or a period."
+    }
+  ],
+  "unavailable_sources": [
+    {
+      "source": "SIMBAD CDS TAP/sim-id",
+      "status": "unavailable_mirror_succeeded",
+      "detail": "HTTP 404 on simbad.cds.unistra.fr / simbad.u-strasbg.fr; CfA sim-tap busy; resolved via simbad.cfa.harvard.edu/simbad/sim-id on 2026-12-18."
+    },
+    {
+      "source": "tapvizier.cds.unistra.fr / broad VizieR-4",
+      "status": "unavailable",
+      "detail": "Timeout / HTTP 403; Harvard CfA VizieR asu-tsv queries succeeded for specific tables."
+    },
+    {
+      "source": "NASA ADS API",
+      "status": "not_queried",
+      "detail": "No API token configured."
+    },
+    {
+      "source": "ESA Gaia DR4 vari_summary",
+      "status": "unavailable",
+      "detail": "Timed out on ESA TAP; vari_short_timescale, vari_eclipsing_binary, vari_compact_companion, vari_rotation_modulation, vari_classifier_result, and nss_two_body_orbit succeeded."
+    }
+  ],
+  "notes": "CfA SIMBAD sim-id resolved all 3 bibcodes on 2026-12-18 (2019MNRAS.482.4570G, 2021MNRAS.508.3877G, 2024A&A...682A...5V XP DA; none reports variability or a period). Two solid instruments (Gaia DR4 G, TESS 4 sec); ZTF zr is marginal/aliased only."
+}

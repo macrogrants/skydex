@@ -51,3 +51,16 @@ recoveries.
 
 A period shared by two surveys. Not a binary: spots on magnetic white dwarfs, reflection from a companion, eclipses
 and ellipsoidal light all give one. Expected false passes are measured by the nulls and reported.
+
+## Amendment 1 (2026-12-18, written before any variability statistic or light curve of the fainter stars was queried)
+
+Status when written: the G < 18 search is finished and published (46 stars claimed). Nothing has been queried for
+fainter stars beyond the catalogue rows downloaded at the start.
+
+- Second batch: the same catalogue and Pwd > 0.75 cut, with 18.0 <= G < 19.0 (about 49,400 stars).
+- Everything else is unchanged: the stage-1 quantile (top 15%, computed within this batch), the two-survey test, the
+  TESS arm with its mismatched-pair null, the shuffle tests, the consistency flags and the per-candidate checks.
+- Expected to differ: Gaia errors are larger at this brightness, and TESS is rarely useful below G = 18, so the TESS
+  arm may confirm little. That would be reported as such.
+- Literature check: as before. OpenAlex's free daily budget covers about 150 full-text lookups, so they are spent on
+  the stars with no published period found elsewhere, Gaia id first.

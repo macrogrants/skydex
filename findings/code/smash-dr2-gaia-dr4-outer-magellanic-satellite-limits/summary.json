@@ -1,0 +1,195 @@
+{
+  "slug": "smash-dr2-gaia-dr4-outer-magellanic-satellite-limits",
+  "claim_type": "null-result",
+  "footprint": {
+    "n_total_fields_downloaded": 141,
+    "n_inner_benchmark_only_fields": 15,
+    "n_outer_search_fields": 126,
+    "outer_cut": "r_LMC > 8.0 deg AND r_SMC > 4.0 deg",
+    "sum_outer_field_area_deg2": 478.25,
+    "unique_unmasked_outer_area_deg2": 460.25,
+    "n_clean_stars_all_fields": 21321378,
+    "n_clean_stars_outer_search": 9465147,
+    "prior_skydex_overlap_fields": 0,
+    "prior_skydex_overlap_stars": 0,
+    "min_sep_deg_to_prior_lsdr10_box": 14.085,
+    "min_sep_deg_to_prior_lmc_bar_box": 4.762
+  },
+  "matched_filter_null_calibration": {
+    "n_realizations_per_null": 100,
+    "uniform_in_mask_p95_snr": 5.365,
+    "uniform_in_mask_p99_snr": 5.63,
+    "uniform_in_mask_max_snr": 5.648,
+    "cmd_permute_p95_snr": 5.793,
+    "cmd_permute_p99_snr": 7.462,
+    "outer_total_5sig_peaks": 85,
+    "outer_known_matches": 3,
+    "outer_uncatalogued_all": 82,
+    "outer_uncatalogued_clean": 41
+  },
+  "real_sky_5model_calibration": {
+    "decision_rule": {
+      "best_model": "M3",
+      "delta_logz_min": 10.0,
+      "delta_bic_min": 20.0,
+      "fwd_transfer_min": 0.0,
+      "rev_transfer_min": 0.0,
+      "stellar_cmd_pm_attribution_min": 0.15,
+      "n_mem_min": 12.0
+    },
+    "benchmarks_total": 14,
+    "benchmarks_blind_5sig": 9,
+    "benchmarks_best_model_m3": 11,
+    "benchmarks_passed_strict": 2,
+    "outer_benchmarks_total": 5,
+    "outer_benchmarks_best_model_m3": 4,
+    "outer_benchmarks_passed_strict": 1,
+    "impostors_total": 44,
+    "impostors_best_model_m3": 3,
+    "impostors_passed_strict": 0,
+    "impostor_fpr_strict": 0.0,
+    "roc_auc_all_14_vs_44_delta_logz": 0.862,
+    "roc_auc_outer_5_vs_44_delta_logz": 0.8318,
+    "impostors_by_class": {
+      "bright_star_halo": {
+        "total": 10,
+        "passed_strict": 0,
+        "winners": {
+          "M2": 6,
+          "M1": 3,
+          "M4": 1
+        }
+      },
+      "chip_gap_or_edge_artifact": {
+        "total": 7,
+        "passed_strict": 0,
+        "winners": {
+          "M1": 2,
+          "M2": 4,
+          "M3": 1
+        }
+      },
+      "dust_window_artifact": {
+        "total": 10,
+        "passed_strict": 0,
+        "winners": {
+          "M1": 10
+        }
+      },
+      "galaxy_cluster": {
+        "total": 12,
+        "passed_strict": 0,
+        "winners": {
+          "M2": 9,
+          "M1": 2,
+          "M3": 1
+        }
+      },
+      "magellanic_debris_clump": {
+        "total": 5,
+        "passed_strict": 0,
+        "winners": {
+          "M3": 1,
+          "M2": 2,
+          "M4": 2
+        }
+      }
+    }
+  },
+  "outer_uncatalogued_vetting": {
+    "n_evaluated_5model": 51,
+    "n_clean_evaluated": 41,
+    "n_flagged_top10_evaluated": 10,
+    "n_best_model_m3": 6,
+    "n_surviving_strict_gate": 0,
+    "n_cutouts_visually_inspected_outer": 31,
+    "visual_verdict_counts_outer": {
+      "BRIGHT_STAR_HALO": 4,
+      "DUST_OR_FIELD_FLUCTUATION": 9,
+      "GALAXY_CLUSTER": 12,
+      "KNOWN_CLUSTER_OR_DWARF": 1,
+      "RESOLVED_GALAXY": 5
+    },
+    "prior_art_master_entries_southern": 38774
+  },
+  "ngc1841_anchor_diagnostics": {
+    "target_id": "bm_03",
+    "name": "NGC 1841",
+    "field": "Field33",
+    "delta_logz": 2223.16,
+    "delta_bic": 4467.95,
+    "fwd_transfer": 1783.68,
+    "rev_transfer": 1248.25,
+    "stellar_cmd_pm_attribution": 0.6408,
+    "perturbations_passed": 6,
+    "perturbations_total": 6,
+    "perturbation_delta_logz_range": [
+      1652.37,
+      2408.11
+    ],
+    "perturbation_rh_arcmin_range": [
+      1.701,
+      1.875
+    ],
+    "leakage_targets_checked": 16,
+    "leakage_max_abs_prediction_delta": 0.0,
+    "feature_concealment": [
+      {
+        "mask_radius_arcmin": 1.0,
+        "predicted_to_observed_flux_ratio": 2.652,
+        "position_miss_arcsec": 0.5,
+        "exterior_delta_logz": 1524.19,
+        "beats_paired_rival": true
+      },
+      {
+        "mask_radius_arcmin": 2.0,
+        "predicted_to_observed_flux_ratio": 45.88,
+        "position_miss_arcsec": 4.9,
+        "exterior_delta_logz": 623.95,
+        "beats_paired_rival": true
+      }
+    ]
+  },
+  "blind_challenge": {
+    "generator": "independent_king_sersic_chabrier_mist_vs_clg_dust_mcdebris_artifact_real_smash_n40",
+    "frozen_before_unblinding": true,
+    "predictions_sha256": "d6ce191d8ce74f653a068dfea8192d09030d0c962fe1a28ddf1ccc25f750498b",
+    "positive_wins": 11,
+    "positive_total": 20,
+    "positive_tpr": 0.55,
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "negative_fpr": 0.0,
+    "roc_auc": 0.955,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 0.55,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.2,
+      "tpr_gap": 0.35000000000000003
+    }
+  },
+  "completeness_240_injections": {
+    "n_cells": 48,
+    "n_trials_per_cell": 5,
+    "n_total_injections": 240,
+    "n_recovered_snr5p0": 113,
+    "n_recovered_snr5p5": 104,
+    "n_constraining_cells_snr5p5": 33,
+    "n_unconstraining_cells_snr5p5": 15,
+    "sigma_95_best_deg2": 0.006509,
+    "N_95_best_footprint": 3.0,
+    "unconstraining_surface_brightness_threshold_mag_arcsec2": 30.57
+  },
+  "modeling_audit_receipt": {
+    "candidate_id": "SMASH-DR2-OuterMC-NGC1841-Anchor",
+    "experiment_sha256": "de12c6985c8aa7da8fd047dca178a7979bd40c169bc4e51257c717a6e3aa32a0",
+    "verdict": "pass",
+    "promotion_unlocked": true,
+    "vetoes": [],
+    "unconstraining_nulls": [
+      "SMASH_OuterMC_460p25deg2_LSB_muV_ge_30p6_mag_arcsec2"
+    ]
+  }
+}

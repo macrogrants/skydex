@@ -1,0 +1,207 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "ls_dr10_south_sweep_10.1_95_bricks_4.74M_psf_stars",
+        "instrument": "DECam_LS-DR10",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_allsky_9_southern_corridors_4.93M_stars",
+        "instrument": "Gaia_DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_skydex_northern_lsdr10_desi_6_streams_gd1_tripis_willka_pal13_turranburra_kwando",
+        "instrument": "LS-DR10_DESI_Gaia",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": -4446.013,
+      "label": "AAU Bright (r<=21.84 + Gaia DR4 PM) -> Faint (21.84<r<=23.4 DECam)",
+      "rivals": {
+        "H0_smooth": -4516.566,
+        "H2_survey": -4470.83,
+        "H3_bg_clump": -4457.649
+      }
+    },
+    "lower_is_better": false,
+    "metric": "held_out_2d_poisson_log_likelihood_consistent_H1_gap",
+    "physical_signature": {
+      "min_required": 10.0,
+      "name": "aau_full_sample_dbic_vs_strongest_rival",
+      "value": 17.823
+    },
+    "reverse": {
+      "hypothesis_score": -3812.768,
+      "label": "AAU Faint (21.84<r<=23.4 DECam) -> Bright (r<=21.84 + Gaia DR4 PM)",
+      "rivals": {
+        "H0_smooth": -3826.862,
+        "H3_bg_clump": -3822.06,
+        "H_sys_null": -3826.862
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_impulse_deflection_erkal15_real_lsdr10_maps_n48",
+    "negative_false_positives": 3,
+    "negative_total": 24,
+    "positive_total": 24,
+    "positive_wins": 17,
+    "predictions_sha256": "c1373d32fb6cdb03642e6b4ef7190786047ba5847428afe1aefb09cc05007012",
+    "roc_auc": 0.8246527777777778
+  },
+  "candidate_id": "southern-cold-streams-aau-control-and-6-target-null",
+  "detectability": {
+    "injections_recovered": 17,
+    "injections_total": 24,
+    "null_channels": [
+      {
+        "channel": "Untouched_5_streams_76.0deg_34.5kpc_Msub_1e6_1e8",
+        "detected": false,
+        "separation_sigma": 3.5,
+        "summary": "0/5 untouched DECam+Gaia DR4 streams pass gate; 95% CL rate < 0.0556 deg^-1 (blind eff 70.8%) and < 0.1183 deg^-1 (real-control eff 33.3%)."
+      },
+      {
+        "channel": "Jet_open_lead_phi1_p3.6_to_p6.1deg_b_p18deg",
+        "detected": false,
+        "separation_sigma": 1.4,
+        "summary": "H1_kink passes Bright<->Faint (+4.95/+3.40) and concealment, but loses full-sample BIC to H3_bg_clump (-5.23) and fails 10/12 perturbations due to low-latitude b=+18.2 deg foreground contamination."
+      }
+    ]
+  },
+  "domain": "tidal_stream_subhalo_perturbations",
+  "experiment_sha256": "4875548599ddc19bcf36a999b7ff53181dd9a567a2442041abe540a5fc0eafc2",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": false,
+      "best_h1": "H1_kink",
+      "concealed_best_rival": "H0_smooth",
+      "concealed_ll_best_rival": -149.402,
+      "concealed_ll_h1": -149.704,
+      "feature": "concealed_core_phi1_-1.43deg",
+      "mask_radius_arcsec": 2160.0,
+      "mask_radius_deg": 0.6,
+      "position_miss_arcsec": 428.9,
+      "predicted_to_observed_flux_ratio": 1.0791,
+      "psf_fwhm_arcsec": 2119.5,
+      "smooth_to_observed_flux_ratio": 1.0785
+    },
+    {
+      "beats_paired_rival": false,
+      "best_h1": "H1_kink",
+      "concealed_best_rival": "H0_smooth",
+      "concealed_ll_best_rival": -368.624,
+      "concealed_ll_h1": -373.28,
+      "feature": "concealed_core_phi1_-1.43deg",
+      "mask_radius_arcsec": 4320.0,
+      "mask_radius_deg": 1.2,
+      "position_miss_arcsec": 228.4,
+      "predicted_to_observed_flux_ratio": 1.0473,
+      "psf_fwhm_arcsec": 2119.5,
+      "smooth_to_observed_flux_ratio": 1.042
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 4,
+    "max_abs_param_delta": 0.0,
+    "max_abs_prediction_delta": 0.0,
+    "method": "corrupt_hidden_faint_stars_1e9_sentinel_pre_grid_and_fit",
+    "passed": true,
+    "tolerance": 1e-09
+  },
+  "model_family": "continuous_2d_poisson_6model_lsdr10_gaiadr4",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 38.238,
+      "hypothesis_wins": true,
+      "name": "dm_minus_0.20"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 55.599,
+      "hypothesis_wins": true,
+      "name": "dm_plus_0.20"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 32.095,
+      "hypothesis_wins": true,
+      "name": "cmd_width_0.80x"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 24.854,
+      "hypothesis_wins": true,
+      "name": "cmd_width_1.25x"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -18.855,
+      "hypothesis_wins": false,
+      "name": "bg_poly_deg1"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 30.663,
+      "hypothesis_wins": true,
+      "name": "bg_poly_deg3"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 25.414,
+      "hypothesis_wins": true,
+      "name": "bin_width_0.35deg"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 43.054,
+      "hypothesis_wins": true,
+      "name": "bin_width_0.70deg"
+    },
+    {
+      "bound_detail": "y_sp=1.1500 near [0.280,1.150]; slp_sp=-0.1197 near [-0.120,0.120]",
+      "bound_hit": true,
+      "delta_metric": 54.394,
+      "hypothesis_wins": true,
+      "name": "ebv_strict"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 20.079,
+      "hypothesis_wins": true,
+      "name": "pm_window_0.75x"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 20.687,
+      "hypothesis_wins": true,
+      "name": "bounds_tighter"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 21.906,
+      "hypothesis_wins": true,
+      "name": "bounds_wider"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_sky_offcmd_and_offtrack_lsdr10_strips",
+    "negative_total": 12,
+    "positive_name": "published_southern_stream_perturbations_AAU_Jhelum_Phoenix",
+    "positive_total": 3,
+    "positive_wins": 1,
+    "rank_fraction": 0.9167
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797655374.1354477
+}

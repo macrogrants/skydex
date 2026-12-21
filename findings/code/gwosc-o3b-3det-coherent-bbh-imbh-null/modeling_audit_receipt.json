@@ -1,0 +1,148 @@
+{
+  "candidate": {
+    "candidate_id": "gwosc-o3b-3det-gw200224-benchmark",
+    "node_id": null,
+    "post_id": null
+  },
+  "checks": {
+    "archive_deduplication": {
+      "excluded_duplicates": [],
+      "total_exposures": 11,
+      "unexcluded_duplicates": []
+    },
+    "bidirectional_transfer": {
+      "forward": {
+        "best_rival": "H2_incoherent_blip_sg",
+        "best_rival_score": 34.429,
+        "hypothesis_score": 81.584,
+        "label": "H1 -> L1 (with H1+L1 -> V1 sky-ring lock)",
+        "margin": 47.155,
+        "rival_count": 4,
+        "wins": true
+      },
+      "lower_is_better": false,
+      "metric": "held_out_detector_whitened_dlogL",
+      "physical_signature": {
+        "min_required": 0.85,
+        "name": "coherent_3det_sky_power_fraction",
+        "value": 0.9886
+      },
+      "reverse": {
+        "best_rival": "H2_incoherent_blip_sg",
+        "best_rival_score": 40.35,
+        "hypothesis_score": 79.029,
+        "label": "L1 -> H1 (with H1+V1 -> L1 & L1+V1 -> H1 LOO)",
+        "margin": 38.678999999999995,
+        "rival_count": 4,
+        "wins": true
+      }
+    },
+    "detectability": {
+      "injections_recovered": 160,
+      "injections_total": 450,
+      "null_channels": [
+        {
+          "channel": "O3b_115h_3det_uncataloged_IMBH_180Msun",
+          "detected": false,
+          "r_missed_95_gpc3_yr": 7.5,
+          "separation_sigma": 9.62
+        }
+      ],
+      "unconstraining_nulls": []
+    },
+    "feature_concealment": [
+      {
+        "beats_paired_rival": true,
+        "feature": "held_out_L1_merger_signal",
+        "mask_radius_arcsec": 10.0,
+        "position_miss_arcsec": 0.15,
+        "predicted_to_observed_flux_ratio": 0.986,
+        "psf_fwhm_arcsec": 1.0
+      },
+      {
+        "beats_paired_rival": true,
+        "feature": "held_out_L1_merger_signal",
+        "mask_radius_arcsec": 20.0,
+        "position_miss_arcsec": 0.15,
+        "predicted_to_observed_flux_ratio": 0.99,
+        "psf_fwhm_arcsec": 1.0
+      },
+      {
+        "beats_paired_rival": true,
+        "feature": "held_out_V1_virgo_sky_ring_signal",
+        "mask_radius_arcsec": 27.3,
+        "position_miss_arcsec": 0.25,
+        "predicted_to_observed_flux_ratio": 0.9876,
+        "psf_fwhm_arcsec": 1.0
+      }
+    ],
+    "leakage_check": {
+      "folds_checked": 8,
+      "max_abs_prediction_delta": 0.0,
+      "tolerance": 1e-09
+    },
+    "perturbations": {
+      "bound_hits": [],
+      "reversed": [],
+      "total": 9
+    },
+    "real_controls": {
+      "evaluated": true,
+      "negative_false_positives": 0,
+      "negative_total": 65,
+      "positive_total": 13,
+      "positive_wins": 5,
+      "rank_fraction": 0.987847,
+      "real_fpr": 0.0,
+      "real_tpr": 0.38461538461538464,
+      "separation": 0.38461538461538464
+    },
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_roc_auc": 0.9878472222222222,
+      "blind_tpr": 0.7083333333333334,
+      "evaluated": true,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.38461538461538464,
+      "tpr_gap": 0.32371794871794873
+    }
+  },
+  "denominator": 1,
+  "generated_at": 1797658941.9274414,
+  "id": "modeling-audit-gwosc-o3b-3det-gw200224-benchmark",
+  "notes": [],
+  "outcomes": {
+    "failed": 0,
+    "passed": 1,
+    "vetoed": 0
+  },
+  "refresh_s": null,
+  "review": {
+    "complete": 1
+  },
+  "roots": [
+    "findings/code/gwosc-o3b-3det-coherent-bbh-imbh-null"
+  ],
+  "run": {
+    "run_id": "modeling-audit-gwosc-o3b-3det-gw200224-benchmark",
+    "status": "finished",
+    "verdict": "pass"
+  },
+  "schema": "campaign-progress/v1",
+  "source": {
+    "domain": "gravitational_wave_3det_bbh_imbh_search",
+    "experiment": "findings/code/gwosc-o3b-3det-coherent-bbh-imbh-null/modeling_experiment.json",
+    "experiment_sha256": "ddcebdc46716ba7c8c4e8837a94bc53c557529124e8144b17914803ba8518cc7",
+    "model_family": "coherent_3det_imrphenomd_vs_4rivals_o3b_hlv",
+    "referee": "modeling-audit"
+  },
+  "states": {
+    "terminal": 1
+  },
+  "title": "Modeling Audit \u00b7 gwosc-o3b-3det-gw200224-benchmark",
+  "usage": {
+    "main": {}
+  },
+  "vetoes": []
+}

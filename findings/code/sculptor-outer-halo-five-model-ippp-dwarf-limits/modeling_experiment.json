@@ -1,0 +1,215 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "lsdr10_sweep_000m045_005m040",
+        "instrument": "DECam_LS_DR10",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "lsdr10_sweep_005m045_010m040",
+        "instrument": "DECam_LS_DR10",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "lsdr10_sweep_010m045_015m040",
+        "instrument": "DECam_LS_DR10",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "lsdr10_sweep_015m045_020m040",
+        "instrument": "DECam_LS_DR10",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "lsdr10_sweep_010m035_015m030",
+        "instrument": "DECam_LS_DR10",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "lsdr10_sweep_015m035_020m030",
+        "instrument": "DECam_LS_DR10",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_sculptor_dec_m40_m35_m30_m20_sweeps",
+        "instrument": "DECam_LS_DR10",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "prior_euclid_dr1_442_tiles_and_eso410_bricks",
+        "instrument": "Euclid_DECam",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 0.33190724159946555,
+      "label": "DECam (g,r) -> held-out z",
+      "rivals": {
+        "artifact_H4": 0.4418105702005121,
+        "bg_cluster_H2": 0.40418294044281833,
+        "fg_cluster_H3": 0.44183498979500424,
+        "field_null_H0": 0.4431361255519708
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_conditional_nll",
+    "physical_signature": {
+      "min_required": 0.25,
+      "name": "quadrant_azimuthal_coherence_ratio",
+      "value": 0.884
+    },
+    "reverse": {
+      "hypothesis_score": 0.4688476757768867,
+      "label": "DECam (r,z) -> held-out g",
+      "rivals": {
+        "artifact_H4": 0.6883185169383005,
+        "bg_cluster_H2": 0.6245791235421395,
+        "fg_cluster_H3": 0.6882312931740668,
+        "field_null_H0": 0.6876717163276846
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_sersic_agb_crowding_real_sky_n48",
+    "negative_false_positives": 0,
+    "negative_total": 24,
+    "positive_total": 24,
+    "positive_wins": 7,
+    "predictions_sha256": "6f33d70ec07c03773bd6ea248b8460343aa902e29007303e891b7701e76cc6f2",
+    "roc_auc": 0.9670138888888888
+  },
+  "candidate_id": "Sculptor-OuterHalo-IPPP-ESO294-Anchor",
+  "detectability": {
+    "full_grid_injections_total": 360,
+    "injections_recovered": 18,
+    "injections_total": 18,
+    "null_channels": [
+      {
+        "channel": "Sculptor_OuterHalo_103p94deg2_d2p0Mpc_MV_le_m9p5",
+        "detected": false,
+        "separation_sigma": 9.8,
+        "summary": "100% completeness (18/18) across rh=100-400 pc at d=2.0 Mpc, M_V<=-9.5; 0/180 peaks pass gate (max dBIC=-13.2) -> 95% CL < 0.0288 deg^-2."
+      },
+      {
+        "channel": "Sculptor_OuterHalo_103p94deg2_d2p0Mpc_MV_m8p5_rh100pc",
+        "detected": false,
+        "separation_sigma": 5.4,
+        "summary": "66.7% completeness (4/6) for compact rh=100 pc dwarfs at d=2.0 Mpc, M_V=-8.5 -> 95% CL < 0.0432 deg^-2."
+      },
+      {
+        "channel": "NGC253_South_d3p6Mpc_ground_resolved_MV_m8p5_to_m9p5",
+        "detected": false,
+        "separation_sigma": 0.6,
+        "summary": "Ground-based 1.1 arcsec DECam seeing crowding limits resolved-star completeness at d=3.6 Mpc to 17% (M_V=-9.5, rh=100 pc) and 0% for diffuse/fainter systems (unconstraining null at 3.6 Mpc)."
+      }
+    ]
+  },
+  "domain": "local_volume_resolved_dwarf_galaxies",
+  "experiment_sha256": "78a79aee5ded7c91753e0ef3bff33bc5e7880871c853034202456e8f4ece651e",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "concealed_core_r_lt_0.25arcmin",
+      "mask_radius_arcsec": 15.0,
+      "outer_delta_bic_H1": 676.11,
+      "position_miss_arcsec": 2.14,
+      "predicted_to_observed_flux_ratio": 2.636,
+      "psf_fwhm_arcsec": 47.55
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "concealed_core_r_lt_0.50arcmin",
+      "mask_radius_arcsec": 30.0,
+      "outer_delta_bic_H1": 687.93,
+      "position_miss_arcsec": 5.48,
+      "predicted_to_observed_flux_ratio": 3.554,
+      "psf_fwhm_arcsec": 47.55
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 2,
+    "max_abs_prediction_delta": 0.0,
+    "method": "replace_withheld_band_z_or_g_with_extreme_sentinel_999",
+    "tolerance": 1e-09
+  },
+  "model_family": "continuous_multistart_5model_ippp_decam_lsdr10_gaiadr4",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 606.01,
+      "hypothesis_wins": true,
+      "name": "dm_shift_minus_0p25"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 604.75,
+      "hypothesis_wins": true,
+      "name": "dm_shift_plus_0p25"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 671.57,
+      "hypothesis_wins": true,
+      "name": "metallicity_feh_m1p5"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 523.45,
+      "hypothesis_wins": true,
+      "name": "metallicity_feh_m2p5"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 545.74,
+      "hypothesis_wins": true,
+      "name": "psf_dchisq_tight"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 462.61,
+      "hypothesis_wins": true,
+      "name": "depth_cut_bright_0p3"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 617.5,
+      "hypothesis_wins": true,
+      "name": "annulus_shift_outer"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 614.04,
+      "hypothesis_wins": true,
+      "name": "extinction_ebv_plus20"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 604.54,
+      "hypothesis_wins": true,
+      "name": "extinction_ebv_minus20"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_clusters_mw_brightstars_blank",
+    "negative_total": 29,
+    "positive_name": "real_lvdb_dwarfs_lt2p5mpc",
+    "positive_total": 12,
+    "positive_wins": 5,
+    "rank_fraction": 1.0
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797649298.3963425
+}

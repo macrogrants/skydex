@@ -1,0 +1,156 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "TESS_S92_QLP",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "GaiaDR4_EpochPhot_N58",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "GaiaDR4_RVS_N16",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 1067.5248,
+      "label": "Gaia DR4 (G+RVS) -> held-out TESS",
+      "rivals": {
+        "H0_null": 7016.4079,
+        "H2_luminous_eb_wuma": 1167.7664,
+        "H3_spotted_1f": 5879.2374,
+        "H3_spotted_drifting": 20291.4639
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_oos_bic",
+    "physical_signature": {
+      "min_required": 1.0,
+      "name": "chromatic_gravity_darkening_bp_over_rp",
+      "value": 1.1419
+    },
+    "reverse": {
+      "hypothesis_score": 39.6405,
+      "label": "TESS -> held-out Gaia DR4 G",
+      "rivals": {
+        "H0_null": 167.3487,
+        "H2_luminous_eb_wuma": 48.376,
+        "H3_spotted_1f": 189.3495,
+        "H3_spotted_drifting": 413.4769
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "s35b-ellipsoidal-compact-blind-n44",
+    "frozen_before_unblinding": true,
+    "generator": "independent_roche_planck_rednoise_v2",
+    "negative_false_positives": 0,
+    "negative_total": 22,
+    "positive_total": 22,
+    "positive_wins": 22,
+    "predictions_sha256": "cf0ecd2f3e4edf4125dd7eca03bc818dd4385fc400844412b35f17f19fc0f1f1",
+    "roc_auc": 1.0
+  },
+  "candidate_id": "GaiaDR4_6772575122655104640",
+  "detectability": {
+    "injections_recovered": 22,
+    "injections_total": 22,
+    "null_channels": [
+      {
+        "channel": "eRASS1_Xray_upper_limit",
+        "detected": false,
+        "separation_sigma": 2.5
+      },
+      {
+        "channel": "GALEX_UV_hot_companion_limit",
+        "detected": false,
+        "separation_sigma": 4.0
+      }
+    ]
+  },
+  "domain": "ellipsoidal_compact_binaries",
+  "experiment_sha256": "6e484434975a39b5a511d6b3ce9450916237d5711e24d14899ab0cbad560809b",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "secondary_quadrature_peak_phi075",
+      "mask_radius_arcsec": 0.08,
+      "position_miss_arcsec": 0.0,
+      "predicted_to_observed_flux_ratio": 1.0628,
+      "psf_fwhm_arcsec": 0.1
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "secondary_quadrature_peak_phi075",
+      "mask_radius_arcsec": 0.12,
+      "position_miss_arcsec": 0.0,
+      "predicted_to_observed_flux_ratio": 1.0814,
+      "psf_fwhm_arcsec": 0.1
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 2,
+    "max_abs_prediction_delta": 0.0,
+    "sentinel_value": 1000000000.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "joint_gaia_dr4_rvs_epochphot_plus_tess_sap",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "limb_gravity_darkening_high"
+    },
+    {
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "limb_gravity_darkening_low"
+    },
+    {
+      "bound_hit": false,
+      "dbic_min": 15.74,
+      "hypothesis_wins": true,
+      "name": "host_mass_plus_15pct"
+    },
+    {
+      "bound_hit": false,
+      "dbic_min": 15.74,
+      "hypothesis_wins": true,
+      "name": "host_mass_minus_15pct"
+    },
+    {
+      "bound_hit": false,
+      "dbic_min": 15.74,
+      "hypothesis_wins": true,
+      "name": "inclination_prior_70deg"
+    },
+    {
+      "bound_hit": false,
+      "dbic_min": 15.94,
+      "hypothesis_wins": true,
+      "name": "alt_tess_linear_detrend"
+    },
+    {
+      "bound_hit": false,
+      "dbic_min": 13.16,
+      "hypothesis_wins": true,
+      "name": "error_inflation_1p2x"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_total": 15,
+    "positive_total": 10,
+    "positive_wins": 5,
+    "rank_fraction": 0.96
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797662858.5962296
+}

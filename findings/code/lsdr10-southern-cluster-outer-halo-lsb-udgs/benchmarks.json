@@ -1,0 +1,417 @@
+{
+  "search_funnel": {
+    "wide_tap_outer_halo_area_deg2": 120.0,
+    "nersc_brick_area_deg2": 13.25,
+    "nersc_tractor_rows_scanned": 1942821,
+    "blind_pixel_tiles_scanned": 40,
+    "blind_pixel_pos_triggers": 169,
+    "blind_pixel_neg_nulls": 1,
+    "wide_tap_stats_by_cluster": {
+      "HydraI_outer": {
+        "raw_tap": 311,
+        "clean_lsb": 113,
+        "novel_15cat": 77,
+        "known_rows": 11553
+      },
+      "NGC5044_outer": {
+        "raw_tap": 84,
+        "clean_lsb": 43,
+        "novel_15cat": 18,
+        "known_rows": 11237
+      },
+      "Antlia_outer": {
+        "raw_tap": 37,
+        "clean_lsb": 14,
+        "novel_15cat": 11,
+        "known_rows": 10727
+      },
+      "Dorado_outer": {
+        "raw_tap": 118,
+        "clean_lsb": 36,
+        "novel_15cat": 20,
+        "known_rows": 15094
+      },
+      "Fornax_far_out": {
+        "raw_tap": 131,
+        "clean_lsb": 29,
+        "novel_15cat": 13,
+        "known_rows": 23719
+      }
+    },
+    "distinct_15cat_novel_candidates": 100,
+    "screened_2d_competing_models": 101,
+    "strong_2d_survivors_deep_audited": 20,
+    "visual_vetoes": 6,
+    "prior_catalog_exclusions": 8,
+    "promoted_strictly_uncatalogued_discoveries": 6
+  },
+  "real_sky_controls": {
+    "positive_name": "southern_smudges_fds_df2_df4_udgs",
+    "positive_wins": 8,
+    "positive_total": 10,
+    "negative_name": "real_cirrus_starwing_bgcluster_emptysky",
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "rank_fraction": 0.9225,
+    "positives": [
+      {
+        "id": "CTRL_DF2",
+        "desc": "NGC 1052-DF2 (van Dokkum+18, Re=22\", mu0=24.4)",
+        "pass": true,
+        "re_g": 21.72,
+        "mu0_g0": 24.59,
+        "dbic_g": 192.4,
+        "oos_gr": 284.8,
+        "oos_rg": 199.3
+      },
+      {
+        "id": "CTRL_DF4",
+        "desc": "NGC 1052-DF4 (van Dokkum+19, Re=16.5\", mu0=24.3)",
+        "pass": true,
+        "re_g": 16.81,
+        "mu0_g0": 24.13,
+        "dbic_g": 572.2,
+        "oos_gr": 816.2,
+        "oos_rg": 579.4
+      },
+      {
+        "id": "CTRL_SMDG_Hyd",
+        "desc": "SMDG 1037126-252746 (Zaritsky+23, Re=6.1\", mu0=24.05)",
+        "pass": true,
+        "re_g": 5.73,
+        "mu0_g0": 23.78,
+        "dbic_g": 316.4,
+        "oos_gr": 659.1,
+        "oos_rg": 539.6
+      },
+      {
+        "id": "CTRL_SMDG_For1",
+        "desc": "SMDG 0315562-345411 (Zaritsky+23, Re=10.0\", mu0=24.54)",
+        "pass": true,
+        "re_g": 10.03,
+        "mu0_g0": 24.42,
+        "dbic_g": 1879.7,
+        "oos_gr": 2484.9,
+        "oos_rg": 2243.1
+      },
+      {
+        "id": "CTRL_SMDG_For2",
+        "desc": "SMDG 0316116-363409 (Zaritsky+23, Re=13.7\", mu0=25.25)",
+        "pass": true,
+        "re_g": 12.78,
+        "mu0_g0": 25.22,
+        "dbic_g": 1849.8,
+        "oos_gr": 1626.0,
+        "oos_rg": 1871.0
+      },
+      {
+        "id": "CTRL_FDS_DW004",
+        "desc": "FDS10_DWARF004 (Venhola+18, Re=7.0\", Fornax)",
+        "pass": true,
+        "re_g": 8.79,
+        "mu0_g0": 25.06,
+        "dbic_g": 927.6,
+        "oos_gr": 827.9,
+        "oos_rg": 1495.4
+      },
+      {
+        "id": "CTRL_SMDG_2554",
+        "desc": "SMDG 0247266-301922 (Zaritsky+23, Re=11.1\", mu0=25.54)",
+        "pass": true,
+        "re_g": 10.17,
+        "mu0_g0": 25.43,
+        "dbic_g": 464.4,
+        "oos_gr": 661.8,
+        "oos_rg": 557.3
+      },
+      {
+        "id": "CTRL_SMDG_2556",
+        "desc": "SMDG 0258506-320845 (Zaritsky+23, Re=20.8\", mu0=25.56)",
+        "pass": false,
+        "re_g": 19.48,
+        "mu0_g0": 25.49,
+        "dbic_g": 156.6,
+        "oos_gr": 310.2,
+        "oos_rg": 169.5
+      },
+      {
+        "id": "CTRL_SMDG_2619",
+        "desc": "SMDG 0310238-330742 (Zaritsky+23, Re=8.4\", mu0=26.19)",
+        "pass": true,
+        "re_g": 8.69,
+        "mu0_g0": 25.88,
+        "dbic_g": 171.2,
+        "oos_gr": 55.8,
+        "oos_rg": 174.3
+      },
+      {
+        "id": "CTRL_SMDG_2653",
+        "desc": "SMDG 0308177-364115 (Zaritsky+23, Re=12.4\", mu0=26.53)",
+        "pass": false,
+        "re_g": 6.91,
+        "mu0_g0": 26.46,
+        "dbic_g": -50.6,
+        "oos_gr": -40.5,
+        "oos_rg": -29.2
+      }
+    ],
+    "negatives": [
+      {
+        "id": "NEG_CIRRUS_1",
+        "category": "cirrus",
+        "fp": false,
+        "dbic_g": 0.7,
+        "oos_gr": -8.6,
+        "oos_rg": -14.0
+      },
+      {
+        "id": "NEG_CIRRUS_2",
+        "category": "cirrus",
+        "fp": false,
+        "dbic_g": -42.6,
+        "oos_gr": -7.2,
+        "oos_rg": -2.1
+      },
+      {
+        "id": "NEG_CIRRUS_3",
+        "category": "cirrus",
+        "fp": false,
+        "dbic_g": -55.7,
+        "oos_gr": -29.0,
+        "oos_rg": -17.3
+      },
+      {
+        "id": "NEG_CIRRUS_4",
+        "category": "cirrus",
+        "fp": false,
+        "dbic_g": null,
+        "oos_gr": null,
+        "oos_rg": null
+      },
+      {
+        "id": "NEG_CIRRUS_5",
+        "category": "cirrus",
+        "fp": false,
+        "dbic_g": -40.1,
+        "oos_gr": -1.7,
+        "oos_rg": 0.5
+      },
+      {
+        "id": "NEG_CIRRUS_6",
+        "category": "cirrus",
+        "fp": false,
+        "dbic_g": -66.7,
+        "oos_gr": -29.4,
+        "oos_rg": -58.4
+      },
+      {
+        "id": "NEG_STAR_1",
+        "category": "star_wing",
+        "fp": false,
+        "dbic_g": -40.6,
+        "oos_gr": -5.0,
+        "oos_rg": -2.6
+      },
+      {
+        "id": "NEG_STAR_2",
+        "category": "star_wing",
+        "fp": false,
+        "dbic_g": -1377.0,
+        "oos_gr": -1799.6,
+        "oos_rg": -1363.1
+      },
+      {
+        "id": "NEG_STAR_3",
+        "category": "star_wing",
+        "fp": false,
+        "dbic_g": -3657.4,
+        "oos_gr": -3731.3,
+        "oos_rg": -3643.5
+      },
+      {
+        "id": "NEG_STAR_4",
+        "category": "star_wing",
+        "fp": false,
+        "dbic_g": -1695.6,
+        "oos_gr": -1469.5,
+        "oos_rg": -1685.9
+      },
+      {
+        "id": "NEG_STAR_5",
+        "category": "star_wing",
+        "fp": false,
+        "dbic_g": null,
+        "oos_gr": null,
+        "oos_rg": null
+      },
+      {
+        "id": "NEG_CLUST_1",
+        "category": "bg_cluster",
+        "fp": false,
+        "dbic_g": 16.7,
+        "oos_gr": 54.0,
+        "oos_rg": 16.6
+      },
+      {
+        "id": "NEG_CLUST_2",
+        "category": "bg_cluster",
+        "fp": false,
+        "dbic_g": 44.3,
+        "oos_gr": 92.0,
+        "oos_rg": 59.5
+      },
+      {
+        "id": "NEG_CLUST_3",
+        "category": "bg_cluster",
+        "fp": false,
+        "dbic_g": -6.8,
+        "oos_gr": 12.6,
+        "oos_rg": -6.2
+      },
+      {
+        "id": "NEG_CLUST_4",
+        "category": "bg_cluster",
+        "fp": false,
+        "dbic_g": 20.2,
+        "oos_gr": 23.2,
+        "oos_rg": 0.5
+      },
+      {
+        "id": "NEG_SKY_1",
+        "category": "empty_sky",
+        "fp": false,
+        "dbic_g": -41.7,
+        "oos_gr": -3.6,
+        "oos_rg": -1.2
+      },
+      {
+        "id": "NEG_SKY_2",
+        "category": "empty_sky",
+        "fp": false,
+        "dbic_g": -46.9,
+        "oos_gr": -3.6,
+        "oos_rg": -12.3
+      },
+      {
+        "id": "NEG_SKY_3",
+        "category": "empty_sky",
+        "fp": false,
+        "dbic_g": -40.2,
+        "oos_gr": -7.8,
+        "oos_rg": -2.8
+      },
+      {
+        "id": "NEG_SKY_4",
+        "category": "empty_sky",
+        "fp": false,
+        "dbic_g": -46.0,
+        "oos_gr": -8.1,
+        "oos_rg": -28.5
+      },
+      {
+        "id": "NEG_SKY_5",
+        "category": "empty_sky",
+        "fp": false,
+        "dbic_g": -42.0,
+        "oos_gr": -0.7,
+        "oos_rg": -1.6
+      }
+    ]
+  },
+  "blind_synthetic_challenge": {
+    "challenge_id": "sprint34b_southern_cluster_lsb_blind40",
+    "generator": "independent_cored_king_m1_asym_clumps_moffat_psf_n40",
+    "predictions_sha256": "02ee06c212498b0ca368647e9b1947272b7396215f077c5062eaff26b758bb11",
+    "frozen_before_unblinding": true,
+    "positive_wins": 13,
+    "positive_total": 20,
+    "positive_tpr": 0.65,
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "negative_fpr": 0.0,
+    "roc_auc": 0.8975,
+    "simulation_vs_real_gap": {
+      "blind_tpr": 0.65,
+      "real_tpr": 0.8,
+      "tpr_gap": -0.15000000000000002,
+      "blind_fpr": 0.0,
+      "real_fpr": 0.0,
+      "fpr_gap": 0.0
+    },
+    "breakdown": {
+      "mu0_le_26p0": {
+        "wins": 11,
+        "total": 13
+      },
+      "mu0_gt_26p0": {
+        "wins": 2,
+        "total": 7
+      },
+      "median_dre_arcsec": -2.23,
+      "median_dmu0_mag": -0.113,
+      "fp_by_decoy_type": {
+        "star_wing": {
+          "fp": 0,
+          "tot": 5
+        },
+        "cirrus": {
+          "fp": 0,
+          "tot": 6
+        },
+        "empty_sky": {
+          "fp": 0,
+          "tot": 5
+        },
+        "bg_cluster": {
+          "fp": 0,
+          "tot": 4
+        }
+      }
+    }
+  },
+  "archive_calibration": {
+    "positive_control": "Dragonfly 44 (195.2417, +26.9764)",
+    "simbad_hit_id": "SMDG J1300580+265835",
+    "simbad_sep_arcsec": 0.36,
+    "ned_hit_id": "SMDG J1300580+265835",
+    "ned_sep_arcsec": 0.18,
+    "ned_refs": 45,
+    "vizier_hits": [
+      "SMUDGes_V",
+      "AllWISE"
+    ],
+    "catalogs_checked_total": 23
+  },
+  "modeling_audit_receipt": {
+    "candidate_id": "LS10mCL_J103720.0m284306",
+    "experiment_sha256": "2a7253bd70a412c0894298e0ef405253c9ba3a59467d8f7cb2c8ee1288604b3a",
+    "verdict": "pass",
+    "vetoes": []
+  },
+  "visual_vetoes": [
+    {
+      "id": "HydraI_blind_star_1",
+      "reason": "Saturated bright foreground star halo after core masking"
+    },
+    {
+      "id": "HydraI_blind_star_2",
+      "reason": "Saturated bright foreground star diffraction halo"
+    },
+    {
+      "id": "Dorado_streak_1",
+      "reason": "Diagonal Galactic cirrus / tidal streak extending to NE corner"
+    },
+    {
+      "id": "Fornax_streak_1",
+      "reason": "Bright galaxy tidal filament extending SW"
+    },
+    {
+      "id": "Fornax_elliptical_1",
+      "reason": "Bright catalogued elliptical galaxy (HyperLEDA 3.7\") with masked core"
+    },
+    {
+      "id": "HydraI_spiral_blend_1",
+      "reason": "Edge-on background spiral overlapping SE edge"
+    }
+  ]
+}

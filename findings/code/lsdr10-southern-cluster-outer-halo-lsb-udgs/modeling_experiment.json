@@ -1,0 +1,227 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "LS_DR10_DECam_griz_10995296717771255",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "unWISE_W1_W3_S34B_EX_02",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "PS1_DR2_gri_S34B_EX_02",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 0.77967,
+      "label": "DECam LS-DR10 g -> r (frozen 2D geometry)",
+      "rivals": {
+        "H0_quad_sky": 1.0,
+        "H2_cirrus_filament": 0.939205,
+        "H2_psf_wing": 1.034111,
+        "H3_bg_clumps": 0.861574
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_norm_sse",
+    "physical_signature": {
+      "min_required": 5.0,
+      "name": "independent_ps1_dr2_max_oos_snr",
+      "value": 18.76
+    },
+    "reverse": {
+      "hypothesis_score": 0.850375,
+      "label": "DECam LS-DR10 r -> g (frozen 2D geometry)",
+      "rivals": {
+        "H0_quad_sky": 1.0,
+        "H2_cirrus_filament": 0.960812,
+        "H2_psf_wing": 1.024966,
+        "H3_bg_clumps": 0.961041
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_cored_king_m1_asym_clumps_moffat_psf_n40",
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "positive_total": 20,
+    "positive_wins": 13,
+    "predictions_sha256": "02ee06c212498b0ca368647e9b1947272b7396215f077c5062eaff26b758bb11",
+    "roc_auc": 0.8975,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 0.65,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.8,
+      "tpr_gap": -0.15000000000000002
+    }
+  },
+  "candidate_id": "LS10mCL_J103720.0m284306",
+  "detectability": {
+    "injections_recovered": 11,
+    "injections_total": 13,
+    "null_channels": []
+  },
+  "domain": "southern_cluster_outer_halo_lsb_udgs",
+  "experiment_sha256": "2a7253bd70a412c0894298e0ef405253c9ba3a59467d8f7cb2c8ee1288604b3a",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "delta_mu_mag": -0.032,
+      "feature": "concealed_core_flux_from_outer_halo",
+      "mask_frac_re": 0.5,
+      "mask_radius_arcsec": 3.811,
+      "position_miss_arcsec": 0.108,
+      "predicted_to_observed_flux_ratio": 1.0299,
+      "psf_fwhm_arcsec": 1.25
+    },
+    {
+      "beats_paired_rival": true,
+      "delta_mu_mag": 0.15,
+      "feature": "concealed_core_flux_from_outer_halo",
+      "mask_frac_re": 0.75,
+      "mask_radius_arcsec": 5.716,
+      "position_miss_arcsec": 0.266,
+      "predicted_to_observed_flux_ratio": 0.871,
+      "psf_fwhm_arcsec": 1.25
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "concealed_outer_halo_from_core",
+      "mask_frac_re": 1.0,
+      "mask_radius_arcsec": 7.621,
+      "position_miss_arcsec": 0.44,
+      "predicted_to_observed_flux_ratio": 1.8177,
+      "psf_fwhm_arcsec": 1.25
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "concealed_outer_halo_from_core",
+      "mask_frac_re": 1.3,
+      "mask_radius_arcsec": 9.908,
+      "position_miss_arcsec": 0.2,
+      "predicted_to_observed_flux_ratio": 1.4293,
+      "psf_fwhm_arcsec": 1.25
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 6,
+    "max_abs_prediction_delta": 0.0,
+    "sentinel_value": 1000000000.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "continuous_2d_sersic_vs_quadsky_cirrus_psfwing_bgclumps_lsdr10",
+  "perturbations": [
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "dbic_g": 714.2,
+      "delta_metric": -0.063811,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.412,
+      "n_fitted": 0.72,
+      "name": "mask_dilate_1p5x",
+      "oos_gr": 393.4,
+      "oos_rg": 1464.2,
+      "re_arcsec_fitted": 7.722
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "dbic_g": 1106.2,
+      "delta_metric": -0.081904,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.429,
+      "n_fitted": 0.703,
+      "name": "sky_annulus_shift",
+      "oos_gr": 514.1,
+      "oos_rg": 1966.0,
+      "re_arcsec_fitted": 7.621
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "dbic_g": 1081.9,
+      "delta_metric": -0.079828,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.417,
+      "n_fitted": 0.709,
+      "name": "psf_fwhm_plus15",
+      "oos_gr": 501.0,
+      "oos_rg": 1942.5,
+      "re_arcsec_fitted": 7.625
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "dbic_g": 1127.7,
+      "delta_metric": -0.083743,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.439,
+      "n_fitted": 0.698,
+      "name": "psf_fwhm_minus15",
+      "oos_gr": 525.6,
+      "oos_rg": 1965.8,
+      "re_arcsec_fitted": 7.618
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "dbic_g": 1092.0,
+      "delta_metric": -0.079083,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.123,
+      "n_fitted": 1.0,
+      "name": "sersic_n1_fixed",
+      "oos_gr": 496.4,
+      "oos_rg": 1944.1,
+      "re_arcsec_fitted": 8.958
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "dbic_g": 908.4,
+      "delta_metric": -0.124169,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.458,
+      "n_fitted": 0.678,
+      "name": "cutout_box_crop",
+      "oos_gr": 309.5,
+      "oos_rg": 1415.6,
+      "re_arcsec_fitted": 7.454
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "dbic_g": 773.5,
+      "delta_metric": -0.081904,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.429,
+      "n_fitted": 0.703,
+      "name": "noise_inflate_1p2x",
+      "oos_gr": 357.0,
+      "oos_rg": 1365.3,
+      "re_arcsec_fitted": 7.621
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_cirrus_starwing_bgcluster_emptysky",
+    "negative_total": 20,
+    "positive_name": "southern_smudges_fds_df2_df4_udgs",
+    "positive_total": 10,
+    "positive_wins": 8,
+    "rank_fraction": 0.9225
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797661733.1366785
+}

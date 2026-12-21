@@ -1,0 +1,224 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "gaia_dr4_allsky_5_stream_corridors_105p4M_sources",
+        "instrument": "Gaia_DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "desi_dr1_mws_iron_v1p0_1p06M_strip_spectra",
+        "instrument": "DESI_DR1_MWS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_tge_a0_and_sfd_ebv_systematics_maps",
+        "instrument": "Gaia_TGE_SFD",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_skydex_ls_dr10_desi_gaia_dr4_gd1_core_32p9deg_and_tripis_lead",
+        "instrument": "LS-DR10_DESI_Gaia",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "prior_skydex_31_untouched_streams_ophiuchus_gaia_dr4_bar_veto",
+        "instrument": "Gaia_DR4",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "prior_skydex_23_stream_kinks_pal5_gaia_dr4_only_audit",
+        "instrument": "Gaia_DR4",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "cross_modality_note": "Cross-modality Astrometry <-> v_los transfer on GD-1 [-68,-15] yields dLL_fwd=-0.033 and dLL_rev=-5.583 (vs M0) because GD-1 -40 deg is observed near its epicyclic turning point (8.64-sigma detached spatial spur at +1.10 deg with small instantaneous v_los amplitude 1.39 km/s vs 5.74 km/s dispersion). 50/50 star-split even/odd transfer preserves full 6D structure and decisively beats all 4 rivals in both directions (+9.27 and +16.33 LL).",
+    "forward": {
+      "hypothesis_score": -1090.819,
+      "label": "GD-1 [-68,-15] Even 50% -> Odd 50% (all M0-M4 params frozen on Even)",
+      "rivals": {
+        "M0_smooth": -1106.427,
+        "M1_survey_dust_tile": -1106.427,
+        "M2_known_baryon_warp": -1100.089,
+        "M4_epicyclic_feathering": -1107.245
+      }
+    },
+    "lower_is_better": false,
+    "metric": "held_out_6d_phase_space_log_likelihood_even_odd_50_50_split_gd1_benchmark",
+    "physical_signature": {
+      "min_required": 10.0,
+      "name": "gd1_m40_extended_full_sample_dbic_vs_best_rival",
+      "value": 20.56
+    },
+    "reverse": {
+      "hypothesis_score": -1046.999,
+      "label": "GD-1 [-68,-15] Odd 50% -> Even 50% (all M0-M4 params frozen on Odd)",
+      "rivals": {
+        "M0_smooth": -1063.325,
+        "M1_survey_dust_tile": -1063.325,
+        "M2_known_baryon_warp": -1072.207,
+        "M4_epicyclic_feathering": -1070.401
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "gaia_dr4_desi_dr1_6d_subhalo_blind_n28",
+    "frozen_before_unblinding": true,
+    "generator": "erkal_belokurov_2015_nfw_impulse_6d_independent_v1",
+    "impostor_class_fpr": {
+      "M1_survey_completeness": "0/5 (0.0%)",
+      "M2_baryon_smooth": "0/5 (0.0%)",
+      "M4_epicyclic_feather": "0/4 (0.0%)"
+    },
+    "mass_tier_tpr": {
+      "log10_M_6.0_to_6.6": "0/3 (0.0%)",
+      "log10_M_6.6_to_7.1": "3/5 (60.0%)",
+      "log10_M_7.1_to_7.5": "6/6 (100.0%)"
+    },
+    "negative_false_positives": 0,
+    "negative_total": 14,
+    "positive_total": 14,
+    "positive_wins": 9,
+    "predictions_sha256": "b4a77005138d706edb2d4b91c86104ff59d70e09f92ba85b8cdd286675e9a9c1",
+    "roc_auc": 0.9489795918367347
+  },
+  "candidate_id": "gaia_dr4_desi_dr1_6d_stream_kinks_audit",
+  "detectability": {
+    "injections_note": "Forward-modelled Erkal & Belokurov (2015) NFW 6D impulse injections (24 MC x 5 mass bins log10 M = 6.0..8.0 x 4 streams = 480 injections) on real Gaia DR4 x DESI DR1 backgrounds; Orphan North recovers 47/72 (65.3%) for log10 M >= 7.0 (M_50 = 10^7.17 M_sun).",
+    "injections_recovered": 129,
+    "injections_total": 480,
+    "null_channels": [
+      {
+        "channel": "Orphan_North_6D_frame_p45_p110_K19_p60_p125",
+        "detected": false,
+        "separation_sigma": 3.6,
+        "summary": "0 uncatalogued 6D kinks across 65 deg (27.50 kpc constant-d; 36.54 kpc integrated transverse arc; 249 DESI + 32 Gaia RVS members); M_50 = 10^7.17 M_sun, p_det = 0.42/0.67/0.88 at 10^7/10^7.5/10^8 M_sun; 95% CL < 2.61/1.63/1.25 encounters per 10 kpc (10.46x/18.42x/39.56x CDM)."
+      },
+      {
+        "channel": "GD1_leading_6D_phi1_m86_m46",
+        "detected": false,
+        "separation_sigma": 2.8,
+        "summary": "0 uncatalogued 6D kinks across 40 deg (5.76 kpc); M_50 = 10^7.40 M_sun, p_det = 0.25/0.33/0.54/0.58 at 10^6.5..10^8 M_sun."
+      },
+      {
+        "channel": "Pal5_6D_phi1_m9p15_p12p62_excl_core",
+        "detected": false,
+        "separation_sigma": 2.9,
+        "summary": "0 localized 6D subhalo velocity kicks across 21.77 deg (8.17 kpc; 7.57 kpc unmasked), including direct tests across Erkal+17 -3.6 deg and +8.4 deg gaps and inner trailing [+1.0,+5.5]; M_50 = 10^6.81 M_sun, p_det = 0.625 at 10^7 M_sun (M2 bar/warp degeneracy reduces p_det to 0.29/0.25 above 10^7.5 M_sun)."
+      },
+      {
+        "channel": "Triangulum_6D_phi1_m10_p10",
+        "detected": false,
+        "separation_sigma": 0.9,
+        "summary": "Unconstraining null: only 13 verified high-confidence 6D members (on/off Gaia density ratio 1.01), p_det <= 0.125 across all mass bins. joint 6D fitter SNR_vel=3.17 proven to be M33 proper-motion contamination (M33 at phi1=-1.21, phi2=+0.86; 41.2% of core Gaia stars within 2 deg of M33; excluding M33 flips pmphi2 step sign); prior LS-DR10xDESIxGaia audit -2.52 sigma RV lead vanishes after linear detrending (t=0.39, p=0.703)."
+      },
+      {
+        "channel": "Ophiuchus_6D_bar_fanned_phi1_m3p5_p3p5",
+        "detected": false,
+        "separation_sigma": 0.8,
+        "summary": "Unconstraining null / known M2 Galactic bar-fanning control: 0 DESI DR1 stars in core [-10,+2], 14 Gaia RVS members, M1/M2 beat M3 by dBIC=-32.28."
+      }
+    ]
+  },
+  "domain": "tidal_stream_subhalo_perturbations",
+  "experiment_sha256": "c62fb7275232e79a52b304719fb7532dd72d3eb025d89ec638ad8a5ed8a431cc",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "dll_concealed_m3_vs_m0": 18.964,
+      "dll_concealed_m3_vs_m2": 18.807,
+      "feature": "gd1_m40_detached_spur_phi1_m33p8deg",
+      "mask_radius_arcsec": 5400.0,
+      "mask_radius_deg": 1.5,
+      "position_miss_arcsec": 333.7,
+      "predicted_to_observed_flux_ratio": 0.738,
+      "psf_fwhm_arcsec": 2160.0
+    },
+    {
+      "beats_paired_rival": true,
+      "dll_concealed_m3_vs_m0": 14.451,
+      "dll_concealed_m3_vs_m2": 11.98,
+      "feature": "gd1_m40_detached_spur_phi1_m33p8deg",
+      "mask_radius_arcsec": 10800.0,
+      "mask_radius_deg": 3.0,
+      "position_miss_arcsec": 184.3,
+      "predicted_to_observed_flux_ratio": 0.836,
+      "psf_fwhm_arcsec": 2160.0
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 14,
+    "max_abs_prediction_delta": 0.0,
+    "method": "replace_hidden_modality_targets_with_1e9_sentinels_pre_fit",
+    "passed": true,
+    "tolerance": 1e-09
+  },
+  "model_family": "joint_6d_gaia_dr4_desi_dr1_5model_competing_M0_M4",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 29.652,
+      "hypothesis_wins": true,
+      "name": "selection_tighter_phi2_2p0_p_hi"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -14.661,
+      "hypothesis_wins": false,
+      "name": "selection_wider_phi2_4p0_p_lo",
+      "note": "Widening selection corridor to |phi2|<4 deg dilutes the 1.1 deg GD-1 detached spur in field background."
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 20.56,
+      "hypothesis_wins": true,
+      "name": "alt_dust_gaia_tge_a0"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 20.559,
+      "hypothesis_wins": true,
+      "name": "offstream_bg_sub_OFF"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 21.07,
+      "hypothesis_wins": true,
+      "name": "observed_track_residuals_no_reflex"
+    },
+    {
+      "bound_detail": "w_gap_upper(3.50 deg)",
+      "bound_hit": true,
+      "delta_metric": 21.966,
+      "hypothesis_wins": true,
+      "name": "bounds_tighter_wgap_0p8_3p5"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 20.56,
+      "hypothesis_wins": true,
+      "name": "bounds_wider_wgap_0p5_7p0"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_sky_M2_baryon_M1_survey_M0_smooth_controls",
+    "negative_total": 10,
+    "positive_name": "published_northern_stream_perturbations_GD1_m40_53deg_and_Pal5_p8p4",
+    "positive_total": 2,
+    "positive_wins": 1,
+    "rank_fraction": 0.65,
+    "window_width_sensitivity_note": "GD-1 -40 deg wins decisively in the baseline-matched 53-deg window [-68,-15] (dBIC=+20.56, dll_phi2=37.30, dll_n=5.93, predicted_positive=true), whereas in the tight 30-deg centered window [-55,-25] the 10-deg spur spans 1/3 of the arc and leaves dBIC=+2.91 (<10 threshold; M3 still beats all rivals at phi1_0=-40.00 deg). Pal 5 +8.4 deg is unrecovered in Gaia DR4 G<20.5 + DESI DR1 (dBIC=-50.54). All 10/10 real negative controls (4 M2, 4 M1, 2 M0) produce 0 false positives."
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797706740.4103904,
+  "summary": "Joint 6D (Gaia DR4 astrometry + DESI DR1 MWS & Gaia RVS radial velocities) 5-model competing-hypothesis audit (M0 smooth, M1 survey/dust/tile/scan-law, M2 known baryon LMC/bar/warp, M3 compact NFW subhalo impulse/detached spur, M4 epicyclic feathering) across GD-1, Orphan-Chenab, Pal 5, Triangulum, and Ophiuchus. Recovers the known GD-1 -40 deg subhalo-impact benchmark in baseline-matched 53-deg window [-68,-15] (dBIC=+20.56, 8.64-sigma detached spur, bidirectional even/odd transfer +9.27/+16.33, 2-radius concealment pass), achieves 9/14 TPR, 0/14 FPR, ROC AUC=0.9490 on the SHA-256-frozen independent N=28 blind challenge and 0/10 real negative FP, and establishes a calibrated null result (0 uncatalogued 6D subhalo kinks) across 50.51 kpc of combined unprobed stream arc (6.11x CDM 95% CL at 10^7 M_sun; 5.48x CDM using integrated true transverse arcs across the 3 constraining streams)."
+}

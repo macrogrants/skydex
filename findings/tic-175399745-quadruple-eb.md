@@ -1,8 +1,8 @@
 ---
 id: tic-175399745-quadruple-eb
 name: TIC 175399745 (Gaia DR4 6549311620110170880)
-short_description: "Uncataloged 319 pc solar-type quadruple star hosting a 3.88-day detached eclipsing binary"
-claim: "Blind 200-second TESS FFI search and Gaia DR4 epoch photometry identify an uncataloged 319 pc solar-type 2+1+1 hierarchical quadruple (TIC 175399745 / TYC 8006-634-1) whose 0.36-arcsecond inner Component B (Gaia DR4 6549311620110170880) hosts a detached P = 3.8838223 ± 0.0000022 d eclipsing binary verified over an 11-year baseline."
+short_description: "319 pc solar-type 2+1+2 quintuple with a 3.88 d eclipsing binary and a 277 d spectroscopic binary"
+claim: "Blind 200-second TESS FFI photometry and Gaia DR4 epoch photometry and RVS spectroscopy identify an uncataloged 319 pc solar-type 2+1+2 hierarchical quintuple (TIC 175399745 / TYC 8006-634-1): 0.36-arcsecond Component B (Gaia DR4 6549311620110170880) hosts a detached P = 3.8838223 ± 0.0000022 d eclipsing binary with phase-aligned 121.7 km/s Gaia RVS velocity swings, and 3.42-arcsecond Component A (Gaia DR4 6549311620111081472) hosts an unreported P = 277.2 d SB1 companion (K = 10.55 km/s, FAP = 2.9e-11)."
 claim_type: new discovery
 kind: eclipsing-binary
 uat:
@@ -39,21 +39,21 @@ identifiers:
   - "1eRASS J231815.7-375745"
 
 summary_rows:
-  - label: period (11-yr joint)
+  - label: Comp B EB period
     value: "3.8838223 d"
-    dim: "±0.0000022 d"
-  - label: T0 (primary)
-    value: "3911.988085 BTJD"
-    dim: "±0.000246 d (RMS 40.8 s)"
-  - label: secondary phase
-    value: "0.50071"
-    dim: "±0.00017 (e cos ω = +0.0011)"
+    dim: "±0.0000022 d (11-yr joint)"
+  - label: Comp B RVS swing
+    value: "121.7 km/s"
+    dim: "N=21, perm p=0.0066, vbroad→135 km/s"
+  - label: Comp A SB1 period
+    value: "277.2 d"
+    dim: "K=10.55 km/s, γ=−24.7 km/s (N=30, FAP 2.9e-11)"
   - label: depths (Comp B)
     value: "42.1% / 14.3%"
-    dim: "0.59 / 0.17 mag undiluted"
+    dim: "0.59 / 0.17 mag undiluted (φ_sec=0.5007)"
   - label: architecture
-    value: "(Ba+Bb) + C + A"
-    dim: "0.36″ (~115 AU) + 3.42″ (~1,090 AU)"
+    value: "(Ba+Bb) + C + (Aa+Ab)"
+    dim: "2+1+2 quintuple · 0.36″ (~115 AU) + 3.42″ (~1,090 AU)"
   - label: distance
     value: "318.4 pc"
     dim: "ϖ = 3.1406 ± 0.0080 mas"
@@ -393,14 +393,16 @@ reproduce:
   command: "python3 findings/code/tic-175399745-quadruple-eb/analyze_tic175399745.py"
   files:
     - path: findings/code/tic-175399745-quadruple-eb/analyze_tic175399745.py
-      label: Ephemeris fit, deblending, and Gaia DR4 host-localization script (Python stdlib)
+      label: Photometric ephemeris, deblending, and Gaia DR4 RVS orbital analysis script (Python stdlib)
     - path: findings/code/tic-175399745-quadruple-eb/tess_eclipses_s96_s106.csv
       label: Measured TESS S96 and S106 primary and secondary eclipse mid-times and depths
     - path: findings/code/tic-175399745-quadruple-eb/tess_phase_binned.csv
       label: Phase-binned 200-s TESS light curve (blended and Comp B deblended)
     - path: findings/code/tic-175399745-quadruple-eb/gaia_dr4_components_epochs.csv
       label: Raw Gaia DR4 VOParquet EpochPhotometry for Components A, B, and C
-  data_inputs: "MAST TESSCut 200-s FFI cutouts (Sectors 96, 106 at RA 349.56720, Dec -37.96232) and ESA Gaia DR4 bulk VOParquet EpochPhotometry (EpochPhotometry_B11_001_017.parquet)."
+    - path: findings/code/tic-175399745-quadruple-eb/gaia_dr4_rvs_epochs.csv
+      label: Valid Gaia DR4 RvsEpochParametersSingle radial velocities and vbroad for Components A, B, and C
+  data_inputs: "MAST TESSCut 200-s FFI cutouts (Sectors 96, 106 at RA 349.56720, Dec -37.96232) and ESA Gaia DR4 bulk VOParquet EpochPhotometry, RvsEpochParametersSingle, and RvsMeanSpectrum (region B11)."
 
 credit:
   observed_by: "NASA TESS Mission (MAST/TESSCut) and ESA Gaia Mission (DR4)"
@@ -408,42 +410,45 @@ credit:
   found_by: "Maddie D. Reese (@maddiedreese)"
 
 data:
-  survey: "TESS 200-s FFI + Gaia DR4"
+  survey: "TESS 200-s FFI + Gaia DR4 (Photometry & RVS)"
   release: "TESS Sectors 96 & 106 (2025–2026) and Gaia DR4 (2026)"
   usage_rules: "Public NASA/MAST and ESA Gaia archive data; DSS2 optical cutout via CDS HiPS2FITS."
 
 known_check:
-  date: "2026-12-18"
+  date: "2026-12-20"
   sources:
-    - "SIMBAD (CfA & CDS TAP; TYC 8006-634-1 listed as visual double ** with 0 references; UCAC4 261-198823/198824 as PM*)"
-    - "AAVSO VSX (B/vsx/vsx, 20 arcsec)"
-    - "Prsa+22 TESS Eclipsing Binary Catalog (J/ApJS/258/16)"
-    - "ASAS-SN Variable Stars (II/366/catalog) & ATLAS (J/AJ/156/241)"
-    - "Gaia DR4 vari_eclipsing_binary & Gaia DR3 vari_summary"
-    - "NASA Exoplanet Archive (TOI & confirmed planets)"
+    - "SIMBAD (CfA & CDS TAP; TYC 8006-634-1 listed only as visual double ** with 0 references)"
+    - "AAVSO VSX (B/vsx/vsx, 20 arcsec), Prsa+22 TESS EBs, ASAS-SN, ATLAS"
+    - "Gaia DR4 vari_eclipsing_binary, nss_two_body_orbit, rvs_two_body_orbit, and Gaia DR3 vari_summary"
+    - "ESO Phase-3 + raw TAP, ExoFOP-TESS, Gemini Archive, SDSS DR18, NOIRLab SPARCL, MAST spectroscopy (all 0 ground/space spectra outside Gaia DR4 RVS)"
     - "OpenAlex, arXiv, Skydex llms.txt, and GitHub Code Search"
-  result: "0 eclipsing-binary, variable-star, TOI, arXiv, OpenAlex, Skydex, or GitHub hits across all three co-moving Gaia DR4 IDs and TIC 175399745. SIMBAD lists TYC 8006-634-1 only as a visual double (**) with zero literature references; Gaia DR4 flags Comp B only generically as vari_short_timescale (class S) and not in vari_eclipsing_binary."
+  result: "0 prior eclipsing-binary, spectroscopic-orbit, variable-star, ground-spectrum, literature, Skydex, or GitHub hits across all three Gaia DR4 IDs and TIC 175399745. Gaia DR4 flags Comp B only generically as vari_short_timescale (class S) and omits both the 3.88 d Comp B orbit and the 277.2 d Comp A SB1 orbit from all NSS/RVS two-body tables."
 
 reported_to: "not yet"
 ---
 
 ## Plain-language summary
-We discovered an uncataloged eclipsing pair of stars hidden inside a four-star solar-type system 1,040 light-years away, where two inner stars eclipse each other every 3.88 days while orbited by two co-moving companion stars. By combining recent NASA TESS 200-second movies with 2015–2019 ESA Gaia brightness snapshots, we pinpointed exactly which star in the tight 0.36-arcsecond inner pair is eclipsing and locked the orbit across 11 years.
+We identified an uncataloged five-star (`2+1+2`) solar-type system 1,040 light-years away by combining NASA TESS 200-second movies with ESA Gaia DR4 brightness snapshots and archival RVS spectra. One inner pair eclipses every 3.88 days with strong Doppler velocity swings, a third star orbits closely nearby, and the wider outer companion turns out to be a second binary with a 277-day spectroscopic orbit.
 
 ## Introduction
-Bright, solar-type hierarchical quadruple stars containing a detached eclipsing binary (`2+1+1` architecture) are rare dynamical benchmarks for multiple-star formation and secular Kozai-Lidov evolution. During a blind 200-second TESS full-frame image scan, `TIC 175399745` (`TYC 8006-634-1`, cataloged only as a visual double with zero literature references) showed deep, repeating eclipses absent from VSX, the Prša et al. TESS EB catalog, and `gaiadr4.vari_eclipsing_binary`.
+Bright, solar-type hierarchical quintuples with two measured internal orbits—especially those containing a detached eclipsing binary—are rare dynamical tests of multiple-star formation and long-term orbital stability. `TIC 175399745` (`TYC 8006-634-1`, cataloged only as a visual double with zero literature references) showed repeating eclipses in a blind 200-second TESS FFI scan and no prior orbit in VSX, Prša et al., or Gaia DR4 non-single-star tables.
 
 ## Methods
-We extracted per-frame 2D sky-subtracted 200-second light curves from TESSCut Sectors 96 and 106 (18,450 cadences, 354-day baseline) and computed 60-arcsecond TESS Point Response Function (PRF) flux fractions for all six nearby Gaia DR4 stars. To break TESS's 21-arcsecond pixel ambiguity across the co-moving triple, we pulled raw 5.5-year Gaia DR4 VOParquet `EpochPhotometry` for all three resolved components (`A`, `B`, and `C`) and matched their transit times and magnitudes directly against the deblended TESS eclipse profile.
+We extracted per-frame 2D sky-subtracted 200-second photometry from TESSCut Sectors 96 and 106 (18,450 cadences), modeled 60-arcsecond TESS PRF flux fractions, and pulled raw Gaia DR4 VOParquet `EpochPhotometry`, `RvsEpochParametersSingle`, and `R = 11,500` `RvsMeanSpectrum` data for all three resolved visual components (`A`, `B`, and `C`). We also ran positive-controlled searches across ESO (Phase-3 + raw), ExoFOP-TESS, Gemini, SDSS DR18, NOIRLab SPARCL, and MAST spectroscopy, confirming zero external archival spectra.
 
 ## Results
-TESS records 10 primary eclipses (blended depth 15.39%, FWHM 1.93 hr) and 9 secondary eclipses (5.23%, FWHM 2.10 hr) at phase `0.50071 ± 0.00017` (`e cos ω = +0.0011`); fitting the 9 complete primary eclipses gives `P_TESS = 3.8838205 ± 0.0000043 d` (`T0 = 3911.988085 ± 0.000246 BTJD`, RMS 40.8 s). Gaia DR4 resolves the host unambiguously onto 0.36-arcsecond inner Component B (`6549311620110170880`, G = 12.02, PRF flux fraction 36.53%), whose two non-swap primary dimmings (`+0.567` and `+0.428 mag`, simultaneous with flat Component C readings at `Δt = 0.0 s`) and two secondary dimmings (`+0.054` and `+0.094 mag`) match the deblended TESS profile (42.1% / 0.594 mag primary, 14.3% / 0.168 mag secondary) to 0.02–0.04 mag across 11 years, refining `P_joint = 3.8838223 ± 0.0000022 d` (chance 4-transit alignment `p = 8.1e-7`).
+**What is established:** TESS records 10 primary (blended depth 15.39%, FWHM 1.93 hr) and 9 secondary eclipses (5.23%, phase `0.50071 ± 0.00017`, `e cos ω = +0.0011`); fitting the 9 complete primaries gives `P_TESS = 3.8838205 ± 0.0000043 d` (RMS 40.8 s), refined by four matching Gaia DR4 Component B eclipse transits (`p = 8.1e-7`) to `P_joint = 3.8838223 ± 0.0000022 d` (42.1% / 14.3% undiluted depths). Gaia DR4 RVS independently confirms Component B (`SNR = 50.7`, `Teff = 5,687 K`) as a large-amplitude spectroscopic binary (`N = 21`, peak-to-peak `121.7 km/s` from `−83.0` to `+38.7 km/s`): folded at the fixed TESS period, single-component RVs align with the photometric eclipses (`Δφ = +0.039`, `K_eff = 40.3 ± 8.9 km/s`, permutation `p = 0.0066`), quadrature epochs split into positive (`+27` to `+39 km/s`) and negative (`−44` to `−66 km/s`) values with per-transit `vbroad` rising from `14–22` to `85–135 km/s`, and mean Ca II 8544 Å FWHM (`131.6 km/s`) is 1.5× broader than Component A (`87.7 km/s`). Crucially, 30 valid Gaia DR4 RVS transits of 3.42″ Component A (`SNR = 47.9`, `Teff = 5,349 K`, 15 independent visits over 1,885 d) reveal an unreported `P = 277.2 d` SB1 orbit (`K = 10.55 km/s`, `γ = −24.74 km/s`, circular `χ² = 48.8/26 dof` vs. null `484.7`, `FAP = 2.9e-11`, beating the next period alias by `Δχ² = 59.3` and persisting as #1 in cluster-averaged visits at `pwr = 0.932`), matching Components B and C in systemic velocity and physically explaining Component A's `RUWE = 3.44`.
 
-| Component | Gaia DR4 source ID | Sep (″) | G (mag) | Parallax (mas) | Gaia DR4 epochs & role |
-|---|---|---|---|---|---|
-| A (outer) | `6549311620111081472` | 3.42 | 11.871 | 3.018 ± 0.043 | N=90, σ=0.0057 mag, 0 dimmings (flat control) |
-| **B (EB host)** | **`6549311620110170880`** | **0.00** | **12.023** | **3.141 ± 0.008** | **N=80; 2 primary + 2 secondary eclipses match TESS** |
-| C (inner visual) | `6549311624405181824` | 0.36 | 12.601 | 3.137 ± 0.009 | N=51, 0 dimmings; 6 bright B+C scan-angle blends |
+| Component | Gaia DR4 source ID | Sep (″) | G / Teff (K) | Gaia DR4 photometry & RVS summary |
+|---|---|---|---|---|
+| **A (`Aa+Ab`)** | `6549311620111081472` | 3.42 | 11.87 / 5,349 | Photometrically flat (`σ=0.0057 mag`); **new 277.2 d SB1 (`K=10.55 km/s`, `γ=−24.7 km/s`, `N=30`, `RUWE=3.44`)** |
+| **B (`Ba+Bb`)** | **`6549311620110170880`** | **0.00** | **12.02 / 5,687** | **3.8838223 d EB host; `121.7 km/s` RVS swing (`N=21`, `perm p=0.0066`), quadrature `vbroad` up to `135 km/s`** |
+| C (inner visual) | `6549311624405181824` | 0.36 | 12.60 / 5,525 | 0 eclipse dimmings (6 B+C scan blends); bound RV (`mean −20.3 km/s`, `N=5`) |
+
+![Gaia DR4 RVS confirmation of Comp A 277 d SB1 and Comp B 3.88 d EB](findings/assets/tic-175399745-quadruple-eb/gaia_dr4_rvs_confirmation.webp)
 
 ## Discussion
-Two data points were transparently excluded from the ephemeris fit: the sector-end truncated TESS Sector 106 eclipse `E = 90` (`BTJD 4261.522`) and one off-eclipse Gaia DR4 Component B point (`BTJD 1040.109`, G = 12.608, phase −0.447, matching Component C's baseline magnitude 1.8 hr after a blended B+C transit with Component C absent), which is a 1D scan-angle window swap across the 0.36-arcsecond pair. Both omitted points remain flagged in the attached CSV files, and note that Component A (`RUWE = 3.44`) could itself harbor a sub-arcsecond companion making the system quintuple. Double-lined radial-velocity spectroscopy of Component B (and speckle/AO imaging of B+C and A) will measure dynamical masses and test for eclipse-timing variations driven by Component C.
+**What remains open and what was excluded:** Two photometric points remain transparently excluded (and flagged in the CSVs): sector-end truncated TESS eclipse `E = 90` (`BTJD 4261.522`) and one off-eclipse Gaia Component B scan-angle B↔C window swap (`BTJD 1040.109`). On the spectroscopy side, Gaia DR4 provides only single-star RVs (`RvsEpochParametersDouble` has 0 rows) and Component B+C are separated by just 0.36″, so Gaia RVS alone cannot cleanly separate `Ba`, `Bb`, and `C` to measure precise dynamical masses (`K1`, `K2`). For Component A, sparse phase sampling around phases `0.0–0.2` and `0.6–0.85` leaves eccentricity poorly constrained (circular `χ²/dof = 1.88` allows mild-to-moderate eccentricity) and cannot yet distinguish a faint main-sequence secondary (`M_Ab,min ≈ 0.36 M_sun` for `M_Aa = 0.90 M_sun`) from a white dwarf. Multi-epoch ground optical echelle spectroscopy (R ≳ 30,000) of B+C and A separately, plus 0.03″ speckle imaging and future eclipse timings, will determine dynamical masses, Component A's eccentricity, and any eclipse-timing variations from Component C.
+
+## Corrections
+- **2026-12-20:** Added Gaia DR4 `R = 11,500` RVS spectroscopy and individual epoch radial velocities (`RvsEpochParametersSingle`, attached as `gaia_dr4_rvs_epochs.csv`) for Components A, B, and C, plus a calibrated multi-archive null check confirming zero ground-based archival spectra. Component B's 3.8838223 d orbit is spectroscopically confirmed (`121.7 km/s` swing, `perm p = 0.0066`, quadrature `vbroad` modulation), and Component A (`RUWE = 3.44`) is newly shown to be a `P = 277.2 d` SB1 binary (`Δχ² = 436`, `FAP = 2.9e-11`), upgrading the system classification from a `2+1+1` quadruple to a `2+1+2` hierarchical quintuple while documenting remaining mass and eccentricity uncertainties.

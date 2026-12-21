@@ -1,10 +1,11 @@
 ---
 id: decam-plutino-breal1
 name: "3:2 Resonant Plutino Candidate Breal1 (9.2-yr DECam + G37 ITF Link)"
-short_description: "Nine years of archival DECam images and a 2017 Lowell detection identify a candidate 3:2 Neptune-resonant Plutino."
-claim: "Sixteen Gaia-DR3-calibrated archival CTIO DECam (W84) detections across five oppositions (2016–2025, 9.19 yr, 2D RMS = 0.119″, chi2/dof = 28.47/26), corroborated by an independent second-observatory MPC Isolated Tracklet File link to G37 tracklet LA2749 (2017-12-20, 0.07″–0.11″ residuals), identify Breal1 as a candidate 3:2 Neptune-resonant Plutino with barycentric elements (MJD 60000.0 TDB) a = 39.5440 ± 0.0014 AU, e = 0.19919 ± 0.00002, q = 31.6671 AU, and i = 3.6800°. A 25-kyr nominal giant-planet integration shows smooth resonant libration of phi_32 between 85.7° and 270.8°, and all 16 W84 observations were accepted by the MPC (2026-12-18T18:19:52.595_0000CQiY)."
+short_description: "WITHDRAWN (2026-12-19): same object as GCT0005 in the GCT survey catalogue (Skydex gct-archive-407-tnos)"
+claim: "WITHDRAWN (2026-12-19) as not a new discovery: Breal1 is GCT0005, a 3:2 plutino first reported in the GCT survey catalogue (Skydex gct-archive-407-tnos, posted 2026-12-10 and marked as sent to the MPC; 30 observations on 14 nights with our first and last dates, 2016-07-22 and 2025-09-30), whose a, e, i and node (39.544 AU, 0.1992, 3.68°, 239.035°) match ours (39.5440 AU, 0.19919, 3.6800°, 239.027°), while its argument of perihelion (120.26° against our 118.65°) differs and it gives no epoch. As far as we found, our G37 ITF link (LA2749, 2017-12-20) and 25-kyr libration test are not in that catalogue's published record, which lists no observatories per object, and MPC WAMO flags our 16 DECam observations as near-duplicates without naming the source."
 claim_type: new discovery
-status: reported
+status: withdrawn
+withdrawn: true
 kind: plutino
 uat:
   - Trans-Neptunian objects
@@ -44,6 +45,9 @@ images:
       label: "DECam i · 2025-09-30 · i=22.60 · SNR 8.2"
       crosshair: [0.50, 0.50]
 summary_rows:
+  - label: Withdrawn (2026-12-19)
+    value: "Same object as GCT0005 (GCT survey)"
+    dim: "Skydex gct-archive-407-tnos · on Skydex since 2026-12-10 · 30 observations on 14 nights, 2016-07-22 to 2025-09-30, the same first and last dates as ours"
   - label: Barycentric orbit
     value: "a 39.5440 ± 0.0014 AU · q 31.6671 AU · e 0.19919"
     dim: "i = 3.6800°, Q = 47.4 AU, P = 248.5 yr (MJD 60000.0)"
@@ -57,10 +61,10 @@ summary_rows:
     value: "H_V = 7.69 · g-r = +0.76 · r-i = +0.14"
     dim: "D ~ 77–193 km (p_V = 0.25–0.04)"
   - label: MPC status
-    value: "Accepted for processing (16/16 unique IDs)"
-    dim: "Submission 2026-12-18T18:19:52.595_0000CQiY (LA2749 noted)"
+    value: "Flagged near-duplicate (16/16, MPC WAMO 2026-12-19)"
+    dim: "Submission 2026-12-18T18:19:52.595_0000CQiY (accepted for processing 2026-12-18; WAMO does not name the source)"
 viewer_data:
-  export_pill: "Breal1 · 3:2 Plutino · a = 39.544 AU · e = 0.1992 · 9.19 yr · W84 + G37"
+  export_pill: "WITHDRAWN (= GCT0005) · Breal1 · 3:2 Plutino · a = 39.544 AU · e = 0.1992 · 9.19 yr · W84 + G37"
   el:
     a: 39.544011
     e: 0.199194
@@ -106,7 +110,7 @@ reproduce:
 credit:
   observed_by: "CTIO Blanco 4 m / DECam (MPC W84) via NOIRLab Archive; Lowell Discovery Telescope (MPC G37) via MPC ITF"
   measured_by: "Josh Ludan, with AI agents (Claude, Gemini)"
-  found_by: "Josh Ludan (@JMRLudan), with AI agents (Claude, Gemini)"
+  found_by: "Josh Ludan (@JMRLudan), with AI agents (Claude, Gemini) (first reported in the GCT survey as GCT0005, Skydex gct-archive-407-tnos, 2026-12-10)"
 data:
   survey: "CTIO DECam (NOIRLab Astro Data Archive) + MPC ITF (G37)"
   release: "Public NOIRLab InstCal FITS + MPC ITF + ESA Gaia DR3 + Pan-STARRS1 DR2"
@@ -119,16 +123,22 @@ known_check:
     Full 2012–2026 topocentric ITF corridor search returned zero duplicate W84 observations and one independent
     G37 link: tracklet LA2749 (2017-12-20, 0.069" and 0.105" residuals). All 16 W84 observations were accepted
     by MPC (2026-12-18T18:19:52.595_0000CQiY). See findings/code/decam-plutino-breal1/searches.json.
-reported_to: "IAU Minor Planet Center, 2026-12-18, Submission ID 2026-12-18T18:19:52.595_0000CQiY (16/16 W84 obs accepted; G37 ITF link LA2749 & Helpdesk ticket MPCHLP-7560 filed; provisional designation pending)"
+    Recheck 2026-12-19: the Skydex check above compared names and entry coordinates, not the orbital elements in batch
+    catalogues. The GCT survey entry gct-archive-407-tnos (posted 2026-12-10; linked with OrbitSift) lists GCT0005 with elements
+    matching ours but posts no positions for it; our OrbitSift check returned no match for it either.
+    MPC WAMO (2026-12-19) flags all 16 of our observations as near-duplicates and does not name the source.
+reported_to: "IAU Minor Planet Center, 2026-12-18, Submission ID 2026-12-18T18:19:52.595_0000CQiY (16/16 W84 obs accepted; G37 ITF link LA2749 & Helpdesk ticket MPCHLP-7560 filed; status as of 2026-12-18). MPC WAMO 2026-12-19: all 16 flagged near-duplicate (source not named)."
 ---
+
+> **WITHDRAWN (2026-12-19):** `Breal1` is `GCT0005` (Skydex `gct-archive-407-tnos`); see Corrections.
 
 ## Plain-language summary
 
-Sixteen archival Dark Energy Camera images spanning nine years, linked with a previously unlinked `2017` pair from Lowell Discovery Telescope, identify a small icy world locked in Pluto's `3:2` orbital resonance with Neptune. Low-inclination Plutinos constrain how smoothly Neptune migrated outward while sweeping up the primordial Kuiper belt.
+Sixteen archival DECam images over nine years and a `2017` Lowell Discovery Telescope pair trace a small icy world in Neptune's `3:2` resonance. It was first reported as `GCT0005` in the GCT survey catalogue (Skydex `gct-archive-407-tnos`).
 
 ## Introduction
 
-Plutinos occupy Neptune's `3:2` mean-motion resonance near `a ≈ 39.4 AU`, where phase-protected libration prevents close planetary encounters despite eccentricities reaching `e ≈ 0.2`. `Breal1` emerged as a `64.8`-day tracklet in `2018` DECam data and was extended across five oppositions (`2016–2025`, six calendar years), enabling both an independent second-observatory ITF linkage and a direct resonant-libration test.
+`Breal1` emerged as a `64.8`-day tracklet in `2018` DECam data and was extended across five oppositions (`2016–2025`, six calendar years), enabling both an independent second-observatory ITF linkage and a direct resonant-libration test.
 
 ## Methods
 
@@ -136,7 +146,7 @@ We re-measured `16` clean single-exposure NOIRLab DECam (`W84`) cutouts directly
 
 ## Results
 
-Independent second-observatory corroboration comes from Lowell Discovery Telescope (`G37`) ITF tracklet `LA2749` (`2017-12-20`, `2` obs), fitting the `9.19`-year `W84` orbit at `0.105″` and `0.069″` (`joint χ²/dof = 28.73/30`; pure-`W84` `2D RMS = 0.119″`, `χ²/dof = 28.47/26`), while all five oppositions (`2016`, `2017`, `2018/19`, `2023`, `2025`) pass blind leave-one-opposition-out prediction within `0.068″–0.169″` median. The `25-kyr` nominal integration shows clean `3:2` resonant libration (`φ_32 = 85.7°–270.8°`, `a = 39.23–39.61 AU`, enclosing the osculating `a = 39.544 AU`), and photometry yields a red surface (`g - r = +0.76 ± 0.08`, `r - i = +0.14 ± 0.09`, `H_V = 7.69`, `D ≈ 77–193 km` for `p_V = 0.25–0.04`).
+Independent second-observatory corroboration comes from Lowell Discovery Telescope (`G37`) ITF tracklet `LA2749` (`2017-12-20`, `2` obs), fitting the `9.19`-year `W84` orbit at `0.105″` and `0.069″` (`joint χ²/dof = 28.73/30`; pure-`W84` `2D RMS = 0.119″`, `χ²/dof = 28.47/26`), while all five oppositions pass blind leave-one-opposition-out prediction within `0.068″–0.169″` median. The `25-kyr` nominal integration shows clean `3:2` resonant libration (`φ_32 = 85.7°–270.8°`, `a = 39.23–39.61 AU`, enclosing the osculating `a = 39.544 AU`), and photometry yields a red surface (`g - r = +0.76 ± 0.08`, `r - i = +0.14 ± 0.09`, `H_V = 7.69`, `D ≈ 77–193 km` for `p_V = 0.25–0.04`).
 
 | Quantity (Barycentric `GM_SSB`, MJD 60000.0 TDB) | Value | Notes |
 |---|---|---|
@@ -146,4 +156,8 @@ Independent second-observatory corroboration comes from Lowell Discovery Telesco
 
 ## Discussion
 
-Because `Breal1` combines a low inclination (`i = 3.68°`) with a wide `3:2` libration amplitude (`±93°`), `10–100 Myr` multi-clone integrations will test whether it is a long-lived primordial Plutino or a temporarily captured resonant body. Two `2018-10-13` `W84` detections were excluded for a fragmented PSF core and `+0.7 mag` anomaly, and `G37` tracklet `LA2749` was intentionally omitted from our `W84` ADES file to avoid duplicating third-party data pending MPC archival verification and linking. A paired `r/i` recovery exposure near `2027-09-15` (`RA = 57.5847°`, `Dec = +20.1551°`, `1σ = ±0.13″`, `r ≈ 22.8`) with DECam or Rubin will tighten the `11`-year arc and measure rotational variability.
+Because `Breal1` combines a low inclination (`i = 3.68°`) with a wide `3:2` libration amplitude (`±93°`), `10–100 Myr` multi-clone integrations will test whether it is a long-lived primordial Plutino or a temporarily captured resonant body. Two `2018-10-13` `W84` detections were excluded for a fragmented PSF core and `+0.7 mag` anomaly, and `G37` tracklet `LA2749` was intentionally omitted from our `W84` ADES file to avoid duplicating third-party data.
+
+## Corrections
+
+- **2026-12-19 (Withdrawn):** same object as `GCT0005` in the GCT survey catalogue (Skydex `gct-archive-407-tnos`, `2026-12-10`, sent to the MPC): `a`, `e`, `i`, node and first and last dates match; its argument of perihelion (`120.26°` against our `118.65°`) differs and it gives no epoch. As far as we found, `LA2749` and the libration test are not in its published record. Our `2026-12-18` check compared names and coordinates, not catalogue elements; that entry posts no positions for it. MPC WAMO flags all `16` observations as near-duplicates without naming the source. Removed: two context sentences and the `2027` recovery sentence.

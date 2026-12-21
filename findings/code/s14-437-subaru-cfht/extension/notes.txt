@@ -1,0 +1,63 @@
+S14_437   |   Measurement and orbit checks   |   20 December 2026
+
+Use the 14 rows in extension/positions.csv for the current solution. The
+astrometry.psv one directory above covers those same exposures. JM14S47
+is a local label. The six original positions and analysis one level up
+are preserved for comparison. Do not add them to the 14.
+
+The positions table uses ICRS degrees and UTC midpoints. Row is the join
+key. Subset identifies the exposure for the orbit replay. Subaru times
+and positions come from the original Gaia-tied reduction. Its exact Gaia
+release is unknown, hence UNK. The two August 2014 CFHT measurements have
+been redone from the same exposures. They replace the earlier reductions.
+
+CFHT data come from CADC. Use the archive column for the FITS cutout.
+Times are MJD-OBS plus half EXPTIME. X and Y are zero-based pixels in
+the returned CFHT cutout. Subaru X and Y follow the original reduction.
+Extension is the image HDU. Gaia DR3 reference stars were propagated to
+the observation date with proper motions and parallax. The polynomial
+correction to the header WCS used the order and number of stars listed.
+The point-source fit included motion during each exposure.
+
+Plate RMS and reference p80 are in arcseconds. The latter is the 80th
+percentile of leave-one-star-out errors for CFHT and the original test
+star statistic for Subaru. Negative hull margin means that the target
+lies outside the calibration star polygon, in pixels. For both November
+2017 exposures the calibration was repeated over a larger detector
+area. The last column in controls.csv gives the resulting shifts.
+
+Profile SNR is a model diagnostic. Local score is a trailed template
+response at the measured location compared to a grid of offsets up to
+180 pixels in each direction. The scale is 1.4826 times the median
+absolute deviation. The grid contains real stars, correlated samples
+and galaxies. The counts of brighter locations are descriptive only.
+Same-sky score uses another exposure at the original position. The
+reverse November 2017 test was too close to a detector edge. Legacy r
+scores use a smoothed Legacy Surveys DR10 r coadd for a qualitative
+background check. Blanks indicate unavailable tests.
+
+The original forecast used 14 first-season points, including CFHT
+1751791p and 1768996p and the earlier August centroids. Those two
+lower-contrast October and December points are excluded from the current
+orbit. The unchanged saved state predicts the November 2017 rows in the
+original_forecast experiment without a refit. Only exposures shared with
+the current table are listed on its fit side. The forecast table gives
+MJD UTC, RA and Dec in degrees, nominal major and minor axes in arcsec
+assuming 0.08 arcsec errors per coordinate, and angle east of north.
+The first_season experiment fits just the 12 adopted early measurements.
+
+All other experiments refit six state components with equal weight per
+coordinate. Calculated minus observed errors are in arcsec, east and
+north. Radial RMS is the square root of the mean squared radial error.
+The barycentric state uses ICRS axes in AU and AU/day at the TDB epoch.
+Heliocentric osculating elements use J2000 ecliptic axes. Angles are in
+degrees, n in degrees/day, epoch in JD TDB, and distances in AU.
+In sensitivity.csv, s_ columns are linearized sensitivity scales for
+assumed errors of 0.10 arcsec per coordinate with an additional 0.05
+arcsec shared within a night. These scales omit selection and plate
+systematics and are not external confidence limits.
+
+No DECam point enters the displayed orbit. Sources in 662765 and 694978
+are 0.650 and 0.137 arcsec from its predictions. The July prediction has
+larger uncertainty. The July r-band coadd also contains light at the
+position, so treat the association cautiously. No 2018 data were used.

@@ -109,20 +109,30 @@ INFER_RULES: list[tuple[int, re.Pattern[str]]] = [
 ]
 
 
-def classify_topic(meta: dict[str, Any]) -> str:
+def classify_topic(meta: dict[str, Any], uat_ids: list[int] | None = None) -> str:
     blob = " | ".join(
         str(meta.get(k) or "") for k in ("kind", "name", "short_description", "subtitle")
     ).lower()
-    if meta.get("moving") is True or meta.get("viewer") == "solar-orbit" or re.search(
+    uats = set(uat_ids or [])
+    if meta.get("moving") is True or meta.get("viewer") == "solar-orbit" or (uats & {1705, 419, 215, 72}) or re.search(
         r"\b(tno|kbo|kuiper|centaur|asteroid|dwarf[- ]planet|trans[- ]neptunian|comet|minor[- ]planet|tracklet)\b",
         blob,
     ):
         return "solar-system"
-    if re.search(r"\b(black[- ]hole|mass[- ]gap|neutron[- ]star|dark[- ]companion|white[- ]dwarf|pulsar|magnetar|compact[- ]object)\b", blob):
+    if (uats & {162, 1108, 1799, 1306}) or re.search(
+        r"\b(black[- ]hole|mass[- ]gap|neutron[- ]star|dark[- ]companion|white[- ]dwarf|dwd|dwds|pulsar|magnetar|compact[- ]object|compact[- ]remnant|compact[- ]binar)\b",
+        blob,
+    ):
         return "compact"
-    if re.search(r"\b(exoplanet|toi[- ]\d|hot[- ]jupiter|super[- ]earth|sub[- ]neptune|planet[- ]candidate)\b", blob):
+    if (498 in uats) or re.search(
+        r"\b(exoplanet|toi[- ]\d|hot[- ]jupiter|super[- ]earth|sub[- ]neptune|planet[- ]candidate|trappist[- ]1)\b",
+        blob,
+    ):
         return "exoplanets"
-    if re.search(r"\b(galax|quasar|qso|agn|strong[- ]lens|lensed|einstein[- ]ring|radio[- ]galax|orc|tde|blazar|nuclear[- ]transient)\b", blob):
+    if (uats & {1643, 1319, 16, 1343, 734, 416, 940, 1701, 1696, 2008}) or re.search(
+        r"\b(galax|quasar|qso|agn|strong[- ]lens|lensed|einstein[- ]ring|radio[- ]galax|orc|tde|blazar|nuclear[- ]transient|ufd|dspl|radio[- ]transient)\b",
+        blob,
+    ):
         return "extragalactic"
     return "stars"
 
@@ -185,7 +195,67 @@ def resolve_thumbnail_url(meta: dict[str, Any]) -> str:
     return ""
 
 
-def load_recent_findings(days: int) -> list[dict[str, Any]]:
+def load_finding_record(
+    slug: str,
+    posted_at: str,
+    fup_counts: dict[str, int],
+) -> dict[str, Any] | None:
+    md = FINDINGS_DIR / f"{slug}.md"
+    if not md.is_file():
+        return None
+    text = md.read_text(encoding="utf-8", errors="replace")
+    if not text.startswith("---"):
+        return None
+    parts = text.split("---", 2)
+    if len(parts) < 3:
+        return None
+    try:
+        meta = yaml.safe_load(parts[1]) or {}
+    except Exception:
+        return None
+    if not isinstance(meta, dict):
+        return None
+    if meta.get("withdrawn") is True or str(meta.get("status") or "").lower() == "withdrawn":
+        return None
+    if meta.get("superseded_by"):
+        return None
+    uat_ids = extract_uat_ids(meta)
+    return {
+        "slug": slug,
+        "name": str(meta.get("name") or slug),
+        "short_description": str(meta.get("short_description") or meta.get("claim") or "").strip(),
+        "discoverer": str(meta.get("discoverer") or "").strip(),
+        "topic": classify_topic(meta, uat_ids),
+        "uat_ids": uat_ids,
+        "posted_at": posted_at,
+        "followups": fup_counts.get(slug, 0),
+        "thumb_url": resolve_thumbnail_url(meta),
+    }
+
+
+def load_curated_picks() -> list[str]:
+    picks_path = REPO_ROOT / "scripts" / "digest_picks.json"
+    if not picks_path.is_file():
+        return []
+    try:
+        data = json.loads(picks_path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    valid_until = str(data.get("valid_until") or "").strip()
+    if valid_until:
+        try:
+            exp = dt.date.fromisoformat(valid_until)
+            if dt.datetime.now(dt.timezone.utc).date() > exp:
+                return []
+        except ValueError:
+            pass
+    raw = data.get("picks")
+    if not isinstance(raw, list):
+        return []
+    return [str(s).strip() for s in raw if isinstance(s, str) and s.strip()]
+
+
+def load_recent_findings(days: int) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
     ts_path = FINDINGS_DIR / "_timestamps.json"
     ts_data = json.loads(ts_path.read_text(encoding="utf-8")) if ts_path.is_file() else {}
     finding_ts: dict[str, dict[str, str]] = ts_data.get("findings") or {}
@@ -205,40 +275,21 @@ def load_recent_findings(days: int) -> list[dict[str, Any]]:
             continue
         if posted < cutoff:
             continue
-        md = FINDINGS_DIR / f"{slug}.md"
-        if not md.is_file():
-            continue
-        text = md.read_text(encoding="utf-8", errors="replace")
-        if not text.startswith("---"):
-            continue
-        parts = text.split("---", 2)
-        if len(parts) < 3:
-            continue
-        try:
-            meta = yaml.safe_load(parts[1]) or {}
-        except Exception:
-            continue
-        if not isinstance(meta, dict):
-            continue
-        if meta.get("withdrawn") is True or str(meta.get("status") or "").lower() == "withdrawn":
-            continue
-        if meta.get("superseded_by"):
-            continue
-        recent.append(
-            {
-                "slug": slug,
-                "name": str(meta.get("name") or slug),
-                "short_description": str(meta.get("short_description") or meta.get("claim") or "").strip(),
-                "discoverer": str(meta.get("discoverer") or "").strip(),
-                "topic": classify_topic(meta),
-                "uat_ids": extract_uat_ids(meta),
-                "posted_at": at_str,
-                "followups": fup_counts.get(slug, 0),
-                "thumb_url": resolve_thumbnail_url(meta),
-            }
-        )
+        rec = load_finding_record(slug, at_str, fup_counts)
+        if rec:
+            recent.append(rec)
     recent.sort(key=lambda f: f["posted_at"], reverse=True)
-    return recent
+
+    curated_slugs = load_curated_picks()
+    curated: list[dict[str, Any]] = []
+    total_curated = len(curated_slugs)
+    for idx, slug in enumerate(curated_slugs):
+        at_str = (finding_ts.get(slug) or {}).get("at") or ""
+        rec = load_finding_record(slug, at_str, fup_counts)
+        if rec:
+            rec["editorial_priority"] = float(total_curated - idx) / max(1, total_curated)
+            curated.append(rec)
+    return recent, curated
 
 
 def sign_unsub_token(email: str, secret: str) -> str:
@@ -274,31 +325,45 @@ def rank_top3(
     sub: dict[str, Any],
     findings: list[dict[str, Any]],
     ancestors: dict[int, set[int]],
+    curated: list[dict[str, Any]] | None = None,
 ) -> list[tuple[dict[str, Any], list[str]]]:
     vocab = _uat.load_vocab()["by_id"]
     want_uat = [int(x) for x in (sub.get("uatIds") or [])]
     want_topics = set(str(x) for x in (sub.get("topics") or []))
     has_prefs = bool(want_uat or want_topics)
 
-    scored: list[tuple[float, dict[str, Any], list[str]]] = []
-    for f in findings:
-        score = 0.0
-        matched: list[str] = []
-        f_uats = f["uat_ids"]
-        for target_id in want_uat:
-            if any(uid == target_id or target_id in ancestors.get(uid, set()) for uid in f_uats):
-                score += 5.0
-                if target_id in vocab:
-                    matched.append(vocab[target_id]["name"])
-        if f["topic"] in want_topics:
-            score += 2.0
-        if has_prefs and score <= 0:
-            continue
-        score += min(2.0, f["followups"] * 0.4)
-        scored.append((score, f, matched))
+    def score_pool(pool: list[dict[str, Any]], use_editorial: bool) -> list[tuple[dict[str, Any], list[str]]]:
+        scored: list[tuple[float, float, dict[str, Any], list[str]]] = []
+        for f in pool:
+            score = 0.0
+            matched: list[str] = []
+            f_uats = f["uat_ids"]
+            for target_id in want_uat:
+                if any(uid == target_id or target_id in ancestors.get(uid, set()) for uid in f_uats):
+                    score += 5.0
+                    if target_id in vocab:
+                        matched.append(vocab[target_id]["name"])
+            if f["topic"] in want_topics:
+                score += 2.0
+            if has_prefs and score <= 0:
+                continue
+            if use_editorial:
+                # Preserve editorial priority for ties and all-topics subscribers
+                ed = float(f.get("editorial_priority") or 0.0)
+                score += ed * 1.5
+                scored.append((score, ed, f, matched))
+            else:
+                score += min(2.0, f["followups"] * 0.4)
+                scored.append((score, 0.0, f, matched))
 
-    scored.sort(key=lambda x: (x[0], x[1]["posted_at"]), reverse=True)
-    return [(f, m) for _, f, m in scored[:3]]
+        scored.sort(key=lambda x: (x[0], x[1], x[2]["posted_at"]), reverse=True)
+        return [(f, m) for _, _, f, m in scored[:3]]
+
+    if curated:
+        curated_picks = score_pool(curated, use_editorial=True)
+        if curated_picks:
+            return curated_picks
+    return score_pool(findings, use_editorial=False)
 
 
 def send_resend_email(
@@ -444,20 +509,20 @@ def main() -> int:
     mode.add_argument("--demo-to", default="", help="Send a single demo digest email to this address")
     args = ap.parse_args()
 
-    findings = load_recent_findings(args.days)
+    findings, curated = load_recent_findings(args.days)
     ancestors = build_ancestor_map()
-    print(f"Loaded {len(findings)} finding(s) from the past {args.days} day(s).")
+    print(f"Loaded {len(findings)} finding(s) from the past {args.days} day(s) ({len(curated)} curated picks active).")
 
     sub_repo = os.environ.get("SKYDEX_SUBSCRIBERS_REPO", "").strip()
     sub_token = os.environ.get("SKYDEX_SUBSCRIBERS_TOKEN", "").strip()
-    sub_path = os.environ.get("SKYDEX_SUBSCRIBERS_PATH", "subscribers.json").strip()
+    sub_path = os.environ.get("SKYDEX_SUBSCRIBERS_PATH", "").strip() or "subscribers.json"
     resend_key = os.environ.get("RESEND_API_KEY", "").strip()
-    from_addr = os.environ.get("SKYDEX_DIGEST_FROM", "Skydex <digest@skydex.org>").strip()
+    from_addr = os.environ.get("SKYDEX_DIGEST_FROM", "").strip() or "Skydex <digest@skydex.org>"
     secret = os.environ.get("SKYDEX_DIGEST_SECRET", "").strip()
 
     if args.demo_to:
         demo_sub = {"email": args.demo_to, "name": "Joshua", "uatIds": [], "topics": []}
-        picks = rank_top3(demo_sub, findings, ancestors)
+        picks = rank_top3(demo_sub, findings, ancestors, curated)
         tok = sign_unsub_token(args.demo_to, secret)
         unsub_url = f"https://skydex.org/api/digest/unsubscribe?token={urllib.parse.quote(tok)}"
         subj, html_body, text_body = render_email(demo_sub, picks, unsub_url)
@@ -470,7 +535,7 @@ def main() -> int:
 
     if args.dry_run:
         sample_sub = {"email": "preview@example.edu", "name": "Preview", "uatIds": [1799, 1643, 1705], "topics": ["compact", "extragalactic"]}
-        picks = rank_top3(sample_sub, findings, ancestors)
+        picks = rank_top3(sample_sub, findings, ancestors, curated)
         subj, _, txt = render_email(sample_sub, picks, "https://skydex.org/api/digest/unsubscribe?token=preview")
         print(f"\n[DRY RUN] Subject: {subj}\n\n{txt}")
         return 0
@@ -490,7 +555,7 @@ def main() -> int:
         email = str(sub.get("email") or "").strip()
         if not email:
             continue
-        picks = rank_top3(sub, findings, ancestors)
+        picks = rank_top3(sub, findings, ancestors, curated)
         if not picks:
             continue
         tok = sign_unsub_token(email, secret)

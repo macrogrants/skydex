@@ -25,6 +25,8 @@ What it re-derives (and compares with the values quoted in the entry):
      motion anomaly from the catalogue row, the reflex a bound companion would cause, the survey look-elsewhere estimate
      from the scrambled-search maxima, the 20,000 FFI null maxima, odd/even timing, and which predicted transits fall in
      TESS sectors 14 and 119.
+ 12. the earlier public listings credited in the entry (prior_listings.csv: ExoMiner++ catalogues, eumemic/exoplanets,
+     A. Claybrook's survey): each period within 1% of ours, each quoted score, rank and date found in the entry.
 Not re-derived here (they need archives or long runs): the MCMC itself, TRICERATOPS, the POSS-I plate photometry and
 the pixel-level test; their outputs are in summary.json and the analysis/ scripts show how they were made.
 Exit code 0 if every check agrees within its tolerance.
@@ -288,6 +290,25 @@ s14 = IR["sector14"]["btjd_range"]; n14 = [T0m + n * Pm for n in range(int((s14[
 print(f"    sector 14: transits predicted at BTJD {', '.join(f'{x:.2f}' for x in n14)}, but the star fell at CCD column {IR['sector14']['target_ccd_column']} "
       f"(science pixels start at {IR['sector14']['first_science_column']}): no photometry")
 check("predicted transits in sector 14", float(len(n14)), 2.0, 0)
+
+# ---------------------------------------------------------------- 12. earlier listings (prior_listings.csv)
+print("\n12. earlier public listings: each quoted value re-formatted from the copied public row and found in the entry")
+ENTRY = (HERE.parent.parent / "tic-235941358-01.md").read_text(encoding="utf-8")
+PL = {r["key"]: r for r in csv.DictReader(l for l in open(HERE / "prior_listings.csv", encoding="utf-8") if not l.startswith("#"))}
+for k_, r_ in PL.items():
+    check(f"{k_}: period within 1% of the fit period", abs(float(r_["period_d"]) / P - 1), 0.0, 0.01)
+    ok_ = r_["first_listed"] in ENTRY
+    print(f"  [{'ok' if ok_ else 'MISMATCH'}] {k_}: first-listed date {r_['first_listed']} quoted in the entry")
+    if not ok_: fails.append(f"{k_} date")
+quotes = [f"{float(PL['exominer_v1']['value']):.3f} ± {float(PL['exominer_v1']['value_err']):.3f}",
+          f"{float(PL['exominer_v2']['value']):.3f} ± {float(PL['exominer_v2']['value_err']):.3f}",
+          f"P = {float(PL['exominer_v2']['period_d']):.5f} d", f"P = {float(PL['eumemic']['period_d']):.4f} d",
+          f"rank {float(PL['eumemic']['value']):.0f}", f"P = {float(PL['claybrook']['period_d']):.6f} d", f"({float(PL['claybrook']['value']):.3f})"]
+for q_ in quotes:
+    ok_ = q_ in ENTRY
+    print(f"  [{'ok' if ok_ else 'MISMATCH'}] '{q_.replace(chr(177), '+-')}' in the entry")
+    if not ok_: fails.append(f"quote {q_}")
+check("ExoMiner++ 2.0 score above its 0.5 threshold", float(float(PL["exominer_v2"]["value"]) > 0.5), 1.0, 0)
 
 print("\nInputs not re-derived here (see summary.json and independent_review.json): TRICERATOPS FPP, POSS-I limit, pixel localisation, "
       "FFI null tests, companion Monte Carlo, HIRES spectral reduction.")

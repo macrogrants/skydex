@@ -1,0 +1,173 @@
+{
+  "candidate": {
+    "candidate_id": "gaia-dr4-misaligned-usp-hj-outer-giants",
+    "node_id": null,
+    "post_id": null
+  },
+  "checks": {
+    "archive_deduplication": {
+      "excluded_duplicates": [
+        "prior_published_skydex_and_literature_hj_accelerators_n16"
+      ],
+      "total_exposures": 5,
+      "unexcluded_duplicates": []
+    },
+    "bidirectional_transfer": {
+      "forward": {
+        "best_rival": "scan_angle_2psi_3psi_blend_m3",
+        "best_rival_score": 88.2005,
+        "hypothesis_score": 96.2154,
+        "label": "WASP-64 FoV1 -> FoV2",
+        "margin": 8.014899999999997,
+        "rival_count": 4,
+        "wins": true
+      },
+      "lower_is_better": false,
+      "metric": "held_out_log_likelihood_sum",
+      "physical_signature": {
+        "min_required": 0.7,
+        "name": "fov1_fov2_acceleration_vector_cosine",
+        "value": 0.8935
+      },
+      "reverse": {
+        "best_rival": "single_star_5p_m0",
+        "best_rival_score": 107.0018,
+        "hypothesis_score": 110.2353,
+        "label": "WASP-64 FoV2 -> FoV1",
+        "margin": 3.2334999999999923,
+        "rival_count": 4,
+        "wins": true
+      }
+    },
+    "detectability": {
+      "injections_recovered": 483,
+      "injections_total": 2520,
+      "null_channels": [
+        {
+          "channel": "global_misaligned_vs_aligned_5_13MJ_excess_gt_20pct",
+          "detected": false,
+          "separation_sigma": 2.01,
+          "summary": "2,520 real-epoch injections rule out a >+20% massive (5-13 M_J, 2-7 AU) misaligned excess at 95.5% CL (one-sided 95% upper bound +19.43%)."
+        },
+        {
+          "channel": "wasp64_gaia_dr4_rvs_close_stellar_binary_lt_5au",
+          "detected": false,
+          "separation_sigma": 3.0,
+          "summary": "44 Gaia DR4 RVS epochs (0 SB2) place a 3-sigma slope ceiling of 1,396 m/s/yr, ruling out close stellar companions (<5 AU) while remaining consistent with the 6.0 M_J planetary orbit."
+        }
+      ],
+      "unconstraining_nulls": []
+    },
+    "feature_concealment": [
+      {
+        "beats_paired_rival": true,
+        "concealment_window_yr": 1.0,
+        "dlnL_vs_M0": 26.573,
+        "feature": "wasp64_late_baseline_m1_7p",
+        "mask_radius_arcsec": 1.0,
+        "position_miss_arcsec": 0.02815,
+        "predicted_to_observed_flux_ratio": 0.79,
+        "psf_fwhm_arcsec": 0.02784
+      },
+      {
+        "beats_paired_rival": true,
+        "concealment_window_yr": 1.1,
+        "dlnL_vs_M0": 30.854,
+        "feature": "wasp64_late_baseline_m1_7p",
+        "mask_radius_arcsec": 1.1,
+        "position_miss_arcsec": 0.02649,
+        "predicted_to_observed_flux_ratio": 0.719,
+        "psf_fwhm_arcsec": 0.02781
+      },
+      {
+        "beats_paired_rival": true,
+        "concealment_window_yr": 1.5,
+        "dlnL_vs_M0": 57.511,
+        "feature": "wasp64_final_1p5yr_m2_circ",
+        "mask_radius_arcsec": 1.5,
+        "position_miss_arcsec": 0.03877,
+        "predicted_to_observed_flux_ratio": 0.494,
+        "psf_fwhm_arcsec": 0.02783
+      },
+      {
+        "beats_paired_rival": true,
+        "concealment_window_yr": 1.0,
+        "dlnL_vs_M0": 15.512,
+        "feature": "toi1937a_final_1p0yr_m2_circ",
+        "mask_radius_arcsec": 1.0,
+        "position_miss_arcsec": 0.04495,
+        "predicted_to_observed_flux_ratio": 0.892,
+        "psf_fwhm_arcsec": 0.03331
+      }
+    ],
+    "leakage_check": {
+      "folds_checked": 4,
+      "max_abs_prediction_delta": 0.0,
+      "method": "replace_hidden_fov2_along_scan_positions_with_plus_1e4_mas_sentinel",
+      "tolerance": 1e-09
+    },
+    "perturbations": {
+      "bound_hits": [],
+      "reversed": [],
+      "total": 10
+    },
+    "real_controls": {
+      "evaluated": true,
+      "negative_false_positives": 0,
+      "negative_total": 93,
+      "positive_total": 22,
+      "positive_wins": 9,
+      "rank_fraction": 0.8798,
+      "real_fpr": 0.0,
+      "real_tpr": 0.4090909090909091,
+      "separation": 0.4090909090909091
+    },
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_roc_auc": 0.9875,
+      "blind_tpr": 0.6,
+      "evaluated": true,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.4090909090909091,
+      "tpr_gap": 0.19090909090909086
+    }
+  },
+  "denominator": 1,
+  "generated_at": 1797700850.40359,
+  "id": "modeling-audit-gaia-dr4-misaligned-usp-hj-outer-giants",
+  "notes": [],
+  "outcomes": {
+    "failed": 0,
+    "passed": 1,
+    "vetoed": 0
+  },
+  "refresh_s": null,
+  "review": {
+    "complete": 1
+  },
+  "roots": [
+    "findings/code/gaia-dr4-misaligned-usp-hj-outer-giants"
+  ],
+  "run": {
+    "run_id": "modeling-audit-gaia-dr4-misaligned-usp-hj-outer-giants",
+    "status": "finished",
+    "verdict": "pass"
+  },
+  "schema": "campaign-progress/v1",
+  "source": {
+    "domain": "exoplanet_astrometry_outer_giants",
+    "experiment": "findings/code/gaia-dr4-misaligned-usp-hj-outer-giants/modeling_experiment.json",
+    "experiment_sha256": "3bfa4c843a35dc09ad9ebb3a577ea6371771b3cdb44fc6c03ed2f1675ae648b4",
+    "model_family": "5model_continuous_1dal_epoch_astrometry",
+    "referee": "modeling-audit"
+  },
+  "states": {
+    "terminal": 1
+  },
+  "title": "Modeling Audit \u00b7 gaia-dr4-misaligned-usp-hj-outer-giants",
+  "usage": {
+    "main": {}
+  },
+  "vetoes": []
+}

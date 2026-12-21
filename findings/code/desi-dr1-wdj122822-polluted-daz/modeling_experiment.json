@@ -1,0 +1,325 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "DESI-DR1-main-bright-hp26244-tid39627721428437108",
+        "n_exposures": 1,
+        "nights": "20210517",
+        "program": "main/bright",
+        "survey": "DESI-DR1",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 0.95393,
+      "label": "DESI M_A (Ca II K + Fe/Mg UV + Mg b) -> M_B (Ca II H + Fe 4047/4385)",
+      "rivals": {
+        "narrow_ism": 0.96196,
+        "pure_wd": 1.22688,
+        "spline_null": 1.21113,
+        "wd_mdwarf": 1.02624
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_metal_window_reduced_chi2",
+    "physical_signature": {
+      "min_required": 20.0,
+      "name": "multi_species_rv_locked_ca_fe_mg_absorption_delta_bic",
+      "value": 27.93
+    },
+    "reverse": {
+      "hypothesis_score": 1.21669,
+      "label": "DESI M_B (Ca II H + Fe 4047/4385) -> M_A (Ca II K + Fe/Mg UV + Mg b)",
+      "rivals": {
+        "narrow_ism": 1.35656,
+        "pure_wd": 1.81416,
+        "spline_null": 1.75569,
+        "wd_mdwarf": 1.46954
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "polluted-wd-blind-n50",
+    "frozen_before_unblinding": true,
+    "generator": "independent_planck_holtsmark_numconv_desi_ivar_n50",
+    "negative_false_positives": 0,
+    "negative_total": 25,
+    "positive_total": 25,
+    "positive_wins": 22,
+    "predictions_sha256": "d2ee6734bd3c96acc8a136ab3e2cc596c5dd2d701638ecae2cc2a102804d8cc5",
+    "roc_auc": 1.0
+  },
+  "candidate_id": "WDJ122822.88-024737.07",
+  "desi_targetid": 39627721428437108,
+  "detectability": {
+    "injections_recovered": 19,
+    "injections_total": 40,
+    "null_channels": [
+      {
+        "channel": "AllWISE_W1_W2_debris_disk_excess",
+        "detected": false,
+        "note": "Faint red background galaxy ~2 arcsec NW blends inside 6-arcsec WISE PSF, making WISE mid-IR excess unconstraining for circumstellar dust.",
+        "separation_sigma": 0.45
+      }
+    ]
+  },
+  "domain": "polluted_white_dwarf_spectroscopy",
+  "experiment_sha256": "50ed63e34e3140ec9a7c1b6ebdbb65ea5f58fecf54773c7f08a47cca9a69f9f4",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "chi2_hyp": 41.39,
+      "chi2_rival": 69.27,
+      "feature": "Ca_II_H_3970",
+      "mask_half_width_angstrom": 12.0,
+      "mask_radius_arcsec": 12.0,
+      "obs_ew_angstrom": 1.52,
+      "position_miss_arcsec": 0.222,
+      "pred_ew_angstrom": 1.97,
+      "predicted_to_observed_flux_ratio": 1.295,
+      "psf_fwhm_arcsec": 1.7662499999999999
+    },
+    {
+      "beats_paired_rival": true,
+      "chi2_hyp": 30.36,
+      "chi2_rival": 69.65,
+      "feature": "Ca_II_H_3970",
+      "mask_half_width_angstrom": 22.0,
+      "mask_radius_arcsec": 22.0,
+      "obs_ew_angstrom": 1.53,
+      "position_miss_arcsec": 0.25,
+      "pred_ew_angstrom": 1.11,
+      "predicted_to_observed_flux_ratio": 0.725,
+      "psf_fwhm_arcsec": 1.7662499999999999
+    }
+  ],
+  "gaia_dr4_source_id": 3693624423762089216,
+  "leakage_check": {
+    "folds_checked": 2,
+    "max_abs_prediction_delta": 0.0,
+    "sentinel_value": 1000000000.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "native_3camera_desi_dr1_coupled_voigt_metal_vs_4rivals",
+  "perturbations": [
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "delta_metric": 54.22,
+      "fwd_margin": -0.005,
+      "gamma_L": 0.668,
+      "hypothesis_wins": false,
+      "name": "continuum_deg_2",
+      "rev_margin": 0.10787,
+      "v_rad": 44.55
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "delta_metric": 25.55,
+      "fwd_margin": 0.00684,
+      "gamma_L": 0.403,
+      "hypothesis_wins": true,
+      "name": "continuum_deg_4",
+      "rev_margin": 0.13698,
+      "v_rad": 44.37
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "delta_metric": 27.93,
+      "fwd_margin": 0.00286,
+      "gamma_L": 0.406,
+      "hypothesis_wins": true,
+      "name": "window_tight_0p85",
+      "rev_margin": 0.1712,
+      "v_rad": 44.33
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "delta_metric": 27.93,
+      "fwd_margin": 0.01117,
+      "gamma_L": 0.406,
+      "hypothesis_wins": true,
+      "name": "window_wide_1p15",
+      "rev_margin": 0.11903,
+      "v_rad": 44.33
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "delta_metric": 27.93,
+      "fwd_margin": 0.00803,
+      "gamma_L": 0.406,
+      "hypothesis_wins": true,
+      "name": "rv_bounds_wide_400",
+      "rev_margin": 0.13987,
+      "v_rad": 44.34
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "delta_metric": 11.52,
+      "fwd_margin": 0.00558,
+      "gamma_L": 0.406,
+      "hypothesis_wins": true,
+      "name": "flux_error_inflate_1p2x",
+      "rev_margin": 0.09713,
+      "v_rad": 44.33
+    },
+    {
+      "bound_detail": "",
+      "bound_hit": false,
+      "delta_metric": 28.4,
+      "fwd_margin": 0.00803,
+      "gamma_L": 0.406,
+      "hypothesis_wins": true,
+      "name": "camera_ablation_BR_only",
+      "rev_margin": 0.13987,
+      "v_rad": 44.33
+    }
+  ],
+  "primary_fit": {
+    "aCaI": 0.028,
+    "aCaII": 0.907,
+    "aFeMg": 0.21,
+    "aH": 0.821,
+    "aHe": 0.006,
+    "aNa": 0.054,
+    "best_rival": "narrow_ism",
+    "dbic": 27.93,
+    "dchi2_vs_pure": 249.7,
+    "fwd_margin": 0.00803,
+    "fwd_rivals": {
+      "narrow_ism": 0.96196,
+      "pure_wd": 1.22688,
+      "spline_null": 1.21113,
+      "wd_mdwarf": 1.02624
+    },
+    "fwd_score": 0.95393,
+    "fwd_win": true,
+    "gamma_L": 0.406,
+    "hk_r": 0.574,
+    "predicted_positive": true,
+    "rev_margin": 0.13987,
+    "rev_rivals": {
+      "narrow_ism": 1.35656,
+      "pure_wd": 1.81416,
+      "spline_null": 1.75569,
+      "wd_mdwarf": 1.46954
+    },
+    "rev_score": 1.21669,
+    "rev_win": true,
+    "rival_dbics": {
+      "narrow_ism": 27.93,
+      "pure_wd": 198.19,
+      "spline_null": 240.0,
+      "wd_mdwarf": 88.84
+    },
+    "score": 0.06388,
+    "v_rad": 44.33
+  },
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "pure_da_db_and_wdm_binaries_desi_dr1",
+    "negative_total": 52,
+    "positive_name": "known_mwdd_polluted_wds_desi_dr1",
+    "positive_total": 30,
+    "positive_wins": 12,
+    "rank_fraction": 0.9051
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797649830.190047,
+  "supporting_open_leads": [
+    {
+      "aCaI": 0.137,
+      "aCaII": 0.613,
+      "aFeMg": 0.085,
+      "aH": 0.625,
+      "aHe": 0.013,
+      "aNa": 0.08,
+      "best_rival": "narrow_ism",
+      "dbic": -9.27,
+      "dchi2_vs_pure": 157.08,
+      "fwd_margin": -0.02678,
+      "fwd_rivals": {
+        "narrow_ism": 1.08597,
+        "pure_wd": 1.32964,
+        "spline_null": 1.30032,
+        "wd_mdwarf": 1.23793
+      },
+      "fwd_score": 1.11275,
+      "fwd_win": false,
+      "gaia_id": "1732176768792860032",
+      "gamma_L": 0.281,
+      "hk_r": 0.709,
+      "predicted_positive": false,
+      "rev_margin": 0.0277,
+      "rev_rivals": {
+        "narrow_ism": 1.11133,
+        "pure_wd": 1.34746,
+        "spline_null": 1.29928,
+        "wd_mdwarf": 1.10153
+      },
+      "rev_score": 1.07383,
+      "rev_win": true,
+      "rival_dbics": {
+        "narrow_ism": -9.27,
+        "pure_wd": 105.58,
+        "spline_null": 133.03,
+        "wd_mdwarf": 47.77
+      },
+      "score": -0.04532,
+      "targetid": 39627898721665644,
+      "v_rad": 20.12,
+      "wdj": "WDJ211136.89+043030.14"
+    },
+    {
+      "aCaI": 0.054,
+      "aCaII": 0.336,
+      "aFeMg": 0.028,
+      "aH": 0.792,
+      "aHe": 0.012,
+      "aNa": 0.0,
+      "best_rival": "narrow_ism",
+      "dbic": -20.75,
+      "dchi2_vs_pure": 46.04,
+      "fwd_margin": -0.04857,
+      "fwd_rivals": {
+        "narrow_ism": 1.21194,
+        "pure_wd": 1.31876,
+        "spline_null": 1.3025,
+        "wd_mdwarf": 1.17197
+      },
+      "fwd_score": 1.22053,
+      "fwd_win": false,
+      "gaia_id": "1439283711720415872",
+      "gamma_L": 0.626,
+      "hk_r": 1.0,
+      "predicted_positive": false,
+      "rev_margin": -0.07442,
+      "rev_rivals": {
+        "narrow_ism": 1.28059,
+        "pure_wd": 1.32997,
+        "spline_null": 1.31241,
+        "wd_mdwarf": 1.32502
+      },
+      "rev_score": 1.35501,
+      "rev_win": false,
+      "rival_dbics": {
+        "narrow_ism": -20.75,
+        "pure_wd": -5.47,
+        "spline_null": 31.54,
+        "wd_mdwarf": 2.43
+      },
+      "score": -0.11593,
+      "targetid": 39633414093014229,
+      "v_rad": -8.38,
+      "wdj": "WDJ172522.97+620936.79"
+    }
+  ]
+}

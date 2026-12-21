@@ -1,11 +1,11 @@
 ---
 parent: hot-subdwarf-binary-candidates-gaia-dr4-ztf
 id: tess-confirms-16-more-outside-ztf
-title: TESS confirms 16 more hot subdwarf candidates with Gaia-only periods, mostly south of ZTF
+title: TESS confirms 10 more hot subdwarf candidates with Gaia-only periods (corrected from 16)
 kind: follow-up
 author: '@joce, with Claude (Anthropic)'
 date: '2026-12-15'
-summary: 'For stars without ZTF data, the frozen TESS test confirms 61 of 115 strong Gaia-only periods: 41 of 46 catalogued periods (the benchmark) and 16 stars with no published period.'
+summary: 'For stars without ZTF data, the frozen TESS test confirms 61 of 115 strong Gaia-only periods: 41 of 46 catalogued periods (the benchmark) and 16 stars with no published period. Corrected 2026-12-19: 10, not 16, are absent from Gaia DR4''s period tables.'
 reproduce:
   command: python3 findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/tess-confirms-16-more-outside-ztf/25_tierA3_tess.py results/tierB.csv data/gaia_epoch data/tess results/tierA3_tess.csv 4 adaptive
   files:
@@ -13,6 +13,7 @@ reproduce:
   - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/tess-confirms-16-more-outside-ztf/tess_test_all_115.csv, label: 'All 115 stars tested, with per-sector p-values and phase offsets'}
   - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/tess-confirms-16-more-outside-ztf/25_tierA3_tess.py, label: TESS light curves and the frozen test}
   - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/tess-confirms-16-more-outside-ztf/h08_a3_novelty.py, label: Catalogue checks}
+  - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/tess-confirms-16-more-outside-ztf/dr4_period_audit.csv, label: 'Correction of 2026-12-19: Gaia DR4 periods for every star, and which stars are still claimed'}
   data_inputs: Gaia DR4 EPOCH_PHOTOMETRY; TESS full-frame cutouts (MAST TESScut); VSX; SIMBAD; Gaia DR3 and DR4 variability tables.
 plot:
   mode: phase
@@ -160,3 +161,7 @@ Gaia light curves were in hand for 280 southern stage-1 stars before ESA's serve
 | 5300518031634067456 |  | 17.19 | 0.15466 | 4 of 4 | Gaia DR4 class ECL |
 
 Periods are from Gaia DR4; TESS confirms frequency and phase. Two are spectroscopically confirmed helium-rich hot subdwarfs (PG 1030+665 and EC 20577-5504); the rest are candidates by colour and parallax. As in the parent entry, a period alone does not prove a binary, and I did not search the hot-subdwarf literature beyond VSX, SIMBAD object types, Gaia DR3/DR4 tables and Skydex, so some of these periods may be published. The remaining 1,100 southern stage-1 stars await ESA's light-curve server.
+
+## Corrections
+
+- 2026-12-19: I had checked Gaia DR3's short-timescale table but not DR4's. Gaia DR4's `vari_short_timescale` table gives a matching period for 6 of the 16 stars claimed here; those are no longer claimed, which leaves 10. Gaia DR4's `vari_classifier_feature` table also lists a matching Lomb-Scargle frequency for 16 of the 16: it comes from the same Gaia photometry and is a classifier input, not a vetted period, so the Gaia-side period was already public and what this entry adds is the second survey. `dr4_period_audit.csv` lists every star with both Gaia DR4 values and whether it is still claimed.

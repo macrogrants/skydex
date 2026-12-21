@@ -1,0 +1,214 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "4XMM-DR13s",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "eRASS1-Main-v1.2",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "Swift-2SXPS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "Chandra-CSC-2.1",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "NEOWISE-R-L1b-2014-2024",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 99.889,
+      "label": "PairA(4XMM-eRASS1) -> PairB(2SXPS-CSC)",
+      "rivals": {
+        "H0_null_independent": 184.582,
+        "H2_calibration_eddington": 109.178,
+        "H3_star_blazar_confounder": 138.681
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_negative_log_likelihood_W2",
+    "physical_signature": {
+      "min_required": 10.0,
+      "name": "full_sample_dBIC_H1_over_H2_W2",
+      "value": 27.41
+    },
+    "reverse": {
+      "hypothesis_score": 157.624,
+      "label": "PairB(2SXPS-CSC) -> PairA(4XMM-eRASS1)",
+      "rivals": {
+        "H0_null_independent": 243.49,
+        "H2_calibration_eddington": 171.394,
+        "H3_star_blazar_confounder": 199.854
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_dust_torus_lag_and_4class_impostor_sim_n50",
+    "negative_false_positives": 0,
+    "negative_total": 25,
+    "positive_total": 25,
+    "positive_wins": 25,
+    "predictions_sha256": "1c3627d241ac79424add970cf23d955c71a5cbb084309ed8e6cadd75721ad3b4",
+    "roc_auc": 1.0
+  },
+  "candidate_id": "multiepoch-xray-mir-galaxy-coupling",
+  "detectability": {
+    "injections_recovered": 25,
+    "injections_total": 25,
+    "null_channels": [
+      {
+        "channel": "extended_galaxy_clusters_W2_coupling",
+        "detected": false,
+        "p_value": 0.5337186415264682,
+        "rho": 0.0874,
+        "separation_sigma": 0.8
+      },
+      {
+        "channel": "gaia_dr4_foreground_stars_W2_coupling",
+        "detected": false,
+        "p_value": 0.85060955836206,
+        "rho": -0.0341,
+        "separation_sigma": 1.27
+      }
+    ]
+  },
+  "domain": "multiwavelength_extragalactic_variability",
+  "experiment_sha256": "7fdcfc41c7ab7ff59a12746b842e6e72851fd331a2192e22875545afe9136674",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "dNLL_H2_minus_H1": 0.6,
+      "feature": "held_out_W2_dust_echo_PairB",
+      "mask_radius_arcsec": 2.0,
+      "position_miss_arcsec": 0.0,
+      "predicted_to_observed_flux_ratio": 1.697,
+      "psf_fwhm_arcsec": 6.0
+    },
+    {
+      "beats_paired_rival": true,
+      "dNLL_H2_minus_H1": 9.29,
+      "feature": "held_out_W2_dust_echo_PairB",
+      "mask_radius_arcsec": 4.0,
+      "position_miss_arcsec": 0.0,
+      "predicted_to_observed_flux_ratio": 1.671,
+      "psf_fwhm_arcsec": 6.0
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 4,
+    "max_abs_prediction_delta": 0.0,
+    "sentinel_value": 1000000.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "four_observatory_xray_neowise_saturating_accretion_echo",
+  "perturbations": [
+    {
+      "N": 411,
+      "bound_hit": false,
+      "dNLL_A_to_B": 8.77,
+      "dNLL_B_to_A": 13.68,
+      "delta_metric": 24.72,
+      "hypothesis_wins": true,
+      "name": "gamma_2p0_conversion",
+      "s0": 2.375
+    },
+    {
+      "N": 411,
+      "bound_hit": false,
+      "dNLL_A_to_B": 8.77,
+      "dNLL_B_to_A": 13.68,
+      "delta_metric": 24.72,
+      "hypothesis_wins": true,
+      "name": "gamma_2p3_conversion",
+      "s0": 2.375
+    },
+    {
+      "N": 332,
+      "bound_hit": false,
+      "dNLL_A_to_B": 4.69,
+      "dNLL_B_to_A": 11.18,
+      "delta_metric": 20.55,
+      "hypothesis_wins": true,
+      "name": "swift_offaxis_lt8arcmin",
+      "s0": 2.249
+    },
+    {
+      "N": 197,
+      "bound_hit": false,
+      "dNLL_A_to_B": 0.6,
+      "dNLL_B_to_A": 4.46,
+      "delta_metric": 1.08,
+      "hypothesis_wins": true,
+      "name": "xmatch_radius_le2arcsec",
+      "s0": 2.053
+    },
+    {
+      "N": 219,
+      "bound_hit": false,
+      "dNLL_A_to_B": 5.12,
+      "dNLL_B_to_A": 11.06,
+      "delta_metric": 14.13,
+      "hypothesis_wins": true,
+      "name": "eddington_bright_flux_cut",
+      "s0": 1.525
+    },
+    {
+      "N": 324,
+      "bound_hit": false,
+      "dNLL_A_to_B": 5.56,
+      "dNLL_B_to_A": 0.54,
+      "delta_metric": 2.85,
+      "hypothesis_wins": true,
+      "name": "gaia_dr4_2sigma_ruwe1p4_veto",
+      "s0": 1.72
+    },
+    {
+      "N": 411,
+      "bound_hit": false,
+      "dNLL_A_to_B": 10.36,
+      "dNLL_B_to_A": 12.13,
+      "delta_metric": 27.41,
+      "hypothesis_wins": true,
+      "name": "error_inflation_1p2x",
+      "s0": 2.334
+    },
+    {
+      "N": 373,
+      "bound_hit": false,
+      "dNLL_A_to_B": 5.12,
+      "dNLL_B_to_A": 8.04,
+      "delta_metric": 9.64,
+      "hypothesis_wins": true,
+      "name": "radio_quiet_no_vlass",
+      "s0": 2.097
+    }
+  ],
+  "real_controls": {
+    "cluster_ctrl_N": 53,
+    "negative_false_positives": 0,
+    "negative_name": "extended_galaxy_clusters_and_steady_xray_agn",
+    "negative_total": 93,
+    "positive_name": "published_clagn_and_tde_multiepoch_xray",
+    "positive_total": 19,
+    "positive_wins": 11,
+    "rank_fraction": 1.0,
+    "steady_agn_ctrl_N": 40,
+    "unvetoed_cluster_fp_count": 6
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797660105.5362265
+}

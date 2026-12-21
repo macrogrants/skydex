@@ -1,0 +1,74 @@
+{
+  "id": "galex-j233155-471754-wd-binary",
+  "decision": "CATALOGUE-BATCH",
+  "novelty_status": "KEEP-NEW-MEASUREMENT (first published period; TESS variability & spectroscopy already in Kosakowski+2023 Appendix Table A2)",
+  "date": "2026-12-18",
+  "identifiers": [
+    "GALEX J233155.4-471754",
+    "WDJ233155.50-471755.46",
+    "Gaia DR3 6528026659841832576",
+    "Gaia DR4 6528026659841832576",
+    "TIC 382463935",
+    "2MASS 23315549-4717553",
+    "VHS J233155.56-471755.7",
+    "AllWISE J233155.56-471756.0",
+    "WISEA J233155.57-471756.1"
+  ],
+  "period_d": 0.253402145,
+  "sigma_p_d": 1.64e-07,
+  "sources_queried": [
+    {
+      "source": "Kosakowski et al. (2023, ApJ 950, 141, arXiv:2305.03079, J/ApJ/950/141/tablea2)",
+      "result": "HIT",
+      "detail": "Appendix Table A2 (table:fig1_table, NOT Table 1): Flag=a (TESS high-cadence periodic variability), pure-H Teff=24,410±2,320 K, log g=7.40±0.33, G=16.89, BP-RP=0.00±0.01, plx=3.20±0.06 mas, spectrum at Zenodo doi:10.5281/zenodo.7849976; NOT in orbit_table (no period published)."
+    },
+    {
+      "source": "Gaia DR4 TAP (vari_*/NSS)",
+      "result": "NO_PERIOD",
+      "detail": "VARIABLE, best_class=ECL (prob=0.8560, prob_ell=0.0105, prob_wd=0.0024, score=0.99994); absent from vari_short_timescale, vari_eclipsing_binary, vari_compact_companion, and nss_two_body_orbit."
+    },
+    {
+      "source": "Gaia DR3 variability & NSS",
+      "result": "CLEAR",
+      "detail": "phot_variable_flag=NOT_AVAILABLE."
+    },
+    {
+      "source": "Gentile Fusillo et al. (2021, J/MNRAS/508/3877)",
+      "result": "HIT",
+      "detail": "WDJ233155.50-471755.46, Pwd=0.9669, TeffH=10,965±219 K, loggH=6.28±0.04, MassH=0.126±0.004 Msun (severely companion-reddened vs Kosakowski+2023 spec)."
+    },
+    {
+      "source": "B/vsx/vsx, Chen+2020, Wang+2023/2026, local TESS EB, TOI, eRASS1, Fermi 4FGL, OpenAlex, arXiv, Skydex local clone",
+      "result": "CLEAR",
+      "detail": "No period published."
+    }
+  ],
+  "unavailable_sources": [
+    {
+      "source": "SIMBAD live TAP/sim-id",
+      "status": "unavailable",
+      "detail": "HTTP 404 on simbad.cds.unistra.fr / simbad.u-strasbg.fr; timeout on simbad.harvard.edu (per REVIEW.md 2026-12-18)."
+    },
+    {
+      "source": "tapvizier.cds.unistra.fr / broad VizieR-4",
+      "status": "unavailable",
+      "detail": "Timeout / HTTP 403; Harvard CfA VizieR asu-tsv queries succeeded for specific tables."
+    },
+    {
+      "source": "NASA ADS API",
+      "status": "not_queried",
+      "detail": "No API token configured."
+    },
+    {
+      "source": "ESA Gaia DR4 vari_summary",
+      "status": "unavailable",
+      "detail": "Timed out on ESA TAP; vari_short_timescale, vari_eclipsing_binary, vari_compact_companion, vari_rotation_modulation, vari_classifier_result, and nss_two_body_orbit succeeded."
+    },
+    {
+      "source": "Zenodo doi:10.5281/zenodo.7849976",
+      "status": "not_downloaded",
+      "detail": "Public spectrum not inspected for emission lines, TiO bands, or RV shifts."
+    }
+  ],
+  "notes": "SIMBAD local audit recorded 3 bibcodes (>=1 is Kosakowski+2023). TESS S96 diff imaging favors 15.36 arcsec G=16.8 neighbor (delta_chi2=-50.11); overall 12-sector + Gaia DR4 confirm target."
+}

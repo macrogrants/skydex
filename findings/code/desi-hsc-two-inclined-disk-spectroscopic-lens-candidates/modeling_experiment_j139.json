@@ -1,0 +1,174 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "hsc_pdr3_grz_39627787065099050",
+        "instrument": "Subaru_HSC_PDR3",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "ls_dr10_grz_39627787065099050",
+        "instrument": "DECam_LS_DR10",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "desi_dr1_cframe_20211212_113576_rz",
+        "instrument": "DESI_DR1",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "desi_dr1_cframe_20211212_113577_rz",
+        "instrument": "DESI_DR1",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "desi_dr1_cframe_20211212_113578_rz",
+        "instrument": "DESI_DR1",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 4267.613,
+      "label": "HSC-DR3 g -> r,z",
+      "rivals": {
+        "M0_smooth_bulge_disk": 4831.306,
+        "M1_bulge_disk_spiral_harmonics": 4481.648,
+        "M2_bulge_disk_single_companion": 3976.853,
+        "M4_bulge_disk_two_independent_clumps": 4280.19
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_band_chi2",
+    "physical_signature": {
+      "min_required": 0.15,
+      "name": "negative_parity_counterimage_flux_fraction",
+      "value": 0.30289
+    },
+    "reverse": {
+      "hypothesis_score": 1952.723,
+      "label": "HSC-DR3 r,z -> g",
+      "rivals": {
+        "M0_smooth_bulge_disk": 2277.791,
+        "M1_bulge_disk_spiral_harmonics": 2018.473,
+        "M2_bulge_disk_single_companion": 2050.376,
+        "M4_bulge_disk_two_independent_clumps": 2068.474
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_sie_sersic_real_hsc_spiral_host_injection_n30",
+    "negative_false_positives": 2,
+    "negative_total": 15,
+    "positive_total": 15,
+    "positive_wins": 5,
+    "predictions_sha256": "3730b83c36c954dc2251702ce97916e3664dcdb1ffb2fad2a4b048dbc9c3dd95",
+    "roc_auc": 0.7067,
+    "truth_key_sha256": "ced9eae780be39898ece1cb1ddeb3802de31dd79f6eef3ecd7b3724b03a80460"
+  },
+  "candidate_id": "DESI_J139.2836p00.0423",
+  "claimed_status": "open_lead",
+  "detectability": {
+    "injections_recovered": 5,
+    "injections_total": 20,
+    "mag_limit_50pct_g_ab": 23.37,
+    "null_channels": [
+      {
+        "channel": "HSC_DR3_unresolved_lensed_arc_0p7_1p1arcsec",
+        "detected": false,
+        "separation_sigma": 1.54,
+        "summary": "HSC-DR3 seeing (0.88\"-0.93\" FWHM) and injection completeness (mag50_g=23.37 AB) cannot resolve faint arcs behind the r=19.17 foreground S0-Sa disk."
+      }
+    ]
+  },
+  "domain": "strong_gravitational_lensing",
+  "experiment_sha256": "fed7d49a29f0336dde28a8bfec7231e3576153b994a5f3158ffaeeeccd2521ed",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": false,
+      "feature": "unresolved_counterimage_hsc_gr",
+      "mask_radius_arcsec": 0.6,
+      "position_miss_arcsec": 0.531,
+      "predicted_to_observed_flux_ratio": 0.0085,
+      "psf_fwhm_arcsec": 0.929
+    },
+    {
+      "beats_paired_rival": false,
+      "feature": "unresolved_counterimage_hsc_gr",
+      "mask_radius_arcsec": 0.9,
+      "position_miss_arcsec": 0.693,
+      "predicted_to_observed_flux_ratio": 0.0041,
+      "psf_fwhm_arcsec": 0.929
+    }
+  ],
+  "imaging_audit_note": "Ground-based HSC-DR3 5-model imaging alone is honestly vetoed (M1 smooth disk+harmonics beats M3 by dBIC=-512, transfer is one-way only, concealment recovers 0.85%->0.41%, injection mag50_g=23.37 AB). Promoted strictly as a SLACS/BELLS-style spectroscopic open_lead on 3-exposure R+Z DESI DR1 dual-redshift confirmation (z_l=0.33119 -> z_bg=0.73692, 5 lines, ~13.5 sigma, max exposure sigma_diff<=0.94).",
+  "leakage_check": {
+    "folds_checked": 2,
+    "max_abs_prediction_delta": 0.0,
+    "method": "replace_heldout_bands_with_1e9_sentinels_before_fit",
+    "tolerance": 1e-09
+  },
+  "model_family": "hsc_dr3_5model_bulge_disk_harmonic_vs_sie_shear_plus_desi_3exp_spectroscopy",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": -512.334,
+      "hypothesis_wins": false,
+      "name": "baseline_empirical_stellar_psf"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -498.203,
+      "hypothesis_wins": false,
+      "name": "inner_core_mask_0p55arcsec"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -474.681,
+      "hypothesis_wins": false,
+      "name": "tight_bounds_thetaE_0p70_2p00_g0p15"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -459.321,
+      "hypothesis_wins": false,
+      "name": "wide_bounds_thetaE_0p40_3p00_g0p30"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -420.297,
+      "hypothesis_wins": false,
+      "name": "nominal_hsc_psf"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -362.731,
+      "hypothesis_wins": false,
+      "name": "empirical_psf_fwhm_plus15pct"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": -627.66,
+      "hypothesis_wins": false,
+      "name": "empirical_psf_fwhm_minus15pct"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_hsc_dr3_spiral_impostors_5_archetypes",
+    "negative_total": 42,
+    "positive_name": "real_hsc_dr3_spiral_strong_lenses",
+    "positive_total": 14,
+    "positive_wins": 3,
+    "rank_fraction": 0.6556
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797707475.717245
+}

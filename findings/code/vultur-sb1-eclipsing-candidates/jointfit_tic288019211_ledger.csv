@@ -1,0 +1,158 @@
+kind,name,value,note
+gates,sha256,f8a70ef0934aeac6d7f95ca5784319e2fadcd8b760dfabe96d8fd59fe0cfa79a,verified vs GATES.sha256 before computation
+route,sap_check,NOT-DONE-carried,"unit J MAST timeout 90s, not absence; not rerun per GATES"
+fetch,sector10,1111,"target_px=(5.10,5.73) cadence_med=0.02083d"
+fetch,sector11,1180,"target_px=(5.02,5.46) cadence_med=0.02083d"
+fetch,sector37,3461,"target_px=(5.79,5.68) cadence_med=0.00694d"
+fetch,sector38,3693,"target_px=(5.51,5.88) cadence_med=0.00694d"
+fetch,sector64,11276,"target_px=(5.79,5.95) cadence_med=0.00231d"
+fetch,sector99,8408,"target_px=(5.96,5.97) cadence_med=0.00231d"
+fetch,sector100_excluded,0,"anomalous flux scale, prior Amendment 2"
+fetch,sector101,10853,"target_px=(5.65,5.45) cadence_med=0.00231d"
+phot,s10_r1.5,1088,mad=0.00429 npix=7
+phot,s11_r1.5,1145,mad=0.01250 npix=7
+phot,s37_r1.5,3461,mad=0.01312 npix=7
+phot,s38_r1.5,3693,mad=0.01603 npix=7
+phot,s64_r1.5,11201,mad=0.00558 npix=7
+phot,s99_r1.5,8408,mad=0.01361 npix=9
+phot,s101_r1.5,10853,mad=0.02942 npix=7
+box,conjA_depth,0.023554,err=0.000575 n=1859
+box,conjB_depth,0.002151,err=0.000400 n=1848
+identify,deep_conjunction,932.7519,shal=934.909
+phot,s10_r1.0,1092,mad=0.00413 npix=3
+phot,s11_r1.0,1145,mad=0.00631 npix=2
+phot,s37_r1.0,3461,mad=0.00830 npix=3
+phot,s38_r1.0,3693,mad=0.00603 npix=2
+phot,s64_r1.0,11201,mad=0.00668 npix=3
+phot,s99_r1.0,8408,mad=0.01310 npix=3
+phot,s101_r1.0,10853,mad=0.01897 npix=4
+control,aperture_r1.0_deep,0.02371,ratio_vs_r1.5=1.007 pass 0.5-1.5
+phot,s10_r2.0,1088,mad=0.00730 npix=12
+phot,s11_r2.0,1145,mad=0.01517 npix=12
+phot,s37_r2.0,3461,mad=0.02114 npix=13
+phot,s38_r2.0,3693,mad=0.02491 npix=14
+phot,s64_r2.0,11201,mad=0.00822 npix=11
+phot,s99_r2.0,8408,mad=0.01522 npix=11
+phot,s101_r2.0,10853,mad=0.04117 npix=13
+control,aperture_r2.0_deep,0.019778,ratio_vs_r1.5=0.840 pass 0.5-1.5
+control,wrongP,0.001277,ratio=0.054 pass<0.5
+control,phase025,-0.003081,ratio=-0.131 pass<0.5
+bins,n_bins,1233,"sectors=[10, 11, 37, 38, 64, 99, 101]"
+fit,chi2_best,3966.71,nbins=1233 dof=1206 n_nuisance=16 chi2/dof=3.2891 elapsed=339s
+fit,k,0.1702,
+fit,b_pri,0.480787,
+fit,aR1,5.297842,
+fit,u1,0.29827,
+fit,u2,0.138714,
+fit,off_pri,0.077065,
+fit,b_sec,0.652535,
+fit,s_sec,0.882878,
+fit,J,0.145059,
+fit,off_sec,-0.184471,
+fit,dP,-2.9e-05,
+derived,R1_Rsun,2.2594,
+derived,R2_Rsun,0.3846,
+derived,R2_over_MS,1.797,
+derived,T2_blackbody_K,3736.5,J=0.14506
+derived,J_MS_2308K,0.007308,
+derived,J_T2_3180K,0.062164,
+fit,chi2_MS_constrained,11640.36,dchi2_raw=7673.66 dchi2_rescaled=2333.03 k_ms=0.1073 b=0.001 aR=6.000
+fit,chi2_aRprior_diag,3992.09,"k=0.1717 b=0.554 aR=5.018 J=0.1432 (incl prior penalty, not gated)"
+profile_k,k=0.05,21801.14,dchi2_rescaled=6628.21 b=0.005 aR=4.688 J=0.2939
+profile_k,k=0.06,19405.48,dchi2_rescaled=5899.86 b=0.004 aR=4.768 J=0.2994
+profile_k,k=0.07,16788.85,dchi2_rescaled=5104.32 b=0.031 aR=4.837 J=0.2876
+profile_k,k=0.074,15676.4,dchi2_rescaled=4766.11 b=0.000 aR=4.818 J=0.2945
+profile_k,k=0.08,13994.12,dchi2_rescaled=4254.64 b=0.008 aR=4.851 J=0.2963
+profile_k,k=0.09,11183.39,dchi2_rescaled=3400.09 b=0.002 aR=4.978 J=0.2973
+profile_k,k=0.1,8426.76,dchi2_rescaled=2561.99 b=0.022 aR=5.003 J=0.2950
+profile_k,k=0.11,5859.22,dchi2_rescaled=1781.38 b=0.009 aR=5.023 J=0.2861
+profile_k,k=0.12,3623.1,dchi2_rescaled=1101.53 b=0.022 aR=5.143 J=0.2744
+profile_k,k=0.13,1832.04,dchi2_rescaled=557.00 b=0.021 aR=5.224 J=0.2375
+profile_k,k=0.14,638.61,dchi2_rescaled=194.16 b=0.019 aR=5.363 J=0.1940
+profile_k,k=0.15,106.77,dchi2_rescaled=32.46 b=0.004 aR=5.511 J=0.1895
+profile_k,k=0.16,15.79,dchi2_rescaled=4.80 b=0.184 aR=5.686 J=0.1663
+profile_k,k=0.18,78.59,dchi2_rescaled=23.89 b=0.684 aR=4.599 J=0.1219
+profile_k,k=0.2,479.68,dchi2_rescaled=145.84 b=0.882 aR=3.518 J=0.1033
+profile_k,k=0.23,560.64,dchi2_rescaled=170.45 b=0.938 aR=3.451 J=0.1641
+profile_k,k=0.26,648.11,dchi2_rescaled=197.05 b=0.967 aR=3.435 J=0.0596
+profile_k,k=0.3,679.01,dchi2_rescaled=206.44 b=1.002 aR=3.423 J=0.2325
+profile,chi2_J0,4314.73,dchi2_raw=348.03 dchi2_rescaled=105.81
+noise,resid_rms_std,1.7936,sqrt(chi2/dof)=1.8136 nbins=1233 n_groups=14
+noise,resid_rms_kind0,1.2563,n=614
+noise,resid_rms_kind1,2.2006,n=619
+noise,real_lag1,0.0838,"pooled within-(sec,kind) dt-ordered pairs"
+noise,real_lag2,0.4974,
+noise,wing_pool,632,|dt|>0.22 rms_std=1.4597 s_wing=1.2424
+noiseval,MS_seed3201,3.4275,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.042 lag1=0.059 lag2=0.265
+noiseval,MS_seed3202,3.4873,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.060 lag1=0.018 lag2=0.316
+noiseval,MS_seed3203,2.8629,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.870 lag1=0.106 lag2=0.283
+noiseval,MS_seed3204,3.4072,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.036 lag1=0.046 lag2=0.301
+noiseval,MS_seed3205,3.8609,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.174 lag1=0.110 lag2=0.457
+noiseval,oversized_seed3301,3.1421,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.955 lag1=0.162 lag2=0.384
+noiseval,oversized_seed3302,3.4733,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.056 lag1=0.028 lag2=0.440
+noiseval,oversized_seed3303,2.5955,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.789 lag1=0.084 lag2=0.310
+noiseval,oversized_seed3304,2.8764,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.875 lag1=0.080 lag2=0.389
+noiseval,oversized_seed3305,2.3155,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.704 lag1=0.117 lag2=0.383
+noiseval,wingMS_seed3401,3.3901,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.031 lag1=0.084 lag2=0.326
+noiseval,wingMS_seed3402,4.7571,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.446 lag1=0.050 lag2=0.209
+noiseval,wingMS_seed3403,4.7244,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.436 lag1=0.026 lag2=0.218
+noiseval,canary_seed3101,2.9362,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.893 lag1=0.060 lag2=0.356
+canary,seed3101,0.003018,inj=0.0015 off=-0.3 ratio=2.012 formal_err=0.000240 profiled_estimator
+noiseval,canary_seed3102,3.498,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.063 lag1=0.106 lag2=0.367
+canary,seed3102,0.002134,inj=0.002 off=-0.15 ratio=1.067 formal_err=0.000216 profiled_estimator
+noiseval,canary_seed3103,3.1962,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.972 lag1=0.025 lag2=0.437
+canary,seed3103,0.003735,inj=0.0025 off=0.0 ratio=1.494 formal_err=0.000191 profiled_estimator
+noiseval,canary_seed3104,3.3422,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.016 lag1=0.011 lag2=0.304
+canary,seed3104,0.002919,inj=0.002 off=0.15 ratio=1.459 formal_err=0.000208 profiled_estimator
+noiseval,canary_seed3105,2.684,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.816 lag1=0.124 lag2=0.447
+canary,seed3105,0.001565,inj=0.002 off=-0.3 ratio=0.782 formal_err=0.000240 profiled_estimator
+noiseval,canary_seed3106,3.7775,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.148 lag1=0.076 lag2=0.383
+canary,seed3106,0.002675,inj=0.0025 off=-0.15 ratio=1.070 formal_err=0.000216 profiled_estimator
+noiseval,canary_seed3107,3.2003,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.973 lag1=0.033 lag2=0.254
+canary,seed3107,0.001287,inj=0.0015 off=0.0 ratio=0.858 formal_err=0.000191 profiled_estimator
+noiseval,canary_seed3108,2.2894,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.696 lag1=0.104 lag2=0.317
+canary,seed3108,0.002705,inj=0.002 off=0.15 ratio=1.353 formal_err=0.000208 profiled_estimator
+noiseval,canary_seed3109,2.7917,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.849 lag1=0.132 lag2=0.498
+canary,seed3109,0.002985,inj=0.0025 off=-0.3 ratio=1.194 formal_err=0.000240 profiled_estimator
+noiseval,canary_seed3110,3.7155,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.130 lag1=0.066 lag2=0.275
+canary,seed3110,0.001766,inj=0.0015 off=-0.15 ratio=1.178 formal_err=0.000216 profiled_estimator
+noiseval,canary_seed3111,2.8824,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.876 lag1=0.107 lag2=0.366
+canary,seed3111,0.002518,inj=0.002 off=0.0 ratio=1.259 formal_err=0.000191 profiled_estimator
+noiseval,canary_seed3112,2.1991,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.669 lag1=0.104 lag2=0.397
+canary,seed3112,0.002437,inj=0.0025 off=0.15 ratio=0.975 formal_err=0.000208 profiled_estimator
+noiseval,canary_seed3113,3.1151,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.947 lag1=0.137 lag2=0.302
+canary,seed3113,0.001799,inj=0.0015 off=-0.3 ratio=1.199 formal_err=0.000240 profiled_estimator
+noiseval,canary_seed3114,2.8511,chi2_truth/dof_val dof_val=1217 ratio_vs_real=0.867 lag1=0.119 lag2=0.213
+canary,seed3114,0.001414,inj=0.002 off=-0.15 ratio=0.707 formal_err=0.000216 profiled_estimator
+noiseval,canary_seed3115,4.3721,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.329 lag1=0.045 lag2=0.407
+canary,seed3115,0.000869,inj=0.0025 off=0.0 ratio=0.348 formal_err=0.000191 profiled_estimator
+noiseval,canary_seed3116,3.5192,chi2_truth/dof_val dof_val=1217 ratio_vs_real=1.070 lag1=-0.005 lag2=0.326
+canary,seed3116,0.001448,inj=0.0015 off=0.15 ratio=0.965 formal_err=0.000208 profiled_estimator
+control,noise_validation_pass,True,"median_chi2_dof_val=3.4072 real=3.2891 ratio=1.036 range=[2.315,4.757] med_lag1=0.080 real_lag1=0.084 med_lag2=0.316 real_lag2=0.497 (gate: median in [0.75,1.33]x, all in [0.55,1.70]x, |dlag|<=0.20) BEFORE classification"
+control,canary_median_ratio,1.1238,"n_in_0.4-1.6=14/16 pass=True ratios=[2.012, 1.067, 1.494, 1.459, 0.782, 1.07, 0.858, 1.353, 1.194, 1.178, 1.259, 0.975, 1.199, 0.707, 0.348, 0.965]"
+control,canary_median_depth0.0015,1.1775,"n=5 ratios=[2.012, 0.858, 1.178, 1.199, 0.965]"
+control,canary_median_depth0.002,1.1631,"n=6 ratios=[1.067, 1.459, 0.782, 1.353, 1.259, 0.707]"
+control,canary_median_depth0.0025,1.07,"n=5 ratios=[1.494, 1.07, 1.194, 0.975, 0.348]"
+fit,chi2_MSk_freeJdiag,11449.94,dchi2_raw=7483.24 dchi2_rescaled=2275.13
+profile,chi2_offsec_eq_offpri,4174.31,dchi2_raw=207.61 dchi2_rescaled=63.12 elapsed=1180s
+injection,MS_seed3201_k_rec,0.0739,k_inj=0.0738 ratio=1.001 b_rec=0.656 aR_rec=3.408 J_rec=0.1335 T2_rec=3674 chi2/dof=3.38 chi2_truth/dof_val=3.43 dchi2_raw=15.6 dchi2_resc=4.6 class_ov=False class_MS=True
+injection,MS_seed3202_k_rec,0.0854,k_inj=0.0822 ratio=1.039 b_rec=0.198 aR_rec=4.689 J_rec=0.2999 T2_rec=4391 chi2/dof=3.35 chi2_truth/dof_val=3.49 dchi2_raw=111.9 dchi2_resc=33.4 class_ov=False class_MS=False
+injection,MS_seed3203_k_rec,0.0613,k_inj=0.0679 ratio=0.902 b_rec=0.223 aR_rec=5.011 J_rec=0.2997 T2_rec=4390 chi2/dof=2.77 chi2_truth/dof_val=2.86 dchi2_raw=26.0 dchi2_resc=9.4 class_ov=False class_MS=True
+injection,MS_seed3204_k_rec,0.0953,k_inj=0.0894 ratio=1.066 b_rec=0.267 aR_rec=5.008 J_rec=0.2981 T2_rec=4385 chi2/dof=3.24 chi2_truth/dof_val=3.41 dchi2_raw=60.6 dchi2_resc=18.7 class_ov=False class_MS=True
+injection,MS_seed3205_k_rec,0.0645,k_inj=0.0738 ratio=0.873 b_rec=0.717 aR_rec=4.955 J_rec=0.1846 T2_rec=3932 chi2/dof=3.65 chi2_truth/dof_val=3.86 dchi2_raw=17.3 dchi2_resc=4.7 class_ov=False class_MS=True
+injection,oversized_seed3301_k_rec,0.1555,k_inj=0.1600 ratio=0.972 b_rec=0.115 aR_rec=4.620 J_rec=0.0821 T2_rec=3344 chi2/dof=2.96 chi2_truth/dof_val=3.14 dchi2_raw=10121.6 dchi2_resc=3417.5 class_ov=True class_MS=False
+injection,oversized_seed3302_k_rec,0.1787,k_inj=0.1700 ratio=1.051 b_rec=0.886 aR_rec=4.126 J_rec=0.0294 T2_rec=2808 chi2/dof=3.34 chi2_truth/dof_val=3.47 dchi2_raw=1509.2 dchi2_resc=451.4 class_ov=True class_MS=False
+injection,oversized_seed3303_k_rec,0.1764,k_inj=0.1800 ratio=0.980 b_rec=0.623 aR_rec=4.902 J_rec=0.1847 T2_rec=3932 chi2/dof=2.36 chi2_truth/dof_val=2.60 dchi2_raw=8596.8 dchi2_resc=3640.6 class_ov=False class_MS=False
+injection,oversized_seed3304_k_rec,0.1535,k_inj=0.1500 ratio=1.023 b_rec=0.304 aR_rec=3.946 J_rec=0.0668 T2_rec=3221 chi2/dof=2.74 chi2_truth/dof_val=2.88 dchi2_raw=9822.8 dchi2_resc=3583.0 class_ov=True class_MS=False
+injection,oversized_seed3305_k_rec,0.1966,k_inj=0.2000 ratio=0.983 b_rec=0.688 aR_rec=5.069 J_rec=0.1286 T2_rec=3646 chi2/dof=2.18 chi2_truth/dof_val=2.32 dchi2_raw=13638.3 dchi2_resc=6254.7 class_ov=True class_MS=False
+injection,wingMS_seed3401_k_rec,0.0751,k_inj=0.0738 ratio=1.017 b_rec=0.235 aR_rec=4.899 J_rec=0.2971 T2_rec=4381 chi2/dof=3.26 chi2_truth/dof_val=3.39 dchi2_raw=73.4 dchi2_resc=22.5 class_ov=False class_MS=True
+injection,wingMS_seed3402_k_rec,0.0825,k_inj=0.0822 ratio=1.003 b_rec=0.199 aR_rec=4.705 J_rec=0.1863 T2_rec=3939 chi2/dof=4.70 chi2_truth/dof_val=4.76 dchi2_raw=18.8 dchi2_resc=4.0 class_ov=False class_MS=True
+injection,wingMS_seed3403_k_rec,0.0666,k_inj=0.0679 ratio=0.981 b_rec=0.020 aR_rec=5.600 J_rec=0.2999 T2_rec=4391 chi2/dof=4.52 chi2_truth/dof_val=4.72 dchi2_raw=61.7 dchi2_resc=13.7 class_ov=False class_MS=True
+control,inject_MS_median_dchi2_resc,9.41,"median_k_ratio=1.001 counts<9/9-25/>=25={'lt9': 2, 'mid': 2, 'ge25': 1} pass=True dchi2_resc=[4.6, 33.4, 9.4, 18.7, 4.7]"
+control,inject_ov_median_dchi2_resc,3583.05,"median_k_ratio=0.983 median_k=0.1764 median_T2=3344 pass=True T2_rec=[3344, 2808, 3932, 3221, 3646]"
+control,wingMS_median_dchi2_resc,13.66,"median_k_ratio=1.003 pass=True dchi2_resc=[22.5, 4.0, 13.7]"
+control,nulls_pass,True,"{'wrongP': 0.054, 'phase025': -0.131}"
+control,aperture_pass,True,"{'1.0': 1.007, '2.0': 0.84}"
+control,all_controls_pass,True,noise=True canary=True ms_inj=True ov_inj=True wingMS=True nulls=True aperture=True
+verdict,verdict,OVERSIZED-COOL SUPPORTED (candidate grade),"{'k_ge_013': True, 'dchi2_resc_ge_25': True, 'T2_in_band': True, 'controls_pass': True}"
+gates,sha256_after,f8a70ef0934aeac6d7f95ca5784319e2fadcd8b760dfabe96d8fd59fe0cfa79a,unchanged

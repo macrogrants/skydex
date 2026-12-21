@@ -1,0 +1,219 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "gaia_dr4_source_with_rv_1788_disjoint_healpix_regions",
+        "instrument": "Gaia-DR4-RVS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_ap_rvs_1788_disjoint_healpix_regions",
+        "instrument": "Gaia-DR4-GSP-Spec",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_ap_chem_1788_disjoint_healpix_regions",
+        "instrument": "Gaia-DR4-ApChem",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "lamost_dr7_afgk_mrs_archival_crossmatch",
+        "instrument": "LAMOST-DR7",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "galah_dr4_archival_crossmatch",
+        "instrument": "GALAH-DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "apogee_dr17_archival_crossmatch",
+        "instrument": "APOGEE-DR17",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_gaia_dr3_ed_substructure_catalog_dodd23",
+        "instrument": "Gaia-DR3",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "prior_gaia_dr4_outer_halo_rrl_20_85kpc",
+        "instrument": "Gaia-DR4-VariRrlyrae",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 128.55,
+      "label": "GD-1 6D Kinematics -> Chem/CMD",
+      "rivals": {
+        "M0_smooth_triaxial_halo": 0.0,
+        "M1_diffuse_merger_debris": -93.7,
+        "M2_gaia_scanlaw_caustic": -17.53,
+        "M4_known_gc_tidal_halo": -70.55
+      }
+    },
+    "lower_is_better": false,
+    "metric": "delta_bic_vs_M0_higher_is_better",
+    "physical_signature": {
+      "min_required": 0.5,
+      "name": "gd1_gsr_pm_track_alignment_fraction",
+      "value": 1.0
+    },
+    "reverse": {
+      "hypothesis_score": 92.07,
+      "label": "GD-1 Chem/CMD -> 6D Kinematics",
+      "rivals": {
+        "M0_smooth_triaxial_halo": 0.0,
+        "M1_diffuse_merger_debris": 7.55,
+        "M2_gaia_scanlaw_caustic": -10.85,
+        "M4_known_gc_tidal_halo": -59.55
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_oblate_loghalo_n36_blind",
+    "negative_false_positives": 0,
+    "negative_total": 18,
+    "positive_total": 18,
+    "positive_wins": 17,
+    "predictions_sha256": "949ae86e520fc82f798f4d7556b5e72820261bd7d55544dcca2a5b674de0d2ac",
+    "roc_auc": 1.0
+  },
+  "candidate_id": "gaia-dr4-inner-halo-6d-retrograde-streams-null",
+  "detectability": {
+    "injections_recovered": 17,
+    "injections_total": 18,
+    "null_channels": [
+      {
+        "channel": "bright_rvs_cold_retrograde_streams_n_rvs_ge_15",
+        "detected": false,
+        "separation_sigma": 6.0,
+        "summary": "Zero uncatalogued GD-1-class cold retrograde 1D streams (G < 16.5, N_RVS >= 15, sigma_v < 15 km/s, sigma_phi2 < 1.5 deg, [M/H] < -1.0, 3 < R_gc < 25 kpc, |b| > 15 deg): constrained at 95% CL to N_95 < 3.17 in |b| > 15 deg footprint (f_sky = 0.7412) and N_95 < 4.28 all-sky."
+      },
+      {
+        "channel": "sparse_retrograde_streams_n_rvs_le_10",
+        "detected": false,
+        "separation_sigma": 0.8,
+        "summary": "Unconstraining regime: among 15 known sparser non-GC retrograde streams and masked GC outer tails with <= 12 bright G < 16.5 RVS stars embedded in 3,000-14,700-star sky strips, 0/15 clear Delta BIC >= +15; fainter G > 16.5 astrometry and deep spectroscopy are required to constrain this population."
+      }
+    ]
+  },
+  "domain": "milky_way_inner_halo_6d_retrograde_stellar_streams",
+  "experiment_sha256": "354cbd993d2fabd742fe7509e66e74da2e2ea9c7c325f4a33cebcc906679aabb",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "gd1_central_arc_gap",
+      "gap_delta_lnl_vs_rival": 39.2,
+      "mask_radius_arcsec": 18000.0,
+      "position_miss_arcsec": 2131.2,
+      "predicted_to_observed_flux_ratio": 0.354,
+      "psf_fwhm_arcsec": 7970.0,
+      "rv_miss_kms": 13.43
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "gd1_central_arc_gap",
+      "gap_delta_lnl_vs_rival": 41.58,
+      "mask_radius_arcsec": 36000.0,
+      "position_miss_arcsec": 752.4,
+      "predicted_to_observed_flux_ratio": 0.878,
+      "psf_fwhm_arcsec": 7970.0,
+      "rv_miss_kms": 8.97
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 10,
+    "max_abs_prediction_delta": 0.0,
+    "method": "overwrite_hidden_fold_rv_pm_mh_with_1e6_sentinel_prior_to_training_across_5_top_targets_x_2_folds",
+    "tolerance": 1e-09
+  },
+  "model_family": "5model_continuous_8d_likelihood_bic_retrograde_streams",
+  "nominal_perturbation_note": "Under uninflated nominal Gaia ap_xp photometric [M/H] errors (empirical MAD = 0.48 dex on distant GD-1 giants), M3 wins all 5 mask/bound/gspphot perturbations (+44.0 to +164.9 BIC) while touching the sigma_mh = 0.25 dex upper bound; empirically calibrated 1.5x error scaling resolves the bound hit across all 6 perturbations (+53.8 to +174.2 BIC, 0 bound hits). Uncorrected 1/parallax collapses GD-1 to -125.1 BIC, confirming Gaia DR4 tentative_parallax_bias correction (-0.0669 mas) is essential.",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 126.56,
+      "hypothesis_wins": true,
+      "n_mem_p50": 29,
+      "name": "err_inflation_1.5x_baseline",
+      "sigma_mh_dex": 0.05,
+      "sigma_v_kms": 6.81
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 174.23,
+      "hypothesis_wins": true,
+      "n_mem_p50": 27,
+      "name": "alt_mask_narrow_7deg_cal15x",
+      "sigma_mh_dex": 0.05,
+      "sigma_v_kms": 2.35
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 53.79,
+      "hypothesis_wins": true,
+      "n_mem_p50": 29,
+      "name": "alt_mask_wide_13deg_cal15x",
+      "sigma_mh_dex": 0.05,
+      "sigma_v_kms": 6.67
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 126.56,
+      "hypothesis_wins": true,
+      "n_mem_p50": 29,
+      "name": "bounds_tighter_cal15x",
+      "sigma_mh_dex": 0.05,
+      "sigma_v_kms": 6.81
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 126.56,
+      "hypothesis_wins": true,
+      "n_mem_p50": 29,
+      "name": "bounds_wider_cal15x",
+      "sigma_mh_dex": 0.05,
+      "sigma_v_kms": 6.81
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 128.22,
+      "hypothesis_wins": true,
+      "n_mem_p50": 27,
+      "name": "dist_d_gspphot_kpc_cal15x",
+      "sigma_mh_dex": 0.05,
+      "sigma_v_kms": 1.32
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_retrograde_negatives_gc_diffuse_scanlaw_scrambled",
+    "negative_total": 20,
+    "positive_name": "detectable_bright_rvs_cold_retrograde_stream_GD1",
+    "positive_total": 1,
+    "positive_wins": 1,
+    "rank_fraction": 1.0,
+    "sparse_real_controls": {
+      "all_real_positives_combined": "1/16",
+      "name": "sparse_known_retrograde_streams_and_gc_outer_tails_n_rvs_le_12",
+      "note": "Sparse known streams and masked GC outer tails with <= 12 bright G < 16.5 RVS stars in 3,000-14,700-star strips lie below the bright-RVS completeness floor (unconstraining, not ruled out).",
+      "positive_total": 15,
+      "positive_wins": 0
+    }
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797708934.688539,
+  "summary": "Whole-sky Gaia DR4 6D inner/mid-halo (3 < R_gc < 25 kpc, |b| > 15 deg, G < 16.5, 261,732 clean retrograde stars from 84,325,724 GaiaSourceWithRv rows) cold-stream census and bounded null pitting a cold 1D orbital stream model (M3) against four continuous rivals (M0 smooth triaxial halo, M1 diffuse hot merger debris, M2 Gaia scanning-law caustic, M4 known globular cluster tidal halo)."
+}

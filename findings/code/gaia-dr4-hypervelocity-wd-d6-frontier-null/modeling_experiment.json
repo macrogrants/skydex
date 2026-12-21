@@ -1,0 +1,273 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "gaia_dr4_allsky_2.00B",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "mwdd_163k_wds",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "ps1_dr2_multi_epoch_2010_2014",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "decam_ls_dr10_tractor",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "sdss_dr16_2000_2008",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "vhs_dr5_nir",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "elbadry2026_gaia_dr3_92star_prior",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 3.0324,
+      "label": "Multi-Band SED (g,r,z,BP-RP) -> Held-Out Gaia DR4 Parallax",
+      "rivals": {
+        "bound_cooling_track_halo_wd": 17.9565,
+        "bound_halo_ms_subdwarf_bp_bias": 5.6961,
+        "spurious_astrometry_blend": 6.6294
+      }
+    },
+    "lower_is_better": true,
+    "metric": "mean_heldout_standardized_prediction_error",
+    "physical_signature": {
+      "min_required": 0.6,
+      "name": "real_control_separation_tpr_minus_fpr",
+      "value": 0.625
+    },
+    "reverse": {
+      "hypothesis_score": 3.4762,
+      "label": "Gaia DR4 Astrometry -> Held-Out Optical SED & Multi-Epoch External PM",
+      "rivals": {
+        "bound_cooling_track_halo_wd": 7.0956,
+        "bound_halo_ms_subdwarf_bp_bias": 14.8204,
+        "spurious_astrometry_blend": 7.2718
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_galactic_d6_lutzkelker_bp_bias_n50",
+    "negative_false_positives": 0,
+    "negative_total": 25,
+    "positive_total": 25,
+    "positive_wins": 25,
+    "predictions_sha256": "811a865e8b142e6254497b6bfaf12543f4906e8147c1466fb8bf3b85ed52996c",
+    "roc_auc": 1.0,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 1.0,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.625,
+      "tpr_gap": 0.375
+    }
+  },
+  "candidate_id": "gaia-dr4-hypervelocity-wd-d6-frontier-null",
+  "detectability": {
+    "injections_recovered": 6746,
+    "injections_total": 10000,
+    "null_channels": [
+      {
+        "channel": "gaia_dr4_exact_eb26_and_extended_d6_frontier",
+        "detected": false,
+        "note": "0 uncatalogued unbound D6/LP 40-365 survivors across 2.00B Gaia DR4 stars; 15/15 known high-PM survivors recovered; median real-control H1-vs-rival separation >4.8 sigma equivalent.",
+        "separation_sigma": 4.8
+      }
+    ],
+    "regimes": {
+      "cool_d6_canonical": {
+        "birthrate95_extended_yr_m1": 1.15e-05,
+        "bprp0": 0.45,
+        "completeness_exact_eb26_dr4": 0.0576,
+        "completeness_extended_dr4": 0.6325,
+        "f_snia_95_extended_pct": 0.23,
+        "mg": 6.5,
+        "n95_exact_kpc_m3": 0.09933,
+        "n95_extended_kpc_m3": 0.00905,
+        "n_injections": 10000,
+        "r_max_kpc": 5.0,
+        "v_eff_exact_kpc3": 30.16,
+        "v_eff_extended_kpc3": 331.18,
+        "v_ej_kms": 1500.0
+      },
+      "faint_shocked_d6": {
+        "birthrate95_extended_yr_m1": 8.394e-05,
+        "bprp0": 0.05,
+        "completeness_exact_eb26_dr4": 0.2269,
+        "completeness_extended_dr4": 0.3478,
+        "f_snia_95_extended_pct": 1.68,
+        "mg": 8.8,
+        "n95_exact_kpc_m3": 0.11674,
+        "n95_extended_kpc_m3": 0.07616,
+        "n_injections": 10000,
+        "r_max_kpc": 3.0,
+        "v_eff_exact_kpc3": 25.66,
+        "v_eff_extended_kpc3": 39.34,
+        "v_ej_kms": 1300.0
+      },
+      "hot_d6_canonical": {
+        "birthrate95_extended_yr_m1": 1.222e-05,
+        "bprp0": -0.25,
+        "completeness_exact_eb26_dr4": 0.4526,
+        "completeness_extended_dr4": 0.6746,
+        "f_snia_95_extended_pct": 0.24,
+        "mg": 7.2,
+        "n95_exact_kpc_m3": 0.01264,
+        "n95_extended_kpc_m3": 0.00848,
+        "n_injections": 10000,
+        "r_max_kpc": 5.0,
+        "v_eff_exact_kpc3": 236.98,
+        "v_eff_extended_kpc3": 353.22,
+        "v_ej_kms": 1700.0
+      },
+      "lp40_365_canonical": {
+        "birthrate95_extended_yr_m1": 2.137e-05,
+        "bprp0": 0.2,
+        "completeness_exact_eb26_dr4": 0.3982,
+        "completeness_extended_dr4": 0.5295,
+        "f_snia_95_extended_pct": 0.43,
+        "mg": 6.8,
+        "n95_exact_kpc_m3": 0.04189,
+        "n95_extended_kpc_m3": 0.0315,
+        "n_injections": 10000,
+        "r_max_kpc": 3.5,
+        "v_eff_exact_kpc3": 71.51,
+        "v_eff_extended_kpc3": 95.1,
+        "v_ej_kms": 800.0
+      }
+    }
+  },
+  "domain": "hypervelocity_white_dwarfs_thermonuclear_sn_survivors",
+  "experiment_sha256": "56cdf2da6be206aeb0f33d1c923f4bfac881a01fd16a5b85ccbe95ec72142715",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "optical_g_minus_r_flux_ratio",
+      "mask_radius_arcsec": 0.15,
+      "note": "Held-out tight_0.15mag: predicts concealed F_g/F_r flux ratio=0.946, color miss=0.061 mag",
+      "position_miss_arcsec": 0.0608,
+      "predicted_to_observed_flux_ratio": 0.9458,
+      "psf_fwhm_arcsec": 0.25
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "optical_g_minus_r_flux_ratio",
+      "mask_radius_arcsec": 0.4,
+      "note": "Held-out wide_0.40mag: predicts concealed F_g/F_r flux ratio=0.949, color miss=0.057 mag",
+      "position_miss_arcsec": 0.0573,
+      "predicted_to_observed_flux_ratio": 0.9489,
+      "psf_fwhm_arcsec": 0.25
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 12,
+    "max_abs_prediction_delta": 0.0,
+    "method": "corrupt_hidden_target_with_1e9_sentinel",
+    "tolerance": 1e-09
+  },
+  "model_family": "continuous_4model_joint_gaia_dr4_astrometry_multiband_sed_extpm",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 4.967,
+      "hypothesis_wins": true,
+      "max_new_dr4_dbic": 1.89,
+      "median_pos_dbic": 6.86,
+      "name": "vesc_curve_mw14_500_vs_cau20_560",
+      "new_dr4_false_discoveries": 0,
+      "real_pos_recovered": 10
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 5.39,
+      "hypothesis_wins": true,
+      "max_new_dr4_dbic": 1.87,
+      "median_pos_dbic": 7.26,
+      "name": "gaia_parallax_zp_plus_30uas",
+      "new_dr4_false_discoveries": 0,
+      "real_pos_recovered": 10
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 6.052,
+      "hypothesis_wins": true,
+      "max_new_dr4_dbic": 2.36,
+      "median_pos_dbic": 8.42,
+      "name": "gaia_parallax_zp_minus_30uas",
+      "new_dr4_false_discoveries": 0,
+      "real_pos_recovered": 11
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 3.731,
+      "hypothesis_wins": true,
+      "max_new_dr4_dbic": 1.53,
+      "median_pos_dbic": 5.26,
+      "name": "parallax_error_inflation_1.25x",
+      "new_dr4_false_discoveries": 0,
+      "real_pos_recovered": 9
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 5.725,
+      "hypothesis_wins": true,
+      "max_new_dr4_dbic": 2.1,
+      "median_pos_dbic": 7.83,
+      "name": "extinction_ebv_plus_25pct",
+      "new_dr4_false_discoveries": 0,
+      "real_pos_recovered": 10
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 5.685,
+      "hypothesis_wins": true,
+      "max_new_dr4_dbic": 2.09,
+      "median_pos_dbic": 7.78,
+      "name": "wd_mass_prior_wider_0.30_1.30",
+      "new_dr4_false_discoveries": 0,
+      "real_pos_recovered": 10
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 5.721,
+      "hypothesis_wins": true,
+      "max_new_dr4_dbic": 2.11,
+      "median_pos_dbic": 7.83,
+      "name": "external_pm_tolerance_tighter_5masyr",
+      "new_dr4_false_discoveries": 0,
+      "real_pos_recovered": 10
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "eb26_spectroscopic_impostors_plus_bound_halo_wds_and_gaia_artifacts",
+    "negative_total": 119,
+    "positive_name": "confirmed_d6_and_lp40_365_supernova_survivors_gaia_dr4",
+    "positive_total": 16,
+    "positive_wins": 10,
+    "rank_fraction": 0.9533
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797654612.8339584
+}

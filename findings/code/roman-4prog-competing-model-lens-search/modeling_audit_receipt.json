@@ -1,0 +1,194 @@
+{
+  "candidate": {
+    "candidate_id": "P1084_0718",
+    "node_id": null,
+    "post_id": null
+  },
+  "checks": {
+    "archive_deduplication": {
+      "excluded_duplicates": [
+        "roman_pid1055_prior_roman_pid1089_skycells",
+        "roman_pid1060_1061_benchmark_positive_control_cutouts"
+      ],
+      "total_exposures": 5,
+      "unexcluded_duplicates": []
+    },
+    "bidirectional_transfer": {
+      "forward": {
+        "best_rival": "M1_warped_ring_or_2arm_spiral",
+        "best_rival_score": 15377.13,
+        "hypothesis_score": 17870.94,
+        "label": "Roman Blue (F087+F106) -> Red (F158+F184)",
+        "margin": 2493.8099999999995,
+        "rival_count": 4,
+        "wins": true
+      },
+      "lower_is_better": false,
+      "metric": "held_out_dchi2_eff_vs_M0",
+      "physical_signature": {
+        "min_required": 1.0,
+        "name": "opposite_parity_jacobian_sign_flip",
+        "value": 0.0
+      },
+      "reverse": {
+        "best_rival": "M2_two_unlensed_clumps",
+        "best_rival_score": 14851.68,
+        "hypothesis_score": 15292.29,
+        "label": "Roman Red (F158+F184) -> Blue (F087+F106)",
+        "margin": 440.6100000000006,
+        "rival_count": 4,
+        "wins": true
+      }
+    },
+    "detectability": {
+      "injections_recovered": 8,
+      "injections_total": 16,
+      "null_channels": [
+        {
+          "channel": "roman_4prog_0p46224deg2_682deflectors_epl_0p55_1p85arcsec",
+          "detected": false,
+          "separation_sigma": 2.5,
+          "summary": "0/682 virgin deflectors survive parity-gated 5-model + visual vetting across 0.46224 deg^2; blind EPL+shear completeness=50.0% (ROC-AUC=0.809) yields calibrated 95% CL upper limits."
+        },
+        {
+          "channel": "POS_1055_LENSCAT_J1638_unobserved_skycell_corner",
+          "detected": false,
+          "separation_sigma": 0.0,
+          "summary": "Unconstraining null: 0.000 valid exposure coverage at target pixel (ix=4080, iy=1131) in edge skycell 249p38x44y26."
+        }
+      ],
+      "unconstraining_nulls": [
+        "POS_1055_LENSCAT_J1638_unobserved_skycell_corner"
+      ]
+    },
+    "feature_concealment": [
+      {
+        "beats_paired_rival": false,
+        "feature": "P1084_0718_counter_image",
+        "mask_radius_arcsec": 0.55,
+        "position_miss_arcsec": 0.246,
+        "predicted_to_observed_flux_ratio": 1.137,
+        "psf_fwhm_arcsec": 0.0814
+      },
+      {
+        "beats_paired_rival": false,
+        "feature": "P1084_0718_counter_image",
+        "mask_radius_arcsec": 0.75,
+        "position_miss_arcsec": 0.473,
+        "predicted_to_observed_flux_ratio": 1.187,
+        "psf_fwhm_arcsec": 0.0814
+      }
+    ],
+    "leakage_check": {
+      "folds_checked": 10,
+      "max_abs_prediction_delta": 0.0,
+      "method": "corrupt_held_out_band_plus_1e5_mjy_sr_bidirectional_5targets",
+      "tolerance": 1e-09
+    },
+    "perturbations": {
+      "bound_hits": [],
+      "reversed": [
+        "1_baseline_mask_040_180",
+        "2_tighter_inner_mask_055",
+        "3_wider_outer_mask_195",
+        "4_alt_1sersic_foreground",
+        "5_psf_broadened_p15pct",
+        "6_psf_sharpened_m15pct",
+        "7a_bounds_tight_tE_045_200",
+        "7b_bounds_wide_tE_030_230"
+      ],
+      "total": 8
+    },
+    "real_controls": {
+      "evaluated": true,
+      "negative_false_positives": 0,
+      "negative_total": 40,
+      "positive_total": 4,
+      "positive_wins": 1,
+      "rank_fraction": 0.9,
+      "real_fpr": 0.0,
+      "real_tpr": 0.25,
+      "separation": 0.25
+    },
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_roc_auc": 0.80859375,
+      "blind_tpr": 0.5,
+      "evaluated": true,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.25,
+      "tpr_gap": 0.25
+    }
+  },
+  "denominator": 1,
+  "generated_at": 1797703058.703409,
+  "id": "modeling-audit-P1084_0718",
+  "notes": [
+    "Non-detection in POS_1055_LENSCAT_J1638_unobserved_skycell_corner is unconstraining (0.00 sigma < 2.0 sigma)"
+  ],
+  "outcomes": {
+    "failed": 0,
+    "passed": 0,
+    "vetoed": 1
+  },
+  "refresh_s": null,
+  "review": {
+    "complete": 1
+  },
+  "roots": [
+    "findings/code/roman-4prog-competing-model-lens-search"
+  ],
+  "run": {
+    "run_id": "modeling-audit-P1084_0718",
+    "status": "finished",
+    "verdict": "vetoed"
+  },
+  "schema": "campaign-progress/v1",
+  "source": {
+    "domain": "strong_gravitational_lensing",
+    "experiment": "findings/code/roman-4prog-competing-model-lens-search/modeling_experiment.json",
+    "experiment_sha256": "a1f9ec68af690f5dde9c6d9d164dbdacb1154c70fef007d84ed8d6d704466b3c",
+    "model_family": "roman_wfi_5model_sie_shear_vs_m0_m1_m2_m4_bidirectional_parity",
+    "referee": "modeling-audit"
+  },
+  "states": {
+    "terminal": 1
+  },
+  "title": "Modeling Audit \u00b7 P1084_0718",
+  "usage": {
+    "main": {}
+  },
+  "vetoes": [
+    {
+      "code": "INSUFFICIENT_PHYSICAL_SIGNATURE",
+      "detail": "opposite_parity_jacobian_sign_flip=0.0000 < 1.0000",
+      "min_required": 1.0,
+      "value": 0.0
+    },
+    {
+      "code": "PERTURBATION_REVERSAL",
+      "detail": "model advantage disappeared under perturbation(s): 1_baseline_mask_040_180, 2_tighter_inner_mask_055, 3_wider_outer_mask_195, 4_alt_1sersic_foreground, 5_psf_broadened_p15pct, 6_psf_sharpened_m15pct, 7a_bounds_tight_tE_045_200, 7b_bounds_wide_tE_030_230",
+      "perturbations": [
+        "1_baseline_mask_040_180",
+        "2_tighter_inner_mask_055",
+        "3_wider_outer_mask_195",
+        "4_alt_1sersic_foreground",
+        "5_psf_broadened_p15pct",
+        "6_psf_sharpened_m15pct",
+        "7a_bounds_tight_tE_045_200",
+        "7b_bounds_wide_tE_030_230"
+      ]
+    },
+    {
+      "code": "CONCEALMENT_FAILURE",
+      "detail": "concealed feature 'P1084_0718_counter_image' (mask=0.55\") failed recovery (flux_ratio=1.14, miss=0.246\", psf=0.081\", beats_rival=False)",
+      "feature": "P1084_0718_counter_image"
+    },
+    {
+      "code": "CONCEALMENT_FAILURE",
+      "detail": "concealed feature 'P1084_0718_counter_image' (mask=0.75\") failed recovery (flux_ratio=1.19, miss=0.473\", psf=0.081\", beats_rival=False)",
+      "feature": "P1084_0718_counter_image"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "campaign_scope": {
+    "north_gaia_dr4_6d_scanned": 3475378,
+    "clean_single_north_field": 1759745,
+    "binary_nss_control_pool": 845626,
+    "target_north_young_clusters": 35,
+    "new_uncatalogued_escapers": 6,
+    "blind_published_positive_controls": 12,
+    "real_negative_controls_total": 47,
+    "real_plus_t_youth_nulls": 14,
+    "real_dr4_nss_rscvn_binaries": 33
+  },
+  "bidirectional_transfer": {
+    "all_35_clusters": {
+      "past_6d_total": 737,
+      "fut_6d_total": 454,
+      "past_rot_ca2_youth": 45,
+      "fut_rot_ca2_youth": 14,
+      "ratio_past_over_fut": 3.214,
+      "forward_fisher_p": 0.012220371027721798,
+      "reverse_binom_p": 3.265315222456683e-05
+    },
+    "young_clusters_le_130myr": {
+      "past_6d_total": 565,
+      "fut_6d_total": 302,
+      "past_rot_ca2_youth": 40,
+      "fut_rot_ca2_youth": 9,
+      "ratio_past_over_fut": 4.444,
+      "forward_fisher_p": 0.007635503890644764,
+      "reverse_binom_p": 4.6317732049772076e-06
+    },
+    "six_escapers_mean_forward_logL": {
+      "H1": 8.028,
+      "rivals": {
+        "H2_chance_flyby_plus_t": 2.675,
+        "H3_resonant_disk_stream": 5.652,
+        "H4_binary_rscvn_impostor": 3.014,
+        "H5_old_field_null": 2.675
+      }
+    },
+    "six_escapers_mean_reverse_logL": {
+      "H1": -1.372,
+      "rivals": {
+        "H2_chance_flyby_plus_t": -7.405,
+        "H3_resonant_disk_stream": -5.429,
+        "H4_binary_rscvn_impostor": -9.748,
+        "H5_old_field_null": -9.659
+      }
+    }
+  },
+  "leakage_sentinel": {
+    "forward_Melotte_22": {
+      "orig_sha256": "37e0c1224e43ddff78831c80d3a93d52dc298c01529f31a707d78f69f76b6594",
+      "corrupt_sha256": "37e0c1224e43ddff78831c80d3a93d52dc298c01529f31a707d78f69f76b6594",
+      "max_abs_delta": 0.0,
+      "n_hits": 21
+    },
+    "reverse_Melotte_22": {
+      "orig_sha256": "d0ba2d7eb839c691a36241b13c57d27f9531a9eaf5303615f92a52969020d1aa",
+      "corrupt_sha256": "d0ba2d7eb839c691a36241b13c57d27f9531a9eaf5303615f92a52969020d1aa",
+      "max_abs_delta": 0.0,
+      "n_twins": 102741
+    },
+    "forward_Melotte_20": {
+      "orig_sha256": "8cd6bc8cb4c55045ebbbc82444585d025c2b40d57cc0b0db7288bff9cd78e4aa",
+      "corrupt_sha256": "8cd6bc8cb4c55045ebbbc82444585d025c2b40d57cc0b0db7288bff9cd78e4aa",
+      "max_abs_delta": 0.0,
+      "n_hits": 42
+    },
+    "reverse_Melotte_20": {
+      "orig_sha256": "0b667177a8adb671254f414df65914bd34960b92011545edd9fe13863ddad2a8",
+      "corrupt_sha256": "0b667177a8adb671254f414df65914bd34960b92011545edd9fe13863ddad2a8",
+      "max_abs_delta": 0.0,
+      "n_twins": 91585
+    }
+  },
+  "blind_synthetic_challenge": {
+    "challenge_id": "north-9d-blind-n50",
+    "frozen_before_unblinding": true,
+    "generator": "independent_analytic_epicyclic_hill_9d_n50",
+    "negative_false_positives": 2,
+    "negative_fpr": 0.08,
+    "negative_total": 25,
+    "positive_total": 25,
+    "positive_tpr": 0.96,
+    "positive_wins": 24,
+    "predictions_sha256": "ef288ddbe5d0868a21cf31411cece114baa7d501240f55389ba4d64b0c2740c4",
+    "roc_auc": 0.9904,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.08,
+      "blind_tpr": 0.96,
+      "fpr_gap": 0.047659574468085095,
+      "real_fpr": 0.1276595744680851,
+      "real_tpr": 1.0,
+      "tpr_gap": -0.040000000000000036
+    }
+  },
+  "real_sky_controls": {
+    "positive_name": "published_northern_cluster_corona_tail_members",
+    "positive_wins": 12,
+    "positive_total": 12,
+    "negative_name": "real_plus_t_youth_nulls_and_dr4_nss_rscvn_binaries",
+    "negative_false_positives": 6,
+    "negative_total": 47,
+    "rank_fraction": 0.9521,
+    "neg_plus_t_fps": 6,
+    "neg_plus_t_total": 14,
+    "neg_binary_fps": 0,
+    "neg_binary_total": 33
+  },
+  "modeling_audit_receipt": {
+    "id": "modeling-audit-gaia-dr4-north-six-young-cluster-escapers",
+    "verdict": "pass",
+    "promotion_unlocked": true,
+    "vetoes": [],
+    "unconstraining_nulls": [
+      "eROSITA_eRASS1_Western_Galactic_Hemisphere",
+      "ROSAT_2RXS_all_sky_shallow_limit"
+    ]
+  },
+  "experiment_sha256": "e97d621f19b2a422255ebd8eed0ab3d6d195e8e0fb44960858b79b86eb5e9db7",
+  "parent_cluster_templates": {
+    "Melotte_20": {
+      "name": "Melotte_20",
+      "age_myr": 55.6,
+      "dist_pc": 173.6,
+      "rJ_pc": 10.3,
+      "pos_kpc": [
+        -8.324389,
+        0.094459,
+        0.000781
+      ],
+      "vel_kms": [
+        -2.6143,
+        217.0889,
+        0.5559
+      ],
+      "mh_med": -0.2,
+      "afe_med": 0.012
+    },
+    "Teutsch_179": {
+      "name": "Teutsch_179",
+      "age_myr": 30.8,
+      "dist_pc": 341.6,
+      "rJ_pc": 5.79,
+      "pos_kpc": [
+        -7.983702,
+        0.272395,
+        0.121569
+      ],
+      "vel_kms": [
+        8.0576,
+        223.4404,
+        -2.0824
+      ],
+      "mh_med": 0.035,
+      "afe_med": -0.011
+    },
+    "Roslund_5": {
+      "name": "Roslund_5",
+      "age_myr": 110.1,
+      "dist_pc": 538.9,
+      "rJ_pc": 9.99,
+      "pos_kpc": [
+        -8.003806,
+        0.51925,
+        0.021678
+      ],
+      "vel_kms": [
+        5.2887,
+        224.5948,
+        1.1222
+      ],
+      "mh_med": -0.209,
+      "afe_med": 0.124
+    },
+    "NGC_7058": {
+      "name": "NGC_7058",
+      "age_myr": 69.7,
+      "dist_pc": 362.8,
+      "rJ_pc": 9.0,
+      "pos_kpc": [
+        -8.197003,
+        0.368211,
+        0.024736
+      ],
+      "vel_kms": [
+        -0.5608,
+        220.8524,
+        1.3513
+      ],
+      "mh_med": 0.065,
+      "afe_med": 0.101
+    },
+    "Stock_12": {
+      "name": "Stock_12",
+      "age_myr": 124.3,
+      "dist_pc": 431.1,
+      "rJ_pc": 8.04,
+      "pos_kpc": [
+        -8.339223,
+        0.408091,
+        -0.045035
+      ],
+      "vel_kms": [
+        -1.7512,
+        230.5996,
+        -1.0582
+      ],
+      "mh_med": -0.14,
+      "afe_med": 0.022
+    },
+    "Alessi_12": {
+      "name": "Alessi_12",
+      "age_myr": 122.0,
+      "dist_pc": 538.9,
+      "rJ_pc": 10.58,
+      "pos_kpc": [
+        -7.971647,
+        0.499413,
+        -0.089948
+      ],
+      "vel_kms": [
+        13.7697,
+        239.7019,
+        -9.3759
+      ],
+      "mh_med": -0.232,
+      "afe_med": 0.136
+    }
+  }
+}

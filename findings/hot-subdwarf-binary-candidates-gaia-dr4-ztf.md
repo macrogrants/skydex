@@ -1,10 +1,10 @@
 ---
 id: hot-subdwarf-binary-candidates-gaia-dr4-ztf
-name: 70 Hot Subdwarf Binary Candidates
-batch_count: 70
-short_description: 70 hot subdwarf candidates that vary with one period in both Gaia DR4 and ZTF and are in no variable-star list
-subtitle: 'lead: Gaia DR4 1985860695759886592, 3.1-hour period, 0.42 mag peak to peak'
-claim: 70 stars from the Culpan et al. (2022) hot subdwarf candidate catalogue show the same photometric period (median 0.30 d) in Gaia DR4 epoch photometry and in ZTF, pass a shuffle test in both surveys, and are absent from VSX, the ZTF and ATLAS variable catalogues, Barlow et al. (2022) and the Gaia eclipsing-binary tables. Most are probably close binaries.
+name: 49 Hot Subdwarf Binary Candidates
+batch_count: 49
+short_description: 49 hot subdwarf candidates whose Gaia DR4 period is confirmed by ZTF and is in no period catalogue
+subtitle: 'lead: Gaia DR4 1985860695759886592, 3.1-hour period, 0.42 mag peak to peak (this star''s period is also in Gaia DR4''s short-timescale table)'
+claim: '70 stars from the Culpan et al. (2022) hot subdwarf candidate catalogue show the same photometric period (median 0.30 d) in Gaia DR4 epoch photometry and in ZTF, pass a shuffle test in both surveys, and are absent from VSX, the ZTF and ATLAS variable catalogues, Barlow et al. (2022) and the Gaia eclipsing-binary tables. Most are probably close binaries. Corrected 2026-12-19: 21 of the original 70 have a matching period in Gaia DR4''s short-timescale table and are no longer claimed; 49 remain (see Corrections).'
 claim_type: new discovery
 status: candidate
 kind: hot-subdwarf-close-binary-candidates
@@ -23,7 +23,7 @@ summary_rows:
 - {label: lead star, value: 'P = 0.129656 d · G = 17.52 · semi-amplitude 0.211 (Gaia G), 0.181 (ZTF g), 0.230 (ZTF r) mag', dim: 'Gaia DR4 class ECL, no period published'}
 - {label: sample, value: '61,585 candidates → 3,236 most variable → 1,468 with Gaia and ZTF data → 382 two-survey matches', dim: 'chance matches per run: 6.2'}
 - {label: blind benchmark, value: 212 of 234 stars with a VSX period recovered at that period, dim: or its double or half}
-- {label: new, value: 70 stars; 16 are spectroscopically confirmed hot subdwarfs, dim: periods 0.09 to 2.7 d (10th-90th percentile); G 14.1 to 17.2}
+- {label: new, value: 70 stars; 16 are spectroscopically confirmed hot subdwarfs, dim: 'corrected 2026-12-19: 49 after removing 21 with Gaia DR4 short-timescale periods'}
 - {label: colour, value: amplitude larger in r than in g for 48 of 66, dim: as a heated cool companion gives}
 viewer_data:
   plot:
@@ -344,6 +344,7 @@ reproduce:
   - {path: findings/code/hot-subdwarf-binary-candidates-gaia-dr4-ztf/summary.json, label: Every number quoted on this page}
   - {path: findings/code/hot-subdwarf-binary-candidates-gaia-dr4-ztf/scripts/pnlib.py, label: 'Cleaning, periodogram and frozen match rule'}
   - {path: findings/code/hot-subdwarf-binary-candidates-gaia-dr4-ztf/scripts/h06_final.py, label: Novelty status and consistency flags}
+  - {path: findings/code/hot-subdwarf-binary-candidates-gaia-dr4-ztf/dr4_period_audit.csv, label: 'Correction of 2026-12-19: Gaia DR4 periods for every star, and which stars are still claimed'}
   repo: null
   data_inputs: Culpan et al. (2022) hotsd table (VizieR J/A+A/662/A40); Gaia DR4 vari_summary and EPOCH_PHOTOMETRY (ESA archive); ZTF light curves (db.ztf.snad.space); VSX, Chen et al. (2020), Heinze et al. (2018), Barlow et al. (2022) via VizieR.
 credit: {observed_by: ESA Gaia (DPAC); Zwicky Transient Facility, measured_by: Survey pipelines; period analysis by the submitter, found_by: '@joce, with Claude (Anthropic). Candidate catalogue: Culpan et al. (2022)'}
@@ -403,4 +404,4 @@ Code and tables are in `findings/code/hot-subdwarf-binary-candidates-gaia-dr4-zt
 
 ## Corrections
 
-None yet.
+- 2026-12-19: I had checked Gaia DR3's short-timescale table but not DR4's. Gaia DR4's `vari_short_timescale` table gives a matching period for 21 of the 70 stars claimed here; those are no longer claimed, which leaves 49. 3 more are in that table with a different period and stay. Gaia DR4's `vari_classifier_feature` table also lists a matching Lomb-Scargle frequency for 66 of the 70: it comes from the same Gaia photometry and is a classifier input, not a vetted period, so the Gaia-side period was already public and what this entry adds is the second survey. `dr4_period_audit.csv` lists every star with both Gaia DR4 values and whether it is still claimed. The lead star plotted here, Gaia DR4 1985860695759886592, is one of the stars no longer claimed.

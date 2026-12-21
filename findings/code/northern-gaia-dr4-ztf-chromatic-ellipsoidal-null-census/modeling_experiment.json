@@ -1,0 +1,206 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "ztf_dr23_clean_catflags0_g_r_i",
+        "instrument": "ZTF",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_ephot_obmt_masked_G_BP_RP",
+        "instrument": "Gaia_DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "gaia_dr4_obmt_2227p8_2242p6_ccd_row3_bug_window",
+        "instrument": "Gaia_DR4",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 0.056717,
+      "label": "ZTF -> Gaia",
+      "rivals": {
+        "M0_flat": 1.0,
+        "M0_spot": 0.124087,
+        "M1_eclipsing_algol": 0.344587,
+        "M3_overcontact_wuma": 0.098009,
+        "M4_alias_blend": 1.0
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_weighted_norm_sse",
+    "physical_signature": {
+      "min_required": 0.01,
+      "name": "chromatic_gravity_darkening_bprp_excess",
+      "value": 0.1084
+    },
+    "reverse": {
+      "hypothesis_score": 0.195222,
+      "label": "Gaia -> ZTF",
+      "rivals": {
+        "M0_flat": 1.0,
+        "M0_spot": 0.360359,
+        "M1_eclipsing_algol": 0.200167,
+        "M3_overcontact_wuma": 0.222486,
+        "M4_alias_blend": 1.0
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "s39a_north_ztf_gaia_chromatic_ellipsoidal_v1",
+    "frozen_before_unblinding": true,
+    "generator": "independent_3d_roche_mesh_s39a_v1",
+    "negative_false_positives": 0,
+    "negative_total": 15,
+    "positive_total": 15,
+    "positive_wins": 15,
+    "predictions_sha256": "8292a6af40b510e15fbce4b39169c12bff8abca9db4a77756e097c1eead8a648",
+    "roc_auc": 1.0
+  },
+  "candidate_id": "2034381869012915072",
+  "detectability": {
+    "injection_curve_dual79": {
+      "0.005": {
+        "completeness": 0.05,
+        "n_eff_dual79": 3.95,
+        "n_injected": 60,
+        "n_recovered": 3,
+        "poisson_95_ul_dual79": 0.7584
+      },
+      "0.015": {
+        "completeness": 0.1833,
+        "n_eff_dual79": 14.48,
+        "n_injected": 60,
+        "n_recovered": 11,
+        "poisson_95_ul_dual79": 0.2068
+      },
+      "0.030": {
+        "completeness": 0.4167,
+        "n_eff_dual79": 32.92,
+        "n_injected": 60,
+        "n_recovered": 25,
+        "poisson_95_ul_dual79": 0.091
+      },
+      "0.060": {
+        "completeness": 0.55,
+        "n_eff_dual79": 43.45,
+        "n_injected": 60,
+        "n_recovered": 33,
+        "poisson_95_ul_dual79": 0.0689
+      }
+    },
+    "injections_recovered": 33,
+    "injections_total": 60,
+    "null_channels": [
+      {
+        "channel": "northern_gaia_dr4_ztf_120_census",
+        "detected": false,
+        "note": "0/120 confirmed dark-compact ellipsoidals; 95% Poisson UL <9.10% at A2_g>=0.030 mag and <6.89% at A2_g>=0.060 mag on 79 dual-band stars.",
+        "separation_sigma": 4.5
+      },
+      {
+        "channel": "galex_nuv_companion_veto_2034381869012915072",
+        "detected": false,
+        "note": "Target sits outside the GALEX footprint; a 1.5 Msun F-type MS companion (L2/L1_g=11-15%) is unconstrained without new NUV/blue observations.",
+        "separation_sigma": 0.0
+      },
+      {
+        "channel": "archival_xray_upper_limits_2034381869012915072",
+        "detected": false,
+        "note": "Zero detections in eRASS1, 4XMM-DR13, 2SXPS, CSC2, and 2RXS; unconstraining for a quiescent detached compact companion.",
+        "separation_sigma": 0.5
+      }
+    ]
+  },
+  "disposition": "open_lead_within_null_census",
+  "domain": "ellipsoidal_compact_object_binaries",
+  "experiment_sha256": "fe463e57b1db3ae4a9e818a3b9a8bbaa40112b94820393802077bc27a2b6b0ed",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "conjunction_phi0.5_ztf_g",
+      "mask_half_width_phase": 0.08,
+      "mask_radius_arcsec": 0.08,
+      "n_concealed": 137,
+      "obs_concealed_gr_ratio": null,
+      "obs_conj_depth_mag": 0.15931,
+      "position_miss_arcsec": 0.0,
+      "pred_concealed_gr_ratio": null,
+      "pred_conj_depth_mag": 0.18097,
+      "predicted_to_observed_flux_ratio": 1.136,
+      "psf_fwhm_arcsec": 1.0,
+      "sse_flat": 0.0148331,
+      "sse_m0": 0.0020382,
+      "sse_m2": 0.0010492
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "conjunction_phi0.5_ztf_g",
+      "mask_half_width_phase": 0.14,
+      "mask_radius_arcsec": 0.14,
+      "n_concealed": 211,
+      "obs_concealed_gr_ratio": null,
+      "obs_conj_depth_mag": 0.13923,
+      "position_miss_arcsec": 0.0,
+      "pred_concealed_gr_ratio": null,
+      "pred_conj_depth_mag": 0.14041,
+      "predicted_to_observed_flux_ratio": 1.0085,
+      "psf_fwhm_arcsec": 1.0,
+      "sse_flat": 0.0115044,
+      "sse_m0": 0.0058206,
+      "sse_m2": 0.0010968
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 150,
+    "max_abs_prediction_delta": 0.0,
+    "method": "replace_hidden_target_mags_with_plus_999_sentinel",
+    "note": "0.0 max absolute delta across 150 blind-challenge folds (plus 488 census folds, 192 control folds, 1 Gaia BH4 fold, and 3 flagship target folds).",
+    "tolerance": 1e-09
+  },
+  "model_family": "5model_continuous_chromatic_ztf_gaia_rv_phaselocked",
+  "perturbations": [
+    {
+      "A2_ref": 0.08697,
+      "bound_detail": null,
+      "bound_hit": false,
+      "delta_bic_m2": 36.39,
+      "hypothesis_wins": true,
+      "name": "alt_clip_3sigma_linear_detrend"
+    },
+    {
+      "beta_gd": 0.04,
+      "bound_detail": "beta_gd=0.0400 hit [0.04,0.32]; c3=-0.1200 hit [-0.12,0.12]",
+      "bound_hit": true,
+      "delta_bic_m2": 44.03,
+      "hypothesis_wins": true,
+      "name": "parameter_bounds_tighter"
+    },
+    {
+      "beta_gd": 0.0267,
+      "bound_detail": null,
+      "bound_hit": false,
+      "delta_bic_m2": 52.29,
+      "hypothesis_wins": true,
+      "name": "parameter_bounds_wider"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 1,
+    "negative_name": "north_ea_eb_algol_ew_wuma_rscvn_impostors",
+    "negative_total": 30,
+    "note": "Real-vs-sim gap documented: 1/30 (3.3%) FPR on real impostors (KID 08652599 low-i extrapolation); 0/10 on noisy Gaia ELL_Compact controls (8/10 off-phase/blue-diluted contaminants, 2/10 eclipsing like DN Del); Gaia BH4 phase-locked (2.95 deg, z=8.61) but Gaia-only A2=0.0086 mag without ZTF.",
+    "positive_name": "north_ell_compact_plus_gaia_bh4_audit",
+    "positive_total": 11,
+    "positive_wins": 0,
+    "rank_fraction": null
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797705704.8532236
+}

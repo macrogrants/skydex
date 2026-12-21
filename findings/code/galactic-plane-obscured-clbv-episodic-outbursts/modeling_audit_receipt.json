@@ -1,0 +1,173 @@
+{
+  "candidate": {
+    "candidate_id": "GKM2010_MN81",
+    "node_id": null,
+    "post_id": null
+  },
+  "checks": {
+    "archive_deduplication": {
+      "excluded_duplicates": [],
+      "total_exposures": 6,
+      "unexcluded_duplicates": []
+    },
+    "bidirectional_transfer": {
+      "forward": {
+        "best_rival": "M0_frozen_periodic",
+        "best_rival_score": 52.01,
+        "hypothesis_score": 0.0,
+        "label": "NEOWISE W1 -> W2 (frozen shape & epoch)",
+        "margin": 52.01,
+        "rival_count": 3,
+        "wins": true
+      },
+      "lower_is_better": true,
+      "metric": "held_out_crossband_bic_above_m3",
+      "physical_signature": {
+        "detail": "W1->W2 test/train ratio = 1.063 (RMSE gain 3.53x), W2->W1 test/train ratio = 0.940 (RMSE gain 3.49x).",
+        "min_required": 0.5,
+        "name": "min_crossband_same_sign_amplitude_ratio",
+        "value": 0.94
+      },
+      "reverse": {
+        "best_rival": "M0_frozen_periodic",
+        "best_rival_score": 50.57,
+        "hypothesis_score": 0.0,
+        "label": "NEOWISE W2 -> W1 (frozen shape & epoch)",
+        "margin": 50.57,
+        "rival_count": 3,
+        "wins": true
+      }
+    },
+    "detectability": {
+      "injections_recovered": 13,
+      "injections_total": 15,
+      "null_channels": [
+        {
+          "channel": "Track_A_GC_VVV_NEOWISE_235700_star_yr",
+          "detected": false,
+          "separation_sigma": 12.0,
+          "summary": "0 vetted massive-star ejections over 235,700 star-yr (23,570 GC stars x 10 yr); 95% upper limit < 1.47e-5 / star-yr (C_blind=0.867) or < 4.24e-5 / star-yr (C_real=0.30)."
+        },
+        {
+          "channel": "Track_B_Optical_Gaia_ASASSN_9900_star_yr",
+          "detected": false,
+          "separation_sigma": 3.0,
+          "summary": "0 vetted optical Great Dimmings over 9,900 star-yr; 95% upper limit < 3.49e-4 / star-yr (C_blind=0.867) or < 1.01e-3 / star-yr (C_real=0.30)."
+        }
+      ],
+      "unconstraining_nulls": []
+    },
+    "feature_concealment": [
+      {
+        "beats_paired_rival": true,
+        "detail": "1 masked W2 peak visit; M3 norm RMSE 5.68 vs best rival M1 7.45 (cadence = 182.6 d).",
+        "feature": "W2_2015_peak_concealed",
+        "mask_radius_arcsec": 120.0,
+        "mask_unit": "days_half_width",
+        "position_miss_arcsec": 177.68,
+        "predicted_to_observed_flux_ratio": 0.909,
+        "psf_fwhm_arcsec": 182.6
+      },
+      {
+        "beats_paired_rival": false,
+        "detail": "3 masked W2 peak visits; amplitude ratio 1.295 (no mask collapse), but M0 norm RMSE 5.64 edges M3 8.11 on the 3 masked points. Co-lead MN90 passes both 120 d and 260 d widths.",
+        "feature": "W2_2015_peak_concealed",
+        "mask_radius_arcsec": 260.0,
+        "mask_unit": "days_half_width",
+        "position_miss_arcsec": 0.02,
+        "predicted_to_observed_flux_ratio": 1.295,
+        "psf_fwhm_arcsec": 182.6
+      }
+    ],
+    "leakage_check": {
+      "folds_checked": 4,
+      "max_abs_prediction_delta": 0.0,
+      "method": "sentinel_corruption_held_out_band_pm999",
+      "tolerance": 1e-09
+    },
+    "perturbations": {
+      "bound_hits": [
+        "tau_d_max(600.0)"
+      ],
+      "reversed": [],
+      "total": 5
+    },
+    "real_controls": {
+      "evaluated": true,
+      "negative_false_positives": 3,
+      "negative_total": 17,
+      "positive_total": 10,
+      "positive_wins": 3,
+      "rank_fraction": 0.5882,
+      "real_fpr": 0.17647058823529413,
+      "real_tpr": 0.3,
+      "separation": 0.12352941176470586
+    },
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_roc_auc": 0.995556,
+      "blind_tpr": 0.8666666666666667,
+      "evaluated": true,
+      "fpr_gap": 0.17647058823529413,
+      "real_fpr": 0.17647058823529413,
+      "real_tpr": 0.3,
+      "tpr_gap": 0.5666666666666667
+    }
+  },
+  "denominator": 1,
+  "generated_at": 1797706496.0710385,
+  "id": "modeling-audit-GKM2010_MN81",
+  "notes": [],
+  "outcomes": {
+    "failed": 0,
+    "passed": 0,
+    "vetoed": 1
+  },
+  "refresh_s": null,
+  "review": {
+    "complete": 1
+  },
+  "roots": [
+    "findings/code/galactic-plane-obscured-clbv-episodic-outbursts"
+  ],
+  "run": {
+    "run_id": "modeling-audit-GKM2010_MN81",
+    "status": "finished",
+    "verdict": "vetoed"
+  },
+  "schema": "campaign-progress/v1",
+  "source": {
+    "domain": "massive_star_episodic_mass_ejections",
+    "experiment": "findings/code/galactic-plane-obscured-clbv-episodic-outbursts/modeling_experiment.json",
+    "experiment_sha256": "29ae6340cce444d34876508ee834e6a640ef64989ce97e5506872d479e3977df",
+    "model_family": "five_model_multiband_episodic_vs_periodic_drw_step_neowise",
+    "referee": "modeling-audit"
+  },
+  "states": {
+    "terminal": 1
+  },
+  "title": "Modeling Audit \u00b7 GKM2010_MN81",
+  "usage": {
+    "main": {}
+  },
+  "vetoes": [
+    {
+      "code": "UNCALIBRATED_DIAGNOSTIC",
+      "detail": "real-control separation=0.124 (TPR=0.300, FPR=0.176) fails calibration threshold",
+      "real_fpr": 0.17647058823529413,
+      "real_tpr": 0.3
+    },
+    {
+      "bounds": [
+        "tau_d_max(600.0)"
+      ],
+      "code": "PARAMETER_BOUND_HIT",
+      "detail": "fitted parameter(s) hit search bound: tau_d_max(600.0)"
+    },
+    {
+      "code": "CONCEALMENT_FAILURE",
+      "detail": "concealed feature 'W2_2015_peak_concealed' (mask=260.0\") failed recovery (flux_ratio=1.29, miss=0.020\", psf=182.600\", beats_rival=False)",
+      "feature": "W2_2015_peak_concealed"
+    }
+  ]
+}

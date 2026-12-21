@@ -1,0 +1,447 @@
+{
+  "census_summary": {
+    "footprint_ra_deg": [
+      78.73,
+      81.59
+    ],
+    "footprint_dec_deg": [
+      -70.16,
+      -69.05
+    ],
+    "initial_gaia_lmc_members_g_le_16p8": 28282,
+    "massive_stars_with_ge_15_gaia_epochs": 541,
+    "prior_submission_matches_excised": 1,
+    "clean_non_overlapping_massive_stars": 465,
+    "clean_gaia_raw_star_yr": 2454.5,
+    "clean_neowise_10yr_stars": 312,
+    "clean_neowise_10yr_raw_star_yr": 3119.1,
+    "by_hr_class": {
+      "BSG_OB": {
+        "n": 240,
+        "gaia_star_yr": 1267.1
+      },
+      "LBV": {
+        "n": 2,
+        "gaia_star_yr": 10.6
+      },
+      "RSG": {
+        "n": 121,
+        "gaia_star_yr": 639.7
+      },
+      "WR": {
+        "n": 8,
+        "gaia_star_yr": 41.3
+      },
+      "YSG": {
+        "n": 94,
+        "gaia_star_yr": 495.8
+      }
+    }
+  },
+  "blind_synthetic_challenge": {
+    "challenge_id": "lmc_bar_massive_star_ejections_n40",
+    "generator": "independent_lognormal_dust_sech_sdor_lorentz_be_on_real_lmc_bar_cadences_n40",
+    "frozen_before_unblinding": true,
+    "predictions_sha256": "71379ed64ff9e3450b61623a1525d44141276fdd999098e8c923e87960f93996",
+    "threshold_dbic": 10.0,
+    "tp": 20,
+    "n_pos": 20,
+    "fp": 0,
+    "n_neg": 20,
+    "roc_auc": 1.0
+  },
+  "real_sky_positive_controls": {
+    "recovered": 7,
+    "total": 10,
+    "c_real": 0.7,
+    "rank_fraction_vs_72_ogle": 0.8375,
+    "sim_to_real_tpr_gap": 0.3,
+    "benchmarks": [
+      {
+        "source_id": 4657672890443718400,
+        "name": "[W60] A80",
+        "type": "LMC_RSG_GreatDimming",
+        "n_ep": 66,
+        "g_amp": 1.087,
+        "bp_amp": 1.587,
+        "rp_amp": 0.877,
+        "dbic_bp2rp": 33.7,
+        "dbic_rp2bp": 33.1,
+        "min_bidir": 33.1,
+        "recovered": true
+      },
+      {
+        "source_id": 4660249767740730624,
+        "name": "SV* HV 1004",
+        "type": "LMC_RSG_GreatDimming",
+        "n_ep": 142,
+        "g_amp": 0.924,
+        "bp_amp": 1.163,
+        "rp_amp": 0.833,
+        "dbic_bp2rp": -93.2,
+        "dbic_rp2bp": -41.2,
+        "min_bidir": -93.2,
+        "recovered": false
+      },
+      {
+        "source_id": 4687319950132253440,
+        "name": "PMMR 116",
+        "type": "SMC_YSG_GreatDimming",
+        "n_ep": 71,
+        "g_amp": 0.803,
+        "bp_amp": 1.087,
+        "rp_amp": 0.651,
+        "dbic_bp2rp": 36.9,
+        "dbic_rp2bp": 15.4,
+        "min_bidir": 15.4,
+        "recovered": true
+      },
+      {
+        "source_id": 4685923669156145536,
+        "name": "PMMR 83",
+        "type": "SMC_RSG_GreatDimming",
+        "n_ep": 73,
+        "g_amp": 0.888,
+        "bp_amp": 1.021,
+        "rp_amp": 0.787,
+        "dbic_bp2rp": 210.4,
+        "dbic_rp2bp": 120.8,
+        "min_bidir": 120.8,
+        "recovered": true
+      },
+      {
+        "source_id": 4657658321911656192,
+        "name": "[MG73] 59",
+        "type": "LMC_YSG_Dimming",
+        "n_ep": 68,
+        "g_amp": 0.347,
+        "bp_amp": 0.412,
+        "rp_amp": 0.294,
+        "dbic_bp2rp": 38.6,
+        "dbic_rp2bp": 41.2,
+        "min_bidir": 38.6,
+        "recovered": true
+      },
+      {
+        "source_id": 4658825831450924288,
+        "name": "SV* HV 916",
+        "type": "LMC_RSG_Dimming",
+        "n_ep": 79,
+        "g_amp": 0.88,
+        "bp_amp": 1.56,
+        "rp_amp": 0.692,
+        "dbic_bp2rp": 41.4,
+        "dbic_rp2bp": 62.8,
+        "min_bidir": 41.4,
+        "recovered": true
+      },
+      {
+        "source_id": 4657685569188021120,
+        "name": "W61 7-8",
+        "type": "LMC_RSG_Dimming",
+        "n_ep": 72,
+        "g_amp": 0.706,
+        "bp_amp": 1.188,
+        "rp_amp": 0.589,
+        "dbic_bp2rp": 1.6,
+        "dbic_rp2bp": 10.6,
+        "min_bidir": 1.6,
+        "recovered": false
+      },
+      {
+        "source_id": 4660263614715890816,
+        "name": "SP77 45-62",
+        "type": "LMC_RSG_Dimming",
+        "n_ep": 152,
+        "g_amp": 0.651,
+        "bp_amp": 0.933,
+        "rp_amp": 0.532,
+        "dbic_bp2rp": 158.4,
+        "dbic_rp2bp": 97.1,
+        "min_bidir": 97.1,
+        "recovered": true
+      },
+      {
+        "source_id": 4689022505240770560,
+        "name": "PMMR 10",
+        "type": "SMC_YSG_Dimming",
+        "n_ep": 80,
+        "g_amp": 0.498,
+        "bp_amp": 0.697,
+        "rp_amp": 0.399,
+        "dbic_bp2rp": 60.4,
+        "dbic_rp2bp": 50.9,
+        "min_bidir": 50.9,
+        "recovered": true
+      },
+      {
+        "source_id": 4658103241826716416,
+        "name": "SP77 44-13",
+        "type": "LMC_RSG_SRc_Caveated",
+        "n_ep": 70,
+        "g_amp": 0.557,
+        "bp_amp": 0.669,
+        "rp_amp": 0.478,
+        "dbic_bp2rp": -48.5,
+        "dbic_rp2bp": -112.6,
+        "min_bidir": -112.6,
+        "recovered": false
+      }
+    ]
+  },
+  "real_sky_negative_controls": {
+    "source": "OGLE-IV/III OCVS LMC (LPV Miras/SRVs, EBs, Cepheids, RR Lyrae, Heartbeats, R CrB)",
+    "total": 72,
+    "false_positives": 0,
+    "max_min_bidir_dbic": 4.75,
+    "top_5_closest": [
+      {
+        "source_id": 4658169079448994560,
+        "ogle_coll": "ogle3_lmc_lpv",
+        "med_g": 10.970596313476562,
+        "g_amp": 0.2627542265483227,
+        "min_bidir_opt": 4.753292013807908
+      },
+      {
+        "source_id": 4658081148520225408,
+        "ogle_coll": "ogle3_lmc_lpv",
+        "med_g": 13.916194915771484,
+        "g_amp": 0.08449007937639214,
+        "min_bidir_opt": 1.5561210182942489
+      },
+      {
+        "source_id": 4658186362403950592,
+        "ogle_coll": "ogle3_lmc_rcb",
+        "med_g": 15.46024227142334,
+        "g_amp": -0.028332335589005764,
+        "min_bidir_opt": -1.6413031759213546
+      },
+      {
+        "source_id": 4658184163380875520,
+        "ogle_coll": "lmc_ecl",
+        "med_g": 13.832340240478516,
+        "g_amp": 0.01430601649803253,
+        "min_bidir_opt": -1.7495483785641284
+      },
+      {
+        "source_id": 4658243811908543232,
+        "ogle_coll": "lmc_t2cep",
+        "med_g": 15.069787979125977,
+        "g_amp": -0.05100428539057129,
+        "min_bidir_opt": -2.235979608209419
+      }
+    ]
+  },
+  "completeness_grid_n96": [
+    {
+      "amp_g": 0.2,
+      "dur_d": 70.0,
+      "recovered": 5,
+      "total": 8,
+      "completeness": 0.625
+    },
+    {
+      "amp_g": 0.2,
+      "dur_d": 160.0,
+      "recovered": 7,
+      "total": 8,
+      "completeness": 0.875
+    },
+    {
+      "amp_g": 0.2,
+      "dur_d": 320.0,
+      "recovered": 8,
+      "total": 8,
+      "completeness": 1.0
+    },
+    {
+      "amp_g": 0.35,
+      "dur_d": 70.0,
+      "recovered": 5,
+      "total": 8,
+      "completeness": 0.625
+    },
+    {
+      "amp_g": 0.35,
+      "dur_d": 160.0,
+      "recovered": 8,
+      "total": 8,
+      "completeness": 1.0
+    },
+    {
+      "amp_g": 0.35,
+      "dur_d": 320.0,
+      "recovered": 8,
+      "total": 8,
+      "completeness": 1.0
+    },
+    {
+      "amp_g": 0.6,
+      "dur_d": 70.0,
+      "recovered": 6,
+      "total": 8,
+      "completeness": 0.75
+    },
+    {
+      "amp_g": 0.6,
+      "dur_d": 160.0,
+      "recovered": 8,
+      "total": 8,
+      "completeness": 1.0
+    },
+    {
+      "amp_g": 0.6,
+      "dur_d": 320.0,
+      "recovered": 8,
+      "total": 8,
+      "completeness": 1.0
+    },
+    {
+      "amp_g": 1.0,
+      "dur_d": 70.0,
+      "recovered": 7,
+      "total": 8,
+      "completeness": 0.875
+    },
+    {
+      "amp_g": 1.0,
+      "dur_d": 160.0,
+      "recovered": 8,
+      "total": 8,
+      "completeness": 1.0
+    },
+    {
+      "amp_g": 1.0,
+      "dur_d": 320.0,
+      "recovered": 8,
+      "total": 8,
+      "completeness": 1.0
+    }
+  ],
+  "calibrated_rates_per_1e3_star_yr": {
+    "C_real": 0.7,
+    "C_syn_grid": 0.896,
+    "gaia_all_465_k3_realC": {
+      "k": 3,
+      "raw_star_yr": 2454.5,
+      "comp": 0.7,
+      "eff_star_yr": 1718.2,
+      "rate_1e3": 1.75,
+      "ci95_lo_1e3": 0.36,
+      "ci95_hi_1e3": 5.1
+    },
+    "gaia_all_465_k3_synC": {
+      "k": 3,
+      "raw_star_yr": 2454.5,
+      "comp": 0.896,
+      "eff_star_yr": 2198.8,
+      "rate_1e3": 1.36,
+      "ci95_lo_1e3": 0.28,
+      "ci95_hi_1e3": 3.99
+    },
+    "gaia_rsg_121_k2_realC": {
+      "k": 2,
+      "raw_star_yr": 639.7,
+      "comp": 0.7,
+      "eff_star_yr": 447.8,
+      "rate_1e3": 4.47,
+      "ci95_lo_1e3": 0.54,
+      "ci95_hi_1e3": 16.13
+    },
+    "gaia_rsg_121_k2_synC": {
+      "k": 2,
+      "raw_star_yr": 639.7,
+      "comp": 0.896,
+      "eff_star_yr": 573.0,
+      "rate_1e3": 3.49,
+      "ci95_lo_1e3": 0.42,
+      "ci95_hi_1e3": 12.61
+    },
+    "gaia_bsg_be_240_k1_realC": {
+      "k": 1,
+      "raw_star_yr": 1267.1,
+      "comp": 0.7,
+      "eff_star_yr": 887.0,
+      "rate_1e3": 1.13,
+      "ci95_lo_1e3": 0.03,
+      "ci95_hi_1e3": 6.28
+    },
+    "gaia_ysg_94_k0_realC": {
+      "k": 0,
+      "raw_star_yr": 495.8,
+      "comp": 0.7,
+      "eff_star_yr": 347.1,
+      "rate_1e3": 0.0,
+      "ci95_lo_1e3": 0.0,
+      "ci95_hi_1e3": 10.63
+    },
+    "gaia_wr_8_k0_realC": {
+      "k": 0,
+      "raw_star_yr": 41.3,
+      "comp": 0.7,
+      "eff_star_yr": 28.9,
+      "rate_1e3": 0.0,
+      "ci95_lo_1e3": 0.0,
+      "ci95_hi_1e3": 127.69
+    },
+    "neowise_10yr_n": 312,
+    "neowise_10yr_all_k2_realC": {
+      "k": 2,
+      "raw_star_yr": 3119.1,
+      "comp": 0.7,
+      "eff_star_yr": 2183.3,
+      "rate_1e3": 0.92,
+      "ci95_lo_1e3": 0.11,
+      "ci95_hi_1e3": 3.31
+    }
+  },
+  "modeling_audit_receipts": {
+    "SP77_39-21": {
+      "receipt_id": "modeling-audit-SP77_39-21",
+      "verdict": "pass",
+      "promotion_unlocked": true,
+      "vetoes": [],
+      "unconstraining_nulls": [
+        "SMASH_DR2_DECam_bright_RSG_saturation"
+      ]
+    },
+    "2MASS_J05202362-6933268": {
+      "receipt_id": "modeling-audit-2MASS_J05202362-6933268",
+      "verdict": "open_lead",
+      "promotion_unlocked": false,
+      "vetoes": [
+        "PARAMETER_BOUND_HIT",
+        "CONCEALMENT_FAILURE",
+        "CONCEALMENT_FAILURE"
+      ],
+      "unconstraining_nulls": [
+        "SMASH_DR2_DECam_bright_RSG_saturation"
+      ]
+    },
+    "Gaia22dyn": {
+      "receipt_id": "modeling-audit-Gaia22dyn",
+      "verdict": "open_lead",
+      "promotion_unlocked": false,
+      "vetoes": [
+        "CONCEALMENT_FAILURE",
+        "CONCEALMENT_FAILURE"
+      ],
+      "unconstraining_nulls": [
+        "SMASH_DR2_DECam_bright_RSG_saturation"
+      ]
+    },
+    "UCAC4_102-012036": {
+      "receipt_id": "modeling-audit-UCAC4_102-012036",
+      "verdict": "open_lead",
+      "promotion_unlocked": false,
+      "vetoes": [
+        "PARAMETER_BOUND_HIT",
+        "CONCEALMENT_FAILURE"
+      ],
+      "unconstraining_nulls": [
+        "SMASH_DR2_DECam_bright_RSG_saturation"
+      ]
+    }
+  },
+  "leakage_sentinel_max_abs_diff": 0.0
+}

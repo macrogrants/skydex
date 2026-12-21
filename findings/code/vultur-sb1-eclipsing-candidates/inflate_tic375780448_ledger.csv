@@ -1,0 +1,191 @@
+kind,label,value,note
+selftest,"z0.0_k0.19_u0.3,0.2",0.041539463261743334,numeric2d=0.041457 diff=8.22e-05
+selftest,"z0.44_k0.19_u0.3,0.2",0.040114698971403566,numeric2d=0.040031 diff=8.34e-05
+selftest,"z0.95_k0.19_u0.5,0.1",0.019103241080684116,numeric2d=0.019100 diff=3.56e-06
+selftest,"z1.05_k0.35_u0.2,0.3",0.040922893550617824,numeric2d=0.040925 diff=1.92e-06
+selftest,"z0.7_k0.5_u0.6,-0.1",0.2067862989766409,numeric2d=0.206803 diff=1.72e-05
+selftest,maxdiff,8.338435708148823e-05,PASS <2e-4
+input,sectors,11,"[17, 18, 24, 25, 52, 57, 77, 78, 84, 85, 86] SAP_FLUX QUALITY==0 local cache"
+sigma,17,0.0005821171645173758,n_oot=33 n_diff=28
+sigma,18,0.00043447522118242435,n_oot=36 n_diff=33
+sigma,24,0.0014352070553785281,n_oot=66 n_diff=62
+sigma,25,0.0010899946595392636,n_oot=21 n_diff=19
+sigma,52,0.0013080227762011835,n_oot=201 n_diff=197
+sigma,57,0.0016430357982472738,n_oot=565 n_diff=561
+sigma,77,0.001726485979227657,n_oot=387 n_diff=385
+sigma,78,0.0022554564454005505,n_oot=216 n_diff=214
+sigma,84,0.0014019684529446791,n_oot=388 n_diff=386
+sigma,85,0.0021069243380691795,n_oot=216 n_diff=214
+sigma,86,0.0018739830534028506,n_oot=384 n_diff=382
+input,prior_summary,19.987636443458705,"verdict=INCONCLUSIVE-CONTROL k=0.19041 b=0.6917 interval4=[19.57963901601793, 20.485168297489402] boundary_m3.0_R3.1={'aR': 18.956156164825515, 'dchi2': 24.496971246428934}"
+control_carried,wrongP,0.02288388224163061,actual_max_depth=0.000830 criterion<0.25 pass=True
+control_carried,phase025,0.015355553971821766,actual_max_depth=0.000557 criterion<0.25 pass=True
+control_carried,split_half,1.0,"A=[19.199,20.584] B=[19.867,20.885] overlap=True both_SMALL_m2.45=True"
+phase_availability,F1_phase0.62,2550,segments=10 attempt=0
+phase_availability,F1_final,2541,"phase=0.62 segments=10 secs=[18, 24, 25, 52, 57, 77, 78, 84, 85, 86]"
+phase_availability,F2_phase0.80,2484,segments=9 attempt=0
+phase_availability,F2_final,2483,"phase=0.8 segments=9 secs=[17, 18, 24, 25, 57, 78, 84, 85, 86]"
+phase_availability,F3_phase0.15,2191,segments=8 attempt=0
+phase_availability,F3_final,2191,"phase=0.15 segments=8 secs=[18, 24, 25, 52, 57, 77, 84, 85]"
+phase_availability,F4_phase0.62,2550,segments=10 attempt=0
+phase_availability,F4_final,2541,"phase=0.62 segments=10 secs=[18, 24, 25, 52, 57, 77, 78, 84, 85, 86]"
+control_fresh_phase,phase0.15,0.011002792709855446,n=2191 seg=8 k=0.3217 b=1.299 aR=5.00 actual_depth=0.000399 chi2=2163.7 flat=2179.0 pass=True
+control_fresh_phase,phase0.62,0.02076698213849342,n=2541 seg=10 k=0.0300 b=0.989 aR=33.96 actual_depth=0.000753 chi2=2892.6 flat=2905.5 pass=True
+control_fresh_phase,phase0.8,0.009775942383032697,n=2483 seg=9 k=0.3097 b=1.300 aR=40.00 actual_depth=0.000354 chi2=3096.5 flat=3099.1 pass=True
+input,phase025_dataset,991,segments=9
+canary,O1,11.86953295091408,inj=12.0 b_inj=0.4 bias=-1.09% k=0.1915 b=0.433 rescale=1.058 dchi2_at_inj=2.404 f_i=0.7753 interval4=None
+canary_repro,O1,0.0,rerun_rec=11.8695 stored_rec=11.8695 pass=True
+canary,O2,25.42618371642893,inj=25.0 b_inj=0.4 bias=+1.70% k=0.1909 b=0.384 rescale=1.066 dchi2_at_inj=3.173 f_i=0.8906 interval4=None
+canary_repro,O2,0.0,rerun_rec=25.4262 stored_rec=25.4262 pass=True
+canary_profile,F1_aR5.00,76655.01554111982,
+canary_profile,F1_aR5.95,59220.73556317832,
+canary_profile,F1_aR7.07,42121.82021688076,
+canary_profile,F1_aR8.41,26198.928865371578,
+canary_profile,F1_aR10.00,12822.249457668053,
+canary_profile,F1_aR11.89,3886.2454627555358,
+canary_profile,F1_aR14.14,1191.0565568158129,
+canary_profile,F1_aR14.64,879.0869552087296,
+canary_profile,F1_aR15.16,551.2732019545113,
+canary_profile,F1_aR15.69,251.918627180803,
+canary_profile,F1_aR16.25,82.775446831593,
+canary_profile,F1_aR16.82,16.579393040797324,
+canary_profile,F1_aR16.82,16.526031361642534,
+canary_profile,F1_aR17.41,1.915759832183666,
+canary_profile,F1_aR18.03,16.106785556181215,
+canary_profile,F1_aR18.66,64.94139570388005,
+canary_profile,F1_aR19.32,131.33968202767446,
+canary_profile,F1_aR20.00,185.77950120516377,
+canary_profile,F1_aR23.78,1050.9169375312702,
+canary_profile,F1_aR28.28,7715.845179578941,
+canary_profile,F1_aR33.64,22323.00859941608,
+canary_profile,F1_aR40.00,40809.077928455335,
+canary,F1,17.366248084306463,"inj=17.5 b_inj=0.69 bias=-0.76% k=0.1892 b=0.695 rescale=1.066 dchi2_at_inj=1.809 f_i=0.6725 interval4=[17.325142388288867, 17.499861630469347]"
+canary_profile,F2_aR5.00,80167.51883650217,
+canary_profile,F2_aR5.95,66450.96598057252,
+canary_profile,F2_aR7.07,52290.12829702311,
+canary_profile,F2_aR8.41,38063.03740330879,
+canary_profile,F2_aR10.00,24486.68563537525,
+canary_profile,F2_aR11.89,12710.198878564657,
+canary_profile,F2_aR14.14,4397.571940337993,
+canary_profile,F2_aR16.82,1281.1328898683407,
+canary_profile,F2_aR17.41,1053.9156764380655,
+canary_profile,F2_aR18.03,785.7660034356578,
+canary_profile,F2_aR18.66,500.7593499687454,
+canary_profile,F2_aR19.32,246.26775276371467,
+canary_profile,F2_aR20.00,98.65875494303157,
+canary_profile,F2_aR20.00,97.984746131628,
+canary_profile,F2_aR20.71,33.309412535501814,
+canary_profile,F2_aR21.44,1.9973309479676442,
+canary_profile,F2_aR22.19,9.297918059181791,
+canary_profile,F2_aR22.97,61.52981112797694,
+canary_profile,F2_aR23.78,128.18889568546237,
+canary_profile,F2_aR28.28,611.3714377040316,
+canary_profile,F2_aR33.64,4732.399648794219,
+canary_profile,F2_aR40.00,15111.097551130171,
+canary,F2,21.777481281448424,"inj=21.5 b_inj=0.69 bias=+1.29% k=0.1926 b=0.694 rescale=1.115 dchi2_at_inj=1.116 f_i=0.5283 interval4=[21.38800742267176, 21.640229632306706]"
+canary_profile,F3_aR5.00,116378.69516539574,
+canary_profile,F3_aR5.95,87960.42160511017,
+canary_profile,F3_aR7.07,59897.728388786316,
+canary_profile,F3_aR8.41,35083.36192369461,
+canary_profile,F3_aR10.00,16779.680039405823,
+canary_profile,F3_aR11.89,7127.117944717407,
+canary_profile,F3_aR14.14,2798.168122291565,
+canary_profile,F3_aR16.82,380.6295711994171,
+canary_profile,F3_aR17.41,191.81913375854492,
+canary_profile,F3_aR18.03,64.2977705001831,
+canary_profile,F3_aR18.66,6.28683876991272,
+canary_profile,F3_aR19.32,6.511890649795532,
+canary_profile,F3_aR20.00,50.0363347530365,
+canary_profile,F3_aR20.00,50.11671280860901,
+canary_profile,F3_aR20.71,145.31372928619385,
+canary_profile,F3_aR21.44,467.01363611221313,
+canary_profile,F3_aR22.19,1546.5493767261505,
+canary_profile,F3_aR22.97,3652.50732088089,
+canary_profile,F3_aR23.78,6798.676925897598,
+canary_profile,F3_aR28.28,36742.33135700226,
+canary_profile,F3_aR33.64,74687.84609436989,
+canary_profile,F3_aR40.00,107861.98649525642,
+canary,F3,18.987408867066414,"inj=19.0 b_inj=0.4 bias=-0.07% k=0.1906 b=0.410 rescale=1.000 dchi2_at_inj=0.013 f_i=0.0576 interval4=[None, None]"
+canary_profile,F4_aR5.00,21701.9697894524,
+canary_profile,F4_aR5.95,11457.972979765176,
+canary_profile,F4_aR7.07,3257.446709226505,
+canary_profile,F4_aR7.32,2368.416460507582,
+canary_profile,F4_aR7.58,1560.3798238449613,
+canary_profile,F4_aR7.85,935.3531149727396,
+canary_profile,F4_aR8.12,485.4564626223196,
+canary_profile,F4_aR8.41,195.05640476270875,
+canary_profile,F4_aR8.41,194.4672808824755,
+canary_profile,F4_aR8.71,47.0975607445745,
+canary_profile,F4_aR9.01,0.04036087496855436,
+canary_profile,F4_aR9.33,51.51835932609837,
+canary_profile,F4_aR9.66,170.67575029674083,
+canary_profile,F4_aR10.00,541.0403576781778,
+canary_profile,F4_aR11.89,22279.590193018823,
+canary_profile,F4_aR14.14,71475.79312131453,
+canary_profile,F4_aR16.82,116499.92526139972,
+canary_profile,F4_aR20.00,149380.76784706753,
+canary_profile,F4_aR23.78,173537.56782980828,
+canary_profile,F4_aR28.28,195179.61257967993,
+canary_profile,F4_aR33.64,212918.18121633233,
+canary_profile,F4_aR40.00,226962.68524652772,
+canary,F4,9.004196985937158,"inj=9.0 b_inj=0.4 bias=+0.05% k=0.1896 b=0.395 rescale=1.052 dchi2_at_inj=0.009 f_i=0.0471 interval4=[8.986260181304143, 9.036562316007792]"
+inflation,f_F1,0.6725370534525479,dchi2_at_inj=1.809
+inflation,f_F2,0.5282687947817101,dchi2_at_inj=1.116
+inflation,f_F3,0.05762080811584982,dchi2_at_inj=0.013
+inflation,f_F4,0.04714837797052283,dchi2_at_inj=0.009
+inflation,f_O1,0.775279927374329,dchi2_at_inj=2.404
+inflation,f_O2,0.8905985558857555,dchi2_at_inj=3.173
+inflation,f_adopted,1.0,"max over ['F1', 'F2', 'F3', 'F4', 'O1', 'O2'] and 1.0; source=O2; cap=2.00; boundary_threshold_f<sqrt(24.50/9)=1.650"
+real_profile_stored,aR5.000,20752.429723402496,dchi2_inflated=20752.430
+real_profile_stored,aR5.416,18903.164795478224,dchi2_inflated=18903.165
+real_profile_stored,aR5.867,17036.46744974397,dchi2_inflated=17036.467
+real_profile_stored,aR6.356,15164.131518051534,dchi2_inflated=15164.132
+real_profile_stored,aR6.885,13290.362330069085,dchi2_inflated=13290.362
+real_profile_stored,aR7.458,11428.99055966499,dchi2_inflated=11428.991
+real_profile_stored,aR8.079,9595.938482813177,dchi2_inflated=9595.938
+real_profile_stored,aR8.752,7824.070200972655,dchi2_inflated=7824.070
+real_profile_stored,aR9.481,6155.462442805493,dchi2_inflated=6155.462
+real_profile_stored,aR10.270,4621.994361259776,dchi2_inflated=4621.994
+real_profile_stored,aR11.125,3255.17301255065,dchi2_inflated=3255.173
+real_profile_stored,aR12.052,2109.170832890087,dchi2_inflated=2109.171
+real_profile_stored,aR13.055,1257.5095216797267,dchi2_inflated=1257.510
+real_profile_stored,aR14.142,759.2560671395604,dchi2_inflated=759.256
+real_profile_stored,aR15.320,572.4573847532093,dchi2_inflated=572.457
+real_profile_stored,aR16.595,336.065293838497,dchi2_inflated=336.065
+real_profile_stored,aR17.977,96.05165101116177,dchi2_inflated=96.052
+real_profile_stored,aR18.267,68.09868352397598,dchi2_inflated=68.099
+real_profile_stored,aR18.561,46.38096222623187,dchi2_inflated=46.381
+real_profile_stored,aR18.861,28.966174896078954,dchi2_inflated=28.966
+real_profile_stored,aR19.165,14.802786816596475,dchi2_inflated=14.803
+real_profile_stored,aR19.474,5.615432049804359,dchi2_inflated=5.615
+real_profile_stored,aR19.474,5.615306853006567,dchi2_inflated=5.615
+real_profile_stored,aR19.788,0.820557444470243,dchi2_inflated=0.821
+real_profile_stored,aR20.107,0.2986561883138897,dchi2_inflated=0.299
+real_profile_stored,aR20.431,3.133037213407966,dchi2_inflated=3.133
+real_profile_stored,aR20.761,8.41869580294161,dchi2_inflated=8.419
+real_profile_stored,aR21.095,17.233641159650222,dchi2_inflated=17.234
+real_profile_stored,aR22.852,83.05607261459872,dchi2_inflated=83.056
+real_profile_stored,aR24.755,142.60814948078465,dchi2_inflated=142.608
+real_profile_stored,aR26.816,299.1207516120016,dchi2_inflated=299.121
+real_profile_stored,aR29.048,729.7885464753782,dchi2_inflated=729.789
+real_profile_stored,aR31.467,1632.7121513499512,dchi2_inflated=1632.712
+real_profile_stored,aR34.087,3118.686706177329,dchi2_inflated=3118.687
+real_profile_stored,aR36.925,5206.827962025984,dchi2_inflated=5206.828
+real_profile_stored,aR40.000,7690.285530266896,dchi2_inflated=7690.286
+inflated_interval,dchi2_inflated<=4,19.579078483305686,aR_hi=20.484807666017126 threshold_rescaled=4.000
+boundary_inflated,m1.6_R3.1,562.2445183330616,aR_boundary=15.373 dchi2_rescaled=562.245
+boundary_inflated,m1.6_R4.2,2973.0806345917044,aR_boundary=11.347 dchi2_rescaled=2973.081
+boundary_inflated,m2.2_R3.1,247.1522450598123,aR_boundary=17.094 dchi2_rescaled=247.152
+boundary_inflated,m2.2_R4.2,1620.8279495408206,aR_boundary=12.617 dchi2_rescaled=1620.828
+boundary_inflated,m2.45_R3.1,139.48655547462755,aR_boundary=17.719 dchi2_rescaled=139.487
+boundary_inflated,m2.45_R4.2,1246.5569751054295,aR_boundary=13.078 dchi2_rescaled=1246.557
+boundary_inflated,m3.0_R3.1,24.496971246428934,aR_boundary=18.956 dchi2_rescaled=24.497
+boundary_inflated,m3.0_R4.2,825.9923319583468,aR_boundary=13.991 dchi2_rescaled=825.992
+r1_interval_inflated,mtot1.6,2.326374651074678,R1_hi=2.4339928626873997
+r1_interval_inflated,mtot1.9,2.4635281532087174,R1_hi=2.5774910929198422
+r1_interval_inflated,mtot2.2,2.5869054535976113,R1_hi=2.7065758336022956
+r1_interval_inflated,mtot2.45,2.681400530059875,R1_hi=2.805442257186305
+r1_interval_inflated,mtot2.7,2.769667176291073,R1_hi=2.897792123034801
+r1_interval_inflated,mtot3.0,2.8686666269483525,R1_hi=3.0013712933969257
+verdict,SMALL-SUPPORTED,1.0,"boundary_dchi2_inflated=24.497 interval_inflated=[19.579078483305686,20.484807666017126] boundary_aR=18.956 reasons=all gates pass"
+output,figure.png,1,

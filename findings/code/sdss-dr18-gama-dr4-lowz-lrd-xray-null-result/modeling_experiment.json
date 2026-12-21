@@ -1,0 +1,151 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "spec_7821-57279-139",
+        "survey": "SDSS_DR18",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "xmm_obsid_0722540201_teff_v2_13p4ks",
+        "survey": "XMM-Newton EPIC (ObsID 0722540201, T_eff,V2=13.4 ks)",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 0.6116,
+      "label": "UV-opt (spec + FUV..z) -> MIR-Xray-LC (W1..W3 + X-ray + NEOWISE)",
+      "rivals": {
+        "M0": 1.06,
+        "M1": 0.9474,
+        "M2": 1.323,
+        "M4": 1.381
+      }
+    },
+    "lower_is_better": true,
+    "metric": "heldout_rms_sigma",
+    "physical_signature": {
+      "min_required": 5.0,
+      "name": "broad_ha_wing_snr",
+      "value": 16.69
+    },
+    "reverse": {
+      "hypothesis_score": 1.0294,
+      "label": "MIR-Xray-LC (W1..W3 + X-ray + NEOWISE + >6800A) -> UV-opt (FUV..r + Balmer + Ha wing)",
+      "rivals": {
+        "M0": 2.217,
+        "M1": 6.4057,
+        "M2": 1.5989,
+        "M4": 1.0506
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "lowz_lrd_blind_n24",
+    "frozen_before_unblinding": true,
+    "negative_false_positives": 0,
+    "negative_total": 12,
+    "positive_total": 12,
+    "positive_wins": 10,
+    "predictions_sha256": "b99e355667d8de8015f7858ba6f93f825617df01936e985fc1ce0857fe100758",
+    "roc_auc": 1.0
+  },
+  "candidate_id": "SDSS_J024529.43_012249.8",
+  "detectability": {
+    "injections_recovered": 22,
+    "injections_total": 25,
+    "null_channels": [
+      {
+        "channel": "XMM-Newton EPIC ObsID 0722540201 (T_eff,V2=13.4 ks, F_2-10<6.14e-15)",
+        "delta_log_lx_dex": -0.285,
+        "detected": false,
+        "separation_sigma": 0.71
+      }
+    ]
+  },
+  "domain": "extragalactic_agn_lowz_lrd",
+  "experiment_sha256": "07b1538a6be8968249c7569e37e0b4ef850304d14c6227ba79acdc5184ca078f",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "broad_ha_blue_wing",
+      "mask_label": "blue_ha_wing_tight_25A",
+      "mask_radius_arcsec": 0.25,
+      "position_miss_arcsec": 0.162,
+      "predicted_to_observed_flux_ratio": 0.87,
+      "psf_fwhm_arcsec": 1.0
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "broad_ha_blue_wing",
+      "mask_label": "blue_ha_wing_wide_45A",
+      "mask_radius_arcsec": 0.45,
+      "position_miss_arcsec": 0.162,
+      "predicted_to_observed_flux_ratio": 1.14,
+      "psf_fwhm_arcsec": 1.0
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 2,
+    "max_abs_prediction_delta": 0.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "five_model_joint_spec_vsed_xray_lc_v1",
+  "perturbations": [
+    {
+      "bound_detail": "beta_uv=-4.20",
+      "bound_hit": true,
+      "hypothesis_wins": true,
+      "name": "alt_continuum_feii_windows"
+    },
+    {
+      "bound_detail": "beta_uv=-3.80",
+      "bound_hit": true,
+      "hypothesis_wins": true,
+      "name": "bounds_tight"
+    },
+    {
+      "bound_detail": null,
+      "bound_hit": false,
+      "hypothesis_wins": true,
+      "name": "bounds_wide"
+    },
+    {
+      "bound_detail": "beta_uv=-4.20",
+      "bound_hit": true,
+      "hypothesis_wins": true,
+      "name": "lorentzian_blr_profile"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "sdss_starburst_blueqso_redagn_transient_impostors",
+    "negative_total": 16,
+    "positive_name": "published_real_lowz_lrds_lin2025_juodzbalis_sdss",
+    "positive_total": 8,
+    "positive_wins": 5,
+    "rank_fraction": 0.8984
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797708968.2424192,
+  "target_metadata": {
+    "chandra_acis_s_ks_needed": "18-30",
+    "dbic_min": 43.79,
+    "dec": 1.3805061,
+    "delta_log_lx": -0.285,
+    "fwhm_ha_broad_kms": 2800.3,
+    "log_mbh_msun": 7.532,
+    "ls_shape_r": 0.0,
+    "ls_type": "PSF",
+    "name": "SDSS J024529.43+012249.8",
+    "ra": 41.372612,
+    "survey": "SDSS_DR18",
+    "xmm_obsid": "0722540201",
+    "xmm_teff_v2_ks": 13.36,
+    "z": 0.3811539
+  }
+}

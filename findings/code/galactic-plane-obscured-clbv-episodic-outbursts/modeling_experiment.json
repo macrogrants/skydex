@@ -1,0 +1,202 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "neowise_r_266_unique_frames_21_visits",
+        "instrument": "NEOWISE-R",
+        "n_duplicates_removed": 0,
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "allwise_2010_quiescent_anchor",
+        "instrument": "WISE_AllWISE",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "glimpse_2004_irac_anchor",
+        "instrument": "Spitzer_GLIMPSE",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "twomass_1999_jhk_anchor",
+        "instrument": "2MASS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "ukidss_gps_neighbor_contrast",
+        "instrument": "UKIDSS_GPS",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_obmt_2227p8_2242p6_checked",
+        "instrument": "Gaia_DR4",
+        "obmt_affected_epochs": 0,
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 0.0,
+      "label": "NEOWISE W1 -> W2 (frozen shape & epoch)",
+      "rivals": {
+        "M0_frozen_periodic": 52.01,
+        "M4_constant_null": 214.34,
+        "M4_linear_trend": 54.03
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_crossband_bic_above_m3",
+    "physical_signature": {
+      "detail": "W1->W2 test/train ratio = 1.063 (RMSE gain 3.53x), W2->W1 test/train ratio = 0.940 (RMSE gain 3.49x).",
+      "min_required": 0.5,
+      "name": "min_crossband_same_sign_amplitude_ratio",
+      "value": 0.94
+    },
+    "reverse": {
+      "hypothesis_score": 0.0,
+      "label": "NEOWISE W2 -> W1 (frozen shape & epoch)",
+      "rivals": {
+        "M0_frozen_periodic": 50.57,
+        "M4_constant_null": 209.07,
+        "M4_linear_trend": 50.74
+      }
+    },
+    "same_band_checkerboard_note": "On same-band alternating-visit checkerboard splits, M2 DRW GP outperforms M3 in NLPD (-0.745 vs -0.134 for W1->W2; -0.738 vs -0.071 for W2->W1) because a local GP interpolates 6-month cadence gaps within the same band; true cross-band W1<->W2 shape transfer wins decisively (+52.01 / +50.57 dBIC)."
+  },
+  "blind_challenge": {
+    "challenge_id": "galactic_plane_vvv_neowise_blind_v1",
+    "frozen_before_unblinding": true,
+    "generator": "independent_quiet_rsg_host_injector_v1",
+    "negative_false_positives": 0,
+    "negative_total": 15,
+    "positive_total": 15,
+    "positive_wins": 13,
+    "predictions_sha256": "0c869457d9a73e0ef55fa4e2ea5450db892aaef33183605c0ae489d5729f7cc4",
+    "roc_auc": 0.995556
+  },
+  "candidate_id": "GKM2010_MN81",
+  "detectability": {
+    "injections_recovered": 13,
+    "injections_total": 15,
+    "null_channels": [
+      {
+        "channel": "Track_A_GC_VVV_NEOWISE_235700_star_yr",
+        "detected": false,
+        "separation_sigma": 12.0,
+        "summary": "0 vetted massive-star ejections over 235,700 star-yr (23,570 GC stars x 10 yr); 95% upper limit < 1.47e-5 / star-yr (C_blind=0.867) or < 4.24e-5 / star-yr (C_real=0.30)."
+      },
+      {
+        "channel": "Track_B_Optical_Gaia_ASASSN_9900_star_yr",
+        "detected": false,
+        "separation_sigma": 3.0,
+        "summary": "0 vetted optical Great Dimmings over 9,900 star-yr; 95% upper limit < 3.49e-4 / star-yr (C_blind=0.867) or < 1.01e-3 / star-yr (C_real=0.30)."
+      }
+    ]
+  },
+  "domain": "massive_star_episodic_mass_ejections",
+  "experiment_sha256": "29ae6340cce444d34876508ee834e6a640ef64989ce97e5506872d479e3977df",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "detail": "1 masked W2 peak visit; M3 norm RMSE 5.68 vs best rival M1 7.45 (cadence = 182.6 d).",
+      "feature": "W2_2015_peak_concealed",
+      "mask_radius_arcsec": 120.0,
+      "mask_unit": "days_half_width",
+      "position_miss_arcsec": 177.68,
+      "predicted_to_observed_flux_ratio": 0.909,
+      "psf_fwhm_arcsec": 182.6
+    },
+    {
+      "beats_paired_rival": false,
+      "detail": "3 masked W2 peak visits; amplitude ratio 1.295 (no mask collapse), but M0 norm RMSE 5.64 edges M3 8.11 on the 3 masked points. Co-lead MN90 passes both 120 d and 260 d widths.",
+      "feature": "W2_2015_peak_concealed",
+      "mask_radius_arcsec": 260.0,
+      "mask_unit": "days_half_width",
+      "position_miss_arcsec": 0.02,
+      "predicted_to_observed_flux_ratio": 1.295,
+      "psf_fwhm_arcsec": 182.6
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 4,
+    "max_abs_prediction_delta": 0.0,
+    "method": "sentinel_corruption_held_out_band_pm999",
+    "tolerance": 1e-09
+  },
+  "model_family": "five_model_multiband_episodic_vs_periodic_drw_step_neowise",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 26.36,
+      "hypothesis_wins": true,
+      "name": "alternate_baseline_and_quality_mask"
+    },
+    {
+      "bound_detail": "tau_d_max(600.0)",
+      "bound_hit": true,
+      "delta_metric": 26.62,
+      "hypothesis_wins": true,
+      "name": "tighter_parameter_bounds"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 26.63,
+      "hypothesis_wins": true,
+      "name": "wider_parameter_bounds"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 0.797,
+      "hypothesis_wins": true,
+      "name": "rchi2_lt_3_unsaturated_subset"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 0.9149,
+      "hypothesis_wins": true,
+      "name": "even_vs_odd_orbit_parity"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 3,
+    "negative_name": "unsaturated_real_sky_impostors_with_sed_luminosity_vetting",
+    "negative_total": 17,
+    "notes": "Zero Miras/AGBs pass (0/5); R CrB (2/4 LC-only -> 0/4 with host/SED vetting) and eruptive/dipping YSOs (3/5 LC-only -> 2/5 with automated luminosity cut) are physically degenerate in light-curve shape alone, demonstrating why host massive-star/MIPSGAL-shell vetting is mandatory alongside M3.",
+    "positive_name": "unsaturated_known_massive_star_ejections",
+    "positive_total": 10,
+    "positive_wins": 3,
+    "pure_lc_negative_false_positives": 6,
+    "rank_fraction": 0.5882
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797706495.8212614,
+  "target_metadata": {
+    "allwise": "WISEA J183343.47-082335.4",
+    "co_lead_and_open_leads": [
+      "[GKM2010] MN90",
+      "[GKM2010] MN39",
+      "[GKM2010] MN47"
+    ],
+    "dec_deg": -8.393139,
+    "full_lc_best_rival": "M4",
+    "full_lc_bics": {
+      "M0": -26.8,
+      "M1": -30.86,
+      "M2": -12.88,
+      "M3": -57.78,
+      "M4": -31.15
+    },
+    "full_lc_delta_bic_m3_vs_best_rival": 26.63,
+    "host_classification": "Beq (LBV?) emission-line star (Flagey+2014) inside 25\" MIPSGAL shell MGE 023.4499+00.0820",
+    "name": "[GKM2010] MN81",
+    "ra_deg": 278.431125,
+    "twomass": "2MASS J18334346-0823353"
+  }
+}

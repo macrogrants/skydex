@@ -1,0 +1,186 @@
+{
+  "candidate": {
+    "candidate_id": "tess-cycle78-228gal-kilonova-search",
+    "node_id": null,
+    "post_id": null
+  },
+  "checks": {
+    "archive_deduplication": {
+      "excluded_duplicates": [
+        "prior_skydex_tess_1230_le60_overlap_excluded",
+        "prior_southern_tess_200s_158gal_overlap_excluded",
+        "prior_northern_tess_ztf_49gal_overlap_excluded",
+        "prior_tess_41gal_overlap_excluded",
+        "prior_skydex_cvz_and_registry_overlap_excluded"
+      ],
+      "total_exposures": 6,
+      "unexcluded_duplicates": []
+    },
+    "bidirectional_transfer": {
+      "forward": {
+        "best_rival": "M1_asteroid_crossing",
+        "best_rival_score": 940.343,
+        "hypothesis_score": 733.838,
+        "label": "View_A_Odd_200s_Cadences -> View_B_Even_200s_Cadences",
+        "margin": 206.505,
+        "rival_count": 4,
+        "wins": true
+      },
+      "lower_is_better": true,
+      "metric": "held_out_odd_even_joint_nll",
+      "physical_signature": {
+        "min_required": 10.0,
+        "name": "min_bidirectional_heldout_nll_margin_M3_vs_best_rival",
+        "value": 151.021
+      },
+      "reverse": {
+        "best_rival": "M1_asteroid_crossing",
+        "best_rival_score": 718.515,
+        "hypothesis_score": 567.494,
+        "label": "View_B_Even_200s_Cadences -> View_A_Odd_200s_Cadences",
+        "margin": 151.02099999999996,
+        "rival_count": 4,
+        "wins": true
+      }
+    },
+    "detectability": {
+      "injections_recovered": 180,
+      "injections_total": 2160,
+      "null_channels": [
+        {
+          "channel": "cycle78_core_15_50mpc_fiducial_at2017gfo",
+          "detected": false,
+          "separation_sigma": 5.0,
+          "summary": "0 vetted kilonovae across 272 Cycle 7-8 galaxy-sectors (75.35 raw MWEG-yr); 15-50 Mpc core supplies 84.1% of V_eff; end-to-end M3 R_90 < 12.04e6 Gpc^-3 yr^-1 (R_95 < 15.66e6 Gpc^-3 yr^-1).",
+          "v_eff_fraction": 0.8411
+        },
+        {
+          "channel": "cycle78_outer_50_120mpc_fiducial_at2017gfo",
+          "detected": false,
+          "separation_sigma": 0.8,
+          "summary": "Unconstraining outer distance shell (50-120 Mpc): contributes only 15.9% of V_eff at survey median 4-hr depth 16.47 mag.",
+          "v_eff_fraction": 0.1589
+        }
+      ],
+      "unconstraining_nulls": [
+        "cycle78_outer_50_120mpc_fiducial_at2017gfo"
+      ]
+    },
+    "feature_concealment": [
+      {
+        "M0_rmse": 34.384,
+        "M3_nll_margin_vs_best_rival": 1043.4,
+        "M3_rmse": 3.924,
+        "beats_paired_rival": true,
+        "feature": "BLIND_013_fiducial_at2017gfo_postpeak_fade_22mpc",
+        "mask_name": "mask_narrow_0p3_1p5d",
+        "mask_radius_arcsec": 1.2,
+        "mask_window_days": [
+          0.3,
+          1.5
+        ],
+        "n_concealed_bins": 31,
+        "obs_mean_flux_es": 44.514,
+        "position_miss_arcsec": 0.1105,
+        "pred_mean_flux_es": 42.47,
+        "predicted_to_observed_flux_ratio": 0.9541,
+        "psf_fwhm_arcsec": 1.0
+      },
+      {
+        "M0_rmse": 35.833,
+        "M3_nll_margin_vs_best_rival": 798.6,
+        "M3_rmse": 3.84,
+        "beats_paired_rival": true,
+        "feature": "BLIND_013_fiducial_at2017gfo_postpeak_fade_22mpc",
+        "mask_name": "mask_wide_0p2_2p0d",
+        "mask_radius_arcsec": 1.8,
+        "mask_window_days": [
+          0.2,
+          2.0
+        ],
+        "n_concealed_bins": 41,
+        "obs_mean_flux_es": 42.733,
+        "position_miss_arcsec": 0.095,
+        "pred_mean_flux_es": 41.132,
+        "predicted_to_observed_flux_ratio": 0.9625,
+        "psf_fwhm_arcsec": 1.0
+      }
+    ],
+    "leakage_check": {
+      "breakdown": {
+        "blind_challenge": 4,
+        "live_triggers": 17,
+        "real_controls": 6
+      },
+      "folds_checked": 27,
+      "max_abs_prediction_delta": 0.0,
+      "method": "corrupt_all_hidden_odd_even_cadences_with_1e9_sentinel_before_pca_and_5model_fit",
+      "tolerance": 1e-09
+    },
+    "perturbations": {
+      "bound_hits": [],
+      "reversed": [],
+      "total": 9
+    },
+    "real_controls": {
+      "evaluated": true,
+      "negative_false_positives": 0,
+      "negative_total": 25,
+      "positive_total": 16,
+      "positive_wins": 5,
+      "rank_fraction": 0.875,
+      "real_fpr": 0.0,
+      "real_tpr": 0.3125,
+      "separation": 0.3125
+    },
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_roc_auc": 0.96301,
+      "blind_tpr": 0.39285714285714285,
+      "evaluated": true,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.3125,
+      "tpr_gap": 0.08035714285714285
+    }
+  },
+  "denominator": 1,
+  "generated_at": 1797708188.398752,
+  "id": "modeling-audit-tess-cycle78-228gal-kilonova-search",
+  "notes": [
+    "Non-detection in cycle78_outer_50_120mpc_fiducial_at2017gfo is unconstraining (0.80 sigma < 2.0 sigma)"
+  ],
+  "outcomes": {
+    "failed": 0,
+    "passed": 1,
+    "vetoed": 0
+  },
+  "refresh_s": null,
+  "review": {
+    "complete": 1
+  },
+  "roots": [
+    "findings/code/tess-cycle78-228gal-kilonova-search"
+  ],
+  "run": {
+    "run_id": "modeling-audit-tess-cycle78-228gal-kilonova-search",
+    "status": "finished",
+    "verdict": "pass"
+  },
+  "schema": "campaign-progress/v1",
+  "source": {
+    "domain": "time_domain_kilonova_transients",
+    "experiment": "findings/code/tess-cycle78-228gal-kilonova-search/modeling_experiment.json",
+    "experiment_sha256": "1125a1c1133a3513708e91ad7a09fc6edb5417f7ca16387a5659b391ca6ebfd2",
+    "model_family": "five_model_continuous_multistart_M0_M4_bidirectional_transfer",
+    "referee": "modeling-audit"
+  },
+  "states": {
+    "terminal": 1
+  },
+  "title": "Modeling Audit \u00b7 tess-cycle78-228gal-kilonova-search",
+  "usage": {
+    "main": {}
+  },
+  "vetoes": []
+}

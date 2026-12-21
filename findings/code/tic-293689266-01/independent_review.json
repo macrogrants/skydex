@@ -1,0 +1,847 @@
+{
+ "tic": 293689266,
+ "date": "2026-12-19",
+ "verdict": "survives with caveats",
+ "cause": null,
+ "claim_tested": "planet candidate, not validated: a 29.2856 d transit on one star of the 3.3 arcsec M-dwarf pair TIC 293689266 / 293689267",
+ "p_false_alarm": [
+  0.001,
+  0.0001,
+  0.005
+ ],
+ "p_astro_fp": [
+  0.449,
+  0.32,
+  0.6
+ ],
+ "p_planet": [
+  0.55,
+  0.4,
+  0.68
+ ],
+ "p_astro_fp_split": {
+  "planet_on_the_companion_B_TIC_293689267": [
+   0.445,
+   0.31,
+   0.59
+  ],
+  "planet_or_eclipse_on_an_unseen_bound_companion": [
+   0.001,
+   0.0,
+   0.005
+  ],
+  "bound_companion_eclipsing_binary": [
+   0.0005,
+   0.0,
+   0.002
+  ],
+  "background_eclipsing_binary": [
+   0.0003,
+   0.0,
+   0.002
+  ],
+  "eclipsing_star_or_brown_dwarf_on_A_or_B": [
+   0.002,
+   0.0,
+   0.005
+  ]
+ },
+ "p_planet_on_A_or_B": [
+  0.995,
+  0.98,
+  0.999
+ ],
+ "p_note": "p_planet is a planet transiting the target star A (TIC 293689266). A planet on the companion B is counted under p_astro_fp, as the brief asks; the draft's claim is 'planet on A or B', whose probability is p_planet_on_A_or_B. Each entry is [best, low, high].",
+ "numbers": {
+  "period_d": {
+   "ours": 29.285572,
+   "yours": 29.285571465165248,
+   "err": 5.367997395798531e-05,
+   "agree": true,
+   "draft_line": 41,
+   "note": "mine: trapezoid fit, PDCSAP; SAP gives 29.285564 +- 0.000044; limb-darkened fit 29.285572 +- 0.000078",
+   "unit": "d"
+  },
+  "t0_btjd": {
+   "ours": 3686.41904,
+   "yours": 3686.419735536767,
+   "err": 0.0015439898194517423,
+   "agree": true,
+   "draft_line": 42,
+   "note": "mine: trapezoid fit, PDCSAP; SAP 3686.41905 +- 0.00125; limb-darkened fit 3686.41920 +- 0.00266",
+   "unit": "BTJD"
+  },
+  "t14_h": {
+   "ours": 2.17,
+   "yours": 2.1616040899559334,
+   "err": 0.10683051779142261,
+   "agree": true,
+   "draft_line": 44,
+   "note": "mine: PDCSAP, density prior of A. Without a density prior 2.02 +- 0.15 (PDCSAP) and 1.97 +- 0.12 (SAP); trapezoid 2.17 +- 0.13 (PDCSAP), 1.93 +- 0.11 (SAP)",
+   "unit": "h"
+  },
+  "ttv_rms_min": {
+   "ours": 4.2,
+   "yours": 3.5225222873595845,
+   "err": 4.499999999934516,
+   "agree": true,
+   "draft_line": 335,
+   "note": "mine: PDCSAP, chi2 5.7 for 6; SAP rms 5.3 min against 3.0 min errors, chi2 23.8 for 6 (SAP timing errors too small)",
+   "unit": "min"
+  },
+  "depth_spoc_sap_ppm": {
+   "ours": 501,
+   "yours": 502.0911798686939,
+   "err": 43.26081416772716,
+   "agree": true,
+   "draft_line": 44,
+   "note": "7 of 7 transits positive",
+   "unit": "ppm"
+  },
+  "depth_spoc_pdcsap_ppm": {
+   "ours": 910,
+   "yours": 945.6009465626881,
+   "err": 79.23740168676103,
+   "agree": true,
+   "draft_line": 45,
+   "note": "7 of 7 positive",
+   "unit": "ppm"
+  },
+  "depth_tess_spoc_sap_ppm": {
+   "ours": 437,
+   "yours": 460.9365213094849,
+   "err": 59.35701889531397,
+   "agree": true,
+   "draft_line": 335,
+   "note": "3 of 3 positive",
+   "unit": "ppm"
+  },
+  "depth_tess_spoc_pdcsap_ppm": {
+   "ours": 797,
+   "yours": 890.6280737010599,
+   "err": 99.12912473904005,
+   "agree": true,
+   "draft_line": 335,
+   "note": "3 of 3 positive",
+   "unit": "ppm"
+  },
+  "depth_qlp_sap_ppm": {
+   "ours": 580,
+   "yours": 598.8640775161062,
+   "err": 58.886965615131636,
+   "agree": true,
+   "draft_line": 335,
+   "note": "5 of 5 positive",
+   "unit": "ppm"
+  },
+  "depth_chi2_7_transits": {
+   "ours": 6.4,
+   "yours": 3.2372068074780667,
+   "err": null,
+   "agree": true,
+   "draft_line": 335,
+   "note": "mine: PDCSAP 3.2, SAP 3.0, both for 6 degrees of freedom"
+  },
+  "odd_depth_pdcsap_ppm": {
+   "ours": 1033,
+   "yours": 931.6147018528583,
+   "err": 81.05271270372171,
+   "agree": true,
+   "draft_line": 60,
+   "note": "the draft's odd and even depths are both above its own combined 910 ppm (another depth definition)",
+   "unit": "ppm"
+  },
+  "even_depth_pdcsap_ppm": {
+   "ours": 999,
+   "yours": 963.9984526270989,
+   "err": 92.96007611597724,
+   "agree": true,
+   "draft_line": 60,
+   "note": "odd minus even: mine 0.26 sigma, draft 0.3 sigma",
+   "unit": "ppm"
+  },
+  "snr_calibrated": {
+   "ours": 10.6,
+   "yours": 11.962574598315056,
+   "err": null,
+   "agree": true,
+   "draft_line": 45,
+   "note": "mine: PDCSAP, z_white 15.48 over null sd 1.294 from 53677 nulls (largest null 5.25); SAP 11.79. The draft: 17.1 over 703 nulls, largest 5.0"
+  },
+  "recovery_in_held_out_data_z": {
+   "ours": null,
+   "yours": 6.076298635454726,
+   "err": null,
+   "agree": true,
+   "draft_line": 336,
+   "note": "the draft has no such test (it says all TESS data were in the search, which is right). Mine: ephemeris from sectors 6-61 only, tested on sectors 87-98: 0 of 49311 nulls reach the real value; the reverse split gives z 3.72 (5 of 80461)"
+  },
+  "ffi_recovery_z_qlp": {
+   "ours": 8.9,
+   "yours": 10.169722132230595,
+   "err": null,
+   "agree": true,
+   "draft_line": 335,
+   "note": "QLP raw SAP, 5 transits; TESS-SPOC SAP z 7.8 (3 transits); TARS z 5.0 (5 transits). Same photons as the 2-min data, so not independent"
+  },
+  "rp_on_A_rearth": {
+   "ours": 2.05,
+   "yours": 1.9601868567225815,
+   "err": 0.15230898172750326,
+   "agree": true,
+   "draft_line": 47,
+   "note": "mine: PDCSAP fit, star radius 0.606 +- 0.029. With the draft's star radius (0.629) my fit gives 2.05 +- 0.12 (PDCSAP) and 1.98 +- 0.12 (SAP), so the draft's number is reproduced; with the deblended radius 0.583 it is 1.87 +- 0.13",
+   "unit": "R_earth"
+  },
+  "b_on_A": {
+   "ours": 0.89,
+   "yours": 0.8868298688403693,
+   "err": 0.019232468069787068,
+   "agree": true,
+   "draft_line": 48
+  },
+  "rp_on_B_rearth": {
+   "ours": 2.49,
+   "yours": 2.4227308944567136,
+   "err": 0.19003981461830294,
+   "agree": true,
+   "draft_line": 50,
+   "note": "mine: PDCSAP fit, star radius 0.413 +- 0.023. With a 0.43 R_sun star my fit gives 2.52 +- 0.14 (PDCSAP) and 2.44 +- 0.13 (SAP)",
+   "unit": "R_earth"
+  },
+  "b_on_B": {
+   "ours": 0.79,
+   "yours": 0.802060988995991,
+   "err": 0.03651282584301602,
+   "agree": true,
+   "draft_line": 51
+  },
+  "dchi2_B_minus_A": {
+   "ours": 0.07,
+   "yours": 0.0710448144673137,
+   "err": null,
+   "agree": true,
+   "draft_line": 51,
+   "note": "PDCSAP; SAP gives 0.12"
+  },
+  "free_density_gcc": {
+   "ours": 16.1,
+   "yours": 17.7819522222387,
+   "err": 14.137928605028321,
+   "agree": true,
+   "draft_line": 362,
+   "note": "PDCSAP +14.6/-13.7; SAP 22.0 +13.3/-16.6. Densities of the stars: A 3.5, B 7.4 g/cc",
+   "unit": "g/cc"
+  },
+  "model_depth_on_A_ppm": {
+   "ours": 787,
+   "yours": 770.0562202435647,
+   "err": 71.66890681482016,
+   "agree": true,
+   "draft_line": 349,
+   "note": "PDCSAP; SAP 710 +- 64",
+   "unit": "ppm"
+  },
+  "model_depth_on_B_ppm": {
+   "ours": 2926,
+   "yours": 2819.347142644923,
+   "err": 239.93398138990847,
+   "agree": true,
+   "draft_line": 349,
+   "note": "PDCSAP; SAP 2613 +- 237",
+   "unit": "ppm"
+  },
+  "flux_share_A": {
+   "ours": 0.764,
+   "yours": 0.7625558847664383,
+   "err": 0.004453352053454096,
+   "agree": true,
+   "draft_line": 356,
+   "note": "my own PRF scene with Gaia-based magnitudes; other routes to the B/A ratio give 0.775 (speckle I) and 0.758 (Gaia RP)"
+  },
+  "flux_share_B": {
+   "ours": 0.208,
+   "yours": 0.20724384835846368,
+   "err": 0.001367975508656527,
+   "agree": true,
+   "draft_line": 356,
+   "note": "other routes: 0.195 (speckle I), 0.212 (Gaia RP); the TIC magnitudes would give 0.382"
+  },
+  "pdcsap_overcorrection_factor": {
+   "ours": 1.3,
+   "yours": 1.2873846866477832,
+   "err": null,
+   "agree": true,
+   "draft_line": 331,
+   "note": "flux share of A over CROWDSAP 0.5925; the TIC flux ratio reproduces CROWDSAP (0.588)"
+  },
+  "star_A_radius_rsun": {
+   "ours": 0.629,
+   "yours": 0.6060624624513111,
+   "err": 0.029000184495342793,
+   "agree": true,
+   "draft_line": 355,
+   "note": "total-light photometry gives 0.583 +- 0.019 (the 2MASS K of A holds 94 per cent of the pair's light); the Gaia resolved-pair acceleration wants a mass sum of at least 1.050 +- 0.055, the deblended photometric sum is 0.97, the draft's 1.04",
+   "unit": "R_sun"
+  },
+  "star_B_radius_rsun": {
+   "ours": 0.425,
+   "yours": 0.41281723876376963,
+   "err": 0.023483407525112125,
+   "agree": true,
+   "draft_line": 355,
+   "note": "total-light photometry gives 0.401 +- 0.020",
+   "unit": "R_sun"
+  },
+  "teq_on_A_K": {
+   "ours": 369,
+   "yours": 365.9520705890729,
+   "err": 4.602960406578688,
+   "agree": true,
+   "draft_line": 48,
+   "note": "insolation 2.98 (draft 3.1); albedo 0, 3850 K assumed",
+   "unit": "K"
+  },
+  "teq_on_B_K": {
+   "ours": 286,
+   "yours": 287.873447297653,
+   "err": null,
+   "agree": true,
+   "draft_line": 51,
+   "note": "insolation 1.14 (draft 1.1); albedo 0, 3450 K assumed",
+   "unit": "K"
+  },
+  "mass_limit_A_mjup": {
+   "ours": 4.2,
+   "yours": 4.2265724168259355,
+   "err": null,
+   "agree": true,
+   "draft_line": 53,
+   "note": "K = 0.019 +- 0.122 km/s. Free phase: 6.5 (P), 5.5 (2P); eccentric worst case 7.3",
+   "unit": "M_Jup"
+  },
+  "mass_limit_B_mjup": {
+   "ours": 8.5,
+   "yours": 7.166658584895142,
+   "err": null,
+   "agree": true,
+   "draft_line": 53,
+   "note": "K = -0.15 +- 0.28 km/s; mine is max(K,0)+3 sigma, the draft's is |K|+3 sigma (8.5 with my K). Free phase: 10.5 (P), 13.8 (2P); eccentric worst case 11.5",
+   "unit": "M_Jup"
+  },
+  "mass_limit_B_free_phase_mjup": {
+   "ours": 16,
+   "yours": 13.809955650174166,
+   "err": null,
+   "agree": true,
+   "draft_line": 339,
+   "note": "draft: < 16 at P or 2P",
+   "unit": "M_Jup"
+  },
+  "pixel_amp_pair_e_s": {
+   "ours": 22,
+   "yours": 23.47443499650722,
+   "err": 2.579551414738915,
+   "agree": true,
+   "draft_line": 57,
+   "note": "mine 9.1 sigma (null-phase errors), the draft 5.8 sigma; pair-only fit 24.1 +- 1.7 from per-event scatter (14.3 sigma); 7 of 7 positive",
+   "unit": "e/s"
+  },
+  "pixel_amp_eb33_at_transit_e_s": {
+   "ours": 0.2,
+   "yours": 0.07793581347262746,
+   "err": 0.7081825416494177,
+   "agree": true,
+   "draft_line": 57,
+   "unit": "e/s"
+  },
+  "localisation_r997_arcsec": {
+   "ours": 15,
+   "yours": 12.050423721205947,
+   "err": null,
+   "agree": true,
+   "draft_line": 57,
+   "note": "r68 5.8 arcsec; best position 4.0 arcsec from A; delta chi2 at A 2.46, B 2.82, the G=16.3 star at 19 arcsec 85.5, the binary at 33 arcsec 213.3; injections give 99.7% within 9.1-9.7 arcsec",
+   "unit": "arcsec"
+  },
+  "binary_amp_on_tic293689273_e_s": {
+   "ours": 39,
+   "yours": 49.312533868409574,
+   "err": 0.9697045733507543,
+   "agree": false,
+   "draft_line": 330,
+   "note": "mine: 10 eclipses, error from per-event scatter (51 sigma); the draft: 13 eclipses, 10 sigma. Amplitudes differ by 25 per cent (other events and PRF model); the location agrees",
+   "unit": "e/s"
+  },
+  "binary_amp_on_pair_e_s": {
+   "ours": -4,
+   "yours": -5.903222989246089,
+   "err": 3.995907757711743,
+   "agree": true,
+   "draft_line": 330,
+   "unit": "e/s"
+  },
+  "deepest_other_phase_sigma": {
+   "ours": 3.3,
+   "yours": 4.017733089381442,
+   "err": null,
+   "agree": false,
+   "draft_line": 59,
+   "note": "mine: 302 +- 75 ppm at phase 0.869 in PDCSAP (the draft's 3.3 is at the same phase, 0.868); only 96 +- 43 ppm in SAP; chance of the largest of about 324 independent phases reaching this: 0.012"
+  },
+  "phase_0p5_depth_pdcsap_ppm": {
+   "ours": "brightening",
+   "yours": -203.50108195758398,
+   "err": 73.21685727911368,
+   "agree": true,
+   "draft_line": 337,
+   "note": "3 sigma upper limit on a dip: 220 ppm (PDCSAP), 115 ppm (SAP)",
+   "unit": "ppm"
+  },
+  "min_days_transit_to_binary_eclipse": {
+   "ours": 1.4,
+   "yours": 2.683854372801016,
+   "err": null,
+   "agree": true,
+   "draft_line": 337,
+   "note": "to a primary eclipse; the draft's 1.4 d is the distance to the binary's phase-0.488 point (mine 1.47 d)",
+   "unit": "d"
+  },
+  "plate_limit_blue_1979_G": {
+   "ours": 17.7,
+   "yours": 17.128230625235467,
+   "err": 0.4585790070290354,
+   "agree": false,
+   "draft_line": 65,
+   "note": "mine: 3 sigma in intensity units at A's TESS-epoch positions, range 16.7-17.6; at B's 16.6-18.8",
+   "unit": "G mag"
+  },
+  "plate_limit_red_1995_G": {
+   "ours": 17.5,
+   "yours": 14.954585826416773,
+   "err": 0.6257421556595624,
+   "agree": false,
+   "draft_line": 66,
+   "note": "mine: range 14.3-15.6 at A's positions (plate at 72-86 per cent of saturation there), 14.7-16.8 at B's",
+   "unit": "G mag"
+  },
+  "pair_separation_au": {
+   "ours": 79,
+   "yours": 78.66779928876169,
+   "err": null,
+   "agree": true,
+   "draft_line": 339,
+   "unit": "au"
+  },
+  "pair_acceleration_angle_deg": {
+   "ours": 177,
+   "yours": 171.78877258786324,
+   "err": null,
+   "agree": true,
+   "draft_line": 339,
+   "note": "mine from the two single-star acceleration solutions; the resolved-pair solution gives 176.7. A's acceleration points 2.1 deg from the direction to B, B's -6.1 deg from the direction to A",
+   "unit": "deg"
+  },
+  "replay_depth_ppm": {
+   "ours": 745.4,
+   "yours": 745.4,
+   "err": null,
+   "agree": true,
+   "draft_line": 329,
+   "note": "exofinder's record: 745.4",
+   "unit": "ppm"
+  },
+  "replay_snr": {
+   "ours": 17.39,
+   "yours": 17.39,
+   "err": null,
+   "agree": true,
+   "draft_line": 329,
+   "note": "record: 17.39"
+  },
+  "replay_dip_snr_as_run": {
+   "ours": 22.63,
+   "yours": 22.63,
+   "err": null,
+   "agree": true,
+   "draft_line": 365,
+   "note": "phase 0.308, record 22.63 at 0.308"
+  },
+  "replay_dip_snr_binary_masked": {
+   "ours": 20.13,
+   "yours": 20.28,
+   "err": null,
+   "agree": true,
+   "draft_line": 365,
+   "note": "phase 0.225; binary filled with a model 20.37; binary cut before flattening 20.82. Still fails in all three"
+  },
+  "replay_dip_snr_ramps_removed": {
+   "ours": 4.64,
+   "yours": 4.67,
+   "err": null,
+   "agree": true,
+   "draft_line": 365,
+   "note": "against brightening 5.64 (draft 5.6); the three stretches were picked by hand"
+  },
+  "replay_dip_snr_without_s98": {
+   "ours": 4.44,
+   "yours": 4.63,
+   "err": null,
+   "agree": true,
+   "draft_line": 365,
+   "note": "against brightening 6.52 (draft 5.26). With sector 98 out and the binary kept: 4.13 against 7.13, nothing fails"
+  },
+  "replay_dip_share_from_binary": {
+   "ours": 1.0,
+   "yours": 0.19743327950239348,
+   "err": null,
+   "agree": false,
+   "draft_line": 329,
+   "note": "the draft calls the phase-0.308 dip 'one eclipse of the 14.81 d binary'. In the one orbit that makes it (BTJD 4017.58) the box is 7143 ppm deep; the eclipse is 1410 ppm; the other six orbits average 17 +- 49 ppm"
+  },
+  "spoc_tce_period_d": {
+   "ours": 29.28545,
+   "yours": 29.2854673954534,
+   "err": 9.305334e-05,
+   "agree": true,
+   "draft_line": 301,
+   "note": "read from the SPOC DV file, not re-derived; my period differs from SPOC's by 1.1 SPOC sigma",
+   "unit": "d"
+  },
+  "triceratops_fpp_gaia_mags": {
+   "ours": 0.47,
+   "yours": 0.4674277367619952,
+   "err": 0.012205238692616653,
+   "agree": true,
+   "draft_line": 62,
+   "note": "my nearest variant to the draft's quoted one (Gaia-based magnitudes, no contrast curve, all scenarios kept); the sd is over 3 runs"
+  },
+  "triceratops_planet_on_pair": {
+   "ours": 0.83,
+   "yours": 0.8298084166496502,
+   "err": null,
+   "agree": true,
+   "draft_line": 62,
+   "note": "TP + PTP + DTP on A plus NTP on B, same variant"
+  },
+  "triceratops_ntp_on_B": {
+   "ours": 0.3,
+   "yours": 0.2972361534116454,
+   "err": null,
+   "agree": true,
+   "draft_line": 63,
+   "note": "same variant"
+  },
+  "triceratops_stp": {
+   "ours": 0.17,
+   "yours": 0.16088472858429073,
+   "err": null,
+   "agree": true,
+   "draft_line": 63,
+   "note": "same variant; falls to 0.003 once the speckle contrast curve is given"
+  },
+  "triceratops_fpp_tic_mags": {
+   "ours": 0.49,
+   "yours": 0.4970350670860351,
+   "err": 0.020667901738405468,
+   "agree": true,
+   "draft_line": 63,
+   "note": "TIC magnitudes; the draft's 'pipeline default, localised'"
+  }
+ },
+ "corrections": [
+  {
+   "where": "line 5",
+   "kind": "wrong",
+   "text": "exofinder's automated vet ruled it out as an eclipsing binary. This entry shows that ruling came from the neighbouring binary's eclipses and sector-98 systematics.",
+   "fix": "exofinder's automated vet failed it on one check ('eccentric secondary'). This entry shows that the failure comes from sector-98 systematics in the PDCSAP light curve: one window at BTJD 4017.58 holds a 7,143 ppm box, of which the neighbour binary's eclipse explains about 20 per cent. With the binary's eclipses masked the check still fails (S/N 20.3 to 20.8); with sector 98 left out and the binary kept, nothing fails (4.13 against 7.13)."
+  },
+  {
+   "where": "line 325",
+   "kind": "wrong",
+   "text": "An automated check had ruled the signal out because of a neighbouring eclipsing binary; this entry shows that the binary sits on a different star.",
+   "fix": "An automated check had failed the signal because of instrumental jumps in one TESS sector. A neighbouring eclipsing binary also shows in the light curve; this entry shows that it sits on a different star, 33 arcsec away."
+  },
+  {
+   "where": "lines 328-329",
+   "kind": "wrong",
+   "text": "Their judge does not mask the other signals on the star. [...] That dip is one eclipse of the 14.81 d binary (BTJD 4017.62, sector 98).",
+   "fix": "The dip comes from one orbit only (BTJD 4017.58, sector 98): a 7,143 ppm box, against 17 +- 49 ppm in the other six orbits. About 20 per cent of it is an eclipse of the 14.81 d binary (1,410 ppm); the rest is a PDCSAP step of about -5,100 ppm at BTJD 4016.9 (the SAP flux steps the other way, +1,260 ppm) that the filter does not follow. The missing mask for other signals is real but is not what failed the check."
+  },
+  {
+   "where": "lines 329, 365 and the comment in custom/exofinder_replay.py",
+   "kind": "wrong",
+   "text": "sector-98 scattered-light ramps",
+   "fix": "sector-98 orbit-end ramps. The background flux is flat there (2,090 to 2,230 e/s, changes of 4 to 24 e/s); the centroid drifts by 25 to 36 millipixels in row and 16 neighbours on the same CCD show ramps of the same size. Call them pointing-related systematics, not scattered light."
+  },
+  {
+   "where": "lines 329, 365",
+   "kind": "overstated",
+   "text": "With those removed, every `vet.py` check passes: the strongest dip elsewhere has S/N 4.64, against 5.6 for the strongest brightening",
+   "fix": "Lead with the test that does not use the dips to choose the mask: with sector 98 left out, all 12 `vet.py` checks pass, the pixel check among them (strongest dip elsewhere S/N 4.13 to 4.63, strongest brightening 6.5 to 7.1; the signal keeps S/N 16.6 to 17.4 from 6 transits; dimming source 8.5 arcsec from the target at 2.2 sigma). The same holds with a mask of the cadences where the filter fails (3.4 against 4.1 to 4.6). The three removed stretches were picked from where the dips are, and the draft's replay ran 7 of the checks, not all."
+  },
+  {
+   "where": "line 62",
+   "kind": "overstated",
+   "text": "planet on A or B: 0.83 · FPP 0.47 ± 0.01",
+   "fix": "FPP 0.37 to 0.50 across input variants (single runs 0.32 to 0.53); +- 0.01 is the scatter of three runs of one variant (reproduced: 0.467 +- 0.012). With the public speckle contrast curve the planet-on-A-or-B share is 0.985 and the FPP (0.37 +- 0.05) is, to within 0.02, the share of a planet on B. TRICERATOPS cannot validate this signal: NFPP is 0.3 to 0.4 against the usual 0.001."
+  },
+  {
+   "where": "line 63",
+   "kind": "missing",
+   "text": "TRICERATOPS counts a planet on B (0.30) or on an unseen bound companion (STP 0.17) as a false positive",
+   "fix": "Use the public speckle contrast curve (SOAR HRCam, 2019-05-18, I band, on ExoFOP): the unseen-companion share falls from 0.16 to 0.003. Do not drop the eclipsing-binary scenarios by hand; with all scenarios kept they sum to 0.001 or less."
+  },
+  {
+   "where": "lines 65-66, 340",
+   "kind": "overstated",
+   "text": "no star at the TESS-epoch position to G ≈ 17.7 (3σ) [...] SERC-ER 1995: G > 17.5",
+   "fix": "In intensity units, 3 sigma: SERC-J 1979 reaches G of about 16.7 to 17.6 at A's TESS-epoch positions (16.6 to 18.8 at B's). The 1995 red plate is at 72 to 86 per cent of saturation there and reaches only G of about 14.3 to 15.6 (14.7 to 16.8 at B's); it should not be quoted as G > 17.5. Speckle imaging, not the plates, carries the limit on close stars."
+  },
+  {
+   "where": "line 367",
+   "kind": "overstated",
+   "text": "Plates: injected G ≈ 17.7 stars are recovered at S/N 2.5 (SERC-J) and 2.3 (SERC-ER).",
+   "fix": "A star recovered at S/N 2.5 or 2.3 is not excluded at 3 sigma; this line contradicts line 65. Inject in intensity, not photographic density, and quote the magnitude recovered at S/N 3."
+  },
+  {
+   "where": "lines 59, 337",
+   "kind": "understated",
+   "text": "none above 3.3 robust σ at any phase",
+   "fix": "The deepest dip at another phase is 302 +- 75 ppm (4.0 sigma) at phase 0.869 in PDCSAP, and 96 +- 43 ppm (2.2 sigma) in SAP. The largest of about 324 independent phases reaches this by chance in 1.2 per cent of cases; the largest brightening is 3.3 sigma. Say 'no dip above 4.0 sigma (PDCSAP) or 2.2 sigma (SAP) at the same phase'."
+  },
+  {
+   "where": "lines 60, 337, 350",
+   "kind": "wrong",
+   "text": "odd 1033 ± 80 vs even 999 ± 90 ppm (PDCSAP)",
+   "fix": "Both are above the draft's own combined PDCSAP depth (910 +- 90 ppm), so they use another depth definition. With one definition (box depth): odd 932 +- 81, even 964 +- 93, all 946 +- 79 ppm (0.3 sigma apart). State the definition or use these."
+  },
+  {
+   "where": "lines 47-48, 355, 357, 380",
+   "kind": "understated",
+   "text": "2.05 (+0.12/−0.12) R⊕ [...] 0.63 R☉ early M dwarf [...] 3842 K, 0.629 R☉, 0.612 M☉ (TIC 8.2)",
+   "fix": "The TIC radius rests on a 2MASS K magnitude (6.789) that holds about 94 per cent of the K light of both stars, where A alone should hold 74 per cent. Deblended, K_A = 7.04 +- 0.05 and R_A = 0.583 +- 0.019 R_sun; the Gaia accelerations of the pair favour the heavier (TIC-like) end. Quote R_A = 0.61 +- 0.03 R_sun and Rp(A) = 1.96 +- 0.15 R_earth (range 1.87 to 2.05), and say why."
+  },
+  {
+   "where": "lines 41-42, 345-346",
+   "kind": "understated",
+   "text": "29.285572 ± 0.000056 d [...] BTJD 3686.41904 ± 0.00196",
+   "fix": "Values reproduced. The errors are formal: ephemerides fitted to half of the data miss the other half by 2.2 to 3.9 of their own sigma (8 to 56 min). For planning, inflate by about 3: +- 9 min at the 2027 transits, not +- 3 min."
+  },
+  {
+   "where": "line 347",
+   "kind": "overstated",
+   "text": "Duration T14 | 2.17 (+0.08/−0.07) h",
+   "fix": "That error holds only with the stellar-density prior of an assumed host. From the shape alone T14 = 2.02 (+0.17/-0.13) h (PDCSAP) and 1.97 h (SAP). Put the prior in the row label."
+  },
+  {
+   "where": "line 54",
+   "kind": "overstated",
+   "text": "eclipsing stars and brown dwarfs excluded on both stars",
+   "fix": "Add 'at the transit period and phase'. Worst case over eccentricity: A < 7.3, B < 11.5 M_Jup (3 sigma); B's margin to 13 M_Jup is thin. The draft's B limit (8.5) is |K| + 3 sigma; with the sign kept it is 7.2 M_Jup."
+  },
+  {
+   "where": "lines 26-29",
+   "kind": "missing",
+   "text": "epoch_mjd: null",
+   "fix": "The coordinates are Gaia DR3 at epoch 2016.0. The pair moves 0.279 arcsec per year, so by 2027 star A is about 3.1 arcsec from the listed position, as far as the companion. Set epoch_mjd: 57388.5 and give the proper motion."
+  },
+  {
+   "where": "lines 31-37, 311-318, 372",
+   "kind": "missing",
+   "text": "SIMBAD: unavailable on 2026-12-19 (lookup error, rerun before posting) [...] no literature cross-match by name was possible",
+   "fix": "SIMBAD answered on 2026-12-19: the pair is GJ 237 AB = CD-43 2523 = HIP 31126 = WDS J06319-4332 (12 measures 1949 to 2021, 4.2 to 3.2 arcsec), M0V + M2.5V. Add the names. ExoFOP holds SOAR speckle imaging of the pair, filed under TIC 293689267 (2019-05-18, I band): the companion at 3.26 arcsec, 1.5 mag fainter, no other source; 5 sigma contrast 4.6 mag at 0.2 arcsec and 5.8 mag at 1 arcsec (read off the public plot). Use it and credit it."
+  },
+  {
+   "where": "line 318",
+   "kind": "missing",
+   "text": "Not a TOI, CTOI or known planet. CTOI 293689267.01 is a different signal (the 14.81 d binary).",
+   "fix": "Confirmed, and add one more prior listing: the TESS eclipsing-binary catalogue (Prsa et al. 2022) lists TIC 293689266 itself, and TIC 293689267, as an eclipsing binary with P = 14.8104372 d. That is the neighbour's signal under the target's name; a reader will find it, so explain it."
+  },
+  {
+   "where": "line 336",
+   "kind": "missing",
+   "text": "every TESS sector of this field (6-98) was in the search, so no independent TESS data exist",
+   "fix": "True (sectors 6, 7, 33, 34, 61, 87, 88, 98 are all there are). Add a held-out test: the ephemeris found blind in sectors 6 to 61 predicts the transits of sectors 87 to 98 at calibrated S/N 6.1 (0 of 49,311 null ephemerides do as well); the reverse split gives 3.7 (5 of 80,461)."
+  },
+  {
+   "where": "lines 11-12",
+   "kind": "overstated",
+   "text": "discoverer [...] discovered_date: \"2026-12-19\"",
+   "fix": "The signal was first detected by the SPOC pipeline (TCE 293689266-02). Line 6 says 'recovery'; make these two fields say the same, or name SPOC as first detection."
+  },
+  {
+   "where": "line 330",
+   "kind": "not reproduced",
+   "text": "a Gaia-scene fit to 13 of its eclipses puts 39 e⁻/s (10σ) on the G = 13.8 star 33″ south",
+   "fix": "Location confirmed three ways (pixel fit, Gaia in-eclipse dimmings of 5.5 to 6.8 per cent, Gaia radial-velocity orbit K = 22.8 +- 2.5 km/s). The amplitude is not reproduced: 49.3 +- 1.0 e/s from 10 eclipses (51 sigma from per-event scatter), 25 per cent above 39. Give the event list and the error definition."
+  },
+  {
+   "where": "line 376",
+   "kind": "overstated",
+   "text": "around a bright (K = 6.8) M dwarf",
+   "fix": "K = 6.8 is the blended magnitude. Deblended: A has K = 7.04 +- 0.05, B has K = 8.18 +- 0.12. A spectrograph fibre also has to keep the other star out at 3.3 arcsec."
+  },
+  {
+   "where": "lines 292-295",
+   "kind": "missing",
+   "text": "reproduce: command: null, files: [], repo: null",
+   "fix": "Name the scripts and result files that make each number (the draft says they come from numbers.json), and add the next transit times: BTJD 4418.5590 (2027-01-13 01:23 UTC), then every 29.2856 d."
+  }
+ ],
+ "confirmed_as_written": [
+  "period and epoch (lines 41-42): 29.285571 +- 0.000054 d, BTJD 3686.41974 +- 0.00154 (values; see the note on errors)",
+  "depths per reduction (lines 44-45, 335): SPOC SAP 502 +- 43, PDCSAP 946 +- 79, TESS-SPOC SAP 461 +- 59, PDCSAP 891 +- 99, QLP SAP 599 +- 59 ppm; every transit positive in every reduction",
+  "calibrated S/N 10.6 (line 45): mine 11.96 (PDCSAP) and 11.79 (SAP) from 53,677 nulls; the draft's value is the conservative one",
+  "planet size and impact parameter for each host at the draft's stellar radii (lines 47-51): A 2.05 +0.13/-0.12, b 0.887; B 2.52 +- 0.14 (0.43 R_sun), b 0.802; delta chi2 0.07",
+  "dilution (lines 331, 356): flux shares 0.763 and 0.207; the TIC magnitude of B is 1.02 mag too bright; PDCSAP depths 1.29 times too deep if the host is A",
+  "mass limits (lines 53, 339): A < 4.2 M_Jup, B < 7.2 to 8.5 M_Jup; K = 0.02 +- 0.12 km/s; 80 M_Jup would give 7.3 and 9.3 km/s",
+  "pixel localisation (lines 56-57, 338): 23.5 +- 2.6 e/s on the pair (9.1 sigma), 0.08 +- 0.71 on the 33 arcsec binary, 99.7 per cent within 12 arcsec; the pair is not resolved (A against B: Bayes factor 1.13)",
+  "the 14.81 d binary is on TIC 293689273 and is CTOI 293689267.01 (lines 69, 330)",
+  "no transit near a binary eclipse (line 337): nearest primary eclipse 2.68 d, nearest phase-0.488 point 1.47 d",
+  "pair geometry (lines 22, 339, 340): 78.7 au, accelerations 172 to 177 deg apart, 0.279 arcsec per year",
+  "free-density fit (line 362): 17.8 +14.6/-13.7 g/cc against the draft's 16.1 +11.6/-11.7",
+  "the replay numbers (lines 329, 365): 745.4 ppm, S/N 17.39, phase 0.308, 22.63; 20.13 (mine 20.28); 4.64 against 5.6 (mine 4.67 against 5.64); 4.44 against 5.26 (mine 4.63 against 6.52)",
+  "SPOC TCE 293689266-02 (lines 68-69, 328): P 29.28547 +- 0.00009 d, MES 9.49, b 0.95, never a TOI",
+  "resolved depths for follow-up (line 375): 0.07 to 0.08 per cent on A or 0.26 to 0.28 per cent on B",
+  "no TESS data outside the search (line 336) and the sector-6 partial transit left out (line 370)",
+  "the label 'planet candidate, not validated' and the host caveat (lines 5, 70-72, 379)"
+ ],
+ "decisive_followup": "Photometry that resolves the 3.3 arcsec pair through one predicted transit. If the planet is on B, B alone dims by about 2.6 to 2.8 mmag; if on A, A alone dims by 0.7 to 0.8 mmag and B stays flat. A flat B to 1 mmag (3 sigma) puts the planet on A. Next transit: BJD_TDB 2461418.5590 = 2027-01-13 01:23 UTC (barycentric; about 3 min earlier at the Earth), +- 9 min (inflated error), 2.2 h long, then every 29.2856 d (2027-02-11 08:15; 2027-03-12 15:06; 2027-04-10 21:57). It needs seeing near 1.5 arcsec or better, or profile-fitting photometry, on a telescope of about 0.6 to 1 m in a red band. Free route: file the signal as a CTOI on ExoFOP; if it is promoted to a TOI, TFOP SG1 can schedule the observation. Filing is an external post and needs the owner's explicit approval. Nothing was posted by this critique.",
+ "caveats": [
+  "Host star unknown. TESS pixels cannot tell A from B (Bayes factor 1.13); my fits give P(A) 0.46 to 0.49 with a flat occurrence prior, TRICERATOPS 0.58 to 0.64. The split between p_planet and 'planet on the companion' is prior-driven.",
+  "Not validated: TRICERATOPS FPP 0.37 to 0.50 (target A) and 0.58 (target B), NFPP 0.3 to 0.6.",
+  "No TESS data exist that the search did not use. The held-out test is internal (half of the sectors predict the other half).",
+  "Sector 98 has pointing-related ramps and a PDCSAP step; the detection does not rest on it (calibrated S/N without sector 98: 10.8 PDCSAP, 9.9 SAP).",
+  "Radius of A uncertain at the 5 per cent level (blended 2MASS K): 0.58 to 0.63 R_sun.",
+  "Limits on an unseen bound star use a speckle curve measured around A and assumed to hold around B, and circular orbits.",
+  "The Gaia accelerations ask for a mass sum of at least 1.050 +- 0.055 M_sun; photometry gives 0.97 to 1.06. B's Gaia RVs show a 2.5 sigma trend. Both are read as noise or systematics, not as a third body; neither is explained.",
+  "A 4.0 sigma dip at phase 0.869 in PDCSAP (2.2 sigma in SAP), 1.2 per cent by chance.",
+  "The ephemeris errors are formal; real errors are about three times larger.",
+  "My transit fits use short chains (14 to 37 autocorrelation times); the plates give weak limits; the ellipsoidal test has no power at 29 d."
+ ],
+ "triceratops": {
+  "v1_TIC_as_is": {
+   "FPP": [
+    0.497,
+    0.021
+   ],
+   "NFPP": 0.375,
+   "planet_on_pair": 0.87,
+   "p_A_given_pair": 0.578,
+   "STP": 0.122,
+   "target": "293689266"
+  },
+  "v2_gaia_mags": {
+   "FPP": [
+    0.467,
+    0.012
+   ],
+   "NFPP": 0.306,
+   "planet_on_pair": 0.83,
+   "p_A_given_pair": 0.642,
+   "STP": 0.1609,
+   "target": "293689266"
+  },
+  "v3_gaia_mags_soar": {
+   "FPP": [
+    0.372,
+    0.046
+   ],
+   "NFPP": 0.369,
+   "planet_on_pair": 0.985,
+   "p_A_given_pair": 0.637,
+   "STP": 0.0032,
+   "target": "293689266"
+  },
+  "v3t_gaia_mags_soar_TIC_radius_for_A": {
+   "FPP": [
+    0.387,
+    0.007
+   ],
+   "NFPP": 0.384,
+   "planet_on_pair": 0.986,
+   "p_A_given_pair": 0.622,
+   "STP": 0.0033,
+   "target": "293689266"
+  },
+  "v4_pair_only_soar": {
+   "FPP": [
+    0.407,
+    0.024
+   ],
+   "NFPP": 0.404,
+   "planet_on_pair": 0.997,
+   "p_A_given_pair": 0.595,
+   "STP": 0.0029,
+   "target": "293689266"
+  },
+  "v4p_pair_only_soar_prf_fractions": {
+   "FPP": [
+    0.402,
+    0.015
+   ],
+   "NFPP": 0.399,
+   "planet_on_pair": 0.997,
+   "p_A_given_pair": 0.6,
+   "STP": 0.0028,
+   "target": "293689266"
+  },
+  "v5_B_as_target_pair_only_soar": {
+   "FPP": [
+    0.583,
+    0.021
+   ],
+   "NFPP": 0.582,
+   "planet_on_pair": 1.0,
+   "p_A_given_pair": 0.582,
+   "STP": 0.0001,
+   "target": "293689267"
+  }
+ },
+ "upcoming_transits": [
+  {
+   "epoch_from_T0": 25,
+   "btjd": 4418.559022165899,
+   "utc": "2027-01-13 01:23",
+   "sigma_formal_min": 2.945800371359013,
+   "sigma_inflated_min": 8.83740111407704
+  },
+  {
+   "epoch_from_T0": 26,
+   "btjd": 4447.844593631064,
+   "utc": "2027-02-11 08:15",
+   "sigma_formal_min": 2.9970774121764387,
+   "sigma_inflated_min": 8.991232236529317
+  },
+  {
+   "epoch_from_T0": 27,
+   "btjd": 4477.130165096229,
+   "utc": "2027-03-12 15:06",
+   "sigma_formal_min": 3.0494518396432806,
+   "sigma_inflated_min": 9.148355518929842
+  },
+  {
+   "epoch_from_T0": 28,
+   "btjd": 4506.415736561394,
+   "utc": "2027-04-10 21:57",
+   "sigma_formal_min": 3.102868084704151,
+   "sigma_inflated_min": 9.308604254112453
+  },
+  {
+   "epoch_from_T0": 29,
+   "btjd": 4535.701308026559,
+   "utc": "2027-05-10 04:48",
+   "sigma_formal_min": 3.1572732699108688,
+   "sigma_inflated_min": 9.471819809732606
+  },
+  {
+   "epoch_from_T0": 30,
+   "btjd": 4564.986879491724,
+   "utc": "2027-06-08 11:39",
+   "sigma_formal_min": 3.2126171530012693,
+   "sigma_inflated_min": 9.637851459003809
+  }
+ ],
+ "files": "out/factory/293689266/s4/critique.md; scripts and their JSON outputs in out/factory/293689266/s4/"
+}

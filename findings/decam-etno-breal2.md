@@ -1,10 +1,11 @@
 ---
 id: decam-etno-breal2
 name: "Extreme TNO Candidate Breal2 (12.1-yr DECam Arc)"
-short_description: "Archival DECam images reveal a candidate extreme trans-Neptunian object on a 5,458-year orbit reaching 584 AU."
-claim: "Nineteen Gaia-DR3-calibrated archival CTIO DECam (W84) detections spanning 2013 April to 2025 May (12.09 yr, 8 oppositions) identify Breal2 as a candidate extreme trans-Neptunian object with barycentric elements (MJD 60000.0 TDB) a = 310.14 ± 0.08 AU, e = 0.88153 ± 0.00003, q = 36.7422 ± 0.0002 AU, and i = 20.0687° (8-planet N-body 2D RMS = 0.089″, chi2/dof = 30.05/32). All eight oppositions pass blind leave-one-opposition-out validation within 0.03″–0.12″ median, sit on blank off-epoch DECam and Legacy Survey DR10 control sky, and have been accepted by the Minor Planet Center (2026-12-18T18:19:52.595_0000CQiY)."
+short_description: "WITHDRAWN (2026-12-19): same object as Paul Barbaste's PBFP08 (found 2026-11-13, on Skydex since 2026-12-09)"
+claim: "WITHDRAWN (2026-12-19): The new-discovery claim is withdrawn. Breal2 is the same object as Paul Barbaste's PBFP08 (Skydex decam-archive-tnos-mpc-2026-11-15: found 2026-11-13, sent to the MPC 2026-11-15, on Skydex since 2026-12-09), which Gioele Cerati identified with GCT0124 in his catalogue (follow-up of 2026-12-16). 13 of our 19 DECam detections are the same exposures. MPC WAMO flags all 19 of our observations, submitted 2026-12-18, as near-duplicates and does not name the source. Our orbit (a = 310.14 ± 0.08 AU, e = 0.88153, q = 36.7422 AU, i = 20.0687°) agrees with theirs; our detections from 2019 May to 2025 May are, as far as we found, the first published positions after Barbaste's last (2019-02-06). Data, orbit and code are unchanged."
 claim_type: new discovery
-status: reported
+status: withdrawn
+withdrawn: true
 kind: extreme-trans-neptunian-object
 uat:
   - Trans-Neptunian objects
@@ -46,6 +47,9 @@ images:
       label: "DECam r · 2025-05-20 · r=22.26 · SNR 11.8"
       crosshair: [0.50, 0.50]
 summary_rows:
+  - label: Withdrawn (2026-12-19)
+    value: "Same object as Paul Barbaste's PBFP08"
+    dim: "Skydex decam-archive-tnos-mpc-2026-11-15 · found 2026-11-13 · MPC 2026-11-15 · on Skydex since 2026-12-09 · = Cerati GCT0124 · 13 of 19 exposures shared"
   - label: Barycentric orbit
     value: "a 310.14 ± 0.08 AU · q 36.7422 AU · e 0.88153"
     dim: "i = 20.0687°, Q = 583.5 AU, P = 5458 yr (MJD 60000.0)"
@@ -59,10 +63,10 @@ summary_rows:
     value: "H_V = 6.89 · g-r = +0.63 · r-i = +0.37"
     dim: "D ~ 111–278 km (p_V = 0.25–0.04)"
   - label: MPC status
-    value: "Accepted for processing (19/19 unique IDs)"
-    dim: "Submission 2026-12-18T18:19:52.595_0000CQiY (W84 archival review)"
+    value: "Flagged near-duplicate (19/19, MPC WAMO 2026-12-19)"
+    dim: "Submission 2026-12-18T18:19:52.595_0000CQiY (accepted for processing 2026-12-18; WAMO does not name the source)"
 viewer_data:
-  export_pill: "Breal2 · Extreme TNO · a = 310.14 AU · q = 36.7422 AU · 12.09 yr · 8 opp"
+  export_pill: "WITHDRAWN (= PBFP08) · Breal2 · Extreme TNO · a = 310.14 AU · q = 36.7422 AU · 12.09 yr · 8 opp"
   el:
     a: 310.142329
     e: 0.881531
@@ -111,7 +115,7 @@ reproduce:
 credit:
   observed_by: "CTIO Blanco 4 m / DECam (MPC W84) via NOIRLab Astro Data Archive"
   measured_by: "Josh Ludan, with AI agents (Claude, Gemini)"
-  found_by: "Josh Ludan (@JMRLudan), with AI agents (Claude, Gemini)"
+  found_by: "Josh Ludan (@JMRLudan), with AI agents (Claude, Gemini) (first found by Paul Barbaste as PBFP08)"
 data:
   survey: "CTIO DECam (NOIRLab Astro Data Archive)"
   release: "Public NOIRLab InstCal FITS + ESA Gaia DR3 + Pan-STARRS1 DR2"
@@ -123,17 +127,24 @@ known_check:
     Zero matches across MPCORB, live MPChecker, MPC ITF (0 hits within 30" of any detection and 0 hits
     along the 2012–2026 ephemeris corridor within 25"), OrbitSift, and Skydex (1,585 findings, 635 follow-ups,
     14 open PRs; a benign 98.7' cone proximity to main-belt asteroid 10757 is unrelated). All 19 W84 obs
-    were accepted by MPC (2026-12-18T18:19:52.595_0000CQiY). See findings/code/decam-etno-breal2/searches.json.
-reported_to: "IAU Minor Planet Center, 2026-12-18, Submission ID 2026-12-18T18:19:52.595_0000CQiY (19/19 W84 obs accepted; Helpdesk archival verification ticket MPCHLP-7560 filed; provisional designation pending)"
+    were accepted for processing by the MPC (2026-12-18T18:19:52.595_0000CQiY). See findings/code/decam-etno-breal2/searches.json.
+    Recheck 2026-12-19: the Skydex check above did not find Paul Barbaste's PBFP08
+    (decam-archive-tnos-mpc-2026-11-15; found 2026-11-13, sent to the MPC 2026-11-15, on Skydex since
+    2026-12-09), which is the same object, nor Gioele Cerati's follow-up identifying it with GCT0124
+    (gct-catalogue-cross-identification, 2026-12-16). 13 of our 19 detections are the same DECam exposures.
+    MPC WAMO (2026-12-19) flags all 19 of our observations as near-duplicates and does not name the source.
+reported_to: "IAU Minor Planet Center, 2026-12-18, Submission ID 2026-12-18T18:19:52.595_0000CQiY (19/19 W84 obs accepted for processing; Helpdesk archival verification ticket MPCHLP-7560 filed; provisional designation pending). MPC WAMO 2026-12-19: all 19 flagged near-duplicate (source not named)."
 ---
+
+> **WITHDRAWN (2026-12-19):** Not a new discovery: `Breal2` is Paul Barbaste's `PBFP08`, on Skydex since `2026-12-09`. See Corrections below; the data, orbit and code are unchanged.
 
 ## Plain-language summary
 
-Nineteen archival images from the Dark Energy Camera taken between `2013` and `2025` reveal a previously uncatalogued icy world swinging out to `584 AU` from the Sun every `5,458` years. Objects on such elongated orbits beyond Neptune preserve a dynamical fossil record of the outer Solar System's early scattering and any distant planetary perturbations.
+Nineteen archival images from the Dark Energy Camera taken between `2013` and `2025` trace an icy world, first reported by Barbaste as `PBFP08`, swinging out to `584 AU` from the Sun every `5,458` years.
 
 ## Introduction
 
-Extreme trans-Neptunian objects (`a > 150 AU`, `q > 30 AU`) with decade-scale, multi-opposition arcs are rare, yet long baselines are essential to separate active Neptune scattering from detached or resonant dynamical states. `Breal2` first appeared as a five-night `2018` `i`-band tracklet in our archival DECam outer-Solar-System search before iterative linking recovered seven additional oppositions back to `2013` and forward to `2025`.
+`Breal2` first appeared as a five-night `2018` `i`-band tracklet in our archival DECam outer-Solar-System search before iterative linking recovered seven additional oppositions back to `2013` and forward to `2025`.
 
 ## Methods
 
@@ -149,6 +160,14 @@ All `19` clean `W84` detections across eight oppositions (`2013`, `2016`, `2017`
 | Eccentricity `e` / Perihelion `q` | `0.88153 ± 0.00003` / `36.7422 ± 0.0002 AU` | `i = 20.0687°`, `ϖ = 185.66°` |
 | Arc / Fit residuals | `12.09 yr` (`19` `W84` obs, `8` opps) | `2D RMS = 0.089″`, `χ²/dof = 30.05/32` |
 
+## Relation to PBFP08
+
+Our orbit agrees with Barbaste's (`a = 309.9 AU`, `e = 0.881`, `i = 20.1°`, `q = 36.7 AU`; `28` positions, `2013–2019`) and with Cerati's `GCT0124` (`a = 310.08 AU`; `25` unpublished positions on `21` nights). As far as we found, our `2019-05-10` to `2025-05-20` detections are the first published positions after Barbaste's last (`2019-02-06`); the MPC flags them as near-duplicates too.
+
 ## Discussion
 
-With `q = 36.74 AU` and `a = 310.1 AU`, `Breal2` sits near the transition between Neptune-scattering and detached extreme TNOs (`ϖ = 185.7°`), requiring Gyr-scale multi-clone integrations to classify its long-term stability. Three archival candidates were excluded during vetting (two static background blends on `2016-07-21` and `2022-05-23`, plus one `2021-05-06` cosmic ray), and all detections presently come from a single observatory (`W84`) pending MPC archival verification and provisional designation. A two-epoch `r`-band recovery on a 4 m-class telescope (such as DECam or Rubin) near `2027-04-15` (`RA = 218.9284°`, `Dec = -7.8650°`, `1σ = ±0.09″`, predicted `r ≈ 22.7`) will provide independent second-observatory confirmation and extend the arc to `14` years.
+With `q = 36.74 AU` and `a = 310.1 AU`, `Breal2` sits near the transition between Neptune-scattering and detached extreme TNOs (`ϖ = 185.7°`). Three archival candidates were excluded during vetting (two static background blends on `2016-07-21` and `2022-05-23`, plus one `2021-05-06` cosmic ray); all detections come from one observatory (`W84`). A `2027` recovery ephemeris is in `measurements.json`.
+
+## Corrections
+
+- **2026-12-19 (Withdrawn):** `Breal2` is Paul Barbaste's `PBFP08` (Skydex `decam-archive-tnos-mpc-2026-11-15`: found `2026-11-13`, sent to the MPC `2026-11-15`, on Skydex since `2026-12-09`), which Gioele Cerati identified with `GCT0124` (`2026-12-16`). `13` of our `19` detections are the same exposures. MPC WAMO flags all `19` of our observations as near-duplicates and does not name the source.

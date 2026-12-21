@@ -1,10 +1,11 @@
 ---
 id: decam-tno-breal0
 name: "Three-Opposition Kuiper Belt Candidate Breal0 (2016–2019 DECam)"
-short_description: "Three oppositions of archival DECam imaging recover a candidate moderately inclined Kuiper belt object at 39.5 AU."
-claim: "Twelve Gaia-DR3-calibrated archival CTIO DECam (W84) detections across three consecutive oppositions (2016 July to 2019 January, 2.45 yr) identify Breal0 as a candidate trans-Neptunian object with barycentric elements (MJD 60000.0 TDB) a = 39.4950 ± 0.0027 AU, e = 0.0451 ± 0.0010, q = 37.71 ± 0.04 AU, and i = 8.4351° (8-planet N-body 2D RMS = 0.130″, chi2/dof = 18.55/18). All three 2016–2017 precovery epochs pass same-band off-epoch DECam blank-sky controls (-0.37 to +0.45 sigma), blind leave-one-year-out checks succeed within 0.20″–0.38″ median, and all 12 observations were accepted by the MPC (2026-12-18T18:19:52.595_0000CQiY)."
+short_description: "WITHDRAWN (2026-12-19): same object as GCT0092 in the GCT survey catalogue (Skydex gct-archive-407-tnos)"
+claim: "WITHDRAWN (2026-12-19) as not a new discovery: Breal0 is GCT0092, a 3:2 plutino first reported in the GCT survey catalogue (Skydex gct-archive-407-tnos, posted 2026-12-10, 2009–2025 arc, marked as sent to the MPC by 2026-12-13), whose a, e, i and node (39.497 AU, 0.0464, 8.435°, 32.457°) match ours (39.4950 AU, 0.0451, 8.4351°, 32.476°), while its argument of perihelion (252.236° against our 246.59°, for which we publish no uncertainty) differs and it gives no epoch. Our 12 DECam positions (2016–2019) remain public in astrometry.psv, and MPC WAMO flags them as near-duplicates without naming the source."
 claim_type: new discovery
-status: reported
+status: withdrawn
+withdrawn: true
 kind: trans-neptunian-object
 uat:
   - Trans-Neptunian objects
@@ -40,6 +41,9 @@ images:
       label: "DECam g · 2019-01-03 · g=23.36 · SNR 7.0"
       crosshair: [0.50, 0.50]
 summary_rows:
+  - label: Withdrawn (2026-12-19)
+    value: "Same object as GCT0092 (GCT survey)"
+    dim: "Skydex gct-archive-407-tnos · on Skydex since 2026-12-10 · first observed 2009-10-15, 26 observations on 18 nights to 2025-10-29"
   - label: Barycentric orbit
     value: "a 39.4950 ± 0.0027 AU · q 37.71 ± 0.04 AU · e 0.0451"
     dim: "i = 8.4351°, Q = 41.3 AU, P = 248.0 yr (MJD 60000.0)"
@@ -53,10 +57,10 @@ summary_rows:
     value: "H_V = 7.11 · g-r = +0.86 ± 0.10"
     dim: "Red Kuiper belt surface · D ~ 101–252 km"
   - label: MPC status
-    value: "Accepted for processing (12/12 unique IDs)"
-    dim: "Submission 2026-12-18T18:19:52.595_0000CQiY (W84 archival review)"
+    value: "Flagged near-duplicate (12/12, MPC WAMO 2026-12-19)"
+    dim: "Submission 2026-12-18T18:19:52.595_0000CQiY (accepted for processing 2026-12-18; WAMO does not name the source)"
 viewer_data:
-  export_pill: "Breal0 · 3-opp TNO · a = 39.495 AU · e = 0.0451 · i = 8.44° · 2.45 yr"
+  export_pill: "WITHDRAWN (= GCT0092) · Breal0 · 3-opp TNO · a = 39.495 AU · e = 0.0451 · i = 8.44° · 2.45 yr"
   el:
     a: 39.494952
     e: 0.045103
@@ -98,7 +102,7 @@ reproduce:
 credit:
   observed_by: "CTIO Blanco 4 m / DECam (MPC W84) via NOIRLab Astro Data Archive"
   measured_by: "Josh Ludan, with AI agents (Claude, Gemini)"
-  found_by: "Josh Ludan (@JMRLudan), with AI agents (Claude, Gemini)"
+  found_by: "Josh Ludan (@JMRLudan), with AI agents (Claude, Gemini) (first reported in the GCT survey as GCT0092, Skydex gct-archive-407-tnos, 2026-12-10)"
 data:
   survey: "CTIO DECam (NOIRLab Astro Data Archive)"
   release: "Public NOIRLab InstCal FITS + ESA Gaia DR3 + Pan-STARRS1 DR2"
@@ -111,12 +115,18 @@ known_check:
     within 25" of the 2012–2026 ephemeris corridor), OrbitSift, and Skydex (1,585 findings, 635 follow-ups,
     14 open PRs). All 12 W84 observations were accepted by MPC (2026-12-18T18:19:52.595_0000CQiY).
     See findings/code/decam-tno-breal0/searches.json.
-reported_to: "IAU Minor Planet Center, 2026-12-18, Submission ID 2026-12-18T18:19:52.595_0000CQiY (12/12 W84 obs accepted; Helpdesk archival verification ticket MPCHLP-7560 filed; provisional designation pending)"
+    Recheck 2026-12-19: the Skydex check above compared names and entry coordinates, not the orbital elements in batch
+    catalogues. The GCT survey entry gct-archive-407-tnos (posted 2026-12-10; linked with OrbitSift) lists GCT0092 with elements
+    matching ours but posts no positions for it; our OrbitSift check returned no match for it either.
+    MPC WAMO (2026-12-19) flags all 12 of our observations as near-duplicates and does not name the source.
+reported_to: "IAU Minor Planet Center, 2026-12-18, Submission ID 2026-12-18T18:19:52.595_0000CQiY (12/12 W84 obs accepted; Helpdesk archival verification ticket MPCHLP-7560 filed; status as of 2026-12-18). MPC WAMO 2026-12-19: all 12 flagged near-duplicate (source not named)."
 ---
+
+> **WITHDRAWN (2026-12-19):** `Breal0` is `GCT0092` (Skydex `gct-archive-407-tnos`); see Corrections.
 
 ## Plain-language summary
 
-Twelve archival Dark Energy Camera images spanning `2016` to `2019` reveal a candidate red icy body orbiting near `39.5 AU`, right on the boundary between Neptune's `3:2` resonance and the inner classical Kuiper belt. Linking three oppositions turns an unrecoverable `21`-day tracklet into a well-determined orbit that can be recovered directly in `2026–2027` imaging.
+Twelve archival Dark Energy Camera images from `2016` to `2019` trace a red icy body near `39.5 AU`, first reported as `GCT0092` in the GCT survey catalogue (Skydex `gct-archive-407-tnos`). Our three-opposition orbit matches that catalogue's longer `2009–2025` orbit.
 
 ## Introduction
 
@@ -138,4 +148,8 @@ At epoch `MJD 60000.0 TDB`, the `12` clean `W84` detections lock a three-opposit
 
 ## Discussion
 
-Although `a = 39.49 AU` lies near the `3:2` Plutino semi-major axis, its low eccentricity (`e = 0.045`) and `2.45`-year arc leave its resonant versus inner-classical status open until a `2026–2027` recovery pins down `e` and `ω`. During vetting we excluded `c4d_180908_062515_r` (bad column `0.6 px` from PSF center) and four `2025-10-29` candidates matching static stars (`+2.1` to `+13.2σ`) in a `2020-01-03` `150 s` `VR` control; all current detections come from `W84` pending MPC archival verification and provisional designation. A two-night `r`-band recovery near `2027-09-15` (`RA = 51.961°`, `Dec = +22.080°`, `1σ = ±14.2″`, predicted `r ≈ 22.9`) on DECam or Rubin will extend the arc past `11` years and settle its dynamical class.
+Although `a = 39.49 AU` lies near the `3:2` Plutino semi-major axis, its low eccentricity (`e = 0.045`) and `2.45`-year arc leave its resonant versus inner-classical status open from our arc alone. During vetting we excluded `c4d_180908_062515_r` (bad column `0.6 px` from PSF center) and four `2025-10-29` candidates matching static stars (`+2.1` to `+13.2σ`) in a `2020-01-03` `150 s` `VR` control; all our detections come from `W84`. A `2027` recovery ephemeris is in `measurements.json`.
+
+## Corrections
+
+- **2026-12-19 (Withdrawn):** same object as `GCT0092` in the GCT survey catalogue (Skydex `gct-archive-407-tnos`, `2026-12-10`, sent to the MPC by `2026-12-13`): `a`, `e`, `i` and node match; its argument of perihelion (`252.236°` against our `246.59°`) differs and it gives no epoch. Its `2009–2025` arc classes it as a `3:2` plutino and ends on `2025-10-29`, the night of the four candidates we rejected (Discussion); one may have been the object, and we have not re-measured them. Our `2026-12-18` check compared names and coordinates, not catalogue elements; that entry posts no positions for it. MPC WAMO flags all `12` observations as near-duplicates without naming the source. Removed: the `2027` recovery sentence.

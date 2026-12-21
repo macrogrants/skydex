@@ -1,0 +1,241 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "Gaia_DR4_RvsEpochParametersSingle",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "APOGEE_DR17_aspcapStar",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "GALAH_DR4_mainstartable",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 1.394,
+      "label": "6D_Orbit_to_Independent_Chemistry",
+      "rivals": {
+        "M0_field_halo": 0.71,
+        "M4_nsc_bulge": 0.024,
+        "random_MW_GC": -0.849
+      }
+    },
+    "lower_is_better": false,
+    "metric": "held_out_log_likelihood",
+    "physical_signature": {
+      "min_required": 0.5,
+      "name": "P_true_escaper_3pot_pbar",
+      "value": 0.965592
+    },
+    "reverse": {
+      "hypothesis_score": 2.357,
+      "label": "Independent_Chemistry_to_6D_Orbit",
+      "rivals": {
+        "M0_chance_flyby_bg": -1.0,
+        "M1_sb1_kick_orbit": -6.108,
+        "uniform_MW_GC_prior": 0.113
+      }
+    }
+  },
+  "blind_challenge": {
+    "challenge_id": "gaia-dr4-blind-escaper-vs-flyby-v1",
+    "frozen_before_unblinding": true,
+    "generator": "Independent_4Comp_TriaxialBar_TriaxialNFW",
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "positive_total": 20,
+    "positive_wins": 17,
+    "predictions_sha256": "e89fd33856565b70fa4e50f86445adfdd93188611f06d5a637b05f2b03db8d56",
+    "roc_auc": 0.995
+  },
+  "candidate_id": "gaia_dr4_5913377738409430656",
+  "claim_status": "null_result",
+  "detectability": {
+    "injections_recovered": 17,
+    "injections_total": 20,
+    "null_channels": [
+      {
+        "channel": "SgrA_unbound_Hills_escapers_G_lt_15p5",
+        "detected": false,
+        "separation_sigma": 4.5,
+        "summary": "0 confirmed unbound Sgr A* Hills escapers among 2,207,909 clean G < 15.5 Gaia DR4 stars (S5-HVS1 recovered at P=1.000; blind 6/6 Hills recovery); N_95 < 3.00 raw / < 3.52 (85% blind eff) / < 4.49 (66.7% recent-real eff)."
+      },
+      {
+        "channel": "GC_recent_lt35Myr_2P_chemically_tagged_escapers",
+        "detected": false,
+        "separation_sigma": 3.5,
+        "summary": "0 confirmed recent (<35 Myr) 2P chemically tagged GC escapers across 165 6D GCs and 104 clean APOGEE DR17 + 72 clean GALAH DR4 matches (J0731+3717/M15 recovered at P=0.974); N_95 < 3.52 at 85% blind eff."
+      },
+      {
+        "channel": "GC_longflight_gt35Myr_1P_fieldlike_escapers",
+        "detected": false,
+        "separation_sigma": 1.2,
+        "summary": "Unconstraining null channel: beyond ~35 Myr, triaxial-bar orbit drift causes 3/11 recovered blind 2P stars to shift onto wrong parent GCs and 1P field-like stars are swamped by the 1.005:1 chance-flyby background."
+      }
+    ],
+    "triage_past_vs_future_summary": {
+      "azim_m30_past": {
+        "all": 99191,
+        "high_vej150": 92699,
+        "non_hot": 98808,
+        "short_35myr": 35119,
+        "short_35myr_tight": 9906,
+        "tight_1rt_60pc": 24504
+      },
+      "azim_p30_past": {
+        "all": 93698,
+        "high_vej150": 87238,
+        "non_hot": 93433,
+        "short_35myr": 26812,
+        "short_35myr_tight": 7121,
+        "tight_1rt_60pc": 21263
+      },
+      "real_future": {
+        "all": 118835,
+        "high_vej150": 111090,
+        "non_hot": 118544,
+        "short_35myr": 51777,
+        "short_35myr_tight": 11620,
+        "tight_1rt_60pc": 24714
+      },
+      "real_past": {
+        "all": 96903,
+        "high_vej150": 88888,
+        "non_hot": 96624,
+        "short_35myr": 32613,
+        "short_35myr_tight": 9349,
+        "tight_1rt_60pc": 24068
+      }
+    },
+    "upper_limits_95cl": {
+      "n95_all_real_38p5pct_eff": 7.79,
+      "n95_blind_85pct_eff": 3.52,
+      "n95_recent_real_66p7pct_eff": 4.49,
+      "observed_confirmed_new_escapers": 0,
+      "poisson_n95_raw": 2.996
+    }
+  },
+  "domain": "galactic-centre-cluster-hvs",
+  "experiment_sha256": "2adb853f36c5dc3338c03634f51104b1a7d61c966cb444187803f8a2b5308346",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "radial_velocity_1rt",
+      "mask_radius_arcsec": 1.0,
+      "position_miss_arcsec": 0.106,
+      "predicted_to_observed_flux_ratio": 0.974,
+      "psf_fwhm_arcsec": 1.0,
+      "raw_rv_recovery": {
+        "abs_err_kms": 1.59,
+        "allowed_half_width_kms": 8.0,
+        "d_min_at_rv_pred_pc": 11.06,
+        "feature": "radial_velocity_kms",
+        "mask_radius_pc": 96.8,
+        "observed_rv_kms": -40.5,
+        "predicted_rv_kms": -38.91,
+        "radius_mult_rt": 1.0,
+        "within_2sigma": true
+      }
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "radial_velocity_2rt",
+      "mask_radius_arcsec": 2.0,
+      "position_miss_arcsec": 0.099,
+      "predicted_to_observed_flux_ratio": 0.975,
+      "psf_fwhm_arcsec": 1.0,
+      "raw_rv_recovery": {
+        "abs_err_kms": 1.59,
+        "allowed_half_width_kms": 16.0,
+        "d_min_at_rv_pred_pc": 11.06,
+        "feature": "radial_velocity_kms",
+        "mask_radius_pc": 193.7,
+        "observed_rv_kms": -40.5,
+        "predicted_rv_kms": -38.91,
+        "radius_mult_rt": 2.0,
+        "within_2sigma": true
+      }
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 2,
+    "max_abs_prediction_delta": 0.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "5Model_3Potential_Pbar_Bayesian_OrbitChem_v1",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "detail": {
+        "P_true_escaper": 0.965545,
+        "delta_logL": 4.315,
+        "predicted_class": "M3_GC_ESCAPER"
+      },
+      "hypothesis_wins": true,
+      "name": "static_3pot_no_bar"
+    },
+    {
+      "bound_hit": false,
+      "detail": {
+        "gc_d_min_med_pc": 149.5,
+        "gc_d_min_p16_pc": 63.32,
+        "gc_f_hit_1p5rt": 0.4842,
+        "sgra_d_min_med_pc": 2820.54,
+        "sgra_d_min_p16_pc": 2763.38,
+        "sgra_f_hit_150pc": 0.0
+      },
+      "hypothesis_wins": true,
+      "name": "rotating_bar_P_bar"
+    },
+    {
+      "bound_hit": false,
+      "detail": {
+        "P_true_escaper": 0.970701,
+        "gc_d_min_med_mean3_pc": 106.8,
+        "predicted_class": "M3_GC_ESCAPER",
+        "sgra_d_min_med_mean3_pc": 2660.53
+      },
+      "hypothesis_wins": true,
+      "name": "alt_solar_R8122"
+    },
+    {
+      "bound_hit": false,
+      "detail": {
+        "P_true_escaper": 0.33337,
+        "gc_d_min_med_mean3_pc": 1848.11,
+        "predicted_class": "M0_CHANCE_FLYBY",
+        "sgra_d_min_med_mean3_pc": 5540.24
+      },
+      "hypothesis_wins": false,
+      "name": "raw_parallax_uncorrected"
+    },
+    {
+      "bound_hit": false,
+      "detail": {
+        "P_true_escaper": 0.958104,
+        "gc_d_min_med_mean3_pc": 158.83,
+        "predicted_class": "M3_GC_ESCAPER",
+        "sgra_d_min_med_mean3_pc": 2815.95
+      },
+      "hypothesis_wins": true,
+      "name": "distance_gspphot"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 4,
+    "negative_total": 16,
+    "positive_total": 13,
+    "positive_wins": 5,
+    "rank_fraction": 0.6106
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797708347.5482967
+}

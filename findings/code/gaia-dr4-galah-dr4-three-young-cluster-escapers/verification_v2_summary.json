@@ -1,0 +1,439 @@
+{
+  "meta": {
+    "n_galah_clean_1100pc": 271787,
+    "n_clusters_hr24_galah": 24,
+    "n_untouched_clusters": 23,
+    "n_young_clusters_le350myr": 19,
+    "n_li_rich_cool_dwarfs": 49306,
+    "elements_11": [
+      "fe_h",
+      "mg_fe",
+      "al_fe",
+      "si_fe",
+      "ca_fe",
+      "ti_fe",
+      "mn_fe",
+      "ni_fe",
+      "na_fe",
+      "y_fe",
+      "ba_fe"
+    ]
+  },
+  "azimuthal_scramble_20trials": {
+    "n_trials": 20,
+    "hits_6d_li_mean": 3.95,
+    "hits_6d_li_sd": 2.06,
+    "hits_6d_li_chem_mean": 1.15,
+    "hits_6d_li_chem_sd": 1.11,
+    "per_trial_chem": [
+      0,
+      0,
+      1,
+      0,
+      1,
+      4,
+      2,
+      0,
+      0,
+      1,
+      2,
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward_6d_to_chem_li": {
+      "n_past_6d": 90,
+      "n_fut_6d": 42,
+      "chi2_det_med_past": 1.1503,
+      "chi2_det_med_fut": 1.8498,
+      "mwu_p_chi2": 0.08414114660400984,
+      "li_young_past": 56,
+      "li_young_fut": 8,
+      "fisher_p_li": 2.7102121260959727e-06,
+      "chem_li_pass_past": 24,
+      "chem_li_pass_fut": 3,
+      "binom_p_chem_li": 2.4616718292236328e-05
+    },
+    "reverse_chem_li_to_6d": {
+      "n_selected_twins": 32447,
+      "past_converged": 41,
+      "fut_converged": 4,
+      "binom_p": 4.6674415443703765e-09,
+      "recovered_finalists": [
+        [
+          5481705934284033152,
+          "NGC_2451B",
+          8.6,
+          0.457
+        ],
+        [
+          5584500856915938176,
+          "NGC_2451B",
+          9.9,
+          0.685
+        ],
+        [
+          2941918667798915584,
+          "NGC_2451B",
+          14.6,
+          0.183
+        ],
+        [
+          5481705934284033152,
+          "Collinder_135",
+          2.3,
+          0.481
+        ],
+        [
+          5480611297441954816,
+          "Collinder_135",
+          12.9,
+          0.727
+        ],
+        [
+          5230027172935239936,
+          "IC_2391",
+          6.5,
+          0.769
+        ],
+        [
+          5921347784656610816,
+          "UPK_612",
+          10.5,
+          0.738
+        ],
+        [
+          2941918667798915584,
+          "Alessi_36",
+          3.2,
+          0.407
+        ]
+      ]
+    }
+  },
+  "leakage_invariance": {
+    "forward_sha256_orig": "ceaffa5620a7d8a03515f757dca0e7d5a204a5e74dfa471b0e6164104492ee39",
+    "forward_sha256_corrupted_9999": "ceaffa5620a7d8a03515f757dca0e7d5a204a5e74dfa471b0e6164104492ee39",
+    "forward_exact_match": true,
+    "reverse_sha256_orig": "faf6cdbee5b3ca505af14eef93569aa67d30476f91b52b85ecd29688aaab1010",
+    "reverse_sha256_corrupted_9999": "faf6cdbee5b3ca505af14eef93569aa67d30476f91b52b85ecd29688aaab1010",
+    "reverse_exact_match": true
+  },
+  "blinded_synthetic_challenge": {
+    "generator": "Analytic local-cylindrical Hill/epicyclic spray (independent of Velocity-Verlet)",
+    "frozen_predictions_sha256": "039b8489cad6ff1ff5b91935099b9869b53bd854a5dc11e09614f93ab9aaab29",
+    "n_positives": 25,
+    "n_impostors": 25,
+    "tp": 8,
+    "fn": 17,
+    "fp": 0,
+    "tn": 25,
+    "tpr": 0.32,
+    "fpr": 0.0,
+    "accuracy": 0.66,
+    "fp_breakdown": {},
+    "roc_auc_clean_dmin25": 0.8752
+  },
+  "real_sky_control_benchmark": {
+    "blind_tail_controls_recovered": 7,
+    "blind_tail_controls_total": 7,
+    "loo_core_controls_pass": 10,
+    "loo_core_controls_total": 15,
+    "real_fut_impostors_fp": 0,
+    "real_fut_impostors_total": 37,
+    "real_nss_impostors_fp": 0,
+    "real_nss_impostors_total": 17
+  },
+  "cluster_dr4_centroids": {
+    "Alessi_36": {
+      "pos_gc_kpc": [
+        -8.2804,
+        -0.25607,
+        -0.03948
+      ],
+      "vel_gc_kms": [
+        -7.091,
+        233.727,
+        -4.782
+      ]
+    },
+    "Collinder_135": {
+      "pos_gc_kpc": [
+        -8.28754,
+        -0.27445,
+        -0.03678
+      ],
+      "vel_gc_kms": [
+        -7.337,
+        233.907,
+        -4.79
+      ]
+    },
+    "IC_2391": {
+      "pos_gc_kpc": [
+        -8.17678,
+        -0.14961,
+        0.0029
+      ],
+      "vel_gc_kms": [
+        -13.001,
+        225.988,
+        1.798
+      ]
+    },
+    "NGC_2451B": {
+      "pos_gc_kpc": [
+        -8.28931,
+        -0.35041,
+        -0.02428
+      ],
+      "vel_gc_kms": [
+        -8.051,
+        232.401,
+        -5.125
+      ]
+    },
+    "UPK_612": {
+      "pos_gc_kpc": [
+        -7.99853,
+        -0.13467,
+        -0.03795
+      ],
+      "vel_gc_kms": [
+        3.328,
+        223.028,
+        9.949
+      ]
+    }
+  },
+  "concealed_chem_and_rv_new_stars": [
+    {
+      "name": "TYC 9218-1195-1",
+      "dr4_id": 5230027172935239936,
+      "cluster": "IC_2391",
+      "conceal_rv": {
+        "rv_pred_5d": 6.22,
+        "rv_obs": 5.97,
+        "rv_resid": -0.25,
+        "dmin_at_rv_pred": 7.42
+      },
+      "conceal_chem": {
+        "ba_fe": {
+          "obs": 0.346,
+          "pred_cl": 0.305,
+          "pred_field": -0.09,
+          "resid_cl": 0.04,
+          "resid_field": 0.435,
+          "z_cl": 0.47
+        },
+        "al_fe": {
+          "obs": -0.091,
+          "pred_cl": -0.156,
+          "pred_field": 0.088,
+          "resid_cl": 0.065,
+          "resid_field": -0.179,
+          "z_cl": 0.66
+        },
+        "mn_fe": {
+          "obs": 0.005,
+          "pred_cl": -0.08,
+          "pred_field": -0.023,
+          "resid_cl": 0.085,
+          "resid_field": 0.028,
+          "z_cl": 0.98
+        },
+        "a_li": {
+          "obs": 2.72,
+          "pred_cl": 2.6,
+          "pred_field": 0.5,
+          "resid_cl": 0.12,
+          "resid_field": 2.22
+        }
+      }
+    },
+    {
+      "name": "UCAC4 244-016161",
+      "dr4_id": 5584500856915938176,
+      "cluster": "NGC_2451B",
+      "conceal_rv": {
+        "rv_pred_5d": 4.61,
+        "rv_obs": 13.51,
+        "rv_resid": 8.9,
+        "dmin_at_rv_pred": 3.13
+      },
+      "conceal_chem": {
+        "ba_fe": {
+          "obs": 0.203,
+          "pred_cl": 0.113,
+          "pred_field": -0.149,
+          "resid_cl": 0.089,
+          "resid_field": 0.351,
+          "z_cl": 1.0
+        },
+        "al_fe": {
+          "obs": 0.044,
+          "pred_cl": 0.087,
+          "pred_field": 0.165,
+          "resid_cl": -0.043,
+          "resid_field": -0.121,
+          "z_cl": -0.49
+        },
+        "mn_fe": {
+          "obs": 0.002,
+          "pred_cl": 0.029,
+          "pred_field": 0.023,
+          "resid_cl": -0.028,
+          "resid_field": -0.021,
+          "z_cl": -0.52
+        },
+        "a_li": {
+          "obs": 1.69,
+          "pred_cl": 1.94,
+          "pred_field": 0.5,
+          "resid_cl": -0.25,
+          "resid_field": 1.19
+        }
+      }
+    },
+    {
+      "name": "UCAC4 350-015458",
+      "dr4_id": 2939250187440158592,
+      "cluster": "NGC_2451B",
+      "conceal_rv": {
+        "rv_pred_5d": 22.24,
+        "rv_obs": 22.24,
+        "rv_resid": 0.0,
+        "dmin_at_rv_pred": 2.39
+      },
+      "conceal_chem": {
+        "ba_fe": {
+          "obs": 0.206,
+          "pred_cl": 0.177,
+          "pred_field": -0.107,
+          "resid_cl": 0.03,
+          "resid_field": 0.314,
+          "z_cl": 0.32
+        },
+        "al_fe": {
+          "obs": -0.02,
+          "pred_cl": 0.035,
+          "pred_field": 0.152,
+          "resid_cl": -0.055,
+          "resid_field": -0.172,
+          "z_cl": -0.61
+        },
+        "mn_fe": {
+          "obs": 0.064,
+          "pred_cl": 0.003,
+          "pred_field": 0.041,
+          "resid_cl": 0.061,
+          "resid_field": 0.024,
+          "z_cl": 1.06
+        },
+        "a_li": {
+          "obs": 2.61,
+          "pred_cl": 2.52,
+          "pred_field": 0.5,
+          "resid_cl": 0.09,
+          "resid_field": 2.11
+        }
+      }
+    },
+    {
+      "name": "Gaia DR4 5538633900432278016",
+      "dr4_id": 5538633900432278016,
+      "cluster": "NGC_2451B",
+      "conceal_rv": {
+        "rv_pred_5d": 16.73,
+        "rv_obs": 17.23,
+        "rv_resid": 0.5,
+        "dmin_at_rv_pred": 1.74
+      },
+      "conceal_chem": {
+        "ba_fe": {
+          "obs": 0.324,
+          "pred_cl": 0.185,
+          "pred_field": -0.15,
+          "resid_cl": 0.138,
+          "resid_field": 0.474,
+          "z_cl": 1.2
+        },
+        "al_fe": {
+          "obs": -0.008,
+          "pred_cl": 0.024,
+          "pred_field": 0.121,
+          "resid_cl": -0.033,
+          "resid_field": -0.129,
+          "z_cl": -0.29
+        },
+        "mn_fe": {
+          "obs": -0.005,
+          "pred_cl": 0.009,
+          "pred_field": 0.046,
+          "resid_cl": -0.013,
+          "resid_field": -0.05,
+          "z_cl": -0.19
+        },
+        "a_li": {
+          "obs": 2.49,
+          "pred_cl": 2.43,
+          "pred_field": 0.5,
+          "resid_cl": 0.06,
+          "resid_field": 1.99
+        }
+      }
+    },
+    {
+      "name": "TYC 8918-1346-1",
+      "dr4_id": 5287736243307179648,
+      "cluster": "Alessi_36",
+      "conceal_rv": {
+        "rv_pred_5d": 7.96,
+        "rv_obs": 8.66,
+        "rv_resid": 0.7,
+        "dmin_at_rv_pred": 7.71
+      },
+      "conceal_chem": {
+        "ba_fe": {
+          "obs": 0.276,
+          "pred_cl": 0.398,
+          "pred_field": 0.123,
+          "resid_cl": -0.122,
+          "resid_field": 0.152,
+          "z_cl": -0.64
+        },
+        "al_fe": {
+          "obs": -0.099,
+          "pred_cl": -0.098,
+          "pred_field": -0.076,
+          "resid_cl": -0.0,
+          "resid_field": -0.023,
+          "z_cl": -0.0
+        },
+        "mn_fe": {
+          "obs": -0.072,
+          "pred_cl": -0.048,
+          "pred_field": -0.063,
+          "resid_cl": -0.025,
+          "resid_field": -0.009,
+          "z_cl": -0.36
+        },
+        "a_li": {
+          "obs": 2.75,
+          "pred_cl": 3.2,
+          "pred_field": 2.39,
+          "resid_cl": -0.45,
+          "resid_field": 0.37
+        }
+      }
+    }
+  ]
+}

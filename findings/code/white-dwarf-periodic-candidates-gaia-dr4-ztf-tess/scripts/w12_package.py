@@ -57,7 +57,7 @@ S = dict(sample=int(len(s1)), ids_found=int(s1.source_id.notna().sum()), usable_
          claimed=int(len(cl)), claimed_ztf=int((cl.arm == "ZTF").sum()), claimed_tess=int((cl.arm == "TESS").sum()),
          claimed_with_flag=int(cl.lit_flag.notna().sum()), claimed_no_report=int(cl.lit_flag.isna().sum()),
          claimed_close_neighbour=int(cl.flag_close_neighbour.sum()), claimed_tess_crowded=int(cl.flag_tess_crowded.sum()), claimed_pdm_differs=int(cl.flag_pdm_differs.sum()),
-         claimed_day_alias=int(cl.day_alias.sum()), reported_variable_first_period=int(len(var)),
+         claimed_day_alias=int(cl.day_alias.sum()), claimed_feature_match=int(cl.dr4_feature_matches.astype(str).eq("True").sum()), dr4_short_timescale_passers=int(f.lit_period.fillna("").str.contains("Gaia DR4 short-timescale").sum()), reported_variable_first_period=int(len(var)),
          period_quantiles={str(q): float(cl.period_d.quantile(q)) for q in (0.1, 0.5, 0.9)}, g_quantiles={str(q): float(cl.G.quantile(q)) for q in (0.1, 0.5, 0.9)},
          median_amp=float(cl.amp_gaia.median()), n_under_0p1d=int((cl.period_d < 0.1).sum()),
          types={k: int(v) for k, v in cl.light_curve_type.fillna("TESS arm, not classified").value_counts().items()},
@@ -69,7 +69,7 @@ if code.exists():
 (code / "scripts").mkdir(parents=True)
 cols = ["source_id", "WDJname", "ra", "dec", "G", "Pwd", "TeffH", "MassH", "arm", "period_d", "period_err_d", "t0_max_bjd", "amp_gaia", "amp_ztf_g", "amp_ztf_r", "phase_off_ztf_g", "phase_off_ztf_r",
         "tess_amp_ppt", "n_sectors", "n_sectors_pass", "light_curve_type", "simbad_id", "simbad_otype", "dr4_class", "vsx_name", "vsx_type", "lit_flag",
-        "flag_close_neighbour", "flag_tess_crowded", "flag_pdm_differs", "day_alias", "half_dphi", "half_dphi_err"]
+        "flag_close_neighbour", "flag_tess_crowded", "flag_pdm_differs", "day_alias", "half_dphi", "half_dphi_err", "dr4_feature_period", "dr4_feature_matches"]
 cl[cols].to_csv(code / "catalog.csv", index=False)
 var[cols + ["lit_variable"]].to_csv(code / f"reported_variable_first_period_{len(var)}.csv", index=False)
 f[cols + ["verdict", "lit_period", "lit_ratio", "lit_variable", "flag_amp", "flag_phase", "flag_split", "flag_long", "claimed"]].to_csv(code / f"all_{len(f)}_passers_without_vsx_period.csv", index=False)
@@ -124,11 +124,11 @@ S["lead"] = dict(source_id=LEAD, name=str(lead.WDJname), ra=float(lead.ra), dec=
 base = f"findings/code/{ID}"
 q = S["period_quantiles"]; gq = S["g_quantiles"]
 meta = dict(
-    id=ID, name=f"{len(cl)} White Dwarf Candidates with Unpublished Periods", batch_count=int(len(cl)),
-    short_description=f"{len(cl)} white dwarf candidates that vary with one period in Gaia DR4 and in ZTF or TESS, with no published period",
+    id=ID, name=f"{len(cl)} White Dwarf Candidates with Two-Survey Periods in No Period Catalogue", batch_count=int(len(cl)),
+    short_description=f"{len(cl)} white dwarf candidates whose Gaia DR4 period is confirmed by ZTF or TESS and is in no period catalogue",
     subtitle=f"lead: {lead.WDJname.strip()}, {lead.period_d * 24:.1f}-hour period",
     claim=(f"{len(cl)} high-confidence white dwarf candidates (Gentile Fusillo et al. 2021, G < 18) show the same photometric period (median {q['0.5']:.2f} d) in Gaia DR4 epoch photometry "
-           f"and in ZTF ({S['claimed_ztf']}) or TESS ({S['claimed_tess']}), under rules frozen beforehand, and have no published period in the sources searched. They are candidates: spotted magnetic white dwarfs, "
+           f"and in ZTF ({S['claimed_ztf']}) or TESS ({S['claimed_tess']}), under rules frozen beforehand, and are in no period catalogue searched. Gaia DR4's classifier-feature table lists a matching Lomb-Scargle frequency for {S['claimed_feature_match']} of them, from the same Gaia photometry; what is new here is the second survey. They are candidates: spotted magnetic white dwarfs, "
            "heated companions and eclipsing or ellipsoidal binaries all give such a signal."),
     claim_type="new discovery", status="candidate", kind="white-dwarf-periodic-variable-candidates", uat=["White dwarf stars", "Periodic variable stars", "Close binary stars"],
     moving=False, discoverer=DISC, discovered_date=TODAY, viewer="data-plot",
@@ -165,12 +165,13 @@ meta = dict(
     known_check=dict(date=TODAY,
                      sources=["AAVSO VSX (VizieR B/vsx copy, 3 arcsec)", "ZTF periodic variables (Chen et al. 2020)", "ATLAS variables (Heinze et al. 2018)", "ASAS-SN variables",
                               "TESS variable lists (Gao et al. 2025; Olmschenk et al. 2024; Fetherolf et al. 2023; Green et al. 2023; Kostov et al. 2025)",
-                              "Gaia DR3 classifier, eclipsing-binary and short-timescale tables; Gaia DR4 eclipsing-binary table and classes", "Gavras et al. (2023) compilation of known variables",
+                              "Gaia DR3 classifier, eclipsing-binary and short-timescale tables", "Gaia DR4 eclipsing-binary, short-timescale, rotation-modulation and compact-companion tables, and classes",
+                              "Gaia DR4 classifier-feature frequencies (recorded for every star, not used to exclude)", "Gavras et al. (2023) compilation of known variables",
                               "SIMBAD object types (Harvard mirror)", "Zenodo and OpenAlex full-text search by Gaia id and name", "Skydex repository searched by Gaia id"],
-                     result=(f"Of {S['passers_no_vsx_period']} passers without a VSX period, {S['verdicts'].get('published period', 0)} have a published period (mostly ATLAS and the ZTF periodic catalogue) and "
+                     result=(f"Of {S['passers_no_vsx_period']} passers without a VSX period, {S['verdicts'].get('published period', 0)} have a published period (mostly Gaia DR4's short-timescale table, ATLAS and the ZTF periodic catalogue) and "
                              f"{S['verdicts'].get('reported variable, no period', 0)} are reported as variable without a tabulated period; neither group is claimed. "
                              f"{S['claimed_with_flag']} of the {len(cl)} claimed stars carry a Gaia DR4 variability class or another flag without a period. "
-                             f"Not done: {oa_err} of {len(f)} OpenAlex lookups by Gaia id failed on the service's daily limit, {S['openalex_lookups_failed_claimed']} of them for claimed stars (among the claimed stars that were looked up, 1 in 29 was named in a variability paper); SIMBAD reference lists were not read (service timed out); "
+                             f"OpenAlex full-text search by Gaia id was completed for every claimed star ({oa_err} of {len(f)} lookups for stars not claimed still failed on the service's daily limit). Not done: SIMBAD reference lists were not read (service timed out); "
                              "I found no machine-readable copy of the white-dwarf variability papers of Steen et al. (2024), Hernandez et al. (2024) or the 2026 Gaia DR3 x ZTF vetting paper, "
                              "so those were checked only through full-text search. Some claimed periods may be published there.")),
     reported_to="not yet")
@@ -188,7 +189,7 @@ body = f"""
 
 **Gaia + TESS.** {S['gaia_only_strong']} stars without usable ZTF data have a strong Gaia-only period; {S['tess_tested']} with periods under 4 d and TESS data went to the frozen TESS test (the Gaia frequency must beat 1,000 control frequencies in two or more sectors, at the phase the Gaia ephemeris predicts). {S['tess_pass']} pass, including {S['tess_bench_pass']} of {S['tess_bench_n']} whose Gaia period matches a VSX period. Testing each star's TESS data against another star's Gaia ephemeris gives {S['tess_null_pass']} passes in {S['tess_null_n']:,} tries.
 
-**Is it new?** {S['passers_no_vsx_period']} passers have no VSX period ({S['passers_no_vsx_period'] - S['tess_no_vsx_period']} from ZTF, {S['tess_no_vsx_period']} from TESS). Each was checked against the sources under Known check. {S['verdicts'].get('published period', 0)} have a published period; of the {S['lit_periods']} I could compare, {S['lit_same']} equal mine and {S['lit_double']} are twice mine (ATLAS lists the double period for sinusoidal curves); {S['lit_other']} do not match. {S['verdicts'].get('reported variable, no period', 0)} are reported as variable without a tabulated period. That leaves {S['verdicts'].get('no published period found', 0)}. Dropped from those: {fl['flag_long']} for a period over 10 days, {fl['flag_amp'] + fl['flag_phase'] + fl['flag_split']} for disagreement between surveys or between halves of the Gaia data. **{len(cl)} remain.**
+**Is it new?** {S['passers_no_vsx_period']} passers have no VSX period ({S['passers_no_vsx_period'] - S['tess_no_vsx_period']} from ZTF, {S['tess_no_vsx_period']} from TESS). Each was checked against the sources under Known check. {S['verdicts'].get('published period', 0)} have a published period, {S['dr4_short_timescale_passers']} of them in Gaia DR4's short-timescale table; of the {S['lit_periods']} I could compare, {S['lit_same']} equal mine and {S['lit_double']} are twice mine (ATLAS lists the double period for sinusoidal curves); {S['lit_other']} do not match. {S['verdicts'].get('reported variable, no period', 0)} are reported as variable without a tabulated period. That leaves {S['verdicts'].get('no published period found', 0)}. Dropped from those: {fl['flag_long']} for a period over 10 days, {fl['flag_amp'] + fl['flag_phase'] + fl['flag_split']} for disagreement between surveys or between halves of the Gaia data. **{len(cl)} remain.**
 
 ## Measured
 
@@ -203,9 +204,11 @@ Lead star for the plot, {str(lead.WDJname).strip()} (Gaia DR4 {LEAD}, RA {lead.r
 - {S['n_under_0p1d']} have periods under 0.1 d. The search cannot see periods under one hour, so ZZ Ceti pulsations are out of reach.
 - The white dwarf classification is Gentile Fusillo et al.'s (Pwd > 0.75, from Gaia colour and parallax); SIMBAD types for the {len(cl)}: {S['simbad_types']}.
 
+**What Gaia DR4 already holds.** DR4's `vari_classifier_feature` table gives a Lomb-Scargle frequency for every star DPAC classified. It matches my period for {S['claimed_feature_match']} of the {len(cl)} claimed stars, as it should: it comes from the same G photometry. It is an input to the classifier, not a vetted period, and DR4 gives these stars a class without a period. The independent part of this entry is ZTF and TESS.
+
 ## Confidence
 
-That these stars vary at the listed periods: high for the set. The ZTF arm expects {S['shuffled_null_mean']:.1f} chance matches among {S['screen']}, and the TESS null found none in {S['tess_null_n']:,}. That each period is unpublished: moderate. White dwarf variability is well studied, {S['claimed_with_flag']} of the {len(cl)} already carry a Gaia DR4 variability class or similar flag without a period, and the gaps in my literature check are listed under Known check.
+That these stars vary at the listed periods: high for the set. The ZTF arm expects {S['shuffled_null_mean']:.1f} chance matches among {S['screen']}, and the TESS null found none in {S['tess_null_n']:,}. That each period is absent from period catalogues: moderate. White dwarf variability is well studied, {S['claimed_with_flag']} of the {len(cl)} already carry a Gaia DR4 variability class or similar flag without a period, and the gaps in my literature check are listed under Known check.
 
 ## Left out
 
@@ -224,7 +227,9 @@ Code and tables are in `findings/code/{ID}/`. `README.md` lists the commands; `s
 
 ## Corrections
 
-None yet.
+- 2026-12-19: WDJ125340.20-500311.25 (Gaia DR4 6078711198800209792) is removed from the claimed list, which goes from 46 to 45. @JMRLudan posted it 49 minutes before this entry, as [wdj125340-5003-eclipsing-wd-mdwarf-binary](https://skydex.org/wdj125340-5003-eclipsing-wd-mdwarf-binary), with the same 4.28-hour period; mine is an independent recovery. My Skydex check had run a few hours earlier.
+- 2026-12-19: I had checked Gaia DR3's short-timescale table but not DR4's. DR4's `vari_short_timescale` gives a matching period for 10 more of the stars first claimed; they are removed, which takes the list from 45 to {len(cl)}. The title, summary and claim no longer say "unpublished": DR4's classifier-feature table lists a matching frequency for nearly all of these stars (see Evidence).
+- 2026-12-19: the OpenAlex lookups that had failed for 18 claimed stars are done. None is named in a variability paper.
 """
 p = OUT / "findings" / f"{ID}.md"
 p.write_text("---\n" + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=1000, default_flow_style=None) + "---\n\n" + body.strip() + "\n", encoding="utf-8")

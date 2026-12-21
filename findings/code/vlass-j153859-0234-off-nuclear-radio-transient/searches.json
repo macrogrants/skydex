@@ -1,0 +1,58 @@
+{
+  "target": "VLASS J153859.55+023454.6 / SDSS J153859.43+023455.0",
+  "date": "2026-12-18",
+  "positive_controls": [
+    {
+      "service": "NED / SDSS DR18 / Legacy DR10",
+      "control": "SDSS J153859.43+023455.0",
+      "result": "Recovered starburst host (z_spec=0.075964, BPT star-forming) and foreground star Gaia DR3 4424089410377274624"
+    },
+    {
+      "service": "Blank-sky ASKAP RACS_1545+04",
+      "control": "200 off-source positions",
+      "result": "0/200 at |delta_sigma|>=5 (max 3.16), 0/200 late SNR>=5 (max 3.37)"
+    }
+  ],
+  "queries": [
+    {
+      "service": "TNS (control-bracketed cone)",
+      "radius_arcsec": 60,
+      "result": "0 objects, certified=true (2026-12-19T01:40:27Z to 01:42:32Z); AT 2021jve controls passed before and after (record: outputs/verify/tns_bracket/p6_J032_60arcsec.json)"
+    },
+    {
+      "service": "NASA ADS (prior prep record)",
+      "radius_arcsec": null,
+      "result": "0 target hits plus 3 coincidental numeric hits"
+    },
+    {
+      "service": "arXiv API (live 2026-12-18) + web search",
+      "radius_arcsec": null,
+      "result": "0 hits across SDSS J153859.43+023455.0, J153859+0234, 153859+0234, J1538+0234"
+    },
+    {
+      "service": "NED live conesearch",
+      "radius_arcsec": 60,
+      "result": "29 objects; host 2MASS J15385945+0234548 (z=0.075964) and WISEA J153859.50+023454.6; zero radio sources"
+    },
+    {
+      "service": "SIMBAD CfA mirror (live 2026-12-18)",
+      "radius_arcsec": 60,
+      "result": "GAP: timed out on both sim-tap/sync and sim-coo; prior IDIA SIMBAD 15 arcsec check returned SDSS J153859.43+023455.0 [G] at 1.90 arcsec"
+    },
+    {
+      "service": "VizieR IDIA (NVSS, FIRST, RACS-DR1, AllWISE, 2MASS, Gaia DR3)",
+      "radius_arcsec": 90,
+      "result": "0 NVSS (90 arcsec), 0 FIRST (60 arcsec), 0 RACS-DR1 (60 arcsec); AllWISE W1-W2=+0.288 (0.90 arcsec); foreground star Gaia DR3 4424089410377274624 (5.68 arcsec)"
+    },
+    {
+      "service": "ALeRCE ZTF & ATLAS forced photometry",
+      "radius_arcsec": 5,
+      "result": "0 ALeRCE objects; 0/73 c and 0/96 o 30-day ATLAS bins >=5 sigma (3 single-frame artefacts rejected)"
+    },
+    {
+      "service": "Skydex internal corpus (live check_finding.py + prior open-PR audit)",
+      "radius_arcsec": 60,
+      "result": "0 matches across published entries and open PRs"
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "bundle": "vlass-askap-extragalactic-radio-variables",
+  "generated_utc": "2026-12-19T03:33:03Z",
+  "note": "Consolidated from prior archival novelty, catalog, and Skydex duplicate checks; no TNS queries, CASDA client calls, or credential reads performed during batch assembly.",
+  "sources_checked": [
+    "Skydex findings index (local cone check <= 60\" and <= 120\", incl. unpushed vlass-j064756p0422-radio-brightening.md)",
+    "TNS pre-certified 60\" cones (prior runs)",
+    "SIMBAD (CfA mirror), NED TAP, VizieR (FIRST, NVSS, RACS, VLASS1QL, Milliquas, VSX, eRASS1, 2SXPS, AllWISE, Gaia DR3)",
+    "NASA ADS & arXiv prior-record summaries (Gordon+2025, VAST DR1, Dong+2023, Nyland+2020, etc.)",
+    "CSIRO CASDA native scheduling-block forced photometry (read-only local forced.csv files)",
+    "Blank-sky false-alarm controls (200 positions each across FLASH SB89221, RACS_0011+18, RACS_2004+37, RACS_1545+04)"
+  ],
+  "local_dedup_summary": {
+    "n_rows_checked": 13,
+    "skydex_hits_within_120_arcsec": 0,
+    "j064756p0422_hits_within_60_arcsec": 0,
+    "note": "Live check_finding.py run results recorded in BATCHES_REPORT.md."
+  },
+  "novelty_records": [
+    "outputs/verify/standalone_novelty/NOVELTY_5.md (H020, H006, H009 verified NOVEL)",
+    "outputs/verify/pass6_prep/TIER1_PREP_SUMMARY.md (J035, J018, J003)",
+    "outputs/verify/p5_screen/SCREEN.csv (provisional novelty for H007, H034, H060, H018, H031, H042)",
+    "outputs/verify/askap_forced/F022_askap.md (F022)"
+  ],
+  "gaps": [
+    "H007, H034, H060, H018, H031, H042, F022, J035, J018, J003 rely on pre-recorded novelty logs; full manual ADS/ATel follow-up recommended prior to any peer-reviewed paper."
+  ],
+  "rows": [
+    {
+      "id": "H020",
+      "ra_deg": 260.064901,
+      "dec_deg": 7.09548,
+      "source_forced_csv": "casda_api/P5R010/forced.csv"
+    },
+    {
+      "id": "H007",
+      "ra_deg": 73.343952,
+      "dec_deg": 26.372855,
+      "source_forced_csv": "casda_api/P5R037/forced.csv"
+    },
+    {
+      "id": "H009",
+      "ra_deg": 95.718218,
+      "dec_deg": 37.068993,
+      "source_forced_csv": "casda_api/P5R025/forced.csv"
+    },
+    {
+      "id": "J035",
+      "ra_deg": 86.400108,
+      "dec_deg": -29.107225,
+      "source_forced_csv": "casda_api/p6_J035/forced.csv"
+    },
+    {
+      "id": "H034",
+      "ra_deg": 330.128061,
+      "dec_deg": 10.691704,
+      "source_forced_csv": "casda_api/P5R087/forced.csv"
+    },
+    {
+      "id": "H006",
+      "ra_deg": 127.080129,
+      "dec_deg": -17.37188,
+      "source_forced_csv": "casda_api/P5R034/forced.csv"
+    },
+    {
+      "id": "H060",
+      "ra_deg": 19.966775,
+      "dec_deg": 22.395885,
+      "source_forced_csv": "casda_api/P5R015/forced.csv"
+    },
+    {
+      "id": "H018",
+      "ra_deg": 296.705324,
+      "dec_deg": -21.765229,
+      "source_forced_csv": "casda_api/P5R009/forced.csv"
+    },
+    {
+      "id": "H031",
+      "ra_deg": 145.827538,
+      "dec_deg": -4.40102,
+      "source_forced_csv": "casda_api/P5R035/forced.csv"
+    },
+    {
+      "id": "H042",
+      "ra_deg": 336.130779,
+      "dec_deg": 29.597622,
+      "source_forced_csv": "casda_api/P5R039/forced.csv"
+    },
+    {
+      "id": "F022",
+      "ra_deg": 167.35585,
+      "dec_deg": -16.734573,
+      "source_forced_csv": "casda_api/F022/forced.csv"
+    },
+    {
+      "id": "J018",
+      "ra_deg": 133.2723,
+      "dec_deg": -5.158845,
+      "source_forced_csv": "casda_api/p6_J018/forced.csv"
+    },
+    {
+      "id": "J003",
+      "ra_deg": 240.860404,
+      "dec_deg": 19.162402,
+      "source_forced_csv": "casda_api/p6_J003/forced.csv"
+    }
+  ]
+}

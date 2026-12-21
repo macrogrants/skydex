@@ -1,0 +1,4281 @@
+{
+  "schema": "aletheia.tic2232963.frozen_s43_s44_prediction.v1",
+  "locked_utc": "2026-12-20T06:46:20.855210+00:00",
+  "target": {
+    "tic": 2232963,
+    "gaia_dr4_source_id": "180991433684864000",
+    "ra_deg": 79.57042628189541,
+    "dec_deg": 32.25767251557128
+  },
+  "inputs_used": {
+    "six_sector_csv": "/data/adp/investigations/dark_triple_clock_02_2026-12-19/receipts/tic2232963.csv",
+    "sectors_used_for_fit": [
+      19,
+      45,
+      59,
+      71,
+      73,
+      86
+    ],
+    "n_primary_used": 117,
+    "n_secondary_used": 116,
+    "gaia_dr4_nss_orbit": {
+      "period_d": 576.8691984397555,
+      "period_error_d": 2.4064903,
+      "t_periastron_rel_2457936_875_d": 111.61903539839346,
+      "t_periastron_error_d": 8.464106,
+      "eccentricity": 0.5028308336060924,
+      "eccentricity_error": 0.05382286,
+      "arg_periastron_deg": 22.882366299401852,
+      "arg_periastron_error_deg": 5.587915
+    }
+  },
+  "inner_ephemeris": {
+    "T0_primary_BTJD": 1818.2818959099925,
+    "T0_secondary_BTJD": 1817.8102804178372,
+    "P_inner_d": 0.9434306281450469
+  },
+  "six_sector_fit": {
+    "model": "K * ltte_z(t) + c0_P*is_P + c0_S*is_S + c1*(t - 2900)",
+    "K_s": 531.5082156147117,
+    "K_err_scaled_s": 5.485638498516732,
+    "c0_P_s": 236.6107179344167,
+    "c0_S_s": 232.16220047045124,
+    "c1_s_per_d": 0.2002798125882899,
+    "chi2": 311.75782065404223,
+    "dof": 229,
+    "reduced_chi2": 1.3613878631180885,
+    "residual_rms_primary_s": 31.49633726638822,
+    "residual_rms_secondary_s": 73.77153620998604,
+    "sensitivity_separate_slopes_K_s": 531.4707103212344,
+    "sensitivity_separate_slopes_chi2": 310.9710046303236,
+    "mc_effective_sample_size": 75.76174637901097
+  },
+  "held_out_sector_windows": {
+    "43": {
+      "t_min_mjd": 59473.67053082259,
+      "t_max_mjd": 59498.38811075082,
+      "btjd_min": 2474.1705308225864,
+      "btjd_max": 2498.8881107508205,
+      "dataURL": "mast:HLSP/qlp/s0043/0000/0000/0223/2963/hlsp_qlp_tess_ffi_s0043-0000000002232963_tess_v01_llc.fits"
+    },
+    "44": {
+      "t_min_mjd": 59499.69378301315,
+      "t_max_mjd": 59523.93861573329,
+      "btjd_min": 2500.19378301315,
+      "btjd_max": 2524.438615733292,
+      "dataURL": "mast:HLSP/qlp/s0044/0000/0000/0223/2963/hlsp_qlp_tess_ffi_s0044-0000000002232963_tess_v01_llc.fits"
+    }
+  },
+  "sector_summaries": {
+    "43": {
+      "primary": {
+        "n_expected_eclipses": 26,
+        "btjd_range": [
+          2474.909613098945,
+          2498.4953788025714
+        ],
+        "pred_mean_oc_nominal_s": -144.24991323805287,
+        "pred_mean_oc_joint_s": -137.82532127825726,
+        "pred_start_oc_nominal_s": -109.50191784737062,
+        "pred_end_oc_nominal_s": -178.069205132279,
+        "sigma_mean_fixed_s": 4.3729092238555305,
+        "sigma_mean_joint_s": 4.973523059629902,
+        "sigma_mean_gaia_prior_s": 27.193891451671206,
+        "sigma_sector_observed_mean_s": 7.930354253993142,
+        "ci_1sigma_sector_mean_s": [
+          -145.7556755322504,
+          -129.89496702426413
+        ],
+        "ci_3sigma_sector_mean_s": [
+          -161.61638404023668,
+          -114.03425851627784
+        ],
+        "ci_3sigma_with_gaia_prior_s": [
+          -227.90970569111778,
+          -60.59012078498796
+        ]
+      },
+      "secondary": {
+        "n_expected_eclipses": 27,
+        "btjd_range": [
+          2474.43799760679,
+          2498.967193938561
+        ],
+        "pred_mean_oc_nominal_s": -148.67821151954715,
+        "pred_mean_oc_joint_s": -141.8894384215527,
+        "pred_start_oc_nominal_s": -112.52265534914461,
+        "pred_end_oc_nominal_s": -183.82765584192205,
+        "sigma_mean_fixed_s": 6.922144225049982,
+        "sigma_mean_joint_s": 9.547185104647694,
+        "sigma_mean_gaia_prior_s": 27.779871157138494,
+        "sigma_sector_observed_mean_s": 17.108862363619302,
+        "ci_1sigma_sector_mean_s": [
+          -158.998300785172,
+          -124.78057605793342
+        ],
+        "ci_3sigma_sector_mean_s": [
+          -193.21602551241062,
+          -90.5628513306948
+        ],
+        "ci_3sigma_with_gaia_prior_s": [
+          -242.27079148803983,
+          -55.085631551054476
+        ]
+      }
+    },
+    "44": {
+      "primary": {
+        "n_expected_eclipses": 26,
+        "btjd_range": [
+          2500.3822400588615,
+          2523.9680057624873
+        ],
+        "pred_mean_oc_nominal_s": -214.61379965329536,
+        "pred_mean_oc_joint_s": -209.91257149228667,
+        "pred_start_oc_nominal_s": -183.29209234130505,
+        "pred_end_oc_nominal_s": -244.75746281125708,
+        "sigma_mean_fixed_s": 4.562547799063861,
+        "sigma_mean_joint_s": 4.905697248913329,
+        "sigma_mean_gaia_prior_s": 28.118590569029553,
+        "sigma_sector_observed_mean_s": 7.887994197966462,
+        "ci_1sigma_sector_mean_s": [
+          -217.80056569025314,
+          -202.0245772943202
+        ],
+        "ci_3sigma_sector_mean_s": [
+          -233.57655408618606,
+          -186.24858889838728
+        ],
+        "ci_3sigma_with_gaia_prior_s": [
+          -300.98096646465297,
+          -128.24663284193775
+        ]
+      },
+      "secondary": {
+        "n_expected_eclipses": 26,
+        "btjd_range": [
+          2500.8540551948513,
+          2524.4398208984776
+        ],
+        "pred_mean_oc_nominal_s": -220.29030854725772,
+        "pred_mean_oc_joint_s": -215.2616402883169,
+        "pred_start_oc_nominal_s": -189.04001030076694,
+        "pred_end_oc_nominal_s": -250.3577423240405,
+        "sigma_mean_fixed_s": 7.0331146233920645,
+        "sigma_mean_joint_s": 9.335496914075998,
+        "sigma_mean_gaia_prior_s": 28.632280832155182,
+        "sigma_sector_observed_mean_s": 17.218258000908474,
+        "ci_1sigma_sector_mean_s": [
+          -232.47989828922536,
+          -198.04338228740843
+        ],
+        "ci_3sigma_sector_mean_s": [
+          -266.9164142910423,
+          -163.60686628559148
+        ],
+        "ci_3sigma_with_gaia_prior_s": [
+          -316.53021557360904,
+          -124.0504015209064
+        ]
+      }
+    }
+  },
+  "predicted_eclipses": [
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 696,
+      "calc_BTJD": 2474.909613098945,
+      "pred_oc_nominal_s": -109.50191784737062,
+      "pred_oc_joint_mean_s": -102.53737099361531,
+      "pred_mid_BTJD_nominal": 2474.9083457156366,
+      "pred_mid_BJD_TDB_nominal": 2459474.9083457156,
+      "sigma_curve_fixed_s": 4.315390237661978,
+      "sigma_curve_joint_s": 5.069804229213712,
+      "sigma_curve_gaia_prior_s": 26.28793847303976,
+      "sigma_single_eclipse_s": 31.901758197952486,
+      "ci_1sigma_curve_joint_s": [
+        -107.60717522282903,
+        -97.4675667644016
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -117.74678368125645,
+        -87.32795830597418
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -135.78985632041037,
+        -83.21397937433086
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -188.36573326648988,
+        -30.638102428251344
+      ],
+      "ci_1sigma_single_s": [
+        -141.4036760453231,
+        -77.60015964941813
+      ],
+      "ci_3sigma_single_s": [
+        -205.20719244122807,
+        -13.796643253513167
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 697,
+      "calc_BTJD": 2475.85304372709,
+      "pred_oc_nominal_s": -112.35194231381934,
+      "pred_oc_joint_mean_s": -105.42042593773097,
+      "pred_mid_BTJD_nominal": 2475.8517433573875,
+      "pred_mid_BJD_TDB_nominal": 2459475.8517433573,
+      "sigma_curve_fixed_s": 4.318599994720865,
+      "sigma_curve_joint_s": 5.062280311829893,
+      "sigma_curve_gaia_prior_s": 26.37930520207272,
+      "sigma_single_eclipse_s": 31.90056336733908,
+      "ci_1sigma_curve_joint_s": [
+        -110.48270624956086,
+        -100.35814562590107
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -120.60726687322065,
+        -90.23358500224128
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -138.73124751589205,
+        -85.97263711174662
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -191.4898579200375,
+        -33.214026707601164
+      ],
+      "ci_1sigma_single_s": [
+        -144.25250568115842,
+        -80.45137894648026
+      ],
+      "ci_3sigma_single_s": [
+        -208.05363241583657,
+        -16.650252211802098
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 698,
+      "calc_BTJD": 2476.796474355235,
+      "pred_oc_nominal_s": -115.19370567041372,
+      "pred_oc_joint_mean_s": -108.29653054650957,
+      "pred_mid_BTJD_nominal": 2476.795141094753,
+      "pred_mid_BJD_TDB_nominal": 2459476.795141095,
+      "sigma_curve_fixed_s": 4.321998455017079,
+      "sigma_curve_joint_s": 5.05480349341221,
+      "sigma_curve_gaia_prior_s": 26.468498470855547,
+      "sigma_single_eclipse_s": 31.899377729903883,
+      "ci_1sigma_curve_joint_s": [
+        -113.35133403992178,
+        -103.24172705309736
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -123.4609410267462,
+        -93.13212006627295
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -141.66220414126926,
+        -88.72520719955817
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -194.59920108298036,
+        -35.78821025784708
+      ],
+      "ci_1sigma_single_s": [
+        -147.0930834003176,
+        -83.29432794050985
+      ],
+      "ci_3sigma_single_s": [
+        -210.89183886012538,
+        -19.495572480702066
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 699,
+      "calc_BTJD": 2477.7399049833803,
+      "pred_oc_nominal_s": -118.02711905783116,
+      "pred_oc_joint_mean_s": -111.16558906439421,
+      "pred_mid_BTJD_nominal": 2477.7385389287615,
+      "pred_mid_BJD_TDB_nominal": 2459477.738538929,
+      "sigma_curve_fixed_s": 4.32558319491357,
+      "sigma_curve_joint_s": 5.047385026191921,
+      "sigma_curve_gaia_prior_s": 26.555512118531347,
+      "sigma_single_eclipse_s": 31.898203034037856,
+      "ci_1sigma_curve_joint_s": [
+        -116.21297409058613,
+        -106.1182040382023
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -126.30774414296997,
+        -96.02343398581846
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -144.5826311763625,
+        -91.47160693929982
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -197.6936554134252,
+        -38.36058270223711
+      ],
+      "ci_1sigma_single_s": [
+        -149.92532209186902,
+        -86.1289160237933
+      ],
+      "ci_3sigma_single_s": [
+        -213.72172815994472,
+        -22.332509955717597
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 700,
+      "calc_BTJD": 2478.6833356115253,
+      "pred_oc_nominal_s": -120.85209361021062,
+      "pred_oc_joint_mean_s": -114.02750571601266,
+      "pred_mid_BTJD_nominal": 2478.681936860442,
+      "pred_mid_BJD_TDB_nominal": 2459478.6819368606,
+      "sigma_curve_fixed_s": 4.32935175457919,
+      "sigma_curve_joint_s": 5.040036165242144,
+      "sigma_curve_gaia_prior_s": 26.640340190027622,
+      "sigma_single_eclipse_s": 31.89704101864347,
+      "ci_1sigma_curve_joint_s": [
+        -119.0675418812548,
+        -108.98746955077051
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -129.1476142117391,
+        -98.90739722028623
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -147.49243380023825,
+        -94.21175342018299
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -200.77311418029348,
+        -40.93107304012774
+      ],
+      "ci_1sigma_single_s": [
+        -152.74913462885408,
+        -88.95505259156715
+      ],
+      "ci_3sigma_single_s": [
+        -216.543216666141,
+        -25.160970554280212
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 701,
+      "calc_BTJD": 2479.6267662396704,
+      "pred_oc_nominal_s": -123.66854044504525,
+      "pred_oc_joint_mean_s": -116.8821846955808,
+      "pred_mid_BTJD_nominal": 2479.6253348908226,
+      "pred_mid_BJD_TDB_nominal": 2459479.625334891,
+      "sigma_curve_fixed_s": 4.333301639342862,
+      "sigma_curve_joint_s": 5.032768162558509,
+      "sigma_curve_gaia_prior_s": 26.72297692786026,
+      "sigma_single_eclipse_s": 31.89589341241499,
+      "ci_1sigma_curve_joint_s": [
+        -121.91495285813932,
+        -111.84941653302229
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -131.98048918325634,
+        -101.78388020790527
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -150.39151737290553,
+        -96.945563517185
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -203.83747122862604,
+        -43.499609661464476
+      ],
+      "ci_1sigma_single_s": [
+        -155.56443385746024,
+        -91.77264703263026
+      ],
+      "ci_3sigma_single_s": [
+        -219.3562206822902,
+        -27.98086020780029
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 702,
+      "calc_BTJD": 2480.5701968678154,
+      "pred_oc_nominal_s": -126.47637065311108,
+      "pred_oc_joint_mean_s": -119.72953015632993,
+      "pred_mid_BTJD_nominal": 2480.568733020933,
+      "pred_mid_BJD_TDB_nominal": 2459480.568733021,
+      "sigma_curve_fixed_s": 4.337430321046691,
+      "sigma_curve_joint_s": 5.0255922609887325,
+      "sigma_curve_gaia_prior_s": 26.80341676449452,
+      "sigma_single_eclipse_s": 31.894761933141705,
+      "ci_1sigma_curve_joint_s": [
+        -124.75512241731866,
+        -114.7039378953412
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -134.80630693929612,
+        -104.65275337336374
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -153.2797874176056,
+        -99.67295388861655
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -206.88662094659463,
+        -46.06612035962752
+      ],
+      "ci_1sigma_single_s": [
+        -158.37113258625277,
+        -94.58160871996937
+      ],
+      "ci_3sigma_single_s": [
+        -222.1606564525362,
+        -30.792084853685964
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 703,
+      "calc_BTJD": 2481.5136274959605,
+      "pred_oc_nominal_s": -129.2754952884185,
+      "pred_oc_joint_mean_s": -122.56944619995546,
+      "pred_mid_BTJD_nominal": 2481.512131251802,
+      "pred_mid_BJD_TDB_nominal": 2459481.512131252,
+      "sigma_curve_fixed_s": 4.34173523939617,
+      "sigma_curve_joint_s": 5.018519688010344,
+      "sigma_curve_gaia_prior_s": 26.88165431523847,
+      "sigma_single_eclipse_s": 31.893648287033937,
+      "ci_1sigma_curve_joint_s": [
+        -127.58796588796581,
+        -117.55092651194512
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -137.6250052639865,
+        -107.51388713592443
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -156.157149603657,
+        -102.39384097318003
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -209.92045823413392,
+        -48.630532342703106
+      ],
+      "ci_1sigma_single_s": [
+        -161.16914357545244,
+        -97.38184700138457
+      ],
+      "ci_3sigma_single_s": [
+        -224.95644014952032,
+        -33.594550427316705
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 704,
+      "calc_BTJD": 2482.4570581241055,
+      "pred_oc_nominal_s": -132.06582535820576,
+      "pred_oc_joint_mean_s": -125.40183686608208,
+      "pred_mid_BTJD_nominal": 2482.4555295844602,
+      "pred_mid_BJD_TDB_nominal": 2459482.4555295845,
+      "sigma_curve_fixed_s": 4.346213803305774,
+      "sigma_curve_joint_s": 5.011561649354809,
+      "sigma_curve_gaia_prior_s": 26.957684371646803,
+      "sigma_single_eclipse_s": 31.892554168071257,
+      "ci_1sigma_curve_joint_s": [
+        -130.41339851543688,
+        -120.39027521672728
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -140.43652181414652,
+        -110.36715191801765
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -159.02350972985255,
+        -105.10814098655895
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -212.93887847314616,
+        -51.19277224326535
+      ],
+      "ci_1sigma_single_s": [
+        -163.958379526277,
+        -100.1732711901345
+      ],
+      "ci_3sigma_single_s": [
+        -227.74348786241953,
+        -36.388162853991986
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 705,
+      "calc_BTJD": 2483.4004887522506,
+      "pred_oc_nominal_s": -134.8472718129416,
+      "pred_oc_joint_mean_s": -128.2266061217456,
+      "pred_mid_BTJD_nominal": 2483.398928019938,
+      "pred_mid_BJD_TDB_nominal": 2459483.39892802,
+      "sigma_curve_fixed_s": 4.350863392238136,
+      "sigma_curve_joint_s": 5.004729322478388,
+      "sigma_curve_gaia_prior_s": 27.031501895413857,
+      "sigma_single_eclipse_s": 31.89148125737264,
+      "ci_1sigma_curve_joint_s": [
+        -133.231335444224,
+        -123.2218767992672
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -143.24079408918075,
+        -113.21241815431043
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -161.87877370835548,
+        -107.81576991752776
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -215.9417774991832,
+        -53.75276612670004
+      ],
+      "ci_1sigma_single_s": [
+        -166.73875307031426,
+        -102.95579055556897
+      ],
+      "ci_3sigma_single_s": [
+        -230.52171558505952,
+        -39.1728280408237
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 706,
+      "calc_BTJD": 2484.3439193803956,
+      "pred_oc_nominal_s": -137.61974553637262,
+      "pred_oc_joint_mean_s": -131.0436578508856,
+      "pred_mid_BTJD_nominal": 2484.342326559267,
+      "pred_mid_BJD_TDB_nominal": 2459484.3423265596,
+      "sigma_curve_fixed_s": 4.355681357535268,
+      "sigma_curve_joint_s": 4.998033849880941,
+      "sigma_curve_gaia_prior_s": 27.10310201273704,
+      "sigma_single_eclipse_s": 31.890431222588244,
+      "ci_1sigma_curve_joint_s": [
+        -136.04169170076656,
+        -126.04562400100467
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -146.03775940052844,
+        -116.04955630124279
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -164.72284754910964,
+        -110.51664352363558
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -218.92905157458375,
+        -56.3104394981615
+      ],
+      "ci_1sigma_single_s": [
+        -169.51017675896085,
+        -105.72931431378437
+      ],
+      "ci_3sigma_single_s": [
+        -233.29103920413735,
+        -41.94845186860789
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 707,
+      "calc_BTJD": 2485.2873500085407,
+      "pred_oc_nominal_s": -140.38315733557573,
+      "pred_oc_joint_mean_s": -133.85289584384793,
+      "pred_mid_BTJD_nominal": 2485.2857252034787,
+      "pred_mid_BJD_TDB_nominal": 2459485.285725204,
+      "sigma_curve_fixed_s": 4.360665023740097,
+      "sigma_curve_joint_s": 4.99148633227396,
+      "sigma_curve_gaia_prior_s": 27.172480009132585,
+      "sigma_single_eclipse_s": 31.889405717312343,
+      "ci_1sigma_curve_joint_s": [
+        -138.84438217612188,
+        -128.86140951157398
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -148.8273548406698,
+        -118.87843684702605
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -167.55563734470832,
+        -113.21067732644315
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -221.90059736297349,
+        -58.86571730817798
+      ],
+      "ci_1sigma_single_s": [
+        -172.27256305288807,
+        -108.49375161826339
+      ],
+      "ci_3sigma_single_s": [
+        -236.05137448751276,
+        -44.7149401836387
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 708,
+      "calc_BTJD": 2486.2307806366857,
+      "pred_oc_nominal_s": -143.13741793103347,
+      "pred_oc_joint_mean_s": -136.65422378689385,
+      "pred_mid_BTJD_nominal": 2486.229123953608,
+      "pred_mid_BJD_TDB_nominal": 2459486.2291239537,
+      "sigma_curve_fixed_s": 4.365811689906875,
+      "sigma_curve_joint_s": 4.985097821601337,
+      "sigma_curve_gaia_prior_s": 27.239631324687572,
+      "sigma_single_eclipse_s": 31.888406380517196,
+      "ci_1sigma_curve_joint_s": [
+        -141.63932160849518,
+        -131.66912596529252
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -151.60951725169787,
+        -121.69893032208984
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -170.37704925572103,
+        -115.8977866063459
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -224.8563119050962,
+        -61.418523956970745
+      ],
+      "ci_1sigma_single_s": [
+        -175.02582431155065,
+        -111.24901155051627
+      ],
+      "ci_3sigma_single_s": [
+        -238.80263707258507,
+        -47.47219878948188
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 709,
+      "calc_BTJD": 2487.174211264831,
+      "pred_oc_nominal_s": -145.88243794672525,
+      "pred_oc_joint_mean_s": -139.44754525171226,
+      "pred_mid_BTJD_nominal": 2487.172522810688,
+      "pred_mid_BJD_TDB_nominal": 2459487.1725228108,
+      "sigma_curve_fixed_s": 4.371118630898928,
+      "sigma_curve_joint_s": 4.978879313916901,
+      "sigma_curve_gaia_prior_s": 27.304551549733088,
+      "sigma_single_eclipse_s": 31.887434836007507,
+      "ci_1sigma_curve_joint_s": [
+        -144.42642456562916,
+        -134.46866593779535
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -154.38418319346295,
+        -124.51090730996155
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -173.18698949645832,
+        -118.57788639699216
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -227.7960925959245,
+        -63.96878329752599
+      ],
+      "ci_1sigma_single_s": [
+        -177.76987278273276,
+        -113.99500311071773
+      ],
+      "ci_3sigma_single_s": [
+        -241.54474245474776,
+        -50.22013343870273
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 710,
+      "calc_BTJD": 2488.117641892976,
+      "pred_oc_nominal_s": -148.61812789879,
+      "pred_oc_joint_mean_s": -142.23276368346387,
+      "pred_mid_BTJD_nominal": 2488.115921775755,
+      "pred_mid_BJD_TDB_nominal": 2459488.1159217753,
+      "sigma_curve_fixed_s": 4.376583098667699,
+      "sigma_curve_joint_s": 4.9728417421256434,
+      "sigma_curve_gaia_prior_s": 27.36723642090787,
+      "sigma_single_eclipse_s": 31.88649269189546,
+      "ci_1sigma_curve_joint_s": [
+        -147.2056054255895,
+        -137.25992194133823
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -157.15128890984082,
+        -127.31423845708694
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -175.98536431969785,
+        -121.25089147788212
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -230.7198371615136,
+        -66.51641863606639
+      ],
+      "ci_1sigma_single_s": [
+        -180.50462059068545,
+        -116.73163520689454
+      ],
+      "ci_3sigma_single_s": [
+        -244.2776059744764,
+        -52.95864982310361
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 711,
+      "calc_BTJD": 2489.061072521121,
+      "pred_oc_nominal_s": -151.34439819140843,
+      "pred_oc_joint_mean_s": -145.00978239617586,
+      "pred_mid_BTJD_nominal": 2489.0593208498453,
+      "pred_mid_BJD_TDB_nominal": 2459489.05932085,
+      "sigma_curve_fixed_s": 4.382202323539769,
+      "sigma_curve_joint_s": 4.966995968584256,
+      "sigma_curve_gaia_prior_s": 27.427681817704055,
+      "sigma_single_eclipse_s": 31.885581540094382,
+      "ci_1sigma_curve_joint_s": [
+        -149.97677836476012,
+        -140.0427864275916
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -159.91077030192864,
+        -130.1087944904231
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -178.77208000911247,
+        -123.91671637370438
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -233.6274436445206,
+        -69.06135273829626
+      ],
+      "ci_1sigma_single_s": [
+        -183.22997973150282,
+        -119.45881665131405
+      ],
+      "ci_3sigma_single_s": [
+        -247.00114281169158,
+        -55.68765357112528
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 712,
+      "calc_BTJD": 2490.004503149266,
+      "pred_oc_nominal_s": -154.06115909825968,
+      "pred_oc_joint_mean_s": -147.77850455341806,
+      "pred_mid_BTJD_nominal": 2490.0027200339987,
+      "pred_mid_BJD_TDB_nominal": 2459490.0027200337,
+      "sigma_curve_fixed_s": 4.387973515440605,
+      "sigma_curve_joint_s": 4.961352777595373,
+      "sigma_curve_gaia_prior_s": 27.485883759220158,
+      "sigma_single_eclipse_s": 31.88470295583493,
+      "ci_1sigma_curve_joint_s": [
+        -152.73985733101344,
+        -142.81715177582268
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -162.66256288620417,
+        -132.89444622063195
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -181.54704285747982,
+        -126.57527533903952
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -236.51881037592017,
+        -71.6035078205992
+      ],
+      "ci_1sigma_single_s": [
+        -185.94586205409462,
+        -122.17645614242475
+      ],
+      "ci_3sigma_single_s": [
+        -249.71526796576447,
+        -58.40705023075489
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 713,
+      "calc_BTJD": 2490.947933777411,
+      "pred_oc_nominal_s": -156.76832075843086,
+      "pred_oc_joint_mean_s": -150.53883316369314,
+      "pred_mid_BTJD_nominal": 2490.946119329254,
+      "pred_mid_BJD_TDB_nominal": 2459490.946119329,
+      "sigma_curve_fixed_s": 4.393893865146948,
+      "sigma_curve_joint_s": 4.955922867768179,
+      "sigma_curve_gaia_prior_s": 27.541838401466332,
+      "sigma_single_eclipse_s": 31.883858497197966,
+      "ci_1sigma_curve_joint_s": [
+        -155.49475603146132,
+        -145.58291029592496
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -165.40660176699768,
+        -135.6710645603886
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -184.31015915989718,
+        -129.22648235696454
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -239.39383596282985,
+        -74.14280555403187
+      ],
+      "ci_1sigma_single_s": [
+        -188.65217925562882,
+        -124.8844622612329
+      ],
+      "ci_3sigma_single_s": [
+        -252.41989625002475,
+        -61.11674526683696
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 714,
+      "calc_BTJD": 2491.891364405556,
+      "pred_oc_nominal_s": -159.4657931650878,
+      "pred_oc_joint_mean_s": -153.2906710684525,
+      "pred_mid_BTJD_nominal": 2491.889518736654,
+      "pred_mid_BJD_TDB_nominal": 2459491.8895187364,
+      "sigma_curve_fixed_s": 4.3999605454969934,
+      "sigma_curve_joint_s": 4.950716844281864,
+      "sigma_curve_gaia_prior_s": 27.59554203494366,
+      "sigma_single_eclipse_s": 31.88304970466802,
+      "ci_1sigma_curve_joint_s": [
+        -158.24138791273435,
+        -148.33995422417064
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -168.1428216012981,
+        -138.4385205356069
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -187.06133520003146,
+        -131.87025113014414
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -242.2524192699188,
+        -76.67916706025683
+      ],
+      "ci_1sigma_single_s": [
+        -191.34884286975583,
+        -127.58274346041978
+      ],
+      "ci_3sigma_single_s": [
+        -255.11494227909185,
+        -63.81664405108374
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 715,
+      "calc_BTJD": 2492.834795033701,
+      "pred_oc_nominal_s": -162.15348615560723,
+      "pred_oc_joint_mean_s": -156.03392093157242,
+      "pred_mid_BTJD_nominal": 2492.832918257241,
+      "pred_mid_BJD_TDB_nominal": 2459492.832918257,
+      "sigma_curve_fixed_s": 4.406170712585201,
+      "sigma_curve_joint_s": 4.945745211052724,
+      "sigma_curve_gaia_prior_s": 27.646991082597882,
+      "sigma_single_eclipse_s": 31.882278100705513,
+      "ci_1sigma_curve_joint_s": [
+        -160.97966614262515,
+        -151.0881757205197
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -170.8711565647306,
+        -141.19668529841425
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -189.8004772382051,
+        -134.50649507300935
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -245.0944594034009,
+        -79.21251290781358
+      ],
+      "ci_1sigma_single_s": [
+        -194.03576425631275,
+        -130.2712080549017
+      ],
+      "ci_3sigma_single_s": [
+        -257.8003204577237,
+        -66.5066518534907
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 716,
+      "calc_BTJD": 2493.778225661846,
+      "pred_oc_nominal_s": -164.8313094016992,
+      "pred_oc_joint_mean_s": -158.76848522881397,
+      "pred_mid_BTJD_nominal": 2493.7763178920613,
+      "pred_mid_BJD_TDB_nominal": 2459493.776317892,
+      "sigma_curve_fixed_s": 4.412521506936038,
+      "sigma_curve_joint_s": 4.941018362818587,
+      "sigma_curve_gaia_prior_s": 27.696182098122478,
+      "sigma_single_eclipse_s": 31.881545189337764,
+      "ci_1sigma_curve_joint_s": [
+        -163.70950359163257,
+        -153.82746686599538
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -173.59154031726973,
+        -143.9454301403582
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -192.52749149982168,
+        -137.13512730357672
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -247.91985569606663,
+        -81.74276310733177
+      ],
+      "ci_1sigma_single_s": [
+        -196.71285459103697,
+        -132.94976421236143
+      ],
+      "ci_3sigma_single_s": [
+        -260.4759449697125,
+        -69.18667383368592
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 717,
+      "calc_BTJD": 2494.721656289991,
+      "pred_oc_nominal_s": -167.49917239951571,
+      "pred_oc_joint_mean_s": -161.49426623726507,
+      "pred_mid_BTJD_nominal": 2494.7197176421623,
+      "pred_mid_BJD_TDB_nominal": 2459494.719717642,
+      "sigma_curve_fixed_s": 4.419010054655728,
+      "sigma_curve_joint_s": 4.936546577153389,
+      "sigma_curve_gaia_prior_s": 27.74311176460452,
+      "sigma_single_eclipse_s": 31.880852455768498,
+      "ci_1sigma_curve_joint_s": [
+        -166.43081281441846,
+        -156.55771966011167
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -176.30390596872525,
+        -146.68462650580489
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -195.24228416412024,
+        -139.7560606349112
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -250.72850769332928,
+        -84.26983710570215
+      ],
+      "ci_1sigma_single_s": [
+        -199.3800248552842,
+        -135.61831994374722
+      ],
+      "ci_3sigma_single_s": [
+        -263.1417297668212,
+        -71.85661503221021
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 718,
+      "calc_BTJD": 2495.6650869181362,
+      "pred_oc_nominal_s": -170.1569844597611,
+      "pred_oc_joint_mean_s": -164.2111660247603,
+      "pred_mid_BTJD_nominal": 2495.663117508594,
+      "pred_mid_BJD_TDB_nominal": 2459495.6631175084,
+      "sigma_curve_fixed_s": 4.425633468561236,
+      "sigma_curve_joint_s": 4.932340006426283,
+      "sigma_curve_gaia_prior_s": 27.787776893508415,
+      "sigma_single_eclipse_s": 31.88020136600565,
+      "ci_1sigma_curve_joint_s": [
+        -169.14350603118658,
+        -159.27882601833403
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -179.00818604403915,
+        -149.41414600548146
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -197.9447613532695,
+        -142.3692075662527
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -253.52031514028636,
+        -86.79365377923585
+      ],
+      "ci_1sigma_single_s": [
+        -202.03718582576676,
+        -138.27678309375545
+      ],
+      "ci_3sigma_single_s": [
+        -265.79758855777806,
+        -74.51638036174415
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 719,
+      "calc_BTJD": 2496.6085175462813,
+      "pred_oc_nominal_s": -172.80465469778846,
+      "pred_oc_joint_mean_s": -166.9190864392777,
+      "pred_mid_BTJD_nominal": 2496.6065174924074,
+      "pred_mid_BJD_TDB_nominal": 2459496.6065174923,
+      "sigma_curve_fixed_s": 4.432388849285639,
+      "sigma_curve_joint_s": 4.928408669722296,
+      "sigma_curve_gaia_prior_s": 27.830174423992947,
+      "sigma_single_eclipse_s": 31.879593366507503,
+      "ci_1sigma_curve_joint_s": [
+        -171.847495109,
+        -161.9906777695554
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -181.70431244844457,
+        -152.13386043011081
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -200.63482912178142,
+        -144.9744802737955
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -256.29517796976734,
+        -89.31413142580962
+      ],
+      "ci_1sigma_single_s": [
+        -204.68424806429596,
+        -140.92506133128097
+      ],
+      "ci_3sigma_single_s": [
+        -268.44343479731094,
+        -77.16587459826596
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 720,
+      "calc_BTJD": 2497.5519481744263,
+      "pred_oc_nominal_s": -175.44209202367213,
+      "pred_oc_joint_mean_s": -169.6179290983078,
+      "pred_mid_BTJD_nominal": 2497.5499175946575,
+      "pred_mid_BJD_TDB_nominal": 2459497.5499175945,
+      "sigma_curve_fixed_s": 4.439273286359159,
+      "sigma_curve_joint_s": 4.924762444738313,
+      "sigma_curve_gaia_prior_s": 27.87030142255821,
+      "sigma_single_eclipse_s": 31.87902988384653,
+      "ci_1sigma_curve_joint_s": [
+        -174.54269154304612,
+        -164.69316665356948
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -184.39221643252273,
+        -154.84364176409287
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -203.31239344623035,
+        -147.57179060111392
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -259.05299629134674,
+        -91.8311877559975
+      ],
+      "ci_1sigma_single_s": [
+        -207.32112190751866,
+        -143.5630621398256
+      ],
+      "ci_3sigma_single_s": [
+        -271.0791816752117,
+        -79.80500237213253
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 721,
+      "calc_BTJD": 2498.4953788025714,
+      "pred_oc_nominal_s": -178.069205132279,
+      "pred_oc_joint_mean_s": -172.30759537819216,
+      "pred_mid_BTJD_nominal": 2498.493317816401,
+      "pred_mid_BJD_TDB_nominal": 2459498.4933178164,
+      "sigma_curve_fixed_s": 4.4462838592653,
+      "sigma_curve_joint_s": 4.921411059675177,
+      "sigma_curve_gaia_prior_s": 27.90815508301969,
+      "sigma_single_eclipse_s": 31.87851232439131,
+      "ci_1sigma_curve_joint_s": [
+        -177.22900643786733,
+        -167.386184318517
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -187.07182855721769,
+        -157.54336219916664
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -205.9773602152987,
+        -150.1610500492593
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -261.7936703813381,
+        -94.34473988321993
+      ],
+      "ci_1sigma_single_s": [
+        -209.94771745667032,
+        -146.19069280788767
+      ],
+      "ci_3sigma_single_s": [
+        -273.7047421054529,
+        -82.43366815910507
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 696,
+      "calc_BTJD": 2474.43799760679,
+      "pred_oc_nominal_s": -112.52265534914461,
+      "pred_oc_joint_mean_s": -105.17518730536959,
+      "pred_mid_BTJD_nominal": 2474.4366952612418,
+      "pred_mid_BJD_TDB_nominal": 2459474.436695261,
+      "sigma_curve_fixed_s": 6.891428968187473,
+      "sigma_curve_joint_s": 9.687418264694422,
+      "sigma_curve_gaia_prior_s": 26.90017588178396,
+      "sigma_single_eclipse_s": 74.40487636853122,
+      "ci_1sigma_curve_joint_s": [
+        -114.862605570064,
+        -95.48776904067518
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -134.23744209945286,
+        -76.11293251128632
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -139.42283123092858,
+        -85.62247946736065
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -193.22318299449648,
+        -31.82212770379273
+      ],
+      "ci_1sigma_single_s": [
+        -186.92753171767583,
+        -38.117778980613394
+      ],
+      "ci_3sigma_single_s": [
+        -335.73728445473824,
+        110.69197375644903
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 697,
+      "calc_BTJD": 2475.381428234935,
+      "pred_oc_nominal_s": -115.37677618286037,
+      "pred_oc_joint_mean_s": -108.06168078684348,
+      "pred_mid_BTJD_nominal": 2475.380092855581,
+      "pred_mid_BJD_TDB_nominal": 2459475.3800928555,
+      "sigma_curve_fixed_s": 6.8928455183626305,
+      "sigma_curve_joint_s": 9.676603377286725,
+      "sigma_curve_gaia_prior_s": 26.986347853632047,
+      "sigma_single_eclipse_s": 74.40346905691023,
+      "ci_1sigma_curve_joint_s": [
+        -117.7382841641302,
+        -98.38507740955676
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -137.09149091870364,
+        -79.03187065498331
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -142.36312403649242,
+        -88.39042832922831
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -196.3358197437565,
+        -34.417732621964234
+      ],
+      "ci_1sigma_single_s": [
+        -189.78024523977058,
+        -40.97330712595014
+      ],
+      "ci_3sigma_single_s": [
+        -338.58718335359106,
+        107.8336309878703
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 698,
+      "calc_BTJD": 2476.32485886308,
+      "pred_oc_nominal_s": -118.22268032770017,
+      "pred_oc_joint_mean_s": -110.9412717965156,
+      "pred_mid_BTJD_nominal": 2476.323490545021,
+      "pred_mid_BJD_TDB_nominal": 2459476.3234905447,
+      "sigma_curve_fixed_s": 6.894383851405532,
+      "sigma_curve_joint_s": 9.665823257985258,
+      "sigma_curve_gaia_prior_s": 27.070503953779205,
+      "sigma_single_eclipse_s": 74.4020678075273,
+      "ci_1sigma_curve_joint_s": [
+        -120.60709505450085,
+        -101.27544853853034
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -139.93874157047136,
+        -81.94380202255982
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -145.29318428147937,
+        -91.15217637392097
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -199.4341921890378,
+        -37.01116846636256
+      ],
+      "ci_1sigma_single_s": [
+        -192.6247481352275,
+        -43.82061252017287
+      ],
+      "ci_3sigma_single_s": [
+        -341.42888375028207,
+        104.98352309488172
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 699,
+      "calc_BTJD": 2477.268289491225,
+      "pred_oc_nominal_s": -121.06027892380526,
+      "pred_oc_joint_mean_s": -113.81386458475433,
+      "pred_mid_BTJD_nominal": 2477.266888330589,
+      "pred_mid_BJD_TDB_nominal": 2459477.26688833,
+      "sigma_curve_fixed_s": 6.896042668915982,
+      "sigma_curve_joint_s": 9.655083979938025,
+      "sigma_curve_gaia_prior_s": 27.15263533048093,
+      "sigma_single_eclipse_s": 74.40067339373306,
+      "ci_1sigma_curve_joint_s": [
+        -123.46894856469235,
+        -104.1587806048163
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -142.7791165245684,
+        -84.84861264494026
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -148.21291425428618,
+        -93.90764359332432
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -202.51818491524804,
+        -39.60237293236247
+      ],
+      "ci_1sigma_single_s": [
+        -195.46095231753833,
+        -46.6596055300722
+      ],
+      "ci_3sigma_single_s": [
+        -344.26229910500444,
+        102.14174125739392
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 700,
+      "calc_BTJD": 2478.21172011937,
+      "pred_oc_nominal_s": -123.8894831098505,
+      "pred_oc_joint_mean_s": -116.67936338741909,
+      "pred_mid_BTJD_nominal": 2478.2102862133156,
+      "pred_mid_BJD_TDB_nominal": 2459478.210286213,
+      "sigma_curve_fixed_s": 6.89782065480349,
+      "sigma_curve_joint_s": 9.644391615173541,
+      "sigma_curve_gaia_prior_s": 27.232733435369685,
+      "sigma_single_eclipse_s": 74.39928658534376,
+      "ci_1sigma_curve_joint_s": [
+        -126.32375500259263,
+        -107.03497177224554
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -145.6125382329397,
+        -87.74618854189846
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -151.1222165452202,
+        -96.65674967448082
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -205.58768341595956,
+        -42.191282803741444
+      ],
+      "ci_1sigma_single_s": [
+        -198.28876969519428,
+        -49.49019652450674
+      ],
+      "ci_3sigma_single_s": [
+        -347.0873428658818,
+        99.30837664618078
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 701,
+      "calc_BTJD": 2479.155150747515,
+      "pred_oc_nominal_s": -126.71020401290974,
+      "pred_oc_joint_mean_s": -119.53767241525154,
+      "pred_mid_BTJD_nominal": 2479.153684194228,
+      "pred_mid_BJD_TDB_nominal": 2459479.153684194,
+      "sigma_curve_fixed_s": 6.899716475636607,
+      "sigma_curve_joint_s": 9.633752231933014,
+      "sigma_curve_gaia_prior_s": 27.310790012484865,
+      "sigma_single_eclipse_s": 74.3979081483314,
+      "ci_1sigma_curve_joint_s": [
+        -129.17142464718455,
+        -109.90392018331852
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -148.43892911105058,
+        -90.63641571945249
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -154.0209940253946,
+        -99.39941400042488
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -208.64257405036435,
+        -44.77783397545514
+      ],
+      "ci_1sigma_single_s": [
+        -201.10811216124114,
+        -52.312295864578346
+      ],
+      "ci_3sigma_single_s": [
+        -349.90392845790393,
+        96.48352043208445
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 702,
+      "calc_BTJD": 2480.09858137566,
+      "pred_oc_nominal_s": -129.5223527383762,
+      "pred_oc_joint_mean_s": -122.38869584329106,
+      "pred_mid_BTJD_nominal": 2480.097082274355,
+      "pred_mid_BJD_TDB_nominal": 2459480.097082274,
+      "sigma_curve_fixed_s": 6.901728780992333,
+      "sigma_curve_joint_s": 9.623171892026585,
+      "sigma_curve_gaia_prior_s": 27.386797087964865,
+      "sigma_single_eclipse_s": 74.39653884452402,
+      "ci_1sigma_curve_joint_s": [
+        -132.01186773531765,
+        -112.76552395126447
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -151.25821151937083,
+        -93.5191801672113
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -156.9091498263411,
+        -102.13555565041135
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -211.6827440022708,
+        -47.36196147448162
+      ],
+      "ci_1sigma_single_s": [
+        -203.91889158290024,
+        -55.1258138938522
+      ],
+      "ci_3sigma_single_s": [
+        -352.7119692719483,
+        93.66726379519585
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 703,
+      "calc_BTJD": 2481.042012003805,
+      "pred_oc_nominal_s": -132.32584035988884,
+      "pred_oc_joint_mean_s": -125.23233780031337,
+      "pred_mid_BTJD_nominal": 2481.040480454727,
+      "pred_mid_BJD_TDB_nominal": 2459481.0404804545,
+      "sigma_curve_fixed_s": 6.903856203805304,
+      "sigma_curve_joint_s": 9.612656648216255,
+      "sigma_curve_gaia_prior_s": 27.460746960374305,
+      "sigma_single_eclipse_s": 74.39517943131649,
+      "ci_1sigma_curve_joint_s": [
+        -134.84499444852963,
+        -115.61968115209712
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -154.07030774496215,
+        -96.39436785566461
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -159.78658732026315,
+        -104.86509339951454
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -214.70808124101177,
+        -49.94359947876593
+      ],
+      "ci_1sigma_single_s": [
+        -206.72101979120532,
+        -57.93066092857235
+      ],
+      "ci_3sigma_single_s": [
+        -355.51137865383834,
+        90.85969793406065
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 704,
+      "calc_BTJD": 2481.9854426319503,
+      "pred_oc_nominal_s": -135.12057790931672,
+      "pred_oc_joint_mean_s": -128.06850235828773,
+      "pred_mid_BTJD_nominal": 2481.9838787363724,
+      "pred_mid_BJD_TDB_nominal": 2459481.9838787364,
+      "sigma_curve_fixed_s": 6.906097360716653,
+      "sigma_curve_joint_s": 9.602212541622213,
+      "sigma_curve_gaia_prior_s": 27.532632191641103,
+      "sigma_single_eclipse_s": 74.39383066139132,
+      "ci_1sigma_curve_joint_s": [
+        -137.67071489990994,
+        -118.46628981666552
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -156.87513998315438,
+        -99.26186473342109
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -162.65321010095784,
+        -107.58794571767562
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -217.71847448424003,
+        -52.52268133439341
+      ],
+      "ci_1sigma_single_s": [
+        -209.51440857070804,
+        -60.7267472479254
+      ],
+      "ci_3sigma_single_s": [
+        -358.3020698934907,
+        88.06091407485724
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 705,
+      "calc_BTJD": 2482.9288732600953,
+      "pred_oc_nominal_s": -137.9064763667557,
+      "pred_oc_joint_mean_s": -130.8970935218507,
+      "pred_mid_BTJD_nominal": 2482.9272771203227,
+      "pred_mid_BJD_TDB_nominal": 2459482.9272771203,
+      "sigma_curve_fixed_s": 6.908450852422261,
+      "sigma_curve_joint_s": 9.591845599152073,
+      "sigma_curve_gaia_prior_s": 27.602445598580353,
+      "sigma_single_eclipse_s": 74.39249328244924,
+      "ci_1sigma_curve_joint_s": [
+        -140.48893912100277,
+        -121.30524792269864
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -159.67263031930693,
+        -102.12155672439448
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -165.50892196533604,
+        -110.30403076817535
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -220.71381316249676,
+        -55.09913957101463
+      ],
+      "ci_1sigma_single_s": [
+        -212.29896964920493,
+        -63.51398308430646
+      ],
+      "ci_3sigma_single_s": [
+        -361.0839562141034,
+        85.27100348059201
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 706,
+      "calc_BTJD": 2483.8723038882404,
+      "pred_oc_nominal_s": -140.68344665054997,
+      "pred_oc_joint_mean_s": -133.718015217794,
+      "pred_mid_BTJD_nominal": 2483.870675607608,
+      "pred_mid_BJD_TDB_nominal": 2459483.8706756076,
+      "sigma_curve_fixed_s": 6.910915264020233,
+      "sigma_curve_joint_s": 9.58156183095455,
+      "sigma_curve_gaia_prior_s": 27.670180244982582,
+      "sigma_single_eclipse_s": 74.3911680369497,
+      "ci_1sigma_curve_joint_s": [
+        -143.29957704874855,
+        -124.13645338683945
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -162.46270071065766,
+        -104.97332972493035
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -168.35362689553256,
+        -113.01326640556738
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -223.6939873854977,
+        -57.67290591560223
+      ],
+      "ci_1sigma_single_s": [
+        -215.07461468749966,
+        -66.29227861360027
+      ],
+      "ci_3sigma_single_s": [
+        -363.85695076139905,
+        82.49005746029911
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 707,
+      "calc_BTJD": 2484.8157345163854,
+      "pred_oc_nominal_s": -143.45139960734664,
+      "pred_oc_joint_mean_s": -136.53117128456213,
+      "pred_mid_BTJD_nominal": 2484.81407419926,
+      "pred_mid_BJD_TDB_nominal": 2459484.814074199,
+      "sigma_curve_fixed_s": 6.913489165357431,
+      "sigma_curve_joint_s": 9.57136722789393,
+      "sigma_curve_gaia_prior_s": 27.735829434246472,
+      "sigma_single_eclipse_s": 74.38985566186079,
+      "ci_1sigma_curve_joint_s": [
+        -146.10253851245608,
+        -126.9598040566682
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -165.2452729682439,
+        -107.81706960088034
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -171.18722904159313,
+        -115.71557017310018
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -226.65888791008607,
+        -60.243911304607224
+      ],
+      "ci_1sigma_single_s": [
+        -217.84125526920744,
+        -69.06154394548585
+      ],
+      "ci_3sigma_single_s": [
+        -366.620966592929,
+        79.71816737823573
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 708,
+      "calc_BTJD": 2485.7591651445305,
+      "pred_oc_nominal_s": -146.21024600215344,
+      "pred_oc_joint_mean_s": -139.33646546175862,
+      "pred_mid_BTJD_nominal": 2485.7574728963127,
+      "pred_mid_BJD_TDB_nominal": 2459485.7574728965,
+      "sigma_curve_fixed_s": 6.916171111374799,
+      "sigma_curve_joint_s": 9.5612677590494,
+      "sigma_curve_gaia_prior_s": 27.79938670253694,
+      "sigma_single_eclipse_s": 74.38855688841879,
+      "ci_1sigma_curve_joint_s": [
+        -148.89773322080802,
+        -129.77519770270922
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -168.02026873890682,
+        -110.65266218461042
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -174.00963270469038,
+        -118.4108592996165
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -229.60840610976425,
+        -62.81208589454262
+      ],
+      "ci_1sigma_single_s": [
+        -220.59880289057224,
+        -71.82168911373465
+      ],
+      "ci_3sigma_single_s": [
+        -369.3759166674098,
+        76.95542466310292
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 709,
+      "calc_BTJD": 2486.7025957726755,
+      "pred_oc_nominal_s": -148.95989650842867,
+      "pred_oc_joint_mean_s": -142.13380137965737,
+      "pred_mid_BTJD_nominal": 2486.7008716997993,
+      "pred_mid_BJD_TDB_nominal": 2459486.7008717,
+      "sigma_curve_fixed_s": 6.91895964245138,
+      "sigma_curve_joint_s": 9.551269369234797,
+      "sigma_curve_gaia_prior_s": 27.860845812450982,
+      "sigma_single_eclipse_s": 74.3872724418967,
+      "ci_1sigma_curve_joint_s": [
+        -151.68507074889217,
+        -132.58253201042257
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -170.78760948736175,
+        -113.47999327195298
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -176.82074232087965,
+        -121.0990506959777
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -232.54243394578162,
+        -65.37735907107572
+      ],
+      "ci_1sigma_single_s": [
+        -223.34716895032537,
+        -74.57262406653197
+      ],
+      "ci_3sigma_single_s": [
+        -372.12171383411874,
+        74.20192081726142
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 710,
+      "calc_BTJD": 2487.6460264008206,
+      "pred_oc_nominal_s": -151.7002616981794,
+      "pred_oc_joint_mean_s": -144.92308254871557,
+      "pred_mid_BTJD_nominal": 2487.6442706107546,
+      "pred_mid_BJD_TDB_nominal": 2459487.644270611,
+      "sigma_curve_fixed_s": 6.921853284746773,
+      "sigma_curve_joint_s": 9.541377976541632,
+      "sigma_curve_gaia_prior_s": 27.920200747175297,
+      "sigma_single_eclipse_s": 74.38600304138215,
+      "ci_1sigma_curve_joint_s": [
+        -154.4644605252572,
+        -135.38170457217393
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -173.54721647834046,
+        -116.29894861909068
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -179.6204624453547,
+        -123.78006095100409
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -235.4608639397053,
+        -67.9396594566535
+      ],
+      "ci_1sigma_single_s": [
+        -226.08626473956156,
+        -77.31425865679724
+      ],
+      "ci_3sigma_single_s": [
+        -374.85827082232584,
+        71.45774742596709
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 711,
+      "calc_BTJD": 2488.5894570289656,
+      "pred_oc_nominal_s": -154.43125203206444,
+      "pred_oc_joint_mean_s": -147.70421234908738,
+      "pred_mid_BTJD_nominal": 2488.5876696302153,
+      "pred_mid_BJD_TDB_nominal": 2459488.58766963,
+      "sigma_curve_fixed_s": 6.924850550541876,
+      "sigma_curve_joint_s": 9.531599469905071,
+      "sigma_curve_gaia_prior_s": 27.977445705120388,
+      "sigma_single_eclipse_s": 74.38474939956426,
+      "ci_1sigma_curve_joint_s": [
+        -157.23581181899246,
+        -138.1726128791823
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -176.2990107588026,
+        -119.10941393937217
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -182.4086977371848,
+        -126.45380632694405
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -238.3635891474256,
+        -70.49891491670327
+      ],
+      "ci_1sigma_single_s": [
+        -228.8160014316287,
+        -80.04650263250018
+      ],
+      "ci_3sigma_single_s": [
+        -377.5855002307572,
+        68.72299616662832
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 712,
+      "calc_BTJD": 2489.5328876571107,
+      "pred_oc_nominal_s": -157.15277784951402,
+      "pred_oc_joint_mean_s": -150.47709402013268,
+      "pred_mid_BTJD_nominal": 2489.531068759219,
+      "pred_mid_BJD_TDB_nominal": 2459489.5310687595,
+      "sigma_curve_fixed_s": 6.927949938577738,
+      "sigma_curve_joint_s": 9.521939706692125,
+      "sigma_curve_gaia_prior_s": 28.032575095017833,
+      "sigma_single_eclipse_s": 74.38351222252928,
+      "ci_1sigma_curve_joint_s": [
+        -159.99903372682482,
+        -140.95515431344054
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -179.04291314020907,
+        -121.9112749000563
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -185.18535294453187,
+        -129.12020275449618
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -241.2505031345675,
+        -73.05505256446052
+      ],
+      "ci_1sigma_single_s": [
+        -231.5362900720433,
+        -82.76926562698475
+      ],
+      "ci_3sigma_single_s": [
+        -380.30331451710185,
+        65.9977588180738
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 713,
+      "calc_BTJD": 2490.4763182852557,
+      "pred_oc_nominal_s": -159.8647493588549,
+      "pred_oc_joint_mean_s": -153.24163064992126,
+      "pred_mid_BTJD_nominal": 2490.474467998805,
+      "pred_mid_BJD_TDB_nominal": 2459490.474467999,
+      "sigma_curve_fixed_s": 6.931149934392355,
+      "sigma_curve_joint_s": 9.512404510312999,
+      "sigma_curve_gaia_prior_s": 28.085583531467943,
+      "sigma_single_eclipse_s": 74.38229220956494,
+      "ci_1sigma_curve_joint_s": [
+        -162.75403516023425,
+        -143.72922613960827
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -181.77884418086026,
+        -124.70441711898226
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -187.95033289032284,
+        -131.77916582738698
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -244.12149995325873,
+        -75.60799876445108
+      ],
+      "ci_1sigma_single_s": [
+        -234.24704156841983,
+        -85.48245714928997
+      ],
+      "ci_3sigma_single_s": [
+        -383.01162598754973,
+        63.28212726983992
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 714,
+      "calc_BTJD": 2491.419748913401,
+      "pred_oc_nominal_s": -162.56707662743023,
+      "pred_oc_joint_mean_s": -155.9977251647274,
+      "pred_mid_BTJD_nominal": 2491.4178673500137,
+      "pred_mid_BJD_TDB_nominal": 2459491.41786735,
+      "sigma_curve_fixed_s": 6.934449010655214,
+      "sigma_curve_joint_s": 9.50299966785689,
+      "sigma_curve_gaia_prior_s": 28.136465830926166,
+      "sigma_single_eclipse_s": 74.3810900529736,
+      "ci_1sigma_curve_joint_s": [
+        -165.5007248325843,
+        -146.4947254968705
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -184.50672416829806,
+        -127.48872616115673
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -190.7035424583564,
+        -134.43061079650406
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -246.9764741202087,
+        -78.15767913465173
+      ],
+      "ci_1sigma_single_s": [
+        -236.94816668040383,
+        -88.18598657445662
+      ],
+      "ci_3sigma_single_s": [
+        -385.710346786351,
+        60.57619353149059
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 715,
+      "calc_BTJD": 2492.363179541546,
+      "pred_oc_nominal_s": -165.2596695717318,
+      "pred_oc_joint_mean_s": -158.74528031851224,
+      "pred_mid_BTJD_nominal": 2492.361266813889,
+      "pred_mid_BJD_TDB_nominal": 2459492.361266814,
+      "sigma_curve_fixed_s": 6.937845627499468,
+      "sigma_curve_joint_s": 9.493730927751775,
+      "sigma_curve_gaia_prior_s": 28.185217008118475,
+      "sigma_single_eclipse_s": 74.37990643789378,
+      "ci_1sigma_curve_joint_s": [
+        -168.23901124626403,
+        -149.25154939076046
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -187.22647310176757,
+        -130.26408753525692
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -193.44488657985028,
+        -137.0744525636133
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -249.81532059608722,
+        -80.70401854737636
+      ],
+      "ci_1sigma_single_s": [
+        -239.63957600962556,
+        -90.87976313383801
+      ],
+      "ci_3sigma_single_s": [
+        -388.39938888541315,
+        57.880049741949534
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 716,
+      "calc_BTJD": 2493.306610169691,
+      "pred_oc_nominal_s": -167.94243794752117,
+      "pred_oc_joint_mean_s": -161.4841986823932,
+      "pred_mid_BTJD_nominal": 2493.304666391474,
+      "pred_mid_BJD_TDB_nominal": 2459493.3046663916,
+      "sigma_curve_fixed_s": 6.941338232851531,
+      "sigma_curve_joint_s": 9.484603997448795,
+      "sigma_curve_gaia_prior_s": 28.231832272875813,
+      "sigma_single_eclipse_s": 74.3787420421299,
+      "ci_1sigma_curve_joint_s": [
+        -170.968802679842,
+        -151.9995946849444
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -189.9380106747396,
+        -133.03038669004684
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -196.17427022039698,
+        -139.71060567464536
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -252.63793476614862,
+        -83.24694112889372
+      ],
+      "ci_1sigma_single_s": [
+        -242.32117998965106,
+        -93.56369590539127
+      ],
+      "ci_3sigma_single_s": [
+        -391.0786640739109,
+        55.193788178868544
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 717,
+      "calc_BTJD": 2494.250040797836,
+      "pred_oc_nominal_s": -170.61529133994392,
+      "pred_oc_joint_mean_s": -164.21438263409482,
+      "pred_mid_BTJD_nominal": 2494.248066083816,
+      "pred_mid_BJD_TDB_nominal": 2459494.248066084,
+      "sigma_curve_fixed_s": 6.9449252627579785,
+      "sigma_curve_joint_s": 9.475624541133108,
+      "sigma_curve_gaia_prior_s": 28.276307027379747,
+      "sigma_single_eclipse_s": 74.37759753599067,
+      "ci_1sigma_curve_joint_s": [
+        -173.69000717522792,
+        -154.73875809296172
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -192.64125625749415,
+        -135.7875090106955
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -198.89159836732367,
+        -142.33898431256418
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -255.44421242208318,
+        -85.78637025780468
+      ],
+      "ci_1sigma_single_s": [
+        -244.9928888759346,
+        -96.23769380395325
+      ],
+      "ci_3sigma_single_s": [
+        -393.7480839479159,
+        52.5175012680281
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 718,
+      "calc_BTJD": 2495.193471425981,
+      "pred_oc_nominal_s": -173.27813915364868,
+      "pred_oc_joint_mean_s": -166.93573434738,
+      "pred_mid_BTJD_nominal": 2495.191465891963,
+      "pred_mid_BJD_TDB_nominal": 2459495.191465892,
+      "sigma_curve_fixed_s": 6.9486051417096,
+      "sigma_curve_joint_s": 9.466798177461255,
+      "sigma_curve_gaia_prior_s": 28.318636863811875,
+      "sigma_single_eclipse_s": 74.37647358213526,
+      "ci_1sigma_curve_joint_s": [
+        -176.40253252484123,
+        -157.46893616991875
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -195.33612887976375,
+        -138.53533981499623
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -201.59677601746057,
+        -144.9595022898368
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -258.2340497450843,
+        -88.32222856221306
+      ],
+      "ci_1sigma_single_s": [
+        -247.65461273578393,
+        -98.90166557151342
+      ],
+      "ci_3sigma_single_s": [
+        -396.4075599000545,
+        49.85128159275712
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 719,
+      "calc_BTJD": 2496.136902054126,
+      "pred_oc_nominal_s": -175.9308906028808,
+      "pred_oc_joint_mean_s": -169.6481557814593,
+      "pred_mid_BTJD_nominal": 2496.1348658169663,
+      "pred_mid_BJD_TDB_nominal": 2459496.134865817,
+      "sigma_curve_fixed_s": 6.952376282962432,
+      "sigma_curve_joint_s": 9.458130477326527,
+      "sigma_curve_gaia_prior_s": 28.358817562400578,
+      "sigma_single_eclipse_s": 74.37537083542787,
+      "ci_1sigma_curve_joint_s": [
+        -179.10628625878584,
+        -160.19002530413277
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -198.02254721343888,
+        -141.27376434947973
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -204.28970816528138,
+        -147.5720730404802
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -261.00734329008253,
+        -90.85443791567906
+      ],
+      "ci_1sigma_single_s": [
+        -250.30626143830867,
+        -101.55551976745292
+      ],
+      "ci_3sigma_single_s": [
+        -399.0570031091644,
+        47.195221903402825
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 720,
+      "calc_BTJD": 2497.080332682271,
+      "pred_oc_nominal_s": -178.57345470157398,
+      "pred_oc_joint_mean_s": -172.3515486703728,
+      "pred_mid_BTJD_nominal": 2497.0782658598787,
+      "pred_mid_BJD_TDB_nominal": 2459497.07826586,
+      "sigma_curve_fixed_s": 6.9562370888556755,
+      "sigma_curve_joint_s": 9.44962696165275,
+      "sigma_curve_gaia_prior_s": 28.396845089860008,
+      "sigma_single_eclipse_s": 74.37428994279996,
+      "ci_1sigma_curve_joint_s": [
+        -181.80117563202555,
+        -162.90192170872007
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -200.70042955533106,
+        -144.00266778541456
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -206.970299791434,
+        -150.17660961171396
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -263.763989971154,
+        -93.38291943199395
+      ],
+      "ci_1sigma_single_s": [
+        -252.94774464437393,
+        -104.19916475877402
+      ],
+      "ci_3sigma_single_s": [
+        -401.6963245299738,
+        44.54941512682589
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 721,
+      "calc_BTJD": 2498.023763310416,
+      "pred_oc_nominal_s": -181.20574025342052,
+      "pred_oc_joint_mean_s": -175.04581451234571,
+      "pred_mid_BTJD_nominal": 2498.0216660217557,
+      "pred_mid_BJD_TDB_nominal": 2459498.021666022,
+      "sigma_curve_fixed_s": 6.960185951126324,
+      "sigma_curve_joint_s": 9.441293099218939,
+      "sigma_curve_gaia_prior_s": 28.432715598216518,
+      "sigma_single_eclipse_s": 74.37323154312068,
+      "ci_1sigma_curve_joint_s": [
+        -184.48710761156465,
+        -165.60452141312678
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -203.36969381000253,
+        -146.7219352146889
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -209.63845585163705,
+        -152.77302465520398
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -266.50388704807006,
+        -95.90759345877096
+      ],
+      "ci_1sigma_single_s": [
+        -255.5789717965412,
+        -106.83250871029983
+      ],
+      "ci_3sigma_single_s": [
+        -404.3254348827826,
+        41.91395437594153
+      ]
+    },
+    {
+      "sector": 43,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 722,
+      "calc_BTJD": 2498.967193938561,
+      "pred_oc_nominal_s": -183.82765584192205,
+      "pred_oc_joint_mean_s": -177.7308545591115,
+      "pred_mid_BTJD_nominal": 2498.9650663036555,
+      "pred_mid_BJD_TDB_nominal": 2459498.965066304,
+      "sigma_curve_fixed_s": 6.964221251220393,
+      "sigma_curve_joint_s": 9.433134304514935,
+      "sigma_curve_gaia_prior_s": 28.46642542401915,
+      "sigma_single_eclipse_s": 74.37219626707481,
+      "ci_1sigma_curve_joint_s": [
+        -187.16398886362643,
+        -168.29772025459656
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -206.0302574726563,
+        -149.43145164556668
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -212.2940812659412,
+        -155.3612304179029
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -269.2269321139795,
+        -98.4283795698646
+      ],
+      "ci_1sigma_single_s": [
+        -258.1998521089969,
+        -109.45545957484724
+      ],
+      "ci_3sigma_single_s": [
+        -406.9442446431465,
+        39.2889329593024
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 723,
+      "calc_BTJD": 2500.3822400588615,
+      "pred_oc_nominal_s": -183.29209234130505,
+      "pred_oc_joint_mean_s": -177.65900303595612,
+      "pred_mid_BTJD_nominal": 2500.3801186226074,
+      "pred_mid_BJD_TDB_nominal": 2459500.3801186224,
+      "sigma_curve_fixed_s": 4.460671686433212,
+      "sigma_curve_joint_s": 4.915630926089444,
+      "sigma_curve_gaia_prior_s": 27.977031803592904,
+      "sigma_single_eclipse_s": 31.877620497766177,
+      "ci_1sigma_curve_joint_s": [
+        -182.57463396204557,
+        -172.74337210986667
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -192.40589581422444,
+        -162.9121102576878
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -211.26912414489794,
+        -155.31506053771216
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -267.22318775208373,
+        -99.36099693052634
+      ],
+      "ci_1sigma_single_s": [
+        -215.16971283907122,
+        -151.41447184353888
+      ],
+      "ci_3sigma_single_s": [
+        -278.92495383460357,
+        -87.65923084800652
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 724,
+      "calc_BTJD": 2501.3256706870065,
+      "pred_oc_nominal_s": -185.88768266567467,
+      "pred_oc_joint_mean_s": -180.3205458643595,
+      "pred_mid_BTJD_nominal": 2501.323519209198,
+      "pred_mid_BJD_TDB_nominal": 2459501.3235192094,
+      "sigma_curve_fixed_s": 4.46804305857285,
+      "sigma_curve_joint_s": 4.9132208138066735,
+      "sigma_curve_gaia_prior_s": 28.00804989223192,
+      "sigma_single_eclipse_s": 31.877248939695196,
+      "ci_1sigma_curve_joint_s": [
+        -185.23376667816618,
+        -175.40732505055283
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -195.06020830577953,
+        -165.58088342293948
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -213.8957325579066,
+        -157.87963277344275
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -269.9118323423704,
+        -101.86353298897892
+      ],
+      "ci_1sigma_single_s": [
+        -217.76493160536987,
+        -154.01043372597948
+      ],
+      "ci_3sigma_single_s": [
+        -281.5194294847603,
+        -90.25593584658908
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 725,
+      "calc_BTJD": 2502.2691013151516,
+      "pred_oc_nominal_s": -188.4725812006298,
+      "pred_oc_joint_mean_s": -182.9725151930906,
+      "pred_mid_BTJD_nominal": 2502.2669199195357,
+      "pred_mid_BJD_TDB_nominal": 2459502.2669199198,
+      "sigma_curve_fixed_s": 4.475528804230035,
+      "sigma_curve_joint_s": 4.911142797976776,
+      "sigma_curve_gaia_prior_s": 28.03678470204364,
+      "sigma_single_eclipse_s": 31.876928722513316,
+      "ci_1sigma_curve_joint_s": [
+        -187.88365799106737,
+        -178.06137239511384
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -197.70594358702093,
+        -168.23908679916028
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -216.50936590267344,
+        -160.43579649858617
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -272.58293530676076,
+        -104.36222709449888
+      ],
+      "ci_1sigma_single_s": [
+        -220.34950992314313,
+        -156.59565247811648
+      ],
+      "ci_3sigma_single_s": [
+        -284.10336736816976,
+        -92.84179503308985
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 726,
+      "calc_BTJD": 2503.2125319432967,
+      "pred_oc_nominal_s": -191.04669541514497,
+      "pred_oc_joint_mean_s": -185.61481103160196,
+      "pred_mid_BTJD_nominal": 2503.2103207546925,
+      "pred_mid_BJD_TDB_nominal": 2459503.210320755,
+      "sigma_curve_fixed_s": 4.483125967586021,
+      "sigma_curve_joint_s": 4.909405738838909,
+      "sigma_curve_gaia_prior_s": 28.063234074407788,
+      "sigma_single_eclipse_s": 31.8766611474072,
+      "ci_1sigma_curve_joint_s": [
+        -190.52421677044086,
+        -180.70540529276306
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -200.34302824811869,
+        -170.88659381508523
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -219.10992948955277,
+        -162.98346134073716
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -275.2363976383683,
+        -106.8569931919216
+      ],
+      "ci_1sigma_single_s": [
+        -222.92335656255216,
+        -159.17003426773778
+      ],
+      "ci_3sigma_single_s": [
+        -286.6766788573666,
+        -95.41671197292337
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 727,
+      "calc_BTJD": 2504.1559625714417,
+      "pred_oc_nominal_s": -193.60993250284815,
+      "pred_oc_joint_mean_s": -188.24733308345117,
+      "pred_mid_BTJD_nominal": 2504.1537217157415,
+      "pred_mid_BJD_TDB_nominal": 2459504.153721716,
+      "sigma_curve_fixed_s": 4.490831588560032,
+      "sigma_curve_joint_s": 4.908018299463648,
+      "sigma_curve_gaia_prior_s": 28.087395984693902,
+      "sigma_single_eclipse_s": 31.876447493815014,
+      "ci_1sigma_curve_joint_s": [
+        -193.1553513829148,
+        -183.33931478398753
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -202.9713879818421,
+        -173.52327818506024
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -221.69732848754205,
+        -165.52253651815425
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -277.87212045692985,
+        -109.34774454876644
+      ],
+      "ci_1sigma_single_s": [
+        -225.48637999666317,
+        -161.73348500903313
+      ],
+      "ci_3sigma_single_s": [
+        -289.23927498429316,
+        -97.98059002140312
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 728,
+      "calc_BTJD": 2505.0993931995868,
+      "pred_oc_nominal_s": -196.16219937189877,
+      "pred_oc_joint_mean_s": -190.8699807353528,
+      "pred_mid_BTJD_nominal": 2505.0971228037606,
+      "pred_mid_BJD_TDB_nominal": 2459505.097122804,
+      "sigma_curve_fixed_s": 4.498642703678083,
+      "sigma_curve_joint_s": 4.906988938169146,
+      "sigma_curve_gaia_prior_s": 28.109268544521825,
+      "sigma_single_eclipse_s": 31.876289019228537,
+      "ci_1sigma_curve_joint_s": [
+        -195.77696967352196,
+        -185.96299179718366
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -205.59094754986026,
+        -176.14901392084536
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -224.2714679164206,
+        -168.05293082737694
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -280.49000500546424,
+        -111.83439373833329
+      ],
+      "ci_1sigma_single_s": [
+        -228.03848839112732,
+        -164.28591035267021
+      ],
+      "ci_3sigma_single_s": [
+        -291.79106642958436,
+        -100.53333231421315
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 729,
+      "calc_BTJD": 2506.042823827732,
+      "pred_oc_nominal_s": -198.7034026348158,
+      "pred_oc_joint_mean_s": -193.4826530461779,
+      "pred_mid_BTJD_nominal": 2506.040524019831,
+      "pred_mid_BJD_TDB_nominal": 2459506.04052402,
+      "sigma_curve_fixed_s": 4.506556346913906,
+      "sigma_curve_joint_s": 4.906325901100708,
+      "sigma_curve_gaia_prior_s": 28.12885000435794,
+      "sigma_single_eclipse_s": 31.876186959012006,
+      "ci_1sigma_curve_joint_s": [
+        -198.3889789472786,
+        -188.5763271450772
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -208.20163074948002,
+        -178.76367534287576
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -226.83225263917373,
+        -170.57455263045787
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -283.0899526478896,
+        -114.31685262174199
+      ],
+      "ci_1sigma_single_s": [
+        -230.57958959382782,
+        -166.82721567580379
+      ],
+      "ci_3sigma_single_s": [
+        -294.3319635118518,
+        -103.07484175777978
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 730,
+      "calc_BTJD": 2506.986254455877,
+      "pred_oc_nominal_s": -201.23344859826477,
+      "pred_oc_joint_mean_s": -196.08524873589778,
+      "pred_mid_BTJD_nominal": 2506.9839253650366,
+      "pred_mid_BJD_TDB_nominal": 2459506.9839253654,
+      "sigma_curve_fixed_s": 4.51456955050192,
+      "sigma_curve_joint_s": 4.906037214996596,
+      "sigma_curve_gaia_prior_s": 28.146138756451787,
+      "sigma_single_eclipse_s": 31.8761425262375,
+      "ci_1sigma_curve_joint_s": [
+        -200.99128595089437,
+        -191.1792115209012
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -210.80336038088757,
+        -181.367137090908
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -229.37958735471656,
+        -173.08730984181298
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -285.6718648676201,
+        -116.79503232890941
+      ],
+      "ci_1sigma_single_s": [
+        -233.1095911245023,
+        -169.35730607202726
+      ],
+      "ci_3sigma_single_s": [
+        -296.86187617697726,
+        -105.60502101955227
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 731,
+      "calc_BTJD": 2507.929685084022,
+      "pred_oc_nominal_s": -203.75224325280672,
+      "pred_oc_joint_mean_s": -198.67766617446944,
+      "pred_mid_BTJD_nominal": 2507.927326840466,
+      "pred_mid_BJD_TDB_nominal": 2459507.927326841,
+      "sigma_curve_fixed_s": 4.522679345722222,
+      "sigma_curve_joint_s": 4.90613068016402,
+      "sigma_curve_gaia_prior_s": 28.16113333811846,
+      "sigma_single_eclipse_s": 31.876156911536906,
+      "ci_1sigma_curve_joint_s": [
+        -203.58379685463345,
+        -193.77153549430543
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -213.3960582149615,
+        -183.95927413397737
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -231.91337659092517,
+        -175.59110991468827
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -288.2356432671621,
+        -119.26884323845134
+      ],
+      "ci_1sigma_single_s": [
+        -235.62840016434362,
+        -171.87608634126983
+      ],
+      "ci_3sigma_single_s": [
+        -299.38071398741744,
+        -108.123772518196
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 732,
+      "calc_BTJD": 2508.873115712167,
+      "pred_oc_nominal_s": -206.25969226259537,
+      "pred_oc_joint_mean_s": -201.25980337066005,
+      "pred_mid_BTJD_nominal": 2508.8707284472102,
+      "pred_mid_BJD_TDB_nominal": 2459508.8707284476,
+      "sigma_curve_fixed_s": 4.530882763657543,
+      "sigma_curve_joint_s": 4.906613863687759,
+      "sigma_curve_gaia_prior_s": 28.173832435373576,
+      "sigma_single_eclipse_s": 31.876231282970206,
+      "ci_1sigma_curve_joint_s": [
+        -206.16641723434782,
+        -196.35318950697229
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -215.97964496172332,
+        -186.53996177959678
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -234.43352469796895,
+        -178.08585982722178
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -290.78118956871606,
+        -121.73819495647464
+      ],
+      "ci_1sigma_single_s": [
+        -238.13592354556556,
+        -174.38346097962517
+      ],
+      "ci_3sigma_single_s": [
+        -301.88838611150595,
+        -110.63099841368475
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 733,
+      "calc_BTJD": 2509.816546340312,
+      "pred_oc_nominal_s": -208.75570095502334,
+      "pred_oc_joint_mean_s": -203.8315579608068,
+      "pred_mid_BTJD_nominal": 2509.8141301863657,
+      "pred_mid_BJD_TDB_nominal": 2459509.8141301866,
+      "sigma_curve_fixed_s": 4.539176835922216,
+      "sigma_curve_joint_s": 4.907494092895425,
+      "sigma_curve_gaia_prior_s": 28.184234886927268,
+      "sigma_single_eclipse_s": 31.8763667859102,
+      "ci_1sigma_curve_joint_s": [
+        -208.73905205370224,
+        -198.92406386791137
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -218.55404023949308,
+        -189.10907568212053
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -236.93993584195061,
+        -180.57146606809607
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -293.30840561580516,
+        -124.20299629424154
+      ],
+      "ci_1sigma_single_s": [
+        -240.63206774093354,
+        -176.87933416911315
+      ],
+      "ci_3sigma_single_s": [
+        -304.38480131275395,
+        -113.12660059729274
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 734,
+      "calc_BTJD": 2510.7599769684566,
+      "pred_oc_nominal_s": -211.24017431032686,
+      "pred_oc_joint_mean_s": -206.39282719750946,
+      "pred_mid_BTJD_nominal": 2510.7575320590317,
+      "pred_mid_BJD_TDB_nominal": 2459510.757532059,
+      "sigma_curve_fixed_s": 4.547558595363302,
+      "sigma_curve_joint_s": 4.908778449101843,
+      "sigma_curve_gaia_prior_s": 28.192339688546088,
+      "sigma_single_eclipse_s": 31.87656454294349,
+      "ci_1sigma_curve_joint_s": [
+        -211.3016056466113,
+        -201.48404874840762
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -221.119162544815,
+        -191.66649185020393
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -239.43251399887296,
+        -183.04783462178077
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -295.81719337596513,
+        -126.6631552446886
+      ],
+      "ci_1sigma_single_s": [
+        -243.11673885327036,
+        -179.36360976738337
+      ],
+      "ci_3sigma_single_s": [
+        -306.8698679391573,
+        -115.6104806814964
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 735,
+      "calc_BTJD": 2511.703407596602,
+      "pred_oc_nominal_s": -213.71301695112254,
+      "pred_oc_joint_mean_s": -208.94350793825222,
+      "pred_mid_BTJD_nominal": 2511.7009340663135,
+      "pred_mid_BJD_TDB_nominal": 2459511.7009340664,
+      "sigma_curve_fixed_s": 4.556025076733879,
+      "sigma_curve_joint_s": 4.91047376165432,
+      "sigma_curve_gaia_prior_s": 28.19814599779119,
+      "sigma_single_eclipse_s": 31.876825653787595,
+      "ci_1sigma_curve_joint_s": [
+        -213.85398169990654,
+        -204.0330341765979
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -223.67492922321517,
+        -194.21208665328928
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -241.91116294891373,
+        -185.51487095333135
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -298.3074549444961,
+        -129.11857895774898
+      ],
+      "ci_1sigma_single_s": [
+        -245.58984260491013,
+        -181.83619129733495
+      ],
+      "ci_3sigma_single_s": [
+        -309.3434939124853,
+        -118.08253998975975
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 736,
+      "calc_BTJD": 2512.6468382247467,
+      "pred_oc_nominal_s": -216.17413313189167,
+      "pred_oc_joint_mean_s": -211.48349663395408,
+      "pred_mid_BTJD_nominal": 2512.644336209317,
+      "pred_mid_BJD_TDB_nominal": 2459512.6443362096,
+      "sigma_curve_fixed_s": 4.5645733173387715,
+      "sigma_curve_joint_s": 4.912586602301517,
+      "sigma_curve_gaia_prior_s": 28.20165313914272,
+      "sigma_single_eclipse_s": 31.877151195224265,
+      "ci_1sigma_curve_joint_s": [
+        -216.3960832362556,
+        -206.57091003165255
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -226.22125644085864,
+        -196.7457368270495
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -244.37578627103437,
+        -187.97247999274896
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -300.77909254931984,
+        -131.5691737144635
+      ],
+      "ci_1sigma_single_s": [
+        -248.05128432711592,
+        -184.2969819366674
+      ],
+      "ci_3sigma_single_s": [
+        -311.80558671756444,
+        -120.54267954621886
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 737,
+      "calc_BTJD": 2513.590268852892,
+      "pred_oc_nominal_s": -218.62342672841015,
+      "pred_oc_joint_mean_s": -214.0126893174393,
+      "pred_mid_BTJD_nominal": 2513.587738489157,
+      "pred_mid_BJD_TDB_nominal": 2459513.5877384893,
+      "sigma_curve_fixed_s": 4.573200357652862,
+      "sigma_curve_joint_s": 4.915123279906494,
+      "sigma_curve_gaia_prior_s": 28.202860609521725,
+      "sigma_single_eclipse_s": 31.877542221048884,
+      "ci_1sigma_curve_joint_s": [
+        -218.9278125973458,
+        -209.09756603753283
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -228.75805915715878,
+        -199.26731947771984
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -246.8262873379319,
+        -190.42056611888842
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -303.2320085569753,
+        -134.01484489984497
+      ],
+      "ci_1sigma_single_s": [
+        -250.50096894945904,
+        -186.74588450736127
+      ],
+      "ci_3sigma_single_s": [
+        -314.2560533915568,
+        -122.9908000652635
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 738,
+      "calc_BTJD": 2514.533699481037,
+      "pred_oc_nominal_s": -221.06080122580676,
+      "pred_oc_joint_mean_s": -216.5309815904955,
+      "pred_mid_BTJD_nominal": 2514.5311409069486,
+      "pred_mid_BJD_TDB_nominal": 2459514.5311409067,
+      "sigma_curve_fixed_s": 4.581903241905978,
+      "sigma_curve_joint_s": 4.918089835521076,
+      "sigma_curve_gaia_prior_s": 28.201768084233965,
+      "sigma_single_eclipse_s": 31.877999762035433,
+      "ci_1sigma_curve_joint_s": [
+        -221.44907142601656,
+        -211.6128917549744
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -231.2852510970587,
+        -201.77671208393227
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -249.26256931004073,
+        -192.85903314157278
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -305.66610547850865,
+        -136.45549697310486
+      ],
+      "ci_1sigma_single_s": [
+        -252.9388009878422,
+        -189.1828014637713
+      ],
+      "ci_3sigma_single_s": [
+        -316.69480051191306,
+        -125.42680193970045
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 739,
+      "calc_BTJD": 2515.4771301091823,
+      "pred_oc_nominal_s": -223.48615971304554,
+      "pred_oc_joint_mean_s": -219.03826861753623,
+      "pred_mid_BTJD_nominal": 2515.4745434638153,
+      "pred_mid_BJD_TDB_nominal": 2459515.4745434634,
+      "sigma_curve_fixed_s": 4.590679018672015,
+      "sigma_curve_joint_s": 4.92149203785931,
+      "sigma_curve_gaia_prior_s": 28.198375423269393,
+      "sigma_single_eclipse_s": 31.878524825919847,
+      "ci_1sigma_curve_joint_s": [
+        -223.95976065539554,
+        -214.11677657967692
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -233.80274473111416,
+        -204.2737925039583
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -251.68453513631493,
+        -195.28778428977614
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -308.08128598285373,
+        -138.89103344323735
+      ],
+      "ci_1sigma_single_s": [
+        -255.36468453896538,
+        -191.6076348871257
+      ],
+      "ci_3sigma_single_s": [
+        -319.1217341908051,
+        -127.85058523528599
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 740,
+      "calc_BTJD": 2516.420560737327,
+      "pred_oc_nominal_s": -225.89940486437126,
+      "pred_oc_joint_mean_s": -221.5344451057874,
+      "pred_mid_BTJD_nominal": 2516.417946160882,
+      "pred_mid_BJD_TDB_nominal": 2459516.417946161,
+      "sigma_curve_fixed_s": 4.599524741369299,
+      "sigma_curve_joint_s": 4.925335379142346,
+      "sigma_curve_gaia_prior_s": 28.19268267816707,
+      "sigma_single_eclipse_s": 31.87911839739466,
+      "ci_1sigma_curve_joint_s": [
+        -226.45978048492975,
+        -216.60910972664504
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -236.31045124321443,
+        -206.75843896836037
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -254.09208754253834,
+        -197.7067221862042
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -310.47745289887246,
+        -141.32135682987007
+      ],
+      "ci_1sigma_single_s": [
+        -257.77852326176594,
+        -194.02028646697661
+      ],
+      "ci_3sigma_single_s": [
+        -321.53676005655524,
+        -130.2620496721873
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 741,
+      "calc_BTJD": 2517.3639913654724,
+      "pred_oc_nominal_s": -228.3004389336477,
+      "pred_oc_joint_mean_s": -224.01940529878635,
+      "pred_mid_BTJD_nominal": 2517.3613489992813,
+      "pred_mid_BJD_TDB_nominal": 2459517.361348999,
+      "sigma_curve_fixed_s": 4.608437468796676,
+      "sigma_curve_joint_s": 4.929625071390952,
+      "sigma_curve_gaia_prior_s": 28.18469009920262,
+      "sigma_single_eclipse_s": 31.879781438124095,
+      "ci_1sigma_curve_joint_s": [
+        -228.9490303701773,
+        -219.0897802273954
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -238.80828051295921,
+        -209.2305300846135
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -256.48512903285035,
+        -200.1157488344451
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -312.8545092312556,
+        -143.74636863603985
+      ],
+      "ci_1sigma_single_s": [
+        -260.1802203717718,
+        -196.4206574955236
+      ],
+      "ci_3sigma_single_s": [
+        -323.93978324802,
+        -132.66109461927545
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 742,
+      "calc_BTJD": 2518.307421993617,
+      "pred_oc_nominal_s": -230.68916374214373,
+      "pred_oc_joint_mean_s": -226.4930429630843,
+      "pred_mid_BTJD_nominal": 2518.304751980148,
+      "pred_mid_BJD_TDB_nominal": 2459518.30475198,
+      "sigma_curve_fixed_s": 4.61741426561277,
+      "sigma_curve_joint_s": 4.934366043138856,
+      "sigma_curve_gaia_prior_s": 28.174398143104195,
+      "sigma_single_eclipse_s": 31.880514886773035,
+      "ci_1sigma_curve_joint_s": [
+        -231.42740900622314,
+        -221.55867691994544
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -241.29614109250087,
+        -211.6899448336677
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -258.8635618852479,
+        -202.51476559903955
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -315.21235817145634,
+        -146.16596931283115
+      ],
+      "ci_1sigma_single_s": [
+        -262.5696786289168,
+        -198.8086488553707
+      ],
+      "ci_3sigma_single_s": [
+        -326.33070840246285,
+        -135.04761908182462
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 743,
+      "calc_BTJD": 2519.2508526217625,
+      "pred_oc_nominal_s": -233.06548066753263,
+      "pred_oc_joint_mean_s": -228.95525137619205,
+      "pred_mid_BTJD_nominal": 2519.2481551046253,
+      "pred_mid_BJD_TDB_nominal": 2459519.2481551045,
+      "sigma_curve_fixed_s": 4.626452202795796,
+      "sigma_curve_joint_s": 4.9395629365953555,
+      "sigma_curve_gaia_prior_s": 28.16180748124004,
+      "sigma_single_eclipse_s": 31.8813196590521,
+      "ci_1sigma_curve_joint_s": [
+        -233.89481431278742,
+        -224.0156884395967
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -243.77394018597812,
+        -214.13656256640598
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -261.2272881487727,
+        -204.9036731862926
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -317.55090311125275,
+        -148.5800582238125
+      ],
+      "ci_1sigma_single_s": [
+        -264.9468003265847,
+        -201.18416100848052
+      ],
+      "ci_3sigma_single_s": [
+        -328.7094396446889,
+        -137.42152169037632
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 744,
+      "calc_BTJD": 2520.194283249907,
+      "pred_oc_nominal_s": -235.42929063280795,
+      "pred_oc_joint_mean_s": -231.40592331443077,
+      "pred_mid_BTJD_nominal": 2520.1915583738582,
+      "pred_mid_BJD_TDB_nominal": 2459520.1915583736,
+      "sigma_curve_fixed_s": 4.635548358078228,
+      "sigma_curve_joint_s": 4.945220105269348,
+      "sigma_curve_gaia_prior_s": 28.146919008306874,
+      "sigma_single_eclipse_s": 31.882196647778766,
+      "ci_1sigma_curve_joint_s": [
+        -236.35114341970012,
+        -226.4607032091614
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -246.2415836302388,
+        -216.57026299862272
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -263.5762096411148,
+        -207.28237162450108
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -319.8700476577286,
+        -150.98853360788732
+      ],
+      "ci_1sigma_single_s": [
+        -267.31148728058673,
+        -203.5470939850292
+      ],
+      "ci_3sigma_single_s": [
+        -331.07588057614424,
+        -139.78270068947165
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 745,
+      "calc_BTJD": 2521.1377138780526,
+      "pred_oc_nominal_s": -237.7804940951204,
+      "pred_oc_joint_mean_s": -233.8449510406768,
+      "pred_mid_BTJD_nominal": 2521.1349617890005,
+      "pred_mid_BJD_TDB_nominal": 2459521.134961789,
+      "sigma_curve_fixed_s": 4.644699816356714,
+      "sigma_curve_joint_s": 4.951341612063466,
+      "sigma_curve_gaia_prior_s": 28.129733851539953,
+      "sigma_single_eclipse_s": 31.883146722954223,
+      "ci_1sigma_curve_joint_s": [
+        -238.79629265274025,
+        -228.89360942861333
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -248.6989758768672,
+        -218.99092620448639
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -265.91022794666037,
+        -209.65076024358044
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -322.1696956497402,
+        -153.39129254050053
+      ],
+      "ci_1sigma_single_s": [
+        -269.6636408180746,
+        -205.89734737216617
+      ],
+      "ci_3sigma_single_s": [
+        -333.42993426398306,
+        -142.13105392625772
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 746,
+      "calc_BTJD": 2522.0811445061972,
+      "pred_oc_nominal_s": -240.11899103452964,
+      "pred_oc_joint_mean_s": -236.2722262920044,
+      "pred_mid_BTJD_nominal": 2522.0783653512085,
+      "pred_mid_BJD_TDB_nominal": 2459522.078365351,
+      "sigma_curve_fixed_s": 4.653903670077718,
+      "sigma_curve_joint_s": 4.957931227849474,
+      "sigma_curve_gaia_prior_s": 28.11025338046464,
+      "sigma_single_eclipse_s": 31.884170731856276,
+      "ci_1sigma_curve_joint_s": [
+        -241.2301575198539,
+        -231.31429506415492
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -251.14601997555283,
+        -221.39843260845598
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -268.2292444149943,
+        -212.008737654065
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -324.44975117592355,
+        -155.78823089313573
+      ],
+      "ci_1sigma_single_s": [
+        -272.0031617663859,
+        -208.23482030267337
+      ],
+      "ci_3sigma_single_s": [
+        -335.77150323009846,
+        -144.46647883896082
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 747,
+      "calc_BTJD": 2523.0245751343427,
+      "pred_oc_nominal_s": -242.44468094265784,
+      "pred_oc_joint_mean_s": -238.6876402672162,
+      "pred_mid_BTJD_nominal": 2523.021769061647,
+      "pred_mid_BJD_TDB_nominal": 2459523.0217690617,
+      "sigma_curve_fixed_s": 4.66315701959922,
+      "sigma_curve_joint_s": 4.964992430530161,
+      "sigma_curve_gaia_prior_s": 28.08847921721231,
+      "sigma_single_eclipse_s": 31.88526949914799,
+      "ci_1sigma_curve_joint_s": [
+        -243.65263269774638,
+        -233.72264783668604
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -253.5826175588067,
+        -223.79266297562572
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -270.53316015987014,
+        -214.35620172544554
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -326.7101185942948,
+        -158.1792432910209
+      ],
+      "ci_1sigma_single_s": [
+        -274.3299504418058,
+        -210.55941144350984
+      ],
+      "ci_3sigma_single_s": [
+        -338.1004894401018,
+        -146.78887244521388
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "primary",
+      "secondary": 0,
+      "cycle": 748,
+      "calc_BTJD": 2523.9680057624873,
+      "pred_oc_nominal_s": -244.75746281125708,
+      "pred_oc_joint_mean_s": -241.09108361426476,
+      "pred_mid_BTJD_nominal": 2523.9651729214825,
+      "pred_mid_BJD_TDB_nominal": 2459523.9651729213,
+      "sigma_curve_fixed_s": 4.672456973529089,
+      "sigma_curve_joint_s": 4.972528404594134,
+      "sigma_curve_gaia_prior_s": 28.064413247423705,
+      "sigma_single_eclipse_s": 31.886443827002264,
+      "ci_1sigma_curve_joint_s": [
+        -246.0636120188589,
+        -236.11855520967063
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -256.0086688280472,
+        -226.17349840048234
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -272.8218760586808,
+        -216.69304956383337
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -328.95070255352823,
+        -160.56422306898597
+      ],
+      "ci_1sigma_single_s": [
+        -276.64390663825935,
+        -212.87101898425482
+      ],
+      "ci_3sigma_single_s": [
+        -340.4167942922639,
+        -149.09813133025028
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 724,
+      "calc_BTJD": 2500.8540551948513,
+      "pred_oc_nominal_s": -189.04001030076694,
+      "pred_oc_joint_mean_s": -183.072860975785,
+      "pred_mid_BTJD_nominal": 2500.851867231769,
+      "pred_mid_BJD_TDB_nominal": 2459500.8518672315,
+      "sigma_curve_fixed_s": 6.972544641047391,
+      "sigma_curve_joint_s": 9.417363292178072,
+      "sigma_curve_gaia_prior_s": 28.527349294701544,
+      "sigma_single_eclipse_s": 74.37019756702374,
+      "ci_1sigma_curve_joint_s": [
+        -192.49022426796307,
+        -173.65549768360694
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -211.3249508523192,
+        -154.8207710992508
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -217.56735959546847,
+        -160.5126610060654
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -274.62205818487155,
+        -103.4579624166623
+      ],
+      "ci_1sigma_single_s": [
+        -263.4102078677907,
+        -114.6698127337432
+      ],
+      "ci_3sigma_single_s": [
+        -412.15060300183814,
+        34.07058240030426
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 725,
+      "calc_BTJD": 2501.7974858229964,
+      "pred_oc_nominal_s": -191.6302651487271,
+      "pred_oc_joint_mean_s": -185.7296285215345,
+      "pred_mid_BTJD_nominal": 2501.7952678801125,
+      "pred_mid_BJD_TDB_nominal": 2459501.79526788,
+      "sigma_curve_fixed_s": 6.976829444971873,
+      "sigma_curve_joint_s": 9.409761613246694,
+      "sigma_curve_gaia_prior_s": 28.554556933518697,
+      "sigma_single_eclipse_s": 74.36923536247642,
+      "ci_1sigma_curve_joint_s": [
+        -195.1393901347812,
+        -176.3198669082878
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -213.95891336127457,
+        -157.50034368179442
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -220.18482208224577,
+        -163.0757082152084
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -277.2939359492832,
+        -105.966594348171
+      ],
+      "ci_1sigma_single_s": [
+        -265.9995005112035,
+        -117.26102978625067
+      ],
+      "ci_3sigma_single_s": [
+        -414.73797123615634,
+        31.47744093870216
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 726,
+      "calc_BTJD": 2502.7409164511414,
+      "pred_oc_nominal_s": -194.2097819657551,
+      "pred_oc_joint_mean_s": -188.37677259931291,
+      "pred_mid_BTJD_nominal": 2502.738668652739,
+      "pred_mid_BJD_TDB_nominal": 2459502.7386686527,
+      "sigma_curve_fixed_s": 6.981194115693165,
+      "sigma_curve_joint_s": 9.402356075408361,
+      "sigma_curve_gaia_prior_s": 28.57959107872973,
+      "sigma_single_eclipse_s": 74.36829872028841,
+      "ci_1sigma_curve_joint_s": [
+        -197.77912867472128,
+        -178.97441652390455
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -216.583840825538,
+        -160.16970437308782
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -222.78937304448482,
+        -165.63019088702538
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -279.94855520194426,
+        -108.47100872956591
+      ],
+      "ci_1sigma_single_s": [
+        -268.5780806860435,
+        -119.84148324546669
+      ],
+      "ci_3sigma_single_s": [
+        -417.3146781266203,
+        28.895114195110125
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 727,
+      "calc_BTJD": 2503.6843470792865,
+      "pred_oc_nominal_s": -196.77846808438696,
+      "pred_oc_joint_mean_s": -191.01419306695817,
+      "pred_mid_BTJD_nominal": 2503.682069550721,
+      "pred_mid_BJD_TDB_nominal": 2459503.6820695507,
+      "sigma_curve_fixed_s": 6.985636987743685,
+      "sigma_curve_joint_s": 9.395151790746132,
+      "sigma_curve_gaia_prior_s": 28.60244899095586,
+      "sigma_single_eclipse_s": 74.36738822866137,
+      "ci_1sigma_curve_joint_s": [
+        -200.4093448577043,
+        -181.61904127621204
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -219.19964843919655,
+        -162.8287376947198
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -225.3809170753428,
+        -168.1760190934311
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -282.58581505725454,
+        -110.97112111151938
+      ],
+      "ci_1sigma_single_s": [
+        -271.14585631304834,
+        -122.41107985572559
+      ],
+      "ci_3sigma_single_s": [
+        -419.8806327703711,
+        26.323696601597163
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 728,
+      "calc_BTJD": 2504.6277777074315,
+      "pred_oc_nominal_s": -199.33623055675565,
+      "pred_oc_joint_mean_s": -193.64178947094464,
+      "pred_mid_BTJD_nominal": 2504.6254705751335,
+      "pred_mid_BJD_TDB_nominal": 2459504.625470575,
+      "sigma_curve_fixed_s": 6.990156387154395,
+      "sigma_curve_joint_s": 9.38815380493237,
+      "sigma_curve_gaia_prior_s": 28.62312811857848,
+      "sigma_single_eclipse_s": 74.36650446704046,
+      "ci_1sigma_curve_joint_s": [
+        -203.029943275877,
+        -184.2536356660123
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -221.80625088574175,
+        -165.47732805614754
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -227.95935867533413,
+        -170.71310243817717
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -285.2056149124911,
+        -113.4668462010202
+      ],
+      "ci_1sigma_single_s": [
+        -273.7027350237961,
+        -124.9697260897152
+      ],
+      "ci_3sigma_single_s": [
+        -422.43574395787704,
+        23.763282844365733
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 729,
+      "calc_BTJD": 2505.5712083355766,
+      "pred_oc_nominal_s": -201.8829761444435,
+      "pred_oc_joint_mean_s": -196.259461035409,
+      "pred_mid_BTJD_nominal": 2505.5688717270564,
+      "pred_mid_BJD_TDB_nominal": 2459505.5688717267,
+      "sigma_curve_fixed_s": 6.994750631739102,
+      "sigma_curve_joint_s": 9.381367095348061,
+      "sigma_curve_gaia_prior_s": 28.64162609961095,
+      "sigma_single_eclipse_s": 74.36564800604484,
+      "ci_1sigma_curve_joint_s": [
+        -205.64082813075706,
+        -186.87809394006095
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -224.4035623214532,
+        -168.1153597493648
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -230.52460224405445,
+        -173.24135004483253
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -287.80785444327637,
+        -115.95809784561064
+      ],
+      "ci_1sigma_single_s": [
+        -276.24862415048835,
+        -127.51732813839865
+      ],
+      "ci_3sigma_single_s": [
+        -424.97992016257797,
+        21.21396787369102
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 730,
+      "calc_BTJD": 2506.5146389637216,
+      "pred_oc_nominal_s": -204.4186113082874,
+      "pred_oc_joint_mean_s": -198.8671066511221,
+      "pred_mid_BTJD_nominal": 2506.5122730075723,
+      "pred_mid_BJD_TDB_nominal": 2459506.5122730075,
+      "sigma_curve_fixed_s": 6.999418031374506,
+      "sigma_curve_joint_s": 9.3747965692469,
+      "sigma_curve_gaia_prior_s": 28.657940763956947,
+      "sigma_single_eclipse_s": 74.36481940740558,
+      "ci_1sigma_curve_joint_s": [
+        -208.241903220369,
+        -189.4923100818752
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -226.9914963588628,
+        -170.7427169433814
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -233.07655207224437,
+        -175.76067054433045
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -290.39243360015826,
+        -118.44478901641656
+      ],
+      "ci_1sigma_single_s": [
+        -278.783430715693,
+        -130.05379190088183
+      ],
+      "ci_3sigma_single_s": [
+        -427.51306953050414,
+        18.67584691392932
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 731,
+      "calc_BTJD": 2507.4580695918667,
+      "pred_oc_nominal_s": -206.9430421981532,
+      "pred_oc_joint_mean_s": -201.46462486440413,
+      "pred_mid_BTJD_nominal": 2507.455674417767,
+      "pred_mid_BJD_TDB_nominal": 2459507.455674418,
+      "sigma_curve_fixed_s": 7.004156888275969,
+      "sigma_curve_joint_s": 9.368447061966059,
+      "sigma_curve_gaia_prior_s": 28.672070136059553,
+      "sigma_single_eclipse_s": 74.36401922391057,
+      "ci_1sigma_curve_joint_s": [
+        -210.8330719263702,
+        -192.09617780243806
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -229.5699660503023,
+        -173.35928367850596
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -235.61511233421274,
+        -178.27097206209365
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -292.95925260633186,
+        -120.92683178997453
+      ],
+      "ci_1sigma_single_s": [
+        -281.3070614220638,
+        -132.5790229742426
+      ],
+      "ci_3sigma_single_s": [
+        -430.0350998698849,
+        16.149015473578515
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 732,
+      "calc_BTJD": 2508.4015002200117,
+      "pred_oc_nominal_s": -209.4561746426542,
+      "pred_oc_joint_mean_s": -204.05191386597988,
+      "pred_mid_BTJD_nominal": 2508.399075958731,
+      "pred_mid_BJD_TDB_nominal": 2459508.399075959,
+      "sigma_curve_fixed_s": 7.008965497268869,
+      "sigma_curve_joint_s": 9.3623233351854,
+      "sigma_curve_gaia_prior_s": 28.68401243794627,
+      "sigma_single_eclipse_s": 74.36324799935677,
+      "ci_1sigma_curve_joint_s": [
+        -213.4142372011653,
+        -194.68959053079448
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -232.13888387153608,
+        -175.9649438604237
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -238.14018708060047,
+        -180.7721622047079
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -295.508211956493,
+        -123.40413732881538
+      ],
+      "ci_1sigma_single_s": [
+        -283.819422642011,
+        -135.0929266432974
+      ],
+      "ci_3sigma_single_s": [
+        -432.5459186407245,
+        13.633569355416142
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 733,
+      "calc_BTJD": 2509.3449308481568,
+      "pred_oc_nominal_s": -211.95791413882392,
+      "pred_oc_joint_mean_s": -206.6288714797713,
+      "pred_mid_BTJD_nominal": 2509.342477631558,
+      "pred_mid_BJD_TDB_nominal": 2459509.3424776313,
+      "sigma_curve_fixed_s": 7.013842146055483,
+      "sigma_curve_joint_s": 9.356430075237167,
+      "sigma_curve_gaia_prior_s": 28.693766092675627,
+      "sigma_single_eclipse_s": 74.36250626850929,
+      "ci_1sigma_curve_joint_s": [
+        -215.98530155500848,
+        -197.27244140453413
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -234.69816170548282,
+        -178.5595812540598
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -240.65168023149954,
+        -183.2641480461483
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -298.0392124168508,
+        -125.87661586079705
+      ],
+      "ci_1sigma_single_s": [
+        -286.32042040733324,
+        -137.59540787031463
+      ],
+      "ci_3sigma_single_s": [
+        -435.0454329443518,
+        11.129604666703955
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 734,
+      "calc_BTJD": 2510.2883614763014,
+      "pred_oc_nominal_s": -214.44816584174606,
+      "pred_oc_joint_mean_s": -209.19539515162398,
+      "pred_mid_BTJD_nominal": 2510.2858794373446,
+      "pred_mid_BJD_TDB_nominal": 2459510.2858794373,
+      "sigma_curve_fixed_s": 7.018785115477405,
+      "sigma_curve_joint_s": 9.350771891468774,
+      "sigma_curve_gaia_prior_s": 28.701329728192384,
+      "sigma_single_eclipse_s": 74.36179455706784,
+      "ci_1sigma_curve_joint_s": [
+        -218.54616704309277,
+        -199.8446232601552
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -237.2477108260303,
+        -181.14307947721767
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -243.14949556993844,
+        -185.74683611355368
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -300.55215502632325,
+        -128.3441766571689
+      ],
+      "ci_1sigma_single_s": [
+        -288.8099603988139,
+        -140.08637128467822
+      ],
+      "ci_3sigma_single_s": [
+        -437.53354951294955,
+        8.637217829457455
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 735,
+      "calc_BTJD": 2511.231792104447,
+      "pred_oc_nominal_s": -216.92683455411802,
+      "pred_oc_joint_mean_s": -211.75138193796465,
+      "pred_mid_BTJD_nominal": 2511.229281377195,
+      "pred_mid_BJD_TDB_nominal": 2459511.229281377,
+      "sigma_curve_fixed_s": 7.02379267977331,
+      "sigma_curve_joint_s": 9.345353314660207,
+      "sigma_curve_gaia_prior_s": 28.706702181599073,
+      "sigma_single_eclipse_s": 74.36111338163995,
+      "ci_1sigma_curve_joint_s": [
+        -221.09673525262485,
+        -202.40602862330445
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -239.78744188194526,
+        -183.71532199398405
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -245.6335367357171,
+        -188.22013237251895
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -303.0469410989152,
+        -130.8067280093208
+      ],
+      "ci_1sigma_single_s": [
+        -291.287947935758,
+        -142.56572117247805
+      ],
+      "ci_3sigma_single_s": [
+        -440.01017469903786,
+        6.156505590801856
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 736,
+      "calc_BTJD": 2512.1752227325915,
+      "pred_oc_nominal_s": -219.3938247157682,
+      "pred_oc_joint_mean_s": -214.29672849438836,
+      "pred_mid_BTJD_nominal": 2512.172683452213,
+      "pred_mid_BJD_TDB_nominal": 2459512.1726834523,
+      "sigma_curve_fixed_s": 7.028863106832137,
+      "sigma_curve_joint_s": 9.34017879549828,
+      "sigma_curve_gaia_prior_s": 28.709882503852135,
+      "sigma_single_eclipse_s": 74.36046324972133,
+      "ci_1sigma_curve_joint_s": [
+        -223.63690728988664,
+        -204.9565496988901
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -242.31726488088322,
+        -186.2761921078935
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -248.10370721962033,
+        -190.68394221191608
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -305.52347222732465,
+        -133.2641772042118
+      ],
+      "ci_1sigma_single_s": [
+        -293.75428796548954,
+        -145.03336146604687
+      ],
+      "ci_3sigma_single_s": [
+        -442.4752144649322,
+        3.687565033395799
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 737,
+      "calc_BTJD": 2513.118653360737,
+      "pred_oc_nominal_s": -221.8490403931116,
+      "pred_oc_joint_mean_s": -216.8313310641679,
+      "pred_mid_BTJD_nominal": 2513.11608566351,
+      "pred_mid_BJD_TDB_nominal": 2459513.1160856634,
+      "sigma_curve_fixed_s": 7.033994658441563,
+      "sigma_curve_joint_s": 9.33525270310973,
+      "sigma_curve_gaia_prior_s": 28.710869964892993,
+      "sigma_single_eclipse_s": 74.35984465968308,
+      "ci_1sigma_curve_joint_s": [
+        -226.16658376727761,
+        -207.49607836105818
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -244.83708917349708,
+        -188.82557295483872
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -250.5599103580046,
+        -193.13817042821861
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -307.98165028779056,
+        -135.71643049843263
+      ],
+      "ci_1sigma_single_s": [
+        -296.2088850527947,
+        -147.48919573342852
+      ],
+      "ci_3sigma_single_s": [
+        -444.9285743721608,
+        1.2304935859376371
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 738,
+      "calc_BTJD": 2514.0620839888816,
+      "pred_oc_nominal_s": -224.29238526854024,
+      "pred_oc_joint_mean_s": -219.35508546668885,
+      "pred_mid_BTJD_nominal": 2514.0594880122003,
+      "pred_mid_BJD_TDB_nominal": 2459514.0594880125,
+      "sigma_curve_fixed_s": 7.0391855905317575,
+      "sigma_curve_joint_s": 9.330579323656325,
+      "sigma_curve_gaia_prior_s": 28.709664059223442,
+      "sigma_single_eclipse_s": 74.35925810076593,
+      "ci_1sigma_curve_joint_s": [
+        -228.6856647903452,
+        -210.0245061430325
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -247.34682343765783,
+        -191.36334749571986
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -253.0020493277637,
+        -195.5827212093168
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -310.42137744621056,
+        -138.16339309086993
+      ],
+      "ci_1sigma_single_s": [
+        -298.65164336930616,
+        -149.93312716777433
+      ],
+      "ci_3sigma_single_s": [
+        -447.37015957083804,
+        -1.2146109662424749
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 739,
+      "calc_BTJD": 2515.005514617027,
+      "pred_oc_nominal_s": -226.72376262975013,
+      "pred_oc_joint_mean_s": -221.86788708579977,
+      "pred_mid_BTJD_nominal": 2515.002890499404,
+      "pred_mid_BJD_TDB_nominal": 2459515.0028904993,
+      "sigma_curve_fixed_s": 7.044434153414346,
+      "sigma_curve_joint_s": 9.326162858991802,
+      "sigma_curve_gaia_prior_s": 28.70626451193828,
+      "sigma_single_eclipse_s": 74.35870405308123,
+      "ci_1sigma_curve_joint_s": [
+        -231.19404994479157,
+        -212.54172422680796
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -249.8463756627752,
+        -193.88939850882434
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -255.4300271416884,
+        -198.01749811781184
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -312.84255616556493,
+        -140.6049690939353
+      ],
+      "ci_1sigma_single_s": [
+        -301.08246668283135,
+        -152.3650585766689
+      ],
+      "ci_3sigma_single_s": [
+        -449.7998747889938,
+        -3.6476504705064485
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 740,
+      "calc_BTJD": 2515.9489452451717,
+      "pred_oc_nominal_s": -229.14307535900764,
+      "pred_oc_joint_mean_s": -224.3696308580813,
+      "pred_mid_BTJD_nominal": 2515.9462931262437,
+      "pred_mid_BJD_TDB_nominal": 2459515.9462931263,
+      "sigma_curve_fixed_s": 7.0497385920166264,
+      "sigma_curve_joint_s": 9.32200742538518,
+      "sigma_curve_gaia_prior_s": 28.700671285226413,
+      "sigma_single_eclipse_s": 74.3581829876189,
+      "ci_1sigma_curve_joint_s": [
+        -233.6916382834665,
+        -215.04762343269613
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -252.33565313423685,
+        -196.40360858192577
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -257.84374664423405,
+        -200.44240407378123
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -315.2450892146869,
+        -143.0410615033284
+      ],
+      "ci_1sigma_single_s": [
+        -303.5012583466265,
+        -154.78489237138874
+      ],
+      "ci_3sigma_single_s": [
+        -452.2176243218644,
+        -6.068526396150929
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 741,
+      "calc_BTJD": 2516.892375873317,
+      "pred_oc_nominal_s": -231.55022592232967,
+      "pred_oc_joint_mean_s": -226.86021126102617,
+      "pred_mid_BTJD_nominal": 2516.8896958938503,
+      "pred_mid_BJD_TDB_nominal": 2459516.889695894,
+      "sigma_curve_fixed_s": 7.0550971461108825,
+      "sigma_curve_joint_s": 9.31811705231212,
+      "sigma_curve_gaia_prior_s": 28.692884585355085,
+      "sigma_single_eclipse_s": 74.35769536626233,
+      "ci_1sigma_curve_joint_s": [
+        -236.17832831333828,
+        -217.54209420871405
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -254.81456241796252,
+        -198.9058601040898
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -260.2431105076848,
+        -202.8573413369746
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -317.6288796783949,
+        -145.47157216626442
+      ],
+      "ci_1sigma_single_s": [
+        -305.907921288592,
+        -157.19253055606734
+      ],
+      "ci_3sigma_single_s": [
+        -454.6233120211167,
+        -8.477139823542672
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 742,
+      "calc_BTJD": 2517.835806501462,
+      "pred_oc_nominal_s": -233.9451163586117,
+      "pred_oc_joint_mean_s": -229.3395223011285,
+      "pred_mid_BTJD_nominal": 2517.833098803356,
+      "pred_mid_BJD_TDB_nominal": 2459517.8330988036,
+      "sigma_curve_fixed_s": 7.06050805053892,
+      "sigma_curve_joint_s": 9.314495681314558,
+      "sigma_curve_gaia_prior_s": 28.68290487015115,
+      "sigma_single_eclipse_s": 74.3572416418099,
+      "ci_1sigma_curve_joint_s": [
+        -238.65401798244307,
+        -220.02502661981396
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -257.2830093450722,
+        -201.39603525718485
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -262.62802122876286,
+        -205.26221148846054
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -319.99383096906513,
+        -147.89640174815824
+      ],
+      "ci_1sigma_single_s": [
+        -308.3023580004216,
+        -159.5878747168018
+      ],
+      "ci_3sigma_single_s": [
+        -457.01684128404145,
+        -10.873391433181979
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 743,
+      "calc_BTJD": 2518.7792371296073,
+      "pred_oc_nominal_s": -236.3276482686539,
+      "pred_oc_joint_mean_s": -231.80745750188026,
+      "pred_mid_BTJD_nominal": 2518.7765018559003,
+      "pred_mid_BJD_TDB_nominal": 2459518.776501856,
+      "sigma_curve_fixed_s": 7.065969535431641,
+      "sigma_curve_joint_s": 9.311147164933475,
+      "sigma_curve_gaia_prior_s": 28.67073285699573,
+      "sigma_single_eclipse_s": 74.35682225800353,
+      "ci_1sigma_curve_joint_s": [
+        -241.11860466681375,
+        -222.49631033694678
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -259.7408989966807,
+        -203.87401600707983
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -264.99838112564964,
+        -207.65691541165816
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -322.3398468396411,
+        -150.31544969766668
+      ],
+      "ci_1sigma_single_s": [
+        -310.68447052665744,
+        -161.97082601065034
+      ],
+      "ci_3sigma_single_s": [
+        -459.3981150426645,
+        -13.257181494643305
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 744,
+      "calc_BTJD": 2519.722667757752,
+      "pred_oc_nominal_s": -238.69772280413304,
+      "pred_oc_joint_mean_s": -234.2639098916697,
+      "pred_mid_BTJD_nominal": 2519.719905052627,
+      "pred_mid_BJD_TDB_nominal": 2459519.719905053,
+      "sigma_curve_fixed_s": 7.07147982642382,
+      "sigma_curve_joint_s": 9.308075265714193,
+      "sigma_curve_gaia_prior_s": 28.65636953134884,
+      "sigma_single_eclipse_s": 74.35643764956389,
+      "ci_1sigma_curve_joint_s": [
+        -243.5719851573839,
+        -224.9558346259555
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -262.1881356888123,
+        -206.33968409452712
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -267.3540923354819,
+        -210.0413532727842
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -324.66683139817957,
+        -152.7286142100865
+      ],
+      "ci_1sigma_single_s": [
+        -313.0541604536969,
+        -164.34128515456916
+      ],
+      "ci_3sigma_single_s": [
+        -461.7670357528247,
+        -15.628409855441362
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 745,
+      "calc_BTJD": 2520.6660983858974,
+      "pred_oc_nominal_s": -241.05524065647361,
+      "pred_oc_joint_mean_s": -236.7087719915791,
+      "pred_mid_BTJD_nominal": 2520.6633083946863,
+      "pred_mid_BJD_TDB_nominal": 2459520.6633083946,
+      "sigma_curve_fixed_s": 7.077037144863897,
+      "sigma_curve_joint_s": 9.30528365528848,
+      "sigma_curve_gaia_prior_s": 28.639816155822487,
+      "sigma_single_eclipse_s": 74.35608824223246,
+      "ci_1sigma_curve_joint_s": [
+        -246.0140556468676,
+        -227.40348833629062
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -264.62462295744456,
+        -208.79292102571367
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -269.6950568122961,
+        -212.4154245006511
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -326.97468912394106,
+        -155.13579218900617
+      ],
+      "ci_1sigma_single_s": [
+        -315.4113288987061,
+        -166.69915241424115
+      ],
+      "ci_3sigma_single_s": [
+        -464.123505383171,
+        -17.986975929776236
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 746,
+      "calc_BTJD": 2521.609529014042,
+      "pred_oc_nominal_s": -243.40010204564206,
+      "pred_oc_joint_mean_s": -239.14193580308017,
+      "pred_mid_BTJD_nominal": 2521.606711883231,
+      "pred_mid_BJD_TDB_nominal": 2459521.6067118836,
+      "sigma_curve_fixed_s": 7.082639708018928,
+      "sigma_curve_joint_s": 9.302775913534424,
+      "sigma_curve_gaia_prior_s": 28.621074279821265,
+      "sigma_single_eclipse_s": 74.35577445282053,
+      "ci_1sigma_curve_joint_s": [
+        -248.4447117166146,
+        -229.83915988954575
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -267.05026354368346,
+        -211.2336080624769
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -272.02117632546333,
+        -214.77902776582079
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -329.2633248851058,
+        -157.53687920617827
+      ],
+      "ci_1sigma_single_s": [
+        -317.7558764984626,
+        -169.04432759282153
+      ],
+      "ci_3sigma_single_s": [
+        -466.46742540410366,
+        -20.33277868718048
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 747,
+      "calc_BTJD": 2522.5529596421875,
+      "pred_oc_nominal_s": -245.73220670885107,
+      "pred_oc_joint_mean_s": -241.5632927956193,
+      "pred_mid_BTJD_nominal": 2522.5501155194247,
+      "pred_mid_BJD_TDB_nominal": 2459522.5501155197,
+      "sigma_curve_fixed_s": 7.088285729274575,
+      "sigma_curve_joint_s": 9.300555527815284,
+      "sigma_curve_gaia_prior_s": 28.60014574977163,
+      "sigma_single_eclipse_s": 74.35549668926473,
+      "ci_1sigma_curve_joint_s": [
+        -250.86384832343458,
+        -232.26273726780403
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -269.46495937906514,
+        -213.66162621217345
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -274.3323524586227,
+        -217.13206095907944
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -331.532643958166,
+        -159.93176945953616
+      ],
+      "ci_1sigma_single_s": [
+        -320.08770339811576,
+        -171.37671001958634
+      ],
+      "ci_3sigma_single_s": [
+        -468.7986967766452,
+        -22.66571664105689
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 748,
+      "calc_BTJD": 2523.496390270332,
+      "pred_oc_nominal_s": -248.05145388916944,
+      "pred_oc_joint_mean_s": -243.9727338940962,
+      "pred_mid_BTJD_nominal": 2523.4935193044307,
+      "pred_mid_BJD_TDB_nominal": 2459523.493519305,
+      "sigma_curve_fixed_s": 7.093973418330227,
+      "sigma_curve_joint_s": 9.298625892300512,
+      "sigma_curve_gaia_prior_s": 28.57703271996138,
+      "sigma_single_eclipse_s": 74.35525535068952,
+      "ci_1sigma_curve_joint_s": [
+        -253.27135978639672,
+        -234.67410800179567
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -271.8686115709977,
+        -216.07685621719466
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -276.62848660913085,
+        -219.47442116920806
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -333.7825520490536,
+        -162.3203557292853
+      ],
+      "ci_1sigma_single_s": [
+        -322.40670923985897,
+        -173.6961985384799
+      ],
+      "ci_3sigma_single_s": [
+        -471.117219941238,
+        -24.98568783710087
+      ]
+    },
+    {
+      "sector": 44,
+      "kind": "secondary",
+      "secondary": 1,
+      "cycle": 749,
+      "calc_BTJD": 2524.4398208984776,
+      "pred_oc_nominal_s": -250.3577423240405,
+      "pred_oc_joint_mean_s": -246.37014946622358,
+      "pred_mid_BTJD_nominal": 2524.436923239423,
+      "pred_mid_BJD_TDB_nominal": 2459524.43692324,
+      "sigma_curve_fixed_s": 7.09970098138919,
+      "sigma_curve_joint_s": 9.296990307370846,
+      "sigma_curve_gaia_prior_s": 28.551737664013302,
+      "sigma_single_eclipse_s": 74.3550508274766,
+      "ci_1sigma_curve_joint_s": [
+        -255.6671397735944,
+        -237.07315915885275
+      ],
+      "ci_3sigma_curve_joint_s": [
+        -274.2611203883361,
+        -218.47917854411105
+      ],
+      "ci_1sigma_curve_gaia_prior_s": [
+        -278.9094799880538,
+        -221.80600466002718
+      ],
+      "ci_3sigma_curve_gaia_prior_s": [
+        -336.01295531608037,
+        -164.70252933200058
+      ],
+      "ci_1sigma_single_s": [
+        -324.7127931515171,
+        -176.0026914965639
+      ],
+      "ci_3sigma_single_s": [
+        -473.4228948064703,
+        -27.292589841610663
+      ]
+    }
+  ]
+}

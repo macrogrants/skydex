@@ -181,3 +181,7 @@ This applies Amendment 4 of the frozen rules (written before the TESS data were 
 **Pulsator check on the parent entry's one-day stars.** The H 1-29 case raised the question for PTB 31, Hen 2-112 and PHR J1007-5304, whose periods (0.98, 1.05, 1.18 d) overlap those of short-period Cepheids and long-period RR Lyrae stars. Those pulsators have sawtooth light curves with a second harmonic 0.3 to 0.5 times the first. Measured ratios here: PTB 31 0.066 ± 0.013, Hen 2-112 0.067 ± 0.019, PHR J1007-5304 0.005 ± 0.007. The known irradiated binaries give the same low values: NGC 6326 0.074 ± 0.006, PHR J1510-6754 0.065 ± 0.017, Hen 2-161 0.029 ± 0.018. VSX, which includes the OGLE collections, lists no pulsator at any of the three positions (Hen 2-112 is there only as a suspected variable, NSV 20150). Heated companions remain the better reading; spectra would settle it.
 
 **One correction to the frozen null**, made before any result existed: for periods over about 3 d the Amendment 3 recipe leaves no control frequencies, so the first run hung. For frequencies at or below 0.5 cycles/day, controls are drawn in [0.5 f, 2 f] excluding ± 0.04 cycles/day. It is logged in `PREREGISTRATION.md`.
+
+## Corrections
+
+- 2026-12-19: "first period" for PHR J1510-6754 needs a qualifier. Gaia DR4's `vari_classifier_feature` table lists a Lomb-Scargle period of 1.8676 d for it, from the same Gaia photometry; no period table or paper I found gives one (Gaia DR4's `vari_short_timescale` lists an unrelated 0.0801 d). What this follow-up adds is the TESS confirmation.

@@ -1,0 +1,169 @@
+{
+  "candidate": {
+    "candidate_id": "native-uvis-jwst-lyc-pipeline-calibration",
+    "node_id": null,
+    "post_id": null
+  },
+  "checks": {
+    "archive_deduplication": {
+      "excluded_duplicates": [],
+      "total_exposures": 20,
+      "unexcluded_duplicates": []
+    },
+    "bidirectional_transfer": {
+      "forward": {
+        "best_rival": "H3_cte_or_sky_blob",
+        "best_rival_score": 0.948442,
+        "hypothesis_score": 0.922903,
+        "label": "Native FLC visit Half-A -> Half-B",
+        "margin": 0.02553899999999998,
+        "rival_count": 3,
+        "wins": true
+      },
+      "lower_is_better": true,
+      "metric": "held_out_norm_chi2",
+      "physical_signature": {
+        "min_required": 3.0,
+        "name": "min_visit_oos_matched_snr",
+        "value": 15.704
+      },
+      "reverse": {
+        "best_rival": "H3_cte_or_sky_blob",
+        "best_rival_score": 0.95787,
+        "hypothesis_score": 0.928472,
+        "label": "Native FLC visit Half-B -> Half-A",
+        "margin": 0.029398000000000035,
+        "rival_count": 3,
+        "wins": true
+      }
+    },
+    "detectability": {
+      "injections_recovered": 159,
+      "injections_total": 210,
+      "null_channels": [
+        {
+          "channel": "native_flc_F275W_m28.0AB",
+          "completeness_full_gate": 1.0,
+          "detected": false,
+          "separation_sigma": 11.44
+        },
+        {
+          "channel": "native_flc_F275W_m28.5AB",
+          "completeness_full_gate": 0.4,
+          "detected": false,
+          "separation_sigma": 7.39
+        },
+        {
+          "channel": "native_flc_F336W_m28.0AB",
+          "completeness_full_gate": 1.0,
+          "detected": false,
+          "separation_sigma": 16.5
+        },
+        {
+          "channel": "native_flc_F336W_m28.5AB",
+          "completeness_full_gate": 0.9333,
+          "detected": false,
+          "separation_sigma": 10.95
+        },
+        {
+          "channel": "native_flc_F336W_m29.0AB",
+          "completeness_full_gate": 0.7333,
+          "detected": false,
+          "separation_sigma": 7.22
+        }
+      ],
+      "unconstraining_nulls": []
+    },
+    "feature_concealment": [
+      {
+        "beats_paired_rival": true,
+        "concealed_chi2_psf": 172.25,
+        "concealed_chi2_rival": 601.3,
+        "feature": "native_uvis_lyc_core",
+        "mask_radius_arcsec": 0.055,
+        "position_miss_arcsec": 0.0072,
+        "predicted_to_observed_flux_ratio": 0.917,
+        "psf_fwhm_arcsec": 0.0897
+      },
+      {
+        "beats_paired_rival": true,
+        "concealed_chi2_psf": 449.24,
+        "concealed_chi2_rival": 908.92,
+        "feature": "native_uvis_lyc_core",
+        "mask_radius_arcsec": 0.09,
+        "position_miss_arcsec": 0.0081,
+        "predicted_to_observed_flux_ratio": 1.3043,
+        "psf_fwhm_arcsec": 0.0897
+      }
+    ],
+    "leakage_check": {
+      "folds_checked": 8,
+      "max_abs_prediction_delta": 0.0,
+      "method": "replace_hidden_native_flc_half_pixels_with_1e9_sentinel",
+      "tolerance": 1e-09
+    },
+    "perturbations": {
+      "bound_hits": [],
+      "reversed": [],
+      "total": 8
+    },
+    "real_controls": {
+      "evaluated": true,
+      "negative_false_positives": 0,
+      "negative_total": 36,
+      "positive_total": 31,
+      "positive_wins": 14,
+      "rank_fraction": 0.8575,
+      "real_fpr": 0.0,
+      "real_tpr": 0.45161290322580644,
+      "separation": 0.45161290322580644
+    },
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_roc_auc": 0.9952,
+      "blind_tpr": 0.8,
+      "evaluated": true,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.45161290322580644,
+      "tpr_gap": 0.3483870967741936
+    }
+  },
+  "denominator": 1,
+  "generated_at": 1797650621.8779984,
+  "id": "modeling-audit-native-uvis-jwst-lyc-pipeline-calibration",
+  "notes": [],
+  "outcomes": {
+    "failed": 0,
+    "passed": 1,
+    "vetoed": 0
+  },
+  "refresh_s": null,
+  "review": {
+    "complete": 1
+  },
+  "roots": [
+    "findings/code/native-uvis-jwst-highz-lyc-leaker-null"
+  ],
+  "run": {
+    "run_id": "modeling-audit-native-uvis-jwst-lyc-pipeline-calibration",
+    "status": "finished",
+    "verdict": "pass"
+  },
+  "schema": "campaign-progress/v1",
+  "source": {
+    "domain": "high-z-lyman-continuum-leakers",
+    "experiment": "findings/code/native-uvis-jwst-highz-lyc-leaker-null/modeling_experiment.json",
+    "experiment_sha256": "16be4b43ecac0bec6ec38f096f27be98d006ebcb56bae43cab211686245da04e",
+    "model_family": "native_flc_2d_competing_psf_interloper_cte_joint",
+    "referee": "modeling-audit"
+  },
+  "states": {
+    "terminal": 1
+  },
+  "title": "Modeling Audit \u00b7 native-uvis-jwst-lyc-pipeline-calibration",
+  "usage": {
+    "main": {}
+  },
+  "vetoes": []
+}

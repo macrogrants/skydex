@@ -1,0 +1,165 @@
+{
+  "candidate": {
+    "candidate_id": "TRIG_003_gps1387266830",
+    "node_id": null,
+    "post_id": null
+  },
+  "checks": {
+    "archive_deduplication": {
+      "excluded_duplicates": [
+        "gwosc_o4a_prior_nov13_18_2023_heavy_bbh_window",
+        "gwosc_o3a_o3b_o4b_o4c_prior_windows"
+      ],
+      "total_exposures": 3,
+      "unexcluded_duplicates": []
+    },
+    "bidirectional_transfer": {
+      "forward": {
+        "best_rival": "M1_glitch_burst",
+        "best_rival_score": 7.06,
+        "hypothesis_score": 17.298,
+        "label": "H1 -> L1 frozen (Mc, q, chi_eff) transfer & joint -BIC",
+        "margin": 10.238,
+        "rival_count": 4,
+        "wins": true
+      },
+      "lower_is_better": false,
+      "metric": "held_out_detector_and_joint_bic_evidence",
+      "physical_signature": {
+        "min_required": 7.8,
+        "name": "frozen_m3_reweighted_network_snr_gate",
+        "value": 7.78
+      },
+      "reverse": {
+        "best_rival": "M2_incoherent_coinc",
+        "best_rival_score": 5.1,
+        "hypothesis_score": 8.828,
+        "label": "L1 -> H1 frozen (Mc, q, chi_eff) transfer & joint -BIC",
+        "margin": 3.7279999999999998,
+        "rival_count": 4,
+        "wins": true
+      }
+    },
+    "detectability": {
+      "injections_recovered": 62,
+      "injections_total": 600,
+      "null_channels": [
+        {
+          "channel": "o4a_gracedb_21_uncatalogued_subthreshold_alerts",
+          "detected": false,
+          "separation_sigma": 2.5,
+          "summary": "Zero of 21 uncatalogued H1+L1-clean GraceDB alerts exceed rho_coh >= 6.5 (max 1.71); empirical time-slide FAR on TRIG_003 is 319.3/yr."
+        }
+      ],
+      "unconstraining_nulls": []
+    },
+    "feature_concealment": [
+      {
+        "beats_paired_rival": true,
+        "feature": "high_to_low_frequency_band_transfer",
+        "mask_radius_arcsec": 95.0,
+        "position_miss_arcsec": 0.0,
+        "predicted_to_observed_flux_ratio": 0.457,
+        "psf_fwhm_arcsec": 1.0
+      },
+      {
+        "beats_paired_rival": false,
+        "feature": "high_to_low_frequency_band_transfer",
+        "mask_radius_arcsec": 135.0,
+        "position_miss_arcsec": 0.0,
+        "predicted_to_observed_flux_ratio": 0.323,
+        "psf_fwhm_arcsec": 1.0
+      }
+    ],
+    "leakage_check": {
+      "folds_checked": 17,
+      "max_abs_prediction_delta": 0.0,
+      "method": "corrupt_withheld_detector_strain_with_1e6_sentinel",
+      "tolerance": 1e-09
+    },
+    "perturbations": {
+      "bound_hits": [],
+      "reversed": [
+        "psd_8s_mean"
+      ],
+      "total": 6
+    },
+    "real_controls": {
+      "evaluated": true,
+      "negative_false_positives": 0,
+      "negative_total": 37,
+      "positive_total": 1,
+      "positive_wins": 1,
+      "rank_fraction": 1.0,
+      "real_fpr": 0.0,
+      "real_tpr": 1.0,
+      "separation": 1.0
+    },
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_roc_auc": 0.9825,
+      "blind_tpr": 0.75,
+      "evaluated": true,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 1.0,
+      "tpr_gap": -0.25
+    }
+  },
+  "denominator": 1,
+  "generated_at": 1797720935.5353756,
+  "id": "modeling-audit-TRIG_003_gps1387266830",
+  "notes": [],
+  "outcomes": {
+    "failed": 0,
+    "passed": 0,
+    "vetoed": 1
+  },
+  "refresh_s": null,
+  "review": {
+    "complete": 1
+  },
+  "roots": [
+    "findings/code/gwosc-o4a-lower-mass-gap-nsbh-null"
+  ],
+  "run": {
+    "run_id": "modeling-audit-TRIG_003_gps1387266830",
+    "status": "finished",
+    "verdict": "vetoed"
+  },
+  "schema": "campaign-progress/v1",
+  "source": {
+    "domain": "gravitational_wave_lower_mass_gap_search",
+    "experiment": "findings/code/gwosc-o4a-lower-mass-gap-nsbh-null/modeling_experiment.json",
+    "experiment_sha256": "9b6d21624962e3d0844029152b5d751b4f9d9412c9228a3c11a6768d6b096a81",
+    "model_family": "continuous_5model_imrphenomd_m0_m4",
+    "referee": "modeling-audit"
+  },
+  "states": {
+    "terminal": 1
+  },
+  "title": "Modeling Audit \u00b7 TRIG_003_gps1387266830",
+  "usage": {
+    "main": {}
+  },
+  "vetoes": [
+    {
+      "code": "INSUFFICIENT_PHYSICAL_SIGNATURE",
+      "detail": "frozen_m3_reweighted_network_snr_gate=7.7800 < 7.8000",
+      "min_required": 7.8,
+      "value": 7.78
+    },
+    {
+      "code": "PERTURBATION_REVERSAL",
+      "detail": "model advantage disappeared under perturbation(s): psd_8s_mean",
+      "perturbations": [
+        "psd_8s_mean"
+      ]
+    },
+    {
+      "code": "CONCEALMENT_FAILURE",
+      "detail": "concealed feature 'high_to_low_frequency_band_transfer' (mask=135.0\") failed recovery (flux_ratio=0.32, miss=0.000\", psf=1.000\", beats_rival=False)",
+      "feature": "high_to_low_frequency_band_transfer"
+    }
+  ]
+}

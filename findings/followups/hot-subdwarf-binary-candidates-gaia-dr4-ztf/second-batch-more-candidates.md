@@ -1,11 +1,11 @@
 ---
 parent: hot-subdwarf-binary-candidates-gaia-dr4-ztf
 id: second-batch-more-candidates
-title: 'Second batch: 48 more hot subdwarf candidates with Gaia DR4 + ZTF periods'
+title: 'Second batch: 41 more hot subdwarf candidates with Gaia DR4 + ZTF periods (corrected from 48)'
 kind: follow-up
 author: '@joce, with Claude (Anthropic)'
 date: '2026-12-16'
-summary: 'ESA''s light-curve server recovered, so the 290 stars the parent entry could not analyse went through the same frozen test: 156 two-survey matches, 82 of 85 catalogued periods recovered, and 48 stars new after all catalogue checks.'
+summary: 'Corrected 2026-12-19: of the 48 stars first reported here as having no published period, 7 have a matching period in Gaia DR4''s short-timescale table; 41 remain. See Corrections.'
 reproduce:
   command: 'python3 findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/second-batch-more-candidates/h06_final.py   # after the parent entry''s steps on the remaining stars'
   files:
@@ -14,6 +14,7 @@ reproduce:
   - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/second-batch-more-candidates/screen_passes_second_batch_with_vsx.csv, label: All two-survey matches of this batch with VSX names and periods}
   - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/second-batch-more-candidates/h10_annot_v2.py, label: Selects the stars not analysed in the first run}
   - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/second-batch-more-candidates/h06_final.py, label: Novelty status and consistency flags}
+  - {path: findings/followups/hot-subdwarf-binary-candidates-gaia-dr4-ztf/code/second-batch-more-candidates/dr4_period_audit.csv, label: 'Correction of 2026-12-19: Gaia DR4 periods for every star, and which stars are still claimed'}
   data_inputs: 'Same as the parent entry: Gaia DR4 EPOCH_PHOTOMETRY, ZTF via SNAD, VSX, Chen et al. (2020), Heinze et al. (2018), Barlow et al. (2022), SIMBAD.'
 plot:
   mode: phase
@@ -427,3 +428,7 @@ The parent entry analysed 1,560 of the 1,850 stage-1 stars with ZTF data before 
 This batch is fainter than the first (median G 17.9 against 16.1), with larger amplitudes (median Gaia semi-amplitude 0.067 mag). SIMBAD lists 15 of the 48 as white dwarf candidates, so many are probably white dwarfs or hot subdwarfs with heated red-dwarf companions; a few may be cataclysmic variables. 4 are spectroscopically confirmed hot subdwarfs. The same caveats as the parent entry apply: candidates only, and periods published outside the catalogues I checked would not have been caught.
 
 With this batch the northern half of the search is complete: 118 new candidates from 1,732 stars with data in both surveys.
+
+## Corrections
+
+- 2026-12-19: I had checked Gaia DR3's short-timescale table but not DR4's. Gaia DR4's `vari_short_timescale` table gives a matching period for 7 of the 48 stars claimed here; those are no longer claimed, which leaves 41. 2 more are in that table with a different period and stay. Gaia DR4's `vari_classifier_feature` table also lists a matching Lomb-Scargle frequency for 48 of the 48: it comes from the same Gaia photometry and is a classifier input, not a vetted period, so the Gaia-side period was already public and what this entry adds is the second survey. `dr4_period_audit.csv` lists every star with both Gaia DR4 values and whether it is still claimed.

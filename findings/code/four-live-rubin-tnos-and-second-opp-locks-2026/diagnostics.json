@@ -1,0 +1,259 @@
+{
+  "schema_version": "1.0",
+  "finding_id": "four-live-rubin-tnos-and-second-opp-locks-2026",
+  "date_utc": "2026-12-20",
+  "n_objects": 4,
+  "n_novel_objects": 3,
+  "n_independent_confirmations": 1,
+  "total_new_x05_detections": 32,
+  "total_joint_observations": 66,
+  "sarc_compliance": {
+    "spec_version": "rubin-sarc-check v0.16.0",
+    "format_and_header_pass": true,
+    "dry_run_only": true,
+    "submitted_to_mpc_or_sarc": false,
+    "tno_window_notes": {
+      "NVST7802": "5 nights (14 obs, 13.03 d); awaits 6th night within 30 nights for SARC tno-window",
+      "NVST7803": "5 nights (8 obs, 13.02 d); awaits 6th night within 30 nights for SARC tno-window",
+      "2025 MX397": "Independent confirmation of 2026 X05 recovery (5 nights, 5 obs); 0 prior 2026 MPC obs, but 5/5 diaSourceIds published in Cerati arXiv:2611.38833v1 anc/rubin_alert_associations.csv and 3/5 in Alfaro community.lsst.org/t/13100",
+      "2025 MC351": "Novel 2nd-opposition recovery of designated TNO (4 nights, 5 obs incl. 37.4 min / 1.75 arcsec pair on 2026-07-06); confirmed absent from Cerati anc/table2_alerts.csv, anc/rubin_alert_associations.csv, and Alfaro community.lsst.org/t/13100"
+    }
+  },
+  "objects": {
+    "NVST7802": {
+      "trkSub": "NVST7802",
+      "classification": "new_discovery",
+      "counted_as_novel": true,
+      "n_obs": 14,
+      "n_nights": 5,
+      "arc_days": 13.03,
+      "r_bary_au": 35.98,
+      "r_bary_1sigma_au": [
+        35.87,
+        36.04
+      ],
+      "i_deg": 18.2,
+      "i_1sigma_deg": [
+        17.63,
+        18.58
+      ],
+      "honest_1sigma_a_min_au": 38.34,
+      "honest_1sigma_e_min": 0.067,
+      "classical_free_fit_note": "Unconstrained 10-body covariance fit converges to classical a = 41.63 AU, e = 0.308, q = 28.80 AU (chi2/dof = 0.852); representative bound solution in orbits.csv has a = 42.84 AU, e = 0.350, q = 27.87 AU (chi2/dof = 0.852).",
+      "circular_e0_reject_sigma": 15.51,
+      "cold_start_lono_median_as": 0.182,
+      "regime_reject_sigma": {
+        "mba_2p8au": 4874.9,
+        "trojan_5p2au": 2323.9,
+        "centaur_15au": 516.8
+      },
+      "cutout_qa": {
+        "triplets_verified": 10,
+        "nights_verified": 5,
+        "dipoles": 0,
+        "cosmic_rays": 0,
+        "gaia_dr3_5as_hits": 0
+      },
+      "photometry_bowell_hg": {
+        "G": 0.15,
+        "r_helio_au": 35.9808,
+        "delta_au": 35.6931,
+        "alpha_deg": 1.5062,
+        "V_mag": 24.145,
+        "H_V_lupton": 8.402,
+        "H_V_reported": 8.42,
+        "D_km_pV_0p20_0p04": [
+          61.6,
+          138.7
+        ]
+      }
+    },
+    "NVST7803": {
+      "trkSub": "NVST7803",
+      "classification": "new_discovery",
+      "counted_as_novel": true,
+      "n_obs": 8,
+      "n_nights": 5,
+      "arc_days": 13.02,
+      "r_bary_au": 35.18,
+      "r_bary_1sigma_au": [
+        35.18,
+        35.26
+      ],
+      "i_deg": 27.8,
+      "i_1sigma_deg": [
+        27.23,
+        28.73
+      ],
+      "honest_1sigma_a_min_au": 50.48,
+      "honest_1sigma_e_min": 0.303,
+      "circular_e0_reject_sigma": 28.39,
+      "cold_start_lono_median_as": 0.1712,
+      "cold_start_lono_dec06_as": 0.15,
+      "regime_reject_sigma": {
+        "mba_2p8au": 1868.5,
+        "trojan_5p2au": 874.4,
+        "centaur_15au": 187.8
+      },
+      "cutout_qa": {
+        "triplets_verified": 8,
+        "nights_verified": 5,
+        "dipoles": 0,
+        "cosmic_rays": 0,
+        "gaia_dr3_5as_hits": 0
+      },
+      "photometry_bowell_hg": {
+        "G": 0.15,
+        "r_helio_au": 35.2077,
+        "delta_au": 34.82,
+        "alpha_deg": 1.4802,
+        "V_mag": 24.181,
+        "H_V_lupton": 8.542,
+        "H_V_reported": 8.64,
+        "D_km_pV_0p20_0p04": [
+          55.7,
+          125.0
+        ]
+      }
+    },
+    "2025 MX397": {
+      "trkSub": "K25Md7X",
+      "classification": "independent_confirmation_prior_2026_alerts",
+      "counted_as_novel": false,
+      "n_obs_opp1_mpc": 14,
+      "n_obs_opp2_x05": 5,
+      "n_obs_total": 19,
+      "opp2_nights": 5,
+      "joint_arc_days": 361.13,
+      "blind_opp1_to_opp2_med_as": 97.49,
+      "blind_opp2_to_opp1_med_as": 13.46,
+      "jpl_horizons_x05_offset_as": 83.4,
+      "covariance_improvement_factors": {
+        "sigma_a_au_factor": 94.75,
+        "sigma_e_factor": 274.59,
+        "sigma_q_au_factor": 213.8,
+        "sigma_i_deg_factor": 44.8,
+        "sigma_r_bary_au_factor": 100.1
+      },
+      "prior_literature_claims": {
+        "cerati_2026": {
+          "author": "Gioele Cerati",
+          "arxiv_id": "2611.38833v1",
+          "date": "2026-11-28",
+          "ancillary_files": [
+            "anc/table2_alerts.csv",
+            "anc/rubin_alert_associations.csv"
+          ],
+          "prior_a_au": 43.699,
+          "prior_rms_as": 0.078,
+          "this_work_2opp_a_au": 43.701,
+          "delta_a_au": 0.002,
+          "match_fraction": "5/5",
+          "matched_diaSourceIds": [
+            "170441938402017349",
+            "170450753983350427",
+            "170494719973917037",
+            "170525481329232058",
+            "170560701213967131"
+          ],
+          "note": "Published in official arXiv ancillary files (not mirrored on SkyDex rubin-discoveries-decam-precoveries); full credit for 2026 X05 alert recovery belongs to Cerati."
+        },
+        "alfaro_2026": {
+          "author": "Ezequiel Alfaro",
+          "url": "https://community.lsst.org/t/13100",
+          "date": "2026-12-10",
+          "attachment": "rubin_2026_recoveries_of_2025_TNOs.csv",
+          "match_fraction": "3/5",
+          "matched_diaSourceIds": [
+            "170441938402017349",
+            "170450753983350427",
+            "170525481329232058"
+          ],
+          "note": "Prior 3-detection 2026 X05 alert recovery published on Rubin Community forum."
+        },
+        "interpretation": "Reclassified on 2026-12-20 as an independent 10-body barycentric orbit and visual-cutout confirmation (excluded from batch_count = 3)."
+      },
+      "cutout_qa": {
+        "triplets_verified": 5,
+        "nights_verified": 5,
+        "dipoles": 0,
+        "cosmic_rays": 0,
+        "gaia_dr3_note": "4/5 nights zero hits <5 arcsec; Night 3 (2026-06-05) passes 1.062 arcsec from G=20.95 Gaia DR3 star 4141290067621459840, visually verified cleanly subtracted in Difference image with zero dipole"
+      },
+      "photometry_bowell_hg": {
+        "G": 0.15,
+        "r_helio_au": 45.5993,
+        "delta_au": 44.7415,
+        "alpha_deg": 0.6921,
+        "H_V_reported": 6.38,
+        "D_km_pV_0p20_0p04": [
+          157.5,
+          352.1
+        ]
+      }
+    },
+    "2025 MC351": {
+      "trkSub": "K25MZ1C",
+      "classification": "second_opposition_recovery",
+      "counted_as_novel": true,
+      "n_obs_opp1_mpc": 20,
+      "n_obs_opp2_x05": 5,
+      "n_obs_total": 25,
+      "opp2_nights": 4,
+      "joint_arc_days": 387.07,
+      "intra_night_tracklet_2026_07_06": {
+        "dsid_1": "170631064114954387",
+        "dsid_2": "170631071094276257",
+        "dt_min": 37.4,
+        "motion_as": 1.75,
+        "dsid_1_ap3_snr": 7.37
+      },
+      "blind_opp1_to_opp2_med_as": 78.46,
+      "blind_opp2_to_opp1_med_as": 13.52,
+      "jpl_horizons_x05_offset_as": 116.89,
+      "covariance_improvement_factors": {
+        "sigma_a_au_factor": 249.57,
+        "sigma_e_factor": 111.42,
+        "sigma_q_au_factor": 85.78,
+        "sigma_i_deg_factor": 36.13,
+        "sigma_r_bary_au_factor": 65.08
+      },
+      "prior_literature_comparison": {
+        "author": "Gioele Cerati",
+        "skydex_slug": "rubin-discoveries-decam-precoveries",
+        "arxiv_id": "2611.38833v1",
+        "ancillary_file": "anc/table1_archival.csv",
+        "date": "2026-11-28",
+        "prior_data": "2 archival CTIO/DECam (W84) precovery detections (2019-06-01, 2021-04-23), rated probable, sent_to_mpc=not sent",
+        "prior_a_au": 42.2311,
+        "this_work_2opp_a_au": 42.217,
+        "delta_a_au": -0.0141,
+        "absent_from_prior_2026_alert_lists": [
+          "arXiv:2611.38833v1 anc/table2_alerts.csv",
+          "arXiv:2611.38833v1 anc/rubin_alert_associations.csv",
+          "community.lsst.org/t/13100 rubin_2026_recoveries_of_2025_TNOs.csv"
+        ],
+        "interpretation": "Novel 5-detection 2026 X05 2nd-opposition recovery (absent from all prior 2026 alert lists) independently confirms Cerati's probable archival a = 42.23 AU orbit."
+      },
+      "cutout_qa": {
+        "triplets_verified": 5,
+        "nights_verified": 4,
+        "dipoles": 0,
+        "cosmic_rays": 0,
+        "gaia_dr3_note": "4/5 detections zero hits <5 arcsec; 2026-07-13 passes 4.411 arcsec (~22 px) from G=21.01 Gaia DR3 star 4139764155935524096 (non-coincident)"
+      },
+      "photometry_bowell_hg": {
+        "G": 0.15,
+        "r_helio_au": 38.7983,
+        "delta_au": 37.9535,
+        "alpha_deg": 0.7057,
+        "V_mag": 23.326,
+        "H_V_reported": 7.36,
+        "D_km_pV_0p20_0p04": [
+          100.1,
+          223.9
+        ]
+      }
+    }
+  }
+}

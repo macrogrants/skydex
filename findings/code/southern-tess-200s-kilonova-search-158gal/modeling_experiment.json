@@ -1,0 +1,251 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "tess_cycle5_7_s61_86_200s_southern_disjoint",
+        "instrument": "TESS_FFI_200s",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_skydex_414_hosts_overlap_excluded",
+        "instrument": "TESS_FFI_Prior",
+        "used_in_prior_stack": true
+      },
+      {
+        "excluded": true,
+        "id": "northern_disjoint_49_hosts_overlap_excluded",
+        "instrument": "TESS_FFI_North",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 1167.617,
+      "label": "Odd_200s_Binned_Cadences -> Even_Cadences",
+      "rivals": {
+        "H0_quiescent_pca_bg": 2767.289,
+        "H2_slow_supernova": 1712.921,
+        "H3_mdwarf_flare": 1913.832,
+        "H5_scattered_light_dump": 1318.507
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_odd_even_bic",
+    "physical_signature": {
+      "min_required": 4.0,
+      "name": "bidirectional_psf_core_wing_min_dchi2",
+      "value": 652.52
+    },
+    "reverse": {
+      "hypothesis_score": 1021.532,
+      "label": "Even_200s_Binned_Cadences -> Odd_Cadences",
+      "rivals": {
+        "H0_quiescent_pca_bg": 3717.054,
+        "H2_slow_supernova": 1998.64,
+        "H3_mdwarf_flare": 2243.411,
+        "H5_scattered_light_dump": 1828.311
+      }
+    },
+    "spatial_core_wing_transfer": {
+      "dchi2_core_to_wing": 652.52,
+      "dchi2_wing_to_core": 3119.85,
+      "pos_neg_monopole_ratio": 46.44
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_two_component_metzger_villar_moffat2d_real_pixel_n48",
+    "negative_false_positives": 0,
+    "negative_total": 24,
+    "positive_total": 24,
+    "positive_wins": 10,
+    "predictions_sha256": "b72cfa6fa487f1be8aa1020381c0b50e1399af52f17d7647dbd852f042a13f79",
+    "roc_auc": 0.7899305555555556,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 0.4166666666666667,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.5454545454545454,
+      "tpr_gap": -0.12878787878787873
+    }
+  },
+  "candidate_id": "southern-tess-200s-kilonova-survey-v21",
+  "detectability": {
+    "full_grid_injections": 2436,
+    "injections_recovered": 43,
+    "injections_total": 192,
+    "null_channels": [
+      {
+        "channel": "southern_tess_200s_fiducial_at2017gfo_within_45mpc",
+        "detected": false,
+        "separation_sigma": 5.0,
+        "summary": "0 vetted kilonovae across 187 Southern 200-s sectors; R_95 < 7.34e6 Gpc^-3 yr^-1 (fiducial AT 2017gfo)."
+      }
+    ],
+    "rate_bounds": [
+      {
+        "eff_mweg_yr": 5.2696,
+        "m_peak_abs": -16.4,
+        "r90_gpc3_yr": 5068725.1,
+        "r90_mweg_yr": 0.437,
+        "r95_gpc3_yr": 6594563.0,
+        "r95_mweg_yr": 0.5685,
+        "raw_mweg_yr": 28.8397,
+        "regime": "polar_blue",
+        "regime_label": "Polar-Blue (-16.40)",
+        "weighted_efficiency": 0.1827
+      },
+      {
+        "eff_mweg_yr": 4.7322,
+        "m_peak_abs": -15.8,
+        "r90_gpc3_yr": 5644337.3,
+        "r90_mweg_yr": 0.4866,
+        "r95_gpc3_yr": 7343451.8,
+        "r95_mweg_yr": 0.6331,
+        "raw_mweg_yr": 28.8397,
+        "regime": "fiducial_17gfo",
+        "regime_label": "Fiducial AT 2017gfo (-15.80)",
+        "weighted_efficiency": 0.1641
+      },
+      {
+        "eff_mweg_yr": 1.7868,
+        "m_peak_abs": -15.3,
+        "r90_gpc3_yr": 14948111.0,
+        "r90_mweg_yr": 1.2886,
+        "r95_gpc3_yr": 19447939.8,
+        "r95_mweg_yr": 1.6765,
+        "raw_mweg_yr": 28.8397,
+        "regime": "equatorial_red",
+        "regime_label": "Equatorial-Red (-15.30)",
+        "weighted_efficiency": 0.062
+      }
+    ]
+  },
+  "domain": "time_domain_kilonova_transients",
+  "experiment_sha256": "6da47a16b67bfa27841bbc4fbed86e78dda8176cb776ac7df1f86adbc4aa3f4c",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "at2017gfo_peak_window_38mpc",
+      "mask_radius_arcsec": 0.25,
+      "position_miss_arcsec": 0.2934,
+      "predicted_to_observed_flux_ratio": 0.9134,
+      "psf_fwhm_arcsec": 1.0
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "at2017gfo_peak_window_38mpc",
+      "mask_radius_arcsec": 0.4,
+      "position_miss_arcsec": 0.1626,
+      "predicted_to_observed_flux_ratio": 0.8325,
+      "psf_fwhm_arcsec": 1.0
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 4,
+    "max_abs_prediction_delta": 0.0,
+    "method": "corrupt_all_hidden_even_cadences_with_1e5_before_detrending",
+    "tolerance": 1e-09
+  },
+  "model_family": "gpu_pixel_dia_six_model_bidirectional_transfer",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 1512.52,
+      "hypothesis_wins": true,
+      "kn_score": 275.19,
+      "name": "pca_k5",
+      "winner": "H1_kilonova"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 1260.32,
+      "hypothesis_wins": true,
+      "kn_score": 242.37,
+      "name": "pca_k7",
+      "winner": "H1_kilonova"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 1142.67,
+      "hypothesis_wins": true,
+      "kn_score": 268.75,
+      "name": "aperture_3x3",
+      "winner": "H1_kilonova"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 1269.94,
+      "hypothesis_wins": true,
+      "kn_score": 510.13,
+      "name": "outlier_clip_5sig",
+      "winner": "H1_kilonova"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 3203.71,
+      "hypothesis_wins": true,
+      "kn_score": 1167.47,
+      "name": "cadence_2hr",
+      "winner": "H1_kilonova"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 6090.75,
+      "hypothesis_wins": true,
+      "kn_score": 1106.75,
+      "name": "cadence_30min",
+      "winner": "H1_kilonova"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 1719.77,
+      "hypothesis_wins": true,
+      "kn_score": 703.1,
+      "name": "dump_mask_0.50d",
+      "winner": "H1_kilonova"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 1105.74,
+      "hypothesis_wins": true,
+      "kn_score": 110.62,
+      "name": "flux_err_1.2x",
+      "winner": "H1_kilonova"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 1599.75,
+      "hypothesis_wins": true,
+      "kn_score": 159.38,
+      "name": "wider_kn_bounds",
+      "winner": "H1_kilonova"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "real_flare_stars_cvs_earthshine_quiescent_hosts",
+    "negative_total": 12,
+    "positive_name": "real_southern_tess_supernovae_fausnaugh23",
+    "positive_total": 11,
+    "positive_wins": 6,
+    "rank_fraction": 0.6364
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797661358.8474033,
+  "survey_scope": {
+    "cycles": "TESS_Cycle_5_to_7_Sectors_61_to_86_200s",
+    "hemisphere": "southern_dec_lt_-15",
+    "min_sep_prior_arcsec": 315.3,
+    "n_final_kilonova_survivors": 0,
+    "n_galaxies": 158,
+    "n_live_triggers": 648,
+    "n_sectors": 187,
+    "raw_mweg_yr": 28.8397,
+    "zero_overlap_prior_hosts_checked": 463
+  }
+}

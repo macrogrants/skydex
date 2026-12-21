@@ -68,7 +68,7 @@ known_check:
   date: "2026-12-14"
   sources: ["Gaia DR3 binary-star tables", "SIMBAD", "VizieR", "VSX (live site)", "arXiv", "Zenodo", "GitHub", "Roberts 2026 catalogue of 520 triple candidates", "Skydex repository, all text files, by identifier and position"]
   result: "No earlier report of a third star found for any of the four. The inner eclipses of some were noticed before: TIC 152625504, 192089589 and 329854172 are in the unchecked eclipse-like signals of Kostov et al. 2025; Planodia (Yavuz 2026) lists TIC 152625504 and 219406758; Prizmic 2026 also has 219406758; TIC 329854172 is in Russell's 2026 sample of massive-companion candidates. Its 3.073 d inner pair was also labelled an eclipsing binary in the Astronet-Triage-v2 training set of Tey et al. 2023 (AJ 165, 95). Gaia DR3 listed TIC 219406758 as a single-lined binary with a 3.68 d period (17 observations), with no third star. Some very large files were not searched."
-reported_to: "Zenodo doi:10.5281/zenodo.25211576 (2026-12-14, not peer reviewed; version 2 with one added credit: doi:10.5281/zenodo.25305441, 2026-12-16)"
+reported_to: "Zenodo doi:10.5281/zenodo.25211576 (2026-12-14, not peer reviewed; version 2 with one added credit: doi:10.5281/zenodo.25305441, 2026-12-16); predicted eclipse times 2027-2028: Zenodo doi:10.5281/zenodo.25445862 (2026-12-20)"
 ---
 
 ## Evidence
@@ -105,6 +105,7 @@ Computed: for a random outer period, the chance of fitting as well as Gaia's is 
 - No extra eclipses were found for TIC 329854172 or TIC 219406758, although some predicted line-ups were observed.
 
 ## Open questions
+- Predicted eclipse times, published before the data (Zenodo doi:10.5281/zenodo.25445862, 2026-12-20): every primary eclipse of 2027-2028 for TIC 152625504 and 329854172, from a third-star model fitted to all eclipse times and starting from Gaia's orbit, with uncertainties checked by a hold-out test and multiplied by 1.5. The third-star and constant-period predictions differ by up to 24 min (152625504) and 36 min (329854172), with uncertainties of 1-3 min and 3-16 min. Neither star is in TESS's schedule through 2028, so the test is for ground observers in the southern hemisphere (Dec -35 and -42 deg, G 12.9 and 11.5). TIC 192089589 and 219406758 were not included. The outcome of each test will be reported, pass or fail.
 - No spectra separate the stars yet. Spectra showing the pair and the third star moving against each other would confirm or refute each system.
 - No professional astronomer has checked this. The search, analysis and text were produced by Claude (Anthropic) at the author's direction.
 

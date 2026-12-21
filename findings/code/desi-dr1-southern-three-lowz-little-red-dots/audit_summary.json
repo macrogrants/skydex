@@ -1,0 +1,758 @@
+{
+  "denominators": {
+    "fastspecfit_v4_catalogs_scanned": 18,
+    "total_desi_dr1_spectra_scanned": 1740169,
+    "untouched_domain_lowz_005_045_zwarn0": 1087266,
+    "compact_low_ebv_optical_wise": 62191,
+    "red_optical_nonstellar_mir": 39476,
+    "stage1_broad_ha_unique": 1716,
+    "tier_a_strict_compact_high_balmer_narrow_oiii": 136,
+    "vizier_xray_radio_quiet_top80": 60,
+    "native_3cam_quiet_simbad_clean_fitted": 34,
+    "four_model_h1_lrd_passers": 15,
+    "isolated_southern_audited_finalists": 4,
+    "promoted_v21_pass_candidates": 3,
+    "withheld_one_way_transfer": [
+      {
+        "iau_name": "DESI J210105.73-024604.7",
+        "targetid": 39627723580113653,
+        "z": 0.32515,
+        "dbic_min": 544.99,
+        "verdict": "vetoed",
+        "vetoes": [
+          "ONE_WAY_TRANSFER_ONLY"
+        ],
+        "reason": "Passed 8/8 perturbations, 3/3 concealment, and Reverse Z->B+R transfer (4.88 vs 7.22), but Forward B+R->Z RMSE (8.82) trailed H4 (7.68); withheld as secondary lead."
+      }
+    ],
+    "rejected_wise_beam_neighbors": [
+      {
+        "iau_name": "DESI J082747.07+060102.3",
+        "targetid": 39627931642761050,
+        "nb_pk": 0.233,
+        "reason": "Bright yellow neighbor ~4.5 arcsec NW inside 6.5 arcsec WISE beam"
+      },
+      {
+        "iau_name": "DESI J092516.22-061039.7",
+        "targetid": 39627636309230533,
+        "nb_pk": 0.202,
+        "reason": "Faint galaxy ~4.5 arcsec NE inside 6.5 arcsec WISE beam"
+      },
+      {
+        "iau_name": "DESI J033134.96-102719.5",
+        "targetid": 39627533196462836,
+        "nb_pk": 0.404,
+        "reason": "Neighbor contamination inside 6.5 arcsec WISE beam"
+      },
+      {
+        "iau_name": "DESI J205609.93-060225.8",
+        "targetid": 39627645201162133,
+        "nb_pk": 2.299,
+        "reason": "Brighter neighbor inside 6.5 arcsec WISE beam"
+      },
+      {
+        "iau_name": "DESI J040606.26-143526.6",
+        "targetid": 39627438933677497,
+        "nb_pk": 1.789,
+        "reason": "Bright neighbor inside 6.5 arcsec WISE beam + marginal Gaia PM (3.4 sigma)"
+      },
+      {
+        "iau_name": "DESI J205416.26-020928.4",
+        "targetid": 39627735630350446,
+        "nb_pk": 1.198,
+        "reason": "Brighter neighbor inside 6.5 arcsec WISE beam"
+      }
+    ]
+  },
+  "exclusions_checked": {
+    "total_prior_lowz_lrds_excluded": 59,
+    "sources": [
+      "Lin et al. (2025, arXiv:2507.10659)",
+      "Lin et al. (2026, arXiv:2605.21574 / Zenodo 20309302)",
+      "Prior Skydex submissions: desi-dr1-seven-lowz-little-red-dots, desi-j132643-lowz-lrd-candidate, sdssv-euclid-six-lowz-little-red-dots, sdss-dr17-four-lowz-little-red-dots",
+      "Disjoint LAMOST DR11 four-object sample (lamost-dr11-four-lowz-little-red-dots)"
+    ],
+    "min_separation_deg_final3": 9.755
+  },
+  "blind_synthetic_challenge": {
+    "challenge_id": "desi_dr1_lowz_lrd_blind_n44",
+    "frozen_before_unblinding": true,
+    "generator": "independent_pvoigt_env_n44",
+    "negative_false_positives": 0,
+    "negative_fpr": 0.0,
+    "negative_total": 22,
+    "positive_total": 22,
+    "positive_tpr": 1.0,
+    "positive_wins": 22,
+    "predictions_sha256": "3fc73c6dd28f35cf45920de0c6116c23e3e716f9c9d6743295002bd7b41d6c0c",
+    "roc_auc": 1.0,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 1.0,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.8,
+      "tpr_gap": 0.19999999999999996
+    }
+  },
+  "real_sky_controls": {
+    "positive_name": "lin2025_2026_desi_dr1_lowz_lrds",
+    "positive_wins": 8,
+    "positive_total": 10,
+    "real_tpr": 0.8,
+    "negative_name": "desi_dr1_blue_qso_outflow_type2_mdwarf",
+    "negative_false_positives": 0,
+    "negative_total": 24,
+    "real_fpr": 0.0,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 1.0,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.8,
+      "tpr_gap": 0.19999999999999996
+    },
+    "positive_details": [
+      {
+        "desiname": "DESI J259.4239+38.1312",
+        "targetid": 39633045061370969,
+        "z": 0.1959,
+        "predicted_positive": false,
+        "score": -833.81,
+        "winner": "H2_narrow_sf_outflow",
+        "dbic_min": -833.81,
+        "beta_opt": 0.686,
+        "beta_uv": -2.552,
+        "bb_fnu": 0.969,
+        "fwhm_ha": 2611.0,
+        "balmer_dec": 23.02,
+        "oiii_snr": 71.46
+      },
+      {
+        "desiname": "DESI J002.3634+08.1860",
+        "targetid": 39627983568242116,
+        "z": 0.372,
+        "predicted_positive": true,
+        "score": 343.21,
+        "winner": "H1_LRD",
+        "dbic_min": 343.21,
+        "beta_opt": -0.053,
+        "beta_uv": -1.857,
+        "bb_fnu": 1.129,
+        "fwhm_ha": 1218.0,
+        "balmer_dec": 16.83,
+        "oiii_snr": 20.12
+      },
+      {
+        "desiname": "DESI J022.3786+06.4786",
+        "targetid": 39627941918802007,
+        "z": 0.2467,
+        "predicted_positive": true,
+        "score": 3406.87,
+        "winner": "H1_LRD",
+        "dbic_min": 3406.87,
+        "beta_opt": 0.176,
+        "beta_uv": 0.924,
+        "bb_fnu": 0.898,
+        "fwhm_ha": 1478.5,
+        "balmer_dec": 49.01,
+        "oiii_snr": 26.81
+      },
+      {
+        "desiname": "DESI J040.9082+03.8211",
+        "targetid": 39627875992735184,
+        "z": 0.4584,
+        "predicted_positive": true,
+        "score": 373.3,
+        "winner": "H1_LRD",
+        "dbic_min": 373.3,
+        "beta_opt": 0.275,
+        "beta_uv": 0.534,
+        "bb_fnu": 0.994,
+        "fwhm_ha": 1427.8,
+        "balmer_dec": 17.29,
+        "oiii_snr": 33.42
+      },
+      {
+        "desiname": "DESI J127.3390+13.2104",
+        "targetid": 39628104418725302,
+        "z": 0.3986,
+        "predicted_positive": true,
+        "score": 925.1,
+        "winner": "H1_LRD",
+        "dbic_min": 925.1,
+        "beta_opt": 0.484,
+        "beta_uv": -1.573,
+        "bb_fnu": 0.955,
+        "fwhm_ha": 1849.8,
+        "balmer_dec": 20.63,
+        "oiii_snr": 50.81
+      },
+      {
+        "desiname": "DESI J200.4041-02.2380",
+        "targetid": 39627733730332064,
+        "z": 0.2244,
+        "predicted_positive": true,
+        "score": 903.27,
+        "winner": "H1_LRD",
+        "dbic_min": 903.27,
+        "beta_opt": 2.107,
+        "beta_uv": -2.754,
+        "bb_fnu": 0.713,
+        "fwhm_ha": 1355.8,
+        "balmer_dec": 50.0,
+        "oiii_snr": 21.12
+      },
+      {
+        "desiname": "DESI J205.8241+39.5716",
+        "targetid": 39633067916136674,
+        "z": 0.2933,
+        "predicted_positive": false,
+        "score": 168.64,
+        "winner": "H1_LRD",
+        "dbic_min": 208.64,
+        "beta_opt": -0.808,
+        "beta_uv": -2.488,
+        "bb_fnu": 0.723,
+        "fwhm_ha": 1333.2,
+        "balmer_dec": 20.08,
+        "oiii_snr": 24.48
+      },
+      {
+        "desiname": "DESI J225.7180+02.8411",
+        "targetid": 39627854949912902,
+        "z": 0.2906,
+        "predicted_positive": true,
+        "score": 2137.12,
+        "winner": "H1_LRD",
+        "dbic_min": 2137.12,
+        "beta_opt": 0.919,
+        "beta_uv": -2.021,
+        "bb_fnu": 1.403,
+        "fwhm_ha": 1352.9,
+        "balmer_dec": 45.65,
+        "oiii_snr": 24.5
+      },
+      {
+        "desiname": "DESI J245.1346+31.8047",
+        "targetid": 39628518019040271,
+        "z": 0.4099,
+        "predicted_positive": true,
+        "score": 102.67,
+        "winner": "H1_LRD",
+        "dbic_min": 102.67,
+        "beta_opt": 0.871,
+        "beta_uv": -11.192,
+        "bb_fnu": 1.307,
+        "fwhm_ha": 1568.8,
+        "balmer_dec": 50.0,
+        "oiii_snr": 12.11
+      },
+      {
+        "desiname": "DESI J287.4756+58.5201",
+        "targetid": 39633369390125151,
+        "z": 0.4273,
+        "predicted_positive": true,
+        "score": 315.7,
+        "winner": "H1_LRD",
+        "dbic_min": 315.7,
+        "beta_opt": 0.642,
+        "beta_uv": -4.137,
+        "bb_fnu": 0.995,
+        "fwhm_ha": 1546.8,
+        "balmer_dec": 15.66,
+        "oiii_snr": 19.12
+      }
+    ],
+    "negative_by_class": {
+      "IMP_BLUE_QSO": {
+        "n": 6,
+        "fp": 0
+      },
+      "IMP_SF_OUTFLOW": {
+        "n": 6,
+        "fp": 0
+      },
+      "IMP_TYPE2_RED": {
+        "n": 6,
+        "fp": 0
+      },
+      "IMP_MDWARF": {
+        "n": 6,
+        "fp": 0
+      }
+    }
+  },
+  "calibration_3c273": {
+    "eRASS1_Main": true,
+    "eRASS1_Hard": true,
+    "4XMM_DR14": true,
+    "CSC21": false,
+    "2SXPS": false,
+    "2RXS": true,
+    "FIRST": true,
+    "NVSS": true,
+    "VLASS": false,
+    "RACS": false
+  },
+  "modeling_audit_receipts": [
+    {
+      "candidate_id": "DESI_J08582884m0628",
+      "iau_name": "DESI J085828.84-062833.3",
+      "targetid": 39627630189742664,
+      "experiment_sha256": "084ee6c668506d5ff3f1cc4279c1df542fde851d4f5bc3c01e10afc9315837ec",
+      "verdict": "pass",
+      "promotion_unlocked": true,
+      "vetoes": [],
+      "unconstraining_nulls": [],
+      "models": {
+        "H1_LRD": {
+          "chi2": 2261.98,
+          "k": 15,
+          "n": 665,
+          "lnL": -1130.99,
+          "aic": 2291.98,
+          "bic": 2359.48
+        },
+        "H2_narrow_sf_outflow": {
+          "chi2": 6248.41,
+          "k": 15,
+          "n": 665,
+          "lnL": -3124.21,
+          "aic": 6278.41,
+          "bic": 6345.91
+        },
+        "H3_normal_blue_qso": {
+          "chi2": 6815.97,
+          "k": 14,
+          "n": 665,
+          "lnL": -3407.99,
+          "aic": 6843.97,
+          "bic": 6906.97
+        },
+        "H4_star_artifact": {
+          "chi2": 31196.96,
+          "k": 7,
+          "n": 665,
+          "lnL": -15598.48,
+          "aic": 31210.96,
+          "bic": 31242.46
+        }
+      },
+      "bidirectional_transfer": {
+        "forward": {
+          "label": "Blue (B+R cameras + g,r) -> Red (Z camera + z)",
+          "hypothesis_score": 2.8052,
+          "rivals": {
+            "H2_narrow_sf_outflow": 12.6843,
+            "H3_normal_blue_qso": 12.1333,
+            "H4_star_artifact": 13.2621
+          }
+        },
+        "reverse": {
+          "label": "Red (Z camera + z,W1,W2 + Ha) -> Blue (B+R cameras + g,r + Hb/[O III])",
+          "hypothesis_score": 11.0288,
+          "rivals": {
+            "H2_narrow_sf_outflow": 15.5486,
+            "H3_normal_blue_qso": 17.5708,
+            "H4_star_artifact": 16.4331
+          }
+        }
+      },
+      "perturbations": [
+        {
+          "name": "continuum_windows_shifted",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -3931.99
+        },
+        {
+          "name": "nii_doublet_free",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -4032.84
+        },
+        {
+          "name": "broad_lorentzian",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -2277.33
+        },
+        {
+          "name": "flux_err_inflated_1p2x",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -2768.39
+        },
+        {
+          "name": "dust_law_smc",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -3985.88
+        },
+        {
+          "name": "ha_core_masked",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -3876.29
+        },
+        {
+          "name": "bounds_tight",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -3986.43
+        },
+        {
+          "name": "bounds_wide",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -3986.43
+        }
+      ],
+      "concealment": [
+        {
+          "feature": "broad_ha_blue_wing",
+          "mask_label": "blue_ha_wing_tight",
+          "mask_radius_arcsec": 0.4,
+          "predicted_to_observed_flux_ratio": 1.187,
+          "position_miss_arcsec": 0.076,
+          "psf_fwhm_arcsec": 1.0,
+          "beats_paired_rival": true
+        },
+        {
+          "feature": "broad_ha_blue_wing",
+          "mask_label": "blue_ha_wing_wide",
+          "mask_radius_arcsec": 0.75,
+          "predicted_to_observed_flux_ratio": 1.06,
+          "position_miss_arcsec": 0.063,
+          "psf_fwhm_arcsec": 1.0,
+          "beats_paired_rival": true
+        },
+        {
+          "feature": "withheld_wise_w2",
+          "mask_label": "w2_band_withheld",
+          "mask_radius_arcsec": 1.0,
+          "predicted_to_observed_flux_ratio": 1.138,
+          "position_miss_arcsec": 0.0,
+          "psf_fwhm_arcsec": 1.0,
+          "beats_paired_rival": true
+        }
+      ],
+      "leakage_max_delta": 0.0
+    },
+    {
+      "candidate_id": "DESI_J03132913m0732",
+      "iau_name": "DESI J031329.13-073256.0",
+      "targetid": 39627604751287054,
+      "experiment_sha256": "a97247a9fe1e938b9dacd432a77670355b06f53c928085f9f94f46f720c9f784",
+      "verdict": "pass",
+      "promotion_unlocked": true,
+      "vetoes": [],
+      "unconstraining_nulls": [],
+      "models": {
+        "H1_LRD": {
+          "chi2": 1435.55,
+          "k": 15,
+          "n": 680,
+          "lnL": -717.77,
+          "aic": 1465.55,
+          "bic": 1533.38
+        },
+        "H2_narrow_sf_outflow": {
+          "chi2": 2899.28,
+          "k": 15,
+          "n": 680,
+          "lnL": -1449.64,
+          "aic": 2929.28,
+          "bic": 2997.11
+        },
+        "H3_normal_blue_qso": {
+          "chi2": 5207.26,
+          "k": 14,
+          "n": 680,
+          "lnL": -2603.63,
+          "aic": 5235.26,
+          "bic": 5298.57
+        },
+        "H4_star_artifact": {
+          "chi2": 4202.79,
+          "k": 7,
+          "n": 680,
+          "lnL": -2101.39,
+          "aic": 4216.79,
+          "bic": 4248.44
+        }
+      },
+      "bidirectional_transfer": {
+        "forward": {
+          "label": "Blue (B+R cameras + g,r) -> Red (Z camera + z)",
+          "hypothesis_score": 3.8424,
+          "rivals": {
+            "H2_narrow_sf_outflow": 14.3442,
+            "H3_normal_blue_qso": 12.1768,
+            "H4_star_artifact": 13.4655
+          }
+        },
+        "reverse": {
+          "label": "Red (Z camera + z,W1,W2 + Ha) -> Blue (B+R cameras + g,r + Hb/[O III])",
+          "hypothesis_score": 7.589,
+          "rivals": {
+            "H2_narrow_sf_outflow": 10.6776,
+            "H3_normal_blue_qso": 10.7171,
+            "H4_star_artifact": 10.3848
+          }
+        }
+      },
+      "perturbations": [
+        {
+          "name": "continuum_windows_shifted",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -1478.51
+        },
+        {
+          "name": "nii_doublet_free",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -1481.41
+        },
+        {
+          "name": "broad_lorentzian",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -1581.72
+        },
+        {
+          "name": "flux_err_inflated_1p2x",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -1016.47
+        },
+        {
+          "name": "dust_law_smc",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -1463.73
+        },
+        {
+          "name": "ha_core_masked",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -1111.22
+        },
+        {
+          "name": "bounds_tight",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -1463.73
+        },
+        {
+          "name": "bounds_wide",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -1463.73
+        }
+      ],
+      "concealment": [
+        {
+          "feature": "broad_ha_blue_wing",
+          "mask_label": "blue_ha_wing_tight",
+          "mask_radius_arcsec": 0.4,
+          "predicted_to_observed_flux_ratio": 1.221,
+          "position_miss_arcsec": 0.26,
+          "psf_fwhm_arcsec": 1.0,
+          "beats_paired_rival": true
+        },
+        {
+          "feature": "broad_ha_blue_wing",
+          "mask_label": "blue_ha_wing_wide",
+          "mask_radius_arcsec": 0.75,
+          "predicted_to_observed_flux_ratio": 1.139,
+          "position_miss_arcsec": 0.276,
+          "psf_fwhm_arcsec": 1.0,
+          "beats_paired_rival": true
+        },
+        {
+          "feature": "withheld_wise_w2",
+          "mask_label": "w2_band_withheld",
+          "mask_radius_arcsec": 1.0,
+          "predicted_to_observed_flux_ratio": 0.963,
+          "position_miss_arcsec": 0.0,
+          "psf_fwhm_arcsec": 1.0,
+          "beats_paired_rival": true
+        }
+      ],
+      "leakage_max_delta": 0.0
+    },
+    {
+      "candidate_id": "DESI_J02244793m0850",
+      "iau_name": "DESI J022447.93-085014.1",
+      "targetid": 39627574631990908,
+      "experiment_sha256": "381b0e532fe805fc67560d13190b3c6e8b3894df02fe6c33c89be02f21defe8b",
+      "verdict": "pass",
+      "promotion_unlocked": true,
+      "vetoes": [],
+      "unconstraining_nulls": [
+        "2RXS"
+      ],
+      "models": {
+        "H1_LRD": {
+          "chi2": 1384.56,
+          "k": 15,
+          "n": 672,
+          "lnL": -692.28,
+          "aic": 1414.56,
+          "bic": 1482.22
+        },
+        "H2_narrow_sf_outflow": {
+          "chi2": 1890.28,
+          "k": 15,
+          "n": 672,
+          "lnL": -945.14,
+          "aic": 1920.28,
+          "bic": 1987.94
+        },
+        "H3_normal_blue_qso": {
+          "chi2": 5273.22,
+          "k": 14,
+          "n": 672,
+          "lnL": -2636.61,
+          "aic": 5301.22,
+          "bic": 5364.36
+        },
+        "H4_star_artifact": {
+          "chi2": 6261.28,
+          "k": 7,
+          "n": 672,
+          "lnL": -3130.64,
+          "aic": 6275.28,
+          "bic": 6306.86
+        }
+      },
+      "bidirectional_transfer": {
+        "forward": {
+          "label": "Blue (B+R cameras + g,r) -> Red (Z camera + z)",
+          "hypothesis_score": 2.7098,
+          "rivals": {
+            "H2_narrow_sf_outflow": 10.5509,
+            "H3_normal_blue_qso": 12.7155,
+            "H4_star_artifact": 7.4141
+          }
+        },
+        "reverse": {
+          "label": "Red (Z camera + z,W1,W2 + Ha) -> Blue (B+R cameras + g,r + Hb/[O III])",
+          "hypothesis_score": 7.6397,
+          "rivals": {
+            "H2_narrow_sf_outflow": 12.2831,
+            "H3_normal_blue_qso": 18.6266,
+            "H4_star_artifact": 9.7223
+          }
+        }
+      },
+      "perturbations": [
+        {
+          "name": "continuum_windows_shifted",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -501.94
+        },
+        {
+          "name": "nii_doublet_free",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -499.23
+        },
+        {
+          "name": "broad_lorentzian",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -861.95
+        },
+        {
+          "name": "flux_err_inflated_1p2x",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -351.21
+        },
+        {
+          "name": "dust_law_smc",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -505.72
+        },
+        {
+          "name": "ha_core_masked",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -441.08
+        },
+        {
+          "name": "bounds_tight",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -505.72
+        },
+        {
+          "name": "bounds_wide",
+          "hypothesis_wins": true,
+          "bound_hit": false,
+          "bound_detail": null,
+          "delta_metric": -505.72
+        }
+      ],
+      "concealment": [
+        {
+          "feature": "broad_ha_blue_wing",
+          "mask_label": "blue_ha_wing_tight",
+          "mask_radius_arcsec": 0.4,
+          "predicted_to_observed_flux_ratio": 0.483,
+          "position_miss_arcsec": 0.032,
+          "psf_fwhm_arcsec": 1.0,
+          "beats_paired_rival": true
+        },
+        {
+          "feature": "broad_ha_blue_wing",
+          "mask_label": "blue_ha_wing_wide",
+          "mask_radius_arcsec": 0.75,
+          "predicted_to_observed_flux_ratio": 0.505,
+          "position_miss_arcsec": 0.03,
+          "psf_fwhm_arcsec": 1.0,
+          "beats_paired_rival": true
+        },
+        {
+          "feature": "withheld_wise_w2",
+          "mask_label": "w2_band_withheld",
+          "mask_radius_arcsec": 1.0,
+          "predicted_to_observed_flux_ratio": 1.164,
+          "position_miss_arcsec": 0.0,
+          "psf_fwhm_arcsec": 1.0,
+          "beats_paired_rival": true
+        }
+      ],
+      "leakage_max_delta": 0.0
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "campaign_id": "hunt_skydex_common_origins_01",
+  "skydex_hunt": "gaia-stellar-common-origins",
+  "excluded_prior_findings": [
+    "gaia-dr4-9d-chemodynamical-cluster-traceback",
+    "gaia-dr4-north-six-young-cluster-escapers",
+    "gaia-dr4-53-ari-hd-61770-orion-runaway-pair",
+    "gaia-dr4-galah-dr4-three-young-cluster-escapers",
+    "gaia-dr4-galah-dr4-4clock-escaped-cluster-siblings",
+    "gaia-dr4-sdss-dr19-dissolved-cluster-audit"
+  ],
+  "total_excluded_gaia_ids": 122,
+  "total_excluded_sobject_ids": 31,
+  "regime_a_metal_poor": {
+    "regime": "RegimeA_MetalPoor_2kpc",
+    "raw_joined_rows": 20098,
+    "dropped_null_6d": 0,
+    "excluded_prior_skydex": 0,
+    "deduplicated_repeat_obs": 0,
+    "unique_clean_stars": 20098,
+    "element_valid_counts": {
+      "fe_h": 20098,
+      "mg_fe": 19883,
+      "si_fe": 19689,
+      "ca_fe": 20030,
+      "ti_fe": 19728,
+      "na_fe": 19828,
+      "al_fe": 14981,
+      "mn_fe": 19926,
+      "ni_fe": 20001,
+      "y_fe": 18153,
+      "ba_fe": 20016
+    },
+    "blind_cluster_components_ge4": 4,
+    "blind_cluster_stars_excluded": 80,
+    "isolated_field_stars": 20018
+  },
+  "regime_b_solar_nbhd": {
+    "regime": "RegimeB_SolarNbhd_500pc",
+    "raw_joined_rows": 97279,
+    "dropped_null_6d": 0,
+    "excluded_prior_skydex": 84,
+    "deduplicated_repeat_obs": 0,
+    "unique_clean_stars": 97195,
+    "element_valid_counts": {
+      "fe_h": 97195,
+      "mg_fe": 97059,
+      "si_fe": 96863,
+      "ca_fe": 97116,
+      "ti_fe": 94117,
+      "na_fe": 97159,
+      "al_fe": 93493,
+      "mn_fe": 97117,
+      "ni_fe": 97103,
+      "y_fe": 93059,
+      "ba_fe": 97110
+    },
+    "blind_cluster_components_ge4": 30,
+    "blind_cluster_stars_excluded": 433,
+    "isolated_field_stars": 96762
+  },
+  "far_regime_a": {
+    "n_field_stars": 20018,
+    "n_spatial_pairs_in_shell": 14625,
+    "n_mc_trials": 50,
+    "mc_null_kin_mean": 0.5,
+    "mc_null_kin_std": 0.7,
+    "mc_null_kin_max": 2,
+    "mc_null_kin_plus_chem_mean": 0.0,
+    "mc_null_kin_plus_chem_std": 0.0,
+    "mc_null_kin_plus_chem_max": 0,
+    "observed_kin_pairs": 8,
+    "observed_kin_plus_chem_pairs": 0,
+    "enrichment_kin_over_null": 16.0,
+    "enrichment_chem_over_null": null
+  },
+  "far_true_wide": {
+    "n_field_stars": 96762,
+    "n_spatial_pairs_in_sproj_shell": 978167,
+    "n_mc_trials": 50,
+    "observed_kin_pairs": 152,
+    "mc_null_kin_mean": 60.62,
+    "mc_null_kin_std": 7.389,
+    "enrichment_kin_over_null": 2.51,
+    "observed_kin_plus_chem_pairs": 17,
+    "mc_null_kin_plus_chem_mean": 1.62,
+    "mc_null_kin_plus_chem_std": 1.413,
+    "enrichment_chem_over_null": 10.49
+  },
+  "gaia_dr4_join_audit": {
+    "n_requested_dr3_ids": 33,
+    "n_matched_direct_dr4": 33,
+    "n_resolved_via_dr3_neighbourhood": 0,
+    "n_unmatched_dr4": 0,
+    "n_with_dr4_rv": 33,
+    "n_nss_binaries_flagged": 1,
+    "n_with_dr4_prot": 17
+  },
+  "vetted_pair_breakdown": {
+    "total_vetted": 16,
+    "headline_gold": 3,
+    "caveat_radial_parallax": 1,
+    "vetoed_sb1_impostor": 1,
+    "known_catalog_controls": 11
+  }
+}

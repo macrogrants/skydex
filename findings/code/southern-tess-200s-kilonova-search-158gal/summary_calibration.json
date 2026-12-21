@@ -1,0 +1,224 @@
+{
+  "survey": {
+    "n_galaxies": 158,
+    "n_sectors": 187,
+    "dec_min": -85.402,
+    "dec_max": -16.313,
+    "dist_min_mpc": 20.32,
+    "dist_max_mpc": 94.79,
+    "dist_median_mpc": 54.08,
+    "prior_hosts_checked": 463,
+    "prior_overlaps_within_300_arcsec": 0,
+    "min_sep_prior_arcsec": 315.3,
+    "total_clean_galaxy_days": 4366.33,
+    "total_clean_gal_yr": 11.9544,
+    "total_raw_mweg_yr": 28.8397,
+    "median_depth_4hr_5sig": 18.5,
+    "median_depth_2hr_5sig": 18.268,
+    "median_cadence_sec": 200.0,
+    "total_triggers": 648,
+    "stage1_winner_counts": {
+      "H5_pointing_dipole": 146,
+      "H5_scattered_light_dump": 444,
+      "H4_asteroid_sso": 23,
+      "H2_slow_sn": 11,
+      "H3_mdwarf_flare": 6,
+      "H0_noise_or_ambiguous": 9,
+      "H1_kilonova": 9
+    },
+    "n_stage1_h1": 9,
+    "n_stage2_final_survivors": 0
+  },
+  "blind_challenge": {
+    "challenge_id": "southern-tess-200s-kilonova-blind48",
+    "frozen_before_unblinding": true,
+    "generator": "independent_two_component_metzger_villar_moffat2d_real_pixel_n48",
+    "negative_false_positives": 0,
+    "negative_fpr": 0.0,
+    "negative_total": 24,
+    "positive_total": 24,
+    "positive_tpr": 0.4166666666666667,
+    "positive_wins": 10,
+    "predictions_sha256": "b72cfa6fa487f1be8aa1020381c0b50e1399af52f17d7647dbd852f042a13f79",
+    "roc_auc": 0.7899305555555556,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 0.4166666666666667,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.5454545454545454,
+      "tpr_gap": -0.12878787878787873
+    }
+  },
+  "real_controls": {
+    "positive_wins": 6,
+    "positive_total": 11,
+    "positive_misclassified_as_kn": 0,
+    "negative_false_positives": 0,
+    "negative_false_positives_kn_strict": 0,
+    "negative_total": 12,
+    "rank_fraction": 0.6364
+  },
+  "leakage_check": {
+    "method": "corrupt_all_hidden_even_cadences_with_1e5_before_detrending",
+    "folds_checked": 4,
+    "max_abs_prediction_delta": 0.0,
+    "tolerance": 1e-09
+  },
+  "feature_concealment": [
+    {
+      "feature": "at2017gfo_peak_window_38mpc",
+      "mask_radius_arcsec": 0.25,
+      "mask_half_width_days": 0.25,
+      "n_hidden_bins": 3,
+      "obs_peak_flux_es": 28.98,
+      "pred_peak_flux_es": 26.47,
+      "predicted_to_observed_flux_ratio": 0.9134,
+      "position_miss_arcsec": 0.2934,
+      "psf_fwhm_arcsec": 1.0,
+      "dchi2_hidden_vs_h0": 1767.0,
+      "dchi2_hidden_vs_sn": 941.3,
+      "beats_paired_rival": true
+    },
+    {
+      "feature": "at2017gfo_peak_window_38mpc",
+      "mask_radius_arcsec": 0.4,
+      "mask_half_width_days": 0.4,
+      "n_hidden_bins": 5,
+      "obs_peak_flux_es": 28.98,
+      "pred_peak_flux_es": 24.12,
+      "predicted_to_observed_flux_ratio": 0.8325,
+      "position_miss_arcsec": 0.1626,
+      "psf_fwhm_arcsec": 1.0,
+      "dchi2_hidden_vs_h0": 2732.7,
+      "dchi2_hidden_vs_sn": 1552.3,
+      "beats_paired_rival": true
+    }
+  ],
+  "perturbations": [
+    {
+      "name": "pca_k5",
+      "hypothesis_wins": true,
+      "bound_hit": false,
+      "winner": "H1_kilonova",
+      "delta_metric": 1512.52,
+      "kn_score": 275.19
+    },
+    {
+      "name": "pca_k7",
+      "hypothesis_wins": true,
+      "bound_hit": false,
+      "winner": "H1_kilonova",
+      "delta_metric": 1260.32,
+      "kn_score": 242.37
+    },
+    {
+      "name": "aperture_3x3",
+      "hypothesis_wins": true,
+      "bound_hit": false,
+      "winner": "H1_kilonova",
+      "delta_metric": 1142.67,
+      "kn_score": 268.75
+    },
+    {
+      "name": "outlier_clip_5sig",
+      "hypothesis_wins": true,
+      "bound_hit": false,
+      "winner": "H1_kilonova",
+      "delta_metric": 1269.94,
+      "kn_score": 510.13
+    },
+    {
+      "name": "cadence_2hr",
+      "hypothesis_wins": true,
+      "bound_hit": false,
+      "winner": "H1_kilonova",
+      "delta_metric": 3203.71,
+      "kn_score": 1167.47
+    },
+    {
+      "name": "cadence_30min",
+      "hypothesis_wins": true,
+      "bound_hit": false,
+      "winner": "H1_kilonova",
+      "delta_metric": 6090.75,
+      "kn_score": 1106.75
+    },
+    {
+      "name": "dump_mask_0.50d",
+      "hypothesis_wins": true,
+      "bound_hit": false,
+      "winner": "H1_kilonova",
+      "delta_metric": 1719.77,
+      "kn_score": 703.1
+    },
+    {
+      "name": "flux_err_1.2x",
+      "hypothesis_wins": true,
+      "bound_hit": false,
+      "winner": "H1_kilonova",
+      "delta_metric": 1105.74,
+      "kn_score": 110.62
+    },
+    {
+      "name": "wider_kn_bounds",
+      "hypothesis_wins": true,
+      "bound_hit": false,
+      "winner": "H1_kilonova",
+      "delta_metric": 1599.75,
+      "kn_score": 159.38
+    }
+  ],
+  "cadence_200s_native_peak_snr": 4.82,
+  "completeness": {
+    "total_injections": 2436,
+    "n_gpu_curve_runs": 192,
+    "n_sector_grid_runs": 2244,
+    "n_mweg_gpc3": 11600000.0,
+    "rate_bounds": [
+      {
+        "regime": "polar_blue",
+        "regime_label": "Polar-Blue (-16.40)",
+        "m_peak_abs": -16.4,
+        "raw_mweg_yr": 28.8397,
+        "eff_mweg_yr": 5.2696,
+        "weighted_efficiency": 0.1827,
+        "r90_mweg_yr": 0.437,
+        "r95_mweg_yr": 0.5685,
+        "r90_gpc3_yr": 5068725.1,
+        "r95_gpc3_yr": 6594563.0
+      },
+      {
+        "regime": "fiducial_17gfo",
+        "regime_label": "Fiducial AT 2017gfo (-15.80)",
+        "m_peak_abs": -15.8,
+        "raw_mweg_yr": 28.8397,
+        "eff_mweg_yr": 4.7322,
+        "weighted_efficiency": 0.1641,
+        "r90_mweg_yr": 0.4866,
+        "r95_mweg_yr": 0.6331,
+        "r90_gpc3_yr": 5644337.3,
+        "r95_gpc3_yr": 7343451.8
+      },
+      {
+        "regime": "equatorial_red",
+        "regime_label": "Equatorial-Red (-15.30)",
+        "m_peak_abs": -15.3,
+        "raw_mweg_yr": 28.8397,
+        "eff_mweg_yr": 1.7868,
+        "weighted_efficiency": 0.062,
+        "r90_mweg_yr": 1.2886,
+        "r95_mweg_yr": 1.6765,
+        "r90_gpc3_yr": 14948111.0,
+        "r95_gpc3_yr": 19447939.8
+      }
+    ]
+  },
+  "modeling_audit_receipt": {
+    "id": "modeling-audit-southern-tess-200s-kilonova-survey-v21",
+    "verdict": "pass",
+    "promotion_unlocked": true,
+    "experiment_sha256": "6da47a16b67bfa27841bbc4fbed86e78dda8176cb776ac7df1f86adbc4aa3f4c",
+    "vetoes": []
+  }
+}

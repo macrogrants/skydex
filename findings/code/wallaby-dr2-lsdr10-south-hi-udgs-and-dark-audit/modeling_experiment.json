@@ -1,0 +1,234 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "WALLABY_NGC5044_TR2_TR3_HI",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "LS_DR10_South_DECam_grz",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "PS1_DR2_gr_independent",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "AllWISE_W3_12um_cirrus",
+        "used_in_prior_stack": false
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "forward": {
+      "hypothesis_score": 0.465698,
+      "label": "DECam LS-DR10 South g -> r (frozen geometry)",
+      "rivals": {
+        "M0_dark_flat_sky": 1.0,
+        "M2_compact_or_hsb": 0.475139,
+        "M3_tidal_bridge": 0.860629,
+        "M4_cirrus_poly": 0.925933,
+        "M4_ext_star_wing": 0.961817
+      }
+    },
+    "lower_is_better": true,
+    "metric": "held_out_norm_chi2",
+    "physical_signature": {
+      "min_required": 5.0,
+      "name": "independent_ps1_dr2_min_oos_snr",
+      "value": 17.86
+    },
+    "reverse": {
+      "hypothesis_score": 0.535297,
+      "label": "DECam LS-DR10 South r -> g (frozen geometry)",
+      "rivals": {
+        "M0_dark_flat_sky": 1.0,
+        "M2_compact_or_hsb": 0.546789,
+        "M3_tidal_bridge": 0.887034,
+        "M4_cirrus_poly": 0.939933,
+        "M4_ext_star_wing": 0.965383
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_clumpy_asymmetric_udg_plus_hard_impostors_n40",
+    "negative_false_positives": 0,
+    "negative_total": 20,
+    "positive_total": 20,
+    "positive_wins": 11,
+    "predictions_sha256": "d2d31cc276bb2cdef83644ade1f613b96df009f3a94fff0ea8e5aa5f1e3ecb35",
+    "roc_auc": 0.72,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.0,
+      "blind_tpr": 0.55,
+      "fpr_gap": 0.0,
+      "real_fpr": 0.0,
+      "real_tpr": 0.9166666666666666,
+      "tpr_gap": -0.3666666666666666
+    }
+  },
+  "candidate_id": "WALLABY_J131256-181446",
+  "detectability": {
+    "null_channels": [
+      {
+        "channel": "WALLABY_J134401_DECam_g_re5_mu26.50",
+        "detected": false,
+        "separation_sigma": 5.0
+      },
+      {
+        "channel": "WALLABY_J134401_DECam_g_re10_mu26.90",
+        "detected": false,
+        "separation_sigma": 5.0
+      },
+      {
+        "channel": "WALLABY_J134401_DECam_g_re15_mu27.40",
+        "detected": false,
+        "separation_sigma": 5.0
+      }
+    ],
+    "open_lead_dark_forward_injection_limits": {
+      "WALLABY J134401-240935": {
+        "note": "Unconfirmed TR1-only dark HI open lead; requires independent 21-cm confirmation.",
+        "reff_10as": {
+          "m_hi_to_lg_lim": 27.566,
+          "mu0_50pct_g0": 26.9
+        },
+        "reff_15as": {
+          "m_hi_to_lg_lim": 19.418,
+          "mu0_50pct_g0": 27.4
+        },
+        "reff_5as": {
+          "m_hi_to_lg_lim": 76.285,
+          "mu0_50pct_g0": 26.5
+        }
+      }
+    }
+  },
+  "domain": "hi_dark_galaxies_and_lsb_udgs",
+  "experiment_sha256": "17092efbeaa60aed584920999fd4e27082184ac313d43373ff097ed6ade952fc",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "dilate_factor": 0.75,
+      "feature": "concealed_r_band_flux_and_centroid",
+      "mask_radius_arcsec": 8.12,
+      "n_core_pixels": 155,
+      "observed_r_flux_nmg": 8.887,
+      "position_miss_arcsec": 0.056,
+      "predicted_r_flux_nmg": 8.941,
+      "predicted_to_observed_flux_ratio": 1.006,
+      "psf_fwhm_arcsec": 1.25
+    },
+    {
+      "beats_paired_rival": true,
+      "dilate_factor": 1.0,
+      "feature": "concealed_r_band_flux_and_centroid",
+      "mask_radius_arcsec": 10.82,
+      "n_core_pixels": 381,
+      "observed_r_flux_nmg": 17.043,
+      "position_miss_arcsec": 0.056,
+      "predicted_r_flux_nmg": 16.48,
+      "predicted_to_observed_flux_ratio": 0.967,
+      "psf_fwhm_arcsec": 1.25,
+      "wing_delta_oos_chi2_vs_M4": 581.706,
+      "wing_oos_snr_gr": 25.824
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 17,
+    "max_abs_prediction_delta": 0.0,
+    "sentinel_value": 1000000000.0,
+    "tolerance": 1e-09
+  },
+  "model_family": "continuous_5model_2d_sersic_vs_dark_compact_tidal_cirrus_lsdr10_ps1",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_oos_chi2_vs_M4_min": 1100.632,
+      "dpos_gr_arcsec": 0.113,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.733,
+      "mu_e_g0": 25.192,
+      "name": "tight_mask",
+      "oos_snr_min": 35.386,
+      "r_eff_mean_arcsec": 11.238,
+      "winning_model": "M1_UDG"
+    },
+    {
+      "bound_hit": false,
+      "delta_oos_chi2_vs_M4_min": 2854.546,
+      "dpos_gr_arcsec": 0.068,
+      "hypothesis_wins": true,
+      "mu0_g0": 23.729,
+      "mu_e_g0": 24.886,
+      "name": "wide_mask",
+      "oos_snr_min": 57.03,
+      "r_eff_mean_arcsec": 9.998,
+      "winning_model": "M1_UDG"
+    },
+    {
+      "bound_hit": false,
+      "delta_oos_chi2_vs_M4_min": 3148.858,
+      "dpos_gr_arcsec": 0.059,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.229,
+      "mu_e_g0": 25.017,
+      "name": "inner_sky_annulus",
+      "oos_snr_min": 60.444,
+      "r_eff_mean_arcsec": 10.712,
+      "winning_model": "M1_UDG"
+    },
+    {
+      "bound_hit": false,
+      "delta_oos_chi2_vs_M4_min": 2064.155,
+      "dpos_gr_arcsec": 0.072,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.224,
+      "mu_e_g0": 25.015,
+      "name": "outer_sky_annulus",
+      "oos_snr_min": 48.914,
+      "r_eff_mean_arcsec": 10.663,
+      "winning_model": "M1_UDG"
+    },
+    {
+      "bound_hit": false,
+      "delta_oos_chi2_vs_M4_min": 1849.425,
+      "dpos_gr_arcsec": 0.059,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.227,
+      "mu_e_g0": 25.018,
+      "name": "tight_bounds",
+      "oos_snr_min": 47.635,
+      "r_eff_mean_arcsec": 10.725,
+      "winning_model": "M1_UDG"
+    },
+    {
+      "bound_hit": false,
+      "delta_oos_chi2_vs_M4_min": 2081.415,
+      "dpos_gr_arcsec": 0.053,
+      "hypothesis_wins": true,
+      "mu0_g0": 24.206,
+      "mu_e_g0": 25.008,
+      "name": "broad_psf_wide_bounds",
+      "oos_snr_min": 48.064,
+      "r_eff_mean_arcsec": 10.699,
+      "winning_model": "M1_UDG"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 0,
+    "negative_name": "southern_blank_cirrus_starhalo_compactdwarf_n12",
+    "negative_total": 12,
+    "positive_name": "southern_smudges_udgs_n12",
+    "positive_total": 12,
+    "positive_wins": 11,
+    "rank_fraction": 1.0
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797706716.885576
+}

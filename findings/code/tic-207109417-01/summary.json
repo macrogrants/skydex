@@ -1,0 +1,3949 @@
+{
+ "id": "tic-207109417-01",
+ "generated": "2026-12-19",
+ "note": "values: every input with its source ('ours:' = the factory's result files after the S1-S3 re-run, 'review:' = the independent S4 review's output files, 's5:' = S5 lookups, 'state:' = factory state); derived values carry the operation that verify.py re-implements. texts: every number written in each text, with the value key and format that reproduce it.",
+ "values": {
+  "P_d": {
+   "value": [
+    0.29170714802377423,
+    0.29170720513352627,
+    0.29170726414569953
+   ],
+   "source": "ours:fit_rho.json#P_d"
+  },
+  "T0_d": {
+   "value": [
+    3186.882162490502,
+    3186.882365124754,
+    3186.882560637517
+   ],
+   "source": "ours:fit_rho.json#T0_btjd"
+  },
+  "T14_q": {
+   "value": [
+    0.5426027758390122,
+    0.5547206049452706,
+    0.5668199031740022
+   ],
+   "source": "ours:fit_rho.json#T14_h"
+  },
+  "b_q": {
+   "value": [
+    0.8435262167837183,
+    0.8648978451602825,
+    0.8818681114801749
+   ],
+   "source": "ours:fit_rho.json#b"
+  },
+  "Rp_q": {
+   "value": [
+    1.6329445244368772,
+    1.7114270215768719,
+    1.799431224706348
+   ],
+   "source": "ours:fit_rho.json#Rp_re"
+  },
+  "Rp95": {
+   "value": [
+    1.5629082011244313,
+    1.8811966578627515
+   ],
+   "source": "ours:fit_rho.json#Rp_re_95"
+  },
+  "best_min": {
+   "value": -414.866965367966,
+   "source": "ours:fit_rho.json#best_model_min_ppm"
+  },
+  "ntau": {
+   "value": 62.49770504084468,
+   "source": "ours:fit_rho.json#n_tau"
+  },
+  "P": {
+   "value": 0.29170720513352627,
+   "derive": [
+    "idx1",
+    "P_d"
+   ]
+  },
+  "P_err": {
+   "value": 5.8060962648820436e-08,
+   "derive": [
+    "halfwidth",
+    "P_d"
+   ]
+  },
+  "T0": {
+   "value": 3186.882365124754,
+   "derive": [
+    "idx1",
+    "T0_d"
+   ]
+  },
+  "T0_err": {
+   "value": 0.00019907350747416785,
+   "derive": [
+    "halfwidth",
+    "T0_d"
+   ]
+  },
+  "T0_bjd": {
+   "value": 2460186.8823651248,
+   "derive": [
+    "add",
+    "T0",
+    [
+     "lit",
+     2457000.0
+    ]
+   ]
+  },
+  "P_h": {
+   "value": 7.00097292320463,
+   "derive": [
+    "mul",
+    "P",
+    [
+     "lit",
+     24.0
+    ]
+   ]
+  },
+  "T14": {
+   "value": 0.5547206049452706,
+   "derive": [
+    "idx1",
+    "T14_q"
+   ]
+  },
+  "b_ours": {
+   "value": 0.8648978451602825,
+   "derive": [
+    "idx1",
+    "b_q"
+   ]
+  },
+  "Rp_ours": {
+   "value": 1.7114270215768719,
+   "derive": [
+    "idx1",
+    "Rp_q"
+   ]
+  },
+  "Rp_ours_hi": {
+   "value": 1.799431224706348,
+   "derive": [
+    "idx2",
+    "Rp_q"
+   ]
+  },
+  "Rp_ours_lo": {
+   "value": 1.6329445244368772,
+   "derive": [
+    "idx0",
+    "Rp_q"
+   ]
+  },
+  "Rp_ours_up": {
+   "value": 0.0880042031294761,
+   "derive": [
+    "sub",
+    "Rp_ours_hi",
+    "Rp_ours"
+   ]
+  },
+  "Rp_ours_dn": {
+   "value": 0.07848249713999467,
+   "derive": [
+    "sub",
+    "Rp_ours",
+    "Rp_ours_lo"
+   ]
+  },
+  "dep_fit_ours": {
+   "value": 414.866965367966,
+   "derive": [
+    "abs",
+    "best_min"
+   ]
+  },
+  "zcal_ours": {
+   "value": 20.138216295480852,
+   "source": "ours:s2.json#nullsnr_fit/z_cal"
+  },
+  "nnull_ours": {
+   "value": 300,
+   "source": "ours:s2.json#nullsnr_fit/n_null"
+  },
+  "joint_ours": {
+   "value": 416.1952155724318,
+   "source": "ours:s2.json#joint_depth_ppm"
+  },
+  "n_win": {
+   "value": 451,
+   "source": "ours:s2.json#nullsnr_fit/n_windows"
+  },
+  "ffi_p_s1": {
+   "value": 0.004975124378109453,
+   "source": "ours:s1.json#ffi/p_null"
+  },
+  "ffi_d_s1": {
+   "value": 371.95047447639973,
+   "source": "ours:s1.json#ffi/depth_ffi_ppm"
+  },
+  "ffi_e_s1": {
+   "value": 25.814047410627182,
+   "source": "ours:s1.json#ffi/err_ffi_ppm"
+  },
+  "dist": {
+   "value": 64.95275406285262,
+   "source": "ours:star.json#adopted/dist_pc/value"
+  },
+  "Teff": {
+   "value": 4712.4434,
+   "source": "ours:star.json#adopted/Teff_K/value"
+  },
+  "R_star": {
+   "value": 0.72715425,
+   "source": "ours:star.json#adopted/R_sun/value"
+  },
+  "M_star": {
+   "value": 0.7876611,
+   "source": "ours:star.json#adopted/M_sun/value"
+  },
+  "R_star_e": {
+   "value": 0.02908617,
+   "source": "ours:star.json#adopted/R_sun/err"
+  },
+  "M_star_e": {
+   "value": 0.055136277000000004,
+   "source": "ours:star.json#adopted/M_sun/err"
+  },
+  "fpp_ours": {
+   "value": 0.14502992291339098,
+   "source": "ours:s3.json#numbers/fpp"
+  },
+  "fppeb_ours": {
+   "value": 1.1306056897475436e-05,
+   "source": "ours:s3.json#numbers/fpp_eb"
+  },
+  "ruwe": {
+   "value": 0.97516435,
+   "source": "ours:s3.json#numbers/ruwe"
+  },
+  "infl": {
+   "value": 1.410240610902003,
+   "source": "review:scripts/s19_timing.json#quadratic/error_scale"
+  },
+  "P_err_i": {
+   "value": 8.187992743543091e-08,
+   "derive": [
+    "mul",
+    "P_err",
+    "infl"
+   ]
+  },
+  "T0_err_i": {
+   "value": 0.0002807415447947749,
+   "derive": [
+    "mul",
+    "T0_err",
+    "infl"
+   ]
+  },
+  "rev_P": {
+   "value": 0.29170721216371753,
+   "source": "review:scripts/s13_future.json#ephemeris/P"
+  },
+  "rev_T0": {
+   "value": 2786.3682956663915,
+   "source": "review:scripts/s13_future.json#ephemeris/T0"
+  },
+  "rev_P_err": {
+   "value": 6.883823595032961e-08,
+   "source": "review:scripts/s13_future.json#ephemeris/sigma_P"
+  },
+  "rev_T0_err": {
+   "value": 0.00022344962678772564,
+   "source": "review:scripts/s13_future.json#ephemeris/sigma_T0_d"
+  },
+  "dPdt": {
+   "value": 4.4238398668413375,
+   "source": "review:scripts/s19_timing.json#dP_dt_ms_per_yr"
+  },
+  "dPdt_e": {
+   "value": 6.6337925356210725,
+   "source": "review:scripts/s19_timing.json#dP_dt_err_ms_per_yr"
+  },
+  "n_chunks": {
+   "value": 21,
+   "source": "review:scripts/s19_timing.json#n_chunks"
+  },
+  "span_yr": {
+   "value": 7.1032003969448425,
+   "source": "review:scripts/s19_timing.json#span_yr"
+  },
+  "oc96": {
+   "value": 2.233245200835117,
+   "source": "review:scripts/s19_timing.json#per_sector/96/mean_oc_min"
+  },
+  "oc96_e": {
+   "value": 0.8600571305246436,
+   "source": "review:scripts/s19_timing.json#per_sector/96/err_min"
+  },
+  "T14_rev_q": {
+   "value": [
+    0.5447463423217035,
+    0.5617803340385594,
+    0.5808434760377111
+   ],
+   "source": "review:scripts/s06_fit.json#models/M1a_rho_prior/T14_h"
+  },
+  "T14_rev": {
+   "value": 0.5617803340385594,
+   "derive": [
+    "idx1",
+    "T14_rev_q"
+   ]
+  },
+  "T14_half": {
+   "value": 0.2808901670192797,
+   "derive": [
+    "div",
+    "T14_rev",
+    [
+     "lit",
+     2.0
+    ]
+   ]
+  },
+  "b_rev_q": {
+   "value": [
+    0.8534362973904784,
+    0.8737426109047475,
+    0.8912327847717334
+   ],
+   "source": "review:scripts/s06_fit.json#models/M1a_rho_prior/b"
+  },
+  "b_rev": {
+   "value": 0.8737426109047475,
+   "derive": [
+    "idx1",
+    "b_rev_q"
+   ]
+  },
+  "t23t14_q": {
+   "value": [
+    0.7980545775510349,
+    0.8241753975654575,
+    0.8472826227372966
+   ],
+   "source": "review:scripts/s06_fit.json#models/M1a_rho_prior/T23_over_T14"
+  },
+  "t23t14": {
+   "value": 0.8241753975654575,
+   "derive": [
+    "idx1",
+    "t23t14_q"
+   ]
+  },
+  "dep_mid_q": {
+   "value": [
+    392.9186534952972,
+    410.14503957526927,
+    427.82909940253245,
+    445.93805131831755,
+    463.442134553238
+   ],
+   "source": "review:scripts/s17_derived.json#depth_mid_transit_ppm/q2p5_16_50_84_97p5"
+  },
+  "dep_mid": {
+   "value": 427.82909940253245,
+   "derive": [
+    "idx2",
+    "dep_mid_q"
+   ]
+  },
+  "dep_mid_e": {
+   "value": 18.128587744559894,
+   "source": "review:scripts/s17_derived.json#depth_mid_transit_ppm/sd"
+  },
+  "dep_box_q": {
+   "value": [
+    327.7861673157467,
+    342.09429749432195,
+    355.7530387676344
+   ],
+   "source": "review:scripts/s17_derived.json#depth_mid_transit_ppm/mean_over_T14_q16_50_84"
+  },
+  "dep_box": {
+   "value": 342.09429749432195,
+   "derive": [
+    "idx1",
+    "dep_box_q"
+   ]
+  },
+  "Rp": {
+   "value": 1.7630867995376822,
+   "source": "review:scripts/s17_derived.json#radius/Gaia DR4 FLAME/Rp_re"
+  },
+  "Rp_up": {
+   "value": 0.09553535788362973,
+   "source": "review:scripts/s17_derived.json#radius/Gaia DR4 FLAME/plus"
+  },
+  "Rp_dn": {
+   "value": 0.09196911187971446,
+   "source": "review:scripts/s17_derived.json#radius/Gaia DR4 FLAME/minus"
+  },
+  "Rp95_rev": {
+   "value": [
+    1.5832458860598506,
+    1.9698886161127442
+   ],
+   "source": "review:scripts/s17_derived.json#radius/Gaia DR4 FLAME/Rp_95"
+  },
+  "Rp95_lo": {
+   "value": 1.5832458860598506,
+   "derive": [
+    "idx0",
+    "Rp95_rev"
+   ]
+  },
+  "Rp95_hi": {
+   "value": 1.9698886161127442,
+   "derive": [
+    "idx1",
+    "Rp95_rev"
+   ]
+  },
+  "aR_kep": {
+   "value": 2.351870189365449,
+   "source": "review:scripts/s17_derived.json#orbit/Gaia DR4 FLAME/a_over_Rstar"
+  },
+  "a_au": {
+   "value": 0.00795141213860022,
+   "source": "review:scripts/s17_derived.json#orbit/Gaia DR4 FLAME/a_au"
+  },
+  "teq": {
+   "value": 2172.619185431771,
+   "source": "review:scripts/s17_derived.json#orbit/Gaia DR4 FLAME/Teq_K"
+  },
+  "tday": {
+   "value": 2776.360093369567,
+   "source": "review:scripts/s17_derived.json#orbit/Gaia DR4 FLAME/Tday_no_redistribution_K"
+  },
+  "teq10": {
+   "value": 2170.0,
+   "derive": [
+    "roundto",
+    "teq",
+    [
+     "lit",
+     10.0
+    ]
+   ]
+  },
+  "tday10": {
+   "value": 2780.0,
+   "derive": [
+    "roundto",
+    "tday",
+    [
+     "lit",
+     10.0
+    ]
+   ]
+  },
+  "tcen": {
+   "value": 1.0020014558930246,
+   "source": "review:scripts/s17_derived.json#orbit/Gaia DR4 FLAME/central_transit_h"
+  },
+  "pb": {
+   "value": 0.16287384593747845,
+   "source": "review:scripts/s17_derived.json#orbit/Gaia DR4 FLAME/prob_b_at_least_this_given_transit"
+  },
+  "pb_pct": {
+   "value": 16.287384593747845,
+   "derive": [
+    "pct",
+    "pb"
+   ]
+  },
+  "pb_tic": {
+   "value": 0.14804353301672823,
+   "source": "review:scripts/s17_derived.json#orbit/TIC-8.2/prob_b_at_least_this_given_transit"
+  },
+  "pb_tic_pct": {
+   "value": 14.804353301672823,
+   "derive": [
+    "pct",
+    "pb_tic"
+   ]
+  },
+  "ptr": {
+   "value": 0.4251935351371612,
+   "source": "review:scripts/s17_derived.json#orbit/Gaia DR4 FLAME/transit_probability"
+  },
+  "ptr_pct": {
+   "value": 42.51935351371612,
+   "derive": [
+    "pct",
+    "ptr"
+   ]
+  },
+  "rho_cen": {
+   "value": 15.3016062602772,
+   "source": "review:scripts/s17_derived.json#density_for_central_transit/T14=0.562 h/rho_gcc"
+  },
+  "roche_rho": {
+   "value": 3.239099382700606,
+   "source": "review:scripts/s17_derived.json#roche/min_density_gcc"
+  },
+  "roche_m": {
+   "value": 3.2198599361196263,
+   "source": "review:scripts/s17_derived.json#roche/min_mass_1.76 Re on the target"
+  },
+  "K_per_me": {
+   "value": 1.1299195401316087,
+   "source": "review:scripts/s17_derived.json#rv/Mstar=0.788/m_s_per_earth_mass"
+  },
+  "K_min": {
+   "value": 3.638182658308479,
+   "derive": [
+    "mul",
+    "K_per_me",
+    "roche_m"
+   ]
+  },
+  "K_8": {
+   "value": 9.15234827506603,
+   "source": "review:scripts/s17_derived.json#rv/Mstar=0.788/K_8Me_rocky_1p76Re"
+  },
+  "m_rocky": {
+   "value": 8.15103329553855,
+   "source": "review:scripts/s17_derived.json#rocky_mass_for_radius/mass_me_zeng_R_pow_3p7"
+  },
+  "occ_th": {
+   "value": 6.6556162927617315,
+   "source": "review:scripts/s17_derived.json#occultation/thermal at Teq (zero albedo, full redistribution)/depth_ppm"
+  },
+  "occ_day": {
+   "value": 35.762743338346425,
+   "source": "review:scripts/s17_derived.json#occultation/thermal at day side, no redistribution/depth_ppm"
+  },
+  "occ_ref": {
+   "value": 26.751265363023666,
+   "source": "review:scripts/s17_derived.json#occultation/reflected_Ag_0p3_ppm"
+  },
+  "occ": {
+   "value": 18.682727569455,
+   "source": "review:scripts/s11_transits.json#secondary/depth_at_0p5_ppm"
+  },
+  "occ_e": {
+   "value": 13.263712918440822,
+   "source": "review:scripts/s11_transits.json#secondary/err_ppm"
+  },
+  "occ_ul": {
+   "value": 58.47386632477746,
+   "source": "review:scripts/s11_transits.json#secondary/upper_3sigma_ppm"
+  },
+  "ell_ul": {
+   "value": 28.195113681806866,
+   "source": "review:scripts/s11_transits.json#phase_curve/A_ell_3sigma_upper_ppm"
+  },
+  "ell_m": {
+   "value": 0.21878108060385756,
+   "source": "review:scripts/s11_transits.json#phase_curve/companion_mass_upper_mjup"
+  },
+  "oe": {
+   "value": 0.002602746066270523,
+   "source": "review:scripts/s11_transits.json#odd_even/amp_odd_minus_even"
+  },
+  "oe_e": {
+   "value": 0.08126262129522807,
+   "source": "review:scripts/s11_transits.json#odd_even/err"
+  },
+  "mod_mid": {
+   "value": 430.62660625770025,
+   "source": "review:scripts/s11_transits.json#by_sector/model_depth_mid_ppm"
+  },
+  "oe_ppm": {
+   "value": 1.1208117054686546,
+   "derive": [
+    "mul",
+    "oe",
+    "mod_mid"
+   ]
+  },
+  "oe_e_ppm": {
+   "value": 34.99384682396879,
+   "derive": [
+    "mul",
+    "oe_e",
+    "mod_mid"
+   ]
+  },
+  "amp3": {
+   "value": 1.1123377786058046,
+   "source": "review:scripts/s11_transits.json#by_sector/amp/3"
+  },
+  "ampe3": {
+   "value": 0.1944867784353091,
+   "source": "review:scripts/s11_transits.json#by_sector/err/3"
+  },
+  "amp29": {
+   "value": 0.9589560846663291,
+   "source": "review:scripts/s11_transits.json#by_sector/amp/29"
+  },
+  "ampe29": {
+   "value": 0.11486804417732989,
+   "source": "review:scripts/s11_transits.json#by_sector/err/29"
+  },
+  "amp30": {
+   "value": 1.0785078409857312,
+   "source": "review:scripts/s11_transits.json#by_sector/amp/30"
+  },
+  "ampe30": {
+   "value": 0.14529500664333467,
+   "source": "review:scripts/s11_transits.json#by_sector/err/30"
+  },
+  "amp69": {
+   "value": 1.163948663969442,
+   "source": "review:scripts/s11_transits.json#by_sector/amp/69"
+  },
+  "ampe69": {
+   "value": 0.10606184125825205,
+   "source": "review:scripts/s11_transits.json#by_sector/err/69"
+  },
+  "amp96": {
+   "value": 0.9150269539221777,
+   "source": "review:scripts/s11_transits.json#by_sector/amp/96"
+  },
+  "ampe96": {
+   "value": 0.0977506724233179,
+   "source": "review:scripts/s11_transits.json#by_sector/err/96"
+  },
+  "amp97": {
+   "value": 1.0008696621435251,
+   "source": "review:scripts/s11_transits.json#by_sector/amp/97"
+  },
+  "ampe97": {
+   "value": 0.06378300125466227,
+   "source": "review:scripts/s11_transits.json#by_sector/err/97"
+  },
+  "amp_mean": {
+   "value": 1.0160852524279096,
+   "source": "review:scripts/s11_transits.json#by_sector/mean"
+  },
+  "amp_mean_e": {
+   "value": 0.04120600309754259,
+   "source": "review:scripts/s11_transits.json#by_sector/err_mean"
+  },
+  "snr6": {
+   "value": 24.658670486012415,
+   "derive": [
+    "div",
+    "amp_mean",
+    "amp_mean_e"
+   ]
+  },
+  "amp_chi2": {
+   "value": 3.746173344871146,
+   "source": "review:scripts/s11_transits.json#by_sector/chi2"
+  },
+  "amp_dof": {
+   "value": 5,
+   "source": "review:scripts/s11_transits.json#by_sector/dof"
+  },
+  "amp_p": {
+   "value": 0.5865079262792349,
+   "source": "review:scripts/s11_transits.json#by_sector/p"
+  },
+  "n_tr_all": {
+   "value": 471,
+   "source": "review:scripts/s11_transits.json#totals/n_transits"
+  },
+  "n_tr_pos": {
+   "value": 414,
+   "source": "review:scripts/s11_transits.json#totals/n_positive"
+  },
+  "pr0": {
+   "value": 0.35910224438902744,
+   "source": "review:scripts/s11_transits.json#per_reduction/SPOC 2-min PDCSAP S3/p_chi2"
+  },
+  "pr1": {
+   "value": 0.14463840399002495,
+   "source": "review:scripts/s11_transits.json#per_reduction/SPOC 2-min SAP S3/p_chi2"
+  },
+  "pr2": {
+   "value": 0.48877805486284287,
+   "source": "review:scripts/s11_transits.json#per_reduction/SPOC 2-min PDCSAP S30/p_chi2"
+  },
+  "pr3": {
+   "value": 0.9750623441396509,
+   "source": "review:scripts/s11_transits.json#per_reduction/SPOC 2-min SAP S30/p_chi2"
+  },
+  "pr4": {
+   "value": 0.5561097256857855,
+   "source": "review:scripts/s11_transits.json#per_reduction/TESS-SPOC PDCSAP S3/p_chi2"
+  },
+  "pr5": {
+   "value": 0.5685785536159601,
+   "source": "review:scripts/s11_transits.json#per_reduction/TESS-SPOC SAP S3/p_chi2"
+  },
+  "pr6": {
+   "value": 0.23690773067331672,
+   "source": "review:scripts/s11_transits.json#per_reduction/TESS-SPOC PDCSAP S29/p_chi2"
+  },
+  "pr7": {
+   "value": 0.20199501246882792,
+   "source": "review:scripts/s11_transits.json#per_reduction/TESS-SPOC SAP S29/p_chi2"
+  },
+  "pr8": {
+   "value": 0.8678304239401496,
+   "source": "review:scripts/s11_transits.json#per_reduction/TESS-SPOC PDCSAP S30/p_chi2"
+  },
+  "pr9": {
+   "value": 0.8628428927680798,
+   "source": "review:scripts/s11_transits.json#per_reduction/TESS-SPOC SAP S30/p_chi2"
+  },
+  "pr10": {
+   "value": 0.7805486284289277,
+   "source": "review:scripts/s11_transits.json#per_reduction/TESS-SPOC PDCSAP S69/p_chi2"
+  },
+  "pr11": {
+   "value": 0.8478802992518704,
+   "source": "review:scripts/s11_transits.json#per_reduction/TESS-SPOC SAP S69/p_chi2"
+  },
+  "pr12": {
+   "value": 0.5211970074812967,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP detrended S3/p_chi2"
+  },
+  "pr13": {
+   "value": 0.39650872817955113,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP SAP S3/p_chi2"
+  },
+  "pr14": {
+   "value": 0.9226932668329177,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap S3/p_chi2"
+  },
+  "pr15": {
+   "value": 0.8902743142144638,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap5 S3/p_chi2"
+  },
+  "pr16": {
+   "value": 0.16209476309226933,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP detrended S29/p_chi2"
+  },
+  "pr17": {
+   "value": 0.18453865336658354,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP SAP S29/p_chi2"
+  },
+  "pr18": {
+   "value": 0.022443890274314215,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap S29/p_chi2"
+  },
+  "pr19": {
+   "value": 0.09226932668329177,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap5 S29/p_chi2"
+  },
+  "pr20": {
+   "value": 0.6882793017456359,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP detrended S30/p_chi2"
+  },
+  "pr21": {
+   "value": 0.6583541147132169,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP SAP S30/p_chi2"
+  },
+  "pr22": {
+   "value": 0.371571072319202,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap S30/p_chi2"
+  },
+  "pr23": {
+   "value": 0.830423940149626,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap5 S30/p_chi2"
+  },
+  "pr24": {
+   "value": 0.9850374064837906,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP detrended S69/p_chi2"
+  },
+  "pr25": {
+   "value": 0.970074812967581,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP SAP S69/p_chi2"
+  },
+  "pr26": {
+   "value": 0.4912718204488778,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap S69/p_chi2"
+  },
+  "pr27": {
+   "value": 0.827930174563591,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap5 S69/p_chi2"
+  },
+  "pr28": {
+   "value": 0.428927680798005,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP detrended S96/p_chi2"
+  },
+  "pr29": {
+   "value": 0.44389027431421446,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP SAP S96/p_chi2"
+  },
+  "pr30": {
+   "value": 0.571072319201995,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap S96/p_chi2"
+  },
+  "pr31": {
+   "value": 0.32917705735660846,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap5 S96/p_chi2"
+  },
+  "pr32": {
+   "value": 0.9301745635910225,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP detrended S97/p_chi2"
+  },
+  "pr33": {
+   "value": 0.9925187032418953,
+   "source": "review:scripts/s11_transits.json#per_reduction/QLP SAP S97/p_chi2"
+  },
+  "pr34": {
+   "value": 0.9027431421446384,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap S97/p_chi2"
+  },
+  "pr35": {
+   "value": 0.9800498753117207,
+   "source": "review:scripts/s11_transits.json#per_reduction/own TESScut ap5 S97/p_chi2"
+  },
+  "n_sets": {
+   "value": 36,
+   "derive": [
+    "count",
+    "pr0",
+    "pr1",
+    "pr2",
+    "pr3",
+    "pr4",
+    "pr5",
+    "pr6",
+    "pr7",
+    "pr8",
+    "pr9",
+    "pr10",
+    "pr11",
+    "pr12",
+    "pr13",
+    "pr14",
+    "pr15",
+    "pr16",
+    "pr17",
+    "pr18",
+    "pr19",
+    "pr20",
+    "pr21",
+    "pr22",
+    "pr23",
+    "pr24",
+    "pr25",
+    "pr26",
+    "pr27",
+    "pr28",
+    "pr29",
+    "pr30",
+    "pr31",
+    "pr32",
+    "pr33",
+    "pr34",
+    "pr35"
+   ]
+  },
+  "n_sets_ok": {
+   "value": 35,
+   "derive": [
+    "count_ge",
+    [
+     "lit",
+     0.05
+    ],
+    "pr0",
+    "pr1",
+    "pr2",
+    "pr3",
+    "pr4",
+    "pr5",
+    "pr6",
+    "pr7",
+    "pr8",
+    "pr9",
+    "pr10",
+    "pr11",
+    "pr12",
+    "pr13",
+    "pr14",
+    "pr15",
+    "pr16",
+    "pr17",
+    "pr18",
+    "pr19",
+    "pr20",
+    "pr21",
+    "pr22",
+    "pr23",
+    "pr24",
+    "pr25",
+    "pr26",
+    "pr27",
+    "pr28",
+    "pr29",
+    "pr30",
+    "pr31",
+    "pr32",
+    "pr33",
+    "pr34",
+    "pr35"
+   ]
+  },
+  "rec_d": {
+   "value": 367.1851885294513,
+   "source": "review:scripts/s02_recovery.json#combined/primary/depth_ppm"
+  },
+  "rec_e": {
+   "value": 15.207626305226395,
+   "source": "review:scripts/s02_recovery.json#combined/primary/err_cal_ppm"
+  },
+  "rec_z": {
+   "value": 24.292586622290006,
+   "source": "review:scripts/s02_recovery.json#combined/primary/z_cal"
+  },
+  "rec_nn": {
+   "value": 2400,
+   "source": "review:scripts/s02_recovery.json#combined/primary/n_null"
+  },
+  "rec_nge": {
+   "value": 0,
+   "source": "review:scripts/s02_recovery.json#combined/primary/n_null_ge"
+  },
+  "rec_nmax": {
+   "value": 3.6467842934409633,
+   "source": "review:scripts/s02_recovery.json#combined/primary/null_max"
+  },
+  "rec_ntr": {
+   "value": 339,
+   "source": "review:scripts/s02_recovery.json#combined/primary/n_transits"
+  },
+  "rec_p": {
+   "value": 0.0005,
+   "derive": [
+    "p_upper",
+    "rec_nn"
+   ]
+  },
+  "rec_z29": {
+   "value": 21.88918369382931,
+   "source": "review:scripts/s02_recovery.json#combined/without_S29/z_cal"
+  },
+  "rd29": {
+   "value": 338.8274481568447,
+   "source": "review:scripts/s02_recovery.json#combined/seasons/2020 (S29)/depth_ppm"
+  },
+  "re29": {
+   "value": 39.03541606244008,
+   "source": "review:scripts/s02_recovery.json#combined/seasons/2020 (S29)/err_cal_ppm"
+  },
+  "rd69": {
+   "value": 426.468948595695,
+   "source": "review:scripts/s02_recovery.json#combined/seasons/2023 (S69)/depth_ppm"
+  },
+  "re69": {
+   "value": 35.94006744268775,
+   "source": "review:scripts/s02_recovery.json#combined/seasons/2023 (S69)/err_cal_ppm"
+  },
+  "rd96": {
+   "value": 341.64866720475885,
+   "source": "review:scripts/s02_recovery.json#combined/seasons/2025 (S96)/depth_ppm"
+  },
+  "re96": {
+   "value": 34.91295930345752,
+   "source": "review:scripts/s02_recovery.json#combined/seasons/2025 (S96)/err_cal_ppm"
+  },
+  "rd97": {
+   "value": 365.94140566697246,
+   "source": "review:scripts/s02_recovery.json#combined/seasons/2025 (S97)/depth_ppm"
+  },
+  "re97": {
+   "value": 24.082116841202915,
+   "source": "review:scripts/s02_recovery.json#combined/seasons/2025 (S97)/err_cal_ppm"
+  },
+  "edge29": {
+   "value": 2.6275343825207074,
+   "source": "review:scripts/s13_future.json#tess_point/sectors_on_silicon/1/px_from_edge"
+  },
+  "ts_mes": {
+   "value": 10.256277,
+   "source": "review:scripts/s05_dv.json#hlsp_tess-spoc_tess_phot_0000000207109417-s0069-s0069_tess_v1_dvr.xml/planets/0/tce/maxMultipleEventSigma"
+  },
+  "ts_P": {
+   "value": 0.29164958,
+   "source": "review:scripts/s05_dv.json#hlsp_tess-spoc_tess_phot_0000000207109417-s0069-s0069_tess_v1_dvr.xml/planets/0/tce/orbitalPeriodInDays"
+  },
+  "ts_d": {
+   "value": 499.91989981834627,
+   "source": "review:scripts/s05_dv.json#hlsp_tess-spoc_tess_phot_0000000207109417-s0069-s0069_tess_v1_dvr.xml/planets/0/allTransitsFit/transitDepthPpm/value"
+  },
+  "ts_de": {
+   "value": 45.411194,
+   "source": "review:scripts/s05_dv.json#hlsp_tess-spoc_tess_phot_0000000207109417-s0069-s0069_tess_v1_dvr.xml/planets/0/allTransitsFit/transitDepthPpm/unc"
+  },
+  "dv_d": {
+   "value": 551.2785267676583,
+   "source": "review:scripts/s05_dv.json#tess2018206190142-s0001-s0036-0000000207109417-00471_dvr.xml/planets/0/allTransitsFit/transitDepthPpm/value"
+  },
+  "dv_de": {
+   "value": 42.2345,
+   "source": "review:scripts/s05_dv.json#tess2018206190142-s0001-s0036-0000000207109417-00471_dvr.xml/planets/0/allTransitsFit/transitDepthPpm/unc"
+  },
+  "dv_b": {
+   "value": 0.10000000149304615,
+   "source": "review:scripts/s05_dv.json#tess2018206190142-s0001-s0036-0000000207109417-00471_dvr.xml/planets/0/allTransitsFit/minImpactParameter/value"
+  },
+  "dv_be": {
+   "value": 25.923489,
+   "source": "review:scripts/s05_dv.json#tess2018206190142-s0001-s0036-0000000207109417-00471_dvr.xml/planets/0/allTransitsFit/minImpactParameter/unc"
+  },
+  "dv_aR": {
+   "value": 4.706914259173274,
+   "source": "review:scripts/s05_dv.json#tess2018206190142-s0001-s0036-0000000207109417-00471_dvr.xml/planets/0/allTransitsFit/ratioSemiMajorAxisToStarRadius/value"
+  },
+  "dv_rho": {
+   "value": 16.46528812019791,
+   "derive": [
+    "rho_solar_from_aR",
+    "dv_aR",
+    "P"
+   ]
+  },
+  "dv_mes": {
+   "value": 12.962814,
+   "source": "review:scripts/s05_dv.json#tess2018206190142-s0001-s0036-0000000207109417-00471_dvr.xml/planets/0/tce/maxMultipleEventSigma"
+  },
+  "dv30_off": {
+   "value": 9.438463,
+   "source": "review:scripts/s05_dv.json#tess2020267090513-s0030-s0030-0000000207109417-00394_dvr.xml/planets/0/centroid_multi_sector/tic/meanSkyOffset/0"
+  },
+  "dv30_offe": {
+   "value": 2.633211,
+   "source": "review:scripts/s05_dv.json#tess2020267090513-s0030-s0030-0000000207109417-00394_dvr.xml/planets/0/centroid_multi_sector/tic/meanSkyOffset/1"
+  },
+  "dv30_sig": {
+   "value": 3.5843929711671416,
+   "derive": [
+    "div",
+    "dv30_off",
+    "dv30_offe"
+   ]
+  },
+  "ghost_core": {
+   "value": 4.0848074,
+   "source": "review:scripts/s05_dv.json#tess2020267090513-s0030-s0030-0000000207109417-00394_dvr.xml/planets/0/ghost/coreApertureCorrelationStatistic/value"
+  },
+  "ghost_halo": {
+   "value": 4.582504,
+   "source": "review:scripts/s05_dv.json#tess2020267090513-s0030-s0030-0000000207109417-00394_dvr.xml/planets/0/ghost/haloApertureCorrelationStatistic/value"
+  },
+  "px_off": {
+   "value": 0.6981336255601057,
+   "source": "review:scripts/s04_pixel.json#combined/all/total"
+  },
+  "px_997": {
+   "value": 5.729735196190965,
+   "source": "review:scripts/s04_pixel.json#combined/all/r997_about_target"
+  },
+  "px_68": {
+   "value": 2.4172933567948376,
+   "source": "review:scripts/s04_pixel.json#combined/all/r68_about_target"
+  },
+  "px_997_2min": {
+   "value": 13.047296845276302,
+   "source": "review:scripts/s04_pixel.json#combined/two_min_only/r997_about_target"
+  },
+  "pix_997_ours": {
+   "value": 13.0,
+   "source": "ours:s3.json#numbers/loc_997_arcsec"
+  },
+  "pix_off_ours": {
+   "value": 6.708203932499369,
+   "source": "ours:s3.json#numbers/offset_arcsec"
+  },
+  "nb_3_0": {
+   "value": 60.16072603808341,
+   "source": "review:scripts/s04_pixel.json#sectors/3/neighbours/0/dchi2_vs_target"
+  },
+  "nb_3_1": {
+   "value": 60.842059893848486,
+   "source": "review:scripts/s04_pixel.json#sectors/3/neighbours/1/dchi2_vs_target"
+  },
+  "nb_3_2": {
+   "value": 59.284967428241956,
+   "source": "review:scripts/s04_pixel.json#sectors/3/neighbours/2/dchi2_vs_target"
+  },
+  "nb_3_3": {
+   "value": 61.24487574747677,
+   "source": "review:scripts/s04_pixel.json#sectors/3/neighbours/3/dchi2_vs_target"
+  },
+  "nb_3_4": {
+   "value": 61.044004636427005,
+   "source": "review:scripts/s04_pixel.json#sectors/3/neighbours/4/dchi2_vs_target"
+  },
+  "nb_3_5": {
+   "value": 60.7774123161485,
+   "source": "review:scripts/s04_pixel.json#sectors/3/neighbours/5/dchi2_vs_target"
+  },
+  "nb_3_6": {
+   "value": 60.90320934005838,
+   "source": "review:scripts/s04_pixel.json#sectors/3/neighbours/6/dchi2_vs_target"
+  },
+  "nb_3_7": {
+   "value": 60.836240026907674,
+   "source": "review:scripts/s04_pixel.json#sectors/3/neighbours/7/dchi2_vs_target"
+  },
+  "nb_29_0": {
+   "value": 53.64302560628843,
+   "source": "review:scripts/s04_pixel.json#sectors/29/neighbours/0/dchi2_vs_target"
+  },
+  "nb_29_1": {
+   "value": 59.89224023113667,
+   "source": "review:scripts/s04_pixel.json#sectors/29/neighbours/1/dchi2_vs_target"
+  },
+  "nb_29_2": {
+   "value": 64.2464717772097,
+   "source": "review:scripts/s04_pixel.json#sectors/29/neighbours/2/dchi2_vs_target"
+  },
+  "nb_29_3": {
+   "value": 55.75219690370119,
+   "source": "review:scripts/s04_pixel.json#sectors/29/neighbours/3/dchi2_vs_target"
+  },
+  "nb_29_4": {
+   "value": 60.24486735393879,
+   "source": "review:scripts/s04_pixel.json#sectors/29/neighbours/4/dchi2_vs_target"
+  },
+  "nb_29_6": {
+   "value": 60.88237562246073,
+   "source": "review:scripts/s04_pixel.json#sectors/29/neighbours/6/dchi2_vs_target"
+  },
+  "nb_29_7": {
+   "value": 62.820229536977024,
+   "source": "review:scripts/s04_pixel.json#sectors/29/neighbours/7/dchi2_vs_target"
+  },
+  "nb_30_0": {
+   "value": 42.1673163690384,
+   "source": "review:scripts/s04_pixel.json#sectors/30/neighbours/0/dchi2_vs_target"
+  },
+  "nb_30_1": {
+   "value": 42.54060881603844,
+   "source": "review:scripts/s04_pixel.json#sectors/30/neighbours/1/dchi2_vs_target"
+  },
+  "nb_30_2": {
+   "value": 40.59982222933253,
+   "source": "review:scripts/s04_pixel.json#sectors/30/neighbours/2/dchi2_vs_target"
+  },
+  "nb_30_3": {
+   "value": 43.89206360079591,
+   "source": "review:scripts/s04_pixel.json#sectors/30/neighbours/3/dchi2_vs_target"
+  },
+  "nb_30_4": {
+   "value": 38.40007929744333,
+   "source": "review:scripts/s04_pixel.json#sectors/30/neighbours/4/dchi2_vs_target"
+  },
+  "nb_30_5": {
+   "value": 43.77264033368964,
+   "source": "review:scripts/s04_pixel.json#sectors/30/neighbours/5/dchi2_vs_target"
+  },
+  "nb_30_6": {
+   "value": 44.001624741145505,
+   "source": "review:scripts/s04_pixel.json#sectors/30/neighbours/6/dchi2_vs_target"
+  },
+  "nb_30_7": {
+   "value": 43.94581719841305,
+   "source": "review:scripts/s04_pixel.json#sectors/30/neighbours/7/dchi2_vs_target"
+  },
+  "nb_69_0": {
+   "value": 79.69365320788093,
+   "source": "review:scripts/s04_pixel.json#sectors/69/neighbours/0/dchi2_vs_target"
+  },
+  "nb_69_1": {
+   "value": 81.52641192423276,
+   "source": "review:scripts/s04_pixel.json#sectors/69/neighbours/1/dchi2_vs_target"
+  },
+  "nb_69_2": {
+   "value": 82.38547876457254,
+   "source": "review:scripts/s04_pixel.json#sectors/69/neighbours/2/dchi2_vs_target"
+  },
+  "nb_69_3": {
+   "value": 81.4489497988843,
+   "source": "review:scripts/s04_pixel.json#sectors/69/neighbours/3/dchi2_vs_target"
+  },
+  "nb_69_4": {
+   "value": 74.19339733664559,
+   "source": "review:scripts/s04_pixel.json#sectors/69/neighbours/4/dchi2_vs_target"
+  },
+  "nb_69_5": {
+   "value": 79.5699423509261,
+   "source": "review:scripts/s04_pixel.json#sectors/69/neighbours/5/dchi2_vs_target"
+  },
+  "nb_69_6": {
+   "value": 81.77447428693144,
+   "source": "review:scripts/s04_pixel.json#sectors/69/neighbours/6/dchi2_vs_target"
+  },
+  "nb_69_7": {
+   "value": 78.70953232431073,
+   "source": "review:scripts/s04_pixel.json#sectors/69/neighbours/7/dchi2_vs_target"
+  },
+  "nb_96_0": {
+   "value": 64.4125966595914,
+   "source": "review:scripts/s04_pixel.json#sectors/96/neighbours/0/dchi2_vs_target"
+  },
+  "nb_96_1": {
+   "value": 64.34690384942164,
+   "source": "review:scripts/s04_pixel.json#sectors/96/neighbours/1/dchi2_vs_target"
+  },
+  "nb_96_2": {
+   "value": 64.10278138727122,
+   "source": "review:scripts/s04_pixel.json#sectors/96/neighbours/2/dchi2_vs_target"
+  },
+  "nb_96_3": {
+   "value": 62.74299747641689,
+   "source": "review:scripts/s04_pixel.json#sectors/96/neighbours/3/dchi2_vs_target"
+  },
+  "nb_96_4": {
+   "value": 60.80447002520995,
+   "source": "review:scripts/s04_pixel.json#sectors/96/neighbours/4/dchi2_vs_target"
+  },
+  "nb_96_5": {
+   "value": 63.832382617385605,
+   "source": "review:scripts/s04_pixel.json#sectors/96/neighbours/5/dchi2_vs_target"
+  },
+  "nb_96_6": {
+   "value": 63.25426626625105,
+   "source": "review:scripts/s04_pixel.json#sectors/96/neighbours/6/dchi2_vs_target"
+  },
+  "nb_96_7": {
+   "value": 62.63100437503519,
+   "source": "review:scripts/s04_pixel.json#sectors/96/neighbours/7/dchi2_vs_target"
+  },
+  "nb_97_0": {
+   "value": 137.0216562066061,
+   "source": "review:scripts/s04_pixel.json#sectors/97/neighbours/0/dchi2_vs_target"
+  },
+  "nb_97_1": {
+   "value": 136.89251807381623,
+   "source": "review:scripts/s04_pixel.json#sectors/97/neighbours/1/dchi2_vs_target"
+  },
+  "nb_97_2": {
+   "value": 113.64906251429403,
+   "source": "review:scripts/s04_pixel.json#sectors/97/neighbours/2/dchi2_vs_target"
+  },
+  "nb_97_3": {
+   "value": 137.23054538630566,
+   "source": "review:scripts/s04_pixel.json#sectors/97/neighbours/3/dchi2_vs_target"
+  },
+  "nb_97_4": {
+   "value": 120.88797734877346,
+   "source": "review:scripts/s04_pixel.json#sectors/97/neighbours/4/dchi2_vs_target"
+  },
+  "nb_97_5": {
+   "value": 134.09021491365473,
+   "source": "review:scripts/s04_pixel.json#sectors/97/neighbours/5/dchi2_vs_target"
+  },
+  "nb_97_6": {
+   "value": 137.17168541301152,
+   "source": "review:scripts/s04_pixel.json#sectors/97/neighbours/6/dchi2_vs_target"
+  },
+  "nb_97_7": {
+   "value": 137.2609789948425,
+   "source": "review:scripts/s04_pixel.json#sectors/97/neighbours/7/dchi2_vs_target"
+  },
+  "nb_dchi2_min": {
+   "value": 38.40007929744333,
+   "derive": [
+    "min",
+    "nb_3_0",
+    "nb_3_1",
+    "nb_3_2",
+    "nb_3_3",
+    "nb_3_4",
+    "nb_3_5",
+    "nb_3_6",
+    "nb_3_7",
+    "nb_29_0",
+    "nb_29_1",
+    "nb_29_2",
+    "nb_29_3",
+    "nb_29_4",
+    "nb_29_6",
+    "nb_29_7",
+    "nb_30_0",
+    "nb_30_1",
+    "nb_30_2",
+    "nb_30_3",
+    "nb_30_4",
+    "nb_30_5",
+    "nb_30_6",
+    "nb_30_7",
+    "nb_69_0",
+    "nb_69_1",
+    "nb_69_2",
+    "nb_69_3",
+    "nb_69_4",
+    "nb_69_5",
+    "nb_69_6",
+    "nb_69_7",
+    "nb_96_0",
+    "nb_96_1",
+    "nb_96_2",
+    "nb_96_3",
+    "nb_96_4",
+    "nb_96_5",
+    "nb_96_6",
+    "nb_96_7",
+    "nb_97_0",
+    "nb_97_1",
+    "nb_97_2",
+    "nb_97_3",
+    "nb_97_4",
+    "nb_97_5",
+    "nb_97_6",
+    "nb_97_7"
+   ]
+  },
+  "ne3": {
+   "value": 60,
+   "source": "review:scripts/s04_pixel.json#sectors/3/n_epochs"
+  },
+  "ne29": {
+   "value": 70,
+   "source": "review:scripts/s04_pixel.json#sectors/29/n_epochs"
+  },
+  "ne30": {
+   "value": 80,
+   "source": "review:scripts/s04_pixel.json#sectors/30/n_epochs"
+  },
+  "ne69": {
+   "value": 65,
+   "source": "review:scripts/s04_pixel.json#sectors/69/n_epochs"
+  },
+  "ne96": {
+   "value": 81,
+   "source": "review:scripts/s04_pixel.json#sectors/96/n_epochs"
+  },
+  "ne97": {
+   "value": 166,
+   "source": "review:scripts/s04_pixel.json#sectors/97/n_epochs"
+  },
+  "px_ntr": {
+   "value": 522,
+   "derive": [
+    "sum",
+    "ne3",
+    "ne29",
+    "ne30",
+    "ne69",
+    "ne96",
+    "ne97"
+   ]
+  },
+  "nb_sep": {
+   "value": 52.242260767544536,
+   "source": "review:scripts/s07_gaia.json#gaiadr4_within_180as/1/sep_arcsec"
+  },
+  "nb_G": {
+   "value": 18.534502,
+   "source": "review:scripts/s07_gaia.json#gaiadr4_within_180as/1/phot_g_mean_mag"
+  },
+  "rv_n": {
+   "value": 38,
+   "source": "review:scripts/s09_rv.json#n_valid"
+  },
+  "rv_nrows": {
+   "value": 39,
+   "source": "review:scripts/s09_rv.json#n_rows"
+  },
+  "rv_span": {
+   "value": 1868.9302049907856,
+   "source": "review:scripts/s09_rv.json#data/span_d"
+  },
+  "rv_K": {
+   "value": -0.0035352739157445286,
+   "source": "review:scripts/s09_rv.json#circular_fixed_phase/K_kms"
+  },
+  "rv_Ke": {
+   "value": 0.15961836417806888,
+   "source": "review:scripts/s09_rv.json#circular_fixed_phase/err_kms"
+  },
+  "rv_M": {
+   "value": 1.301682597736103,
+   "source": "review:scripts/s09_rv.json#circular_fixed_phase/mass_3sigma_upper_mjup"
+  },
+  "rv_M2P": {
+   "value": 2.252398475126975,
+   "source": "review:scripts/s09_rv.json#twice_period/mass_3sigma_upper_mjup"
+  },
+  "rv_mstar": {
+   "value": 0.76,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     0.76
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "acc_sig": {
+   "value": 0.9749078860374297,
+   "source": "review:scripts/s14_astrometry.json#acceleration/significance_sigma"
+  },
+  "acc_ms": {
+   "value": 1.6376478312819167,
+   "source": "review:scripts/s14_astrometry.json#acceleration/in_m_s_yr"
+  },
+  "acc_mse": {
+   "value": 1.7813773558378445,
+   "source": "review:scripts/s14_astrometry.json#acceleration/err_m_s_yr"
+  },
+  "surv_strict": {
+   "value": 0.02647049251813255,
+   "source": "review:scripts/s16_companions.json#frac_with_host_companion/after_all_strict_resolution"
+  },
+  "surv_real": {
+   "value": 0.009461589808900158,
+   "source": "review:scripts/s16_companions.json#frac_with_host_companion/after_all_realistic_resolution"
+  },
+  "surv_strict_pct": {
+   "value": 2.6470492518132547,
+   "derive": [
+    "pct",
+    "surv_strict"
+   ]
+  },
+  "surv_real_pct": {
+   "value": 0.9461589808900158,
+   "derive": [
+    "pct",
+    "surv_real"
+   ]
+  },
+  "au_q": {
+   "value": [
+    38.067372069418674,
+    80.57227383325741,
+    240.5642454097888
+   ],
+   "source": "review:scripts/s16_companions.json#survivors_realistic/a_au_q05_50_95"
+  },
+  "au_lo": {
+   "value": 38.067372069418674,
+   "derive": [
+    "idx0",
+    "au_q"
+   ]
+  },
+  "au_q2": {
+   "value": [
+    47.93148119420048,
+    103.26271101661705,
+    302.5632977557275
+   ],
+   "source": "review:scripts/s16_companions.json#survivors_strict/a_au_q05_50_95"
+  },
+  "au_hi": {
+   "value": 302.5632977557275,
+   "derive": [
+    "idx2",
+    "au_q2"
+   ]
+  },
+  "sep_q": {
+   "value": [
+    0.205372844628659,
+    0.6321226687244599,
+    1.1378027946927773
+   ],
+   "source": "review:scripts/s16_companions.json#survivors_realistic/sep_arcsec_q05_50_95"
+  },
+  "sep_lo": {
+   "value": 0.205372844628659,
+   "derive": [
+    "idx0",
+    "sep_q"
+   ]
+  },
+  "sep_q2": {
+   "value": [
+    0.33481833684154505,
+    1.153003831704096,
+    1.8999287092677828
+   ],
+   "source": "review:scripts/s16_companions.json#survivors_strict/sep_arcsec_q05_50_95"
+  },
+  "sep_hi": {
+   "value": 1.8999287092677828,
+   "derive": [
+    "idx2",
+    "sep_q2"
+   ]
+  },
+  "speck_s": {
+   "value": 0.9962377381321657,
+   "source": "review:scripts/s16_companions.json#after_speckle_strict/fraction_of_survivors_removed"
+  },
+  "speck_r": {
+   "value": 0.9894743984219143,
+   "source": "review:scripts/s16_companions.json#after_speckle_realistic/fraction_of_survivors_removed"
+  },
+  "speck_lo": {
+   "value": 98.94743984219143,
+   "derive": [
+    "pct",
+    "speck_r"
+   ]
+  },
+  "speck_hi": {
+   "value": 99.62377381321656,
+   "derive": [
+    "pct",
+    "speck_s"
+   ]
+  },
+  "ch_m0": {
+   "value": 0.7,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/0/mass"
+  },
+  "ch_r0": {
+   "value": 2.4944698523763424,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/0/body_radius_rearth"
+  },
+  "ch_d0": {
+   "value": -1.0528226501088511,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/0/dchi2_vs_on_target_at_star_density"
+  },
+  "ch_da0": {
+   "value": 1.0528226501088511,
+   "derive": [
+    "abs",
+    "ch_d0"
+   ]
+  },
+  "ch_m1": {
+   "value": 0.6,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/1/mass"
+  },
+  "ch_r1": {
+   "value": 2.7131062312088203,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/1/body_radius_rearth"
+  },
+  "ch_d1": {
+   "value": 0.1019941425640809,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/1/dchi2_vs_on_target_at_star_density"
+  },
+  "ch_da1": {
+   "value": 0.1019941425640809,
+   "derive": [
+    "abs",
+    "ch_d1"
+   ]
+  },
+  "ch_m2": {
+   "value": 0.5,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/2/mass"
+  },
+  "ch_r2": {
+   "value": 3.1112541727183527,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/2/body_radius_rearth"
+  },
+  "ch_d2": {
+   "value": -1.0818027445270673,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/2/dchi2_vs_on_target_at_star_density"
+  },
+  "ch_da2": {
+   "value": 1.0818027445270673,
+   "derive": [
+    "abs",
+    "ch_d2"
+   ]
+  },
+  "ch_m3": {
+   "value": 0.44,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/3/mass"
+  },
+  "ch_r3": {
+   "value": 3.202865113162291,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/3/body_radius_rearth"
+  },
+  "ch_d3": {
+   "value": -1.0146049656236755,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/3/dchi2_vs_on_target_at_star_density"
+  },
+  "ch_da3": {
+   "value": 1.0146049656236755,
+   "derive": [
+    "abs",
+    "ch_d3"
+   ]
+  },
+  "ch_m4": {
+   "value": 0.4,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/4/mass"
+  },
+  "ch_r4": {
+   "value": 3.117760406697844,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/4/body_radius_rearth"
+  },
+  "ch_d4": {
+   "value": -1.0489906067056154,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/4/dchi2_vs_on_target_at_star_density"
+  },
+  "ch_da4": {
+   "value": 1.0489906067056154,
+   "derive": [
+    "abs",
+    "ch_d4"
+   ]
+  },
+  "ch_m5": {
+   "value": 0.34,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/5/mass"
+  },
+  "ch_r5": {
+   "value": 2.9387148215498815,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/5/body_radius_rearth"
+  },
+  "ch_d5": {
+   "value": -0.7928087352795501,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/5/dchi2_vs_on_target_at_star_density"
+  },
+  "ch_da5": {
+   "value": 0.7928087352795501,
+   "derive": [
+    "abs",
+    "ch_d5"
+   ]
+  },
+  "ch_m6": {
+   "value": 0.3,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/6/mass"
+  },
+  "ch_r6": {
+   "value": 3.200310713360513,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/6/body_radius_rearth"
+  },
+  "ch_d6": {
+   "value": -0.9001833512867279,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/6/dchi2_vs_on_target_at_star_density"
+  },
+  "ch_da6": {
+   "value": 0.9001833512867279,
+   "derive": [
+    "abs",
+    "ch_d6"
+   ]
+  },
+  "ch_m7": {
+   "value": 0.257,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/7/mass"
+  },
+  "ch_r7": {
+   "value": 3.2543398704321613,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/7/body_radius_rearth"
+  },
+  "ch_d7": {
+   "value": -0.8538982162389175,
+   "source": "review:scripts/s06_fit.json#shape/companion_hosts/table/7/dchi2_vs_on_target_at_star_density"
+  },
+  "ch_da7": {
+   "value": 0.8538982162389175,
+   "derive": [
+    "abs",
+    "ch_d7"
+   ]
+  },
+  "ch_mlo": {
+   "value": 0.257,
+   "derive": [
+    "min",
+    "ch_m0",
+    "ch_m1",
+    "ch_m2",
+    "ch_m3",
+    "ch_m4",
+    "ch_m5",
+    "ch_m6",
+    "ch_m7"
+   ]
+  },
+  "ch_mhi": {
+   "value": 0.7,
+   "derive": [
+    "max",
+    "ch_m0",
+    "ch_m1",
+    "ch_m2",
+    "ch_m3",
+    "ch_m4",
+    "ch_m5",
+    "ch_m6",
+    "ch_m7"
+   ]
+  },
+  "ch_rlo": {
+   "value": 2.4944698523763424,
+   "derive": [
+    "min",
+    "ch_r0",
+    "ch_r1",
+    "ch_r2",
+    "ch_r3",
+    "ch_r4",
+    "ch_r5",
+    "ch_r6",
+    "ch_r7"
+   ]
+  },
+  "ch_rhi": {
+   "value": 3.2543398704321613,
+   "derive": [
+    "max",
+    "ch_r0",
+    "ch_r1",
+    "ch_r2",
+    "ch_r3",
+    "ch_r4",
+    "ch_r5",
+    "ch_r6",
+    "ch_r7"
+   ]
+  },
+  "ch_dmax": {
+   "value": 1.0818027445270673,
+   "derive": [
+    "max",
+    "ch_da0",
+    "ch_da1",
+    "ch_da2",
+    "ch_da3",
+    "ch_da4",
+    "ch_da5",
+    "ch_da6",
+    "ch_da7"
+   ]
+  },
+  "eb_comp": {
+   "value": 79.33061290024,
+   "source": "review:scripts/s06b_ebhost.json#bd_or_star_on_companion/best_dchi2"
+  },
+  "tr_n": {
+   "value": 13,
+   "source": "review:scripts/s22_probabilities.json#triceratops_summary/n_runs"
+  },
+  "tr_min": {
+   "value": 0.05959516451644442,
+   "source": "review:scripts/s22_probabilities.json#triceratops_summary/FPP_min"
+  },
+  "tr_max": {
+   "value": 0.35568963208831195,
+   "source": "review:scripts/s22_probabilities.json#triceratops_summary/FPP_max"
+  },
+  "tr_gaia": {
+   "value": 0.10721743660449275,
+   "source": "review:scripts/s22_probabilities.json#triceratops_summary/FPP_base_mean"
+  },
+  "tr_tic": {
+   "value": 0.26816207593614744,
+   "source": "review:scripts/s22_probabilities.json#triceratops_summary/FPP_tic_star_mean"
+  },
+  "tr_spec": {
+   "value": 0.20790495709855794,
+   "source": "review:scripts/s22_probabilities.json#triceratops_summary/by_variant/star_spec/FPP_mean"
+  },
+  "tr_flat": {
+   "value": 0.5368323739580435,
+   "source": "review:scripts/s22_probabilities.json#triceratops_summary/by_variant/flat_priors/FPP_mean"
+  },
+  "tr_img": {
+   "value": 0.012731681888780044,
+   "source": "review:scripts/s22_probabilities.json#triceratops_summary/by_variant/imaging/FPP_mean"
+  },
+  "tr_ebmax": {
+   "value": 0.0014865708491577307,
+   "source": "review:scripts/s22_probabilities.json#triceratops_summary/companion_eb_max"
+  },
+  "pt_on": {
+   "value": 0.974,
+   "source": "review:scripts/s22_probabilities.json#table/planet_transiting_the_target/best"
+  },
+  "pt_on_lo": {
+   "value": 0.629,
+   "source": "review:scripts/s22_probabilities.json#table/planet_transiting_the_target/lo"
+  },
+  "pt_on_hi": {
+   "value": 0.9988,
+   "source": "review:scripts/s22_probabilities.json#table/planet_transiting_the_target/hi"
+  },
+  "pt_comp": {
+   "value": 0.025,
+   "source": "review:scripts/s22_probabilities.json#table/planet_on_bound_companion/best"
+  },
+  "pt_comp_lo": {
+   "value": 0.0012,
+   "source": "review:scripts/s22_probabilities.json#table/planet_on_bound_companion/lo"
+  },
+  "pt_comp_hi": {
+   "value": 0.36,
+   "source": "review:scripts/s22_probabilities.json#table/planet_on_bound_companion/hi"
+  },
+  "pt_bg": {
+   "value": 0.0006,
+   "source": "review:scripts/s22_probabilities.json#table/background_eclipsing_system/best"
+  },
+  "pt_bg_lo": {
+   "value": 0.0,
+   "source": "review:scripts/s22_probabilities.json#table/background_eclipsing_system/lo"
+  },
+  "pt_bg_hi": {
+   "value": 0.0065,
+   "source": "review:scripts/s22_probabilities.json#table/background_eclipsing_system/hi"
+  },
+  "pt_ebc": {
+   "value": 0.0002,
+   "source": "review:scripts/s22_probabilities.json#table/eclipsing_binary_on_bound_companion/best"
+  },
+  "pt_ebc_lo": {
+   "value": 0.0,
+   "source": "review:scripts/s22_probabilities.json#table/eclipsing_binary_on_bound_companion/lo"
+  },
+  "pt_ebc_hi": {
+   "value": 0.0032,
+   "source": "review:scripts/s22_probabilities.json#table/eclipsing_binary_on_bound_companion/hi"
+  },
+  "pt_ebt": {
+   "value": 0.0,
+   "source": "review:scripts/s22_probabilities.json#table/eclipsing_binary_or_brown_dwarf_on_target/best"
+  },
+  "pt_ebt_lo": {
+   "value": 0.0,
+   "source": "review:scripts/s22_probabilities.json#table/eclipsing_binary_or_brown_dwarf_on_target/lo"
+  },
+  "pt_ebt_hi": {
+   "value": 0.001,
+   "source": "review:scripts/s22_probabilities.json#table/eclipsing_binary_or_brown_dwarf_on_target/hi"
+  },
+  "Gmag": {
+   "value": 10.638753,
+   "source": "review:scripts/s07_gaia.json#dr4_source/phot_g_mean_mag"
+  },
+  "plx": {
+   "value": 15.39580598895519,
+   "source": "review:scripts/s07_gaia.json#dr4_source/parallax"
+  },
+  "teff_spec": {
+   "value": 4677.9507,
+   "source": "review:scripts/s07_gaia.json#dr4_tables/ap_rvs/rows/0/teff_gspspec_calib"
+  },
+  "mh_spec": {
+   "value": 0.060918886,
+   "source": "review:scripts/s07_gaia.json#dr4_tables/ap_rvs/rows/0/mh_gspspec_calib"
+  },
+  "r_spec": {
+   "value": 0.74685544,
+   "source": "review:scripts/s07_gaia.json#dr4_tables/ap_rvs/rows/0/radius_flame_spec"
+  },
+  "m_spec": {
+   "value": 0.781543,
+   "source": "review:scripts/s07_gaia.json#dr4_tables/ap_rvs/rows/0/mass_flame_spec"
+  },
+  "m_sh": {
+   "value": 0.719,
+   "source": "review:scripts/s17_derived.json#orbit/StarHorse mass, FLAME radius/M"
+  },
+  "m_pub_lo": {
+   "value": 0.719,
+   "derive": [
+    "min",
+    "m_sh",
+    "M_star"
+   ]
+  },
+  "m_pub_hi": {
+   "value": 0.7876611,
+   "derive": [
+    "max",
+    "m_sh",
+    "M_star"
+   ]
+  },
+  "ra": {
+   "value": 42.37380873188261,
+   "source": "review:scripts/s07_gaia.json#dr3_source/ra"
+  },
+  "dec": {
+   "value": -54.63713670931636,
+   "source": "review:scripts/s07_gaia.json#dr3_source/dec"
+  },
+  "ref_epoch": {
+   "value": 2016.0,
+   "source": "review:scripts/s07_gaia.json#dr3_source/ref_epoch"
+  },
+  "epoch_mjd": {
+   "value": 57388.5,
+   "derive": [
+    "mjd_of_year",
+    "ref_epoch"
+   ]
+  },
+  "prot": {
+   "value": 11.147961244491642,
+   "source": "review:scripts/s15_rotation.json#summary/period_median_d"
+  },
+  "lxlbol": {
+   "value": -4.5464573345273855,
+   "source": "review:scripts/s15_rotation.json#summary/log_lx_lbol_observed"
+  },
+  "rot_a0": {
+   "value": 1.208359112719489,
+   "source": "review:scripts/s15_rotation.json#sectors/S3 2min SAP/amplitude_5_95_percent"
+  },
+  "rot_a1": {
+   "value": 1.276290546153101,
+   "source": "review:scripts/s15_rotation.json#sectors/S30 2min SAP/amplitude_5_95_percent"
+  },
+  "rot_a2": {
+   "value": 1.515594467221154,
+   "source": "review:scripts/s15_rotation.json#sectors/S29 TESS-SPOC SAP/amplitude_5_95_percent"
+  },
+  "rot_a3": {
+   "value": 2.427184860583954,
+   "source": "review:scripts/s15_rotation.json#sectors/S69 TESS-SPOC SAP/amplitude_5_95_percent"
+  },
+  "rot_a4": {
+   "value": 1.6225552479406269,
+   "source": "review:scripts/s15_rotation.json#sectors/S96 QLP SAP/amplitude_5_95_percent"
+  },
+  "rot_a5": {
+   "value": 1.4669303496899666,
+   "source": "review:scripts/s15_rotation.json#sectors/S97 QLP SAP/amplitude_5_95_percent"
+  },
+  "rot_alo": {
+   "value": 1.208359112719489,
+   "derive": [
+    "min",
+    "rot_a0",
+    "rot_a1",
+    "rot_a2",
+    "rot_a3",
+    "rot_a4",
+    "rot_a5"
+   ]
+  },
+  "rot_ahi": {
+   "value": 2.427184860583954,
+   "derive": [
+    "max",
+    "rot_a0",
+    "rot_a1",
+    "rot_a2",
+    "rot_a3",
+    "rot_a4",
+    "rot_a5"
+   ]
+  },
+  "tds_sep": {
+   "value": 0.7900000214576721,
+   "source": "review:scripts/s10_star.json#catalogues/I/276/catalog/rows/0/Sep"
+  },
+  "wds_nobs": {
+   "value": 1,
+   "source": "review:scripts/s10_star.json#catalogues/B/wds/wds/rows/0/Nobs"
+  },
+  "sig27": {
+   "value": 0.6376844543211353,
+   "source": "review:scripts/s13_future.json#propagation/rows/0/sigma_min"
+  },
+  "sig30": {
+   "value": 0.9774516415257605,
+   "source": "review:scripts/s13_future.json#propagation/rows/4/sigma_min"
+  },
+  "first27": {
+   "value": 4406.5101520236785,
+   "source": "review:scripts/s13_future.json#propagation/rows/0/first_transit_btjd"
+  },
+  "max_sector": {
+   "value": 134,
+   "source": "review:scripts/s13_future.json#tess_point/max_sector_in_table"
+  },
+  "btjd_2027": {
+   "value": 4406.5,
+   "derive": [
+    "add",
+    [
+     "lit",
+     4406.5
+    ],
+    [
+     "lit",
+     0.0
+    ]
+   ]
+  },
+  "zcal_old": {
+   "value": 34.93108151713527,
+   "source": "ours:s5/pre_rerun/s2.json#nullsnr_fit/z_cal"
+  },
+  "rk_desc": {
+   "value": "<p>In a hash-registered search of public QLP light curves for short-period transit signals, TIC 207109417 (Tmag 9.96, Teff about 4600 K, R about 0.74 R_sun) showed a peak at P = 0.29171 d (7.0 h) with a search signal-to-noise ratio of 17.8 and a depth of about 330-360 ppm. It was excluded by the pixel stage of the search (chi2/dof = 23.5) because the TESScut cut-out of one sector has zero-valued border pixels that remove the background subtraction (a separate note describes this edge artefact). Recomputed without the artefact the star lies on either side of the pass threshold (2.41 and 2.52 against 2.5), so its verdict is not assessable; no pass and no hint follows from a rule change. We describe the star, the light-curve checks that do not depend on the cut-out (no sign of a period alias at 2P or P/2, no secondary eclipse, no ellipsoidal or rotation signal at the period, no neighbour within 4 magnitudes in 60 arcsec, no TOI or CTOI), and a frozen, locally hashed prediction for Sector 97, the only sector at or above 97 in which the pointing table places the star; it was published in Version 1 of this note before any Sector 97 data were loaded. The prediction concerns the periodicity only. The test was then run once (2 November 2026, QLP version v01): the periodicity was recovered at the predicted phase (depth 320 +/- 27 ppm, 0.88 of the predicted value; z = 11.8; rank p = 0.0005 against 2000 pseudo-ephemerides; no alias). This is periodicity at the predicted phase in new data of the same detector and product, no more: the pixel verdict stays not assessable. A block-shuffle null of 1000 runs gave 0 exceedances of the search peak (FAP 0.0010 for this star, not corrected for the number of stars searched). Nothing here is a detection, a validated planet or a recommendation to observe.</p>",
+   "source": "s5:zenodo_23895647.json#metadata/description"
+  },
+  "rk_P": {
+   "value": 0.29171,
+   "derive": [
+    "regex",
+    "rk_desc",
+    "TIC 207109417 \\(Tmag[^)]*\\) showed a peak at P = (\\d\\.\\d+) d"
+   ]
+  },
+  "rk_snr": {
+   "value": 17.8,
+   "derive": [
+    "regex",
+    "rk_desc",
+    "TIC 207109417 \\(Tmag.*?search signal-to-noise ratio of (\\d+\\.\\d+)"
+   ]
+  },
+  "rk_d": {
+   "value": 320.0,
+   "derive": [
+    "regex",
+    "rk_desc",
+    "Sector 97.*?recovered at the predicted phase \\(depth (\\d+) \\+/- \\d+ ppm"
+   ]
+  },
+  "rk_de": {
+   "value": 27.0,
+   "derive": [
+    "regex",
+    "rk_desc",
+    "Sector 97.*?recovered at the predicted phase \\(depth \\d+ \\+/- (\\d+) ppm"
+   ]
+  },
+  "rk_z": {
+   "value": 11.8,
+   "derive": [
+    "regex",
+    "rk_desc",
+    "Sector 97.*?predicted value; z = (\\d+\\.\\d+);"
+   ]
+  },
+  "rk2_desc": {
+   "value": "<p>Version 2 of the third time stamp of the author's TESS project. Version 1 (doi:10.5281/zenodo.24076901, deposited 9 November 2026, 09:27 CET) registered the SHA-256 digest of one local hash list, written on 8 November 2026 (22:29 CET) before the pixel cutout of the test sector was loaded. The list fixes a pre-registered pixel-location test for TIC 207109417 (test sector 97, one sector): does the missing light of an unconfirmed periodic signal, already seen in the public QLP light curves, lie at the target star or at a Gaia neighbour? This version reports the single run of that test on 9 November 2026 (09:46 CET): class TARGET. In the model, the location of the missing light is compatible with the target star, and each of the 7 separable critical Gaia neighbours lies above the registered threshold of the test (a model convention, not a tested probability); the position-free detection (delta chi-squared 57.1, 176 events) exceeded the registered effective gate of 41.1, a descriptive comparison with the noise of the same data and not a calibrated error probability (2 of 600 pseudo-ephemerides give an equal or stronger improvement). The signal remains an unconfirmed hint: the pixels contain the same photons as the QLP light curve of the held-out light-curve test of sector 97 (doi:10.5281/zenodo.23895647), so the result is no independent confirmation; the pixel rule was fixed after that light-curve result and is not blind with respect to it; sources closer than about 20 arcsec are not excluded; the test says nothing about the nature of the signal (Gaia DR3 flags the target star itself as variable). It uses one sector and one run and is not corrected for the number of tests or of the stars searched. The release file was written by the author's AI session on the author's explicit instruction in the chat; at the time of building this note every file named in the hash list has the registered digest (a statement about the final state, not a record of every access). The pre-tests were made under macOS 26.7.x, the hash list and the run under macOS 27.2; in the sister packages' kernel tests a rounding-level difference (at most 5.7e-15 relative, no change of a class) in the re-derivation of the stored Gaia tables was measured, while the check of this package passed exactly, and no decision quantity lies at a threshold. Two estimates in the registered texts (about 90 events, about 27 MB) were about half of the realised values (176 events, 57 MB); neither enters the verdict. Numbers computed after the verdict are marked as such. Supplement: all shipped files of the hash list unchanged, the result files, loading protocol and logs of the run, the release file, a verification script, and name, size and SHA-256 of the loaded test input (not shipped). Nothing here is a detection, a candidate or a validated planet.</p>",
+   "source": "s5:zenodo_24088175.json#metadata/description"
+  },
+  "rk2_rad": {
+   "value": 20.0,
+   "derive": [
+    "regex",
+    "rk2_desc",
+    "TIC 207109417.*?sources closer than about (\\d+) arcsec are not excluded"
+   ]
+  },
+  "em_s136": {
+   "value": 0.971,
+   "source": "state:207109417.json#exominer"
+  },
+  "em16_row": {
+   "value": 2,
+   "source": "s5:exominerpp_table16.json#row_number"
+  },
+  "em16_n": {
+   "value": 50,
+   "source": "s5:exominerpp_table16.json#rows_total"
+  },
+  "em16_score": {
+   "value": 0.984,
+   "source": "s5:exominerpp_table16.json#score"
+  },
+  "pl": {
+   "value": [
+    {
+     "source": "exofinder",
+     "kind": "catalogue",
+     "id": "candidates/207109417-tce-292",
+     "title": "exofinder candidates: candidate",
+     "url": "https://exofinder.com/",
+     "date": null,
+     "authors": [],
+     "names": [
+      "TIC 207109417"
+     ],
+     "period": [
+      "0.291709"
+     ],
+     "consequence": "credit"
+    },
+    {
+     "source": "exominer",
+     "kind": "catalogue",
+     "id": "ExoMiner++ 2.0 2-min 207109417-1-S30",
+     "title": "ExoMiner++ 2.0 2-min: TCE 207109417-1-S30 classified PC, score 0.876 +- 0.061, P = 0.29169 d",
+     "url": "https://doi.org/10.5281/zenodo.17707413",
+     "date": "2025-12-10",
+     "authors": [
+      "Martinho, M.",
+      "Valizadegan, H."
+     ],
+     "names": [
+      "TIC 207109417"
+     ],
+     "period": [
+      "0.29169"
+     ],
+     "consequence": "credit"
+    },
+    {
+     "source": "exominer",
+     "kind": "catalogue",
+     "id": "ExoMiner++ 2.0 2-min 207109417-1-S1-36",
+     "title": "ExoMiner++ 2.0 2-min: TCE 207109417-1-S1-36 classified PC, score 0.826 +- 0.043, P = 0.29171 d",
+     "url": "https://doi.org/10.5281/zenodo.17707413",
+     "date": "2025-12-10",
+     "authors": [
+      "Martinho, M.",
+      "Valizadegan, H."
+     ],
+     "names": [
+      "TIC 207109417"
+     ],
+     "period": [
+      "0.29171"
+     ],
+     "consequence": "credit"
+    },
+    {
+     "source": "exominer",
+     "kind": "catalogue",
+     "id": "ExoMiner++ 2.0 2-min 207109417-1-S3",
+     "title": "ExoMiner++ 2.0 2-min: TCE 207109417-1-S3 classified PC, score 0.819 +- 0.074, P = 0.29179 d",
+     "url": "https://doi.org/10.5281/zenodo.17707413",
+     "date": "2025-12-10",
+     "authors": [
+      "Martinho, M.",
+      "Valizadegan, H."
+     ],
+     "names": [
+      "TIC 207109417"
+     ],
+     "period": [
+      "0.29179"
+     ],
+     "consequence": "credit"
+    },
+    {
+     "source": "exominer",
+     "kind": "catalogue",
+     "id": "ExoMiner++ 2.0 FFI 207109417-1-S69",
+     "title": "ExoMiner++ 2.0 FFI: TCE 207109417-1-S69 classified PC, score 0.880 +- 0.050, P = 0.29166 d",
+     "url": "https://doi.org/10.5281/zenodo.17707413",
+     "date": "2025-12-10",
+     "authors": [
+      "Martinho, M.",
+      "Valizadegan, H."
+     ],
+     "names": [
+      "TIC 207109417"
+     ],
+     "period": [
+      "0.29166"
+     ],
+     "consequence": "credit"
+    },
+    {
+     "source": "zenodo",
+     "kind": "preprint",
+     "id": "10.5281/zenodo.23893640",
+     "title": "TIC 207109417: a 7.0-hour transit-like signal on a bright K dwarf, excluded by an edge artefact, re-examined, and recovered in a pre-registered Sector 97 test — description, light-curve checks, the fr",
+     "url": "https://doi.org/10.5281/zenodo.23895647",
+     "date": "2026-11-02",
+     "authors": [
+      "Reckling, Dennis"
+     ],
+     "names": [
+      "TIC 207109417"
+     ],
+     "period": [
+      "0.29171 d"
+     ],
+     "consequence": "credit"
+    }
+   ],
+   "source": "ours:s1.json#prior_listings"
+  },
+  "em2_a_t": {
+   "value": "ExoMiner++ 2.0 2-min: TCE 207109417-1-S3 classified PC, score 0.819 +- 0.074, P = 0.29179 d",
+   "source": "ours:s1.json#prior_listings/3/title"
+  },
+  "em2_a": {
+   "value": 0.819,
+   "derive": [
+    "regex",
+    "em2_a_t",
+    "TCE 207109417-1-\\S+ classified PC, score (\\d\\.\\d+)"
+   ]
+  },
+  "em2_b_t": {
+   "value": "ExoMiner++ 2.0 2-min: TCE 207109417-1-S30 classified PC, score 0.876 +- 0.061, P = 0.29169 d",
+   "source": "ours:s1.json#prior_listings/1/title"
+  },
+  "em2_b": {
+   "value": 0.876,
+   "derive": [
+    "regex",
+    "em2_b_t",
+    "TCE 207109417-1-\\S+ classified PC, score (\\d\\.\\d+)"
+   ]
+  },
+  "em2_c_t": {
+   "value": "ExoMiner++ 2.0 2-min: TCE 207109417-1-S1-36 classified PC, score 0.826 +- 0.043, P = 0.29171 d",
+   "source": "ours:s1.json#prior_listings/2/title"
+  },
+  "em2_c": {
+   "value": 0.826,
+   "derive": [
+    "regex",
+    "em2_c_t",
+    "TCE 207109417-1-\\S+ classified PC, score (\\d\\.\\d+)"
+   ]
+  },
+  "em2_d_t": {
+   "value": "ExoMiner++ 2.0 FFI: TCE 207109417-1-S69 classified PC, score 0.880 +- 0.050, P = 0.29166 d",
+   "source": "ours:s1.json#prior_listings/4/title"
+  },
+  "em2_d": {
+   "value": 0.88,
+   "derive": [
+    "regex",
+    "em2_d_t",
+    "TCE 207109417-1-\\S+ classified PC, score (\\d\\.\\d+)"
+   ]
+  },
+  "em2_lo": {
+   "value": 0.819,
+   "derive": [
+    "min",
+    "em2_a",
+    "em2_b",
+    "em2_c",
+    "em2_d"
+   ]
+  },
+  "em2_hi": {
+   "value": 0.88,
+   "derive": [
+    "max",
+    "em2_a",
+    "em2_b",
+    "em2_c",
+    "em2_d"
+   ]
+  },
+  "vsx_sep": {
+   "value": 1.48,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     1.48
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "fold_half_h": {
+   "value": 3.5,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     3.5
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "fold_bin_min": {
+   "value": 10.0,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     10.0
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "fold_n_points": {
+   "value": 62280.0,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     62280.0
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "fold_level": {
+   "value": -3.7637041356272394,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     -3.7637041356272394
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "fold_level_e": {
+   "value": 3.4604556564455833,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     3.4604556564455833
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "bin_err_lo": {
+   "value": 19.771032545770538,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     19.771032545770538
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "bin_err_hi": {
+   "value": 20.00464758620107,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     20.00464758620107
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "au30": {
+   "value": 1948.5826218855786,
+   "derive": [
+    "mul",
+    "dist",
+    [
+     "lit",
+     30.0
+    ]
+   ]
+  },
+  "dep_mid_pct": {
+   "value": 0.042782909940253244,
+   "derive": [
+    "div",
+    "dep_mid",
+    [
+     "lit",
+     10000.0
+    ]
+   ]
+  },
+  "albedo": {
+   "value": 0.3,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     0.3
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "two": {
+   "value": 2.0,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     2.0
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "three": {
+   "value": 3.0,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     3.0
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "four": {
+   "value": 4.0,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     4.0
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "five": {
+   "value": 5.0,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     5.0
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "c01": {
+   "value": 0.1,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     0.1
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "c02": {
+   "value": 0.2,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     0.2
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "c12": {
+   "value": 1.2,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     1.2
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "tr_lo_r": {
+   "value": 0.1,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     0.1
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "tr_hi_r": {
+   "value": 0.3,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     0.3
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "tr_eb_r": {
+   "value": 0.003,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     0.003
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  },
+  "dec_abs": {
+   "value": 54.63713670931636,
+   "derive": [
+    "abs",
+    "dec"
+   ]
+  },
+  "n_rev": {
+   "value": 3.0,
+   "derive": [
+    "mul",
+    [
+     "lit",
+     3.0
+    ],
+    [
+     "lit",
+     1.0
+    ]
+   ]
+  }
+ },
+ "texts": {
+  "entry": {
+   "path": "findings/tic-207109417-01.md",
+   "tokens": [
+    [
+     "7.0",
+     "P_h",
+     "{:.1f}"
+    ],
+    [
+     "428",
+     "dep_mid",
+     "int"
+    ],
+    [
+     "18",
+     "dep_mid_e",
+     "int"
+    ],
+    [
+     "0.56",
+     "T14_rev",
+     "{:.2f}"
+    ],
+    [
+     "4712",
+     "Teff",
+     "int"
+    ],
+    [
+     "65.0",
+     "dist",
+     "{:.1f}"
+    ],
+    [
+     "1.76",
+     "Rp",
+     "{:.2f}"
+    ],
+    [
+     "24.3",
+     "rec_z",
+     "{:.1f}"
+    ],
+    [
+     "2,400",
+     "rec_nn",
+     "comma"
+    ],
+    [
+     "6",
+     "px_997",
+     "int"
+    ],
+    [
+     "2.5",
+     "ch_rlo",
+     "{:.1f}"
+    ],
+    [
+     "3.3",
+     "ch_rhi",
+     "{:.1f}"
+    ],
+    [
+     "7",
+     "P_h",
+     "{:.0f}"
+    ],
+    [
+     "1.8",
+     "Rp",
+     "{:.1f}"
+    ],
+    [
+     "65",
+     "dist",
+     "int"
+    ],
+    [
+     "52",
+     "nb_sep",
+     "int"
+    ],
+    [
+     "18.5",
+     "nb_G",
+     "{:.1f}"
+    ],
+    [
+     "1,949",
+     "au30",
+     "comma"
+    ],
+    [
+     "65.0",
+     "dist",
+     "{:.1f}"
+    ],
+    [
+     "0.29170721",
+     "P",
+     "{:.8f}"
+    ],
+    [
+     "0.00000008",
+     "P_err_i",
+     "{:.8f}"
+    ],
+    [
+     "7.0",
+     "P_h",
+     "{:.1f}"
+    ],
+    [
+     "3186.88237",
+     "T0",
+     "{:.5f}"
+    ],
+    [
+     "0.00028",
+     "T0_err_i",
+     "{:.5f}"
+    ],
+    [
+     "1.4",
+     "infl",
+     "{:.1f}"
+    ],
+    [
+     "21",
+     "n_chunks",
+     "int"
+    ],
+    [
+     "7.1",
+     "span_yr",
+     "{:.1f}"
+    ],
+    [
+     "4",
+     "dPdt",
+     "{:+.0f}"
+    ],
+    [
+     "7",
+     "dPdt_e",
+     "int"
+    ],
+    [
+     "428",
+     "dep_mid",
+     "int"
+    ],
+    [
+     "18",
+     "dep_mid_e",
+     "int"
+    ],
+    [
+     "0.56",
+     "T14_rev",
+     "{:.2f}"
+    ],
+    [
+     "0.82",
+     "t23t14",
+     "{:.2f}"
+    ],
+    [
+     "342",
+     "dep_box",
+     "int"
+    ],
+    [
+     "0.87",
+     "b_rev",
+     "{:.2f}"
+    ],
+    [
+     "24.7",
+     "snr6",
+     "{:.1f}"
+    ],
+    [
+     "1.11",
+     "amp3",
+     "{:.2f}"
+    ],
+    [
+     "0.96",
+     "amp29",
+     "{:.2f}"
+    ],
+    [
+     "1.08",
+     "amp30",
+     "{:.2f}"
+    ],
+    [
+     "1.16",
+     "amp69",
+     "{:.2f}"
+    ],
+    [
+     "0.92",
+     "amp96",
+     "{:.2f}"
+    ],
+    [
+     "1.00",
+     "amp97",
+     "{:.2f}"
+    ],
+    [
+     "3.7",
+     "amp_chi2",
+     "{:.1f}"
+    ],
+    [
+     "5",
+     "amp_dof",
+     "int"
+    ],
+    [
+     "414",
+     "n_tr_pos",
+     "int"
+    ],
+    [
+     "471",
+     "n_tr_all",
+     "int"
+    ],
+    [
+     "24.3",
+     "rec_z",
+     "{:.1f}"
+    ],
+    [
+     "0.0005",
+     "rec_p",
+     "{:.4f}"
+    ],
+    [
+     "367",
+     "rec_d",
+     "int"
+    ],
+    [
+     "15",
+     "rec_e",
+     "int"
+    ],
+    [
+     "0",
+     "rec_nge",
+     "int"
+    ],
+    [
+     "2,400",
+     "rec_nn",
+     "comma"
+    ],
+    [
+     "10.3",
+     "ts_mes",
+     "{:.1f}"
+    ],
+    [
+     "500",
+     "ts_d",
+     "int"
+    ],
+    [
+     "45",
+     "ts_de",
+     "int"
+    ],
+    [
+     "1.76",
+     "Rp",
+     "{:.2f}"
+    ],
+    [
+     "0.10",
+     "Rp_up",
+     "{:.2f}"
+    ],
+    [
+     "0.09",
+     "Rp_dn",
+     "{:.2f}"
+    ],
+    [
+     "1.58",
+     "Rp95_lo",
+     "{:.2f}"
+    ],
+    [
+     "1.97",
+     "Rp95_hi",
+     "{:.2f}"
+    ],
+    [
+     "2.35",
+     "aR_kep",
+     "{:.2f}"
+    ],
+    [
+     "0.0080",
+     "a_au",
+     "{:.4f}"
+    ],
+    [
+     "2,170",
+     "teq10",
+     "comma"
+    ],
+    [
+     "3.24",
+     "roche_rho",
+     "{:.2f}"
+    ],
+    [
+     "3.2",
+     "roche_m",
+     "{:.1f}"
+    ],
+    [
+     "4712",
+     "Teff",
+     "int"
+    ],
+    [
+     "65.0",
+     "dist",
+     "{:.1f}"
+    ],
+    [
+     "0.727",
+     "R_star",
+     "{:.3f}"
+    ],
+    [
+     "0.788",
+     "M_star",
+     "{:.3f}"
+    ],
+    [
+     "4678",
+     "teff_spec",
+     "int"
+    ],
+    [
+     "0.06",
+     "mh_spec",
+     "{:+.2f}"
+    ],
+    [
+     "0.747",
+     "r_spec",
+     "{:.3f}"
+    ],
+    [
+     "0.782",
+     "m_spec",
+     "{:.3f}"
+    ],
+    [
+     "11.1",
+     "prot",
+     "{:.1f}"
+    ],
+    [
+     "1.2",
+     "rot_alo",
+     "{:.1f}"
+    ],
+    [
+     "2.4",
+     "rot_ahi",
+     "{:.1f}"
+    ],
+    [
+     "4.55",
+     "lxlbol",
+     "{:.2f}"
+    ],
+    [
+     "1.5",
+     "vsx_sep",
+     "{:.1f}"
+    ],
+    [
+     "0.7",
+     "px_off",
+     "{:.1f}"
+    ],
+    [
+     "5.7",
+     "px_997",
+     "{:.1f}"
+    ],
+    [
+     "522",
+     "px_ntr",
+     "int"
+    ],
+    [
+     "38",
+     "nb_dchi2_min",
+     "int"
+    ],
+    [
+     "9.4",
+     "dv30_off",
+     "{:.1f}"
+    ],
+    [
+     "3.6",
+     "dv30_sig",
+     "{:.1f}"
+    ],
+    [
+     "1.30",
+     "rv_M",
+     "{:.2f}"
+    ],
+    [
+     "38",
+     "rv_n",
+     "int"
+    ],
+    [
+     "1,869",
+     "rv_span",
+     "comma"
+    ],
+    [
+     "2.25",
+     "rv_M2P",
+     "{:.2f}"
+    ],
+    [
+     "28",
+     "ell_ul",
+     "int"
+    ],
+    [
+     "0.22",
+     "ell_m",
+     "{:.2f}"
+    ],
+    [
+     "2.5",
+     "ch_rlo",
+     "{:.1f}"
+    ],
+    [
+     "3.3",
+     "ch_rhi",
+     "{:.1f}"
+    ],
+    [
+     "0.26",
+     "ch_mlo",
+     "{:.2f}"
+    ],
+    [
+     "0.70",
+     "ch_mhi",
+     "{:.2f}"
+    ],
+    [
+     "1.1",
+     "ch_dmax",
+     "{:.1f}"
+    ],
+    [
+     "38",
+     "au_lo",
+     "int"
+    ],
+    [
+     "303",
+     "au_hi",
+     "int"
+    ],
+    [
+     "0.2",
+     "sep_lo",
+     "{:.1f}"
+    ],
+    [
+     "1.9",
+     "sep_hi",
+     "{:.1f}"
+    ],
+    [
+     "0.9",
+     "surv_real_pct",
+     "{:.1f}"
+    ],
+    [
+     "2.6",
+     "surv_strict_pct",
+     "{:.1f}"
+    ],
+    [
+     "79",
+     "eb_comp",
+     "int"
+    ],
+    [
+     "13",
+     "tr_n",
+     "int"
+    ],
+    [
+     "0.06",
+     "tr_min",
+     "{:.2f}"
+    ],
+    [
+     "0.36",
+     "tr_max",
+     "{:.2f}"
+    ],
+    [
+     "0.11",
+     "tr_gaia",
+     "{:.2f}"
+    ],
+    [
+     "0.21",
+     "tr_spec",
+     "{:.2f}"
+    ],
+    [
+     "0.27",
+     "tr_tic",
+     "{:.2f}"
+    ],
+    [
+     "0.15",
+     "fpp_ours",
+     "{:.2f}"
+    ],
+    [
+     "0.0015",
+     "tr_ebmax",
+     "{:.4f}"
+    ],
+    [
+     "0.1",
+     "tr_lo_r",
+     "{:.1f}"
+    ],
+    [
+     "0.3",
+     "tr_hi_r",
+     "{:.1f}"
+    ],
+    [
+     "0.974",
+     "pt_on",
+     "{:.3f}"
+    ],
+    [
+     "0.629",
+     "pt_on_lo",
+     "{:.3f}"
+    ],
+    [
+     "0.999",
+     "pt_on_hi",
+     "{:.3f}"
+    ],
+    [
+     "0.025",
+     "pt_comp",
+     "{:.2g}"
+    ],
+    [
+     "0.0012",
+     "pt_comp_lo",
+     "{:.2g}"
+    ],
+    [
+     "0.36",
+     "pt_comp_hi",
+     "{:.2g}"
+    ],
+    [
+     "0.0006",
+     "pt_bg",
+     "{:.4f}"
+    ],
+    [
+     "0.0002",
+     "pt_ebc",
+     "{:.4f}"
+    ],
+    [
+     "0.001",
+     "pt_ebt_hi",
+     "{:.3f}"
+    ],
+    [
+     "13.0",
+     "dv_mes",
+     "{:.1f}"
+    ],
+    [
+     "2",
+     "em16_row",
+     "int"
+    ],
+    [
+     "50",
+     "em16_n",
+     "int"
+    ],
+    [
+     "0.984",
+     "em16_score",
+     "{:.3f}"
+    ],
+    [
+     "0.82",
+     "em2_lo",
+     "{:.2f}"
+    ],
+    [
+     "0.88",
+     "em2_hi",
+     "{:.2f}"
+    ],
+    [
+     "17.8",
+     "rk_snr",
+     "{:.1f}"
+    ],
+    [
+     "320",
+     "rk_d",
+     "int"
+    ],
+    [
+     "27",
+     "rk_de",
+     "int"
+    ],
+    [
+     "0.64",
+     "sig27",
+     "{:.2f}"
+    ],
+    [
+     "1.0",
+     "sig30",
+     "{:.1f}"
+    ],
+    [
+     "0.2917",
+     "P",
+     "{:.4f}"
+    ],
+    [
+     "1.8",
+     "Rp",
+     "{:.1f}"
+    ],
+    [
+     "65",
+     "dist",
+     "int"
+    ],
+    [
+     "0.56",
+     "T14_rev",
+     "{:.2f}"
+    ],
+    [
+     "2",
+     "em16_row",
+     "int"
+    ],
+    [
+     "50",
+     "em16_n",
+     "int"
+    ],
+    [
+     "0.984",
+     "em16_score",
+     "{:.3f}"
+    ],
+    [
+     "0.971",
+     "em_s136",
+     "{:.3f}"
+    ],
+    [
+     "7.0",
+     "P_h",
+     "{:.1f}"
+    ],
+    [
+     "65",
+     "dist",
+     "int"
+    ],
+    [
+     "1.8",
+     "Rp",
+     "{:.1f}"
+    ],
+    [
+     "2.35",
+     "aR_kep",
+     "{:.2f}"
+    ],
+    [
+     "0.04",
+     "dep_mid_pct",
+     "{:.2f}"
+    ],
+    [
+     "13.0",
+     "dv_mes",
+     "{:.1f}"
+    ],
+    [
+     "10.3",
+     "ts_mes",
+     "{:.1f}"
+    ],
+    [
+     "0.984",
+     "em16_score",
+     "{:.3f}"
+    ],
+    [
+     "320",
+     "rk_d",
+     "int"
+    ],
+    [
+     "27",
+     "rk_de",
+     "int"
+    ],
+    [
+     "11.8",
+     "rk_z",
+     "{:.1f}"
+    ],
+    [
+     "20",
+     "rk2_rad",
+     "int"
+    ],
+    [
+     "13",
+     "tr_n",
+     "int"
+    ],
+    [
+     "0.29170721",
+     "P",
+     "{:.8f}"
+    ],
+    [
+     "0.00000008",
+     "P_err_i",
+     "{:.8f}"
+    ],
+    [
+     "3186.88237",
+     "T0",
+     "{:.5f}"
+    ],
+    [
+     "0.00028",
+     "T0_err_i",
+     "{:.5f}"
+    ],
+    [
+     "2460186.88237",
+     "T0_bjd",
+     "{:.5f}"
+    ],
+    [
+     "428",
+     "dep_mid",
+     "int"
+    ],
+    [
+     "18",
+     "dep_mid_e",
+     "int"
+    ],
+    [
+     "342",
+     "dep_box",
+     "int"
+    ],
+    [
+     "0.56",
+     "T14_rev",
+     "{:.2f}"
+    ],
+    [
+     "0.87",
+     "b_rev",
+     "{:.2f}"
+    ],
+    [
+     "1.00",
+     "tcen",
+     "{:.2f}"
+    ],
+    [
+     "1.76",
+     "Rp",
+     "{:.2f}"
+    ],
+    [
+     "0.10",
+     "Rp_up",
+     "{:.2f}"
+    ],
+    [
+     "0.09",
+     "Rp_dn",
+     "{:.2f}"
+    ],
+    [
+     "1.71",
+     "Rp_ours",
+     "{:.2f}"
+    ],
+    [
+     "0.09",
+     "Rp_ours_up",
+     "{:.2f}"
+    ],
+    [
+     "0.08",
+     "Rp_ours_dn",
+     "{:.2f}"
+    ],
+    [
+     "2.35",
+     "aR_kep",
+     "{:.2f}"
+    ],
+    [
+     "0.0080",
+     "a_au",
+     "{:.4f}"
+    ],
+    [
+     "2,170",
+     "teq10",
+     "comma"
+    ],
+    [
+     "1.30",
+     "rv_M",
+     "{:.2f}"
+    ],
+    [
+     "0.22",
+     "ell_m",
+     "{:.2f}"
+    ],
+    [
+     "3.7",
+     "amp_chi2",
+     "{:.1f}"
+    ],
+    [
+     "5",
+     "amp_dof",
+     "int"
+    ],
+    [
+     "0.59",
+     "amp_p",
+     "{:.2f}"
+    ],
+    [
+     "35",
+     "n_sets_ok",
+     "int"
+    ],
+    [
+     "36",
+     "n_sets",
+     "int"
+    ],
+    [
+     "339",
+     "rd29",
+     "int"
+    ],
+    [
+     "39",
+     "re29",
+     "int"
+    ],
+    [
+     "426",
+     "rd69",
+     "int"
+    ],
+    [
+     "36",
+     "re69",
+     "int"
+    ],
+    [
+     "342",
+     "rd96",
+     "int"
+    ],
+    [
+     "35",
+     "re96",
+     "int"
+    ],
+    [
+     "366",
+     "rd97",
+     "int"
+    ],
+    [
+     "24",
+     "re97",
+     "int"
+    ],
+    [
+     "3.65",
+     "rec_nmax",
+     "{:.2f}"
+    ],
+    [
+     "2.6",
+     "edge29",
+     "{:.1f}"
+    ],
+    [
+     "21.9",
+     "rec_z29",
+     "{:.1f}"
+    ],
+    [
+     "1",
+     "oe_ppm",
+     "{:+.0f}"
+    ],
+    [
+     "35",
+     "oe_e_ppm",
+     "int"
+    ],
+    [
+     "19",
+     "occ",
+     "int"
+    ],
+    [
+     "13",
+     "occ_e",
+     "int"
+    ],
+    [
+     "58",
+     "occ_ul",
+     "int"
+    ],
+    [
+     "7",
+     "occ_th",
+     "int"
+    ],
+    [
+     "36",
+     "occ_day",
+     "int"
+    ],
+    [
+     "2,780",
+     "tday10",
+     "comma"
+    ],
+    [
+     "27",
+     "occ_ref",
+     "int"
+    ],
+    [
+     "0.3",
+     "albedo",
+     "{:.1f}"
+    ],
+    [
+     "0.7",
+     "px_off",
+     "{:.1f}"
+    ],
+    [
+     "5.7",
+     "px_997",
+     "{:.1f}"
+    ],
+    [
+     "13",
+     "px_997_2min",
+     "int"
+    ],
+    [
+     "9.4",
+     "dv30_off",
+     "{:.1f}"
+    ],
+    [
+     "3.6",
+     "dv30_sig",
+     "{:.1f}"
+    ],
+    [
+     "4.08",
+     "ghost_core",
+     "{:.2f}"
+    ],
+    [
+     "4.58",
+     "ghost_halo",
+     "{:.2f}"
+    ],
+    [
+     "551.3",
+     "dv_d",
+     "{:.1f}"
+    ],
+    [
+     "42.2",
+     "dv_de",
+     "{:.1f}"
+    ],
+    [
+     "0.10",
+     "dv_b",
+     "{:.2f}"
+    ],
+    [
+     "26",
+     "dv_be",
+     "int"
+    ],
+    [
+     "4.7",
+     "dv_aR",
+     "{:.1f}"
+    ],
+    [
+     "16.5",
+     "dv_rho",
+     "{:.1f}"
+    ],
+    [
+     "0.975",
+     "ruwe",
+     "{:.3f}"
+    ],
+    [
+     "1.0",
+     "acc_sig",
+     "{:.1f}"
+    ],
+    [
+     "1.6",
+     "acc_ms",
+     "{:.1f}"
+    ],
+    [
+     "1.8",
+     "acc_mse",
+     "{:.1f}"
+    ],
+    [
+     "2.5",
+     "ch_rlo",
+     "{:.1f}"
+    ],
+    [
+     "3.3",
+     "ch_rhi",
+     "{:.1f}"
+    ],
+    [
+     "0.26",
+     "ch_mlo",
+     "{:.2f}"
+    ],
+    [
+     "0.70",
+     "ch_mhi",
+     "{:.2f}"
+    ],
+    [
+     "38",
+     "au_lo",
+     "int"
+    ],
+    [
+     "303",
+     "au_hi",
+     "int"
+    ],
+    [
+     "0.2",
+     "sep_lo",
+     "{:.1f}"
+    ],
+    [
+     "1.9",
+     "sep_hi",
+     "{:.1f}"
+    ],
+    [
+     "0.11",
+     "tr_gaia",
+     "{:.2f}"
+    ],
+    [
+     "0.21",
+     "tr_spec",
+     "{:.2f}"
+    ],
+    [
+     "0.27",
+     "tr_tic",
+     "{:.2f}"
+    ],
+    [
+     "0.72",
+     "m_pub_lo",
+     "{:.2f}"
+    ],
+    [
+     "0.79",
+     "m_pub_hi",
+     "{:.2f}"
+    ],
+    [
+     "0.54",
+     "tr_flat",
+     "{:.2f}"
+    ],
+    [
+     "0.974",
+     "pt_on",
+     "{:.3f}"
+    ],
+    [
+     "0.629",
+     "pt_on_lo",
+     "{:.3f}"
+    ],
+    [
+     "0.999",
+     "pt_on_hi",
+     "{:.3f}"
+    ],
+    [
+     "2",
+     "two",
+     "int"
+    ],
+    [
+     "3",
+     "three",
+     "int"
+    ],
+    [
+     "0.1",
+     "tr_lo_r",
+     "{:.1f}"
+    ],
+    [
+     "0.3",
+     "tr_hi_r",
+     "{:.1f}"
+    ],
+    [
+     "16",
+     "pb_pct",
+     "int"
+    ],
+    [
+     "3.24",
+     "roche_rho",
+     "{:.2f}"
+    ],
+    [
+     "3.2",
+     "roche_m",
+     "{:.1f}"
+    ],
+    [
+     "11.1",
+     "prot",
+     "{:.1f}"
+    ],
+    [
+     "3.6",
+     "K_min",
+     "{:.1f}"
+    ],
+    [
+     "9.2",
+     "K_8",
+     "{:.1f}"
+    ],
+    [
+     "3.2",
+     "roche_m",
+     "{:.1f}"
+    ],
+    [
+     "8",
+     "m_rocky",
+     "int"
+    ],
+    [
+     "1.4",
+     "infl",
+     "{:.1f}"
+    ],
+    [
+     "2.2",
+     "oc96",
+     "{:.1f}"
+    ],
+    [
+     "0.9",
+     "oc96_e",
+     "{:.1f}"
+    ],
+    [
+     "10.6",
+     "Gmag",
+     "{:.1f}"
+    ],
+    [
+     "98.9",
+     "speck_lo",
+     "{:.1f}"
+    ],
+    [
+     "99.6",
+     "speck_hi",
+     "{:.1f}"
+    ],
+    [
+     "0.013",
+     "tr_img",
+     "{:.3f}"
+    ],
+    [
+     "4",
+     "four",
+     "int"
+    ],
+    [
+     "5",
+     "five",
+     "int"
+    ],
+    [
+     "0.1",
+     "c01",
+     "{:.1f}"
+    ],
+    [
+     "0.2",
+     "c02",
+     "{:.1f}"
+    ],
+    [
+     "1.2",
+     "c12",
+     "{:.1f}"
+    ],
+    [
+     "54.6",
+     "dec_abs",
+     "{:.1f}"
+    ]
+   ]
+  }
+ },
+ "identifiers": [
+  "tic-207109417-01",
+  "doi:10.5281/zenodo.23895647",
+  "doi:10.5281/zenodo.24088175",
+  "doi:10.5281/zenodo.17707413",
+  "Zenodo 17707413",
+  "doi:10.5281/zenodo.15466292",
+  "Zenodo 15466292",
+  "arXiv:2502.09790",
+  "Table 16",
+  "Valizadegan+2025",
+  "TIC 207109417.01",
+  "TIC 207109417",
+  "207109417-tce-292",
+  "TCE 207109417-01",
+  "207109417-01",
+  "TYC 8491-757-1",
+  "TYC 8491-757-2",
+  "GSC 08491-00757",
+  "Gaia DR3 4740899667147337728",
+  "Gaia DR4 4740899667147337728",
+  "4740899667147337728",
+  "2MASS J02492961-5438150",
+  "WISEA J024929.67-543814.1",
+  "TDS 2366",
+  "WDS J02495-5438AB",
+  "WDS J02495-5438",
+  "sectors 1-36",
+  "S1-S36",
+  "sector 69",
+  "sector 134",
+  "sectors 3 and 30",
+  "sectors 29, 69, 96 and 97",
+  "sectors 29, 69, 96, 97",
+  "sectors 3-97",
+  "sector-97",
+  "sector-30",
+  "sectors 3, 30, 1-36",
+  "sectors 29, 69",
+  "sectors 29, 69, 96, 97",
+  "S29, S69, S96, S97",
+  "(29, 69, 96, 97)",
+  "S3, S30, S1-S36",
+  "sector 29",
+  "sector 30",
+  "sector 96",
+  "sector 69",
+  "S3-S97",
+  "S29-S97",
+  "2-min",
+  "10-min",
+  "ExoMiner++ 2.0",
+  "TIC 8.2",
+  "TIC-8.2",
+  "207109417",
+  "out/factory/207109417/s5/corrections_applied.json",
+  "S1-S3",
+  "1-minute",
+  "3′ × 3′",
+  "30\"",
+  "99.7%",
+  "(3σ)",
+  "3σ",
+  "3 sigma",
+  "95%:",
+  "albedo 0,",
+  "one 1991 observation",
+  "da1a4e3",
+  "#1d4ed8",
+  "#dc2626",
+  "7.0-hour transit-like signal",
+  "the 2-min data",
+  "2 min"
+ ],
+ "uat": [
+  "Exoplanets",
+  "Transit photometry",
+  "K dwarf stars"
+ ]
+}

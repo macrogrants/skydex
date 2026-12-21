@@ -1,0 +1,577 @@
+{
+  "survey": {
+    "programs": [
+      "PID 1012 (F106, F158, F184)",
+      "PID 1015 (F087, F129, F158)",
+      "PID 1042 (F062, F146, F184)"
+    ],
+    "field_prefix": "270p65 (North Ecliptic Pole border, |b|=29.8 deg, 8.73 deg from nearest prior Skydex Roman lens)",
+    "n_skycells": 16,
+    "valid_3program_area_deg2": 0.06724,
+    "n_red_deflectors_screened": 857,
+    "n_excluded_known_30arcsec": 18,
+    "master_exclusion_entries": 62118,
+    "emp_psfs": {
+      "F062": {
+        "n_stars": 17,
+        "fwhm_arcsec": 0.11
+      },
+      "F087": {
+        "n_stars": 46,
+        "fwhm_arcsec": 0.14
+      },
+      "F158": {
+        "n_stars": 37,
+        "fwhm_arcsec": 0.14
+      }
+    }
+  },
+  "upper_limits_95cl": {
+    "poisson_zero_events_n95": 2.995732,
+    "strict_lens_survivors": 0,
+    "completeness_overall_055_185": 0.2857142857142857,
+    "completeness_peak_095_135": 0.4,
+    "upper_limit_overall_deg2": 155.9,
+    "upper_limit_peak_095_135_deg2": 111.4,
+    "upper_limit_overall_per_lrg_pct": 1.22,
+    "upper_limit_peak_per_lrg_pct": 0.87
+  },
+  "blinded_challenge": {
+    "n_total": 28,
+    "n_lenses": 14,
+    "n_impostors": 14,
+    "frozen_scores_sha256": "14512324f94e70fa1d9749c56c3bf7e5b6b731a963ef65bd69cdb3194fd640a4",
+    "roc_auc_bidir_h2_vs_h3": 0.7959,
+    "roc_auc_v2_composite": 0.6939,
+    "tpr": 0.2857,
+    "fpr": 0.0,
+    "completeness_by_theta_E": {
+      "0.55-0.95": {
+        "passed": 1,
+        "total": 5,
+        "rate": 0.2
+      },
+      "0.95-1.35": {
+        "passed": 2,
+        "total": 5,
+        "rate": 0.4
+      },
+      "1.35-1.85": {
+        "passed": 1,
+        "total": 4,
+        "rate": 0.25
+      }
+    },
+    "by_class": {
+      "IMPOSTOR_SPIRAL": {
+        "n": 4,
+        "passed": 0,
+        "median_v2": -85.0,
+        "median_bidir_min": -750.12
+      },
+      "EPL_LENS": {
+        "n": 14,
+        "passed": 4,
+        "median_v2": -24.42,
+        "median_bidir_min": -12.02
+      },
+      "IMPOSTOR_RING": {
+        "n": 5,
+        "passed": 0,
+        "median_v2": -85.0,
+        "median_bidir_min": -309.2
+      },
+      "IMPOSTOR_PAIR": {
+        "n": 3,
+        "passed": 0,
+        "median_v2": -115.0,
+        "median_bidir_min": -160.18
+      },
+      "IMPOSTOR_ARTIFACT": {
+        "n": 2,
+        "passed": 0,
+        "median_v2": -7.13,
+        "median_bidir_min": -6.43
+      }
+    }
+  },
+  "leakage_sentinel": [
+    {
+      "tid": "V_270p65x55y58_00",
+      "role": "virgin_lrg",
+      "max_param_diff_corrupt_red": 0.0,
+      "max_param_diff_corrupt_blue": 0.0,
+      "passed": true
+    },
+    {
+      "tid": "V_270p65x59y56_01",
+      "role": "virgin_lrg",
+      "max_param_diff_corrupt_red": 0.0,
+      "max_param_diff_corrupt_blue": 0.0,
+      "passed": true
+    },
+    {
+      "tid": "V_270p65x57y58_05",
+      "role": "virgin_lrg",
+      "max_param_diff_corrupt_red": 0.0,
+      "max_param_diff_corrupt_blue": 0.0,
+      "passed": true
+    },
+    {
+      "tid": "POS_EQ1_270p65x59y56_00",
+      "role": "pos_control",
+      "max_param_diff_corrupt_red": 0.0,
+      "max_param_diff_corrupt_blue": 0.0,
+      "passed": true
+    },
+    {
+      "tid": "POS_BM_J033002",
+      "role": "pos_control_benchmark",
+      "max_param_diff_corrupt_red": 0.0,
+      "max_param_diff_corrupt_blue": 0.0,
+      "passed": true
+    }
+  ],
+  "perturbation_stress": [
+    {
+      "tid": "V_270p65x55y58_00",
+      "role": "virgin_lrg",
+      "base_theta_E": 0.744,
+      "base_bidir_min_vs_h3": 2117.96,
+      "n_variants_positive": "7/7",
+      "variants": {
+        "mask_tight_025_175": {
+          "theta_E": 0.728,
+          "bidir_min_vs_h3": 1361.33,
+          "bidir_min_h2_sig": 11519.8,
+          "hit_bound": false
+        },
+        "mask_wide_040_230": {
+          "theta_E": 0.708,
+          "bidir_min_vs_h3": 2989.13,
+          "bidir_min_h2_sig": 23339.21,
+          "hit_bound": false
+        },
+        "psf_minus15pct": {
+          "theta_E": 0.64,
+          "bidir_min_vs_h3": 2495.8,
+          "bidir_min_h2_sig": 20128.8,
+          "hit_bound": false
+        },
+        "psf_plus15pct": {
+          "theta_E": 0.635,
+          "bidir_min_vs_h3": 2455.35,
+          "bidir_min_h2_sig": 19907.64,
+          "hit_bound": false
+        },
+        "bounds_tight": {
+          "theta_E": 0.645,
+          "bidir_min_vs_h3": 2519.28,
+          "bidir_min_h2_sig": 19996.99,
+          "hit_bound": false
+        },
+        "bounds_wide": {
+          "theta_E": 0.621,
+          "bidir_min_vs_h3": 2435.9,
+          "bidir_min_h2_sig": 19913.61,
+          "hit_bound": false
+        },
+        "h1_single_sersic": {
+          "theta_E": 0.638,
+          "bidir_min_vs_h3": 2274.81,
+          "bidir_min_h2_sig": 21421.7,
+          "hit_bound": false
+        }
+      }
+    },
+    {
+      "tid": "V_270p65x59y56_01",
+      "role": "virgin_lrg",
+      "base_theta_E": 0.533,
+      "base_bidir_min_vs_h3": 669.73,
+      "n_variants_positive": "7/7",
+      "variants": {
+        "mask_tight_025_175": {
+          "theta_E": 0.603,
+          "bidir_min_vs_h3": 73.89,
+          "bidir_min_h2_sig": 1357.22,
+          "hit_bound": false
+        },
+        "mask_wide_040_230": {
+          "theta_E": 0.667,
+          "bidir_min_vs_h3": 1369.06,
+          "bidir_min_h2_sig": 10253.03,
+          "hit_bound": false
+        },
+        "psf_minus15pct": {
+          "theta_E": 0.639,
+          "bidir_min_vs_h3": 1036.69,
+          "bidir_min_h2_sig": 4930.54,
+          "hit_bound": false
+        },
+        "psf_plus15pct": {
+          "theta_E": 0.63,
+          "bidir_min_vs_h3": 742.81,
+          "bidir_min_h2_sig": 4893.07,
+          "hit_bound": false
+        },
+        "bounds_tight": {
+          "theta_E": 0.648,
+          "bidir_min_vs_h3": 944.87,
+          "bidir_min_h2_sig": 4824.18,
+          "hit_bound": false
+        },
+        "bounds_wide": {
+          "theta_E": 0.612,
+          "bidir_min_vs_h3": 1030.12,
+          "bidir_min_h2_sig": 4948.53,
+          "hit_bound": false
+        },
+        "h1_single_sersic": {
+          "theta_E": 0.636,
+          "bidir_min_vs_h3": 608.28,
+          "bidir_min_h2_sig": 4818.2,
+          "hit_bound": false
+        }
+      }
+    },
+    {
+      "tid": "V_270p65x57y58_05",
+      "role": "virgin_lrg",
+      "base_theta_E": 0.833,
+      "base_bidir_min_vs_h3": 366.45,
+      "n_variants_positive": "7/7",
+      "variants": {
+        "mask_tight_025_175": {
+          "theta_E": 0.88,
+          "bidir_min_vs_h3": 722.33,
+          "bidir_min_h2_sig": 1946.26,
+          "hit_bound": false
+        },
+        "mask_wide_040_230": {
+          "theta_E": 0.895,
+          "bidir_min_vs_h3": 527.38,
+          "bidir_min_h2_sig": 1927.19,
+          "hit_bound": false
+        },
+        "psf_minus15pct": {
+          "theta_E": 0.887,
+          "bidir_min_vs_h3": 943.45,
+          "bidir_min_h2_sig": 2007.93,
+          "hit_bound": false
+        },
+        "psf_plus15pct": {
+          "theta_E": 0.897,
+          "bidir_min_vs_h3": 875.05,
+          "bidir_min_h2_sig": 1913.47,
+          "hit_bound": false
+        },
+        "bounds_tight": {
+          "theta_E": 1.323,
+          "bidir_min_vs_h3": 190.68,
+          "bidir_min_h2_sig": 1927.65,
+          "hit_bound": false
+        },
+        "bounds_wide": {
+          "theta_E": 0.888,
+          "bidir_min_vs_h3": 869.19,
+          "bidir_min_h2_sig": 1909.46,
+          "hit_bound": false
+        },
+        "h1_single_sersic": {
+          "theta_E": 0.936,
+          "bidir_min_vs_h3": 869.02,
+          "bidir_min_h2_sig": 1910.54,
+          "hit_bound": false
+        }
+      }
+    },
+    {
+      "tid": "POS_EQ1_270p65x59y56_00",
+      "role": "pos_control",
+      "base_theta_E": 1.867,
+      "base_bidir_min_vs_h3": -4.68,
+      "n_variants_positive": "5/7",
+      "variants": {
+        "mask_tight_025_175": {
+          "theta_E": 1.844,
+          "bidir_min_vs_h3": 18.79,
+          "bidir_min_h2_sig": 178.85,
+          "hit_bound": false
+        },
+        "mask_wide_040_230": {
+          "theta_E": 1.965,
+          "bidir_min_vs_h3": -73.83,
+          "bidir_min_h2_sig": 87.94,
+          "hit_bound": false
+        },
+        "psf_minus15pct": {
+          "theta_E": 1.905,
+          "bidir_min_vs_h3": 29.19,
+          "bidir_min_h2_sig": 187.32,
+          "hit_bound": false
+        },
+        "psf_plus15pct": {
+          "theta_E": 1.908,
+          "bidir_min_vs_h3": 8.25,
+          "bidir_min_h2_sig": 158.42,
+          "hit_bound": false
+        },
+        "bounds_tight": {
+          "theta_E": 1.965,
+          "bidir_min_vs_h3": 29.29,
+          "bidir_min_h2_sig": 181.73,
+          "hit_bound": false
+        },
+        "bounds_wide": {
+          "theta_E": 1.172,
+          "bidir_min_vs_h3": -114.66,
+          "bidir_min_h2_sig": 51.72,
+          "hit_bound": false
+        },
+        "h1_single_sersic": {
+          "theta_E": 1.913,
+          "bidir_min_vs_h3": 7.39,
+          "bidir_min_h2_sig": 190.19,
+          "hit_bound": false
+        }
+      }
+    },
+    {
+      "tid": "POS_BM_J033002",
+      "role": "pos_control_benchmark",
+      "base_theta_E": 1.14,
+      "base_bidir_min_vs_h3": -126.16,
+      "n_variants_positive": "0/7",
+      "variants": {
+        "mask_tight_025_175": {
+          "theta_E": 1.347,
+          "bidir_min_vs_h3": -14.43,
+          "bidir_min_h2_sig": 25.7,
+          "hit_bound": false
+        },
+        "mask_wide_040_230": {
+          "theta_E": 1.556,
+          "bidir_min_vs_h3": -1803.32,
+          "bidir_min_h2_sig": 24.23,
+          "hit_bound": false
+        },
+        "psf_minus15pct": {
+          "theta_E": 1.12,
+          "bidir_min_vs_h3": -498.43,
+          "bidir_min_h2_sig": 21.98,
+          "hit_bound": false
+        },
+        "psf_plus15pct": {
+          "theta_E": 1.133,
+          "bidir_min_vs_h3": -13.19,
+          "bidir_min_h2_sig": 42.67,
+          "hit_bound": false
+        },
+        "bounds_tight": {
+          "theta_E": 1.13,
+          "bidir_min_vs_h3": -446.92,
+          "bidir_min_h2_sig": 23.56,
+          "hit_bound": false
+        },
+        "bounds_wide": {
+          "theta_E": 1.138,
+          "bidir_min_vs_h3": -446.29,
+          "bidir_min_h2_sig": 24.19,
+          "hit_bound": false
+        },
+        "h1_single_sersic": {
+          "theta_E": 1.127,
+          "bidir_min_vs_h3": -11.53,
+          "bidir_min_h2_sig": 53.44,
+          "hit_bound": false
+        }
+      }
+    }
+  ],
+  "cross_program_case_studies": [
+    {
+      "tid": "V_270p65x55y58_04",
+      "role": "virgin_lrg",
+      "cell": "270p65x55y58",
+      "ra": 269.066214,
+      "dec": 65.179773,
+      "theta_E": 0.882,
+      "bidir_min_vs_h3": 168.82,
+      "bidir_min_vs_h4": 21.86,
+      "cross_program_f158_1012_vs_1015_corr": 0.909,
+      "f106_1012_ann_pk_snr": 21.97,
+      "simbad_15arcsec": [
+        {
+          "err": "HTTP Error 404: Not Found"
+        }
+      ],
+      "ned_15arcsec": [
+        {
+          "name": "WISEA J175615.86+651046.6",
+          "type": "IrS",
+          "sep_arcmin": ""
+        }
+      ],
+      "gaia_dr4_5arcsec": [],
+      "mast_l2_count": 0,
+      "mast_l2_sample": [
+        {
+          "err": "The read operation timed out"
+        }
+      ]
+    },
+    {
+      "tid": "V_270p65x61y56_02",
+      "role": "virgin_lrg",
+      "cell": "270p65x61y56",
+      "ra": 268.160255,
+      "dec": 65.050187,
+      "theta_E": 1.072,
+      "bidir_min_vs_h3": 299.86,
+      "bidir_min_vs_h4": -167.1,
+      "cross_program_f158_1012_vs_1015_corr": 0.69,
+      "f106_1012_ann_pk_snr": 6.96,
+      "simbad_15arcsec": [
+        {
+          "err": "HTTP Error 404: Not Found"
+        }
+      ],
+      "ned_15arcsec": [
+        {
+          "name": "WISEA J175238.48+650300.3",
+          "type": "IrS",
+          "sep_arcmin": ""
+        }
+      ],
+      "gaia_dr4_5arcsec": [],
+      "mast_l2_count": 0,
+      "mast_l2_sample": [
+        {
+          "err": "The read operation timed out"
+        }
+      ]
+    },
+    {
+      "tid": "V_270p65x59y56_01",
+      "role": "virgin_lrg",
+      "cell": "270p65x59y56",
+      "ra": 268.49202,
+      "dec": 65.014441,
+      "theta_E": 0.533,
+      "bidir_min_vs_h3": 669.73,
+      "bidir_min_vs_h4": -158.48,
+      "cross_program_f158_1012_vs_1015_corr": 0.967,
+      "f106_1012_ann_pk_snr": 48.95,
+      "simbad_15arcsec": [
+        {
+          "err": "HTTP Error 404: Not Found"
+        }
+      ],
+      "ned_15arcsec": [
+        {
+          "err": "HTTP Error 503: Service Unavailable"
+        }
+      ],
+      "gaia_dr4_5arcsec": [],
+      "mast_l2_count": 0,
+      "mast_l2_sample": [
+        {
+          "err": "The read operation timed out"
+        }
+      ]
+    },
+    {
+      "tid": "V_270p65x59y56_04",
+      "role": "virgin_lrg",
+      "cell": "270p65x59y56",
+      "ra": 268.46612,
+      "dec": 65.030222,
+      "theta_E": 0.613,
+      "bidir_min_vs_h3": -460.13,
+      "bidir_min_vs_h4": -161.1,
+      "cross_program_f158_1012_vs_1015_corr": 0.79,
+      "f106_1012_ann_pk_snr": 10.4,
+      "simbad_15arcsec": [
+        {
+          "err": "HTTP Error 404: Not Found"
+        }
+      ],
+      "ned_15arcsec": [
+        {
+          "name": "WISEA J175351.94+650148.5",
+          "type": "UvS",
+          "sep_arcmin": ""
+        },
+        {
+          "name": "DESI J268.4713+65.0288",
+          "type": "G",
+          "sep_arcmin": ""
+        },
+        {
+          "name": "WISEA J175353.34+650143.5",
+          "type": "IrS",
+          "sep_arcmin": ""
+        }
+      ],
+      "gaia_dr4_5arcsec": [],
+      "mast_l2_count": 0,
+      "mast_l2_sample": [
+        {
+          "err": "The read operation timed out"
+        }
+      ]
+    },
+    {
+      "tid": "POS_EQ1_270p65x59y56_00",
+      "role": "pos_control",
+      "cell": "270p65x59y56",
+      "ra": 268.46363012596834,
+      "dec": 65.05425689620138,
+      "theta_E": 1.867,
+      "bidir_min_vs_h3": -4.68,
+      "bidir_min_vs_h4": -85.24,
+      "cross_program_f158_1012_vs_1015_corr": 0.733,
+      "f106_1012_ann_pk_snr": 6.25,
+      "simbad_15arcsec": [
+        {
+          "err": "HTTP Error 404: Not Found"
+        }
+      ],
+      "ned_15arcsec": [
+        {
+          "name": "WISEA J175351.21+650315.6",
+          "type": "IrS",
+          "sep_arcmin": ""
+        },
+        {
+          "name": "WISEA J175351.26+650311.6",
+          "type": "IrS",
+          "sep_arcmin": ""
+        },
+        {
+          "name": "DESI J268.4678+65.0548",
+          "type": "G",
+          "sep_arcmin": ""
+        },
+        {
+          "name": "WISEA J175352.32+650322.7",
+          "type": "IrS",
+          "sep_arcmin": ""
+        },
+        {
+          "name": "2MASS J17535234+6503234",
+          "type": "IrS",
+          "sep_arcmin": ""
+        }
+      ],
+      "gaia_dr4_5arcsec": [],
+      "mast_l2_count": 0,
+      "mast_l2_sample": [
+        {
+          "err": "The read operation timed out"
+        }
+      ]
+    }
+  ]
+}

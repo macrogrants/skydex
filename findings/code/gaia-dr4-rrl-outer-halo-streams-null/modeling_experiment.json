@@ -1,0 +1,219 @@
+{
+  "archive_inputs": {
+    "exposures": [
+      {
+        "excluded": false,
+        "id": "gaia_dr4_vari_rrlyrae_allsky_245812",
+        "instrument": "Gaia-DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_gaia_source_allsky_join",
+        "instrument": "Gaia-DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_total_galactic_extinction_hpx8",
+        "instrument": "Gaia-DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "gaia_dr4_source_with_rv_apchem_117562",
+        "instrument": "Gaia-DR4",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": false,
+        "id": "desi_dr1_mws_halo_413023_crossmatch",
+        "instrument": "DESI-DR1",
+        "used_in_prior_stack": false
+      },
+      {
+        "excluded": true,
+        "id": "prior_gaia_dr4_10_30kpc_rgb_giants_2026",
+        "instrument": "Gaia-DR4-RVS",
+        "used_in_prior_stack": true
+      }
+    ]
+  },
+  "bidirectional_transfer": {
+    "additional_transfers": {
+      "rrab_vs_rrc_orphan_chenab": {
+        "forward_margin": 24.05,
+        "reverse_margin": 63.128
+      },
+      "rrl_vs_desi_giants_orphan_chenab": {
+        "forward_margin": -1759.861,
+        "reverse_margin": 21.302
+      }
+    },
+    "forward": {
+      "hypothesis_score": -724.6486,
+      "label": "Even-3deg -> Odd-3deg",
+      "rivals": {
+        "localized_clump": -804.5861,
+        "smooth_halo_sgr_lmc": -807.5854,
+        "wide_diffuse_cloud": -783.2014
+      }
+    },
+    "lower_is_better": false,
+    "metric": "held_out_log_likelihood_sum",
+    "physical_signature": {
+      "min_required": 0.22,
+      "name": "elongated_aspect_ratio_over_10",
+      "value": 1.0
+    },
+    "reverse": {
+      "hypothesis_score": -738.4481,
+      "label": "Odd-3deg -> Even-3deg",
+      "rivals": {
+        "localized_clump": -821.3908,
+        "smooth_halo_sgr_lmc": -815.8927,
+        "wide_diffuse_cloud": -793.1627
+      }
+    }
+  },
+  "blind_challenge": {
+    "frozen_before_unblinding": true,
+    "generator": "independent_3d_mw_potential_leapfrog_orbit_vs_hard_decoys_n50",
+    "negative_false_positives": 1,
+    "negative_total": 25,
+    "positive_total": 25,
+    "positive_wins": 19,
+    "predictions_sha256": "6e72aa95ccf1889ec037309151a146ddcab3f480529b3ab9b0acdf1aef07242c",
+    "roc_auc": 0.752,
+    "simulation_vs_real_gap": {
+      "blind_fpr": 0.04,
+      "blind_tpr": 0.76,
+      "fpr_gap": 0.03407407407407407,
+      "real_fpr": 0.07407407407407407,
+      "real_tpr": 0.7647058823529411,
+      "tpr_gap": -0.004705882352941115
+    }
+  },
+  "candidate_id": "gaia-dr4-rrl-outer-halo-streams-20-85kpc",
+  "detectability": {
+    "injections_recovered": 502,
+    "injections_total": 640,
+    "null_channels": [
+      {
+        "channel": "whole_sky_outer_halo_rrl_20_85kpc_Nge24_sw0p5",
+        "detected": false,
+        "separation_sigma": 4.9,
+        "summary": "Zero novel cold outer-halo streams pass 4-model dBIC_best>10 + bidirectional transfer across 6,194 ex-known RRL (20-85 kpc); 640 real-sky injections bound N_95 across 20-85 kpc."
+      },
+      {
+        "channel": "top_novel_oneway_lead_gdr4_rrl_j1124p81_35kpc",
+        "detected": false,
+        "separation_sigma": 2.4,
+        "summary": "Top novel unmasked peak (RA=171.0, Dec=+81.5, d=35.4 kpc, dBIC_best=+20.9) fails bidirectional transfer on both interleaved stripes (-19.6/+1.9) and RRab<->RRc (+0.6/-13.8); held as sub-threshold open fragment lead."
+      }
+    ]
+  },
+  "domain": "milky_way_outer_halo_stellar_streams",
+  "experiment_sha256": "a025ed556f1cda8d9e747a63b31f24750a950456632d8a2389153d92a699045c",
+  "feature_concealment": [
+    {
+      "beats_paired_rival": true,
+      "feature": "orphan_chenab_north_populated_core",
+      "gap_delta_lnl": 36.95,
+      "gap_width_deg": 8.0,
+      "mask_radius_arcsec": 14400.0,
+      "n_obs_gap": 11.0,
+      "n_pred_gap": 5.71,
+      "position_miss_arcsec": 986.3,
+      "predicted_to_observed_flux_ratio": 0.519,
+      "psf_fwhm_arcsec": 7877.2
+    },
+    {
+      "beats_paired_rival": true,
+      "feature": "orphan_chenab_north_populated_core",
+      "gap_delta_lnl": 46.94,
+      "gap_width_deg": 12.0,
+      "mask_radius_arcsec": 21600.0,
+      "n_obs_gap": 13.99,
+      "n_pred_gap": 8.49,
+      "position_miss_arcsec": 501.7,
+      "predicted_to_observed_flux_ratio": 0.607,
+      "psf_fwhm_arcsec": 7689.7
+    }
+  ],
+  "leakage_check": {
+    "folds_checked": 4,
+    "max_abs_prediction_delta": 0.0,
+    "method": "replace_hidden_split_pm_and_dm_with_extreme_sentinels_9999",
+    "tolerance": 1e-09
+  },
+  "model_family": "4model_footprint_em_rrl_5d_continuous_mixture",
+  "perturbations": [
+    {
+      "bound_hit": false,
+      "delta_metric": 170.389,
+      "hypothesis_wins": true,
+      "name": "extinction_plus_20pct"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 217.612,
+      "hypothesis_wins": true,
+      "name": "extinction_minus_20pct"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 154.361,
+      "hypothesis_wins": true,
+      "name": "mg_zeropoint_plus_0p10"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 218.932,
+      "hypothesis_wins": true,
+      "name": "mg_zeropoint_minus_0p10"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 156.665,
+      "hypothesis_wins": true,
+      "name": "distance_cut_shift"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 219.486,
+      "hypothesis_wins": true,
+      "name": "pm_error_inflation_1p2x"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 218.881,
+      "hypothesis_wins": true,
+      "name": "parameter_bounds_tighter"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 218.881,
+      "hypothesis_wins": true,
+      "name": "parameter_bounds_wider"
+    },
+    {
+      "bound_hit": false,
+      "delta_metric": 193.663,
+      "hypothesis_wins": true,
+      "name": "leave_one_member_out_jackknife"
+    }
+  ],
+  "real_controls": {
+    "negative_false_positives": 2,
+    "negative_name": "pm_flipped_empty_halo_plus_unmasked_dsph_gc_impostors",
+    "negative_total": 27,
+    "positive_name": "known_outer_halo_rrl_streams_20_85kpc",
+    "positive_total": 17,
+    "positive_wins": 13,
+    "rank_fraction": 0.8824
+  },
+  "schema": "modeling-experiment/v1",
+  "sealed_at": 1797647411.5991027,
+  "summary": "Whole-sky outer-halo (20-85 kpc, |b|>20 deg) Gaia DR4 VariRrlyrae x GaiaSource + DESI DR1 MWS + GaiaSourceWithRv stream search and calibrated 95% CL bounded null using 4 competing continuous EM models (cold thin stream vs smooth gradient halo + Sgr/LMC drift vs localized dwarf/GC clump vs wide diffuse wake)."
+}

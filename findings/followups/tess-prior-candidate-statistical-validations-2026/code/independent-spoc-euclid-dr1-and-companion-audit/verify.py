@@ -49,6 +49,7 @@ def main() -> int:
     )
 
     # 2. Cross-check parent catalog.csv when present in repo tree
+    # Supports both the original 52-row snapshot and the expanded post-PR #2044 catalog (56 rows).
     repo_root = here.parents[4] if len(here.parents) >= 5 else None
     parent_catalog = (
         repo_root / "findings" / "code" / "tess-prior-candidate-statistical-validations-2026" / "catalog.csv"
@@ -56,17 +57,24 @@ def main() -> int:
         else None
     )
     catalog_checked = False
+    parent_total_rows = None
+    parent_m20_count = None
     if parent_catalog is not None and parent_catalog.is_file():
         with parent_catalog.open(encoding="utf-8", newline="") as fh:
             cat_rows = list(csv.DictReader(fh))
-        assert len(cat_rows) == 52, f"catalog.csv rows={len(cat_rows)} != 52"
+        parent_total_rows = len(cat_rows)
+        assert parent_total_rows >= 52, f"catalog.csv rows={parent_total_rows} < 52"
         cat_tics = {int(r["tic"]) for r in cat_rows}
         audit_tics = {int(k) for k in hosts}
-        assert cat_tics == audit_tics, "Host TIC mismatch between catalog.csv and audit_summary.json"
-        fpp_fail = [r["label"] for r in cat_rows if float(r["fpp_m1"]) >= 0.015]
+        assert audit_tics.issubset(cat_tics), "Audited host TICs missing from parent catalog.csv"
+        audited_rows = [r for r in cat_rows if int(r["tic"]) in audit_tics]
+        assert len(audited_rows) >= 52, f"Audited TIC rows={len(audited_rows)} < 52"
+        fpp_fail = [r["label"] for r in audited_rows if float(r["fpp_m1"]) >= 0.015]
         assert fpp_fail == ["TOI-6558.02"], f"Unexpected FPP_M1 >= 0.015 list: {fpp_fail}"
-        m20_count = sum(1 for r in cat_rows if r["fpp_m20"].strip())
-        assert m20_count == 32, f"Expected 32 rows with fpp_m20, got {m20_count}"
+        toi6558_row = next(r for r in audited_rows if r["label"] == "TOI-6558.02")
+        if "statistically_validated" in toi6558_row and parent_total_rows >= 56:
+            assert toi6558_row["statistically_validated"].strip().lower() == "false"
+        parent_m20_count = sum(1 for r in cat_rows if r.get("fpp_m20", "").strip())
         catalog_checked = True
 
     # 3. Verify Gaia DR3 multiplicity & neighbor screen across all 39 hosts
@@ -133,9 +141,13 @@ def main() -> int:
 
     # Print concise verification report
     print("VERIFY OK: tess-prior-candidate-statistical-validations-2026 independent follow-up audit")
-    print(f"  Candidates / unique hosts : 52 / 39 (parent catalog.csv cross-checked: {catalog_checked})")
+    print(
+        f"  Candidates / unique hosts : 52 / 39 (parent catalog.csv cross-checked: {catalog_checked}"
+        + (f", parent_rows={parent_total_rows}, nonblank_fpp_m20={parent_m20_count}" if catalog_checked else "")
+        + ")"
+    )
     print("  Disposition hygiene       : 0/52 CP/KP, 0/52 FP/FA/APC/EB/BD, 51/52 unboosted FPP_M1 < 0.015")
-    print("  Sole M=20-dependent row   : TOI-6558.02 (TIC 420529106, FPP_M1=0.02543 -> FPP_M20=0.0013)")
+    print("  Unvalidated Wave-1 row    : TOI-6558.02 (TIC 420529106, FPP_M1=0.02543, NFPP=0.007277; fixed in PR #2044)")
     print("  Gaia DR3 single-star      : 0/39 NSS>0, 0/39 IPD>=2, 0/39 <2.5\", lone RUWE>1.4 = TIC 240968774 (1.467)")
     print(
         f"  Bound companion (<21\")   : TIC 404736082 + Gaia DR3 {comp['companion_gaia_dr3_id']} "

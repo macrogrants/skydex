@@ -1,0 +1,58 @@
+{
+  "target": "AT 2022sfe / PGIR22akgylf / ZTF22abazrjk",
+  "date": "2026-12-18",
+  "positive_controls": [
+    {
+      "service": "arXiv / ALeRCE / VSX / IDIA SIMBAD",
+      "control": "AT 2022sfe / PGIR22akgylf",
+      "result": "Recovered arXiv:2606.12532, 374 positive ZTF alerts, VSX PGIR22akgylf (Type N), SIMBAD AT 2022sfe [No*]"
+    },
+    {
+      "service": "Blank-sky ASKAP RACS_2004+37",
+      "control": "200 off-source positions",
+      "result": "0/200 at |delta_sigma|>=5 (max 2.28), 0/200 late SNR>=5 (max 2.46)"
+    }
+  ],
+  "queries": [
+    {
+      "service": "NASA ADS (prior prep record)",
+      "radius_arcsec": null,
+      "result": "6 hits (2026arXiv260612532S, 2022ATel15587....1D, 2022JAVSO..50..260S, 2026Univ...12...53K, 2026arXiv260212955I, 2023arXiv231104903S); zero radio detections"
+    },
+    {
+      "service": "arXiv API + full-text HTML of arXiv:2606.12532v1 (live 2026-12-18)",
+      "radius_arcsec": null,
+      "result": "0 mentions of VLASS, VLA, ASKAP, RACS, mJy, GHz, kpc, distance, or GCVS; 4 'radio' strings are 2 NRAO affiliations and 2 generic background mentions"
+    },
+    {
+      "service": "NED live conesearch",
+      "radius_arcsec": 60,
+      "result": "45 IR/2MASS/WISE sources; zero radio sources"
+    },
+    {
+      "service": "SIMBAD CfA mirror (live 2026-12-18)",
+      "radius_arcsec": 60,
+      "result": "GAP: timed out on both sim-tap/sync and sim-coo; prior IDIA SIMBAD 15 arcsec check returned AT 2022sfe [No*] at 0.47 arcsec"
+    },
+    {
+      "service": "VizieR IDIA (NVSS, FIRST, RACS-DR1, AllWISE, 2MASS, Gaia DR3)",
+      "radius_arcsec": 90,
+      "result": "0 NVSS (90 arcsec), 0 FIRST (60 arcsec), 0 RACS-DR1 (60 arcsec); AllWISE nearest 6.75 arcsec"
+    },
+    {
+      "service": "Web search (ATel, AAVSO, Scholar, arXiv)",
+      "radius_arcsec": null,
+      "result": "Confirmed ATel #15587 (PGIR discovery) and arXiv:2606.12532 (TESS slow-rise); zero radio reports"
+    },
+    {
+      "service": "Skydex internal corpus (live check_finding.py + prior open-PR audit)",
+      "radius_arcsec": 60,
+      "result": "0 matches across published entries and open PRs"
+    },
+    {
+      "service": "ATel #15587 full text (live 2026-12-19, https://www.astronomerstelegram.org/?read=15587)",
+      "radius_arcsec": null,
+      "result": "Verified verbatim: (1) \"PGIR22akgylf was first detected as a transient source on UT 2022-08-16 at a brightness of J = 13.4 +/- 0.3 mag\"; (2) \"The integrated line of sight extinction along the direction is ~ 8 mag in V band and ~ 2.1 mag in J band.\"; (3) \"The H alpha line shows a P-Cygni profile with a weak absorption component at a velocity of ~ 1050 km/s.\""
+    }
+  ]
+}
