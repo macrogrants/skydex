@@ -1,8 +1,8 @@
-import numpy as np,pandas as pd
+import os,numpy as np,pandas as pd
 from astropy.time import Time
 from scipy.optimize import least_squares
 from scipy.integrate import solve_ivp
-d=pd.read_csv('detections.csv');d=d.reset_index(drop=True)
+d=pd.read_csv(os.path.join(os.path.dirname(os.path.abspath(__file__)),'detections.csv'));d=d.reset_index(drop=True)
 obs=np.array([[0.8627735549921,0.4694423117308,0.2028829933830],[0.8626205970422,0.4696696654034,0.2029823442937],[0.8624692323930,0.4698945058624,0.2030805972958],[0.8623161287310,0.4701217829986,0.2031799154414],[0.8620107104192,0.4705747267459,0.2033778489668],[0.7846960408500,0.5698466531359,0.2467915735876],[0.7845999269982,0.5699542537945,0.2468386644549],[0.7845033955864,0.5700622887130,0.2468859454487],[0.7837804445113,0.5708703368507,0.2472395864445],[0.7836366140693,0.5710308754762,0.2473098464211]])
 t=Time(list(d.mid_UTC)).tdb.jd; t0=t[0]
 ra=np.radians(d.ra_deg.values);de=np.radians(d.dec_deg.values)
