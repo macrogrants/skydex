@@ -5,7 +5,7 @@ short_description: "57-99 km cold classical Kuiper belt object, 4 seasons in arc
 subtitle: "TNO candidate · a = 43.8 AU · e = 0.072 · i = 1.7 deg · DECam 2020-2025"
 claim: "Candidate cold classical Kuiper belt object (DTN0020) found by an AI-run shift-and-stack search of public CTIO DECam (W84) images and seen on 6 nights from 2020 to 2025. One orbit fits all 10 reported positions: a = 43.8 AU, e = 0.072, i = 1.7 deg (barycentric), H_V ~ 8.9 (roughly 57-99 km for albedo 0.15 to 0.05)."
 claim_type: discovery
-status: candidate
+status: reported
 kind: trans-neptunian-object
 moving: true
 discoverer: "Danielius Stasiulis (@xndanius), with Claude (Anthropic)"
@@ -17,6 +17,7 @@ coords:
   epoch_mjd: 59140.03840
 identifiers:
   - DTN0020
+  - "MPC submission 2026-12-21T10:34:11.253_0000CRMa"
   - "Zenodo doi:10.5281/zenodo.25465616"
 images:
   crosshair: false
@@ -39,7 +40,7 @@ summary_rows:
     dim: "q 40.6 AU · Q 46.9 AU · P ~ 290 yr · cold classical Kuiper belt object"
   - label: data
     value: "6 nights, 2020, 2021, 2022, 2025"
-    dim: "10 positions prepared for the MPC · residuals rms 0.13\", max 0.21\""
+    dim: "10 positions reported to the MPC · residuals rms 0.13\", max 0.21\""
   - label: brightness
     value: "H_V ~ 8.9"
     dim: "roughly 57-99 km for albedo 0.15 to 0.05"
@@ -47,8 +48,8 @@ summary_rows:
     value: "no match in MPCORB, ITF or public DECam candidate lists"
     dim: "2026-12-20"
   - label: reported
-    value: "not yet reported to the MPC"
-    dim: "draft, 2026-12-21"
+    value: "MPC, 2026-12-21"
+    dim: "submission 2026-12-21T10:34:11.253_0000CRMa"
 viewer_data:
   export_pill: "a = 43.8 AU · e = 0.072 · i = 1.7 deg · H_V ~ 8.9"
   el:
@@ -86,7 +87,7 @@ reproduce:
   command: null
   files:
     - path: findings/code/decam-dtn0020/astrometry.psv
-      label: "ADES PSV astrometry prepared for the MPC (10 DECam positions)"
+      label: "ADES PSV astrometry reported to the MPC (10 DECam positions)"
     - path: findings/code/decam-dtn0020/orbit.json
       label: "Fitted barycentric state vector and covariance"
   repo: "https://doi.org/10.5281/zenodo.25465616"
@@ -108,7 +109,7 @@ known_check:
     - "X search for prior claims (Grok, orbit sizes only), 20 Dec 2026"
     - "Catalogue objects with similar orbits (Huang C009, C010, C011, C035, C082; Giorgi FMG1081, FMG1108; MPC 2021 RP270): 35-178 deg away at their own detection times, except C082 (0.39 deg) and 2021 RP270 (72-858 arcsec at its own DEEP observation times)"
   result: "No known or listed object within 120 arcsec or 3 sigma of the orbit at any epoch (nearest 930 arcsec). The DEEP survey images contain it and the DEEP team reported a brighter cold classical (2021 RP270) from the same nights, so unpublished detections by other teams cannot be ruled out."
-reported_to: "not yet reported"
+reported_to: "IAU Minor Planet Center, 2026-12-21, submission 2026-12-21T10:34:11.253_0000CRMa"
 ---
 
 ## Evidence
@@ -119,7 +120,7 @@ reported_to: "not yet reported"
 - The cutouts show the object in the circle on each stacked night and the same sky empty on another night.
 
 ## Measured
-Positions prepared for the MPC, not yet reported (ADES PSV in `findings/code/decam-dtn0020/astrometry.psv`). 2020-2022: two or three positions per night, each from its own group of exposures stacked along the motion; 2025: one shift-and-stack position per night. Errors are random 1-sigma terms in arcsec.
+Reported to the IAU Minor Planet Center on 2026-12-21 (submission 2026-12-21T10:34:11.253_0000CRMa; ADES PSV in `findings/code/decam-dtn0020/astrometry.psv`). 2020-2022: two or three positions per night, each from its own group of exposures stacked along the motion; 2025: one shift-and-stack position per night. Errors are random 1-sigma terms in arcsec.
 
 | UTC | RA (deg) | Dec (deg) | rmsRA (") | rmsDec (") | astCat |
 |---|---|---|---|---|---|
@@ -151,6 +152,6 @@ Nights where the object fell in a CCD gap, on a chip edge or below the detection
 - Recovery would need a large telescope and stacking: the object is far below single-exposure limits.
 
 ## Reproduce
-`findings/code/decam-dtn0020/astrometry.psv` holds the prepared MPC report lines for this object; `orbit.json` holds the fitted state vector and covariance. The images are public in the NOIRLab Astro Data Archive under the programs listed above. Orbit fits, cutouts, check tables and code: Zenodo doi:10.5281/zenodo.25465616.
+`findings/code/decam-dtn0020/astrometry.psv` holds the exact MPC report lines for this object; `orbit.json` holds the fitted state vector and covariance. The images are public in the NOIRLab Astro Data Archive under the programs listed above. Orbit fits, cutouts, check tables and code: Zenodo doi:10.5281/zenodo.25465616.
 
 ## Corrections
