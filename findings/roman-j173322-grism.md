@@ -1,7 +1,7 @@
 ---
 id: roman-j173322-grism
 name: "Roman J173322.183+730554.98"
-short_description: "Is Roman seeing the same galaxy twice? One arc shows a strong emission line."
+short_description: "Spectroscopic follow-up of a disputed Roman gravitational lens candidate."
 claim: "Roman grism data show emission near 1.60 µm toward the northern arc of this published lens candidate at two orientations. The identification as [O III] λ5008 at z ≈ 2.20 is tentative, and the southern feature failed a predefined position test."
 claim_type: recovery
 kind: strong-gravitational-lens-candidate
@@ -132,3 +132,7 @@ If the line is [O III] λ5008, the northern emitter has **tentative z ≈ 2.20**
 After we changed the search window, a signal 1.36 ± 0.09″ south missed the preselected point by 0.17″ (2.9σ). The 18 prism exposures also failed the fixed-position test in the south, and the central galaxy lacks a reliable spectroscopic redshift.
 
 **Can an independent spatially resolved spectrum identify a second line in both arcs and separate them from the central galaxy?** Different line patterns would challenge the shared-source interpretation. Matching patterns would still need a lens model that reproduces both arcs.
+
+## Corrections
+
+2026-12-21 UTC — Revised the headline to clarify that this is a spectroscopic follow-up of a previously reported candidate. The measurements and conclusions are unchanged.
