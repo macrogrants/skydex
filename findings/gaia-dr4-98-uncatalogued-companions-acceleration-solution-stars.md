@@ -176,3 +176,6 @@ Gaia DR4 all-source stars within 30,000 AU of each host with matching parallax (
 
 ## Discussion
 Boundness is projected and two-dimensional; radial velocities agreeing within about 1 km/s would confirm each wide pair in 3D. The 10 bound only on the a0 line depend on the gravity law and the unknown line-of-sight separation and are listed as co-movers first. No names are proposed. Full note, scripts and a figure per companion: Zenodo 10.5281/zenodo.25400156. A companion search around Gaia DR4 resolved binaries is skydex.org/gaia-dr4-304-uncatalogued-companions-resolved-binaries.
+
+## Corrections
+- 2026-12-20: radial-velocity follow-up, no withdrawal. 16 of the 98 have Gaia DR4 radial velocities for both the companion and the host; all 16 are consistent with a Newtonian-bound pair in 3D (15 agree within 3 sigma + 1 km/s, 1 within the remaining escape-speed room); the hosts' inner orbits are not removed. Column rv_3d in catalog.csv gives the result per companion (blank: no RV for C or host).

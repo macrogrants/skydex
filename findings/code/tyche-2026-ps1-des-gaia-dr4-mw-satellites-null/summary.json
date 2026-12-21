@@ -1,0 +1,66 @@
+{
+  "finding_id": "tyche-2026-ps1-des-gaia-dr4-mw-satellites-null",
+  "hunt": "milky-way-satellites",
+  "date_utc": "2026-12-21",
+  "exclusion_catalog_size": 9246,
+  "skydex_findings_audited": 1840,
+  "footprint": {
+    "lane_a_ps1_north": {
+      "survey": "Pan-STARRS1 DR1 (II/349/ps1, r<=22.5, Dec=+34..+66 deg, |b|=30..70 deg)",
+      "n_tiles": 64,
+      "effective_area_deg2": 48.07,
+      "total_clean_stars": 271785,
+      "non_control_null_max_z": 11.095
+    },
+    "lane_b_des_south": {
+      "survey": "Dark Energy Survey DR2 (II/371/des_dr2, dereddened r<=23.8, 25<|b|<53 deg)",
+      "n_tiles": 20,
+      "effective_area_deg2": 15.02,
+      "total_clean_stars": 162291,
+      "non_control_null_max_z": 7.487
+    },
+    "combined_effective_area_deg2": 63.09,
+    "combined_clean_stars": 434076
+  },
+  "positive_controls": {
+    "n_embedded": 5,
+    "n_recovered_optical_and_gaia_dr4_pm": 5,
+    "min_gaia_dr4_ts_pm": 15.73,
+    "max_gaia_dr4_ts_pm": 58.15
+  },
+  "novel_peaks_vetted": {
+    "n_top_vetted": 12,
+    "n_survivors": 0,
+    "tyche_v49_novel_rejections": "6/6 REJECT_IMPOSTOR_OR_NULL",
+    "top_refuted_des_peak": {
+      "id": "NOVEL_DES_02_DES_S15",
+      "ra_deg": 69.19653,
+      "dec_deg": -38.12917,
+      "z_mf": 7.985,
+      "gaia_dr4_ts_pm": 9.41,
+      "gaia_dr4_plx_median_mas": 0.2965,
+      "gaia_dr4_pm_masyr": [
+        7.218,
+        -0.329
+      ],
+      "refutation": "Foreground thick-disk stars (d_plx ~ 3.4 kpc, N_pm=3) and sparse featureless LS-DR10 grz cutout"
+    }
+  },
+  "injection_limits_95cl": {
+    "n_injections_total": 480,
+    "rh_pc": 30.0,
+    "combined_sigma95_mv_m45_120kpc_deg2": 0.0475,
+    "combined_sigma95_mv_m35_50kpc_deg2": 0.0475,
+    "combined_sigma95_mv_m35_120kpc_deg2": 0.0528,
+    "des_south_sigma95_mv_m15_80kpc_deg2": 0.1994,
+    "des_south_sigma95_mv_m25_120kpc_deg2": 0.2137,
+    "ps1_north_sigma95_mv_m35_80kpc_deg2": 0.0668
+  },
+  "silent_null_audit": {
+    "vizier_tiles_http_ok": "84/84",
+    "gaia_dr4_tap_http_ok": "17/17",
+    "ls_grz_cutouts_http_ok": "17/17",
+    "vizier_redmapper_abell_http_ok": "6/6",
+    "simbad_ned_note": "SIMBAD TAP timed out / returned HTTP 404 and NED returned HTTP 503 on concurrent queries; logged explicitly as transport errors rather than zero-match assertions, and zero novel peaks are claimed."
+  }
+}

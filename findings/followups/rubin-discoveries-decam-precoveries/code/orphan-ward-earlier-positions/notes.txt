@@ -1,0 +1,23 @@
+All positions are from existing observation reports. James Mifflin proposes the associations and tests with AI assistance, including OpenAI Codex. Original observers and measurers retain credit for the astrometry. Site codes, observation IDs and labels are carried through in positions.csv. The reporting teams can be traced via the MPC observations and the cited parent datasets.
+
+The Minor Planet Center (MPC) get-obs and Where Are My Observations (WAMO) data were checked on 21 December 2026 UTC. For proposed isolated measurements I matched the observation records to status I. This describes a snapshot. It cannot establish who first proposed an association, whether a submission is waiting, or whether the MPC will assign it. The replay uses only the saved inputs. The selection and duplicate checks are separate from the orbit replay.
+
+Reading the tables
+------------------
+P marks the primary MPC designation. I marks isolated positions. D denotes an earlier MPC designation under test and C a position measured by Gioele Cerati when applicable. The reference column gives the MPC observation ID where available. For C the source label is the image identifier. Source_label for D gives the earlier designation or number. An empty magnitude means none was used. Magnitudes and band codes follow the source tables and do not enter the solution. The subset code combines role and UTC date. Dates counted in catalog.csv are UTC dates, which can split a local observing night. Time in the dynamics is TDB. Angles in positions.csv are degrees.
+
+The script fits six barycentric ICRF coordinates in au and au/day by least squares against topocentric tangent-plane angles with equal coordinate weights. It includes Newtonian gravity of the Sun and nine planetary system barycenters using the JPL DE440s positions, observatory rotation, and light travel time. Integration steps of three days and one day were compared. The residuals are computed minus measured, in arcseconds. Radial RMS means the square root of the mean squared two-dimensional offset per observation. The other elements are heliocentric osculating values at epoch (JD TDB), referred to the J2000 ecliptic. Distances use au, angles use degrees and Tp is JD TDB. These are descriptive fits, with uncertain long-term elements.
+
+Prediction tests
+----------------
+Each experiment in design.json states exactly which sets of positions enter that fit and which sets are scored after fitting. The solver starts near the joint solution. All tests are retrospective checks after selection. They do not establish a blind recovery rate. One cannot infer a discovery probability from the fit RMS.
+
+The optional scaled_prediction_rms in tests.csv allows for extrapolation from a short arc. For a fit Jacobian A and excluded-coordinate Jacobian B, form T = B times the pseudoinverse of A after column scaling. For m held-out coordinates and residual vector y in arcsec, this diagnostic is sqrt(y' inv(I + T T') y / m) / 0.25. The 0.25 arcsec scale is illustrative. This local linear approximation ignores image and night correlations, nonlinear branches and selection. The unscaled prediction errors and individual residuals are the primary checks.
+
+The scripts check all saved residuals in a full SkyDex checkout. Use the DE440s planetary kernel from https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp and the command on the entry. The underlying integration routine is in findings/code/mifflin-decam-subaru-links/gravity.c.
+
+Parent data and exclusions
+--------------------------
+Gioele Cerati's DECam positions are taken from findings/code/rubin-discoveries-decam-precoveries/psv/archival_positions_ades.psv, with study background at https://arxiv.org/abs/2611.38833. The earlier designations come from his catalog. The extra links here use ITF astrometry reported by the original observing teams. The middle S011430 record at MJD 56742.22604 is excluded in favor of the parent's matching exposure. No repeated exposure contributes twice.
+
+The joint solution fits every retained row. The omit_isolated test fits the designated positions and Cerati, including the second designation where present. The omit_Cerati test fits all remaining data, and Rubin_plus_isolated leaves out both Cerati and the second designation. The component scores for this last check are calculated by grouping its test rows by source in positions.csv. The fit to the original and new labels is selected from the Orphan Ward project, where earlier short-arc fits alone gave poor forecasts for some of these observations. No individual tracklet assignment is official.

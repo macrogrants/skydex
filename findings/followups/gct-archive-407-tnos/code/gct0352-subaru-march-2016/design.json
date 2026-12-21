@@ -1,0 +1,91 @@
+{
+  "stations": {
+    "T09": [
+      204.52396,
+      0.941711,
+      0.337239
+    ],
+    "W84": [
+      289.19358,
+      0.865572,
+      -0.499793
+    ]
+  },
+  "objects": {
+    "36a": {
+      "epoch_mjd_tdb": 59084.449489344246,
+      "barycentric_state": [
+        -30.88155538123109,
+        -21.715322010025087,
+        -0.34100655864554325,
+        0.001005794002881824,
+        -0.002613908345194279,
+        -0.0005786546032129419
+      ],
+      "experiments": [
+        {
+          "name": "earlier_Subaru",
+          "fit": [
+            "archive",
+            "june_r"
+          ],
+          "test": [
+            "subaru"
+          ],
+          "frozen": false
+        },
+        {
+          "name": "without_June_anchor",
+          "fit": [
+            "archive"
+          ],
+          "test": [
+            "subaru",
+            "june_r"
+          ],
+          "frozen": false
+        },
+        {
+          "name": "endpoints",
+          "fit": [
+            "subaru",
+            "archive"
+          ],
+          "test": [
+            "june_g",
+            "june_r",
+            "march_r",
+            "march_i"
+          ],
+          "frozen": false
+        },
+        {
+          "name": "including_June",
+          "fit": [
+            "subaru",
+            "archive",
+            "june_r"
+          ],
+          "test": [
+            "march_r",
+            "march_i"
+          ],
+          "frozen": false
+        },
+        {
+          "name": "DECam_only_with_March",
+          "fit": [
+            "archive",
+            "june_r",
+            "march_r",
+            "march_i"
+          ],
+          "test": [
+            "subaru"
+          ],
+          "frozen": false
+        }
+      ]
+    }
+  }
+}

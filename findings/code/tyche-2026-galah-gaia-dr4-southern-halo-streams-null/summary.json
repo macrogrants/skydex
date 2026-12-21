@@ -1,0 +1,77 @@
+{
+  "finding_id": "tyche-2026-galah-gaia-dr4-southern-halo-streams-null",
+  "skydex_hunt": "new-stellar-streams",
+  "zero_overlap_lane": {
+    "survey": "GALAH DR4 (R=28,000) x Official 66-month ESA Gaia DR4",
+    "sky_cut": "Dec < -15 deg, |b| > 15 deg",
+    "distance_cut_kpc": [
+      1.0,
+      7.0
+    ],
+    "metallicity_cut": "[Fe/H] <= -0.8, flag_sp < 32, flag_fe_h = 0, RUWE < 1.4",
+    "f_sky_approx": 0.275
+  },
+  "catalog_counts": {
+    "total_clean_stars": 7732,
+    "gc_core_masked_stars": 571,
+    "gc_core_masked_count": 17,
+    "unmasked_search_stars": 7161,
+    "n_poles": 1500,
+    "footprint_f_sky_approx": 0.275
+  },
+  "exclusions_audited": {
+    "skydex_findings": 1841,
+    "prior_new_stellar_streams": 6,
+    "vb21_globular_clusters": 170,
+    "galstreams_tracks": 387
+  },
+  "positive_controls": {
+    "gd1_gaia_dr4_Z_OOS": 11.616,
+    "gd1_gaia_dr4_ON": 126,
+    "gd1_gaia_dr4_OFF": 76,
+    "tuc47_galah_S": 4.476,
+    "tuc47_galah_Z_RV": 5.284,
+    "tuc47_galah_feh_iqr": 0.043
+  },
+  "monte_carlo_null_20skies": {
+    "n_nulls": 20,
+    "max_scores": [
+      4.532,
+      4.107,
+      4.107,
+      3.791,
+      3.831,
+      4.366,
+      4.015,
+      4.171,
+      4.035,
+      3.937,
+      4.015,
+      4.204,
+      4.203,
+      4.035,
+      3.763,
+      4.784,
+      3.963,
+      3.638,
+      4.099,
+      3.67
+    ],
+    "mean": 4.063,
+    "p95": 4.545,
+    "max": 4.784
+  },
+  "novel_scan_summary": {
+    "top_25_max_S": 3.929,
+    "top_6_vetted_untruncated_max_Z_OOS": 0.232,
+    "surviving_novel_streams": 0,
+    "tyche_v49_novel_rejected": "6/6"
+  },
+  "limits_95cl_sigma_w_0p5deg": {
+    "N_GALAH_12_footprint": "3.33-3.74",
+    "N_GALAH_16_footprint": "3.00-3.33",
+    "N_GALAH_24_footprint": "3.00",
+    "N_GALAH_12_allsky": "12.1-13.6",
+    "N_GALAH_24_allsky": "10.9"
+  }
+}

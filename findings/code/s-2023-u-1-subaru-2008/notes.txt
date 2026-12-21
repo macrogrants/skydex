@@ -1,0 +1,15 @@
+Data and credit
+---------------
+The 196 product identifiers in exposures.csv group the Subaru Suprime-Cam images by the row in positions.csv. Retrieve each as https://ws.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/data/pub/SUBARUCADC/{product}.fits.fz, replacing {product} with the supplied identifier. Sampled headers of SUPA0102117p, SUPA0102260p and SUPA0102846p identify proposal o08317. The first two name Jewitt and the third names Jewitt and Stevenson. Observations were obtained by the original team at the Subaru Telescope, operated by the National Astronomical Observatory of Japan. This work uses the facilities of the Canadian Astronomy Data Centre and Gaia DR3 astrometry. The later 17 measurements come from the Minor Planet Center. They are listed with observation IDs. See also Sheppard et al. https://arxiv.org/abs/2410.00108.
+
+Measurement and uncertainties
+-----------------------------
+The first three positions are the full-night results from the 2008 reduction. Times are effective midpoints in UTC and directions are ICRS degrees. One position summarizes each night's native-pixel motion fit. Subdivisions and earlier reductions reuse photons and are not extra data. The measurement errors include the image and calibration contributions. A bootstrap over Gaia star identities shared between exposures accounted for 127 distinct stars and 38 common to the first two nights. The adopted 6 by 6 covariance in design.json is in arcsec squared with east, north pairs in chronological order. East includes cos(declination). The published positions are treated as independent with 0.30 arcsec uncertainty per coordinate.
+
+Orbit check
+-----------
+Run the command on the entry from a SkyDex checkout, with JPL DE440s from https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp. The code starts with the final measured positions. Pixel reduction, injection checks, full stellar calibration and image files are outside the replay. Orbit agreement by itself does not rule out a biased centroid or quantify a global false alarm probability.
+
+The six starting coordinates are barycentric ICRF au and au/day at MJD 60252 TDB. The script uses Newtonian acceleration from the Sun and nine planetary system barycenters, with the Uranian system treated as one mass. It includes topocentric station rotation and iterative light time. A one-day integration step was checked against half a day. This simplified numerical check is separate from the original reduction and Find_Orb solutions, which use different force or error models.
+
+Each experiment starts in the same local orbital solution. Withheld measurements and corresponding covariance rows and columns are excluded before the fit. The tests are retrospective. Offsets are computed minus observed and the radial RMS is per position. The later_only experiment excludes all three 2008 positions. The other omission tests exclude one full night each. The plot compares single-night omission errors with the errors in the joint fit. No residual clipping was used.

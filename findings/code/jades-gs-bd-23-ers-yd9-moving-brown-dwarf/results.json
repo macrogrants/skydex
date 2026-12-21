@@ -1,0 +1,4356 @@
+{
+ "finding": "jades-gs-bd-23-ers-yd9-moving-brown-dwarf",
+ "target": {
+  "name": "JADES-GS-BD-23",
+  "jades_id": 153326,
+  "ra": 53.112896,
+  "dec": -27.742144,
+  "source": "arXiv:2510.00111 Table 3"
+ },
+ "ers_yd9": {
+  "name": "[LBW2011] ERS.YD9",
+  "ra": 53.112558333333325,
+  "dec": -27.742025,
+  "z_phot": 8.0,
+  "source": "SIMBAD (2011MNRAS.414.1455L); also [BIO2015] ERSZ-2270244312"
+ },
+ "sed_fits_arXiv2510_00111": {
+  "LOWZ": [
+   849.0,
+   -1.5,
+   1020.0,
+   10.0,
+   20.0,
+   8.61
+  ],
+  "ATMO2020": [
+   872.0,
+   -1.0,
+   1090.0,
+   40.0,
+   30.0,
+   8.8
+  ],
+  "Sonora Elf Owl": [
+   527.0,
+   -0.9,
+   1330.0,
+   200.0,
+   170.0,
+   0.93
+  ]
+ },
+ "code_version": {
+  "astrometry": "Relative astrometry between two epochs (JWST NIRCam L3 mosaics, or HST WFC3/IR drz files), v3.1.",
+  "default_search": "1 PSF FWHM",
+  "sys_cap_arcsec": 0.3,
+  "coarse_scale_arcsec": 0.1
+ },
+ "run_started_utc": "2026-12-20T18:55:22+00:00",
+ "epochs": {
+  "n_jwst_l3": 33,
+  "n_jwst_lw": 15,
+  "n_hst_wfc3ir": 64,
+  "program_pis": {
+   "HST 11359": "OConnell, Robert",
+   "HST 12061": "Faber, Sandra",
+   "HST 12062": "Faber, Sandra",
+   "HST 12177": "van Dokkum, Pieter",
+   "JWST 1180": "Eisenstein, Daniel J.",
+   "JWST 1286": "Luetzgendorf, Nora",
+   "JWST 1895": "Oesch, Pascal",
+   "JWST 6541": "Egami, Eiichi"
+  },
+  "hst_product_rule": {
+   "provenance": "HAP-SVM",
+   "calib_level": 3,
+   "filters": [
+    "F125W",
+    "F140W",
+    "F160W"
+   ],
+   "windows": {
+    "hst_2009": [
+     2009.0,
+     2010.0
+    ],
+    "hst_2010_2012": [
+     2010.0,
+     2013.0
+    ]
+   }
+  },
+  "hst_chosen": {
+   "hst_2009": [
+    "hst_11359_58_wfc3_ir_f125w_ib6o58",
+    "hst_11359_a8_wfc3_ir_f125w_ib6oa8",
+    "hst_11359_b8_wfc3_ir_f125w_ib6ob8",
+    "hst_11359_b8_wfc3_ir_f160w_ib6ob8",
+    "hst_11359_c8_wfc3_ir_f160w_ib6oc8"
+   ],
+   "hst_2010_2012": [
+    "hst_12061_gy_wfc3_ir_f160w_ibeugy",
+    "hst_12061_gy_wfc3_ir_f125w_ibeugy",
+    "hst_12062_eq_wfc3_ir_f125w_ibeveq",
+    "hst_12062_eq_wfc3_ir_f160w_ibeveq",
+    "hst_12177_17_wfc3_ir_f140w_ibhj17",
+    "hst_12177_30_wfc3_ir_f140w_ibhj30",
+    "hst_12062_dz_wfc3_ir_f160w_ibevdz",
+    "hst_12062_dz_wfc3_ir_f125w_ibevdz"
+   ]
+  },
+  "hst_excluded": [
+   {
+    "obs_id": "ib6o58020",
+    "filt": "F125W",
+    "year": 2009.71,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F125W, 2009.71)"
+   },
+   {
+    "obs_id": "hst_11359_58_wfc3_ir_total_ib6o58",
+    "filt": "detection",
+    "year": 2009.71,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "hst_11359_a8_wfc3_ir_total_ib6oa8",
+    "filt": "detection",
+    "year": 2009.71,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "ib6oa8020",
+    "filt": "F125W",
+    "year": 2009.71,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F125W, 2009.71)"
+   },
+   {
+    "obs_id": "ib6ob8vtq",
+    "filt": "F125W",
+    "year": 2009.71,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F125W, 2009.71)"
+   },
+   {
+    "obs_id": "hst_11359_b8_wfc3_ir_total_ib6ob8",
+    "filt": "detection",
+    "year": 2009.71,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "ib6ob8020",
+    "filt": "F160W",
+    "year": 2009.71,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F160W, 2009.71)"
+   },
+   {
+    "obs_id": "hst_11359_c8_wfc3_ir_total_ib6oc8",
+    "filt": "detection",
+    "year": 2009.71,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "ib6oc8020",
+    "filt": "F160W",
+    "year": 2009.71,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F160W, 2009.71)"
+   },
+   {
+    "obs_id": "ib6o18030",
+    "filt": "F098M",
+    "year": 2009.71,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F098M, 2009.71)"
+   },
+   {
+    "obs_id": "hst_11359_18_wfc3_ir_f098m_ib6o18",
+    "filt": "F098M",
+    "year": 2009.71,
+    "reason": "filter F098M (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "hst_11359_18_wfc3_ir_total_ib6o18",
+    "filt": "detection",
+    "year": 2009.71,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "ibcu18xqq",
+    "filt": "BLANK",
+    "year": 2009.71,
+    "reason": "not a HAP single-visit product (CALWF3, level 2, filter BLANK, 2009.71)"
+   },
+   {
+    "obs_id": "ibeugydhq",
+    "filt": "F160W",
+    "year": 2010.76,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F160W, 2010.76)"
+   },
+   {
+    "obs_id": "hst_12061_gy_wfc3_ir_total_ibeugy",
+    "filt": "detection",
+    "year": 2010.76,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "ibeugy020",
+    "filt": "F125W",
+    "year": 2010.76,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F125W, 2010.76)"
+   },
+   {
+    "obs_id": "ibeugydsq",
+    "filt": "F160W",
+    "year": 2010.76,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F160W, 2010.76)"
+   },
+   {
+    "obs_id": "ibeveqe8q",
+    "filt": "F125W",
+    "year": 2011.57,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F125W, 2011.57)"
+   },
+   {
+    "obs_id": "hst_12062_eq_wfc3_ir_total_ibeveq",
+    "filt": "detection",
+    "year": 2011.57,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "ibeveq020",
+    "filt": "F160W",
+    "year": 2011.57,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F160W, 2011.57)"
+   },
+   {
+    "obs_id": "ibeveqejq",
+    "filt": "F125W",
+    "year": 2011.57,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F125W, 2011.57)"
+   },
+   {
+    "obs_id": "hst_12177_17_wfc3_ir_total_ibhj17",
+    "filt": "detection",
+    "year": 2012.06,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "ibhj17030",
+    "filt": "F140W",
+    "year": 2012.06,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F140W, 2012.06)"
+   },
+   {
+    "obs_id": "hst_12177_17_wfc3_ir_g141_ibhj17ol",
+    "filt": "G141",
+    "year": 2012.06,
+    "reason": "grism G141 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_12177_17_wfc3_ir_g141_ibhj17os",
+    "filt": "G141",
+    "year": 2012.06,
+    "reason": "grism G141 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_12177_17_wfc3_ir_g141_ibhj17oz",
+    "filt": "G141",
+    "year": 2012.07,
+    "reason": "grism G141 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_12177_17_wfc3_ir_g141_ibhj17p6",
+    "filt": "G141",
+    "year": 2012.07,
+    "reason": "grism G141 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_12177_30_wfc3_ir_total_ibhj30",
+    "filt": "detection",
+    "year": 2012.07,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "ibhj30030",
+    "filt": "F140W",
+    "year": 2012.07,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F140W, 2012.07)"
+   },
+   {
+    "obs_id": "hst_12177_30_wfc3_ir_g141_ibhj30bz",
+    "filt": "G141",
+    "year": 2012.07,
+    "reason": "grism G141 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_12177_30_wfc3_ir_g141_ibhj30c6",
+    "filt": "G141",
+    "year": 2012.07,
+    "reason": "grism G141 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_12177_30_wfc3_ir_g141_ibhj30cd",
+    "filt": "G141",
+    "year": 2012.07,
+    "reason": "grism G141 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_12177_30_wfc3_ir_g141_ibhj30ck",
+    "filt": "G141",
+    "year": 2012.07,
+    "reason": "grism G141 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "ibevdz020",
+    "filt": "F160W",
+    "year": 2012.12,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F160W, 2012.12)"
+   },
+   {
+    "obs_id": "hst_12062_dz_wfc3_ir_total_ibevdz",
+    "filt": "detection",
+    "year": 2012.12,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "ibevdz030",
+    "filt": "F125W",
+    "year": 2012.12,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F125W, 2012.12)"
+   },
+   {
+    "obs_id": "icxt13010",
+    "filt": "F105W",
+    "year": 2015.93,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F105W, 2015.93)"
+   },
+   {
+    "obs_id": "hst_14227_13_wfc3_ir_f105w_icxt13",
+    "filt": "F105W",
+    "year": 2015.93,
+    "reason": "filter F105W (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "hst_14227_13_wfc3_ir_total_icxt13",
+    "filt": "detection",
+    "year": 2015.93,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "hst_14227_13_wfc3_ir_g102_icxt13gf",
+    "filt": "G102",
+    "year": 2015.93,
+    "reason": "grism G102 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_14227_13_wfc3_ir_g102_icxt13gh",
+    "filt": "G102",
+    "year": 2015.93,
+    "reason": "grism G102 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_14227_13_wfc3_ir_g102_icxt13gk",
+    "filt": "G102",
+    "year": 2015.93,
+    "reason": "grism G102 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_14227_13_wfc3_ir_g102_icxt13gm",
+    "filt": "G102",
+    "year": 2015.93,
+    "reason": "grism G102 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_14227_14_wfc3_ir_f105w_icxt14",
+    "filt": "F105W",
+    "year": 2015.94,
+    "reason": "filter F105W (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "hst_14227_14_wfc3_ir_total_icxt14",
+    "filt": "detection",
+    "year": 2015.94,
+    "reason": "filter detection (detection images and grisms are not single-filter images; F098M/F105W miss a Y dropout)"
+   },
+   {
+    "obs_id": "icxt14010",
+    "filt": "F105W",
+    "year": 2015.94,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F105W, 2015.94)"
+   },
+   {
+    "obs_id": "hst_14227_14_wfc3_ir_g102_icxt14ro",
+    "filt": "G102",
+    "year": 2015.94,
+    "reason": "grism G102 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_14227_14_wfc3_ir_g102_icxt14rq",
+    "filt": "G102",
+    "year": 2015.94,
+    "reason": "grism G102 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_14227_14_wfc3_ir_g102_icxt14rt",
+    "filt": "G102",
+    "year": 2015.94,
+    "reason": "grism G102 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "hst_14227_14_wfc3_ir_g102_icxt14rv",
+    "filt": "G102",
+    "year": 2015.94,
+    "reason": "grism G102 (spectroscopic, not an image)"
+   },
+   {
+    "obs_id": "id290prxq",
+    "filt": "F153M",
+    "year": 2015.94,
+    "reason": "not a HAP single-visit product (CALWF3, level 3, filter F153M, 2015.94)"
+   }
+  ],
+  "jwst_lw": [
+   {
+    "obs_id": "jw01895-o001_t002_nircam_clear-f444w",
+    "filt": "F444W",
+    "mjd": 59896.434,
+    "texp_s": 7472.784,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw01180-o022_t018_nircam_clear-f444w",
+    "filt": "F444W",
+    "mjd": 60263.754,
+    "texp_s": 5669.016000000001,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw01180-o022_t018_nircam_clear-f410m",
+    "filt": "F410M",
+    "mjd": 60263.828,
+    "texp_s": 5669.016000000001,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw01180-o022_t018_nircam_clear-f356w",
+    "filt": "F356W",
+    "mjd": 60263.977,
+    "texp_s": 5669.016000000001,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw01180-o022_t018_nircam_clear-f277w",
+    "filt": "F277W",
+    "mjd": 60264.052,
+    "texp_s": 5024.808,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw06541-o003_t003_nircam_clear-f277w",
+    "filt": "F277W",
+    "mjd": 60276.292,
+    "texp_s": 1256.202,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw06541-o003_t003_nircam_clear-f444w",
+    "filt": "F444W",
+    "mjd": 60276.312,
+    "texp_s": 1256.202,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw06541-o003_t003_nircam_clear-f356w",
+    "filt": "F356W",
+    "mjd": 60276.332,
+    "texp_s": 1256.202,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw01286-o007_t012_nircam_clear-f277w",
+    "filt": "F277W",
+    "mjd": 60296.702,
+    "texp_s": 8503.524000000001,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw01286-o007_t012_nircam_clear-f444w",
+    "filt": "F444W",
+    "mjd": 60296.742,
+    "texp_s": 11338.032,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw01286-o007_t012_nircam_clear-f410m",
+    "filt": "F410M",
+    "mjd": 60296.822,
+    "texp_s": 11338.032,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw01286-o007_t012_nircam_clear-f356w",
+    "filt": "F356W",
+    "mjd": 60296.985,
+    "texp_s": 5669.016000000001,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw06541-o005_t005_nircam_clear-f277w",
+    "filt": "F277W",
+    "mjd": 60310.377,
+    "texp_s": 1256.202,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw06541-o005_t005_nircam_clear-f444w",
+    "filt": "F444W",
+    "mjd": 60310.397,
+    "texp_s": 1256.202,
+    "rights": "PUBLIC"
+   },
+   {
+    "obs_id": "jw06541-o005_t005_nircam_clear-f356w",
+    "filt": "F356W",
+    "mjd": 60310.417,
+    "texp_s": 1256.202,
+    "rights": "PUBLIC"
+   }
+  ]
+ },
+ "jwst_pairs": {
+  "pairs": [
+   {
+    "ok": true,
+    "obs_a": "jw01895-o001_t002_nircam_clear-f444w",
+    "obs_b": "jw01180-o022_t018_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 0.997,
+    "n_ref": 79,
+    "n_ref_all": 84,
+    "n_val": 8,
+    "faint_err_scale": null,
+    "err_scale_used": 1.79,
+    "err_scale_source": "fallback_control_1.79",
+    "sys_floor_mas": 2.33,
+    "sys_floor_at_cap": false,
+    "snr_a": 39.3,
+    "snr_b": 46.4,
+    "mu_E_masyr": 66.28,
+    "mu_N_masyr": -2.92,
+    "err_axis_masyr": 7.11,
+    "mu_tot_masyr": 66.34,
+    "mu_tot_signif": 9.33,
+    "ref_resid_rms_mas": 3.88,
+    "shift_E_mas": 66.08,
+    "shift_N_mas": -2.91,
+    "shift_err_mas": 7.09,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.084,
+    "target_offset_from_prediction_B_arcsec": 0.066,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 59899.61,
+    "mjd_b": 60263.789,
+    "target_A": [
+     53.11286966355735,
+     -27.742145113929148
+    ],
+    "target_B": [
+     53.11289389497883,
+     -27.742143861772007
+    ],
+    "frame_offset_at_target_mas": [
+     11.12,
+     7.42
+    ],
+    "err_components_mas": {
+     "target_a": 1.565,
+     "target_b": 1.326,
+     "sys_floor_per_epoch": 2.325,
+     "fit": 0.806,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "matched_field_residuals_mas": [
+     [
+      4.71,
+      -3.51,
+      9.7
+     ],
+     [
+      -2.02,
+      -14.54,
+      9.9
+     ],
+     [
+      -4.39,
+      -10.57,
+      6.8
+     ],
+     [
+      -21.78,
+      3.15,
+      12.7
+     ],
+     [
+      -12.64,
+      -5.29,
+      13.4
+     ],
+     [
+      -21.81,
+      -2.63,
+      14.5
+     ],
+     [
+      3.01,
+      -21.4,
+      13.1
+     ],
+     [
+      -4.85,
+      -19.35,
+      8.2
+     ]
+    ],
+    "match_tol_arcsec": 0.25
+   },
+   {
+    "ok": true,
+    "obs_a": "jw01895-o001_t002_nircam_clear-f444w",
+    "obs_b": "jw06541-o003_t003_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 1.031,
+    "n_ref": 48,
+    "n_ref_all": 48,
+    "n_val": 7,
+    "faint_err_scale": null,
+    "err_scale_used": 1.79,
+    "err_scale_source": "fallback_control_1.79",
+    "sys_floor_mas": 4.05,
+    "sys_floor_at_cap": false,
+    "snr_a": 39.3,
+    "snr_b": 53.3,
+    "mu_E_masyr": 66.26,
+    "mu_N_masyr": -4.07,
+    "err_axis_masyr": 10.85,
+    "mu_tot_masyr": 66.39,
+    "mu_tot_signif": 6.12,
+    "ref_resid_rms_mas": 6.0,
+    "shift_E_mas": 68.34,
+    "shift_N_mas": -4.2,
+    "shift_err_mas": 11.19,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.084,
+    "target_offset_from_prediction_B_arcsec": 0.068,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 59899.61,
+    "mjd_b": 60276.32,
+    "target_A": [
+     53.11286966355735,
+     -27.742145113929148
+    ],
+    "target_B": [
+     53.11289324433948,
+     -27.742144193170798
+    ],
+    "frame_offset_at_target_mas": [
+     6.79,
+     7.51
+    ],
+    "err_components_mas": {
+     "target_a": 1.565,
+     "target_b": 1.155,
+     "sys_floor_per_epoch": 4.05,
+     "fit": 1.571,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "matched_field_residuals_mas": [
+     [
+      27.63,
+      -10.29,
+      8.1
+     ],
+     [
+      1.1,
+      9.43,
+      11.6
+     ],
+     [
+      7.7,
+      2.8,
+      9.4
+     ],
+     [
+      -8.27,
+      6.29,
+      14.4
+     ],
+     [
+      -10.7,
+      1.35,
+      9.7
+     ],
+     [
+      -4.64,
+      -7.05,
+      9.9
+     ],
+     [
+      -26.09,
+      -2.96,
+      13.4
+     ]
+    ],
+    "match_tol_arcsec": 0.25
+   },
+   {
+    "ok": true,
+    "obs_a": "jw01895-o001_t002_nircam_clear-f444w",
+    "obs_b": "jw01286-o007_t012_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 1.088,
+    "n_ref": 60,
+    "n_ref_all": 61,
+    "n_val": 17,
+    "faint_err_scale": null,
+    "err_scale_used": 1.79,
+    "err_scale_source": "fallback_control_1.79",
+    "sys_floor_mas": 3.11,
+    "sys_floor_at_cap": false,
+    "snr_a": 39.3,
+    "snr_b": 127.7,
+    "mu_E_masyr": 66.43,
+    "mu_N_masyr": -5.66,
+    "err_axis_masyr": 7.87,
+    "mu_tot_masyr": 66.67,
+    "mu_tot_signif": 8.47,
+    "ref_resid_rms_mas": 4.9,
+    "shift_E_mas": 72.26,
+    "shift_N_mas": -6.15,
+    "shift_err_mas": 8.56,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.084,
+    "target_offset_from_prediction_B_arcsec": 0.073,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 59899.61,
+    "mjd_b": 60296.942,
+    "target_A": [
+     53.11286966355735,
+     -27.742145113929148
+    ],
+    "target_B": [
+     53.112893716030385,
+     -27.742135508591485
+    ],
+    "frame_offset_at_target_mas": [
+     4.37,
+     40.73
+    ],
+    "err_components_mas": {
+     "target_a": 1.565,
+     "target_b": 0.482,
+     "sys_floor_per_epoch": 3.106,
+     "fit": 0.959,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "matched_field_residuals_mas": [
+     [
+      0.68,
+      16.39,
+      10.5
+     ],
+     [
+      18.99,
+      -4.42,
+      8.1
+     ],
+     [
+      -6.85,
+      -0.38,
+      11.5
+     ],
+     [
+      -3.29,
+      -10.88,
+      8.9
+     ],
+     [
+      -7.51,
+      -5.67,
+      14.4
+     ],
+     [
+      -1.41,
+      -1.96,
+      9.7
+     ],
+     [
+      5.55,
+      -10.41,
+      9.9
+     ],
+     [
+      6.37,
+      7.48,
+      12.7
+     ],
+     [
+      2.85,
+      -9.56,
+      13.7
+     ],
+     [
+      15.16,
+      -16.37,
+      5.3
+     ],
+     [
+      -3.07,
+      -10.07,
+      11.2
+     ],
+     [
+      44.28,
+      -23.37,
+      6.0
+     ],
+     [
+      4.0,
+      -7.4,
+      13.8
+     ],
+     [
+      5.8,
+      -7.28,
+      9.3
+     ],
+     [
+      -25.48,
+      -2.2,
+      10.4
+     ],
+     [
+      -17.59,
+      -8.9,
+      5.8
+     ],
+     [
+      -12.5,
+      -12.67,
+      13.0
+     ]
+    ],
+    "match_tol_arcsec": 0.25
+   },
+   {
+    "ok": true,
+    "obs_a": "jw01895-o001_t002_nircam_clear-f444w",
+    "obs_b": "jw06541-o005_t005_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 1.125,
+    "n_ref": 47,
+    "n_ref_all": 51,
+    "n_val": 4,
+    "faint_err_scale": null,
+    "err_scale_used": 1.79,
+    "err_scale_source": "fallback_control_1.79",
+    "sys_floor_mas": 2.95,
+    "sys_floor_at_cap": false,
+    "snr_a": 39.3,
+    "snr_b": 42.6,
+    "mu_E_masyr": 64.91,
+    "mu_N_masyr": -4.86,
+    "err_axis_masyr": 7.91,
+    "mu_tot_masyr": 65.09,
+    "mu_tot_signif": 8.23,
+    "ref_resid_rms_mas": 4.61,
+    "shift_E_mas": 73.0,
+    "shift_N_mas": -5.46,
+    "shift_err_mas": 8.89,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.084,
+    "target_offset_from_prediction_B_arcsec": 0.073,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 59899.61,
+    "mjd_b": 60310.406,
+    "target_A": [
+     53.11286966355735,
+     -27.742145113929148
+    ],
+    "target_B": [
+     53.11289486433145,
+     -27.74213686641182
+    ],
+    "frame_offset_at_target_mas": [
+     7.29,
+     35.15
+    ],
+    "err_components_mas": {
+     "target_a": 1.565,
+     "target_b": 1.445,
+     "sys_floor_per_epoch": 2.95,
+     "fit": 1.652,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "matched_field_residuals_mas": [
+     [
+      4.31,
+      -6.95,
+      6.8
+     ],
+     [
+      -5.54,
+      -2.3,
+      13.4
+     ],
+     [
+      9.9,
+      -13.63,
+      6.8
+     ],
+     [
+      -6.21,
+      8.68,
+      13.0
+     ]
+    ],
+    "match_tol_arcsec": 0.25
+   }
+  ],
+  "n_pairs": 4,
+  "n_ok": 4,
+  "first_epochs_used": [
+   "jw01895-o001"
+  ],
+  "note": "pairs share epochs, so the weighted-mean error understates the true uncertainty",
+  "wmean_mu_E": 65.95478715465372,
+  "wmean_mu_N": -4.327411395773529,
+  "wmean_err_axis_naive": 4.068801696948161
+ },
+ "jwst_reference_position": {
+  "ra": 53.11289085103046,
+  "dec": -27.742143520038894,
+  "snr": 35.37,
+  "mjd": 60263.864
+ },
+ "catalogue": {
+  "vizier": "J/ApJ/803/34",
+  "mirror": "https://vizier.cfa.harvard.edu",
+  "radius_arcsec": 120.0,
+  "n_rows": 391
+ },
+ "hst": {
+  "hst_2009": {
+   "stack": {
+    "mjd_start": 55094.23180849,
+    "mjd_end": 55094.66287257,
+    "mjd_weighted": 55094.48638505915,
+    "mjd_midpoint_of_extremes": 55094.44734053,
+    "exptime_s": [
+     1705.9,
+     2508.8,
+     802.9,
+     2508.8,
+     2508.8
+    ],
+    "n": 5
+   },
+   "inputs": [
+    "hst_11359_58_wfc3_ir_f125w_ib6o58",
+    "hst_11359_a8_wfc3_ir_f125w_ib6oa8",
+    "hst_11359_b8_wfc3_ir_f125w_ib6ob8",
+    "hst_11359_b8_wfc3_ir_f160w_ib6ob8",
+    "hst_11359_c8_wfc3_ir_f160w_ib6oc8"
+   ],
+   "n_products": 5,
+   "visits": [
+    "11359-58",
+    "11359-a8",
+    "11359-b8",
+    "11359-c8"
+   ],
+   "n_visits": 4,
+   "search_fwhm_arcsec": 0.142,
+   "predicted_from_jwst_only": [
+    53.11259788091279,
+    -27.74212650732036
+   ],
+   "years_before_2023": 14.153,
+   "catalogue_frame": {
+    "n_catalogue": 391,
+    "n_first_pass": 140,
+    "n_matched": 129,
+    "offset_cat_minus_hst_mas": [
+     -155.7,
+     381.3
+    ],
+    "offset_err_mas": [
+     5.0,
+     5.3
+    ],
+    "scatter_per_source_mas": [
+     56.5,
+     59.7
+    ],
+    "per_source_mas": [
+     [
+      -209.7,
+      324.6
+     ],
+     [
+      -186.5,
+      311.7
+     ],
+     [
+      -182.0,
+      318.0
+     ],
+     [
+      -97.1,
+      337.6
+     ],
+     [
+      -244.0,
+      422.6
+     ],
+     [
+      -196.6,
+      386.7
+     ],
+     [
+      -206.4,
+      362.5
+     ],
+     [
+      -116.5,
+      334.1
+     ],
+     [
+      -129.2,
+      383.0
+     ],
+     [
+      -155.7,
+      337.6
+     ],
+     [
+      -262.0,
+      368.1
+     ],
+     [
+      -233.4,
+      450.8
+     ],
+     [
+      -246.5,
+      384.4
+     ],
+     [
+      -180.6,
+      406.1
+     ],
+     [
+      -172.4,
+      408.7
+     ],
+     [
+      -149.9,
+      399.8
+     ],
+     [
+      -132.7,
+      412.3
+     ],
+     [
+      -245.0,
+      423.6
+     ],
+     [
+      -233.5,
+      439.6
+     ],
+     [
+      -213.7,
+      421.6
+     ],
+     [
+      -274.9,
+      372.6
+     ],
+     [
+      -196.1,
+      506.8
+     ],
+     [
+      -278.3,
+      385.6
+     ],
+     [
+      -182.3,
+      468.1
+     ],
+     [
+      -114.8,
+      461.6
+     ],
+     [
+      -181.7,
+      380.0
+     ],
+     [
+      -156.9,
+      304.9
+     ],
+     [
+      -200.3,
+      388.5
+     ],
+     [
+      -141.9,
+      337.8
+     ],
+     [
+      -157.2,
+      309.6
+     ],
+     [
+      -192.9,
+      361.4
+     ],
+     [
+      -226.3,
+      448.1
+     ],
+     [
+      -170.3,
+      358.8
+     ],
+     [
+      -162.1,
+      376.5
+     ],
+     [
+      -208.5,
+      308.1
+     ],
+     [
+      -114.9,
+      412.1
+     ],
+     [
+      -89.7,
+      259.7
+     ],
+     [
+      -225.9,
+      325.4
+     ],
+     [
+      -96.9,
+      334.8
+     ],
+     [
+      -99.8,
+      315.7
+     ],
+     [
+      -172.4,
+      318.4
+     ],
+     [
+      -125.8,
+      395.2
+     ],
+     [
+      -157.5,
+      315.0
+     ],
+     [
+      -137.6,
+      367.4
+     ],
+     [
+      -191.7,
+      370.8
+     ],
+     [
+      -142.2,
+      372.9
+     ],
+     [
+      -260.0,
+      434.2
+     ],
+     [
+      -193.8,
+      397.6
+     ],
+     [
+      -164.4,
+      384.3
+     ],
+     [
+      -74.6,
+      416.6
+     ],
+     [
+      -183.0,
+      429.1
+     ],
+     [
+      -247.9,
+      282.9
+     ],
+     [
+      -195.9,
+      360.0
+     ],
+     [
+      -120.1,
+      443.9
+     ],
+     [
+      -64.2,
+      396.4
+     ],
+     [
+      -126.8,
+      387.6
+     ],
+     [
+      -144.3,
+      457.1
+     ],
+     [
+      -119.4,
+      422.2
+     ],
+     [
+      -90.1,
+      502.4
+     ],
+     [
+      -131.3,
+      468.8
+     ],
+     [
+      -145.3,
+      436.5
+     ],
+     [
+      -109.1,
+      343.0
+     ],
+     [
+      -155.7,
+      521.5
+     ],
+     [
+      -164.6,
+      446.0
+     ],
+     [
+      -90.7,
+      405.9
+     ],
+     [
+      -175.6,
+      354.2
+     ],
+     [
+      -82.3,
+      355.3
+     ],
+     [
+      -128.9,
+      380.8
+     ],
+     [
+      -200.3,
+      313.1
+     ],
+     [
+      -90.3,
+      356.5
+     ],
+     [
+      -60.0,
+      372.0
+     ],
+     [
+      -144.9,
+      353.0
+     ],
+     [
+      -174.6,
+      330.0
+     ],
+     [
+      -94.6,
+      304.7
+     ],
+     [
+      -132.1,
+      297.6
+     ],
+     [
+      -50.4,
+      362.8
+     ],
+     [
+      -96.5,
+      311.3
+     ],
+     [
+      -93.2,
+      295.0
+     ],
+     [
+      -135.4,
+      245.5
+     ],
+     [
+      -76.0,
+      343.0
+     ],
+     [
+      -121.2,
+      389.9
+     ],
+     [
+      -59.0,
+      319.2
+     ],
+     [
+      -195.1,
+      451.4
+     ],
+     [
+      -76.6,
+      303.6
+     ],
+     [
+      -188.2,
+      370.8
+     ],
+     [
+      -75.4,
+      426.6
+     ],
+     [
+      -52.5,
+      368.7
+     ],
+     [
+      -171.8,
+      338.2
+     ],
+     [
+      -76.3,
+      419.6
+     ],
+     [
+      -182.7,
+      391.2
+     ],
+     [
+      -144.1,
+      432.9
+     ],
+     [
+      -248.8,
+      333.9
+     ],
+     [
+      -138.5,
+      420.7
+     ],
+     [
+      -158.7,
+      461.2
+     ],
+     [
+      -145.7,
+      291.4
+     ],
+     [
+      -193.6,
+      338.7
+     ],
+     [
+      -147.1,
+      413.3
+     ],
+     [
+      -215.8,
+      385.1
+     ],
+     [
+      -219.0,
+      381.3
+     ],
+     [
+      -93.6,
+      394.0
+     ],
+     [
+      -99.3,
+      400.5
+     ],
+     [
+      -256.3,
+      407.3
+     ],
+     [
+      -180.6,
+      360.1
+     ],
+     [
+      -98.3,
+      285.7
+     ],
+     [
+      -185.0,
+      460.1
+     ],
+     [
+      -100.5,
+      462.4
+     ],
+     [
+      -122.9,
+      448.8
+     ],
+     [
+      -231.1,
+      427.3
+     ],
+     [
+      -121.8,
+      382.0
+     ],
+     [
+      -166.3,
+      285.6
+     ],
+     [
+      -130.2,
+      363.4
+     ],
+     [
+      -66.5,
+      367.1
+     ],
+     [
+      -191.5,
+      397.3
+     ],
+     [
+      -134.2,
+      371.9
+     ],
+     [
+      -98.7,
+      412.8
+     ],
+     [
+      -155.0,
+      302.8
+     ],
+     [
+      -273.1,
+      450.7
+     ],
+     [
+      -111.3,
+      487.9
+     ],
+     [
+      -160.0,
+      388.9
+     ],
+     [
+      -155.3,
+      376.0
+     ],
+     [
+      -137.2,
+      361.1
+     ],
+     [
+      -168.0,
+      340.6
+     ],
+     [
+      -156.7,
+      399.9
+     ],
+     [
+      -143.9,
+      419.6
+     ],
+     [
+      -107.7,
+      430.1
+     ],
+     [
+      -194.8,
+      412.2
+     ],
+     [
+      -206.7,
+      483.4
+     ],
+     [
+      -90.0,
+      344.8
+     ],
+     [
+      -164.4,
+      356.6
+     ]
+    ],
+    "note": "catalogue RA is quantised to 0.01 s (0.13\") and Dec to 0.1\", which adds about 40 mas of scatter per source"
+   },
+   "independent_start": [
+    53.11260720049436,
+    -27.742130916666667
+   ],
+   "independent_start_minus_prediction_arcsec": 0.034,
+   "identity_scans": {
+    "jwst_only_prediction": {
+     "0.142": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.085,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.200": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.085,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.250": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.085,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.300": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.085,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.350": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.085,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.450": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.085,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.600": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.085,
+      "offset_from_prediction_arcsec": 0.085
+     }
+    },
+    "independent_start_catalogue_minus_frame_offset": {
+     "0.142": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.089,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.200": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.089,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.250": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.089,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.300": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.089,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.350": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.089,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.450": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.089,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.600": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.089,
+      "offset_from_prediction_arcsec": 0.085
+     }
+    },
+    "ERS_YD9_catalogue": {
+     "0.142": null,
+     "0.200": null,
+     "0.250": null,
+     "0.300": null,
+     "0.350": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.34,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.450": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.34,
+      "offset_from_prediction_arcsec": 0.085
+     },
+     "0.600": {
+      "snr": 5.7,
+      "offset_from_start_arcsec": 0.34,
+      "offset_from_prediction_arcsec": 0.085
+     }
+    },
+    "JADES_2023_position": {
+     "0.142": null,
+     "0.200": null,
+     "0.250": null,
+     "0.300": null,
+     "0.350": null,
+     "0.450": null,
+     "0.600": null
+    }
+   },
+   "independent_start_hit": {
+    "ra": 53.11261225566651,
+    "dec": -27.742106603606405,
+    "snr": 5.7,
+    "sep_from_prediction_hit_arcsec": 0.0
+   },
+   "independent_start_same_peak": true,
+   "yd9_catalogue_minus_hst_mas": [
+    -171.8,
+    293.8
+   ],
+   "yd9_minus_frame_offset_mas": [
+    -16.1,
+    -87.5
+   ],
+   "yd9_residual_percentile_among_field": 68.2,
+   "bouwens15_ersz_minus_hst_mas": [
+    -92.3,
+    383.8
+   ],
+   "local_snr": 7.05,
+   "false_association": {
+    "n_positions": 3000,
+    "snr_min": 5.7,
+    "rate_within_radius": {
+     "0.090": 0.00333,
+     "0.100": 0.00333,
+     "0.142": 0.00767
+    },
+    "hits_within_radius": {
+     "0.090": 10,
+     "0.100": 10,
+     "0.142": 23
+    },
+    "poisson_upper95_within_radius": {
+     "0.090": 0.00565,
+     "0.100": 0.00565,
+     "0.142": 0.01086
+    },
+    "observed_offset_arcsec": 0.085,
+    "p_at_observed_offset": 0.00333,
+    "p_at_search_radius": 0.00767,
+    "hits_at_search_radius": 23,
+    "poisson_upper95_at_search_radius": 0.01086
+   },
+   "tie_start": "jwst_only_prediction (same peak as the independent start)",
+   "tie": {
+    "ok": true,
+    "obs_a": "<cache>/hst_2009_stack_drz.fits",
+    "obs_b": "jw01180-o022_t018_nircam_clear-f150w",
+    "filt": "HST-F140W",
+    "filt_b": "F150W",
+    "dt_yr": 14.153,
+    "n_ref": 70,
+    "n_ref_all": 80,
+    "n_val": 13,
+    "faint_err_scale": null,
+    "err_scale_used": 1.79,
+    "err_scale_source": "fallback_control_1.79",
+    "sys_floor_mas": 22.87,
+    "sys_floor_at_cap": false,
+    "snr_a": 6.3,
+    "snr_b": 23.9,
+    "mu_E_masyr": 65.84,
+    "mu_N_masyr": -8.02,
+    "err_axis_masyr": 4.31,
+    "mu_tot_masyr": 66.32,
+    "mu_tot_signif": 15.4,
+    "ref_resid_rms_mas": 31.68,
+    "shift_E_mas": 931.81,
+    "shift_N_mas": -113.49,
+    "shift_err_mas": 60.97,
+    "n_detections_within_0p7_of_target_A": 0,
+    "target_offset_from_catalog_A_arcsec": 0.085,
+    "target_offset_from_prediction_B_arcsec": 0.016,
+    "search_arcsec_A": 0.142,
+    "search_arcsec_B": 0.05,
+    "mjd_a": 55094.486,
+    "mjd_b": 60263.864,
+    "target_A": [
+     53.11261225579473,
+     -27.74210660373828
+    ],
+    "target_B": [
+     53.11289085095045,
+     -27.742143519911597
+    ],
+    "frame_offset_at_target_mas": [
+     -44.15,
+     -19.4
+    ],
+    "err_components_mas": {
+     "target_a": 9.61,
+     "target_b": 0.887,
+     "sys_floor_per_epoch": 22.871,
+     "fit": 4.581,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "match_tol_arcsec": 0.25
+   },
+   "field_source_precision": {
+    "snr_range": [
+     4.0,
+     10.0
+    ],
+    "n_sources": 2,
+    "sigma_axis_masyr": 0.64,
+    "informative": false,
+    "matching_cap_masyr": 17.7,
+    "note": "real faint field sources through the same tie; fewer than 10 is uninformative"
+   },
+   "hst_injection": {
+    "n_injected": 200,
+    "n_recovered": 197,
+    "n_lost": 3,
+    "flux_snr": 5.7,
+    "recovered_snr_median": 5.9,
+    "sigma_inj_mas": [
+     13.5,
+     14.2
+    ],
+    "bias_mas": [
+     -0.3,
+     -1.8
+    ],
+    "analytic_target_a_mas": 9.61,
+    "ratio_empirical_to_analytic": 1.48,
+    "empirical_shift_err_mas": 35.6,
+    "pipeline_shift_err_mas": 60.97,
+    "adopted_shift_err_mas": 61.0,
+    "adopted_err_axis_masyr": 4.31,
+    "psf_model": "Gaussian with the pipeline HST width (FWHM 0.142\")"
+   },
+   "galaxy_bias": {
+    "galaxy": {
+     "ra": 53.11197907945749,
+     "dec": -27.74164089523309,
+     "snr": 13.5,
+     "sep_arcsec": 2.623,
+     "offset_from_target_EN_arcsec": [
+      -2.02,
+      1.68
+     ]
+    },
+    "n_injected": 100,
+    "n_recovered": 100,
+    "n_lost": 0,
+    "bias_toward_galaxy_mas": 0.1,
+    "bias_toward_galaxy_se_mas": 1.8,
+    "bias_at_target_mas": [
+     0.3,
+     0.5
+    ],
+    "bias_at_target_se_mas": [
+     1.6,
+     1.5
+    ],
+    "significant": false,
+    "excluded_within_arcsec_of_other_sources": 0.4,
+    "angle_from_target_direction_deg": {
+     "lost_median": null,
+     "recovered_median": 85.0
+    },
+    "within_60deg_of_target": {
+     "n": 32,
+     "bias_toward_galaxy_mas": 0.6,
+     "se_mas": 4.1
+    },
+    "detections": "DAOStarFinder point-like detections (sharpness 0.2-1.0, roundness within 0.6); extended galaxies may be missed",
+    "applied": false,
+    "rule": "subtract when |bias| > 2 SE on either axis (frozen before the run)"
+   },
+   "bright_galaxy_bias": {
+    "galaxy": {
+     "ra": 53.113793142597636,
+     "dec": -27.741382693126788,
+     "snr": 605.2,
+     "sep_arcsec": 4.577,
+     "offset_from_target_EN_arcsec": [
+      3.76,
+      2.61
+     ]
+    },
+    "n_injected": 100,
+    "n_recovered": 77,
+    "n_lost": 23,
+    "bias_toward_galaxy_mas": 1.8,
+    "bias_toward_galaxy_se_mas": 1.8,
+    "bias_at_target_mas": [
+     1.8,
+     0.7
+    ],
+    "bias_at_target_se_mas": [
+     2.0,
+     2.3
+    ],
+    "significant": false,
+    "excluded_within_arcsec_of_other_sources": 0.4,
+    "angle_from_target_direction_deg": {
+     "lost_median": 123.0,
+     "recovered_median": 95.0
+    },
+    "within_60deg_of_target": {
+     "n": 27,
+     "bias_toward_galaxy_mas": 1.5,
+     "se_mas": 2.5
+    },
+    "detections": "DAOStarFinder point-like detections (sharpness 0.2-1.0, roundness within 0.6); extended galaxies may be missed",
+    "applied": false,
+    "note": "added after the round-2 review: brightest detection 1.0-6.0\" from the target; reported, never adopted"
+   },
+   "local_background": {
+    "median_filter_px": 13,
+    "shift_of_hst_position_mas": [
+     -2.7,
+     -1.3
+    ],
+    "delta_mu_masyr": [
+     0.19,
+     0.09
+    ],
+    "snr": 5.1,
+    "note": "HST position moved by d changes the motion by -d / baseline; sensitivity only"
+   }
+  },
+  "hst_2010_2012": {
+   "stack": {
+    "mjd_start": 55478.70090221,
+    "mjd_end": 55973.60760264,
+    "mjd_weighted": 55789.55154224516,
+    "mjd_midpoint_of_extremes": 55726.154252424996,
+    "exptime_s": [
+     1005.9,
+     1055.9,
+     1005.9,
+     1005.9,
+     811.7,
+     811.7,
+     1005.9,
+     1205.9
+    ],
+    "n": 8
+   },
+   "inputs": [
+    "hst_12061_gy_wfc3_ir_f125w_ibeugy",
+    "hst_12061_gy_wfc3_ir_f160w_ibeugy",
+    "hst_12062_eq_wfc3_ir_f125w_ibeveq",
+    "hst_12062_eq_wfc3_ir_f160w_ibeveq",
+    "hst_12177_17_wfc3_ir_f140w_ibhj17",
+    "hst_12177_30_wfc3_ir_f140w_ibhj30",
+    "hst_12062_dz_wfc3_ir_f125w_ibevdz",
+    "hst_12062_dz_wfc3_ir_f160w_ibevdz"
+   ],
+   "n_products": 8,
+   "visits": [
+    "12061-gy",
+    "12062-dz",
+    "12062-eq",
+    "12177-17",
+    "12177-30"
+   ],
+   "n_visits": 5,
+   "search_fwhm_arcsec": 0.142,
+   "predicted_from_jwst_only": [
+    53.112637273144514,
+    -27.7421287948197
+   ],
+   "years_before_2023": 12.25,
+   "catalogue_frame": {
+    "n_catalogue": 391,
+    "n_first_pass": 16,
+    "n_matched": 14,
+    "offset_cat_minus_hst_mas": [
+     -99.8,
+     341.3
+    ],
+    "offset_err_mas": [
+     20.3,
+     23.8
+    ],
+    "scatter_per_source_mas": [
+     76.1,
+     89.2
+    ],
+    "per_source_mas": [
+     [
+      -29.3,
+      420.5
+     ],
+     [
+      14.7,
+      359.8
+     ],
+     [
+      -70.0,
+      433.9
+     ],
+     [
+      -65.1,
+      441.0
+     ],
+     [
+      -93.1,
+      385.5
+     ],
+     [
+      -222.5,
+      291.6
+     ],
+     [
+      -106.4,
+      261.0
+     ],
+     [
+      -80.1,
+      303.6
+     ],
+     [
+      -156.1,
+      334.0
+     ],
+     [
+      -157.8,
+      247.8
+     ],
+     [
+      -136.2,
+      299.2
+     ],
+     [
+      -174.0,
+      348.5
+     ],
+     [
+      -146.0,
+      268.9
+     ],
+     [
+      11.1,
+      411.9
+     ]
+    ],
+    "note": "catalogue RA is quantised to 0.01 s (0.13\") and Dec to 0.1\", which adds about 40 mas of scatter per source"
+   },
+   "independent_start": [
+    53.11258965602229,
+    -27.742119805555557
+   ],
+   "independent_start_minus_prediction_arcsec": 0.155,
+   "identity_scans": {
+    "jwst_only_prediction": {
+     "0.142": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.105,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.200": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.105,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.250": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.105,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.300": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.105,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.350": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.105,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.450": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.105,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.600": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.105,
+      "offset_from_prediction_arcsec": 0.105
+     }
+    },
+    "independent_start_catalogue_minus_frame_offset": {
+     "0.142": null,
+     "0.200": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.182,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.250": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.182,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.300": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.182,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.350": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.182,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.450": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.182,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.600": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.182,
+      "offset_from_prediction_arcsec": 0.105
+     }
+    },
+    "ERS_YD9_catalogue": {
+     "0.142": null,
+     "0.200": null,
+     "0.250": null,
+     "0.300": null,
+     "0.350": null,
+     "0.450": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.38,
+      "offset_from_prediction_arcsec": 0.105
+     },
+     "0.600": {
+      "snr": 5.32,
+      "offset_from_start_arcsec": 0.38,
+      "offset_from_prediction_arcsec": 0.105
+     }
+    },
+    "JADES_2023_position": {
+     "0.142": null,
+     "0.200": null,
+     "0.250": null,
+     "0.300": null,
+     "0.350": null,
+     "0.450": null,
+     "0.600": null
+    }
+   },
+   "independent_start_hit": null,
+   "independent_start_same_peak": false,
+   "yd9_catalogue_minus_hst_mas": [
+    -267.4,
+    270.3
+   ],
+   "yd9_minus_frame_offset_mas": [
+    -167.6,
+    -71.0
+   ],
+   "yd9_residual_percentile_among_field": 100.0,
+   "bouwens15_ersz_minus_hst_mas": [
+    -187.9,
+    360.3
+   ],
+   "local_snr": 5.73,
+   "false_association": {
+    "n_positions": 3000,
+    "snr_min": 5.32,
+    "rate_within_radius": {
+     "0.100": 0.00433,
+     "0.110": 0.00533,
+     "0.142": 0.00967
+    },
+    "hits_within_radius": {
+     "0.100": 13,
+     "0.110": 16,
+     "0.142": 29
+    },
+    "poisson_upper95_within_radius": {
+     "0.100": 0.00689,
+     "0.110": 0.0081,
+     "0.142": 0.01318
+    },
+    "observed_offset_arcsec": 0.105,
+    "p_at_observed_offset": 0.00533,
+    "p_at_search_radius": 0.00967,
+    "hits_at_search_radius": 29,
+    "poisson_upper95_at_search_radius": 0.01318
+   },
+   "tie_start": "jwst_only_prediction (independent start found nothing)",
+   "tie": {
+    "ok": true,
+    "obs_a": "<cache>/hst_2010_2012_stack_drz.fits",
+    "obs_b": "jw01180-o022_t018_nircam_clear-f150w",
+    "filt": "HST-F140W",
+    "filt_b": "F150W",
+    "dt_yr": 12.25,
+    "n_ref": 28,
+    "n_ref_all": 28,
+    "n_val": 9,
+    "faint_err_scale": null,
+    "err_scale_used": 1.79,
+    "err_scale_source": "fallback_control_1.79",
+    "sys_floor_mas": 54.94,
+    "sys_floor_at_cap": false,
+    "snr_a": 3.8,
+    "snr_b": 23.9,
+    "mu_E_masyr": 64.64,
+    "mu_N_masyr": -9.21,
+    "err_axis_masyr": 11.99,
+    "mu_tot_masyr": 65.29,
+    "mu_tot_signif": 5.44,
+    "ref_resid_rms_mas": 73.43,
+    "shift_E_mas": 791.78,
+    "shift_N_mas": -112.87,
+    "shift_err_mas": 146.89,
+    "n_detections_within_0p7_of_target_A": 0,
+    "target_offset_from_catalog_A_arcsec": 0.105,
+    "target_offset_from_prediction_B_arcsec": 0.016,
+    "search_arcsec_A": 0.142,
+    "search_arcsec_B": 0.05,
+    "mjd_a": 55789.552,
+    "mjd_b": 60263.864,
+    "target_A": [
+     53.11264226894773,
+     -27.742100088441067
+    ],
+    "target_B": [
+     53.11289085095045,
+     -27.742143519911597
+    ],
+    "frame_offset_at_target_mas": [
+     0.24,
+     -43.48
+    ],
+    "err_components_mas": {
+     "target_a": 15.74,
+     "target_b": 0.887,
+     "sys_floor_per_epoch": 54.939,
+     "fit": 21.178,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "match_tol_arcsec": 0.25
+   },
+   "field_source_precision": {
+    "snr_range": [
+     4.0,
+     10.0
+    ],
+    "n_sources": 5,
+    "sigma_axis_masyr": 6.57,
+    "informative": false,
+    "matching_cap_masyr": 20.4,
+    "note": "real faint field sources through the same tie; fewer than 10 is uninformative"
+   },
+   "hst_injection": {
+    "n_injected": 200,
+    "n_recovered": 195,
+    "n_lost": 5,
+    "flux_snr": 5.32,
+    "recovered_snr_median": 5.59,
+    "sigma_inj_mas": [
+     17.8,
+     17.7
+    ],
+    "bias_mas": [
+     -1.1,
+     -1.2
+    ],
+    "analytic_target_a_mas": 15.74,
+    "ratio_empirical_to_analytic": 1.13,
+    "empirical_shift_err_mas": 82.5,
+    "pipeline_shift_err_mas": 146.89,
+    "adopted_shift_err_mas": 146.9,
+    "adopted_err_axis_masyr": 11.99,
+    "psf_model": "Gaussian with the pipeline HST width (FWHM 0.142\")"
+   },
+   "galaxy_bias": {
+    "galaxy": {
+     "ra": 53.11196177166271,
+     "dec": -27.74161561685221,
+     "snr": 9.1,
+     "sep_arcsec": 2.783,
+     "offset_from_target_EN_arcsec": [
+      -2.17,
+      1.74
+     ]
+    },
+    "n_injected": 100,
+    "n_recovered": 100,
+    "n_lost": 0,
+    "bias_toward_galaxy_mas": -1.7,
+    "bias_toward_galaxy_se_mas": 2.0,
+    "bias_at_target_mas": [
+     3.1,
+     1.1
+    ],
+    "bias_at_target_se_mas": [
+     2.0,
+     1.9
+    ],
+    "significant": false,
+    "excluded_within_arcsec_of_other_sources": 0.4,
+    "angle_from_target_direction_deg": {
+     "lost_median": null,
+     "recovered_median": 96.0
+    },
+    "within_60deg_of_target": {
+     "n": 28,
+     "bias_toward_galaxy_mas": -2.1,
+     "se_mas": 4.6
+    },
+    "detections": "DAOStarFinder point-like detections (sharpness 0.2-1.0, roundness within 0.6); extended galaxies may be missed",
+    "applied": false,
+    "rule": "subtract when |bias| > 2 SE on either axis (frozen before the run)"
+   },
+   "bright_galaxy_bias": {
+    "galaxy": {
+     "ra": 53.113772955532994,
+     "dec": -27.741363090880096,
+     "snr": 453.4,
+     "sep_arcsec": 4.474,
+     "offset_from_target_EN_arcsec": [
+      3.6,
+      2.65
+     ]
+    },
+    "n_injected": 100,
+    "n_recovered": 77,
+    "n_lost": 23,
+    "bias_toward_galaxy_mas": 6.7,
+    "bias_toward_galaxy_se_mas": 1.8,
+    "bias_at_target_mas": [
+     3.5,
+     6.7
+    ],
+    "bias_at_target_se_mas": [
+     2.0,
+     2.1
+    ],
+    "significant": true,
+    "excluded_within_arcsec_of_other_sources": 0.4,
+    "angle_from_target_direction_deg": {
+     "lost_median": 105.0,
+     "recovered_median": 107.0
+    },
+    "within_60deg_of_target": {
+     "n": 27,
+     "bias_toward_galaxy_mas": 5.2,
+     "se_mas": 3.2
+    },
+    "detections": "DAOStarFinder point-like detections (sharpness 0.2-1.0, roundness within 0.6); extended galaxies may be missed",
+    "applied": false,
+    "note": "added after the round-2 review: brightest detection 1.0-6.0\" from the target; reported, never adopted"
+   },
+   "local_background": {
+    "median_filter_px": 13,
+    "shift_of_hst_position_mas": [
+     -7.2,
+     -20.7
+    ],
+    "delta_mu_masyr": [
+     0.58,
+     1.69
+    ],
+    "snr": 3.17,
+    "note": "HST position moved by d changes the motion by -d / baseline; sensitivity only"
+   }
+  }
+ },
+ "absence": {
+  "positions": {
+   "ERS_YD9_catalogue": [
+    53.112558333333325,
+    -27.742025
+   ],
+   "JADES_2023_position": [
+    53.112896,
+    -27.742144
+   ],
+   "hst_2009_measured_in_JWST_frame": [
+    53.11259839910381,
+    -27.742111992627166
+   ],
+   "hst_2010_2012_measured_in_JWST_frame": [
+    53.112642344272885,
+    -27.742112166218845
+   ]
+  },
+  "separation_from_JADES_arcsec": {
+   "ERS_YD9_catalogue": 1.158,
+   "JADES_2023_position": 0.0,
+   "hst_2009_measured_in_JWST_frame": 0.955,
+   "hst_2010_2012_measured_in_JWST_frame": 0.816
+  },
+  "images": [
+   {
+    "obs": "jw01895-o001_t002_nircam_clear-f444w",
+    "filt": "F444W",
+    "forced_snr_ERS_YD9_catalogue": 0.43,
+    "mjd": 59899.61,
+    "forced_snr_JADES_2023_position": 35.63,
+    "forced_snr_hst_2009_measured_in_JWST_frame": -0.22,
+    "forced_snr_hst_2010_2012_measured_in_JWST_frame": 0.1
+   },
+   {
+    "obs": "jw01180-o022_t018_nircam_clear-f444w",
+    "filt": "F444W",
+    "forced_snr_ERS_YD9_catalogue": -0.05,
+    "mjd": 60263.789,
+    "forced_snr_JADES_2023_position": 76.3,
+    "forced_snr_hst_2009_measured_in_JWST_frame": 1.94,
+    "forced_snr_hst_2010_2012_measured_in_JWST_frame": 0.68
+   },
+   {
+    "obs": "jw01180-o022_t018_nircam_clear-f150w",
+    "filt": "F150W",
+    "forced_snr_ERS_YD9_catalogue": -1.11,
+    "mjd": 60263.864,
+    "forced_snr_JADES_2023_position": 28.68,
+    "forced_snr_hst_2009_measured_in_JWST_frame": -1.0,
+    "forced_snr_hst_2010_2012_measured_in_JWST_frame": 0.83
+   }
+  ],
+  "largest_absence_snr": 1.94,
+  "static_source_test": {
+   "hst_2009": {
+    "pos_err_mas": 60.97,
+    "n_trials": 300,
+    "expected_snr_static": {
+     "jw01895-o001_t002_nircam_clear-f444w": 35.63,
+     "jw01180-o022_t018_nircam_clear-f444w": 76.3,
+     "jw01180-o022_t018_nircam_clear-f150w": 28.68
+    },
+    "frozen_forced": {
+     "threshold": 1.94,
+     "per_image_rate": [
+      0.0,
+      0.0,
+      0.3067
+     ],
+     "joint_n": 0,
+     "joint_rate": null,
+     "joint_rate_upper": 0.0033
+    },
+    "added_peak_search": {
+     "radius_arcsec": 0.183,
+     "observed_peak_snr": [
+      0.0,
+      3.86,
+      0.0
+     ],
+     "threshold": 3.86,
+     "fake_peak_snr_median": [
+      36.7,
+      78.2,
+      29.0
+     ],
+     "per_image_rate": [
+      0.0067,
+      0.0067,
+      0.0067
+     ],
+     "search_multiple_of_pos_err": 3.0,
+     "joint_n": 2,
+     "joint_rate": 0.0067,
+     "joint_rate_upper": null,
+     "note": "added after the frozen forced-aperture test proved weak for the 0.05\" F150W PSF; see AMENDMENTS.md"
+    },
+    "short_wave_only": {
+     "filter": "F150W",
+     "frozen_forced_rate": 0.3067,
+     "peak_search_rate": 0.0067,
+     "note": "an impostor need not share the T dwarf's very red colour, so the F444W images may not apply to it"
+    }
+   },
+   "hst_2010_2012": {
+    "pos_err_mas": 146.89,
+    "n_trials": 300,
+    "expected_snr_static": {
+     "jw01895-o001_t002_nircam_clear-f444w": 35.63,
+     "jw01180-o022_t018_nircam_clear-f444w": 76.3,
+     "jw01180-o022_t018_nircam_clear-f150w": 28.68
+    },
+    "frozen_forced": {
+     "threshold": 1.94,
+     "per_image_rate": [
+      0.1733,
+      0.1733,
+      0.6933
+     ],
+     "joint_n": 31,
+     "joint_rate": 0.1033,
+     "joint_rate_upper": null
+    },
+    "added_peak_search": {
+     "radius_arcsec": 0.441,
+     "observed_peak_snr": [
+      0.0,
+      5.2,
+      3.16
+     ],
+     "threshold": 5.2,
+     "fake_peak_snr_median": [
+      36.8,
+      78.1,
+      29.1
+     ],
+     "per_image_rate": [
+      0.01,
+      0.0067,
+      0.0133
+     ],
+     "search_multiple_of_pos_err": 3.0,
+     "joint_n": 2,
+     "joint_rate": 0.0067,
+     "joint_rate_upper": null,
+     "note": "added after the frozen forced-aperture test proved weak for the 0.05\" F150W PSF; see AMENDMENTS.md"
+    },
+    "short_wave_only": {
+     "filter": "F150W",
+     "frozen_forced_rate": 0.6933,
+     "peak_search_rate": 0.0133,
+     "note": "an impostor need not share the T dwarf's very red colour, so the F444W images may not apply to it"
+    }
+   }
+  },
+  "note": "a static source at the HST position would have the dwarf's own flux in each JWST image; the false-absence rate is how often such a source would still read at or below the largest observed absence SNR"
+ },
+ "controls": {
+  "published": [
+   {
+    "name": "JADES-GN-BD-5",
+    "published": [
+     -21.1,
+     -5.2
+    ],
+    "ok": true,
+    "obs_a": "jw01181-o005_t008_nircam_clear-f444w",
+    "obs_b": "jw05324-o030_t031_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 3.306,
+    "n_ref": 50,
+    "n_ref_all": 54,
+    "n_val": 32,
+    "faint_err_scale": 1.31,
+    "err_scale_used": 1.3089416799714282,
+    "err_scale_source": "measured",
+    "sys_floor_mas": 3.39,
+    "sys_floor_at_cap": false,
+    "snr_a": 17.1,
+    "snr_b": 4.9,
+    "mu_E_masyr": -18.07,
+    "mu_N_masyr": -10.36,
+    "err_axis_masyr": 5.56,
+    "mu_tot_masyr": 20.83,
+    "mu_tot_signif": 3.75,
+    "ref_resid_rms_mas": 5.08,
+    "shift_E_mas": -59.74,
+    "shift_N_mas": -34.25,
+    "shift_err_mas": 18.37,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.02,
+    "target_offset_from_prediction_B_arcsec": 0.069,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 59980.553,
+    "mjd_b": 61187.893,
+    "target_A": [
+     189.22003267139272,
+     62.21017458734791
+    ],
+    "target_B": [
+     189.22000993389133,
+     62.210167933805394
+    ],
+    "frame_offset_at_target_mas": [
+     21.57,
+     10.29
+    ],
+    "err_components_mas": {
+     "target_a": 3.611,
+     "target_b": 12.638,
+     "sys_floor_per_epoch": 3.392,
+     "fit": 1.107,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "match_tol_arcsec": 0.25,
+    "z_E": 0.52,
+    "z_N": -0.87
+   },
+   {
+    "name": "JADES-GN-BD-5",
+    "published": [
+     -21.1,
+     -5.2
+    ],
+    "ok": false,
+    "filt": "F356W",
+    "obs_a": "jw01181-o005_t008_nircam_clear-f356w",
+    "obs_b": "jw05324-o030_t031_nircam_clear-f356w",
+    "error": "ValueError: target not measured in epoch B at predicted position (SNR <= 3 or no convergence)"
+   },
+   {
+    "name": "JADES-GN-BD-8",
+    "published": [
+     -21.8,
+     7.4
+    ],
+    "ok": true,
+    "obs_a": "jw01181-o011_t009_nircam_clear-f444w",
+    "obs_b": "jw07404-o001_t001_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 2.74,
+    "n_ref": 42,
+    "n_ref_all": 48,
+    "n_val": 20,
+    "faint_err_scale": 1.47,
+    "err_scale_used": 1.4726586326823528,
+    "err_scale_source": "measured",
+    "sys_floor_mas": 2.62,
+    "sys_floor_at_cap": false,
+    "snr_a": 57.2,
+    "snr_b": 13.4,
+    "mu_E_masyr": -20.39,
+    "mu_N_masyr": 1.22,
+    "err_axis_masyr": 3.26,
+    "mu_tot_masyr": 20.43,
+    "mu_tot_signif": 6.26,
+    "ref_resid_rms_mas": 4.33,
+    "shift_E_mas": -55.87,
+    "shift_N_mas": 3.33,
+    "shift_err_mas": 8.93,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.066,
+    "target_offset_from_prediction_B_arcsec": 0.056,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 60069.278,
+    "mjd_b": 61070.19,
+    "target_A": [
+     189.2711811486069,
+     62.32083155828085
+    ],
+    "target_B": [
+     189.2711201260579,
+     62.32084119536297
+    ],
+    "frame_offset_at_target_mas": [
+     -46.17,
+     31.36
+    ],
+    "err_components_mas": {
+     "target_a": 1.077,
+     "target_b": 4.585,
+     "sys_floor_per_epoch": 2.618,
+     "fit": 0.957,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "match_tol_arcsec": 0.25,
+    "z_E": 0.34,
+    "z_N": -1.33
+   },
+   {
+    "name": "JADES-GN-BD-8",
+    "published": [
+     -21.8,
+     7.4
+    ],
+    "ok": true,
+    "obs_a": "jw01264-o003_t007_nircam_clear-f444w",
+    "obs_b": "jw07404-o001_t001_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 2.146,
+    "n_ref": 32,
+    "n_ref_all": 33,
+    "n_val": 13,
+    "faint_err_scale": null,
+    "err_scale_used": 1.79,
+    "err_scale_source": "fallback_control_1.79",
+    "sys_floor_mas": 4.15,
+    "sys_floor_at_cap": false,
+    "snr_a": 29.4,
+    "snr_b": 13.4,
+    "mu_E_masyr": -20.84,
+    "mu_N_masyr": 2.45,
+    "err_axis_masyr": 6.63,
+    "mu_tot_masyr": 20.98,
+    "mu_tot_signif": 3.17,
+    "ref_resid_rms_mas": 6.17,
+    "shift_E_mas": -44.72,
+    "shift_N_mas": 5.26,
+    "shift_err_mas": 14.22,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.016,
+    "target_offset_from_prediction_B_arcsec": 0.045,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 60286.314,
+    "mjd_b": 61070.19,
+    "target_A": [
+     189.27114488624292,
+     62.320839120831614
+    ],
+    "target_B": [
+     189.2711201260579,
+     62.32084119536297
+    ],
+    "frame_offset_at_target_mas": [
+     3.31,
+     2.21
+    ],
+    "err_components_mas": {
+     "target_a": 2.095,
+     "target_b": 4.585,
+     "sys_floor_per_epoch": 4.153,
+     "fit": 1.797,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "match_tol_arcsec": 0.25,
+    "z_E": 0.13,
+    "z_N": -0.67
+   },
+   {
+    "name": "JADES-GN-BD-9",
+    "published": [
+     -9.9,
+     1.9
+    ],
+    "ok": true,
+    "obs_a": "jw01181-o004_t008_nircam_clear-f444w",
+    "obs_b": "jw06434-c1032_t000_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 1.96,
+    "n_ref": 215,
+    "n_ref_all": 228,
+    "n_val": 56,
+    "faint_err_scale": 0.99,
+    "err_scale_used": 1.0,
+    "err_scale_source": "measured",
+    "sys_floor_mas": 3.33,
+    "sys_floor_at_cap": false,
+    "snr_a": 10.4,
+    "snr_b": 11.2,
+    "mu_E_masyr": -6.29,
+    "mu_N_masyr": -3.32,
+    "err_axis_masyr": 4.76,
+    "mu_tot_masyr": 7.11,
+    "mu_tot_signif": 1.49,
+    "ref_resid_rms_mas": 5.68,
+    "shift_E_mas": -12.32,
+    "shift_N_mas": -6.5,
+    "shift_err_mas": 9.34,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.009,
+    "target_offset_from_prediction_B_arcsec": 0.014,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 59980.092,
+    "mjd_b": 60696.105,
+    "target_A": [
+     189.30369479432883,
+     62.18958726411516
+    ],
+    "target_B": [
+     189.30369052263435,
+     62.18958256896038
+    ],
+    "frame_offset_at_target_mas": [
+     5.15,
+     -10.4
+    ],
+    "err_components_mas": {
+     "target_a": 5.906,
+     "target_b": 5.479,
+     "sys_floor_per_epoch": 3.327,
+     "fit": 0.353,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "match_tol_arcsec": 0.25,
+    "z_E": 0.65,
+    "z_N": -0.85
+   },
+   {
+    "name": "JADES-GN-BD-9",
+    "published": [
+     -9.9,
+     1.9
+    ],
+    "ok": true,
+    "obs_a": "jw01181-o004_t008_nircam_clear-f444w",
+    "obs_b": "jw06434-c1034_t000_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 1.927,
+    "n_ref": 84,
+    "n_ref_all": 84,
+    "n_val": 29,
+    "faint_err_scale": 1.26,
+    "err_scale_used": 1.257303397812249,
+    "err_scale_source": "measured",
+    "sys_floor_mas": 6.27,
+    "sys_floor_at_cap": false,
+    "snr_a": 10.4,
+    "snr_b": 12.5,
+    "mu_E_masyr": -2.92,
+    "mu_N_masyr": 4.21,
+    "err_axis_masyr": 7.75,
+    "mu_tot_masyr": 5.13,
+    "mu_tot_signif": 0.66,
+    "ref_resid_rms_mas": 9.19,
+    "shift_E_mas": -5.62,
+    "shift_N_mas": 8.12,
+    "shift_err_mas": 14.93,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.009,
+    "target_offset_from_prediction_B_arcsec": 0.01,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 59980.092,
+    "mjd_b": 60683.898,
+    "target_A": [
+     189.30369479432883,
+     62.18958726411516
+    ],
+    "target_B": [
+     189.3036933881019,
+     62.18958585921035
+    ],
+    "frame_offset_at_target_mas": [
+     3.26,
+     -13.18
+    ],
+    "err_components_mas": {
+     "target_a": 5.906,
+     "target_b": 4.914,
+     "sys_floor_per_epoch": 6.273,
+     "fit": 1.829,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "match_tol_arcsec": 0.25,
+    "z_E": 0.84,
+    "z_N": 0.27
+   },
+   {
+    "name": "JADES-GN-BD-11",
+    "published": [
+     -19.0,
+     18.0
+    ],
+    "ok": false,
+    "filt": "F444W",
+    "obs_a": "jw01181-o006_t008_nircam_clear-f444w",
+    "obs_b": "jw06434-c1038_t000_nircam_clear-f444w",
+    "error": "ValueError: cutout mostly empty"
+   },
+   {
+    "name": "JADES-GN-BD-11",
+    "published": [
+     -19.0,
+     18.0
+    ],
+    "ok": true,
+    "obs_a": "jw01181-o006_t008_nircam_clear-f444w",
+    "obs_b": "jw06434-c1036_t000_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 2.025,
+    "n_ref": 107,
+    "n_ref_all": 114,
+    "n_val": 27,
+    "faint_err_scale": 1.12,
+    "err_scale_used": 1.1217829856174475,
+    "err_scale_source": "measured",
+    "sys_floor_mas": 3.28,
+    "sys_floor_at_cap": false,
+    "snr_a": 4.0,
+    "snr_b": 4.0,
+    "mu_E_masyr": -16.26,
+    "mu_N_masyr": 20.58,
+    "err_axis_masyr": 12.45,
+    "mu_tot_masyr": 26.23,
+    "mu_tot_signif": 2.11,
+    "ref_resid_rms_mas": 5.55,
+    "shift_E_mas": -32.92,
+    "shift_N_mas": 41.67,
+    "shift_err_mas": 25.2,
+    "n_detections_within_0p7_of_target_A": 0,
+    "target_offset_from_catalog_A_arcsec": 0.036,
+    "target_offset_from_prediction_B_arcsec": 0.053,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 59981.948,
+    "mjd_b": 60721.403,
+    "target_A": [
+     189.31389092403214,
+     62.15704835197663
+    ],
+    "target_B": [
+     189.31386376263512,
+     62.15705786147952
+    ],
+    "frame_offset_at_target_mas": [
+     -12.75,
+     -7.44
+    ],
+    "err_components_mas": {
+     "target_a": 15.581,
+     "target_b": 15.489,
+     "sys_floor_per_epoch": 3.281,
+     "fit": 0.783,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "match_tol_arcsec": 0.25,
+    "z_E": 0.16,
+    "z_N": 0.14
+   },
+   {
+    "name": "JADES-GS-BD-4",
+    "published": [
+     10.4,
+     -1.0
+    ],
+    "ok": true,
+    "obs_a": "jw01180-o027_t028_nircam_clear-f356w",
+    "obs_b": "jw04540-o002_t001_nircam_clear-f356w",
+    "filt": "F356W",
+    "filt_b": "F356W",
+    "dt_yr": 2.027,
+    "n_ref": 113,
+    "n_ref_all": 122,
+    "n_val": 51,
+    "faint_err_scale": 1.74,
+    "err_scale_used": 1.7440389315825,
+    "err_scale_source": "measured",
+    "sys_floor_mas": 3.66,
+    "sys_floor_at_cap": false,
+    "snr_a": 3.1,
+    "snr_b": 4.0,
+    "mu_E_masyr": -9.66,
+    "mu_N_masyr": -11.11,
+    "err_axis_masyr": 17.73,
+    "mu_tot_masyr": 14.72,
+    "mu_tot_signif": 0.83,
+    "ref_resid_rms_mas": 5.36,
+    "shift_E_mas": -19.58,
+    "shift_N_mas": -22.51,
+    "shift_err_mas": 35.94,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.019,
+    "target_offset_from_prediction_B_arcsec": 0.03,
+    "search_arcsec_A": 0.116,
+    "search_arcsec_B": 0.116,
+    "mjd_a": 59860.667,
+    "mjd_b": 60601.014,
+    "target_A": [
+     53.07673300658108,
+     -27.88993666091112
+    ],
+    "target_B": [
+     53.07672644167403,
+     -27.889944699580152
+    ],
+    "frame_offset_at_target_mas": [
+     -1.31,
+     -6.43
+    ],
+    "err_components_mas": {
+     "target_a": 15.713,
+     "target_b": 12.276,
+     "sys_floor_per_epoch": 3.656,
+     "fit": 0.51,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "match_tol_arcsec": 0.25,
+    "z_E": -1.07,
+    "z_N": -0.54
+   },
+   {
+    "name": "JADES-GS-BD-4",
+    "published": [
+     10.4,
+     -1.0
+    ],
+    "ok": false,
+    "filt": "F356W",
+    "obs_a": "jw01180-o028_t028_nircam_clear-f356w",
+    "obs_b": "jw04540-o002_t001_nircam_clear-f356w",
+    "error": "ValueError: target not measured in epoch A (SNR <= 3 or centroid did not converge)"
+   },
+   {
+    "name": "JADES-GS-BD-8",
+    "published": [
+     12.8,
+     -11.3
+    ],
+    "ok": false,
+    "filt": "F410M",
+    "obs_a": "jw01180-o015_t012_nircam_clear-f410m",
+    "obs_b": "jw12537-o040_t029_nircam_clear-f410m",
+    "error": "ValueError: only 3 reference sources"
+   },
+   {
+    "name": "JADES-GS-BD-8",
+    "published": [
+     12.8,
+     -11.3
+    ],
+    "ok": false,
+    "filt": "F410M",
+    "obs_a": "jw01180-o015_t012_nircam_clear-f410m",
+    "obs_b": "jw08882-o040_t029_nircam_clear-f410m",
+    "error": "ValueError: only 2 reference sources"
+   },
+   {
+    "name": "JADES-GS-BD-21",
+    "published": [
+     9.0,
+     15.0
+    ],
+    "ok": false,
+    "filt": "F410M",
+    "obs_a": "jw01180-o029_t028_nircam_clear-f410m",
+    "obs_b": "jw01286-o005_t010_nircam_clear-f410m",
+    "error": "ValueError: target not measured in epoch A (SNR <= 3 or centroid did not converge)"
+   },
+   {
+    "name": "JADES-GS-BD-21",
+    "published": [
+     9.0,
+     15.0
+    ],
+    "ok": false,
+    "filt": "F356W",
+    "obs_a": "jw01180-o029_t028_nircam_clear-f356w",
+    "obs_b": "jw01286-o005_t010_nircam_clear-f356w",
+    "error": "ValueError: target not measured in epoch A (SNR <= 3 or centroid did not converge)"
+   }
+  ],
+  "n_attempted": 14,
+  "n_compared": 7,
+  "n_failed": 7,
+  "failure_reasons": {
+   "target SNR or centroid": 4,
+   "coverage or edge": 1,
+   "reference sources": 2
+  },
+  "fixed_failure_reasons": {
+   "target SNR or centroid": 1
+  },
+  "fixed_chi2": {
+   "chi2": 10.48,
+   "dof": 4,
+   "p": 0.0331,
+   "pairs_share_an_epoch": true,
+   "note": "chi2 of the stationary control against zero motion; pairs that share an epoch are correlated, so this p is approximate"
+  },
+  "published_motions_note": "arXiv:2611.08346 motions come from JWST epochs that overlap the ones used here, so agreement is partly shared data",
+  "fixed_attempted": 3,
+  "fixed_ok": 2,
+  "max_fixed_mu_tot": 19.07,
+  "max_abs_z": 1.33,
+  "frac_abs_z_lt_2": 1.0,
+  "fixed": [
+   {
+    "name": "JADES-GS-z14-0",
+    "source": "arXiv:2405.18485 (z_spec = 14.18)",
+    "ok": true,
+    "obs_a": "jw01180-o027_t028_nircam_clear-f444w",
+    "obs_b": "jw04540-o001_t001_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 2.032,
+    "n_ref": 95,
+    "n_ref_all": 98,
+    "n_val": 24,
+    "faint_err_scale": 1.78,
+    "err_scale_used": 1.7813673920733,
+    "err_scale_source": "measured",
+    "sys_floor_mas": 3.04,
+    "sys_floor_at_cap": false,
+    "snr_a": 18.9,
+    "snr_b": 8.9,
+    "mu_E_masyr": -11.48,
+    "mu_N_masyr": 8.04,
+    "err_axis_masyr": 7.73,
+    "mu_tot_masyr": 14.02,
+    "mu_tot_signif": 1.81,
+    "ref_resid_rms_mas": 5.11,
+    "shift_E_mas": -23.33,
+    "shift_N_mas": 16.34,
+    "shift_err_mas": 15.71,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.002,
+    "target_offset_from_prediction_B_arcsec": 0.028,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 59860.667,
+    "mjd_b": 60602.894,
+    "target_A": [
+     53.08293948403733,
+     -27.85562958677099
+    ],
+    "target_B": [
+     53.082932015945694,
+     -27.855617855608216
+    ],
+    "frame_offset_at_target_mas": [
+     -0.44,
+     25.9
+    ],
+    "err_components_mas": {
+     "target_a": 3.261,
+     "target_b": 6.945,
+     "sys_floor_per_epoch": 3.045,
+     "fit": 0.566,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "match_tol_arcsec": 0.25
+   },
+   {
+    "name": "JADES-GS-z14-0",
+    "source": "arXiv:2405.18485 (z_spec = 14.18)",
+    "ok": false,
+    "filt": "F444W",
+    "obs_a": "jw01180-o027_t028_nircam_clear-f444w",
+    "obs_b": "jw04540-o012_t001_nircam_clear-f444w",
+    "error": "ValueError: target not measured in epoch B at predicted position (SNR <= 3 or no convergence)"
+   },
+   {
+    "name": "JADES-GS-z14-0",
+    "source": "arXiv:2405.18485 (z_spec = 14.18)",
+    "ok": true,
+    "obs_a": "jw01210-o001_t002_nircam_clear-f444w",
+    "obs_b": "jw04540-o001_t001_nircam_clear-f444w",
+    "filt": "F444W",
+    "filt_b": "F444W",
+    "dt_yr": 1.993,
+    "n_ref": 145,
+    "n_ref_all": 155,
+    "n_val": 45,
+    "faint_err_scale": 1.8,
+    "err_scale_used": 1.7983578031341347,
+    "err_scale_source": "measured",
+    "sys_floor_mas": 2.33,
+    "sys_floor_at_cap": false,
+    "snr_a": 36.2,
+    "snr_b": 8.9,
+    "mu_E_masyr": -15.73,
+    "mu_N_masyr": 10.78,
+    "err_axis_masyr": 7.11,
+    "mu_tot_masyr": 19.07,
+    "mu_tot_signif": 2.68,
+    "ref_resid_rms_mas": 4.12,
+    "shift_E_mas": -31.35,
+    "shift_N_mas": 21.49,
+    "shift_err_mas": 14.17,
+    "n_detections_within_0p7_of_target_A": 1,
+    "target_offset_from_catalog_A_arcsec": 0.02,
+    "target_offset_from_prediction_B_arcsec": 0.038,
+    "search_arcsec_A": 0.145,
+    "search_arcsec_B": 0.145,
+    "mjd_a": 59875.015,
+    "mjd_b": 60602.894,
+    "target_A": [
+     53.082945098401254,
+     -27.855626522704586
+    ],
+    "target_B": [
+     53.082932015945694,
+     -27.855617855608216
+    ],
+    "frame_offset_at_target_mas": [
+     -10.29,
+     9.71
+    ],
+    "err_components_mas": {
+     "target_a": 1.699,
+     "target_b": 6.945,
+     "sys_floor_per_epoch": 2.331,
+     "fit": 0.31,
+     "note": "per axis, before the faint-source scale; total = scale * sqrt(a^2 + b^2 + 2 floor^2 + fit^2)"
+    },
+    "match_tol_arcsec": 0.25
+   }
+  ],
+  "max_fixed_signif": 2.68
+ },
+ "hst_controls": {
+  "rows": [
+   {
+    "name": "JADES-GN-BD-5",
+    "window": "hst_2009",
+    "ok": false,
+    "error": "no HST products in this window"
+   },
+   {
+    "name": "JADES-GN-BD-5",
+    "window": "hst_2010_2012",
+    "published": [
+     -21.1,
+     -5.2
+    ],
+    "jwst_ref": "jw05324-o030_t031_nircam_clear-f150w",
+    "n_products": 17,
+    "stack_mjd": 56080.04677522993,
+    "hst_forced_snr_at_jwst_position": 2.29,
+    "ok": false,
+    "filt": "HST-F140W",
+    "obs_a": "<cache>/ctl_JADES-GN-BD-5_hst_2010_2012_stack_drz.fits",
+    "obs_b": "jw05324-o030_t031_nircam_clear-f150w",
+    "error": "ValueError: target not measured in epoch A (SNR <= 3 or centroid did not converge)"
+   },
+   {
+    "name": "JADES-GN-BD-8",
+    "window": "hst_2009",
+    "published": [
+     -21.8,
+     7.4
+    ],
+    "jwst_ref": "jw01264-o003_t007_nircam_clear-f150w",
+    "n_products": 1,
+    "stack_mjd": 55097.61955127,
+    "hst_forced_snr_at_jwst_position": -0.99,
+    "ok": false,
+    "filt": "HST-F140W",
+    "obs_a": "<cache>/ctl_JADES-GN-BD-8_hst_2009_stack_drz.fits",
+    "obs_b": "jw01264-o003_t007_nircam_clear-f150w",
+    "error": "ValueError: target not measured in epoch A (SNR <= 3 or centroid did not converge)"
+   },
+   {
+    "name": "JADES-GN-BD-8",
+    "window": "hst_2010_2012",
+    "published": [
+     -21.8,
+     7.4
+    ],
+    "jwst_ref": "jw01264-o003_t007_nircam_clear-f150w",
+    "n_products": 5,
+    "stack_mjd": 56216.725311221686,
+    "hst_forced_snr_at_jwst_position": 0.09,
+    "ok": false,
+    "filt": "HST-F140W",
+    "obs_a": "<cache>/ctl_JADES-GN-BD-8_hst_2010_2012_stack_drz.fits",
+    "obs_b": "jw01264-o003_t007_nircam_clear-f150w",
+    "error": "ValueError: target not measured in epoch A (SNR <= 3 or centroid did not converge)"
+   },
+   {
+    "name": "JADES-GN-BD-9",
+    "window": "hst_2009",
+    "ok": false,
+    "error": "no HST products in this window"
+   },
+   {
+    "name": "JADES-GN-BD-9",
+    "window": "hst_2010_2012",
+    "published": [
+     -9.9,
+     1.9
+    ],
+    "jwst_ref": "jw01181-o004_t008_nircam_clear-f150w",
+    "n_products": 11,
+    "stack_mjd": 56076.070727668346,
+    "hst_forced_snr_at_jwst_position": 0.35,
+    "ok": false,
+    "filt": "HST-F140W",
+    "obs_a": "<cache>/ctl_JADES-GN-BD-9_hst_2010_2012_stack_drz.fits",
+    "obs_b": "jw01181-o004_t008_nircam_clear-f150w",
+    "error": "ValueError: target not measured in epoch A (SNR <= 3 or centroid did not converge)"
+   },
+   {
+    "name": "JADES-GN-BD-11",
+    "window": "hst_2009",
+    "ok": false,
+    "error": "no HST products in this window"
+   },
+   {
+    "name": "JADES-GN-BD-11",
+    "window": "hst_2010_2012",
+    "ok": false,
+    "error": "no HST products in this window"
+   },
+   {
+    "name": "JADES-GS-BD-4",
+    "window": "hst_2009",
+    "ok": false,
+    "error": "no HST products in this window"
+   },
+   {
+    "name": "JADES-GS-BD-4",
+    "window": "hst_2010_2012",
+    "published": [
+     10.4,
+     -1.0
+    ],
+    "jwst_ref": "jw05997-o001_t002_nircam_clear-f150w",
+    "n_products": 5,
+    "stack_mjd": 55824.98542160491,
+    "hst_forced_snr_at_jwst_position": 0.4,
+    "ok": false,
+    "filt": "HST-F140W",
+    "obs_a": "<cache>/ctl_JADES-GS-BD-4_hst_2010_2012_stack_drz.fits",
+    "obs_b": "jw05997-o001_t002_nircam_clear-f150w",
+    "error": "ValueError: target not measured in epoch A (SNR <= 3 or centroid did not converge)"
+   },
+   {
+    "name": "JADES-GS-BD-8",
+    "window": "hst_2009",
+    "ok": false,
+    "error": "no HST products in this window"
+   },
+   {
+    "name": "JADES-GS-BD-8",
+    "window": "hst_2010_2012",
+    "published": [
+     12.8,
+     -11.3
+    ],
+    "jwst_ref": "jw07336-o001_t001_nircam_clear-f150w",
+    "n_products": 23,
+    "stack_mjd": 55713.102145469304,
+    "hst_forced_snr_at_jwst_position": -0.6,
+    "ok": false,
+    "filt": "HST-F140W",
+    "obs_a": "<cache>/ctl_JADES-GS-BD-8_hst_2010_2012_stack_drz.fits",
+    "obs_b": "jw07336-o001_t001_nircam_clear-f150w",
+    "error": "ValueError: target not measured in epoch A (SNR <= 3 or centroid did not converge)"
+   },
+   {
+    "name": "JADES-GS-BD-21",
+    "window": "hst_2009",
+    "ok": false,
+    "error": "no HST products in this window"
+   },
+   {
+    "name": "JADES-GS-BD-21",
+    "window": "hst_2010_2012",
+    "published": [
+     9.0,
+     15.0
+    ],
+    "jwst_ref": "jw01286-o005_t010_nircam_clear-f150w",
+    "n_products": 5,
+    "stack_mjd": 55677.06828102994,
+    "hst_forced_snr_at_jwst_position": -0.4,
+    "ok": false,
+    "filt": "HST-F140W",
+    "obs_a": "<cache>/ctl_JADES-GS-BD-21_hst_2010_2012_stack_drz.fits",
+    "obs_b": "jw01286-o005_t010_nircam_clear-f150w",
+    "error": "ValueError: target not measured in epoch A (SNR <= 3 or centroid did not converge)"
+   }
+  ],
+  "n_with_hst_stack": 7,
+  "n_detected": 0,
+  "n_counted": 0,
+  "frozen_controls": [
+   "JADES-GS-BD-8",
+   "JADES-GS-BD-4"
+  ],
+  "max_abs_z": null
+ },
+ "injection": {
+  "jwst_pair": {
+   "max_reachable_mu_masyr": 145.4,
+   "can_fail": true,
+   "pair": [
+    "jw01895-o001_t002_nircam_clear-f444w",
+    "jw01180-o022_t018_nircam_clear-f444w"
+   ],
+   "filt": "F444W",
+   "filt_b": "F444W",
+   "search_arcsec": "default 1 FWHM",
+   "real_mu_tot": 66.34,
+   "real_snr": [
+    39.3,
+    46.4
+   ],
+   "n_injected": 150,
+   "n_recovered": 150,
+   "inj_snr_median": [
+    42.2,
+    62.2
+   ],
+   "null_sigma_axis_masyr": 1.76,
+   "null_mu_tot_p99": 16.93,
+   "null_mu_tot_max": 18.21,
+   "n_ge_observed": 0,
+   "p_value_upper_bound": 0.0066
+  }
+ },
+ "adopted_motion": {
+  "source": "HST 2009 stack -> JWST 2023 F150W (independent of the 2022 JWST epoch)",
+  "mu_E": 65.84,
+  "mu_N": -8.02,
+  "err_axis": 4.31,
+  "err_axis_pipeline": 4.31,
+  "err_rule": "max(pipeline, injection-based)",
+  "galaxy_bias_applied": false,
+  "err_scale_source": "fallback_control_1.79",
+  "mu_tot": 66.33,
+  "baseline_yr": 14.153,
+  "tie_start": "jwst_only_prediction (same peak as the independent start)",
+  "agreement_can_fail": true,
+  "displacement_mas": 938.7,
+  "displacement_signif": 15.4,
+  "jwst_only": {
+   "mu_E": 65.95,
+   "mu_N": -4.33,
+   "err_axis_single_pair": 7.11,
+   "note": "all JWST pairs share the first epoch, so they are one measurement"
+  },
+  "jwst_minus_hst_sigma": {
+   "E": 0.01,
+   "N": 0.44
+  },
+  "hst_2010_2012_tie": {
+   "mu_E": 64.64,
+   "mu_N": -9.21,
+   "err_axis": 11.99,
+   "err_axis_pipeline": 11.99,
+   "baseline_yr": 12.25
+  }
+ },
+ "trials": {
+  "n_swept_targets": 159,
+  "n_swept_measured": 122,
+  "noise_peak": {
+   "p_per_stack": [
+    0.00767,
+    0.00967
+   ],
+   "hits_per_stack": [
+    23,
+    29
+   ],
+   "n_positions": [
+    3000,
+    3000
+   ],
+   "p_combined": 7.41689e-05,
+   "p_combined_upper95": 0.0001431348,
+   "expected_in_sweep": 0.009,
+   "note": "independent stacks under this alternative; read at the fixed 1-FWHM radius"
+  },
+  "static_source": {
+   "p_near_prediction": 0.00767,
+   "p_false_absence": 0.0067,
+   "p_false_absence_frozen": 0.0033,
+   "p_false_absence_upper95": 0.02099,
+   "p_combined_upper95": 0.000228,
+   "geometry_note": "each trial draws one Gaussian position error and searches 3 sigma, so about exp(-4.5) = 0.011 of bright fakes are missed whatever the data",
+   "p_combined": 5.1e-05,
+   "p_combined_frozen": 2.5e-05,
+   "expected_in_sweep": 0.0063,
+   "note": "killed by the JWST absence test; the HST stacks are not independent under this alternative"
+  },
+  "catalogue_coincidence": {
+   "independent_start_minus_prediction_arcsec": 0.034,
+   "surface_density_per_arcsec2": 0.00864,
+   "p_within_fwhm": 0.00055,
+   "note": "added after the frozen rules; chance that an unrelated Bouwens 2015 source lies within 1 FWHM of a given point; not used in the claim"
+  },
+  "jwst_null_max_masyr": 18.21,
+  "observed_over_null_max": 3.64
+ },
+ "kinematics": {
+  "mu_used": [
+   65.84,
+   -8.02
+  ],
+  "err_axis_used": 4.31,
+  "l_deg": 223.46,
+  "b_deg": -54.43,
+  "astropy_galactocentric": "v4.0",
+  "solar_peculiar_kms": [
+   11.1,
+   12.24,
+   7.25
+  ],
+  "v_circ_kms": 233.4,
+  "populations_Bensby2014_tableA1": {
+   "thin_disk": [
+    35.0,
+    20.0,
+    16.0,
+    -15.0
+   ],
+   "thick_disk": [
+    67.0,
+    38.0,
+    35.0,
+    -46.0
+   ],
+   "halo": [
+    160.0,
+    90.0,
+    90.0,
+    -220.0
+   ]
+  },
+  "models": {
+   "LOWZ": {
+    "teff_K": 849.0,
+    "m_h": -1.5,
+    "distance_pc": 1020.0,
+    "distance_err_pc": [
+     10.0,
+     20.0
+    ],
+    "chi2_red": 8.61,
+    "vtan_helio_kms": 321,
+    "vtan_helio_range_kms": [
+     318,
+     327
+    ],
+    "by_distance": {
+     "d_minus": {
+      "distance_pc": 1010.0,
+      "z_kpc": -0.8,
+      "thin_disk": {
+       "mu_E": 5.0,
+       "mu_N": -0.3,
+       "resid_vtan_kms": 294,
+       "mahalanobis": 9.94,
+       "p_value": 3.64e-22
+      },
+      "thick_disk": {
+       "mu_E": 9.2,
+       "mu_N": -4.6,
+       "resid_vtan_kms": 272,
+       "mahalanobis": 5.87,
+       "p_value": 3.38e-08
+      },
+      "halo": {
+       "mu_E": 32.5,
+       "mu_N": -28.7,
+       "resid_vtan_kms": 188,
+       "mahalanobis": 1.4,
+       "p_value": 0.374
+      },
+      "thick_disk_stress": {
+       "mu_E": 15.3,
+       "mu_N": -11.0,
+       "resid_vtan_kms": 242,
+       "mahalanobis": 4.04,
+       "p_value": 0.000281
+      }
+     },
+     "d": {
+      "distance_pc": 1020.0,
+      "z_kpc": -0.808,
+      "thin_disk": {
+       "mu_E": 5.0,
+       "mu_N": -0.3,
+       "resid_vtan_kms": 297,
+       "mahalanobis": 9.99,
+       "p_value": 2.12e-22
+      },
+      "thick_disk": {
+       "mu_E": 9.1,
+       "mu_N": -4.6,
+       "resid_vtan_kms": 275,
+       "mahalanobis": 5.92,
+       "p_value": 2.44e-08
+      },
+      "halo": {
+       "mu_E": 32.2,
+       "mu_N": -28.4,
+       "resid_vtan_kms": 190,
+       "mahalanobis": 1.43,
+       "p_value": 0.362
+      },
+      "thick_disk_stress": {
+       "mu_E": 15.2,
+       "mu_N": -10.9,
+       "resid_vtan_kms": 245,
+       "mahalanobis": 4.09,
+       "p_value": 0.00023
+      }
+     },
+     "d_plus": {
+      "distance_pc": 1040.0,
+      "z_kpc": -0.824,
+      "thin_disk": {
+       "mu_E": 4.9,
+       "mu_N": -0.3,
+       "resid_vtan_kms": 303,
+       "mahalanobis": 10.1,
+       "p_value": 7.25e-23
+      },
+      "thick_disk": {
+       "mu_E": 8.9,
+       "mu_N": -4.4,
+       "resid_vtan_kms": 281,
+       "mahalanobis": 6.03,
+       "p_value": 1.27e-08
+      },
+      "halo": {
+       "mu_E": 31.6,
+       "mu_N": -27.9,
+       "resid_vtan_kms": 195,
+       "mahalanobis": 1.48,
+       "p_value": 0.336
+      },
+      "thick_disk_stress": {
+       "mu_E": 14.9,
+       "mu_N": -10.6,
+       "resid_vtan_kms": 251,
+       "mahalanobis": 4.19,
+       "p_value": 0.000154
+      }
+     }
+    }
+   },
+   "ATMO2020": {
+    "teff_K": 872.0,
+    "m_h": -1.0,
+    "distance_pc": 1090.0,
+    "distance_err_pc": [
+     40.0,
+     30.0
+    ],
+    "chi2_red": 8.8,
+    "vtan_helio_kms": 343,
+    "vtan_helio_range_kms": [
+     330,
+     352
+    ],
+    "by_distance": {
+     "d_minus": {
+      "distance_pc": 1050.0,
+      "z_kpc": -0.832,
+      "thin_disk": {
+       "mu_E": 4.9,
+       "mu_N": -0.2,
+       "resid_vtan_kms": 306,
+       "mahalanobis": 10.15,
+       "p_value": 4.28e-23
+      },
+      "thick_disk": {
+       "mu_E": 8.9,
+       "mu_N": -4.4,
+       "resid_vtan_kms": 284,
+       "mahalanobis": 6.08,
+       "p_value": 9.17e-09
+      },
+      "halo": {
+       "mu_E": 31.3,
+       "mu_N": -27.6,
+       "resid_vtan_kms": 198,
+       "mahalanobis": 1.5,
+       "p_value": 0.324
+      },
+      "thick_disk_stress": {
+       "mu_E": 14.8,
+       "mu_N": -10.5,
+       "resid_vtan_kms": 254,
+       "mahalanobis": 4.24,
+       "p_value": 0.000126
+      }
+     },
+     "d": {
+      "distance_pc": 1090.0,
+      "z_kpc": -0.865,
+      "thin_disk": {
+       "mu_E": 4.7,
+       "mu_N": -0.2,
+       "resid_vtan_kms": 318,
+       "mahalanobis": 10.35,
+       "p_value": 5.43e-24
+      },
+      "thick_disk": {
+       "mu_E": 8.6,
+       "mu_N": -4.2,
+       "resid_vtan_kms": 297,
+       "mahalanobis": 6.3,
+       "p_value": 2.46e-09
+      },
+      "halo": {
+       "mu_E": 30.1,
+       "mu_N": -26.6,
+       "resid_vtan_kms": 208,
+       "mahalanobis": 1.6,
+       "p_value": 0.276
+      },
+      "thick_disk_stress": {
+       "mu_E": 14.3,
+       "mu_N": -10.1,
+       "resid_vtan_kms": 267,
+       "mahalanobis": 4.43,
+       "p_value": 5.52e-05
+      }
+     },
+     "d_plus": {
+      "distance_pc": 1120.0,
+      "z_kpc": -0.889,
+      "thin_disk": {
+       "mu_E": 4.6,
+       "mu_N": -0.1,
+       "resid_vtan_kms": 328,
+       "mahalanobis": 10.49,
+       "p_value": 1.21e-24
+      },
+      "thick_disk": {
+       "mu_E": 8.4,
+       "mu_N": -4.0,
+       "resid_vtan_kms": 306,
+       "mahalanobis": 6.45,
+       "p_value": 9.09e-10
+      },
+      "halo": {
+       "mu_E": 29.3,
+       "mu_N": -25.9,
+       "resid_vtan_kms": 216,
+       "mahalanobis": 1.68,
+       "p_value": 0.243
+      },
+      "thick_disk_stress": {
+       "mu_E": 13.9,
+       "mu_N": -9.8,
+       "resid_vtan_kms": 276,
+       "mahalanobis": 4.57,
+       "p_value": 2.92e-05
+      }
+     }
+    }
+   },
+   "Sonora Elf Owl": {
+    "teff_K": 527.0,
+    "m_h": -0.9,
+    "distance_pc": 1330.0,
+    "distance_err_pc": [
+     200.0,
+     170.0
+    ],
+    "chi2_red": 0.93,
+    "vtan_helio_kms": 418,
+    "vtan_helio_range_kms": [
+     355,
+     472
+    ],
+    "by_distance": {
+     "d_minus": {
+      "distance_pc": 1130.0,
+      "z_kpc": -0.897,
+      "thin_disk": {
+       "mu_E": 4.6,
+       "mu_N": -0.1,
+       "resid_vtan_kms": 331,
+       "mahalanobis": 10.54,
+       "p_value": 7.44e-25
+      },
+      "thick_disk": {
+       "mu_E": 8.3,
+       "mu_N": -4.0,
+       "resid_vtan_kms": 309,
+       "mahalanobis": 6.5,
+       "p_value": 6.52e-10
+      },
+      "halo": {
+       "mu_E": 29.1,
+       "mu_N": -25.7,
+       "resid_vtan_kms": 218,
+       "mahalanobis": 1.71,
+       "p_value": 0.232
+      },
+      "thick_disk_stress": {
+       "mu_E": 13.8,
+       "mu_N": -9.7,
+       "resid_vtan_kms": 279,
+       "mahalanobis": 4.62,
+       "p_value": 2.36e-05
+      }
+     },
+     "d": {
+      "distance_pc": 1330.0,
+      "z_kpc": -1.06,
+      "thin_disk": {
+       "mu_E": 4.0,
+       "mu_N": 0.1,
+       "resid_vtan_kms": 393,
+       "mahalanobis": 11.35,
+       "p_value": 1.07e-28
+      },
+      "thick_disk": {
+       "mu_E": 7.2,
+       "mu_N": -3.2,
+       "resid_vtan_kms": 371,
+       "mahalanobis": 7.46,
+       "p_value": 8.17e-13
+      },
+      "halo": {
+       "mu_E": 24.7,
+       "mu_N": -21.8,
+       "resid_vtan_kms": 273,
+       "mahalanobis": 2.25,
+       "p_value": 0.0799
+      },
+      "thick_disk_stress": {
+       "mu_E": 11.8,
+       "mu_N": -8.1,
+       "resid_vtan_kms": 341,
+       "mahalanobis": 5.51,
+       "p_value": 2.59e-07
+      }
+     },
+     "d_plus": {
+      "distance_pc": 1500.0,
+      "z_kpc": -1.198,
+      "thin_disk": {
+       "mu_E": 3.7,
+       "mu_N": 0.3,
+       "resid_vtan_kms": 446,
+       "mahalanobis": 11.89,
+       "p_value": 2.09e-31
+      },
+      "thick_disk": {
+       "mu_E": 6.5,
+       "mu_N": -2.7,
+       "resid_vtan_kms": 424,
+       "mahalanobis": 8.18,
+       "p_value": 3.05e-15
+      },
+      "halo": {
+       "mu_E": 21.9,
+       "mu_N": -19.3,
+       "resid_vtan_kms": 322,
+       "mahalanobis": 2.71,
+       "p_value": 0.0254
+      },
+      "thick_disk_stress": {
+       "mu_E": 10.5,
+       "mu_N": -7.1,
+       "resid_vtan_kms": 393,
+       "mahalanobis": 6.2,
+       "p_value": 4.41e-09
+      }
+     }
+    }
+   }
+  },
+  "stress_thick_disk": {
+   "ellipsoid": [
+    87.10000000000001,
+    49.4,
+    45.5,
+    -92.0
+   ],
+   "rule": "Bensby thick disk with dispersions x 1.3 and asymmetric drift x 2.0; a stress test, not a published ellipsoid"
+  },
+  "distance_scan": {
+   "p_3sigma": 0.0027,
+   "grid_pc": [
+    300,
+    2000,
+    25
+   ],
+   "rows": [
+    {
+     "distance_pc": 300,
+     "thin_disk": 0.00335,
+     "thick_disk": 0.507,
+     "halo": 0.363,
+     "thick_disk_stress": 0.825
+    },
+    {
+     "distance_pc": 325,
+     "thin_disk": 0.00102,
+     "thick_disk": 0.404,
+     "halo": 0.398,
+     "thick_disk_stress": 0.808
+    },
+    {
+     "distance_pc": 350,
+     "thin_disk": 0.000285,
+     "thick_disk": 0.311,
+     "halo": 0.432,
+     "thick_disk_stress": 0.774
+    },
+    {
+     "distance_pc": 375,
+     "thin_disk": 7.38e-05,
+     "thick_disk": 0.231,
+     "halo": 0.467,
+     "thick_disk_stress": 0.725
+    },
+    {
+     "distance_pc": 400,
+     "thin_disk": 1.79e-05,
+     "thick_disk": 0.166,
+     "halo": 0.5,
+     "thick_disk_stress": 0.665
+    },
+    {
+     "distance_pc": 425,
+     "thin_disk": 4.1e-06,
+     "thick_disk": 0.116,
+     "halo": 0.533,
+     "thick_disk_stress": 0.596
+    },
+    {
+     "distance_pc": 450,
+     "thin_disk": 8.94e-07,
+     "thick_disk": 0.0782,
+     "halo": 0.564,
+     "thick_disk_stress": 0.524
+    },
+    {
+     "distance_pc": 475,
+     "thin_disk": 1.87e-07,
+     "thick_disk": 0.0512,
+     "halo": 0.593,
+     "thick_disk_stress": 0.451
+    },
+    {
+     "distance_pc": 500,
+     "thin_disk": 3.76e-08,
+     "thick_disk": 0.0326,
+     "halo": 0.62,
+     "thick_disk_stress": 0.38
+    },
+    {
+     "distance_pc": 525,
+     "thin_disk": 7.38e-09,
+     "thick_disk": 0.0202,
+     "halo": 0.643,
+     "thick_disk_stress": 0.315
+    },
+    {
+     "distance_pc": 550,
+     "thin_disk": 1.42e-09,
+     "thick_disk": 0.0122,
+     "halo": 0.663,
+     "thick_disk_stress": 0.255
+    },
+    {
+     "distance_pc": 575,
+     "thin_disk": 2.68e-10,
+     "thick_disk": 0.00713,
+     "halo": 0.678,
+     "thick_disk_stress": 0.203
+    },
+    {
+     "distance_pc": 600,
+     "thin_disk": 5.02e-11,
+     "thick_disk": 0.00408,
+     "halo": 0.69,
+     "thick_disk_stress": 0.158
+    },
+    {
+     "distance_pc": 625,
+     "thin_disk": 9.35e-12,
+     "thick_disk": 0.00228,
+     "halo": 0.698,
+     "thick_disk_stress": 0.121
+    },
+    {
+     "distance_pc": 650,
+     "thin_disk": 1.74e-12,
+     "thick_disk": 0.00125,
+     "halo": 0.701,
+     "thick_disk_stress": 0.0913
+    },
+    {
+     "distance_pc": 675,
+     "thin_disk": 3.27e-13,
+     "thick_disk": 0.000668,
+     "halo": 0.699,
+     "thick_disk_stress": 0.0675
+    },
+    {
+     "distance_pc": 700,
+     "thin_disk": 6.18e-14,
+     "thick_disk": 0.000351,
+     "halo": 0.693,
+     "thick_disk_stress": 0.0491
+    },
+    {
+     "distance_pc": 725,
+     "thin_disk": 1.18e-14,
+     "thick_disk": 0.00018,
+     "halo": 0.683,
+     "thick_disk_stress": 0.0351
+    },
+    {
+     "distance_pc": 750,
+     "thin_disk": 2.3e-15,
+     "thick_disk": 9.11e-05,
+     "halo": 0.669,
+     "thick_disk_stress": 0.0247
+    },
+    {
+     "distance_pc": 775,
+     "thin_disk": 4.54e-16,
+     "thick_disk": 4.53e-05,
+     "halo": 0.651,
+     "thick_disk_stress": 0.0171
+    },
+    {
+     "distance_pc": 800,
+     "thin_disk": 9.16e-17,
+     "thick_disk": 2.22e-05,
+     "halo": 0.629,
+     "thick_disk_stress": 0.0117
+    },
+    {
+     "distance_pc": 825,
+     "thin_disk": 1.89e-17,
+     "thick_disk": 1.07e-05,
+     "halo": 0.605,
+     "thick_disk_stress": 0.00787
+    },
+    {
+     "distance_pc": 850,
+     "thin_disk": 4e-18,
+     "thick_disk": 5.08e-06,
+     "halo": 0.578,
+     "thick_disk_stress": 0.00522
+    },
+    {
+     "distance_pc": 875,
+     "thin_disk": 8.66e-19,
+     "thick_disk": 2.38e-06,
+     "halo": 0.548,
+     "thick_disk_stress": 0.00342
+    },
+    {
+     "distance_pc": 900,
+     "thin_disk": 1.93e-19,
+     "thick_disk": 1.11e-06,
+     "halo": 0.518,
+     "thick_disk_stress": 0.00221
+    },
+    {
+     "distance_pc": 925,
+     "thin_disk": 4.41e-20,
+     "thick_disk": 5.08e-07,
+     "halo": 0.486,
+     "thick_disk_stress": 0.00141
+    },
+    {
+     "distance_pc": 950,
+     "thin_disk": 1.04e-20,
+     "thick_disk": 2.31e-07,
+     "halo": 0.453,
+     "thick_disk_stress": 0.000889
+    },
+    {
+     "distance_pc": 975,
+     "thin_disk": 2.52e-21,
+     "thick_disk": 1.04e-07,
+     "halo": 0.42,
+     "thick_disk_stress": 0.000554
+    },
+    {
+     "distance_pc": 1000,
+     "thin_disk": 6.28e-22,
+     "thick_disk": 4.67e-08,
+     "halo": 0.387,
+     "thick_disk_stress": 0.000342
+    },
+    {
+     "distance_pc": 1025,
+     "thin_disk": 1.62e-22,
+     "thick_disk": 2.07e-08,
+     "halo": 0.355,
+     "thick_disk_stress": 0.000209
+    },
+    {
+     "distance_pc": 1050,
+     "thin_disk": 4.28e-23,
+     "thick_disk": 9.17e-09,
+     "halo": 0.324,
+     "thick_disk_stress": 0.000126
+    },
+    {
+     "distance_pc": 1075,
+     "thin_disk": 1.17e-23,
+     "thick_disk": 4.03e-09,
+     "halo": 0.294,
+     "thick_disk_stress": 7.54e-05
+    },
+    {
+     "distance_pc": 1100,
+     "thin_disk": 3.28e-24,
+     "thick_disk": 1.76e-09,
+     "halo": 0.265,
+     "thick_disk_stress": 4.47e-05
+    },
+    {
+     "distance_pc": 1125,
+     "thin_disk": 9.5e-25,
+     "thick_disk": 7.7e-10,
+     "halo": 0.237,
+     "thick_disk_stress": 2.63e-05
+    },
+    {
+     "distance_pc": 1150,
+     "thin_disk": 2.83e-25,
+     "thick_disk": 3.35e-10,
+     "halo": 0.212,
+     "thick_disk_stress": 1.53e-05
+    },
+    {
+     "distance_pc": 1175,
+     "thin_disk": 8.69e-26,
+     "thick_disk": 1.45e-10,
+     "halo": 0.188,
+     "thick_disk_stress": 8.87e-06
+    },
+    {
+     "distance_pc": 1200,
+     "thin_disk": 2.74e-26,
+     "thick_disk": 6.3e-11,
+     "halo": 0.166,
+     "thick_disk_stress": 5.1e-06
+    },
+    {
+     "distance_pc": 1225,
+     "thin_disk": 8.91e-27,
+     "thick_disk": 2.73e-11,
+     "halo": 0.146,
+     "thick_disk_stress": 2.91e-06
+    },
+    {
+     "distance_pc": 1250,
+     "thin_disk": 2.98e-27,
+     "thick_disk": 1.18e-11,
+     "halo": 0.127,
+     "thick_disk_stress": 1.65e-06
+    },
+    {
+     "distance_pc": 1275,
+     "thin_disk": 1.02e-27,
+     "thick_disk": 5.12e-12,
+     "halo": 0.111,
+     "thick_disk_stress": 9.31e-07
+    },
+    {
+     "distance_pc": 1300,
+     "thin_disk": 3.6e-28,
+     "thick_disk": 2.22e-12,
+     "halo": 0.0957,
+     "thick_disk_stress": 5.22e-07
+    },
+    {
+     "distance_pc": 1325,
+     "thin_disk": 1.3e-28,
+     "thick_disk": 9.65e-13,
+     "halo": 0.0824,
+     "thick_disk_stress": 2.91e-07
+    },
+    {
+     "distance_pc": 1350,
+     "thin_disk": 4.83e-29,
+     "thick_disk": 4.2e-13,
+     "halo": 0.0706,
+     "thick_disk_stress": 1.62e-07
+    },
+    {
+     "distance_pc": 1375,
+     "thin_disk": 1.84e-29,
+     "thick_disk": 1.83e-13,
+     "halo": 0.0602,
+     "thick_disk_stress": 8.95e-08
+    },
+    {
+     "distance_pc": 1400,
+     "thin_disk": 7.17e-30,
+     "thick_disk": 8.01e-14,
+     "halo": 0.0511,
+     "thick_disk_stress": 4.93e-08
+    },
+    {
+     "distance_pc": 1425,
+     "thin_disk": 2.86e-30,
+     "thick_disk": 3.52e-14,
+     "halo": 0.0432,
+     "thick_disk_stress": 2.71e-08
+    },
+    {
+     "distance_pc": 1450,
+     "thin_disk": 1.17e-30,
+     "thick_disk": 1.55e-14,
+     "halo": 0.0363,
+     "thick_disk_stress": 1.48e-08
+    },
+    {
+     "distance_pc": 1475,
+     "thin_disk": 4.9e-31,
+     "thick_disk": 6.86e-15,
+     "halo": 0.0304,
+     "thick_disk_stress": 8.09e-09
+    },
+    {
+     "distance_pc": 1500,
+     "thin_disk": 2.09e-31,
+     "thick_disk": 3.05e-15,
+     "halo": 0.0254,
+     "thick_disk_stress": 4.41e-09
+    },
+    {
+     "distance_pc": 1525,
+     "thin_disk": 9.15e-32,
+     "thick_disk": 1.36e-15,
+     "halo": 0.021,
+     "thick_disk_stress": 2.39e-09
+    },
+    {
+     "distance_pc": 1550,
+     "thin_disk": 4.08e-32,
+     "thick_disk": 6.1e-16,
+     "halo": 0.0174,
+     "thick_disk_stress": 1.3e-09
+    },
+    {
+     "distance_pc": 1575,
+     "thin_disk": 1.86e-32,
+     "thick_disk": 2.75e-16,
+     "halo": 0.0143,
+     "thick_disk_stress": 7.03e-10
+    },
+    {
+     "distance_pc": 1600,
+     "thin_disk": 8.63e-33,
+     "thick_disk": 1.25e-16,
+     "halo": 0.0118,
+     "thick_disk_stress": 3.81e-10
+    },
+    {
+     "distance_pc": 1625,
+     "thin_disk": 4.09e-33,
+     "thick_disk": 5.69e-17,
+     "halo": 0.0096,
+     "thick_disk_stress": 2.06e-10
+    },
+    {
+     "distance_pc": 1650,
+     "thin_disk": 1.97e-33,
+     "thick_disk": 2.61e-17,
+     "halo": 0.00781,
+     "thick_disk_stress": 1.11e-10
+    },
+    {
+     "distance_pc": 1675,
+     "thin_disk": 9.7e-34,
+     "thick_disk": 1.21e-17,
+     "halo": 0.00633,
+     "thick_disk_stress": 6e-11
+    },
+    {
+     "distance_pc": 1700,
+     "thin_disk": 4.85e-34,
+     "thick_disk": 5.61e-18,
+     "halo": 0.00511,
+     "thick_disk_stress": 3.24e-11
+    },
+    {
+     "distance_pc": 1725,
+     "thin_disk": 2.47e-34,
+     "thick_disk": 2.62e-18,
+     "halo": 0.00411,
+     "thick_disk_stress": 1.75e-11
+    },
+    {
+     "distance_pc": 1750,
+     "thin_disk": 1.28e-34,
+     "thick_disk": 1.23e-18,
+     "halo": 0.0033,
+     "thick_disk_stress": 9.45e-12
+    },
+    {
+     "distance_pc": 1775,
+     "thin_disk": 6.73e-35,
+     "thick_disk": 5.85e-19,
+     "halo": 0.00264,
+     "thick_disk_stress": 5.11e-12
+    },
+    {
+     "distance_pc": 1800,
+     "thin_disk": 3.6e-35,
+     "thick_disk": 2.79e-19,
+     "halo": 0.0021,
+     "thick_disk_stress": 2.76e-12
+    },
+    {
+     "distance_pc": 1825,
+     "thin_disk": 1.95e-35,
+     "thick_disk": 1.34e-19,
+     "halo": 0.00167,
+     "thick_disk_stress": 1.5e-12
+    },
+    {
+     "distance_pc": 1850,
+     "thin_disk": 1.08e-35,
+     "thick_disk": 6.49e-20,
+     "halo": 0.00132,
+     "thick_disk_stress": 8.11e-13
+    },
+    {
+     "distance_pc": 1875,
+     "thin_disk": 6.01e-36,
+     "thick_disk": 3.16e-20,
+     "halo": 0.00104,
+     "thick_disk_stress": 4.4e-13
+    },
+    {
+     "distance_pc": 1900,
+     "thin_disk": 3.41e-36,
+     "thick_disk": 1.55e-20,
+     "halo": 0.000817,
+     "thick_disk_stress": 2.39e-13
+    },
+    {
+     "distance_pc": 1925,
+     "thin_disk": 1.96e-36,
+     "thick_disk": 7.68e-21,
+     "halo": 0.00064,
+     "thick_disk_stress": 1.3e-13
+    },
+    {
+     "distance_pc": 1950,
+     "thin_disk": 1.14e-36,
+     "thick_disk": 3.83e-21,
+     "halo": 0.0005,
+     "thick_disk_stress": 7.11e-14
+    },
+    {
+     "distance_pc": 1975,
+     "thin_disk": 6.73e-37,
+     "thick_disk": 1.92e-21,
+     "halo": 0.00039,
+     "thick_disk_stress": 3.89e-14
+    },
+    {
+     "distance_pc": 2000,
+     "thin_disk": 4.02e-37,
+     "thick_disk": 9.71e-22,
+     "halo": 0.000303,
+     "thick_disk_stress": 2.13e-14
+    }
+   ],
+   "excluded_beyond_pc": {
+    "thin_disk": 325,
+    "thick_disk": 625,
+    "thick_disk_stress": 900
+   },
+   "halo_consistent_pc": [
+    300,
+    1750
+   ],
+   "sed_distance_errors": "statistical only (arXiv:2510.00111 Table 7); the three model fits disagree"
+  }
+ },
+ "gate0": {
+  "date_utc": "2026-12-20T20:33:08+00:00",
+  "arxiv": {
+   "all:\"GS-BD-23\"": 0,
+   "all:\"ERS.YD9\"": 0,
+   "all:\"BD-23\" AND all:JADES": 0,
+   "all:153326 AND all:JADES": 0,
+   "all:\"JADES-GS-z14-0\"": 11
+  },
+  "simbad": {
+   "service": null,
+   "error": "all SIMBAD mirrors failed",
+   "errors": {
+    "https://simbad.cds.unistra.fr/simbad/sim-tap/sync": [
+     "HTTP Error 404: Not Found",
+     "HTTP Error 404: Not Found",
+     "HTTP Error 404: Not Found"
+    ],
+    "https://simbad.harvard.edu/simbad/sim-tap/sync": [
+     "The read operation timed out",
+     "The read operation timed out",
+     "The read operation timed out"
+    ]
+   }
+  },
+  "skydex": {
+   "method": "main branch: all findings/*.md front matter scanned (unauthenticated)",
+   "n_findings": 1832,
+   "name_hits": [],
+   "within_10arcsec": [],
+   "open_prs": "not checked here (needs GitHub auth); check with gh pr list"
+  },
+  "arxiv_note": "the arXiv API searches titles, abstracts, comments and author lists only, not table contents; the known-object control below is a name that appears in titles/abstracts"
+ },
+ "contamination_sweep": {
+  "description": "Follow-up sweep, 2026-12-15: Bouwens et al. 2015 z >= 6 candidates checked for motion between HST (2009-2013) and JWST. Sweep code is not part of this finding; this file carries its summary.",
+  "source_summary_sha256": "9dc1105ea8d536c36ddac46f4be4ddc65b4e1a5919e0374ac66dd2bbee7caa61",
+  "rules_sha256": "4a9befb563aa96a6e140e4ba62804e2aa27f63647fa61455c48781a718ef5043",
+  "catalogue_zge6": 1561,
+  "screened": 908,
+  "missing_deep": 50,
+  "measured_in_hst": 12,
+  "static_in_jwst": 10,
+  "hst_too_faint": 1,
+  "movers": [
+   "ERSZ-2270244312"
+  ],
+  "n_movers": 1,
+  "mover_fraction": 0.0011,
+  "mover_fraction_upper95": 0.00522,
+  "untestable_missing": 39,
+  "ceiling_if_all_untestable_move": 0.0441,
+  "first_pass_impostors": 3,
+  "null_measured": 7,
+  "null_n": 30,
+  "null_false_movers": 0,
+  "not_screened": 653,
+  "post_hoc_note": "The test that removed the first-pass impostors (the old HST position must be empty in JWST) was added after results were read."
+ },
+ "packages": {
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "astropy": "8.0.3",
+  "photutils": "3.1.1",
+  "s3fs": "2026.9.0",
+  "requests": "2.34.2"
+ },
+ "python": "3.12.15",
+ "run_finished_utc": "2026-12-20T20:48:17+00:00"
+}

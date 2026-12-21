@@ -1,0 +1,87 @@
+{
+ "note": "Prior-report checks done by hand (not automated in reproduce.py). Recorded as data so the page cites them rather than retyping them.",
+ "date_utc": "2026-12-15",
+ "arxiv_full_text": {
+  "method": "arxiv.org/html/<id> full text searched for GS-BD-23, 153326, 53.1128, 27.742, YD9, Lorenzoni, ERSZ, and for decimal coordinates within 1 arcsec of the target",
+  "papers": [
+   "2510.00111",
+   "2611.08346",
+   "2608.14786",
+   "2609.28746",
+   "2510.02026",
+   "2511.01167",
+   "2604.23668",
+   "2407.08781",
+   "2309.03250",
+   "2610.07861",
+   "2612.13874",
+   "2608.07461",
+   "2601.15959",
+   "2609.29365",
+   "2602.01894"
+  ],
+  "result": "Only 2510.00111 names JADES-GS-BD-23 (photometry and SED-fit tables); its proper-motion section does not include it. 2611.08346 Table 5 does not include it. No paper links it to ERS.YD9. 2510.00111 links a different source (JADES-GS-BD-7) to Lorenzoni et al."
+ },
+ "ers_yd9_literature": {
+  "simbad_references": [
+   "2011MNRAS.414.1455L (Lorenzoni et al. 2011, z ~ 8-9 galaxies)",
+   "2015ApJ...803...34B (Bouwens et al. 2015, UV luminosity functions)",
+   "2021ApJS..257...68S (Stefanon et al. 2021, GREATS Spitzer/IRAC photometry)"
+  ],
+  "openalex_also": [
+   "McLure et al. 2011 (galaxies at 6.0 < z < 8.7)",
+   "a 2012 thesis on star-forming galaxies in the epoch of reionization"
+  ],
+  "result": "All treat ERS.YD9 as a high-redshift galaxy candidate."
+ },
+ "openalex": {
+  "queries": [
+   "JADES-GS-BD-23",
+   "ERS.YD9",
+   "brown dwarf proper motion JADES halo"
+  ],
+  "result": "no record linking the two names; ERS.YD9 only in the galaxy works above"
+ },
+ "zenodo": {
+  "queries": [
+   "\"GS-BD-23\"",
+   "\"ERS.YD9\""
+  ],
+  "result": "0 records each"
+ },
+ "skydex_open_prs": {
+  "method": "gh pr list -R macrogrants/skydex --state open (titles and file paths); all-state PR search for GS-BD-23, ERS.YD9, YD9, 53.1129, 153326",
+  "result": "none relevant"
+ },
+ "skydex_code_search_53_1128": {
+  "paths": [
+   "findings/code/tic-321916531-eclipse-timing/w1.csv",
+   "findings/code/lp-890-9-c-jwst-prism/wave2_lp890_9c_bcontrol.json"
+  ],
+  "result": "both are unrelated numbers (a timestamp and a spectral value), not this object"
+ },
+ "unreachable": {
+  "SIMBAD (CDS)": "HTTP 404 on 2026-12-15 and 2026-12-20; the Harvard mirror answered on neither run of reproduce.py",
+  "VizieR (CDS)": "HTTP 404 'Page unavailable'; CfA mirror used instead (reproduce.py queries it live)"
+ },
+ "not_checked": {
+  "ASAS-SN": "target is about 27 mag, far below ASAS-SN limits"
+ },
+ "skydex_checker_2026_12_15": {
+  "NED": "answered through Skydex scripts/check_finding.py at 15:10 UTC: nearest object 3.9\" away (SSTSL2 J033227.28-274428.7), nothing at the target",
+  "AAVSO VSX": "answered through Skydex scripts/check_finding.py at 15:10 UTC: 0 variables within 20\""
+ },
+ "skydex_checker_2026_12_20": {
+  "date_utc": "2026-12-20T22:30Z",
+  "AAVSO VSX": "0 variables within 20\"",
+  "NED": "nearest object 3.9\" away (SSTSL2 J033227.28-274428.7), nothing at the target",
+  "SIMBAD": "HTTP 404 (CDS), timed out (Harvard)",
+  "Gaia DR3 / DR4": "0 sources within 15\"; 0 DR4 BH candidates within 20\"",
+  "Skydex internal dedup": "0 matches across 1856 findings"
+ },
+ "refreshed_2026_12_20": {
+  "arxiv_api_sorted_by_submitted_date": "0 results for \"GS-BD-23\", \"ERS.YD9\", \"BD-23\" AND JADES; newest JADES brown-dwarf proper-motion paper is arXiv:2611.08346, already read",
+  "skydex_prs_all_states": "none name GS-BD-23 or ERS.YD9",
+  "skydex_code_search": "0 hits for GS-BD-23"
+ }
+}
