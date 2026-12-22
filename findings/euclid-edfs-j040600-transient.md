@@ -1,8 +1,8 @@
 ---
 id: euclid-edfs-j040600-transient
 name: EUCL J040600.31-482034.9
-short_description: "Extragalactic nuclear transient candidate at z ≈ 0.59 fading monotonically across 10 Euclid visits over 161 days"
-claim: "EUCL J040600.31-482034.9 (Euclid DR1 -615012979483430387) is an uncatalogued extragalactic nuclear transient candidate in an elongated z_phz = 0.59 galaxy in Euclid Deep Field South: it brightened by ~1.2 mag above its pre-2024 DECam/DES host baseline (r = 23.63, i = 23.43) to VIS = 22.242 ± 0.015 on 2024-08-14 and decayed strictly monotonically across all 10 unflagged Euclid visits over 161 days (Spearman rho = +1.000 in VIS, p = 2.8e-7; +0.988 in H; r(VIS, H) = +0.988) back to VIS = 23.373 ± 0.034 while its measured ellipticity recovered from 0.297 to 0.526 as the central point source faded."
+short_description: "Extragalactic nuclear transient candidate (z_phz ~ 0.4-0.6) fading monotonically across 10 Euclid visits over 161 d"
+claim: "EUCL J040600.31-482034.9 (Euclid DR1 -615012979483430387) is an uncatalogued extragalactic nuclear transient candidate in an elongated galaxy (z_phz ~ 0.4-0.6; deep_survey 0.59 affected by +43% co-added transient flux) in Euclid Deep Field South: it brightened by ~1.2 mag above its pre-2024 DECam/DES/NSC quiescent host baseline (2013-2018 r = 23.37-23.87; DES DR2 r = 23.67, i = 23.29) to VIS = 22.242 ± 0.015 on 2024-08-14 and decayed strictly monotonically across all 10 unflagged Euclid visits over 161 days (Spearman rho = +1.000 in VIS, p = 2.8e-7; +0.988 in H; r(VIS, H) = +0.988) back to VIS = 23.373 ± 0.034 while its measured ellipticity recovered from 0.297 to 0.526 as the central point source faded."
 claim_type: new discovery
 kind: extragalactic-nuclear-transient-candidate
 moving: false
@@ -34,8 +34,8 @@ summary_rows:
     value: "r = 23.63, i = 23.43, z = 23.18"
     dim: "g = 24.50 AB; matches Jan 2025 faded floor"
   - label: host photo-z & peak M
-    value: "z_phz = 0.59 (0.58-0.61)"
-    dim: "inferred host-subtracted M_rest ≈ -19.5 mag"
+    value: "z_phz ~ 0.4-0.6 (biased 0.59)"
+    dim: "+43% transient flux in deep_survey; faded PHZ 0.39-0.51"
   - label: morphology & nuclear lock
     value: "ell 0.297 → 0.526 (rho = 0.89)"
     dim: "centroid within 26 mas (< 180 pc) across all 10 visits"
@@ -133,7 +133,7 @@ reported_to: "not yet"
 ## Evidence
 - **10-for-10 monotonic 4-band space light curve:** Across all 10 independent EDF-S Euclid DR1 visits (`patches (62), (67), (71), (74), (78), (107), (111), (115), (123), (126)` spanning **2024-08-14 to 2025-01-22**, `160.96 days`), `EUCL J040600.31-482034.9` fades strictly monotonically in every single VIS visit (`Spearman rho = +1.0000`, exact permutation `p = 1/10! = 2.76e-7`), simultaneously across all four space bands (`VIS +1.131 mag`, `Y +1.017 mag`, `J +1.006 mag`, `H +0.850 mag`; `Pearson r(VIS, H) = +0.9878`, `Spearman rho_H = +0.9879`). All 10 visits have zero quality flags (`flag_vis = flag_y = flag_j = flag_h = det_quality_flag = 0`, `deblended_flag = 0`).
 - **Aperture-independent confirmation:** The fade is identical in both 2-FWHM and 4-FWHM apertures (`VIS 4-FWHM: +1.075 mag`; `H 4-FWHM: +1.046 mag`; `VIS Sersic: 22.060 → 23.063`, `+1.003 mag`), ruling out PSF or aperture-centering artifacts.
-- **Pre-2024 DECam/DES host baseline:** Archival pre-2024 DECam/DES template-fit photometry in `dr1.mer_catalogue_deep_survey` gives `g = 24.504`, `r = 23.628`, `i = 23.430`, `z = 23.180 AB`—matching the late-time Jan 2025 Euclid floor (`VIS = 23.373 ± 0.034`) and proving the source brightened by `~1.2-1.4 mag` above its quiescent host prior to August 2024.
+- **Pre-2024 DECam/DES/NSC/LS DR10 host baseline:** Archival pre-2024 DECam/DES template-fit photometry in `dr1.mer_catalogue_deep_survey` gives `g = 24.504`, `r = 23.628`, `i = 23.430`, `z = 23.180 AB`—independently confirmed via NOIRLab Data Lab in **DES DR2** (`1456829728`: `g = 24.30 ± 0.15, r = 23.67 ± 0.11, i = 23.29 ± 0.15, z = 22.91 ± 0.19`, `spread_model_i = 0.0051` extended galaxy), **NSC DR2** (`171372_10376`: 3 pre-2024 `r`-band detections across 2013–2018 at `23.37 ± 0.12`, `23.87 ± 0.20`, `23.57 ± 0.21` confirming >5 yr quiescence), and **Legacy Surveys DR10** (`10995204490271880`: `type = REX` extended host, WISE non-detections `snr_w1 = 0.45, snr_w2 = 1.53` ruling out a bright mid-IR AGN torus). This matches the Jan 2025 Euclid floor (`VIS = 23.373 ± 0.034`) and proves the source brightened by `~1.2–1.4 mag` above its quiescent host prior to August 2024.
 - **Morphological & color evolution:** Measured ellipticity increases monotonically from `0.297` (Aug 2024, point-source dominated) to `0.526` (Jan 2025, `Spearman rho = +0.891`) as the nuclear point source fades and the elongated host galaxy (`ell = 0.504` in deep stack) re-emerges. Simultaneously, `VIS - H` reddens smoothly from `+0.130 mag` to `+0.411 mag`, consistent with a cooling transient fading onto a redder host.
 - **Global & local empirical null controls:** Across ~19,500 field sources per patch in EDF-S, all 10 patch zero-points are stable to `0.9995-1.0004` in VIS and H. Among all **33** unflagged 10-visit sources within `90"` of the target, the median peak-to-peak `dVIS` is `0.064 mag` (max `0.168 mag`) and the maximum `|Aug → Jan net fade|` is `0.067 mag`—**17x smaller** than the target's `+1.131 mag` fade.
 
@@ -142,7 +142,7 @@ reported_to: "not yet"
 - **Visit 1 (2024-08-14, MJD 60536.735, patch 62):** `VIS = 22.242 ± 0.015`, `Y = 21.882 ± 0.045`, `J = 21.920 ± 0.040`, `H = 22.112 ± 0.045`, `ell = 0.297`.
 - **Visit 5 (2024-09-27, MJD 60580.372, patch 78):** `VIS = 22.880 ± 0.021`, `Y = 22.303 ± 0.054`, `J = 22.236 ± 0.044`, `H = 22.476 ± 0.055`, `ell = 0.325`.
 - **Visit 10 (2025-01-22, MJD 60697.696, patch 126):** `VIS = 23.373 ± 0.034`, `Y = 22.899 ± 0.106`, `J = 22.926 ± 0.091`, `H = 22.962 ± 0.095`, `ell = 0.526`.
-- **Host photo-z (`dr1.phz_photo_z_deep_survey`):** `phz_median = 0.590`, `phz_mode_1 = 0.592`, 90% interval `[0.580, 0.610]`, `phz_classification = 1` (galaxy).
+- **Host photo-z (`dr1.phz_photo_z_deep_survey` & transient-contamination caveat):** `dr1.phz_photo_z_deep_survey` lists `phz_median = 0.590`, `phz_mode_1 = 0.592`, formal 90% interval `[0.580, 0.610]`, `phz_classification = 1`. However, the deep-stack Euclid VIS flux (`2.322 uJy`, `22.99 mag`) is **`+43%` (`+0.38 mag`) brighter** than the faded quiescent host (`1.625 uJy`, `23.37 mag` in `p=126`) because the deep stack co-adds all 10 bright transient epochs while DECam `g, r, i, z` are pre-2024 quiescent—making `[0.58, 0.61]` artificially narrow. In `dr1.phz_photo_z_deep_visits`, faded visits (`p=107..126`) drop to **`0.39–0.51`** (90% interval `[0.11, 0.74]`), so both `z_phz` and `M_rest` carry broader systematic uncertainty (`z ~ 0.4–0.6`) pending a quiescent-only SED fit or host spectrum.
 
 ## Inferred
 - Assuming flat LambdaCDM (`H0 = 70 km/s/Mpc`, `Omega_m = 0.3`) and `z = 0.59` (`d_L ≈ 3.47 Gpc`, distance modulus `42.70 mag`, scale `6.64 kpc/"`), the 161-day observer-frame baseline corresponds to **~101 rest-frame days**, the `< 26 mas` centroid lock corresponds to **`< 180 pc`** projected from the host nucleus, and subtracting the Jan 2025 host floor (`1.62 uJy`) from the Aug 2024 VIS flux (`4.60 uJy`) gives an observed transient flux of `~2.98 uJy` (`m_VIS ≈ 22.71`), or **`M_rest ≈ -19.5 mag`** (rest-frame ~4500 A, ignoring host extinction and exact K-correction).
@@ -164,3 +164,4 @@ Run `python3 findings/code/euclid-edfs-j040600-transient/analyze_transient.py --
 
 ## Corrections
 - 2026-12-14: Initial discovery entry created.
+- 2026-12-22: Correction following independent self-audit: flagged that `dr1.phz_photo_z_deep_survey` (`0.59 [0.58–0.61]`) mixes `+43%` (`+0.38 mag`) co-added transient-bright Euclid flux with pre-2024 quiescent DECam bands (faded-visit PHZ drops to `0.39–0.51`, 90% `[0.11, 0.74]`), relaxed `z_phz` / `M_rest` precision accordingly, and added independent NOIRLab Data Lab confirmation from DES DR2, NSC DR2 (2013–2018 quiescent baseline), and Legacy Surveys DR10 (`type = REX`, no WISE AGN excess).

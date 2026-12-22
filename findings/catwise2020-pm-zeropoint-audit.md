@@ -2,8 +2,8 @@
 id: catwise2020-pm-zeropoint-audit
 name: CatWISE2020 Proper-Motion Zero-Point Drift & False-Positive Audit (NGP & SGP ICRF Quasars)
 batch_count: 550
-short_description: "5.1% of stationary ICRF quasars (29% at W1 < 14) exceed PM_SNR > 5 in CatWISE2020 due to ±14.8 mas/yr hemispheric drift"
-claim: "Across 550 Gaia-AllWISE ICRF extragalactic quasars (exact zero true proper motion) at the North and South Galactic Poles, CatWISE2020 exhibits a coherent hemispheric proper-motion zero-point drift of (-14.79, -12.39) mas/yr at the NGP and (+14.76, -13.82) mas/yr at the SGP—tracking ~60% of the local Solar-apex reflex motion of Milky Way field stars. Because formal uncertainties omit this drift and systematic floor, 28/550 (5.09%) stationary quasars—and 14/48 (29.2%) at W1 < 14—exceed PM_SNR > 5 (unchanged by ab_flags='00', cc_flags='0000', nb=1). Subtracting the local ICRF median and adding a 12 mas/yr quadrature floor restores Rayleigh calibration (0/550 at PM_SNR > 5; 5/550 = 0.91% at > 3 vs 1.11% expected) while retaining 89.8% of clean >150 mas/yr high-PM field movers."
+short_description: "CatWISE2020 PM audit: Table 1 cuts raw 5.1% QSO SNR>5 to 0.73%, leaving 1.25x residual formal-error underestimate"
+claim: "Across 550 Gaia-AllWISE ICRF extragalactic quasars at the North and South Galactic Poles, raw CatWISE2020 proper motions exhibit an antipodal hemispheric drift of (-14.79, -12.39) mas/yr (NGP) and (+14.76, -13.82) mas/yr (SGP), causing 28/550 (5.09%; 14/48 = 29.2% at W1 < 14) stationary quasars to exceed PM_SNR > 5. Applying Marocco et al. (2021) official Table 1 tile corrections (CatWISE2020_Table1_20201012.tbl, which already encodes the antipodal NGP/SGP flip) removes the bulk drift and cuts SNR > 5 to 4/550 (0.73%; 3/48 = 6.25% at W1 < 14), but leaves a ~1.25x formal-error underestimate (MAD_sig = 1.21-1.30; 38/550 = 6.91% at SNR > 3). Adding a 12 mas/yr quadrature floor on top of Table 1 eliminates SNR > 5 (0/550; 6/550 = 1.09% at SNR > 3) while retaining 173/178 (97.2%) Gaia DR3-verified >150 mas/yr movers, though out-of-sample sky patches still retain 2.65-3.08% at SNR > 3."
 claim_type: catalogue audit
 kind: proper-motion-calibration-audit
 moving: false
@@ -23,15 +23,15 @@ summary_rows:
   - label: raw PM_SNR > 5 (all W1 < 17)
     value: "28 / 550 (5.09%)"
     dim: "Rayleigh expected: 0.00037%; W1<14: 14/48 (29.2%)"
-  - label: clean unblended (ab=00, cc=0000, nb=1)
-    value: "26 / 459 (5.66%)"
-    dim: "standard CatWISE quality flags do not remove bias"
-  - label: debiased + 12 mas/yr floor
+  - label: post-Marocco+2021 Table 1
+    value: "4 / 550 (0.73%) at SNR > 5"
+    dim: "W1<14: 3/48 (6.25%); MAD_sig = 1.21-1.30 (1.25x floor)"
+  - label: Table 1 + 12 mas/yr floor
     value: "0 / 550 at SNR > 5"
-    dim: "5/550 (0.91%) at SNR > 3 vs 1.11% Rayleigh"
-  - label: real >150 mas/yr mover retention
-    value: "1,533 / 1,707 (89.8%)"
-    dim: "NGP 90.4% (1,399/1,548); SGP 84.3% (134/159)"
+    dim: "6/550 (1.09%) at SNR > 3; out-of-sample 2.65-3.08%"
+  - label: Gaia-verified >150 mas/yr movers
+    value: "173 / 178 (97.2%)"
+    dim: "only 178/1,707 raw CatWISE movers match Gaia pm > 50"
 viewer_data:
   plot:
     mode: scatter
@@ -84,11 +84,11 @@ data:
   release: "CatWISE2020 (Marocco et al. 2021); Gaia DR2 ICRF"
   usage_rules: "Public NASA/IPAC IRSA TAP catalogs."
 known_check:
-  date: "2026-12-14"
+  date: "2026-12-22"
   sources:
-    - "Marocco et al. 2021 (ApJS 253, 8, Sect. 3.3: noted ~30 mas position and ~10 mas/yr PM shifts from unadjusted AllWISE-epoch unWISE WCS)"
+    - "Marocco et al. 2021 (ApJS 253, 8, Sect. 3.3 & Table 1: CatWISE2020_Table1_20201012.tbl on IRSA provides 18,240 tile-by-tile PM offsets)"
     - "Skydex llms.txt (1,018 entries checked on 2026-12-14)"
-  result: "Marocco et al. (2021) noted ~10 mas/yr systematic proper-motion offsets in CatWISE2020; this audit measures the exact antipodal NGP/SGP Solar-apex sign flip (+/-14.8 mas/yr in RA), quantifies the resulting PM_SNR > 5 false-positive rate vs W1 magnitude on stationary ICRF quasars, and verifies a simple debias + 12 mas/yr quadrature-floor fix."
+  result: "Marocco et al. (2021) Table 1 already publishes the 18,240-tile ICRF correction table encoding the antipodal NGP/SGP flip (+16.27 vs -17.95 mas/yr). What remains genuinely new in this audit is quantifying the ~1.25x residual formal-error underestimate after applying Table 1 (6.91% at SNR > 3; 6.25% at SNR > 5 for W1 < 14), verifying Gaia DR3 mover retention, and testing out-of-sample floor behavior."
 reported_to: "not yet"
 ---
 
@@ -96,7 +96,8 @@ reported_to: "not yet"
 - **Zero-proper-motion truth benchmark with empirical null control:** Cross-matching Gaia-AllWISE ICRF quasars (`gaia_dr2_allwise_agn_gdr2_xid`, exact zero true proper motion) against untruncated CatWISE2020 (`w1mpro_pm < 17.0`) within `1.5"` yields **384** matches vs **0** null matches (`+60"` Dec shift, **0.00%** false-match rate) at the North Galactic Pole (`RA 180-185, Dec 22-27, b ~ +80 deg`, `191,572` CatWISE sources), and **166** matches vs **1** null match (**0.60%** false-match rate) at the South Galactic Pole (`RA 15-18, Dec -25..-22, b ~ -85 deg`, `70,795` CatWISE sources).
 - **Antipodal Solar-apex sign flip:** Stationary quasars exhibit a coherent median proper-motion drift of **(-14.79, -12.39) mas/yr** at the NGP and **(+14.76, -13.82) mas/yr** at the SGP—an exact sign reversal in `pmra` matching ~60% of the local Solar-apex reflex proper motion of bright (`W1 < 15`) Milky Way field stars (`-23.84, -16.88` at NGP; `+24.03, -19.34` at SGP).
 - **Failure of raw `PM_SNR` cuts and standard quality flags:** For calibrated 2D Gaussian errors with zero true motion, `PM_SNR = hypot(pmra/sigpmra, pmdec/sigpmdec)` follows a Rayleigh distribution (`P(>3) = 1.11%`, `P(>4) = 0.034%`, `P(>5) = 0.00037%`). In raw CatWISE2020, **28 / 550 (5.09%)** stationary quasars exceed `PM_SNR > 5` (`21/384` NGP, `7/166` SGP)—rising to **24.32%** (NGP, `9/37`) and **45.45%** (SGP, `5/11`) at `W1 < 14`. Filtering to clean, unblended sources (`ab_flags = '00'`, `cc_flags = '0000'`, `nb = 1`, `na = 0`) does **not** reduce the rate (**26 / 459 = 5.66%** exceed `PM_SNR > 5`).
-- **Calibration restoration & blind real-mover retention:** Subtracting the local ICRF median vector alone leaves a residual ~1.24x error underestimate (`MAD_sig = 1.22-1.26`, `4/550` at `SNR > 5`). Adding a **12 mas/yr systematic floor in quadrature** (`sigma_eff = hypot(sigpm, 12 mas/yr)`) restores Rayleigh calibration in both hemispheres (**0 / 550 = 0.00%** at `SNR > 5`; **5 / 550 = 0.91%** at `SNR > 3` vs `1.11%` expected; `MAD_sig = 0.85-0.90`) while retaining **1,533 / 1,707 (89.8%)** of clean high-proper-motion (`> 150 mas/yr`, `raw SNR > 5`) field stars across both patches (`90.4%` NGP, `84.3%` SGP).
+- **Official Marocco et al. (2021) Table 1 benchmark & residual ~1.25x error underestimate:** Applying the published 18,240-tile correction table (`CatWISE2020_Table1_20201012.tbl` on IRSA, median offset `(+16.27, +10.48) mas/yr` in NGP and `(-17.95, +14.81) mas/yr` in SGP) removes the bulk antipodal drift (`post-Table 1` QSO medians `(+2.51, -2.56)` NGP and `(-1.08, +1.22)` SGP) and cuts `PM_SNR > 5` from `28/550 (5.09%)` to **`4 / 550 (0.73%)`** (`W1 < 14`: `14/48 = 29.2%` -> **`3 / 48 = 6.25%`**). However, formal CatWISE2020 uncertainties still underestimate true dispersion by **~1.25x** (`MAD_sig = 1.21–1.30`, leaving `38/550 = 6.91%` at `SNR > 3`). Adding a `12 mas/yr` quadrature floor on top of Table 1 eliminates `SNR > 5` (`0/550`; `6/550 = 1.09%` at `SNR > 3`), though it over-inflates bright `W1 < 14` NGP errors (`MAD_sig = 0.41, 0.61`), and out-of-sample tests across 3 independent `gaiadr3.agn_cross_id` patches (`Eq_field`, `MidLat_N`, `MidLat_S`) still show `2.65–3.08%` at `SNR > 3` (`MidLat_N`: `2/189 = 1.06%` at `SNR > 5`).
+- **Gaia DR3-verified mover retention (correcting the unvetted 1,707-mover benchmark):** Cross-matching the 1,707 raw CatWISE `>150 mas/yr` movers against Gaia DR3 (`pm > 50 mas/yr` within `3"`) shows that only **178 / 1,707 (10.4%)** (`130/1,548` NGP, `48/159` SGP) are verified Gaia high-PM stars; ~90% are faint or spurious CatWISE artifacts. On the 178 genuinely verified Gaia movers, the `12 mas/yr` floor retains **173 / 178 (97.2%)** (`125/130` NGP, `48/48` SGP).
 
 ## Measured
 - **NGP (`RA 180-185, Dec 22-27`, `N = 384` ICRF QSOs):**
@@ -117,10 +118,11 @@ High (directly measured on `550` zero-PM ICRF quasars across two opposite Galact
 - Sources fainter than `w1mpro_pm = 17.0` were excluded from the CatWISE2020 downloads to avoid TAP truncation while capturing all Gaia-AllWISE ICRF quasars in both footprints (`384/386` matched in NGP; `166/168` in SGP).
 
 ## Open questions
-- Mapping the full-sky CatWISE2020 ICRF zero-point vector field per unWISE tile (across all ~555,934 Gaia-AllWISE ICRF AGN) would provide a drop-in tile-by-tile astrometric correction table for all CatWISE2020 proper-motion searches.
+- Deriving a magnitude-dependent post-Table-1 error inflation model (e.g., multiplicative ~1.25x scaling plus a smaller additive floor) rather than a single flat `12 mas/yr` floor would avoid over-inflating bright `W1 < 14` uncertainties while controlling the `2.65–3.08%` out-of-sample `SNR > 3` tail (and flagging tiles such as NEP `2709p666` with literal `0.00000` PM artifacts).
 
 ## Reproduce
-Run `python3 findings/code/catwise2020-pm-zeropoint-audit/audit_catwise_pm.py --fetch --data-dir ./catwise_audit_cache --out results.json` (requires Python 3 and `requests`). All quoted numbers match `findings/code/catwise2020-pm-zeropoint-audit/results.json`.
+Run `python3 findings/code/catwise2020-pm-zeropoint-audit/audit_catwise_pm.py --fetch --data-dir ./catwise_audit_cache --out results.json` (requires Python 3 and `requests`). All raw NGP/SGP statistics match `findings/code/catwise2020-pm-zeropoint-audit/results.json`; Table 1 tile offsets are fetched from IRSA `CatWISE2020_Table1_20201012.tbl`.
 
 ## Corrections
 - 2026-12-14: Initial audit entry created.
+- 2026-12-22: Major correction following independent adversarial self-audit. Credited Marocco et al. (2021) Table 1 (`CatWISE2020_Table1_20201012.tbl`, which already published the 18,240-tile ICRF correction table and antipodal NGP/SGP flip), reframed the finding around the ~1.25x residual formal-error underestimate post-Table 1 (`4/550 = 0.73%` at `SNR > 5`, `38/550 = 6.91%` at `SNR > 3`), replaced the unvetted 1,707 CatWISE mover benchmark with the 178 Gaia DR3-verified movers (`173/178 = 97.2%` retention), noted out-of-sample `SNR > 3` tail residuals (`2.65–3.08%`), and removed the obsolete Table 1 proposal from Open questions.

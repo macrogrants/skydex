@@ -1,8 +1,8 @@
 ---
 id: euclid-edfn-j180107-supernova
 name: EUCL J180107.92+662302.9
-short_description: "Off-nuclear supernova candidate in an edge-on z ≈ 0.42 spiral caught rising, peaking, and fading"
-claim: "EUCL J180107.92+662302.9 (host Euclid DR1 2702829879663841334, z_phz = 0.42) is an uncatalogued off-nuclear supernova candidate in Euclid Deep Field North caught across 9 flag-free visits (280 days): quiet on 2024-06-14 (VIS PSF 24.750 ± 0.028), rising +1.15 mag in 8 days to 2024-06-22, peaking on 2024-07-18 at VIS PSF 23.150 ± 0.011 (+1.630 mag / 4.6x above the 24.780 post-SN floor; +0.872 mag in 2-FWHM), decaying smoothly through August 2024, and settling onto a 4-visit flat host floor through March 2025—accompanied by a reversible 46.3 mas NE centroid shift and ellipticity dip (0.632 -> 0.532 -> 0.595) while the 1.42\" NE companion's PSF flux remains flat."
+short_description: "Off-nuclear supernova candidate in an edge-on spiral (z ≈ 0.4-0.65) caught rising, peaking, and fading"
+claim: "EUCL J180107.92+662302.9 (host Euclid DR1 2702829879663841334, z_phz ≈ 0.42-0.64) is an uncatalogued off-nuclear supernova candidate in Euclid Deep Field North caught across 9 flag-free visits (280 days): quiet on 2024-06-14 (VIS PSF 24.750 ± 0.028), rising +1.15 mag in 8 days to 2024-06-22, peaking on 2024-07-18 at VIS PSF 23.150 ± 0.011 (+1.630 mag / 4.5x above the 24.780 post-SN floor; +0.872 mag in 2-FWHM), decaying smoothly through August 2024, and settling onto a 4-visit flat host floor through March 2025—accompanied by a reversible 46.3 mas NE centroid shift and ellipticity dip (0.632 -> 0.532 -> 0.595) while the 1.42\" NE companion's PSF flux remains flat."
 claim_type: new discovery
 kind: extragalactic-supernova-candidate
 moving: false
@@ -23,13 +23,13 @@ images:
 summary_rows:
   - label: VIS PSF rise → peak → floor
     value: "24.75 → 23.15 → 24.78"
-    dim: "+1.630 mag (4.6x) peak on 2024-07-18; +1.15 mag in 8 d"
+    dim: "+1.630 mag (4.5x) peak on 2024-07-18; +1.15 mag in 8 d"
   - label: multi-band peak brightening
     value: "VIS +0.87 · Y +0.45 · J +0.18 · H +0.09"
     dim: "blue optical SN SED in red edge-on spiral (2-FWHM)"
   - label: host photo-z & peak M
-    value: "z_phz = 0.42 (0.39-0.45)"
-    dim: "host-sub peak M_rest ≈ -18.0 to -18.4 mag"
+    value: "z ≈ 0.42 (sys 0.40-0.65)"
+    dim: "deep_survey 0.42 (mode2 0.53); M_rest ≈ -18.0 to -19.5"
   - label: reversible centroid & ell
     value: "46.3 mas NE · ell 0.63 → 0.53 → 0.60"
     dim: "+38.4 mas E, +25.9 mas N at peak (~450 pc off-center)"
@@ -132,7 +132,7 @@ reported_to: "not yet"
 
 ## Measured
 - **Host position (ICRS, Euclid DR1 deep stack):** `RA = 270.28298798 deg`, `Dec = +66.38413344 deg` (`18h01m07.92s +66d23m02.9s`), `ellipticity = 0.566`, `HSC g = 24.561`, `HSC z = 22.742 AB`.
-- **Host photo-z (`dr1.phz_photo_z_deep_survey`):** `phz_median = 0.420`, `phz_mode_1 = 0.421`, 90% interval `[0.390, 0.450]`.
+- **Host photo-z (`dr1.phz_photo_z_deep_survey` & caveat):** `phz_median = 0.420`, `phz_mode_1 = 0.421`, `phz_mode_2 = 0.531`, formal 90% interval `[0.390, 0.450]`, with `phz_classification = 2` (star flag) and ~10–13% SN flux contamination in the deep-stack Euclid bands (`fv2 = 1.394 uJy` vs quiescent `1.23–1.29 uJy`). Quiescent Euclid-only single visits (`dr1.phz_photo_z_deep_visits`) yield `0.62–0.64 [0.55–0.71]` (though Euclid-only `deep_visits` PHZ shows `~0.25` median `|dz|` scatter vs `deep_survey` on neighboring quiescent galaxies), so the realistic host redshift range is `z ≈ 0.4–0.65` (corresponding to `M_rest ≈ -18.0 to -19.5 mag`).
 - **Pre-explosion (2024-06-14, MJD 60476.113, p=39):** `VIS PSF = 24.750 ± 0.028`, `VIS 2f = 23.570 ± 0.038`, `Y = 22.874 ± 0.078`, `J = 22.552 ± 0.056`, `H = 22.376 ± 0.047`, `ell = 0.632`.
 - **Rising (2024-06-22, MJD 60483.755, p=44):** `VIS PSF = 23.600 ± 0.027`, `VIS 2f = 23.117 ± 0.037`, `Y = 22.691 ± 0.075`, `ell = 0.556`.
 - **Peak (2024-07-18, MJD 60509.902, p=49):** `VIS PSF = 23.150 ± 0.011`, `VIS 2f = 22.777 ± 0.017`, `Y = 22.519 ± 0.064`, `J = 22.460 ± 0.053`, `H = 22.430 ± 0.051`, `ell = 0.532`.
@@ -145,7 +145,7 @@ reported_to: "not yet"
   - Since the transient contributes `~55%` of total 2-FWHM peak light, the `46.3 mas` (`~256 pc`) centroid shift implies a true off-nuclear explosion offset of **`~84 mas` (`~465 pc`) NE** of the spiral core.
 
 ## Confidence
-High for astrophysical reality (4.6x PSF flux eruption across 4 consecutive bright visits bracketed by matching pre- and post-SN floors, verified by reversible 46.3 mas centroid pull, ellipticity dip, flat companion PSF, and 61 local neighbor controls). Exact supernova subtype (Type Ia vs core-collapse) cannot be confirmed without spectroscopy.
+High for astrophysical reality (4.5x PSF flux eruption across 4 consecutive bright visits bracketed by matching pre- and post-SN floors, verified by reversible 46.3 mas centroid pull, ellipticity dip, flat companion PSF, and 61 local neighbor controls). Exact host redshift (`z ≈ 0.4–0.65`) and supernova subtype (Type Ia vs core-collapse) remain open pending spectroscopy.
 
 ## Left out
 - Visit 10 (`patch (171)`, `2025-05-11`, MJD `60806.444`) carried `det_quality_flag = 128` (and caused both the host and `1.42"` companion to drop anomalously in aperture flux while `vis_sersic` stayed constant at `23.128`) and is excluded from the clean 9-visit light curve (preserved under `flagged_epochs` in `results.json`).
@@ -160,3 +160,4 @@ Run `python3 findings/code/euclid-edfn-j180107-supernova/analyze_sn.py --out res
 
 ## Corrections
 - 2026-12-21: Initial discovery entry created.
+- 2026-12-22: Minor refinements following independent self-audit: corrected PSF flux ratio `4.6x` -> `4.5x` (`10^(1.630/2.5) = 4.49x`), noted `phz_classification = 2` and `phz_mode_2 = 0.531` plus ~10–13% SN flux contamination in `deep_survey`, and widened the realistic host redshift / `M_rest` range to `z ≈ 0.4–0.65` (`M_rest ≈ -18.0 to -19.5 mag`).

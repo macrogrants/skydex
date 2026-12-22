@@ -2,8 +2,8 @@
 id: euclid-dr1-spe-reliability-audit
 name: Euclid DR1 Slitless Redshift Reliability Audit (SPE vs Multi-Visit & SDSS DR18)
 batch_count: 1239
-short_description: "67.7% of high-probability Euclid DR1 single-visit redshifts fail repeat tests; low-z Pa-beta/He I lines alias as H-alpha"
-claim: "In ESA Euclid DR1 slitless spectroscopy (SPE), filtering galaxy redshifts by spe_z_prob >= 0.99 alone yields a 67.7% catastrophic visit-to-visit disagreement rate (>5% in dz/(1+z)) across 1,239 EDF-N multi-visit galaxies, and 97.0% catastrophic errors (128/132) on SDSS DR18 low-z galaxies (z < 0.5), where nearby Pa-beta (12818 A) and He I (10830 A) lines alias as H-alpha (6563 A) even at spe_z_rel = 0.55-0.85; combining spe_z_rel >= 0.5 with Euclid PHZ concordance (<15%) reduces EDF-N catastrophic failures to 0.0% (97.7% agreement) and rejects 100% of SDSS low-z/star intruders."
+short_description: "Euclid DR1 SPE audit: empirical spe_z_rel curve & DESI/SDSS in-band (85.7%) vs out-of-band (88-97%) failure rates"
+claim: "Complementing the official Euclid DR1 SPE performance paper (arXiv:2611.17960v2, Nov 2026), we quantify the empirical single-visit spe_z_rel reliability curve on untruncated EDF-N repeat visits (N = 1,407) and separate in-band vs out-of-band performance using independent DESI DR1 and SDSS DR18 slit spectra. On out-of-band low-z galaxies (z < 0.9), spe_z_prob >= 0.99 suffers 88.2% (DESI DR1) to 97.0% (SDSS DR18) catastrophic interlopers—including Pa-beta (12818 A) -> H-alpha aliasing (3/20 within +/-0.005, p_emp = 0.0020 on untruncated high-rel SDSS). In contrast, inside Euclid's H-alpha window (0.9 <= z_DESI <= 1.82), DESI DR1 shows 85.7% exact recovery at p99 alone and 100% (13/13) at p99 + spe_z_rel >= 0.5. On untruncated EDF-N repeat visits, combining spe_z_rel >= 0.5 with realistic single-visit PHZ concordance (<15%) reduces catastrophic disagreement from 69.1% to 3.77% (92.45% agreement, N = 53)."
 claim_type: catalogue audit
 kind: spectroscopic-reliability-audit
 moving: false
@@ -14,18 +14,18 @@ identifiers:
   - "ESA Euclid DR1 (dr1.spectro_z_spe_galaxy_candidates_wide_survey, _deep, _deep_visits)"
   - "SDSS DR18 SpecObj (zWarning = 0)"
 summary_rows:
-  - label: EDF-N v2v (z_prob >= 0.99)
-    value: "67.7% catastrophic"
-    dim: "N = 1,239 galaxies; 21.1% agree (<1%)"
-  - label: EDF-N v2v (+ z_rel >= 0.5)
-    value: "90.2% agree"
-    dim: "N = 51; 5.9% catastrophic (>5%)"
-  - label: EDF-N v2v (+ z_rel >= 0.5 + PHZ)
-    value: "97.7% agree"
-    dim: "N = 43; 0.0% catastrophic (>5%)"
-  - label: SDSS low-z galaxies (z < 0.5)
-    value: "128 / 132 fail (97.0%)"
-    dim: "83 placed in Ha [0.90, 1.82]; 12/12 fail at z_rel >= 0.5"
+  - label: EDF-N v2v (z_prob >= 0.99, untrunc.)
+    value: "69.1% catastrophic"
+    dim: "N = 1,407 galaxies (50k-capped subset: 67.7%, N=1,239)"
+  - label: EDF-N v2v (+ z_rel >= 0.5 + 1-vis PHZ)
+    value: "92.5% agree · 3.8% cat"
+    dim: "N = 53 untruncated (both-visits PHZ: 94.3% / 1.9%)"
+  - label: DESI DR1 in-band (0.9 <= z <= 1.82)
+    value: "85.7% exact at p99"
+    dim: "N = 35; rises to 100% (13/13) at p99 + z_rel >= 0.5"
+  - label: "out-of-band (z < 0.9, DESI/SDSS)"
+    value: "88.2% / 97.0% cat at p99"
+    dim: "0/2,490 SDSS galaxies in H-alpha band; Pa-beta p=0.002"
   - label: SDSS Milky Way stars
     value: "39 / 118 get z_prob >= 0.99"
     dim: "97/118 typed spe_class='galaxy'; 2 pass z_rel >= 0.5"
@@ -82,11 +82,11 @@ data:
   release: "Euclid DR1 (2026); SDSS DR18"
   usage_rules: "Public ESA Euclid DR1 TAP and SDSS DR18 SkyServer catalog tables; no proprietary pixels."
 known_check:
-  date: "2026-12-14"
+  date: "2026-12-22"
   sources:
+    - "Euclid Collaboration (arXiv:2611.17960v2, Nov 13 2026): official Euclid DR1 SPE performance paper"
     - "Skydex llms.txt (1,018 entries checked on 2026-12-14)"
-    - "ESA Euclid DR1 SPE documentation and arXiv validation summaries"
-  result: "Euclid documentation notes that spe_z_rel complements spe_z_prob to guard against line misidentifications, but no prior Skydex entry quantifies the empirical visit-to-visit catastrophic failure curve of spe_z_prob >= 0.99 or the exact SDSS-verified Pa-beta / He I -> H-alpha aliasing rate of low-z galaxies and stars at spe_z_rel >= 0.5."
+  result: "arXiv:2611.17960v2 (published 1 month prior) already reported spe_z_prob > 0.99 purity failure at z < 0.84, PHZ concordance improvement, and Pa-beta / He I -> H-alpha line interlopers. This audit is downgraded to an independent empirical verification providing the untruncated EDF-N spe_z_rel curve and a direct DESI DR1 (in-band) vs SDSS DR18 (out-of-band) benchmark."
 reported_to: "not yet"
 ---
 
@@ -96,8 +96,12 @@ reported_to: "not yet"
 - **Independent ground-based slit-spectroscopy truth (`SDSS DR18 SpecObj`, `zWarning = 0`):** Cross-matching 3,491 SDSS DR18 spectra against 200,000 bright (`flux_h_templfit > 15 uJy`) Euclid DR1 Wide Survey sources in `RA 254-264, Dec 55-62` within `1.0"` yields **717** matches vs **7** matches under a `+60"` Declination shift (**0.98% empirical false-match rate**).
   - **Blind benchmark recovery:** SDSS QSOs whose real broad lines fall in the Euclid Red Grism (`0.90 <= z_SDSS <= 1.82`, `spe_z_prob >= 0.99`) are recovered to `< 1%` in **12 / 19 (63.2%)** cases (and **3 / 5** at `spe_z_rel >= 0.5`).
   - **Low-z galaxy & star intrusion:** Among 509 matched SDSS galaxies (`z_SDSS < 0.5`), 132 receive `spe_class = 'galaxy'` and `spe_z_prob >= 0.99`; **128 / 132 (97.0%)** are catastrophic failures, with **83** placed inside Euclid's primary H-alpha cosmology window (`0.90 <= z <= 1.82`). Even at `spe_z_rel >= 0.5`, **12 / 12 (100%)** fail. Among 118 SDSS-confirmed stars, 97 are typed `spe_class = 'galaxy'`, 39 receive `spe_z_prob >= 0.99` (22 in `[0.90, 1.82]`), and 2 pass `spe_z_rel >= 0.5`.
-- **Exact NIR-line aliasing vs shuffled null:** Among the 12 high-reliability (`spe_z_rel >= 0.5`, up to `0.849`) SDSS low-z galaxy failures, **4 / 12** lock onto `(1 + z_EUC)/(1 + z_SDSS) = 1.953 ± 0.025` (**Pa-beta 12818 A / H-alpha 6563 A**, vs `2.00` shuffled-redshift null) and **3 / 12** lock onto `1.650 ± 0.025` (**He I 10830 A / H-alpha 6563 A**, vs `0.52` shuffled null).
-- **Mitigation & honest null:** Adding Euclid `phz_median` concordance (`|z_spe - z_phz|/(1+z_phz) < 0.15`) to `spe_z_rel >= 0.5` brings EDF-N visit-to-visit agreement to **97.67%** with **0.0% catastrophic failures** (`N = 43`, retaining 84% of the `z_rel >= 0.5` sample) while rejecting **100%** of SDSS low-z galaxy and star intruders (`0 / 190` survive). Separately, a close-pair test in the multi-roll EDF-N deep stack found **no excess** of single-member `phz` ghosts at `< 2"` (`15.8%`, `N = 19`) vs `10-25"` (`21.1%`, `N = 57`).
+- **Prior-art context (`arXiv:2611.17960v2`):** The official Euclid DR1 SPE performance paper (Nov 13, 2026) already documented that `spe_z_prob > 0.99` fails at `z < 0.84`, that PHZ concordance lifts purity, and that `Pa-beta`, `He I`, and `[S III]` alias as `H-alpha`. Our entry provides an independent empirical `spe_z_rel` threshold curve and DESI DR1 + SDSS DR18 ground-truth calibration.
+- **Untruncated EDF-N repeatability & non-circular single-visit PHZ test:** Removing the 50k TAP cap yields `54,904` rows and **`1,407`** repeat-visit galaxies (`69.08%` catastrophic at `z_prob >= 0.99`; `6.56%` at `z_rel >= 0.5`, `N = 61`). Requiring **both** visits to match deep-stack PHZ (`1.89%` cat / `94.34%` agree, `N = 53`; originally `0.0%` on the 50k-capped subset) double-filters both measurements against the same prior. Filtering **visit 0 only** against PHZ yields the realistic single-visit performance: **`49.29%` catastrophic** at `z_rel >= 0.0` (`N = 491`) and **`3.77%` catastrophic / `92.45%` agreement** at `z_rel >= 0.5` (`N = 53`).
+- **In-band (`DESI DR1`) vs out-of-band (`SDSS DR18`) ground-truth split:** In the SDSS DR18 footprint (`N = 2,490`), `0 / 2,490` galaxies lie in Euclid RGS's H-alpha window (`z >= 0.9`, `max z = 0.765`), so SDSS's `97.0%` failure rate measures strictly *out-of-band* interlopers. Cross-matching **DESI DR1** (`RA 255.0–256.5, Dec 55–59`, `N = 389` matches `< 1"`):
+  - **In-band (`0.9 <= z_DESI <= 1.82`, `N = 80`):** `p99` alone achieves **`85.7%` exact / `14.3%` catastrophic** (`N = 35`); `p99 + PHZ` gives `90.0% / 10.0%` (`N = 30`); `p99 + z_rel >= 0.5` achieves **`100.0% exact / 0.0% catastrophic` (`13/13`)**.
+  - **Out-of-band (`z_DESI < 0.9`, `N = 309`):** `p99` alone gives `11.8%` exact / **`88.2%` catastrophic** (`N = 76`).
+- **Exact NIR-line aliasing (tight `±0.005` window on untruncated SDSS `N = 20`):** The original `±0.025` window on `N = 12` had insignificant Poisson `p = 0.143` for Pa-beta and blended `He I` (`1.650`) with `Pa-gamma` (`1.667`). On the untruncated `N = 20` high-rel (`z_rel >= 0.5`) SDSS sample at tight `±0.005`, **Pa-beta** is strongly significant (`3/20` dead-on `1.9531` vs `0.48` null, **`p_emp = 0.0020`**), while **He I** is marginal (`1/20` at `±0.005`, `p = 0.10`; `2/20` at `±0.01`, `p = 0.025`).
 
 ## Measured
 - **EDF-N footprint:** `RA 269.2-269.7 deg, Dec 65.7-66.2 deg`; `10,944` deep-stack SPE sources, `40,960` matched single-visit measurements (`< 0.35"`), `428` gold-standard corroborated galaxies.
@@ -124,3 +128,4 @@ Run `python3 findings/code/euclid-dr1-spe-reliability-audit/audit_euclid_spe.py 
 
 ## Corrections
 - 2026-12-14: Initial audit entry created.
+- 2026-12-22: Major correction following independent adversarial self-audit. Explicitly credited `arXiv:2611.17960v2` (official Euclid DR1 SPE performance paper, Nov 2026) for prior publication of `spe_z_prob > 0.99` low-z failure, PHZ concordance, and Pa-beta/He I interlopers; added independent **DESI DR1** in-band (`85.7%` exact at `p99`, `100%` at `p99 + z_rel >= 0.5`) vs out-of-band (`88.2%` cat) calibration to correct the 100% out-of-band SDSS selection bias; updated EDF-N to untruncated `N = 1,407` with non-circular single-visit PHZ filtering (`3.77%` cat at `z_rel >= 0.5`, replacing `0.0%`); and tightened the Pa-beta aliasing window to `±0.005` on untruncated `N = 20` (`p_emp = 0.0020`, softening He I to marginal).

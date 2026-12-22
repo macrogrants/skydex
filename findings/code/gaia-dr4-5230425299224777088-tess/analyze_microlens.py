@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """
 Independent multi-sector NASA TESS FFI recovery, pixel-level localization,
-empirical control-star vetting, and joint Paczynski modeling of the Gaia DR4
-gravitational microlensing event GaiaDR4-ULENS-0008 (Gaia DR4 5230425299224777088
-= TIC 344815534 = 2MASS J10273478-7142034).
+Sector 10 & 11 control-star vetting, Sector 37 & 38 same-CCD baseline checks,
+and 30-min/6-hr anomaly audit of GaiaDR4-ULENS-0008
+(Gaia DR4 5230425299224777088 = TIC 344815534 = 2MASS J10273478-7142034).
 
-Self-contained: queries ESA Gaia DR4 TAP + DataLink and NASA MAST TESSCut API
-directly, parses FITS binary tables with pure Python + NumPy, and reproduces
-all measurements reported in findings/gaia-dr4-5230425299224777088-tess.md.
+Self-contained: queries ESA Gaia DR4 TAP and NASA MAST TESSCut API directly,
+parses FITS binary tables with pure Python + NumPy, and reproduces all key
+measurements reported in findings/gaia-dr4-5230425299224777088-tess.md.
 """
 
 import csv
 import io
-import json
 import math
 import zipfile
 import numpy as np
@@ -24,7 +23,6 @@ RA = 156.89488879
 DEC = -71.70095824
 
 GAIA_TAP = "https://gea.esac.esa.int/tap-server/tap/sync"
-GAIA_DL = "https://gea.esac.esa.int/data-server/data"
 TESSCUT = "https://mast.stsci.edu/tesscut/api/v0.1/astrocut"
 
 
@@ -143,6 +141,14 @@ def clean_cube(d, size=7):
     return t[clean], fl[clean] - bg[clean, None, None], bg[clean]
 
 
+def anomaly_stats(t, f, A):
+    X = np.vstack([np.ones_like(A), A - 1.0]).T
+    beta, _, _, _ = np.linalg.lstsq(X, f, rcond=None)
+    resid = (f - X @ beta) / (beta[1] * A) * 100.0
+    box6 = np.convolve(resid, np.ones(12) / 12.0, mode="valid")
+    return beta, float(np.std(resid)), float(np.std(box6)), float(np.max(np.abs(box6)))
+
+
 def main():
     print(f"=== Gaia DR4 {SID} (GaiaDR4-ULENS-0008) / TIC {TIC} ===")
     q_ml = f"SELECT paczynski0_g0, paczynski0_u0, paczynski0_te, paczynski0_tmax FROM gaiadr4.vari_microlensing WHERE source_id = {SID}"
@@ -152,9 +158,9 @@ def main():
     t0_p0 = float(ml["paczynski0_tmax"]) + 2455197.5
     tE_p0 = float(ml["paczynski0_te"])
     u0_p0 = float(ml["paczynski0_u0"])
-    print(f"Gaia DR4 paczynski0: t0={t0_p0:.4f}, tE={tE_p0:.2f} d, u0={u0_p0:.4f}")
+    print(f"Fiducial Gaia DR4 paczynski0: t0={t0_p0:.4f}, tE={tE_p0:.2f} d, u0={u0_p0:.4f}")
 
-    for sec in (10, 11, 12, 37):
+    for sec in (10, 11, 12, 37, 38):
         d, wcs = fetch_tesscut(RA, DEC, sec, size=7)
         tx, ty = sky_to_pix(RA, DEC, wcs)
         tc, flc, _ = clean_cube(d, size=7)
@@ -167,7 +173,11 @@ def main():
         r4 = float(np.corrcoef(f4, A)[0, 1]) if sec in (10, 11, 12) else float("nan")
         print(f"Sector {sec:2d} (N_clean={len(tc):4d}, WCS=({tx:.2f},{ty:.2f})): "
               f"f(3,3) med={np.median(f1):6.1f} dF={d1:+6.1f} | "
-              f"f4 med={np.median(f4):6.1f} dF={d4:+6.1f} | r(Pacz0)={r4:+.4f}")
+              f"f4 med={np.median(f4):6.1f} dF={d4:+6.1f} ({d4/np.median(f4)*100:+.2f}%) | r(Pacz0)={r4:+.4f}")
+        if sec in (10, 11):
+            beta, rms30, rms6, max6 = anomaly_stats(tc, f4, A)
+            print(f"  S{sec} anomaly audit (Pacz0): F_base={beta[0]:.1f}, F_src={beta[1]:.1f} (fs={beta[1]/beta[0]:.3f}) | "
+                  f"30m_RMS={rms30:.2f}%, 6h_RMS={rms6:.2f}%, max|6h|={max6:.2f}%")
         if sec == 10:
             diff = np.median(flc[tc < 2458574.0], axis=0) - np.median(flc[tc > 2458591.0], axis=0)
             sub = np.maximum(diff[2:5, 2:5], 0.0)
@@ -178,6 +188,31 @@ def main():
             snr = float(diff[3, 3] / np.std(quiet))
             print(f"  S10 Diff-Image: centroid=({cx:.3f},{cy:.3f}), offset={math.hypot(cx-tx, cy-ty):.3f} px, "
                   f"peak(3,3)={diff[3,3]:+.2f} e-/s (SNR={snr:.1f} sigma)")
+
+    print("\n=== NEARBY ISOLATED CONTROL STARS (Sectors 10 & 11) ===")
+    q_ctrl = f"""
+    SELECT TOP 5 source_id, ra, dec, phot_g_mean_mag,
+           DISTANCE(POINT(ra, dec), POINT({RA}, {DEC}))*60.0 AS sep_arcmin
+    FROM gaiadr4.gaia_source
+    WHERE CONTAINS(POINT(ra, dec), CIRCLE({RA}, {DEC}, 0.25)) = 1
+      AND phot_g_mean_mag BETWEEN 13.7 AND 14.8
+      AND DISTANCE(POINT(ra, dec), POINT({RA}, {DEC}))*60.0 > 3.0
+      AND ruwe < 1.15
+    ORDER BY sep_arcmin ASC
+    """
+    cands = list(csv.DictReader(io.StringIO(requests.get(
+        GAIA_TAP, params={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": q_ctrl}, timeout=30
+    ).text)))
+    for sec in (10, 11):
+        print(f"--- Sector {sec} controls ---")
+        for c in cands:
+            dc, _ = fetch_tesscut(float(c["ra"]), float(c["dec"]), sec, size=5)
+            tc, flc, _ = clean_cube(dc, size=5)
+            f3 = np.sum(flc[:, 1:4, 1:4], axis=(1, 2))
+            df3 = float(np.median(f3[:30]) - np.median(f3[-30:]))
+            r3 = float(np.corrcoef(f3, pacz_A(tc, t0_p0, tE_p0, u0_p0))[0, 1])
+            print(f"  sid={c['source_id']} G={float(c['phot_g_mean_mag']):.2f} sep={float(c['sep_arcmin']):.1f}': "
+                  f"dF={df3:+6.1f} ({df3/np.median(f3)*100:+.2f}%) r(Pacz0)={r3:+.3f}")
 
 
 if __name__ == "__main__":
