@@ -82,9 +82,10 @@ rh11311 and found nothing on 21 of the 23 other plates (two "unclear" at the 5-s
 
 ## Period searches
 
-- **ZTF** (497 points): nothing we would call a detection between 5 minutes and 12 hours. The strongest peak, at 7.04 minutes, has
-  power 0.088 against at most 0.078 in 60 shuffles, but shuffling removes the star's flickering, so this is not a fair test.
-- **Gaia's catalogue period** of 27.69 minutes: best sine in ZTF 0.016 mag, no higher than noise peaks elsewhere. Not in TESS.
+- **ZTF** (497 points): nothing we would call a detection between 5 minutes and 12 hours. The strongest peak, at 7.07 minutes, has
+  power 0.068, less than the highest of 60 shuffles (0.076).
+  A first version of this search used ZTF times corrected to the Sun twice.
+- **Gaia's catalogue period** of 27.69 minutes: best sine in ZTF 0.013 mag, no higher than noise peaks elsewhere. Not in TESS.
 - **TESS** (sectors 59 and 86, 200-second images; `TESS_TEST.md`, `tess_pix.py`): the star adds about 40 e/s to about 1,000 e/s from
   the neighbour's wing. Nothing passes the pre-set test. Planted signals of 3% are recovered in one sector and missed in the other.
   A 3.56-hour signal at the position is the known eclipsing binary ZTF J041637.11+400234.2, 24 arcsec west.
