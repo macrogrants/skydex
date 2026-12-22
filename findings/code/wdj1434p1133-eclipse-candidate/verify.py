@@ -62,6 +62,7 @@ if __name__ == "__main__":
     print(f"ZTF inside the eclipse: {lost(I)} of {len(I)} usable exposures missing; more than 5 min from it {lost(F)} of {len(F)} ({100*lost(F)/len(F):.1f}%); by filter " + ", ".join(f"{b} {lost([r for r in I if r['band'] == b])}/{sum(r['band'] == b for r in I)}" for b in "gri"))
     print(f"   {len({r['cycle'] for r in gone})} eclipses on {len(nights)} nights, even {sum(r['cycle'] % 2 == 0 for r in gone)}, odd {sum(r['cycle'] % 2 for r in gone)}; same nights, more than 3 min away: {lost([r for r in Z if r['night'] in nights and abs(r['min']) > 3])} of {sum(r['night'] in nights and abs(r['min']) > 3 for r in Z)} missing")
     h = [r for r in Z if abs(abs(r["min"])-P*720) < 1]; print(f"   half an orbit later: {lost(h)} of {len(h)} missing")
+    for f in (.25, .5, .75): q = [r for r in Z if abs((r["min"]-CENTRE) % (P*1440)-f*P*1440) < WIDTH/2]; print(f"   ZTF at phase {f}: {lost(q)} of {len(q)} missing")
     print("ATLAS own normal level, its error, and scatter: " + ", ".join(f"{b} {r['normal']:.3g} +- {r['normal']*r['level']:.1g} microjansky ({100*r['s']:.0f}%)" for b in "co" for r in [next(q for q in A if q["band"] == b)]) + f"; {len(A)} exposures")
     report(A, "ATLAS"); report(A, "ATLAS", .65)
     for b in "co": report([r for r in A if r["band"] == b], f"  ATLAS {b}")
