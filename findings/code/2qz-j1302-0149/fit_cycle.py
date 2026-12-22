@@ -2,7 +2,7 @@
 For every survey on its own: strongest period between 72 minutes and 1 day, then one sine with a common period and phase.
 Times are barycentric MJD; magnitudes are relative to each band's mean."""
 import sys, numpy as np, pandas as pd
-P0 = float(sys.argv[1]) if len(sys.argv) > 1 else 93.66642
+P0 = float(sys.argv[1]) if len(sys.argv) > 1 else 93.6664
 E = pd.read_csv('epochs.csv'); E['dmag'] = E['dmag']; E = E[np.isfinite(E.dmag) & (E.err > 0)]; E = E[~E.band.isin([])]
 def chi2(f, q, full=False):
     """weighted fit: one mean per band, one amplitude and phase for all"""
