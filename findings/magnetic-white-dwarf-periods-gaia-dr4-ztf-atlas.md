@@ -4,8 +4,8 @@ name: '27 magnetic white dwarfs with a steady brightness cycle, from 9.9 minutes
 batch_count: 27
 short_description: 27 magnetic white dwarfs that brighten and fade on a steady cycle, probably as they turn
 subtitle: 'shortest: WDJ090632.65+080716.16, 9.92 minutes'
-claim: 'Candidate periods for 27 white dwarfs known to be magnetic from their DESI spectra. Each shows the same period in Gaia DR4 (2014-2020) and in ZTF (2018-2025), with a half-range of 0.005 to 0.11 mag (0.5 to 10 per cent), and a second, separately written analysis finds the same period. ATLAS, not used to find them, shows the period at 4 sigma or more in 16 of the 27 stars. We found no earlier report of a period for these stars; Gaia DR4''s own table of inputs to its automatic classifier lists a matching, unvetted frequency for 17 of them. The cycle is most likely the rotation of a spotted star; the true rotation period can be twice the listed one, and for J2314-0642 it is three times (12.12 hours).'
-claim_type: 'candidate: new periods of catalogued stars (no prior report found as of 2026-12-22)'
+claim: 'Candidate periods for 27 white dwarfs known to be magnetic from their DESI spectra. Each shows the same period in Gaia DR4 (2014-2020) and in ZTF (2018-2025), with a half-range of 0.005 to 0.11 mag (0.5 to 10 per cent), and a second, separately written analysis finds the same period. ATLAS, not used to find them, shows the period at 4 sigma or more in 16 of the 27 stars. We found no earlier report of a period for 25 of them; for the other two, J1738+1441 and J1446+2826, Manser et al. (2023) gave tentative periods. Gaia DR4''s own table of inputs to its automatic classifier lists a matching, unvetted frequency for 17 of them. The cycle is most likely the rotation of a spotted star; the true rotation period can be twice the listed one, and for J2314-0642 it is three times (12.12 hours).'
+claim_type: 'candidate: periods of catalogued stars (no prior report found for 25 of the 27 as of 2026-12-22)'
 kind: periodic magnetic white dwarfs
 uat:
 - White dwarf stars
@@ -90,7 +90,7 @@ reproduce:
 credit:
   observed_by: ESA Gaia (DPAC); ZTF; ATLAS; Pan-STARRS1; DESI; NASA K2
   measured_by: Haden Wasserbaech, working with Claude AI agents
-  found_by: 'Haden Wasserbaech, working with Claude AI agents. Three more stars found in the same search were published first by Flanagan (2026) and are not claimed here. The stars were classified as magnetic, with temperatures and masses, by Kilic et al. (2026a, b); the field strengths are from Moss et al. (2026).'
+  found_by: 'Haden Wasserbaech, working with Claude AI agents. Three more stars found in the same search were published first by Flanagan (2026) and are not claimed here. The stars were classified as magnetic, with temperatures and masses, by Kilic et al. (2026a, b); the field strengths are from Moss et al. (2026). Tentative periods of J1738+1441 and J1446+2826: Manser et al. (2023).'
 data:
   survey: Gaia DR4; ZTF; ATLAS; Pan-STARRS1; DESI; UKIDSS; VHS; K2
   release: Gaia DR4 epoch photometry; ZTF public light curves; ATLAS forced photometry on difference images (2015-2025); Pan-STARRS1 DR2; DESI DR1 (through the papers cited); K2 campaigns 12 and 17
@@ -104,19 +104,19 @@ known_check:
   - The 39 period and candidate tables of Flanagan (Zenodo, 2026-12-08 to 2026-12-22), by Gaia number; OpenAlex by star name and Gaia number
   - Skydex (all entries and code files) and four other public repositories of Gaia DR4 searches, by Gaia number and name; Zenodo deposits on white dwarfs since 2026-12-02 (titles)
   - GitHub code search by Gaia number (2026-12-22; only catalogues without periods); ADS full text for the K2 numbers of J1339-0713 and J2314-0642 (no papers)
-  result: 'No period found for any of the 27. Three more stars of our list had been published by Flanagan (2026, Zenodo 10.5281/zenodo.25340876 and record 25480857) and were taken out: J0622+6935, J0218+1239 and J1841+5249. J0318+0345 was left out because Gaia DR4''s vari_short_timescale table gives its period (167.86 min). DR4''s vari_classifier_feature table, an unvetted input to its classifier, lists a matching frequency for 17 of the 27. Several of the stars are in papers on magnetic white dwarfs that report no period for them. Not checked: SIMBAD on the day (offline; its names were searched on 2026-12-17 for all but J0906+0807 and J0145+0445).'
+  result: 'No period found for 25 of the 27. Manser et al. (2023, MNRAS 521, 4976, table 3) give tentative periods for two: 8.96 hours for J1738+1441, the same as here (8.961), and 0.75 hours for J1446+2826, where we find 0.7316; the two differ by one cycle a day. We had missed this paper at first. Three more stars of our list had been published by Flanagan (2026, Zenodo 10.5281/zenodo.25340876 and record 25480857) and were taken out: J0622+6935, J0218+1239 and J1841+5249. J0318+0345 was left out because Gaia DR4''s vari_short_timescale table gives its period (167.86 min). DR4''s vari_classifier_feature table, an unvetted input to its classifier, lists a matching frequency for 17 of the 27. Several of the stars are in papers on magnetic white dwarfs that report no period for them. Not checked: SIMBAD on the day (offline; its names were searched on 2026-12-17 for all but J0906+0807 and J0145+0445).'
 reported_to: not yet
 ---
 
 ## Plain-language summary
-A white dwarf is the hot core left behind by a dead star. A strong magnetic field can make its surface uneven, so that it brightens and fades slightly as it turns. We searched 787 magnetic white dwarfs for such a rhythm and kept a star only if a space telescope (Gaia) and a telescope on the ground (ZTF) agree on it. For 27 stars we found no earlier report of a period. The quickest repeats every 9.9 minutes, the slowest every 68 hours.
+A white dwarf is the hot core left behind by a dead star. A strong magnetic field can make its surface uneven, so that it brightens and fades slightly as it turns. We searched 787 magnetic white dwarfs for such a rhythm and kept a star only if a space telescope (Gaia) and a telescope on the ground (ZTF) agree on it. 27 stars passed. For 25 of them we found no earlier report of a period; for two, a 2023 paper gives a tentative one. The quickest repeats every 9.9 minutes, the slowest every 68 hours.
 
 ## Introduction
 How fast a magnetic white dwarf turns is a clue to where its field came from: two stars that merged, or one that aged alone. Periods are known for only a small part of the magnetic white dwarfs in the DESI survey (Kilic et al. 2026a, b; Moss et al. 2026).
 
 ## Methods
 - **Search.** A sine wave was fitted at 2.9 million trial periods, from 4 minutes to 6.7 days, to Gaia G and separately to ZTF g and r. A star passes if both surveys prefer the same period (combined score above 24, each above 7). 70 stars pass. None of 786 mismatched pairs (Gaia data of one star, ZTF data of another) does, and one of 769 such pairs among ordinary white dwarfs, just above the limit. Of 770 ordinary white dwarfs searched in the same way, 7 pass.
-- **Second analysis.** Separately written code, not given our periods, was run on the raw light curves of 92 unlabelled stars. It found the same period for 31 of our 43 unpublished candidates, for 5 of 6 stars with published periods, and for none of 43 that had failed our search. A star is listed only if it passed. Four of the 31 are left out because their periods are already public: J0318+0345 in Gaia DR4, and three more published by Flanagan (2026) and confirmed here with the same values: J0622+6935 (8.527 minutes, seen in Gaia, ZTF and ATLAS; he also reports circular polarisation of up to 5 per cent in public Keck spectra), J1841+5249 (40.333 minutes) and J0218+1239 (206.333 minutes).
+- **Second analysis.** Separately written code, not given our periods, was run on the raw light curves of 92 unlabelled stars. It found the same period for 31 of our 43 candidates with no period known to us then, for 5 of 6 stars with published periods, and for none of 43 that had failed our search. A star is listed only if it passed. Four of the 31 are left out because their periods are already public: J0318+0345 in Gaia DR4, and three more published by Flanagan (2026) and confirmed here with the same values: J0622+6935 (8.527 minutes, seen in Gaia, ZTF and ATLAS; he also reports circular polarisation of up to 5 per cent in public Keck spectra), J1841+5249 (40.333 minutes) and J0218+1239 (206.333 minutes).
 - **Phase.** The search compares only periods. The phases agree too: in all 27 stars Gaia and ZTF put the peak at the same point of the cycle, within 0.07 of a cycle.
 - **Third survey.** ATLAS was tested at the known period only, by rules written before the data arrived. At deliberately wrong periods, 13 of 2,880 fits reach 4 sigma.
 - **Aliases.** Each period beats its neighbours one cycle per day or per year away by a wide margin (chi-square difference 32 or more).
@@ -154,6 +154,8 @@ T in kelvin, mass in solar masses, field in million gauss (Moss et al. 2026; rea
 | J1124+5642 | 844343428833081344 | 18.9 | 7,967 | 0.80 | - | 3673.8 ± 0.6 | 2.4 (expected 3.8) |
 | J2227+1753 | 2737921155893258496 | 16.7 | 6,744 | 0.58 | 1 | 4103.7 ± 0.2 | 8.9 |
 
+**Two periods with a history.** Manser et al. (2023) found hydrogen emission in J1446+2826, list J1738+1441 as a possible case, and gave tentative periods for both. For J1738+1441 theirs, 8.96 hours, is confirmed. For J1446+2826 they give 0.75 hours. Our 0.7316 hours lies one cycle a day away from that. ZTF alone cannot choose between the two; Gaia, which is not tied to nights, clearly prefers ours (gain 189 against 11). They also measured the field of J1446+2826: 7.3 million gauss.
+
 By the rule set beforehand, ATLAS reaches 4 sigma in 16 of the 27 stars. We later removed outlying points; then 17 reach it (J0230+2953 and J1716+2850 only just), and the table gives these values. Of the other 10, ATLAS is too shallow for J1746+2845, J1723+0836, J0959+7058 and J1124+5642 and borderline for J0309-0619 and J0935+4429. J1339-0713, J2314-0642, J1435+3650 and J0906+0807 show only half to 60 per cent of the strength we expected; J1435+3650 and J0906+0807 are the least certain stars in the list (for the other two see K2, below).
 
 **K2 data for two stars.** The K2 mission watched J1339-0713 for 67 days in 2018 and J2314-0642 for 79 days in 2016 and 2017, without breaks at night. Leaving out the spacecraft's 5.9-hour thruster cycle, the strongest period in each is the listed one: 75.9987 ± 0.0023 and 242.369 ± 0.006 minutes.
@@ -171,3 +173,4 @@ The cycle is most likely rotation, but light curves alone do not prove it. Four 
 
 ## Corrections
 - 2026-12-22: Added K2 data for J2314-0642. Its period is 727.11 minutes, three times the listed value; the entry had said that true periods can be twice the listed ones. The star was also among the least certain in the list, and no longer is.
+- 2026-12-22: The entry had said that no earlier period was known for any of the 27 stars. Manser et al. (2023) had given tentative ones for J1738+1441 (confirmed here) and J1446+2826 (ours differs by one cycle a day). We had missed that; both are now credited.
