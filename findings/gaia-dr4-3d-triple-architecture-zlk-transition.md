@@ -1,9 +1,17 @@
 ---
-title: "Direct 3D Mutual-Inclination Architecture, Coplanar Disk-Fragmentation Decay, and the Von Zeipel-Lidov-Kozai Transition Across 2,333 Dual-Orbit Hierarchical Triples in ESA Gaia DR4"
-date: 2026-12-22
-author: "Wilson Ching Wai Fung"
-category: "stellar-multiplicity"
-tags: ["gaia-dr4", "hierarchical-triples", "astrometry", "lidov-kozai", "star-formation", "dynamical-stability"]
+id: gaia-dr4-3d-triple-architecture-zlk-transition
+name: "Direct 3D Mutual-Inclination Architecture & ZLK Transition Across 2,333 Gaia DR4 Triples"
+short_description: "2,333 Gaia DR4 dual-orbit triples show 85–92% prograde alignment, two-population disk decay, and ZLK transition"
+claim: "Across 1,065 simultaneous 3D dual-orbit astrometric triples, 1,268 spectroscopic dual-orbit triples, and 12,753 accelerating triples in ESA Gaia DR4 (41,404 systems including isolated binary controls), Thiele-Innes handedness establishes 85.2% prograde alignment (rising to 92.2% in Gold Precision systems), a 13.2-sigma two-population prograde disk architecture, and a direct Von Zeipel-Lidov-Kozai eccentricity and apsidal-libration transition."
+claim_type: discovery
+kind: stellar-multiplicity
+moving: false
+discoverer: "Wilson Ching Wai Fung (@wilsoncwfung)"
+discovered_date: "2026-12-22"
+viewer: figure
+images:
+  figure: "findings/assets/gaia-dr4-3d-triple-architecture-zlk-transition/figure.webp"
+  figure_caption: "Direct 3D mutual-inclination deprojection, coplanarity decay, and ZLK eccentricity and apsidal-libration transition in ESA Gaia DR4 hierarchical triples"
 ---
 
 ![Direct 3D mutual-inclination deprojection, coplanarity decay, and ZLK eccentricity and apsidal-libration transition in ESA Gaia DR4 hierarchical triples](assets/gaia-dr4-3d-triple-architecture-zlk-transition/figure.webp)
