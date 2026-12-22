@@ -4,7 +4,7 @@ name: '27 magnetic white dwarfs with a steady brightness cycle, from 9.9 minutes
 batch_count: 27
 short_description: 27 magnetic white dwarfs that brighten and fade on a steady cycle, probably as they turn
 subtitle: 'shortest: WDJ090632.65+080716.16, 9.92 minutes'
-claim: 'Candidate periods for 27 white dwarfs known to be magnetic from their DESI spectra. Each shows the same period in Gaia DR4 (2014-2020) and in ZTF (2018-2025), with a half-range of 0.005 to 0.11 mag (0.5 to 10 per cent), and a second, separately written analysis finds the same period. ATLAS, not used to find them, shows the period at 4 sigma or more in 16 of the 27 stars. We found no earlier report of a period for these stars; Gaia DR4''s own table of inputs to its automatic classifier lists a matching, unvetted frequency for 17 of them. The cycle is most likely the rotation of a spotted star; the true rotation period can be twice the listed one.'
+claim: 'Candidate periods for 27 white dwarfs known to be magnetic from their DESI spectra. Each shows the same period in Gaia DR4 (2014-2020) and in ZTF (2018-2025), with a half-range of 0.005 to 0.11 mag (0.5 to 10 per cent), and a second, separately written analysis finds the same period. ATLAS, not used to find them, shows the period at 4 sigma or more in 16 of the 27 stars. We found no earlier report of a period for these stars; Gaia DR4''s own table of inputs to its automatic classifier lists a matching, unvetted frequency for 17 of them. The cycle is most likely the rotation of a spotted star; the true rotation period can be twice the listed one, and for J2314-0642 it is three times (12.12 hours).'
 claim_type: 'candidate: new periods of catalogued stars (no prior report found as of 2026-12-22)'
 kind: periodic magnetic white dwarfs
 uat:
@@ -77,10 +77,14 @@ reproduce:
     label: Makes the figure
   - path: findings/code/magnetic-white-dwarf-periods-gaia-dr4-ztf-atlas/ATLAS_TEST.md
     label: Rules of the ATLAS test, written before the data arrived
-  - path: findings/code/magnetic-white-dwarf-periods-gaia-dr4-ztf-atlas/k2_j1339-0713.csv
-    label: K2 brightness of J1339-0713, 10-minute averages
+  - path: findings/code/magnetic-white-dwarf-periods-gaia-dr4-ztf-atlas/k2.csv
+    label: K2 brightness of J1339-0713 and J2314-0642
   - path: findings/code/magnetic-white-dwarf-periods-gaia-dr4-ztf-atlas/check_k2.py
-    label: Finds the period of J1339-0713 in K2
+    label: Finds the periods of both stars in K2
+  - path: findings/code/magnetic-white-dwarf-periods-gaia-dr4-ztf-atlas/j2314-0642_epochs.csv
+    label: Gaia and ZTF measurements of J2314-0642, barycentric times
+  - path: findings/code/magnetic-white-dwarf-periods-gaia-dr4-ztf-atlas/check_j2314.py
+    label: Shows that the period of J2314-0642 is 727.1 minutes
   repo: null
   data_inputs: Public survey data, listed under data. Raw light curves are not attached.
 credit:
@@ -89,7 +93,7 @@ credit:
   found_by: 'Haden Wasserbaech, working with Claude AI agents. Three more stars found in the same search were published first by Flanagan (2026) and are not claimed here. The stars were classified as magnetic, with temperatures and masses, by Kilic et al. (2026a, b); the field strengths are from Moss et al. (2026).'
 data:
   survey: Gaia DR4; ZTF; ATLAS; Pan-STARRS1; DESI; UKIDSS; VHS; K2
-  release: Gaia DR4 epoch photometry; ZTF public light curves; ATLAS forced photometry on difference images (2015-2025); Pan-STARRS1 DR2; DESI DR1 (through the papers cited); K2 campaign 17, short cadence
+  release: Gaia DR4 epoch photometry; ZTF public light curves; ATLAS forced photometry on difference images (2015-2025); Pan-STARRS1 DR2; DESI DR1 (through the papers cited); K2 campaigns 12 and 17
   usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; light curves read through the SNAD mirror (Malanchev et al. 2023). ATLAS: Tonry et al. 2018, Smith et al. 2020, Heinze et al. 2018, Shingles et al. 2021. Pan-STARRS1: Chambers et al. 2016, Magnier et al. 2016, Flewelling et al. 2016; via MAST at STScI. White dwarf parameters: Kilic et al. 2026 (arXiv:2602.07246, arXiv:2606.25377), Moss et al. 2026 (arXiv:2609.31565). K2: Howell et al. 2014, NASA, via MAST at STScI. UKIDSS DR11plus and VHS DR5 via the Astro Data Lab, UKIDSS LAS DR9 via VizieR.'
 known_check:
   date: '2026-12-22'
@@ -99,7 +103,7 @@ known_check:
   - Period tables of Jewett et al. 2024, Hernandez et al. 2024, Oliveira da Rosa et al. 2024, Moss et al. 2025 and Lin et al. 2026 (all 147 stars)
   - The 39 period and candidate tables of Flanagan (Zenodo, 2026-12-08 to 2026-12-22), by Gaia number; OpenAlex by star name and Gaia number
   - Skydex (all entries and code files) and four other public repositories of Gaia DR4 searches, by Gaia number and name; Zenodo deposits on white dwarfs since 2026-12-02 (titles)
-  - GitHub code search by Gaia number (2026-12-22; only catalogues without periods); ADS full text for the K2 number of J1339-0713 (no paper)
+  - GitHub code search by Gaia number (2026-12-22; only catalogues without periods); ADS full text for the K2 numbers of J1339-0713 and J2314-0642 (no papers)
   result: 'No period found for any of the 27. Three more stars of our list had been published by Flanagan (2026, Zenodo 10.5281/zenodo.25340876 and record 25480857) and were taken out: J0622+6935, J0218+1239 and J1841+5249. J0318+0345 was left out because Gaia DR4''s vari_short_timescale table gives its period (167.86 min). DR4''s vari_classifier_feature table, an unvetted input to its classifier, lists a matching frequency for 17 of the 27. Several of the stars are in papers on magnetic white dwarfs that report no period for them. Not checked: SIMBAD on the day (offline; its names were searched on 2026-12-17 for all but J0906+0807 and J0145+0445).'
 reported_to: not yet
 ---
@@ -136,7 +140,7 @@ T in kelvin, mass in solar masses, field in million gauss (Moss et al. 2026; rea
 | J0006+0755 | 2746037712074342784 | 17.9 | 8,712 | 0.75 | 11 | 133.1557 ± 0.0005 | 5.4 |
 | J1552+3419 | 1371714251131163264 | 18.3 | 7,943 | 0.77 | 56 | 138.1776 ± 0.0003 | 7.3 |
 | J0230+2953 | 131490496782574976 | 18.8 | 8,618 | 0.90 | 10 | 161.234 ± 0.001 | 4.02 |
-| J2314-0642 | 2631824086313300352 | 18.7 | 8,437 | 0.68 | 12 | 242.373 ± 0.003 | 2.9 (expected 6.1) |
+| J2314-0642 | 2631824086313300352 | 18.7 | 8,437 | 0.68 | 12 | 242.373 ± 0.003 (true period 727.11) | 2.9 (expected 6.1) |
 | J2311+1808 | 2819049647845223424 | 18.2 | 68,904 | 1.30 | 85 | 261.408 ± 0.001 | 13.6 |
 | J1754+3846 | 4610983121260366336 | 17.6 | 6,447 | 0.69 | 8 | 283.385 ± 0.002 | 6.9 |
 | J0935+4429 | 815134803658484096 | 18.1 | 23,947 | 1.15 | 134 | 404.469 ± 0.007 | 2.8 (expected 4.2) |
@@ -150,9 +154,11 @@ T in kelvin, mass in solar masses, field in million gauss (Moss et al. 2026; rea
 | J1124+5642 | 844343428833081344 | 18.9 | 7,967 | 0.80 | - | 3673.8 ± 0.6 | 2.4 (expected 3.8) |
 | J2227+1753 | 2737921155893258496 | 16.7 | 6,744 | 0.58 | 1 | 4103.7 ± 0.2 | 8.9 |
 
-By the rule set beforehand, ATLAS reaches 4 sigma in 16 of the 27 stars. We later removed outlying points; then 17 reach it (J0230+2953 and J1716+2850 only just), and the table gives these values. Of the other 10, ATLAS is too shallow for J1746+2845, J1723+0836, J0959+7058 and J1124+5642 and borderline for J0309-0619 and J0935+4429. J1339-0713, J2314-0642, J1435+3650 and J0906+0807 show only half to 60 per cent of the strength we expected; the last three are the least certain stars in the list.
+By the rule set beforehand, ATLAS reaches 4 sigma in 16 of the 27 stars. We later removed outlying points; then 17 reach it (J0230+2953 and J1716+2850 only just), and the table gives these values. Of the other 10, ATLAS is too shallow for J1746+2845, J1723+0836, J0959+7058 and J1124+5642 and borderline for J0309-0619 and J0935+4429. J1339-0713, J2314-0642, J1435+3650 and J0906+0807 show only half to 60 per cent of the strength we expected; J1435+3650 and J0906+0807 are the least certain stars in the list (for the other two see K2, below).
 
-**K2 settles J1339-0713.** The K2 mission watched this star (EPIC 212741111) once a minute for 67 days in 2018. The strongest cycle in those data is 75.9987 ± 0.0023 minutes, the period we had from Gaia and ZTF, with a half-range of 0.5 per cent. The gaps between nights that can mislead telescopes on the ground play no part here. The next strongest signal falls at a third of the spacecraft's 5.9-hour thruster cycle.
+**K2 data for two stars.** The K2 mission watched J1339-0713 for 67 days in 2018 and J2314-0642 for 79 days in 2016 and 2017, without breaks at night. Leaving out the spacecraft's 5.9-hour thruster cycle, the strongest period in each is the listed one: 75.9987 ± 0.0023 and 242.369 ± 0.006 minutes.
+
+For **J2314-0642** the listed period is only a third of the true one. K2 also shows waves of 727, 364, 182 and 145 minutes, which are 1, 1/2, 1/4 and 1/5 of 727.11 ± 0.01 minutes (12.12 hours). Gaia and ZTF show the first and the fourth of these waves too; none of 1,000 random periods does as well as either. So the pattern on this star repeats every 12.12 hours and has three uneven bumps. K2 shows no such longer cycle in J1339-0713.
 
 The sparser Pan-STARRS data show the period in 8 of the 27 stars.
 
@@ -162,3 +168,6 @@ The sparser Pan-STARRS data show the period in 8 of the 27 stars.
 
 ## Discussion
 The cycle is most likely rotation, but light curves alone do not prove it. Four of the 26 stars with an earlier published period came out at half that value, because two bright spots give two peaks per turn, and one came out at neither; the same may hold for some stars here. A close companion could also give such a cycle: 2QZ J1302+0149, found in the same search and posted separately, is probably a binary. Infrared brightness, which we have for 8 of the stars, shows no sign of a companion. One hint in favour of spots: Moss et al. (2026) could fit the spectrum of J0906+0807 only with a patchy magnetic surface. J0125+2847 deserves the most care: it has one of the largest amplitudes, and Gaia's automatic classifier calls it a cataclysmic variable (score 0.75). Spectra taken through one cycle would settle both questions.
+
+## Corrections
+- 2026-12-22: Added K2 data for J2314-0642. Its period is 727.11 minutes, three times the listed value; the entry had said that true periods can be twice the listed ones. The star was also among the least certain in the list, and no longer is.

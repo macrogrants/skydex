@@ -7,4 +7,7 @@
 
 Run: `uv run --with numpy --with pandas --with matplotlib --with pillow python make_figure.py`
 
-- `k2_j1339-0713.csv`: K2 brightness of J1339-0713 (per cent, 10-minute averages, 6-hour running median removed; times are BJD TDB minus 2400000.5). `check_k2.py` finds its period and compares it with the one from Gaia and ZTF: `uv run --with numpy --with pandas python check_k2.py`
+- `k2.csv`: K2 brightness of J1339-0713 (10-minute averages) and J2314-0642 (every 30 minutes), change in per cent, slow trends removed; times are BJD TDB minus 2400000.5. `check_k2.py` finds their periods.
+- `j2314-0642_epochs.csv`: Gaia and ZTF measurements of J2314-0642. `check_j2314.py` shows that its period is 727.1 minutes, three times the listed one.
+
+Run either check with `uv run --with numpy --with pandas python <script>`.
