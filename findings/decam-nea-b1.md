@@ -23,6 +23,7 @@ identifiers:
   - NEA-B1
   - DNEA011
   - "MPC submission 2026-12-21T18:08:46.700_0000CRP0"
+  - "Zenodo doi:10.5281/zenodo.25515582"
 images:
   figure: findings/assets/decam-nea-b1/stack_20210910.webp
   figure_caption: "NEA-B1 on UTC 2021-09-10: eight blocks of 7-9 DECam VR 120 s difference frames, each stacked along the object's motion (4x4 binned, 1.05\"/px). The object is the source at the centre of every stamp."
@@ -44,6 +45,7 @@ reproduce:
   files:
     - path: findings/code/decam-nea-b1/astrometry.psv
       label: "ADES PSV as reported to the MPC: 5 block positions from UTC 2021-09-10"
+  repo: "https://doi.org/10.5281/zenodo.25515582"
   data_inputs: "DECam InstCal images from the NOIRLab Astro Data Archive, program 2019A-0337 (DEEP)"
 credit:
   observed_by: "CTIO 4-m Blanco DECam: DEEP program 2019A-0337 (PI D. Trilling)"
@@ -92,6 +94,6 @@ Real: about 99%, a judgment from the controls and split halves. First to find it
 - **Later recovery.** No other DECam exposure within ±30 days covers its possible positions, and no ITF tracklet matches. If the unconfirmed second-night link were right, it would have passed about 0.012 AU from Earth on 21 Sep 2021 at V ~ 20.5 while moving 25-50 deg/day, too faint and fast for ZTF and ATLAS. Recovery is unlikely.
 
 ## Reproduce
-The PSV file is the exact MPC report. The images are public in the NOIRLab Astro Data Archive under program 2019A-0337. The stamps, checks (controls, fake test, known-object checks) and code will be in a Zenodo package; its DOI will be added here.
+The PSV file is the exact MPC report. The images are public in the NOIRLab Astro Data Archive under program 2019A-0337. The stamps, checks (controls, fake test, known-object checks) and code are in the Zenodo package (doi:10.5281/zenodo.25515582).
 
 ## Corrections
