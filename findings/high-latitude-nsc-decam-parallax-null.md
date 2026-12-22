@@ -1,9 +1,9 @@
 ---
 id: high-latitude-nsc-decam-parallax-null
-name: A high-ecliptic-latitude search for Solar System objects at 100–100,000 AU in 1,440 square degrees of catalog data
-short_description: No confirmed object in 635 catalog fields or smaller DECam image stacks. Four apparent peaks trace a streak.
-claim: No six-night bound link survived in 1,439.624 deg² of NSC DR2 circles. Separate southern DECam stacks over 0.41506
-  deg² yielded no credible moving source.
+name: A search for distant moving objects in 5,559 high-latitude fields
+short_description: No new object was confirmed. The search missed most fast artificial objects.
+claim: No confirmed new moving object at 100–100,000 AU in 4,049.02 nominal catalog deg² or 4.70377 deg² of direct
+  imaging. The revised blind test recovered 17 of 200 artificial objects at 60–100 km/s.
 claim_type: null-result
 kind: Solar System archival search
 uat:
@@ -14,2118 +14,5806 @@ discovered_date: '2026-12-17'
 viewer: sky-map
 coords: null
 identifiers: []
-images: {}
+images:
+  figure: findings/assets/high-latitude-nsc-decam-parallax-null/recovery.svg
+  figure_caption: Blind recovery on 20 validation grids. Intervals resample fields. Each test used the same 2,000
+    assigned objects.
 viewer_data:
   sky_map:
     points:
-    - ra_deg: 237.36828
-      dec_deg: 30.29872
-      label: D001
-    - ra_deg: 257.50983
-      dec_deg: 31.68644
-      label: D002
-    - ra_deg: 249.74492
-      dec_deg: 32.88344
-      label: D003
-    - ra_deg: 243.97106
-      dec_deg: 33.1251
-      label: D004
-    - ra_deg: 264.9163
-      dec_deg: 31.90718
-      label: D005
-    - ra_deg: 263.14745
-      dec_deg: 31.04188
-      label: D006
-    - ra_deg: 266.8223
-      dec_deg: 31.11167
-      label: D007
-    - ra_deg: 261.82865
-      dec_deg: 26.80937
-      label: D008
-    - ra_deg: 261.36837
-      dec_deg: 28.49997
-      label: D009
-    - ra_deg: 251.80593
-      dec_deg: 32.206
-      label: D010
-    - ra_deg: 246.06493
-      dec_deg: 32.53052
-      label: D011
-    - ra_deg: 255.57161
-      dec_deg: 30.78956
-      label: D012
-    - ra_deg: 231.18881
-      dec_deg: 31.40229
-      label: D013
-    - ra_deg: 260.91106
-      dec_deg: 30.17986
-      label: D014
-    - ra_deg: 234.66695
-      dec_deg: 32.31629
-      label: D015
-    - ra_deg: 263.48386
-      dec_deg: 27.69362
-      label: D016
-    - ra_deg: 232.56976
-      dec_deg: 32.68258
-      label: D017
-    - ra_deg: 238.54843
-      dec_deg: 27.11558
-      label: D018
-    - ra_deg: 238.22337
-      dec_deg: 33.0725
-      label: D019
-    - ra_deg: 255.20701
-      dec_deg: 24.88213
-      label: D020
-    - ra_deg: 242.9725
-      dec_deg: 30.44699
-      label: D021
-    - ra_deg: 256.16245
-      dec_deg: 29.12662
-      label: D022
-    - ra_deg: 240.55052
-      dec_deg: 26.66409
-      label: D023
-    - ra_deg: 262.46497
-      dec_deg: 32.70855
-      label: D024
-    - ra_deg: 255.00039
-      dec_deg: 32.45626
-      label: D025
-    - ra_deg: 242.14775
-      dec_deg: 32.08978
-      label: D026
-    - ra_deg: 229.13079
-      dec_deg: 31.69208
-      label: D027
-    - ra_deg: 242.53769
-      dec_deg: 26.17767
-      label: D028
-    - ra_deg: 249.90173
-      dec_deg: 25.38563
-      label: D029
-    - ra_deg: 249.20972
-      dec_deg: 27.0389
-      label: D030
-    - ra_deg: 254.61595
-      dec_deg: 26.56419
-      label: D031
-    - ra_deg: 246.00987
-      dec_deg: 26.65827
-      label: D032
-    - ra_deg: 239.42477
-      dec_deg: 29.85381
-      label: D033
-    - ra_deg: 259.70926
-      dec_deg: 27.60927
-      label: D034
-    - ra_deg: 252.5996
-      dec_deg: 28.92685
-      label: D035
-    - ra_deg: 248.59982
-      dec_deg: 30.28083
-      label: D036
-    - ra_deg: 263.79681
-      dec_deg: 24.29634
-      label: D037
-    - ra_deg: 265.30295
-      dec_deg: 26.88657
-      label: D038
-    - ra_deg: 252.80864
-      dec_deg: 25.66608
-      label: D039
-    - ra_deg: 245.2468
-      dec_deg: 28.2921
-      label: D040
-    - ra_deg: 250.612
-      dec_deg: 29.62035
-      label: D041
-    - ra_deg: 222.97995
-      dec_deg: 32.36079
-      label: D042
-    - ra_deg: 235.93717
-      dec_deg: 29.11057
-      label: D043
-    - ra_deg: 233.90097
-      dec_deg: 29.47705
-      label: D044
-    - ra_deg: 261.49844
-      dec_deg: 25.0836
-      label: D045
-    - ra_deg: 227.0752
-      dec_deg: 31.94654
-      label: D046
-    - ra_deg: 258.61384
-      dec_deg: 25.02072
-      label: D047
-    - ra_deg: 257.83643
-      dec_deg: 26.72972
-      label: D048
-    - ra_deg: 228.39671
-      dec_deg: 33.29988
-      label: D049
-    - ra_deg: 253.40634
-      dec_deg: 23.97492
-      label: D050
-    - ra_deg: 225.01796
-      dec_deg: 32.17332
-      label: D051
-    - ra_deg: 230.48178
-      dec_deg: 33.01093
-      label: D052
-    - ra_deg: 214.5
-      dec_deg: 53.5
-      label: N000
-    - ra_deg: 214.29469
-      dec_deg: 56.99723
-      label: N001
-    - ra_deg: 231.70811
-      dec_deg: 48.20523
-      label: N002
-    - ra_deg: 223.03998
-      dec_deg: 50.74776
-      label: N003
-    - ra_deg: 228.78827
-      dec_deg: 49.3778
-      label: N004
-    - ra_deg: 240.44986
-      dec_deg: 47.42357
-      label: N005
-    - ra_deg: 238.15644
-      dec_deg: 57.9984
-      label: N006
-    - ra_deg: 221.96593
-      dec_deg: 54.99808
-      label: N007
-    - ra_deg: 234.22154
-      dec_deg: 46.05486
-      label: N008
-    - ra_deg: 225.94435
-      dec_deg: 62.99703
-      label: N009
-    - ra_deg: 228.98386
-      dec_deg: 54.99943
-      label: N010
-    - ra_deg: 204.81683
-      dec_deg: 60.99816
-      label: N011
-    - ra_deg: 217.12656
-      dec_deg: 62.99817
-      label: N012
-    - ra_deg: 235.57955
-      dec_deg: 59.15382
-      label: N013
-    - ra_deg: 246.36814
-      dec_deg: 41.75538
-      label: N014
-    - ra_deg: 230.89885
-      dec_deg: 56.99775
-      label: N015
-    - ra_deg: 227.21116
-      dec_deg: 56.9984
-      label: N016
-    - ra_deg: 221.65286
-      dec_deg: 64.74787
-      label: N017
-    - ra_deg: 256.30584
-      dec_deg: 39.99769
-      label: N018
-    - ra_deg: 235.60752
-      dec_deg: 48.7916
-      label: N019
-    - ra_deg: 243.11427
-      dec_deg: 46.99822
-      label: N020
-    - ra_deg: 238.67944
-      dec_deg: 43.90516
-      label: N021
-    - ra_deg: 254.27571
-      dec_deg: 41.24766
-      label: N022
-    - ra_deg: 258.50093
-      dec_deg: 59.74876
-      label: N023
-    - ra_deg: 218.44785
-      dec_deg: 57.24695
-      label: N024
-    - ra_deg: 210.1903
-      dec_deg: 58.95705
-      label: N025
-    - ra_deg: 250.6727
-      dec_deg: 41.99982
-      label: N026
-    - ra_deg: 270.36476
-      dec_deg: 57.99803
-      label: N027
-    - ra_deg: 211.63877
-      dec_deg: 61.69408
-      label: N028
-    - ra_deg: 259.63842
-      dec_deg: 41.249
-      label: N029
-    - ra_deg: 254.12092
-      dec_deg: 47.81402
-      label: N030
-    - ra_deg: 252.64471
-      dec_deg: 39.99556
-      label: N031
-    - ra_deg: 249.03772
-      dec_deg: 49.37703
-      label: N032
-    - ra_deg: 250.4675
-      dec_deg: 57.0031
-      label: N033
-    - ra_deg: 198.64254
-      dec_deg: 63.84429
-      label: N034
-    - ra_deg: 259.6087
-      dec_deg: 45.99984
-      label: N035
-    - ra_deg: 226.55207
-      dec_deg: 64.82087
-      label: N036
-    - ra_deg: 258.65152
-      dec_deg: 38.99931
-      label: N037
-    - ra_deg: 248.58224
-      dec_deg: 61.89033
-      label: N038
-    - ra_deg: 262.92038
-      dec_deg: 41.99854
-      label: N039
-    - ra_deg: 235.32301
-      dec_deg: 52.89697
-      label: N040
-    - ra_deg: 235.73992
-      dec_deg: 65.01712
-      label: N041
-    - ra_deg: 235.07811
-      dec_deg: 56.80731
-      label: N042
-    - ra_deg: 251.00424
-      dec_deg: 48.00052
-      label: N043
-    - ra_deg: 241.25558
-      dec_deg: 54.99716
-      label: N044
-    - ra_deg: 234.76664
-      dec_deg: 62.99956
-      label: N045
-    - ra_deg: 253.14558
-      dec_deg: 58.99831
-      label: N046
-    - ra_deg: 244.36913
-      dec_deg: 48.99812
-      label: N047
-    - ra_deg: 226.24295
-      dec_deg: 50.74755
-      label: N048
-    - ra_deg: 261.12593
-      dec_deg: 39.40897
-      label: N049
-    - ra_deg: 239.205
-      dec_deg: 63.25735
-      label: N050
-    - ra_deg: 256.56351
-      dec_deg: 42.92812
-      label: N051
-    - ra_deg: 239.36247
-      dec_deg: 52.74878
-      label: N052
-    - ra_deg: 243.11267
-      dec_deg: 59.34804
-      label: N053
-    - ra_deg: 231.43826
-      dec_deg: 50.55124
-      label: N054
-    - ra_deg: 217.51826
-      dec_deg: 64.99975
-      label: N055
-    - ra_deg: 228.55612
-      dec_deg: 51.74767
-      label: N056
-    - ra_deg: 266.15811
-      dec_deg: 42.53662
-      label: N057
-    - ra_deg: 240.63145
-      dec_deg: 49.99812
-      label: N058
-    - ra_deg: 244.09298
-      dec_deg: 65.2491
-      label: N059
-    - ra_deg: 243.87018
-      dec_deg: 41.99926
-      label: N060
-    - ra_deg: 249.77382
-      dec_deg: 44.88266
-      label: N061
-    - ra_deg: 220.99934
-      dec_deg: 62.67253
-      label: N062
-    - ra_deg: 264.17553
-      dec_deg: 45.85869
-      label: N063
-    - ra_deg: 257.52438
-      dec_deg: 64.25192
-      label: N064
-    - ra_deg: 250.39949
-      dec_deg: 39.99559
-      label: N065
-    - ra_deg: 231.93218
-      dec_deg: 59.34639
-      label: N066
-    - ra_deg: 253.21006
-      dec_deg: 43.9984
-      label: N067
-    - ra_deg: 251.84655
-      dec_deg: 45.85885
-      label: N068
-    - ra_deg: 256.57588
-      dec_deg: 61.30449
-      label: N069
-    - ra_deg: 236.95957
-      dec_deg: 47.03178
-      label: N070
-    - ra_deg: 265.80289
-      dec_deg: 54.99788
-      label: N071
-    - ra_deg: 258.57266
-      dec_deg: 56.99872
-      label: N072
-    - ra_deg: 245.39684
-      dec_deg: 45.24826
-      label: N073
-    - ra_deg: 237.494
-      dec_deg: 49.9981
-      label: N074
-    - ra_deg: 269.35025
-      dec_deg: 49.24917
-      label: N075
-    - ra_deg: 219.40152
-      dec_deg: 60.24903
-      label: N076
-    - ra_deg: 221.67693
-      dec_deg: 56.99993
-      label: N077
-    - ra_deg: 247.55579
-      dec_deg: 46.99942
-      label: N078
-    - ra_deg: 224.26269
-      dec_deg: 52.7014
-      label: N079
-    - ra_deg: 251.87173
-      dec_deg: 51.99971
-      label: N080
-    - ra_deg: 204.58731
-      dec_deg: 64.03946
-      label: N081
-    - ra_deg: 225.91695
-      dec_deg: 48.99904
-      label: N082
-    - ra_deg: 243.93858
-      dec_deg: 62.2806
-      label: N083
-    - ra_deg: 261.1275
-      dec_deg: 61.24826
-      label: N084
-    - ra_deg: 213.69295
-      dec_deg: 58.74791
-      label: N085
-    - ra_deg: 229.74863
-      dec_deg: 62.08682
-      label: N086
-    - ra_deg: 246.43955
-      dec_deg: 55.44016
-      label: N087
-    - ra_deg: 252.44787
-      dec_deg: 62.0009
-      label: N088
-    - ra_deg: 256.77807
-      dec_deg: 45.85841
-      label: N089
-    - ra_deg: 258.83323
-      dec_deg: 44.00051
-      label: N090
-    - ra_deg: 239.33039
-      dec_deg: 61.10874
-      label: N091
-    - ra_deg: 231.69411
-      dec_deg: 65.01726
-      label: N092
-    - ra_deg: 264.68345
-      dec_deg: 57.99853
-      label: N093
-    - ra_deg: 263.81492
-      dec_deg: 47.61876
-      label: N094
-    - ra_deg: 218.20817
-      dec_deg: 53.99774
-      label: N095
-    - ra_deg: 201.57372
-      dec_deg: 65.24864
-      label: N096
-    - ra_deg: 234.08481
-      dec_deg: 51.13829
-      label: N097
-    - ra_deg: 233.9501
-      dec_deg: 60.91363
-      label: N098
-    - ra_deg: 244.11161
-      dec_deg: 51.13772
-      label: N099
-    - ra_deg: 268.36443
-      dec_deg: 41.99895
-      label: N100
-    - ra_deg: 249.83624
-      dec_deg: 58.76138
-      label: N101
-    - ra_deg: 247.25881
-      dec_deg: 63.64778
-      label: N102
-    - ra_deg: 231.74458
-      dec_deg: 46.05469
-      label: N103
-    - ra_deg: 247.63942
-      dec_deg: 52.89706
-      label: N104
-    - ra_deg: 248.20037
-      dec_deg: 40.38634
-      label: N105
-    - ra_deg: 242.49263
-      dec_deg: 44.88151
-      label: N106
-    - ra_deg: 248.31458
-      dec_deg: 43.51409
-      label: N107
-    - ra_deg: 260.23759
-      dec_deg: 50.5515
-      label: N108
-    - ra_deg: 225.47651
-      dec_deg: 54.99942
-      label: N109
-    - ra_deg: 245.94049
-      dec_deg: 43.51404
-      label: N110
-    - ra_deg: 210.60775
-      dec_deg: 56.99866
-      label: N111
-    - ra_deg: 238.25297
-      dec_deg: 56.02712
-      label: N112
-    - ra_deg: 266.80257
-      dec_deg: 60.99716
-      label: N113
-    - ra_deg: 256.38941
-      dec_deg: 52.70116
-      label: N114
-    - ra_deg: 254.74845
-      dec_deg: 49.99697
-      label: N115
-    - ra_deg: 233.09774
-      dec_deg: 54.0724
-      label: N116
-    - ra_deg: 244.79758
-      dec_deg: 52.89709
-      label: N117
-    - ra_deg: 248.81831
-      dec_deg: 65.25224
-      label: N118
-    - ra_deg: 227.91138
-      dec_deg: 58.95698
-      label: N119
-    - ra_deg: 213.68474
-      dec_deg: 64.04076
-      label: N120
-    - ra_deg: 241.27484
-      dec_deg: 42.53488
-      label: N121
-    - ra_deg: 263.58266
-      dec_deg: 38.62758
-      label: N122
-    - ra_deg: 224.91375
-      dec_deg: 60.00657
-      label: N123
-    - ra_deg: 262.25743
-      dec_deg: 56.0002
-      label: N124
-    - ra_deg: 254.61607
-      dec_deg: 55.74786
-      label: N125
-    - ra_deg: 258.20952
-      dec_deg: 48.99975
-      label: N126
-    - ra_deg: 221.48673
-      dec_deg: 58.74765
-      label: N127
-    - ra_deg: 269.45758
-      dec_deg: 51.74916
-      label: N128
-    - ra_deg: 221.37782
-      dec_deg: 52.99819
-      label: N129
-    - ra_deg: 265.76466
-      dec_deg: 39.80038
-      label: N130
-    - ra_deg: 215.66444
-      dec_deg: 61.24884
-      label: N131
-    - ra_deg: 259.75001
-      dec_deg: 54.26483
-      label: N132
-    - ra_deg: 235.70865
-      dec_deg: 55.04725
-      label: N133
-    - ra_deg: 213.64113
-      dec_deg: 55.24855
-      label: N134
-    - ra_deg: 267.96501
-      dec_deg: 45.74572
-      label: N135
-    - ra_deg: 231.66501
-      dec_deg: 52.31123
-      label: N136
-    - ra_deg: 269.71669
-      dec_deg: 43.74794
-      label: N137
-    - ra_deg: 263.04149
-      dec_deg: 43.99913
-      label: N138
-    - ra_deg: 271.23813
-      dec_deg: 47.00012
-      label: N139
-    - ra_deg: 246.28345
-      dec_deg: 57.78447
-      label: N140
-    - ra_deg: 264.16376
-      dec_deg: 49.99924
-      label: N141
-    - ra_deg: 265.05018
-      dec_deg: 62.74775
-      label: N142
-    - ra_deg: 271.28349
-      dec_deg: 53.99827
-      label: N143
-    - ra_deg: 251.46342
-      dec_deg: 53.87417
-      label: N144
-    - ra_deg: 247.06325
-      dec_deg: 50.74849
-      label: N145
-    - ra_deg: 261.1078
-      dec_deg: 52.74892
-      label: N146
-    - ra_deg: 268.1528
-      dec_deg: 40.19044
-      label: N147
-    - ra_deg: 256.2362
-      dec_deg: 67.60522
-      label: N148
-    - ra_deg: 266.59647
-      dec_deg: 51.99771
-      label: N149
-    - ra_deg: 262.17672
-      dec_deg: 65.40848
-      label: N150
-    - ra_deg: 266.04354
-      dec_deg: 48.79124
-      label: N151
-    - ra_deg: 228.78829
-      dec_deg: 47.22811
-      label: N152
-    - ra_deg: 267.5322
-      dec_deg: 38.24831
-      label: N153
-    - ra_deg: 260.89487
-      dec_deg: 48.74966
-      label: N154
-    - ra_deg: 269.08763
-      dec_deg: 66.99919
-      label: N155
-    - ra_deg: 257.0695
-      dec_deg: 50.99852
-      label: N156
-    - ra_deg: 269.44752
-      dec_deg: 55.99805
-      label: N157
-    - ra_deg: 271.83121
-      dec_deg: 50.7475
-      label: N158
-    - ra_deg: 273.3321
-      dec_deg: 57.00228
-      label: N159
-    - ra_deg: 242.69208
-      dec_deg: 68.9998
-      label: N160
-    - ra_deg: 200.26074
-      dec_deg: 66.99805
-      label: N161
-    - ra_deg: 261.05398
-      dec_deg: 58.56611
-      label: N301
-    - ra_deg: 270.92985
-      dec_deg: 38.62739
-      label: N302
-    - ra_deg: 243.96052
-      dec_deg: 56.61024
-      label: N303
-    - ra_deg: 270.5263
-      dec_deg: 41.16898
-      label: N304
-    - ra_deg: 239.97638
-      dec_deg: 45.66405
-      label: N305
-    - ra_deg: 271.43817
-      dec_deg: 45.07839
-      label: N306
-    - ra_deg: 272.05639
-      dec_deg: 43.31265
-      label: N307
-    - ra_deg: 273.87097
-      dec_deg: 45.07766
-      label: N308
-    - ra_deg: 210.11986
-      dec_deg: 65.0159
-      label: N309
-    - ra_deg: 265.94145
-      dec_deg: 44.49092
-      label: N310
-    - ra_deg: 246.20283
-      dec_deg: 60.32672
-      label: N311
-    - ra_deg: 252.11592
-      dec_deg: 49.57414
-      label: N312
-    - ra_deg: 208.29339
-      dec_deg: 60.52075
-      label: N313
-    - ra_deg: 268.0615
-      dec_deg: 47.61836
-      label: N314
-    - ra_deg: 272.4299
-      dec_deg: 61.49836
-      label: N315
-    - ra_deg: 261.19653
-      dec_deg: 62.99967
-      label: N316
-    - ra_deg: 267.70905
-      dec_deg: 59.34863
-      label: N317
-    - ra_deg: 239.78576
-      dec_deg: 65.01718
-      label: N318
-    - ra_deg: 263.66917
-      dec_deg: 59.93405
-      label: N319
-    - ra_deg: 201.30683
-      dec_deg: 61.88832
-      label: N320
-    - ra_deg: 266.28257
-      dec_deg: 65.40815
-      label: N321
-    - ra_deg: 216.62841
-      dec_deg: 55.63406
-      label: N322
-    - ra_deg: 253.68769
-      dec_deg: 63.64808
-      label: N323
-    - ra_deg: 273.32704
-      dec_deg: 41.36456
-      label: N324
-    - ra_deg: 272.84286
-      dec_deg: 48.59617
-      label: N325
-    - ra_deg: 274.19799
-      dec_deg: 46.99913
-      label: N326
-    - ra_deg: 239.35442
-      dec_deg: 70.74719
-      label: N327
-    - ra_deg: 274.94919
-      dec_deg: 50.35613
-      label: N328
-    - ra_deg: 268.31434
-      dec_deg: 63.84455
-      label: N329
-    - ra_deg: 275.27891
-      dec_deg: 55.63422
-      label: N330
-    - ra_deg: 275.43922
-      dec_deg: 48.59618
-      label: N331
-    - ra_deg: 206.93388
-      dec_deg: 66.19012
-      label: N332
-    - ra_deg: 213.85681
-      dec_deg: 65.99807
-      label: N333
-    - ra_deg: 208.86808
-      dec_deg: 63.25005
-      label: N334
-    - ra_deg: 272.72856
-      dec_deg: 52.50607
-      label: N335
-    - ra_deg: 217.63907
-      dec_deg: 52.31107
-      label: N336
-    - ra_deg: 258.02672
-      dec_deg: 65.99914
-      label: N337
-    - ra_deg: 272.33832
-      dec_deg: 63.74675
-      label: N338
-    - ra_deg: 267.80098
-      dec_deg: 53.67932
-      label: N339
-    - ra_deg: 197.58113
-      dec_deg: 70.29526
-      label: N340
-    - ra_deg: 277.36177
-      dec_deg: 53.28804
-      label: N341
-    - ra_deg: 278.51518
-      dec_deg: 60.32493
-      label: N342
-    - ra_deg: 204.92813
-      dec_deg: 59.24954
-      label: N343
-    - ra_deg: 276.37088
-      dec_deg: 58.56503
-      label: N344
-    - ra_deg: 254.31295
-      dec_deg: 45.85846
-      label: N345
-    - ra_deg: 227.98095
-      dec_deg: 66.77578
-      label: N346
-    - ra_deg: 196.69374
-      dec_deg: 65.99969
-      label: N347
-    - ra_deg: 262.68512
-      dec_deg: 54.26495
-      label: N348
-    - ra_deg: 269.1661
-      dec_deg: 68.716
-      label: N349
-    - ra_deg: 263.94805
-      dec_deg: 52.70127
-      label: N350
-    - ra_deg: 272.45798
-      dec_deg: 59.54326
-      label: N351
-    - ra_deg: 220.3403
-      dec_deg: 74.98523
-      label: N352
-    - ra_deg: 236.02143
-      dec_deg: 44.88224
-      label: N353
-    - ra_deg: 272.87028
-      dec_deg: 39.60461
-      label: N354
-    - ra_deg: 228.72928
-      dec_deg: 73.99799
-      label: N355
-    - ra_deg: 198.2956
-      dec_deg: 72.05303
-      label: N356
-    - ra_deg: 249.73558
-      dec_deg: 70.29564
-      label: N357
-    - ra_deg: 278.43506
-      dec_deg: 55.99959
-      label: N358
-    - ra_deg: 220.78256
-      dec_deg: 66.77537
-      label: N359
-    - ra_deg: 184.11366
-      dec_deg: 75.24639
-      label: N360
-    - ra_deg: 224.68371
-      dec_deg: 68.2489
-      label: N361
-    - ra_deg: 260.93886
-      dec_deg: 67.36324
-      label: N362
-    - ra_deg: 237.14684
-      dec_deg: 68.99963
-      label: N363
-    - ra_deg: 197.46678
-      dec_deg: 74.24695
-      label: N364
-    - ra_deg: 230.21703
-      dec_deg: 70.74965
-      label: N365
-    - ra_deg: 209.52539
-      dec_deg: 70.88085
-      label: N366
-    - ra_deg: 247.78626
-      dec_deg: 68.53563
-      label: N367
-    - ra_deg: 253.96396
-      dec_deg: 65.40816
-      label: N368
-    - ra_deg: 273.88485
-      dec_deg: 69.24929
-      label: N369
-    - ra_deg: 189.16933
-      dec_deg: 70.29498
-      label: N370
-    - ra_deg: 232.27159
-      dec_deg: 68.53724
-      label: N371
-    - ra_deg: 237.39
-      dec_deg: 73.22723
-      label: N372
-    - ra_deg: 243.93939
-      dec_deg: 74.25062
-      label: N373
-    - ra_deg: 278.56031
-      dec_deg: 62.24799
-      label: N374
-    - ra_deg: 196.57775
-      dec_deg: 68.5352
-      label: N375
-    - ra_deg: 220.07714
-      dec_deg: 51.33364
-      label: N376
-    - ra_deg: 255.20423
-      dec_deg: 72.74754
-      label: N377
-    - ra_deg: 258.14733
-      dec_deg: 70.29501
-      label: N378
-    - ra_deg: 207.71191
-      dec_deg: 57.78442
-      label: N379
-    - ra_deg: 214.24593
-      dec_deg: 74.39943
-      label: N380
-    - ra_deg: 187.29176
-      dec_deg: 72.05519
-      label: N381
-    - ra_deg: 221.64261
-      dec_deg: 70.88076
-      label: N382
-    - ra_deg: 218.30286
-      dec_deg: 68.53541
-      label: N383
-    - ra_deg: 244.22567
-      dec_deg: 72.05459
-      label: N384
-    - ra_deg: 258.10856
-      dec_deg: 74.74724
-      label: N385
-    - ra_deg: 175.07785
-      dec_deg: 75.74849
-      label: N386
-    - ra_deg: 260.7545
-      dec_deg: 72.05387
-      label: N387
-    - ra_deg: 254.55594
-      dec_deg: 38.82205
-      label: N388
-    - ra_deg: 204.95191
-      dec_deg: 73.8123
-      label: N389
-    - ra_deg: 279.3616
-      dec_deg: 57.74905
-      label: N390
-    - ra_deg: 221.72513
-      dec_deg: 73.22642
-      label: N391
-    - ra_deg: 190.37062
-      dec_deg: 68.53493
-      label: N392
-    - ra_deg: 277.02602
-      dec_deg: 51.52897
-      label: N393
-    - ra_deg: 202.54822
-      dec_deg: 75.57283
-      label: N394
-    - ra_deg: 232.76087
-      dec_deg: 66.74975
-      label: N395
-    - ra_deg: 262.51998
-      dec_deg: 69.12206
-      label: N396
-    - ra_deg: 216.08825
-      dec_deg: 70.29524
-      label: N397
-    - ra_deg: 204.31131
-      dec_deg: 70.29507
-      label: N398
-    - ra_deg: 179.25809
-      dec_deg: 73.3088
-      label: N399
-    - ra_deg: 205.43084
-      dec_deg: 67.94927
-      label: N400
-    - ra_deg: 281.79539
-      dec_deg: 61.24847
-      label: N401
-    - ra_deg: 233.43317
-      dec_deg: 75.2483
-      label: N402
-    - ra_deg: 212.19465
-      dec_deg: 68.9966
-      label: N403
-    - ra_deg: 243.59617
-      dec_deg: 66.99872
-      label: N404
-    - ra_deg: 192.61213
-      dec_deg: 66.99834
-      label: N405
-    - ra_deg: 72.0
-      dec_deg: -49.0
-      label: S000
-    - ra_deg: 55.663
-      dec_deg: -53.28418
-      label: S001
-    - ra_deg: 66.90913
-      dec_deg: -59.75963
-      label: S002
-    - ra_deg: 73.30328
-      dec_deg: -44.99146
-      label: S003
-    - ra_deg: 73.8847
-      dec_deg: -53.22639
-      label: S004
-    - ra_deg: 76.57869
-      dec_deg: -58.74589
-      label: S005
-    - ra_deg: 65.21251
-      dec_deg: -51.72231
-      label: S007
-    - ra_deg: 71.91898
-      dec_deg: -46.57501
-      label: S008
-    - ra_deg: 64.95671
-      dec_deg: -49.80997
-      label: S009
-    - ra_deg: 74.20746
-      dec_deg: -47.58815
-      label: S010
-    - ra_deg: 53.20129
-      dec_deg: -54.3007
-      label: S011
-    - ra_deg: 71.90672
-      dec_deg: -54.88955
-      label: S012
-    - ra_deg: 83.83871
-      dec_deg: -58.95428
-      label: S013
-    - ra_deg: 78.69384
-      dec_deg: -39.47084
-      label: S014
-    - ra_deg: 75.43263
-      dec_deg: -55.86017
-      label: S015
-    - ra_deg: 68.78804
-      dec_deg: -51.64614
-      label: S016
-    - ra_deg: 76.5917
-      dec_deg: -52.65893
-      label: S017
-    - ra_deg: 73.75271
-      dec_deg: -57.64858
-      label: S018
-    - ra_deg: 69.12625
-      dec_deg: -49.6158
-      label: S019
-    - ra_deg: 43.8726
-      dec_deg: -54.1729
-      label: S020
-    - ra_deg: 68.90855
-      dec_deg: -55.89817
-      label: S021
-    - ra_deg: 64.64731
-      dec_deg: -47.58814
-      label: S022
-    - ra_deg: 61.32783
-      dec_deg: -50.63179
-      label: S023
-    - ra_deg: 67.52833
-      dec_deg: -57.87543
-      label: S025
-    - ra_deg: 68.40365
-      dec_deg: -53.67287
-      label: S026
-    - ra_deg: 61.41519
-      dec_deg: -57.73178
-      label: S027
-    - ra_deg: 67.96598
-      dec_deg: -46.29003
-      label: S028
-    - ra_deg: 64.18443
-      dec_deg: -56.15435
-      label: S029
-    - ra_deg: 59.39697
-      dec_deg: -61.7852
-      label: S030
-    - ra_deg: 55.34108
-      dec_deg: -59.9603
-      label: S031
-    - ra_deg: 36.46337
-      dec_deg: -53.67328
-      label: S032
-    - ra_deg: 81.18462
-      dec_deg: -57.73244
-      label: S033
-    - ra_deg: 42.0377
-      dec_deg: -51.64315
-      label: S034
-    - ra_deg: 29.46934
-      dec_deg: -57.73014
-      label: S035
-    - ra_deg: 70.33031
-      dec_deg: -58.74654
-      label: S036
-    - ra_deg: 41.76723
-      dec_deg: -55.70216
-      label: S037
-    - ra_deg: 73.52724
-      dec_deg: -51.3615
-      label: S038
-    - ra_deg: 44.64891
-      dec_deg: -50.62987
-      label: S039
-    - ra_deg: 70.16015
-      dec_deg: -41.50022
-      label: S040
-    - ra_deg: 76.59318
-      dec_deg: -50.63022
-      label: S041
-    - ra_deg: 60.71756
-      dec_deg: -53.20445
-      label: S042
-    - ra_deg: 71.32593
-      dec_deg: -52.45339
-      label: S043
-    - ra_deg: 59.49195
-      dec_deg: -46.77934
-      label: S044
-    - ra_deg: 57.66163
-      dec_deg: -51.6466
-      label: S045
-    - ra_deg: 66.84326
-      dec_deg: -48.59839
-      label: S046
-    - ra_deg: 59.63146
-      dec_deg: -56.01117
-      label: S047
-    - ra_deg: 72.23918
-      dec_deg: -42.51471
-      label: S048
-    - ra_deg: 71.00862
-      dec_deg: -60.97751
-      label: S049
-    - ra_deg: 64.08395
-      dec_deg: -58.74754
-      label: S050
-    - ra_deg: 44.62655
-      dec_deg: -58.74695
-      label: S051
-    - ra_deg: 69.63902
-      dec_deg: -47.60899
-      label: S052
-    - ra_deg: 61.05992
-      dec_deg: -43.53202
-      label: S053
-    - ra_deg: 82.56315
-      dec_deg: -55.31453
-      label: S054
-    - ra_deg: 39.31164
-      dec_deg: -52.65807
-      label: S055
-    - ra_deg: 70.48186
-      dec_deg: -44.70074
-      label: S056
-    - ra_deg: 60.08447
-      dec_deg: -48.80648
-      label: S057
-    - ra_deg: 91.23384
-      dec_deg: -48.60301
-      label: S058
-    - ra_deg: 67.8698
-      dec_deg: -42.51633
-      label: S059
-    - ra_deg: 72.37859
-      dec_deg: -40.4858
-      label: S060
-    - ra_deg: 41.60071
-      dec_deg: -57.72791
-      label: S061
-    - ra_deg: 56.61153
-      dec_deg: -47.58826
-      label: S062
-    - ra_deg: 74.61035
-      dec_deg: -49.33661
-      label: S063
-    - ra_deg: 32.14014
-      dec_deg: -58.74357
-      label: S064
-    - ra_deg: 49.97425
-      dec_deg: -52.66048
-      label: S065
-    - ra_deg: 57.91568
-      dec_deg: -49.82194
-      label: S066
-    - ra_deg: 61.25139
-      dec_deg: -64.83218
-      label: S067
-    - ra_deg: 48.44581
-      dec_deg: -55.9068
-      label: S068
-    - ra_deg: 44.63711
-      dec_deg: -56.7168
-      label: S069
-    - ra_deg: 49.53209
-      dec_deg: -48.6043
-      label: S070
-    - ra_deg: 39.04544
-      dec_deg: -54.68919
-      label: S071
-    - ra_deg: 67.56527
-      dec_deg: -44.54318
-      label: S072
-    - ra_deg: 79.79527
-      dec_deg: -59.76006
-      label: S073
-    - ra_deg: 89.60392
-      dec_deg: -51.64682
-      label: S074
-    - ra_deg: 38.7378
-      dec_deg: -56.71749
-      label: S075
-    - ra_deg: 27.05804
-      dec_deg: -60.97719
-      label: S076
-    - ra_deg: 47.14995
-      dec_deg: -49.61789
-      label: S077
-    - ra_deg: 52.20966
-      dec_deg: -63.43268
-      label: S078
-    - ra_deg: 84.40257
-      dec_deg: -51.64517
-      label: S079
-    - ra_deg: 78.75706
-      dec_deg: -41.50386
-      label: S080
-    - ra_deg: 47.24238
-      dec_deg: -51.64358
-      label: S081
-    - ra_deg: 44.62436
-      dec_deg: -60.77481
-      label: S082
-    - ra_deg: 38.38177
-      dec_deg: -58.74768
-      label: S084
-    - ra_deg: 91.74808
-      dec_deg: -54.68972
-      label: S085
-    - ra_deg: 74.20507
-      dec_deg: -59.9519
-      label: S086
-    - ra_deg: 88.5578
-      dec_deg: -47.58833
-      label: S087
-    - ra_deg: 41.40532
-      dec_deg: -59.76156
-      label: S088
-    - ra_deg: 52.81018
-      dec_deg: -52.27241
-      label: S089
-    - ra_deg: 41.18711
-      dec_deg: -61.78892
-      label: S090
-    - ra_deg: 28.05197
-      dec_deg: -63.00535
-      label: S091
-    - ra_deg: 74.46069
-      dec_deg: -41.50312
-      label: S092
-    - ra_deg: 76.61145
-      dec_deg: -40.48851
-      label: S093
-    - ra_deg: 87.35747
-      dec_deg: -41.50251
-      label: S094
-    - ra_deg: 83.05664
-      dec_deg: -41.49987
-      label: S095
-    - ra_deg: 49.74007
-      dec_deg: -50.63119
-      label: S096
-    - ra_deg: 40.92914
-      dec_deg: -63.81762
-      label: S097
-    - ra_deg: 91.7474
-      dec_deg: -57.73146
-      label: S098
-    - ra_deg: 76.60623
-      dec_deg: -42.51446
-      label: S099
-    - ra_deg: 54.83225
-      dec_deg: -50.6308
-      label: S100
-    - ra_deg: 47.66904
-      dec_deg: -57.73117
-      label: S101
-    - ra_deg: 60.4784
-      dec_deg: -59.76058
-      label: S102
-    - ra_deg: 81.00378
-      dec_deg: -39.0862
-      label: S103
-    - ra_deg: 49.1779
-      dec_deg: -61.99158
-      label: S104
-    - ra_deg: 56.74229
-      dec_deg: -54.89334
-      label: S105
-    - ra_deg: 87.24616
-      dec_deg: -52.66161
-      label: S106
-    - ra_deg: 63.28013
-      dec_deg: -60.77097
-      label: S107
-    - ra_deg: 88.37957
-      dec_deg: -56.71741
-      label: S108
-    - ra_deg: 84.72666
-      dec_deg: -56.78602
-      label: S109
-    - ra_deg: 66.31021
-      dec_deg: -54.88365
-      label: S110
-    - ra_deg: 58.53331
-      dec_deg: -45.17108
-      label: S111
-    - ra_deg: 80.97396
-      dec_deg: -42.51417
-      label: S112
-    - ra_deg: 54.01318
-      dec_deg: -45.17059
-      label: S113
-    - ra_deg: 84.06804
-      dec_deg: -49.61826
-      label: S114
-    - ra_deg: 83.77457
-      dec_deg: -47.58944
-      label: S115
-    - ra_deg: 87.711
-      dec_deg: -43.52855
-      label: S116
-    - ra_deg: 56.43432
-      dec_deg: -56.71917
-      label: S117
-    - ra_deg: 54.92126
-      dec_deg: -61.78896
-      label: S118
-    - ra_deg: 85.99095
-      dec_deg: -46.57636
-      label: S119
-    - ra_deg: 85.34755
-      dec_deg: -42.51476
-      label: S120
-    - ra_deg: 85.10903
-      dec_deg: -39.08519
-      label: S121
-    - ra_deg: 77.10481
-      dec_deg: -54.34353
-      label: S122
-    - ra_deg: 53.73632
-      dec_deg: -57.73209
-      label: S123
-    - ra_deg: 37.50771
-      dec_deg: -62.80158
-      label: S124
-    - ra_deg: 56.87127
-      dec_deg: -64.01905
-      label: S125
-    - ra_deg: 65.5028
-      dec_deg: -43.53011
-      label: S126
-    - ra_deg: 76.60317
-      dec_deg: -44.54417
-      label: S127
-    - ra_deg: 81.29595
-      dec_deg: -46.57569
-      label: S128
-    - ra_deg: 65.09501
-      dec_deg: -45.56072
-      label: S129
-    - ra_deg: 79.19566
-      dec_deg: -51.64454
-      label: S130
-    - ra_deg: 47.84795
-      dec_deg: -59.75683
-      label: S131
-    - ra_deg: 83.51117
-      dec_deg: -45.5612
-      label: S132
-    - ra_deg: 37.97949
-      dec_deg: -60.77438
-      label: S133
-    - ra_deg: 86.35298
-      dec_deg: -48.60346
-      label: S134
-    - ra_deg: 63.04354
-      dec_deg: -44.54567
-      label: S135
-    - ra_deg: 19.78124
-      dec_deg: -62.80288
-      label: S136
-    - ra_deg: 51.82743
-      dec_deg: -47.5895
-      label: S137
-    - ra_deg: 85.14681
-      dec_deg: -54.29967
-      label: S138
-    - ra_deg: 34.97293
-      dec_deg: -59.7605
-      label: S139
-    - ra_deg: 33.45149
-      dec_deg: -54.68801
-      label: S140
-    - ra_deg: 78.90493
-      dec_deg: -45.55808
-      label: S141
-    - ra_deg: 86.77329
-      dec_deg: -50.6334
-      label: S142
-    - ra_deg: 81.91958
-      dec_deg: -52.66158
-      label: S143
-    - ra_deg: 81.68476
-      dec_deg: -50.63086
-      label: S144
-    - ra_deg: 89.05309
-      dec_deg: -49.61216
-      label: S145
-    - ra_deg: 52.12652
-      dec_deg: -49.61558
-      label: S146
-    - ra_deg: 68.14517
-      dec_deg: -40.48591
-      label: S147
-    - ra_deg: 56.0761
-      dec_deg: -44.15574
-      label: S148
-    - ra_deg: 65.86298
-      dec_deg: -41.50176
-      label: S149
-    - ra_deg: 22.98486
-      dec_deg: -61.78989
-      label: S150
-    - ra_deg: 34.76402
-      dec_deg: -64.02244
-      label: S151
-    - ra_deg: 54.40966
-      dec_deg: -48.60421
-      label: S152
-    - ra_deg: 50.87586
-      dec_deg: -58.74523
-      label: S153
-    - ra_deg: 34.32509
-      dec_deg: -61.79046
-      label: S154
-    - ra_deg: 30.51348
-      dec_deg: -64.54639
-      label: S155
-    - ra_deg: 83.26861
-      dec_deg: -43.52893
-      label: S156
-    - ra_deg: 36.02635
-      dec_deg: -55.7028
-      label: S157
-    - ra_deg: 63.50512
-      dec_deg: -63.0068
-      label: S158
-    - ra_deg: 32.83859
-      dec_deg: -56.71377
-      label: S159
-    - ra_deg: 35.53621
-      dec_deg: -57.72904
-      label: S160
-    - ra_deg: 78.99389
-      dec_deg: -47.58749
-      label: S161
-    - ra_deg: 79.09028
-      dec_deg: -49.61637
-      label: S162
-    - ra_deg: 85.64548
-      dec_deg: -44.54404
-      label: S163
-    - ra_deg: 78.82784
-      dec_deg: -43.53363
-      label: S164
-    - ra_deg: 48.30024
-      dec_deg: -63.81784
-      label: S165
-    - ra_deg: 47.37273
-      dec_deg: -53.67443
-      label: S166
-    - ra_deg: 87.71842
-      dec_deg: -39.67659
-      label: S167
-    - ra_deg: 74.5252
-      dec_deg: -39.47061
-      label: S168
-    - ra_deg: 81.12458
-      dec_deg: -44.54448
-      label: S169
-    - ra_deg: 81.47916
-      dec_deg: -48.60219
-      label: S170
-    - ra_deg: 16.8542
-      dec_deg: -64.44208
-      label: S171
-    - ra_deg: 25.60504
-      dec_deg: -59.37186
-      label: S172
-    - ra_deg: 63.83821
-      dec_deg: -53.86933
-      label: S173
-    - ra_deg: 88.11372
-      dec_deg: -45.55884
-      label: S174
-    - ra_deg: 47.05054
-      dec_deg: -47.58853
-      label: S175
-    - ra_deg: 31.33638
-      dec_deg: -60.77555
-      label: S176
-    - ra_deg: 62.76428
-      dec_deg: -48.80421
-      label: S177
-    - ra_deg: 63.50319
-      dec_deg: -42.51725
-      label: S178
-    - ra_deg: 82.96469
-      dec_deg: -38.0718
-      label: S179
-    - ra_deg: 23.72383
-      dec_deg: -63.81799
-      label: S180
-    - ra_deg: 91.86677
-      dec_deg: -50.63227
-      label: S181
-    - ra_deg: 90.6701
-      dec_deg: -46.57515
-      label: S182
-    - ra_deg: 92.55478
-      dec_deg: -52.66022
-      label: S183
-    - ra_deg: 90.16983
-      dec_deg: -44.54621
-      label: S184
-    - ra_deg: 88.69075
-      dec_deg: -54.8974
-      label: S185
-    - ra_deg: 92.85768
-      dec_deg: -60.38903
-      label: S186
-    - ra_deg: 89.71227
-      dec_deg: -42.51685
-      label: S187
-    - ra_deg: 58.07113
-      dec_deg: -43.14422
-      label: S188
-    - ra_deg: 44.60939
-      dec_deg: -64.83104
-      label: S189
-    - ra_deg: 88.28622
-      dec_deg: -37.51371
-      label: S190
-    - ra_deg: 66.70402
-      dec_deg: -64.01927
-      label: S191
-    - ra_deg: 94.17456
-      dec_deg: -55.70287
-      label: S192
-    - ra_deg: 22.46176
-      dec_deg: -67.39386
-      label: S193
-    - ra_deg: 58.11627
-      dec_deg: -58.46426
-      label: S194
-    - ra_deg: 51.47129
-      dec_deg: -56.43388
-      label: S195
-    - ra_deg: 76.61577
-      dec_deg: -38.45644
-      label: S196
-    - ra_deg: 50.09249
-      dec_deg: -46.29264
-      label: S197
-    - ra_deg: 30.00275
-      dec_deg: -84.34728
-      label: S198
-    - ra_deg: 55.14655
-      dec_deg: -66.40133
-      label: S199
-    - ra_deg: 27.45195
-      dec_deg: -71.01632
-      label: S200
-    - ra_deg: 349.92278
-      dec_deg: -80.66414
-      label: S202
-    - ra_deg: 91.48526
-      dec_deg: -40.1004
-      label: S301
-    - ra_deg: 93.00655
-      dec_deg: -43.52997
-      label: S302
-    - ra_deg: 93.90664
-      dec_deg: -48.60339
-      label: S303
-    - ra_deg: 49.18322
-      dec_deg: -44.54587
-      label: S304
-    - ra_deg: 93.10422
-      dec_deg: -41.519
-      label: S307
-    - ra_deg: 42.5959
-      dec_deg: -48.21519
-      label: S308
-    - ra_deg: 44.97361
-      dec_deg: -45.17106
-      label: S309
-    - ra_deg: 28.24457
-      dec_deg: -55.31712
-      label: S310
-    - ra_deg: 42.67522
-      dec_deg: -46.18635
-      label: S311
-    - ra_deg: 91.07251
-      dec_deg: -38.07149
-      label: S312
-    - ra_deg: 94.47496
-      dec_deg: -46.57211
-      label: S313
-    - ra_deg: 40.28979
-      dec_deg: -47.20124
-      label: S314
-    - ra_deg: 40.10494
-      dec_deg: -49.22754
-      label: S315
-    - ra_deg: 59.69051
-      dec_deg: -40.4894
-      label: S316
-    - ra_deg: 78.64115
-      dec_deg: -37.44524
-      label: S317
-    - ra_deg: 37.3446
-      dec_deg: -48.91152
-      label: S318
-    - ra_deg: 96.72347
-      dec_deg: -56.71615
-      label: S319
-    - ra_deg: 51.63198
-      dec_deg: -44.15783
-      label: S320
-    - ra_deg: 40.45026
-      dec_deg: -45.1725
-      label: S321
-    - ra_deg: 62.53449
-      dec_deg: -46.57365
-      label: S322
-    - ra_deg: 44.61954
-      dec_deg: -62.79966
-      label: S323
-    - ra_deg: 26.07466
-      dec_deg: -52.27209
-      label: S324
-    - ra_deg: 97.34219
-      dec_deg: -54.6884
-      label: S325
-    - ra_deg: 80.88349
-      dec_deg: -37.05776
-      label: S326
-    - ra_deg: 29.38405
-      dec_deg: -50.63091
-      label: S327
-    - ra_deg: 63.91517
-      dec_deg: -40.48808
-      label: S328
-    - ra_deg: 84.88016
-      dec_deg: -37.05765
-      label: S329
-    - ra_deg: 47.59409
-      dec_deg: -43.24757
-      label: S330
-    - ra_deg: 96.4311
-      dec_deg: -50.24211
-      label: S331
-    - ra_deg: 44.96313
-      dec_deg: -43.14396
-      label: S333
-    - ra_deg: 33.99618
-      dec_deg: -52.66034
-      label: S334
-    - ra_deg: 53.70082
-      dec_deg: -43.14584
-      label: S335
-    - ra_deg: 13.1603
-      dec_deg: -63.42959
-      label: S336
-    - ra_deg: 42.74534
-      dec_deg: -44.15856
-      label: S337
-    - ra_deg: 54.79313
-      dec_deg: -36.03854
-      label: S338
-    - ra_deg: 55.70927
-      dec_deg: -42.12808
-      label: S339
-    - ra_deg: 16.11523
-      dec_deg: -61.78901
-      label: S340
-    - ra_deg: 36.8446
-      dec_deg: -51.64611
-      label: S341
-    - ra_deg: 38.07024
-      dec_deg: -46.18688
-      label: S342
-    - ra_deg: 24.2678
-      dec_deg: -55.31718
-      label: S343
-    - ra_deg: 70.4242
-      dec_deg: -38.76903
-      label: S344
-    - ra_deg: 55.07635
-      dec_deg: -38.07094
-      label: S345
-    - ra_deg: 22.2083
-      dec_deg: -58.35771
-      label: S346
-    - ra_deg: 42.81044
-      dec_deg: -42.12844
-      label: S347
-    - ra_deg: 61.56773
-      dec_deg: -41.50328
-      label: S348
-    - ra_deg: 49.18708
-      dec_deg: -41.11615
-      label: S349
-    - ra_deg: 55.37557
-      dec_deg: -40.10052
-      label: S350
-    - ra_deg: 74.91652
-      dec_deg: -36.04143
-      label: S351
-    - ra_deg: 51.40738
-      dec_deg: -42.12969
-      label: S352
-    - ra_deg: 31.6387
-      dec_deg: -51.6458
-      label: S353
-    - ra_deg: 86.74608
-      dec_deg: -36.04326
-      label: S354
-    - ra_deg: 40.59472
-      dec_deg: -43.14431
-      label: S355
-    - ra_deg: 19.35655
-      dec_deg: -59.37418
-      label: S356
-    - ra_deg: 51.02501
-      dec_deg: -38.07187
-      label: S357
-    - ra_deg: 31.0062
-      dec_deg: -53.67368
-      label: S358
-    - ra_deg: 49.05901
-      dec_deg: -39.08589
-      label: S359
-    - ra_deg: 47.03883
-      dec_deg: -40.09948
-      label: S360
-    - ra_deg: 62.02552
-      dec_deg: -39.47535
-      label: S361
-    - ra_deg: 53.42241
-      dec_deg: -41.11475
-      label: S362
-    - ra_deg: 51.20722
-      dec_deg: -40.09941
-      label: S363
-    - ra_deg: 18.39342
-      dec_deg: -53.28788
-      label: S364
-    - ra_deg: 23.72166
-      dec_deg: -53.28764
-      label: S365
-    - ra_deg: 76.60309
-      dec_deg: -46.57459
-      label: S366
-    - ra_deg: 52.9407
-      dec_deg: -37.05651
-      label: S367
-    - ra_deg: 72.89674
-      dec_deg: -37.05499
-      label: S368
-    - ra_deg: 66.19172
-      dec_deg: -39.47386
-      label: S369
-    - ra_deg: 18.99332
-      dec_deg: -57.34278
-      label: S370
-    - ra_deg: 35.60017
-      dec_deg: -47.20208
-      label: S371
-    - ra_deg: 44.95762
-      dec_deg: -41.11474
-      label: S372
-    - ra_deg: 18.67446
-      dec_deg: -55.31596
-      label: S373
-    - ra_deg: 20.86753
-      dec_deg: -52.2733
-      label: S374
-    - ra_deg: 57.31221
-      dec_deg: -36.63349
-      label: S375
-    - ra_deg: 72.99117
-      dec_deg: -35.0271
-      label: S376
-    - ra_deg: 82.80091
-      dec_deg: -36.04328
-      label: S377
-    - ra_deg: 16.13733
-      dec_deg: -58.35899
-      label: S378
-    - ra_deg: 78.80415
-      dec_deg: -34.01488
-      label: S379
-    - ra_deg: 57.27731
-      dec_deg: -39.0851
-      label: S380
-    - ra_deg: 52.09028
-      dec_deg: -35.48438
-      label: S381
-    - ra_deg: 90.69276
-      dec_deg: -36.04343
-      label: S382
-    - ra_deg: 68.51129
-      dec_deg: -37.75328
-      label: S383
-    - ra_deg: 44.95266
-      dec_deg: -39.08576
-      label: S384
-    - ra_deg: 12.68093
-      dec_deg: -60.77489
-      label: S385
-    - ra_deg: 53.1701
-      dec_deg: -39.08635
-      label: S386
-    - ra_deg: 38.30321
-      dec_deg: -44.15768
-      label: S387
-    - ra_deg: 21.70369
-      dec_deg: -56.32994
-      label: S388
-    - ra_deg: 22.88777
-      dec_deg: -50.6296
-      label: S389
-    - ra_deg: 59.12427
-      dec_deg: -38.07048
-      label: S390
-    - ra_deg: 34.47182
-      dec_deg: -50.6317
-      label: S391
-    - ra_deg: 61.03409
-      dec_deg: -34.40189
-      label: S392
-    - ra_deg: 21.26218
-      dec_deg: -54.3007
-      label: S393
-    - ra_deg: 88.56905
-      dec_deg: -35.02901
-      label: S394
-    - ra_deg: 12.69178
-      dec_deg: -58.7468
-      label: S395
-    - ra_deg: 88.29061
-      dec_deg: -33.0006
-      label: S396
-    - ra_deg: 76.88294
-      dec_deg: -35.02913
-      label: S397
-    - ra_deg: 70.97145
-      dec_deg: -36.04133
-      label: S398
-    - ra_deg: 60.90891
-      dec_deg: -37.05616
-      label: S399
-    - ra_deg: 96.17491
-      dec_deg: -61.26869
-      label: S400
-    - ra_deg: 358.33597
-      dec_deg: -64.93507
-      label: S401
-    - ra_deg: 84.48318
-      dec_deg: -33.00058
-      label: S402
-    - ra_deg: 9.70873
-      dec_deg: -62.41806
-      label: S403
-    - ra_deg: 27.10162
-      dec_deg: -47.20128
-      label: S404
-    - ra_deg: 30.01937
-      dec_deg: -48.60345
-      label: S405
-    - ra_deg: 15.56795
-      dec_deg: -55.70506
-      label: S406
-    - ra_deg: 90.35251
-      dec_deg: -34.01243
-      label: S407
-    - ra_deg: 25.50577
-      dec_deg: -50.24292
-      label: S408
-    - ra_deg: 78.75893
-      dec_deg: -31.98616
-      label: S409
-    - ra_deg: 358.46286
-      dec_deg: -62.80325
-      label: S410
-    - ra_deg: 65.26078
-      dec_deg: -36.1435
-      label: S411
-    - ra_deg: 82.5196
-      dec_deg: -31.98551
-      label: S412
-    - ra_deg: 9.48232
-      dec_deg: -64.44686
-      label: S413
-    - ra_deg: 82.65271
-      dec_deg: -34.01513
-      label: S414
-    - ra_deg: 32.20073
-      dec_deg: -49.61696
-      label: S415
-    - ra_deg: 74.95768
-      dec_deg: -34.01444
-      label: S416
-    - ra_deg: 86.2772
-      dec_deg: -31.98534
-      label: S417
-    - ra_deg: 71.11188
-      dec_deg: -34.01337
-      label: S418
-    - ra_deg: 46.97559
-      dec_deg: -38.0707
-      label: S419
-    - ra_deg: 6.04447
-      dec_deg: -63.43179
-      label: S420
+    - {ra_deg: 237.368280, dec_deg: 30.298720, label: D001}
+    - {ra_deg: 257.509830, dec_deg: 31.686440, label: D002}
+    - {ra_deg: 249.744920, dec_deg: 32.883440, label: D003}
+    - {ra_deg: 243.971060, dec_deg: 33.125100, label: D004}
+    - {ra_deg: 264.916300, dec_deg: 31.907180, label: D005}
+    - {ra_deg: 263.147450, dec_deg: 31.041880, label: D006}
+    - {ra_deg: 266.822300, dec_deg: 31.111670, label: D007}
+    - {ra_deg: 261.828650, dec_deg: 26.809370, label: D008}
+    - {ra_deg: 261.368370, dec_deg: 28.499970, label: D009}
+    - {ra_deg: 251.805930, dec_deg: 32.206000, label: D010}
+    - {ra_deg: 246.064930, dec_deg: 32.530520, label: D011}
+    - {ra_deg: 255.571610, dec_deg: 30.789560, label: D012}
+    - {ra_deg: 231.188810, dec_deg: 31.402290, label: D013}
+    - {ra_deg: 260.911060, dec_deg: 30.179860, label: D014}
+    - {ra_deg: 234.666950, dec_deg: 32.316290, label: D015}
+    - {ra_deg: 263.483860, dec_deg: 27.693620, label: D016}
+    - {ra_deg: 232.569760, dec_deg: 32.682580, label: D017}
+    - {ra_deg: 238.548430, dec_deg: 27.115580, label: D018}
+    - {ra_deg: 238.223370, dec_deg: 33.072500, label: D019}
+    - {ra_deg: 255.207010, dec_deg: 24.882130, label: D020}
+    - {ra_deg: 242.972500, dec_deg: 30.446990, label: D021}
+    - {ra_deg: 256.162450, dec_deg: 29.126620, label: D022}
+    - {ra_deg: 240.550520, dec_deg: 26.664090, label: D023}
+    - {ra_deg: 262.464970, dec_deg: 32.708550, label: D024}
+    - {ra_deg: 255.000390, dec_deg: 32.456260, label: D025}
+    - {ra_deg: 242.147750, dec_deg: 32.089780, label: D026}
+    - {ra_deg: 229.130790, dec_deg: 31.692080, label: D027}
+    - {ra_deg: 242.537690, dec_deg: 26.177670, label: D028}
+    - {ra_deg: 249.901730, dec_deg: 25.385630, label: D029}
+    - {ra_deg: 249.209720, dec_deg: 27.038900, label: D030}
+    - {ra_deg: 254.615950, dec_deg: 26.564190, label: D031}
+    - {ra_deg: 246.009870, dec_deg: 26.658270, label: D032}
+    - {ra_deg: 239.424770, dec_deg: 29.853810, label: D033}
+    - {ra_deg: 259.709260, dec_deg: 27.609270, label: D034}
+    - {ra_deg: 252.599600, dec_deg: 28.926850, label: D035}
+    - {ra_deg: 248.599820, dec_deg: 30.280830, label: D036}
+    - {ra_deg: 263.796810, dec_deg: 24.296340, label: D037}
+    - {ra_deg: 265.302950, dec_deg: 26.886570, label: D038}
+    - {ra_deg: 252.808640, dec_deg: 25.666080, label: D039}
+    - {ra_deg: 245.246800, dec_deg: 28.292100, label: D040}
+    - {ra_deg: 250.612000, dec_deg: 29.620350, label: D041}
+    - {ra_deg: 222.979950, dec_deg: 32.360790, label: D042}
+    - {ra_deg: 235.937170, dec_deg: 29.110570, label: D043}
+    - {ra_deg: 233.900970, dec_deg: 29.477050, label: D044}
+    - {ra_deg: 261.498440, dec_deg: 25.083600, label: D045}
+    - {ra_deg: 227.075200, dec_deg: 31.946540, label: D046}
+    - {ra_deg: 258.613840, dec_deg: 25.020720, label: D047}
+    - {ra_deg: 257.836430, dec_deg: 26.729720, label: D048}
+    - {ra_deg: 228.396710, dec_deg: 33.299880, label: D049}
+    - {ra_deg: 253.406340, dec_deg: 23.974920, label: D050}
+    - {ra_deg: 225.017960, dec_deg: 32.173320, label: D051}
+    - {ra_deg: 230.481780, dec_deg: 33.010930, label: D052}
+    - {ra_deg: 214.500000, dec_deg: 53.500000, label: N000}
+    - {ra_deg: 214.294690, dec_deg: 56.997230, label: N001}
+    - {ra_deg: 231.708110, dec_deg: 48.205230, label: N002}
+    - {ra_deg: 223.039980, dec_deg: 50.747760, label: N003}
+    - {ra_deg: 228.788270, dec_deg: 49.377800, label: N004}
+    - {ra_deg: 240.449860, dec_deg: 47.423570, label: N005}
+    - {ra_deg: 238.156440, dec_deg: 57.998400, label: N006}
+    - {ra_deg: 221.965930, dec_deg: 54.998080, label: N007}
+    - {ra_deg: 234.221540, dec_deg: 46.054860, label: N008}
+    - {ra_deg: 225.944350, dec_deg: 62.997030, label: N009}
+    - {ra_deg: 228.983860, dec_deg: 54.999430, label: N010}
+    - {ra_deg: 204.816830, dec_deg: 60.998160, label: N011}
+    - {ra_deg: 217.126560, dec_deg: 62.998170, label: N012}
+    - {ra_deg: 235.579550, dec_deg: 59.153820, label: N013}
+    - {ra_deg: 246.368140, dec_deg: 41.755380, label: N014}
+    - {ra_deg: 230.898850, dec_deg: 56.997750, label: N015}
+    - {ra_deg: 227.211160, dec_deg: 56.998400, label: N016}
+    - {ra_deg: 221.652860, dec_deg: 64.747870, label: N017}
+    - {ra_deg: 256.305840, dec_deg: 39.997690, label: N018}
+    - {ra_deg: 235.607520, dec_deg: 48.791600, label: N019}
+    - {ra_deg: 243.114270, dec_deg: 46.998220, label: N020}
+    - {ra_deg: 238.679440, dec_deg: 43.905160, label: N021}
+    - {ra_deg: 254.275710, dec_deg: 41.247660, label: N022}
+    - {ra_deg: 258.500930, dec_deg: 59.748760, label: N023}
+    - {ra_deg: 218.447850, dec_deg: 57.246950, label: N024}
+    - {ra_deg: 210.190300, dec_deg: 58.957050, label: N025}
+    - {ra_deg: 250.672700, dec_deg: 41.999820, label: N026}
+    - {ra_deg: 270.364760, dec_deg: 57.998030, label: N027}
+    - {ra_deg: 211.638770, dec_deg: 61.694080, label: N028}
+    - {ra_deg: 259.638420, dec_deg: 41.249000, label: N029}
+    - {ra_deg: 254.120920, dec_deg: 47.814020, label: N030}
+    - {ra_deg: 252.644710, dec_deg: 39.995560, label: N031}
+    - {ra_deg: 249.037720, dec_deg: 49.377030, label: N032}
+    - {ra_deg: 250.467500, dec_deg: 57.003100, label: N033}
+    - {ra_deg: 198.642540, dec_deg: 63.844290, label: N034}
+    - {ra_deg: 259.608700, dec_deg: 45.999840, label: N035}
+    - {ra_deg: 226.552070, dec_deg: 64.820870, label: N036}
+    - {ra_deg: 258.651520, dec_deg: 38.999310, label: N037}
+    - {ra_deg: 248.582240, dec_deg: 61.890330, label: N038}
+    - {ra_deg: 262.920380, dec_deg: 41.998540, label: N039}
+    - {ra_deg: 235.323010, dec_deg: 52.896970, label: N040}
+    - {ra_deg: 235.739920, dec_deg: 65.017120, label: N041}
+    - {ra_deg: 235.078110, dec_deg: 56.807310, label: N042}
+    - {ra_deg: 251.004240, dec_deg: 48.000520, label: N043}
+    - {ra_deg: 241.255580, dec_deg: 54.997160, label: N044}
+    - {ra_deg: 234.766640, dec_deg: 62.999560, label: N045}
+    - {ra_deg: 253.145580, dec_deg: 58.998310, label: N046}
+    - {ra_deg: 244.369130, dec_deg: 48.998120, label: N047}
+    - {ra_deg: 226.242950, dec_deg: 50.747550, label: N048}
+    - {ra_deg: 261.125930, dec_deg: 39.408970, label: N049}
+    - {ra_deg: 239.205000, dec_deg: 63.257350, label: N050}
+    - {ra_deg: 256.563510, dec_deg: 42.928120, label: N051}
+    - {ra_deg: 239.362470, dec_deg: 52.748780, label: N052}
+    - {ra_deg: 243.112670, dec_deg: 59.348040, label: N053}
+    - {ra_deg: 231.438260, dec_deg: 50.551240, label: N054}
+    - {ra_deg: 217.518260, dec_deg: 64.999750, label: N055}
+    - {ra_deg: 228.556120, dec_deg: 51.747670, label: N056}
+    - {ra_deg: 266.158110, dec_deg: 42.536620, label: N057}
+    - {ra_deg: 240.631450, dec_deg: 49.998120, label: N058}
+    - {ra_deg: 244.092980, dec_deg: 65.249100, label: N059}
+    - {ra_deg: 243.870180, dec_deg: 41.999260, label: N060}
+    - {ra_deg: 249.773820, dec_deg: 44.882660, label: N061}
+    - {ra_deg: 220.999340, dec_deg: 62.672530, label: N062}
+    - {ra_deg: 264.175530, dec_deg: 45.858690, label: N063}
+    - {ra_deg: 257.524380, dec_deg: 64.251920, label: N064}
+    - {ra_deg: 250.399490, dec_deg: 39.995590, label: N065}
+    - {ra_deg: 231.932180, dec_deg: 59.346390, label: N066}
+    - {ra_deg: 253.210060, dec_deg: 43.998400, label: N067}
+    - {ra_deg: 251.846550, dec_deg: 45.858850, label: N068}
+    - {ra_deg: 256.575880, dec_deg: 61.304490, label: N069}
+    - {ra_deg: 236.959570, dec_deg: 47.031780, label: N070}
+    - {ra_deg: 265.802890, dec_deg: 54.997880, label: N071}
+    - {ra_deg: 258.572660, dec_deg: 56.998720, label: N072}
+    - {ra_deg: 245.396840, dec_deg: 45.248260, label: N073}
+    - {ra_deg: 237.494000, dec_deg: 49.998100, label: N074}
+    - {ra_deg: 269.350250, dec_deg: 49.249170, label: N075}
+    - {ra_deg: 219.401520, dec_deg: 60.249030, label: N076}
+    - {ra_deg: 221.676930, dec_deg: 56.999930, label: N077}
+    - {ra_deg: 247.555790, dec_deg: 46.999420, label: N078}
+    - {ra_deg: 224.262690, dec_deg: 52.701400, label: N079}
+    - {ra_deg: 251.871730, dec_deg: 51.999710, label: N080}
+    - {ra_deg: 204.587310, dec_deg: 64.039460, label: N081}
+    - {ra_deg: 225.916950, dec_deg: 48.999040, label: N082}
+    - {ra_deg: 243.938580, dec_deg: 62.280600, label: N083}
+    - {ra_deg: 261.127500, dec_deg: 61.248260, label: N084}
+    - {ra_deg: 213.692950, dec_deg: 58.747910, label: N085}
+    - {ra_deg: 229.748630, dec_deg: 62.086820, label: N086}
+    - {ra_deg: 246.439550, dec_deg: 55.440160, label: N087}
+    - {ra_deg: 252.447870, dec_deg: 62.000900, label: N088}
+    - {ra_deg: 256.778070, dec_deg: 45.858410, label: N089}
+    - {ra_deg: 258.833230, dec_deg: 44.000510, label: N090}
+    - {ra_deg: 239.330390, dec_deg: 61.108740, label: N091}
+    - {ra_deg: 231.694110, dec_deg: 65.017260, label: N092}
+    - {ra_deg: 264.683450, dec_deg: 57.998530, label: N093}
+    - {ra_deg: 263.814920, dec_deg: 47.618760, label: N094}
+    - {ra_deg: 218.208170, dec_deg: 53.997740, label: N095}
+    - {ra_deg: 201.573720, dec_deg: 65.248640, label: N096}
+    - {ra_deg: 234.084810, dec_deg: 51.138290, label: N097}
+    - {ra_deg: 233.950100, dec_deg: 60.913630, label: N098}
+    - {ra_deg: 244.111610, dec_deg: 51.137720, label: N099}
+    - {ra_deg: 268.364430, dec_deg: 41.998950, label: N100}
+    - {ra_deg: 249.836240, dec_deg: 58.761380, label: N101}
+    - {ra_deg: 247.258810, dec_deg: 63.647780, label: N102}
+    - {ra_deg: 231.744580, dec_deg: 46.054690, label: N103}
+    - {ra_deg: 247.639420, dec_deg: 52.897060, label: N104}
+    - {ra_deg: 248.200370, dec_deg: 40.386340, label: N105}
+    - {ra_deg: 242.492630, dec_deg: 44.881510, label: N106}
+    - {ra_deg: 248.314580, dec_deg: 43.514090, label: N107}
+    - {ra_deg: 260.237590, dec_deg: 50.551500, label: N108}
+    - {ra_deg: 225.476510, dec_deg: 54.999420, label: N109}
+    - {ra_deg: 245.940490, dec_deg: 43.514040, label: N110}
+    - {ra_deg: 210.607750, dec_deg: 56.998660, label: N111}
+    - {ra_deg: 238.252970, dec_deg: 56.027120, label: N112}
+    - {ra_deg: 266.802570, dec_deg: 60.997160, label: N113}
+    - {ra_deg: 256.389410, dec_deg: 52.701160, label: N114}
+    - {ra_deg: 254.748450, dec_deg: 49.996970, label: N115}
+    - {ra_deg: 233.097740, dec_deg: 54.072400, label: N116}
+    - {ra_deg: 244.797580, dec_deg: 52.897090, label: N117}
+    - {ra_deg: 248.818310, dec_deg: 65.252240, label: N118}
+    - {ra_deg: 227.911380, dec_deg: 58.956980, label: N119}
+    - {ra_deg: 213.684740, dec_deg: 64.040760, label: N120}
+    - {ra_deg: 241.274840, dec_deg: 42.534880, label: N121}
+    - {ra_deg: 263.582660, dec_deg: 38.627580, label: N122}
+    - {ra_deg: 224.913750, dec_deg: 60.006570, label: N123}
+    - {ra_deg: 262.257430, dec_deg: 56.000200, label: N124}
+    - {ra_deg: 254.616070, dec_deg: 55.747860, label: N125}
+    - {ra_deg: 258.209520, dec_deg: 48.999750, label: N126}
+    - {ra_deg: 221.486730, dec_deg: 58.747650, label: N127}
+    - {ra_deg: 269.457580, dec_deg: 51.749160, label: N128}
+    - {ra_deg: 221.377820, dec_deg: 52.998190, label: N129}
+    - {ra_deg: 265.764660, dec_deg: 39.800380, label: N130}
+    - {ra_deg: 215.664440, dec_deg: 61.248840, label: N131}
+    - {ra_deg: 259.750010, dec_deg: 54.264830, label: N132}
+    - {ra_deg: 235.708650, dec_deg: 55.047250, label: N133}
+    - {ra_deg: 213.641130, dec_deg: 55.248550, label: N134}
+    - {ra_deg: 267.965010, dec_deg: 45.745720, label: N135}
+    - {ra_deg: 231.665010, dec_deg: 52.311230, label: N136}
+    - {ra_deg: 269.716690, dec_deg: 43.747940, label: N137}
+    - {ra_deg: 263.041490, dec_deg: 43.999130, label: N138}
+    - {ra_deg: 271.238130, dec_deg: 47.000120, label: N139}
+    - {ra_deg: 246.283450, dec_deg: 57.784470, label: N140}
+    - {ra_deg: 264.163760, dec_deg: 49.999240, label: N141}
+    - {ra_deg: 265.050180, dec_deg: 62.747750, label: N142}
+    - {ra_deg: 271.283490, dec_deg: 53.998270, label: N143}
+    - {ra_deg: 251.463420, dec_deg: 53.874170, label: N144}
+    - {ra_deg: 247.063250, dec_deg: 50.748490, label: N145}
+    - {ra_deg: 261.107800, dec_deg: 52.748920, label: N146}
+    - {ra_deg: 268.152800, dec_deg: 40.190440, label: N147}
+    - {ra_deg: 256.236200, dec_deg: 67.605220, label: N148}
+    - {ra_deg: 266.596470, dec_deg: 51.997710, label: N149}
+    - {ra_deg: 262.176720, dec_deg: 65.408480, label: N150}
+    - {ra_deg: 266.043540, dec_deg: 48.791240, label: N151}
+    - {ra_deg: 228.788290, dec_deg: 47.228110, label: N152}
+    - {ra_deg: 267.532200, dec_deg: 38.248310, label: N153}
+    - {ra_deg: 260.894870, dec_deg: 48.749660, label: N154}
+    - {ra_deg: 269.087630, dec_deg: 66.999190, label: N155}
+    - {ra_deg: 257.069500, dec_deg: 50.998520, label: N156}
+    - {ra_deg: 269.447520, dec_deg: 55.998050, label: N157}
+    - {ra_deg: 271.831210, dec_deg: 50.747500, label: N158}
+    - {ra_deg: 273.332100, dec_deg: 57.002280, label: N159}
+    - {ra_deg: 242.692080, dec_deg: 68.999800, label: N160}
+    - {ra_deg: 200.260740, dec_deg: 66.998050, label: N161}
+    - {ra_deg: 261.053980, dec_deg: 58.566110, label: N301}
+    - {ra_deg: 270.929850, dec_deg: 38.627390, label: N302}
+    - {ra_deg: 243.960520, dec_deg: 56.610240, label: N303}
+    - {ra_deg: 270.526300, dec_deg: 41.168980, label: N304}
+    - {ra_deg: 239.976380, dec_deg: 45.664050, label: N305}
+    - {ra_deg: 271.438170, dec_deg: 45.078390, label: N306}
+    - {ra_deg: 272.056390, dec_deg: 43.312650, label: N307}
+    - {ra_deg: 273.870970, dec_deg: 45.077660, label: N308}
+    - {ra_deg: 210.119860, dec_deg: 65.015900, label: N309}
+    - {ra_deg: 265.941450, dec_deg: 44.490920, label: N310}
+    - {ra_deg: 246.202830, dec_deg: 60.326720, label: N311}
+    - {ra_deg: 252.115920, dec_deg: 49.574140, label: N312}
+    - {ra_deg: 208.293390, dec_deg: 60.520750, label: N313}
+    - {ra_deg: 268.061500, dec_deg: 47.618360, label: N314}
+    - {ra_deg: 272.429900, dec_deg: 61.498360, label: N315}
+    - {ra_deg: 261.196530, dec_deg: 62.999670, label: N316}
+    - {ra_deg: 267.709050, dec_deg: 59.348630, label: N317}
+    - {ra_deg: 239.785760, dec_deg: 65.017180, label: N318}
+    - {ra_deg: 263.669170, dec_deg: 59.934050, label: N319}
+    - {ra_deg: 201.306830, dec_deg: 61.888320, label: N320}
+    - {ra_deg: 266.282570, dec_deg: 65.408150, label: N321}
+    - {ra_deg: 216.628410, dec_deg: 55.634060, label: N322}
+    - {ra_deg: 253.687690, dec_deg: 63.648080, label: N323}
+    - {ra_deg: 273.327040, dec_deg: 41.364560, label: N324}
+    - {ra_deg: 272.842860, dec_deg: 48.596170, label: N325}
+    - {ra_deg: 274.197990, dec_deg: 46.999130, label: N326}
+    - {ra_deg: 239.354420, dec_deg: 70.747190, label: N327}
+    - {ra_deg: 274.949190, dec_deg: 50.356130, label: N328}
+    - {ra_deg: 268.314340, dec_deg: 63.844550, label: N329}
+    - {ra_deg: 275.278910, dec_deg: 55.634220, label: N330}
+    - {ra_deg: 275.439220, dec_deg: 48.596180, label: N331}
+    - {ra_deg: 206.933880, dec_deg: 66.190120, label: N332}
+    - {ra_deg: 213.856810, dec_deg: 65.998070, label: N333}
+    - {ra_deg: 208.868080, dec_deg: 63.250050, label: N334}
+    - {ra_deg: 272.728560, dec_deg: 52.506070, label: N335}
+    - {ra_deg: 217.639070, dec_deg: 52.311070, label: N336}
+    - {ra_deg: 258.026720, dec_deg: 65.999140, label: N337}
+    - {ra_deg: 272.338320, dec_deg: 63.746750, label: N338}
+    - {ra_deg: 267.800980, dec_deg: 53.679320, label: N339}
+    - {ra_deg: 197.581130, dec_deg: 70.295260, label: N340}
+    - {ra_deg: 277.361770, dec_deg: 53.288040, label: N341}
+    - {ra_deg: 278.515180, dec_deg: 60.324930, label: N342}
+    - {ra_deg: 204.928130, dec_deg: 59.249540, label: N343}
+    - {ra_deg: 276.370880, dec_deg: 58.565030, label: N344}
+    - {ra_deg: 254.312950, dec_deg: 45.858460, label: N345}
+    - {ra_deg: 227.980950, dec_deg: 66.775780, label: N346}
+    - {ra_deg: 196.693740, dec_deg: 65.999690, label: N347}
+    - {ra_deg: 262.685120, dec_deg: 54.264950, label: N348}
+    - {ra_deg: 269.166100, dec_deg: 68.716000, label: N349}
+    - {ra_deg: 263.948050, dec_deg: 52.701270, label: N350}
+    - {ra_deg: 272.457980, dec_deg: 59.543260, label: N351}
+    - {ra_deg: 220.340300, dec_deg: 74.985230, label: N352}
+    - {ra_deg: 236.021430, dec_deg: 44.882240, label: N353}
+    - {ra_deg: 272.870280, dec_deg: 39.604610, label: N354}
+    - {ra_deg: 228.729280, dec_deg: 73.997990, label: N355}
+    - {ra_deg: 198.295600, dec_deg: 72.053030, label: N356}
+    - {ra_deg: 249.735580, dec_deg: 70.295640, label: N357}
+    - {ra_deg: 278.435060, dec_deg: 55.999590, label: N358}
+    - {ra_deg: 220.782560, dec_deg: 66.775370, label: N359}
+    - {ra_deg: 184.113660, dec_deg: 75.246390, label: N360}
+    - {ra_deg: 224.683710, dec_deg: 68.248900, label: N361}
+    - {ra_deg: 260.938860, dec_deg: 67.363240, label: N362}
+    - {ra_deg: 237.146840, dec_deg: 68.999630, label: N363}
+    - {ra_deg: 197.466780, dec_deg: 74.246950, label: N364}
+    - {ra_deg: 230.217030, dec_deg: 70.749650, label: N365}
+    - {ra_deg: 209.525390, dec_deg: 70.880850, label: N366}
+    - {ra_deg: 247.786260, dec_deg: 68.535630, label: N367}
+    - {ra_deg: 253.963960, dec_deg: 65.408160, label: N368}
+    - {ra_deg: 273.884850, dec_deg: 69.249290, label: N369}
+    - {ra_deg: 189.169330, dec_deg: 70.294980, label: N370}
+    - {ra_deg: 232.271590, dec_deg: 68.537240, label: N371}
+    - {ra_deg: 237.390000, dec_deg: 73.227230, label: N372}
+    - {ra_deg: 243.939390, dec_deg: 74.250620, label: N373}
+    - {ra_deg: 278.560310, dec_deg: 62.247990, label: N374}
+    - {ra_deg: 196.577750, dec_deg: 68.535200, label: N375}
+    - {ra_deg: 220.077140, dec_deg: 51.333640, label: N376}
+    - {ra_deg: 255.204230, dec_deg: 72.747540, label: N377}
+    - {ra_deg: 258.147330, dec_deg: 70.295010, label: N378}
+    - {ra_deg: 207.711910, dec_deg: 57.784420, label: N379}
+    - {ra_deg: 214.245930, dec_deg: 74.399430, label: N380}
+    - {ra_deg: 187.291760, dec_deg: 72.055190, label: N381}
+    - {ra_deg: 221.642610, dec_deg: 70.880760, label: N382}
+    - {ra_deg: 218.302860, dec_deg: 68.535410, label: N383}
+    - {ra_deg: 244.225670, dec_deg: 72.054590, label: N384}
+    - {ra_deg: 258.108560, dec_deg: 74.747240, label: N385}
+    - {ra_deg: 175.077850, dec_deg: 75.748490, label: N386}
+    - {ra_deg: 260.754500, dec_deg: 72.053870, label: N387}
+    - {ra_deg: 254.555940, dec_deg: 38.822050, label: N388}
+    - {ra_deg: 204.951910, dec_deg: 73.812300, label: N389}
+    - {ra_deg: 279.361600, dec_deg: 57.749050, label: N390}
+    - {ra_deg: 221.725130, dec_deg: 73.226420, label: N391}
+    - {ra_deg: 190.370620, dec_deg: 68.534930, label: N392}
+    - {ra_deg: 277.026020, dec_deg: 51.528970, label: N393}
+    - {ra_deg: 202.548220, dec_deg: 75.572830, label: N394}
+    - {ra_deg: 232.760870, dec_deg: 66.749750, label: N395}
+    - {ra_deg: 262.519980, dec_deg: 69.122060, label: N396}
+    - {ra_deg: 216.088250, dec_deg: 70.295240, label: N397}
+    - {ra_deg: 204.311310, dec_deg: 70.295070, label: N398}
+    - {ra_deg: 179.258090, dec_deg: 73.308800, label: N399}
+    - {ra_deg: 205.430840, dec_deg: 67.949270, label: N400}
+    - {ra_deg: 281.795390, dec_deg: 61.248470, label: N401}
+    - {ra_deg: 233.433170, dec_deg: 75.248300, label: N402}
+    - {ra_deg: 212.194650, dec_deg: 68.996600, label: N403}
+    - {ra_deg: 243.596170, dec_deg: 66.998720, label: N404}
+    - {ra_deg: 192.612130, dec_deg: 66.998340, label: N405}
+    - {ra_deg: 72.000000, dec_deg: -49.000000, label: S000}
+    - {ra_deg: 55.663000, dec_deg: -53.284180, label: S001}
+    - {ra_deg: 66.909130, dec_deg: -59.759630, label: S002}
+    - {ra_deg: 73.303280, dec_deg: -44.991460, label: S003}
+    - {ra_deg: 73.884700, dec_deg: -53.226390, label: S004}
+    - {ra_deg: 76.578690, dec_deg: -58.745890, label: S005}
+    - {ra_deg: 65.212510, dec_deg: -51.722310, label: S007}
+    - {ra_deg: 71.918980, dec_deg: -46.575010, label: S008}
+    - {ra_deg: 64.956710, dec_deg: -49.809970, label: S009}
+    - {ra_deg: 74.207460, dec_deg: -47.588150, label: S010}
+    - {ra_deg: 53.201290, dec_deg: -54.300700, label: S011}
+    - {ra_deg: 71.906720, dec_deg: -54.889550, label: S012}
+    - {ra_deg: 83.838710, dec_deg: -58.954280, label: S013}
+    - {ra_deg: 78.693840, dec_deg: -39.470840, label: S014}
+    - {ra_deg: 75.432630, dec_deg: -55.860170, label: S015}
+    - {ra_deg: 68.788040, dec_deg: -51.646140, label: S016}
+    - {ra_deg: 76.591700, dec_deg: -52.658930, label: S017}
+    - {ra_deg: 73.752710, dec_deg: -57.648580, label: S018}
+    - {ra_deg: 69.126250, dec_deg: -49.615800, label: S019}
+    - {ra_deg: 43.872600, dec_deg: -54.172900, label: S020}
+    - {ra_deg: 68.908550, dec_deg: -55.898170, label: S021}
+    - {ra_deg: 64.647310, dec_deg: -47.588140, label: S022}
+    - {ra_deg: 61.327830, dec_deg: -50.631790, label: S023}
+    - {ra_deg: 67.528330, dec_deg: -57.875430, label: S025}
+    - {ra_deg: 68.403650, dec_deg: -53.672870, label: S026}
+    - {ra_deg: 61.415190, dec_deg: -57.731780, label: S027}
+    - {ra_deg: 67.965980, dec_deg: -46.290030, label: S028}
+    - {ra_deg: 64.184430, dec_deg: -56.154350, label: S029}
+    - {ra_deg: 59.396970, dec_deg: -61.785200, label: S030}
+    - {ra_deg: 55.341080, dec_deg: -59.960300, label: S031}
+    - {ra_deg: 36.463370, dec_deg: -53.673280, label: S032}
+    - {ra_deg: 81.184620, dec_deg: -57.732440, label: S033}
+    - {ra_deg: 42.037700, dec_deg: -51.643150, label: S034}
+    - {ra_deg: 29.469340, dec_deg: -57.730140, label: S035}
+    - {ra_deg: 70.330310, dec_deg: -58.746540, label: S036}
+    - {ra_deg: 41.767230, dec_deg: -55.702160, label: S037}
+    - {ra_deg: 73.527240, dec_deg: -51.361500, label: S038}
+    - {ra_deg: 44.648910, dec_deg: -50.629870, label: S039}
+    - {ra_deg: 70.160150, dec_deg: -41.500220, label: S040}
+    - {ra_deg: 76.593180, dec_deg: -50.630220, label: S041}
+    - {ra_deg: 60.717560, dec_deg: -53.204450, label: S042}
+    - {ra_deg: 71.325930, dec_deg: -52.453390, label: S043}
+    - {ra_deg: 59.491950, dec_deg: -46.779340, label: S044}
+    - {ra_deg: 57.661630, dec_deg: -51.646600, label: S045}
+    - {ra_deg: 66.843260, dec_deg: -48.598390, label: S046}
+    - {ra_deg: 59.631460, dec_deg: -56.011170, label: S047}
+    - {ra_deg: 72.239180, dec_deg: -42.514710, label: S048}
+    - {ra_deg: 71.008620, dec_deg: -60.977510, label: S049}
+    - {ra_deg: 64.083950, dec_deg: -58.747540, label: S050}
+    - {ra_deg: 44.626550, dec_deg: -58.746950, label: S051}
+    - {ra_deg: 69.639020, dec_deg: -47.608990, label: S052}
+    - {ra_deg: 61.059920, dec_deg: -43.532020, label: S053}
+    - {ra_deg: 82.563150, dec_deg: -55.314530, label: S054}
+    - {ra_deg: 39.311640, dec_deg: -52.658070, label: S055}
+    - {ra_deg: 70.481860, dec_deg: -44.700740, label: S056}
+    - {ra_deg: 60.084470, dec_deg: -48.806480, label: S057}
+    - {ra_deg: 91.233840, dec_deg: -48.603010, label: S058}
+    - {ra_deg: 67.869800, dec_deg: -42.516330, label: S059}
+    - {ra_deg: 72.378590, dec_deg: -40.485800, label: S060}
+    - {ra_deg: 41.600710, dec_deg: -57.727910, label: S061}
+    - {ra_deg: 56.611530, dec_deg: -47.588260, label: S062}
+    - {ra_deg: 74.610350, dec_deg: -49.336610, label: S063}
+    - {ra_deg: 32.140140, dec_deg: -58.743570, label: S064}
+    - {ra_deg: 49.974250, dec_deg: -52.660480, label: S065}
+    - {ra_deg: 57.915680, dec_deg: -49.821940, label: S066}
+    - {ra_deg: 61.251390, dec_deg: -64.832180, label: S067}
+    - {ra_deg: 48.445810, dec_deg: -55.906800, label: S068}
+    - {ra_deg: 44.637110, dec_deg: -56.716800, label: S069}
+    - {ra_deg: 49.532090, dec_deg: -48.604300, label: S070}
+    - {ra_deg: 39.045440, dec_deg: -54.689190, label: S071}
+    - {ra_deg: 67.565270, dec_deg: -44.543180, label: S072}
+    - {ra_deg: 79.795270, dec_deg: -59.760060, label: S073}
+    - {ra_deg: 89.603920, dec_deg: -51.646820, label: S074}
+    - {ra_deg: 38.737800, dec_deg: -56.717490, label: S075}
+    - {ra_deg: 27.058040, dec_deg: -60.977190, label: S076}
+    - {ra_deg: 47.149950, dec_deg: -49.617890, label: S077}
+    - {ra_deg: 52.209660, dec_deg: -63.432680, label: S078}
+    - {ra_deg: 84.402570, dec_deg: -51.645170, label: S079}
+    - {ra_deg: 78.757060, dec_deg: -41.503860, label: S080}
+    - {ra_deg: 47.242380, dec_deg: -51.643580, label: S081}
+    - {ra_deg: 44.624360, dec_deg: -60.774810, label: S082}
+    - {ra_deg: 38.381770, dec_deg: -58.747680, label: S084}
+    - {ra_deg: 91.748080, dec_deg: -54.689720, label: S085}
+    - {ra_deg: 74.205070, dec_deg: -59.951900, label: S086}
+    - {ra_deg: 88.557800, dec_deg: -47.588330, label: S087}
+    - {ra_deg: 41.405320, dec_deg: -59.761560, label: S088}
+    - {ra_deg: 52.810180, dec_deg: -52.272410, label: S089}
+    - {ra_deg: 41.187110, dec_deg: -61.788920, label: S090}
+    - {ra_deg: 28.051970, dec_deg: -63.005350, label: S091}
+    - {ra_deg: 74.460690, dec_deg: -41.503120, label: S092}
+    - {ra_deg: 76.611450, dec_deg: -40.488510, label: S093}
+    - {ra_deg: 87.357470, dec_deg: -41.502510, label: S094}
+    - {ra_deg: 83.056640, dec_deg: -41.499870, label: S095}
+    - {ra_deg: 49.740070, dec_deg: -50.631190, label: S096}
+    - {ra_deg: 40.929140, dec_deg: -63.817620, label: S097}
+    - {ra_deg: 91.747400, dec_deg: -57.731460, label: S098}
+    - {ra_deg: 76.606230, dec_deg: -42.514460, label: S099}
+    - {ra_deg: 54.832250, dec_deg: -50.630800, label: S100}
+    - {ra_deg: 47.669040, dec_deg: -57.731170, label: S101}
+    - {ra_deg: 60.478400, dec_deg: -59.760580, label: S102}
+    - {ra_deg: 81.003780, dec_deg: -39.086200, label: S103}
+    - {ra_deg: 49.177900, dec_deg: -61.991580, label: S104}
+    - {ra_deg: 56.742290, dec_deg: -54.893340, label: S105}
+    - {ra_deg: 87.246160, dec_deg: -52.661610, label: S106}
+    - {ra_deg: 63.280130, dec_deg: -60.770970, label: S107}
+    - {ra_deg: 88.379570, dec_deg: -56.717410, label: S108}
+    - {ra_deg: 84.726660, dec_deg: -56.786020, label: S109}
+    - {ra_deg: 66.310210, dec_deg: -54.883650, label: S110}
+    - {ra_deg: 58.533310, dec_deg: -45.171080, label: S111}
+    - {ra_deg: 80.973960, dec_deg: -42.514170, label: S112}
+    - {ra_deg: 54.013180, dec_deg: -45.170590, label: S113}
+    - {ra_deg: 84.068040, dec_deg: -49.618260, label: S114}
+    - {ra_deg: 83.774570, dec_deg: -47.589440, label: S115}
+    - {ra_deg: 87.711000, dec_deg: -43.528550, label: S116}
+    - {ra_deg: 56.434320, dec_deg: -56.719170, label: S117}
+    - {ra_deg: 54.921260, dec_deg: -61.788960, label: S118}
+    - {ra_deg: 85.990950, dec_deg: -46.576360, label: S119}
+    - {ra_deg: 85.347550, dec_deg: -42.514760, label: S120}
+    - {ra_deg: 85.109030, dec_deg: -39.085190, label: S121}
+    - {ra_deg: 77.104810, dec_deg: -54.343530, label: S122}
+    - {ra_deg: 53.736320, dec_deg: -57.732090, label: S123}
+    - {ra_deg: 37.507710, dec_deg: -62.801580, label: S124}
+    - {ra_deg: 56.871270, dec_deg: -64.019050, label: S125}
+    - {ra_deg: 65.502800, dec_deg: -43.530110, label: S126}
+    - {ra_deg: 76.603170, dec_deg: -44.544170, label: S127}
+    - {ra_deg: 81.295950, dec_deg: -46.575690, label: S128}
+    - {ra_deg: 65.095010, dec_deg: -45.560720, label: S129}
+    - {ra_deg: 79.195660, dec_deg: -51.644540, label: S130}
+    - {ra_deg: 47.847950, dec_deg: -59.756830, label: S131}
+    - {ra_deg: 83.511170, dec_deg: -45.561200, label: S132}
+    - {ra_deg: 37.979490, dec_deg: -60.774380, label: S133}
+    - {ra_deg: 86.352980, dec_deg: -48.603460, label: S134}
+    - {ra_deg: 63.043540, dec_deg: -44.545670, label: S135}
+    - {ra_deg: 19.781240, dec_deg: -62.802880, label: S136}
+    - {ra_deg: 51.827430, dec_deg: -47.589500, label: S137}
+    - {ra_deg: 85.146810, dec_deg: -54.299670, label: S138}
+    - {ra_deg: 34.972930, dec_deg: -59.760500, label: S139}
+    - {ra_deg: 33.451490, dec_deg: -54.688010, label: S140}
+    - {ra_deg: 78.904930, dec_deg: -45.558080, label: S141}
+    - {ra_deg: 86.773290, dec_deg: -50.633400, label: S142}
+    - {ra_deg: 81.919580, dec_deg: -52.661580, label: S143}
+    - {ra_deg: 81.684760, dec_deg: -50.630860, label: S144}
+    - {ra_deg: 89.053090, dec_deg: -49.612160, label: S145}
+    - {ra_deg: 52.126520, dec_deg: -49.615580, label: S146}
+    - {ra_deg: 68.145170, dec_deg: -40.485910, label: S147}
+    - {ra_deg: 56.076100, dec_deg: -44.155740, label: S148}
+    - {ra_deg: 65.862980, dec_deg: -41.501760, label: S149}
+    - {ra_deg: 22.984860, dec_deg: -61.789890, label: S150}
+    - {ra_deg: 34.764020, dec_deg: -64.022440, label: S151}
+    - {ra_deg: 54.409660, dec_deg: -48.604210, label: S152}
+    - {ra_deg: 50.875860, dec_deg: -58.745230, label: S153}
+    - {ra_deg: 34.325090, dec_deg: -61.790460, label: S154}
+    - {ra_deg: 30.513480, dec_deg: -64.546390, label: S155}
+    - {ra_deg: 83.268610, dec_deg: -43.528930, label: S156}
+    - {ra_deg: 36.026350, dec_deg: -55.702800, label: S157}
+    - {ra_deg: 63.505120, dec_deg: -63.006800, label: S158}
+    - {ra_deg: 32.838590, dec_deg: -56.713770, label: S159}
+    - {ra_deg: 35.536210, dec_deg: -57.729040, label: S160}
+    - {ra_deg: 78.993890, dec_deg: -47.587490, label: S161}
+    - {ra_deg: 79.090280, dec_deg: -49.616370, label: S162}
+    - {ra_deg: 85.645480, dec_deg: -44.544040, label: S163}
+    - {ra_deg: 78.827840, dec_deg: -43.533630, label: S164}
+    - {ra_deg: 48.300240, dec_deg: -63.817840, label: S165}
+    - {ra_deg: 47.372730, dec_deg: -53.674430, label: S166}
+    - {ra_deg: 87.718420, dec_deg: -39.676590, label: S167}
+    - {ra_deg: 74.525200, dec_deg: -39.470610, label: S168}
+    - {ra_deg: 81.124580, dec_deg: -44.544480, label: S169}
+    - {ra_deg: 81.479160, dec_deg: -48.602190, label: S170}
+    - {ra_deg: 16.854200, dec_deg: -64.442080, label: S171}
+    - {ra_deg: 25.605040, dec_deg: -59.371860, label: S172}
+    - {ra_deg: 63.838210, dec_deg: -53.869330, label: S173}
+    - {ra_deg: 88.113720, dec_deg: -45.558840, label: S174}
+    - {ra_deg: 47.050540, dec_deg: -47.588530, label: S175}
+    - {ra_deg: 31.336380, dec_deg: -60.775550, label: S176}
+    - {ra_deg: 62.764280, dec_deg: -48.804210, label: S177}
+    - {ra_deg: 63.503190, dec_deg: -42.517250, label: S178}
+    - {ra_deg: 82.964690, dec_deg: -38.071800, label: S179}
+    - {ra_deg: 23.723830, dec_deg: -63.817990, label: S180}
+    - {ra_deg: 91.866770, dec_deg: -50.632270, label: S181}
+    - {ra_deg: 90.670100, dec_deg: -46.575150, label: S182}
+    - {ra_deg: 92.554780, dec_deg: -52.660220, label: S183}
+    - {ra_deg: 90.169830, dec_deg: -44.546210, label: S184}
+    - {ra_deg: 88.690750, dec_deg: -54.897400, label: S185}
+    - {ra_deg: 92.857680, dec_deg: -60.389030, label: S186}
+    - {ra_deg: 89.712270, dec_deg: -42.516850, label: S187}
+    - {ra_deg: 58.071130, dec_deg: -43.144220, label: S188}
+    - {ra_deg: 44.609390, dec_deg: -64.831040, label: S189}
+    - {ra_deg: 88.286220, dec_deg: -37.513710, label: S190}
+    - {ra_deg: 66.704020, dec_deg: -64.019270, label: S191}
+    - {ra_deg: 94.174560, dec_deg: -55.702870, label: S192}
+    - {ra_deg: 22.461760, dec_deg: -67.393860, label: S193}
+    - {ra_deg: 58.116270, dec_deg: -58.464260, label: S194}
+    - {ra_deg: 51.471290, dec_deg: -56.433880, label: S195}
+    - {ra_deg: 76.615770, dec_deg: -38.456440, label: S196}
+    - {ra_deg: 50.092490, dec_deg: -46.292640, label: S197}
+    - {ra_deg: 30.002750, dec_deg: -84.347280, label: S198}
+    - {ra_deg: 55.146550, dec_deg: -66.401330, label: S199}
+    - {ra_deg: 27.451950, dec_deg: -71.016320, label: S200}
+    - {ra_deg: 349.922780, dec_deg: -80.664140, label: S202}
+    - {ra_deg: 91.485260, dec_deg: -40.100400, label: S301}
+    - {ra_deg: 93.006550, dec_deg: -43.529970, label: S302}
+    - {ra_deg: 93.906640, dec_deg: -48.603390, label: S303}
+    - {ra_deg: 49.183220, dec_deg: -44.545870, label: S304}
+    - {ra_deg: 93.104220, dec_deg: -41.519000, label: S307}
+    - {ra_deg: 42.595900, dec_deg: -48.215190, label: S308}
+    - {ra_deg: 44.973610, dec_deg: -45.171060, label: S309}
+    - {ra_deg: 28.244570, dec_deg: -55.317120, label: S310}
+    - {ra_deg: 42.675220, dec_deg: -46.186350, label: S311}
+    - {ra_deg: 91.072510, dec_deg: -38.071490, label: S312}
+    - {ra_deg: 94.474960, dec_deg: -46.572110, label: S313}
+    - {ra_deg: 40.289790, dec_deg: -47.201240, label: S314}
+    - {ra_deg: 40.104940, dec_deg: -49.227540, label: S315}
+    - {ra_deg: 59.690510, dec_deg: -40.489400, label: S316}
+    - {ra_deg: 78.641150, dec_deg: -37.445240, label: S317}
+    - {ra_deg: 37.344600, dec_deg: -48.911520, label: S318}
+    - {ra_deg: 96.723470, dec_deg: -56.716150, label: S319}
+    - {ra_deg: 51.631980, dec_deg: -44.157830, label: S320}
+    - {ra_deg: 40.450260, dec_deg: -45.172500, label: S321}
+    - {ra_deg: 62.534490, dec_deg: -46.573650, label: S322}
+    - {ra_deg: 44.619540, dec_deg: -62.799660, label: S323}
+    - {ra_deg: 26.074660, dec_deg: -52.272090, label: S324}
+    - {ra_deg: 97.342190, dec_deg: -54.688400, label: S325}
+    - {ra_deg: 80.883490, dec_deg: -37.057760, label: S326}
+    - {ra_deg: 29.384050, dec_deg: -50.630910, label: S327}
+    - {ra_deg: 63.915170, dec_deg: -40.488080, label: S328}
+    - {ra_deg: 84.880160, dec_deg: -37.057650, label: S329}
+    - {ra_deg: 47.594090, dec_deg: -43.247570, label: S330}
+    - {ra_deg: 96.431100, dec_deg: -50.242110, label: S331}
+    - {ra_deg: 44.963130, dec_deg: -43.143960, label: S333}
+    - {ra_deg: 33.996180, dec_deg: -52.660340, label: S334}
+    - {ra_deg: 53.700820, dec_deg: -43.145840, label: S335}
+    - {ra_deg: 13.160300, dec_deg: -63.429590, label: S336}
+    - {ra_deg: 42.745340, dec_deg: -44.158560, label: S337}
+    - {ra_deg: 54.793130, dec_deg: -36.038540, label: S338}
+    - {ra_deg: 55.709270, dec_deg: -42.128080, label: S339}
+    - {ra_deg: 16.115230, dec_deg: -61.789010, label: S340}
+    - {ra_deg: 36.844600, dec_deg: -51.646110, label: S341}
+    - {ra_deg: 38.070240, dec_deg: -46.186880, label: S342}
+    - {ra_deg: 24.267800, dec_deg: -55.317180, label: S343}
+    - {ra_deg: 70.424200, dec_deg: -38.769030, label: S344}
+    - {ra_deg: 55.076350, dec_deg: -38.070940, label: S345}
+    - {ra_deg: 22.208300, dec_deg: -58.357710, label: S346}
+    - {ra_deg: 42.810440, dec_deg: -42.128440, label: S347}
+    - {ra_deg: 61.567730, dec_deg: -41.503280, label: S348}
+    - {ra_deg: 49.187080, dec_deg: -41.116150, label: S349}
+    - {ra_deg: 55.375570, dec_deg: -40.100520, label: S350}
+    - {ra_deg: 74.916520, dec_deg: -36.041430, label: S351}
+    - {ra_deg: 51.407380, dec_deg: -42.129690, label: S352}
+    - {ra_deg: 31.638700, dec_deg: -51.645800, label: S353}
+    - {ra_deg: 86.746080, dec_deg: -36.043260, label: S354}
+    - {ra_deg: 40.594720, dec_deg: -43.144310, label: S355}
+    - {ra_deg: 19.356550, dec_deg: -59.374180, label: S356}
+    - {ra_deg: 51.025010, dec_deg: -38.071870, label: S357}
+    - {ra_deg: 31.006200, dec_deg: -53.673680, label: S358}
+    - {ra_deg: 49.059010, dec_deg: -39.085890, label: S359}
+    - {ra_deg: 47.038830, dec_deg: -40.099480, label: S360}
+    - {ra_deg: 62.025520, dec_deg: -39.475350, label: S361}
+    - {ra_deg: 53.422410, dec_deg: -41.114750, label: S362}
+    - {ra_deg: 51.207220, dec_deg: -40.099410, label: S363}
+    - {ra_deg: 18.393420, dec_deg: -53.287880, label: S364}
+    - {ra_deg: 23.721660, dec_deg: -53.287640, label: S365}
+    - {ra_deg: 76.603090, dec_deg: -46.574590, label: S366}
+    - {ra_deg: 52.940700, dec_deg: -37.056510, label: S367}
+    - {ra_deg: 72.896740, dec_deg: -37.054990, label: S368}
+    - {ra_deg: 66.191720, dec_deg: -39.473860, label: S369}
+    - {ra_deg: 18.993320, dec_deg: -57.342780, label: S370}
+    - {ra_deg: 35.600170, dec_deg: -47.202080, label: S371}
+    - {ra_deg: 44.957620, dec_deg: -41.114740, label: S372}
+    - {ra_deg: 18.674460, dec_deg: -55.315960, label: S373}
+    - {ra_deg: 20.867530, dec_deg: -52.273300, label: S374}
+    - {ra_deg: 57.312210, dec_deg: -36.633490, label: S375}
+    - {ra_deg: 72.991170, dec_deg: -35.027100, label: S376}
+    - {ra_deg: 82.800910, dec_deg: -36.043280, label: S377}
+    - {ra_deg: 16.137330, dec_deg: -58.358990, label: S378}
+    - {ra_deg: 78.804150, dec_deg: -34.014880, label: S379}
+    - {ra_deg: 57.277310, dec_deg: -39.085100, label: S380}
+    - {ra_deg: 52.090280, dec_deg: -35.484380, label: S381}
+    - {ra_deg: 90.692760, dec_deg: -36.043430, label: S382}
+    - {ra_deg: 68.511290, dec_deg: -37.753280, label: S383}
+    - {ra_deg: 44.952660, dec_deg: -39.085760, label: S384}
+    - {ra_deg: 12.680930, dec_deg: -60.774890, label: S385}
+    - {ra_deg: 53.170100, dec_deg: -39.086350, label: S386}
+    - {ra_deg: 38.303210, dec_deg: -44.157680, label: S387}
+    - {ra_deg: 21.703690, dec_deg: -56.329940, label: S388}
+    - {ra_deg: 22.887770, dec_deg: -50.629600, label: S389}
+    - {ra_deg: 59.124270, dec_deg: -38.070480, label: S390}
+    - {ra_deg: 34.471820, dec_deg: -50.631700, label: S391}
+    - {ra_deg: 61.034090, dec_deg: -34.401890, label: S392}
+    - {ra_deg: 21.262180, dec_deg: -54.300700, label: S393}
+    - {ra_deg: 88.569050, dec_deg: -35.029010, label: S394}
+    - {ra_deg: 12.691780, dec_deg: -58.746800, label: S395}
+    - {ra_deg: 88.290610, dec_deg: -33.000600, label: S396}
+    - {ra_deg: 76.882940, dec_deg: -35.029130, label: S397}
+    - {ra_deg: 70.971450, dec_deg: -36.041330, label: S398}
+    - {ra_deg: 60.908910, dec_deg: -37.056160, label: S399}
+    - {ra_deg: 96.174910, dec_deg: -61.268690, label: S400}
+    - {ra_deg: 358.335970, dec_deg: -64.935070, label: S401}
+    - {ra_deg: 84.483180, dec_deg: -33.000580, label: S402}
+    - {ra_deg: 9.708730, dec_deg: -62.418060, label: S403}
+    - {ra_deg: 27.101620, dec_deg: -47.201280, label: S404}
+    - {ra_deg: 30.019370, dec_deg: -48.603450, label: S405}
+    - {ra_deg: 15.567950, dec_deg: -55.705060, label: S406}
+    - {ra_deg: 90.352510, dec_deg: -34.012430, label: S407}
+    - {ra_deg: 25.505770, dec_deg: -50.242920, label: S408}
+    - {ra_deg: 78.758930, dec_deg: -31.986160, label: S409}
+    - {ra_deg: 358.462860, dec_deg: -62.803250, label: S410}
+    - {ra_deg: 65.260780, dec_deg: -36.143500, label: S411}
+    - {ra_deg: 82.519600, dec_deg: -31.985510, label: S412}
+    - {ra_deg: 9.482320, dec_deg: -64.446860, label: S413}
+    - {ra_deg: 82.652710, dec_deg: -34.015130, label: S414}
+    - {ra_deg: 32.200730, dec_deg: -49.616960, label: S415}
+    - {ra_deg: 74.957680, dec_deg: -34.014440, label: S416}
+    - {ra_deg: 86.277200, dec_deg: -31.985340, label: S417}
+    - {ra_deg: 71.111880, dec_deg: -34.013370, label: S418}
+    - {ra_deg: 46.975590, dec_deg: -38.070700, label: S419}
+    - {ra_deg: 6.044470, dec_deg: -63.431790, label: S420}
+    - {ra_deg: 270.498220, dec_deg: 32.813644, label: D502}
+    - {ra_deg: 248.135558, dec_deg: 31.904934, label: D503}
+    - {ra_deg: 259.218556, dec_deg: 30.936340, label: D504}
+    - {ra_deg: 271.864841, dec_deg: 31.973601, label: D505}
+    - {ra_deg: 260.697348, dec_deg: 31.837166, label: D506}
+    - {ra_deg: 252.209171, dec_deg: 30.566922, label: D508}
+    - {ra_deg: 253.566889, dec_deg: 31.512951, label: D509}
+    - {ra_deg: 267.000227, dec_deg: 27.759120, label: D510}
+    - {ra_deg: 268.687885, dec_deg: 30.305510, label: D513}
+    - {ra_deg: 246.560497, dec_deg: 30.902163, label: D514}
+    - {ra_deg: 250.186041, dec_deg: 31.250348, label: D515}
+    - {ra_deg: 263.318547, dec_deg: 29.368918, label: D516}
+    - {ra_deg: 241.469015, dec_deg: 29.365589, label: D517}
+    - {ra_deg: 240.325055, dec_deg: 32.588089, label: D518}
+    - {ra_deg: 265.420993, dec_deg: 25.176968, label: D520}
+    - {ra_deg: 267.079617, dec_deg: 26.057970, label: D521}
+    - {ra_deg: 250.308847, dec_deg: 23.735370, label: D522}
+    - {ra_deg: 257.819807, dec_deg: 28.382942, label: D523}
+    - {ra_deg: 252.533370, dec_deg: 21.358367, label: D524}
+    - {ra_deg: 244.516150, dec_deg: 25.626906, label: D525}
+    - {ra_deg: 251.021532, dec_deg: 27.977173, label: D526}
+    - {ra_deg: 254.201055, dec_deg: 29.857984, label: D527}
+    - {ra_deg: 254.012231, dec_deg: 22.284947, label: D528}
+    - {ra_deg: 241.088524, dec_deg: 25.080082, label: D529}
+    - {ra_deg: 247.693131, dec_deg: 26.056381, label: D530}
+    - {ra_deg: 251.642608, dec_deg: 23.070983, label: D531}
+    - {ra_deg: 243.502286, dec_deg: 28.838872, label: D532}
+    - {ra_deg: 239.995627, dec_deg: 28.254555, label: D533}
+    - {ra_deg: 251.162853, dec_deg: 26.363597, label: D534}
+    - {ra_deg: 252.701887, dec_deg: 27.296496, label: D535}
+    - {ra_deg: 247.043702, dec_deg: 29.286779, label: D536}
+    - {ra_deg: 243.552167, dec_deg: 22.985604, label: D537}
+    - {ra_deg: 248.128399, dec_deg: 24.431439, label: D539}
+    - {ra_deg: 262.362134, dec_deg: 21.686893, label: D540}
+    - {ra_deg: 239.108079, dec_deg: 25.532047, label: D541}
+    - {ra_deg: 262.195150, dec_deg: 23.408079, label: D542}
+    - {ra_deg: 245.476554, dec_deg: 22.417628, label: D544}
+    - {ra_deg: 246.472554, dec_deg: 25.041763, label: D545}
+    - {ra_deg: 218.908422, dec_deg: 32.614801, label: D546}
+    - {ra_deg: 236.548733, dec_deg: 27.524873, label: D547}
+    - {ra_deg: 245.004329, dec_deg: 24.025508, label: D548}
+    - {ra_deg: 231.863146, dec_deg: 29.800535, label: D549}
+    - {ra_deg: 245.934123, dec_deg: 20.803977, label: D552}
+    - {ra_deg: 237.967658, dec_deg: 28.704228, label: D553}
+    - {ra_deg: 243.760185, dec_deg: 21.409305, label: D554}
+    - {ra_deg: 261.452849, dec_deg: 37.650345, label: N502}
+    - {ra_deg: 216.835634, dec_deg: 58.957013, label: N503}
+    - {ra_deg: 250.818683, dec_deg: 60.327296, label: N504}
+    - {ra_deg: 275.899384, dec_deg: 43.317594, label: N505}
+    - {ra_deg: 284.571499, dec_deg: 59.748749, label: N506}
+    - {ra_deg: 249.714238, dec_deg: 55.243122, label: N507}
+    - {ra_deg: 278.196802, dec_deg: 46.251061, label: N508}
+    - {ra_deg: 273.174873, dec_deg: 37.844579, label: N509}
+    - {ra_deg: 237.435056, dec_deg: 51.529162, label: N510}
+    - {ra_deg: 239.088580, dec_deg: 48.792491, label: N511}
+    - {ra_deg: 269.363911, dec_deg: 37.261199, label: N512}
+    - {ra_deg: 257.273771, dec_deg: 41.363322, label: N513}
+    - {ra_deg: 277.094145, dec_deg: 44.688347, label: N514}
+    - {ra_deg: 224.978310, dec_deg: 58.173735, label: N515}
+    - {ra_deg: 275.311535, dec_deg: 40.386304, label: N516}
+    - {ra_deg: 267.261330, dec_deg: 57.002344, label: N517}
+    - {ra_deg: 260.653133, dec_deg: 43.000670, label: N518}
+    - {ra_deg: 265.035758, dec_deg: 37.258741, label: N521}
+    - {ra_deg: 246.882448, dec_deg: 48.596136, label: N522}
+    - {ra_deg: 284.951363, dec_deg: 62.311275, label: N523}
+    - {ra_deg: 276.562141, dec_deg: 41.949841, label: N524}
+    - {ra_deg: 263.241738, dec_deg: 40.249161, label: N525}
+    - {ra_deg: 256.371220, dec_deg: 54.461787, label: N526}
+    - {ra_deg: 241.047701, dec_deg: 57.392540, label: N527}
+    - {ra_deg: 241.938074, dec_deg: 53.288469, label: N528}
+    - {ra_deg: 260.985874, dec_deg: 44.687145, label: N529}
+    - {ra_deg: 261.898513, dec_deg: 46.446132, label: N530}
+    - {ra_deg: 282.940948, dec_deg: 58.565852, label: N531}
+    - {ra_deg: 226.425397, dec_deg: 61.441725, label: N532}
+    - {ra_deg: 249.576293, dec_deg: 51.137491, label: N533}
+    - {ra_deg: 229.490718, dec_deg: 53.288396, label: N534}
+    - {ra_deg: 255.495683, dec_deg: 44.490979, label: N535}
+    - {ra_deg: 256.439541, dec_deg: 58.175900, label: N536}
+    - {ra_deg: 232.675349, dec_deg: 55.829040, label: N537}
+    - {ra_deg: 238.228206, dec_deg: 54.265102, label: N538}
+    - {ra_deg: 201.632081, dec_deg: 60.130211, label: N539}
+    - {ra_deg: 222.841954, dec_deg: 48.997620, label: N540}
+    - {ra_deg: 219.454900, dec_deg: 55.828644, label: N541}
+    - {ra_deg: 283.400895, dec_deg: 57.392999, label: N542}
+    - {ra_deg: 250.687737, dec_deg: 43.513840, label: N543}
+    - {ra_deg: 275.270807, dec_deg: 39.018528, label: N544}
+    - {ra_deg: 252.700076, dec_deg: 42.145385, label: N545}
+    - {ra_deg: 245.909706, dec_deg: 39.995798, label: N546}
+    - {ra_deg: 242.513980, dec_deg: 63.844099, label: N547}
+    - {ra_deg: 224.024386, dec_deg: 56.219974, label: N548}
+    - {ra_deg: 242.244188, dec_deg: 48.401082, label: N549}
+    - {ra_deg: 234.100046, dec_deg: 47.619294, label: N550}
+    - {ra_deg: 266.869977, dec_deg: 50.355936, label: N552}
+    - {ra_deg: 259.266913, dec_deg: 37.258094, label: N553}
+    - {ra_deg: 226.797982, dec_deg: 52.896656, label: N554}
+    - {ra_deg: 271.479798, dec_deg: 65.602995, label: N555}
+    - {ra_deg: 251.801952, dec_deg: 38.431540, label: N609}
+    - {ra_deg: 229.315474, dec_deg: 45.664495, label: N610}
+    - {ra_deg: 263.792845, dec_deg: 64.001243, label: N611}
+    - {ra_deg: 242.213051, dec_deg: 41.248491, label: N612}
+    - {ra_deg: 237.862611, dec_deg: 66.746774, label: N613}
+    - {ra_deg: 259.100563, dec_deg: 55.634631, label: N614}
+    - {ra_deg: 251.887539, dec_deg: 67.250569, label: N615}
+    - {ra_deg: 212.252824, dec_deg: 53.928986, label: N616}
+    - {ra_deg: 276.198051, dec_deg: 46.837169, label: N617}
+    - {ra_deg: 248.010954, dec_deg: 54.264688, label: N618}
+    - {ra_deg: 248.807033, dec_deg: 41.949278, label: N619}
+    - {ra_deg: 269.689591, dec_deg: 60.715739, label: N620}
+    - {ra_deg: 201.103330, dec_deg: 68.994687, label: N622}
+    - {ra_deg: 269.070370, dec_deg: 38.998670, label: N623}
+    - {ra_deg: 218.862640, dec_deg: 61.694535, label: N624}
+    - {ra_deg: 261.423493, dec_deg: 40.973615, label: N625}
+    - {ra_deg: 239.314299, dec_deg: 51.333158, label: N626}
+    - {ra_deg: 229.427911, dec_deg: 60.248777, label: N627}
+    - {ra_deg: 220.791634, dec_deg: 49.768395, label: N628}
+    - {ra_deg: 259.568708, dec_deg: 47.618786, label: N629}
+    - {ra_deg: 275.965045, dec_deg: 63.256859, label: N630}
+    - {ra_deg: 248.060135, dec_deg: 66.750482, label: N631}
+    - {ra_deg: 226.476477, dec_deg: 69.708187, label: N632}
+    - {ra_deg: 275.052071, dec_deg: 60.324935, label: N633}
+    - {ra_deg: 186.748467, dec_deg: 73.812541, label: N634}
+    - {ra_deg: 256.616376, dec_deg: 62.867148, label: N635}
+    - {ra_deg: 208.129087, dec_deg: 56.416300, label: N636}
+    - {ra_deg: 266.838390, dec_deg: 36.671308, label: N637}
+    - {ra_deg: 212.246132, dec_deg: 67.362652, label: N638}
+    - {ra_deg: 172.598798, dec_deg: 73.813840, label: N639}
+    - {ra_deg: 242.157537, dec_deg: 60.913571, label: N640}
+    - {ra_deg: 258.635349, dec_deg: 62.280209, label: N641}
+    - {ra_deg: 241.064458, dec_deg: 43.905483, label: N642}
+    - {ra_deg: 227.245501, dec_deg: 54.070456, label: N643}
+    - {ra_deg: 167.982692, dec_deg: 76.000624, label: N644}
+    - {ra_deg: 186.060538, dec_deg: 69.121634, label: N645}
+    - {ra_deg: 89.491659, dec_deg: -59.372656, label: S504}
+    - {ra_deg: 86.569956, dec_deg: -59.929907, label: S505}
+    - {ra_deg: 78.235247, dec_deg: -57.095857, label: S510}
+    - {ra_deg: 77.195464, dec_deg: -60.939750, label: S513}
+    - {ra_deg: 94.986797, dec_deg: -44.542645, label: S516}
+    - {ra_deg: 86.666366, dec_deg: -57.939768, label: S518}
+    - {ra_deg: 50.238465, dec_deg: -54.689040, label: S520}
+    - {ra_deg: 74.385856, dec_deg: -43.529488, label: S521}
+    - {ra_deg: 51.272677, dec_deg: -60.770618, label: S522}
+    - {ra_deg: 44.647034, dec_deg: -52.660824, label: S524}
+    - {ra_deg: 92.440838, dec_deg: -45.552985, label: S525}
+    - {ra_deg: 61.691088, dec_deg: -54.921681, label: S526}
+    - {ra_deg: 59.858563, dec_deg: -63.301138, label: S528}
+    - {ra_deg: 71.113336, dec_deg: -56.824345, label: S529}
+    - {ra_deg: 93.571652, dec_deg: -39.493810, label: S532}
+    - {ra_deg: 45.281373, dec_deg: -48.706068, label: S533}
+    - {ra_deg: 53.992113, dec_deg: -55.809869, label: S534}
+    - {ra_deg: 66.374283, dec_deg: -52.968950, label: S535}
+    - {ra_deg: 109.500908, dec_deg: -70.726778, label: S536}
+    - {ra_deg: 31.563248, dec_deg: -63.010699, label: S538}
+    - {ra_deg: 94.109129, dec_deg: -50.836308, label: S539}
+    - {ra_deg: 98.394607, dec_deg: -52.416302, label: S540}
+    - {ra_deg: 29.545612, dec_deg: -59.477783, label: S541}
+    - {ra_deg: 96.918769, dec_deg: -48.212926, label: S542}
+    - {ra_deg: 28.570962, dec_deg: -44.155719, label: S543}
+    - {ra_deg: 45.259733, dec_deg: -46.680714, label: S544}
+    - {ra_deg: 40.214581, dec_deg: -50.735183, label: S545}
+    - {ra_deg: 75.066746, dec_deg: -45.696518, label: S546}
+    - {ra_deg: 54.638799, dec_deg: -46.678715, label: S547}
+    - {ra_deg: 84.479566, dec_deg: -60.689080, label: S548}
+    - {ra_deg: 47.717175, dec_deg: -45.762081, label: S549}
+    - {ra_deg: 92.847984, dec_deg: -37.053565, label: S550}
+    - {ra_deg: 37.939777, dec_deg: -64.935346, label: S551}
+    - {ra_deg: 42.801150, dec_deg: -49.720002, label: S552}
+    - {ra_deg: 67.073397, dec_deg: -50.735456, label: S553}
+    - {ra_deg: 91.331753, dec_deg: -56.328583, label: S554}
+    - {ra_deg: 66.489960, dec_deg: -37.442210, label: S555}
+    - {ra_deg: 66.994935, dec_deg: -33.390128, label: S609}
+    - {ra_deg: 31.405973, dec_deg: -45.169408, label: S610}
+    - {ra_deg: 30.590065, dec_deg: -46.575374, label: S611}
+    - {ra_deg: 92.464639, dec_deg: -35.028496, label: S612}
+    - {ra_deg: 15.430121, dec_deg: -53.674807, label: S613}
+    - {ra_deg: 74.734470, dec_deg: -31.361322, label: S614}
+    - {ra_deg: 71.237796, dec_deg: -31.984897, label: S615}
+    - {ra_deg: 52.142438, dec_deg: -33.044421, label: S617}
+    - {ra_deg: 61.402918, dec_deg: -32.370721, label: S618}
+    - {ra_deg: 20.178908, dec_deg: -49.618477, label: S619}
+    - {ra_deg: 53.243428, dec_deg: -64.936764, label: S620}
+    - {ra_deg: 9.825840, dec_deg: -55.702195, label: S621}
+    - {ra_deg: 23.265577, dec_deg: -60.260376, label: S622}
+    - {ra_deg: 58.982803, dec_deg: -35.517687, label: S623}
+    - {ra_deg: 24.990716, dec_deg: -48.212891, label: S624}
+    - {ra_deg: 27.045817, dec_deg: -53.779391, label: S625}
+    - {ra_deg: 47.366374, dec_deg: -41.608359, label: S626}
+    - {ra_deg: 81.531563, dec_deg: -40.681284, label: S627}
+    - {ra_deg: 4.005656, dec_deg: -58.357848, label: S629}
+    - {ra_deg: 357.531040, dec_deg: -57.731877, label: S630}
+    - {ra_deg: 61.223817, dec_deg: -45.275107, label: S631}
+    - {ra_deg: 352.984151, dec_deg: -64.022597, label: S632}
+    - {ra_deg: 48.826627, dec_deg: -35.025253, label: S633}
+    - {ra_deg: 46.906045, dec_deg: -36.039960, label: S634}
+    - {ra_deg: 70.011023, dec_deg: -46.186206, label: S635}
+    - {ra_deg: 87.559788, dec_deg: -28.315194, label: S637}
+    - {ra_deg: 85.823553, dec_deg: -29.330711, label: S638}
+    - {ra_deg: 17.921117, dec_deg: -49.228200, label: S640}
+    - {ra_deg: 82.395154, dec_deg: -29.957203, label: S641}
+    - {ra_deg: 56.826973, dec_deg: -46.053555, label: S642}
+    - {ra_deg: 12.703094, dec_deg: -54.689776, label: S643}
+    - {ra_deg: 29.901976, dec_deg: -42.912913, label: S644}
+    - {ra_deg: 1.293074, dec_deg: -57.343306, label: S645}
+    - {ra_deg: 44.936105, dec_deg: -37.053172, label: S646}
+    - {ra_deg: 20.324430, dec_deg: -64.833553, label: S647}
+    - {ra_deg: 33.555414, dec_deg: -43.530996, label: S648}
+    - {ra_deg: 354.480486, dec_deg: -61.401991, label: S649}
+    - {ra_deg: 22.471178, dec_deg: -48.602212, label: S650}
+    - {ra_deg: 348.315687, dec_deg: -63.431688, label: S651}
+    - {ra_deg: 63.145347, dec_deg: -33.387651, label: S652}
+    - {ra_deg: 42.913449, dec_deg: -38.068372, label: S653}
+    - {ra_deg: 64.929762, dec_deg: -34.402563, label: S654}
+    - {ra_deg: 48.738511, dec_deg: -33.000227, label: S656}
+    - {ra_deg: 359.397200, dec_deg: -60.774483, label: S658}
+    - {ra_deg: 65.207431, dec_deg: -32.376222, label: S659}
+    - {ra_deg: 23.692954, dec_deg: -44.853205, label: S660}
+    - {ra_deg: 33.917135, dec_deg: -41.501494, label: S661}
+    - {ra_deg: 27.673459, dec_deg: -49.227883, label: S662}
+    - {ra_deg: 69.264910, dec_deg: -32.996578, label: S664}
+    - {ra_deg: 52.154960, dec_deg: -45.663899, label: S670}
+    - {ra_deg: 29.622979, dec_deg: -41.501917, label: S671}
+    - {ra_deg: 18.173457, dec_deg: -46.777357, label: S672}
+    - {ra_deg: 74.720548, dec_deg: -28.618518, label: S673}
+    - {ra_deg: 89.507953, dec_deg: -27.928324, label: S674}
+    - {ra_deg: 74.867774, dec_deg: -38.068075, label: S675}
+    - {ra_deg: 91.622750, dec_deg: -42.599202, label: S676}
+    - {ra_deg: 89.909723, dec_deg: -40.982487, label: S677}
+    - {ra_deg: 13.055141, dec_deg: -51.256411, label: S678}
+    - {ra_deg: 354.165495, dec_deg: -54.448720, label: S679}
+    - {ra_deg: 36.206879, dec_deg: -40.488181, label: S680}
+    - {ra_deg: 89.762300, dec_deg: -29.956198, label: S681}
+    - {ra_deg: 61.736503, dec_deg: -30.346846, label: S683}
+    - {ra_deg: 15.537631, dec_deg: -50.243362, label: S684}
+    - {ra_deg: 69.176312, dec_deg: -30.347825, label: S688}
+    - {ra_deg: 80.263042, dec_deg: -28.313305, label: S692}
+    - {ra_deg: 26.582688, dec_deg: -45.171054, label: S694}
+    - {ra_deg: 91.250826, dec_deg: -41.524313, label: S695}
+    - {ra_deg: 50.573201, dec_deg: -31.982618, label: S698}
+    - {ra_deg: 9.973874, dec_deg: -53.675356, label: S699}
+    - {ra_deg: 40.939417, dec_deg: -37.053948, label: S703}
+    - {ra_deg: 42.970003, dec_deg: -36.043304, label: S704}
+    - {ra_deg: 4.472813, dec_deg: -56.329704, label: S705}
+    - {ra_deg: 347.828155, dec_deg: -61.402412, label: S711}
+    - {ra_deg: 342.628223, dec_deg: -64.436146, label: S713}
+    - {ra_deg: 22.092995, dec_deg: -46.574422, label: S714}
+    - {ra_deg: 44.930957, dec_deg: -35.024829, label: S719}
+    - {ra_deg: 82.287389, dec_deg: -27.928226, label: S722}
+    - {ra_deg: 359.185357, dec_deg: -67.900403, label: S724}
+    - {ra_deg: 85.647773, dec_deg: -27.301727, label: S725}
+    - {ra_deg: 344.190629, dec_deg: -58.357743, label: S728}
+    - {ra_deg: 72.785854, dec_deg: -39.085890, label: S786}
+    - {ra_deg: 241.611120, dec_deg: 23.499326, label: D556}
+    - {ra_deg: 229.833153, dec_deg: 30.091950, label: D557}
+    - {ra_deg: 237.120868, dec_deg: 25.945488, label: D558}
+    - {ra_deg: 252.874611, dec_deg: 19.669144, label: D559}
+    - {ra_deg: 243.052097, dec_deg: 24.573688, label: D561}
+    - {ra_deg: 235.143823, dec_deg: 26.315344, label: D562}
+    - {ra_deg: 239.653705, dec_deg: 23.960650, label: D563}
+    - {ra_deg: 214.886799, dec_deg: 32.727694, label: D568}
+    - {ra_deg: 247.804971, dec_deg: 20.166169, label: D571}
+    - {ra_deg: 234.537144, dec_deg: 27.891567, label: D575}
+    - {ra_deg: 231.783048, dec_deg: 25.362543, label: D579}
+    - {ra_deg: 229.823907, dec_deg: 25.615738, label: D584}
+    - {ra_deg: 242.119920, dec_deg: 21.916124, label: D585}
+    - {ra_deg: 249.244284, dec_deg: 21.130688, label: D586}
+    - {ra_deg: 226.505049, dec_deg: 28.984777, label: D587}
+    - {ra_deg: 251.528790, dec_deg: 24.698871, label: D588}
+    - {ra_deg: 224.511027, dec_deg: 29.177841, label: D589}
+    - {ra_deg: 216.641281, dec_deg: 29.584564, label: D590}
+    - {ra_deg: 235.720621, dec_deg: 24.747755, label: D594}
+    - {ra_deg: 225.226771, dec_deg: 27.601759, label: D596}
+    - {ra_deg: 229.174821, dec_deg: 27.183649, label: D598}
+    - {ra_deg: 223.268185, dec_deg: 27.759754, label: D603}
+    - {ra_deg: 227.866530, dec_deg: 25.837535, label: D604}
+    - {ra_deg: 232.395353, dec_deg: 23.800906, label: D605}
+    - {ra_deg: 213.823819, dec_deg: 31.167401, label: D606}
+    - {ra_deg: 238.238729, dec_deg: 22.815180, label: D607}
+    - {ra_deg: 241.644985, dec_deg: 51.748514, label: N519}
+    - {ra_deg: 238.707507, dec_deg: 59.543156, label: N520}
+    - {ra_deg: 281.270981, dec_deg: 54.265148, label: N551}
+    - {ra_deg: 253.440536, dec_deg: 60.520769, label: N556}
+    - {ra_deg: 232.995364, dec_deg: 44.491711, label: N557}
+    - {ra_deg: 233.586120, dec_deg: 49.574048, label: N558}
+    - {ra_deg: 264.916918, dec_deg: 41.363577, label: N562}
+    - {ra_deg: 243.564858, dec_deg: 43.514916, label: N563}
+    - {ra_deg: 278.426925, dec_deg: 49.769055, label: N564}
+    - {ra_deg: 194.339228, dec_deg: 76.158082, label: N565}
+    - {ra_deg: 278.901074, dec_deg: 48.596052, label: N567}
+    - {ra_deg: 271.865711, dec_deg: 36.752239, label: N571}
+    - {ra_deg: 257.106602, dec_deg: 37.649599, label: N574}
+    - {ra_deg: 211.950594, dec_deg: 60.130433, label: N576}
+    - {ra_deg: 222.805364, dec_deg: 61.107837, label: N579}
+    - {ra_deg: 266.150651, dec_deg: 46.836993, label: N580}
+    - {ra_deg: 225.719243, dec_deg: 47.249393, label: N581}
+    - {ra_deg: 282.024630, dec_deg: 55.999862, label: N584}
+    - {ra_deg: 192.121028, dec_deg: 65.248131, label: N585}
+    - {ra_deg: 248.155566, dec_deg: 45.673285, label: N586}
+    - {ra_deg: 254.374620, dec_deg: 53.874183, label: N587}
+    - {ra_deg: 233.664568, dec_deg: 58.174588, label: N588}
+    - {ra_deg: 274.127736, dec_deg: 42.747866, label: N589}
+    - {ra_deg: 252.021582, dec_deg: 55.634255, label: N591}
+    - {ra_deg: 265.022404, dec_deg: 56.417840, label: N592}
+    - {ra_deg: 181.541122, dec_deg: 70.749226, label: N593}
+    - {ra_deg: 249.609246, dec_deg: 46.642012, label: N594}
+    - {ra_deg: 280.011566, dec_deg: 52.701180, label: N597}
+    - {ra_deg: 266.720698, dec_deg: 41.168526, label: N598}
+    - {ra_deg: 272.246325, dec_deg: 55.634281, label: N599}
+    - {ra_deg: 245.371287, dec_deg: 47.033310, label: N600}
+    - {ra_deg: 233.203297, dec_deg: 72.053902, label: N602}
+    - {ra_deg: 250.045572, dec_deg: 74.401254, label: N604}
+    - {ra_deg: 239.852507, dec_deg: 75.749492, label: N605}
+    - {ra_deg: 263.130858, dec_deg: 51.333539, label: N606}
+    - {ra_deg: 258.897203, dec_deg: 51.920161, label: N607}
+    - {ra_deg: 193.396737, dec_deg: 72.640493, label: N608}
+    - {ra_deg: 64.589337, dec_deg: -21.213646, label: S1001}
+    - {ra_deg: 309.255749, dec_deg: -63.429660, label: S1003}
+    - {ra_deg: 44.929115, dec_deg: -26.911051, label: S1004}
+    - {ra_deg: 308.460335, dec_deg: -72.856178, label: S1006}
+    - {ra_deg: 48.102613, dec_deg: -25.578745, label: S1008}
+    - {ra_deg: 359.246590, dec_deg: -46.679258, label: S1010}
+    - {ra_deg: 351.285597, dec_deg: -51.258368, label: S1014}
+    - {ra_deg: 305.585763, dec_deg: -64.444435, label: S1016}
+    - {ra_deg: 53.645523, dec_deg: -23.868804, label: S1017}
+    - {ra_deg: 63.220539, dec_deg: -22.331156, label: S1023}
+    - {ra_deg: 316.444802, dec_deg: -64.832770, label: S1024}
+    - {ra_deg: 76.858660, dec_deg: -18.798296, label: S1027}
+    - {ra_deg: 37.845133, dec_deg: -30.544652, label: S1029}
+    - {ra_deg: 344.349256, dec_deg: -53.391218, label: S1033}
+    - {ra_deg: 27.883215, dec_deg: -33.469987, label: S1034}
+    - {ra_deg: 31.492746, dec_deg: -32.306487, label: S1037}
+    - {ra_deg: 308.791672, dec_deg: -64.834286, label: S1040}
+    - {ra_deg: 46.700061, dec_deg: -25.897439, label: S1043}
+    - {ra_deg: 84.916752, dec_deg: -18.474820, label: S1044}
+    - {ra_deg: 41.003010, dec_deg: -27.604067, label: S1047}
+    - {ra_deg: 83.368915, dec_deg: -18.168898, label: S1048}
+    - {ra_deg: 348.090670, dec_deg: -50.939369, label: S1049}
+    - {ra_deg: 35.372137, dec_deg: -30.645417, label: S1050}
+    - {ra_deg: 305.819266, dec_deg: -62.418123, label: S1051}
+    - {ra_deg: 324.973507, dec_deg: -57.934004, label: S1053}
+    - {ra_deg: 279.321341, dec_deg: -70.129854, label: S1058}
+    - {ra_deg: 311.805794, dec_deg: -61.084838, label: S1059}
+    - {ra_deg: 352.584677, dec_deg: -48.911360, label: S1062}
+    - {ra_deg: 38.984912, dec_deg: -28.397754, label: S1063}
+    - {ra_deg: 69.086049, dec_deg: -35.025002, label: S556}
+    - {ra_deg: 94.316859, dec_deg: -57.449339, label: S557}
+    - {ra_deg: 63.073415, dec_deg: -36.038490, label: S558}
+    - {ra_deg: 58.287247, dec_deg: -53.674527, label: S559}
+    - {ra_deg: 57.650276, dec_deg: -41.112209, label: S560}
+    - {ra_deg: 84.671828, dec_deg: -35.028562, label: S562}
+    - {ra_deg: 20.181035, dec_deg: -60.879156, label: S563}
+    - {ra_deg: 76.879761, dec_deg: -33.000336, label: S564}
+    - {ra_deg: 59.930280, dec_deg: -51.731490, label: S565}
+    - {ra_deg: 63.103727, dec_deg: -37.646289, label: S567}
+    - {ra_deg: 79.236016, dec_deg: -35.617003, label: S568}
+    - {ra_deg: 9.469611, dec_deg: -59.761852, label: S569}
+    - {ra_deg: 80.782394, dec_deg: -35.028095, label: S570}
+    - {ra_deg: 86.501063, dec_deg: -34.013651, label: S571}
+    - {ra_deg: 42.861593, dec_deg: -40.096348, label: S572}
+    - {ra_deg: 80.683321, dec_deg: -33.000697, label: S573}
+    - {ra_deg: 67.406013, dec_deg: -35.618108, label: S574}
+    - {ra_deg: 2.838465, dec_deg: -62.418607, label: S575}
+    - {ra_deg: 83.464294, dec_deg: -39.968241, label: S578}
+    - {ra_deg: 12.692010, dec_deg: -56.720370, label: S579}
+    - {ra_deg: 28.664555, dec_deg: -52.661001, label: S580}
+    - {ra_deg: 6.861189, dec_deg: -59.372050, label: S581}
+    - {ra_deg: 73.597826, dec_deg: -62.415173, label: S583}
+    - {ra_deg: 38.219435, dec_deg: -41.501752, label: S584}
+    - {ra_deg: 13.094684, dec_deg: -64.989691, label: S586}
+    - {ra_deg: 89.527718, dec_deg: -38.947208, label: S587}
+    - {ra_deg: 1.638350, dec_deg: -63.816374, label: S589}
+    - {ra_deg: 73.077507, dec_deg: -32.998726, label: S590}
+    - {ra_deg: 6.042069, dec_deg: -60.775512, label: S591}
+    - {ra_deg: 28.549565, dec_deg: -45.560344, label: S592}
+    - {ra_deg: 356.710147, dec_deg: -55.190547, label: S593}
+    - {ra_deg: 3.700588, dec_deg: -59.698220, label: S594}
+    - {ra_deg: 76.516448, dec_deg: -31.661454, label: S595}
+    - {ra_deg: 92.569827, dec_deg: -47.306675, label: S596}
+    - {ra_deg: 48.942030, dec_deg: -37.057779, label: S597}
+    - {ra_deg: 80.338584, dec_deg: -30.343384, label: S598}
+    - {ra_deg: 84.313628, dec_deg: -30.971398, label: S599}
+    - {ra_deg: 54.547646, dec_deg: -34.010284, label: S600}
+    - {ra_deg: 49.659485, dec_deg: -43.009105, label: S601}
+    - {ra_deg: 40.437635, dec_deg: -40.487751, label: S602}
+    - {ra_deg: 88.035449, dec_deg: -30.970468, label: S603}
+    - {ra_deg: 35.620606, dec_deg: -44.545565, label: S604}
+    - {ra_deg: 35.927120, dec_deg: -42.517058, label: S605}
+    - {ra_deg: 56.353901, dec_deg: -34.401313, label: S606}
+    - {ra_deg: 9.660531, dec_deg: -57.732185, label: S607}
+    - {ra_deg: 0.619211, dec_deg: -59.371832, label: S636}
+    - {ra_deg: 15.662843, dec_deg: -52.272849, label: S655}
+    - {ra_deg: 73.153477, dec_deg: -30.970223, label: S667}
+    - {ra_deg: 2.826930, dec_deg: -61.043412, label: S669}
+    - {ra_deg: 40.834582, dec_deg: -39.082525, label: S685}
+    - {ra_deg: 75.036524, dec_deg: -29.957712, label: S686}
+    - {ra_deg: 67.836518, dec_deg: -31.559063, label: S687}
+    - {ra_deg: 60.048475, dec_deg: -29.332798, label: S689}
+    - {ra_deg: 78.717992, dec_deg: -29.956865, label: S690}
+    - {ra_deg: 84.165366, dec_deg: -28.942680, label: S691}
+    - {ra_deg: 7.193007, dec_deg: -57.343342, label: S696}
+    - {ra_deg: 354.952472, dec_deg: -62.801958, label: S697}
+    - {ra_deg: 58.396324, dec_deg: -34.010546, label: S700}
+    - {ra_deg: 64.940813, dec_deg: -38.169218, label: S701}
+    - {ra_deg: 359.078431, dec_deg: -55.806209, label: S702}
+    - {ra_deg: 13.069053, dec_deg: -53.286909, label: S706}
+    - {ra_deg: 76.620715, dec_deg: -26.287876, label: S707}
+    - {ra_deg: 31.564181, dec_deg: -42.516403, label: S709}
+    - {ra_deg: 12.568793, dec_deg: -49.924677, label: S710}
+    - {ra_deg: 28.056489, dec_deg: -42.127999, label: S712}
+    - {ra_deg: 76.890860, dec_deg: -37.053637, label: S715}
+    - {ra_deg: 20.210487, dec_deg: -48.213292, label: S716}
+    - {ra_deg: 10.558647, dec_deg: -50.242966, label: S717}
+    - {ra_deg: 76.869883, dec_deg: -28.942098, label: S720}
+    - {ra_deg: 16.721999, dec_deg: -59.864520, label: S721}
+    - {ra_deg: 10.455759, dec_deg: -52.272591, label: S726}
+    - {ra_deg: 72.876362, dec_deg: -29.633702, label: S727}
+    - {ra_deg: 7.737931, dec_deg: -53.286499, label: S729}
+    - {ra_deg: 352.626976, dec_deg: -65.426138, label: S730}
+    - {ra_deg: 65.459334, dec_deg: -30.344430, label: S731}
+    - {ra_deg: 351.888846, dec_deg: -54.211378, label: S732}
+    - {ra_deg: 26.122578, dec_deg: -43.140992, label: S733}
+    - {ra_deg: 63.453946, dec_deg: -31.361518, label: S734}
+    - {ra_deg: 78.329311, dec_deg: -28.617344, label: S735}
+    - {ra_deg: 35.226243, dec_deg: -49.227132, label: S736}
+    - {ra_deg: 352.323619, dec_deg: -55.319276, label: S737}
+    - {ra_deg: 72.973199, dec_deg: -28.314939, label: S738}
+    - {ra_deg: 56.335348, dec_deg: -32.995479, label: S739}
+    - {ra_deg: 15.429892, dec_deg: -48.213585, label: S740}
+    - {ra_deg: 87.356050, dec_deg: -26.286810, label: S741}
+    - {ra_deg: 27.741843, dec_deg: -40.486481, label: S742}
+    - {ra_deg: 44.939462, dec_deg: -32.999519, label: S744}
+    - {ra_deg: 71.457991, dec_deg: -27.926127, label: S746}
+    - {ra_deg: 7.482188, dec_deg: -55.312017, label: S747}
+    - {ra_deg: 80.449516, dec_deg: -26.914558, label: S748}
+    - {ra_deg: 48.652472, dec_deg: -30.971009, label: S754}
+    - {ra_deg: 4.899064, dec_deg: -51.646201, label: S762}
+    - {ra_deg: 22.068057, dec_deg: -45.171985, label: S767}
+    - {ra_deg: 39.026513, dec_deg: -36.044357, label: S770}
+    - {ra_deg: 31.969660, dec_deg: -40.487847, label: S771}
+    - {ra_deg: 67.592560, dec_deg: -27.300088, label: S773}
+    - {ra_deg: 353.509720, dec_deg: -56.919991, label: S774}
+    - {ra_deg: 331.094342, dec_deg: -59.758450, label: S775}
+    - {ra_deg: 89.283303, dec_deg: -25.899069, label: S776}
+    - {ra_deg: 38.875775, dec_deg: -38.069289, label: S777}
+    - {ra_deg: 41.044721, dec_deg: -35.029887, label: S778}
+    - {ra_deg: 10.644203, dec_deg: -48.213016, label: S779}
+    - {ra_deg: 2.523456, dec_deg: -50.631322, label: S780}
+    - {ra_deg: 54.337263, dec_deg: -31.984084, label: S781}
+    - {ra_deg: 4.887241, dec_deg: -54.299506, label: S783}
+    - {ra_deg: 73.042255, dec_deg: -26.288004, label: S785}
+    - {ra_deg: 74.752792, dec_deg: -26.588469, label: S787}
+    - {ra_deg: 80.383359, dec_deg: -24.884500, label: S788}
+    - {ra_deg: 67.413764, dec_deg: -29.330221, label: S789}
+    - {ra_deg: 52.373629, dec_deg: -30.970502, label: S791}
+    - {ra_deg: 13.032387, dec_deg: -47.198779, label: S795}
+    - {ra_deg: 74.847316, dec_deg: -25.273866, label: S796}
+    - {ra_deg: 356.104403, dec_deg: -53.429604, label: S799}
+    - {ra_deg: 345.037636, dec_deg: -56.146954, label: S800}
+    - {ra_deg: 69.465230, dec_deg: -26.287798, label: S801}
+    - {ra_deg: 67.753564, dec_deg: -25.273444, label: S802}
+    - {ra_deg: 57.565658, dec_deg: -27.927313, label: S804}
+    - {ra_deg: 44.673425, dec_deg: -30.342378, label: S805}
+    - {ra_deg: 78.422965, dec_deg: -27.298788, label: S806}
+    - {ra_deg: 39.167276, dec_deg: -34.015719, label: S807}
+    - {ra_deg: 43.055155, dec_deg: -31.984722, label: S808}
+    - {ra_deg: 71.300937, dec_deg: -25.270829, label: S809}
+    - {ra_deg: 48.221239, dec_deg: -29.632372, label: S810}
+    - {ra_deg: 85.590376, dec_deg: -23.870320, label: S811}
+    - {ra_deg: 19.682291, dec_deg: -44.157244, label: S812}
+    - {ra_deg: 62.037243, dec_deg: -28.315628, label: S813}
+    - {ra_deg: 341.757363, dec_deg: -58.952170, label: S814}
+    - {ra_deg: 63.983019, dec_deg: -27.300787, label: S815}
+    - {ra_deg: 76.867976, dec_deg: -24.884303, label: S816}
+    - {ra_deg: 65.885888, dec_deg: -26.287958, label: S817}
+    - {ra_deg: 28.514106, dec_deg: -39.081346, label: S818}
+    - {ra_deg: 41.136002, dec_deg: -32.997959, label: S819}
+    - {ra_deg: 326.394619, dec_deg: -64.939213, label: S820}
+    - {ra_deg: 341.184788, dec_deg: -61.400898, label: S821}
+    - {ra_deg: 347.050308, dec_deg: -57.342807, label: S822}
+    - {ra_deg: 78.394774, dec_deg: -25.273543, label: S823}
+    - {ra_deg: 57.562840, dec_deg: -29.329473, label: S824}
+    - {ra_deg: 23.764783, dec_deg: -42.129565, label: S825}
+    - {ra_deg: 5.020529, dec_deg: -64.834292, label: S826}
+    - {ra_deg: 43.015228, dec_deg: -34.014756, label: S827}
+    - {ra_deg: 57.462468, dec_deg: -30.647521, label: S828}
+    - {ra_deg: 15.334830, dec_deg: -46.188094, label: S829}
+    - {ra_deg: 340.729708, dec_deg: -62.804269, label: S830}
+    - {ra_deg: 50.093572, dec_deg: -27.298095, label: S831}
+    - {ra_deg: 10.720487, dec_deg: -46.183437, label: S833}
+    - {ra_deg: 13.030164, dec_deg: -45.173539, label: S834}
+    - {ra_deg: 78.366427, dec_deg: -23.243678, label: S835}
+    - {ra_deg: 88.738715, dec_deg: -24.560214, label: S836}
+    - {ra_deg: 5.236576, dec_deg: -49.617823, label: S837}
+    - {ra_deg: 337.534637, dec_deg: -64.445900, label: S838}
+    - {ra_deg: 83.898965, dec_deg: -24.884994, label: S840}
+    - {ra_deg: 56.093966, dec_deg: -30.970995, label: S841}
+    - {ra_deg: 358.584666, dec_deg: -53.226835, label: S842}
+    - {ra_deg: 59.990306, dec_deg: -26.690495, label: S843}
+    - {ra_deg: 321.041415, dec_deg: -64.024259, label: S844}
+    - {ra_deg: 46.555649, dec_deg: -29.047499, label: S845}
+    - {ra_deg: 329.678113, dec_deg: -63.817769, label: S846}
+    - {ra_deg: 341.900270, dec_deg: -56.899507, label: S847}
+    - {ra_deg: 64.206616, dec_deg: -25.273641, label: S848}
+    - {ra_deg: 39.289540, dec_deg: -31.980010, label: S850}
+    - {ra_deg: 17.387332, dec_deg: -43.144469, label: S851}
+    - {ra_deg: 32.949819, dec_deg: -37.054796, label: S852}
+    - {ra_deg: 75.119775, dec_deg: -23.870388, label: S853}
+    - {ra_deg: 337.762483, dec_deg: -62.415148, label: S855}
+    - {ra_deg: 329.161781, dec_deg: -70.499111, label: S856}
+    - {ra_deg: 35.453175, dec_deg: -35.624074, label: S858}
+    - {ra_deg: 60.624673, dec_deg: -23.869018, label: S859}
+    - {ra_deg: 326.513985, dec_deg: -62.805436, label: S860}
+    - {ra_deg: 27.176956, dec_deg: -38.070584, label: S861}
+    - {ra_deg: 348.379885, dec_deg: -64.831610, label: S862}
+    - {ra_deg: 346.351162, dec_deg: -54.685993, label: S863}
+    - {ra_deg: 8.341538, dec_deg: -47.198691, label: S864}
+    - {ra_deg: 15.243556, dec_deg: -44.156838, label: S865}
+    - {ra_deg: 36.956769, dec_deg: -37.055473, label: S866}
+    - {ra_deg: 87.253636, dec_deg: -22.855552, label: S867}
+    - {ra_deg: 339.827704, dec_deg: -65.451564, label: S868}
+    - {ra_deg: 73.350571, dec_deg: -24.884479, label: S869}
+    - {ra_deg: 36.885876, dec_deg: -34.402234, label: S870}
+    - {ra_deg: 84.115696, dec_deg: -22.430365, label: S871}
+    - {ra_deg: 352.174361, dec_deg: -53.153969, label: S872}
+    - {ra_deg: 62.305812, dec_deg: -26.289658, label: S873}
+    - {ra_deg: 82.100986, dec_deg: -23.869992, label: S874}
+    - {ra_deg: 34.247057, dec_deg: -39.472472, label: S875}
+    - {ra_deg: 5.547156, dec_deg: -47.589360, label: S876}
+    - {ra_deg: 37.325720, dec_deg: -32.994756, label: S877}
+    - {ra_deg: 357.437570, dec_deg: -50.628577, label: S879}
+    - {ra_deg: 349.309828, dec_deg: -54.301307, label: S880}
+    - {ra_deg: 330.895543, dec_deg: -62.416474, label: S881}
+    - {ra_deg: 32.343454, dec_deg: -38.459509, label: S882}
+    - {ra_deg: 334.776087, dec_deg: -63.005559, label: S884}
+    - {ra_deg: 2.949249, dec_deg: -48.604859, label: S885}
+    - {ra_deg: 8.167765, dec_deg: -49.229184, label: S886}
+    - {ra_deg: 21.468359, dec_deg: -41.113059, label: S888}
+    - {ra_deg: 73.158247, dec_deg: -22.228815, label: S889}
+    - {ra_deg: 69.833342, dec_deg: -24.885252, label: S891}
+    - {ra_deg: 78.580064, dec_deg: -21.841492, label: S892}
+    - {ra_deg: 76.622024, dec_deg: -22.228516, label: S893}
+    - {ra_deg: 73.437314, dec_deg: -20.823660, label: S894}
+    - {ra_deg: 30.077173, dec_deg: -39.473624, label: S895}
+    - {ra_deg: 338.123422, dec_deg: -58.357697, label: S896}
+    - {ra_deg: 46.416173, dec_deg: -30.648451, label: S897}
+    - {ra_deg: 334.542796, dec_deg: -61.400815, label: S899}
+    - {ra_deg: 30.490344, dec_deg: -37.446161, label: S900}
+    - {ra_deg: 342.749734, dec_deg: -54.780340, label: S901}
+    - {ra_deg: 48.319713, dec_deg: -28.318374, label: S902}
+    - {ra_deg: 80.087453, dec_deg: -22.226712, label: S904}
+    - {ra_deg: 71.632060, dec_deg: -23.870478, label: S905}
+    - {ra_deg: 60.658467, dec_deg: -25.270664, label: S906}
+    - {ra_deg: 68.133222, dec_deg: -23.867653, label: S907}
+    - {ra_deg: 66.069959, dec_deg: -24.258677, label: S908}
+    - {ra_deg: 356.197675, dec_deg: -48.808373, label: S910}
+    - {ra_deg: 69.696356, dec_deg: -22.229109, label: S911}
+    - {ra_deg: 15.162265, dec_deg: -42.128454, label: S912}
+    - {ra_deg: 12.593230, dec_deg: -43.838461, label: S913}
+    - {ra_deg: 31.467598, dec_deg: -34.008921, label: S915}
+    - {ra_deg: 33.630052, dec_deg: -34.602865, label: S916}
+    - {ra_deg: 87.103963, dec_deg: -20.827452, label: S918}
+    - {ra_deg: 327.781880, dec_deg: -58.256224, label: S919}
+    - {ra_deg: 48.506165, dec_deg: -26.911731, label: S920}
+    - {ra_deg: 81.780660, dec_deg: -21.215133, label: S921}
+    - {ra_deg: 340.546851, dec_deg: -60.069091, label: S922}
+    - {ra_deg: 357.566265, dec_deg: -52.350823, label: S924}
+    - {ra_deg: 35.054893, dec_deg: -33.389751, label: S925}
+    - {ra_deg: 58.992430, dec_deg: -24.883550, label: S927}
+    - {ra_deg: 316.372306, dec_deg: -63.431169, label: S929}
+    - {ra_deg: 13.436961, dec_deg: -42.722185, label: S930}
+    - {ra_deg: 328.989345, dec_deg: -69.030374, label: S931}
+    - {ra_deg: 28.672980, dec_deg: -37.528374, label: S932}
+    - {ra_deg: 62.548734, dec_deg: -24.259475, label: S933}
+    - {ra_deg: 70.035773, dec_deg: -20.825201, label: S934}
+    - {ra_deg: 13.007106, dec_deg: -41.113880, label: S935}
+    - {ra_deg: 25.321238, dec_deg: -39.082221, label: S936}
+    - {ra_deg: 28.687324, dec_deg: -36.427880, label: S943}
+    - {ra_deg: 73.168638, dec_deg: -19.486743, label: S949}
+    - {ra_deg: 23.143530, dec_deg: -39.472632, label: S956}
+    - {ra_deg: 336.056507, dec_deg: -67.121102, label: S963}
+    - {ra_deg: 358.697896, dec_deg: -48.705247, label: S964}
+    - {ra_deg: 33.313707, dec_deg: -33.147727, label: S966}
+    - {ra_deg: 53.543950, dec_deg: -25.273808, label: S969}
+    - {ra_deg: 51.956996, dec_deg: -24.883997, label: S973}
+    - {ra_deg: 85.341972, dec_deg: -19.813079, label: S979}
+    - {ra_deg: 39.403604, dec_deg: -29.951785, label: S981}
+    - {ra_deg: 50.243270, dec_deg: -25.898207, label: S983}
+    - {ra_deg: 327.896266, dec_deg: -61.401491, label: S988}
+    - {ra_deg: 80.038742, dec_deg: -20.201112, label: S989}
+    - {ra_deg: 81.713154, dec_deg: -19.186576, label: S990}
+    - {ra_deg: 335.474665, dec_deg: -55.605580, label: S991}
+    - {ra_deg: 325.570836, dec_deg: -60.254746, label: S992}
+    - {ra_deg: 324.033347, dec_deg: -69.114206, label: S993}
+    - {ra_deg: 37.134753, dec_deg: -31.661070, label: S994}
+    - {ra_deg: 74.930150, dec_deg: -19.183673, label: S995}
+    - {ra_deg: 64.407042, dec_deg: -23.245749, label: S996}
+    - {ra_deg: 24.710385, dec_deg: -36.431720, label: S997}
+    - {ra_deg: 35.533573, dec_deg: -31.985581, label: S999}
+    - {ra_deg: 53.287402, dec_deg: -28.775564, label: P00000}
+    - {ra_deg: 52.478839, dec_deg: -28.913978, label: P00001}
+    - {ra_deg: 51.860385, dec_deg: -28.569882, label: P00002}
+    - {ra_deg: 53.518349, dec_deg: -28.018730, label: P00003}
+    - {ra_deg: 52.413495, dec_deg: -27.700868, label: P00004}
+    - {ra_deg: 52.439687, dec_deg: -28.417321, label: P00005}
+    - {ra_deg: 52.931238, dec_deg: -28.358052, label: P00006}
+    - {ra_deg: 53.113108, dec_deg: -27.359470, label: P00007}
+    - {ra_deg: 51.749577, dec_deg: -28.060427, label: P00008}
+    - {ra_deg: 8.877356, dec_deg: -43.499574, label: P00009}
+    - {ra_deg: 55.283845, dec_deg: -29.021706, label: P00010}
+    - {ra_deg: 54.940671, dec_deg: -26.999819, label: P00011}
+    - {ra_deg: 54.522190, dec_deg: -27.853199, label: P00012}
+    - {ra_deg: 54.842166, dec_deg: -29.685292, label: P00013}
+    - {ra_deg: 53.742424, dec_deg: -27.557310, label: P00014}
+    - {ra_deg: 54.733929, dec_deg: -29.199014, label: P00015}
+    - {ra_deg: 9.909241, dec_deg: -44.283093, label: P00016}
+    - {ra_deg: 54.288647, dec_deg: -27.110366, label: P00017}
+    - {ra_deg: 8.673100, dec_deg: -44.366144, label: P00018}
+    - {ra_deg: 53.814683, dec_deg: -29.533789, label: P00019}
+    - {ra_deg: 54.343019, dec_deg: -29.991941, label: P00020}
+    - {ra_deg: 9.410302, dec_deg: -43.102044, label: P00021}
+    - {ra_deg: 54.227435, dec_deg: -28.760021, label: P00022}
+    - {ra_deg: 9.155481, dec_deg: -43.958425, label: P00023}
+    - {ra_deg: 53.763457, dec_deg: -27.084561, label: P00024}
+    - {ra_deg: 8.222660, dec_deg: -43.837063, label: P00025}
+    - {ra_deg: 8.531564, dec_deg: -43.030033, label: P00026}
+    - {ra_deg: 9.064594, dec_deg: -42.717130, label: P00027}
+    - {ra_deg: 10.081377, dec_deg: -43.794987, label: P00028}
+    - {ra_deg: 7.876107, dec_deg: -43.008459, label: P00029}
+    - {ra_deg: 7.948656, dec_deg: -42.443386, label: P00030}
+    - {ra_deg: 53.815589, dec_deg: -28.416772, label: P00031}
+    - {ra_deg: 7.897308, dec_deg: -43.427705, label: P00032}
+    - {ra_deg: 7.235325, dec_deg: -43.725083, label: P00033}
+    - {ra_deg: 7.139465, dec_deg: -43.202836, label: P00034}
+    - {ra_deg: 54.770291, dec_deg: -28.610328, label: P00035}
+    - {ra_deg: 89.025268, dec_deg: -61.485814, label: P00041}
+    - {ra_deg: 87.431914, dec_deg: -61.708121, label: P00043}
+    - {ra_deg: 80.982981, dec_deg: -62.284411, label: P00044}
+    - {ra_deg: 76.929094, dec_deg: -66.794779, label: P00045}
+    - {ra_deg: 67.447547, dec_deg: -61.983335, label: P00046}
+    - {ra_deg: 79.185208, dec_deg: -66.339486, label: P00047}
+    - {ra_deg: 77.583341, dec_deg: -65.932557, label: P00048}
+    - {ra_deg: 75.536094, dec_deg: -66.064803, label: P00049}
+    - {ra_deg: 74.256953, dec_deg: -66.500058, label: P00050}
+    - {ra_deg: 78.707488, dec_deg: -65.535520, label: P00051}
+    - {ra_deg: 90.505918, dec_deg: -61.787736, label: P00052}
+    - {ra_deg: 80.468672, dec_deg: -64.280733, label: P00053}
+    - {ra_deg: 87.173352, dec_deg: -61.265459, label: P00054}
+    - {ra_deg: 88.179161, dec_deg: -62.161191, label: P00055}
+    - {ra_deg: 88.516938, dec_deg: -68.193877, label: P00056}
+    - {ra_deg: 85.258783, dec_deg: -68.484661, label: P00057}
+    - {ra_deg: 89.911541, dec_deg: -62.173036, label: P00058}
+    - {ra_deg: 77.560731, dec_deg: -62.821286, label: P00059}
+    - {ra_deg: 72.863230, dec_deg: -66.649159, label: P00060}
+    - {ra_deg: 82.756002, dec_deg: -61.979488, label: P00061}
+    - {ra_deg: 89.698083, dec_deg: -60.653631, label: P00062}
+    - {ra_deg: 79.206940, dec_deg: -67.009200, label: P00063}
+    - {ra_deg: 87.047136, dec_deg: -69.085220, label: P00064}
+    - {ra_deg: 79.454099, dec_deg: -55.703789, label: P00065}
+    - {ra_deg: 72.548861, dec_deg: -68.451996, label: P00066}
+    - {ra_deg: 73.990049, dec_deg: -69.198422, label: P00067}
+    - {ra_deg: 72.242837, dec_deg: -71.256524, label: P00068}
+    - {ra_deg: 80.011092, dec_deg: -72.053386, label: P00069}
+    - {ra_deg: 89.534729, dec_deg: -70.284201, label: P00070}
+    - {ra_deg: 84.554457, dec_deg: -64.445336, label: P00071}
+    - {ra_deg: 95.684573, dec_deg: -53.275844, label: P00072}
+    - {ra_deg: 88.780134, dec_deg: -69.213792, label: P00073}
+    - {ra_deg: 80.155940, dec_deg: -65.601469, label: P00074}
+    - {ra_deg: 74.409487, dec_deg: -67.965398, label: P00075}
+    - {ra_deg: 77.591660, dec_deg: -72.369632, label: P00076}
+    - {ra_deg: 90.569637, dec_deg: -61.257943, label: P00077}
+    - {ra_deg: 16.945100, dec_deg: -71.392950, label: P00078}
+    - {ra_deg: 86.191449, dec_deg: -67.239918, label: P00079}
+    - {ra_deg: 80.498206, dec_deg: -61.495911, label: P00080}
+    - {ra_deg: 83.816295, dec_deg: -66.869214, label: P00081}
+    - {ra_deg: 76.051154, dec_deg: -71.826694, label: P00082}
+    - {ra_deg: 80.391126, dec_deg: -54.207614, label: P00083}
+    - {ra_deg: 79.646595, dec_deg: -63.184385, label: P00084}
+    - {ra_deg: 81.929798, dec_deg: -61.353558, label: P00085}
+    - {ra_deg: 77.815110, dec_deg: -67.636448, label: P00086}
+    - {ra_deg: 69.554559, dec_deg: -62.608244, label: P00087}
+    - {ra_deg: 74.444594, dec_deg: -67.203263, label: P00088}
+    - {ra_deg: 75.814959, dec_deg: -67.941993, label: P00089}
+    - {ra_deg: 71.232375, dec_deg: -50.600438, label: P00090}
+    - {ra_deg: 87.976342, dec_deg: -60.830680, label: P00091}
+    - {ra_deg: 80.906221, dec_deg: -66.195207, label: P00092}
+    - {ra_deg: 81.590800, dec_deg: -68.337902, label: P00093}
+    - {ra_deg: 79.366838, dec_deg: -67.542538, label: P00094}
+    - {ra_deg: 80.513871, dec_deg: -67.045487, label: P00095}
+    - {ra_deg: 95.881197, dec_deg: -52.372648, label: P00096}
+    - {ra_deg: 81.812086, dec_deg: -64.836280, label: P00097}
+    - {ra_deg: 82.597665, dec_deg: -67.271658, label: P00098}
+    - {ra_deg: 82.563868, dec_deg: -66.264552, label: P00099}
+    - {ra_deg: 81.897558, dec_deg: -66.921053, label: P00100}
+    - {ra_deg: 83.352770, dec_deg: -71.523873, label: P00102}
+    - {ra_deg: 75.103582, dec_deg: -71.056406, label: P00103}
+    - {ra_deg: 75.940041, dec_deg: -70.497265, label: P00104}
+    - {ra_deg: 77.711832, dec_deg: -71.349562, label: P00106}
+    - {ra_deg: 26.463531, dec_deg: -57.198092, label: P00108}
+    - {ra_deg: 18.279857, dec_deg: -72.532542, label: P00109}
+    - {ra_deg: 86.380258, dec_deg: -61.560775, label: P00110}
+    - {ra_deg: 87.415702, dec_deg: -69.721004, label: P00111}
+    - {ra_deg: 84.312695, dec_deg: -67.732144, label: P00112}
+    - {ra_deg: 68.387698, dec_deg: -70.318468, label: P00113}
+    - {ra_deg: 73.896058, dec_deg: -70.035987, label: P00114}
+    - {ra_deg: 71.778742, dec_deg: -65.833582, label: P00115}
+    - {ra_deg: 80.767289, dec_deg: -71.220746, label: P00116}
+    - {ra_deg: 79.120917, dec_deg: -70.414605, label: P00117}
+    - {ra_deg: 79.011157, dec_deg: -71.317471, label: P00119}
+    - {ra_deg: 86.027739, dec_deg: -64.970404, label: P00120}
+    - {ra_deg: 51.710078, dec_deg: -53.336035, label: P00121}
+    - {ra_deg: 96.377492, dec_deg: -51.846716, label: P00122}
+    - {ra_deg: 78.669880, dec_deg: -68.221551, label: P00123}
+    - {ra_deg: 13.024911, dec_deg: -71.858842, label: P00124}
+    - {ra_deg: 81.957336, dec_deg: -60.686933, label: P00125}
+    - {ra_deg: 91.034189, dec_deg: -67.494806, label: P00126}
+    - {ra_deg: 74.306757, dec_deg: -65.843321, label: P00127}
+    - {ra_deg: 14.862254, dec_deg: -72.843055, label: P00128}
+    - {ra_deg: 69.276797, dec_deg: -69.430563, label: P00129}
+    - {ra_deg: 70.782136, dec_deg: -70.316933, label: P00130}
+    - {ra_deg: 81.879280, dec_deg: -63.037356, label: P00131}
+    - {ra_deg: 11.103459, dec_deg: -72.588358, label: P00132}
+    - {ra_deg: 91.534785, dec_deg: -70.929363, label: P00133}
+    - {ra_deg: 92.081134, dec_deg: -70.324322, label: P00134}
+    - {ra_deg: 79.313935, dec_deg: -61.970469, label: P00135}
+    - {ra_deg: 84.657213, dec_deg: -65.324651, label: P00136}
+    - {ra_deg: 82.858273, dec_deg: -62.556660, label: P00137}
+    - {ra_deg: 75.132226, dec_deg: -65.497303, label: P00138}
+    - {ra_deg: 82.400005, dec_deg: -70.706418, label: P00140}
+    - {ra_deg: 25.387553, dec_deg: -57.743191, label: P00141}
+    - {ra_deg: 66.455060, dec_deg: -56.573309, label: P00143}
+    - {ra_deg: 81.231861, dec_deg: -69.996868, label: P00144}
+    - {ra_deg: 84.298703, dec_deg: -62.058419, label: P00145}
+    - {ra_deg: 93.883681, dec_deg: -70.374595, label: P00146}
+    - {ra_deg: 16.145474, dec_deg: -70.339633, label: P00147}
+    - {ra_deg: 76.122381, dec_deg: -57.124155, label: P00148}
+    - {ra_deg: 79.221331, dec_deg: -53.570456, label: P00150}
+    - {ra_deg: 77.494223, dec_deg: -63.624939, label: P00151}
+    - {ra_deg: 84.656286, dec_deg: -70.856730, label: P00152}
+    - {ra_deg: 75.394640, dec_deg: -68.688681, label: P00153}
+    - {ra_deg: 82.684971, dec_deg: -69.225120, label: P00154}
+    - {ra_deg: 95.197069, dec_deg: -52.044410, label: P00156}
+    - {ra_deg: 84.852737, dec_deg: -69.972026, label: P00158}
+    - {ra_deg: 80.798704, dec_deg: -56.097638, label: P00159}
+    - {ra_deg: 75.693862, dec_deg: -69.633589, label: P00161}
+    - {ra_deg: 59.281845, dec_deg: -54.710536, label: P00162}
+    - {ra_deg: 75.303335, dec_deg: -51.911719, label: P00163}
+    - {ra_deg: 78.724369, dec_deg: -69.506870, label: P00164}
+    - {ra_deg: 63.154955, dec_deg: -51.345832, label: P00165}
+    - {ra_deg: 66.818071, dec_deg: -61.125135, label: P00166}
+    - {ra_deg: 89.619146, dec_deg: -72.338776, label: P00167}
+    - {ra_deg: 95.627317, dec_deg: -51.503544, label: P00169}
+    - {ra_deg: 90.491681, dec_deg: -71.465794, label: P00170}
+    - {ra_deg: 79.084661, dec_deg: -68.830199, label: P00172}
+    - {ra_deg: 85.667747, dec_deg: -70.448381, label: P00177}
+    - {ra_deg: 81.073205, dec_deg: -69.563698, label: P00178}
+    - {ra_deg: 101.184883, dec_deg: -50.542311, label: P00179}
+    - {ra_deg: 81.184088, dec_deg: -65.214751, label: P00182}
+    - {ra_deg: 84.273675, dec_deg: -69.405097, label: P00183}
+    - {ra_deg: 8.728471, dec_deg: -73.296154, label: P00184}
+    - {ra_deg: 68.222157, dec_deg: -61.136785, label: P00185}
+    - {ra_deg: 86.032060, dec_deg: -58.872430, label: P00186}
+    - {ra_deg: 24.780971, dec_deg: -57.249754, label: P00207}
+    - {ra_deg: 319.178262, dec_deg: -65.753989, label: P00224}
+    - {ra_deg: 317.494906, dec_deg: -66.501108, label: P00229}
+    - {ra_deg: 1.086545, dec_deg: -54.421019, label: P00236}
+    - {ra_deg: 315.364603, dec_deg: -66.379977, label: P00252}
+    - {ra_deg: 32.824234, dec_deg: -47.409888, label: P00267}
+    - {ra_deg: 323.570313, dec_deg: -66.839064, label: P00299}
+    - {ra_deg: 50.435491, dec_deg: -29.770833, label: P00307}
+    - {ra_deg: 2.073736, dec_deg: -53.094604, label: P00311}
+    - {ra_deg: 356.420918, dec_deg: -59.637762, label: P00313}
+    - {ra_deg: 321.724643, dec_deg: -67.379359, label: P00317}
+    - {ra_deg: 352.929721, dec_deg: -59.417622, label: P00320}
+    - {ra_deg: 24.532791, dec_deg: -46.185818, label: P00322}
+    - {ra_deg: 321.122325, dec_deg: -66.899713, label: P00324}
+    - {ra_deg: 321.833512, dec_deg: -66.297018, label: P00332}
+    - {ra_deg: 350.717551, dec_deg: -58.224476, label: P00350}
+    - {ra_deg: 356.194831, dec_deg: -46.949406, label: P00352}
+    - {ra_deg: 55.346478, dec_deg: -28.516288, label: P00354}
+    - {ra_deg: 33.465482, dec_deg: -46.185612, label: P00357}
+    - {ra_deg: 339.376088, dec_deg: -54.109495, label: P00359}
+    - {ra_deg: 354.252396, dec_deg: -58.946596, label: P00360}
+    - {ra_deg: 51.800834, dec_deg: -29.063183, label: P00361}
+    - {ra_deg: 347.457725, dec_deg: -59.267519, label: P00362}
+    - {ra_deg: 322.176925, dec_deg: -59.236837, label: P00363}
+    - {ra_deg: 18.189391, dec_deg: -51.304621, label: P00365}
+    - {ra_deg: 90.468940, dec_deg: -32.084743, label: P00366}
+    - {ra_deg: 55.310115, dec_deg: -26.111367, label: P00370}
+    - {ra_deg: 351.317880, dec_deg: -60.252368, label: P00380}
+    - {ra_deg: 277.379023, dec_deg: 38.823546, label: P00384}
+    - {ra_deg: 66.677171, dec_deg: -21.743944, label: P00385}
+    - {ra_deg: 1.386133, dec_deg: -52.334159, label: P00386}
+    - {ra_deg: 331.879205, dec_deg: -57.459710, label: P00396}
+    - {ra_deg: 66.619265, dec_deg: -20.825484, label: P00399}
+    - {ra_deg: 55.929663, dec_deg: -26.772025, label: P00400}
+    - {ra_deg: 354.623185, dec_deg: -51.847885, label: P00402}
+    - {ra_deg: 51.237061, dec_deg: -29.393407, label: P00407}
+    - {ra_deg: 46.763917, dec_deg: -33.903228, label: P00408}
+    - {ra_deg: 21.727671, dec_deg: -43.200256, label: P00409}
+    - {ra_deg: 355.132534, dec_deg: -59.025617, label: P00414}
+    - {ra_deg: 25.339448, dec_deg: -40.913849, label: P00419}
+    - {ra_deg: 321.649727, dec_deg: -61.667493, label: P00421}
+    - {ra_deg: 10.632321, dec_deg: -43.361013, label: P00423}
+    - {ra_deg: 59.377413, dec_deg: -31.229158, label: P00424}
+    - {ra_deg: 55.867053, dec_deg: -28.940714, label: P00425}
+    - {ra_deg: 350.619255, dec_deg: -59.096195, label: P00427}
+    - {ra_deg: 29.653720, dec_deg: -34.890490, label: P00428}
+    - {ra_deg: 319.377587, dec_deg: -60.255027, label: P00432}
+    - {ra_deg: 10.567104, dec_deg: -41.982354, label: P00436}
+    - {ra_deg: 50.934638, dec_deg: -28.928971, label: P00440}
+    - {ra_deg: 7.966788, dec_deg: -51.257846, label: P00459}
+    - {ra_deg: 58.297622, dec_deg: -23.048156, label: P00465}
+    - {ra_deg: 8.300222, dec_deg: -45.077734, label: P00467}
+    - {ra_deg: 344.589576, dec_deg: -60.263560, label: P00469}
+    - {ra_deg: 9.520266, dec_deg: -42.220950, label: P00472}
+    - {ra_deg: 57.460806, dec_deg: -23.442335, label: P00488}
+    - {ra_deg: 334.663875, dec_deg: -58.600291, label: P00489}
+    - {ra_deg: 330.417140, dec_deg: -57.041895, label: P00505}
+    - {ra_deg: 56.726665, dec_deg: -23.940728, label: P00513}
+    - {ra_deg: 43.030550, dec_deg: -27.168661, label: P00516}
+    - {ra_deg: 281.084774, dec_deg: 47.406031, label: P00523}
+    - {ra_deg: 276.581597, dec_deg: 37.454618, label: P00578}
+    - {ra_deg: 280.904377, dec_deg: 46.097178, label: P00585}
+    - {ra_deg: 287.743739, dec_deg: 60.324918, label: P00636}
+    - {ra_deg: 278.675469, dec_deg: 41.756308, label: P00677}
+    - {ra_deg: 287.969215, dec_deg: 59.152041, label: P00707}
+    - {ra_deg: 278.088691, dec_deg: 40.600377, label: P00708}
+    - {ra_deg: 277.711504, dec_deg: 39.800293, label: P00729}
+    - {ra_deg: 286.368594, dec_deg: 57.225364, label: P00833}
+    - {ra_deg: 281.234215, dec_deg: 50.356126, label: P00854}
+    - {ra_deg: 282.638022, dec_deg: 49.356917, label: P00855}
+    - {ra_deg: 279.049052, dec_deg: 43.318368, label: P00871}
+    - {ra_deg: 279.636994, dec_deg: 44.655127, label: P00873}
+    - {ra_deg: 283.778657, dec_deg: 52.491100, label: P00924}
+    - {ra_deg: 284.898118, dec_deg: 54.460880, label: P00941}
+    - {ra_deg: 275.358059, dec_deg: 37.844953, label: P00942}
+    - {ra_deg: 252.394179, dec_deg: 47.228325, label: P00951}
+    - {ra_deg: 205.841117, dec_deg: 62.491117, label: P00963}
+    - {ra_deg: 230.541924, dec_deg: 63.648046, label: P00995}
+    - {ra_deg: 215.391199, dec_deg: 52.505981, label: P01022}
+    - {ra_deg: 215.568706, dec_deg: 54.544221, label: P01023}
+    - {ra_deg: 216.034065, dec_deg: 53.092074, label: P01038}
+    - {ra_deg: 263.433671, dec_deg: 48.793818, label: P01070}
+    - {ra_deg: 216.071813, dec_deg: 53.579360, label: P01071}
+    - {ra_deg: 281.975803, dec_deg: 51.308670, label: P01082}
+    - {ra_deg: 289.203921, dec_deg: 62.476090, label: P01104}
+    - {ra_deg: 288.659060, dec_deg: 61.303012, label: P01108}
+    - {ra_deg: 283.329508, dec_deg: 50.160145, label: P01132}
+    - {ra_deg: 269.927626, dec_deg: 45.860588, label: P01133}
+    - {ra_deg: 280.144553, dec_deg: 42.808242, label: P01134}
+    - {ra_deg: 255.636828, dec_deg: 59.740394, label: P01141}
+    - {ra_deg: 264.302904, dec_deg: 48.792480, label: P01142}
+    - {ra_deg: 289.920733, dec_deg: 65.420163, label: P01166}
+    - {ra_deg: 213.551135, dec_deg: 62.672425, label: P01172}
+    - {ra_deg: 276.964304, dec_deg: 39.800274, label: P01178}
+    - {ra_deg: 277.150639, dec_deg: 40.702689, label: P01193}
+    - {ra_deg: 252.835993, dec_deg: 50.747161, label: P01204}
+    - {ra_deg: 269.200680, dec_deg: 61.888658, label: P01211}
+    - {ra_deg: 291.205780, dec_deg: 67.083662, label: P01222}
+    - {ra_deg: 285.021692, dec_deg: 53.287966, label: P01247}
+    - {ra_deg: 237.361116, dec_deg: 48.596906, label: P01259}
+    - {ra_deg: 247.847977, dec_deg: 42.340756, label: P01260}
+    - {ra_deg: 236.218997, dec_deg: 42.926243, label: P01262}
+    - {ra_deg: 256.333565, dec_deg: 56.500729, label: P01273}
+    - {ra_deg: 264.390928, dec_deg: 42.926995, label: P01278}
+    - {ra_deg: 287.316279, dec_deg: 58.565887, label: P01281}
+    - {ra_deg: 256.804267, dec_deg: 47.572537, label: P01285}
+    - {ra_deg: 262.197846, dec_deg: 50.497558, label: P01317}
+    - {ra_deg: 262.567771, dec_deg: 48.791092, label: P01318}
+    - {ra_deg: 285.738822, dec_deg: 56.220112, label: P01340}
+    - {ra_deg: 281.623664, dec_deg: 48.886286, label: P01346}
+    - {ra_deg: 254.065656, dec_deg: 57.198378, label: P01354}
+    - {ra_deg: 275.019943, dec_deg: 41.950322, label: P01357}
+    - {ra_deg: 285.824862, dec_deg: 55.407958, label: P01362}
+    - {ra_deg: 239.260985, dec_deg: 41.860864, label: P01394}
+    - {ra_deg: 210.615296, dec_deg: 55.246026, label: P01402}
+    - {ra_deg: 243.480035, dec_deg: 54.362117, label: P01430}
+    - {ra_deg: 269.485794, dec_deg: 38.321963, label: P01437}
+    - {ra_deg: 267.529722, dec_deg: 43.670043, label: P01439}
+    - {ra_deg: 285.993221, dec_deg: 58.248932, label: P01441}
+    - {ra_deg: 281.458269, dec_deg: 63.749082, label: P01446}
+    - {ra_deg: 265.947652, dec_deg: 59.933026, label: P01450}
+    - {ra_deg: 272.201538, dec_deg: 46.054929, label: P01451}
+    - {ra_deg: 198.512620, dec_deg: 62.339432, label: P01480}
+    - {ra_deg: 268.665347, dec_deg: 50.356278, label: P01481}
+    - {ra_deg: 268.515724, dec_deg: 43.123143, label: P01483}
+    - {ra_deg: 272.733373, dec_deg: 28.916447, label: P01497}
+    - {ra_deg: 281.713486, dec_deg: 45.561587, label: P01500}
+    - {ra_deg: 230.129792, dec_deg: 58.309650, label: P01508}
+    - {ra_deg: 261.393431, dec_deg: 59.934755, label: P01519}
+    - {ra_deg: 262.654827, dec_deg: 49.329945, label: P01556}
+    - {ra_deg: 269.759330, dec_deg: 47.619096, label: P01560}
+    - {ra_deg: 257.080618, dec_deg: 55.828952, label: P01570}
+    - {ra_deg: 288.310040, dec_deg: 58.370211, label: P01583}
+    - {ra_deg: 257.959781, dec_deg: 40.247421, label: P01586}
+    - {ra_deg: 243.131119, dec_deg: 50.160281, label: P01591}
+    - {ra_deg: 249.340740, dec_deg: 41.241772, label: P01597}
+    - {ra_deg: 267.618056, dec_deg: 55.438311, label: P01606}
+    - {ra_deg: 216.296291, dec_deg: 56.806852, label: P01609}
+    - {ra_deg: 201.881418, dec_deg: 63.206016, label: P01614}
+    - {ra_deg: 269.006655, dec_deg: 54.617568, label: P01620}
+    - {ra_deg: 249.002207, dec_deg: 47.814180, label: P01623}
+    - {ra_deg: 266.216500, dec_deg: 45.663960, label: P01624}
+    - {ra_deg: 277.376573, dec_deg: 41.168447, label: P01634}
+    - {ra_deg: 273.646716, dec_deg: 43.904890, label: P01645}
+    - {ra_deg: 253.956452, dec_deg: 42.732644, label: P01654}
+    - {ra_deg: 268.193888, dec_deg: 17.878941, label: P01852}
+    - {ra_deg: 264.980666, dec_deg: 17.768317, label: P02070}
+    - {ra_deg: 273.600816, dec_deg: 31.423884, label: P02185}
+    - {ra_deg: 240.235365, dec_deg: 21.035212, label: P02222}
+    - {ra_deg: 239.309652, dec_deg: 20.905357, label: P02232}
+    - {ra_deg: 268.015773, dec_deg: 23.151821, label: P02247}
+    - {ra_deg: 271.636159, dec_deg: 28.594258, label: P02299}
+    - {ra_deg: 221.532205, dec_deg: 29.554865, label: P02315}
+    - {ra_deg: 269.500776, dec_deg: 28.015296, label: P02373}
+    - {ra_deg: 265.778797, dec_deg: 23.106698, label: P02425}
+    - {ra_deg: 268.736292, dec_deg: 28.626445, label: P02449}
+    - {ra_deg: 269.350476, dec_deg: 18.280477, label: P02462}
+    - {ra_deg: 260.942270, dec_deg: 17.771443, label: P02466}
+    - {ra_deg: 266.933280, dec_deg: 23.051468, label: P02475}
+    - {ra_deg: 222.439744, dec_deg: 29.743801, label: P02480}
+    - {ra_deg: 265.916845, dec_deg: 22.068928, label: P02496}
+    - {ra_deg: 260.562363, dec_deg: 17.043811, label: P02501}
+    - {ra_deg: 266.664786, dec_deg: 22.444541, label: P02503}
+    - {ra_deg: 261.222581, dec_deg: 19.493399, label: P02509}
+    - {ra_deg: 268.751704, dec_deg: 21.468864, label: P02523}
+    - {ra_deg: 268.169159, dec_deg: 21.427829, label: P02527}
+    - {ra_deg: 268.913081, dec_deg: 26.719016, label: P02549}
+    - {ra_deg: 258.843703, dec_deg: 17.767841, label: P02550}
+    - {ra_deg: 207.461477, dec_deg: 32.801301, label: P02555}
+    - {ra_deg: 268.569601, dec_deg: 20.410639, label: P02579}
+    - {ra_deg: 268.810097, dec_deg: 25.062816, label: P02606}
+    - {ra_deg: 267.756952, dec_deg: 19.401806, label: P02632}
+    - {ra_deg: 266.661089, dec_deg: 19.556209, label: P02667}
+    - {ra_deg: 268.863059, dec_deg: 23.504254, label: P02668}
+    - {ra_deg: 71.383058, dec_deg: -69.395362, label: P100101}
+    - {ra_deg: 70.684109, dec_deg: -63.616953, label: P100105}
+    - {ra_deg: 80.644729, dec_deg: -67.506601, label: P100107}
+    - {ra_deg: 92.268506, dec_deg: -68.490238, label: P100118}
+    - {ra_deg: 101.238045, dec_deg: -51.438262, label: P100139}
+    - {ra_deg: 11.760744, dec_deg: -73.843823, label: P100142}
+    - {ra_deg: 88.068367, dec_deg: -66.895411, label: P100149}
+    - {ra_deg: 83.370414, dec_deg: -69.831438, label: P100155}
+    - {ra_deg: 99.975838, dec_deg: -50.650403, label: P100157}
+    - {ra_deg: 90.317193, dec_deg: -69.091594, label: P100160}
+    - {ra_deg: 65.604704, dec_deg: -61.669087, label: P100168}
+    - {ra_deg: 94.728575, dec_deg: -53.948878, label: P100173}
+    - {ra_deg: 85.978507, dec_deg: -71.051865, label: P100174}
+    - {ra_deg: 70.859088, dec_deg: -72.110522, label: P100175}
+    - {ra_deg: 69.492892, dec_deg: -71.731475, label: P100176}
+    - {ra_deg: 79.814443, dec_deg: -65.037607, label: P100181}
+    - {ra_deg: 97.048934, dec_deg: -58.946767, label: P100189}
+    - {ra_deg: 7.050169, dec_deg: -72.523223, label: P100190}
+    - {ra_deg: 86.838503, dec_deg: -62.134704, label: P100191}
+    - {ra_deg: 88.024999, dec_deg: -62.740864, label: P100192}
+    - {ra_deg: 86.649297, dec_deg: -72.091018, label: P100193}
+    - {ra_deg: 88.585929, dec_deg: -71.531303, label: P100194}
+    - {ra_deg: 79.197185, dec_deg: -58.403050, label: P100197}
+    - {ra_deg: 91.977488, dec_deg: -71.936369, label: P100198}
+    - {ra_deg: 65.186886, dec_deg: -57.343802, label: P100199}
+    - {ra_deg: 82.626612, dec_deg: -60.070124, label: P100200}
+    - {ra_deg: 73.168161, dec_deg: -56.131781, label: P100201}
+    - {ra_deg: 76.274842, dec_deg: -72.540585, label: P100202}
+    - {ra_deg: 80.433544, dec_deg: -61.058632, label: P100203}
+    - {ra_deg: 67.216918, dec_deg: -47.435050, label: P100204}
+    - {ra_deg: 82.477877, dec_deg: -72.349405, label: P100205}
+    - {ra_deg: 58.097591, dec_deg: -60.422289, label: P100206}
+    - {ra_deg: 84.952537, dec_deg: -66.418922, label: P100208}
+    - {ra_deg: 64.129433, dec_deg: -52.571408, label: P100209}
+    - {ra_deg: 9.800660, dec_deg: -72.158317, label: P100210}
+    - {ra_deg: 74.883984, dec_deg: -52.273867, label: P100211}
+    - {ra_deg: 81.202463, dec_deg: -72.880434, label: P100212}
+    - {ra_deg: 83.664725, dec_deg: -61.400754, label: P100214}
+    - {ra_deg: 90.068876, dec_deg: -53.420291, label: P100215}
+    - {ra_deg: 74.288188, dec_deg: -54.644537, label: P100216}
+    - {ra_deg: 84.686437, dec_deg: -72.346532, label: P100217}
+    - {ra_deg: 82.956640, dec_deg: -72.904564, label: P100218}
+    - {ra_deg: 78.429058, dec_deg: -72.732170, label: P100221}
+    - {ra_deg: 91.536003, dec_deg: -61.852166, label: P100222}
+    - {ra_deg: 78.440139, dec_deg: -63.787363, label: P100223}
+    - {ra_deg: 59.611806, dec_deg: -41.996342, label: P100225}
+    - {ra_deg: 82.140781, dec_deg: -56.598763, label: P100226}
+    - {ra_deg: 63.132897, dec_deg: -52.250698, label: P100227}
+    - {ra_deg: 70.537415, dec_deg: -51.455058, label: P100228}
+    - {ra_deg: 31.190783, dec_deg: -55.420836, label: P100230}
+    - {ra_deg: 69.145407, dec_deg: -61.804941, label: P100231}
+    - {ra_deg: 73.835636, dec_deg: -46.045619, label: P100232}
+    - {ra_deg: 85.294852, dec_deg: -40.893281, label: P100233}
+    - {ra_deg: 72.098961, dec_deg: -47.937791, label: P100234}
+    - {ra_deg: 72.734588, dec_deg: -58.864888, label: P100235}
+    - {ra_deg: 45.971783, dec_deg: -55.226958, label: P100238}
+    - {ra_deg: 57.177402, dec_deg: -61.121369, label: P100239}
+    - {ra_deg: 14.827439, dec_deg: -70.988860, label: P100240}
+    - {ra_deg: 74.315822, dec_deg: -58.810031, label: P100242}
+    - {ra_deg: 84.614266, dec_deg: -72.863793, label: P100243}
+    - {ra_deg: 80.130722, dec_deg: -53.422102, label: P100244}
+    - {ra_deg: 63.237317, dec_deg: -50.422416, label: P100245}
+    - {ra_deg: 81.936102, dec_deg: -59.421906, label: P100246}
+    - {ra_deg: 86.085696, dec_deg: -65.581535, label: P100247}
+    - {ra_deg: 67.090495, dec_deg: -51.953063, label: P100248}
+    - {ra_deg: 94.274327, dec_deg: -58.705262, label: P100249}
+    - {ra_deg: 79.661757, dec_deg: -56.506621, label: P100250}
+    - {ra_deg: 86.564911, dec_deg: -55.607909, label: P100251}
+    - {ra_deg: 67.083160, dec_deg: -51.502304, label: P100253}
+    - {ra_deg: 69.704317, dec_deg: -43.439668, label: P100254}
+    - {ra_deg: 72.971678, dec_deg: -49.869433, label: P100255}
+    - {ra_deg: 42.450998, dec_deg: -53.025871, label: P100256}
+    - {ra_deg: 9.844847, dec_deg: -75.681376, label: P100257}
+    - {ra_deg: 77.560509, dec_deg: -59.669592, label: P100258}
+    - {ra_deg: 94.803899, dec_deg: -52.445675, label: P100259}
+    - {ra_deg: 71.847619, dec_deg: -43.864025, label: P100260}
+    - {ra_deg: 86.657725, dec_deg: -37.850250, label: P100261}
+    - {ra_deg: 7.296804, dec_deg: -74.713433, label: P100262}
+    - {ra_deg: 19.132333, dec_deg: -70.818589, label: P100263}
+    - {ra_deg: 74.519271, dec_deg: -64.217623, label: P100265}
+    - {ra_deg: 50.346459, dec_deg: -57.535278, label: P100266}
+    - {ra_deg: 70.482513, dec_deg: -53.742652, label: P100268}
+    - {ra_deg: 68.936347, dec_deg: -45.004997, label: P100270}
+    - {ra_deg: 71.299537, dec_deg: -48.241546, label: P100272}
+    - {ra_deg: 84.062031, dec_deg: -53.037112, label: P100273}
+    - {ra_deg: 14.479108, dec_deg: -74.555294, label: P100274}
+    - {ra_deg: 74.592386, dec_deg: -61.119260, label: P100276}
+    - {ra_deg: 75.373318, dec_deg: -61.641437, label: P100278}
+    - {ra_deg: 74.325689, dec_deg: -46.394517, label: P100280}
+    - {ra_deg: 41.366139, dec_deg: -54.081911, label: P100281}
+    - {ra_deg: 58.588734, dec_deg: -47.896579, label: P100284}
+    - {ra_deg: 67.487639, dec_deg: -49.995761, label: P100285}
+    - {ra_deg: 86.103241, dec_deg: -60.860541, label: P100286}
+    - {ra_deg: 78.029728, dec_deg: -55.749421, label: P100287}
+    - {ra_deg: 44.328033, dec_deg: -47.968111, label: P100288}
+    - {ra_deg: 84.740789, dec_deg: -55.605364, label: P100289}
+    - {ra_deg: 20.736527, dec_deg: -73.244009, label: P100290}
+    - {ra_deg: 69.264224, dec_deg: -45.579682, label: P100291}
+    - {ra_deg: 73.871435, dec_deg: -50.332504, label: P100292}
+    - {ra_deg: 68.763130, dec_deg: -60.673918, label: P100293}
+    - {ra_deg: 60.900733, dec_deg: -47.433655, label: P100295}
+    - {ra_deg: 75.920423, dec_deg: -63.198100, label: P100296}
+    - {ra_deg: 70.328478, dec_deg: -48.652436, label: P100297}
+    - {ra_deg: 70.897130, dec_deg: -45.743573, label: P100298}
+    - {ra_deg: 91.561701, dec_deg: -59.056808, label: P100300}
+    - {ra_deg: 61.278620, dec_deg: -48.006014, label: P100301}
+    - {ra_deg: 77.460122, dec_deg: -48.533197, label: P100302}
+    - {ra_deg: 99.712551, dec_deg: -51.375674, label: P100304}
+    - {ra_deg: 18.155722, dec_deg: -73.614460, label: P100305}
+    - {ra_deg: 81.759474, dec_deg: -53.984349, label: P100306}
+    - {ra_deg: 49.443032, dec_deg: -47.394163, label: P100308}
+    - {ra_deg: 70.071440, dec_deg: -54.551935, label: P100309}
+    - {ra_deg: 93.120048, dec_deg: -51.360884, label: P100310}
+    - {ra_deg: 27.340151, dec_deg: -56.560437, label: P100312}
+    - {ra_deg: 94.889750, dec_deg: -47.658866, label: P100314}
+    - {ra_deg: 76.933534, dec_deg: -49.229354, label: P100315}
+    - {ra_deg: 96.046562, dec_deg: -58.324562, label: P100316}
+    - {ra_deg: 86.936738, dec_deg: -63.115755, label: P100318}
+    - {ra_deg: 41.580941, dec_deg: -50.504185, label: P100319}
+    - {ra_deg: 61.944475, dec_deg: -61.923978, label: P100321}
+    - {ra_deg: 62.268122, dec_deg: -56.456375, label: P100323}
+    - {ra_deg: 15.509886, dec_deg: -73.776606, label: P100325}
+    - {ra_deg: 56.900727, dec_deg: -62.629877, label: P100326}
+    - {ra_deg: 89.290684, dec_deg: -52.767964, label: P100327}
+    - {ra_deg: 6.354723, dec_deg: -73.210441, label: P100328}
+    - {ra_deg: 69.441622, dec_deg: -57.521053, label: P100329}
+    - {ra_deg: 72.078210, dec_deg: -64.089279, label: P100330}
+    - {ra_deg: 85.909523, dec_deg: -62.482571, label: P100331}
+    - {ra_deg: 82.929499, dec_deg: -57.206756, label: P100333}
+    - {ra_deg: 69.987561, dec_deg: -50.715783, label: P100334}
+    - {ra_deg: 67.528855, dec_deg: -52.490420, label: P100335}
+    - {ra_deg: 59.851151, dec_deg: -44.294552, label: P100336}
+    - {ra_deg: 91.928019, dec_deg: -44.324104, label: P100337}
+    - {ra_deg: 90.676933, dec_deg: -52.701041, label: P100338}
+    - {ra_deg: 79.323254, dec_deg: -61.181646, label: P100339}
+    - {ra_deg: 50.775726, dec_deg: -45.076557, label: P100340}
+    - {ra_deg: 71.180535, dec_deg: -62.375883, label: P100341}
+    - {ra_deg: 95.146791, dec_deg: -54.536946, label: P100342}
+    - {ra_deg: 74.911606, dec_deg: -50.431811, label: P100343}
+    - {ra_deg: 71.081103, dec_deg: -43.479383, label: P100344}
+    - {ra_deg: 59.629071, dec_deg: -49.960557, label: P100345}
+    - {ra_deg: 63.716045, dec_deg: -57.344341, label: P100346}
+    - {ra_deg: 78.936639, dec_deg: -52.976502, label: P100348}
+    - {ra_deg: 76.029189, dec_deg: -51.638891, label: P100349}
+    - {ra_deg: 98.283880, dec_deg: -59.439912, label: P100351}
+    - {ra_deg: 79.888815, dec_deg: -38.103339, label: P100353}
+    - {ra_deg: 70.589675, dec_deg: -64.529745, label: P100355}
+    - {ra_deg: 69.021468, dec_deg: -63.418430, label: P100356}
+    - {ra_deg: 45.408260, dec_deg: -49.623416, label: P100358}
+    - {ra_deg: 56.469222, dec_deg: -48.908184, label: P100364}
+    - {ra_deg: 89.632267, dec_deg: -63.006987, label: P100367}
+    - {ra_deg: 55.899405, dec_deg: -57.965409, label: P100368}
+    - {ra_deg: 71.255723, dec_deg: -47.658177, label: P100372}
+    - {ra_deg: 54.082224, dec_deg: -59.038446, label: P100373}
+    - {ra_deg: 72.810624, dec_deg: -63.575667, label: P100374}
+    - {ra_deg: 61.678213, dec_deg: -51.969485, label: P100375}
+    - {ra_deg: 57.552967, dec_deg: -48.492849, label: P100376}
+    - {ra_deg: 6.432521, dec_deg: -75.608478, label: P100377}
+    - {ra_deg: 57.331141, dec_deg: -52.729406, label: P100379}
+    - {ra_deg: 39.010693, dec_deg: -50.402238, label: P100381}
+    - {ra_deg: 70.779451, dec_deg: -40.358978, label: P100382}
+    - {ra_deg: 26.660863, dec_deg: -64.122937, label: P100383}
+    - {ra_deg: 7.444149, dec_deg: -73.826058, label: P100387}
+    - {ra_deg: 74.863148, dec_deg: -44.660627, label: P100389}
+    - {ra_deg: 56.769657, dec_deg: -50.700362, label: P100390}
+    - {ra_deg: 104.738545, dec_deg: -56.376000, label: P100391}
+    - {ra_deg: 87.086347, dec_deg: -53.982008, label: P100392}
+    - {ra_deg: 5.835291, dec_deg: -73.963736, label: P100393}
+    - {ra_deg: 79.075848, dec_deg: -54.397893, label: P100394}
+    - {ra_deg: 89.696874, dec_deg: -58.215889, label: P100395}
+    - {ra_deg: 92.696624, dec_deg: -59.165688, label: P100397}
+    - {ra_deg: 333.633460, dec_deg: -58.024593, label: P100398}
+    - {ra_deg: 80.231234, dec_deg: -52.967756, label: P100401}
+    - {ra_deg: 104.024746, dec_deg: -55.651771, label: P100404}
+    - {ra_deg: 64.706746, dec_deg: -48.701647, label: P100405}
+    - {ra_deg: 4.603725, dec_deg: -73.499612, label: P100406}
+    - {ra_deg: 77.528115, dec_deg: -68.711825, label: P100410}
+    - {ra_deg: 65.800637, dec_deg: -60.844226, label: P100411}
+    - {ra_deg: 52.791434, dec_deg: -59.368296, label: P100413}
+    - {ra_deg: 49.743097, dec_deg: -60.229136, label: P100415}
+    - {ra_deg: 58.173181, dec_deg: -62.829346, label: P100416}
+    - {ra_deg: 52.458210, dec_deg: -46.460431, label: P100417}
+    - {ra_deg: 66.708244, dec_deg: -45.468096, label: P100418}
+    - {ra_deg: 28.300395, dec_deg: -60.091536, label: P100420}
+    - {ra_deg: 82.857025, dec_deg: -53.668714, label: P100426}
+    - {ra_deg: 76.249327, dec_deg: -49.574605, label: P100429}
+    - {ra_deg: 70.994023, dec_deg: -57.746986, label: P100430}
+    - {ra_deg: 92.659867, dec_deg: -38.232814, label: P100431}
+    - {ra_deg: 76.164821, dec_deg: -48.964127, label: P100434}
+    - {ra_deg: 91.552906, dec_deg: -61.385230, label: P100435}
+    - {ra_deg: 102.461045, dec_deg: -59.232224, label: P100437}
+    - {ra_deg: 66.693306, dec_deg: -49.973910, label: P100438}
+    - {ra_deg: 89.973432, dec_deg: -39.758494, label: P100441}
+    - {ra_deg: 86.408932, dec_deg: -40.349305, label: P100443}
+    - {ra_deg: 94.218515, dec_deg: -53.102620, label: P100445}
+    - {ra_deg: 53.652933, dec_deg: -47.657930, label: P100446}
+    - {ra_deg: 33.412606, dec_deg: -57.790202, label: P100448}
+    - {ra_deg: 25.769012, dec_deg: -62.089672, label: P100450}
+    - {ra_deg: 97.709868, dec_deg: -58.151670, label: P100451}
+    - {ra_deg: 86.628996, dec_deg: -38.763042, label: P100452}
+    - {ra_deg: 42.919821, dec_deg: -29.068158, label: P100453}
+    - {ra_deg: 71.858238, dec_deg: -56.024935, label: P100454}
+    - {ra_deg: 349.262680, dec_deg: -58.562186, label: P100455}
+    - {ra_deg: 60.440029, dec_deg: -60.843718, label: P100456}
+    - {ra_deg: 55.802627, dec_deg: -24.456468, label: P100457}
+    - {ra_deg: 47.121664, dec_deg: -62.606070, label: P100458}
+    - {ra_deg: 77.262715, dec_deg: -55.596264, label: P100460}
+    - {ra_deg: 60.392680, dec_deg: -54.286584, label: P100462}
+    - {ra_deg: 71.484159, dec_deg: -62.816351, label: P100463}
+    - {ra_deg: 93.889916, dec_deg: -54.386508, label: P100464}
+    - {ra_deg: 64.806701, dec_deg: -65.428419, label: P100466}
+    - {ra_deg: 80.738334, dec_deg: -55.072765, label: P100468}
+    - {ra_deg: 58.461383, dec_deg: -57.222567, label: P100473}
+    - {ra_deg: 37.517285, dec_deg: -57.585281, label: P100474}
+    - {ra_deg: 337.621227, dec_deg: -54.308753, label: P100476}
+    - {ra_deg: 51.625543, dec_deg: -46.378073, label: P100477}
+    - {ra_deg: 340.697764, dec_deg: -53.240573, label: P100478}
+    - {ra_deg: 58.277950, dec_deg: -48.509475, label: P100479}
+    - {ra_deg: 81.425035, dec_deg: -58.980875, label: P100480}
+    - {ra_deg: 44.028819, dec_deg: -51.715172, label: P100481}
+    - {ra_deg: 90.952452, dec_deg: -49.686668, label: P100482}
+    - {ra_deg: 88.719939, dec_deg: -50.700243, label: P100483}
+    - {ra_deg: 84.059140, dec_deg: -44.540188, label: P100484}
+    - {ra_deg: 105.333284, dec_deg: -55.588278, label: P100486}
+    - {ra_deg: 37.483326, dec_deg: -47.477712, label: P100487}
+    - {ra_deg: 53.794082, dec_deg: -60.843878, label: P100490}
+    - {ra_deg: 72.728533, dec_deg: -43.581946, label: P100491}
+    - {ra_deg: 68.703234, dec_deg: -48.595812, label: P100493}
+    - {ra_deg: 319.721767, dec_deg: -59.464392, label: P100494}
+    - {ra_deg: 60.881632, dec_deg: -21.685813, label: P100495}
+    - {ra_deg: 60.812031, dec_deg: -46.183107, label: P100496}
+    - {ra_deg: 84.220472, dec_deg: -57.812037, label: P100497}
+    - {ra_deg: 56.287008, dec_deg: -26.362340, label: P100498}
+    - {ra_deg: 55.988722, dec_deg: -45.354514, label: P100499}
+    - {ra_deg: 38.880941, dec_deg: -51.026741, label: P100501}
+    - {ra_deg: 73.327340, dec_deg: -61.354251, label: P100502}
+    - {ra_deg: 14.831844, dec_deg: -39.946417, label: P100503}
+    - {ra_deg: 72.388831, dec_deg: -38.289301, label: P100504}
+    - {ra_deg: 17.982230, dec_deg: -40.976693, label: P100506}
+    - {ra_deg: 95.535604, dec_deg: -48.835326, label: P100508}
+    - {ra_deg: 85.091016, dec_deg: -50.680794, label: P100509}
+    - {ra_deg: 85.972662, dec_deg: -49.686169, label: P100510}
+    - {ra_deg: 7.695522, dec_deg: -71.817234, label: P100511}
+    - {ra_deg: 335.015134, dec_deg: -57.454633, label: P100512}
+    - {ra_deg: 90.636388, dec_deg: -60.272986, label: P100514}
+    - {ra_deg: 89.723090, dec_deg: -37.072836, label: P100515}
+    - {ra_deg: 341.598749, dec_deg: -52.585710, label: P100517}
+    - {ra_deg: 6.025424, dec_deg: -45.299354, label: P100518}
+    - {ra_deg: 90.382544, dec_deg: -47.658330, label: P100519}
+    - {ra_deg: 18.972283, dec_deg: -39.908214, label: P100520}
+    - {ra_deg: 57.550587, dec_deg: -22.547187, label: P100521}
+    - {ra_deg: 64.057116, dec_deg: -50.692294, label: P100522}
+    - {ra_deg: 111.594078, dec_deg: -69.309949, label: P100524}
+    - {ra_deg: 63.656813, dec_deg: -29.654335, label: P100525}
+    - {ra_deg: 80.027977, dec_deg: -40.183548, label: P100526}
+    - {ra_deg: 19.137677, dec_deg: -63.885179, label: P100527}
+    - {ra_deg: 44.180253, dec_deg: -49.587160, label: P100528}
+    - {ra_deg: 347.493336, dec_deg: -52.453117, label: P100529}
+    - {ra_deg: 27.888078, dec_deg: -59.022430, label: P100530}
+    - {ra_deg: 335.696199, dec_deg: -59.228043, label: P100531}
+    - {ra_deg: 10.257551, dec_deg: -41.095089, label: P100532}
+    - {ra_deg: 53.476411, dec_deg: -46.214834, label: P100533}
+    - {ra_deg: 29.245944, dec_deg: -32.468344, label: P100534}
+    - {ra_deg: 67.510520, dec_deg: -62.784300, label: P100535}
+    - {ra_deg: 3.080078, dec_deg: -46.454867, label: P100536}
+    - {ra_deg: 83.259294, dec_deg: -57.855198, label: P100537}
+    - {ra_deg: 46.643150, dec_deg: -44.346046, label: P100538}
+    - {ra_deg: 25.106527, dec_deg: -34.315032, label: P100539}
+    - {ra_deg: 50.526978, dec_deg: -34.233050, label: P100540}
+    - {ra_deg: 96.786327, dec_deg: -59.866861, label: P100541}
+    - {ra_deg: 350.101247, dec_deg: -56.246379, label: P100543}
+    - {ra_deg: 51.708372, dec_deg: -55.343139, label: P100544}
+    - {ra_deg: 28.963109, dec_deg: -60.386182, label: P100545}
+    - {ra_deg: 1.659795, dec_deg: -55.576532, label: P100546}
+    - {ra_deg: 91.591734, dec_deg: -51.714547, label: P100547}
+    - {ra_deg: 61.816075, dec_deg: -56.026557, label: P100548}
+    - {ra_deg: 16.657829, dec_deg: -39.253318, label: P100549}
+    - {ra_deg: 65.952837, dec_deg: -53.725564, label: P100550}
+    - {ra_deg: 56.839992, dec_deg: -23.186705, label: P100551}
+    - {ra_deg: 71.863120, dec_deg: -45.472267, label: P100552}
+    - {ra_deg: 66.373010, dec_deg: -20.020655, label: P100555}
+    - {ra_deg: 45.307721, dec_deg: -51.602210, label: P100556}
+    - {ra_deg: 320.897139, dec_deg: -59.829702, label: P100558}
+    - {ra_deg: 53.251428, dec_deg: -58.814745, label: P100559}
+    - {ra_deg: 68.700261, dec_deg: -19.382721, label: P100560}
+    - {ra_deg: 63.765972, dec_deg: -61.876436, label: P100561}
+    - {ra_deg: 58.367383, dec_deg: -22.142660, label: P100562}
+    - {ra_deg: 96.827880, dec_deg: -58.047356, label: P100563}
+    - {ra_deg: 1.514875, dec_deg: -46.432845, label: P100564}
+    - {ra_deg: 95.970177, dec_deg: -47.278848, label: P100566}
+    - {ra_deg: 337.142833, dec_deg: -59.897386, label: P100567}
+    - {ra_deg: 18.596623, dec_deg: -61.395061, label: P100571}
+    - {ra_deg: 38.625585, dec_deg: -47.911518, label: P100572}
+    - {ra_deg: 44.436803, dec_deg: -28.519314, label: P100573}
+    - {ra_deg: 52.773297, dec_deg: -61.497554, label: P100574}
+    - {ra_deg: 320.075992, dec_deg: -62.282241, label: P100575}
+    - {ra_deg: 81.990681, dec_deg: -26.077628, label: P100576}
+    - {ra_deg: 54.022697, dec_deg: -49.686468, label: P100577}
+    - {ra_deg: 351.497304, dec_deg: -62.417374, label: P100579}
+    - {ra_deg: 103.023528, dec_deg: -55.749380, label: P100580}
+    - {ra_deg: 17.716574, dec_deg: -44.868697, label: P100582}
+    - {ra_deg: 89.259408, dec_deg: -36.629684, label: P100584}
+    - {ra_deg: 354.611422, dec_deg: -47.315381, label: P100586}
+    - {ra_deg: 81.838380, dec_deg: -63.619832, label: P100587}
+    - {ra_deg: 52.082275, dec_deg: -26.911783, label: P100588}
+    - {ra_deg: 67.696007, dec_deg: -21.686010, label: P100591}
+    - {ra_deg: 64.413479, dec_deg: -59.818930, label: P100592}
+    - {ra_deg: 87.257827, dec_deg: -49.573342, label: P100593}
+    - {ra_deg: 77.541653, dec_deg: -30.786141, label: P100594}
+    - {ra_deg: 359.968816, dec_deg: -51.402128, label: P100595}
+    - {ra_deg: 55.587534, dec_deg: -45.978711, label: P100597}
+    - {ra_deg: 45.165028, dec_deg: -47.726352, label: P100598}
+    - {ra_deg: 64.571339, dec_deg: -44.363874, label: P100599}
+    - {ra_deg: 88.517293, dec_deg: -58.065242, label: P100600}
+    - {ra_deg: 1.429639, dec_deg: -47.155229, label: P100601}
+    - {ra_deg: 69.539932, dec_deg: -42.585493, label: P100602}
+    - {ra_deg: 27.260045, dec_deg: -64.857735, label: P100603}
+    - {ra_deg: 93.644958, dec_deg: -50.087920, label: P100604}
+    - {ra_deg: 80.618088, dec_deg: -41.027598, label: P100605}
+    - {ra_deg: 77.185739, dec_deg: -20.399015, label: P100607}
+    - {ra_deg: 105.892422, dec_deg: -69.057361, label: P100610}
+    - {ra_deg: 90.645100, dec_deg: -43.398053, label: P100611}
+    - {ra_deg: 329.893253, dec_deg: -56.436298, label: P100613}
+    - {ra_deg: 24.247773, dec_deg: -62.720261, label: P100614}
+    - {ra_deg: 98.070476, dec_deg: -53.495251, label: P100615}
+    - {ra_deg: 58.735084, dec_deg: -21.580317, label: P100616}
+    - {ra_deg: 7.252489, dec_deg: -45.165505, label: P100617}
+    - {ra_deg: 63.612939, dec_deg: -54.991844, label: P100618}
+    - {ra_deg: 349.939885, dec_deg: -49.348065, label: P100620}
+    - {ra_deg: 45.555289, dec_deg: -59.713962, label: P100621}
+    - {ra_deg: 57.023339, dec_deg: -25.087127, label: P100623}
+    - {ra_deg: 80.361198, dec_deg: -41.473254, label: P100624}
+    - {ra_deg: 41.210966, dec_deg: -30.967915, label: P100625}
+    - {ra_deg: 46.820514, dec_deg: -32.009630, label: P100626}
+    - {ra_deg: 314.530770, dec_deg: -60.035774, label: P100627}
+    - {ra_deg: 345.568462, dec_deg: -51.326384, label: P100628}
+    - {ra_deg: 7.413754, dec_deg: -42.028074, label: P100629}
+    - {ra_deg: 67.697762, dec_deg: -19.866075, label: P100630}
+    - {ra_deg: 38.606972, dec_deg: -53.654551, label: P100631}
+    - {ra_deg: 312.959695, dec_deg: -64.444277, label: P100632}
+    - {ra_deg: 46.305057, dec_deg: -50.564593, label: P100633}
+    - {ra_deg: 315.759098, dec_deg: -65.780057, label: P100634}
+    - {ra_deg: 39.140192, dec_deg: -51.570909, label: P100635}
+    - {ra_deg: 316.388782, dec_deg: -61.269683, label: P100638}
+    - {ra_deg: 80.001925, dec_deg: -40.951534, label: P100639}
+    - {ra_deg: 63.081741, dec_deg: -64.127248, label: P100641}
+    - {ra_deg: 320.702976, dec_deg: -58.765310, label: P100642}
+    - {ra_deg: 13.740809, dec_deg: -49.017490, label: P100643}
+    - {ra_deg: 321.747280, dec_deg: -58.445402, label: P100644}
+    - {ra_deg: 353.928175, dec_deg: -50.116724, label: P100645}
+    - {ra_deg: 43.126599, dec_deg: -28.008033, label: P100646}
+    - {ra_deg: 61.953083, dec_deg: -47.672614, label: P100647}
+    - {ra_deg: 89.553525, dec_deg: -40.199455, label: P100650}
+    - {ra_deg: 317.705361, dec_deg: -60.595103, label: P100651}
+    - {ra_deg: 50.583208, dec_deg: -51.569500, label: P100652}
+    - {ra_deg: 19.855491, dec_deg: -37.740902, label: P100653}
+    - {ra_deg: 22.483510, dec_deg: -62.873193, label: P100654}
+    - {ra_deg: 77.983329, dec_deg: -20.058672, label: P100655}
+    - {ra_deg: 4.007555, dec_deg: -44.351803, label: P100656}
+    - {ra_deg: 105.860345, dec_deg: -57.891124, label: P100657}
+    - {ra_deg: 100.761320, dec_deg: -59.301537, label: P100658}
+    - {ra_deg: 59.100832, dec_deg: -22.429430, label: P100660}
+    - {ra_deg: 82.221999, dec_deg: -49.615338, label: P100661}
+    - {ra_deg: 65.937101, dec_deg: -44.551017, label: P100662}
+    - {ra_deg: 0.710967, dec_deg: -53.575991, label: P100663}
+    - {ra_deg: 105.323648, dec_deg: -57.484518, label: P100664}
+    - {ra_deg: 55.638740, dec_deg: -27.261348, label: P100665}
+    - {ra_deg: 19.211399, dec_deg: -41.305523, label: P100667}
+    - {ra_deg: 346.027131, dec_deg: -52.020713, label: P100668}
+    - {ra_deg: 33.903283, dec_deg: -48.043869, label: P100669}
+    - {ra_deg: 323.483828, dec_deg: -61.610180, label: P100670}
+    - {ra_deg: 8.922096, dec_deg: -41.871531, label: P100671}
+    - {ra_deg: 69.338342, dec_deg: -28.577581, label: P100672}
+    - {ra_deg: 71.645862, dec_deg: -21.006321, label: P100673}
+    - {ra_deg: 62.866536, dec_deg: -59.647091, label: P100674}
+    - {ra_deg: 332.247505, dec_deg: -56.339928, label: P100675}
+    - {ra_deg: 18.496070, dec_deg: -37.652993, label: P100676}
+    - {ra_deg: 21.736349, dec_deg: -59.782319, label: P100678}
+    - {ra_deg: 349.839337, dec_deg: -57.516834, label: P100679}
+    - {ra_deg: 55.639433, dec_deg: -22.428747, label: P100680}
+    - {ra_deg: 42.242766, dec_deg: -30.231329, label: P100681}
+    - {ra_deg: 73.871034, dec_deg: -38.390831, label: P100683}
+    - {ra_deg: 94.754909, dec_deg: -41.735186, label: P100684}
+    - {ra_deg: 71.280302, dec_deg: -19.921499, label: P100685}
+    - {ra_deg: 87.775245, dec_deg: -46.644187, label: P100686}
+    - {ra_deg: 58.057946, dec_deg: -21.488371, label: P100687}
+    - {ra_deg: 6.937695, dec_deg: -71.189075, label: P100689}
+    - {ra_deg: 27.389761, dec_deg: -51.074231, label: P100690}
+    - {ra_deg: 0.400228, dec_deg: -49.356266, label: P100691}
+    - {ra_deg: 69.192690, dec_deg: -64.027174, label: P100692}
+    - {ra_deg: 21.450520, dec_deg: -37.044202, label: P100694}
+    - {ra_deg: 59.706617, dec_deg: -33.016391, label: P100695}
+    - {ra_deg: 26.373170, dec_deg: -56.100210, label: P100696}
+    - {ra_deg: 94.030238, dec_deg: -42.373866, label: P100697}
+    - {ra_deg: 37.243950, dec_deg: -52.698911, label: P100698}
+    - {ra_deg: 321.972533, dec_deg: -60.089821, label: P100699}
+    - {ra_deg: 65.197082, dec_deg: -28.647084, label: P100700}
+    - {ra_deg: 96.197575, dec_deg: -55.545189, label: P100701}
+    - {ra_deg: 74.645812, dec_deg: -63.363269, label: P100702}
+    - {ra_deg: 33.025101, dec_deg: -48.212720, label: P100703}
+    - {ra_deg: 59.833282, dec_deg: -22.024681, label: P100704}
+    - {ra_deg: 13.825217, dec_deg: -39.198374, label: P100705}
+    - {ra_deg: 37.517329, dec_deg: -50.241509, label: P100706}
+    - {ra_deg: 17.597905, dec_deg: -38.648033, label: P100709}
+    - {ra_deg: 18.449556, dec_deg: -39.169413, label: P100710}
+    - {ra_deg: 56.938398, dec_deg: -22.467346, label: P100712}
+    - {ra_deg: 85.484162, dec_deg: -63.287178, label: P100713}
+    - {ra_deg: 50.279031, dec_deg: -36.308092, label: P100714}
+    - {ra_deg: 35.109640, dec_deg: -56.620865, label: P100715}
+    - {ra_deg: 64.294610, dec_deg: -29.038222, label: P100716}
+    - {ra_deg: 338.028699, dec_deg: -53.674023, label: P100717}
+    - {ra_deg: 339.134229, dec_deg: -55.633047, label: P100718}
+    - {ra_deg: 26.177696, dec_deg: -54.996069, label: P100719}
+    - {ra_deg: 49.549089, dec_deg: -24.327828, label: P100720}
+    - {ra_deg: 67.629059, dec_deg: -20.980801, label: P100721}
+    - {ra_deg: 81.176692, dec_deg: -51.714145, label: P100722}
+    - {ra_deg: 83.313555, dec_deg: -48.615813, label: P100723}
+    - {ra_deg: 10.802249, dec_deg: -44.157141, label: P100724}
+    - {ra_deg: 19.214918, dec_deg: -36.905015, label: P100725}
+    - {ra_deg: 92.405582, dec_deg: -61.632468, label: P100726}
+    - {ra_deg: 79.632931, dec_deg: -18.778860, label: P100727}
+    - {ra_deg: 27.986038, dec_deg: -35.103536, label: P100730}
+    - {ra_deg: 92.608253, dec_deg: -53.759356, label: P100731}
+    - {ra_deg: 97.308226, dec_deg: -51.781355, label: P100732}
+    - {ra_deg: 90.895480, dec_deg: -62.536653, label: P100733}
+    - {ra_deg: 6.173578, dec_deg: -43.391985, label: P100735}
+    - {ra_deg: 87.372557, dec_deg: -44.614352, label: P100736}
+    - {ra_deg: 55.713567, dec_deg: -28.182976, label: P100738}
+    - {ra_deg: 24.044494, dec_deg: -34.419801, label: P100739}
+    - {ra_deg: 2.256036, dec_deg: -54.806130, label: P100740}
+    - {ra_deg: 112.797352, dec_deg: -70.032006, label: P100742}
+    - {ra_deg: 78.439167, dec_deg: -18.926606, label: P100743}
+    - {ra_deg: 76.089242, dec_deg: -63.779500, label: P100745}
+    - {ra_deg: 15.507397, dec_deg: -63.100266, label: P100746}
+    - {ra_deg: 3.654306, dec_deg: -45.375963, label: P100747}
+    - {ra_deg: 61.220035, dec_deg: -56.615182, label: P100748}
+    - {ra_deg: 60.621219, dec_deg: -27.924275, label: P100749}
+    - {ra_deg: 49.343683, dec_deg: -57.136584, label: P100750}
+    - {ra_deg: 94.664977, dec_deg: -51.708022, label: P100753}
+    - {ra_deg: 68.293486, dec_deg: -20.612971, label: P100754}
+    - {ra_deg: 36.142083, dec_deg: -58.893592, label: P100755}
+    - {ra_deg: 0.243175, dec_deg: -45.083485, label: P100756}
+    - {ra_deg: 7.626963, dec_deg: -50.395650, label: P100758}
+    - {ra_deg: 59.585730, dec_deg: -42.824281, label: P100759}
+    - {ra_deg: 49.451616, dec_deg: -53.740431, label: P100760}
+    - {ra_deg: 316.816618, dec_deg: -59.442878, label: P100761}
+    - {ra_deg: 60.059257, dec_deg: -45.580015, label: P100763}
+    - {ra_deg: 73.155645, dec_deg: -38.173494, label: P100765}
+    - {ra_deg: 71.558882, dec_deg: -59.947279, label: P100766}
+    - {ra_deg: 349.793655, dec_deg: -59.781900, label: P100767}
+    - {ra_deg: 346.159525, dec_deg: -59.878276, label: P100769}
+    - {ra_deg: 17.711258, dec_deg: -48.046550, label: P100770}
+    - {ra_deg: 65.669883, dec_deg: -19.526959, label: P100771}
+    - {ra_deg: 335.326439, dec_deg: -58.184505, label: P100772}
+    - {ra_deg: 87.013112, dec_deg: -42.586173, label: P100773}
+    - {ra_deg: 92.697629, dec_deg: -56.434655, label: P100775}
+    - {ra_deg: 55.832255, dec_deg: -29.432914, label: P100776}
+    - {ra_deg: 338.656117, dec_deg: -56.663136, label: P100777}
+    - {ra_deg: 82.852953, dec_deg: -44.612694, label: P100778}
+    - {ra_deg: 6.075551, dec_deg: -71.800810, label: P100779}
+    - {ra_deg: 28.306793, dec_deg: -58.651349, label: P100780}
+    - {ra_deg: 83.621589, dec_deg: -50.700941, label: P100781}
+    - {ra_deg: 83.082349, dec_deg: -46.642793, label: P100782}
+    - {ra_deg: 18.731525, dec_deg: -48.307946, label: P100783}
+    - {ra_deg: 89.407838, dec_deg: -43.600540, label: P100784}
+    - {ra_deg: 38.657369, dec_deg: -39.981726, label: P100785}
+    - {ra_deg: 83.125640, dec_deg: -63.609492, label: P100786}
+    - {ra_deg: 84.969892, dec_deg: -43.600364, label: P100787}
+    - {ra_deg: 14.876888, dec_deg: -38.989388, label: P100788}
+    - {ra_deg: 359.999861, dec_deg: -50.362087, label: P100789}
+    - {ra_deg: 57.546940, dec_deg: -44.210803, label: P100790}
+    - {ra_deg: 66.422278, dec_deg: -22.672887, label: P100791}
+    - {ra_deg: 94.046664, dec_deg: -45.536980, label: P100792}
+    - {ra_deg: 83.409402, dec_deg: -26.547592, label: P100794}
+    - {ra_deg: 355.527122, dec_deg: -58.354364, label: P100795}
+    - {ra_deg: 51.064948, dec_deg: -23.642702, label: P100796}
+    - {ra_deg: 91.220234, dec_deg: -31.427035, label: P100797}
+    - {ra_deg: 44.319541, dec_deg: -47.435880, label: P100798}
+    - {ra_deg: 58.827544, dec_deg: -31.892017, label: P100799}
+    - {ra_deg: 33.421593, dec_deg: -31.028271, label: P100800}
+    - {ra_deg: 82.830623, dec_deg: -25.714639, label: P100801}
+    - {ra_deg: 96.920854, dec_deg: -51.246517, label: P100802}
+    - {ra_deg: 29.159450, dec_deg: -34.162438, label: P100804}
+    - {ra_deg: 101.352107, dec_deg: -59.943433, label: P100805}
+    - {ra_deg: 23.535360, dec_deg: -57.167860, label: P100806}
+    - {ra_deg: 8.693088, dec_deg: -41.423144, label: P100807}
+    - {ra_deg: 48.483241, dec_deg: -54.843264, label: P100808}
+    - {ra_deg: 354.567307, dec_deg: -55.721518, label: P100809}
+    - {ra_deg: 356.046053, dec_deg: -56.529656, label: P100810}
+    - {ra_deg: 314.082129, dec_deg: -62.025125, label: P100811}
+    - {ra_deg: 90.714496, dec_deg: -39.225545, label: P100812}
+    - {ra_deg: 104.933458, dec_deg: -58.122930, label: P100813}
+    - {ra_deg: 87.072476, dec_deg: -24.725607, label: P100814}
+    - {ra_deg: 56.460243, dec_deg: -43.074375, label: P100815}
+    - {ra_deg: 107.799097, dec_deg: -59.119765, label: P100816}
+    - {ra_deg: 94.418102, dec_deg: -43.249164, label: P100817}
+    - {ra_deg: 353.213926, dec_deg: -52.254838, label: P100819}
+    - {ra_deg: 106.796379, dec_deg: -57.365801, label: P100820}
+    - {ra_deg: 57.340275, dec_deg: -25.896263, label: P100821}
+    - {ra_deg: 30.957335, dec_deg: -43.876833, label: P100822}
+    - {ra_deg: 81.504375, dec_deg: -41.522152, label: P100827}
+    - {ra_deg: 27.172854, dec_deg: -35.615723, label: P100828}
+    - {ra_deg: 342.107975, dec_deg: -53.011256, label: P100829}
+    - {ra_deg: 53.571082, dec_deg: -35.044822, label: P100830}
+    - {ra_deg: 54.732106, dec_deg: -22.563354, label: P100831}
+    - {ra_deg: 76.409698, dec_deg: -30.540620, label: P100832}
+    - {ra_deg: 89.199609, dec_deg: -39.882905, label: P100834}
+    - {ra_deg: 15.965083, dec_deg: -40.225506, label: P100835}
+    - {ra_deg: 21.277173, dec_deg: -36.244640, label: P100836}
+    - {ra_deg: 60.155438, dec_deg: -39.299097, label: P100837}
+    - {ra_deg: 16.762398, dec_deg: -40.727652, label: P100838}
+    - {ra_deg: 5.407915, dec_deg: -44.612771, label: P100839}
+    - {ra_deg: 28.801753, dec_deg: -56.327178, label: P100840}
+    - {ra_deg: 25.821789, dec_deg: -33.590717, label: P100843}
+    - {ra_deg: 18.720781, dec_deg: -61.855429, label: P100844}
+    - {ra_deg: 91.339747, dec_deg: -64.229928, label: P100845}
+    - {ra_deg: 58.249548, dec_deg: -32.324890, label: P100846}
+    - {ra_deg: 37.046184, dec_deg: -38.947006, label: P100847}
+    - {ra_deg: 338.289651, dec_deg: -60.613691, label: P100848}
+    - {ra_deg: 41.080648, dec_deg: -29.224695, label: P100850}
+    - {ra_deg: 289.332071, dec_deg: 59.543591, label: P100851}
+    - {ra_deg: 39.889145, dec_deg: -41.693623, label: P100852}
+    - {ra_deg: 20.375581, dec_deg: -45.761765, label: P100853}
+    - {ra_deg: 17.623032, dec_deg: -40.203922, label: P100856}
+    - {ra_deg: 67.562666, dec_deg: -22.294838, label: P100857}
+    - {ra_deg: 321.852222, dec_deg: -60.725789, label: P100858}
+    - {ra_deg: 94.745105, dec_deg: -42.465911, label: P100859}
+    - {ra_deg: 359.520364, dec_deg: -52.199835, label: P100864}
+    - {ra_deg: 332.363298, dec_deg: -58.305549, label: P100865}
+    - {ra_deg: 317.159258, dec_deg: -65.567655, label: P100866}
+    - {ra_deg: 318.928192, dec_deg: -62.572590, label: P100867}
+    - {ra_deg: 2.188160, dec_deg: -52.239784, label: P100868}
+    - {ra_deg: 16.789690, dec_deg: -62.845175, label: P100869}
+    - {ra_deg: 61.944968, dec_deg: -21.662699, label: P100870}
+    - {ra_deg: 56.563621, dec_deg: -22.032499, label: P100872}
+    - {ra_deg: 62.723832, dec_deg: -20.559260, label: P100874}
+    - {ra_deg: 350.664911, dec_deg: -57.234862, label: P100875}
+    - {ra_deg: 76.298390, dec_deg: -20.212125, label: P100877}
+    - {ra_deg: 14.296613, dec_deg: -38.527340, label: P100878}
+    - {ra_deg: 94.976243, dec_deg: -60.112844, label: P100879}
+    - {ra_deg: 328.953323, dec_deg: -56.717499, label: P100880}
+    - {ra_deg: 29.045827, dec_deg: -46.520538, label: P100881}
+    - {ra_deg: 51.205731, dec_deg: -64.409757, label: P100882}
+    - {ra_deg: 82.471214, dec_deg: -39.495260, label: P100883}
+    - {ra_deg: 7.000670, dec_deg: -45.981835, label: P100884}
+    - {ra_deg: 89.030225, dec_deg: -46.582924, label: P100885}
+    - {ra_deg: 36.931394, dec_deg: -29.034376, label: P100886}
+    - {ra_deg: 9.509665, dec_deg: -40.513820, label: P100888}
+    - {ra_deg: 73.907298, dec_deg: -42.585085, label: P100890}
+    - {ra_deg: 19.200806, dec_deg: -39.069371, label: P100891}
+    - {ra_deg: 31.127611, dec_deg: -62.092035, label: P100894}
+    - {ra_deg: 357.258549, dec_deg: -47.323661, label: P100895}
+    - {ra_deg: 78.293898, dec_deg: -57.901451, label: P100896}
+    - {ra_deg: 77.150740, dec_deg: -70.901206, label: P100897}
+    - {ra_deg: 42.522148, dec_deg: -26.490347, label: P100898}
+    - {ra_deg: 91.382401, dec_deg: -43.714844, label: P100900}
+    - {ra_deg: 48.985481, dec_deg: -65.179544, label: P100901}
+    - {ra_deg: 349.230885, dec_deg: -52.283087, label: P100902}
+    - {ra_deg: 46.480720, dec_deg: -27.298717, label: P100903}
+    - {ra_deg: 68.364691, dec_deg: -33.959995, label: P100904}
+    - {ra_deg: 46.123464, dec_deg: -42.108553, label: P100906}
+    - {ra_deg: 28.604718, dec_deg: -48.081421, label: P100907}
+    - {ra_deg: 8.491951, dec_deg: -50.407885, label: P100908}
+    - {ra_deg: 20.557056, dec_deg: -36.379389, label: P100909}
+    - {ra_deg: 99.062915, dec_deg: -59.113547, label: P100910}
+    - {ra_deg: 71.019471, dec_deg: -29.803289, label: P100911}
+    - {ra_deg: 354.224420, dec_deg: -58.460240, label: P100912}
+    - {ra_deg: 35.103702, dec_deg: -48.378508, label: P100913}
+    - {ra_deg: 40.716515, dec_deg: -60.763198, label: P100914}
+    - {ra_deg: 6.358714, dec_deg: -44.156469, label: P100916}
+    - {ra_deg: 24.056145, dec_deg: -35.014781, label: P100917}
+    - {ra_deg: 84.368324, dec_deg: -26.487132, label: P100918}
+    - {ra_deg: 56.171373, dec_deg: -35.450260, label: P100919}
+    - {ra_deg: 338.459546, dec_deg: -53.318240, label: P100920}
+    - {ra_deg: 21.593972, dec_deg: -38.169850, label: P100921}
+    - {ra_deg: 101.957975, dec_deg: -52.712379, label: P100922}
+    - {ra_deg: 103.894521, dec_deg: -57.070447, label: P100925}
+    - {ra_deg: 19.385570, dec_deg: -50.964879, label: P100926}
+    - {ra_deg: 83.690629, dec_deg: -20.607331, label: P100927}
+    - {ra_deg: 88.219262, dec_deg: -48.673365, label: P100928}
+    - {ra_deg: 90.403341, dec_deg: -55.726126, label: P100930}
+    - {ra_deg: 50.991737, dec_deg: -36.718774, label: P100931}
+    - {ra_deg: 359.949737, dec_deg: -53.875360, label: P100932}
+    - {ra_deg: 25.193561, dec_deg: -64.732896, label: P100933}
+    - {ra_deg: 82.638082, dec_deg: -64.204997, label: P100934}
+    - {ra_deg: 98.512724, dec_deg: -57.516058, label: P100935}
+    - {ra_deg: 84.697506, dec_deg: -41.571908, label: P100936}
+    - {ra_deg: 11.713475, dec_deg: -42.323934, label: P100937}
+    - {ra_deg: 55.218572, dec_deg: -23.694947, label: P100938}
+    - {ra_deg: 56.784836, dec_deg: -26.354823, label: P100939}
+    - {ra_deg: 71.560749, dec_deg: -37.800212, label: P100943}
+    - {ra_deg: 25.722035, dec_deg: -63.086847, label: P100944}
+    - {ra_deg: 24.973551, dec_deg: -45.434092, label: P100945}
+    - {ra_deg: 82.491165, dec_deg: -42.632752, label: P100946}
+    - {ra_deg: 99.583265, dec_deg: -49.314142, label: P100947}
+    - {ra_deg: 107.574369, dec_deg: -68.369627, label: P100948}
+    - {ra_deg: 60.921699, dec_deg: -35.721259, label: P100949}
+    - {ra_deg: 239.824382, dec_deg: -87.349010, label: P100950}
+    - {ra_deg: 85.096924, dec_deg: -45.586918, label: P100953}
+    - {ra_deg: 88.637840, dec_deg: -29.206803, label: P100954}
+    - {ra_deg: 66.189627, dec_deg: -28.254159, label: P100955}
+    - {ra_deg: 106.499533, dec_deg: -68.005649, label: P100956}
+    - {ra_deg: 126.879998, dec_deg: -75.937003, label: P100957}
+    - {ra_deg: 2.087317, dec_deg: -44.289309, label: P100958}
+    - {ra_deg: 354.560877, dec_deg: -60.122317, label: P100959}
+    - {ra_deg: 88.977539, dec_deg: -40.290381, label: P100960}
+    - {ra_deg: 42.596701, dec_deg: -27.926856, label: P100961}
+    - {ra_deg: 59.976739, dec_deg: -70.116961, label: P100964}
+    - {ra_deg: 31.437070, dec_deg: -35.903399, label: P100965}
+    - {ra_deg: 65.865560, dec_deg: -22.058589, label: P100966}
+    - {ra_deg: 11.869448, dec_deg: -39.364106, label: P100967}
+    - {ra_deg: 33.936190, dec_deg: -62.855921, label: P100968}
+    - {ra_deg: 24.459333, dec_deg: -44.023591, label: P100969}
+    - {ra_deg: 41.315741, dec_deg: -42.189646, label: P100971}
+    - {ra_deg: 355.618411, dec_deg: -74.159908, label: P100974}
+    - {ra_deg: 83.053417, dec_deg: -19.790743, label: P100975}
+    - {ra_deg: 35.121542, dec_deg: -37.932374, label: P100976}
+    - {ra_deg: 46.634345, dec_deg: -61.855481, label: P100978}
+    - {ra_deg: 179.504500, dec_deg: -84.234702, label: P100979}
+    - {ra_deg: 33.428662, dec_deg: -44.852630, label: P100980}
+    - {ra_deg: 328.738501, dec_deg: -59.626711, label: P100981}
+    - {ra_deg: 60.200136, dec_deg: -20.961786, label: P100982}
+    - {ra_deg: 2.888746, dec_deg: -52.379384, label: P100983}
+    - {ra_deg: 117.180327, dec_deg: -70.583763, label: P100986}
+    - {ra_deg: 61.873370, dec_deg: -63.766523, label: P100988}
+    - {ra_deg: 52.550539, dec_deg: -34.149225, label: P100989}
+    - {ra_deg: 35.488345, dec_deg: -45.868344, label: P100990}
+    - {ra_deg: 329.072230, dec_deg: -57.158358, label: P100991}
+    - {ra_deg: 14.825078, dec_deg: -59.472299, label: P100992}
+    - {ra_deg: 7.916948, dec_deg: -41.570577, label: P100993}
+    - {ra_deg: 50.800400, dec_deg: -35.138355, label: P100994}
+    - {ra_deg: 99.264070, dec_deg: -60.352222, label: P100996}
+    - {ra_deg: 84.575787, dec_deg: -40.228816, label: P100999}
+    - {ra_deg: 71.443227, dec_deg: -21.914207, label: P101000}
+    - {ra_deg: 96.271668, dec_deg: -46.640633, label: P101001}
+    - {ra_deg: 88.996195, dec_deg: -41.572199, label: P101002}
+    - {ra_deg: 18.404647, dec_deg: -38.526677, label: P101003}
+    - {ra_deg: 100.272335, dec_deg: -57.506308, label: P101004}
+    - {ra_deg: 8.789915, dec_deg: -61.109844, label: P101005}
+    - {ra_deg: 49.887229, dec_deg: -71.866066, label: P101009}
+    - {ra_deg: 39.141023, dec_deg: -70.631106, label: P101010}
+    - {ra_deg: 37.494738, dec_deg: -63.926845, label: P101011}
+    - {ra_deg: 331.475542, dec_deg: -81.870571, label: P101012}
+    - {ra_deg: 71.858825, dec_deg: -64.998186, label: P101013}
+    - {ra_deg: 100.418837, dec_deg: -56.674905, label: P101014}
+    - {ra_deg: 54.947838, dec_deg: -30.174998, label: P101016}
+    - {ra_deg: 102.591393, dec_deg: -55.165596, label: P101017}
+    - {ra_deg: 78.381118, dec_deg: -46.596030, label: P101018}
+    - {ra_deg: 323.423527, dec_deg: -62.274271, label: P101021}
+    - {ra_deg: 16.312949, dec_deg: -37.762542, label: P101025}
+    - {ra_deg: 56.144219, dec_deg: -49.682865, label: P101026}
+    - {ra_deg: 6.106998, dec_deg: -42.499391, label: P101027}
+    - {ra_deg: 90.756740, dec_deg: -64.860446, label: P101029}
+    - {ra_deg: 19.637750, dec_deg: -40.877008, label: P101030}
+    - {ra_deg: 95.994941, dec_deg: -57.816112, label: P101031}
+    - {ra_deg: 269.756133, dec_deg: -83.601871, label: P101032}
+    - {ra_deg: 19.292182, dec_deg: -36.246580, label: P101033}
+    - {ra_deg: 312.617823, dec_deg: -62.629462, label: P101034}
+    - {ra_deg: 333.843645, dec_deg: -59.241146, label: P101035}
+    - {ra_deg: 351.047655, dec_deg: -61.322797, label: P101036}
+    - {ra_deg: 30.908706, dec_deg: -56.976029, label: P101039}
+    - {ra_deg: 108.397400, dec_deg: -87.046959, label: P101041}
+    - {ra_deg: 23.065182, dec_deg: -34.998120, label: P101042}
+    - {ra_deg: 35.545487, dec_deg: -80.723667, label: P101043}
+    - {ra_deg: 5.167423, dec_deg: -45.957494, label: P101045}
+    - {ra_deg: 26.802831, dec_deg: -36.040633, label: P101046}
+    - {ra_deg: 78.499413, dec_deg: -20.469439, label: P101047}
+    - {ra_deg: 66.249214, dec_deg: -35.140089, label: P101049}
+    - {ra_deg: 358.435032, dec_deg: -45.708906, label: P101050}
+    - {ra_deg: 101.985024, dec_deg: -54.723790, label: P101051}
+    - {ra_deg: 56.211774, dec_deg: -28.517158, label: P101052}
+    - {ra_deg: 357.269474, dec_deg: -46.584855, label: P101053}
+    - {ra_deg: 58.618192, dec_deg: -30.110783, label: P101055}
+    - {ra_deg: 60.027943, dec_deg: -67.568584, label: P101056}
+    - {ra_deg: 353.354580, dec_deg: -58.214420, label: P101057}
+    - {ra_deg: 19.965829, dec_deg: -47.305006, label: P101059}
+    - {ra_deg: 98.474571, dec_deg: -55.633798, label: P101061}
+    - {ra_deg: 133.166215, dec_deg: -79.052293, label: P101063}
+    - {ra_deg: 57.340347, dec_deg: -21.477472, label: P101064}
+    - {ra_deg: 71.710245, dec_deg: -30.817613, label: P101065}
+    - {ra_deg: 9.212800, dec_deg: -50.985299, label: P101066}
+    - {ra_deg: 38.820000, dec_deg: -43.006303, label: P101067}
+    - {ra_deg: 321.291745, dec_deg: -62.538174, label: P101069}
+    - {ra_deg: 7.114674, dec_deg: -51.968586, label: P101072}
+    - {ra_deg: 351.021033, dec_deg: -52.863829, label: P101073}
+    - {ra_deg: 85.739200, dec_deg: -30.562524, label: P101074}
+    - {ra_deg: 106.195658, dec_deg: -55.472114, label: P101075}
+    - {ra_deg: 61.768143, dec_deg: -22.853309, label: P101076}
+    - {ra_deg: 323.781822, dec_deg: -59.052895, label: P101078}
+    - {ra_deg: 74.845932, dec_deg: -32.757116, label: P101079}
+    - {ra_deg: 98.979654, dec_deg: -56.785651, label: P101080}
+    - {ra_deg: 85.792481, dec_deg: -21.506625, label: P101081}
+    - {ra_deg: 60.414165, dec_deg: -38.436093, label: P101083}
+    - {ra_deg: 15.485257, dec_deg: -38.344122, label: P101084}
+    - {ra_deg: 358.637355, dec_deg: -54.395789, label: P101085}
+    - {ra_deg: 349.836696, dec_deg: -52.956040, label: P101086}
+    - {ra_deg: 3.725932, dec_deg: -52.967485, label: P101087}
+    - {ra_deg: 59.303989, dec_deg: -32.120910, label: P101088}
+    - {ra_deg: 87.039240, dec_deg: -30.094546, label: P101089}
+    - {ra_deg: 2.975420, dec_deg: -55.247601, label: P101090}
+    - {ra_deg: 72.854806, dec_deg: -23.577521, label: P101091}
+    - {ra_deg: 43.408573, dec_deg: -26.129920, label: P101092}
+    - {ra_deg: 48.754926, dec_deg: -23.965056, label: P101093}
+    - {ra_deg: 108.020245, dec_deg: -62.887241, label: P101094}
+    - {ra_deg: 63.216904, dec_deg: -41.481754, label: P101095}
+    - {ra_deg: 33.553627, dec_deg: -30.221109, label: P101097}
+    - {ra_deg: 316.255508, dec_deg: -83.303557, label: P101098}
+    - {ra_deg: 329.171480, dec_deg: -60.522834, label: P101099}
+    - {ra_deg: 357.023730, dec_deg: -60.388579, label: P101100}
+    - {ra_deg: 323.172573, dec_deg: -60.980793, label: P101101}
+    - {ra_deg: 77.746792, dec_deg: -36.166011, label: P101102}
+    - {ra_deg: 18.780803, dec_deg: -45.296169, label: P101103}
+    - {ra_deg: 102.148842, dec_deg: -68.326444, label: P101105}
+    - {ra_deg: 39.589473, dec_deg: -82.210484, label: P101106}
+    - {ra_deg: 12.382404, dec_deg: -48.534070, label: P101107}
+    - {ra_deg: 346.444965, dec_deg: -53.286270, label: P101110}
+    - {ra_deg: 45.956512, dec_deg: -72.591455, label: P101112}
+    - {ra_deg: 33.825420, dec_deg: -55.789970, label: P101113}
+    - {ra_deg: 70.338768, dec_deg: -28.717797, label: P101115}
+    - {ra_deg: 357.491032, dec_deg: -56.260866, label: P101116}
+    - {ra_deg: 23.401051, dec_deg: -43.549812, label: P101118}
+    - {ra_deg: 109.124509, dec_deg: -64.120769, label: P101119}
+    - {ra_deg: 353.624168, dec_deg: -53.048449, label: P101120}
+    - {ra_deg: 349.170879, dec_deg: -57.891075, label: P101121}
+    - {ra_deg: 16.782082, dec_deg: -51.291376, label: P101122}
+    - {ra_deg: 22.587398, dec_deg: -36.910110, label: P101123}
+    - {ra_deg: 0.260530, dec_deg: -52.638978, label: P101124}
+    - {ra_deg: 20.553854, dec_deg: -43.179878, label: P101125}
+    - {ra_deg: 308.618495, dec_deg: -60.840734, label: P101126}
+    - {ra_deg: 358.147480, dec_deg: -59.711778, label: P101127}
+    - {ra_deg: 6.075426, dec_deg: -58.523686, label: P101128}
+    - {ra_deg: 20.538618, dec_deg: -42.400195, label: P101129}
+    - {ra_deg: 37.509757, dec_deg: -77.464658, label: P101130}
+    - {ra_deg: 85.659474, dec_deg: -22.628400, label: P101135}
+    - {ra_deg: 39.848925, dec_deg: -44.103060, label: P101136}
+    - {ra_deg: 41.010556, dec_deg: -46.245292, label: P101137}
+    - {ra_deg: 337.094240, dec_deg: -56.784955, label: P101138}
+    - {ra_deg: 82.082746, dec_deg: -39.823509, label: P101139}
+    - {ra_deg: 57.589757, dec_deg: -31.795221, label: P101140}
+    - {ra_deg: 350.518386, dec_deg: -48.603071, label: P101144}
+    - {ra_deg: 35.137539, dec_deg: -37.018497, label: P101145}
+    - {ra_deg: 58.454040, dec_deg: -31.559796, label: P101147}
+    - {ra_deg: 69.283475, dec_deg: -36.631538, label: P101148}
+    - {ra_deg: 18.097247, dec_deg: -52.164442, label: P101149}
+    - {ra_deg: 70.874682, dec_deg: -26.442143, label: P101151}
+    - {ra_deg: 67.284233, dec_deg: -22.749341, label: P101152}
+    - {ra_deg: 111.178192, dec_deg: -64.312930, label: P101153}
+    - {ra_deg: 36.065889, dec_deg: -38.474246, label: P101154}
+    - {ra_deg: 353.903520, dec_deg: -74.876925, label: P101155}
+    - {ra_deg: 6.565905, dec_deg: -42.130720, label: P101157}
+    - {ra_deg: 100.865053, dec_deg: -74.811481, label: P101158}
+    - {ra_deg: 50.446824, dec_deg: -33.386361, label: P101159}
+    - {ra_deg: 56.446013, dec_deg: -65.109105, label: P101160}
+    - {ra_deg: 355.345495, dec_deg: -57.751152, label: P101164}
+    - {ra_deg: 36.418649, dec_deg: -50.489221, label: P101167}
+    - {ra_deg: 70.687851, dec_deg: -30.735896, label: P101168}
+    - {ra_deg: 69.687664, dec_deg: -31.712202, label: P101171}
+    - {ra_deg: 80.303843, dec_deg: -18.030176, label: P101173}
+    - {ra_deg: 86.784323, dec_deg: -63.860918, label: P101174}
+    - {ra_deg: 108.617621, dec_deg: -67.545535, label: P101179}
+    - {ra_deg: 57.890421, dec_deg: -23.800528, label: P101180}
+    - {ra_deg: 11.301716, dec_deg: -41.332815, label: P101181}
+    - {ra_deg: 59.153642, dec_deg: -28.148870, label: P101182}
+    - {ra_deg: 59.523195, dec_deg: -43.329963, label: P101184}
+    - {ra_deg: 2.449475, dec_deg: -47.229630, label: P101185}
+    - {ra_deg: 69.626131, dec_deg: -19.269122, label: P101186}
+    - {ra_deg: 0.597825, dec_deg: -56.208894, label: P101187}
+    - {ra_deg: 47.206510, dec_deg: -33.096169, label: P101188}
+    - {ra_deg: 24.193105, dec_deg: -33.825825, label: P101190}
+    - {ra_deg: 55.394209, dec_deg: -25.207687, label: P101191}
+    - {ra_deg: 355.841615, dec_deg: -51.488126, label: P101192}
+    - {ra_deg: 353.476426, dec_deg: -47.304011, label: P101194}
+    - {ra_deg: 16.266232, dec_deg: -49.281001, label: P101195}
+    - {ra_deg: 88.981080, dec_deg: -22.943618, label: P101197}
+    - {ra_deg: 2.889887, dec_deg: -43.730629, label: P101198}
+    - {ra_deg: 60.269661, dec_deg: -30.900318, label: P101201}
+    - {ra_deg: 102.189311, dec_deg: -57.427259, label: P101202}
+    - {ra_deg: 40.542278, dec_deg: -64.984041, label: P101203}
+    - {ra_deg: 6.126185, dec_deg: -46.185348, label: P101205}
+    - {ra_deg: 66.014154, dec_deg: -29.232608, label: P101206}
+    - {ra_deg: 56.239993, dec_deg: -69.893275, label: P101207}
+    - {ra_deg: 350.736644, dec_deg: -55.436271, label: P101208}
+    - {ra_deg: 21.600945, dec_deg: -44.319906, label: P101209}
+    - {ra_deg: 48.391045, dec_deg: -38.071990, label: P101212}
+    - {ra_deg: 37.180798, dec_deg: -71.146152, label: P101213}
+    - {ra_deg: 229.346021, dec_deg: -83.653734, label: P101214}
+    - {ra_deg: 358.018598, dec_deg: -59.205773, label: P101215}
+    - {ra_deg: 11.701954, dec_deg: -67.373207, label: P101216}
+    - {ra_deg: 337.819121, dec_deg: -80.016832, label: P101217}
+    - {ra_deg: 66.873126, dec_deg: -30.679106, label: P101218}
+    - {ra_deg: 49.756592, dec_deg: -40.097737, label: P101220}
+    - {ra_deg: 236.615549, dec_deg: -83.989412, label: P101221}
+    - {ra_deg: 43.089458, dec_deg: -29.953805, label: P101223}
+    - {ra_deg: 33.778005, dec_deg: -48.928666, label: P101224}
+    - {ra_deg: 43.866528, dec_deg: -27.501155, label: P101225}
+    - {ra_deg: 15.188608, dec_deg: -40.845565, label: P101226}
+    - {ra_deg: 69.932838, dec_deg: -29.226711, label: P101227}
+    - {ra_deg: 10.368070, dec_deg: -44.853269, label: P101228}
+    - {ra_deg: 340.506938, dec_deg: -52.353118, label: P101229}
+    - {ra_deg: 358.583974, dec_deg: -47.469647, label: P101230}
+    - {ra_deg: 0.606538, dec_deg: -46.956751, label: P101232}
+    - {ra_deg: 76.288059, dec_deg: -20.821202, label: P101233}
+    - {ra_deg: 137.810163, dec_deg: -79.004588, label: P101234}
+    - {ra_deg: 109.789446, dec_deg: -68.746831, label: P101235}
+    - {ra_deg: 122.590896, dec_deg: -78.000510, label: P101236}
+    - {ra_deg: 62.401103, dec_deg: -34.838402, label: P101239}
+    - {ra_deg: 97.239632, dec_deg: -52.998656, label: P101244}
+    - {ra_deg: 18.129292, dec_deg: -36.719462, label: P101246}
+    - {ra_deg: 74.703208, dec_deg: -21.733038, label: P101249}
+    - {ra_deg: 23.219421, dec_deg: -64.903517, label: P101250}
+    - {ra_deg: 122.874350, dec_deg: -84.416683, label: P101251}
+    - {ra_deg: 345.614061, dec_deg: -64.022689, label: P101252}
+    - {ra_deg: 334.011631, dec_deg: -80.884960, label: P101253}
+    - {ra_deg: 45.513665, dec_deg: -31.700293, label: P101254}
+    - {ra_deg: 80.236860, dec_deg: -31.660464, label: P101257}
+    - {ra_deg: 347.972867, dec_deg: -58.463645, label: P101258}
+    - {ra_deg: 11.554797, dec_deg: -42.960301, label: P101261}
+    - {ra_deg: 102.073714, dec_deg: -55.647491, label: P101263}
+    - {ra_deg: 84.211871, dec_deg: -27.731746, label: P101264}
+    - {ra_deg: 330.695157, dec_deg: -81.085888, label: P101265}
+    - {ra_deg: 333.079944, dec_deg: -79.394437, label: P101266}
+    - {ra_deg: 353.823664, dec_deg: -51.186675, label: P101268}
+    - {ra_deg: 87.576339, dec_deg: -29.587303, label: P101270}
+    - {ra_deg: 46.669628, dec_deg: -74.312585, label: P101271}
+    - {ra_deg: 61.875467, dec_deg: -42.539667, label: P101274}
+    - {ra_deg: 101.930922, dec_deg: -56.564075, label: P101275}
+    - {ra_deg: 1.470229, dec_deg: -82.910934, label: P101276}
+    - {ra_deg: 329.992915, dec_deg: -80.664045, label: P101277}
+    - {ra_deg: 36.481933, dec_deg: -29.767105, label: P101279}
+    - {ra_deg: 30.984596, dec_deg: -47.460889, label: P101280}
+    - {ra_deg: 38.271070, dec_deg: -35.000059, label: P101282}
+    - {ra_deg: 17.076457, dec_deg: -54.119261, label: P101284}
+    - {ra_deg: 106.442922, dec_deg: -56.679033, label: P101286}
+    - {ra_deg: 283.283299, dec_deg: 51.332989, label: P101288}
+    - {ra_deg: 29.149881, dec_deg: -54.109905, label: P101289}
+    - {ra_deg: 50.501466, dec_deg: -37.048722, label: P101293}
+    - {ra_deg: 52.548493, dec_deg: -29.791429, label: P101295}
+    - {ra_deg: 47.189936, dec_deg: -31.191115, label: P101297}
+    - {ra_deg: 5.400895, dec_deg: -42.307901, label: P101299}
+    - {ra_deg: 353.500722, dec_deg: -47.793591, label: P101300}
+    - {ra_deg: 58.320920, dec_deg: -40.187179, label: P101301}
+    - {ra_deg: 59.955312, dec_deg: -32.137005, label: P101302}
+    - {ra_deg: 32.826516, dec_deg: -44.611169, label: P101303}
+    - {ra_deg: 45.465243, dec_deg: -28.019481, label: P101304}
+    - {ra_deg: 12.287417, dec_deg: -62.171585, label: P101305}
+    - {ra_deg: 42.306313, dec_deg: -39.063259, label: P101306}
+    - {ra_deg: 338.532169, dec_deg: -59.476398, label: P101307}
+    - {ra_deg: 289.495354, dec_deg: 60.716531, label: P101308}
+    - {ra_deg: 357.302902, dec_deg: -61.558985, label: P101309}
+    - {ra_deg: 32.735014, dec_deg: -42.350050, label: P101310}
+    - {ra_deg: 343.519205, dec_deg: -77.873247, label: P101311}
+    - {ra_deg: 359.138711, dec_deg: -57.047487, label: P101313}
+    - {ra_deg: 76.537154, dec_deg: -36.301840, label: P101314}
+    - {ra_deg: 333.832649, dec_deg: -56.971110, label: P101315}
+    - {ra_deg: 311.785833, dec_deg: -62.191941, label: P101316}
+    - {ra_deg: 72.607738, dec_deg: -31.694337, label: P101320}
+    - {ra_deg: 29.779232, dec_deg: -45.435160, label: P101321}
+    - {ra_deg: 267.129869, dec_deg: 58.085339, label: P101322}
+    - {ra_deg: 87.852089, dec_deg: -24.175419, label: P101323}
+    - {ra_deg: 103.563234, dec_deg: -57.880057, label: P101324}
+    - {ra_deg: 53.711815, dec_deg: -32.935546, label: P101325}
+    - {ra_deg: 26.682069, dec_deg: -48.349144, label: P101331}
+    - {ra_deg: 22.472041, dec_deg: -44.260114, label: P101333}
+    - {ra_deg: 81.941238, dec_deg: -25.269294, label: P101334}
+    - {ra_deg: 61.699407, dec_deg: -38.104320, label: P101336}
+    - {ra_deg: 29.824491, dec_deg: -33.893936, label: P101337}
+    - {ra_deg: 324.419836, dec_deg: -61.297965, label: P101338}
+    - {ra_deg: 322.838156, dec_deg: -82.996673, label: P101339}
+    - {ra_deg: 68.472489, dec_deg: -80.328475, label: P101341}
+    - {ra_deg: 77.823851, dec_deg: -80.312332, label: P101342}
+    - {ra_deg: 191.290425, dec_deg: -83.591403, label: P101343}
+    - {ra_deg: 45.903934, dec_deg: -80.489493, label: P101344}
+    - {ra_deg: 137.783433, dec_deg: -80.071423, label: P101345}
+    - {ra_deg: 22.735713, dec_deg: -52.342193, label: P101347}
+    - {ra_deg: 50.213955, dec_deg: -35.429951, label: P101348}
+    - {ra_deg: 28.362725, dec_deg: -51.565854, label: P101349}
+    - {ra_deg: 34.582675, dec_deg: -81.653912, label: P101350}
+    - {ra_deg: 6.429444, dec_deg: -50.742613, label: P101351}
+    - {ra_deg: 37.491318, dec_deg: -42.839260, label: P101352}
+    - {ra_deg: 126.998280, dec_deg: -77.887268, label: P101353}
+    - {ra_deg: 16.400430, dec_deg: -45.171770, label: P101355}
+    - {ra_deg: 23.726080, dec_deg: -46.771086, label: P101356}
+    - {ra_deg: 68.245697, dec_deg: -36.445830, label: P101358}
+    - {ra_deg: 340.271816, dec_deg: -58.254675, label: P101359}
+    - {ra_deg: 51.493102, dec_deg: -26.300385, label: P101360}
+    - {ra_deg: 93.444510, dec_deg: -56.695207, label: P101363}
+    - {ra_deg: 22.470397, dec_deg: -37.459686, label: P101365}
+    - {ra_deg: 355.665848, dec_deg: -47.787772, label: P101366}
+    - {ra_deg: 61.926211, dec_deg: -70.770912, label: P101367}
+    - {ra_deg: 62.338566, dec_deg: -70.203106, label: P101368}
+    - {ra_deg: 46.660429, dec_deg: -34.754042, label: P101369}
+    - {ra_deg: 61.071451, dec_deg: -68.266462, label: P101370}
+    - {ra_deg: 187.046502, dec_deg: -84.753789, label: P101371}
+    - {ra_deg: 126.961696, dec_deg: -78.500756, label: P101372}
+    - {ra_deg: 342.874260, dec_deg: -51.665692, label: P101373}
+    - {ra_deg: 15.478439, dec_deg: -60.565320, label: P101374}
+    - {ra_deg: 264.963051, dec_deg: 51.333589, label: P101375}
+    - {ra_deg: 89.786017, dec_deg: -31.353834, label: P101376}
+    - {ra_deg: 35.119230, dec_deg: -79.881116, label: P101377}
+    - {ra_deg: 30.751560, dec_deg: -80.268845, label: P101378}
+    - {ra_deg: 347.433008, dec_deg: -55.740835, label: P101380}
+    - {ra_deg: 33.604600, dec_deg: -31.830882, label: P101381}
+    - {ra_deg: 53.486354, dec_deg: -76.710317, label: P101383}
+    - {ra_deg: 194.536918, dec_deg: 63.648583, label: P101384}
+    - {ra_deg: 100.524892, dec_deg: -52.206157, label: P101389}
+    - {ra_deg: 128.696781, dec_deg: -79.349071, label: P101390}
+    - {ra_deg: 7.052848, dec_deg: -62.243542, label: P101391}
+    - {ra_deg: 54.859919, dec_deg: -54.749633, label: P101392}
+    - {ra_deg: 24.137940, dec_deg: -49.227752, label: P101395}
+    - {ra_deg: 333.203876, dec_deg: -55.561161, label: P101396}
+    - {ra_deg: 129.593282, dec_deg: -78.117581, label: P101397}
+    - {ra_deg: 32.026629, dec_deg: -43.860561, label: P101398}
+    - {ra_deg: 66.633733, dec_deg: -32.047978, label: P101399}
+    - {ra_deg: 37.315829, dec_deg: -45.247373, label: P101400}
+    - {ra_deg: 14.708472, dec_deg: -57.321542, label: P101401}
+    - {ra_deg: 46.254558, dec_deg: -32.676106, label: P101403}
+    - {ra_deg: 51.864599, dec_deg: -34.144121, label: P101404}
+    - {ra_deg: 342.669694, dec_deg: -62.581413, label: P101406}
+    - {ra_deg: 70.537421, dec_deg: -37.442335, label: P101407}
+    - {ra_deg: 60.495639, dec_deg: -22.464188, label: P101408}
+    - {ra_deg: 4.916003, dec_deg: -43.195065, label: P101409}
+    - {ra_deg: 58.650038, dec_deg: -26.298355, label: P101410}
+    - {ra_deg: 11.432181, dec_deg: -43.494446, label: P101411}
+    - {ra_deg: 46.673152, dec_deg: -46.528588, label: P101415}
+    - {ra_deg: 20.036169, dec_deg: -40.092773, label: P101416}
+    - {ra_deg: 351.923859, dec_deg: -57.651877, label: P101417}
+    - {ra_deg: 26.677820, dec_deg: -82.118469, label: P101418}
+    - {ra_deg: 40.703174, dec_deg: -80.947437, label: P101419}
+    - {ra_deg: 91.452239, dec_deg: -32.582867, label: P101421}
+    - {ra_deg: 332.639866, dec_deg: -63.982909, label: P101422}
+    - {ra_deg: 1.031080, dec_deg: -61.216317, label: P101423}
+    - {ra_deg: 24.275304, dec_deg: -51.295683, label: P101424}
+    - {ra_deg: 12.232560, dec_deg: -52.466861, label: P101425}
+    - {ra_deg: 355.539388, dec_deg: -57.235430, label: P101426}
+    - {ra_deg: 330.151152, dec_deg: -57.567380, label: P101428}
+    - {ra_deg: 51.847064, dec_deg: -22.852400, label: P101429}
+    - {ra_deg: 12.335617, dec_deg: -42.931693, label: P101431}
+    - {ra_deg: 131.926968, dec_deg: -78.275382, label: P101432}
+    - {ra_deg: 88.259999, dec_deg: -27.213029, label: P101433}
+    - {ra_deg: 68.809652, dec_deg: -83.824797, label: P101435}
+    - {ra_deg: 49.719837, dec_deg: -28.507394, label: P101436}
+    - {ra_deg: 38.396616, dec_deg: -75.180279, label: P101442}
+    - {ra_deg: 61.371277, dec_deg: -29.031556, label: P101443}
+    - {ra_deg: 75.940765, dec_deg: -29.544761, label: P101444}
+    - {ra_deg: 343.180878, dec_deg: -59.403676, label: P101445}
+    - {ra_deg: 57.509143, dec_deg: -35.038386, label: P101447}
+    - {ra_deg: 72.489101, dec_deg: -33.946744, label: P101448}
+    - {ra_deg: 30.893434, dec_deg: -41.774755, label: P101449}
+    - {ra_deg: 54.518183, dec_deg: -30.714875, label: P101452}
+    - {ra_deg: 329.786766, dec_deg: -58.879258, label: P101453}
+    - {ra_deg: 17.216965, dec_deg: -41.592075, label: P101454}
+    - {ra_deg: 49.250038, dec_deg: -29.201261, label: P101457}
+    - {ra_deg: 235.520191, dec_deg: 50.041020, label: P101458}
+    - {ra_deg: 328.499680, dec_deg: -56.314854, label: P101460}
+    - {ra_deg: 27.187610, dec_deg: -36.339144, label: P101461}
+    - {ra_deg: 49.224390, dec_deg: -32.013119, label: P101463}
+    - {ra_deg: 34.093489, dec_deg: -46.914563, label: P101464}
+    - {ra_deg: 69.512717, dec_deg: -19.787743, label: P101465}
+    - {ra_deg: 99.466735, dec_deg: -69.447345, label: P101466}
+    - {ra_deg: 57.143808, dec_deg: -37.909883, label: P101468}
+    - {ra_deg: 325.176280, dec_deg: -61.679493, label: P101471}
+    - {ra_deg: 48.493637, dec_deg: -42.095252, label: P101472}
+    - {ra_deg: 50.964412, dec_deg: -30.815986, label: P101474}
+    - {ra_deg: 63.103374, dec_deg: -34.843037, label: P101475}
+    - {ra_deg: 340.773691, dec_deg: -55.577718, label: P101477}
+    - {ra_deg: 91.726927, dec_deg: -33.689251, label: P101478}
+    - {ra_deg: 70.140481, dec_deg: -19.660964, label: P101479}
+    - {ra_deg: 41.601772, dec_deg: -36.001511, label: P101482}
+    - {ra_deg: 4.377121, dec_deg: -80.458615, label: P101484}
+    - {ra_deg: 7.981435, dec_deg: -54.406790, label: P101486}
+    - {ra_deg: 236.972742, dec_deg: 63.647726, label: P101488}
+    - {ra_deg: 44.312717, dec_deg: -31.702651, label: P101491}
+    - {ra_deg: 115.181535, dec_deg: -69.996769, label: P101492}
+    - {ra_deg: 42.290728, dec_deg: -26.068537, label: P101493}
+    - {ra_deg: 323.541547, dec_deg: -63.164821, label: P101495}
+    - {ra_deg: 317.628472, dec_deg: -62.337245, label: P101496}
+    - {ra_deg: 35.895742, dec_deg: -39.125351, label: P101499}
+    - {ra_deg: 7.582093, dec_deg: -56.501890, label: P101502}
+    - {ra_deg: 15.728883, dec_deg: -37.696704, label: P101504}
+    - {ra_deg: 31.689929, dec_deg: -47.157296, label: P101505}
+    - {ra_deg: 64.313765, dec_deg: -39.249194, label: P101506}
+    - {ra_deg: 22.240111, dec_deg: -34.703936, label: P101509}
+    - {ra_deg: 40.535510, dec_deg: -71.798814, label: P101510}
+    - {ra_deg: 71.869650, dec_deg: -19.197165, label: P101511}
+    - {ra_deg: 265.706341, dec_deg: 38.431494, label: P101512}
+    - {ra_deg: 2.906994, dec_deg: -54.333139, label: P101513}
+    - {ra_deg: 102.173498, dec_deg: -71.145459, label: P101514}
+    - {ra_deg: 234.934909, dec_deg: 43.318188, label: P101515}
+    - {ra_deg: 71.375772, dec_deg: -22.529648, label: P101516}
+    - {ra_deg: 349.262145, dec_deg: -50.164982, label: P101517}
+    - {ra_deg: 11.515582, dec_deg: -79.813187, label: P101520}
+    - {ra_deg: 22.148730, dec_deg: -42.230788, label: P101521}
+    - {ra_deg: 106.948698, dec_deg: -55.933963, label: P101524}
+    - {ra_deg: 9.943101, dec_deg: -51.434588, label: P101525}
+    - {ra_deg: 79.257543, dec_deg: -20.948821, label: P101526}
+    - {ra_deg: 109.609829, dec_deg: -64.882758, label: P101528}
+    - {ra_deg: 69.377568, dec_deg: -24.107101, label: P101529}
+    - {ra_deg: 18.192837, dec_deg: -60.456343, label: P101530}
+    - {ra_deg: 262.720997, dec_deg: 57.249575, label: P101531}
+    - {ra_deg: 42.058218, dec_deg: -28.420942, label: P101532}
+    - {ra_deg: 104.338774, dec_deg: -69.795493, label: P101533}
+    - {ra_deg: 38.300347, dec_deg: -32.753994, label: P101534}
+    - {ra_deg: 4.274117, dec_deg: -46.444197, label: P101535}
+    - {ra_deg: 58.410920, dec_deg: -27.043246, label: P101536}
+    - {ra_deg: 62.817836, dec_deg: -23.095460, label: P101539}
+    - {ra_deg: 107.687418, dec_deg: -64.697430, label: P101541}
+    - {ra_deg: 8.217597, dec_deg: -52.375184, label: P101542}
+    - {ra_deg: 333.251722, dec_deg: -60.170899, label: P101544}
+    - {ra_deg: 29.786607, dec_deg: -35.787822, label: P101546}
+    - {ra_deg: 13.941124, dec_deg: -52.289383, label: P101547}
+    - {ra_deg: 28.305521, dec_deg: -31.827846, label: P101548}
+    - {ra_deg: 359.689254, dec_deg: -56.615688, label: P101553}
+    - {ra_deg: 359.961841, dec_deg: -53.243379, label: P101554}
+    - {ra_deg: 92.886193, dec_deg: -62.351813, label: P101555}
+    - {ra_deg: 359.272682, dec_deg: -49.880384, label: P101558}
+    - {ra_deg: 58.790994, dec_deg: -29.168031, label: P101561}
+    - {ra_deg: 3.958134, dec_deg: -69.446939, label: P101564}
+    - {ra_deg: 88.458924, dec_deg: -23.701274, label: P101565}
+    - {ra_deg: 125.697168, dec_deg: -76.821781, label: P101566}
+    - {ra_deg: 45.632675, dec_deg: -40.151810, label: P101567}
+    - {ra_deg: 258.866267, dec_deg: 58.566082, label: P101568}
+    - {ra_deg: 356.533270, dec_deg: -58.715577, label: P101573}
+    - {ra_deg: 274.486450, dec_deg: 38.431629, label: P101574}
+    - {ra_deg: 64.696931, dec_deg: -37.315177, label: P101575}
+    - {ra_deg: 337.322329, dec_deg: -56.197077, label: P101576}
+    - {ra_deg: 107.522882, dec_deg: -60.891999, label: P101577}
+    - {ra_deg: 110.265601, dec_deg: -65.315407, label: P101579}
+    - {ra_deg: 106.188102, dec_deg: -64.711973, label: P101580}
+    - {ra_deg: 65.365489, dec_deg: -27.370499, label: P101581}
+    - {ra_deg: 112.249373, dec_deg: -63.705991, label: P101582}
+    - {ra_deg: 3.660416, dec_deg: -47.199286, label: P101585}
+    - {ra_deg: 4.545891, dec_deg: -57.446827, label: P101587}
+    - {ra_deg: 46.555503, dec_deg: -24.546630, label: P101588}
+    - {ra_deg: 358.045256, dec_deg: -73.161640, label: P101592}
+    - {ra_deg: 47.402933, dec_deg: -27.054659, label: P101593}
+    - {ra_deg: 99.418666, dec_deg: -61.370057, label: P101594}
+    - {ra_deg: 345.373505, dec_deg: -50.650169, label: P101595}
+    - {ra_deg: 111.457771, dec_deg: -64.912239, label: P101598}
+    - {ra_deg: 65.899966, dec_deg: -21.003863, label: P101599}
+    - {ra_deg: 51.736911, dec_deg: -69.774008, label: P101601}
+    - {ra_deg: 57.289218, dec_deg: -26.538597, label: P101602}
+    - {ra_deg: 333.849564, dec_deg: -64.568912, label: P101603}
+    - {ra_deg: 66.239495, dec_deg: -19.268319, label: P101607}
+    - {ra_deg: 106.361762, dec_deg: -65.704401, label: P101608}
+    - {ra_deg: 112.610301, dec_deg: -65.120747, label: P101610}
+    - {ra_deg: 39.924802, dec_deg: -72.639646, label: P101611}
+    - {ra_deg: 313.365865, dec_deg: -63.456527, label: P101612}
+    - {ra_deg: 91.613238, dec_deg: -30.814570, label: P101613}
+    - {ra_deg: 51.080703, dec_deg: -74.292986, label: P101615}
+    - {ra_deg: 112.711444, dec_deg: -64.533697, label: P101616}
+    - {ra_deg: 221.747322, dec_deg: -87.217416, label: P101617}
+    - {ra_deg: 262.116881, dec_deg: 47.618577, label: P101619}
+    - {ra_deg: 254.553453, dec_deg: 51.392160, label: P101621}
+    - {ra_deg: 253.210479, dec_deg: 48.743983, label: P101622}
+    - {ra_deg: 97.153366, dec_deg: -49.285720, label: P101625}
+    - {ra_deg: 17.382182, dec_deg: -56.274240, label: P101626}
+    - {ra_deg: 340.483445, dec_deg: -82.229480, label: P101627}
+    - {ra_deg: 84.892747, dec_deg: -21.228130, label: P101629}
+    - {ra_deg: 11.274883, dec_deg: -51.535751, label: P101630}
+    - {ra_deg: 359.920783, dec_deg: -61.655475, label: P101631}
+    - {ra_deg: 66.768191, dec_deg: -36.340559, label: P101632}
+    - {ra_deg: 250.326048, dec_deg: 63.169144, label: P101633}
+    - {ra_deg: 81.336420, dec_deg: -35.761056, label: P101635}
+    - {ra_deg: 282.685429, dec_deg: 50.746936, label: P101636}
+    - {ra_deg: 11.116204, dec_deg: -61.553466, label: P101640}
+    - {ra_deg: 128.069121, dec_deg: -87.294086, label: P101641}
+    - {ra_deg: 51.245114, dec_deg: -28.304982, label: P101644}
+    - {ra_deg: 234.499305, dec_deg: -83.045995, label: P101647}
+    - {ra_deg: 28.642376, dec_deg: -53.648048, label: P101648}
+    - {ra_deg: 359.418298, dec_deg: -47.600246, label: P101650}
+    - {ra_deg: 1.516086, dec_deg: -49.713139, label: P101652}
+    - {ra_deg: 250.710627, dec_deg: 50.356088, label: P101655}
+    - {ra_deg: 284.709665, dec_deg: 56.220501, label: P101657}
+    - {ra_deg: 74.519216, dec_deg: -20.269610, label: P101658}
+    - {ra_deg: 66.890435, dec_deg: -34.702769, label: P101660}
+    - {ra_deg: 245.323380, dec_deg: 50.356170, label: P101661}
+    - {ra_deg: 37.625915, dec_deg: -69.939152, label: P101662}
+    - {ra_deg: 38.027636, dec_deg: -69.481906, label: P101663}
+    - {ra_deg: 353.285977, dec_deg: -51.666377, label: P101664}
+    - {ra_deg: 349.371054, dec_deg: -60.431999, label: P101667}
+    - {ra_deg: 11.423653, dec_deg: -49.324568, label: P101668}
+    - {ra_deg: 15.801451, dec_deg: -51.353280, label: P101670}
+    - {ra_deg: 70.314731, dec_deg: -24.093302, label: P101673}
+    - {ra_deg: 16.915974, dec_deg: -46.142659, label: P101678}
+    - {ra_deg: 262.341805, dec_deg: 48.093143, label: P101679}
+    - {ra_deg: 335.604638, dec_deg: -56.820275, label: P101681}
+    - {ra_deg: 105.664479, dec_deg: -62.628433, label: P101682}
+    - {ra_deg: 83.142520, dec_deg: -29.014393, label: P101684}
+    - {ra_deg: 92.040690, dec_deg: -80.549218, label: P101685}
+    - {ra_deg: 20.410486, dec_deg: -35.719211, label: P101686}
+    - {ra_deg: 290.053182, dec_deg: 61.249610, label: P101690}
+    - {ra_deg: 76.332121, dec_deg: -19.488100, label: P101693}
+    - {ra_deg: 14.282217, dec_deg: -40.646357, label: P101694}
+    - {ra_deg: 269.655314, dec_deg: 46.641998, label: P101695}
+    - {ra_deg: 256.528057, dec_deg: 49.574059, label: P101696}
+    - {ra_deg: 342.873496, dec_deg: -63.275585, label: P101697}
+    - {ra_deg: 261.143091, dec_deg: 41.950380, label: P101698}
+    - {ra_deg: 230.785479, dec_deg: 55.634123, label: P101699}
+    - {ra_deg: 326.987735, dec_deg: -57.051945, label: P101700}
+    - {ra_deg: 44.402704, dec_deg: -42.130885, label: P101701}
+    - {ra_deg: 343.370135, dec_deg: -60.935067, label: P101702}
+    - {ra_deg: 272.709010, dec_deg: 46.447020, label: P101703}
+    - {ra_deg: 284.810130, dec_deg: 55.616449, label: P101704}
+    - {ra_deg: 285.229131, dec_deg: -64.717181, label: P101705}
+    - {ra_deg: 101.155423, dec_deg: -70.143957, label: P101707}
+    - {ra_deg: 281.955692, dec_deg: 48.401198, label: P101709}
+    - {ra_deg: 271.752347, dec_deg: 41.755452, label: P101710}
+    - {ra_deg: 47.501022, dec_deg: -30.128375, label: P101711}
+    - {ra_deg: 117.874309, dec_deg: -85.255847, label: P101712}
+    - {ra_deg: 3.354883, dec_deg: -64.406704, label: P101715}
+    - {ra_deg: 83.675438, dec_deg: -29.868847, label: P101716}
+    - {ra_deg: 17.419876, dec_deg: -45.667291, label: P101717}
+    - {ra_deg: 107.059035, dec_deg: -81.966942, label: P101718}
+    - {ra_deg: 223.395489, dec_deg: 63.596210, label: P101719}
+    - {ra_deg: 76.889466, dec_deg: -23.889352, label: P101720}
+    - {ra_deg: 106.032289, dec_deg: -59.462886, label: P101721}
+    - {ra_deg: 237.731949, dec_deg: 45.667475, label: P101722}
+    - {ra_deg: 113.326709, dec_deg: -71.799440, label: P101723}
+    - {ra_deg: 57.873423, dec_deg: -67.818897, label: P101724}
+    - {ra_deg: 6.696394, dec_deg: -54.647742, label: P101728}
+    - {ra_deg: 31.832304, dec_deg: -43.309845, label: P101729}
+    - {ra_deg: 245.908047, dec_deg: 51.920240, label: P101731}
+    - {ra_deg: 37.443897, dec_deg: -35.887478, label: P101732}
+    - {ra_deg: 290.726276, dec_deg: 61.852628, label: P101733}
+    - {ra_deg: 86.822972, dec_deg: -64.410066, label: P101735}
+    - {ra_deg: 14.854779, dec_deg: -51.639383, label: P101736}
+    - {ra_deg: 64.483143, dec_deg: -33.317321, label: P101737}
+    - {ra_deg: 242.410449, dec_deg: 49.574273, label: P101738}
+    - {ra_deg: 267.518798, dec_deg: 70.350832, label: P101739}
+    - {ra_deg: 45.613932, dec_deg: -82.990736, label: P101740}
+    - {ra_deg: 19.104920, dec_deg: -50.545042, label: P101741}
+    - {ra_deg: 60.163513, dec_deg: -36.088440, label: P101743}
+    - {ra_deg: 135.669626, dec_deg: -83.560048, label: P101745}
+    - {ra_deg: 68.033202, dec_deg: -22.729416, label: P101746}
+    - {ra_deg: 358.831905, dec_deg: -52.408144, label: P101747}
+    - {ra_deg: 68.246560, dec_deg: -26.265546, label: P101750}
+    - {ra_deg: 99.667323, dec_deg: -55.133113, label: P101751}
+    - {ra_deg: 252.545123, dec_deg: 48.346712, label: P101753}
+    - {ra_deg: 287.541671, dec_deg: -63.801938, label: P101754}
+    - {ra_deg: 43.205001, dec_deg: -73.921564, label: P101755}
+    - {ra_deg: 75.404000, dec_deg: -21.702544, label: P101757}
+    - {ra_deg: 64.324406, dec_deg: -19.871402, label: P101758}
+    - {ra_deg: 9.915242, dec_deg: -49.255683, label: P101759}
+    - {ra_deg: 338.004591, dec_deg: -52.975912, label: P101760}
+    - {ra_deg: 59.554105, dec_deg: -30.341327, label: P101761}
+    - {ra_deg: 87.970750, dec_deg: -25.214757, label: P101762}
+    - {ra_deg: 291.505436, dec_deg: 62.184775, label: P101763}
+    - {ra_deg: 108.578994, dec_deg: -59.767618, label: P101764}
+    - {ra_deg: 355.029931, dec_deg: -49.666940, label: P101765}
+    - {ra_deg: 341.710289, dec_deg: -77.065115, label: P101766}
+    - {ra_deg: 335.275485, dec_deg: -53.975853, label: P101767}
+    - {ra_deg: 264.156484, dec_deg: 55.634050, label: P101769}
+    - {ra_deg: 224.545347, dec_deg: 51.529052, label: P101770}
+    - {ra_deg: 70.184236, dec_deg: -27.979246, label: P101771}
+    - {ra_deg: 67.666074, dec_deg: -34.409738, label: P101772}
+    - {ra_deg: 309.330167, dec_deg: -83.520207, label: P101773}
+    - {ra_deg: 56.192725, dec_deg: -28.024205, label: P101774}
+    - {ra_deg: 113.435238, dec_deg: -68.150540, label: P101775}
+    - {ra_deg: 21.696801, dec_deg: -39.092049, label: P101776}
+    - {ra_deg: 3.323736, dec_deg: -57.339198, label: P101777}
+    - {ra_deg: 54.656428, dec_deg: -39.177469, label: P101779}
+    - {ra_deg: 27.143102, dec_deg: -39.246281, label: P101781}
+    - {ra_deg: 88.664459, dec_deg: -36.141570, label: P101782}
+    - {ra_deg: 34.075058, dec_deg: -30.210949, label: P101784}
+    - {ra_deg: 287.470951, dec_deg: 61.303037, label: P101785}
+    - {ra_deg: 81.991850, dec_deg: -22.590916, label: P101786}
+    - {ra_deg: 235.277392, dec_deg: 47.031674, label: P101787}
+    - {ra_deg: 49.749138, dec_deg: -42.102672, label: P101788}
+    - {ra_deg: 309.855681, dec_deg: -60.739856, label: P101790}
+    - {ra_deg: 101.051119, dec_deg: -55.099331, label: P101791}
+    - {ra_deg: 45.333096, dec_deg: -28.945675, label: P101792}
+    - {ra_deg: 258.382014, dec_deg: 42.536799, label: P101793}
+    - {ra_deg: 61.172259, dec_deg: -26.713144, label: P101794}
+    - {ra_deg: 94.507539, dec_deg: -75.381351, label: P101795}
+    - {ra_deg: 343.364713, dec_deg: -52.375389, label: P101797}
+    - {ra_deg: 281.831029, dec_deg: 62.671001, label: P101798}
+    - {ra_deg: 357.789646, dec_deg: -48.154044, label: P101801}
+    - {ra_deg: 65.829785, dec_deg: -81.518748, label: P101803}
+    - {ra_deg: 337.106184, dec_deg: -57.578384, label: P101804}
+    - {ra_deg: 8.351480, dec_deg: -58.612569, label: P101805}
+    - {ra_deg: 77.992256, dec_deg: -26.355055, label: P101806}
+    - {ra_deg: 50.997747, dec_deg: -25.083020, label: P101807}
+    - {ra_deg: 287.365612, dec_deg: 65.086812, label: P101808}
+    - {ra_deg: 82.883174, dec_deg: -25.064689, label: P101809}
+    - {ra_deg: 62.325795, dec_deg: -40.589219, label: P101810}
+    - {ra_deg: 244.840513, dec_deg: 54.342947, label: P101811}
+    - {ra_deg: 134.898211, dec_deg: -80.983033, label: P101812}
+    - {ra_deg: 3.077375, dec_deg: -51.940800, label: P101813}
+    - {ra_deg: 7.466630, dec_deg: -48.335450, label: P101814}
+    - {ra_deg: 32.090693, dec_deg: -31.121496, label: P101815}
+    - {ra_deg: 32.237526, dec_deg: -52.691625, label: P101816}
+    - {ra_deg: 347.915984, dec_deg: -56.442385, label: P101818}
+    - {ra_deg: 260.811527, dec_deg: 57.312265, label: P101819}
+    - {ra_deg: 273.757466, dec_deg: 54.071093, label: P101821}
+    - {ra_deg: 11.102106, dec_deg: -45.167971, label: P101822}
+    - {ra_deg: 247.792804, dec_deg: 41.430846, label: P101823}
+    - {ra_deg: 249.411681, dec_deg: 42.641601, label: P101824}
+    - {ra_deg: 248.110676, dec_deg: 56.609612, label: P101825}
+    - {ra_deg: 349.008688, dec_deg: -53.070828, label: P101827}
+    - {ra_deg: 62.965422, dec_deg: -80.278558, label: P101828}
+    - {ra_deg: 356.910021, dec_deg: -60.858975, label: P101829}
+    - {ra_deg: 70.047143, dec_deg: -27.359777, label: P101832}
+    - {ra_deg: 242.667788, dec_deg: 55.701076, label: P101833}
+    - {ra_deg: 265.471696, dec_deg: 59.348600, label: P101834}
+    - {ra_deg: 260.276205, dec_deg: -83.745948, label: P101835}
+    - {ra_deg: 269.563263, dec_deg: 50.356310, label: P101836}
+    - {ra_deg: 56.860826, dec_deg: -29.908893, label: P101837}
+    - {ra_deg: 351.218807, dec_deg: -49.710818, label: P101838}
+    - {ra_deg: 272.674698, dec_deg: 42.341580, label: P101839}
+    - {ra_deg: 269.893849, dec_deg: 39.603359, label: P101840}
+    - {ra_deg: 127.509691, dec_deg: -83.576241, label: P101841}
+    - {ra_deg: 122.710813, dec_deg: -83.534282, label: P101842}
+    - {ra_deg: 60.835883, dec_deg: -79.671303, label: P101843}
+    - {ra_deg: 269.588298, dec_deg: 42.678781, label: P101844}
+    - {ra_deg: 271.200154, dec_deg: 48.854742, label: P101845}
+    - {ra_deg: 52.417458, dec_deg: -23.905980, label: P101847}
+    - {ra_deg: 55.640655, dec_deg: -31.868672, label: P101848}
+    - {ra_deg: 22.653419, dec_deg: -38.227168, label: P101849}
+    - {ra_deg: 79.618443, dec_deg: -29.306148, label: P101850}
+    - {ra_deg: 232.991865, dec_deg: 56.807038, label: P101853}
+    - {ra_deg: 32.562743, dec_deg: -79.681062, label: P101854}
+    - {ra_deg: 264.056119, dec_deg: 61.498329, label: P101855}
+    - {ra_deg: 349.245825, dec_deg: -62.433069, label: P101856}
+    - {ra_deg: 338.189028, dec_deg: -57.307093, label: P101857}
+    - {ra_deg: 138.424469, dec_deg: -84.787738, label: P101858}
+    - {ra_deg: 343.259896, dec_deg: -81.868137, label: P101859}
+    - {ra_deg: 289.967271, dec_deg: 68.452625, label: P101860}
+    - {ra_deg: 46.115963, dec_deg: -25.283608, label: P101861}
+    - {ra_deg: 58.577701, dec_deg: -20.825839, label: P101862}
+    - {ra_deg: 1.652134, dec_deg: -60.536150, label: P101864}
+    - {ra_deg: 336.614272, dec_deg: -60.843731, label: P101866}
+    - {ra_deg: 334.195832, dec_deg: -65.061920, label: P101869}
+    - {ra_deg: 131.985486, dec_deg: -79.867910, label: P101870}
+    - {ra_deg: 48.056729, dec_deg: -34.055518, label: P101871}
+    - {ra_deg: 38.906461, dec_deg: -39.195264, label: P101872}
+    - {ra_deg: 284.201326, dec_deg: 64.665829, label: P101874}
+    - {ra_deg: 129.389405, dec_deg: -75.304410, label: P101875}
+    - {ra_deg: 271.330288, dec_deg: 42.061103, label: P101876}
+    - {ra_deg: 256.764767, dec_deg: 38.822195, label: P101877}
+    - {ra_deg: 331.830104, dec_deg: -55.169132, label: P101878}
+    - {ra_deg: 115.896877, dec_deg: -68.093981, label: P101879}
+    - {ra_deg: 288.852276, dec_deg: 66.749984, label: P101880}
+    - {ra_deg: 203.620196, dec_deg: 62.672528, label: P101881}
+    - {ra_deg: 339.127367, dec_deg: -80.827951, label: P101882}
+    - {ra_deg: 74.117334, dec_deg: -24.415199, label: P101884}
+    - {ra_deg: 124.642849, dec_deg: -80.364963, label: P101885}
+    - {ra_deg: 254.626455, dec_deg: 43.317841, label: P101886}
+    - {ra_deg: 25.403707, dec_deg: -35.147872, label: P101887}
+    - {ra_deg: 283.964345, dec_deg: 65.825519, label: P101888}
+    - {ra_deg: 229.248207, dec_deg: 64.428924, label: P101890}
+    - {ra_deg: 336.989556, dec_deg: -82.537131, label: P101891}
+    - {ra_deg: 244.438712, dec_deg: 70.643342, label: P101892}
+    - {ra_deg: 57.975116, dec_deg: -75.897784, label: P101893}
+    - {ra_deg: 326.405272, dec_deg: -82.665500, label: P101895}
+    - {ra_deg: 2.564806, dec_deg: -58.814501, label: P101897}
+    - {ra_deg: 1.747710, dec_deg: -47.676497, label: P101898}
+    - {ra_deg: 20.864559, dec_deg: -43.767542, label: P101899}
+    - {ra_deg: 9.182603, dec_deg: -45.929120, label: P101900}
+    - {ra_deg: 282.093194, dec_deg: 51.919954, label: P101901}
+    - {ra_deg: 63.637791, dec_deg: -38.698474, label: P101903}
+    - {ra_deg: 354.099799, dec_deg: -75.714086, label: P101904}
+    - {ra_deg: 285.715498, dec_deg: 65.404825, label: P101906}
+    - {ra_deg: 31.006291, dec_deg: -81.407336, label: P101910}
+    - {ra_deg: 336.446299, dec_deg: -54.540260, label: P101911}
+    - {ra_deg: 5.089819, dec_deg: -52.925394, label: P101912}
+    - {ra_deg: 208.584578, dec_deg: 61.889238, label: P101914}
+    - {ra_deg: 351.855359, dec_deg: -56.347926, label: P101915}
+    - {ra_deg: 330.002255, dec_deg: -58.404099, label: P101917}
+    - {ra_deg: 90.912599, dec_deg: -30.897948, label: P101918}
+    - {ra_deg: 3.935722, dec_deg: -64.000082, label: P101919}
+    - {ra_deg: 214.245489, dec_deg: 60.129935, label: P101920}
+    - {ra_deg: 59.568511, dec_deg: -68.388358, label: P101921}
+    - {ra_deg: 281.093780, dec_deg: 48.400932, label: P101922}
+    - {ra_deg: 26.661744, dec_deg: -80.897235, label: P101923}
+    - {ra_deg: 279.414185, dec_deg: 47.424599, label: P101924}
+    - {ra_deg: 251.867187, dec_deg: 42.927967, label: P101926}
+    - {ra_deg: 268.393649, dec_deg: 58.316428, label: P101927}
+    - {ra_deg: 322.765008, dec_deg: -82.274435, label: P101928}
+    - {ra_deg: 26.190863, dec_deg: -36.093058, label: P101929}
+    - {ra_deg: 61.545720, dec_deg: -25.181457, label: P101930}
+    - {ra_deg: 275.951741, dec_deg: 38.431540, label: P101931}
+    - {ra_deg: 69.088743, dec_deg: -79.522021, label: P101933}
+    - {ra_deg: 86.227785, dec_deg: -25.938757, label: P101935}
+    - {ra_deg: 59.358886, dec_deg: -23.135358, label: P101936}
+    - {ra_deg: 274.281493, dec_deg: 39.001155, label: P101938}
+    - {ra_deg: 239.039517, dec_deg: 50.356546, label: P101939}
+    - {ra_deg: 28.357754, dec_deg: -34.177577, label: P101940}
+    - {ra_deg: 38.890418, dec_deg: -74.332679, label: P101941}
+    - {ra_deg: 233.855354, dec_deg: 64.155891, label: P101942}
+    - {ra_deg: 265.707594, dec_deg: 47.749270, label: P101944}
+    - {ra_deg: 38.772194, dec_deg: -32.981885, label: P101945}
+    - {ra_deg: 35.530337, dec_deg: -41.476956, label: P101946}
+    - {ra_deg: 277.821927, dec_deg: 42.536180, label: P101947}
+    - {ra_deg: 340.835975, dec_deg: -54.986527, label: P101950}
+    - {ra_deg: 277.153317, dec_deg: 47.813412, label: P101953}
+    - {ra_deg: 249.430304, dec_deg: 52.310437, label: P101954}
+    - {ra_deg: 136.377577, dec_deg: -78.230895, label: P101955}
+    - {ra_deg: 74.360896, dec_deg: -37.126220, label: P101956}
+    - {ra_deg: 78.772201, dec_deg: -30.836964, label: P101957}
+    - {ra_deg: 245.939288, dec_deg: 49.574186, label: P101959}
+    - {ra_deg: 285.047626, dec_deg: 58.370188, label: P101960}
+    - {ra_deg: 4.829092, dec_deg: -42.550420, label: P101961}
+    - {ra_deg: 315.795703, dec_deg: -62.273675, label: P101962}
+    - {ra_deg: 331.861707, dec_deg: -58.663329, label: P101963}
+    - {ra_deg: 259.687151, dec_deg: 49.554735, label: P101964}
+    - {ra_deg: 235.467202, dec_deg: 47.557641, label: P101965}
+    - {ra_deg: 10.634753, dec_deg: -54.678992, label: P101966}
+    - {ra_deg: 251.321549, dec_deg: 44.686925, label: P101969}
+    - {ra_deg: 29.330821, dec_deg: -38.233446, label: P101970}
+    - {ra_deg: 58.718573, dec_deg: -23.769236, label: P101971}
+    - {ra_deg: 33.029390, dec_deg: -65.052435, label: P101972}
+    - {ra_deg: 266.892190, dec_deg: 56.025242, label: P101973}
+    - {ra_deg: 289.260242, dec_deg: -83.252477, label: P101974}
+    - {ra_deg: 281.111939, dec_deg: 44.644179, label: P101975}
+    - {ra_deg: 270.228956, dec_deg: 50.228225, label: P101976}
+    - {ra_deg: 278.459822, dec_deg: 39.800724, label: P101978}
+    - {ra_deg: 328.042232, dec_deg: -60.295661, label: P101979}
+    - {ra_deg: 92.318802, dec_deg: -33.144851, label: P101981}
+    - {ra_deg: 163.979189, dec_deg: 79.686009, label: P101982}
+    - {ra_deg: 17.052192, dec_deg: -44.192098, label: P101983}
+    - {ra_deg: 264.904976, dec_deg: 67.675476, label: P101984}
+    - {ra_deg: 5.661491, dec_deg: -57.341171, label: P101986}
+    - {ra_deg: 256.065816, dec_deg: 41.168841, label: P101987}
+    - {ra_deg: 279.979911, dec_deg: 42.379721, label: P101988}
+    - {ra_deg: 65.865553, dec_deg: -76.542883, label: P101989}
+    - {ra_deg: 39.540179, dec_deg: -27.209896, label: P101990}
+    - {ra_deg: 102.404748, dec_deg: -50.863560, label: P101992}
+    - {ra_deg: 269.955540, dec_deg: 54.920171, label: P101994}
+    - {ra_deg: 227.857294, dec_deg: -86.305780, label: P101995}
+    - {ra_deg: 205.526262, dec_deg: -87.185688, label: P101996}
+    - {ra_deg: 281.545496, dec_deg: 59.729544, label: P101997}
+    - {ra_deg: 248.515392, dec_deg: 60.325430, label: P101998}
+    - {ra_deg: 355.717705, dec_deg: -64.006902, label: P101999}
+    - {ra_deg: 263.627800, dec_deg: 37.248759, label: P102000}
+    - {ra_deg: 24.980793, dec_deg: -42.314612, label: P102001}
+    - {ra_deg: 278.533663, dec_deg: 39.289448, label: P102003}
+    - {ra_deg: 22.810181, dec_deg: -70.126155, label: P102004}
+    - {ra_deg: 261.373458, dec_deg: 51.529445, label: P102005}
+    - {ra_deg: 259.867157, dec_deg: 39.963479, label: P102006}
+    - {ra_deg: 54.038775, dec_deg: -22.986763, label: P102007}
+    - {ra_deg: 54.429669, dec_deg: -68.236027, label: P102008}
+    - {ra_deg: 62.723390, dec_deg: -72.372844, label: P102011}
+    - {ra_deg: 287.669517, dec_deg: 57.978886, label: P102012}
+    - {ra_deg: 237.387809, dec_deg: 42.534742, label: P102014}
+    - {ra_deg: 335.548368, dec_deg: -60.276712, label: P102015}
+    - {ra_deg: 3.865228, dec_deg: -83.934891, label: P102016}
+    - {ra_deg: 241.652767, dec_deg: 46.054627, label: P102017}
+    - {ra_deg: 59.481441, dec_deg: -21.467026, label: P102018}
+    - {ra_deg: 29.403945, dec_deg: -33.318244, label: P102019}
+    - {ra_deg: 74.221191, dec_deg: -22.724765, label: P102020}
+    - {ra_deg: 21.011796, dec_deg: -47.661503, label: P102022}
+    - {ra_deg: 284.008456, dec_deg: 55.397889, label: P102023}
+    - {ra_deg: 58.921239, dec_deg: -27.153913, label: P102026}
+    - {ra_deg: 69.100153, dec_deg: -25.262520, label: P102027}
+    - {ra_deg: 233.901339, dec_deg: 48.596131, label: P102028}
+    - {ra_deg: 279.789275, dec_deg: 45.862497, label: P102029}
+    - {ra_deg: 23.505065, dec_deg: -40.683269, label: P102031}
+    - {ra_deg: 14.965721, dec_deg: -67.038030, label: P102033}
+    - {ra_deg: 219.565811, dec_deg: 58.175473, label: P102034}
+    - {ra_deg: 255.643107, dec_deg: 46.943966, label: P102035}
+    - {ra_deg: 62.505933, dec_deg: -29.141141, label: P102036}
+    - {ra_deg: 284.390337, dec_deg: 51.528858, label: P102037}
+    - {ra_deg: 83.419161, dec_deg: -27.369251, label: P102039}
+    - {ra_deg: 258.316636, dec_deg: 50.160125, label: P102040}
+    - {ra_deg: 253.083059, dec_deg: 38.822302, label: P102041}
+    - {ra_deg: 75.219003, dec_deg: -22.317527, label: P102042}
+    - {ra_deg: 82.794661, dec_deg: -22.065495, label: P102043}
+    - {ra_deg: 48.194603, dec_deg: -24.256129, label: P102044}
+    - {ra_deg: 6.142247, dec_deg: -53.293847, label: P102045}
+    - {ra_deg: 36.625887, dec_deg: -41.516864, label: P102046}
+    - {ra_deg: 79.539391, dec_deg: -27.047963, label: P102047}
+    - {ra_deg: 279.704333, dec_deg: 50.863664, label: P102048}
+    - {ra_deg: 71.467942, dec_deg: -29.062602, label: P102051}
+    - {ra_deg: 50.273138, dec_deg: -69.251081, label: P102052}
+    - {ra_deg: 16.512923, dec_deg: -41.570226, label: P102053}
+    - {ra_deg: 51.187943, dec_deg: -26.767553, label: P102054}
+    - {ra_deg: 356.441227, dec_deg: -83.477605, label: P102055}
+    - {ra_deg: 337.584161, dec_deg: -61.224213, label: P102056}
+    - {ra_deg: 318.220528, dec_deg: -64.349295, label: P102058}
+    - {ra_deg: 272.151261, dec_deg: 40.554799, label: P102059}
+    - {ra_deg: 24.422091, dec_deg: -41.332358, label: P102060}
+    - {ra_deg: 231.091533, dec_deg: 54.443960, label: P102061}
+    - {ra_deg: 29.989978, dec_deg: -72.780428, label: P102063}
+    - {ra_deg: 52.602153, dec_deg: -72.166468, label: P102065}
+    - {ra_deg: 89.936620, dec_deg: -64.561861, label: P102066}
+    - {ra_deg: 225.663895, dec_deg: -82.978633, label: P102067}
+    - {ra_deg: 58.821998, dec_deg: -36.857961, label: P102068}
+    - {ra_deg: 238.311159, dec_deg: 42.497538, label: P102069}
+    - {ra_deg: 251.081732, dec_deg: 46.836756, label: P102075}
+    - {ra_deg: 249.074457, dec_deg: 39.213488, label: P102076}
+    - {ra_deg: 98.006265, dec_deg: -50.979268, label: P102077}
+    - {ra_deg: 37.384824, dec_deg: -28.314961, label: P102078}
+    - {ra_deg: 16.996493, dec_deg: -37.056069, label: P102079}
+    - {ra_deg: 30.010741, dec_deg: -69.033869, label: P102080}
+    - {ra_deg: 72.587615, dec_deg: -27.369554, label: P102082}
+    - {ra_deg: 268.820390, dec_deg: 46.642059, label: P102083}
+    - {ra_deg: 16.480581, dec_deg: -47.407750, label: P102084}
+    - {ra_deg: 84.214583, dec_deg: -23.969129, label: P102085}
+    - {ra_deg: 33.159077, dec_deg: -35.747402, label: P102086}
+    - {ra_deg: 55.014255, dec_deg: -21.828201, label: P102087}
+    - {ra_deg: 65.110328, dec_deg: -19.681902, label: P102088}
+    - {ra_deg: 234.674415, dec_deg: 44.101107, label: P102089}
+    - {ra_deg: 79.721289, dec_deg: -23.608608, label: P102090}
+    - {ra_deg: 22.024071, dec_deg: -35.211379, label: P102094}
+    - {ra_deg: 356.035288, dec_deg: -52.128645, label: P102095}
+    - {ra_deg: 275.536399, dec_deg: 36.786786, label: P102099}
+    - {ra_deg: 55.918392, dec_deg: -69.006626, label: P102100}
+    - {ra_deg: 42.439308, dec_deg: -37.066158, label: P102101}
+    - {ra_deg: 344.972081, dec_deg: -59.476978, label: P102104}
+    - {ra_deg: 50.912994, dec_deg: -67.502046, label: P102105}
+    - {ra_deg: 4.093613, dec_deg: -61.463904, label: P102106}
+    - {ra_deg: 52.406666, dec_deg: -25.998281, label: P102107}
+    - {ra_deg: 239.252162, dec_deg: -85.160779, label: P102109}
+    - {ra_deg: 233.534659, dec_deg: 52.311256, label: P102110}
+    - {ra_deg: 288.566147, dec_deg: -86.053280, label: P102112}
+    - {ra_deg: 73.666686, dec_deg: -23.966811, label: P102113}
+    - {ra_deg: 249.556212, dec_deg: -85.865681, label: P102114}
+    - {ra_deg: 352.745611, dec_deg: -50.502111, label: P102115}
+    - {ra_deg: 33.950407, dec_deg: -38.096934, label: P102116}
+    - {ra_deg: 81.016250, dec_deg: -17.928664, label: P102118}
+    - {ra_deg: 349.914442, dec_deg: -82.531689, label: P102119}
+    - {ra_deg: 207.721434, dec_deg: 59.151820, label: P102120}
+    - {ra_deg: 18.122192, dec_deg: -44.102702, label: P102121}
+    - {ra_deg: 264.929492, dec_deg: 43.514492, label: P102122}
+    - {ra_deg: 240.921240, dec_deg: 59.740674, label: P102123}
+    - {ra_deg: 262.756049, dec_deg: 45.468600, label: P102124}
+    - {ra_deg: 54.906459, dec_deg: -25.339713, label: P102125}
+    - {ra_deg: 325.394950, dec_deg: -59.055553, label: P102126}
+    - {ra_deg: 352.718179, dec_deg: -47.589892, label: P102127}
+    - {ra_deg: 49.684221, dec_deg: -70.944665, label: P102128}
+    - {ra_deg: 40.208025, dec_deg: -31.206538, label: P102129}
+    - {ra_deg: 260.372119, dec_deg: 55.424889, label: P102130}
+    - {ra_deg: 54.944366, dec_deg: -41.229470, label: P102131}
+    - {ra_deg: 19.840724, dec_deg: -46.510276, label: P102132}
+    - {ra_deg: 270.363819, dec_deg: 48.210212, label: P102136}
+    - {ra_deg: 67.078691, dec_deg: -28.384917, label: P102137}
+    - {ra_deg: 356.224797, dec_deg: -49.880488, label: P102138}
+    - {ra_deg: 290.875540, dec_deg: -85.188142, label: P102139}
+    - {ra_deg: 251.549731, dec_deg: 40.973298, label: P102140}
+    - {ra_deg: 53.059499, dec_deg: -32.187537, label: P102142}
+    - {ra_deg: 243.476481, dec_deg: 57.979228, label: P102143}
+    - {ra_deg: 236.616265, dec_deg: 53.748749, label: P102144}
+    - {ra_deg: 54.566250, dec_deg: -74.521986, label: P102146}
+    - {ra_deg: 85.098747, dec_deg: -28.311988, label: P102148}
+    - {ra_deg: 243.359673, dec_deg: -83.756316, label: P102151}
+    - {ra_deg: 166.757424, dec_deg: -84.668584, label: P102153}
+    - {ra_deg: 237.158317, dec_deg: 48.088172, label: P102155}
+    - {ra_deg: 33.028283, dec_deg: -32.283854, label: P102156}
+    - {ra_deg: 270.781429, dec_deg: 55.243721, label: P102157}
+    - {ra_deg: 289.324383, dec_deg: 58.657770, label: P102159}
+    - {ra_deg: 244.129550, dec_deg: 46.054816, label: P102160}
+    - {ra_deg: 32.224376, dec_deg: -30.350731, label: P102161}
+    - {ra_deg: 206.823123, dec_deg: 61.694224, label: P102164}
+    - {ra_deg: 260.228605, dec_deg: 56.102991, label: P102166}
+    - {ra_deg: 51.977396, dec_deg: -77.451722, label: P102169}
+    - {ra_deg: 276.728143, dec_deg: 41.000819, label: P102170}
+    - {ra_deg: 34.213248, dec_deg: -77.947083, label: P102171}
+    - {ra_deg: 37.119712, dec_deg: -30.110300, label: P102172}
+    - {ra_deg: 279.073603, dec_deg: 40.749697, label: P102173}
+    - {ra_deg: 225.285594, dec_deg: 53.558442, label: P102175}
+    - {ra_deg: 270.206982, dec_deg: 59.543111, label: P102176}
+    - {ra_deg: 35.125179, dec_deg: -29.344150, label: P102177}
+    - {ra_deg: 24.270169, dec_deg: -40.890879, label: P102178}
+    - {ra_deg: 42.082411, dec_deg: -26.939931, label: P102179}
+    - {ra_deg: 73.725914, dec_deg: -27.786990, label: P102180}
+    - {ra_deg: 81.688484, dec_deg: -28.878299, label: P102181}
+    - {ra_deg: 0.283625, dec_deg: -46.036283, label: P102182}
+    - {ra_deg: 342.334716, dec_deg: -60.064557, label: P102184}
+    - {ra_deg: 288.013132, dec_deg: 63.838399, label: P102186}
+    - {ra_deg: 27.593913, dec_deg: -32.277222, label: P102187}
+    - {ra_deg: 218.702065, dec_deg: 58.369646, label: P102189}
+    - {ra_deg: 298.874579, dec_deg: -84.671883, label: P102190}
+    - {ra_deg: 329.174035, dec_deg: -79.792876, label: P102191}
+    - {ra_deg: 342.053522, dec_deg: -78.715813, label: P102193}
+    - {ra_deg: 70.017228, dec_deg: -77.616474, label: P102194}
+    - {ra_deg: 346.828594, dec_deg: -50.682878, label: P102195}
+    - {ra_deg: 27.035644, dec_deg: -33.939183, label: P102196}
+    - {ra_deg: 260.679111, dec_deg: 64.234761, label: P102197}
+    - {ra_deg: 274.359413, dec_deg: 39.604826, label: P102199}
+    - {ra_deg: 358.093479, dec_deg: -72.331578, label: P102201}
+    - {ra_deg: 335.056858, dec_deg: -65.387779, label: P102202}
+    - {ra_deg: 53.778439, dec_deg: -30.644791, label: P102203}
+    - {ra_deg: 240.824279, dec_deg: 48.596131, label: P102204}
+    - {ra_deg: 249.533088, dec_deg: 72.573216, label: P102205}
+    - {ra_deg: 241.520526, dec_deg: 62.605888, label: P102206}
+    - {ra_deg: 86.947482, dec_deg: -23.919829, label: P102207}
+    - {ra_deg: 237.630593, dec_deg: 44.687417, label: P102208}
+    - {ra_deg: 345.795756, dec_deg: -84.235505, label: P102209}
+    - {ra_deg: 267.759838, dec_deg: 54.958373, label: P102211}
+    - {ra_deg: 267.519791, dec_deg: 49.378501, label: P102212}
+    - {ra_deg: 83.457229, dec_deg: -23.545229, label: P102213}
+    - {ra_deg: 249.462662, dec_deg: 53.679188, label: P102214}
+    - {ra_deg: 273.083755, dec_deg: 58.369973, label: P102216}
+    - {ra_deg: 68.801190, dec_deg: -22.976614, label: P102218}
+    - {ra_deg: 23.241600, dec_deg: -65.362858, label: P102219}
+    - {ra_deg: 260.824939, dec_deg: 47.228332, label: P102220}
+    - {ra_deg: 271.595062, dec_deg: 37.649367, label: P102221}
+    - {ra_deg: 56.912437, dec_deg: -40.258804, label: P102223}
+    - {ra_deg: 223.099959, dec_deg: -88.057519, label: P102225}
+    - {ra_deg: 276.424342, dec_deg: -84.806147, label: P102226}
+    - {ra_deg: 236.607261, dec_deg: 60.505906, label: P102227}
+    - {ra_deg: 62.972657, dec_deg: -28.000652, label: P102228}
+    - {ra_deg: 228.871557, dec_deg: 57.588807, label: P102230}
+    - {ra_deg: 80.713688, dec_deg: -19.499844, label: P102231}
+    - {ra_deg: 275.289214, dec_deg: 44.356192, label: P102233}
+    - {ra_deg: 78.153133, dec_deg: -20.943724, label: P102239}
+    - {ra_deg: 291.175840, dec_deg: 63.259856, label: P102241}
+    - {ra_deg: 253.717705, dec_deg: 54.657471, label: P102242}
+    - {ra_deg: 233.045449, dec_deg: 57.332464, label: P102243}
+    - {ra_deg: 323.493974, dec_deg: -64.545606, label: P102248}
+    - {ra_deg: 286.618246, dec_deg: 58.957159, label: P102249}
+    - {ra_deg: 333.223003, dec_deg: -73.946945, label: P102250}
+    - {ra_deg: 286.000254, dec_deg: 60.716446, label: P102251}
+    - {ra_deg: 248.005746, dec_deg: 59.546107, label: P102253}
+    - {ra_deg: 223.728277, dec_deg: 54.340352, label: P102254}
+    - {ra_deg: 81.130332, dec_deg: -34.111856, label: P102256}
+    - {ra_deg: 317.767595, dec_deg: -82.235932, label: P102257}
+    - {ra_deg: 102.922893, dec_deg: -74.097651, label: P102261}
+    - {ra_deg: 339.471757, dec_deg: -77.780441, label: P102262}
+    - {ra_deg: 260.011299, dec_deg: 38.237126, label: P102264}
+    - {ra_deg: 82.777933, dec_deg: -19.156874, label: P102265}
+    - {ra_deg: 70.535642, dec_deg: -20.152020, label: P102266}
+    - {ra_deg: 254.105226, dec_deg: 52.310368, label: P102267}
+    - {ra_deg: 240.480072, dec_deg: 56.220014, label: P102268}
+    - {ra_deg: 336.284664, dec_deg: -72.413564, label: P102269}
+    - {ra_deg: 230.694672, dec_deg: 49.401352, label: P102270}
+    - {ra_deg: 246.607397, dec_deg: 77.665949, label: P102272}
+    - {ra_deg: 257.024178, dec_deg: 44.100168, label: P102273}
+    - {ra_deg: 275.044684, dec_deg: 37.248472, label: P102274}
+    - {ra_deg: 267.795584, dec_deg: 44.431379, label: P102278}
+    - {ra_deg: 17.686583, dec_deg: -83.163470, label: P102279}
+    - {ra_deg: 353.508783, dec_deg: -77.002521, label: P102280}
+    - {ra_deg: 319.635196, dec_deg: -63.143325, label: P102281}
+    - {ra_deg: 288.843651, dec_deg: 68.079708, label: P102282}
+    - {ra_deg: 334.524096, dec_deg: -72.405065, label: P102283}
+    - {ra_deg: 261.580742, dec_deg: 49.769562, label: P102284}
+    - {ra_deg: 271.420762, dec_deg: 56.470879, label: P102285}
+    - {ra_deg: 339.602460, dec_deg: -57.181244, label: P102287}
+    - {ra_deg: 338.818058, dec_deg: -70.446356, label: P102289}
+    - {ra_deg: 66.808249, dec_deg: -23.139608, label: P102290}
+    - {ra_deg: 331.785566, dec_deg: -82.968693, label: P102291}
+    - {ra_deg: 76.289460, dec_deg: -24.269338, label: P102293}
+    - {ra_deg: 285.193778, dec_deg: 66.918495, label: P102294}
+    - {ra_deg: 265.424901, dec_deg: 66.776256, label: P102295}
+    - {ra_deg: 206.217497, dec_deg: 60.129707, label: P102298}
+    - {ra_deg: 263.680684, dec_deg: -84.407467, label: P102300}
+    - {ra_deg: 30.888118, dec_deg: -35.040174, label: P102301}
+    - {ra_deg: 45.809912, dec_deg: -26.440644, label: P102303}
+    - {ra_deg: 301.098271, dec_deg: -82.911944, label: P102306}
+    - {ra_deg: 351.297736, dec_deg: -48.315684, label: P102307}
+    - {ra_deg: 232.365938, dec_deg: 63.262192, label: P102309}
+    - {ra_deg: 255.410652, dec_deg: 48.815131, label: P102310}
+    - {ra_deg: 339.069761, dec_deg: -57.692135, label: P102311}
+    - {ra_deg: 283.483274, dec_deg: 53.874007, label: P102313}
+    - {ra_deg: 48.702534, dec_deg: -24.744780, label: P102314}
+    - {ra_deg: 26.359402, dec_deg: -33.153844, label: P102316}
+    - {ra_deg: 75.156272, dec_deg: -19.939220, label: P102317}
+    - {ra_deg: 231.665328, dec_deg: 58.198193, label: P102319}
+    - {ra_deg: 1.829883, dec_deg: -70.678850, label: P102320}
+    - {ra_deg: 71.947372, dec_deg: -22.953556, label: P102321}
+    - {ra_deg: 89.343146, dec_deg: -23.730328, label: P102324}
+    - {ra_deg: 26.056435, dec_deg: -37.153191, label: P102325}
+    - {ra_deg: 355.311204, dec_deg: -64.854119, label: P102326}
+    - {ra_deg: 311.802356, dec_deg: -63.044130, label: P102327}
+    - {ra_deg: 311.523798, dec_deg: -65.036284, label: P102328}
+    - {ra_deg: 194.471262, dec_deg: 64.650749, label: P102329}
+    - {ra_deg: 9.139353, dec_deg: -48.686876, label: P102330}
+    - {ra_deg: 340.064789, dec_deg: -56.514740, label: P102333}
+    - {ra_deg: 244.006880, dec_deg: 60.421811, label: P102335}
+    - {ra_deg: 94.283681, dec_deg: -68.838854, label: P102336}
+    - {ra_deg: 244.015575, dec_deg: 55.167552, label: P102337}
+    - {ra_deg: 8.941010, dec_deg: -54.710791, label: P102339}
+    - {ra_deg: 67.680809, dec_deg: -30.251820, label: P102340}
+    - {ra_deg: 75.513236, dec_deg: -25.897921, label: P102341}
+    - {ra_deg: 33.753457, dec_deg: -51.600202, label: P102342}
+    - {ra_deg: 222.999432, dec_deg: 57.999437, label: P102343}
+    - {ra_deg: 81.382285, dec_deg: -22.977605, label: P102344}
+    - {ra_deg: 235.804627, dec_deg: 50.942115, label: P102345}
+    - {ra_deg: 325.523470, dec_deg: -73.864310, label: P102347}
+    - {ra_deg: 14.264074, dec_deg: -52.795469, label: P102348}
+    - {ra_deg: 68.797793, dec_deg: -24.697773, label: P102349}
+    - {ra_deg: 16.556849, dec_deg: -65.657357, label: P102350}
+    - {ra_deg: 106.266290, dec_deg: -81.071088, label: P102351}
+    - {ra_deg: 234.212994, dec_deg: 70.391946, label: P102352}
+    - {ra_deg: 264.441271, dec_deg: 66.581134, label: P102353}
+    - {ra_deg: 246.104147, dec_deg: 47.748206, label: P102354}
+    - {ra_deg: 327.620535, dec_deg: -59.383050, label: P102357}
+    - {ra_deg: 34.003907, dec_deg: -32.141990, label: P102358}
+    - {ra_deg: 112.689447, dec_deg: -70.885457, label: P102361}
+    - {ra_deg: 330.993722, dec_deg: -72.412580, label: P102362}
+    - {ra_deg: 249.051035, dec_deg: 57.748116, label: P102363}
+    - {ra_deg: 345.951080, dec_deg: -64.717135, label: P102364}
+    - {ra_deg: 241.308401, dec_deg: 61.890483, label: P102365}
+    - {ra_deg: 328.862262, dec_deg: -84.559180, label: P102367}
+    - {ra_deg: 265.904182, dec_deg: 71.190475, label: P102369}
+    - {ra_deg: 73.229942, dec_deg: -84.647200, label: P102370}
+    - {ra_deg: 235.387856, dec_deg: 43.709628, label: P102371}
+    - {ra_deg: 38.428473, dec_deg: -31.184969, label: P102372}
+    - {ra_deg: 79.079593, dec_deg: -24.092497, label: P102374}
+    - {ra_deg: 70.797877, dec_deg: -21.651028, label: P102375}
+    - {ra_deg: 241.900860, dec_deg: 56.182702, label: P102376}
+    - {ra_deg: 215.213765, dec_deg: 78.382008, label: P102377}
+    - {ra_deg: 350.618704, dec_deg: -76.009486, label: P102378}
+    - {ra_deg: 83.755574, dec_deg: -19.298939, label: P102379}
+    - {ra_deg: 277.724211, dec_deg: 43.107894, label: P102381}
+    - {ra_deg: 264.342898, dec_deg: 42.131162, label: P102382}
+    - {ra_deg: 31.517880, dec_deg: -30.682563, label: P102383}
+    - {ra_deg: 219.059297, dec_deg: 58.826645, label: P102384}
+    - {ra_deg: 328.593404, dec_deg: -72.845985, label: P102385}
+    - {ra_deg: 331.890714, dec_deg: -65.293072, label: P102386}
+    - {ra_deg: 31.316559, dec_deg: -39.302617, label: P102388}
+    - {ra_deg: 66.113789, dec_deg: -27.361385, label: P102389}
+    - {ra_deg: 223.477685, dec_deg: 58.956450, label: P102390}
+    - {ra_deg: 253.658678, dec_deg: 70.682445, label: P102392}
+    - {ra_deg: 238.756907, dec_deg: 47.422268, label: P102393}
+    - {ra_deg: 348.695580, dec_deg: -76.321026, label: P102394}
+    - {ra_deg: 88.975956, dec_deg: -33.975879, label: P102395}
+    - {ra_deg: 228.737930, dec_deg: 50.550891, label: P102396}
+    - {ra_deg: 51.030135, dec_deg: -64.860475, label: P102397}
+    - {ra_deg: 270.063427, dec_deg: 42.250454, label: P102398}
+    - {ra_deg: 248.358262, dec_deg: 57.349107, label: P102400}
+    - {ra_deg: 14.980979, dec_deg: -37.732382, label: P102403}
+    - {ra_deg: 358.490739, dec_deg: -51.515612, label: P102404}
+    - {ra_deg: 77.845436, dec_deg: -24.319540, label: P102405}
+    - {ra_deg: 284.601618, dec_deg: 68.563208, label: P102406}
+    - {ra_deg: 212.219725, dec_deg: 57.978997, label: P102409}
+    - {ra_deg: 274.442243, dec_deg: 43.904560, label: P102411}
+    - {ra_deg: 318.363559, dec_deg: -79.947028, label: P102412}
+    - {ra_deg: 255.775599, dec_deg: 41.746901, label: P102413}
+    - {ra_deg: 219.537184, dec_deg: 52.701371, label: P102414}
+    - {ra_deg: 281.513380, dec_deg: 57.198231, label: P102415}
+    - {ra_deg: 276.562988, dec_deg: -74.397112, label: P102416}
+    - {ra_deg: 83.099285, dec_deg: -21.284202, label: P102417}
+    - {ra_deg: 249.816195, dec_deg: 52.998020, label: P102418}
+    - {ra_deg: 245.161534, dec_deg: 42.535132, label: P102419}
+    - {ra_deg: 257.987298, dec_deg: 47.033383, label: P102420}
+    - {ra_deg: 278.435793, dec_deg: 44.295964, label: P102421}
+    - {ra_deg: 230.304335, dec_deg: 46.445009, label: P102422}
+    - {ra_deg: 258.448214, dec_deg: 58.109961, label: P102424}
+    - {ra_deg: 311.523664, dec_deg: -59.781224, label: P102426}
+    - {ra_deg: 6.964812, dec_deg: -46.620451, label: P102427}
+    - {ra_deg: 275.056356, dec_deg: 52.418630, label: P102429}
+    - {ra_deg: 216.538645, dec_deg: 60.129904, label: P102430}
+    - {ra_deg: 292.369868, dec_deg: 65.018869, label: P102431}
+    - {ra_deg: 89.029689, dec_deg: -22.119575, label: P102432}
+    - {ra_deg: 220.197966, dec_deg: 57.771066, label: P102436}
+    - {ra_deg: 264.206868, dec_deg: 44.687019, label: P102437}
+    - {ra_deg: 63.760932, dec_deg: -24.280423, label: P102438}
+    - {ra_deg: 73.290134, dec_deg: -27.392874, label: P102439}
+    - {ra_deg: 72.343675, dec_deg: -30.548126, label: P102440}
+    - {ra_deg: 49.662589, dec_deg: -25.284490, label: P102441}
+    - {ra_deg: 83.323842, dec_deg: -24.271708, label: P102442}
+    - {ra_deg: 219.286216, dec_deg: 63.843135, label: P102443}
+    - {ra_deg: 28.236173, dec_deg: -32.549096, label: P102448}
+    - {ra_deg: 254.401504, dec_deg: 58.058519, label: P102450}
+    - {ra_deg: 286.429846, dec_deg: 61.062141, label: P102451}
+    - {ra_deg: 263.185773, dec_deg: 58.731100, label: P102452}
+    - {ra_deg: 252.595098, dec_deg: 56.591731, label: P102453}
+    - {ra_deg: 30.353075, dec_deg: -40.265702, label: P102454}
+    - {ra_deg: 285.731311, dec_deg: 52.916120, label: P102455}
+    - {ra_deg: 232.355381, dec_deg: 57.783422, label: P102456}
+    - {ra_deg: 271.147796, dec_deg: 49.559013, label: P102457}
+    - {ra_deg: 356.762016, dec_deg: -51.690858, label: P102458}
+    - {ra_deg: 238.616352, dec_deg: 46.445662, label: P102459}
+    - {ra_deg: 61.420072, dec_deg: -24.685533, label: P102460}
+    - {ra_deg: 262.593236, dec_deg: 62.084891, label: P102463}
+    - {ra_deg: 249.923022, dec_deg: 40.999403, label: P102464}
+    - {ra_deg: 56.797391, dec_deg: -26.854177, label: P102465}
+    - {ra_deg: 341.118976, dec_deg: -73.003553, label: P102468}
+    - {ra_deg: 321.584442, dec_deg: -84.118608, label: P102469}
+    - {ra_deg: 270.849921, dec_deg: 52.505746, label: P102470}
+    - {ra_deg: 275.934736, dec_deg: 56.982397, label: P102472}
+    - {ra_deg: 42.302947, dec_deg: -31.130756, label: P102473}
+    - {ra_deg: 243.550680, dec_deg: 45.699370, label: P102476}
+    - {ra_deg: 34.398389, dec_deg: -31.651835, label: P102477}
+    - {ra_deg: 249.090479, dec_deg: 59.775982, label: P102478}
+    - {ra_deg: 244.245467, dec_deg: 44.491196, label: P102479}
+    - {ra_deg: 88.251233, dec_deg: -21.833967, label: P102481}
+    - {ra_deg: 98.961580, dec_deg: -50.073463, label: P102484}
+    - {ra_deg: 235.790437, dec_deg: 53.981347, label: P102485}
+    - {ra_deg: 220.416929, dec_deg: 54.070393, label: P102486}
+    - {ra_deg: 354.172410, dec_deg: -49.028088, label: P102488}
+    - {ra_deg: 272.836211, dec_deg: 44.296422, label: P102489}
+    - {ra_deg: 97.248502, dec_deg: -46.944332, label: P102490}
+    - {ra_deg: 257.541089, dec_deg: 44.746860, label: P102491}
+    - {ra_deg: 277.207004, dec_deg: 48.771965, label: P102492}
+    - {ra_deg: 240.710041, dec_deg: 41.366914, label: P102493}
+    - {ra_deg: 268.552848, dec_deg: 22.163832, label: P102494}
+    - {ra_deg: 32.649092, dec_deg: -31.823536, label: P102495}
+    - {ra_deg: 284.983829, dec_deg: 51.852443, label: P102497}
+    - {ra_deg: 190.157691, dec_deg: 80.909485, label: P102498}
+    - {ra_deg: 254.166035, dec_deg: 48.987451, label: P102499}
+    - {ra_deg: 229.991059, dec_deg: 48.205399, label: P102500}
+    - {ra_deg: 80.489311, dec_deg: -23.293694, label: P102502}
+    - {ra_deg: 103.906986, dec_deg: -79.473864, label: P102504}
+    - {ra_deg: 348.950456, dec_deg: -57.311927, label: P102505}
+    - {ra_deg: 248.598392, dec_deg: 51.998230, label: P102507}
+    - {ra_deg: 210.635552, dec_deg: 60.712806, label: P102508}
+    - {ra_deg: 6.935499, dec_deg: -49.580130, label: P102511}
+    - {ra_deg: 323.643545, dec_deg: -59.673935, label: P102512}
+    - {ra_deg: 223.564357, dec_deg: 62.398867, label: P102513}
+    - {ra_deg: 264.421265, dec_deg: 39.477833, label: P102514}
+    - {ra_deg: 72.931722, dec_deg: -18.183460, label: P102515}
+    - {ra_deg: 177.454761, dec_deg: -85.346454, label: P102516}
+    - {ra_deg: 204.683832, dec_deg: 65.407663, label: P102517}
+    - {ra_deg: 307.152333, dec_deg: -61.430189, label: P102518}
+    - {ra_deg: 9.006370, dec_deg: -49.892711, label: P102519}
+    - {ra_deg: 278.720609, dec_deg: 50.845095, label: P102520}
+    - {ra_deg: 53.184422, dec_deg: -22.528668, label: P102521}
+    - {ra_deg: 251.915179, dec_deg: 71.762253, label: P102522}
+    - {ra_deg: 241.437906, dec_deg: 77.409392, label: P102526}
+    - {ra_deg: 239.301242, dec_deg: -82.675430, label: P102529}
+    - {ra_deg: 337.408396, dec_deg: -73.599205, label: P102530}
+    - {ra_deg: 345.985251, dec_deg: -63.176391, label: P102531}
+    - {ra_deg: 226.848462, dec_deg: 51.815254, label: P102532}
+    - {ra_deg: 255.066349, dec_deg: 42.604620, label: P102533}
+    - {ra_deg: 235.989284, dec_deg: 61.825265, label: P102534}
+    - {ra_deg: 348.762398, dec_deg: -71.656547, label: P102536}
+    - {ra_deg: 275.439167, dec_deg: 61.632711, label: P102537}
+    - {ra_deg: 90.378897, dec_deg: -31.071179, label: P102539}
+    - {ra_deg: 258.386287, dec_deg: 47.814214, label: P102540}
+    - {ra_deg: 259.133996, dec_deg: 40.190033, label: P102544}
+    - {ra_deg: 224.271854, dec_deg: 49.652791, label: P102545}
+    - {ra_deg: 252.950420, dec_deg: 46.641869, label: P102546}
+    - {ra_deg: 17.986617, dec_deg: -61.061900, label: P102548}
+    - {ra_deg: 227.266865, dec_deg: 55.930917, label: P102551}
+    - {ra_deg: 32.279029, dec_deg: -39.300980, label: P102552}
+    - {ra_deg: 287.081457, dec_deg: 62.748483, label: P102553}
+    - {ra_deg: 270.021234, dec_deg: 50.747481, label: P102554}
+    - {ra_deg: 244.446211, dec_deg: 40.777617, label: P102556}
+    - {ra_deg: 278.866595, dec_deg: 51.529373, label: P102558}
+    - {ra_deg: 248.836265, dec_deg: 76.674854, label: P102559}
+    - {ra_deg: 283.339011, dec_deg: 54.994992, label: P102560}
+    - {ra_deg: 245.575483, dec_deg: 48.036297, label: P102561}
+    - {ra_deg: 346.095835, dec_deg: -50.301974, label: P102562}
+    - {ra_deg: 21.063797, dec_deg: -40.089177, label: P102564}
+    - {ra_deg: 274.888052, dec_deg: 53.239986, label: P102565}
+    - {ra_deg: 37.699492, dec_deg: -29.654556, label: P102566}
+    - {ra_deg: 352.486446, dec_deg: -49.827384, label: P102567}
+    - {ra_deg: 245.821325, dec_deg: 61.374359, label: P102568}
+    - {ra_deg: 237.011053, dec_deg: 52.506682, label: P102569}
+    - {ra_deg: 340.263570, dec_deg: -59.009267, label: P102570}
+    - {ra_deg: 279.187169, dec_deg: 53.836175, label: P102571}
+    - {ra_deg: 72.126377, dec_deg: -20.008273, label: P102572}
+    - {ra_deg: 75.258112, dec_deg: -18.109328, label: P102574}
+    - {ra_deg: 58.437433, dec_deg: -31.070025, label: P102576}
+    - {ra_deg: 246.349042, dec_deg: 75.645905, label: P102581}
+    - {ra_deg: 334.843350, dec_deg: -71.563577, label: P102582}
+    - {ra_deg: 26.089089, dec_deg: -40.202750, label: P102583}
+    - {ra_deg: 306.728544, dec_deg: -63.498299, label: P102584}
+    - {ra_deg: 68.478168, dec_deg: -29.082364, label: P102586}
+    - {ra_deg: 254.623501, dec_deg: 40.189990, label: P102587}
+    - {ra_deg: 258.252674, dec_deg: 45.247414, label: P102589}
+    - {ra_deg: 77.945786, dec_deg: -17.981869, label: P102590}
+    - {ra_deg: 213.334054, dec_deg: 60.689833, label: P102591}
+    - {ra_deg: 232.106958, dec_deg: 61.694765, label: P102593}
+    - {ra_deg: 237.588183, dec_deg: 64.270117, label: P102594}
+    - {ra_deg: 244.736183, dec_deg: 47.814119, label: P102596}
+    - {ra_deg: 311.113900, dec_deg: -60.400797, label: P102597}
+    - {ra_deg: 278.309948, dec_deg: 63.925814, label: P102598}
+    - {ra_deg: 266.396546, dec_deg: 37.598705, label: P102600}
+    - {ra_deg: 285.417246, dec_deg: -63.712531, label: P102601}
+    - {ra_deg: 30.994409, dec_deg: -38.490123, label: P102603}
+    - {ra_deg: 240.258873, dec_deg: 58.567516, label: P102605}
+    - {ra_deg: 269.066929, dec_deg: 19.599039, label: P102607}
+    - {ra_deg: 315.863060, dec_deg: -78.928931, label: P102609}
+    - {ra_deg: 350.262837, dec_deg: -64.197536, label: P102610}
+    - {ra_deg: 253.792352, dec_deg: 71.467836, label: P102612}
+    - {ra_deg: 312.808466, dec_deg: -69.995684, label: P102613}
+    - {ra_deg: 201.341432, dec_deg: 64.198219, label: P102614}
+    - {ra_deg: 269.327047, dec_deg: 44.997993, label: P102615}
+    - {ra_deg: 271.177087, dec_deg: 51.757900, label: P102616}
+    - {ra_deg: 267.062863, dec_deg: 39.410024, label: P102617}
+    - {ra_deg: 10.049101, dec_deg: -66.119636, label: P102618}
+    - {ra_deg: 23.639123, dec_deg: -35.783395, label: P102619}
+    - {ra_deg: 87.053385, dec_deg: -19.515882, label: P102620}
+    - {ra_deg: 273.603288, dec_deg: 55.047023, label: P102621}
+    - {ra_deg: 240.228719, dec_deg: 44.491633, label: P102622}
+    - {ra_deg: 256.027707, dec_deg: 38.822326, label: P102624}
+    - {ra_deg: 196.443405, dec_deg: 62.689617, label: P102625}
+    - {ra_deg: 81.401738, dec_deg: -20.148688, label: P102627}
+    - {ra_deg: 240.269545, dec_deg: 62.281096, label: P102628}
+    - {ra_deg: 254.044191, dec_deg: 40.016942, label: P102629}
+    - {ra_deg: 59.985093, dec_deg: -25.728215, label: P102631}
+    - {ra_deg: 279.754315, dec_deg: 64.328831, label: P102633}
+    - {ra_deg: 236.438479, dec_deg: 63.997166, label: P102634}
+    - {ra_deg: 272.236426, dec_deg: 42.041692, label: P102636}
+    - {ra_deg: 238.853508, dec_deg: 44.969025, label: P102637}
+    - {ra_deg: 9.291576, dec_deg: -52.642867, label: P102639}
+    - {ra_deg: 352.878177, dec_deg: -70.410847, label: P102640}
+    - {ra_deg: 358.357114, dec_deg: -49.583299, label: P102642}
+    - {ra_deg: 253.911256, dec_deg: 69.354321, label: P102643}
+    - {ra_deg: 213.624024, dec_deg: 72.447495, label: P102644}
+    - {ra_deg: 274.120157, dec_deg: 33.207353, label: P102646}
+    - {ra_deg: 268.453125, dec_deg: 23.932438, label: P102647}
+    - {ra_deg: 2.357329, dec_deg: -51.737705, label: P102648}
+    - {ra_deg: 291.907632, dec_deg: 68.748216, label: P102649}
+    - {ra_deg: 331.365732, dec_deg: -64.629456, label: P102650}
+    - {ra_deg: 218.807065, dec_deg: 29.522120, label: P102653}
+    - {ra_deg: 268.279641, dec_deg: 50.999520, label: P102654}
+    - {ra_deg: 291.999686, dec_deg: 62.674581, label: P102657}
+    - {ra_deg: 33.408342, dec_deg: -40.496267, label: P102658}
+    - {ra_deg: 268.176943, dec_deg: 62.670683, label: P102659}
+    - {ra_deg: 72.544112, dec_deg: -20.494936, label: P102660}
+    - {ra_deg: 244.732274, dec_deg: 42.900075, label: P102663}
+    - {ra_deg: 288.024746, dec_deg: 66.247484, label: P102664}
+    - {ra_deg: 1.275469, dec_deg: -69.174934, label: P102665}
+    - {ra_deg: 344.308540, dec_deg: -66.985943, label: P102666}
+    - {ra_deg: 31.100609, dec_deg: -31.021914, label: P102669}
+    - {ra_deg: 224.293367, dec_deg: 53.874180, label: P102670}
+    - {ra_deg: 270.810215, dec_deg: 26.546024, label: P102671}
+    - {ra_deg: 218.875899, dec_deg: 28.371832, label: P102672}
+    - {ra_deg: 77.601271, dec_deg: -19.527862, label: P102673}
+    - {ra_deg: 219.671553, dec_deg: 27.914053, label: P102674}
+    - {ra_deg: 214.050052, dec_deg: 61.994797, label: P102676}
+    - {ra_deg: 267.172552, dec_deg: 23.917492, label: P102677}
+    - {ra_deg: 225.851481, dec_deg: 72.054652, label: P102678}
+    - {ra_deg: 267.768393, dec_deg: 28.926944, label: P102679}
+    - {ra_deg: 261.605580, dec_deg: 43.797429, label: P102680}
+    - {ra_deg: 57.502912, dec_deg: -33.119197, label: P102681}
+    - {ra_deg: 270.495273, dec_deg: 59.075505, label: P102682}
+    - {ra_deg: 262.084827, dec_deg: 64.247582, label: P102683}
+    - {ra_deg: 224.776267, dec_deg: 64.089092, label: P102685}
+    - {ra_deg: 246.032575, dec_deg: 56.612735, label: P102686}
+    - {ra_deg: 322.350026, dec_deg: -73.851452, label: P102687}
+    - {ra_deg: 339.837371, dec_deg: -73.781138, label: P102689}
+    - {ra_deg: 238.112905, dec_deg: 42.901657, label: P102690}
+    - {ra_deg: 270.524715, dec_deg: 23.079238, label: P102692}
+    - {ra_deg: 229.167240, dec_deg: 56.220300, label: P102693}
+    - {ra_deg: 230.474209, dec_deg: 47.228124, label: P102694}
+    - {ra_deg: 203.323143, dec_deg: 66.363296, label: P102695}
+    - {ra_deg: 283.411304, dec_deg: -64.877064, label: P102696}
+    - {ra_deg: 284.684315, dec_deg: 56.963848, label: P102697}
+    - {ra_deg: 245.046470, dec_deg: 41.363213, label: P102698}
+    - {ra_deg: 244.820299, dec_deg: 63.452755, label: P102699}
+    - {ra_deg: 226.000890, dec_deg: 53.976400, label: P102700}
+    - {ra_deg: 284.974796, dec_deg: 69.249787, label: P102701}
+    - {ra_deg: 235.601013, dec_deg: 51.724159, label: P102703}
+    - {ra_deg: 227.307170, dec_deg: 47.617856, label: P102706}
+    - {ra_deg: 34.550453, dec_deg: -40.543405, label: P102707}
+    - {ra_deg: 267.051692, dec_deg: 18.765934, label: P102709}
+    - {ra_deg: 227.625521, dec_deg: 50.130696, label: P102710}
+    - {ra_deg: 264.639042, dec_deg: 18.739805, label: P102711}
+    - {ra_deg: 315.131985, dec_deg: -69.305670, label: P102713}
+    - {ra_deg: 47.331454, dec_deg: -26.388235, label: P102714}
+    - {ra_deg: 237.419483, dec_deg: 62.477515, label: P102715}
+    - {ra_deg: 246.158865, dec_deg: 61.890122, label: P102717}
+    - {ra_deg: 242.747156, dec_deg: 42.839306, label: P102718}
+    - {ra_deg: 200.648307, dec_deg: 79.418990, label: P102719}
+    - {ra_deg: 280.048484, dec_deg: 49.435365, label: P102720}
+    - {ra_deg: 292.166636, dec_deg: 65.600328, label: P102724}
+    - {ra_deg: 258.182087, dec_deg: 46.527703, label: P102725}
+    - {ra_deg: 270.405564, dec_deg: 22.595032, label: P102726}
+    - {ra_deg: 195.669499, dec_deg: 64.749315, label: P102727}
+    - {ra_deg: 224.376698, dec_deg: 65.603564, label: P102728}
+    - {ra_deg: 245.920452, dec_deg: 46.251024, label: P102729}
+    - {ra_deg: 270.930369, dec_deg: 22.495497, label: P102730}
+    - {ra_deg: 282.127754, dec_deg: 52.505981, label: P102731}
+    - {ra_deg: 240.811990, dec_deg: 59.110384, label: P102732}
+    - {ra_deg: 265.435884, dec_deg: 18.675514, label: P102735}
+    - {ra_deg: 269.656193, dec_deg: 40.191077, label: P102737}
+    - {ra_deg: 269.820131, dec_deg: 24.124214, label: P102739}
+    - {ra_deg: 316.888889, dec_deg: -74.112086, label: P102740}
+    - {ra_deg: 304.583282, dec_deg: -63.457734, label: P102742}
+    - {ra_deg: 274.409778, dec_deg: 36.744688, label: P102744}
+    - {ra_deg: 256.578677, dec_deg: 17.786573, label: P102745}
+    - {ra_deg: 270.568127, dec_deg: 23.964494, label: P102746}
+    - {ra_deg: 268.472980, dec_deg: 72.071084, label: P102747}
+    - {ra_deg: 230.403454, dec_deg: 51.439390, label: P102750}
+    - {ra_deg: 265.812873, dec_deg: 18.232538, label: P102751}
+    - {ra_deg: 323.267352, dec_deg: -65.303025, label: P102752}
+    - {ra_deg: 271.426868, dec_deg: 48.045609, label: P102753}
+    - {ra_deg: 223.187214, dec_deg: 53.658758, label: P102755}
+    - {ra_deg: 342.396912, dec_deg: -72.446634, label: P102756}
+    - {ra_deg: 282.596253, dec_deg: -82.137595, label: P102757}
+    - {ra_deg: 30.036542, dec_deg: -38.543657, label: P102758}
+    - {ra_deg: 325.538315, dec_deg: -72.002588, label: P102759}
+    - {ra_deg: 264.521134, dec_deg: 70.508678, label: P102760}
+    - {ra_deg: 262.112547, dec_deg: 38.627986, label: P102762}
+    - {ra_deg: 71.058000, dec_deg: -23.256581, label: P102763}
+    - {ra_deg: 222.270651, dec_deg: 60.130076, label: P102765}
+    - {ra_deg: 278.536562, dec_deg: 68.330462, label: P102766}
+    - {ra_deg: 248.477211, dec_deg: 48.369802, label: P102767}
+    - {ra_deg: 262.224526, dec_deg: 19.876711, label: P102769}
+    - {ra_deg: 275.661793, dec_deg: 44.881860, label: P102771}
+    - {ra_deg: 245.553095, dec_deg: 54.461272, label: P102772}
+    - {ra_deg: 270.660528, dec_deg: 62.670821, label: P102775}
+    - {ra_deg: 272.941801, dec_deg: 36.703929, label: P102777}
+    - {ra_deg: 246.834938, dec_deg: 51.920229, label: P102778}
+    - {ra_deg: 58.751000, dec_deg: -33.096652, label: P102779}
+    - {ra_deg: 262.518666, dec_deg: 45.078635, label: P102781}
+    - {ra_deg: 290.529812, dec_deg: 63.912232, label: P102783}
+    - {ra_deg: 271.825988, dec_deg: -80.723860, label: P102785}
+    - {ra_deg: 199.132614, dec_deg: 61.248949, label: P102786}
+    - {ra_deg: 274.120188, dec_deg: 62.389766, label: P102788}
+    - {ra_deg: 227.412087, dec_deg: 48.205402, label: P102789}
+    - {ra_deg: 256.551202, dec_deg: 68.997098, label: P102791}
+    - {ra_deg: 255.969275, dec_deg: 38.247807, label: P102792}
+    - {ra_deg: 216.793922, dec_deg: 66.441295, label: P102793}
+    - {ra_deg: 246.524275, dec_deg: 54.205311, label: P102794}
+    - {ra_deg: 237.381300, dec_deg: 57.008523, label: P102796}
+    - {ra_deg: 320.579065, dec_deg: -58.004754, label: P102800}
+    - {ra_deg: 250.513873, dec_deg: 38.808970, label: P102801}
+    - {ra_deg: 278.114019, dec_deg: 47.370545, label: P102802}
+    - {ra_deg: 232.487870, dec_deg: 62.477078, label: P102804}
+    - {ra_deg: 52.729832, dec_deg: -22.955986, label: P102806}
+    - {ra_deg: 267.353321, dec_deg: -82.588529, label: P102808}
+    - {ra_deg: 337.290684, dec_deg: -74.337155, label: P102810}
+    - {ra_deg: 271.276530, dec_deg: 71.702968, label: P102812}
+    - {ra_deg: 212.460058, dec_deg: 57.392964, label: P102814}
+    - {ra_deg: 72.133620, dec_deg: -28.851113, label: P102815}
+    - {ra_deg: 45.574701, dec_deg: -25.856091, label: P102816}
+    - {ra_deg: 268.855193, dec_deg: 65.370173, label: P102817}
+    - {ra_deg: 247.301221, dec_deg: 58.997861, label: P102818}
+    - {ra_deg: 230.391815, dec_deg: 48.792356, label: P102821}
+    - {ra_deg: 278.996147, dec_deg: 54.461487, label: P102822}
+    - {ra_deg: 32.060187, dec_deg: -41.600036, label: P102823}
+    - {ra_deg: 252.502076, dec_deg: 57.600601, label: P102825}
+    - {ra_deg: 257.660301, dec_deg: 53.590919, label: P102826}
+    - {ra_deg: 244.252438, dec_deg: 19.690548, label: P102827}
+    - {ra_deg: 282.320729, dec_deg: -65.152284, label: P102828}
+    - {ra_deg: 262.043657, dec_deg: 42.928242, label: P102829}
+    - {ra_deg: 246.927425, dec_deg: 42.732458, label: P102833}
+    - {ra_deg: 278.585120, dec_deg: 47.702421, label: P102834}
+    - {ra_deg: 244.875228, dec_deg: 64.038758, label: P102835}
+    - {ra_deg: 240.984670, dec_deg: 60.412385, label: P102836}
+    - {ra_deg: 262.624331, dec_deg: 66.520053, label: P102837}
+    - {ra_deg: 252.848063, dec_deg: 54.970589, label: P102838}
+    - {ra_deg: 272.064339, dec_deg: 30.314711, label: P102839}
+    - {ra_deg: 274.846188, dec_deg: -82.182907, label: P102840}
+    - {ra_deg: 258.757354, dec_deg: 53.054166, label: P102844}
+    - {ra_deg: 86.245354, dec_deg: -22.335630, label: P102848}
+    - {ra_deg: 213.892386, dec_deg: 76.857016, label: P102850}
+    - {ra_deg: 218.755285, dec_deg: 55.047231, label: P102851}
+    - {ra_deg: 282.440271, dec_deg: -64.491357, label: P102853}
+    - {ra_deg: 207.371312, dec_deg: 64.248515, label: P102854}
+    - {ra_deg: 209.631195, dec_deg: 77.072673, label: P102855}
+    - {ra_deg: 227.422723, dec_deg: 60.248087, label: P102856}
+    - {ra_deg: 275.761451, dec_deg: 65.025498, label: P102857}
+    - {ra_deg: 237.477271, dec_deg: 43.242018, label: P102858}
+    - {ra_deg: 335.916832, dec_deg: -75.287710, label: P102859}
+    - {ra_deg: 74.256779, dec_deg: -27.480449, label: P102860}
+    - {ra_deg: 350.128339, dec_deg: -65.568558, label: P102862}
+    - {ra_deg: 274.594955, dec_deg: 59.152023, label: P102863}
+    - {ra_deg: 248.334742, dec_deg: 58.062532, label: P102864}
+    - {ra_deg: 267.192463, dec_deg: -79.868623, label: P102867}
+    - {ra_deg: 221.289936, dec_deg: 28.379245, label: P102868}
+    - {ra_deg: 34.307534, dec_deg: -29.597579, label: P102869}
+    - {ra_deg: 345.769620, dec_deg: -67.905511, label: P102870}
+    - {ra_deg: 196.297491, dec_deg: 73.226379, label: P102871}
+    - {ra_deg: 225.803332, dec_deg: 70.946744, label: P102872}
+    - {ra_deg: 277.415992, dec_deg: 43.709062, label: P102873}
+    - {ra_deg: 276.195040, dec_deg: 54.428405, label: P102875}
+    - {ra_deg: 236.973787, dec_deg: 43.709675, label: P102876}
+    - {ra_deg: 324.360523, dec_deg: -71.086123, label: P102880}
+    - {ra_deg: 321.155570, dec_deg: -71.289358, label: P102881}
+    - {ra_deg: 25.756884, dec_deg: -32.938274, label: P102882}
+    - {ra_deg: 251.258818, dec_deg: 50.942407, label: P102886}
+    - {ra_deg: 220.989482, dec_deg: 27.545935, label: P102888}
+    - {ra_deg: 25.144036, dec_deg: -37.456486, label: P102889}
+    - {ra_deg: 231.451785, dec_deg: 60.521883, label: P102890}
+    - {ra_deg: 243.223208, dec_deg: 52.175361, label: P102891}
+    - {ra_deg: 28.717873, dec_deg: -69.799266, label: P102893}
+    - {ra_deg: 241.898009, dec_deg: -82.071861, label: P102894}
+    - {ra_deg: 330.306436, dec_deg: -67.371640, label: P102895}
+    - {ra_deg: 231.167206, dec_deg: 44.882462, label: P102896}
+    - {ra_deg: 86.566228, dec_deg: -18.904970, label: P102899}
+    - {ra_deg: 335.968630, dec_deg: -70.707952, label: P102900}
+    - {ra_deg: 215.552820, dec_deg: 58.059964, label: P102901}
+    - {ra_deg: 325.105691, dec_deg: -75.218227, label: P102906}
+    - {ra_deg: 258.323905, dec_deg: 68.845491, label: P102908}
+    - {ra_deg: 221.476488, dec_deg: 69.436014, label: P102909}
+    - {ra_deg: 228.101820, dec_deg: 55.999419, label: P102912}
+    - {ra_deg: 259.219789, dec_deg: 60.742452, label: P102913}
+    - {ra_deg: 270.596804, dec_deg: 36.745754, label: P102914}
+    - {ra_deg: 342.254397, dec_deg: -74.727901, label: P102915}
+    - {ra_deg: 265.048310, dec_deg: 53.874059, label: P102917}
+    - {ra_deg: 250.073881, dec_deg: 64.038594, label: P102918}
+    - {ra_deg: 337.970755, dec_deg: -69.028912, label: P102920}
+    - {ra_deg: 335.751880, dec_deg: -65.779205, label: P102921}
+    - {ra_deg: 260.008233, dec_deg: 64.821459, label: P102922}
+    - {ra_deg: 348.454881, dec_deg: -70.703146, label: P102924}
+    - {ra_deg: 280.167952, dec_deg: 59.152230, label: P102927}
+    - {ra_deg: 36.500121, dec_deg: -30.583166, label: P102928}
+    - {ra_deg: 223.494576, dec_deg: 78.533433, label: P102929}
+    - {ra_deg: 42.202655, dec_deg: -27.500827, label: P102930}
+    - {ra_deg: 213.311240, dec_deg: 52.878983, label: P102931}
+    - {ra_deg: 232.225535, dec_deg: 47.114804, label: P102933}
+    - {ra_deg: 292.340557, dec_deg: -76.966993, label: P102934}
+    - {ra_deg: 3.496449, dec_deg: -53.602734, label: P102935}
+    - {ra_deg: 320.936080, dec_deg: -79.546497, label: P102936}
+    - {ra_deg: 259.664737, dec_deg: 18.461079, label: P102938}
+    - {ra_deg: 70.598513, dec_deg: -23.447338, label: P102939}
+    - {ra_deg: 222.353332, dec_deg: 53.874343, label: P102941}
+    - {ra_deg: 196.731504, dec_deg: 64.888438, label: P102942}
+    - {ra_deg: 225.804513, dec_deg: 56.095735, label: P102945}
+    - {ra_deg: 330.884363, dec_deg: -77.905507, label: P102946}
+    - {ra_deg: 246.068949, dec_deg: 62.646016, label: P102947}
+    - {ra_deg: 246.274603, dec_deg: 64.625067, label: P102949}
+    - {ra_deg: 207.423065, dec_deg: 65.015793, label: P102950}
+    - {ra_deg: 260.551823, dec_deg: -82.420510, label: P102952}
+    - {ra_deg: 23.688047, dec_deg: -38.461306, label: P102953}
+    - {ra_deg: 284.985662, dec_deg: 73.745980, label: P102955}
+    - {ra_deg: 274.171505, dec_deg: 58.369746, label: P102956}
+    - {ra_deg: 183.343464, dec_deg: 72.618069, label: P102957}
+    - {ra_deg: 317.597890, dec_deg: -69.407977, label: P102958}
+    - {ra_deg: 242.400601, dec_deg: 70.278821, label: P102960}
+    - {ra_deg: 228.996818, dec_deg: 65.017356, label: P102961}
+    - {ra_deg: 280.084299, dec_deg: 55.304885, label: P102962}
+    - {ra_deg: 253.373246, dec_deg: 38.296186, label: P102964}
+    - {ra_deg: 169.092018, dec_deg: 82.448569, label: P102965}
+    - {ra_deg: 267.482089, dec_deg: 17.116058, label: P102966}
+    - {ra_deg: 314.368778, dec_deg: -77.518623, label: P102967}
+    - {ra_deg: 120.491606, dec_deg: 83.236972, label: P102969}
+    - {ra_deg: 314.819715, dec_deg: -71.428895, label: P102970}
+    - {ra_deg: 264.578590, dec_deg: 23.171180, label: P102971}
+    - {ra_deg: 270.949291, dec_deg: 27.344640, label: P102972}
+    - {ra_deg: 275.090667, dec_deg: 53.717736, label: P102975}
+    - {ra_deg: 265.299050, dec_deg: 29.970764, label: P102976}
+    - {ra_deg: 220.638633, dec_deg: 80.680872, label: P102979}
+    - {ra_deg: 245.635272, dec_deg: 58.956809, label: P102982}
+    - {ra_deg: 241.542732, dec_deg: 58.370503, label: P102985}
+    - {ra_deg: 268.454252, dec_deg: -81.447529, label: P102986}
+    - {ra_deg: 203.814703, dec_deg: 72.053732, label: P102987}
+    - {ra_deg: 323.025698, dec_deg: -73.312586, label: P102988}
+    - {ra_deg: 328.108472, dec_deg: -76.537383, label: P102989}
+    - {ra_deg: 221.783833, dec_deg: 51.528923, label: P102990}
+    - {ra_deg: 74.187372, dec_deg: -21.312375, label: P102991}
+    - {ra_deg: 277.717475, dec_deg: 57.000240, label: P102992}
+    - {ra_deg: 356.450066, dec_deg: -70.766246, label: P102993}
+    - {ra_deg: 261.955142, dec_deg: 17.721870, label: P102994}
+    - {ra_deg: 242.353438, dec_deg: 43.602072, label: P102995}
+    - {ra_deg: 311.065593, dec_deg: -76.944824, label: P102996}
+    - {ra_deg: 179.768569, dec_deg: 71.997574, label: P102997}
+    - {ra_deg: 272.332718, dec_deg: 67.898172, label: P102998}
+    - {ra_deg: 194.142148, dec_deg: 78.804623, label: P103000}
+    - {ra_deg: 224.296615, dec_deg: 30.776643, label: P103001}
+    - {ra_deg: 36.437734, dec_deg: -32.546403, label: P103003}
+    - {ra_deg: 356.013519, dec_deg: -65.524527, label: P103004}
+    - {ra_deg: 244.635995, dec_deg: 58.567498, label: P103005}
+    - {ra_deg: 210.852918, dec_deg: 66.591917, label: P103006}
+    - {ra_deg: 284.854404, dec_deg: 57.784127, label: P103007}
+    - {ra_deg: 194.521890, dec_deg: 79.690594, label: P103008}
+    - {ra_deg: 184.275575, dec_deg: 71.468613, label: P103009}
+    - {ra_deg: 257.665431, dec_deg: 17.641160, label: P103010}
+    - {ra_deg: 251.416736, dec_deg: 57.998034, label: P103011}
+    - {ra_deg: 241.292510, dec_deg: 48.999353, label: P103012}
+    - {ra_deg: 246.856378, dec_deg: 45.548548, label: P103013}
+    - {ra_deg: 189.881480, dec_deg: 79.685160, label: P103015}
+    - {ra_deg: 238.452582, dec_deg: 20.862114, label: P103016}
+    - {ra_deg: 265.001950, dec_deg: 20.266944, label: P103019}
+    - {ra_deg: 219.289639, dec_deg: 50.355388, label: P103020}
+    - {ra_deg: 209.286873, dec_deg: 55.829412, label: P103021}
+    - {ra_deg: 228.447160, dec_deg: 68.047827, label: P103024}
+    - {ra_deg: 259.266671, dec_deg: 42.996440, label: P103025}
+    - {ra_deg: 332.445530, dec_deg: -75.499144, label: P103026}
+    - {ra_deg: 221.168061, dec_deg: 31.192269, label: P103027}
+    - {ra_deg: 256.318537, dec_deg: 22.033760, label: P103028}
+    - {ra_deg: 309.608080, dec_deg: -80.756578, label: P103029}
+    - {ra_deg: 234.403090, dec_deg: 44.881871, label: P103030}
+    - {ra_deg: 228.869624, dec_deg: 48.323031, label: P103031}
+    - {ra_deg: 269.371990, dec_deg: 64.821030, label: P103033}
+    - {ra_deg: 243.624374, dec_deg: 48.069396, label: P103034}
+    - {ra_deg: 342.621157, dec_deg: -71.688144, label: P103036}
+    - {ra_deg: 263.930714, dec_deg: 22.578691, label: P103037}
+    - {ra_deg: 314.678941, dec_deg: -73.496362, label: P103038}
+    - {ra_deg: 265.157742, dec_deg: 19.810780, label: P103039}
+    - {ra_deg: 224.279171, dec_deg: 66.250043, label: P103043}
+    - {ra_deg: 260.134186, dec_deg: 51.665331, label: P103044}
+    - {ra_deg: 312.633353, dec_deg: -74.454325, label: P103045}
+    - {ra_deg: 278.273252, dec_deg: -81.549336, label: P103047}
+    - {ra_deg: 177.084780, dec_deg: 74.471554, label: P103049}
+    - {ra_deg: 309.488921, dec_deg: -76.026203, label: P103051}
+    - {ra_deg: 291.592167, dec_deg: -78.243938, label: P103052}
+    - {ra_deg: 275.402656, dec_deg: 54.265292, label: P103055}
+    - {ra_deg: 268.744570, dec_deg: 44.561449, label: P103057}
+    - {ra_deg: 344.697737, dec_deg: -70.278130, label: P103058}
+    - {ra_deg: 347.005968, dec_deg: -69.445647, label: P103059}
+    - {ra_deg: 236.302845, dec_deg: 21.707208, label: P103062}
+    - {ra_deg: 271.023915, dec_deg: 30.808005, label: P103064}
+    - {ra_deg: 283.318144, dec_deg: 69.088160, label: P103065}
+    - {ra_deg: 350.166131, dec_deg: -72.411149, label: P103069}
+    - {ra_deg: 157.146662, dec_deg: 80.375338, label: P103070}
+    - {ra_deg: 305.889316, dec_deg: -75.799951, label: P103071}
+    - {ra_deg: 225.987571, dec_deg: 52.095570, label: P103074}
+    - {ra_deg: 270.604013, dec_deg: 28.087274, label: P103075}
+    - {ra_deg: 246.431801, dec_deg: 19.050658, label: P103076}
+    - {ra_deg: 39.080043, dec_deg: -83.442200, label: P103077}
+    - {ra_deg: 293.885714, dec_deg: -76.141449, label: P103078}
+    - {ra_deg: 237.672907, dec_deg: 61.890655, label: P103079}
+    - {ra_deg: 210.640671, dec_deg: 63.960336, label: P103080}
+    - {ra_deg: 247.166740, dec_deg: 73.226768, label: P103082}
+    - {ra_deg: 255.020849, dec_deg: 19.205240, label: P103083}
+    - {ra_deg: 279.858267, dec_deg: 69.190463, label: P103086}
+    - {ra_deg: 164.333567, dec_deg: 78.745165, label: P103087}
+    - {ra_deg: 182.957383, dec_deg: 78.832161, label: P103089}
+    - {ra_deg: 26.885304, dec_deg: -32.694719, label: P103091}
+    - {ra_deg: 275.073748, dec_deg: 57.689263, label: P103092}
+    - {ra_deg: 136.959906, dec_deg: 82.435701, label: P103094}
+    - {ra_deg: 185.347661, dec_deg: 77.609457, label: P103095}
+    - {ra_deg: 206.076439, dec_deg: 65.016954, label: P103096}
+    - {ra_deg: 228.717078, dec_deg: 65.603376, label: P103097}
+    - {ra_deg: 25.353052, dec_deg: -68.007170, label: P103098}
+    - {ra_deg: 233.197412, dec_deg: 69.746524, label: P103099}
+    - {ra_deg: 280.229995, dec_deg: 48.401510, label: P103100}
+    - {ra_deg: 282.251124, dec_deg: 65.283813, label: P103101}
+    - {ra_deg: 262.865287, dec_deg: 36.867391, label: P103102}
+    - {ra_deg: 200.839690, dec_deg: 73.282767, label: P103103}
+    - {ra_deg: 270.186544, dec_deg: 27.348366, label: P103105}
+    - {ra_deg: 157.462202, dec_deg: 78.942886, label: P103106}
+    - {ra_deg: 7.569321, dec_deg: -65.256136, label: P103107}
+    - {ra_deg: 194.020692, dec_deg: 65.088402, label: P103108}
+    - {ra_deg: 163.247952, dec_deg: 78.300887, label: P103110}
+    - {ra_deg: 292.729265, dec_deg: 64.420213, label: P103111}
+    - {ra_deg: 265.354217, dec_deg: 71.743623, label: P103112}
+    - {ra_deg: 233.296976, dec_deg: 26.326917, label: P103113}
+    - {ra_deg: 223.984705, dec_deg: 57.247904, label: P103114}
+    - {ra_deg: 333.804970, dec_deg: -65.572340, label: P103115}
+    - {ra_deg: 262.998593, dec_deg: 20.067187, label: P103116}
+    - {ra_deg: 250.364265, dec_deg: 20.024650, label: P103117}
+    - {ra_deg: 222.502464, dec_deg: 29.132756, label: P103118}
+    - {ra_deg: 222.955767, dec_deg: 59.543072, label: P103119}
+    - {ra_deg: 257.802669, dec_deg: 30.029862, label: P103122}
+    - {ra_deg: 221.648176, dec_deg: 26.584769, label: P103123}
+    - {ra_deg: 211.443196, dec_deg: 30.688602, label: P103125}
+    - {ra_deg: 224.871137, dec_deg: 56.936943, label: P103126}
+    - {ra_deg: 276.846963, dec_deg: -83.293763, label: P103127}
+    - {ra_deg: 271.865220, dec_deg: 71.297045, label: P103129}
+    - {ra_deg: 323.869131, dec_deg: -78.747652, label: P103130}
+    - {ra_deg: 276.547006, dec_deg: 59.752067, label: P103131}
+    - {ra_deg: 293.717342, dec_deg: 65.018843, label: P103132}
+    - {ra_deg: 274.631439, dec_deg: 37.845258, label: P103133}
+    - {ra_deg: 311.305641, dec_deg: -69.072079, label: P103134}
+    - {ra_deg: 200.872398, dec_deg: 70.880577, label: P103135}
+    - {ra_deg: 227.801872, dec_deg: 30.348834, label: P103136}
+    - {ra_deg: 266.771764, dec_deg: 21.240237, label: P103137}
+    - {ra_deg: 357.889349, dec_deg: -63.884227, label: P103138}
+    - {ra_deg: 263.642923, dec_deg: 55.179698, label: P103140}
+    - {ra_deg: 348.959818, dec_deg: -67.992322, label: P103141}
+    - {ra_deg: 5.135264, dec_deg: -68.150937, label: P103143}
+    - {ra_deg: 249.641718, dec_deg: 71.587889, label: P103144}
+    - {ra_deg: 30.395701, dec_deg: -31.219279, label: P103145}
+    - {ra_deg: 188.637237, dec_deg: 67.363120, label: P103147}
+    - {ra_deg: 279.053065, dec_deg: 59.152130, label: P103148}
+    - {ra_deg: 246.656482, dec_deg: 44.491119, label: P103150}
+    - {ra_deg: 354.741698, dec_deg: -65.494689, label: P103151}
+    - {ra_deg: 254.547077, dec_deg: 53.043589, label: P103153}
+    - {ra_deg: 273.851335, dec_deg: 74.018947, label: P103154}
+    - {ra_deg: 179.027421, dec_deg: 77.250795, label: P103155}
+    - {ra_deg: 256.689651, dec_deg: 20.301850, label: P103156}
+    - {ra_deg: 216.664702, dec_deg: 72.054589, label: P103157}
+    - {ra_deg: 283.671335, dec_deg: 60.716069, label: P103158}
+    - {ra_deg: 220.941137, dec_deg: 32.509412, label: P103159}
+    - {ra_deg: 254.706795, dec_deg: 54.657437, label: P103162}
+    - {ra_deg: 213.491668, dec_deg: 71.247770, label: P103164}
+    - {ra_deg: 279.362712, dec_deg: 70.318935, label: P103165}
+    - {ra_deg: 271.484174, dec_deg: 27.412768, label: P103166}
+    - {ra_deg: 278.430900, dec_deg: 45.091122, label: P103167}
+    - {ra_deg: 236.507098, dec_deg: 23.068081, label: P103168}
+    - {ra_deg: 264.736583, dec_deg: 21.905615, label: P103171}
+    - {ra_deg: 254.684493, dec_deg: 62.476166, label: P103172}
+    - {ra_deg: 261.617129, dec_deg: -75.067439, label: P103173}
+    - {ra_deg: 255.762672, dec_deg: 48.204737, label: P103174}
+    - {ra_deg: 227.280362, dec_deg: 55.440398, label: P103175}
+    - {ra_deg: 289.384193, dec_deg: 70.540268, label: P103176}
+    - {ra_deg: 207.781977, dec_deg: 77.331447, label: P103177}
+    - {ra_deg: 247.895582, dec_deg: -82.309249, label: P103178}
+    - {ra_deg: 269.728588, dec_deg: 26.093794, label: P103180}
+    - {ra_deg: 236.034974, dec_deg: -81.861094, label: P103181}
+    - {ra_deg: 241.976595, dec_deg: 78.101854, label: P103183}
+    - {ra_deg: 215.054156, dec_deg: 29.585385, label: P103184}
+    - {ra_deg: 201.621947, dec_deg: 74.401214, label: P103185}
+    - {ra_deg: 207.342048, dec_deg: 69.248072, label: P103186}
+    - {ra_deg: 265.498641, dec_deg: 21.269789, label: P103188}
+    - {ra_deg: 274.290882, dec_deg: -73.467729, label: P103189}
+    - {ra_deg: 26.546263, dec_deg: -39.773081, label: P103190}
+    - {ra_deg: 265.394700, dec_deg: 68.573724, label: P103191}
+    - {ra_deg: 246.764859, dec_deg: 69.688699, label: P103192}
+    - {ra_deg: 255.895974, dec_deg: 23.103052, label: P103193}
+    - {ra_deg: 255.722501, dec_deg: 37.845840, label: P103195}
+    - {ra_deg: 251.521144, dec_deg: 76.745045, label: P103196}
+    - {ra_deg: 251.146907, dec_deg: 77.390176, label: P103197}
+    - {ra_deg: 247.197228, dec_deg: 39.624762, label: P103198}
+    - {ra_deg: 318.503608, dec_deg: -70.625490, label: P103200}
+    - {ra_deg: 268.401489, dec_deg: 28.199051, label: P103201}
+    - {ra_deg: 193.532440, dec_deg: 69.596671, label: P103202}
+    - {ra_deg: 324.919135, dec_deg: -70.260209, label: P103203}
+    - {ra_deg: 185.397829, dec_deg: 70.568020, label: P103204}
+    - {ra_deg: 212.871620, dec_deg: 32.449432, label: P103205}
+    - {ra_deg: 205.438451, dec_deg: 57.591281, label: P103206}
+    - {ra_deg: 264.998660, dec_deg: -75.044828, label: P103207}
+    - {ra_deg: 236.129558, dec_deg: 78.249984, label: P103208}
+    - {ra_deg: 86.039505, dec_deg: -18.572667, label: P103211}
+    - {ra_deg: 243.194420, dec_deg: 40.973301, label: P103212}
+    - {ra_deg: 315.311607, dec_deg: -70.723271, label: P103213}
+    - {ra_deg: 240.304264, dec_deg: 21.990361, label: P103214}
+    - {ra_deg: 264.452282, dec_deg: 70.999418, label: P103217}
+    - {ra_deg: 242.001936, dec_deg: 19.941963, label: P103219}
+    - {ra_deg: 67.383648, dec_deg: -18.909741, label: P103220}
+    - {ra_deg: 304.799154, dec_deg: -74.841848, label: P103221}
+    - {ra_deg: 212.724368, dec_deg: 70.294942, label: P103222}
+    - {ra_deg: 270.669519, dec_deg: 70.686566, label: P103223}
+    - {ra_deg: 214.402530, dec_deg: 68.142413, label: P103224}
+    - {ra_deg: 263.828062, dec_deg: 17.735318, label: P103225}
+    - {ra_deg: 337.884450, dec_deg: -77.191222, label: P103226}
+    - {ra_deg: 320.571319, dec_deg: -77.911800, label: P103227}
+    - {ra_deg: 264.365361, dec_deg: 19.459170, label: P103228}
+    - {ra_deg: 195.787423, dec_deg: 67.252033, label: P103229}
+    - {ra_deg: 230.503482, dec_deg: 28.505391, label: P103230}
+    - {ra_deg: 359.941126, dec_deg: -70.356610, label: P103231}
+    - {ra_deg: 191.564557, dec_deg: 74.206082, label: P103232}
+    - {ra_deg: 254.573958, dec_deg: 20.471664, label: P103234}
+    - {ra_deg: 263.578844, dec_deg: -81.599800, label: P103236}
+    - {ra_deg: 248.251425, dec_deg: 22.555980, label: P103237}
+    - {ra_deg: 225.101596, dec_deg: 66.775649, label: P103238}
+    - {ra_deg: 357.384102, dec_deg: -80.392368, label: P103239}
+    - {ra_deg: 255.188808, dec_deg: 71.247114, label: P103240}
+    - {ra_deg: 229.786877, dec_deg: 69.082611, label: P103241}
+    - {ra_deg: 257.748429, dec_deg: -82.996662, label: P103242}
+    - {ra_deg: 263.179220, dec_deg: 70.880829, label: P103243}
+    - {ra_deg: 264.575834, dec_deg: 17.053319, label: P103248}
+    - {ra_deg: 275.086997, dec_deg: 51.583864, label: P103249}
+    - {ra_deg: 223.662184, dec_deg: 66.775610, label: P103251}
+    - {ra_deg: 313.590124, dec_deg: -71.896974, label: P103252}
+    - {ra_deg: 291.537784, dec_deg: -74.893560, label: P103253}
+    - {ra_deg: 334.168411, dec_deg: -77.279704, label: P103257}
+    - {ra_deg: 238.707148, dec_deg: 72.053583, label: P103259}
+    - {ra_deg: 310.939093, dec_deg: -70.611225, label: P103260}
+    - {ra_deg: 263.810001, dec_deg: 18.628315, label: P103261}
+    - {ra_deg: 279.787837, dec_deg: 51.529315, label: P103263}
+    - {ra_deg: 259.095151, dec_deg: -80.074172, label: P103264}
+    - {ra_deg: 307.572413, dec_deg: -70.753036, label: P103265}
+    - {ra_deg: 221.406968, dec_deg: 68.535445, label: P103266}
+    - {ra_deg: 342.512061, dec_deg: -80.855862, label: P103267}
+    - {ra_deg: 338.870518, dec_deg: -68.223344, label: P103269}
+    - {ra_deg: 273.619187, dec_deg: 64.746004, label: P103271}
+    - {ra_deg: 310.098805, dec_deg: -77.864682, label: P103272}
+    - {ra_deg: 161.359658, dec_deg: 82.247417, label: P103273}
+    - {ra_deg: 207.669690, dec_deg: 79.152860, label: P103274}
+    - {ra_deg: 208.228313, dec_deg: 80.307130, label: P103275}
+    - {ra_deg: 263.567690, dec_deg: 71.387980, label: P103276}
+    - {ra_deg: 270.241575, dec_deg: 31.151426, label: P103277}
+    - {ra_deg: 79.188625, dec_deg: -17.891108, label: P103278}
+    - {ra_deg: 210.595678, dec_deg: 66.100626, label: P103279}
+    - {ra_deg: 325.917942, dec_deg: -67.380156, label: P103280}
+    - {ra_deg: 222.169925, dec_deg: 79.545912, label: P103281}
+    - {ra_deg: 241.298453, dec_deg: 73.226428, label: P103283}
+    - {ra_deg: 162.244626, dec_deg: 83.021914, label: P103285}
+    - {ra_deg: 359.735232, dec_deg: -69.573602, label: P103286}
+    - {ra_deg: 346.395983, dec_deg: -72.155803, label: P103287}
+    - {ra_deg: 81.764509, dec_deg: -17.872959, label: P103288}
+    - {ra_deg: 243.681001, dec_deg: 40.386431, label: P103289}
+    - {ra_deg: 233.246517, dec_deg: 31.074662, label: P103290}
+    - {ra_deg: 250.975216, dec_deg: 19.939891, label: P103291}
+    - {ra_deg: 163.930944, dec_deg: 83.611261, label: P103292}
+    - {ra_deg: 167.929028, dec_deg: 81.243213, label: P103293}
+    - {ra_deg: 163.298619, dec_deg: 77.369060, label: P103294}
+    - {ra_deg: 156.432549, dec_deg: 83.799291, label: P103295}
+    - {ra_deg: 216.193552, dec_deg: 67.248010, label: P103296}
+    - {ra_deg: 231.385910, dec_deg: 69.707763, label: P103297}
+    - {ra_deg: 228.133510, dec_deg: 68.747792, label: P103298}
+    - {ra_deg: 205.071587, dec_deg: 77.249825, label: P103300}
+    - {ra_deg: 208.748759, dec_deg: 68.250248, label: P103302}
+    - {ra_deg: 152.456283, dec_deg: 81.545561, label: P103304}
+    - {ra_deg: 295.497553, dec_deg: -79.255978, label: P103305}
+    - {ra_deg: 231.312330, dec_deg: 27.089112, label: P103306}
+    - {ra_deg: 264.358859, dec_deg: 20.859447, label: P103307}
+    - {ra_deg: 238.832457, dec_deg: 31.459996, label: P103308}
+    - {ra_deg: 234.154392, dec_deg: 69.425918, label: P103309}
+    - {ra_deg: 283.531857, dec_deg: -80.703846, label: P103310}
+    - {ra_deg: 183.079031, dec_deg: 73.547250, label: P103312}
+    - {ra_deg: 235.310942, dec_deg: 30.705463, label: P103313}
+    - {ra_deg: 196.374691, dec_deg: 77.750434, label: P103315}
+    - {ra_deg: 313.323291, dec_deg: -68.338062, label: P103318}
+    - {ra_deg: 260.260475, dec_deg: 19.433587, label: P103319}
+    - {ra_deg: 174.258376, dec_deg: 83.240428, label: P103320}
+    - {ra_deg: 225.566831, dec_deg: 73.368471, label: P103321}
+    - {ra_deg: 288.384494, dec_deg: -72.832564, label: P103322}
+    - {ra_deg: 319.278159, dec_deg: -67.575615, label: P103323}
+    - {ra_deg: 264.169850, dec_deg: 64.748695, label: P103325}
+    - {ra_deg: 189.714215, dec_deg: 78.746565, label: P103326}
+    - {ra_deg: 184.180614, dec_deg: 80.248141, label: P103327}
+    - {ra_deg: 346.940399, dec_deg: -74.165617, label: P103328}
+    - {ra_deg: 346.639200, dec_deg: -73.097880, label: P103329}
+    - {ra_deg: 263.941122, dec_deg: 66.205175, label: P103330}
+    - {ra_deg: 278.457369, dec_deg: 52.249228, label: P103333}
+    - {ra_deg: 263.190234, dec_deg: 70.295351, label: P103334}
+    - {ra_deg: 260.522996, dec_deg: 18.793183, label: P103336}
+    - {ra_deg: 270.773164, dec_deg: 29.342536, label: P103337}
+    - {ra_deg: 310.414442, dec_deg: -68.272614, label: P103338}
+    - {ra_deg: 284.894796, dec_deg: 61.230896, label: P103339}
+    - {ra_deg: 138.115008, dec_deg: 83.437946, label: P103340}
+    - {ra_deg: 293.265438, dec_deg: -81.545926, label: P103342}
+    - {ra_deg: 320.726535, dec_deg: -65.377986, label: P103344}
+    - {ra_deg: 273.990946, dec_deg: 65.808750, label: P103346}
+    - {ra_deg: 286.103845, dec_deg: 63.256827, label: P103347}
+    - {ra_deg: 275.446661, dec_deg: 46.284478, label: P103348}
+    - {ra_deg: 54.260325, dec_deg: -22.040136, label: P103349}
+    - {ra_deg: 259.989900, dec_deg: 21.092910, label: P103351}
+    - {ra_deg: 181.376738, dec_deg: 79.743319, label: P103353}
+    - {ra_deg: 217.719604, dec_deg: 73.257801, label: P103354}
+    - {ra_deg: 283.778371, dec_deg: 63.248839, label: P103357}
+    - {ra_deg: 239.728422, dec_deg: 68.051152, label: P103358}
+    - {ra_deg: 150.017472, dec_deg: 80.674782, label: P103360}
+    - {ra_deg: 346.305107, dec_deg: -71.088185, label: P103361}
+    - {ra_deg: 225.782047, dec_deg: 30.572839, label: P103362}
+    - {ra_deg: 236.580044, dec_deg: 70.175224, label: P103363}
+    - {ra_deg: 260.581183, dec_deg: 20.356360, label: P103366}
+    - {ra_deg: 187.638027, dec_deg: 78.407251, label: P103367}
+    - {ra_deg: 353.024261, dec_deg: -72.507229, label: P103370}
+    - {ra_deg: 247.374687, dec_deg: 21.796310, label: P103371}
+    - {ra_deg: 246.660208, dec_deg: 46.022165, label: P103373}
+    - {ra_deg: 280.560961, dec_deg: -78.099959, label: P103375}
+    - {ra_deg: 255.330392, dec_deg: 18.082801, label: P103376}
+    - {ra_deg: 193.474855, dec_deg: 68.535018, label: P103377}
+    - {ra_deg: 304.579579, dec_deg: -77.471988, label: P103379}
+    - {ra_deg: 347.900525, dec_deg: -81.760856, label: P103380}
+    - {ra_deg: 199.786049, dec_deg: 60.715297, label: P103382}
+    - {ra_deg: 246.940604, dec_deg: 23.293986, label: P103383}
+    - {ra_deg: 187.907930, dec_deg: 76.867838, label: P103384}
+    - {ra_deg: 222.211853, dec_deg: 30.548109, label: P103385}
+    - {ra_deg: 159.361081, dec_deg: 78.033828, label: P103386}
+    - {ra_deg: 196.370863, dec_deg: 64.190921, label: P103387}
+    - {ra_deg: 308.465453, dec_deg: -67.639792, label: P103388}
+    - {ra_deg: 257.672141, dec_deg: 20.854243, label: P103389}
+    - {ra_deg: 273.871031, dec_deg: 29.762826, label: P103390}
+    - {ra_deg: 279.631833, dec_deg: -68.176002, label: P103391}
+    - {ra_deg: 307.104871, dec_deg: -78.294516, label: P103392}
+    - {ra_deg: 194.378881, dec_deg: 70.538529, label: P103397}
+    - {ra_deg: 189.419953, dec_deg: 66.746068, label: P103399}
+    - {ra_deg: 296.459322, dec_deg: -66.877833, label: P103400}
+    - {ra_deg: 219.266841, dec_deg: 69.866793, label: P103401}
+    - {ra_deg: 353.586118, dec_deg: -67.082067, label: P103402}
+    - {ra_deg: 230.462041, dec_deg: 60.998820, label: P103403}
+    - {ra_deg: 276.766237, dec_deg: -68.296945, label: P103404}
+    - {ra_deg: 205.669510, dec_deg: 71.468047, label: P103405}
+    - {ra_deg: 287.516909, dec_deg: -75.589389, label: P103407}
+    - {ra_deg: 271.914090, dec_deg: 72.828623, label: P103409}
+    - {ra_deg: 171.286903, dec_deg: 75.119082, label: P103412}
+    - {ra_deg: 198.020963, dec_deg: 75.575963, label: P103415}
+    - {ra_deg: 280.435174, dec_deg: 71.247346, label: P103417}
+    - {ra_deg: 266.966714, dec_deg: 24.673699, label: P103418}
+    - {ra_deg: 294.806087, dec_deg: -67.502705, label: P103419}
+    - {ra_deg: 281.944899, dec_deg: 70.811395, label: P103420}
+    - {ra_deg: 241.950619, dec_deg: 76.813890, label: P103423}
+    - {ra_deg: 274.957391, dec_deg: -77.613562, label: P103425}
+    - {ra_deg: 236.407318, dec_deg: 23.515524, label: P103426}
+    - {ra_deg: 277.218499, dec_deg: 66.813573, label: P103427}
+    - {ra_deg: 272.620554, dec_deg: 66.777324, label: P103428}
+    - {ra_deg: 226.116388, dec_deg: 65.997033, label: P103430}
+    - {ra_deg: 10.953275, dec_deg: -65.361802, label: P103433}
+    - {ra_deg: 278.159465, dec_deg: 73.237734, label: P103434}
+    - {ra_deg: 274.319964, dec_deg: 74.660655, label: P103435}
+    - {ra_deg: 230.748941, dec_deg: 78.807725, label: P103436}
+    - {ra_deg: 245.934980, dec_deg: 66.059186, label: P103439}
+    - {ra_deg: 283.962502, dec_deg: 70.248724, label: P103440}
+    - {ra_deg: 233.271661, dec_deg: 73.812713, label: P103441}
+    - {ra_deg: 40.967055, dec_deg: -26.544501, label: P103442}
+    - {ra_deg: 280.914505, dec_deg: -72.058874, label: P103444}
+    - {ra_deg: 220.029672, dec_deg: 30.853670, label: P103445}
+    - {ra_deg: 295.038777, dec_deg: -63.247057, label: P103446}
+    - {ra_deg: 283.630451, dec_deg: 71.949824, label: P103447}
+    - {ra_deg: 224.783506, dec_deg: 74.400625, label: P103448}
+    - {ra_deg: 257.797779, dec_deg: 19.304217, label: P103450}
+    - {ra_deg: 227.866533, dec_deg: 24.098841, label: P103452}
+    - {ra_deg: 271.487591, dec_deg: -72.198007, label: P103453}
+    - {ra_deg: 321.322864, dec_deg: -70.174862, label: P103454}
+    - {ra_deg: 257.194961, dec_deg: 19.271396, label: P103455}
+    - {ra_deg: 281.726534, dec_deg: 57.999218, label: P103457}
+    - {ra_deg: 325.493225, dec_deg: -56.890726, label: P103458}
+    - {ra_deg: 209.994626, dec_deg: 73.227073, label: P103459}
+    - {ra_deg: 228.708774, dec_deg: 61.108484, label: P103460}
+    - {ra_deg: 236.749508, dec_deg: 31.906137, label: P103461}
+    - {ra_deg: 253.573627, dec_deg: 17.959111, label: P103462}
+    - {ra_deg: 242.938480, dec_deg: 73.093487, label: P103463}
+    - {ra_deg: 279.819444, dec_deg: -73.164212, label: P103464}
+    - {ra_deg: 258.056904, dec_deg: 73.491697, label: P103465}
+    - {ra_deg: 258.059869, dec_deg: 18.811694, label: P103467}
+    - {ra_deg: 280.750742, dec_deg: 58.566206, label: P103469}
+    - {ra_deg: 218.938620, dec_deg: 30.770957, label: P103470}
+    - {ra_deg: 282.656498, dec_deg: 53.357092, label: P103471}
+    - {ra_deg: 295.404421, dec_deg: -72.939070, label: P103472}
+    - {ra_deg: 263.645848, dec_deg: 26.002546, label: P103474}
+    - {ra_deg: 355.101750, dec_deg: -81.403966, label: P103475}
+    - {ra_deg: 279.678363, dec_deg: 46.642115, label: P103476}
+    - {ra_deg: 251.074768, dec_deg: 20.417814, label: P103480}
+    - {ra_deg: 227.714593, dec_deg: 46.251034, label: P103482}
+    - {ra_deg: 266.270962, dec_deg: 75.359841, label: P103483}
+    - {ra_deg: 194.234747, dec_deg: 65.603106, label: P103484}
+    - {ra_deg: 264.800485, dec_deg: 28.464096, label: P103485}
+    - {ra_deg: 187.503955, dec_deg: 68.247895, label: P103486}
+    - {ra_deg: 263.998772, dec_deg: -71.833200, label: P103487}
+    - {ra_deg: 265.982677, dec_deg: -74.197614, label: P103488}
+    - {ra_deg: 347.242652, dec_deg: -65.750843, label: P103489}
+    - {ra_deg: 207.883642, dec_deg: 72.281379, label: P103490}
+    - {ra_deg: 223.245730, dec_deg: 25.910698, label: P103491}
+    - {ra_deg: 240.907509, dec_deg: 30.973163, label: P103492}
+    - {ra_deg: 207.232282, dec_deg: 76.747589, label: P103493}
+    - {ra_deg: 231.325641, dec_deg: 73.004874, label: P103494}
+    - {ra_deg: 189.099974, dec_deg: 74.766052, label: P103496}
+    - {ra_deg: 254.244280, dec_deg: 74.400514, label: P103497}
+    - {ra_deg: 264.541544, dec_deg: 30.207268, label: P103499}
+    - {ra_deg: 307.608081, dec_deg: -69.447443, label: P103501}
+    - {ra_deg: 217.886271, dec_deg: 66.888542, label: P103502}
+    - {ra_deg: 277.046461, dec_deg: 61.241821, label: P103503}
+    - {ra_deg: 284.231828, dec_deg: -69.186017, label: P103506}
+    - {ra_deg: 220.290939, dec_deg: 29.944514, label: P103508}
+    - {ra_deg: 297.280462, dec_deg: -71.196257, label: P103509}
+    - {ra_deg: 255.523990, dec_deg: 73.813478, label: P103510}
+    - {ra_deg: 229.232109, dec_deg: 75.578719, label: P103511}
+    - {ra_deg: 194.153168, dec_deg: 74.985495, label: P103512}
+    - {ra_deg: 249.236128, dec_deg: 19.788157, label: P103513}
+    - {ra_deg: 357.130126, dec_deg: -66.440084, label: P103514}
+    - {ra_deg: 269.391058, dec_deg: 20.144835, label: P103517}
+    - {ra_deg: 229.742986, dec_deg: 69.708928, label: P103518}
+    - {ra_deg: 244.747475, dec_deg: 29.908674, label: P103519}
+    - {ra_deg: 220.119474, dec_deg: 29.090081, label: P103520}
+    - {ra_deg: 193.334324, dec_deg: 71.167924, label: P103521}
+    - {ra_deg: 244.796208, dec_deg: 69.750525, label: P103522}
+    - {ra_deg: 248.225368, dec_deg: 39.220562, label: P103523}
+    - {ra_deg: 210.092610, dec_deg: 31.387884, label: P103524}
+    - {ra_deg: 282.254586, dec_deg: -68.149153, label: P103526}
+    - {ra_deg: 250.702790, dec_deg: 66.190345, label: P103527}
+    - {ra_deg: 239.827030, dec_deg: 69.479150, label: P103528}
+    - {ra_deg: 272.274503, dec_deg: 70.477933, label: P103530}
+    - {ra_deg: 275.665294, dec_deg: 47.515505, label: P103531}
+    - {ra_deg: 294.383356, dec_deg: -69.312496, label: P103534}
+    - {ra_deg: 252.441754, dec_deg: 68.535239, label: P103535}
+    - {ra_deg: 253.496636, dec_deg: 73.812675, label: P103537}
+    - {ra_deg: 342.807862, dec_deg: -65.731266, label: P103542}
+    - {ra_deg: 255.598759, dec_deg: 19.945909, label: P103543}
+    - {ra_deg: 315.545864, dec_deg: -67.681655, label: P103544}
+    - {ra_deg: 248.777262, dec_deg: 28.670238, label: P103545}
+    - {ra_deg: 203.299153, dec_deg: 67.228228, label: P103546}
+    - {ra_deg: 180.566417, dec_deg: 74.400819, label: P103547}
+    - {ra_deg: 245.695043, dec_deg: 73.111705, label: P103548}
+    - {ra_deg: 191.408997, dec_deg: 71.467118, label: P103549}
+    - {ra_deg: 285.455689, dec_deg: -66.739730, label: P103551}
+    - {ra_deg: 257.050111, dec_deg: 24.117417, label: P103552}
+    - {ra_deg: 222.290633, dec_deg: 34.422946, label: P103553}
+    - {ra_deg: 251.588224, dec_deg: 71.218775, label: P103554}
+    - {ra_deg: 259.115659, dec_deg: 32.893035, label: P103555}
+    - {ra_deg: 307.247655, dec_deg: -65.660435, label: P103556}
+    - {ra_deg: 275.883528, dec_deg: 67.675212, label: P103557}
+    - {ra_deg: 249.191137, dec_deg: 23.140276, label: P103558}
+    - {ra_deg: 273.520103, dec_deg: -69.745453, label: P103559}
+    - {ra_deg: 250.890550, dec_deg: 68.535454, label: P103560}
+    - {ra_deg: 226.282146, dec_deg: 33.682899, label: P103561}
+    - {ra_deg: 281.164865, dec_deg: 51.920006, label: P103562}
+    - {ra_deg: 281.321740, dec_deg: -67.241505, label: P103563}
+    - {ra_deg: 221.148303, dec_deg: 34.319421, label: P103564}
+    - {ra_deg: 215.854303, dec_deg: 73.226086, label: P103566}
+    - {ra_deg: 340.005232, dec_deg: -66.690836, label: P103567}
+    - {ra_deg: 260.693625, dec_deg: 21.142061, label: P103568}
+    - {ra_deg: 251.574997, dec_deg: 20.624020, label: P103569}
+    - {ra_deg: 332.584890, dec_deg: -70.677649, label: P103570}
+    - {ra_deg: 258.036414, dec_deg: 21.840859, label: P103571}
+    - {ra_deg: 221.384152, dec_deg: 67.996804, label: P103572}
+    - {ra_deg: 292.808265, dec_deg: -65.381804, label: P103573}
+    - {ra_deg: 238.840830, dec_deg: 21.523965, label: P103574}
+    - {ra_deg: 221.332755, dec_deg: 33.588407, label: P103575}
+    - {ra_deg: 261.510810, dec_deg: 70.295028, label: P103577}
+    - {ra_deg: 323.863040, dec_deg: -65.999210, label: P103579}
+    - {ra_deg: 254.239960, dec_deg: 18.641035, label: P103580}
+    - {ra_deg: 335.611054, dec_deg: -63.794462, label: P103581}
+    - {ra_deg: 194.967296, dec_deg: 71.748366, label: P103583}
+    - {ra_deg: 265.572708, dec_deg: 69.247949, label: P103584}
+    - {ra_deg: 220.346396, dec_deg: 72.053684, label: P103586}
+    - {ra_deg: 227.194752, dec_deg: 27.407226, label: P103587}
+    - {ra_deg: 193.401552, dec_deg: 65.902038, label: P103588}
+    - {ra_deg: 183.929719, dec_deg: 69.708502, label: P103589}
+    - {ra_deg: 266.278057, dec_deg: 24.227396, label: P103590}
+    - {ra_deg: 216.891498, dec_deg: 32.689292, label: P103591}
+    - {ra_deg: 290.042719, dec_deg: -63.685940, label: P103593}
+    - {ra_deg: 193.542805, dec_deg: 67.992124, label: P103594}
+    - {ra_deg: 268.269403, dec_deg: 36.671507, label: P103595}
+    - {ra_deg: 271.572046, dec_deg: 25.679508, label: P103596}
+    - {ra_deg: 288.476203, dec_deg: -69.455107, label: P103598}
+    - {ra_deg: 235.260816, dec_deg: 67.534936, label: P103599}
+    - {ra_deg: 218.009187, dec_deg: 73.996874, label: P103601}
+    - {ra_deg: 255.414602, dec_deg: 21.139582, label: P103602}
+    - {ra_deg: 237.828195, dec_deg: 31.702339, label: P103603}
+    - {ra_deg: 219.249941, dec_deg: 76.109399, label: P103604}
+    - {ra_deg: 270.075613, dec_deg: 69.735872, label: P103605}
+    - {ra_deg: 241.106091, dec_deg: 21.193355, label: P103606}
+    - {ra_deg: 216.821011, dec_deg: 30.839850, label: P103607}
+    - {ra_deg: 185.988756, dec_deg: 76.402421, label: P103608}
+    - {ra_deg: 251.040616, dec_deg: 20.818841, label: P103609}
+    - {ra_deg: 226.430246, dec_deg: 26.369252, label: P103610}
+    - {ra_deg: 271.788077, dec_deg: 24.877076, label: P103611}
+    - {ra_deg: 331.711695, dec_deg: -68.694002, label: P103613}
+    - {ra_deg: 330.182296, dec_deg: -68.214064, label: P103614}
+    - {ra_deg: 245.263091, dec_deg: 67.998112, label: P103615}
+    - {ra_deg: 271.868417, dec_deg: 67.104053, label: P103616}
+    - {ra_deg: 265.193854, dec_deg: 30.703697, label: P103617}
+    - {ra_deg: 250.695080, dec_deg: 22.089398, label: P103618}
+    - {ra_deg: 229.401994, dec_deg: 72.640723, label: P103619}
+    - {ra_deg: 239.647700, dec_deg: 22.451239, label: P103620}
+    - {ra_deg: 242.438017, dec_deg: 71.157649, label: P103621}
+    - {ra_deg: 230.212543, dec_deg: 67.799997, label: P103622}
+    - {ra_deg: 221.632467, dec_deg: 76.248050, label: P103624}
+    - {ra_deg: 251.186361, dec_deg: 75.779333, label: P103625}
+    - {ra_deg: 90.315069, dec_deg: -26.980913, label: P103626}
+    - {ra_deg: 215.877937, dec_deg: 51.935034, label: P103627}
+    - {ra_deg: 256.598703, dec_deg: 25.680580, label: P103628}
+    - {ra_deg: 197.489307, dec_deg: 67.363676, label: P103629}
+    - {ra_deg: 215.661652, dec_deg: 69.249601, label: P103630}
+    - {ra_deg: 319.953296, dec_deg: -68.573896, label: P103631}
+    - {ra_deg: 270.079905, dec_deg: 30.643072, label: P103633}
+    - {ra_deg: 189.368509, dec_deg: 72.998232, label: P103634}
+    - {ra_deg: 243.743974, dec_deg: 27.255965, label: P103635}
+    - {ra_deg: 249.797363, dec_deg: 38.745266, label: P103636}
+    - {ra_deg: 217.058436, dec_deg: 28.365192, label: P103638}
+    - {ra_deg: 354.036623, dec_deg: -66.080308, label: P103639}
+    - {ra_deg: 218.147369, dec_deg: 67.362931, label: P103640}
+    - {ra_deg: 312.495605, dec_deg: -72.478262, label: P103641}
+    - {ra_deg: 262.777555, dec_deg: 74.209163, label: P103642}
+    - {ra_deg: 260.997872, dec_deg: 22.216341, label: P103643}
+    - {ra_deg: 272.319213, dec_deg: 62.682460, label: P103645}
+    - {ra_deg: 216.128123, dec_deg: 75.572181, label: P103648}
+    - {ra_deg: 332.539333, dec_deg: -67.249848, label: P103649}
+    - {ra_deg: 216.577701, dec_deg: 76.002536, label: P103650}
+    - {ra_deg: 259.328761, dec_deg: 23.501047, label: P103651}
+    - {ra_deg: 240.589375, dec_deg: 66.486465, label: P103652}
+    - {ra_deg: 182.269139, dec_deg: 73.998561, label: P103653}
+    - {ra_deg: 229.020292, dec_deg: 24.520859, label: P103654}
+    - {ra_deg: 235.775801, dec_deg: 76.701579, label: P103655}
+    - {ra_deg: 209.592628, dec_deg: 66.346062, label: P103656}
+    - {ra_deg: 242.772426, dec_deg: 20.537411, label: P103657}
+    - {ra_deg: 235.170438, dec_deg: 66.190000, label: P103658}
+    - {ra_deg: 217.851249, dec_deg: 29.285960, label: P103659}
+    - {ra_deg: 204.354146, dec_deg: 69.126577, label: P103660}
+    - {ra_deg: 261.207462, dec_deg: 20.662233, label: P103661}
+    - {ra_deg: 218.146104, dec_deg: 71.468064, label: P103662}
+    - {ra_deg: 224.267427, dec_deg: 26.292704, label: P103663}
+    - {ra_deg: 176.348415, dec_deg: 72.640058, label: P103664}
+    - {ra_deg: 265.111469, dec_deg: 69.748825, label: P103665}
+    - {ra_deg: 0.096098, dec_deg: -66.037720, label: P103666}
+    - {ra_deg: 256.954217, dec_deg: 71.305705, label: P103668}
+    - {ra_deg: 252.114989, dec_deg: 66.189730, label: P103671}
+    - {ra_deg: 222.244794, dec_deg: 28.323505, label: P103672}
+    - {ra_deg: 25.658672, dec_deg: -35.662490, label: P103673}
+    - {ra_deg: 223.948128, dec_deg: 76.220667, label: P103674}
+    - {ra_deg: 237.202029, dec_deg: 67.948831, label: P103675}
+    - {ra_deg: 216.552901, dec_deg: 51.353796, label: P103676}
+    - {ra_deg: 259.224763, dec_deg: 29.297314, label: P103677}
+    - {ra_deg: 190.758763, dec_deg: 75.429508, label: P103678}
+    - {ra_deg: 209.996719, dec_deg: 69.747607, label: P103679}
+    - {ra_deg: 303.460523, dec_deg: -65.125308, label: P103680}
+    - {ra_deg: 254.551742, dec_deg: 28.205114, label: P103681}
+    - {ra_deg: 253.684017, dec_deg: 68.366931, label: P103682}
+    - {ra_deg: 337.929651, dec_deg: -65.819862, label: P103683}
+    - {ra_deg: 188.302873, dec_deg: 76.184216, label: P103684}
+    - {ra_deg: 274.846253, dec_deg: 70.536111, label: P103685}
+    - {ra_deg: 254.659342, dec_deg: 23.367972, label: P103688}
+    - {ra_deg: 269.772994, dec_deg: 29.325811, label: P103689}
+    - {ra_deg: 218.073691, dec_deg: 72.750341, label: P103690}
+    - {ra_deg: 260.278157, dec_deg: 73.246945, label: P103691}
+    - {ra_deg: 204.768847, dec_deg: 72.641358, label: P103693}
+    - {ra_deg: 93.481629, dec_deg: -35.864652, label: P103696}
+    - {ra_deg: 226.839919, dec_deg: 30.021924, label: P103697}
+    - {ra_deg: 236.837857, dec_deg: 24.601141, label: P103698}
+    - {ra_deg: 260.152865, dec_deg: 24.232956, label: P103699}
+    - {ra_deg: 175.043944, dec_deg: 72.998219, label: P103700}
+    - {ra_deg: 220.122962, dec_deg: 32.902353, label: P103701}
+    - {ra_deg: 253.038984, dec_deg: 22.733270, label: P103703}
+    - {ra_deg: 239.024158, dec_deg: 77.097095, label: P103704}
+    - {ra_deg: 210.078449, dec_deg: 67.747493, label: P103705}
+    - {ra_deg: 253.472565, dec_deg: 33.387648, label: P103706}
+    - {ra_deg: 310.496811, dec_deg: -73.739545, label: P103707}
+    - {ra_deg: 324.305618, dec_deg: -68.031209, label: P103708}
+    - {ra_deg: 215.813725, dec_deg: 71.360237, label: P103709}
+    - {ra_deg: 252.193232, dec_deg: 73.403033, label: P103710}
+    - {ra_deg: 252.463522, dec_deg: 23.266396, label: P103711}
+    - {ra_deg: 231.669334, dec_deg: 26.532996, label: P103713}
+    - {ra_deg: 268.639575, dec_deg: 31.972119, label: P103716}
+    - {ra_deg: 177.369541, dec_deg: 72.248405, label: P103717}
+    - {ra_deg: 202.405669, dec_deg: 67.949306, label: P103719}
+    - {ra_deg: 243.499042, dec_deg: 31.474986, label: P103722}
+    - {ra_deg: 263.587416, dec_deg: 36.409746, label: P103724}
+    - {ra_deg: 205.802890, dec_deg: 56.962333, label: P103725}
+    - {ra_deg: 271.638435, dec_deg: 69.996570, label: P103726}
+    - {ra_deg: 261.242783, dec_deg: 75.446482, label: P103728}
+    - {ra_deg: 219.365173, dec_deg: 31.404360, label: P103729}
+    - {ra_deg: 263.523786, dec_deg: 21.280712, label: P103730}
+    - {ra_deg: 302.714069, dec_deg: -62.859437, label: P103731}
+    - {ra_deg: 253.594413, dec_deg: 37.871257, label: P103733}
+    - {ra_deg: 261.195633, dec_deg: 21.153559, label: P103735}
+    - {ra_deg: 307.469995, dec_deg: -73.973480, label: P103736}
+    - {ra_deg: 182.293891, dec_deg: 69.708087, label: P103738}
+    - {ra_deg: 210.716278, dec_deg: 54.191034, label: P103739}
+    - {ra_deg: 223.647117, dec_deg: 26.632480, label: P103740}
+    - {ra_deg: 233.656158, dec_deg: 27.062488, label: P103741}
+    - {ra_deg: 179.294775, dec_deg: 76.086912, label: P103742}
+    - {ra_deg: 260.494215, dec_deg: 36.832222, label: P103744}
+    - {ra_deg: 203.619005, dec_deg: 57.983794, label: P103745}
+    - {ra_deg: 192.496461, dec_deg: 64.354836, label: P103746}
+    - {ra_deg: 178.308490, dec_deg: 71.074305, label: P103747}
+    - {ra_deg: 88.420807, dec_deg: -60.548601, label: P200000}
+    - {ra_deg: 89.593359, dec_deg: -61.073344, label: P200001}
+    - {ra_deg: 77.554966, dec_deg: -62.085298, label: P200002}
+    - {ra_deg: 88.456780, dec_deg: -61.190420, label: P200003}
+    - {ra_deg: 78.975528, dec_deg: -55.089416, label: P200004}
+    - {ra_deg: 53.019140, dec_deg: -50.958893, label: P200005}
+    - {ra_deg: 59.079257, dec_deg: -52.473943, label: P200006}
+    - {ra_deg: 90.557568, dec_deg: -60.937939, label: P200008}
+    - {ra_deg: 86.985081, dec_deg: -58.877151, label: P200009}
+    - {ra_deg: 75.841695, dec_deg: -66.658038, label: P200011}
+    - {ra_deg: 69.412558, dec_deg: -52.670468, label: P200012}
+    - {ra_deg: 76.304465, dec_deg: -59.882162, label: P200013}
+    - {ra_deg: 81.052428, dec_deg: -56.570082, label: P200014}
+    - {ra_deg: 80.380584, dec_deg: -55.665117, label: P200015}
+    - {ra_deg: 68.380084, dec_deg: -62.141720, label: P200016}
+    - {ra_deg: 77.191926, dec_deg: -56.452626, label: P200017}
+    - {ra_deg: 78.160793, dec_deg: -66.715014, label: P200018}
+    - {ra_deg: 66.324233, dec_deg: -46.271877, label: P200019}
+    - {ra_deg: 64.803601, dec_deg: -52.846013, label: P200020}
+    - {ra_deg: 88.676409, dec_deg: -61.909048, label: P200021}
+    - {ra_deg: 73.569140, dec_deg: -55.444392, label: P200022}
+    - {ra_deg: 72.070745, dec_deg: -49.881134, label: P200023}
+    - {ra_deg: 66.312455, dec_deg: -62.145629, label: P200024}
+    - {ra_deg: 70.232930, dec_deg: -62.107285, label: P200025}
+    - {ra_deg: 66.180216, dec_deg: -58.758726, label: P200026}
+    - {ra_deg: 71.764333, dec_deg: -51.378548, label: P200027}
+    - {ra_deg: 78.933182, dec_deg: -56.196841, label: P200028}
+    - {ra_deg: 76.237822, dec_deg: -67.255986, label: P200029}
+    - {ra_deg: 75.532872, dec_deg: -53.716407, label: P200030}
+    - {ra_deg: 83.273414, dec_deg: -68.455861, label: P200031}
+    - {ra_deg: 55.315363, dec_deg: -58.611915, label: P200033}
+    - {ra_deg: 83.173944, dec_deg: -64.935545, label: P200034}
+    - {ra_deg: 95.705285, dec_deg: -53.694288, label: P200035}
+    - {ra_deg: 58.361532, dec_deg: -59.692549, label: P200036}
+    - {ra_deg: 96.373140, dec_deg: -52.703541, label: P200037}
+    - {ra_deg: 75.736692, dec_deg: -57.764578, label: P200038}
+    - {ra_deg: 95.061479, dec_deg: -53.479694, label: P200039}
+    - {ra_deg: 61.401548, dec_deg: -62.452810, label: P200040}
+    - {ra_deg: 83.087835, dec_deg: -54.302539, label: P200041}
+    - {ra_deg: 39.476895, dec_deg: -57.735614, label: P200042}
+    - {ra_deg: 88.952839, dec_deg: -67.461821, label: P200043}
+    - {ra_deg: 48.605127, dec_deg: -47.154943, label: P200045}
+    - {ra_deg: 59.636286, dec_deg: -57.087871, label: P200046}
+    - {ra_deg: 69.215917, dec_deg: -54.708941, label: P200047}
+    - {ra_deg: 68.081537, dec_deg: -47.456091, label: P200048}
+    - {ra_deg: 47.962693, dec_deg: -50.607474, label: P200049}
+    - {ra_deg: 90.018341, dec_deg: -69.647543, label: P200050}
+    - {ra_deg: 44.041118, dec_deg: -49.067437, label: P200051}
+    - {ra_deg: 43.939155, dec_deg: -55.314950, label: P200052}
+    - {ra_deg: 72.051526, dec_deg: -59.597933, label: P200054}
+    - {ra_deg: 48.569293, dec_deg: -58.705946, label: P200055}
+    - {ra_deg: 79.728250, dec_deg: -56.986920, label: P200056}
+    - {ra_deg: 53.453720, dec_deg: -47.114129, label: P200057}
+    - {ra_deg: 86.548632, dec_deg: -68.569936, label: P200058}
+    - {ra_deg: 53.143904, dec_deg: -60.314660, label: P200059}
+    - {ra_deg: 50.406007, dec_deg: -49.611111, label: P200060}
+    - {ra_deg: 72.390565, dec_deg: -50.280861, label: P200061}
+    - {ra_deg: 68.592919, dec_deg: -62.639310, label: P200062}
+    - {ra_deg: 93.321953, dec_deg: -44.732233, label: P200063}
+    - {ra_deg: 14.854409, dec_deg: -71.556015, label: P200064}
+    - {ra_deg: 59.320570, dec_deg: -57.552405, label: P200065}
+    - {ra_deg: 92.620664, dec_deg: -44.553424, label: P200066}
+    - {ra_deg: 18.473401, dec_deg: -71.828381, label: P200067}
+    - {ra_deg: 92.284410, dec_deg: -55.773589, label: P200068}
+    - {ra_deg: 72.355932, dec_deg: -70.338980, label: P200069}
+    - {ra_deg: 68.678122, dec_deg: -56.982711, label: P200070}
+    - {ra_deg: 47.653337, dec_deg: -48.570704, label: P200071}
+    - {ra_deg: 60.279402, dec_deg: -58.696407, label: P200072}
+    - {ra_deg: 69.989314, dec_deg: -53.139591, label: P200073}
+    - {ra_deg: 46.700282, dec_deg: -56.315770, label: P200074}
+    - {ra_deg: 70.843159, dec_deg: -55.895708, label: P200075}
+    - {ra_deg: 15.914765, dec_deg: -72.213144, label: P200076}
+    - {ra_deg: 42.412817, dec_deg: -58.755507, label: P200077}
+    - {ra_deg: 95.433871, dec_deg: -45.636440, label: P200078}
+    - {ra_deg: 74.127429, dec_deg: -68.437923, label: P200079}
+    - {ra_deg: 94.520168, dec_deg: -49.913582, label: P200080}
+    - {ra_deg: 69.917573, dec_deg: -39.999534, label: P200082}
+    - {ra_deg: 96.371743, dec_deg: -53.378905, label: P200083}
+    - {ra_deg: 50.187839, dec_deg: -47.646486, label: P200084}
+    - {ra_deg: 48.110275, dec_deg: -52.556783, label: P200085}
+    - {ra_deg: 32.796655, dec_deg: -59.835849, label: P200086}
+    - {ra_deg: 48.748879, dec_deg: -47.675499, label: P200087}
+    - {ra_deg: 80.378084, dec_deg: -68.047536, label: P200088}
+    - {ra_deg: 78.826434, dec_deg: -65.010630, label: P200089}
+    - {ra_deg: 88.351857, dec_deg: -53.606981, label: P200090}
+    - {ra_deg: 81.967673, dec_deg: -67.660440, label: P200091}
+    - {ra_deg: 78.958412, dec_deg: -64.592643, label: P200092}
+    - {ra_deg: 87.452799, dec_deg: -38.457598, label: P200093}
+    - {ra_deg: 66.411703, dec_deg: -47.521303, label: P200094}
+    - {ra_deg: 81.544602, dec_deg: -71.680431, label: P200095}
+    - {ra_deg: 40.908233, dec_deg: -53.187068, label: P200096}
+    - {ra_deg: 62.804502, dec_deg: -47.684720, label: P200097}
+    - {ra_deg: 68.154114, dec_deg: -54.756429, label: P200098}
+    - {ra_deg: 90.203756, dec_deg: -50.528393, label: P200099}
+    - {ra_deg: 77.486087, dec_deg: -51.723867, label: P200100}
+    - {ra_deg: 87.913776, dec_deg: -51.548268, label: P200101}
+    - {ra_deg: 78.361925, dec_deg: -50.621385, label: P200102}
+    - {ra_deg: 41.750758, dec_deg: -49.242831, label: P200103}
+    - {ra_deg: 91.686045, dec_deg: -53.579386, label: P200104}
+    - {ra_deg: 92.259288, dec_deg: -49.533937, label: P200105}
+    - {ra_deg: 69.316336, dec_deg: -71.117774, label: P200106}
+    - {ra_deg: 95.265377, dec_deg: -49.355975, label: P200107}
+    - {ra_deg: 73.565566, dec_deg: -70.627153, label: P200108}
+    - {ra_deg: 73.248025, dec_deg: -65.227881, label: P200109}
+    - {ra_deg: 80.736455, dec_deg: -68.861313, label: P200110}
+    - {ra_deg: 77.958669, dec_deg: -71.968841, label: P200111}
+    - {ra_deg: 89.737827, dec_deg: -68.614132, label: P200112}
+    - {ra_deg: 51.944181, dec_deg: -59.809820, label: P200113}
+    - {ra_deg: 69.071295, dec_deg: -44.127456, label: P200114}
+    - {ra_deg: 79.358375, dec_deg: -40.533420, label: P200115}
+    - {ra_deg: 77.270204, dec_deg: -39.512204, label: P200116}
+    - {ra_deg: 69.476845, dec_deg: -57.066876, label: P200117}
+    - {ra_deg: 42.202152, dec_deg: -62.858890, label: P200118}
+    - {ra_deg: 73.613653, dec_deg: -72.004325, label: P200119}
+    - {ra_deg: 82.653213, dec_deg: -51.500596, label: P200120}
+    - {ra_deg: 86.495888, dec_deg: -45.473974, label: P200121}
+    - {ra_deg: 85.946359, dec_deg: -69.465917, label: P200122}
+    - {ra_deg: 87.565381, dec_deg: -72.814036, label: P200123}
+    - {ra_deg: 77.079677, dec_deg: -68.269536, label: P200124}
+    - {ra_deg: 40.035541, dec_deg: -51.630227, label: P200125}
+    - {ra_deg: 85.200538, dec_deg: -53.210562, label: P200127}
+    - {ra_deg: 40.457309, dec_deg: -58.766620, label: P200128}
+    - {ra_deg: 85.259912, dec_deg: -69.020543, label: P200129}
+    - {ra_deg: 46.161512, dec_deg: -52.906705, label: P200130}
+    - {ra_deg: 45.612924, dec_deg: -57.755067, label: P200131}
+    - {ra_deg: 93.617569, dec_deg: -71.208425, label: P200132}
+    - {ra_deg: 47.466589, dec_deg: -54.939561, label: P200133}
+    - {ra_deg: 49.047472, dec_deg: -51.659746, label: P200134}
+    - {ra_deg: 70.029984, dec_deg: -55.032524, label: P200135}
+    - {ra_deg: 57.408726, dec_deg: -59.742406, label: P200136}
+    - {ra_deg: 25.126240, dec_deg: -61.470007, label: P200137}
+    - {ra_deg: 90.332236, dec_deg: -56.868959, label: P200138}
+    - {ra_deg: 87.123455, dec_deg: -65.014280, label: P200139}
+    - {ra_deg: 35.860359, dec_deg: -52.665401, label: P200140}
+    - {ra_deg: 48.824620, dec_deg: -49.576020, label: P200142}
+    - {ra_deg: 13.016954, dec_deg: -72.557189, label: P200143}
+    - {ra_deg: 27.783841, dec_deg: -59.687091, label: P200144}
+    - {ra_deg: 95.020557, dec_deg: -52.886698, label: P200145}
+    - {ra_deg: 91.920048, dec_deg: -69.784158, label: P200147}
+    - {ra_deg: 50.688618, dec_deg: -53.619886, label: P200148}
+    - {ra_deg: 93.725538, dec_deg: -53.536301, label: P200149}
+    - {ra_deg: 45.777884, dec_deg: -63.768986, label: P200150}
+    - {ra_deg: 83.725173, dec_deg: -42.502205, label: P200151}
+    - {ra_deg: 37.982081, dec_deg: -55.655331, label: P200152}
+    - {ra_deg: 34.606475, dec_deg: -53.645170, label: P200153}
+    - {ra_deg: 77.523350, dec_deg: -70.472848, label: P200154}
+    - {ra_deg: 70.035252, dec_deg: -69.900648, label: P200155}
+    - {ra_deg: 73.294595, dec_deg: -66.015373, label: P200156}
+    - {ra_deg: 52.745780, dec_deg: -48.566260, label: P200157}
+    - {ra_deg: 72.933410, dec_deg: -41.461358, label: P200158}
+    - {ra_deg: 12.996955, dec_deg: -73.048223, label: P200159}
+    - {ra_deg: 77.338544, dec_deg: -47.606264, label: P200160}
+    - {ra_deg: 27.452393, dec_deg: -57.970252, label: P200161}
+    - {ra_deg: 21.178341, dec_deg: -63.778751, label: P200162}
+    - {ra_deg: 77.206333, dec_deg: -70.045292, label: P200163}
+    - {ra_deg: 79.768822, dec_deg: -50.615973, label: P200164}
+    - {ra_deg: 57.973957, dec_deg: -46.952608, label: P200165}
+    - {ra_deg: 92.851033, dec_deg: -46.490063, label: P200166}
+    - {ra_deg: 86.272067, dec_deg: -37.054664, label: P200167}
+    - {ra_deg: 84.359575, dec_deg: -46.453653, label: P200168}
+    - {ra_deg: 46.790483, dec_deg: -58.812431, label: P200169}
+    - {ra_deg: 68.329361, dec_deg: -43.617531, label: P200170}
+    - {ra_deg: 79.781307, dec_deg: -48.578001, label: P200171}
+    - {ra_deg: 36.669485, dec_deg: -56.710914, label: P200172}
+    - {ra_deg: 82.306361, dec_deg: -71.277840, label: P200174}
+    - {ra_deg: 79.462368, dec_deg: -42.515670, label: P200175}
+    - {ra_deg: 87.928502, dec_deg: -58.642343, label: P200176}
+    - {ra_deg: 46.902363, dec_deg: -56.709039, label: P200177}
+    - {ra_deg: 89.378854, dec_deg: -57.655345, label: P200178}
+    - {ra_deg: 86.174651, dec_deg: -43.486873, label: P200179}
+    - {ra_deg: 77.268306, dec_deg: -41.487916, label: P200180}
+    - {ra_deg: 22.631564, dec_deg: -59.469344, label: P200181}
+    - {ra_deg: 88.772186, dec_deg: -40.951719, label: P200182}
+    - {ra_deg: 91.101792, dec_deg: -45.489282, label: P200183}
+    - {ra_deg: 89.582689, dec_deg: -37.738926, label: P200184}
+    - {ra_deg: 63.534293, dec_deg: -45.652052, label: P200185}
+    - {ra_deg: 75.749891, dec_deg: -48.583458, label: P200186}
+    - {ra_deg: 41.434843, dec_deg: -49.887741, label: P200187}
+    - {ra_deg: 71.613093, dec_deg: -41.415435, label: P200188}
+    - {ra_deg: 43.645615, dec_deg: -59.713894, label: P200189}
+    - {ra_deg: 46.708930, dec_deg: -52.658157, label: P200190}
+    - {ra_deg: 64.471490, dec_deg: -54.875403, label: P200192}
+    - {ra_deg: 71.112178, dec_deg: -39.800547, label: P200193}
+    - {ra_deg: 53.557874, dec_deg: -56.658958, label: P200194}
+    - {ra_deg: 99.053647, dec_deg: -51.256471, label: P200195}
+    - {ra_deg: 40.104232, dec_deg: -62.763155, label: P200196}
+    - {ra_deg: 43.765632, dec_deg: -55.781036, label: P200197}
+    - {ra_deg: 83.509530, dec_deg: -71.107834, label: P200198}
+    - {ra_deg: 55.525563, dec_deg: -43.178913, label: P200199}
+    - {ra_deg: 87.383541, dec_deg: -70.321663, label: P200200}
+    - {ra_deg: 17.032822, dec_deg: -63.300216, label: P200202}
+    - {ra_deg: 91.391379, dec_deg: -37.017515, label: P200203}
+    - {ra_deg: 79.908064, dec_deg: -69.875124, label: P200204}
+    - {ra_deg: 50.270006, dec_deg: -64.539121, label: P200205}
+    - {ra_deg: 81.945475, dec_deg: -45.546293, label: P200207}
+    - {ra_deg: 59.308277, dec_deg: -43.869680, label: P200209}
+    - {ra_deg: 90.451270, dec_deg: -72.893366, label: P200210}
+    - {ra_deg: 83.600397, dec_deg: -70.321914, label: P200211}
+    - {ra_deg: 77.448581, dec_deg: -49.524349, label: P200212}
+    - {ra_deg: 38.768173, dec_deg: -59.793155, label: P200214}
+    - {ra_deg: 85.491399, dec_deg: -38.065881, label: P200215}
+    - {ra_deg: 87.006686, dec_deg: -47.452206, label: P200216}
+    - {ra_deg: 57.961236, dec_deg: -46.500757, label: P200217}
+    - {ra_deg: 91.702249, dec_deg: -72.464372, label: P200218}
+    - {ra_deg: 24.972868, dec_deg: -60.395762, label: P200219}
+    - {ra_deg: 42.691704, dec_deg: -56.811388, label: P200220}
+    - {ra_deg: 64.422311, dec_deg: -41.528892, label: P200221}
+    - {ra_deg: 36.706022, dec_deg: -61.774975, label: P200222}
+    - {ra_deg: 77.967032, dec_deg: -38.390550, label: P200223}
+    - {ra_deg: 31.415954, dec_deg: -57.542724, label: P200224}
+    - {ra_deg: 71.213651, dec_deg: -70.771473, label: P200225}
+    - {ra_deg: 40.761482, dec_deg: -56.766562, label: P200226}
+    - {ra_deg: 85.921196, dec_deg: -66.621995, label: P200227}
+    - {ra_deg: 84.780836, dec_deg: -71.776759, label: P200228}
+    - {ra_deg: 84.718023, dec_deg: -48.457893, label: P200229}
+    - {ra_deg: 84.155244, dec_deg: -65.999059, label: P200230}
+    - {ra_deg: 35.578952, dec_deg: -54.659533, label: P200231}
+    - {ra_deg: 32.864977, dec_deg: -53.614510, label: P200232}
+    - {ra_deg: 56.724577, dec_deg: -45.162105, label: P200233}
+    - {ra_deg: 96.097212, dec_deg: -49.156715, label: P200234}
+    - {ra_deg: 80.786482, dec_deg: -47.585755, label: P200235}
+    - {ra_deg: 80.982819, dec_deg: -49.635194, label: P200236}
+    - {ra_deg: 85.454985, dec_deg: -40.106277, label: P200237}
+    - {ra_deg: 97.052155, dec_deg: -53.625726, label: P200238}
+    - {ra_deg: 35.517165, dec_deg: -60.813945, label: P200239}
+    - {ra_deg: 87.541519, dec_deg: -65.821256, label: P200240}
+    - {ra_deg: 62.631251, dec_deg: -43.449681, label: P200241}
+    - {ra_deg: 68.699267, dec_deg: -41.479648, label: P200242}
+    - {ra_deg: 69.363860, dec_deg: -39.556219, label: P200243}
+    - {ra_deg: 75.201593, dec_deg: -40.439532, label: P200244}
+    - {ra_deg: 96.197047, dec_deg: -45.836463, label: P200245}
+    - {ra_deg: 96.597926, dec_deg: -45.227770, label: P200246}
+    - {ra_deg: 42.421278, dec_deg: -60.728521, label: P200247}
+    - {ra_deg: 48.041098, dec_deg: -46.757924, label: P200248}
+    - {ra_deg: 43.785425, dec_deg: -63.805171, label: P200249}
+    - {ra_deg: 79.682189, dec_deg: -46.642553, label: P200250}
+    - {ra_deg: 9.395185, dec_deg: -72.817177, label: P200252}
+    - {ra_deg: 70.897301, dec_deg: -43.050501, label: P200253}
+    - {ra_deg: 78.095050, dec_deg: -42.432542, label: P200254}
+    - {ra_deg: 79.656585, dec_deg: -38.706536, label: P200255}
+    - {ra_deg: 89.837056, dec_deg: -56.041546, label: P200256}
+    - {ra_deg: 67.014935, dec_deg: -43.489337, label: P200258}
+    - {ra_deg: 82.358727, dec_deg: -65.634166, label: P200259}
+    - {ra_deg: 48.634423, dec_deg: -54.431671, label: P200260}
+    - {ra_deg: 82.194125, dec_deg: -47.525408, label: P200261}
+    - {ra_deg: 38.085240, dec_deg: -50.815408, label: P200262}
+    - {ra_deg: 67.602066, dec_deg: -39.472080, label: P200263}
+    - {ra_deg: 61.960539, dec_deg: -58.811051, label: P200264}
+    - {ra_deg: 75.985669, dec_deg: -39.399755, label: P200265}
+    - {ra_deg: 41.846463, dec_deg: -64.827882, label: P200266}
+    - {ra_deg: 17.458178, dec_deg: -70.841754, label: P200267}
+    - {ra_deg: 77.362189, dec_deg: -45.519404, label: P200268}
+    - {ra_deg: 71.821010, dec_deg: -38.953257, label: P200269}
+    - {ra_deg: 32.053805, dec_deg: -61.816985, label: P200270}
+    - {ra_deg: 43.802223, dec_deg: -61.751463, label: P200271}
+    - {ra_deg: 77.276301, dec_deg: -43.503210, label: P200272}
+    - {ra_deg: 83.611917, dec_deg: -39.008479, label: P200273}
+    - {ra_deg: 68.256928, dec_deg: -63.073604, label: P200274}
+    - {ra_deg: 62.841224, dec_deg: -65.766490, label: P200275}
+    - {ra_deg: 83.442349, dec_deg: -37.039909, label: P200276}
+    - {ra_deg: 66.458611, dec_deg: -42.730127, label: P200277}
+    - {ra_deg: 87.776480, dec_deg: -70.885682, label: P200278}
+    - {ra_deg: 73.546062, dec_deg: -67.627427, label: P200280}
+    - {ra_deg: 93.467553, dec_deg: -38.075657, label: P200282}
+    - {ra_deg: 71.745776, dec_deg: -38.473148, label: P200283}
+    - {ra_deg: 89.837734, dec_deg: -45.683188, label: P200284}
+    - {ra_deg: 16.746143, dec_deg: -73.060437, label: P200285}
+    - {ra_deg: 81.526244, dec_deg: -43.487379, label: P200286}
+    - {ra_deg: 67.048503, dec_deg: -65.103758, label: P200287}
+    - {ra_deg: 73.884384, dec_deg: -40.448442, label: P200288}
+    - {ra_deg: 94.384087, dec_deg: -40.399927, label: P200289}
+    - {ra_deg: 67.316024, dec_deg: -41.400163, label: P200291}
+    - {ra_deg: 108.980383, dec_deg: -69.596535, label: P200292}
+    - {ra_deg: 46.840850, dec_deg: -77.232071, label: P200293}
+    - {ra_deg: 80.389992, dec_deg: -43.515341, label: P200294}
+    - {ra_deg: 37.143535, dec_deg: -59.781723, label: P200296}
+    - {ra_deg: 29.566571, dec_deg: -56.635839, label: P200297}
+    - {ra_deg: 35.448252, dec_deg: -65.135111, label: P200299}
+    - {ra_deg: 94.650180, dec_deg: -56.746837, label: P200300}
+    - {ra_deg: 77.426904, dec_deg: -65.313417, label: P200301}
+    - {ra_deg: 65.191103, dec_deg: -42.481823, label: P200302}
+    - {ra_deg: 61.374310, dec_deg: -49.501100, label: P200303}
+    - {ra_deg: 59.223023, dec_deg: -65.529487, label: P200304}
+    - {ra_deg: 97.812120, dec_deg: -59.996409, label: P200305}
+    - {ra_deg: 54.282374, dec_deg: -64.009875, label: P200306}
+    - {ra_deg: 94.949231, dec_deg: -41.005552, label: P200308}
+    - {ra_deg: 99.208457, dec_deg: -53.970203, label: P200309}
+    - {ra_deg: 24.638708, dec_deg: -61.053562, label: P200310}
+    - {ra_deg: 78.100599, dec_deg: -44.451870, label: P200311}
+    - {ra_deg: 87.005010, dec_deg: -71.453953, label: P200313}
+    - {ra_deg: 58.538274, dec_deg: -64.908919, label: P200314}
+    - {ra_deg: 97.388880, dec_deg: -60.355900, label: P200315}
+    - {ra_deg: 53.177277, dec_deg: -46.641684, label: P200316}
+    - {ra_deg: 93.101775, dec_deg: -49.604751, label: P200317}
+    - {ra_deg: 55.352452, dec_deg: -65.272133, label: P200318}
+    - {ra_deg: 79.652023, dec_deg: -44.514579, label: P200319}
+    - {ra_deg: 268.948961, dec_deg: 57.123173, label: P200320}
+    - {ra_deg: 86.844138, dec_deg: -54.760131, label: P200321}
+    - {ra_deg: 228.445280, dec_deg: 63.108766, label: P200322}
+    - {ra_deg: 88.398740, dec_deg: -40.606232, label: P200323}
+    - {ra_deg: 16.735633, dec_deg: -74.288823, label: P200324}
+    - {ra_deg: 97.292286, dec_deg: -85.279107, label: P200325}
+    - {ra_deg: 254.990135, dec_deg: 60.536348, label: P200326}
+    - {ra_deg: 100.539812, dec_deg: -83.459135, label: P200327}
+    - {ra_deg: 244.700003, dec_deg: 50.073882, label: P200328}
+    - {ra_deg: 271.941573, dec_deg: 41.119396, label: P200329}
+    - {ra_deg: 45.793129, dec_deg: -67.951400, label: P200331}
+    - {ra_deg: 96.483005, dec_deg: -44.183647, label: P200332}
+    - {ra_deg: 252.541379, dec_deg: 47.796500, label: P200333}
+    - {ra_deg: 103.172871, dec_deg: -56.352837, label: P200334}
+    - {ra_deg: 86.152364, dec_deg: -39.799666, label: P200335}
+    - {ra_deg: 25.101275, dec_deg: -73.961208, label: P200336}
+    - {ra_deg: 47.149779, dec_deg: -64.962332, label: P200337}
+    - {ra_deg: 205.537998, dec_deg: -84.212593, label: P200339}
+    - {ra_deg: 95.183667, dec_deg: -43.347729, label: P200341}
+    - {ra_deg: 85.409828, dec_deg: -74.113153, label: P200342}
+    - {ra_deg: 213.525458, dec_deg: -83.951039, label: P200343}
+    - {ra_deg: 56.756646, dec_deg: -82.583361, label: P200344}
+    - {ra_deg: 273.071777, dec_deg: 46.017487, label: P200345}
+    - {ra_deg: 235.014935, dec_deg: 53.948663, label: P200346}
+    - {ra_deg: 28.887076, dec_deg: -75.337168, label: P200347}
+    - {ra_deg: 31.526125, dec_deg: -65.613118, label: P200349}
+    - {ra_deg: 22.137311, dec_deg: -65.307046, label: P200350}
+    - {ra_deg: 260.339053, dec_deg: 40.332663, label: P200351}
+    - {ra_deg: 215.226417, dec_deg: 62.366385, label: P200352}
+    - {ra_deg: 266.427620, dec_deg: 47.757772, label: P200353}
+    - {ra_deg: 216.836230, dec_deg: -84.483496, label: P200354}
+    - {ra_deg: 59.558463, dec_deg: -73.913790, label: P200355}
+    - {ra_deg: 255.177779, dec_deg: 58.921597, label: P200356}
+    - {ra_deg: 49.620399, dec_deg: -78.003958, label: P200357}
+    - {ra_deg: 265.352329, dec_deg: 50.806400, label: P200359}
+    - {ra_deg: 41.597278, dec_deg: -65.272977, label: P200361}
+    - {ra_deg: 261.392934, dec_deg: 55.007537, label: P200362}
+    - {ra_deg: 247.721156, dec_deg: 51.810425, label: P200363}
+    - {ra_deg: 253.343569, dec_deg: 51.361207, label: P200364}
+    - {ra_deg: 89.453463, dec_deg: -74.206441, label: P200365}
+    - {ra_deg: 265.864152, dec_deg: 58.848073, label: P200366}
+    - {ra_deg: 233.784968, dec_deg: 59.846145, label: P200367}
+    - {ra_deg: 63.265961, dec_deg: -75.161466, label: P200368}
+    - {ra_deg: 238.698267, dec_deg: 50.725523, label: P200369}
+    - {ra_deg: 206.486895, dec_deg: 63.364542, label: P200370}
+    - {ra_deg: 103.746980, dec_deg: -55.095746, label: P200371}
+    - {ra_deg: 102.770520, dec_deg: -60.240157, label: P200373}
+    - {ra_deg: 56.440374, dec_deg: -84.925994, label: P200375}
+    - {ra_deg: 68.165718, dec_deg: -73.892841, label: P200377}
+    - {ra_deg: 221.464685, dec_deg: 51.944835, label: P200378}
+    - {ra_deg: 32.823656, dec_deg: -74.995550, label: P200379}
+    - {ra_deg: 259.977666, dec_deg: 38.747169, label: P200380}
+    - {ra_deg: 101.607699, dec_deg: -60.628972, label: P200381}
+    - {ra_deg: 206.768844, dec_deg: 58.727508, label: P200382}
+    - {ra_deg: 107.473826, dec_deg: -58.058786, label: P200383}
+    - {ra_deg: 227.156338, dec_deg: 49.793758, label: P200384}
+    - {ra_deg: 93.514618, dec_deg: -61.400932, label: P200387}
+    - {ra_deg: 173.543535, dec_deg: -83.034632, label: P200388}
+    - {ra_deg: 67.956045, dec_deg: -65.481662, label: P200389}
+    - {ra_deg: 267.730764, dec_deg: 48.790079, label: P200390}
+    - {ra_deg: 4.422830, dec_deg: -71.647902, label: P200391}
+    - {ra_deg: 259.601594, dec_deg: 42.308728, label: P200392}
+    - {ra_deg: 91.249857, dec_deg: -63.084877, label: P200393}
+    - {ra_deg: 56.980979, dec_deg: -71.909700, label: P200394}
+    - {ra_deg: 59.028293, dec_deg: -72.536343, label: P200396}
+    - {ra_deg: 103.369635, dec_deg: -77.677200, label: P200397}
+    - {ra_deg: 253.533878, dec_deg: 46.832805, label: P200398}
+    - {ra_deg: 104.394333, dec_deg: -57.540618, label: P200399}
+    - {ra_deg: 231.627110, dec_deg: 49.429274, label: P200400}
+    - {ra_deg: 222.459064, dec_deg: 56.011675, label: P200401}
+    - {ra_deg: 42.034140, dec_deg: -78.071951, label: P200402}
+    - {ra_deg: 266.378750, dec_deg: 38.838401, label: P200403}
+    - {ra_deg: 230.291854, dec_deg: -82.833844, label: P200404}
+    - {ra_deg: 82.516538, dec_deg: -83.769648, label: P200406}
+    - {ra_deg: 262.488766, dec_deg: 39.246394, label: P200407}
+    - {ra_deg: 252.154453, dec_deg: 44.814305, label: P200408}
+    - {ra_deg: 219.768445, dec_deg: 53.484480, label: P200409}
+    - {ra_deg: 216.855119, dec_deg: 53.302223, label: P200410}
+    - {ra_deg: 57.572028, dec_deg: -65.263965, label: P200411}
+    - {ra_deg: 84.271513, dec_deg: -63.726280, label: P200412}
+    - {ra_deg: 260.586914, dec_deg: 59.608914, label: P200413}
+    - {ra_deg: 270.567994, dec_deg: 60.070141, label: P200415}
+    - {ra_deg: 96.289573, dec_deg: -69.859463, label: P200416}
+    - {ra_deg: 220.869017, dec_deg: 61.029363, label: P200418}
+    - {ra_deg: 46.677428, dec_deg: -65.518326, label: P200419}
+    - {ra_deg: 53.913911, dec_deg: -73.153277, label: P200420}
+    - {ra_deg: 270.743608, dec_deg: 56.911058, label: P200421}
+    - {ra_deg: 253.084571, dec_deg: 45.054501, label: P200422}
+    - {ra_deg: 225.048267, dec_deg: 53.940338, label: P200423}
+    - {ra_deg: 284.141322, dec_deg: 56.629414, label: P200424}
+    - {ra_deg: 348.903488, dec_deg: -78.606215, label: P200425}
+    - {ra_deg: 276.685025, dec_deg: 49.321677, label: P200426}
+    - {ra_deg: 128.168502, dec_deg: -76.954674, label: P200427}
+    - {ra_deg: 255.247050, dec_deg: 43.564206, label: P200428}
+    - {ra_deg: 106.398559, dec_deg: -67.526698, label: P200429}
+    - {ra_deg: 284.015798, dec_deg: 55.870313, label: P200431}
+    - {ra_deg: 223.969626, dec_deg: 64.304057, label: P200432}
+    - {ra_deg: 32.493701, dec_deg: -71.697374, label: P200433}
+    - {ra_deg: 164.416349, dec_deg: -83.490295, label: P200435}
+    - {ra_deg: 262.060476, dec_deg: 45.391117, label: P200436}
+    - {ra_deg: 216.385863, dec_deg: 54.135727, label: P200437}
+    - {ra_deg: 221.337329, dec_deg: 50.610348, label: P200438}
+    - {ra_deg: 251.722928, dec_deg: 44.065578, label: P200439}
+    - {ra_deg: 39.414431, dec_deg: -79.931735, label: P200440}
+    - {ra_deg: 244.721577, dec_deg: 54.810593, label: P200442}
+    - {ra_deg: 102.102571, dec_deg: -58.320271, label: P200443}
+    - {ra_deg: 111.010839, dec_deg: -84.415110, label: P200444}
+    - {ra_deg: 39.838302, dec_deg: -65.672092, label: P200445}
+    - {ra_deg: 69.939799, dec_deg: -68.919353, label: P200446}
+    - {ra_deg: 263.847076, dec_deg: 56.998640, label: P200447}
+    - {ra_deg: 264.549952, dec_deg: 40.426579, label: P200448}
+    - {ra_deg: 264.581731, dec_deg: 44.075832, label: P200449}
+    - {ra_deg: 205.917312, dec_deg: 58.248496, label: P200451}
+    - {ra_deg: 232.187328, dec_deg: 49.223523, label: P200452}
+    - {ra_deg: 103.726104, dec_deg: -54.538418, label: P200453}
+    - {ra_deg: 244.656662, dec_deg: 44.129085, label: P200454}
+    - {ra_deg: 4.296463, dec_deg: -72.591651, label: P200456}
+    - {ra_deg: 8.912160, dec_deg: -71.547813, label: P200457}
+    - {ra_deg: 262.418513, dec_deg: 49.894742, label: P200458}
+    - {ra_deg: 194.680834, dec_deg: -84.770761, label: P200460}
+    - {ra_deg: 254.882232, dec_deg: 46.887151, label: P200462}
+    - {ra_deg: 200.282511, dec_deg: 63.046499, label: P200463}
+    - {ra_deg: 234.521132, dec_deg: 61.946820, label: P200464}
+    - {ra_deg: 230.275929, dec_deg: 47.714172, label: P200466}
+    - {ra_deg: 97.952973, dec_deg: -68.379800, label: P200467}
+    - {ra_deg: 282.212105, dec_deg: 46.576126, label: P200468}
+    - {ra_deg: 242.141257, dec_deg: 65.927599, label: P200469}
+    - {ra_deg: 9.608770, dec_deg: -67.128628, label: P200470}
+    - {ra_deg: 253.043867, dec_deg: 42.933719, label: P200471}
+    - {ra_deg: 244.610801, dec_deg: 55.617047, label: P200472}
+    - {ra_deg: 202.098534, dec_deg: 63.928219, label: P200473}
+    - {ra_deg: 13.159299, dec_deg: -70.083389, label: P200474}
+    - {ra_deg: 102.645578, dec_deg: -67.346606, label: P200476}
+    - {ra_deg: 157.006779, dec_deg: -84.049185, label: P200478}
+    - {ra_deg: 24.081191, dec_deg: -68.462330, label: P200479}
+    - {ra_deg: 270.456366, dec_deg: 64.623180, label: P200480}
+    - {ra_deg: 258.935744, dec_deg: 61.425770, label: P200482}
+    - {ra_deg: 285.646328, dec_deg: 58.800151, label: P200483}
+    - {ra_deg: 102.020190, dec_deg: -69.156060, label: P200484}
+    - {ra_deg: 108.334360, dec_deg: -68.903026, label: P200485}
+    - {ra_deg: 250.724485, dec_deg: 52.853035, label: P200487}
+    - {ra_deg: 104.802463, dec_deg: -70.555161, label: P200488}
+    - {ra_deg: 108.919623, dec_deg: -59.067492, label: P200491}
+    - {ra_deg: 305.258569, dec_deg: -83.869420, label: P200492}
+    - {ra_deg: 222.863989, dec_deg: 65.843333, label: P200493}
+    - {ra_deg: 277.274703, dec_deg: 57.464596, label: P200494}
+    - {ra_deg: 272.572129, dec_deg: 47.546163, label: P200495}
+    - {ra_deg: 255.661095, dec_deg: 51.736119, label: P200496}
+    - {ra_deg: 252.747563, dec_deg: -84.759810, label: P200497}
+    - {ra_deg: 284.833252, dec_deg: 63.414792, label: P200499}
+    - {ra_deg: 20.115257, dec_deg: -65.751525, label: P200500}
+    - {ra_deg: 237.188801, dec_deg: 61.424939, label: P200501}
+    - {ra_deg: 129.768851, dec_deg: -77.523297, label: P200502}
+    - {ra_deg: 38.199373, dec_deg: -78.688576, label: P200504}
+    - {ra_deg: 272.780519, dec_deg: 54.649584, label: P200506}
+    - {ra_deg: 64.512810, dec_deg: -78.125959, label: P200507}
+    - {ra_deg: 250.660268, dec_deg: 61.347314, label: P200509}
+    - {ra_deg: 122.591397, dec_deg: -76.980806, label: P200510}
+    - {ra_deg: 67.442507, dec_deg: -82.558499, label: P200511}
+    - {ra_deg: 319.094374, dec_deg: -84.588952, label: P200513}
+    - {ra_deg: 92.298708, dec_deg: -63.162096, label: P200514}
+    - {ra_deg: 107.322071, dec_deg: -59.590845, label: P200515}
+    - {ra_deg: 97.370595, dec_deg: -46.124199, label: P200516}
+    - {ra_deg: 238.821187, dec_deg: 62.147644, label: P200517}
+    - {ra_deg: 239.622678, dec_deg: 56.759171, label: P200518}
+    - {ra_deg: 243.326650, dec_deg: 55.464102, label: P200519}
+    - {ra_deg: 225.398608, dec_deg: 56.591057, label: P200520}
+    - {ra_deg: 267.888528, dec_deg: 37.221395, label: P200521}
+    - {ra_deg: 206.784776, dec_deg: 59.751027, label: P200522}
+    - {ra_deg: 53.396303, dec_deg: -75.617293, label: P200527}
+    - {ra_deg: 50.332926, dec_deg: -68.495651, label: P200528}
+    - {ra_deg: 53.368733, dec_deg: -69.879436, label: P200529}
+    - {ra_deg: 275.688735, dec_deg: 41.404063, label: P200530}
+    - {ra_deg: 265.969340, dec_deg: 64.366562, label: P200531}
+    - {ra_deg: 220.135447, dec_deg: 65.704493, label: P200532}
+    - {ra_deg: 265.886923, dec_deg: 53.054079, label: P200533}
+    - {ra_deg: 242.562899, dec_deg: 46.005819, label: P200534}
+    - {ra_deg: 269.269019, dec_deg: 62.790430, label: P200535}
+    - {ra_deg: 36.615224, dec_deg: -70.740125, label: P200536}
+    - {ra_deg: 40.235831, dec_deg: -73.486568, label: P200537}
+    - {ra_deg: 28.456433, dec_deg: -83.219164, label: P200538}
+    - {ra_deg: 354.321365, dec_deg: -83.946589, label: P200539}
+    - {ra_deg: 24.667783, dec_deg: -70.368124, label: P200540}
+    - {ra_deg: 32.324923, dec_deg: -69.792675, label: P200541}
+    - {ra_deg: 54.211248, dec_deg: -77.679312, label: P200543}
+    - {ra_deg: 57.402068, dec_deg: -76.981036, label: P200544}
+    - {ra_deg: 255.120490, dec_deg: 37.811197, label: P200545}
+    - {ra_deg: 302.619730, dec_deg: -85.445405, label: P200546}
+    - {ra_deg: 227.892916, dec_deg: 60.823526, label: P200547}
+    - {ra_deg: 49.371751, dec_deg: -69.876482, label: P200548}
+    - {ra_deg: 85.520767, dec_deg: -63.953473, label: P200549}
+    - {ra_deg: 353.120784, dec_deg: -78.102607, label: P200550}
+    - {ra_deg: 64.032172, dec_deg: -71.207094, label: P200551}
+    - {ra_deg: 40.012224, dec_deg: -76.811884, label: P200554}
+    - {ra_deg: 8.352548, dec_deg: -79.879846, label: P200555}
+    - {ra_deg: 104.080776, dec_deg: -59.339241, label: P200556}
+    - {ra_deg: 266.394198, dec_deg: 66.470638, label: P200557}
+    - {ra_deg: 233.756980, dec_deg: 55.199672, label: P200558}
+    - {ra_deg: 91.374695, dec_deg: -65.196434, label: P200559}
+    - {ra_deg: 105.784221, dec_deg: -54.733749, label: P200560}
+    - {ra_deg: 107.525361, dec_deg: -62.040923, label: P200561}
+    - {ra_deg: 251.273469, dec_deg: 63.911813, label: P200562}
+    - {ra_deg: 102.799335, dec_deg: -54.278663, label: P200563}
+    - {ra_deg: 97.495323, dec_deg: -75.949510, label: P200564}
+    - {ra_deg: 260.517765, dec_deg: 66.318139, label: P200565}
+    - {ra_deg: 337.357476, dec_deg: -78.952153, label: P200566}
+    - {ra_deg: 18.279697, dec_deg: -70.333473, label: P200567}
+    - {ra_deg: 6.224160, dec_deg: -81.429275, label: P200569}
+    - {ra_deg: 327.721195, dec_deg: -83.641920, label: P200570}
+    - {ra_deg: 251.471916, dec_deg: 64.959493, label: P200571}
+    - {ra_deg: 348.646891, dec_deg: -77.789035, label: P200572}
+    - {ra_deg: 241.694597, dec_deg: -84.298243, label: P200573}
+    - {ra_deg: 119.429962, dec_deg: -80.059301, label: P200574}
+    - {ra_deg: 38.695818, dec_deg: -81.417688, label: P200575}
+    - {ra_deg: 54.028109, dec_deg: -69.443898, label: P200576}
+    - {ra_deg: 188.362434, dec_deg: 75.574331, label: P200577}
+    - {ra_deg: 103.024132, dec_deg: -52.240439, label: P200578}
+    - {ra_deg: 224.919304, dec_deg: 49.931463, label: P200579}
+    - {ra_deg: 234.525944, dec_deg: 74.213627, label: P200580}
+    - {ra_deg: 57.586479, dec_deg: -67.135528, label: P200581}
+    - {ra_deg: 212.026132, dec_deg: 54.660688, label: P200582}
+    - {ra_deg: 280.593947, dec_deg: 62.787487, label: P200584}
+    - {ra_deg: 128.143961, dec_deg: -85.157169, label: P200586}
+    - {ra_deg: 46.922031, dec_deg: -71.849796, label: P200587}
+    - {ra_deg: 289.811393, dec_deg: 60.145551, label: P200588}
+    - {ra_deg: 64.617446, dec_deg: -79.627456, label: P200589}
+    - {ra_deg: 343.545322, dec_deg: -81.417651, label: P200591}
+    - {ra_deg: 8.751248, dec_deg: -80.829476, label: P200592}
+    - {ra_deg: 280.244951, dec_deg: 65.402521, label: P200594}
+    - {ra_deg: 291.163434, dec_deg: -84.638309, label: P200595}
+    - {ra_deg: 139.195581, dec_deg: -80.857113, label: P200596}
+    - {ra_deg: 283.941991, dec_deg: 53.479411, label: P200597}
+    - {ra_deg: 229.761076, dec_deg: 66.000972, label: P200598}
+    - {ra_deg: 236.185753, dec_deg: 74.345476, label: P200599}
+    - {ra_deg: 277.377363, dec_deg: 49.330861, label: P200600}
+    - {ra_deg: 24.376666, dec_deg: -65.298976, label: P200601}
+    - {ra_deg: 248.148122, dec_deg: 60.853967, label: P200602}
+    - {ra_deg: 126.090443, dec_deg: -88.591326, label: P200603}
+    - {ra_deg: 280.673617, dec_deg: 44.190371, label: P200604}
+    - {ra_deg: 316.750135, dec_deg: -84.167817, label: P200605}
+    - {ra_deg: 236.117822, dec_deg: 70.974406, label: P200607}
+    - {ra_deg: 251.419227, dec_deg: 65.423524, label: P200608}
+    - {ra_deg: 274.143056, dec_deg: 53.126560, label: P200609}
+    - {ra_deg: 87.054861, dec_deg: -81.253884, label: P200610}
+    - {ra_deg: 267.329678, dec_deg: 67.855582, label: P200611}
+    - {ra_deg: 47.295415, dec_deg: -73.379634, label: P200612}
+    - {ra_deg: 101.819240, dec_deg: -56.093148, label: P200614}
+    - {ra_deg: 240.578963, dec_deg: 71.748867, label: P200615}
+    - {ra_deg: 27.087267, dec_deg: -69.465521, label: P200616}
+    - {ra_deg: 94.943676, dec_deg: -39.976026, label: P200618}
+    - {ra_deg: 45.431664, dec_deg: -73.581153, label: P200619}
+    - {ra_deg: 130.374614, dec_deg: -75.936377, label: P200620}
+    - {ra_deg: 184.112887, dec_deg: 82.391197, label: P200621}
+    - {ra_deg: 198.915462, dec_deg: -83.592565, label: P200625}
+    - {ra_deg: 249.105904, dec_deg: 67.572755, label: P200626}
+    - {ra_deg: 20.638693, dec_deg: -70.344515, label: P200627}
+    - {ra_deg: 43.208602, dec_deg: -72.921563, label: P200628}
+    - {ra_deg: 356.178628, dec_deg: -75.099056, label: P200629}
+    - {ra_deg: 278.043096, dec_deg: 54.325340, label: P200630}
+    - {ra_deg: 278.443228, dec_deg: 54.897083, label: P200631}
+    - {ra_deg: 9.093940, dec_deg: -71.080682, label: P200634}
+    - {ra_deg: 65.930289, dec_deg: -84.615620, label: P200635}
+    - {ra_deg: 209.573668, dec_deg: 74.215117, label: P200637}
+    - {ra_deg: 250.448767, dec_deg: 69.157339, label: P200638}
+    - {ra_deg: 18.924270, dec_deg: -65.635686, label: P200639}
+    - {ra_deg: 10.463129, dec_deg: -81.196374, label: P200641}
+    - {ra_deg: 289.098677, dec_deg: 67.594173, label: P200642}
+    - {ra_deg: 355.529957, dec_deg: -82.098424, label: P200643}
+    - {ra_deg: 350.402784, dec_deg: -76.554531, label: P200644}
+    - {ra_deg: 98.268070, dec_deg: -50.319068, label: P200645}
+    - {ra_deg: 314.518766, dec_deg: -81.575638, label: P200646}
+    - {ra_deg: 41.047937, dec_deg: -75.688216, label: P200647}
+    - {ra_deg: 264.919374, dec_deg: 72.275811, label: P200648}
+    - {ra_deg: 37.890096, dec_deg: -72.052940, label: P200649}
+    - {ra_deg: 224.653954, dec_deg: 61.076674, label: P200650}
+    - {ra_deg: 350.638867, dec_deg: -84.953234, label: P200651}
+    - {ra_deg: 199.289371, dec_deg: 65.819699, label: P200655}
+    - {ra_deg: 268.983447, dec_deg: 65.907561, label: P200656}
+    - {ra_deg: 276.567531, dec_deg: 60.763937, label: P200657}
+    - {ra_deg: 13.932510, dec_deg: -83.911266, label: P200658}
+    - {ra_deg: 132.314473, dec_deg: 84.451660, label: P200659}
+    - {ra_deg: 269.440439, dec_deg: -86.348179, label: P200660}
+    - {ra_deg: 102.127595, dec_deg: -73.519742, label: P200661}
+    - {ra_deg: 27.878830, dec_deg: -68.625401, label: P200662}
+    - {ra_deg: 52.729603, dec_deg: -71.585442, label: P200663}
+    - {ra_deg: 344.712539, dec_deg: -76.972144, label: P200664}
+    - {ra_deg: 325.009264, dec_deg: -85.375765, label: P200665}
+    - {ra_deg: 285.702840, dec_deg: 63.779752, label: P200666}
+    - {ra_deg: 247.716560, dec_deg: 39.397753, label: P200669}
+    - {ra_deg: 275.924940, dec_deg: 71.819435, label: P200670}
+    - {ra_deg: 228.561475, dec_deg: 76.946671, label: P200672}
+    - {ra_deg: 192.517103, dec_deg: 70.419220, label: P200673}
+    - {ra_deg: 56.514855, dec_deg: -68.005621, label: P200675}
+    - {ra_deg: 351.846075, dec_deg: -81.719718, label: P200676}
+    - {ra_deg: 246.289911, dec_deg: 67.591523, label: P200677}
+    - {ra_deg: 230.755134, dec_deg: 66.042042, label: P200679}
+    - {ra_deg: 359.672739, dec_deg: -70.887462, label: P200680}
+    - {ra_deg: 284.088940, dec_deg: -85.300495, label: P200681}
+    - {ra_deg: 50.325020, dec_deg: -70.292881, label: P200682}
+    - {ra_deg: 349.872109, dec_deg: -77.216528, label: P200683}
+    - {ra_deg: 222.230687, dec_deg: -83.014521, label: P200684}
+    - {ra_deg: 288.120726, dec_deg: 57.547383, label: P200685}
+    - {ra_deg: 282.508502, dec_deg: 47.170489, label: P200686}
+    - {ra_deg: 287.689299, dec_deg: 72.556238, label: P200687}
+    - {ra_deg: 102.755194, dec_deg: -78.473168, label: P200688}
+    - {ra_deg: 241.472841, dec_deg: 67.686584, label: P200689}
+    - {ra_deg: 291.537526, dec_deg: 61.563251, label: P200690}
+    - {ra_deg: 254.608986, dec_deg: 66.761335, label: P200691}
+    - {ra_deg: 353.776617, dec_deg: -79.817129, label: P200692}
+    - {ra_deg: 283.583245, dec_deg: 50.672936, label: P200693}
+    - {ra_deg: 347.055110, dec_deg: -77.518749, label: P200694}
+    - {ra_deg: 290.621085, dec_deg: 60.754559, label: P200695}
+    - {ra_deg: 3.373135, dec_deg: -72.077622, label: P200697}
+    - {ra_deg: 285.477889, dec_deg: -84.830119, label: P200698}
+    - {ra_deg: 278.190643, dec_deg: 37.738808, label: P200699}
+    - {ra_deg: 206.082020, dec_deg: -87.917473, label: P200701}
+    - {ra_deg: 204.673368, dec_deg: 66.809987, label: P200702}
+    - {ra_deg: 337.908148, dec_deg: -84.656335, label: P200703}
+    - {ra_deg: 171.333180, dec_deg: -83.821457, label: P200705}
+    - {ra_deg: 254.830791, dec_deg: 61.954626, label: P200706}
+    - {ra_deg: 327.542238, dec_deg: -80.332337, label: P200708}
+    - {ra_deg: 253.372549, dec_deg: 75.143128, label: P200709}
+    - {ra_deg: 287.333886, dec_deg: 74.754163, label: P200710}
+    - {ra_deg: 113.631863, dec_deg: -86.300183, label: P200711}
+    - {ra_deg: 93.452834, dec_deg: -69.185381, label: P200712}
+    - {ra_deg: 283.423348, dec_deg: 67.596218, label: P200714}
+    - {ra_deg: 215.262147, dec_deg: 68.688321, label: P200716}
+    - {ra_deg: 118.155916, dec_deg: -85.841355, label: P200717}
+    - {ra_deg: 172.321335, dec_deg: 77.696227, label: P200718}
+    - {ra_deg: 227.530923, dec_deg: 75.082995, label: P200719}
+    - {ra_deg: 234.281452, dec_deg: 43.576386, label: P200721}
+    - {ra_deg: 214.446283, dec_deg: 67.190893, label: P200722}
+    - {ra_deg: 259.976729, dec_deg: 68.390577, label: P200723}
+    - {ra_deg: 62.208912, dec_deg: -73.237972, label: P200724}
+    - {ra_deg: 198.545618, dec_deg: 73.111113, label: P200725}
+    - {ra_deg: 179.596958, dec_deg: 74.831169, label: P200726}
+    - {ra_deg: 288.001405, dec_deg: 68.946144, label: P200727}
+    - {ra_deg: 293.177197, dec_deg: 65.486003, label: P200728}
+    - {ra_deg: 223.994826, dec_deg: 70.145312, label: P200729}
+    - {ra_deg: 245.692640, dec_deg: 69.268202, label: P200730}
+    - {ra_deg: 201.169231, dec_deg: 73.940819, label: P200731}
+    - {ra_deg: 195.889333, dec_deg: 71.236989, label: P200732}
+    - {ra_deg: 273.329719, dec_deg: 75.576289, label: P200733}
+    - {ra_deg: 286.672746, dec_deg: 55.764732, label: P200734}
+    - {ra_deg: 199.498244, dec_deg: 68.088759, label: P200735}
+    - {ra_deg: 281.870049, dec_deg: 68.569039, label: P200736}
+    - {ra_deg: 255.313265, dec_deg: 66.396263, label: P200737}
+    - {ra_deg: 282.898262, dec_deg: 62.995203, label: P200738}
+    - {ra_deg: 240.669041, dec_deg: 67.358847, label: P200739}
+    - {ra_deg: 286.435299, dec_deg: 64.522345, label: P200740}
+    - {ra_deg: 283.735810, dec_deg: 68.065553, label: P200741}
+    - {ra_deg: 233.469218, dec_deg: 71.082489, label: P200742}
+    - {ra_deg: 190.200730, dec_deg: 77.716560, label: P200743}
+    - {ra_deg: 337.957795, dec_deg: -84.026840, label: P200744}
+    - {ra_deg: 76.294738, dec_deg: -65.612845, label: P200745}
+    - {ra_deg: 225.556655, dec_deg: 80.141201, label: P200746}
+    - {ra_deg: 190.117635, dec_deg: 71.361775, label: P200747}
+    - {ra_deg: 231.598945, dec_deg: 61.147323, label: P200748}
+    - {ra_deg: 236.341124, dec_deg: 71.955199, label: P200749}
+    - {ra_deg: 186.050177, dec_deg: 67.974865, label: P200750}
+    - {ra_deg: 282.189060, dec_deg: 45.946323, label: P200751}
+    - {ra_deg: 270.167881, dec_deg: 71.252206, label: P200752}
+    - {ra_deg: 248.012134, dec_deg: 71.658990, label: P200753}
+    - {ra_deg: 291.547256, dec_deg: 65.972329, label: P200755}
+    - {ra_deg: 243.907767, dec_deg: 68.047743, label: P200756}
+    - {ra_deg: 223.746936, dec_deg: 69.583782, label: P200757}
+    - {ra_deg: 176.664408, dec_deg: 83.891240, label: P200758}
+    - {ra_deg: 190.762405, dec_deg: 72.056692, label: P200759}
+    - {ra_deg: 202.741851, dec_deg: 59.149831, label: P200760}
+    - {ra_deg: 208.534238, dec_deg: 77.947639, label: P200761}
+    - {ra_deg: 182.454808, dec_deg: 81.258480, label: P200762}
+    - {ra_deg: 218.625604, dec_deg: 72.291783, label: P200764}
+    - {ra_deg: 266.494182, dec_deg: 74.432927, label: P200765}
+    - {ra_deg: 183.306733, dec_deg: 69.289623, label: P200766}
+    - {ra_deg: 196.824293, dec_deg: 81.499372, label: P200767}
+    - {ra_deg: 293.198665, dec_deg: 70.705629, label: P200768}
+    - {ra_deg: 277.789701, dec_deg: 69.316181, label: P200769}
+    - {ra_deg: 130.663006, dec_deg: 83.498912, label: P200770}
+    - {ra_deg: 129.779071, dec_deg: 82.659851, label: P200771}
+    - {ra_deg: 275.764575, dec_deg: 68.363400, label: P200772}
+    - {ra_deg: 270.869542, dec_deg: 75.912167, label: P200773}
+    - {ra_deg: 227.974927, dec_deg: 72.951367, label: P200774}
+    - {ra_deg: 209.956296, dec_deg: 67.015622, label: P200775}
+    - {ra_deg: 261.832425, dec_deg: 70.914427, label: P200776}
+    - {ra_deg: 214.203458, dec_deg: 79.457955, label: P200777}
+    - {ra_deg: 257.191887, dec_deg: 71.749445, label: P200778}
+    - {ra_deg: 289.852482, dec_deg: 64.377171, label: P200779}
+    - {ra_deg: 293.769666, dec_deg: 66.932789, label: P200780}
+    - {ra_deg: 258.788109, dec_deg: 68.072533, label: P200781}
+    - {ra_deg: 208.785365, dec_deg: 76.241110, label: P200782}
+    - {ra_deg: 211.891545, dec_deg: 75.895688, label: P200783}
+    - {ra_deg: 162.513675, dec_deg: 80.811715, label: P200784}
+    - {ra_deg: 206.369606, dec_deg: 76.128324, label: P200785}
+    - {ra_deg: 198.983216, dec_deg: 76.217080, label: P200786}
+    - {ra_deg: 224.338940, dec_deg: 77.067715, label: P200787}
+    - {ra_deg: 272.010820, dec_deg: 73.597814, label: P200788}
+    - {ra_deg: 276.537500, dec_deg: 64.141683, label: P200789}
+    - {ra_deg: 193.213726, dec_deg: 77.299900, label: P200790}
+    - {ra_deg: 272.758315, dec_deg: 71.693617, label: P200791}
+    - {ra_deg: 253.338756, dec_deg: 76.558937, label: P200792}
+    - {ra_deg: 198.449668, dec_deg: 78.502320, label: P200793}
+    - {ra_deg: 210.257525, dec_deg: 78.435147, label: P200794}
+    - {ra_deg: 164.788168, dec_deg: 81.326061, label: P200795}
+    - {ra_deg: 183.427626, dec_deg: 76.364460, label: P200796}
+    - {ra_deg: 180.201256, dec_deg: 75.689758, label: P200797}
+    - {ra_deg: 281.527546, dec_deg: 69.610419, label: P200798}
+    - {ra_deg: 188.229776, dec_deg: 79.071755, label: P200799}
+    - {ra_deg: 153.610003, dec_deg: 79.757489, label: P200800}
+    - {ra_deg: 152.946857, dec_deg: 79.259178, label: P200801}
+    - {ra_deg: 223.177112, dec_deg: 77.418302, label: P200802}
+    - {ra_deg: 286.508421, dec_deg: 70.685918, label: P200803}
+    - {ra_deg: 293.471986, dec_deg: 69.092170, label: P200804}
+    - {ra_deg: 279.616246, dec_deg: 66.613393, label: P200805}
+    - {ra_deg: 226.915690, dec_deg: 75.850688, label: P200806}
+    - {ra_deg: 269.742120, dec_deg: 73.271480, label: P200807}
+    - {ra_deg: 283.322105, dec_deg: 72.898572, label: P200808}
+    - {ra_deg: 318.336002, dec_deg: -65.274304, label: P200831}
+    - {ra_deg: 318.824014, dec_deg: -66.316740, label: P200834}
+    - {ra_deg: 47.590090, dec_deg: -44.751282, label: P200835}
+    - {ra_deg: 36.431205, dec_deg: -46.203128, label: P200838}
+    - {ra_deg: 43.532080, dec_deg: -47.339522, label: P200839}
+    - {ra_deg: 46.617396, dec_deg: -45.083880, label: P200840}
+    - {ra_deg: 25.369552, dec_deg: -56.612919, label: P200841}
+    - {ra_deg: 41.978190, dec_deg: -45.138520, label: P200843}
+    - {ra_deg: 316.894813, dec_deg: -66.054047, label: P200844}
+    - {ra_deg: 46.344346, dec_deg: -46.013972, label: P200846}
+    - {ra_deg: 25.985299, dec_deg: -54.472564, label: P200847}
+    - {ra_deg: 24.008686, dec_deg: -51.972822, label: P200848}
+    - {ra_deg: 27.880714, dec_deg: -46.209108, label: P200852}
+    - {ra_deg: 41.973518, dec_deg: -47.224941, label: P200855}
+    - {ra_deg: 32.753438, dec_deg: -46.099988, label: P200857}
+    - {ra_deg: 12.494002, dec_deg: -49.145200, label: P200860}
+    - {ra_deg: 320.282166, dec_deg: -66.238916, label: P200862}
+    - {ra_deg: 41.207077, dec_deg: -44.213441, label: P200863}
+    - {ra_deg: 40.532334, dec_deg: -33.964559, label: P200864}
+    - {ra_deg: 39.700872, dec_deg: -35.038330, label: P200865}
+    - {ra_deg: 81.465522, dec_deg: -31.097334, label: P200866}
+    - {ra_deg: 40.713071, dec_deg: -41.884245, label: P200869}
+    - {ra_deg: 45.750786, dec_deg: -44.083363, label: P200870}
+    - {ra_deg: 32.994324, dec_deg: -46.977724, label: P200871}
+    - {ra_deg: 319.930301, dec_deg: -66.749233, label: P200872}
+    - {ra_deg: 64.219857, dec_deg: -36.986757, label: P200873}
+    - {ra_deg: 16.647747, dec_deg: -54.570354, label: P200875}
+    - {ra_deg: 54.280632, dec_deg: -37.157597, label: P200878}
+    - {ra_deg: 22.833909, dec_deg: -42.746591, label: P200882}
+    - {ra_deg: 33.665144, dec_deg: -46.585711, label: P200884}
+    - {ra_deg: 47.375869, dec_deg: -34.779427, label: P200885}
+    - {ra_deg: 66.159431, dec_deg: -31.420238, label: P200888}
+    - {ra_deg: 86.554404, dec_deg: -30.782912, label: P200890}
+    - {ra_deg: 31.787744, dec_deg: -47.871670, label: P200891}
+    - {ra_deg: 34.725559, dec_deg: -45.420720, label: P200892}
+    - {ra_deg: 65.718062, dec_deg: -21.577524, label: P200893}
+    - {ra_deg: 49.509159, dec_deg: -35.943005, label: P200894}
+    - {ra_deg: 66.869912, dec_deg: -38.389558, label: P200896}
+    - {ra_deg: 53.338770, dec_deg: -33.423400, label: P200897}
+    - {ra_deg: 45.488508, dec_deg: -36.038034, label: P200899}
+    - {ra_deg: 34.473980, dec_deg: -42.581362, label: P200900}
+    - {ra_deg: 344.006182, dec_deg: -57.192547, label: P200901}
+    - {ra_deg: 50.475975, dec_deg: -39.102647, label: P200902}
+    - {ra_deg: 48.012082, dec_deg: -32.051616, label: P200903}
+    - {ra_deg: 71.644088, dec_deg: -26.658410, label: P200904}
+    - {ra_deg: 56.003398, dec_deg: -41.083711, label: P200906}
+    - {ra_deg: 10.523879, dec_deg: -58.712669, label: P200908}
+    - {ra_deg: 9.268154, dec_deg: -45.097940, label: P200910}
+    - {ra_deg: 18.932667, dec_deg: -52.229715, label: P200913}
+    - {ra_deg: 341.739445, dec_deg: -58.131607, label: P200914}
+    - {ra_deg: 80.497210, dec_deg: -35.945211, label: P200915}
+    - {ra_deg: 2.333218, dec_deg: -56.432992, label: P200917}
+    - {ra_deg: 52.611715, dec_deg: -40.120914, label: P200918}
+    - {ra_deg: 45.823223, dec_deg: -34.180136, label: P200919}
+    - {ra_deg: 63.828819, dec_deg: -32.424559, label: P200920}
+    - {ra_deg: 19.098686, dec_deg: -45.858868, label: P200921}
+    - {ra_deg: 354.821704, dec_deg: -52.528842, label: P200922}
+    - {ra_deg: 49.589455, dec_deg: -38.018839, label: P200923}
+    - {ra_deg: 342.928736, dec_deg: -52.814498, label: P200924}
+    - {ra_deg: 25.170026, dec_deg: -44.434410, label: P200926}
+    - {ra_deg: 5.391280, dec_deg: -57.885649, label: P200928}
+    - {ra_deg: 23.648312, dec_deg: -49.667564, label: P200929}
+    - {ra_deg: 51.243252, dec_deg: -30.204722, label: P200930}
+    - {ra_deg: 11.711549, dec_deg: -44.291341, label: P200931}
+    - {ra_deg: 84.156254, dec_deg: -36.011078, label: P200934}
+    - {ra_deg: 17.242805, dec_deg: -50.681161, label: P200936}
+    - {ra_deg: 79.609612, dec_deg: -36.655103, label: P200937}
+    - {ra_deg: 21.654784, dec_deg: -53.234788, label: P200939}
+    - {ra_deg: 79.343487, dec_deg: -32.979297, label: P200940}
+    - {ra_deg: 87.587640, dec_deg: -32.009406, label: P200941}
+    - {ra_deg: 26.142523, dec_deg: -41.951862, label: P200944}
+    - {ra_deg: 55.690354, dec_deg: -39.051319, label: P200947}
+    - {ra_deg: 41.653990, dec_deg: -34.076527, label: P200948}
+    - {ra_deg: 10.440057, dec_deg: -61.224900, label: P200951}
+    - {ra_deg: 19.502136, dec_deg: -51.424275, label: P200952}
+    - {ra_deg: 73.642452, dec_deg: -34.003079, label: P200953}
+    - {ra_deg: 81.277755, dec_deg: -27.176922, label: P200954}
+    - {ra_deg: 69.772530, dec_deg: -37.160629, label: P200956}
+    - {ra_deg: 36.631089, dec_deg: -45.502781, label: P200957}
+    - {ra_deg: 62.664781, dec_deg: -27.606573, label: P200959}
+    - {ra_deg: 18.064912, dec_deg: -45.650817, label: P200964}
+    - {ra_deg: 20.928623, dec_deg: -44.979594, label: P200966}
+    - {ra_deg: 29.951327, dec_deg: -44.865402, label: P200967}
+    - {ra_deg: 61.217594, dec_deg: -40.389846, label: P200969}
+    - {ra_deg: 74.164393, dec_deg: -30.156938, label: P200970}
+    - {ra_deg: 349.683948, dec_deg: -55.366096, label: P200974}
+    - {ra_deg: 54.571934, dec_deg: -25.815900, label: P200975}
+    - {ra_deg: 74.306990, dec_deg: -35.062127, label: P200976}
+    - {ra_deg: 13.408369, dec_deg: -55.709462, label: P200978}
+    - {ra_deg: 88.784272, dec_deg: -31.954472, label: P200979}
+    - {ra_deg: 19.137559, dec_deg: -48.730503, label: P200985}
+    - {ra_deg: 81.063567, dec_deg: -31.789002, label: P200986}
+    - {ra_deg: 14.898961, dec_deg: -49.230292, label: P200987}
+    - {ra_deg: 75.783882, dec_deg: -36.912237, label: P200988}
+    - {ra_deg: 44.294567, dec_deg: -38.147937, label: P200989}
+    - {ra_deg: 84.127880, dec_deg: -25.643909, label: P200991}
+    - {ra_deg: 341.034194, dec_deg: -54.179901, label: P200993}
+    - {ra_deg: 57.553243, dec_deg: -24.206955, label: P200995}
+    - {ra_deg: 49.181939, dec_deg: -29.822745, label: P200997}
+    - {ra_deg: 19.491030, dec_deg: -45.099550, label: P200998}
+    - {ra_deg: 27.067263, dec_deg: -44.127400, label: P201000}
+    - {ra_deg: 25.459102, dec_deg: -47.112946, label: P201001}
+    - {ra_deg: 344.597841, dec_deg: -54.958010, label: P201002}
+    - {ra_deg: 10.029229, dec_deg: -47.163240, label: P201004}
+    - {ra_deg: 63.074278, dec_deg: -30.334282, label: P201006}
+    - {ra_deg: 13.713715, dec_deg: -44.138413, label: P201007}
+    - {ra_deg: 68.540109, dec_deg: -28.011372, label: P201009}
+    - {ra_deg: 19.859393, dec_deg: -58.306101, label: P201010}
+    - {ra_deg: 43.494474, dec_deg: -37.054633, label: P201011}
+    - {ra_deg: 50.462989, dec_deg: -28.531852, label: P201012}
+    - {ra_deg: 11.706907, dec_deg: -55.594330, label: P201013}
+    - {ra_deg: 73.499148, dec_deg: -31.914811, label: P201014}
+    - {ra_deg: 333.723191, dec_deg: -56.246041, label: P201015}
+    - {ra_deg: 50.343509, dec_deg: -24.999325, label: P201018}
+    - {ra_deg: 67.461918, dec_deg: -36.725654, label: P201020}
+    - {ra_deg: 90.435287, dec_deg: -32.895642, label: P201022}
+    - {ra_deg: 51.322948, dec_deg: -25.597948, label: P201024}
+    - {ra_deg: 36.331879, dec_deg: -33.062408, label: P201027}
+    - {ra_deg: 50.718482, dec_deg: -41.197203, label: P201028}
+    - {ra_deg: 63.435880, dec_deg: -39.258918, label: P201029}
+    - {ra_deg: 75.950550, dec_deg: -31.077442, label: P201030}
+    - {ra_deg: 54.771025, dec_deg: -24.798879, label: P201033}
+    - {ra_deg: 61.670452, dec_deg: -36.082938, label: P201034}
+    - {ra_deg: 353.207781, dec_deg: -60.501020, label: P201035}
+    - {ra_deg: 344.990419, dec_deg: -52.550471, label: P201036}
+    - {ra_deg: 53.421324, dec_deg: -30.197311, label: P201037}
+    - {ra_deg: 85.177896, dec_deg: -33.980273, label: P201038}
+    - {ra_deg: 18.900091, dec_deg: -43.331910, label: P201039}
+    - {ra_deg: 42.861005, dec_deg: -30.830455, label: P201040}
+    - {ra_deg: 14.724567, dec_deg: -54.661115, label: P201042}
+    - {ra_deg: 44.466191, dec_deg: -36.028794, label: P201044}
+    - {ra_deg: 67.551273, dec_deg: -39.011577, label: P201047}
+    - {ra_deg: 35.154277, dec_deg: -51.837452, label: P201049}
+    - {ra_deg: 83.254219, dec_deg: -35.033748, label: P201050}
+    - {ra_deg: 14.509602, dec_deg: -41.164113, label: P201052}
+    - {ra_deg: 14.672794, dec_deg: -56.702201, label: P201053}
+    - {ra_deg: 5.240027, dec_deg: -44.064721, label: P201054}
+    - {ra_deg: 43.622391, dec_deg: -35.040843, label: P201055}
+    - {ra_deg: 88.839785, dec_deg: -26.896691, label: P201056}
+    - {ra_deg: 47.554369, dec_deg: -27.518100, label: P201059}
+    - {ra_deg: 79.168693, dec_deg: -27.813244, label: P201061}
+    - {ra_deg: 90.911536, dec_deg: -34.980242, label: P201062}
+    - {ra_deg: 60.816329, dec_deg: -33.338810, label: P201063}
+    - {ra_deg: 39.632635, dec_deg: -39.275853, label: P201065}
+    - {ra_deg: 332.371134, dec_deg: -61.865788, label: P201066}
+    - {ra_deg: 32.282365, dec_deg: -35.096589, label: P201068}
+    - {ra_deg: 81.055114, dec_deg: -29.303155, label: P201069}
+    - {ra_deg: 83.050840, dec_deg: -30.919771, label: P201070}
+    - {ra_deg: 23.632725, dec_deg: -45.703152, label: P201071}
+    - {ra_deg: 47.407478, dec_deg: -30.696594, label: P201072}
+    - {ra_deg: 354.091321, dec_deg: -48.411334, label: P201073}
+    - {ra_deg: 34.308362, dec_deg: -37.251090, label: P201076}
+    - {ra_deg: 1.817706, dec_deg: -58.485292, label: P201077}
+    - {ra_deg: 11.391226, dec_deg: -52.965921, label: P201079}
+    - {ra_deg: 31.783929, dec_deg: -48.568897, label: P201080}
+    - {ra_deg: 353.292771, dec_deg: -62.499187, label: P201081}
+    - {ra_deg: 92.016325, dec_deg: -36.121822, label: P201082}
+    - {ra_deg: 10.689143, dec_deg: -56.742641, label: P201083}
+    - {ra_deg: 65.451036, dec_deg: -20.244126, label: P201084}
+    - {ra_deg: 87.834584, dec_deg: -34.081761, label: P201085}
+    - {ra_deg: 329.774497, dec_deg: -61.575884, label: P201088}
+    - {ra_deg: 13.988483, dec_deg: -43.399949, label: P201090}
+    - {ra_deg: 57.877898, dec_deg: -26.831401, label: P201093}
+    - {ra_deg: 352.054181, dec_deg: -48.049867, label: P201095}
+    - {ra_deg: 44.008139, dec_deg: -26.883266, label: P201098}
+    - {ra_deg: 14.646257, dec_deg: -45.185818, label: P201099}
+    - {ra_deg: 61.994789, dec_deg: -35.401398, label: P201100}
+    - {ra_deg: 4.228757, dec_deg: -45.922463, label: P201101}
+    - {ra_deg: 40.051003, dec_deg: -28.647777, label: P201103}
+    - {ra_deg: 43.644968, dec_deg: -33.045376, label: P201105}
+    - {ra_deg: 84.807572, dec_deg: -24.884394, label: P201106}
+    - {ra_deg: 72.560692, dec_deg: -21.073965, label: P201107}
+    - {ra_deg: 37.941919, dec_deg: -32.348264, label: P201108}
+    - {ra_deg: 354.540553, dec_deg: -59.426979, label: P201109}
+    - {ra_deg: 52.939966, dec_deg: -26.669516, label: P201111}
+    - {ra_deg: 44.374294, dec_deg: -27.582482, label: P201112}
+    - {ra_deg: 17.525877, dec_deg: -42.027962, label: P201113}
+    - {ra_deg: 79.080266, dec_deg: -20.201215, label: P201115}
+    - {ra_deg: 37.154659, dec_deg: -38.131350, label: P201117}
+    - {ra_deg: 4.642011, dec_deg: -48.574058, label: P201121}
+    - {ra_deg: 84.284511, dec_deg: -21.272741, label: P201122}
+    - {ra_deg: 359.382021, dec_deg: -63.809785, label: P201123}
+    - {ra_deg: 348.366337, dec_deg: -59.991618, label: P201124}
+    - {ra_deg: 12.015050, dec_deg: -40.203626, label: P201125}
+    - {ra_deg: 339.506898, dec_deg: -59.338287, label: P201127}
+    - {ra_deg: 324.335945, dec_deg: -64.136136, label: P201128}
+    - {ra_deg: 27.681802, dec_deg: -50.402339, label: P201131}
+    - {ra_deg: 62.337876, dec_deg: -34.271251, label: P201132}
+    - {ra_deg: 64.861267, dec_deg: -24.278968, label: P201133}
+    - {ra_deg: 21.988852, dec_deg: -38.651100, label: P201134}
+    - {ra_deg: 34.094445, dec_deg: -49.590945, label: P201135}
+    - {ra_deg: 44.958320, dec_deg: -29.276361, label: P201136}
+    - {ra_deg: 53.567911, dec_deg: -38.035190, label: P201137}
+    - {ra_deg: 11.677171, dec_deg: -57.724271, label: P201139}
+    - {ra_deg: 72.433931, dec_deg: -24.895880, label: P201143}
+    - {ra_deg: 21.764678, dec_deg: -39.978893, label: P201147}
+    - {ra_deg: 73.594499, dec_deg: -36.069641, label: P201150}
+    - {ra_deg: 338.961093, dec_deg: -61.463944, label: P201151}
+    - {ra_deg: 341.077075, dec_deg: -63.574827, label: P201152}
+    - {ra_deg: 73.898402, dec_deg: -37.834974, label: P201153}
+    - {ra_deg: 347.438552, dec_deg: -50.113242, label: P201154}
+    - {ra_deg: 83.491854, dec_deg: -28.091093, label: P201155}
+    - {ra_deg: 68.465375, dec_deg: -22.267385, label: P201156}
+    - {ra_deg: 81.290647, dec_deg: -22.366738, label: P201157}
+    - {ra_deg: 83.980463, dec_deg: -34.095451, label: P201158}
+    - {ra_deg: 332.789113, dec_deg: -58.687393, label: P201160}
+    - {ra_deg: 64.202588, dec_deg: -30.499528, label: P201161}
+    - {ra_deg: 358.398509, dec_deg: -47.972825, label: P201162}
+    - {ra_deg: 71.444380, dec_deg: -37.035358, label: P201163}
+    - {ra_deg: 15.552938, dec_deg: -39.225773, label: P201165}
+    - {ra_deg: 27.635320, dec_deg: -34.306221, label: P201168}
+    - {ra_deg: 72.329800, dec_deg: -18.801896, label: P201171}
+    - {ra_deg: 68.271399, dec_deg: -28.425665, label: P201172}
+    - {ra_deg: 74.191896, dec_deg: -29.632481, label: P201173}
+    - {ra_deg: 65.722857, dec_deg: -33.541298, label: P201175}
+    - {ra_deg: 23.312633, dec_deg: -36.821774, label: P201176}
+    - {ra_deg: 30.132557, dec_deg: -36.257062, label: P201177}
+    - {ra_deg: 82.973921, dec_deg: -23.062143, label: P201178}
+    - {ra_deg: 355.095271, dec_deg: -51.165224, label: P201182}
+    - {ra_deg: 47.457081, dec_deg: -24.631457, label: P201183}
+    - {ra_deg: 75.632184, dec_deg: -22.842368, label: P201184}
+    - {ra_deg: 69.522662, dec_deg: -18.571607, label: P201186}
+    - {ra_deg: 23.284768, dec_deg: -36.303116, label: P201187}
+    - {ra_deg: 73.993583, dec_deg: -25.598205, label: P201188}
+    - {ra_deg: 65.567209, dec_deg: -25.232540, label: P201189}
+    - {ra_deg: 328.173754, dec_deg: -57.124428, label: P201191}
+    - {ra_deg: 31.505592, dec_deg: -35.083399, label: P201194}
+    - {ra_deg: 23.596011, dec_deg: -56.590551, label: P201196}
+    - {ra_deg: 352.352084, dec_deg: -58.285829, label: P201197}
+    - {ra_deg: 62.688772, dec_deg: -29.628561, label: P201201}
+    - {ra_deg: 12.697624, dec_deg: -38.858548, label: P201203}
+    - {ra_deg: 73.855093, dec_deg: -23.219387, label: P201204}
+    - {ra_deg: 10.659375, dec_deg: -63.390322, label: P201205}
+    - {ra_deg: 22.949129, dec_deg: -41.126530, label: P201211}
+    - {ra_deg: 25.645294, dec_deg: -46.610957, label: P201213}
+    - {ra_deg: 49.287577, dec_deg: -26.473211, label: P201214}
+    - {ra_deg: 338.482331, dec_deg: -54.897961, label: P201216}
+    - {ra_deg: 87.071419, dec_deg: -34.987492, label: P201220}
+    - {ra_deg: 26.311118, dec_deg: -35.606735, label: P201225}
+    - {ra_deg: 69.971412, dec_deg: -23.594655, label: P201227}
+    - {ra_deg: 36.697915, dec_deg: -36.008820, label: P201228}
+    - {ra_deg: 77.640962, dec_deg: -21.118094, label: P201229}
+    - {ra_deg: 86.553213, dec_deg: -21.846801, label: P201230}
+    - {ra_deg: 37.942343, dec_deg: -33.646467, label: P201231}
+    - {ra_deg: 313.313741, dec_deg: -60.689579, label: P201235}
+    - {ra_deg: 82.366564, dec_deg: -26.841378, label: P201236}
+    - {ra_deg: 26.905581, dec_deg: -33.399298, label: P201239}
+    - {ra_deg: 8.216692, dec_deg: -40.956108, label: P201240}
+    - {ra_deg: 74.303178, dec_deg: -20.832611, label: P201243}
+    - {ra_deg: 79.834191, dec_deg: -34.718938, label: P201245}
+    - {ra_deg: 92.307669, dec_deg: -33.965768, label: P201246}
+    - {ra_deg: 320.450381, dec_deg: -62.887655, label: P201248}
+    - {ra_deg: 30.309595, dec_deg: -40.711999, label: P201249}
+    - {ra_deg: 342.123967, dec_deg: -52.051618, label: P201251}
+    - {ra_deg: 63.584966, dec_deg: -26.285285, label: P201254}
+    - {ra_deg: 57.755891, dec_deg: -26.296668, label: P201257}
+    - {ra_deg: 90.060692, dec_deg: -35.112102, label: P201258}
+    - {ra_deg: 17.728703, dec_deg: -39.397113, label: P201267}
+    - {ra_deg: 57.836693, dec_deg: -24.665923, label: P201268}
+    - {ra_deg: 323.259253, dec_deg: -57.930032, label: P201269}
+    - {ra_deg: 80.976342, dec_deg: -18.673371, label: P201270}
+    - {ra_deg: 80.907216, dec_deg: -23.788267, label: P201272}
+    - {ra_deg: 341.680803, dec_deg: -55.830304, label: P201274}
+    - {ra_deg: 60.973295, dec_deg: -31.194606, label: P201278}
+    - {ra_deg: 329.166074, dec_deg: -62.774170, label: P201279}
+    - {ra_deg: 34.576424, dec_deg: -32.412677, label: P201280}
+    - {ra_deg: 56.390605, dec_deg: -27.538145, label: P201281}
+    - {ra_deg: 21.203611, dec_deg: -35.726384, label: P201282}
+    - {ra_deg: 4.755081, dec_deg: -45.510348, label: P201284}
+    - {ra_deg: 53.638807, dec_deg: -31.087484, label: P201287}
+    - {ra_deg: 6.992802, dec_deg: -64.433409, label: P201289}
+    - {ra_deg: 350.507960, dec_deg: -50.192197, label: P201290}
+    - {ra_deg: 308.067783, dec_deg: -62.492240, label: P201291}
+    - {ra_deg: 30.668835, dec_deg: -33.114333, label: P201296}
+    - {ra_deg: 90.163528, dec_deg: -28.921067, label: P201297}
+    - {ra_deg: 34.953111, dec_deg: -34.530412, label: P201298}
+    - {ra_deg: 4.187347, dec_deg: -46.890022, label: P201300}
+    - {ra_deg: 318.634152, dec_deg: -63.786307, label: P201302}
+    - {ra_deg: 356.190871, dec_deg: -46.145169, label: P201303}
+    - {ra_deg: 271.902326, dec_deg: 29.461848, label: P201304}
+    - {ra_deg: 25.286734, dec_deg: -37.973311, label: P201306}
+    - {ra_deg: 43.196529, dec_deg: -30.420362, label: P201307}
+    - {ra_deg: 37.679853, dec_deg: -39.599584, label: P201308}
+    - {ra_deg: 1.347518, dec_deg: -48.779564, label: P201311}
+    - {ra_deg: 57.697886, dec_deg: -21.036086, label: P201312}
+    - {ra_deg: 78.577647, dec_deg: -26.380095, label: P201313}
+    - {ra_deg: 349.995471, dec_deg: -61.838890, label: P201314}
+    - {ra_deg: 348.317003, dec_deg: -51.729737, label: P201315}
+    - {ra_deg: 92.187975, dec_deg: -31.725935, label: P201317}
+    - {ra_deg: 328.958306, dec_deg: -62.296106, label: P201318}
+    - {ra_deg: 351.353258, dec_deg: -56.771308, label: P201322}
+    - {ra_deg: 67.770958, dec_deg: -28.368504, label: P201323}
+    - {ra_deg: 15.887984, dec_deg: -41.104694, label: P201326}
+    - {ra_deg: 322.139080, dec_deg: -57.947177, label: P201328}
+    - {ra_deg: 56.321808, dec_deg: -21.611188, label: P201329}
+    - {ra_deg: 40.287370, dec_deg: -30.739002, label: P201330}
+    - {ra_deg: 62.208493, dec_deg: -31.515499, label: P201332}
+    - {ra_deg: 2.813014, dec_deg: -44.796933, label: P201333}
+    - {ra_deg: 57.206553, dec_deg: -33.781855, label: P201334}
+    - {ra_deg: 319.202320, dec_deg: -58.824376, label: P201335}
+    - {ra_deg: 310.856871, dec_deg: -61.853748, label: P201336}
+    - {ra_deg: 22.081120, dec_deg: -37.891326, label: P201337}
+    - {ra_deg: 347.464272, dec_deg: -53.884749, label: P201338}
+    - {ra_deg: 80.611344, dec_deg: -21.003073, label: P201339}
+    - {ra_deg: 20.163073, dec_deg: -42.776475, label: P201341}
+    - {ra_deg: 345.697682, dec_deg: -65.187147, label: P201343}
+    - {ra_deg: 56.985245, dec_deg: -31.365999, label: P201344}
+    - {ra_deg: 24.247094, dec_deg: -38.291493, label: P201346}
+    - {ra_deg: 27.151561, dec_deg: -41.613767, label: P201347}
+    - {ra_deg: 17.382396, dec_deg: -37.606071, label: P201350}
+    - {ra_deg: 352.508436, dec_deg: -60.910055, label: P201351}
+    - {ra_deg: 214.095167, dec_deg: 52.461930, label: P201354}
+    - {ra_deg: 288.941566, dec_deg: -64.206794, label: P201355}
+    - {ra_deg: 6.214208, dec_deg: -55.060905, label: P201357}
+    - {ra_deg: 92.755415, dec_deg: -33.662969, label: P201358}
+    - {ra_deg: 90.840155, dec_deg: -29.253243, label: P201359}
+    - {ra_deg: 24.911810, dec_deg: -33.339538, label: P201360}
+    - {ra_deg: 19.864554, dec_deg: -36.011102, label: P201361}
+    - {ra_deg: 89.921003, dec_deg: -24.965867, label: P201362}
+    - {ra_deg: 35.294697, dec_deg: -38.787280, label: P201363}
+    - {ra_deg: 72.045783, dec_deg: -18.068284, label: P201365}
+    - {ra_deg: 23.431905, dec_deg: -34.254280, label: P201366}
+    - {ra_deg: 54.389064, dec_deg: -24.403273, label: P201367}
+    - {ra_deg: 50.139558, dec_deg: -23.646568, label: P201368}
+    - {ra_deg: 274.581792, dec_deg: 30.643826, label: P201369}
+    - {ra_deg: 311.270450, dec_deg: -64.011389, label: P201370}
+    - {ra_deg: 344.545592, dec_deg: -50.960728, label: P201371}
+    - {ra_deg: 330.789585, dec_deg: -56.086540, label: P201372}
+    - {ra_deg: 45.205845, dec_deg: -25.149305, label: P201373}
+    - {ra_deg: 332.316721, dec_deg: -71.666775, label: P201374}
+    - {ra_deg: 268.205533, dec_deg: 18.691159, label: P201375}
+    - {ra_deg: 61.730248, dec_deg: -20.438823, label: P201376}
+    - {ra_deg: 212.623178, dec_deg: 53.046540, label: P201377}
+    - {ra_deg: 90.504675, dec_deg: -25.412084, label: P201378}
+    - {ra_deg: 60.478772, dec_deg: -20.411689, label: P201379}
+    - {ra_deg: 260.979448, dec_deg: 23.696205, label: P201380}
+    - {ra_deg: 324.157901, dec_deg: -57.120716, label: P201381}
+    - {ra_deg: 337.447191, dec_deg: -53.409882, label: P201382}
+    - {ra_deg: 268.455477, dec_deg: 27.675364, label: P201384}
+    - {ra_deg: 303.942002, dec_deg: -65.724738, label: P201385}
+    - {ra_deg: 265.684491, dec_deg: 28.052945, label: P201386}
+    - {ra_deg: 261.666151, dec_deg: 20.403882, label: P201387}
+    - {ra_deg: 236.785695, dec_deg: 22.487055, label: P201388}
+    - {ra_deg: 309.344607, dec_deg: -60.215727, label: P201389}
+    - {ra_deg: 357.456164, dec_deg: -49.553113, label: P201390}
+    - {ra_deg: 272.974241, dec_deg: 32.589080, label: P201392}
+    - {ra_deg: 66.834186, dec_deg: -19.084454, label: P201393}
+    - {ra_deg: 251.974330, dec_deg: 23.891699, label: P201394}
+    - {ra_deg: 267.522364, dec_deg: 22.221592, label: P201397}
+    - {ra_deg: 267.857291, dec_deg: 24.448971, label: P201398}
+    - {ra_deg: 268.348973, dec_deg: 25.999053, label: P201399}
+    - {ra_deg: 264.644317, dec_deg: 29.435311, label: P201400}
+    - {ra_deg: 90.067997, dec_deg: -23.934452, label: P201401}
+    - {ra_deg: 59.445075, dec_deg: -20.918073, label: P201403}
+    - {ra_deg: 84.599595, dec_deg: -17.711270, label: P201404}
+    - {ra_deg: 268.870263, dec_deg: 29.246970, label: P201405}
+    - {ra_deg: 244.425463, dec_deg: 20.596636, label: P201406}
+    - {ra_deg: 267.459827, dec_deg: 24.893680, label: P201407}
+    - {ra_deg: 217.972810, dec_deg: 30.235116, label: P201408}
+    - {ra_deg: 267.578050, dec_deg: 20.319538, label: P201409}
+    - {ra_deg: 272.993271, dec_deg: 30.693065, label: P201412}
+    - {ra_deg: 323.478039, dec_deg: -57.452495, label: P201413}
+    - {ra_deg: 242.452809, dec_deg: 33.498655, label: P201414}
+    - {ra_deg: 310.246184, dec_deg: -60.134252, label: P201415}
+    - {ra_deg: 266.293886, dec_deg: 18.689918, label: P201416}
+    - {ra_deg: 219.083604, dec_deg: 27.329772, label: P201417}
+    - {ra_deg: 3.303666, dec_deg: -43.184501, label: P201418}
+    - {ra_deg: 268.667879, dec_deg: 18.960683, label: P201419}
+    - {ra_deg: 256.314328, dec_deg: 26.596754, label: P201420}
+    - {ra_deg: 233.460211, dec_deg: 24.276464, label: P201421}
+    - {ra_deg: 344.240747, dec_deg: -65.267460, label: P201422}
+    - {ra_deg: 265.264157, dec_deg: 24.016373, label: P201423}
+    - {ra_deg: 260.112001, dec_deg: 17.827330, label: P201424}
+    - {ra_deg: 256.779498, dec_deg: 30.361651, label: P201425}
+    - {ra_deg: 228.015974, dec_deg: 29.538385, label: P201426}
+    - {ra_deg: 222.532057, dec_deg: 31.088107, label: P201427}
+    - {ra_deg: 223.913679, dec_deg: 31.568811, label: P201428}
+    - {ra_deg: 236.291100, dec_deg: 31.134990, label: P201429}
+    - {ra_deg: 230.510957, dec_deg: 27.651079, label: P201430}
+    - {ra_deg: 239.443441, dec_deg: 21.382994, label: P201431}
+    - {ra_deg: 291.639987, dec_deg: -70.694470, label: P201432}
+    - {ra_deg: 246.720037, dec_deg: 19.651680, label: P201433}
+    - {ra_deg: 262.594559, dec_deg: 28.391138, label: P201434}
+    - {ra_deg: 216.726125, dec_deg: 31.516081, label: P201435}
+    - {ra_deg: 274.451508, dec_deg: 32.155380, label: P201436}
+    - {ra_deg: 236.087462, dec_deg: 30.268421, label: P201437}
+    - {ra_deg: 273.680769, dec_deg: 30.624872, label: P201440}
+    - {ra_deg: 223.225164, dec_deg: 29.505519, label: P201441}
+    - {ra_deg: 258.742614, dec_deg: 19.153829, label: P201442}
+    - {ra_deg: 295.455937, dec_deg: -75.345010, label: P201443}
+    - {ra_deg: 248.736414, dec_deg: 19.115201, label: P201444}
+    - {ra_deg: 337.767664, dec_deg: -71.367966, label: P201445}
+    - {ra_deg: 213.261205, dec_deg: 32.982156, label: P201446}
+    - {ra_deg: 269.651495, dec_deg: 31.672463, label: P201447}
+    - {ra_deg: 251.628650, dec_deg: 22.220053, label: P201448}
+    - {ra_deg: 227.629182, dec_deg: 28.248856, label: P201449}
+    - {ra_deg: 234.202455, dec_deg: 24.332698, label: P201450}
+    - {ra_deg: 251.393855, dec_deg: 21.169271, label: P201451}
+    - {ra_deg: 222.024350, dec_deg: 31.685190, label: P201452}
+    - {ra_deg: 260.421308, dec_deg: 26.474845, label: P201453}
+    - {ra_deg: 358.004728, dec_deg: -69.124744, label: P201454}
+    - {ra_deg: 284.028919, dec_deg: -79.374266, label: P201455}
+    - {ra_deg: 261.396224, dec_deg: 16.988964, label: P201456}
+    - {ra_deg: 350.353500, dec_deg: -66.620759, label: P201457}
+    - {ra_deg: 269.155336, dec_deg: 23.948421, label: P201458}
+    - {ra_deg: 230.866584, dec_deg: 26.117315, label: P201459}
+    - {ra_deg: 272.499316, dec_deg: 28.139087, label: P201460}
+    - {ra_deg: 3.862465, dec_deg: -65.677509, label: P201461}
+    - {ra_deg: 271.775262, dec_deg: 27.968252, label: P201462}
+    - {ra_deg: 343.717623, dec_deg: -51.024494, label: P201463}
+    - {ra_deg: 228.789610, dec_deg: 29.540752, label: P201464}
+    - {ra_deg: 248.676251, dec_deg: 25.574501, label: P201465}
+    - {ra_deg: 209.889082, dec_deg: 32.416031, label: P201466}
+    - {ra_deg: 211.728330, dec_deg: 32.436168, label: P201467}
+    - {ra_deg: 82.390470, dec_deg: -18.376340, label: P201469}
+    - {ra_deg: 267.817590, dec_deg: 26.968939, label: P201470}
+    - {ra_deg: 247.344733, dec_deg: 22.592590, label: P201471}
+    - {ra_deg: 267.382711, dec_deg: -70.822746, label: P201472}
+    - {ra_deg: 221.897124, dec_deg: 27.542285, label: P201473}
+    - {ra_deg: 270.490655, dec_deg: 30.348576, label: P201474}
+    - {ra_deg: 280.719982, dec_deg: -76.649437, label: P201475}
+    - {ra_deg: 233.055959, dec_deg: 25.722325, label: P201476}
+    - {ra_deg: 346.184860, dec_deg: -74.998820, label: P201477}
+    - {ra_deg: 326.912149, dec_deg: -69.700724, label: P201478}
+    - {ra_deg: 243.359541, dec_deg: 20.132666, label: P201479}
+    - {ra_deg: 329.820075, dec_deg: -74.791092, label: P201480}
+    - {ra_deg: 210.802228, dec_deg: 31.984105, label: P201483}
+    - {ra_deg: 259.559690, dec_deg: 22.048209, label: P201484}
+    - {ra_deg: 240.897107, dec_deg: 22.465497, label: P201485}
+    - {ra_deg: 272.863719, dec_deg: 29.841847, label: P201487}
+    - {ra_deg: 245.348704, dec_deg: 30.529275, label: P201488}
+    - {ra_deg: 233.965024, dec_deg: 25.966661, label: P201489}
+    - {ra_deg: 208.358059, dec_deg: 31.925000, label: P201490}
+    - {ra_deg: 266.494074, dec_deg: 23.586633, label: P201491}
+    - {ra_deg: 234.663617, dec_deg: 25.204069, label: P201492}
+    - {ra_deg: 279.242669, dec_deg: -73.932344, label: P201493}
+    - {ra_deg: 323.691457, dec_deg: -72.752052, label: P201494}
+    - {ra_deg: 239.578486, dec_deg: 21.785457, label: P201495}
+    - {ra_deg: 248.532461, dec_deg: 33.311501, label: P201496}
+    - {ra_deg: 238.129509, dec_deg: 25.059916, label: P201497}
+    - {ra_deg: 233.159835, dec_deg: 27.557917, label: P201498}
+    - {ra_deg: 265.148087, dec_deg: 19.270335, label: P201499}
+    - {ra_deg: 330.020653, dec_deg: -66.501955, label: P201500}
+    - {ra_deg: 263.684519, dec_deg: 21.770782, label: P201501}
+    - {ra_deg: 90.137080, dec_deg: -23.256358, label: P201502}
+    - {ra_deg: 250.653634, dec_deg: 21.184166, label: P201503}
+    - {ra_deg: 340.692207, dec_deg: -68.663672, label: P201504}
+    - {ra_deg: 259.728790, dec_deg: 17.396562, label: P201505}
+    - {ra_deg: 263.418729, dec_deg: 23.078172, label: P201507}
+    - {ra_deg: 269.448748, dec_deg: 28.934349, label: P201508}
+    - {ra_deg: 312.680362, dec_deg: -71.072022, label: P201509}
+    - {ra_deg: 267.897434, dec_deg: 25.162491, label: P201512}
+    - {ra_deg: 220.194453, dec_deg: 31.866869, label: P201513}
+    - {ra_deg: 238.541376, dec_deg: 30.657095, label: P201514}
+    - {ra_deg: 262.202152, dec_deg: 30.358305, label: P201515}
+    - {ra_deg: 264.458183, dec_deg: 30.828609, label: P201517}
+    - {ra_deg: 271.178947, dec_deg: 30.108929, label: P201518}
+    - {ra_deg: 259.131498, dec_deg: 19.449987, label: P201520}
+    - {ra_deg: 231.177843, dec_deg: 27.784463, label: P201521}
+    - {ra_deg: 254.062651, dec_deg: 19.705606, label: P201522}
+    - {ra_deg: 262.219568, dec_deg: 20.550511, label: P201523}
+    - {ra_deg: 90.735168, dec_deg: -27.659794, label: P201524}
+    - {ra_deg: 274.795525, dec_deg: 31.469144, label: P201525}
+    - {ra_deg: 215.420617, dec_deg: 30.374178, label: P201526}
+    - {ra_deg: 270.282215, dec_deg: 22.094408, label: P201527}
+    - {ra_deg: 255.702230, dec_deg: 23.891580, label: P201528}
+    - {ra_deg: 1.667747, dec_deg: -66.838501, label: P201530}
+    - {ra_deg: 262.692800, dec_deg: 20.541387, label: P201531}
+    - {ra_deg: 212.717560, dec_deg: 31.684680, label: P201532}
+    - {ra_deg: 328.946454, dec_deg: -64.892210, label: P201533}
+    - {ra_deg: 285.929739, dec_deg: -71.740867, label: P201534}
+    - {ra_deg: 217.532436, dec_deg: 32.011551, label: P201535}
+    - {ra_deg: 286.281781, dec_deg: -63.361273, label: P201536}
+    - {ra_deg: 232.746859, dec_deg: 29.029084, label: P201537}
+    - {ra_deg: 259.573591, dec_deg: 19.500302, label: P201538}
+    - {ra_deg: 212.493870, dec_deg: 31.093475, label: P201539}
+    - {ra_deg: 223.294372, dec_deg: 28.812127, label: P201540}
+    - {ra_deg: 236.890686, dec_deg: 23.913943, label: P201541}
+    - {ra_deg: 55.674732, dec_deg: -21.601199, label: P201542}
+    - {ra_deg: 334.446228, dec_deg: -70.169880, label: P201543}
+    - {ra_deg: 236.355356, dec_deg: 32.666697, label: P201544}
+    - {ra_deg: 262.614233, dec_deg: 24.645922, label: P201545}
+    - {ra_deg: 217.757055, dec_deg: 33.049323, label: P201546}
+    - {ra_deg: 214.718098, dec_deg: 30.276803, label: P201547}
+    - {ra_deg: 262.660333, dec_deg: 19.362701, label: P201548}
+    - {ra_deg: 253.940561, dec_deg: 25.015135, label: P201549}
+    - {ra_deg: 267.650706, dec_deg: 18.530156, label: P201550}
+    - {ra_deg: 341.479551, dec_deg: -70.721871, label: P201551}
+    - {ra_deg: 267.676575, dec_deg: 29.687938, label: P201552}
+    - {ra_deg: 263.270514, dec_deg: 22.510792, label: P201554}
+    - {ra_deg: 270.746126, dec_deg: 31.583496, label: P201555}
+    - {ra_deg: 233.779977, dec_deg: 33.100643, label: P201558}
+    - {ra_deg: 245.139981, dec_deg: 20.042801, label: P201559}
+    - {ra_deg: 262.698040, dec_deg: 25.599708, label: P201562}
+    - {ra_deg: 291.160408, dec_deg: -75.726342, label: P201563}
+    - {ra_deg: 222.056097, dec_deg: 33.217068, label: P201564}
+    - {ra_deg: 257.149345, dec_deg: 18.350287, label: P201565}
+    - {ra_deg: 248.395682, dec_deg: 27.849516, label: P201566}
+    - {ra_deg: 257.059702, dec_deg: -81.703762, label: P201567}
+    - {ra_deg: 235.460648, dec_deg: 21.792457, label: P201568}
+    - {ra_deg: 250.414047, dec_deg: -80.303926, label: P201569}
+    - {ra_deg: 220.089545, dec_deg: 28.324435, label: P201570}
+    - {ra_deg: 359.214497, dec_deg: -66.722062, label: P201571}
+    - {ra_deg: 258.184692, dec_deg: 20.340167, label: P201573}
+    - {ra_deg: 249.388254, dec_deg: 22.464854, label: P201574}
+    - {ra_deg: 217.586453, dec_deg: 28.800562, label: P201575}
+    - {ra_deg: 261.784761, dec_deg: 31.287701, label: P201576}
+    - {ra_deg: 240.910592, dec_deg: 21.659481, label: P201577}
+    - {ra_deg: 239.691496, dec_deg: 30.901483, label: P201578}
+    - {ra_deg: 264.275490, dec_deg: 28.491033, label: P201579}
+    - {ra_deg: 229.481245, dec_deg: 28.322167, label: P201581}
+    - {ra_deg: 224.108266, dec_deg: 26.965691, label: P201582}
+    - {ra_deg: 245.792145, dec_deg: 29.789652, label: P201583}
+    - {ra_deg: 251.635712, dec_deg: 19.583860, label: P201584}
+    - {ra_deg: 237.926596, dec_deg: 42.117602, label: P201585}
+    - {ra_deg: 264.931951, dec_deg: 27.894030, label: P201586}
+    - {ra_deg: 232.866143, dec_deg: 24.743688, label: P201587}
+    - {ra_deg: 307.579006, dec_deg: -60.872450, label: P201588}
+    - {ra_deg: 266.839743, dec_deg: 16.692974, label: P201589}
+    - {ra_deg: 257.715101, dec_deg: 19.809941, label: P201591}
+    - {ra_deg: 233.505324, dec_deg: 23.809977, label: P201593}
+    - {ra_deg: 332.515977, dec_deg: -65.922154, label: P201594}
+    - {ra_deg: 229.493128, dec_deg: 28.917584, label: P201596}
+    - {ra_deg: 316.503690, dec_deg: -71.341595, label: P201597}
+    - {ra_deg: 230.774341, dec_deg: 24.770065, label: P201598}
+    - {ra_deg: 241.036942, dec_deg: 20.539800, label: P201599}
+    - {ra_deg: 210.756340, dec_deg: 30.742089, label: P201600}
+    - {ra_deg: 342.059828, dec_deg: -66.534348, label: P201601}
+    - {ra_deg: 254.242389, dec_deg: 25.496302, label: P201602}
+    - {ra_deg: 220.502669, dec_deg: 27.856674, label: P201604}
+    - {ra_deg: 303.757368, dec_deg: -61.544610, label: P201605}
+    - {ra_deg: 224.156707, dec_deg: 30.181730, label: P201606}
+    - {ra_deg: 265.851383, dec_deg: 19.363935, label: P201607}
+    - {ra_deg: 246.457930, dec_deg: 24.017394, label: P201608}
+    - {ra_deg: 258.819335, dec_deg: 18.623755, label: P201611}
+    - {ra_deg: 246.655762, dec_deg: 28.205219, label: P201613}
+    - {ra_deg: 329.961997, dec_deg: -55.558249, label: P201615}
+    - {ra_deg: 272.267119, dec_deg: 26.422120, label: P201616}
+    - {ra_deg: 246.033587, dec_deg: 23.408304, label: P201618}
+    - {ra_deg: 304.361526, dec_deg: -74.147252, label: P201619}
+    - {ra_deg: 269.687805, dec_deg: 30.873688, label: P201621}
+    - {ra_deg: 263.199254, dec_deg: 20.573824, label: P201623}
+    - {ra_deg: 273.637960, dec_deg: -74.778821, label: P201625}
+    - {ra_deg: 238.150905, dec_deg: 21.606283, label: P201626}
+    - {ra_deg: 234.275231, dec_deg: 31.124887, label: P201628}
+    - {ra_deg: 225.079966, dec_deg: 26.427488, label: P201629}
+    - {ra_deg: 288.480084, dec_deg: -74.311765, label: P201630}
+    - {ra_deg: 240.401717, dec_deg: 23.111087, label: P201631}
+    - {ra_deg: 252.294678, dec_deg: 18.548838, label: P201633}
+    - {ra_deg: 220.499784, dec_deg: 33.216502, label: P201634}
+    - {ra_deg: 322.747916, dec_deg: -72.244526, label: P201635}
+    - {ra_deg: 274.141247, dec_deg: -79.715437, label: P201636}
+    - {ra_deg: 224.688439, dec_deg: 31.114078, label: P201638}
+    - {ra_deg: 253.377703, dec_deg: 28.094808, label: P201639}
+    - {ra_deg: 252.378804, dec_deg: 22.593536, label: P201640}
+    - {ra_deg: 263.578707, dec_deg: 16.815273, label: P201644}
+    - {ra_deg: 247.902150, dec_deg: 28.421291, label: P201645}
+    - {ra_deg: 233.269442, dec_deg: 27.994161, label: P201646}
+    - {ra_deg: 248.542322, dec_deg: 23.345741, label: P201649}
+    - {ra_deg: 303.255530, dec_deg: -76.384197, label: P201650}
+    - {ra_deg: 305.936336, dec_deg: -68.418519, label: P201651}
+    - {ra_deg: 237.138759, dec_deg: 23.120176, label: P201652}
+    - {ra_deg: 263.665134, dec_deg: 32.118206, label: P201653}
+    - {ra_deg: 346.791857, dec_deg: -66.712618, label: P201655}
+    - {ra_deg: 238.957593, dec_deg: 21.986530, label: P201657}
+    - {ra_deg: 246.566043, dec_deg: 27.659195, label: P201659}
+    - {ra_deg: 234.007457, dec_deg: 26.592651, label: P201661}
+    - {ra_deg: 254.934227, dec_deg: 29.221700, label: P201662}
+    - {ra_deg: 261.657716, dec_deg: 18.658398, label: P201663}
+    - {ra_deg: 253.439632, dec_deg: 18.627065, label: P201666}
+    - {ra_deg: 259.025867, dec_deg: 28.519861, label: P201667}
+    - {ra_deg: 243.504618, dec_deg: 32.015098, label: P201668}
+    - {ra_deg: 212.120614, dec_deg: 30.721981, label: P201670}
+    - {ra_deg: 253.868804, dec_deg: 21.229762, label: P201671}
+    - {ra_deg: 61.244604, dec_deg: -20.335749, label: P201673}
+    - {ra_deg: 219.446868, dec_deg: 30.249623, label: P201674}
+    - {ra_deg: 250.444348, dec_deg: 20.621362, label: P201676}
+    - {ra_deg: 321.953516, dec_deg: -74.524181, label: P201677}
+    - {ra_deg: 275.624447, dec_deg: -69.708410, label: P201678}
+    - {ra_deg: 270.496523, dec_deg: 25.671393, label: P201679}
+    - {ra_deg: 266.865269, dec_deg: 20.260600, label: P201680}
+    - {ra_deg: 291.233683, dec_deg: -72.189741, label: P201682}
+    - {ra_deg: 268.142156, dec_deg: -72.567395, label: P201683}
+    - {ra_deg: 270.032081, dec_deg: 28.694423, label: P201684}
+    - {ra_deg: 255.109869, dec_deg: 23.758567, label: P201688}
+    - {ra_deg: 259.156493, dec_deg: 22.596014, label: P201690}
+    - {ra_deg: 258.245722, dec_deg: 18.383575, label: P201691}
+    - {ra_deg: 233.754133, dec_deg: 22.712790, label: P201692}
+    - {ra_deg: 230.402530, dec_deg: 26.631542, label: P201693}
+    - {ra_deg: 231.447619, dec_deg: 28.622511, label: P201694}
+    - {ra_deg: 274.049961, dec_deg: 28.759450, label: P201697}
+    - {ra_deg: 270.014462, dec_deg: 30.035147, label: P201699}
+    - {ra_deg: 255.688867, dec_deg: 26.007977, label: P201700}
+    - {ra_deg: 261.134863, dec_deg: 21.714795, label: P201703}
+    - {ra_deg: 224.953984, dec_deg: 33.797043, label: P201706}
+    - {ra_deg: 232.296974, dec_deg: 28.802389, label: P201707}
+    - {ra_deg: 255.175940, dec_deg: 22.637485, label: P201708}
+    - {ra_deg: 239.178941, dec_deg: 32.340255, label: P201710}
+    - {ra_deg: 236.834432, dec_deg: 33.615610, label: P201712}
+    - {ra_deg: 222.689470, dec_deg: 26.703085, label: P201713}
+    - {ra_deg: 249.761680, dec_deg: 28.635305, label: P201714}
+    - {ra_deg: 246.971022, dec_deg: 21.157108, label: P201715}
+    - {ra_deg: 232.863413, dec_deg: 28.430480, label: P201720}
+    - {ra_deg: 260.238218, dec_deg: 21.753810, label: P201722}
+    - {ra_deg: 351.408981, dec_deg: -72.983280, label: P201725}
+    - {ra_deg: 257.401649, dec_deg: 25.250408, label: P201726}
+    - {ra_deg: 310.424465, dec_deg: -66.731763, label: P201729}
+    - {ra_deg: 260.237422, dec_deg: 29.017879, label: P201733}
+    - {ra_deg: 249.817832, dec_deg: 28.051566, label: P201734}
+    - {ra_deg: 244.759838, dec_deg: 21.554598, label: P201738}
+    - {ra_deg: 326.767588, dec_deg: -66.566583, label: P201739}
+    - {ra_deg: 213.648819, dec_deg: 32.373780, label: P201740}
+    - {ra_deg: 297.024520, dec_deg: -77.935666, label: P201741}
+    - {ra_deg: 269.962949, dec_deg: 25.465067, label: P201743}
+    - {ra_deg: 248.732604, dec_deg: 33.742221, label: P201745}
+    - {ra_deg: 257.263412, dec_deg: 21.774539, label: P201746}
+    - {ra_deg: 245.375519, dec_deg: 31.085303, label: P201748}
+    - {ra_deg: 261.528889, dec_deg: 22.471985, label: P201749}
+    - {ra_deg: 264.272400, dec_deg: 20.056591, label: P201755}
+    - {ra_deg: 224.096714, dec_deg: 32.996144, label: P201756}
+    - {ra_deg: 231.306920, dec_deg: 24.105442, label: P201757}
+    - {ra_deg: 243.024440, dec_deg: 27.771992, label: P201759}
+    - {ra_deg: 224.092965, dec_deg: 47.542499, label: P201760}
+    - {ra_deg: 268.907363, dec_deg: 17.395457, label: P201761}
+    - {ra_deg: 242.815147, dec_deg: 27.258771, label: P201763}
+    - {ra_deg: 227.103623, dec_deg: 33.253294, label: P201764}
+    - {ra_deg: 255.841985, dec_deg: 20.598323, label: P201765}
+    - {ra_deg: 256.339539, dec_deg: 21.185628, label: P201766}
+    - {ra_deg: 76.030119, dec_deg: -17.501022, label: P201771}
+    - {ra_deg: 220.133103, dec_deg: 27.439112, label: P201774}
+    - {ra_deg: 310.077688, dec_deg: -69.869710, label: P201775}
+    - {ra_deg: 229.064002, dec_deg: 23.718041, label: P201776}
+    - {ra_deg: 256.382737, dec_deg: 24.676703, label: P201777}
+    - {ra_deg: 252.941544, dec_deg: 37.787782, label: P201778}
+    - {ra_deg: 226.730716, dec_deg: 25.303703, label: P201781}
+    - {ra_deg: 249.982576, dec_deg: 22.720097, label: P201784}
+    - {ra_deg: 255.439290, dec_deg: 28.028063, label: P201785}
+    - {ra_deg: 216.764625, dec_deg: 33.532601, label: P201786}
+    - {ra_deg: 233.362156, dec_deg: 23.154664, label: P201790}
+    - {ra_deg: 255.219589, dec_deg: 22.009825, label: P201792}
+    - {ra_deg: 269.066916, dec_deg: 32.715355, label: P201793}
+    - {ra_deg: 256.065850, dec_deg: 31.810680, label: P201796}
+    - {ra_deg: 271.229081, dec_deg: 24.303463, label: P201797}
+    - {ra_deg: 208.773774, dec_deg: 55.415457, label: P201798}
+    - {ra_deg: 305.005090, dec_deg: -69.368147, label: P201799}
+    - {ra_deg: 216.432598, dec_deg: 28.446790, label: P201800}
+    - {ra_deg: 256.242441, dec_deg: 19.450082, label: P201801}
+    - {ra_deg: 267.775466, dec_deg: 20.958908, label: P201803}
+    - {ra_deg: 254.555071, dec_deg: 37.635403, label: P201807}
+    - {ra_deg: 257.488379, dec_deg: 18.834693, label: P201808}
+    - {ra_deg: 242.735944, dec_deg: 40.523312, label: P201809}
+    - {ra_deg: 259.398422, dec_deg: 31.998652, label: P201810}
+    - {ra_deg: 213.602371, dec_deg: 30.086137, label: P201813}
+    - {ra_deg: 259.093761, dec_deg: 26.532973, label: P201814}
+    - {ra_deg: 216.072094, dec_deg: 33.087429, label: P201815}
+    - {ra_deg: 234.652652, dec_deg: 24.544171, label: P201816}
+    - {ra_deg: 272.481362, dec_deg: 25.149121, label: P201817}
+    - {ra_deg: 262.581517, dec_deg: 17.533351, label: P201822}
+    - {ra_deg: 280.620495, dec_deg: -66.374725, label: P201826}
+    - {ra_deg: 262.285719, dec_deg: 36.767571, label: P201829}
+    - {ra_deg: 233.543351, dec_deg: 28.431614, label: P201834}
+    - {ra_deg: 267.418908, dec_deg: 32.620380, label: P201836}
+    - {ra_deg: 241.119863, dec_deg: 40.779223, label: P201839}
+    - {ra_deg: 227.184050, dec_deg: 24.708200, label: P201840}
+    - {ra_deg: 253.250946, dec_deg: 32.492197, label: P201841}
+    - {ra_deg: 257.931298, dec_deg: 23.892140, label: P201843}
+    - {ra_deg: 242.905901, dec_deg: 19.770616, label: P201845}
+    - {ra_deg: 248.161834, dec_deg: 21.758990, label: P201846}
+    - {ra_deg: 253.990786, dec_deg: 18.137781, label: P201847}
+    - {ra_deg: 223.401358, dec_deg: 47.700852, label: P201848}
+    - {ra_deg: 252.494092, dec_deg: 33.399672, label: P201850}
+    - {ra_deg: 244.387188, dec_deg: 39.940609, label: P201852}
+    - {ra_deg: 230.284114, dec_deg: 44.630713, label: P201853}
+    - {ra_deg: 197.144582, dec_deg: 61.733172, label: P201854}
+    - {ra_deg: 206.396034, dec_deg: 56.409911, label: P201856}
+    - {ra_deg: 221.229705, dec_deg: 48.909509, label: P201857}
+    - {ra_deg: 233.601259, dec_deg: 43.518671, label: P201858}
+    - {ra_deg: 217.159517, dec_deg: 50.553139, label: P201859}
+    - {ra_deg: 218.513014, dec_deg: 50.111186, label: P201860}
+    - {ra_deg: 237.072587, dec_deg: 42.205747, label: P201861}
+    - {ra_deg: 273.928688, dec_deg: 36.234954, label: P201862}
 reproduce:
-  command: python3 findings/code/high-latitude-nsc-decam-parallax-null/recount.py
+  command: python3 findings/code/high-latitude-nsc-decam-parallax-null/survey/recount.py
   files:
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/Survey.md
+    label: Survey report and data guide
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/recount.py
+    label: Recount the published results
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/fields.csv
+    label: 5,559 catalog circles
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/grids.csv
+    label: 531 image grids
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/areas.csv
+    label: Coverage by method
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/injections.csv
+    label: 4,000 artificial sources in two tests
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/intervals.csv
+    label: Field bootstrap intervals
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/routes.csv
+    label: Catalog search counts
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/links.csv
+    label: 1,440 catalog links
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/families.csv
+    label: 1,217 catalog families
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/images.csv
+    label: Image tracks and control
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/exposures.csv
+    label: 420 follow-up exposure records
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/photometry.csv
+    label: Follow-up photometry
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/stacks.csv
+    label: Shift-and-stack measurements
+  - path: findings/code/high-latitude-nsc-decam-parallax-null/survey/repeats.csv
+    label: Six original events and repeat checks
   - path: findings/code/high-latitude-nsc-decam-parallax-null/Brefs.sql
-    label: Brefs.sql
+    label: Phase 1 · Brefs.sql
   - path: findings/code/high-latitude-nsc-decam-parallax-null/README.md
-    label: README.md
+    label: Phase 1 · README.md
   - path: findings/code/high-latitude-nsc-decam-parallax-null/aggregate.py
-    label: aggregate.py
+    label: Phase 1 · aggregate.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/angles.py
-    label: angles.py
+    label: Phase 1 · angles.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/anomaly.py
-    label: anomaly.py
+    label: Phase 1 · anomaly.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/audit_images.py
-    label: audit_images.py
+    label: Phase 1 · audit_images.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/auxiliary.py
-    label: auxiliary.py
+    label: Phase 1 · auxiliary.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/N1.csv
-    label: baseline/N1.csv
+    label: Phase 1 · baseline/N1.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/S011_exception13.csv
-    label: baseline/S011_exception13.csv
+    label: Phase 1 · baseline/S011_exception13.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/aliases.csv
-    label: baseline/aliases.csv
+    label: Phase 1 · baseline/aliases.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/aperture_counts.csv
-    label: baseline/aperture_counts.csv
+    label: Phase 1 · baseline/aperture_counts.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/areas.csv
-    label: baseline/areas.csv
+    label: Phase 1 · baseline/areas.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/astrometry.csv
-    label: baseline/astrometry.csv
+    label: Phase 1 · baseline/astrometry.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/des.csv
-    label: baseline/des.csv
+    label: Phase 1 · baseline/des.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/epochs.csv
-    label: baseline/epochs.csv
+    label: Phase 1 · baseline/epochs.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/equivalents.csv
-    label: baseline/equivalents.csv
+    label: Phase 1 · baseline/equivalents.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/eris.csv
-    label: baseline/eris.csv
+    label: Phase 1 · baseline/eris.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/excess_counts.csv
-    label: baseline/excess_counts.csv
+    label: Phase 1 · baseline/excess_counts.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/extensions.csv
-    label: baseline/extensions.csv
+    label: Phase 1 · baseline/extensions.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/fields.csv
-    label: baseline/fields.csv
+    label: Phase 1 · baseline/fields.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/final_bin.csv
-    label: baseline/final_bin.csv
+    label: Phase 1 · baseline/final_bin.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/final_direction.csv
-    label: baseline/final_direction.csv
+    label: Phase 1 · baseline/final_direction.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/final_mag.csv
-    label: baseline/final_mag.csv
+    label: Phase 1 · baseline/final_mag.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/final_program.csv
-    label: baseline/final_program.csv
+    label: Phase 1 · baseline/final_program.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/frames.csv
-    label: baseline/frames.csv
+    label: Phase 1 · baseline/frames.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/grids.csv
-    label: baseline/grids.csv
+    label: Phase 1 · baseline/grids.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/injections.csv
-    label: baseline/injections.csv
+    label: Phase 1 · baseline/injections.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/jpl.csv
-    label: baseline/jpl.csv
+    label: Phase 1 · baseline/jpl.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/loo.csv
-    label: baseline/loo.csv
+    label: Phase 1 · baseline/loo.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/manifest.csv
-    label: baseline/manifest.csv
+    label: Phase 1 · baseline/manifest.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/model_band_group.csv
-    label: baseline/model_band_group.csv
+    label: Phase 1 · baseline/model_band_group.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/model_band_north_r.csv
-    label: baseline/model_band_north_r.csv
+    label: Phase 1 · baseline/model_band_north_r.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/new_nights.csv
-    label: baseline/new_nights.csv
+    label: Phase 1 · baseline/new_nights.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/original_prediction.csv
-    label: baseline/original_prediction.csv
+    label: Phase 1 · baseline/original_prediction.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/persistence.csv
-    label: baseline/persistence.csv
+    label: Phase 1 · baseline/persistence.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/photometry.csv
-    label: baseline/photometry.csv
+    label: Phase 1 · baseline/photometry.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/rejected.csv
-    label: baseline/rejected.csv
+    label: Phase 1 · baseline/rejected.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/baseline/solutions.csv
-    label: baseline/solutions.csv
+    label: Phase 1 · baseline/solutions.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/catalog.py
-    label: catalog.py
+    label: Phase 1 · catalog.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/check_eris.py
-    label: check_eris.py
+    label: Phase 1 · check_eris.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/choose.py
-    label: choose.py
+    label: Phase 1 · choose.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/constrained.py
-    label: constrained.py
+    label: Phase 1 · constrained.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/control.sql
-    label: control.sql
+    label: Phase 1 · control.sql
   - path: findings/code/high-latitude-nsc-decam-parallax-null/coverage.py
-    label: coverage.py
+    label: Phase 1 · coverage.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/deep.py
-    label: deep.py
+    label: Phase 1 · deep.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/deepfetch.py
-    label: deepfetch.py
+    label: Phase 1 · deepfetch.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/deeppick.py
-    label: deeppick.py
+    label: Phase 1 · deeppick.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/deepstack.cpp
-    label: deepstack.cpp
+    label: Phase 1 · deepstack.cpp
   - path: findings/code/high-latitude-nsc-decam-parallax-null/desrefs.sql
-    label: desrefs.sql
+    label: Phase 1 · desrefs.sql
   - path: findings/code/high-latitude-nsc-decam-parallax-null/direct.py
-    label: direct.py
+    label: Phase 1 · direct.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/directions.py
-    label: directions.py
+    label: Phase 1 · directions.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/dl.py
-    label: dl.py
+    label: Phase 1 · dl.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/erispix.py
-    label: erispix.py
+    label: Phase 1 · erispix.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/exp2.sql
-    label: exp2.sql
+    label: Phase 1 · exp2.sql
   - path: findings/code/high-latitude-nsc-decam-parallax-null/expand.py
-    label: expand.py
+    label: Phase 1 · expand.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/extend.py
-    label: extend.py
+    label: Phase 1 · extend.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/extraepoch.py
-    label: extraepoch.py
+    label: Phase 1 · extraepoch.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/fast.cpp
-    label: fast.cpp
+    label: Phase 1 · fast.cpp
   - path: findings/code/high-latitude-nsc-decam-parallax-null/fetchpix.py
-    label: fetchpix.py
+    label: Phase 1 · fetchpix.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/field.py
-    label: field.py
+    label: Phase 1 · field.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/finalvet.py
-    label: finalvet.py
+    label: Phase 1 · finalvet.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/finishdeep.py
-    label: finishdeep.py
+    label: Phase 1 · finishdeep.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/follow.py
-    label: follow.py
+    label: Phase 1 · follow.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/forecast.py
-    label: forecast.py
+    label: Phase 1 · forecast.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/geoarea.py
-    label: geoarea.py
+    label: Phase 1 · geoarea.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/geometry.py
-    label: geometry.py
+    label: Phase 1 · geometry.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/horizon.py
-    label: horizon.py
+    label: Phase 1 · horizon.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/imagecheck.py
-    label: imagecheck.py
+    label: Phase 1 · imagecheck.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/injection.py
-    label: injection.py
+    label: Phase 1 · injection.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/inspectcat.py
-    label: inspectcat.py
+    label: Phase 1 · inspectcat.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/link.cpp
-    label: link.cpp
+    label: Phase 1 · link.cpp
   - path: findings/code/high-latitude-nsc-decam-parallax-null/near.py
-    label: near.py
+    label: Phase 1 · near.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/north.sql
-    label: north.sql
+    label: Phase 1 · north.sql
   - path: findings/code/high-latitude-nsc-decam-parallax-null/northcam.py
-    label: northcam.py
+    label: Phase 1 · northcam.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/orbits.py
-    label: orbits.py
+    label: Phase 1 · orbits.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/photo.py
-    label: photo.py
+    label: Phase 1 · photo.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/raw/B.csv
-    label: raw/B.csv
+    label: Phase 1 · raw/B.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/raw/S000.csv
-    label: raw/S000.csv
+    label: Phase 1 · raw/S000.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/raw/deepopt.csv
-    label: raw/deepopt.csv
+    label: Phase 1 · raw/deepopt.csv
   - path: findings/code/high-latitude-nsc-decam-parallax-null/recount.py
-    label: recount.py
+    label: Phase 1 · recount.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/reduce.py
-    label: reduce.py
+    label: Phase 1 · reduce.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/refine.py
-    label: refine.py
+    label: Phase 1 · refine.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/replay.py
-    label: replay.py
+    label: Phase 1 · replay.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/requirements.txt
-    label: requirements.txt
+    label: Phase 1 · requirements.txt
   - path: findings/code/high-latitude-nsc-decam-parallax-null/rules.md
-    label: rules.md
+    label: Phase 1 · rules.md
   - path: findings/code/high-latitude-nsc-decam-parallax-null/s407.py
-    label: s407.py
+    label: Phase 1 · s407.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/scores.py
-    label: scores.py
+    label: Phase 1 · scores.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/search.py
-    label: search.py
+    label: Phase 1 · search.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/slow.py
-    label: slow.py
+    label: Phase 1 · slow.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/stack.cpp
-    label: stack.cpp
+    label: Phase 1 · stack.cpp
   - path: findings/code/high-latitude-nsc-decam-parallax-null/stack.py
-    label: stack.py
+    label: Phase 1 · stack.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/target/dqry2.sql
-    label: target/dqry2.sql
+    label: Phase 1 · target/dqry2.sql
   - path: findings/code/high-latitude-nsc-decam-parallax-null/target/provenance.md
-    label: target/provenance.md
+    label: Phase 1 · target/provenance.md
   - path: findings/code/high-latitude-nsc-decam-parallax-null/target/zp.sql
-    label: target/zp.sql
+    label: Phase 1 · target/zp.sql
   - path: findings/code/high-latitude-nsc-decam-parallax-null/tcut.py
-    label: tcut.py
+    label: Phase 1 · tcut.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/tmeta.py
-    label: tmeta.py
+    label: Phase 1 · tmeta.py
   - path: findings/code/high-latitude-nsc-decam-parallax-null/verifyfinal.py
-    label: verifyfinal.py
-  data_inputs: See README.md, baseline/fields.csv and baseline/frames.csv for public catalog queries, CCD URLs, exposure identifiers,
-    hashes and software versions. Use replay.py for archive retrieval.
+    label: Phase 1 · verifyfinal.py
+  data_inputs: Derived survey tables and validation records are in survey/. The original Phase 1 code and exposure
+    inventory are separate. A full detector replay requires the archives.
 credit:
-  observed_by: CTIO Blanco DECam observers including DES 2012B-0001, 2015B-0307, 2016A-0189, 2016B-0301 and 2017A-0909, plus
-    Kitt Peak programs in NSC DR2
-  measured_by: NSC DR2, DES DR2, Gaia DR3 and Legacy Surveys teams. Additional CCD photometry by @sloan111 with OpenAI Codex.
+  observed_by: CTIO Blanco DECam observers including DES 2012B-0001, 2015B-0307, 2016A-0189, 2016B-0301 and 2017A-0909,
+    plus Kitt Peak programs in NSC DR2
+  measured_by: NSC DR2, DES DR2, Gaia DR3 and Legacy Surveys teams. Additional CCD photometry by @sloan111 with OpenAI
+    Codex.
   found_by: '@sloan111, with OpenAI Codex for analysis and verification'
 data:
   survey: NOIRLab Source Catalog and DECam
@@ -2141,44 +5829,55 @@ known_check:
   - OpenAlex, arXiv, Zenodo, Crossref
   - NSC DR2, DES DR2 and Gaia DR3
   - MPC, JPL SBDB, Horizons and IMCCE SkyBoT controls
-  result: No duplicate regional result located. Older searches share surveys and may cover some of this sky. No object claim.
-    SkyBoT returned HTTP 204 for S011. Unrestricted JPL Identification timed out on Eris. TNO-only two-pass queries recovered
-    Eris and gave zero S011 matches. No exhaustive MPC, comet, variable-source, unpublished-observation or literature clearance.
+  result: Phase 1 checks only. No duplicate regional result located. Older searches share surveys and may cover some
+    of this sky. No object claim. SkyBoT returned HTTP 204 for S011. Unrestricted JPL Identification timed out on
+    Eris. TNO-only two-pass queries recovered Eris and gave zero S011 matches. No exhaustive MPC, comet, variable-source,
+    unpublished-observation or literature clearance. Later phases make no object identification or novelty claim.
 reported_to: not yet
 summary_rows:
 - label: Catalog fields
-  value: '635'
-  dim: 1,439.624 deg² nominal
-- label: DECam image grids
-  value: '11'
-  dim: 0.41506 deg² union
-- label: Confirmed objects
+  value: 5,559
+  dim: 4,049.02 deg² nominal
+- label: Image grids
+  value: '531'
+  dim: 4.70377 deg² overlapping
+- label: Fast recovery
+  value: 17 / 200
+  dim: Blind validation
+- label: Confirmed new objects
   value: '0'
 ---
 
 ## Plain-language summary
 
-We looked for distant bodies whose apparent positions change as Earth travels around the Sun. No candidate survived our tests, including one five-night pattern that looked fast enough to escape the Sun.
+We searched for distant objects by looking for points of light that changed position as Earth went around the Sun. We confirmed no new moving object. A promising fast track disappeared when we checked the detector edge and compared images from other years.
 
 ## Introduction
 
-Highly inclined objects can appear far from the ecliptic. Our search samples both ecliptic caps and complements [a previous NSC DR2 search](https://skydex.org/nsc-dr2-planet-nine-reference-orbit-exclusion) that tested a particular Planet Nine population.
+Objects on steeply inclined orbits can appear far from the plane of Earth's orbit. We searched both ecliptic hemispheres for objects at 100–100,000 AU, including trajectories with transverse speeds up to 100 km/s. One astronomical unit (AU) is the mean Earth–Sun distance.
 
 ## Methods
 
-We tested single detections from 34,270 exposures in 635 NOIRLab Source Catalog DR2 circles, fitting bound trajectories in both directions of orbital motion and requiring two further nights beyond four discovery nights. Separately, we subtracted stationary light and stacked 389 DECam detector images along possible trajectories, withholding nights and repeating both searches with reversed annual parallax. We measured recovery with artificial sources in real images and tested catalog linking separately with a detection model.
+We linked detections from the NOIRLab Source Catalog DR2 and separately searched Dark Energy Camera (DECam) images, combining light along predicted paths. We reserved observations for confirmation and repeated the search with the annual parallax reversed to test how often unrelated detections could line up. We also inserted artificial sources into real images before background estimation and peak detection.
 
 ## Results
 
-Across 1,439.624 nominal catalog square degrees, 9,666 physical and 10,741 reversed four-night fits yielded one and three distinct five-position sets respectively, with zero six-night links in either direction. The southern image grids covered 0.41506 square degrees in total, and the four remaining adjacent peaks traced a streak after a post-hoc aperture test that also retained four control peaks. Recovery below counts unique injected sources passing numerical cuts before visual review.
+The 5,559 catalog fields cover a nominal **4,049.02 deg²**, or **9.82% of the sky**. The 531 image grids cover 4.70377 deg² and overlap the catalog footprint. The final search revisited all 3,991 Phase 5 fields and 398 grids without adding area.
 
-| Range (AU) | Image grid area (deg²) | Injected area (deg²) | Recovered | Fraction (95% Wilson interval) |
-|---|---:|---:|---:|---:|
-| 100–500 | 0.37683 | 0.14609 | 541/1600 | 33.8% (31.5–36.2%) |
-| 500–1000 | 0.37683 | 0.14609 | 637/1600 | 39.8% (37.4–42.2%) |
-| 1000–6000 | 0.37683 | 0.14609 | 595/1600 | 37.2% (34.9–39.6%) |
-| 6000–100000 | 0.26897 | 0.07669 | 446/1560 | 28.6% (26.4–30.9%) |
+We found 595 groups of related catalog tracks and 622 in the reversed control. None matched two independently reserved additional nights. Ten image tracks passed numerical cuts, compared with one reversed track. All ten showed some light recurring at fixed positions.
+
+| Leading track | What the additional observations showed |
+|---|---|
+| P100994 | A detector edge biased two peaks. Six more coincided with fixed sources. Combining 72 additional images along the proposed 82.1 km/s path gave −0.118 ± 0.128 of the expected light. The uncertainty is the scatter on nearby comparison paths. |
+| P100896 | Two persistent sources 81 arcseconds apart explained all eight peaks. We saw no moving light when the predicted path separated from them. |
+| P101644, seed 4477 | None of six detections repeated at comparable brightness in 52 same-filter checks. Earlier image processing flagged two as cosmic rays. |
 
 ## Discussion
 
-An exploratory above-escape search yielded five fifth-position coincidences versus three reversed, and four positions of the closest physical match, S011, contained persistent light on other nights. The field areas overlap across ranges, and masking, cadence, magnitude selection and self-subtraction limit sensitivity, so this null result gives no population exclusion. Reconsidering S011 would require repeatable point-like excesses at independent predicted locations.
+On a separate 20-field test, the revised image search recovered **450 of 2,000** artificial objects (22.5%, 95% field interval 17.25–27.20%) and **17 of 200** at 60–100 km/s (8.5%, 4.5–12.5%). Only 42 fast trials had enough observations on the detector. The search fell short of our 60% overall and 50% fast recovery targets. This null result cannot establish a population limit.
+
+[Survey methods, recovery tests and candidate evidence](https://github.com/macrogrants/skydex/blob/main/findings/code/high-latitude-nsc-decam-parallax-null/survey/Survey.md)
+
+## Corrections
+
+**2026-12-22** — Extended the [original 635-field result](https://github.com/macrogrants/skydex/blob/28bb2f11f989ced3cd6d39affa18d8d12cba62f1/findings/high-latitude-nsc-decam-parallax-null.md) through Phase 6 and the final candidate reviews. Updated the sky map, coverage and recovery measurements. The conclusion remains unchanged.
