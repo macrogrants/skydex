@@ -17,7 +17,7 @@ uat:
 identifiers:
   - "GW240602_001317"
   - "S240602d"
-reported_to: "public GitHub reproducibility archive (https://github.com/avwtr/gw240602-001317-reanalysis) and Astrodoxy open lab; external LVK/arXiv outreach pending"
+reported_to: "Heterodox Research Society (https://heterodoxresearch.org, https://x.com/heterodoxlabs), public GitHub reproducibility archive (https://github.com/avwtr/gw240602-001317-reanalysis), and Astrodoxy open lab; external LVK/arXiv outreach pending"
 viewer: figure
 images:
   figure: findings/assets/gw240602-001317-imbh-candidate/figure.webp
@@ -43,8 +43,8 @@ summary_rows:
     dim: "model medians; P(>100 M_sun) = 99.6%–100% if BBH"
 credit:
   observed_by: "LIGO Scientific, Virgo, and KAGRA Collaborations (GWOSC O4b_4KHZ_R1 public strain release)"
-  measured_by: "Alexander Vawter (@avwtr), Heterodox Research Society (with computational research assistance from Venice-powered AI agents)"
-  found_by: "Subthreshold trigger S240602d originally reported by LVK cWB; independent Bayesian elevation and IMBH analysis by Alexander Vawter (@avwtr)"
+  measured_by: "Alexander Vawter (@avwtr, https://x.com/alexvawter), Heterodox Research Society (https://heterodoxresearch.org, https://x.com/heterodoxlabs) — with computational research assistance from Venice-powered AI agents"
+  found_by: "Subthreshold trigger S240602d originally reported by LVK cWB; independent Bayesian elevation and IMBH analysis by Alexander Vawter (@avwtr, https://x.com/alexvawter) at Heterodox Research Society (https://heterodoxresearch.org, https://x.com/heterodoxlabs)"
 data:
   survey: "Gravitational Wave Open Science Center (GWOSC)"
   release: "LIGO O4b_4KHZ_R1 public 4 kHz strain (H1, L1; 300 real O4b time-slide controls across 11 epochs + 100 cosmological BBH injections)"
@@ -99,3 +99,7 @@ Using a local exponential-tail background density (`u_0 = 7`) and Silverman robu
 ## Discussion
 
 Crossing LIGO's nominal `50%` catalog threshold remains statistically uncertain: the `58.4%` preferred local estimate carries a `41.0%–77.0%` bootstrap interval and depends on density-estimator choice (`34.5%` under naive 2D KDE), and our sine-Gaussian test does not cover multi-component or chirping glitch families (e.g., `BayesWave`). In addition, `IMRPhenomXAS` (`m1 <= 180`) shows upper prior-wall pressure that detaches under the diagnostic `m1 <= 250` runs, shifting remnant medians from `153` to `175–176 M_sun`, and all single-IFO/auxiliary PEM channels remain private to LVK. The decisive next checks are multi-wavelet glitch modeling (`BayesWave` on public strain) and LVK internal data-quality / PEM channel vetting at GPS `1401322415.1771`.
+
+## Corrections
+
+- 2026-12-22: Added author and research-group links — [Alexander Vawter](https://x.com/alexvawter), [Heterodox Research Society](https://heterodoxresearch.org), and [@heterodoxlabs](https://x.com/heterodoxlabs). No measurements changed.
