@@ -96,6 +96,7 @@ if __name__ == "__main__":
     report([r for r in A if float(r["bjd_tdb_mid"]) < min(float(q["bjd_tdb_mid"]) for q in Z)], "ATLAS before the ZTF data begin")
     print("ATLAS sites:", {s: sum(r["site"] == s for r in A) for s in sorted({r["site"] for r in A})}, "in eclipse:", {s: sum(r["site"] == s and abs(r["min"]) < HALF for r in A) for s in sorted({r["site"] for r in A})})
     half = [r for r in Z if abs(abs(r["min"])-P*720) < .7]; w = sum(1/r["s"]**2 for r in half); print(f"half an orbit away from the eclipse, ZTF: {len(half)} exposures within 0.7 min, mean dip {-100*sum(r['y']/r['s']**2 for r in half)/w:.1f} +- {100*true_error(Z, chosen=half):.1f}%")
+    for f in (.25, .5, .75): q = [r for r in Z if abs(r["min"] % (P*1440)-f*P*1440) < HALF]; w = sum(1/r["s"]**2 for r in q); print(f"ZTF at phase {f}: {len(q)} exposures within {HALF} min, mean dip {-100*sum(r['y']/r['s']**2 for r in q)/w:.1f} +- {100*true_error(Z, chosen=q):.1f}%")
     for b in "gr":                                              # smooth brightening opposite the eclipse, detections more than 2 min from it
         q = [r for r in Z if r["band"] == b and abs(r["min"]) > 2 and abs(r["y"]) < 4*r["s"]]; c = [math.cos(2*math.pi*r["min"]/(P*1440)) for r in q]; m, y = sum(c)/len(c), sum(r["y"] for r in q)/len(q); v = sum((x-m)**2 for x in c)
         a = sum((x-m)*(r["y"]-y) for x, r in zip(c, q))/v; e = math.sqrt(sum((r["y"]-y-a*(x-m))**2 for x, r in zip(c, q))/(len(q)-2)/v); print(f"brighter opposite the eclipse than near it, ZTF {b}: {-200*a:.2f} +- {200*e:.2f}% of the light")

@@ -100,7 +100,7 @@ data:
 known_check:
   date: "2026-12-22"
   sources: ["Skydex", "VSX", "VizieR", "SIMBAD", "NASA ADS", "Gaia DR4", "Zenodo", "arXiv"]
-  result: "2026-12-22. No eclipse or period is reported for this star in VSX, 32 VizieR catalogues of variable stars and white dwarf binaries, ADS full text by five name forms, Zenodo, or 48 papers on eclipsing and variable white dwarfs. Gaia DR4 classes it as a variable white dwarf, without a period; its tables of eclipsing binaries and compact companions do not list it. SIMBAD and LAMOST list a hydrogen (DA) white dwarf. On Skydex (main and open submissions at 14:13 EST), no entry holds it by id, name or position, including the two large white dwarf searches merged that day, ztf-dr24-hats-30m-compact-stars-survey (PR 2972) and gaia-dr4-allsky-epoch-astrometry-photometry-survey (PR 2976). Not checked: the ZTF Variability Archive (arXiv:2611.16166), which lists automatic periods behind a login. Full log: findings/code/wdj1350p2555-eclipsing-white-dwarf/searches.json."
+  result: "2026-12-22. No eclipse or period is reported for this star in VSX, 37 VizieR catalogues of variable stars, white dwarfs and binaries, ADS full text by five name forms, Zenodo, or 48 papers on eclipsing and variable white dwarfs. Gaia DR4 classes it as a variable white dwarf, without a period; its tables of eclipsing binaries and compact companions do not list it. SIMBAD and LAMOST list a hydrogen (DA) white dwarf. On Skydex (main and open submissions at 14:13 EST), no entry holds it by id, name or position, including the two large white dwarf searches merged that day, ztf-dr24-hats-30m-compact-stars-survey (PR 2972) and gaia-dr4-allsky-epoch-astrometry-photometry-survey (PR 2976). Not checked: the ZTF Variability Archive (arXiv:2611.16166), which lists automatic periods behind a login. Full log: findings/code/wdj1350p2555-eclipsing-white-dwarf/searches.json."
 reported_to: "not yet"
 ---
 
@@ -114,7 +114,7 @@ White dwarfs with dark companions and periods under two hours are rare, and show
 
 ## Methods
 
-We searched public ZTF light curves of 125,588 white dwarf candidates for short repeating dips. We then measured this star ourselves on public images from ATLAS, a separate telescope network, at the times ZTF predicts and around the orbit. This only tests a known period. Three nearby stars on the same ATLAS exposures show no dip, and neither does this star at 32 other orbital phases.
+We searched public ZTF light curves of 125,588 white dwarf candidates for short repeating dips. We then measured this star ourselves on public images from ATLAS, a separate telescope network, at the times ZTF predicts and around the orbit. This only tests a known period. Three nearby stars on the same exposures show no dip, nor does this star at 32 other orbital phases. Those leave out phases near half and quarter orbits; ZTF shows no eclipse there.
 
 ## Results
 
@@ -138,6 +138,6 @@ A second white dwarf is unlikely: its eclipse would last 0.6 to 1.1 minutes at t
 
 The stacked Pan-STARRS i image shows a double core, a stacking fault: eight single exposures and SDSS show one star. Gaia lists nothing else within 27 arcseconds, and the only neighbour we measured (4.1 arcseconds away, r = 23.3) could cause a dip of at most 3%. It also falls in the WISE beam, so the 72 ± 18% extra light at 3.4 micron says little about the companion.
 
-How often our ATLAS test confirms an ordinary white dwarf by mistake is not measured yet.
+We give no rate here for how often this ATLAS test confirms an ordinary white dwarf by mistake.
 
 Spectra through one orbit would settle it: the white dwarf's hydrogen lines should swing by 25 to 60 km/s each way for a brown dwarf, by over 120 km/s for a second white dwarf.
