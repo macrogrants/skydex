@@ -1,0 +1,226 @@
+{
+  "slug": "cfht-2025-nm669-20p87yr-148au-extreme-tno-precovery",
+  "object_count": 1,
+  "designation": "2025 NM669",
+  "packed": "_PN00Jw",
+  "mpc_live_submission": {
+    "endpoint": "https://minorplanetcenter.net/submit_psv",
+    "http_status": 200,
+    "obj_type": "TNO",
+    "submission_id": "2026-12-22T18:42:14.999_0000CRYT",
+    "submitted_utc": "2026-12-22T18:42:15Z",
+    "n_obs": 20,
+    "n_blocks": 4,
+    "psv_file": "psvs/2025_NM669_568_cfht_multiblock_by_pi.psv",
+    "psv_sha256": "e8dc3e4d0dee4b2287306068719813c2706a7b3d5ec288ed91764648c799cbdc",
+    "archcheck_strict_public": "4/4 per-PI blocks PASS (0E/0W)"
+  },
+  "reclassification": {
+    "mpc_nominal_1opp": {
+      "n_obs": 9,
+      "arc_days": 48,
+      "U_param": 9,
+      "a_au": 48.43464,
+      "e": 0.10268,
+      "q_au": 43.46126,
+      "i_deg": 3.50607,
+      "H_mpc": 6.38,
+      "rms_as": 0.76,
+      "ephemeris_shift_2013_deg": 4.44
+    },
+    "outlier_rubin_observation": {
+      "obsTime": "2025-07-11T06:50:20.171Z",
+      "stn": "X05",
+      "band": "Lz",
+      "mag": 22.249,
+      "rmsRA_reported_as": 0.3381,
+      "rmsDec_reported_as": 0.1686,
+      "oc_vs_4opp_dra_as": 2.774,
+      "oc_vs_4opp_ddec_as": 0.571,
+      "oc_vs_4opp_sky_as": 2.832,
+      "sigma_ra": 8.2,
+      "sigma_sky": 8.38
+    }
+  },
+  "orbits_de441_10body": {
+    "gold_4opp_clean_unweighted": {
+      "n_obs": 28,
+      "dof": 50,
+      "arc_days": 7623.9291,
+      "arc_years": 20.8732,
+      "epoch_tdb_jd": 2456567.423045,
+      "rms_1d_as": 0.0787,
+      "rms_2d_as": 0.1112,
+      "max_sky_as": 0.306,
+      "cfht_20obs_in_joint_rms_1d_as": 0.0425,
+      "cfht_20obs_in_joint_max_sky_as": 0.1067,
+      "barycentric": {
+        "a_au": 148.58427,
+        "a_sig_au": 0.01702,
+        "e": 0.757942,
+        "e_sig": 2.5e-05,
+        "q_au": 35.96605,
+        "q_sig_au": 0.00039,
+        "Q_au": 261.2025,
+        "i_deg": 3.15743,
+        "Omega_deg": 102.85298,
+        "omega_deg": 171.42115,
+        "M_deg": 5.96622,
+        "n_deg_day": 0.00054455,
+        "P_yr": 1809.99,
+        "r_au": 44.75256
+      },
+      "heliocentric": {
+        "a_au": 146.8302,
+        "e": 0.755002,
+        "q_au": 35.97308,
+        "Q_au": 257.687,
+        "i_deg": 3.15998,
+        "P_yr": 1779.23
+      }
+    },
+    "epoch_2025_05_05_barycentric": {
+      "epoch_tdb_jd": 2460800.500801,
+      "a_au": 148.57197,
+      "e": 0.757911,
+      "q_au": 35.96761,
+      "Q_au": 261.176,
+      "i_deg": 3.15731,
+      "Omega_deg": 102.84994,
+      "omega_deg": 171.42828,
+      "M_deg": 8.2722,
+      "P_yr": 1809.77,
+      "r_au": 51.01016
+    },
+    "gold_4opp_all_mpc_transparent_29obs": {
+      "n_obs": 29,
+      "rms_1d_as": 0.3562,
+      "max_sky_as": 2.4765,
+      "bary_a_au": 148.5105,
+      "bary_a_sig_au": 0.0772,
+      "bary_e": 0.75783,
+      "bary_q_au": 35.9648
+    }
+  },
+  "cold_start_looo": {
+    "pass": true,
+    "init_state": null,
+    "tests": {
+      "4opp_hold_2004": {
+        "name": "4-Opp Hold 2004 (9-yr back)",
+        "n_train": 25,
+        "n_test": 3,
+        "train_arc_yr": 12.15,
+        "train_rms_1d_as": 0.0827,
+        "train_a_bary_au": 148.578,
+        "holdout_median_sky_as": 0.3821,
+        "holdout_max_sky_as": 0.3914
+      },
+      "4opp_hold_2013": {
+        "name": "4-Opp Hold 2013 (interp)",
+        "n_train": 13,
+        "n_test": 15,
+        "train_arc_yr": 20.87,
+        "train_rms_1d_as": 0.095,
+        "train_a_bary_au": 148.751,
+        "holdout_median_sky_as": 0.3373,
+        "holdout_max_sky_as": 0.7113
+      },
+      "4opp_hold_2016": {
+        "name": "4-Opp Hold 2016 (interp)",
+        "n_train": 26,
+        "n_test": 2,
+        "train_arc_yr": 20.87,
+        "train_rms_1d_as": 0.0808,
+        "train_a_bary_au": 148.593,
+        "holdout_median_sky_as": 0.0702,
+        "holdout_max_sky_as": 0.0767
+      },
+      "4opp_hold_2025": {
+        "name": "4-Opp Hold 2025 (9-yr fwd!)",
+        "n_train": 20,
+        "n_test": 8,
+        "train_arc_yr": 11.99,
+        "train_rms_1d_as": 0.0409,
+        "train_a_bary_au": 148.585,
+        "holdout_median_sky_as": 0.2583,
+        "holdout_max_sky_as": 0.4865
+      },
+      "3opp_hold_2013": {
+        "name": "3-Opp Hold 2013 (train 16+25)",
+        "n_train": 10,
+        "n_test": 15,
+        "train_arc_yr": 8.88,
+        "train_rms_1d_as": 0.108,
+        "train_a_bary_au": 148.729,
+        "holdout_median_sky_as": 0.1692,
+        "holdout_max_sky_as": 0.5758
+      },
+      "3opp_hold_2016": {
+        "name": "3-Opp Hold 2016 (train 13+25)",
+        "n_train": 23,
+        "n_test": 2,
+        "train_arc_yr": 12.15,
+        "train_rms_1d_as": 0.0805,
+        "train_a_bary_au": 148.946,
+        "holdout_median_sky_as": 1.4013,
+        "holdout_max_sky_as": 1.4045
+      },
+      "3opp_hold_2025": {
+        "name": "3-Opp Hold 2025 (12-yr fwd!)",
+        "n_train": 17,
+        "n_test": 8,
+        "train_arc_yr": 3.27,
+        "train_rms_1d_as": 0.0437,
+        "train_a_bary_au": 148.3,
+        "holdout_median_sky_as": 4.49,
+        "holdout_max_sky_as": 4.7876
+      }
+    }
+  },
+  "marginal_2008_corroboration_excluded_from_psv": {
+    "date_utc": "2008-11-03",
+    "program": "08BD96",
+    "pi": "L. Albert",
+    "exp_id": "1039030",
+    "ccd": "ccd23",
+    "filter": "i.MP9702",
+    "exptime_s": 200.0,
+    "i_mag": 22.374,
+    "snr": 6.09,
+    "star_fwhm_as": 1.494,
+    "blind_oc_dra_as": -0.279,
+    "blind_oc_ddec_as": 0.157,
+    "blind_oc_sky_as": 0.321,
+    "dr10_i_snr": 0.17,
+    "dr10_i_3sig_lim_ab": 24.94,
+    "excluded_reason": "Single-exposure night under 1.49 arcsec seeing conservatively excluded from ADES PSV so 100% of submitted nights have multi-exposure intra-night confirmation."
+  },
+  "photometry_bowell_hg": {
+    "G": 0.15,
+    "V_minus_r_assumed": 0.25,
+    "H_r_cfht_only_median": 6.4996,
+    "H_r_all_cfht_plus_x05_median": 6.4996,
+    "H_r_all_std": 0.2031,
+    "H_i_all_cfht_plus_x05_median": 6.1205,
+    "empirical_r_minus_i_mag": 0.379,
+    "H_V_adopted": 6.7496,
+    "H_mpc_official": 6.38,
+    "diameters_km": {
+      "pV_0.20": 132.77,
+      "pV_0.12": 171.4,
+      "pV_0.08": 209.92,
+      "pV_0.04": 296.87
+    }
+  },
+  "prior_claim_audit": {
+    "date_utc": "2026-12-22",
+    "mpc_prior_precoveries": 0,
+    "mpc_itf_matches": 0,
+    "skybot_tno_matches_all_nights": 0,
+    "gct_495_matches": 0,
+    "ossos_des_kids_sdss_skymapper_matches": 0,
+    "skydex_matches": 0,
+    "literature_prior_precoveries": 0
+  }
+}
