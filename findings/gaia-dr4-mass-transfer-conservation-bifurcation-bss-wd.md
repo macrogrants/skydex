@@ -1,9 +1,17 @@
 ---
-title: "The Mass-Transfer Conservation Bifurcation Across the 0.47 Msun Helium-Flash Core-Mass Gap: Direct Astrometric Weighing of Stripped-RGB He-WD Blue Stragglers versus Post-AGB CO-WD Binaries in ESA Gaia DR4"
-date: 2026-12-22
-author: "Wilson Ching Wai Fung"
-category: "binary-evolution"
-tags: ["gaia-dr4", "white-dwarfs", "blue-stragglers", "mass-transfer", "helium-flash", "astrometry"]
+id: gaia-dr4-mass-transfer-conservation-bifurcation-bss-wd
+name: "The Mass-Transfer Conservation Bifurcation Across the 0.47 Msun Helium-Flash Core-Mass Gap in ESA Gaia DR4"
+short_description: "52,929 Gaia DR4 WD binaries show a 36.7-sigma bimodal mass function and accretor-mass cliff across 0.47 Msun"
+claim: "Across 52,929 guaranteed-dark white-dwarf binary candidates in ESA Gaia DR4 (plus 24,997 metal-poor and 8,880 luminous controls), circularized dark companions split at 36.7 sigma into stripped-RGB He-WDs (0.382 Msun) and post-AGB CO-WDs (0.565 Msun), with an abrupt +0.361 Msun accretor-mass cliff across the 0.47 Msun helium-flash gap showing conservative Case B mass transfer (beta_B ~ 0.57) versus non-conservative Case C / Wind-RLOF (beta_C ~ 0.05)."
+claim_type: discovery
+kind: binary-evolution
+moving: false
+discoverer: "Wilson Ching Wai Fung (@wilsoncwfung)"
+discovered_date: "2026-12-22"
+viewer: figure
+images:
+  figure: "findings/assets/gaia-dr4-mass-transfer-conservation-bifurcation-bss-wd/figure.webp"
+  figure_caption: "Accretor-mass cliff, bimodal white-dwarf mass function, and conservation-regime inversion across the 0.47 Msun helium-flash core-mass gap in ESA Gaia DR4"
 ---
 
 ![Accretor-mass cliff, bimodal white-dwarf mass function, and conservation-regime inversion across the 0.47 Msun helium-flash core-mass gap in ESA Gaia DR4](assets/gaia-dr4-mass-transfer-conservation-bifurcation-bss-wd/figure.webp)
