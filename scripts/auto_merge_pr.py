@@ -8,16 +8,16 @@ Guardrails before squash-merging:
   2. Verifies via GitHub API that ALL changed files are under `findings/**` (never
      `.github/workflows/**`, `scripts/**`, or `findings/_template.md`), <= 100 files.
      This makes workflow tampering impossible because any PR modifying `.github/` is rejected.
-  3. Author account age >= 7 days (brand-new accounts still get checks + live preview,
-     but wait for a 1-click maintainer merge).
-  4. Soft batching nudge + abuse/loop guardrails for new findings (non-maintainers):
-     - Follow-ups (`findings/followups/**`) and updates to existing findings are exempt
-       and are NOT counted toward the 24h new-finding caps or batching nudge.
+  3. Zero-friction newcomer policy with blast-radius guardrails:
+     - Brand-new GitHub accounts (< 7 days old and < 5 merged PRs) auto-merge immediately
+       once checks pass, capped at 3 new findings / 24h (and 10 follow-ups/updates / 24h)
+       to prevent automated spam bursts without blocking legitimate newcomers.
+     - Newer contributors (>= 7 days old, < 5 merged PRs): 10 new-finding merges / 24h;
+       follow-ups and updates are exempt.
      - Established contributors (>= 5 previously merged PRs): no low hard cap; once they
        pass 10 new-finding merges / 24h, auto-merge still proceeds and posts a non-blocking
        tip recommending `batch_count:` if the candidates come from the same search (with a
-       50 / 24h new-finding circuit breaker to catch runaway loops).
-     - Newer contributors (< 5 previously merged PRs): 10 new-finding merges / 24h.
+       50 / 24h new-finding circuit breaker to catch runaway loops); follow-ups are exempt.
   5. Squash-merges with atomic `sha` lock (with brief retry on HTTP 409 base-branch races),
      posts a PR comment with the live `https://skydex.org/<id>` link (so GitHub emails
      the author), and immediately calls `skydex.org/api/revalidate` (since GITHUB_TOKEN
@@ -49,11 +49,15 @@ MAINTAINER_ASSOCS = {"OWNER", "MEMBER", "COLLABORATOR"}
 # Lowercase GitHub logins explicitly exempted from the per-24h auto-merge cap
 # (still subject to findings/** scope, file count, and account age guardrails).
 RATE_LIMIT_WHITELIST = {"pharaouk", "twobitapps"}
-MIN_ACCOUNT_AGE_DAYS = 7
+NEW_ACCOUNT_AGE_DAYS = 7
 ESTABLISHED_MIN_MERGED_PRS = 5
+MAX_MERGES_PER_24H_BRAND_NEW = 3
+MAX_FOLLOWUPS_PER_24H_BRAND_NEW = 10
 MAX_MERGES_PER_24H_NEW = 10
 BATCH_NUDGE_THRESHOLD_24H = 10
 MAX_MERGES_PER_24H_CIRCUIT_BREAKER = 50
+CHECK_STATUS_CONTEXT = "skydex/check-finding"
+TRUSTED_STATUS_CREATORS = {"github-actions[bot]"}
 MERGE_RETRY_DELAYS = (1.0, 2.0, 4.0, 7.0, 12.0)
 TRANSIENT_405_PHRASES = (
     "base branch was modified",
@@ -448,38 +452,47 @@ def process_pr(
             )
             return False, [], [], ""
 
-        # 3. Account age gate (>= 7 days)
+        # 3 & 4. Tiered newcomer + daily per-author guardrails (no hard block on brand-new accounts)
         ucode, user = gh_json("GET", f"/users/{urllib.parse.quote(pr_author)}", token)
-        if ucode != 200 or not isinstance(user, dict) or not user.get("created_at"):
-            note(f"Auto-merge held for maintainer review: could not verify account age for `@{pr_author}`.")
-            return False, [], [], ""
-        created_at = dt.datetime.fromisoformat(str(user["created_at"]).replace("Z", "+00:00"))
-        age_days = (dt.datetime.now(dt.timezone.utc) - created_at).total_seconds() / 86400.0
-        if age_days < MIN_ACCOUNT_AGE_DAYS:
-            reason = f"account age is {age_days:.1f} days; auto-merge requires >= {MIN_ACCOUNT_AGE_DAYS} days"
-            note(f"Auto-merge held for maintainer review on PR #{pr_number}: `@{pr_author}` ({reason}).")
-            post_pr_comment(
-                repo,
-                pr_number,
-                token,
-                f"All automated checks passed. Live preview: {preview_url}\n\n"
-                f"Auto-merge is held for a quick maintainer review ({reason}).",
-                dedup_marker=preview_url,
-            )
-            return False, [], [], ""
+        age_days: float | None = None
+        if ucode == 200 and isinstance(user, dict) and user.get("created_at"):
+            created_at = dt.datetime.fromisoformat(str(user["created_at"]).replace("Z", "+00:00"))
+            age_days = (dt.datetime.now(dt.timezone.utc) - created_at).total_seconds() / 86400.0
 
-        # 4. Daily per-author guardrails & soft batching nudge (follow-ups & updates are exempt)
+        total_merged = count_author_merged_prs(repo, pr_author, token)
+        is_whitelisted = pr_author.lower() in RATE_LIMIT_WHITELIST
+        is_established = is_whitelisted or (
+            total_merged is not None and total_merged >= ESTABLISHED_MIN_MERGED_PRS
+        )
+        is_brand_new = (not is_established) and (age_days is None or age_days < NEW_ACCOUNT_AGE_DAYS)
+        since_iso = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
         batch_nudge: str | None = None
-        if not is_followup_or_update_pr(files):
-            total_merged = count_author_merged_prs(repo, pr_author, token)
-            is_whitelisted = pr_author.lower() in RATE_LIMIT_WHITELIST
-            is_established = is_whitelisted or (
-                total_merged is not None and total_merged >= ESTABLISHED_MIN_MERGED_PRS
-            )
-            daily_cap = (
-                MAX_MERGES_PER_24H_CIRCUIT_BREAKER if is_established else MAX_MERGES_PER_24H_NEW
-            )
-            since_iso = (dt.datetime.now(dt.timezone.utc) - dt.timedelta(hours=24)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        if is_followup_or_update_pr(files):
+            if is_brand_new:
+                recent_total = count_author_merged_prs(repo, pr_author, token, since_iso=since_iso)
+                if recent_total is not None and recent_total >= MAX_FOLLOWUPS_PER_24H_BRAND_NEW:
+                    reason = (
+                        f"brand-new account `@{pr_author}` reached the "
+                        f"{MAX_FOLLOWUPS_PER_24H_BRAND_NEW}/24h auto-merge limit"
+                    )
+                    note(f"Auto-merge held for maintainer review on PR #{pr_number}: {reason}.")
+                    post_pr_comment(
+                        repo,
+                        pr_number,
+                        token,
+                        f"All automated checks passed. Live preview: {preview_url}\n\n"
+                        f"Auto-merge is held for a quick maintainer review ({reason}).",
+                        dedup_marker=preview_url,
+                    )
+                    return False, [], [], ""
+        else:
+            if is_established:
+                daily_cap = MAX_MERGES_PER_24H_CIRCUIT_BREAKER
+            elif is_brand_new:
+                daily_cap = MAX_MERGES_PER_24H_BRAND_NEW
+            else:
+                daily_cap = MAX_MERGES_PER_24H_NEW
             recent_merges = count_author_recent_new_finding_merges(repo, pr_author, token, since_iso)
             if recent_merges is not None and recent_merges >= daily_cap:
                 reason = f"`@{pr_author}` reached the {daily_cap}/24h new-finding auto-merge safety limit (follow-ups are exempt)"
@@ -592,7 +605,32 @@ def process_pr(
 
 
 def pr_check_passed(repo: str, head_sha: str, token: str) -> bool:
-    """Return True if the latest `check` check-run on `head_sha` completed with `success`."""
+    """Return True if `head_sha` passed `check-finding` via either:
+      1. The `skydex/check-finding` commit status posted by `github-actions[bot]`
+         (used by `pull_request_target` so brand-new fork contributors need zero manual approval), OR
+      2. A completed `success` check-run named `check` on `head_sha` (legacy `pull_request` runs).
+    """
+    scode, statuses = gh_json(
+        "GET",
+        f"/repos/{repo}/commits/{head_sha}/statuses?per_page=30",
+        token,
+    )
+    if scode == 200 and isinstance(statuses, list):
+        # GitHub returns statuses newest-first; only trust our bot-posted check context.
+        trusted = [
+            s for s in statuses
+            if isinstance(s, dict)
+            and s.get("context") == CHECK_STATUS_CONTEXT
+            and str((s.get("creator") or {}).get("login") or "").lower() in TRUSTED_STATUS_CREATORS
+        ]
+        if trusted:
+            latest_status = sorted(
+                trusted,
+                key=lambda s: (str(s.get("updated_at") or s.get("created_at") or ""), int(s.get("id") or 0)),
+                reverse=True,
+            )[0]
+            return latest_status.get("state") == "success"
+
     code, data = gh_json(
         "GET",
         f"/repos/{repo}/commits/{head_sha}/check-runs?check_name=check&per_page=20",
@@ -673,7 +711,7 @@ def sweep_open_passing_prs(
     repo: str,
     token: str,
     revalidate_secret: str,
-    max_merges: int = 15,
+    max_merges: int = 25,
 ) -> int:
     """Fast real-time catch-up sweep via single GraphQL query (zero search-index lag)."""
     all_slugs: list[str] = []

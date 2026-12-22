@@ -1,0 +1,38 @@
+{
+  "stars": {
+    "query": "select * from gaiadr4.gaia_source where source_id in (3078230858072354432,3078230862366830848,3078230931087078016)",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "utc": "2026-12-14T04:10:52.941114+00:00",
+    "sha256": "28447643bafba8df82382475dd4ffb999c947c01fb8740bf7cde1bccad56acc9",
+    "rows": 3
+  },
+  "field": {
+    "query": "select source_id,ra,dec,phot_g_mean_mag,pmra,pmdec,ruwe from gaiadr4.gaia_source where 1=contains(point('ICRS',ra,dec),circle('ICRS',129.361335,0.303153,0.03))",
+    "url": "https://gea.esac.esa.int/tap-server/tap/sync",
+    "utc": "2026-12-14T04:12:50.907892+00:00",
+    "sha256": "510a14006dc2082c526a67a56e95ca22b7435761f3a3a07fd0742b07a501139c",
+    "rows": 30
+  },
+  "image": {
+    "url": "https://www.legacysurvey.org/viewer/fits-cutout?ra=129.361335&dec=0.303153&layer=hsc-dr3&pixscale=0.168&size=1280&bands=grz",
+    "sha256": "4b9c1f57e396ed5b112a0462491a488ed3a734d103fd1c6f9f3f83cd596376d8",
+    "utc": "2026-12-14T04:16:05.236099+00:00"
+  },
+  "epoch_astrometry": {
+    "A": {
+      "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=Gaia+DR4+3078230858072354432&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_STANDARD",
+      "sha256": "2acfd3779c53e0a457fd419996a497562476c0f7e75b9063c8c82fb577f0df11",
+      "file_mtime_utc": "2026-12-17T15:44:34.467203+00:00"
+    },
+    "B": {
+      "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=Gaia+DR4+3078230862366830848&FORMAT=csv&DATA_STRUCTURE=DATAMODEL_STANDARD",
+      "sha256": "216049750e8afa1f45b94ac549e0f41c5bdd257f6b94a3a81e3ab3aea1f81862",
+      "file_mtime_utc": "2026-12-17T15:44:34.360696+00:00"
+    },
+    "C": {
+      "url": "https://gea.esac.esa.int/data-server/data?RETRIEVAL_TYPE=EPOCH_ASTROMETRY&ID=Gaia+DR4+3078230931087078016&FORMAT=csv",
+      "sha256": "c945d14e2d84512d06649a7e4e540477a59764dad98a8732fa9d851b4f4f60b9",
+      "file_mtime_utc": "2026-12-16T04:02:28.429245+00:00"
+    }
+  }
+}

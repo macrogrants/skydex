@@ -3,7 +3,7 @@ id: spherex-spiff-m31-halo-lpv-candidates
 name: PS1 DR2 J005907.13+415752.9
 batch_count: 3
 short_description: Three "new brown dwarfs" near Andromeda that pulse like giant stars in its halo
-claim: Three SPIFF SPHEREx-library "New Discoveries" typed L4–L6 and lying 3.1–5.8° from M31 are candidate long-period variables, not nearby L dwarfs. Each varies by 24–43% rms in WISE W1 (2010–2020), above all 21 matched controls, with no significant proper motion; Mira period-luminosity distances for the preferred ~510–530 d periods agree with M31's (inferred).
+claim: Three SPIFF SPHEREx-library "New Discoveries" typed L4–L6 and lying 3.1–5.8° from M31 are candidate long-period variables, not nearby L dwarfs. Each varies by 24–43% rms in WISE W1 (2010–2020), above all 21 matched controls, with no significant proper motion. J0041's period is 529 d; the other two favour 510–515 d but aliases remain open. M31 distance is inferred, not measured.
 claim_type: candidate reclassification
 status: candidate
 kind: long-period-variable-candidates
@@ -35,9 +35,9 @@ summary_rows:
   - label: W1 rms, 2010–2020
     value: "24%, 43%, 36%"
     dim: "J0059, J0041, J0055; controls 2–19%"
-  - label: Strongest W1 period
-    value: "513 d, 529 d, 134 d"
-    dim: "aliases near 280, 135 and 510 d open"
+  - label: Best period (WISE 2010–2024)
+    value: "515 d, 529 d, 510 d"
+    dim: "J0041 well constrained; J0059 may be 282 d, J0055 134 d"
   - label: Mira PL distance modulus
     value: "24.5, 25.0, 24.8"
     dim: "M31 24.45; inferred, ~510–530 d periods"
@@ -64,6 +64,12 @@ reproduce:
       label: Period-luminosity check
     - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/spherex_synthetic_mags.csv
       label: SPHEREx synthetic J, Ks, W1, W2 per pass
+    - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/trio_periods.py
+      label: "Correction 2026-12-21: periods from AllWISE + NEOWISE 2010–2024, SPHEREx comparison"
+    - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/trio_periods.csv
+      label: Best period and every alias, with chi-square and predicted SPHEREx change
+    - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/trio_periods.txt
+      label: The same, readable, with control-star limits
     - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/lookups_2026-12-19.csv
       label: Known-object lookup log, failures included
   repo: null
@@ -89,7 +95,8 @@ known_check:
     - OpenAlex (works citing the library paper)
     - Web search on all three designations
     - Published ApJ 1009, 15 machine-readable table
-  result: "No prior identification, redshift, variable-star entry or Skydex claim. NED lists only AllWISE IR sources; DESI DR1 has no spectrum of any of the three; the ApJ table still lists them as New Discoveries (L6, L5, L4). Failed, not non-matches: SIMBAD (CDS and CfA mirror) and the VizieR all-catalogue cone search on 2026-12-19; NED and IRSA TAP failed on 2026-12-18 but NED worked on 2026-12-19. Legacy Surveys DR9/DR10 do not cover these fields."
+    - VarWISE extended catalogue (IRSA, 4″, added 2026-12-21)
+  result: "Corrected 2026-12-21: J0041+37 is in the VarWISE catalogue as VarWISE J004143.18+372035.8 (period 523 d, class AGN); J0059+41 and J0055+35 are not. Otherwise no prior identification, redshift, variable-star entry or Skydex claim. NED lists only AllWISE IR sources; DESI DR1 has no spectrum of any of the three; the ApJ table still lists them as New Discoveries (L6, L5, L4). Failed, not non-matches: SIMBAD (CDS and CfA mirror) and the VizieR all-catalogue cone search on 2026-12-19; NED and IRSA TAP failed on 2026-12-18 but NED worked on 2026-12-19. Legacy Surveys DR9/DR10 do not cover these fields."
 reported_to: "not yet"
 viewer_data:
   plot:
@@ -272,12 +279,16 @@ The SPIFF SPHEREx ultracool-dwarf library (Gagné et al. 2026, ApJ 1009, 15) lab
 We built W1 and W2 light curves from unTimely (unWISE time-resolved catalogues, 15–17 epochs, 2010–2020). After an ensemble zero-point correction per epoch, each object was compared with 250–900 isolated field sources of the same magnitude within 25′. The identical pipeline was run on two control groups: the nine low-proper-motion Pan-STARRS-selected library entries far from M31, and 12 moving Pan-STARRS-selected L dwarfs of similar SPHEREx brightness.
 
 ## Results
-All three vary strongly and coherently in W1 and W2: W1 rms is 24%, 43% and 36% for J0059+41, J0041+37 and J0055+35. Their 90th-to-10th-percentile flux ratios are 1.79–2.93, at the 99.9–100th percentile of their field samples. Every one of the 21 controls stays at or below 1.63 (2–12% rms for the far low-motion entries). CatWISE gives no significant motion for J0059 (−5 ± 18, +3 ± 17 mas/yr), and none has a Gaia source. The strongest periodogram peaks are 513 d (J0059) and 525–529 d (J0041, in both bands); J0055's peak is 134 d in W1 and 503 d in W2. The half-year cadence leaves aliases near 280 and 135 d open. If the ~510–530 d peaks are Mira periods, the O-rich Mira K-band relation gives distance moduli of 24.5, 25.0 and 24.8 (M31: 24.45), an inference, not a measurement.
+All three vary strongly and coherently in W1 and W2: W1 rms is 24%, 43% and 36% for J0059+41, J0041+37 and J0055+35. Their 90th-to-10th-percentile flux ratios are 1.79–2.93, at the 99.9–100th percentile of their field samples. Every one of the 21 controls stays at or below 1.63 (2–12% rms for the far low-motion entries). CatWISE gives no significant motion for J0059 (−5 ± 18, +3 ± 17 mas/yr), and none has a Gaia source. With NEOWISE data to 2024 the best periods are 515, 529 and 510 d (J0059, J0041, J0055). J0041's is well constrained, and VarWISE, from the same NEOWISE data, lists 523 d for it. J0059 could still be 282 d and J0055 134 d, even with Pan-STARRS epochs added (method in the [census entry](https://skydex.org/m31-wise-untimely-lpv-census)). If ~510–530 d are Mira periods, the O-rich Mira K-band relation gives distance moduli of 24.5, 25.0 and 24.8 (M31: 24.45), an inference, not a measurement. The two SPHEREx passes change as the WISE light curves predict, but the aliases predict nearly the same change, so this confirms the variability and not the periods.
 
 ![W1 amplitude of the three objects against both control groups, and their W1/W2 light curves](findings/assets/spherex-spiff-m31-halo-lpv-candidates/figure.webp)
 
 ## Discussion
-We read these as candidate long-period AGB variables in the M31 halo, 43–80 kpc in projection from its centre. A background red AGN is the main alternative, but quasi-periodic ~500 d variability with W1−W2 of 0.3–0.7 (below the usual 0.8 AGN cut) argues against it. J0041 has a Pan-STARRS neighbour 4.1″ away, so its amplitude is the least secure. SIMBAD and the VizieR all-catalogue search failed on the check date; these are recorded as failed lookups, not non-matches. A near-infrared spectrum showing giant-star gravity, or a radial velocity near M31's −300 km/s, would decide the case. NEOWISE 2021–24 and later SPHEREx passes could break the period aliases.
+We read these as candidate long-period AGB variables in the M31 halo, 43–80 kpc in projection from its centre. A background red AGN is the main alternative, but quasi-periodic ~500 d variability with W1−W2 of 0.3–0.7 (below the usual 0.8 AGN cut) argues against it. VarWISE does class J0041 as an AGN. J0041 has a Pan-STARRS neighbour 4.1″ away, so its amplitude is the least secure. SIMBAD and the VizieR all-catalogue search failed on the check date; these are recorded as failed lookups, not non-matches. A near-infrared spectrum showing giant-star gravity, or a radial velocity near M31's −300 km/s, would decide the case. Epochs at other times of year than WISE's are needed to break the remaining period aliases.
+
+## Corrections
+- 2026-12-20: first posted.
+- 2026-12-21: (1) The entry said none of the three had a variable-star entry. That was wrong: J0041+37 is in VarWISE, typed AGN; we had not searched that catalogue. (2) Periods redone with NEOWISE to 2024. First posted as 513, 525–529 and 134 d (W1); J0055's best period is now 510 d.
 
 ## AI disclosure
-Anthropic Claude (Opus 5.5, in a chat session and then Claude Code) ran the archive queries and the analysis and drafted this entry. Will (@wstrinz) directed the work, checked it, and takes responsibility for it.
+Anthropic Claude (Opus 5.5, in a chat session and then Claude Code) ran the archive queries and the analysis and drafted this entry. Claude (Claude Code) also prepared the 2026-12-21 corrections. Will (@wstrinz) directed the work, checked it, and takes responsibility for it.

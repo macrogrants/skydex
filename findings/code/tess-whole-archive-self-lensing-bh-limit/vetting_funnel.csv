@@ -1,0 +1,12 @@
+stage,run_28sec,run_69sec_10x,total_97sec,mechanism
+1_spoc_2min_fits_streamed,336050,1255111,1591161,"All SPOC 2-min FITS across 97/99 sectors (S1-16, 18-19, 21-99)"
+2_bright_t_le_12p5_and_coverage,222832,1001472,1224304,"416,751 unique bright stars (83,799 star-years); T<=12.5, >=400 cadences"
+3_raw_matched_filter_snr8,39933,121780,161713,9 limb-darkened templates (2h-36h)
+4_automated_lc_shape_sap_vetoes,2897,12087,14984,"Shoulder jump (105652), SAP mismatch (90917), dip/osc (76237), FRED flare (69883)"
+5_per_sector_common_mode_cluster,1880,8734,10614,"4,370 rejected on scattered-light / momentum-dump clusters"
+6_lomb_scargle_and_recurrence,866,4273,5139,"5,475 rejected (LS > 0.25 or recurring far-window peaks/dips)"
+7_spoc_tpf_and_sap_bkg_veto,45,142,187,"4,952 rejected (4,756 moving asteroids, 4,765 outside-ap trails, 3,280 off-target, 1,061 bkg spikes)"
+8_gaia_dr3_mdwarf_gap_dip_tail,18,45,63,"124 rejected (M-dwarf flares, heartbeat dips, flare tails, gap steps)"
+9_multisector_simbad_jpl_deep,2,14,16,"39 rejected (8 periodic heartbeat binaries, RS CVn flares, pulsators, EBs, >0.25 px motion)"
+10_visual_2min_lc_inspection,1,3,4,12 visually rejected -> 4 Tier-1 survivors
+11_tier1_centroid_scurve_gaia_dr4_fsld,0,0,0,4/4 Tier-1 decisively refuted (3 moving-source S-curves + DR4 i=120.9 deg + 1 T=5.1 bleed/bkg artifact)

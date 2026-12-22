@@ -1,0 +1,220 @@
+{
+  "finding_id": "tess-occ-488-kreusa-20231130",
+  "target_body": "(488) Kreusa (A902 MC)",
+  "spkid": 20000488,
+  "diam_neowise_km": {
+    "value": 168.12,
+    "sigma": 2.1,
+    "ref": "Masiero et al. (2012), ApJL 759, L8"
+  },
+  "occulted_star": {
+    "tic_id": "TIC 269561393",
+    "gaia_dr3_source_id": "3424757959203232512",
+    "ra_icrf_epoch_deg": 89.8042926,
+    "dec_icrf_epoch_deg": 23.4019183,
+    "gmag": 12.121,
+    "tmag": 10.72,
+    "ruwe": 1.009,
+    "projected_star_diameter_km": 0.393
+  },
+  "tess_observation": {
+    "sector": 72,
+    "camera": 1,
+    "cadence_s": 200.0,
+    "fits_headers": {
+      "CRMITEN": true,
+      "CRBLKSZ": 10,
+      "DEADC": 0.792
+    },
+    "utc_tess_ca": "2023-11-30T18:22:11Z",
+    "jd_tdb_tess_ca": 2460279.266208,
+    "mjd_utc_tess_ca": 60278.76541,
+    "row_zero_based": 8064,
+    "dt_spacecraft_s": 75.0,
+    "quality_flag": 0
+  },
+  "space_parallax_and_earth_miss": {
+    "icrf_parallax_arcsec": 192.96,
+    "sky_baseline_km": 286066.5,
+    "tess_projected_dist_at_1822_re": 44.91,
+    "earth_ca_utc": "2023-11-30T15:10:00Z",
+    "earth_cross_track_miss_km": 254714.0,
+    "earth_cross_track_miss_re": 39.98,
+    "unobservable_from_earth": true
+  },
+  "unified_v4p1_photometry": {
+    "method": "Central 7x7 (49-px) 20th-percentile background, central 5x5 static template (0.08<|dt_sc|<0.35 d, Q=0), curvature-free 4-neighbor cubic matched filter",
+    "dip_pct": -7.161,
+    "mad_pct": 0.238,
+    "a_over_mad_not_gaussian_sigma": 30.06,
+    "r_psf": 0.954,
+    "r_psf_null_p99": 0.687,
+    "dcen_px": 0.459,
+    "full_sector_null_n": 8959,
+    "event_exceedance_n": 0,
+    "p_emp": 0.00011160714285714285,
+    "joint_event_exceedance": 0,
+    "joint_fixed_4_0p70_full": {
+      "hits": 1,
+      "rows_zero_based": [
+        2489
+      ]
+    },
+    "joint_fixed_4_0p70_stride5": {
+      "n_null_nonov": 1795,
+      "joint_event_exc": 0,
+      "joint_fixed_4_0p70_exc": 0
+    },
+    "same_frame_25x25_field_stars": {
+      "n_gt100_eps": 9,
+      "n_as_deep_gt100": 0,
+      "n_gt30_eps": 11,
+      "n_as_deep_gt30": 0,
+      "median_dip_gt30_pct": -0.04
+    },
+    "v2_v3_v4_background_changelog": {
+      "name": "488 Kreusa (A902 MC)",
+      "idx_sc": 8064,
+      "v2_border24": {
+        "dip_pct": -7.304,
+        "mad_pct": 0.239,
+        "a_mad": 30.61,
+        "n_exc": 0,
+        "n_null": 8959
+      },
+      "v3_full25x25": {
+        "dip_pct": -7.131,
+        "mad_pct": 0.202,
+        "a_mad": 35.38,
+        "n_exc": 0,
+        "n_null": 8959
+      },
+      "v4_central7x7": {
+        "dip_pct": -7.161,
+        "mad_pct": 0.238,
+        "a_mad": 30.06,
+        "n_exc": 0,
+        "n_null": 8959
+      }
+    }
+  },
+  "pixel_level_2d_prf_comparison": {
+    "independent_pixels_5x5": {
+      "chi2_H0": 642.24,
+      "chi2_H1": 147.06,
+      "rchi2_H1_caveat": 7.74,
+      "delta_chi2": 495.19,
+      "delta_BIC": 491.97,
+      "variance_inflated_delta_chi2": 63.98,
+      "f_occ_pct_model_conditional": 6.802,
+      "near_miss_54_max_dchi2": 7.73,
+      "same_ccd_field_star_at_idx8064_dchi2": 0.17,
+      "same_ccd_field_star_54_flanking_max_dchi2": 4.7
+    },
+    "full_25x25_empirical_covariance_GLS": {
+      "n_quiet_frames_for_cov": 4455,
+      "target_idx8064": {
+        "chi2_cov_H0": 1472.74,
+        "rchi2_cov_H0": 73.637,
+        "chi2_cov_H1": 193.23,
+        "rchi2_cov_H1": 10.17,
+        "delta_chi2_cov": 1279.51,
+        "delta_BIC_cov": 1276.29,
+        "f_occ_pct": 7.397,
+        "dy_px": -0.0014,
+        "dx_px": 0.0004
+      },
+      "near_miss_54_controls": {
+        "rchi2_cov_H0_median": 1.279,
+        "delta_chi2_cov_median": 0.74,
+        "delta_chi2_cov_max": 10.01
+      },
+      "variance_inflated_independent_dchi2": 63.98
+    },
+    "explicit_5frame_moving_asteroid_PRF_summary": {
+      "horizons_wcs_velocity_px_per_200s": {
+        "vx": -0.022,
+        "vy": -0.0696,
+        "speed": 0.073
+      },
+      "target_idx8064": {
+        "k_center": 8064,
+        "ast_sep_px_at_center": 0.027,
+        "chi2_H0_125px": 122060.91,
+        "rchi2_H0": 1173.663,
+        "chi2_H1_125px": 120449.21,
+        "rchi2_H1": 1169.41,
+        "delta_chi2": 1611.7,
+        "delta_BIC": 1606.87,
+        "f_occ_pct": 7.569,
+        "F_ast_ratio": 0.59,
+        "ast_offset_at_tca_px": [
+          0.287,
+          -0.192
+        ]
+      },
+      "matched_close_appulse_12_controls_f_occ_range_pct": [
+        -2.09,
+        -0.18
+      ],
+      "matched_close_appulse_positive_dips": 0
+    }
+  },
+  "crm_2s_chord_inversion": {
+    "nominal_b_km": 18.8,
+    "horizons_3sig_smaa_km": 23.7,
+    "v_perp_kms": 11.54,
+    "crm_b0_expected_drop_pct": 6.8385,
+    "crm_b0_max_drop_pct": 7.8542,
+    "inferred_duration_s_model_conditional": [
+      15.1,
+      2.8
+    ],
+    "inferred_chord_km_model_conditional": [
+      174.0,
+      32.0
+    ],
+    "damit_model_16430_max_3d_chord_km": 193.42
+  },
+  "own_field_blind_injection_kreusa": {
+    "name": "488 Kreusa (A902 MC)",
+    "sector": 72,
+    "gmag": 12.12,
+    "mad_pct": 0.238,
+    "n_trials_nonov": 400,
+    "null_fa_4_r070": 0,
+    "null_fa_5_r075": 0,
+    "null_fa_rows_zero_based": [],
+    "null_fa_95_upper_per_trial": 0.00746,
+    "recovery_by_duration": {
+      "0.5s": {
+        "rec_4_r070": 0.0,
+        "rec_5_r075": 0.0
+      },
+      "1.0s": {
+        "rec_4_r070": 0.0,
+        "rec_5_r075": 0.0
+      },
+      "2.0s": {
+        "rec_4_r070": 0.0075,
+        "rec_5_r075": 0.0
+      },
+      "4.0s": {
+        "rec_4_r070": 0.7325,
+        "rec_5_r075": 0.4875
+      },
+      "6.0s": {
+        "rec_4_r070": 0.9475,
+        "rec_5_r075": 0.9075
+      },
+      "10.0s": {
+        "rec_4_r070": 0.975,
+        "rec_5_r075": 0.9725
+      },
+      "15.0s": {
+        "rec_4_r070": 0.985,
+        "rec_5_r075": 0.9825
+      }
+    }
+  }
+}

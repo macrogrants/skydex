@@ -1,0 +1,145 @@
+TIC 7485187 | Gaia DR4 host comparison
+
+Scope
+
+The measurements favor the position of Gaia DR4 5933563191438241408 (A)
+over that of 5933563191438240384 (B), 2.612 arcsec away, as the origin
+of the published primary dips. They cannot distinguish A from a closer
+unresolved contaminant. No orbital solution, secondary detection or
+new binary is claimed. The TESS clock and choice of candidates come
+from dhillonv10's SkyDex study. This exploratory follow-up selected a
+promising field after screening multiple ambiguous systems.
+
+Reproduction
+
+Run "python replay.py" from this directory, offline. Compare stdout to
+results.txt. Tested with Python 3.12, numpy 2.3.5, pandas 2.2.3 and
+astropy 8.0.3. Treat identifiers as strings when importing CSV files.
+The relative input visits.csv contains the derived measurements before
+time matching and window selection.
+
+Optional online reproduction needs requests and the public ESA services.
+Run "python rebuild.py" and then "python replay.py rebuilt.csv". To use
+previously downloaded source files, supply "--cache DIR" to rebuild.py
+with names as in sources.csv. The manifest includes exact GET URLs, UTC
+retrieval times, SHA-256 of the original responses and SHA-256 of the
+extracted CSV files. Generated ZIP packaging, CSV order and live services
+can vary. If a digest differs, compare the sorted derived data before
+relying on a replay. Rebuild checks the target row and its clock against
+the pinned SkyDex file, then matches Gaia products by exact DR4 source
+and transit IDs. Only this target and its local controls are extracted.
+
+Clock and paired photometry
+
+The published period is 4.967241 d and the primary epoch is BJD TDB
+2460815.0513. Use the approximate 4.08 h duration as a symmetric window.
+From the baseline exclude the same width around secondary phase 0.5814.
+Gaia g_obs_time is barycentric JD TCB minus 2455197.5. Convert to TDB
+with Astropy. No time offset was fitted. Use the closest qualifying
+visit to the predicted center per cycle, selected by time alone.
+
+Require positive G flux and signal/noise, at least five reported G
+observations and five AF flag slots clear of bits 0-5 and 8. Pair A
+and B within five seconds. Check unique matched transits, CCD row and
+field of view using transit ID bits. Of 73 pairs, six fall in four
+primary windows and four in secondary windows. The other 63 provide
+off-window medians. Normalize A, B and their ratio separately. Report
+100 times one minus the normalized flux or ratio. A negative deficit
+means brighter than baseline.
+
+At the four nearest visits A shows a 2.573% median G deficit and B a
+0.073% median increase. A/B drops 2.511%. The median deficit for all
+six visits is 2.362%, or 2.437% taking means within cycles first.
+At -1.043 h in cycle -686 both sources dim and the ratio increases
+0.29%. This visit does not support localization. The other extra
+visit at -1.716 h in cycle -575 supports A.
+
+Checks and reasons for caution
+
+1. Bits 6 and 7 concern mean-source filtering. A has eight and nine
+bit-7 AF rejections at the selected visits in cycles -632 and -575.
+Keeping only pairs with every AF photometric flag slot zero leaves
+two cycles and a 2.010% median differential deficit. Row 4 lacks
+AF9, so a zero slot does not guarantee a physical sample. Requiring
+also S/N >=500 on both sources, five along-scan samples used by AGIS
+on both, and neither source multipeak or blended leaves just cycle
+-668 (2.357%). The same joint test with five zero flag slots per
+source retains cycles -668 and -575, using the earlier visit for the
+latter. Their median deficit is 2.362%. Each test also reports a
+baseline recalculated with that test's cuts.
+
+2. Actual DR4 epoch astrometry labels neither source blended or
+multipeak in any primary pair. This is a narrow processing diagnostic.
+Cycle -686 lacks scan angles and AGIS-used measurements. For the other
+three center visits compare G ratios against outside observations
+within 10 degrees of A's median AF scan angle modulo 180 degrees.
+Deficits are 2.36-2.65% against 4, 18 and 10 controls respectively.
+Same-row and field-of-view tests are separate and sometimes rely on a
+single comparison. Controls may overlap.
+
+3. Calibrated AF1-AF9 fluxes are compared by detector, requiring bits
+0-5 and 8 clear on both sides and at least five finite ratios per visit.
+The 35 available center pairs all give below-baseline A/B values and
+A itself is below its own detector baseline in all 35. B is below in 19.
+The median of four visit medians gives a 2.517% deficit. Requiring all
+flags zero on each retained detector leaves three usable cycles with
+a 2.233% median including a replacement wing visit. Sky Mapper, a
+different CCD in the same passages, gives a 2.582% median ratio deficit
+even with both SM flags zero. These are four events. Repeated detectors
+and channels share measurements and systematics.
+
+4. EPOCH_IMAGE samples are already electronically de-biased. Sum all
+electrons in each ungated class-2 1D window of nominal width (AF1
+12 samples, AF2-AF9 18). No background subtraction or PSF fit. At
+the four centers all 35 A/B detector sums are relatively depressed.
+This is a weak cross-check only. The absolute sums fall below baseline
+in just 9/35 samples on each star, raw ratio scatter is large, and
+a same-row, same-field comparison for cycle -668 reverses sign with
+only one control. The image sums cannot yield a reliable eclipse depth.
+
+5. Controls C and D are the other two brightest field stars in the
+23.4 arcsec cone around the quoted TIC position. Their G deviations
+at the four nearest primary visits are under 0.8% in absolute value.
+Their baselines use each star's own available visits. No BP/RP host
+claim is made.
+
+6. Nine of 63 outside G ratios are as low as the weakest selected
+center. The joint G and Sky Mapper criterion admits 1/62 controls.
+A 2,000-point phase grid excludes windows overlapping nominal eclipses
+and requires at least four cycles. None of 194 eligible offsets matches
+the median G ratio dip. These windows overlap and the diagnostics were
+chosen during exploration. Neither fraction is a p-value. Perturbing
+period and epoch by up to three quoted errors on a grid while keeping
+the original baseline gives 2.01-2.51% deficits. This sensitivity test
+does not account for physical timing variations. A future spatially
+resolved primary sequence with outside reference frames would be
+more decisive.
+
+Data dictionary
+
+visits.csv uses tcb in days from the Gaia origin, g and sm in electrons
+per second, snr for G, n for G CCD count, good/zero/reject for AF flag
+slot counts, angle in degrees, used for count of AGIS along-scan uses,
+and multi/blended for epoch astrometric diagnostics. af1-af9 are fluxes
+in electrons per second, flag1-flag9 and smflag are PhotPipe bit fields
+and image1-image9 are window sums in electrons. Blank fields indicate
+unavailable measurements or products outside the scope of the controls.
+In results.txt, t is BJD TDB, off is signed hours from primary center
+and clear is the smaller zero-slot count. Detector rows in the center
+tables follow cycles -686, -668, -632, -575 before extra quality cuts.
+
+Provenance and documentation
+
+https://skydex.org/tess-qlp-eclipsing-binaries-dec2026
+https://github.com/macrogrants/skydex/blob/0783b3d/findings/code/tess-qlp-eclipsing-binaries-dec2026/binaries.csv
+https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_photometry/ssec_dm_epoch_photometry.html
+https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_photometry/ssec_dm_epoch_photometry_ccd.html
+https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_astrometry.html
+https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrometry/ssec_dm_epoch_image.html
+
+This work has made use of data from the European Space Agency (ESA)
+mission Gaia (https://www.cosmos.esa.int/gaia), processed by the Gaia
+Data Processing and Analysis Consortium (DPAC,
+https://www.cosmos.esa.int/web/gaia/dpac/consortium). Funding for the
+DPAC has been provided by national institutions, in particular the
+institutions participating in the Gaia Multilateral Agreement.

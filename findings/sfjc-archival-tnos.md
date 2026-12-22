@@ -1,9 +1,9 @@
 ---
 id: "sfjc-archival-tnos"
 name: "SDO Hunter Phoenix (lead: SFJC0018)"
-batch_count: 28
-short_description: "28 faint worlds beyond Neptune found by one amateur in public telescope archives"
-claim: "28 trans-Neptunian object candidates found in archival DECam images (plus CFHT MegaCam and VST where available), each measured on 3-5 nights over 12-58 days, at 33-59 AU, none identified with a known or posted object (an identification needs a chance coincidence below 1%); 24 of 28 submitted to the MPC."
+batch_count: 30
+short_description: "30 faint worlds beyond Neptune found by one amateur in public telescope archives"
+claim: "30 trans-Neptunian object candidates found in archival DECam images (plus CFHT MegaCam and VST where available), each measured on 3-5 nights over 7-58 days, at 32-59 AU, none identified with a known or posted object (an identification needs a chance coincidence below 1%); 22 of 30 submitted to the MPC."
 claim_type: "new discovery"
 status: "candidate"
 kind: "trans-neptunian-object-candidates"
@@ -46,24 +46,26 @@ identifiers:
   - "SFJC0024"
   - "SFJC0025"
   - "SFJC0026"
-  - "SFJC0027 (MPC trkSub S33834G)"
-  - "SFJC0028 (MPC trkSub S33855M)"
   - "SFJC0029 (MPC trkSub S15020C)"
+  - "SFJC0030"
+  - "SFJC0031"
+  - "SFJC0032"
+  - "SFJC0033"
 summary_rows:
   - label: "objects"
-    value: "28 TNO candidates"
-    dim: "3-5 nights over 12-58 days each, 2017-2023"
+    value: "30 TNO candidates"
+    dim: "3-5 nights over 7-58 days each, 2003-2023"
   - label: "distances"
-    value: "33-59 AU from the Sun"
+    value: "32-59 AU from the Sun"
     dim: "H_r 7.0-10.0, about 30-240 km"
   - label: "lead object"
     value: "SFJC0018: 58.9 AU, i 11.3 deg"
     dim: "3 nights over 56 days, 2021"
   - label: "MPC"
-    value: "24 of 28 submitted (Dec 2026)"
-    dim: "24 waiting for the MPC to verify our archival station code; the rest not yet"
+    value: "22 of 30 submitted (Dec 2026)"
+    dim: "22 waiting for the MPC to verify our archival station code; the rest not yet"
 viewer_data:
-  export_pill: "28 TNO candidates · archival DECam · SDO Hunter Phoenix"
+  export_pill: "30 TNO candidates · archival DECam · SDO Hunter Phoenix"
   orbits_file: "findings/code/sfjc-archival-tnos/catalog.csv"
   el:
     a: 59.46791
@@ -136,12 +138,16 @@ reproduce:
       label: "SFJC0025: ADES 2022 positions (not yet submitted)"
     - path: "findings/code/sfjc-archival-tnos/ades/SFJC0026.psv"
       label: "SFJC0026: ADES 2022 positions (not yet submitted)"
-    - path: "findings/code/sfjc-archival-tnos/ades/SFJC0027.psv"
-      label: "SFJC0027: ADES 2022 positions as submitted to the MPC (2026-12-21T09:06:39.680_0000CRMH)"
-    - path: "findings/code/sfjc-archival-tnos/ades/SFJC0028.psv"
-      label: "SFJC0028: ADES 2022 positions as submitted to the MPC (2026-12-21T09:06:43.632_0000CRMI)"
     - path: "findings/code/sfjc-archival-tnos/ades/SFJC0029.psv"
       label: "SFJC0029: ADES 2022 positions as submitted to the MPC (2026-12-21T09:06:33.376_0000CRMG)"
+    - path: "findings/code/sfjc-archival-tnos/ades/SFJC0030.psv"
+      label: "SFJC0030: ADES 2022 positions (not yet submitted)"
+    - path: "findings/code/sfjc-archival-tnos/ades/SFJC0031.psv"
+      label: "SFJC0031: ADES 2022 positions (not yet submitted)"
+    - path: "findings/code/sfjc-archival-tnos/ades/SFJC0032.psv"
+      label: "SFJC0032: ADES 2022 positions (not yet submitted)"
+    - path: "findings/code/sfjc-archival-tnos/ades/SFJC0033.psv"
+      label: "SFJC0033: ADES 2022 positions (not yet submitted)"
     - path: "findings/code/sfjc-archival-tnos/timestamps/2026-12-12_list.txt"
       label: "Dated fingerprint list of 2026-12-12"
     - path: "findings/code/sfjc-archival-tnos/timestamps/2026-12-14_list.txt"
@@ -161,17 +167,17 @@ data:
   release: "Public archive data as of 2026"
   usage_rules: "Public archival data; credit to the original programmes and to NOIRLab, CADC and ESO"
 known_check:
-  date: "2026-12-21"
+  date: "2026-12-22"
   sources:
     - "MPC orbit file (MPCORB) and unlinked-observation file (ITF), JPL"
     - "Skydex positions and orbits, including Cerati's GCT catalogue and web list"
     - "GitHub, Zenodo, Hugging Face and arXiv postings"
   result: "No identification with a known or posted object at a chance below 1%. Objects matched to another searcher's posting are left out."
-reported_to: "MPC: 24 of 28 submitted in December 2026 (submission IDs and states in catalog.csv); 24 held by the MPC pending verification of our archival station code. The other 4: not yet."
+reported_to: "MPC: 22 of 30 submitted in December 2026 (submission IDs and states in catalog.csv); 22 held by the MPC pending verification of our archival station code. The other 8: not yet."
 ---
 
 ## Plain-language summary
-These are 28 small icy bodies orbiting the Sun beyond Neptune, found by one amateur in old images from public telescope archives. None was in any public list when checked; each was seen on at least three nights over a week or more, enough to show how far away it is.
+These are 30 small icy bodies orbiting the Sun beyond Neptune, found by one amateur in old images from public telescope archives. None was in any public list when checked; each was seen on at least three nights over a week or more, enough to show how far away it is.
 
 ## Introduction
 Public archives of large survey cameras hold many faint trans-Neptunian objects that nobody has reported. This entry lists every SDO Hunter Phoenix candidate whose positions span a week or more. It is updated in place as arcs grow and new candidates pass their checks.
@@ -180,7 +186,7 @@ Public archives of large survey cameras hold many faint trans-Neptunian objects 
 Archival DECam images (and CFHT MegaCam and VST images where available) are shifted and stacked along trial motions of distant bodies, night by night. A candidate must recur on several nights along one orbit and look like a point source on each night's stack. Positions and magnitudes are measured on the stacks against Gaia DR3. A match to a known or posted body counts only when chance gives it under 1%.
 
 ## Results
-The 28 candidates were seen in 2017-2023 on 3-5 nights over 12-58 days. They lie 33-59 AU from the Sun, with H_r 7.0-10.0 (about 30-240 km across for albedos 0.15-0.05). The lead object, SFJC0018, is 59 AU away. 24 have been submitted to the MPC. Orbits with their ranges are in catalog.csv, and positions in ades/.
+The 30 candidates were seen in 2003-2023 on 3-5 nights over 7-58 days. They lie 32-59 AU from the Sun, with H_r 7.0-10.0 (about 30-240 km across for albedos 0.15-0.05). The lead object, SFJC0018, is 59 AU away. 22 have been submitted to the MPC. Orbits with their ranges are in catalog.csv, and positions in ades/.
 
 ## Discussion
 These are candidates until someone confirms them independently. Arcs of weeks fix distance and inclination well but leave a and e loose: catalog.csv gives 10-90% ranges, and the orbit view shows one typical orbit for each. Some candidates are not listed yet: those still being compared with other searchers or observing teams, and those waiting to be measured. New images at the predicted places would confirm each orbit.
@@ -192,3 +198,4 @@ Every number in catalog.csv comes from the attached report files alone (two-body
 - 2026-12-18: first posting: 24 objects.
 - 2026-12-19: Bitcoin dating updated for SFJC0001, SFJC0002, SFJC0003, SFJC0004, SFJC0005, SFJC0015, SFJC0022; renamed from "SFJC survey" to "SDO Hunter Phoenix" (the address and the SFJC codes are unchanged).
 - 2026-12-21: added 5 objects (SFJC0025, SFJC0026, SFJC0027, SFJC0028, SFJC0029); SFJC0004 withdrawn as a discovery: it is 2026 GZ131, designated by others in 2026 (one orbit fits their 2026 positions and our 2019 ones; the chance of a coincidence is far below 1%); its row and positions stay here marked withdrawn, and the positions are now listed in the SDO Hunter Phoenix precoveries entry.
+- 2026-12-22: added 4 objects (SFJC0030, SFJC0031, SFJC0032, SFJC0033); SFJC0027 withdrawn as a reported discovery: likely a real body, but a frame-by-frame check after posting found some of its positions too faint to stand, and the nights measured well enough (20 and 22 Aug 2019) make too short an arc to report; its row and positions stay here marked withdrawn, its MPC submission (S33834G) is being withdrawn too, and it can return if more images strengthen it; SFJC0028 withdrawn as a reported discovery: probably a real body but faint on every night; a frame-by-frame check after posting found some of its positions too faint to stand, and the nights measured well enough (20 and 22 Aug 2019) make too short an arc to report; its row and positions stay here marked withdrawn, its MPC submission (S33855M) is being withdrawn too, and it can return if more images strengthen it.

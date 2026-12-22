@@ -103,7 +103,7 @@ Computed: see the table. The three were chosen from 40 stars whose timing matche
 
 ## Left out
 - TIC 767309572 also fits Gaia's curve, but a star of similar brightness is 2 arcsec away, and Roberts 2026 found a signal for the same Gaia star (under TIC 349925862) without confirming it; it is not claimed.
-- TIC 339809752 fits equally well with a steady period change; not claimed.
+- TIC 339809752 fits equally well with a steady period change in TESS alone; not claimed here. Gaia DR4 epoch photometry later ruled out the steady period change; see the entry `tic-339809752-gaia-dr4-eclipse-timing`.
 
 ## Open questions
 - Predicted eclipse times, published before the data (Zenodo doi:10.5281/zenodo.25445862, 2026-12-20): every primary eclipse of 2027-2028 for all three stars, from a third-star model fitted to all eclipse times and starting from Gaia's orbit, with uncertainties checked by a hold-out test and multiplied by 1.5. Decisive test: TIC 101816646 in TESS sectors 111-113 (November 2026 to February 2027, data not public when predicted), where the eclipses should come 13.3-14.9 min later than with a constant period (4.8-5.7 sigma); its possible extra companion makes it the most exposed prediction. TIC 273241608 gives 1.8-2.6 sigma tests in sectors 119, 121, 126 and 127 (8.6-12.5 min earlier than a constant period). TIC 265237996 cannot be tested in sector 112 (1.7 min difference). The outcome will be reported, pass or fail.

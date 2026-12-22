@@ -1,0 +1,69 @@
+ASASSN-24fw | Joshua Wicoff | 19 December 2026
+https://orcid.org/0009-0004-8884-2305
+
+Scope and reproduction
+
+This is a preliminary test on an already known star. The table observations.csv
+selects the required columns from ESA Gaia DR4 epoch astrometry for source
+3152916838954800512. Use accepted AF1–9 along-scan observations, discarding the
+sky mapper. Angles are in degrees and positions in mas. The scan vector is
+(sin ψ, cos ψ). Average both data and design columns within each visit using
+inverse squared centroid errors. From the TCB nanoseconds plus signed barycentric
+correction, convert to Julian years relative to J2017.5. Fit two sky coordinates,
+two proper motions, a free coefficient on the negative colour factor, and annual
+parallax. Include quadratic and cubic sky terms only for the descriptive fit.
+The graph shows residuals in the along-scan frame, whose direction changes.
+The error bars give the input standard deviations before fitting, including the
+20 µas visit floor. For the fixed-noise test form C by adding g² to every
+within-group entry of that diagonal covariance, including the diagonal. A gap
+above four days begins a new group.
+
+Run python reproduce.py for the table and score checks. Use --cover for the
+complete geometric checks on all three new sets of weights. The original
+five directions in full.txt serve as a reference. The companion tables include
+descriptive group estimates and hypothetical field corrections. The quick
+calculation does not repeat the full field reduction or verify orbit coverage.
+
+Data credit ESA/Gaia/DPAC. References include Gaia Collaboration (2016),
+The Gaia mission, and Gaia Collaboration (2026), Gaia Data Release 4:
+content and properties. National institutions, especially participants in the
+Gaia Multilateral Agreement, funded the Gaia Data Processing and Analysis
+Consortium, which processes observations from the European Space Agency's
+Gaia mission. See https://www.cosmos.esa.int/gaia and
+https://www.cosmos.esa.int/web/gaia/dpac/consortium.
+
+All-period bound
+
+
+Let M = M₁ + M₂, B = M₂/M and ℓ be the constant fraction of detected light from the companion. The mass scale multiplying the unit-mass orbit is F = |ℓ − B| M^(1/3). Under 0 ≤ ℓ ≤ 2B, M₁ ≥ 1.18 and M₂ ≤ 0.080 in solar units, F ≤ 0.080 / 1.26^(2/3) = 0.06857665… < 0.06860. Using 4π² as the gravitational parameter in au and Julian years slightly increases the allowed scale relative to the nominal solar value. The null is a single Keplerian driver of the photocentre with no other unmodelled movement. This is a conditional physical hypothesis.
+
+Use d orthogonal to the first five columns and dᵀp = −k < 0 for parallax column p. Define true parallax ϖ > 0 with the linear annual term (ϖ − z)p and z ≤ +0.085 mas. For each CCD form the two-vector w equal to the normalized CCD weight times d for its transit times the scan vector. The 2 × 2 matrix A sums outer products of these w with the unit-mass in-plane orbit positions. Constants and linear motion drop out. Every projected orbital orientation acts as a contraction. Its maximum possible matrix inner product is bounded by the nuclear norm, for A with rows (a,b),(c,d′) equal to
+
+    H = max{hypot(a+d′, c−b), hypot(a−d′, c+b)}.
+    E[dᵀy] ≤ kz + ϖ (FH − k).
+
+It suffices for each orbit that one direction in a collection have H < k/0.06860. The direction can differ from orbit to orbit. The smallest positive standardized gap (dᵀy − kz)/sqrt(dᵀCd) across that collection is then a lower bound on the distance to the null, by Cauchy–Schwarz. A bounded deterministic displacement of up to b per transit subtracts b times the sum of absolute d from the numerator. All units in a given expression must match. Multiple successful collections give the maximum of their lower bounds. At the true mean, after projecting out the five common nuisance terms the squared whitened noise has the χ²₆₈ distribution. This bounds the entire residual space at once, even with data-driven selection of d within it. This does not adjust for selection of the target, release flags, test design or noise model.
+
+### Independent orbit calculation
+
+The search used approximate sampled shapes and a conic optimizer only to propose directions. Use the stored text vectors as seeds. In `weights.py`, six independent pivot rows enforce the exact nuisance and parallax moments by solving a six-dimensional linear system with 240-bit FLINT balls. The exact vectors are defined by this solve. Small recomputed intervals around zero serve as implementation checks. The original right-inverse construction is distinct. Caps are rounded down and verified. The angular scan weights include an absolute conversion error below 10⁻¹² per component. The time bounds are expanded by 10⁻¹⁰ years. Each coordinate has constant sign of its scan component within a visit, checked on the raw data. Therefore a rectangle covering every position throughout the transit also covers each weighted coordinate average. The averages need not occur at a common time.
+
+Write u = 1/a for inverse semimajor axis of the unit-mass orbit, P = u^(−3/2), q = (1−e)/u and T for the pericentre closest to time zero. All observation times have |t| < 2.41 years.
+
+1. After centring the ellipse the radius is at most 1/u, so H ≤ Σ|d|/u. Use this tail at u ≥ 0.6875. One checked direction suffices.
+2. For q ≥ 4.25 the radius exceeds or equals 4.25. If |T| ≥ 8.75 the nearest passage is at least 6.34 years away from every point in the observing interval. For E in [0,π], E − e sin E ≤ E(1 − e cos E) and E ≤ √2 π √(1 − e cos E). For the latter, use 1 − e cos E ≥ E²/π² when e ≥ 1/2, or ≥ 1/2 otherwise. Kepler's equation then gives radius ≥ (√2 × 6.34)^(2/3) > 4.25. Since constant and linear terms vanish, integrate acceleration twice against K(s) = Σ w(s−t)₊. H ≤ 4π² ∫|K| ds / 4.25². The kernel vanishes outside the data interval. Its norm is convex between CCD knots, so the trapezoid sum is an upper bound. These checks use the CCD times.
+3. In the ordinary branch vary u from 0.125 to the short-period tail boundary, e from zero to one, and independent mean phase from −½ to +½ turns. Invert E − e sin E = 2π(phase + t u^(3/2)) by one-sided bisection on a 1/16384 radian lattice. At each trial use the full e interval to prove the respective inequality. For a bracket with centre E₀ and radius δ, the change in sine or cosine is bounded by min(δ, δ|derivative at E₀| + δ²/2). Bound cos E/u and √(1−e²) sin E/u. Dropping an orbit-dependent constant is allowed.
+4. In the long-period branch use u in [0,0.125], q in [0,4.25] and T in [−8.75,8.75]. The maximum absolute lag 11.16 years is below the shortest half-period. Set h = 2 sin(|E|/2)/√u and x = h√u/2. For 0 ≤ x ≤ 1 the formula below is continuous through both limiting endpoints. In particular B(0) = 1/6.
+
+       B(x) = [asin x − x√(1−x²)] / (4x³)
+            = ½ ∫₀¹ v² / √(1−v²x²) dv
+       2π|t−T| = q h √(1−x²) + h³B(x)
+       X = −h²/2
+       Y = sign(t−T) h √[q(2−uq)] √(1−x²)
+
+   B is increasing, and the square root decreases. Bound the factors separately on the cell. The time map at fixed q,u increases with h by Kepler's equation. The root has h < 8 since h³/6 at 8 exceeds 2π × 11.16. Bisection uses the same one-sided logic, excludes impossible x above unity and includes both signs where a lag interval crosses zero. The formulation covers u → 0 and limiting radial orbits. The earlier code instead inverts in |E|/√u with outward-rounded scaled trigonometric functions.
+
+All closed cells are split without gaps until at least one direction works on the entire cell. The split preference is only for speed. Each branch starts with 4,096 subtrees. Counts must satisfy twice the leaf count equals the subnode count plus 4,096. Any unresolved branch fails. The earlier verifier independently splits at u = 0.125 and runs to u = 0.75. 
+
+The fast implementation uses binary64 with contraction and unsafe math disabled. FLINT checks the function tables to 2 × 10⁻¹⁵, including B and √(1−x²) on the 1/131072 lattice. Outward index padding brackets the arguments. Inverse comparisons are guarded by 10⁻⁹ in the time equation, versus table errors scaled by at most 8³ and bounded arithmetic with |M| below 22. Plane half-widths include an additional 2 × 10⁻⁸. The final norm guard is 10⁻⁵, larger than the accumulated binary64 rounding and 73 input weight errors for |weight| ≤ 30 and coordinates bounded by 32. Original-solver cross-checks widen each scan weight by 10⁻¹¹. These are computational enclosures with explicit numerical assumptions, not a formal verification of hardware, compiler or code. Both share the same physical derivation.
+

@@ -1,0 +1,116 @@
+Roman-LMC J052043.53−691331.8   |   RLMCE 09-105385
+Timing audit for six possible repeat intervals
+
+Run python -B replay.py offline with NumPy, pandas, SciPy and Astropy. Add
+--write to regenerate tests.csv and alignment.csv. Add --dense to halve both
+grid steps as a numerical check. The default replay reads only bundled data.
+The optional catalog check below also uses PyArrow.
+
+Scope
+
+Program 1018 shows one full dip and an earlier partial fade. If the same
+profile repeats at a constant period, the spacing D is n periods for some
+integer n. The six clocks here were selected after looking for possible
+overlaps with program 1006. They are a stress test, not a complete search.
+Neither an orbital period nor a second measured minimum follows from this fit.
+
+Fitting a fixed profile with robust loss gives D = 12.42259 days. As a
+check, 6,001 equally spaced shifts covering the full overlap interval
+(12.29804 to 12.89479 days) give a best ordinary flux RMS of 0.01372 at
+12.42266 days. The best RMS at least 0.01 days away is 0.03929. This check
+requires all 186 earlier samples to lie within the later block after the
+shift and uses the same template. Changes in fit
+window, scale, duration and baseline give 12.42182 to 12.42486 days. This
+spread describes model sensitivity. Even a good match cannot tell us whether
+the partial fade is a repeat. Different eclipses, an evolving profile,
+timing drift or an unrelated event would break the model.
+
+Results
+
+For n = 17, 20 and 23 the predicted variations exceed those seen in program
+1006 even with independent offsets for each detector in each visit. For
+n = 18 that extra freedom weakens the mismatch. With five-sample smoothing,
+the minimum predicted range falls from 0.223 mag within a visit to 0.074 mag
+within a visit and detector, against 0.067 mag observed. Removing the most
+discrepant group leaves 0.044 mag, close to the observed 0.044 mag by the
+same test. For n = 17, 20 and 23 the corresponding minima after removing
+one group are 0.218, 0.218 and 0.138 mag. The n = 13 and 14 clocks can
+evade these comparisons. No formal rejection probabilities are assigned.
+
+Reading the tables
+
+alignment.csv fits the earlier 1018 flux to a copy of the later block,
+median-filtered over five samples and interpolated by piecewise cubic
+Hermite polynomials. Flux units use 21.61 AB as unity. The early fit uses
+points later than the listed MJD UTC cut. The models successively allow a constant
+offset, depth rescaling, then duration stretch and a linear slope per day.
+The shortest free fit reaches the slope bound. rms_last uses samples after
+MJD 61361.90. The separate tests printed by replay.py withhold the final
+14 to 36 points. All windows were chosen after inspecting the data.
+
+tests.csv uses two median filters of 5 and 13 samples. nominal_d is D/n.
+At each of 101 trial spacings from 12.400 to 12.445 days and 81 common
+center offsets from −0.010 to +0.010 days, sample the folded template at
+the 59 actual 1006 times. Hold the template fixed beyond ±0.40 days from
+the center, needed only for n = 13 and 14. Each metric is minimized
+separately over this grid. Different minima can occur at different clocks.
+Doubling the resolution changed these metrics by less than 0.00036 mag.
+
+All range and RMS columns are in magnitudes.
+  visit            Larger of the two predicted within-visit ranges.
+  trim2            Same after removing two values at each extreme per visit.
+  visit_detector   Largest predicted range within any detector and visit.
+  residual_range   Same statistic on prediction minus observation.
+  residual_rms     RMS of those residuals after subtracting each group's mean.
+  second_range     Second largest predicted group range, allowing one omission.
+  omit_rms         Smallest residual RMS after dropping any one entire group.
+
+Group statistics use nine detector/visit groups with at least two points
+(53 of 59 measurements). Six singleton detections enter the visit tests.
+The observed visit, trim2 and visit_detector ranges are 0.06680, 0.04631
+and 0.06680 mag. A flat model gives residual_rms = 0.01279 and omit_rms =
+0.01129 mag. Correlated exposures and unequal group sizes limit inference.
+
+Sources and reconstruction
+
+The original report by @SinatrasC with Paradigma Discovery Well already
+identified the dip and the small 1006 variability. Our check uses the
+same observations, with a separate extraction of the 1006 sampling.
+https://skydex.org/roman-lmc-j052043-691331
+NASA Roman WFI commissioning data from STScI/MAST
+https://archive.stsci.edu/blog/2026/12-Dec/roman-release.html
+
+program1018.csv keeps only mjd_utc and f146_mag from the published
+830-point F146 light curve. Times are exposure starts and magnitudes AB.
+Source credit as above. SkyDex content license CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+https://raw.githubusercontent.com/macrogrants/skydex/cc01c0cae106944bd69d41fee9d3b1d4c1f6678b/findings/code/roman-lmc-j052043-691331/lightcurve_J052043.53-691331.8.csv
+SHA-256 of original c1df642e3faa6c2db483aac4021ea75ed1f62057667e308189fd6dc29d5ddf50
+
+program1006.csv lists all 61 selected L4 catalog URLs including two
+excluded PSF-flagged detections. To regenerate the zero points, download
+the URLs into one directory keeping the original filenames (about 3 GB).
+Run python -B replay.py --catalogs DIRECTORY. The optional check compares
+raw target fluxes, control counts, time stamps and recomputed zero points
+with the bundled values. Selection is conditional on these footprints.
+
+Use the published position (80.181387, −69.225504 degrees ICRS), clean
+PSF and warning flags, low two image flag bits clear and a 0.15 arcsec
+match radius. In a ±60 arcsec field, the most populated clean target
+exposure supplies reference positions. Keep comparison stars between
+16.5 and 19.5 AB with neighbor distance above 0.5 arcsec and coverage
+in at least 44 of 59 frames. A two-pass ensemble median calibration retains
+313 of 319 references with robust scatter under 0.03 mag. The relative
+magnitudes use the global median. The 98th minus 2nd percentile is 0.06134
+mag. The full range used here includes both tails.
+
+anchors.csv lists public L2 ASDF URLs and SHA-256 hashes of bytes 0–98303.
+Read the ICRS/BCRS ephemeris positions in km, ephemeris time in MJD, and
+exposure start/end UTC and effective exposure seconds from each header.
+1006 mjd already adds half the effective exposure (60.08694 s). The 1018
+exposure is 66.41188 s. For both, use the approximate start/end midpoint
+including a 3.16247 s difference between elapsed and effective duration.
+Convert UTC to TDB, adding a geometric spacecraft light-time correction
+interpolated from the 18 anchors. The late center is the median corrected
+time of 1018 points fainter than 22.65 AB, BJD TDB minus 2400000.5 =
+61374.41093. This working center suffices for the minute-scale tests.

@@ -3,7 +3,7 @@ id: m31-wise-untimely-lpv-census
 name: WISEA J005648.51+390804.8
 batch_count: 1580
 short_description: WISE alone finds ~1,600 pulsating giant stars around Andromeda, tracing its outer disk and debris
-claim: "A WISE-only light-curve search (unTimely W1/W2, 2010–2020) finds 1,580 candidate long-period variables at W1 15–16.5 in 193 deg² around M31 (20–110 kpc), against 3 in 72 deg² of matched controls (0.04 deg⁻²). Their periods (73% at 250–700 d, on the Mira period–luminosity relation at M31), Spitzer and NGC 147/185 cross-matches fit luminous AGB variables in M31: 86% in the outer disk, the rest favouring the SE (Giant Stellar Stream) side 110 to 13 at 30–80 kpc. Candidates; no spectra."
+claim: "A WISE-only light-curve search (unTimely W1/W2, 2010–2020) finds 1,580 candidate long-period variables at W1 15–16.5 in 193 deg² around M31 (20–110 kpc), against 3 in 72 deg² of matched controls (0.04 deg⁻²). Periods (553 well constrained, median 436 d), Spitzer and NGC 147/185 cross-matches fit luminous AGB variables in M31, and 10 of the 12 with DESI spectra have M31 velocities (2 ambiguous). 86% lie in the outer disk; the rest favour the SE (Giant Stellar Stream) side, 110 to 13 at 30–80 kpc. Candidates."
 claim_type: new discovery
 status: candidate
 kind: long-period-variable-candidates
@@ -33,19 +33,26 @@ summary_rows:
     value: "3 in 72 deg²"
     dim: "34 tiles at the same |b|; 0.04 ± 0.02 per deg²"
   - label: Median period
-    value: "409 d"
-    dim: "73% at 250–700 d; yearly aliases removed"
+    value: "436 d"
+    dim: "553 stars with well-constrained periods; 95% at 250–700 d"
+  - label: DESI velocities
+    value: "10 of 12 in M31"
+    dim: "−282 to −539 km/s; the other two, at −53 km/s, are ambiguous"
   - label: Completeness (A_W1 = 1 mag)
     value: "0.41"
     dim: "injection-recovery, per tile; ~0.05 at 0.5 mag"
   - label: Lead object
-    value: "P ≈ 586 d, W1 p90/p10 = 2.85"
+    value: "P ≈ 588 d, W1 p90/p10 = 2.85"
     dim: "47 kpc SE of M31; W1 15.8"
 reproduce:
   command: "python3 census_tiles.py; for each tile in census_fields.csv: python3 tile_pilot.py run <field> census; then pilot_summary.py census, pilot_validate.py census, census_scan_test.py census, census_profile.py, census_completeness.py, census_xmatch.py, census_xmatch2.py, build_census_skydex.py (scripts expect sibling results/ and cache/ folders; ~9 GB of unTimely epoch catalogues are downloaded)"
   files:
     - path: findings/code/m31-wise-untimely-lpv-census/census_candidates.csv
-      label: All candidates (M31 side and controls), flags, periods, cross-matches; final = clean and no Gaia motion
+      label: All candidates (M31 side and controls), flags, cross-matches; final = clean and no Gaia motion; period_d as first posted, period2_* corrected (period2_ratio ≥ 9 is well constrained)
+    - path: findings/code/m31-wise-untimely-lpv-census/desi_velocities.csv
+      label: DESI DR1 velocities of the 18 candidates with spectra
+    - path: findings/code/m31-wise-untimely-lpv-census/census_periods2.txt
+      label: Summary of the corrected periods and the injection test (all candidates before the Gaia cut)
     - path: findings/code/m31-wise-untimely-lpv-census/census_tile_summary.csv
       label: Per-tile counts, areas and Poisson excess
     - path: findings/code/m31-wise-untimely-lpv-census/census_completeness.csv
@@ -80,15 +87,31 @@ reproduce:
       label: Cross-match with DUSTiNGS II and INT survey VIII
     - path: findings/code/m31-wise-untimely-lpv-census/build_census_skydex.py
       label: Builds this entry's tables, viewer data and figure; prints every quoted number
+    - path: findings/code/m31-wise-untimely-lpv-census/census_fetch_epochs.py
+      label: Fetch NEOWISE (IRSA) and Pan-STARRS DR2 (MAST) epochs for the candidates
+    - path: findings/code/m31-wise-untimely-lpv-census/census_periods2.py
+      label: Corrected periods from unTimely, NEOWISE to 2024 and Pan-STARRS
+    - path: findings/code/m31-wise-untimely-lpv-census/census_desi.py
+      label: Match to DESI DR1
+    - path: findings/code/m31-wise-untimely-lpv-census/census_desi_spectra.py
+      label: Fetch and classify the DESI spectra
+    - path: findings/code/m31-wise-untimely-lpv-census/cstar_gaia_refs.py
+      label: Reference carbon stars with Gaia velocities
+    - path: findings/code/m31-wise-untimely-lpv-census/cstar_desi_find.py
+      label: DESI spectra of the reference stars
+    - path: findings/code/m31-wise-untimely-lpv-census/cstar_velocities.py
+      label: Carbon-star velocities by cross-correlation
+    - path: findings/code/m31-wise-untimely-lpv-census/cstar_reliability.py
+      label: Noise simulations of those velocities
   repo: null
   data_inputs: "unTimely neo7 epoch catalogues (portal.nersc.gov/project/cosmo/data/unwise/neo7/untimely-catalog); Gaia DR3 (VizieR I/355/gaiadr3); IRSA AllWISE (tile lookup) and VarWISE; VizieR J/A+A/532/A78, J/ApJ/800/51, J/ApJ/1000/69, I/358/vlpv, B/vsx"
 credit:
-  observed_by: "WISE/NEOWISE (NASA/JPL-Caltech)"
+  observed_by: "WISE/NEOWISE (NASA/JPL-Caltech); Pan-STARRS1; DESI"
   measured_by: "unTimely catalogue (Meisner et al. 2023)"
   found_by: "Will (@wstrinz), with Claude (Anthropic)"
 data:
-  survey: "unWISE/unTimely (WISE + NEOWISE), Gaia DR3"
-  release: "unTimely neo7 (2010–2020 epochs); Gaia DR3"
+  survey: "unWISE/unTimely (WISE + NEOWISE), Gaia DR3, Pan-STARRS1, DESI"
+  release: "unTimely neo7 (2010–2020 epochs); NEOWISE-R single exposures to 2024; PS1 DR2; DESI DR1; Gaia DR3"
   usage_rules: "Public archive data"
 known_check:
   date: "2026-12-21"
@@ -101,6 +124,7 @@ known_check:
     - DUSTiNGS II Spitzer variables (3″)
     - INT survey VIII M31-dSph LPV candidates (3″)
     - Literature search (arXiv API, ar5iv, web)
+    - DESI DR1 spectra (1.5″)
   result: "No prior WISE-based census of LPVs around M31 found. Of the 1580 final candidates, 88 are in VarWISE (which labels 61 of them AGN and 22 CV), 1 in VSX, 17 in DUSTiNGS and 5 in Lorenz+2011; none in Gaia DR3's LPV table or the INT dSph LPV list. The checker's NED match for the lead is its own AllWISE source. Failed, not non-matches: SIMBAD (CDS and CfA mirror) and VizieR at CDS on 2026-12-21; ADS full-text not searched (no token)."
 reported_to: "not yet"
 viewer_data:
@@ -3289,7 +3313,7 @@ viewer_data:
 ---
 
 ## Plain-language summary
-Ten years of WISE infrared images, used on their own, reveal about 1,600 stars around the Andromeda Galaxy that slowly brighten and fade over a year or so. They behave like pulsating giant stars in Andromeda itself. Most lie in its faint outer disk, and the rest are lopsided toward the side where debris from a galaxy Andromeda swallowed is found.
+Ten years of WISE infrared images, used on their own, reveal about 1,600 stars around the Andromeda Galaxy that slowly brighten and fade over a year or so. They behave like pulsating giant stars in Andromeda itself, and most of the few with spectra move with Andromeda. Most lie in its faint outer disk, and the rest are lopsided toward the side where debris from a galaxy Andromeda swallowed is found.
 
 ## Introduction
 Three SPIFF SPHEREx "new L dwarfs" near M31 turned out to be long-period variables (LPVs) in its halo ([earlier entry](https://skydex.org/spherex-spiff-m31-halo-lpv-candidates)). Here we test whether WISE light curves alone, with no spectral pre-selection, can count such stars across M31's outer disk and halo.
@@ -3302,20 +3326,29 @@ We built W1/W2 light curves (unTimely, 15–17 epochs, 2010–2020) for every so
 
 Further cuts remove flux steps that track the WISE scan direction, periods at the 182/365 d aliases, and Gaia DR3 stars with significant parallax or proper motion. Completeness comes from injecting Mira-like light curves into real non-variable stars in every tile.
 
+Periods were then remeasured with NEOWISE to 2024 and Pan-STARRS DR2 epochs, taken at other times of year, which breaks WISE's half-year aliases. A period counts as well constrained when it clearly beats its best alias.
+
 ## Results
 1,580 candidates remain on the M31 side, against 3 in all control tiles (0.04 ± 0.02 deg⁻²); before the artifact cuts the counts were 1,910 and 20.
 - **Recovery and coherence:** all three SPHEREx-library objects are recovered, and candidates in the same tile vary independently.
-- **Periods:** 73% have periods of 250–700 d (median 409 d). At 250–700 d the median W1 lies within 0.05 mag of the O-rich Mira period–luminosity relation at M31's distance. Another 24% peak at 110–145 d, which for stars this bright is most likely an alias of ~400 d under the half-year cadence.
-- **Independent checks:** 17 candidates are Spitzer variables in DUSTiNGS (NGC 147, NGC 185, And I, And IX). Of 5 that match Lorenz et al. (2011) LPVs in NGC 147/185, 3 share the period within 15% and 2 sit at the half-year alias.
+- **Periods:** 553 are well constrained (median 436 d), 526 of them at 250–700 d. Of the 378 stars first posted at 110–145 d, 251 move to 250–700 d. When Pan-STARRS is added, 115 of 124 well-constrained WISE-only periods hold, so we expect roughly 90% to be right.
+- **Velocities:** DESI DR1 has spectra of 12 candidates: seven M stars and five carbon stars. Ten lie at −282 to −539 km/s, as expected for M31. Two, at −53 km/s, could be M31's receding north-east disk or the Milky Way. DESI chose these targets by its own criteria, so they are not a random sample.
+- **Independent checks:** 17 candidates are Spitzer variables in DUSTiNGS (NGC 147, NGC 185, And I, And IX). Of 5 that match Lorenz et al. (2011) LPVs in NGC 147/185, only one has a well-constrained period: 413 d against their 399 d.
 - **Completeness:** about 0.41 for 1 mag amplitudes and 0.05 at 0.5 mag, nearly flat beyond 25 kpc.
 - **Distribution:** 86% lie within 35 kpc, in the outer disk. Along the minor axis the corrected density falls as R^−2.7 ± 0.2 (20–80 kpc), within the range PAndAS found for M31's halo giants (Ibata et al. 2014). From 30 to 80 kpc on the minor axis, the SE side holds 110 candidates and the NW side 13.
 
-![Map of the candidates around M31 with the tiles analysed, radial profile before and after completeness correction, and period–magnitude diagram with the Mira relation at M31's distance](findings/assets/m31-wise-untimely-lpv-census/figure.webp)
+![Map of the candidates around M31 with the tiles analysed, radial profile before and after completeness correction, and period–magnitude diagram (corrected periods) with the Mira relation at M31's distance](findings/assets/m31-wise-untimely-lpv-census/figure.webp)
 
 ## Discussion
-We read these as luminous (M_K ≈ −8) AGB variables, mostly ~1–3 Gyr old, in M31's outer disk, the Giant Stellar Stream side of its halo and its dE satellites. The SE excess matches debris from the merger dated to ~2 Gyr ago (e.g. D'Souza & Bell 2018).
+We read these as luminous (M_K ≈ −8) AGB variables, mostly ~1–3 Gyr old, in M31's outer disk, the Giant Stellar Stream side of its halo and its dE satellites. The SE excess would fit debris from the merger dated to ~2 Gyr ago (e.g. D'Souza & Bell 2018), but we have not detected the stream itself in velocity or distance.
 
-VarWISE, the all-sky NEOWISE variable catalogue, contains 88 of the candidates and classifies 61 of those as AGN. The selection sees only large-amplitude LPVs (≳0.6 mag) without close neighbours, so it misses most variables in dense regions such as the dE cores, and its periods are alias-limited. No candidate has a spectrum. Near-infrared spectra or M31-like radial velocities (about −300 km/s) for a subset would settle membership, and NEOWISE 2021–24 epochs would fix the periods.
+These periods do not yet give usable distances. The median W1 sits on the Mira relation at M31's distance, but the same method puts NGC 147 0.2–0.5 mag too bright (too near), probably in part from blending.
+
+VarWISE, the all-sky NEOWISE variable catalogue, contains 88 of the candidates and classifies 61 of those as AGN. The selection sees only large-amplitude LPVs (≳0.6 mag) without close neighbours, so it misses most variables in dense regions such as the dE cores, and 1,027 periods may still be aliases. The cut on yearly aliases also removed real variables: 44 of the 256 it rejected on the M31 side now have well-constrained periods of 250–700 d. Velocities for a larger, unbiased subset would settle membership; distances need deblended photometry.
+
+## Corrections
+- 2026-12-21: first posted.
+- 2026-12-21, update: (1) Periods remeasured with NEOWISE to 2024 and Pan-STARRS. Of the 553 now well constrained, 179 differ by more than 5% from the first posting, which gave a median of 409 d for all candidates. The table keeps both. (2) "No candidate has a spectrum" was wrong: 12 have DESI DR1 spectra. (3) The first posting used agreement with the Mira relation as support; we now caution against reading it as a distance. The candidate list is unchanged.
 
 ## AI disclosure
-Anthropic Claude (Opus 5.5, in Claude Code) ran the archive queries and the analysis and drafted this entry. Will (@wstrinz) directed the work, checked it, and takes responsibility for it.
+Anthropic Claude (Opus 5.5, in Claude Code) ran the archive queries and the analysis and drafted this entry. Claude (Claude Code) also prepared the 2026-12-21 update. Will (@wstrinz) directed the work, checked it, and takes responsibility for it.

@@ -1,0 +1,49 @@
+{
+  "tic": "345216299",
+  "gaia": "1997600598028502400",
+  "name": "V0361 Cas",
+  "control": 84,
+  "test": 85,
+  "upstream": "https://github.com/macrogrants/skydex/pull/2723",
+  "files": {
+    "code/timings_345216299.csv": {
+      "url": "https://raw.githubusercontent.com/macrogrants/skydex/main/findings/code/tic-345216299-gaia-dr4-1997600598028502400-triple/timings_345216299.csv",
+      "sha256": "523a873346b89a6ff579042d0644ceb3c2fc9aebd91e3e6d70981129cc463e1e",
+      "retrieved": "2026-12-21T01:05:48.766620+00:00"
+    },
+    "gaia.csv": {
+      "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=select+%2A+from+gaiadr4.nss_two_body_orbit+where+source_id%3D1997600598028502400",
+      "sha256": "fdb4f024370be894de24266e2b989965998a4199d110d88d30d3a8875b40e23b",
+      "retrieved": "2026-12-21T01:06:08.410979+00:00"
+    },
+    "sec84.zip": {
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=355.434446&dec=56.164586&y=7&x=7&units=px&sector=84",
+      "sha256": "f9f61b7d10f38fdeaeed20208d7e987be1fc4948f4826265ee7fcd1c458a7aa3",
+      "retrieved": "2026-12-21T01:06:13.448642+00:00"
+    },
+    "sec85.zip": {
+      "url": "https://mast.stsci.edu/tesscut/api/v0.1/astrocut?ra=355.434446&dec=56.164586&y=7&x=7&units=px&sector=85",
+      "sha256": "55d805c4c4188ad2431be011a4ba541de37aee013c3448e38483285e7fbc2754",
+      "retrieved": "2026-12-21T01:06:13.523217+00:00"
+    },
+    "mast84_1.fits": {
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0084/0000/0003/4521/6299/hlsp_qlp_tess_ffi_s0084-0000000345216299_tess_v01_llc.fits",
+      "sha256": "7e55a28baa487a0729993811cd2b30bac688c5f53856fc56df9f6ed65d9cee19",
+      "retrieved": "2026-12-21T01:06:41.046295+00:00"
+    },
+    "mast85_1.fits": {
+      "url": "https://mast.stsci.edu/api/v0.1/Download/file?uri=mast:HLSP/qlp/s0085/0000/0003/4521/6299/hlsp_qlp_tess_ffi_s0085-0000000345216299_tess_v01_llc.fits",
+      "sha256": "167ba847c49cccf5c1244cefaa478d32a8b9ab9f2617a0997b0d72f06bd14845",
+      "retrieved": "2026-12-21T01:06:44.185356+00:00"
+    },
+    "jpl.txt": {
+      "url": "https://ssd.jpl.nasa.gov/api/horizons.api?format=text&COMMAND=%27-95%27&CENTER=%27%400%27&EPHEM_TYPE=%27VECTORS%27&START_TIME=%272024-09-30%27&STOP_TIME=%272024-11-23%27&STEP_SIZE=%273+h%27&OUT_UNITS=%27KM-S%27&VEC_TABLE=%272%27&CSV_FORMAT=%27YES%27&REF_PLANE=%27FRAME%27&REF_SYSTEM=%27ICRF%27",
+      "sha256": "9531da9b158050253d217e4fe72591ed655871ea27564c43a2c56516f42ce02b",
+      "retrieved": "2026-12-21T01:08:02.193372+00:00"
+    }
+  },
+  "control_medians_s": {
+    "P": -100.26070455130696,
+    "S": -92.17990482543917
+  }
+}

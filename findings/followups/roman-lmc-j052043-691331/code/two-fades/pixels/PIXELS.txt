@@ -1,0 +1,114 @@
+Roman-LMC J052043.53−691331.8 | Testing the two fades on Roman pixels
+
+The two fades are too deep to be opposite eclipses of a steady pair under
+the measured common baseline. This is conditional on comparable underlying
+flux and adequate photometry. The timing, host and nature of the fades
+remain open. These are new measurements of the same selected observations.
+
+Reproduction
+
+From this folder run
+
+    python replay.py
+
+This works offline with Python 3.12, NumPy 2.3.5 and pandas 2.2.3. It uses
+the measured per-star amplitudes, sensitivity grid and simulated shifts.
+For an independent rerun from STScI's public Roman products, also install
+SciPy, requests, pyarrow and lz4. Python package versions used for image
+fitting and decoding include SciPy 1.17.0, pyarrow 26.0.1 and lz4 4.4.5.
+
+    python refit.py
+    python replay.py regenerated
+
+Use a new output directory with --output if regenerated exists. The refit
+downloads several hundred MB in ranges and keeps cutouts in memory. It
+checks the digests before fitting. A changed archive release or a server
+that ignores range requests will stop this version. No account is needed
+for these specific public URLs. Numerical results can vary slightly by
+library and architecture.
+
+Sources and schema
+
+sources.csv gives the 16 Level 2 image and Level 4 catalog URLs for Roman
+program 1018, WFI09 F146, and exposure start MJD UTC from L4 metadata.
+The start times identify images and do not enter this calculation. Ranges
+are zero-based with exclusive stops. SHA256 values cover received science
+and flag byte ranges and three extracted arrays in row-major order. For a
+full-file reader, take roman.data and roman.dq at rows y0 through y0+164
+and columns x0 through x0+168 (zero-based, inclusive). Array types are
+little-endian float32 and uint32. Catalog hashes cover the 220 nearest
+rows in six columns as little-endian float64, sorted by small-angle sky
+distance using the expression in catalogue(). Each flag other than zero
+is masked. Rank within each block pairs a bright and a faint sample 108
+exposure numbers apart. The frame blocks are
+
+    A   17 Nov 2026   1105–1108 reference, 1213–1216 fade
+    B   30 Nov 2026   2100–2103 fade, 2208–2211 reference
+
+The blocks were chosen after inspecting the light curve. Four clustered
+images in one state are not four independent detections of a fade.
+
+amplitudes.csv has star 0 forced at 80.181387°, −69.225504° even in frame
+2101, which lacks a matching catalog detection. Other IDs are local indices
+in a filtered first-frame catalog. Positions are east and north relative
+to the target. first_flux_nJy comes from that first catalog. The measured
+amplitudes are in arbitrary units specific to each fitted point spread
+function (PSF). The dx, dy and angular offsets come from separate fits
+allowing the centroid to move. They do not set the measured amplitudes.
+
+refit.py uses local stars for a quadratic sky-to-pixel map in every frame,
+then fits an asymmetric empirical PSF per visit with a 0.45 pixel cubic
+spline grid and four robust iterations. The nominal training set has 30
+candidate stars. Target and comparison amplitudes use the forced position
+and a sky plane within three pixels. The target never trains the PSF or
+sets scales. Comparison stars must have positive fits throughout a visit
+and be outside the PSF training sample. Some also inform astrometry. They
+help calibrate the images, so their scatter is descriptive.
+
+Results and counterexamples
+
+For steady stars of flux A and B with constant extra light C ≥ 0, opposite
+eclipses can remove at most (A+B)/(A+B+C) ≤ 1 in summed fractional loss.
+Partial coverage only lowers that bound. A variable baseline, other
+occultation geometries or target-specific photometric errors can break
+the assumptions.
+
+Within visits, using 40 and 37 comparison stars separately yields losses of
+49.29% and 64.45%. sensitivity.csv gives one row per visit (0=A, 1=B) and
+reduction. The smallest summed loss allowing different reductions is
+112.47%. The deliberately untrimmed templates allow near-zero integrals
+to distort the PSF. One gives a 28.88% false comparison loss. The nominal
+fit rejects low integrals before normalization. These are correlated
+sensitivity checks, not error bars.
+
+For the common scale, normalize the same 29 comparisons to their own
+medians across all eight references and divide each frame by the median
+of those ratios. The two target reference medians agree to 0.5%. Against
+their mean, median residual light is 50.30% and 35.76%, giving 113.94%
+combined loss. Using any single one of the 29 stars to calibrate all 16
+frames instead yields at least 112.13% with the same median statistic.
+
+Choosing the brightest target sample in each fade, the lowest target
+reference, and correcting each fade by the largest apparent MEDIAN loss
+of any comparison in that visit (IDs 21 and 24) gives 108.03%. This is a
+specific stress test. It is not a lower bound. The 0.091 mag figure is the
+additional common baseline reduction that would bring this example to
+equality, not a calibrated uncertainty.
+
+A harsher test applies the most adverse individual comparison excursion
+in every frame, including apparent brightening on reference frames.
+Keeping block medians leaves 100.91% combined loss. Also cherry-picking
+individual target extrema drops it to 92.80%. Even a single fixed control,
+ID 82, gives 93.72% if only extrema are used. Its median fitted position
+offset is 0.257 pixel versus the target's 0.052. No control was removed.
+These constructions show why individual samples cannot support a hard
+exclusion and why the median result deserves more weight.
+
+injections.csv restores missing light at offsets from the fitted faint
+centroid in eight directions on the actual faint stamps. At 0.30 pixel
+separation the predicted median paired shifts are 0.131–0.157 and
+0.188–0.196 pixel against measured values 0.020 and 0.027. This disfavors
+a simple offset source that vanishes. The same PSF generates and recovers
+the signal, with shared noise, no new photon noise and no independent
+pointing errors. Partial fades or closer blends can evade this test.
+The numbers provide no exclusion radius or unique orbital solution.

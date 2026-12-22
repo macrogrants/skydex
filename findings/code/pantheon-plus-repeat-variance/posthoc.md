@@ -1,0 +1,7 @@
+# Exploratory follow-up
+
+After seeing the low contrast chi-square, reading Pantheon+ issue 17 and both alternative row maps, and checking the off-diagonal entries, extend the audit in three ways. These are exploratory, not prespecified.
+
+1. Use the 1,580-row non-calibrator cut of Keeley et al. (arXiv:2212.07917). Refit flat Lambda CDM with an unconstrained intercept. Factor the excess or deficit in chi-square into exact repeat and remaining modes. Test the ratio against any single variance rescaling. Cross-check with a separate orthogonal construction.
+2. Brout et al. (arXiv:2202.04077), Eqs. 3 and 5, predict common velocity uncertainty for multiple light curves of one object. Check lower bounds on covariance, including positive semidefiniteness after subtracting a shared velocity term. Check the printed release errors, 240 vs 250 km/s, and both proposed public row maps. Test clean groups free of all flagged ties, missing pairs and aliases. Verify light-curve identity against public photometry and run mismatch controls.
+3. As sensitivity only, put the printed velocity contribution on the off-diagonal of same-event blocks, holding diagonals fixed. Check definiteness, repeated modes and cosmological fit. This is not an endorsed covariance reconstruction. A single shared velocity is a physical model and does not encompass all cross-survey correlations. Compare with taking one curve per event. No global covariance rescaling or precision claim from selecting the best fit.

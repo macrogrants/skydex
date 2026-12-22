@@ -24,10 +24,17 @@ cols = ["kind", "final", "clean", "mw_star", "ra", "dec", "xi", "eta", "proj_kpc
         "corr12", "rms1", "nn", "period_d", "ls_power", "scan_r2", "yearly_alias", "gaia_G", "gaia_plx_snr", "gaia_pm_snr",
         "field", "src", "vw_designation", "vw_vartype", "vw_period1", "vsx_name", "vsx_type", "lorenz_ngc", "lorenz_id",
         "lorenz_per", "dust_gal", "int_gal"]
+# 2026-12-21 correction: periods from unTimely + NEOWISE to 2024 + Pan-STARRS (census_periods2.py). period_d (unTimely
+# only, as first posted) is kept; period2_ratio >= 9 means "well constrained" (best period ahead of its best alias).
+P2 = pd.read_csv(RES / "census_periods2.csv")[["field", "src", "P_all", "sec_all", "alt_all", "n_ps1"]].rename(
+    columns=dict(P_all="period2_d", sec_all="period2_ratio", alt_all="period2_alias_d", n_ps1="n_ps1_epochs"))
+n0 = len(X); X = X.merge(P2, on=["field", "src"], how="left"); assert len(X) == n0
+cols += ["period2_d", "period2_ratio", "period2_alias_d", "n_ps1_epochs"]
 cat = X[cols].copy()
 for c, nd in (("ra", 6), ("dec", 6), ("xi", 4), ("eta", 4), ("proj_kpc", 2), ("w1", 3), ("w2", 3), ("ratio1", 3), ("ratio2", 3),
               ("corr12", 3), ("rms1", 3), ("nn", 1), ("period_d", 1), ("ls_power", 3), ("scan_r2", 3), ("gaia_G", 3),
-              ("gaia_plx_snr", 2), ("gaia_pm_snr", 2), ("vw_period1", 1), ("lorenz_per", 1)):
+              ("gaia_plx_snr", 2), ("gaia_pm_snr", 2), ("vw_period1", 1), ("lorenz_per", 1), ("period2_d", 1), ("period2_ratio", 2),
+              ("period2_alias_d", 1), ("n_ps1_epochs", 0)):
     cat[c] = pd.to_numeric(cat[c], errors="coerce").round(nd)
 cat = cat.sort_values(["kind", "final", "proj_kpc"], ascending=[False, False, True])
 cat.to_csv(CODE / "census_candidates.csv", index=False)
@@ -61,6 +68,25 @@ nums["pl_offset_med"] = float(np.median(d.w1 - pred)); nums["pl_slope"] = stats.
 L = h[h.lorenz_id.fillna("").astype(str).ne("")]; rr = L.period_d / L.lorenz_per
 nums["lorenz_same_P"] = int((abs(rr - 1) < 0.15).sum())
 nums["lorenz_halfyr_alias"] = int((abs(1 / L.period_d - 1 / L.lorenz_per - 1 / 182.6) < 0.0006).sum() + (abs(1 / L.period_d - 1 / L.lorenz_per + 1 / 182.6) < 0.0006).sum())
+# --- 2026-12-21 correction: new periods and DESI velocities
+g = h[h.period2_ratio >= 9]; rel = lambda P: -3.51 * (np.log10(P) - 2.38) - 7.15 + 24.45 - 0.5
+b = h[h.period_d.between(110, 145)]; ya = X[(X.kind == "halo") & X.yearly_alias & ~X.mw_star]; o = g[g.period2_d.between(250, 700)]
+nums |= {"p2_n": len(g), "p2_250_700": len(o), "p2_med": g.period2_d.median(), "p2_changed_5pc": int((abs(g.period2_d / g.period_d - 1) > .05).sum()),
+         "p2_126d_group": len(b), "p2_126d_moved": int(b.period2_d.between(250, 700).sum()), "p2_126d_secure": int((b.period2_ratio >= 9).sum()),
+         "p2_126d_secure_moved": int(b[b.period2_ratio >= 9].period2_d.between(250, 700).sum()), "p2_yearly_rejected": len(ya),
+         "p2_yearly_real": int(((ya.period2_ratio >= 9) & ya.period2_d.between(250, 700)).sum()), "p2_pl_offset": float((o.w1 - rel(o.period2_d)).median())}
+D = pd.read_csv(RES / "census_desi_match.csv", dtype={"targetid": str}); CV = pd.read_csv(RES / "cstar_velocities.csv", dtype={"targetid": str})
+RL = pd.read_csv(RES / "cstar_reliability.csv", dtype={"targetid": str}).set_index("targetid").sim_success
+tid = [c for c in D.columns if "targetid" in c.lower()][0]; D[tid] = D[tid].astype(str); CV = CV.set_index("targetid")
+is_c = D[tid].isin(CV.index); D["v_kms"] = np.where(is_c, D[tid].map(CV.v_ccf), np.where(D.desi_spectype == "STAR", D.desi_v, np.nan))
+D["v_err_kms"] = np.where(is_c, 4.3, np.where(D.desi_spectype == "STAR", D.desi_verr, np.nan))
+D["star_type"] = np.where(is_c, "carbon", np.where(D.desi_spectype == "STAR", "M", "")); D["sim_success"] = D[tid].map(RL)
+D["method"] = np.where(is_c, "cross-correlation with Gaia-velocity carbon stars", np.where(D.desi_spectype == "STAR", "DESI Redrock", "no usable velocity"))
+D["note"] = np.where(D.v_kms < -150, "M31", np.where(D.v_kms.notna(), "ambiguous: M31 NE disk or Milky Way", ""))
+D = D.rename(columns={tid: "desi_targetid"})[["desi_targetid", "ra", "dec", "final", "star_type", "v_kms", "v_err_kms", "sim_success", "method", "note", "desi_spectype", "desi_deltachi2", "desi_sep"]]
+D.round({"ra": 6, "dec": 6, "v_kms": 1, "v_err_kms": 1, "sim_success": 2, "desi_deltachi2": 1, "desi_sep": 2}).sort_values(["final", "v_kms"], ascending=[False, True]).to_csv(CODE / "desi_velocities.csv", index=False)
+q = D[D.final.astype(bool)]; nums |= {"desi_final": len(q), "desi_final_M31": int((q.v_kms < -150).sum()), "desi_final_vmin": q.v_kms.min(), "desi_final_vmax_M31": q.v_kms[q.v_kms < -150].max(), "desi_all_with_v": int(D.v_kms.notna().sum()), "desi_final_carbon": int((q.star_type == "carbon").sum())}
+print(D[["desi_targetid", "final", "star_type", "v_kms", "note"]].to_string())
 print(L[["period_d", "lorenz_per", "lorenz_ngc", "lorenz_id"]].to_string())
 for k, v in nums.items(): print(f"{k:16s} {v:.3f}" if isinstance(v, float) else f"{k:16s} {v}")
 known = {"J0059+41": (14.77971, 41.96469), "J0041+37": (10.42988, 37.34330), "J0055+35": (13.81697, 35.98411)}
@@ -70,7 +96,9 @@ for n, (ra, dec) in known.items():
 
 # copy the pipeline and the derived tables
 for s in ["census_tiles.py", "tile_pilot.py", "pilot_summary.py", "pilot_validate.py", "census_scan_test.py",
-          "census_profile.py", "census_completeness.py", "census_xmatch.py", "census_xmatch2.py", "build_census_skydex.py"]:
+          "census_profile.py", "census_completeness.py", "census_xmatch.py", "census_xmatch2.py", "build_census_skydex.py",
+          "census_fetch_epochs.py", "census_periods2.py", "census_desi.py", "census_desi_spectra.py", "cstar_gaia_refs.py",
+          "cstar_desi_find.py", "cstar_velocities.py", "cstar_reliability.py"]:
     shutil.copy(ROOT / "scripts" / s, CODE / s)
 pd.read_csv(RES / "census_fields.csv").to_csv(CODE / "census_fields.csv", index=False, float_format="%.5f")
 S.to_csv(CODE / "census_tile_summary.csv", index=False, float_format="%.4g")
@@ -80,6 +108,7 @@ pd.read_csv(RES / "census_profile_corrected.csv").to_csv(CODE / "census_profile_
 (CODE / "census_checks.txt").write_text(
     "== completeness (census_completeness.py)\n" + (RES / "census_completeness.txt").read_text()
     + "\n== catalogue cross-matches (census_xmatch.py, census_xmatch2.py)\n" + (RES / "census_xmatch.txt").read_text())
+shutil.copy(RES / "census_periods2.txt", CODE / "census_periods2.txt")
 lk = pd.read_csv(RES / "census_lookups.csv"); lk.to_csv(CODE / "lookups_2026-12-21.csv", index=False)
 
 # viewer: tangent-plane map of the final sample, lead object, the three SPHEREx-library objects
@@ -114,11 +143,12 @@ ax[1].errorbar(P1.R_mid * 1.03, P1.dens, yerr=P1.err, fmt="s", color="#dc2626", 
 ax[1].set_xscale("log"); ax[1].set_yscale("log"); ax[1].set_xlabel("projected radius (kpc)")
 ax[1].set_ylabel(r"candidates per deg$^2$"); ax[1].legend(fontsize=7); ax[1].grid(alpha=0.3, which="both")
 ax[1].set_title("radial profile (control background 0.04/deg²)", fontsize=10)
-lp = np.log10(h.period_d)
-ax[2].scatter(lp, h.w1, s=3, c="#334155", alpha=0.4, lw=0)
+r2 = h[~(h.period2_ratio >= 9)]
+ax[2].scatter(np.log10(r2.period2_d), r2.w1, s=3, c="#cbd5e1", lw=0, label=f"best guess, alias possible ({len(r2)})")
+ax[2].scatter(np.log10(g.period2_d), g.w1, s=5, c="#334155", alpha=0.7, lw=0, label=f"well-constrained period ({len(g)})")
 xx = np.linspace(2.0, 3.1, 20); ax[2].plot(xx, -3.51 * (xx - 2.38) - 7.15 + 24.45 - 0.5, "--", color="#dc2626",
                                          label="O-rich Mira K-band PL at M31 (W1 = K − 0.5)")
-ax[2].invert_yaxis(); ax[2].set_xlabel("log period (d, strongest Lomb–Scargle peak)"); ax[2].set_ylabel("median W1 (Vega)")
+ax[2].invert_yaxis(); ax[2].set_xlabel("log period (d; WISE 2010–2024 + Pan-STARRS)"); ax[2].set_ylabel("median W1 (Vega)")
 ax[2].legend(fontsize=7); ax[2].set_title("period–magnitude", fontsize=10); ax[2].set_xlim(2.0, 3.3)
 fig.tight_layout(); fig.savefig(RES / "fig_census_skydex.png", dpi=110)
 im = Image.open(RES / "fig_census_skydex.png").convert("RGB"); im.save(ASSETS / "figure.webp", "WEBP", quality=80)
