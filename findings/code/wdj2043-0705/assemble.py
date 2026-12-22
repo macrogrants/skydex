@@ -7,7 +7,8 @@ Found 2026-12-13 by the Gaia short-term scatter sweep (runs/dr4_scatter/): the s
 0.3 mag apart. Data:
   Gaia        DR4 epoch photometry, accepted G transits (81). Times are barycentric already (days from 2010.0, TCB).
   ZTF         public data release from the SNAD mirror (vet/<id>/ztf_snad_cone60.json), the object within 2 arcsec, g and r
-              (field 1538). MJD (UTC, at the telescope) is moved to the solar-system barycentre here.
+              (field 1538). SNAD's MJD is already at the Sun (heliocentric, UTC); only the step from the Sun to the solar-system
+              barycentre (under 5 s) and from UTC to TDB is made here. Until 2026-12-22 the full correction was applied a second time.
   Pan-STARRS  DR2 detections matched in the search (vet/<id>/ps1_det.csv), psfQfPerfect > 0.95, g r i z y; times moved to
               the barycentre the same way (the 35 s between the survey's time scale and UTC is ignored: 0.003 cycle).
 Steps: (1) Lomb-Scargle periodogram of Gaia alone and of ZTF alone (each with shuffled-data controls); (2) one period for
@@ -28,6 +29,8 @@ sid = 1748188784828166528; D = f'{R}/runs/dr4_Cfaint/wdj2043'; V0 = f'{R}/runs/d
 c = pd.read_parquet(f'{R}/data/dr4/sample_Cfaint.parquet').set_index('source_id').loc[sid]; star = SkyCoord(c.ra * u.deg, c.dec * u.deg)
 def bary(mjd, lat, lon, h):
     t = Time(np.asarray(mjd, float), format='mjd', scale='utc', location=EarthLocation(lat=lat * u.deg, lon=lon * u.deg, height=h * u.m)); return (t.tdb + t.light_travel_time(star)).mjd
+def sun_to_bary(mjd, lat, lon, h):
+    t = Time(np.asarray(mjd, float), format='mjd', scale='utc', location=EarthLocation(lat=lat * u.deg, lon=lon * u.deg, height=h * u.m)); return (t.tdb + (t.light_travel_time(star, 'barycentric') - t.light_travel_time(star, 'heliocentric'))).mjd
 num = dict(source_id=str(sid), name=str(c.WDJ_name), G=float(c.phot_g_mean_mag), bp_rp=float(c.bp_rp), parallax=float(c.parallax), parallax_error=float(c.parallax_error), teff_H=float(c.teff_H), mass_H=float(c.mass_H), Pwd=float(c.Pwd), pm=float(np.hypot(c.pmra, c.pmdec)))
 rows = []
 lc = dr4io.load(f'{R}/data/dr4/epoch_Cfaint', ids=[sid]); g = lc[(lc.source_id == sid) & ~lc.phot_reject & np.isfinite(lc.g)].sort_values('t')
@@ -36,7 +39,7 @@ d = json.load(open(f'{V0}/ztf_snad_cone60.json'))
 for oid, o in d.items():
     m = o['meta']; sep = np.hypot((m['coord']['ra'] - c.ra) * np.cos(np.radians(c.dec)), m['coord']['dec'] - c.dec) * 3600
     if sep < 2 and m['filter'] in ('zg', 'zr') and len(o['lc']):
-        x = pd.DataFrame(o['lc']); bm = bary(x.mjd.values, 33.3563, -116.8650, 1712)
+        x = pd.DataFrame(o['lc']); bm = sun_to_bary(x.mjd.values, 33.3563, -116.8650, 1712)
         for t_, mg, e in zip(bm, x.mag, x.magerr): rows.append(dict(survey='ZTF', band=m['filter'][1], bmjd=float(t_), mag=float(mg), err=float(np.hypot(e, 0.02)), fov=0))
 P = pd.read_csv(f'{V0}/ps1_det.csv'); P = P[(P.psfFlux > 0) & (P.psfQfPerfect > 0.95) & P.filterID.isin([1, 2, 3, 4, 5])].copy(); bm = bary(P.obsTime.values, 20.7071, -156.2559, 3048)
 for t_, f, fl, fe in zip(bm, P.filterID, P.psfFlux, P.psfFluxErr): rows.append(dict(survey='Pan-STARRS', band='grizy'[int(f) - 1], bmjd=float(t_), mag=float(-2.5 * np.log10(fl / 3631)), err=float(np.hypot(1.0857 * fe / fl, 0.02)), fov=0))
