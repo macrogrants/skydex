@@ -1,0 +1,33 @@
+# version=2022
+# observatory
+! mpcCode T09
+! name Maunakea-Subaru Telescope
+# submitter
+! name N. V. Sharma
+# observers
+! name Y. Matsuda
+! name T. Yamada
+! name E. Nakamura
+# measurers
+! name N. V. Sharma
+# telescope
+! name Subaru Telescope 8.2-m Suprime-Cam
+! design Reflector
+! aperture 8.2
+! fRatio 2.0
+! detector CCD
+! pixelScale 0.201
+# software
+! astrometry Full-CCD deg=2 Gaia DR3 WCS (3-8 mas) + static sky-frame diff centroid
+! photometry Full-CCD transparency-scaled r=5px (1.01 arcsec) phot to PS1 DR2; logSNR=MF
+# comment
+! line SkyDex open archival release (not submitted live to MPC); Subaru J131134-011025 (A1689A).
+! line Archival CADC SUBARUCADC program o09134 (Abell 1689, 2009-05-23..24, 2 nights, 5 epochs).
+! line Static sky-frame opposite-night subtraction before shift-stack; deg=2 Gaia DR3 WCS.
+! line DE441 T09 5-ep RMS=18.5 mas (e<=0.45 r=39.1 AU, i=5.85 deg); 3-ep blank-sky RMS=12.3 mas.
+permID |provID     |trkSub |mode|stn|obsTime                |ra         |dec        |rmsRA |rmsDec|astCat|mag  |rmsMag|band|photCat|photAp|logSNR|notes|remarks
+       |           |A1689A |CCD |T09|2009-05-23T06:17:05.82Z|197.8928270| -1.1736859| 0.030| 0.030|Gaia3 |25.05|  0.13|i   |PS1_DR2|  1.01| 1.033|     |N0a_I 7x300s blank sky (Ref=+0.1s)
+       |           |A1689A |CCD |T09|2009-05-23T07:01:58.82Z|197.8924072| -1.1735710| 0.040| 0.040|Gaia3 |25.32|  0.14|i   |PS1_DR2|  1.01| 1.116|I    |N0b_I 7x300s sky-frame galaxy-wing subtracted
+       |           |A1689A |CCD |T09|2009-05-23T07:57:29.63Z|197.8919001| -1.1734433| 0.040| 0.040|Gaia3 |25.54|  0.08|r   |PS1_DR2|  1.01| 1.434|I    |N0_Rc 9x300s sky-frame galaxy-wing subtracted
+       |           |A1689A |CCD |T09|2009-05-24T06:38:25.75Z|197.8799275| -1.1703537| 0.030| 0.030|Gaia3 |25.44|  0.14|i   |PS1_DR2|  1.01| 1.144|     |N1_I 8x300s blank sky (Ref=-1.3s)
+       |           |A1689A |CCD |T09|2009-05-24T07:43:08.91Z|197.8793411| -1.1702157| 0.030| 0.030|Gaia3 |26.09|  0.16|r   |PS1_DR2|  1.01| 1.022|     |N1_Rc 8x300s blank sky (Ref=-2.8s)
