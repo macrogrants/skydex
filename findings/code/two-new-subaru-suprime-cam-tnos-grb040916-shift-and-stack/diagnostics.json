@@ -1,0 +1,314 @@
+{
+  "finding_id": "two-new-subaru-suprime-cam-tnos-grb040916-shift-and-stack",
+  "batch_count": 2,
+  "survey_context": {
+    "telescope": "Subaru Telescope 8.2m / Suprime-Cam",
+    "mpc_code": "T09",
+    "archive": "CADC SUBARUCADC",
+    "program_id": "o04123",
+    "field": "GRB040916 / XRF040916",
+    "observers": [
+      "N. Kawai",
+      "G. Kosugi"
+    ],
+    "field_center_deg": {
+      "ra": 345.323,
+      "dec": -5.599
+    },
+    "ecliptic_latitude_deg": 0.62,
+    "solar_elongation_deg": 159.3,
+    "galactic_latitude_deg": -56.09,
+    "n_deep_ic_exposures": 32,
+    "total_ic_integration_s": 6360.0,
+    "unique_area_deg2": {
+      "2_nights": 0.235,
+      "3_nights": 0.1605,
+      "4_nights": 0.1207
+    },
+    "empirical_depths_ab": {
+      "median_1exp_5sig_i": 24.84,
+      "stack17_n0n1_5sig_i": 26.54,
+      "stack28_3n_5sig_i": 26.72,
+      "stack32_4n_5sig_i": 26.82,
+      "shiftstack_i50_1000au": 26.21,
+      "shiftstack_r50_est_1000au": 26.51
+    },
+    "outer_ss_null_census_gt_150au": {
+      "detections_gt_150au": 0,
+      "sigma95_1000au_i26_0_per_deg2": 36.5,
+      "sigma95_1000au_i26_2_per_deg2": 48.86,
+      "sigma95_250au_i26_0_per_deg2": 38.78,
+      "sednoid_500km_horizon_au_pV004_020": [
+        129.0,
+        193.1
+      ],
+      "planet9_3Re_horizon_au_pV040_050": [
+        1904.0,
+        2013.3
+      ]
+    },
+    "blind_shiftstack_trials": 905452127989,
+    "timestamp_convention": "Raw FITS header midpoint MJD_mid = 0.5 * (MJD-STR + MJD-END)"
+  },
+  "objects": {
+    "Subaru J230220-053130": {
+      "trkSub": "GRB04A",
+      "n_nights": 3,
+      "n_epochs": 8,
+      "n_exposures_clean": 31,
+      "arc_days": 4.251,
+      "ccds": [
+        "EXT2",
+        "EXT1"
+      ],
+      "filters": [
+        "W-J-V",
+        "W-C-RC",
+        "W-C-IC"
+      ],
+      "excluded_bad_frames": [
+        "SUPA0034482 (negative bad-pixel artifact in aperture)",
+        "SUPA0034975 (negative column artifact in aperture)"
+      ],
+      "wcs_calibration": {
+        "catalog": "Gaia DR3",
+        "model": "full-CCD deg=2 polynomial",
+        "stars_per_ccd_range": "54-61 median per epoch (50-68 individual frames)",
+        "rms_mas_range": "15-39"
+      },
+      "photometry_ps1_tonry2012": {
+        "i_ps1": 24.839,
+        "i_ps1_err": 0.045,
+        "i_ps1_5epoch_rms": 0.04,
+        "V_J": 25.596,
+        "V_J_err": 0.068,
+        "V_J_minus_i_ps1": 0.757,
+        "V_J_minus_i_ps1_err": 0.082,
+        "r_ps1_N0": 25.445,
+        "r_ps1_N1": 24.888,
+        "r_ps1_brightening_note": "0.56 mag brightening from N0_Rc (25.45 +/- 0.12) to N1_Rc (24.89 +/- 0.07), likely rotational lightcurve"
+      },
+      "orbits_de441": {
+        "free": {
+          "rms_sky_mas": 48.9,
+          "rms_ra_mas": 36.4,
+          "rms_dec_mas": 32.5,
+          "chi2": 7.731,
+          "dof": 10
+        },
+        "representative_bound_kbo_e_le_045": {
+          "rms_sky_mas": 53.4,
+          "rms_ra_mas": 42.4,
+          "rms_dec_mas": 32.5,
+          "chi2": 9.302,
+          "r_hel_au": 42.997,
+          "delta_au": 42.0,
+          "a_au": 44.355,
+          "e": 0.45005,
+          "q_au": 24.393,
+          "Q_au": 64.317,
+          "i_deg": 0.687,
+          "node_deg": 288.278,
+          "peri_deg": 169.737,
+          "M0_deg": 299.628,
+          "n_deg_day": 0.00333873,
+          "epoch_jd_tdb": 2453264.742301
+        }
+      },
+      "cold_start_lono": {
+        "N0_N1_to_unseen_N2_i": {
+          "sep_as": 0.443,
+          "mahalanobis_sigma": 1.14
+        },
+        "N0_N1_to_unseen_N2_V": {
+          "sep_as": 0.409,
+          "mahalanobis_sigma": 1.33
+        },
+        "N0_N2_to_N1_range_as": [
+          0.234,
+          0.277
+        ],
+        "N1_N2_to_N0_range_as": [
+          1.012,
+          1.136
+        ]
+      },
+      "dynamical_exclusions": {
+        "classical_mba_2_3_5au_sigma": 45523.7,
+        "global_a_le_5au_sigma": 1400.0,
+        "present_r_le_29au_sigma": 1897.8,
+        "strict_centaur_Q_le_30au_sigma": 2541.2,
+        "aphelion_centaur_a_le_25au_sigma": 2.16,
+        "aphelion_centaur_caveat": "Extreme eccentric aphelion Centaur (a<=25 AU, e~0.98 at r~49 AU) remains open (<3 sigma) on 4.251 d arc."
+      },
+      "bowell_hg_g015": {
+        "H_i": 8.46,
+        "H_V": 9.22,
+        "D_km_pV020": 42.6,
+        "D_km_pV010": 60.2,
+        "D_km_pV004": 95.2
+      },
+      "night3_quarantine": "Predicted Night-3 (MJD 53287) position falls in the EXT 3/4/5/6 chip gap on SUPA0035196 and 3.42 arcsec from a 105.9-sigma (i=22.63) static background source on SUPA0035197/35199/35200; Night 3 is quarantined.",
+      "static_sky_blankness": "8/8 epochs blank in off-epoch Subaru refs, Legacy Survey DR10, and Gaia DR3",
+      "ades_validation": {
+        "psv_file": "GRB04A_T09_ades2022.psv",
+        "sha256": "f91800cf7ecfe33ab4d76697402dfb3061d0085230b0c6997a5d35bd03695534",
+        "n_rows": 8,
+        "archcheck_strict_public": "PASS_0E_0W",
+        "mpc_live_submitted": false
+      }
+    },
+    "Subaru J230232-053939": {
+      "trkSub": "GRB04B",
+      "n_nights": 2,
+      "n_epochs": 5,
+      "n_exposures_clean": 23,
+      "arc_days": 2.305,
+      "ccds": [
+        "EXT1"
+      ],
+      "filters": [
+        "W-C-RC",
+        "W-C-IC"
+      ],
+      "wcs_calibration": {
+        "catalog": "Gaia DR3",
+        "model": "full-CCD deg=2 polynomial",
+        "stars_per_ccd_range": "49-52 median per epoch (48-58 individual frames)",
+        "rms_mas_range": "18-46"
+      },
+      "subthreshold_17exp_ic_statistics": {
+        "n_frames": 17,
+        "n_positive": 17,
+        "n_below_5sigma_ap5": 15,
+        "med_1exp_snr_ap5": 3.2,
+        "max_1exp_snr_ap5": 5.48,
+        "med_1exp_snr_mf": 4.49,
+        "max_1exp_snr_mf": 7.21,
+        "stack17_snr_ap5": 13.97,
+        "stack17_snr_mf": 18.25,
+        "even_snr_ap5": 10.57,
+        "odd_snr_ap5": 9.16,
+        "l2o_min_snr_ap5": 11.91,
+        "drop_top3_snr_ap5": 10.87,
+        "chi2_red_const_flux": 1.08,
+        "cosmic_rays": 0,
+        "N0_Rc_snr_mf": 6.84,
+        "N1_Rc_snr_mf": 6.8
+      },
+      "photometry_ps1": {
+        "i_ps1": 25.289,
+        "i_ps1_err": 0.078,
+        "r_ps1": 25.632,
+        "r_ps1_err": 0.158,
+        "r_minus_i": 0.343,
+        "r_minus_i_err": 0.176
+      },
+      "orbits_de441": {
+        "free": {
+          "rms_sky_mas": 94.7,
+          "rms_ra_mas": 68.6,
+          "rms_dec_mas": 65.3,
+          "chi2": 8.482,
+          "dof": 4
+        },
+        "representative_bound_kbo_e_le_045": {
+          "rms_sky_mas": 157.3,
+          "rms_ra_mas": 142.2,
+          "rms_dec_mas": 67.3,
+          "chi2": 23.348,
+          "r_hel_au": 38.772,
+          "delta_au": 37.775,
+          "a_au": 70.434,
+          "e": 0.45005,
+          "q_au": 38.735,
+          "Q_au": 102.132,
+          "i_deg": 7.938,
+          "node_deg": 341.741,
+          "peri_deg": 358.612,
+          "M0_deg": 1.525,
+          "n_deg_day": 0.0016685,
+          "epoch_jd_tdb": 2453264.742621
+        }
+      },
+      "loeo_holdouts_as": [
+        0.228,
+        0.163,
+        0.138,
+        0.084,
+        0.074
+      ],
+      "dynamical_exclusions": {
+        "classical_mba_2_3_5au_sigma": 18629.2,
+        "global_a_le_5au_sigma": 190.0,
+        "present_r_le_29au_sigma": 656.1,
+        "strict_centaur_Q_le_30au_sigma": 914.9,
+        "aphelion_centaur_a_le_25au_vs_bound_sigma": 2.13,
+        "aphelion_centaur_a_le_25au_vs_free_sigma": 4.41,
+        "aphelion_centaur_caveat": "Extreme eccentric aphelion Centaur (a<=25 AU, e~0.94 at r~47.5 AU) remains open (<3 sigma vs bound) on 2.305 d arc."
+      },
+      "bowell_hg_g015": {
+        "H_i": 9.36,
+        "H_V": 9.85,
+        "V_est_source": "r_PS1 + 0.15 = 25.78",
+        "D_km_pV020": 31.8,
+        "D_km_pV010": 45.0,
+        "D_km_pV004": 71.2
+      },
+      "night2_night3_footprint": "Night 2 (MJD 53268) lay +0.66 to +3.26 arcmin (+1.34 arcmin on SUPA0034977) East of the mosaic edge; Night 3 (MJD 53287) fell in the EXT 3/4 chip gap on SUPA0035196 and South of the Night-2 static-reference footprint.",
+      "static_sky_blankness": "5/5 epochs blank in off-epoch Subaru refs, Legacy Survey DR10, PS1 DR2, and Gaia DR3",
+      "ades_validation": {
+        "psv_file": "GRB04B_T09_ades2022.psv",
+        "sha256": "bbc4c97ec07681a3ead6f65f629a2f2d8b6de8c5536cd5c9fe34eb958ae91560",
+        "n_rows": 5,
+        "archcheck_strict_public": "PASS_0E_0W",
+        "mpc_live_submitted": false
+      }
+    }
+  },
+  "prior_claim_clearance": {
+    "date_utc": "2026-12-23",
+    "skybot_total_checked": 160,
+    "skybot_outer_ss_hits": 0,
+    "mpchecker_total_checked_V_le_27": 175,
+    "mpchecker_slow_hits": 0,
+    "jpl_sb_ident_note": "ssd-api.jpl.nasa.gov read-timed-out at 30 s under strict TLS verification (never bypassed).",
+    "mpc_outer_ss_objects_screened": 9646,
+    "mpc_closest_nominal_2004_as": {
+      "GRB04A": {
+        "desig": "2013 SG113",
+        "sep_de441_as": 2409.97
+      },
+      "GRB04B": {
+        "desig": "(495297) 2013 TJ159",
+        "sep_de441_as": 2308.8
+      }
+    },
+    "joint_de441_get_obs_fits": 116,
+    "joint_de441_valid_linkages": 0,
+    "spurious_2day_linkages_refuted": [
+      {
+        "object": "GRB04A",
+        "mpc_desig": "2020 VL40",
+        "reason": "1.34 mag i-band flux contradiction at identical r_hel (i=23.6 vs 24.84), opposite-sign Dec velocity shear on both tracklets (chi2_red=3.05), and unphysical Uranus-crossing a=31.13 AU e=0.441 fit"
+      },
+      {
+        "object": "GRB04B",
+        "mpc_desig": "2016 RK107",
+        "reason": "14.9-sigma astrometric rejection (delta_chi2=+223.4, chi2_red=18.93, >1.1 arcsec Dec shear) plus photometric and dynamical mismatch"
+      }
+    ],
+    "mpc_itf_lines_streamed": 8940929,
+    "mpc_itf_sep_oct_2004_t09_obs": 0,
+    "mpc_itf_2002_2008_joint_de441_linked": 0,
+    "skydex_orbits_checked": 761,
+    "skydex_psvs_checked": 593,
+    "skydex_matches": 0,
+    "literature_o04123_tno_publications": 0
+  },
+  "figures": {
+    "subaru_grb04a_3night_cutouts.webp": 142678,
+    "subaru_grb04b_2night_cutouts.webp": 147066,
+    "grb040916_depth_wcs_and_exclusions.webp": 84276
+  }
+}
