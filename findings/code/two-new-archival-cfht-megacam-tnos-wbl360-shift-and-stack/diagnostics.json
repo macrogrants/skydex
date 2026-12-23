@@ -1,0 +1,487 @@
+{
+  "finding_id": "two-new-archival-cfht-megacam-tnos-wbl360-shift-and-stack",
+  "batch_count": 2,
+  "observatory": {
+    "mpc_code": "568",
+    "facility": "Canada-France-Hawaii Telescope (CFHT) / MegaCam",
+    "proposal_id": "10AB05",
+    "pi": "Basilio Santiago",
+    "field": "WBL 360",
+    "field_ra_deg": 177.4142,
+    "field_dec_deg": -3.52817,
+    "ecliptic_lat_deg": -4.26,
+    "galactic_lat_deg": 55.91
+  },
+  "shift_and_stack_search": {
+    "ccds_searched": [
+      "ccd19",
+      "ccd20",
+      "ccd21",
+      "ccd22",
+      "ccd23",
+      "ccd24",
+      "ccd25",
+      "ccd12"
+    ],
+    "raw_area_deg2": 0.2039,
+    "effective_unmasked_area_deg2": 0.1769,
+    "track_a_16exp_35_190au": {
+      "templates_per_ccd": 21431,
+      "total_trials": 404847706112,
+      "real_candidates": 2,
+      "reverse_motion_false_positives": 0,
+      "shuffled_time_false_positives": 0,
+      "i_50_mag": 25.572
+    },
+    "track_b_22exp_190_1000au": {
+      "templates_per_ccd": 8810,
+      "total_trials": 166427525120,
+      "real_candidates": 0,
+      "i_50_mag": 25.723
+    },
+    "completeness_by_distance_au": {
+      "40": {
+        "i_50_rel_plateau": 25.548,
+        "eta_i24": 0.6708,
+        "eta_i25_5": 0.3958
+      },
+      "80": {
+        "i_50_rel_plateau": 25.572,
+        "eta_i24": 0.7417,
+        "eta_i25_5": 0.4667
+      },
+      "150": {
+        "i_50_rel_plateau": 25.608,
+        "eta_i24": 0.7792,
+        "eta_i25_5": 0.5583
+      },
+      "350": {
+        "i_50_rel_plateau": 25.693,
+        "eta_i24": 0.7833,
+        "eta_i25_5": 0.6625
+      },
+      "700": {
+        "i_50_rel_plateau": 25.723,
+        "eta_i24": 0.8125,
+        "eta_i25_5": 0.7292
+      },
+      "1000": {
+        "i_50_rel_plateau": 25.73,
+        "eta_i24": 0.8208,
+        "eta_i25_5": 0.7292
+      }
+    }
+  },
+  "gaia_dr3_wcs_recalibration": {
+    "note": "Archival 2011 AstroGwyn .head headers showed +94 to +171 mas systematic bias and up to 226 mas RMS on ccd26 vs PM-propagated Gaia DR3; all published astrometry uses fresh Gaia DR3 (ruwe <= 1.4, epoch 2010.22) per-CCD deg=2 or local-offset solutions.",
+    "per_ccd": {
+      "N1_ccd23": {
+        "expid": "1173173",
+        "ccd": 23,
+        "n_stars": 20,
+        "n_deg2_inliers": 20,
+        "gwyn_vs_gaia_med_dra_mas": 94.2,
+        "gwyn_vs_gaia_med_ddec_mas": 78.4,
+        "gwyn_vs_gaia_rms_ra_mas": 44.4,
+        "gwyn_vs_gaia_rms_dec_mas": 30.2,
+        "deg2_gaia_rms_ra_mas": 4.4,
+        "deg2_gaia_rms_dec_mas": 9.3,
+        "zp_ps1_big_r12": 32.4671,
+        "zp_ps1_big_mad": 0.0212,
+        "zp_ps1_ap_r5": 32.2966,
+        "ap_corr_r5_to_r12_mag": -0.1633,
+        "zp_header_cfht": 32.8029,
+        "fwhm_med_as": 0.7
+      },
+      "N2_ccd23": {
+        "expid": "1173572",
+        "ccd": 23,
+        "n_stars": 14,
+        "n_deg2_inliers": 14,
+        "gwyn_vs_gaia_med_dra_mas": 97.5,
+        "gwyn_vs_gaia_med_ddec_mas": 80.7,
+        "gwyn_vs_gaia_rms_ra_mas": 41.1,
+        "gwyn_vs_gaia_rms_dec_mas": 26.8,
+        "deg2_gaia_rms_ra_mas": 3.3,
+        "deg2_gaia_rms_dec_mas": 6.0,
+        "zp_ps1_big_r12": 32.6315,
+        "zp_ps1_big_mad": 0.0281,
+        "zp_ps1_ap_r5": 32.5201,
+        "ap_corr_r5_to_r12_mag": -0.0978,
+        "zp_header_cfht": 32.8,
+        "fwhm_med_as": 0.578
+      },
+      "N3_ccd23": {
+        "expid": "1173847",
+        "ccd": 23,
+        "n_stars": 17,
+        "n_deg2_inliers": 17,
+        "gwyn_vs_gaia_med_dra_mas": 100.3,
+        "gwyn_vs_gaia_med_ddec_mas": 71.9,
+        "gwyn_vs_gaia_rms_ra_mas": 44.5,
+        "gwyn_vs_gaia_rms_dec_mas": 29.2,
+        "deg2_gaia_rms_ra_mas": 4.5,
+        "deg2_gaia_rms_dec_mas": 6.3,
+        "zp_ps1_big_r12": 32.7074,
+        "zp_ps1_big_mad": 0.0177,
+        "zp_ps1_ap_r5": 32.5913,
+        "ap_corr_r5_to_r12_mag": -0.1062,
+        "zp_header_cfht": 32.7944,
+        "fwhm_med_as": 0.633
+      },
+      "N3_ccd15": {
+        "expid": "1173847",
+        "ccd": 15,
+        "n_stars": 17,
+        "n_deg2_inliers": 17,
+        "gwyn_vs_gaia_med_dra_mas": -15.6,
+        "gwyn_vs_gaia_med_ddec_mas": 53.1,
+        "gwyn_vs_gaia_rms_ra_mas": 103.0,
+        "gwyn_vs_gaia_rms_dec_mas": 68.8,
+        "deg2_gaia_rms_ra_mas": 9.1,
+        "deg2_gaia_rms_dec_mas": 21.3,
+        "zp_ps1_big_r12": 32.7091,
+        "zp_ps1_big_mad": 0.0512,
+        "zp_ps1_ap_r5": 32.5941,
+        "ap_corr_r5_to_r12_mag": -0.1015,
+        "zp_header_cfht": 32.7944,
+        "fwhm_med_as": 0.633
+      },
+      "N4a_ccd26": {
+        "expid": "1182949",
+        "ccd": 26,
+        "n_stars": 15,
+        "n_deg2_inliers": 15,
+        "gwyn_vs_gaia_med_dra_mas": 171.3,
+        "gwyn_vs_gaia_med_ddec_mas": 67.8,
+        "gwyn_vs_gaia_rms_ra_mas": 49.4,
+        "gwyn_vs_gaia_rms_dec_mas": 226.3,
+        "deg2_gaia_rms_ra_mas": 6.1,
+        "deg2_gaia_rms_dec_mas": 15.2,
+        "zp_ps1_big_r12": 32.7462,
+        "zp_ps1_big_mad": 0.0453,
+        "zp_ps1_ap_r5": 32.6585,
+        "ap_corr_r5_to_r12_mag": -0.0857,
+        "zp_header_cfht": 32.7716,
+        "fwhm_med_as": 0.517
+      },
+      "N4b_ccd26": {
+        "expid": "1182950",
+        "ccd": 26,
+        "n_stars": 15,
+        "n_deg2_inliers": 15,
+        "gwyn_vs_gaia_med_dra_mas": 127.4,
+        "gwyn_vs_gaia_med_ddec_mas": 101.8,
+        "gwyn_vs_gaia_rms_ra_mas": 40.4,
+        "gwyn_vs_gaia_rms_dec_mas": 167.9,
+        "deg2_gaia_rms_ra_mas": 4.8,
+        "deg2_gaia_rms_dec_mas": 13.9,
+        "zp_ps1_big_r12": 32.7315,
+        "zp_ps1_big_mad": 0.0411,
+        "zp_ps1_ap_r5": 32.6486,
+        "ap_corr_r5_to_r12_mag": -0.0866,
+        "zp_header_cfht": 32.7728,
+        "fwhm_med_as": 0.517
+      }
+    }
+  },
+  "objects": {
+    "CFHT J114915-034402": {
+      "trkSub": "WBL360A",
+      "n_nights": 4,
+      "n_exposures": 19,
+      "arc_days": 18.98,
+      "ccds": [
+        "ccd23",
+        "ccd26"
+      ],
+      "bands": [
+        "i.MP9702"
+      ],
+      "photometry": {
+        "i_ab": 24.023,
+        "i_ab_err": 0.062,
+        "n12_pos_frames": "16/16",
+        "snr_ap_16": 29.9,
+        "snr_ap_even": 22.64,
+        "snr_ap_odd": 19.62,
+        "snr_ap_l2o_min": 25.94,
+        "snr_ap_drop_top3": 24.22,
+        "n1_vs_n2_flux_diff_sigma": -0.19,
+        "H_i": 7.753,
+        "H_V_adopted_Vi070": 8.453,
+        "H_V_range_Vi055_085": [
+          8.303,
+          8.603
+        ],
+        "D_km_adopted_pV020_004": [
+          60.6,
+          135.5
+        ],
+        "D_km_full_range_pV020_004": [
+          56.6,
+          145.2
+        ]
+      },
+      "de441_orbit_7ep": {
+        "epoch_jd": 2455273.838247,
+        "a_au": 40.592,
+        "e": 0.3626,
+        "q_au": 25.872,
+        "Q_au": 55.313,
+        "i_deg": 5.109,
+        "node_deg": 238.108,
+        "peri_deg": 58.803,
+        "M0_deg": 283.178,
+        "n_deg_day": 0.0038136,
+        "r_hel_au": 42.491,
+        "r_bary_au": 42.495,
+        "delta_au": 41.499,
+        "rms_sky_as": 0.0376,
+        "rms_1d_as": 0.0266,
+        "max_res_as": 0.0651,
+        "chi2_astrom": 2.7539,
+        "nightly_4n_rms_1d_as": 0.0142,
+        "nightly_4n_a_au": 35.87,
+        "nightly_4n_e": 0.2654
+      },
+      "lono_cold_start": {
+        "holdout_N1": {
+          "blind_miss_as": [
+            0.114,
+            0.074
+          ],
+          "mahalanobis_sigma": 1.25
+        },
+        "holdout_N2": {
+          "blind_miss_as": [
+            0.019,
+            0.087
+          ],
+          "mahalanobis_sigma": 0.27
+        },
+        "holdout_N3": {
+          "blind_miss_as": [
+            0.107
+          ],
+          "mahalanobis_sigma": 1.18
+        },
+        "holdout_N4_plus16d": {
+          "blind_miss_as": [
+            1.67,
+            1.713
+          ],
+          "mahalanobis_sigma": 1.0
+        }
+      },
+      "n4_intranight_motion_10p81min": {
+        "exp1": "1182949",
+        "exp2": "1182950",
+        "dt_min": 10.81,
+        "exp1_snr_mf": 8.66,
+        "exp2_snr_mf": 9.34,
+        "exp1_snr_ap": 8.06,
+        "exp2_snr_ap": 12.06,
+        "exp1_i_ab": 24.164,
+        "exp2_i_ab": 23.596,
+        "exp1_fwhm_as": 0.7,
+        "exp2_fwhm_as": 0.79,
+        "obs_dra_as": -0.471,
+        "obs_ddec_as": 0.302,
+        "exp_dra_as": -0.495,
+        "exp_ddec_as": 0.228,
+        "resid_as": [
+          0.024,
+          0.075
+        ]
+      },
+      "hypothesis_rejections": {
+        "mba_a_le_5au_sigma": ">2690",
+        "r_le_29au_sigma": ">600",
+        "aphelion_centaur_a_le_25au_delta_chi2": 28.99,
+        "aphelion_centaur_a_le_25au_sigma": 5.38
+      },
+      "night5_and_multiopp_archive": {
+        "night5_mjd": 55295.268112,
+        "night5_status": "OFF_WEST_MOSAIC_EDGE_BY_20.5_TO_40.0_ARCSEC",
+        "multiopp_2007_2013_deep_cadc_eso_frames": 0,
+        "night0_gband_status": "Fell in MegaCam inter-row chip gap at Dec = -3.7658 deg"
+      },
+      "ades_validation": {
+        "file": "WBL360A_568_ades2022.psv",
+        "trkSub": "WBL360A",
+        "rows": 7,
+        "sha256": "ef3f0b910e9dfd86a0553114b41425bf7788bcb1077d5faa955cddafab496cfd",
+        "archcheck_lint_rc": 0,
+        "archcheck_report_rc": 0,
+        "lint_errors": [],
+        "lint_warnings": [],
+        "report_status": "PASS",
+        "mpc_live_submitted": false,
+        "notes": "Bundled openly in SkyDex; not submitted live to MPC (single-opposition archival discovery)."
+      }
+    },
+    "CFHT J114908-033239": {
+      "trkSub": "WBL360B",
+      "n_nights": 4,
+      "n_exposures": 19,
+      "arc_days": 6.85,
+      "ccds": [
+        "ccd22",
+        "ccd23",
+        "ccd15"
+      ],
+      "bands": [
+        "g.MP9401",
+        "i.MP9702"
+      ],
+      "photometry": {
+        "i_ab": 23.958,
+        "i_ab_err": 0.09,
+        "g_ab_n0": 25.142,
+        "g_ab_n0_err": 0.104,
+        "g_minus_i": 1.184,
+        "g_minus_i_err": 0.138,
+        "n12_pos_frames": "16/16",
+        "snr_ap_16": 32.89,
+        "snr_ap_even": 23.12,
+        "snr_ap_odd": 23.43,
+        "snr_ap_l2o_min": 28.02,
+        "snr_ap_drop_top3": 28.34,
+        "lightcurve_note": "Zero cosmic rays (med pk_frac = 0.062); coherent ~0.4 mag rotational modulation plus N1/N2 transparency variation (passing cloud on exp 1173575).",
+        "H_i": 8.78,
+        "H_V_adopted_measured_color_Vi065": 9.43,
+        "H_V_range_Vi055_085": [
+          9.33,
+          9.63
+        ],
+        "D_km_adopted_pV020_004": [
+          38.6,
+          86.4
+        ],
+        "D_km_full_range_pV020_004": [
+          35.2,
+          90.5
+        ]
+      },
+      "night0_gband_blind_recovery": {
+        "mjd_mid": 55269.474976,
+        "expids": [
+          "1172742",
+          "1172743"
+        ],
+        "ccd": 22,
+        "band": "g.MP9401",
+        "dt_days_prior_to_n1": -3.9,
+        "snr_ap": 10.45,
+        "snr_mf": 6.11,
+        "fwhm_as": 0.944,
+        "ref_snr": -0.85,
+        "blind_offset_as": [
+          0.156,
+          0.134
+        ],
+        "blind_offset_total_as": 0.206
+      },
+      "de441_orbit_6ep_unconstrained": {
+        "epoch_jd": 2455269.975742,
+        "r_hel_au": 30.238,
+        "r_bary_au": 30.241,
+        "delta_au": 29.25,
+        "i_deg": 5.689,
+        "rms_sky_as": 0.0357,
+        "rms_1d_as": 0.0252,
+        "max_res_as": 0.0442,
+        "chi2_astrom": 1.4222,
+        "caveat": "(a, e) unconstrained on 6.85-day single-opposition arc; r_hel = 30.2-33.6 AU, i = 5.7-8.2 deg."
+      },
+      "de441_orbit_6ep_representative_kbo": {
+        "epoch_jd": 2455269.975742,
+        "a": 42.0,
+        "e": 0.3379,
+        "q": 27.807,
+        "Q": 56.193,
+        "i": 7.014,
+        "node": 215.511,
+        "peri": 29.899,
+        "M0": 325.038,
+        "r_bary_au": 32.827,
+        "rms_sky_as": 0.0642,
+        "rms_1d_as": 0.0454
+      },
+      "lono_cold_start": {
+        "holdout_N1": {
+          "blind_miss_as": [
+            0.154,
+            0.109
+          ],
+          "mahalanobis_sigma": 1.4
+        },
+        "holdout_N2": {
+          "blind_miss_as": [
+            0.043,
+            0.026
+          ],
+          "mahalanobis_sigma": 0.54
+        },
+        "holdout_N3_ccd15": {
+          "blind_miss_as": [
+            0.067
+          ],
+          "mahalanobis_sigma": 0.36
+        },
+        "blind_backward_to_N0_g_as": 0.206
+      },
+      "hypothesis_rejections": {
+        "mba_a_le_5au_sigma": ">270",
+        "r_le_29au_sigma": 270.2,
+        "aphelion_centaur_a_le_25au_sigma": "1.0-2.1 (not excluded >3 sigma on 6.85-day arc)"
+      },
+      "ades_validation": {
+        "file": "WBL360B_568_ades2022.psv",
+        "trkSub": "WBL360B",
+        "rows": 6,
+        "sha256": "f9673e214bd212205f15ac6bc695399f1781d65f0408ca9e01b0a5c89555517b",
+        "archcheck_lint_rc": 0,
+        "archcheck_report_rc": 0,
+        "lint_errors": [],
+        "lint_warnings": [],
+        "report_status": "PASS",
+        "mpc_live_submitted": false,
+        "notes": "Bundled openly in SkyDex; not submitted live to MPC (single-opposition archival discovery)."
+      }
+    }
+  },
+  "live_prior_claim_clearance": {
+    "audit_date_utc": "2026-12-22",
+    "skybot_568_tno_matches": 0,
+    "mpchecker_568_tno_matches": 0,
+    "jpl_sb_ident_matches": 0,
+    "mpc_distant_checked": 10376,
+    "mpc_unusual_checked": 43543,
+    "mpcorb_streamed_total": 1598843,
+    "one_opp_two_opp_joint_de441_tests": 128,
+    "one_opp_true_linkages": 0,
+    "closest_near_misses_rejected": {
+      "WBL360A_vs_2026_EC127": {
+        "joint_rms_as": 0.2877,
+        "delta_chi2": 59.24,
+        "rejection_sigma": 7.7,
+        "reason": "Monotonic 0.66\" Dec drift and 0.68\" quadratic RA residuals across 13 Rubin X05 observations."
+      },
+      "WBL360B_vs_2026_EP129": {
+        "joint_rms_as": 1.2694,
+        "delta_chi2": 2239.17,
+        "rejection_sigma": 47.3,
+        "reason": "Rejected at 47 sigma plus 2.85 mag H_V mismatch."
+      }
+    },
+    "mpc_itf_lines_streamed": 8940523,
+    "mpc_itf_slow_tno_matches": 0,
+    "wamo_checked_568_tracklets": 10,
+    "gct_catalog_rows_checked": 509,
+    "gct_psv_files_checked": 45,
+    "gct_matches": 0,
+    "skydex_and_10ab05_literature_hits": 0
+  }
+}
