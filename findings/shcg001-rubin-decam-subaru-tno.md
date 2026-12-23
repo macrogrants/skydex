@@ -1,8 +1,8 @@
 ---
 id: shcg001-rubin-decam-subaru-tno
 name: "SHCG001"
-short_description: "Faint icy world on a 660-year orbit, seen by three telescopes over ten years"
-claim: "SHCG001 is a candidate trans-Neptunian object at 41 au with a = 76.0 au, e = 0.530 and aphelion 116 au, linked from public Rubin alerts and found in archival DECam and 2016 Subaru HSC images. 23 positions over 10.1 years fit one orbit to 0.17 arcsec rms."
+short_description: "Faint icy world on a 660-year orbit, seen by four telescopes over ten years"
+claim: "SHCG001 is a candidate trans-Neptunian object at 41 au with a = 76.0 au, e = 0.530 and aphelion 116 au, linked from public Rubin alerts and found in archival DECam, VST and 2016 Subaru HSC images. 25 positions over 10.1 years fit one orbit to 0.17 arcsec rms."
 claim_type: new discovery
 kind: trans-neptunian-object
 uat:
@@ -16,7 +16,7 @@ viewer: solar-orbit
 images:
   crosshair: false
   fov_arcsec: 12
-  cutout_label: "Subaru HSC-SSP PDR3, 12 arcsec wide, north up, east left"
+  cutout_label: "Subaru HSC-SSP PDR3 and VST OmegaCAM, 12 arcsec wide, north up, east left"
   cutouts:
     - src: findings/assets/shcg001-rubin-decam-subaru-tno/2016-01-11.webp
       label: "Subaru HSC g · 2016-01-11 (S/N 5.1)"
@@ -30,6 +30,15 @@ images:
     - src: findings/assets/shcg001-rubin-decam-subaru-tno/2019-04-empty.webp
       label: "Same sky as February 2016 · HSC i · April 2019, empty"
       crosshair: [0.50, 0.50]
+    - src: findings/assets/shcg001-rubin-decam-subaru-tno/vst-2021-01-13.webp
+      label: "VST OmegaCAM r · 2021-01-13 (S/N 5.8)"
+      crosshair: [0.50, 0.50]
+    - src: findings/assets/shcg001-rubin-decam-subaru-tno/vst-2022-04-03.webp
+      label: "VST OmegaCAM r · 2022-04-03 (S/N 6.1)"
+      crosshair: [0.50, 0.50]
+    - src: findings/assets/shcg001-rubin-decam-subaru-tno/vst-2022-04-03-empty.webp
+      label: "Same sky as April 2022 · VST r · other nights, empty"
+      crosshair: [0.50, 0.50]
 coords:
   ra_deg: 148.43771379
   dec_deg: 1.58524216
@@ -39,30 +48,32 @@ identifiers:
 summary_rows:
   - label: "Orbit"
     value: "a 76.0 au · e 0.530 · i 14.93°"
-    dim: "formal 95% range of a: 75.9 to 76.1 au"
+    dim: "formal 95% range of a: 75.94 to 75.99 au"
   - label: "Nearest and farthest"
     value: "35.7 and 116.2 au"
-    dim: "formal 95% range of aphelion: 116.0 to 116.4 au"
+    dim: "formal 95% range of aphelion: 116.16 to 116.25 au"
   - label: "Data"
-    value: "18 Rubin + 2 DECam + 3 Subaru positions"
-    dim: "January 2016 to February 2026 · χ² 29.1 for 40 degrees of freedom"
+    value: "18 Rubin + 2 DECam + 2 VST + 3 Subaru positions"
+    dim: "January 2016 to February 2026 · χ² 33.3 for 44 degrees of freedom"
   - label: "Brightness"
     value: "r ≈ 24.45"
-    dim: "from stacked DECam images"
+    dim: "from stacked DECam images; VST gives 24.54 ± 0.19 and 24.37 ± 0.18"
 viewer_data:
   el:
-    a: 75.971273
-    e: 0.529843
-    i: 14.932883
-    node: 192.833461
-    peri: 7.145731
-    M0: 345.395943
-    n: 0.00148943
+    a: 75.962626
+    e: 0.529784
+    i: 14.932864
+    node: 192.833515
+    peri: 7.145166
+    M0: 345.393216
+    n: 0.00148968
     epoch: 2461088.712352
   obs_jd:
     - 2457398.931536
     - 2457402.935519
     - 2457424.991766
+    - 2459227.740333
+    - 2459672.533318
     - 2461006.827453
     - 2461028.817880
     - 2461028.818377
@@ -92,29 +103,31 @@ reproduce:
       label: "Two DECam night stacks (ADES)"
     - path: findings/code/shcg001-rubin-decam-subaru-tno/subaru_T09.psv
       label: "Three Subaru HSC detections (ADES)"
+    - path: findings/code/shcg001-rubin-decam-subaru-tno/vst_309.psv
+      label: "Two VST night stacks (ADES)"
     - path: findings/code/shcg001-rubin-decam-subaru-tno/residuals.csv
-      label: "Offsets of all 23 positions from the orbit"
+      label: "Offsets of all 25 positions from the orbit"
     - path: findings/code/shcg001-rubin-decam-subaru-tno/orbit.csv
       label: "Barycentric elements, ecliptic J2000"
   repo: null
-  data_inputs: "Rubin public alerts through Fink; NOIRLab Astro Data Archive (DECam); HSC-SSP Public Data Release 3. The alert numbers and exposure names are in the ADES files."
+  data_inputs: "Rubin public alerts through Fink; NOIRLab Astro Data Archive (DECam); ESO Science Archive Facility (VST); HSC-SSP Public Data Release 3. The alert numbers and exposure names are in the ADES files."
 credit:
-  observed_by: "Vera C. Rubin Observatory; DECam at Cerro Tololo; Subaru HSC-SSP"
-  measured_by: "Rubin LSST Science Pipelines (X05); Ba Cong Vu (W84, T09)"
+  observed_by: "Vera C. Rubin Observatory; DECam at Cerro Tololo; VST at Cerro Paranal; Subaru HSC-SSP"
+  measured_by: "Rubin LSST Science Pipelines (X05); Ba Cong Vu (W84, 309, T09)"
   found_by: "Ba Cong Vu, with AI tools"
 data:
-  survey: "Rubin alert stream, DECam archive, HSC-SSP"
-  release: "Alerts December 2025 to February 2026; NOIRLab public images; HSC-SSP PDR3"
-  usage_rules: "Public data. Rubin values are unchanged. HSC cutouts are from PDR3; credit NAOJ / HSC Collaboration."
+  survey: "Rubin alert stream, DECam archive, VST archive, HSC-SSP"
+  release: "Alerts December 2025 to February 2026; NOIRLab and ESO public images; HSC-SSP PDR3"
+  usage_rules: "Public data. Rubin values are unchanged. HSC cutouts are from PDR3; credit NAOJ / HSC Collaboration. VST: based on data obtained from the ESO Science Archive Facility, programmes 106.216P.001 and 1103.A-0801(C)."
 known_check:
   date: "2026-12-23"
   sources: ["MPC orbit catalogue (MPCORB)", "MPC isolated tracklet file", "Skydex at commit 480bff66"]
   result: "No match. Compared offline, so SkyBoT and MPChecker were not queried."
-reported_to: "MPC, 2026-12-23, submissions 2026-12-23T16:20:03.984_0000CRgq, 2026-12-23T16:20:05.498_0000CRgr and 2026-12-23T16:20:06.880_0000CRgs, pending review"
+reported_to: "MPC, 2026-12-23, submissions 2026-12-23T16:20:03.984_0000CRgq, 2026-12-23T16:20:05.498_0000CRgr and 2026-12-23T16:20:06.880_0000CRgs, pending review. The two VST positions were measured later and are not submitted."
 ---
 
 ## Plain-language summary
-SHCG001 is a faint icy body now 41 times farther from the Sun than Earth, on a stretched orbit that takes about 662 years and reaches 116 times the Earth's distance. It was found in Rubin Observatory alerts from last winter and then traced back to Subaru images taken ten years earlier.
+SHCG001 is a faint icy body now 41 times farther from the Sun than Earth, on a stretched orbit that takes about 662 years and reaches 116 times the Earth's distance. It was found in Rubin Observatory alerts from last winter and then traced back through VST images of 2021 and 2022 to Subaru images taken ten years earlier.
 
 ## Introduction
 Rubin's own linking needs three nights of paired detections within two weeks, which this object did not have. Linking looser patterns can recover such objects, but it needs independent images to rule out chance.
@@ -122,15 +135,24 @@ Rubin's own linking needs three nights of paired detections within two weeks, wh
 ## Methods
 Alerts in the COSMOS field were linked with an orbit model at 25 to 180 au. The same search gave no chance links of five or more nights at 40 to 80 au in 40 repeats with every night shifted at random, and 4 at other distances. The Rubin orbit was then tested on 37 archival DECam exposures with a rule fixed in advance. The improved orbit was compared with the HSC-SSP source lists of early 2016, and the images were measured at places predicted without that night's data.
 
+With the orbit from the Rubin, DECam and Subaru data, 20 public VST r exposures from five nights in 2020 to 2022 were searched within its errors, about 2″, again with a rule fixed in advance and the other nights subtracted.
+
 ## Results
-None of 2,000 displaced DECam searches scored as high as the object. All seven usable Subaru exposures show a signal within 0.3″ of the prediction, at S/N 2.0 to 11.8. All 23 submitted positions together fit one orbit:
+None of 2,000 displaced DECam searches scored as high as the object. All seven usable Subaru exposures show a signal within 0.3″ of the prediction, at S/N 2.0 to 11.8. None of 2,000 displaced VST searches scored as high as the object either, with or without its best night. It is clear on 13 January 2021 (S/N 5.8) and 3 April 2022 (S/N 6.1). On 16 December 2020 it is weaker (S/N 4.8, about half a magnitude fainter than expected, 0.31″ from the orbit) and is left out of the fit, which uses S/N of at least 5. On the other two nights a bright star covers the place.
+
+Rubin's own checker (v0.16.0) found all 18 alerts in Rubin's database and fitted them alone with a = 77.8 au and e = 0.543. It did not sign the file, because all detections come from the alert stream, fewer than six nights fall within 30 days, and the optional rmsCorr column was left blank.
+
+The 25 positions together fit one orbit:
 
 | Element | Value (95% range, formal) |
 |---|---|
-| Semi-major axis | 76.0 au (75.9 to 76.1) |
-| Eccentricity | 0.530 (0.529 to 0.531) |
-| Perihelion | 35.72 au (35.70 to 35.73) |
-| Aphelion | 116.2 au (116.0 to 116.4) |
+| Semi-major axis | 75.96 au (75.94 to 75.99) |
+| Eccentricity | 0.5298 (0.5297 to 0.5299) |
+| Perihelion | 35.719 au (35.717 to 35.721) |
+| Aphelion | 116.21 au (116.16 to 116.25) |
 
 ## Discussion
-It stays a candidate until someone independent confirms it. Two earlier DECam tests on 28 other exposures were inconclusive, the Subaru source lists alone gave only a lead (17 of 3,000 displaced searches scored as high), and no single DECam season from 2014 to 2022 shows it clearly. One z-band Rubin alert was left out because it is about 1 mag too bright, and so were weak or blended Subaru detections. A new detection at the predicted place in 2027 would settle it.
+It stays a candidate until someone independent confirms it. Two earlier DECam tests on 28 other exposures were inconclusive, the Subaru source lists alone gave only a lead (17 of 3,000 displaced searches scored as high), and no single DECam season from 2014 to 2022 shows it clearly. The VST images do show it in two of those years. One z-band Rubin alert was left out because it is about 1 mag too bright, and so were weak or blended Subaru detections. A new detection at the predicted place in 2027 would settle it.
+
+## Corrections
+- 2026-12-23: added the VST search and two VST positions, refitted the orbit (it was a = 76.0 au, 75.9 to 76.1, from 23 positions), and added the result of Rubin's checker. No earlier value was withdrawn.
