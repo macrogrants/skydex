@@ -1,0 +1,398 @@
+{
+  "finding_id": "ngc300-c5-fading-source",
+  "verdict": "WEAKENED",
+  "sub_verdicts": {
+    "observational_fading": "CONFIRMED (5.90x JWST F150W drop verified vs 6 controls at 1.004 +/- 0.020; optical faintness extended to 2023-08-19 VLT/MUSE)",
+    "failed_supernova_direct_collapse_bh": "REFUTED (L_bol = 9,650 Lsun [strict max <= 15,700 Lsun], 2.2-3.6x below minimum 8 Msun CCSN threshold and 6-26x below M31-2014-DS1 / N6946-BH1; already dusty & variable in Spitzer 2003-2019 with no bolometric collapse)",
+    "physical_classification": "Dusty extreme-AGB (x-AGB) / carbon-Mira or R CrB-like dust-obscuration variable star in NGC 300, paired at 0.71\" with a second variable carbon-rich AGB star",
+    "catalog_novelty": "Previously cataloged in mid-IR as dominant component of SSTSL2 J005512.04-374405.0 (SEIP, 0.245\") and Khan+2015 PSC #112233 (0.41\"), and in optical as HSC v3 MatchID 64020960; variability itself not previously reported individually in VSX/TNS/SIMBAD"
+  },
+  "target": {
+    "c5_ra_deg": 13.8001418,
+    "c5_dec_deg": -37.7346935,
+    "neigh_se_ra_deg": 13.8003166,
+    "neigh_se_dec_deg": -37.7348382,
+    "pair_sep_arcsec": 0.711,
+    "assumed_distance_Mpc": 1.93,
+    "distance_modulus_mag": 26.428
+  },
+  "catalog_crossmatch": {
+    "ned_seip": {
+      "designation": "SSTSL2 J005512.04-374405.0",
+      "sep_from_c5_arcsec": 0.245,
+      "sep_from_neigh_arcsec": 0.479,
+      "I1_ap1_uJy": 53.27,
+      "I1_err_uJy": 0.41,
+      "I2_ap1_uJy": 55.19,
+      "I2_err_uJy": 0.73,
+      "I3_ap1_uJy": 80.2,
+      "I3_err_uJy": 2.48,
+      "I4_ap1_uJy": 179.18,
+      "I4_err_uJy": 3.8
+    },
+    "hst_hsc_v3": {
+      "MatchID": 64020960,
+      "sep_arcsec": 0.01,
+      "F606W_AB": 23.585,
+      "F814W_AB": 22.445,
+      "M_I_Vega": -4.41
+    },
+    "vista_vhs_2013": {
+      "date": "2013-12-12",
+      "ra_deg": 13.800279,
+      "dec_deg": -37.734808,
+      "sep_from_c5_arcsec": 0.57,
+      "sep_from_neigh_arcsec": 0.15,
+      "J_Vega": 19.84,
+      "Ks_Vega": 17.95,
+      "J_minus_Ks": 1.89,
+      "attribution": "~80% dominated by 0.71\" SE neighbor in J & Ks 6 months before 2014 HST"
+    },
+    "gaia_dr3": {
+      "n_within_5arcsec": 0,
+      "nearest_sep_arcsec": 5.27,
+      "foreground_check": "clear (too faint for Gaia; consistent with NGC 300 membership)"
+    },
+    "allwise": {
+      "n_within_5arcsec": 0,
+      "nearest_sep_arcsec": 6.64
+    },
+    "jwst_miri_pid10046": {
+      "obs_date": "2026-11-25",
+      "bands": [
+        "F770W",
+        "F1000W",
+        "F1130W",
+        "F2100W"
+      ],
+      "covers_c5": false,
+      "note": "c5 falls outside rotated MIRI mosaic footprint (valid_frac=0.00)"
+    }
+  },
+  "spitzer_16yr_forensics": {
+    "IRAC1": {
+      "n_epochs": 25,
+      "mjd_range": [
+        52964.06,
+        58811.71
+      ],
+      "date_range": [
+        "2003-11-21",
+        "2019-11-24"
+      ],
+      "flux_median_uJy": 55.35,
+      "flux_min_uJy": 47.4,
+      "flux_max_uJy": 70.24,
+      "flux_std_uJy": 6.08,
+      "median_2003_2007_uJy": 54.09,
+      "median_2011_2014_uJy": 65.34,
+      "median_2018_2019_uJy": 54.24,
+      "centroid_proj_s_median_arcsec": 0.237,
+      "centroid_proj_s_mad_arcsec": 0.088,
+      "centroid_orth_median_arcsec": -0.044,
+      "inferred_c5_fraction": 0.667,
+      "flux_vs_centroid_pearson_r": -0.654,
+      "flux_vs_centroid_pearson_p": 0.00175,
+      "flux_vs_centroid_spearman_rho": -0.714,
+      "flux_vs_centroid_spearman_p": 0.0004,
+      "lomb_scargle_best_period_d": 200.5,
+      "lomb_scargle_fap": 0.02125
+    },
+    "IRAC2": {
+      "n_epochs": 25,
+      "mjd_range": [
+        52964.06,
+        58811.71
+      ],
+      "date_range": [
+        "2003-11-21",
+        "2019-11-24"
+      ],
+      "flux_median_uJy": 52.52,
+      "flux_min_uJy": 40.2,
+      "flux_max_uJy": 67.11,
+      "flux_std_uJy": 7.02,
+      "median_2003_2007_uJy": 53.15,
+      "median_2011_2014_uJy": 59.78,
+      "median_2018_2019_uJy": 44.52,
+      "centroid_proj_s_median_arcsec": 0.098,
+      "centroid_proj_s_mad_arcsec": 0.075,
+      "centroid_orth_median_arcsec": -0.002,
+      "inferred_c5_fraction": 0.862,
+      "flux_vs_centroid_pearson_r": -0.548,
+      "flux_vs_centroid_pearson_p": 0.01868,
+      "flux_vs_centroid_spearman_rho": -0.564,
+      "flux_vs_centroid_spearman_p": 0.01466,
+      "lomb_scargle_best_period_d": 410.0,
+      "lomb_scargle_fap": 0.10252
+    },
+    "IRAC3": {
+      "n_epochs": 3,
+      "dates": [
+        "2003-11-21",
+        "2007-12-28",
+        "2007-12-28"
+      ],
+      "fluxes_uJy": [
+        68.98,
+        90.6,
+        90.36
+      ],
+      "errs_uJy": [
+        8.26,
+        6.5,
+        5.55
+      ],
+      "median_uJy": 90.36
+    },
+    "IRAC4": {
+      "n_epochs": 3,
+      "dates": [
+        "2003-11-21",
+        "2007-12-28",
+        "2007-12-28"
+      ],
+      "fluxes_uJy": [
+        119.86,
+        165.98,
+        145.9
+      ],
+      "errs_uJy": [
+        12.12,
+        13.51,
+        15.29
+      ],
+      "median_uJy": 145.9
+    },
+    "MIPS24": {
+      "n_epochs": 3,
+      "dates": [
+        "2003-11-24",
+        "2007-07-06",
+        "2007-07-16"
+      ],
+      "fluxes_uJy": [
+        306.93,
+        307.8,
+        347.75
+      ],
+      "errs_uJy": [
+        102.27,
+        108.03,
+        89.83
+      ],
+      "median_uJy": 307.8
+    }
+  },
+  "jwst_7band_audit": {
+    "bands": [
+      {
+        "band": "2025_F150W",
+        "lambda_um": 1.5,
+        "n_psf_stars": 15,
+        "c5_psf_uJy": 1.989,
+        "c5_psf_err_uJy": 0.0223,
+        "c5_ap_uJy": 2.0002,
+        "c5_AB": 23.153,
+        "neigh_psf_uJy": 11.2874,
+        "neigh_psf_err_uJy": 0.0225,
+        "neigh_AB": 21.269,
+        "pair_sum_uJy": 13.276
+      },
+      {
+        "band": "2025_F277W",
+        "lambda_um": 2.77,
+        "n_psf_stars": 15,
+        "c5_psf_uJy": 19.2066,
+        "c5_psf_err_uJy": 0.0733,
+        "c5_ap_uJy": 19.1751,
+        "c5_AB": 20.691,
+        "neigh_psf_uJy": 22.1697,
+        "neigh_psf_err_uJy": 0.0735,
+        "neigh_AB": 20.536,
+        "pair_sum_uJy": 41.376
+      },
+      {
+        "band": "2026_F150W",
+        "lambda_um": 1.5,
+        "n_psf_stars": 11,
+        "c5_psf_uJy": 0.3373,
+        "c5_psf_err_uJy": 0.0256,
+        "c5_ap_uJy": 0.351,
+        "c5_AB": 25.08,
+        "neigh_psf_uJy": 17.4724,
+        "neigh_psf_err_uJy": 0.0255,
+        "neigh_AB": 20.794,
+        "pair_sum_uJy": 17.81
+      },
+      {
+        "band": "2026_F187N",
+        "lambda_um": 1.87,
+        "n_psf_stars": 7,
+        "c5_psf_uJy": 1.3138,
+        "c5_psf_err_uJy": 0.2399,
+        "c5_ap_uJy": 1.8982,
+        "c5_AB": 23.604,
+        "neigh_psf_uJy": 28.3744,
+        "neigh_psf_err_uJy": 0.2412,
+        "neigh_AB": 20.268,
+        "pair_sum_uJy": 29.688
+      },
+      {
+        "band": "2026_F300M",
+        "lambda_um": 3.0,
+        "n_psf_stars": 15,
+        "c5_psf_uJy": 13.3387,
+        "c5_psf_err_uJy": 0.1175,
+        "c5_ap_uJy": 12.6423,
+        "c5_AB": 21.087,
+        "neigh_psf_uJy": 21.9521,
+        "neigh_psf_err_uJy": 0.1183,
+        "neigh_AB": 20.546,
+        "pair_sum_uJy": 35.291
+      },
+      {
+        "band": "2026_F335M",
+        "lambda_um": 3.35,
+        "n_psf_stars": 15,
+        "c5_psf_uJy": 19.1042,
+        "c5_psf_err_uJy": 0.1043,
+        "c5_ap_uJy": 18.5137,
+        "c5_AB": 20.697,
+        "neigh_psf_uJy": 32.28,
+        "neigh_psf_err_uJy": 0.1048,
+        "neigh_AB": 20.128,
+        "pair_sum_uJy": 51.384
+      },
+      {
+        "band": "2026_F360M",
+        "lambda_um": 3.6,
+        "n_psf_stars": 15,
+        "c5_psf_uJy": 23.5406,
+        "c5_psf_err_uJy": 0.1376,
+        "c5_ap_uJy": 22.2284,
+        "c5_AB": 20.47,
+        "neigh_psf_uJy": 33.0176,
+        "neigh_psf_err_uJy": 0.138,
+        "neigh_AB": 20.103,
+        "pair_sum_uJy": 56.558
+      }
+    ],
+    "f150w_epoch_ratio_check": {
+      "c5_ratio_2026_2025": 0.1696,
+      "neigh_ratio_2026_2025": 1.548,
+      "controls_median_ratio": 1.004,
+      "controls_std_ratio": 0.0203,
+      "controls": [
+        {
+          "ra": 13.800542,
+          "dec": -37.733178,
+          "f2025_uJy": 7.426,
+          "f2026_uJy": 7.718,
+          "ratio_26_25": 1.0393
+        },
+        {
+          "ra": 13.801705,
+          "dec": -37.734653,
+          "f2025_uJy": 6.765,
+          "f2026_uJy": 6.856,
+          "ratio_26_25": 1.0135
+        },
+        {
+          "ra": 13.801921,
+          "dec": -37.735076,
+          "f2025_uJy": 5.61,
+          "f2026_uJy": 5.471,
+          "ratio_26_25": 0.9753
+        },
+        {
+          "ra": 13.799879,
+          "dec": -37.736084,
+          "f2025_uJy": 4.922,
+          "f2026_uJy": 4.932,
+          "ratio_26_25": 1.002
+        },
+        {
+          "ra": 13.7989,
+          "dec": -37.733942,
+          "f2025_uJy": 4.388,
+          "f2026_uJy": 4.328,
+          "ratio_26_25": 0.9864
+        },
+        {
+          "ra": 13.800983,
+          "dec": -37.733703,
+          "f2025_uJy": 3.662,
+          "f2026_uJy": 3.684,
+          "ratio_26_25": 1.006
+        }
+      ]
+    },
+    "new_bands_measured": [
+      "2026_F187N (1.31 +/- 0.24 uJy; continuum-consistent, no strong Pa-alpha excess)",
+      "2026_F335M (19.10 +/- 0.10 uJy; smooth 3.0->3.35->3.6 um rise for c5; deep 3.0 um C2H2+HCN carbon-star dip for 0.71\" SE neighbor)"
+    ]
+  },
+  "muse_2023_audit": {
+    "MUSE_V_2023": {
+      "c5_uJy": -0.6535,
+      "c5_err_uJy": 0.2366,
+      "c5_snr": -2.76,
+      "c5_ab": null,
+      "c5_3sig_lim_ab": 24.27,
+      "c5_2014_hst_uJy": 1.3366,
+      "neigh_uJy": 2.0417,
+      "neigh_err_uJy": 0.2362,
+      "neigh_snr": 8.64,
+      "neigh_ab": 23.12,
+      "neigh_2014_hst_uJy": 0.4393,
+      "fwhm_arcsec": 1.349,
+      "wcs_shift_px": [
+        -2.735,
+        1.89
+      ]
+    },
+    "MUSE_I_2023": {
+      "c5_uJy": 0.6325,
+      "c5_err_uJy": 0.2236,
+      "c5_snr": 2.83,
+      "c5_ab": 24.4,
+      "c5_3sig_lim_ab": 24.33,
+      "c5_2014_hst_uJy": 3.8194,
+      "neigh_uJy": 3.9565,
+      "neigh_err_uJy": 0.2227,
+      "neigh_snr": 17.77,
+      "neigh_ab": 22.41,
+      "neigh_2014_hst_uJy": 2.9458,
+      "fwhm_arcsec": 1.283,
+      "wcs_shift_px": [
+        -2.786,
+        1.823
+      ]
+    }
+  },
+  "sed_and_luminosity": {
+    "jwst_2026_5band_bb": {
+      "T_dust_K": 809.1,
+      "T_dust_err_K": 13.1,
+      "L_NIR_Lsun": 3246.0,
+      "logL_NIR": 3.511,
+      "M_bol_NIR": -4.04
+    },
+    "c5_realistic_L_bol_Lsun": 9655.0,
+    "c5_realistic_logL": 3.985,
+    "c5_realistic_M_bol": -5.22,
+    "c5_strict_upper_bound_L_bol_Lsun": 15670.0,
+    "c5_strict_upper_bound_logL": 4.195,
+    "c5_strict_upper_bound_M_bol": -5.75,
+    "neigh_se_L_bol_Lsun": 5923.0,
+    "neigh_se_M_bol": -4.69,
+    "benchmarks_L_Lsun": {
+      "x_agb_c_mira_typical": 10000,
+      "paczynski_agb_limit": 55000,
+      "min_ccsn_rsg_8msun": 35000,
+      "m31_2014_ds1": 100000,
+      "n6946_bh1": 250000
+    }
+  }
+}
