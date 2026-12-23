@@ -1,4 +1,4 @@
-# SKYDEX-A verification notes
+# FDR0001 verification notes
 
 Run `python findings/code/skydex-a/check.py` with NumPy to recompute the exposure count, weighted residual statistic and control summaries. Pass the path to the public JPL de440s.bsp as a positional argument for a separate implementation of the position and angular rate calculation with Astropy, jplephem and SciPy. It converts the fitted heliocentric elements back to a barycentric state, integrates the Sun and planetary perturbations and iterates light time to W84. It tests the published solution on the same observations. It does not refit the orbit, repeat the pixel search or establish independent confirmation.
 

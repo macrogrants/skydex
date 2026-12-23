@@ -1,6 +1,6 @@
 ---
 id: skydex-a
-name: SKYDEX-A
+name: FDR0001
 short_description: A faint candidate beyond Neptune tracked across seven years of archival images
 claim: A candidate trans-Neptunian object links 13 DECam nights across four oppositions from 2014 to 2021. Its fitted
   heliocentric semimajor axis is 42.479 ± 0.002 au (formal uncertainty).
@@ -57,6 +57,7 @@ coords:
   epoch_mjd: 56771.17515523273
 identifiers:
 - '33_1015'
+- SKYDEX-A
 viewer_data:
   el:
     a: 42.479321868921886
@@ -147,3 +148,7 @@ The 2014 stack of 25 exposures scored 14.0 at the predicted position, compared w
 We excluded 2 April and 5 May 2019 because their astrometry was disputed, and retained 8 May after subtracting the static field. The nearby asteroid (593515) moved almost nine times faster in right ascension on 4 April 2019. Stack scores are local comparisons, and formal uncertainties omit possible shared calibration errors.
 
 An independent recovery at the predicted position during a future opposition would test the orbit, while a matching archival designation would change the discovery claim.
+
+## Corrections
+
+- 2026-12-23: Renamed SKYDEX-A to FDR0001, an internal candidate identifier. The observations, orbital solution and discovery credit are unchanged. The original URL is retained.
