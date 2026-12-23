@@ -1,0 +1,284 @@
+{
+  "target": {
+    "name": "Roman J164117.35+363601.5",
+    "ra_deg": 250.32229042,
+    "dec_deg": 36.60040718,
+    "roman_epoch": 2026.843
+  },
+  "proper_motion": {
+    "m13_gaia_median_pm_mas_yr": [
+      -3.093,
+      -2.534
+    ],
+    "m13_gaia_member_count": 146,
+    "per_epoch": {
+      "I": {
+        "file": "cfht_2003_I.fits",
+        "epoch": 2003.553,
+        "dt_to_roman_yr": 23.29,
+        "n_gaia_ref": 104,
+        "tie_rms_mas": [
+          21.6,
+          26.6
+        ],
+        "target_snr": 34.6,
+        "pos_vs_roman_mas": [
+          11.5,
+          8.8
+        ],
+        "pm_mas_yr": [
+          -0.49,
+          -0.38
+        ]
+      },
+      "R": {
+        "file": "cfht_2003_R.fits",
+        "epoch": 2003.553,
+        "dt_to_roman_yr": 23.29,
+        "n_gaia_ref": 102,
+        "tie_rms_mas": [
+          13.8,
+          15.1
+        ],
+        "target_snr": 51.7,
+        "pos_vs_roman_mas": [
+          43.2,
+          32.1
+        ],
+        "pm_mas_yr": [
+          -1.86,
+          -1.38
+        ]
+      },
+      "G": {
+        "file": "cfht_2004_G.fits",
+        "epoch": 2004.517,
+        "dt_to_roman_yr": 22.33,
+        "n_gaia_ref": 105,
+        "tie_rms_mas": [
+          23.3,
+          23.8
+        ],
+        "target_snr": 15.1,
+        "pos_vs_roman_mas": [
+          14.6,
+          80.6
+        ],
+        "pm_mas_yr": [
+          -0.65,
+          -3.61
+        ]
+      },
+      "Rc": {
+        "file": "subaru_2009_Rc.fits",
+        "epoch": 2009.789,
+        "dt_to_roman_yr": 17.05,
+        "n_gaia_ref": 105,
+        "tie_rms_mas": [
+          11.0,
+          7.6
+        ],
+        "target_snr": 23.7,
+        "pos_vs_roman_mas": [
+          37.7,
+          33.5
+        ],
+        "pm_mas_yr": [
+          -2.21,
+          -1.97
+        ]
+      }
+    },
+    "differential_2003_to_2009_m13_frame": {
+      "dt_yr": 6.24,
+      "n_cluster_ref": 428,
+      "cluster_rms_mas": [
+        22.8,
+        23.6
+      ],
+      "target_shift_mas": [
+        4.7,
+        11.2
+      ],
+      "target_dpm_mas_yr": [
+        0.75,
+        1.79
+      ],
+      "sigma_from_m13": 0.52
+    }
+  },
+  "optical_cmd": {
+    "n_aligned_point_sources": 593,
+    "alignment_rms_px": {
+      "R_to_I": 0.096,
+      "R_to_G": 0.077
+    },
+    "aperture_corrections_mag": {
+      "R": -0.546,
+      "I": -0.627,
+      "G": -0.665
+    },
+    "target_ab_mags": {
+      "g": 24.786,
+      "r": 23.377,
+      "i": 22.74,
+      "snr": [
+        14.3,
+        51.3,
+        28.7
+      ],
+      "g-r": 1.408,
+      "r-i": 0.637,
+      "g-i": 2.045
+    },
+    "horizontal_slices": {
+      "fixed_i": {
+        "mag_center": 22.74,
+        "n_slice": 77,
+        "n_twin_ref": 123,
+        "g-r": {
+          "target": 1.408,
+          "single_median": 1.122,
+          "single_mad": 0.114,
+          "z_from_single": 2.5,
+          "twin_expected": 1.237,
+          "z_from_twin": 1.5,
+          "percentile": 94.8
+        },
+        "r-i": {
+          "target": 0.637,
+          "single_median": 0.519,
+          "single_mad": 0.074,
+          "z_from_single": 1.61,
+          "twin_expected": 0.6,
+          "z_from_twin": 0.5,
+          "percentile": 90.9
+        },
+        "g-i": {
+          "target": 2.045,
+          "single_median": 1.626,
+          "single_mad": 0.159,
+          "z_from_single": 2.64,
+          "twin_expected": 1.838,
+          "z_from_twin": 1.3,
+          "percentile": 96.1
+        }
+      },
+      "fixed_r": {
+        "mag_center": 23.377,
+        "n_slice": 74,
+        "n_twin_ref": 112,
+        "g-r": {
+          "target": 1.408,
+          "single_median": 1.153,
+          "single_mad": 0.146,
+          "z_from_single": 1.75,
+          "twin_expected": 1.267,
+          "z_from_twin": 0.97,
+          "percentile": 91.9
+        },
+        "r-i": {
+          "target": 0.637,
+          "single_median": 0.524,
+          "single_mad": 0.075,
+          "z_from_single": 1.52,
+          "twin_expected": 0.587,
+          "z_from_twin": 0.67,
+          "percentile": 89.2
+        },
+        "g-i": {
+          "target": 2.045,
+          "single_median": 1.684,
+          "single_mad": 0.137,
+          "z_from_single": 2.64,
+          "twin_expected": 1.855,
+          "z_from_twin": 1.38,
+          "percentile": 91.9
+        }
+      }
+    },
+    "vertical_i_at_target_gi": {
+      "single_ridge_i": 23.405,
+      "target_i": 22.74,
+      "delta_i_mag": -0.665,
+      "n_single_ref": 57
+    }
+  },
+  "lightcurve": {
+    "n_points": 506,
+    "in_transit_centroid_shifts": {
+      "2026-10-02": {
+        "dx_mas": -0.07,
+        "ex_mas": 0.24,
+        "dy_mas": -0.69,
+        "ey_mas": 0.31
+      },
+      "2026-11-04/05": {
+        "dx_mas": 0.0,
+        "ex_mas": 0.34,
+        "dy_mas": 0.16,
+        "ey_mas": 0.28
+      }
+    },
+    "individual_event_depths": {
+      "2026-10-02": {
+        "depth_pct": 8.87,
+        "err_pct": 0.33
+      },
+      "2026-11-04/05": {
+        "depth_pct": 8.5,
+        "err_pct": 0.34
+      }
+    },
+    "free_ld_comparison": [
+      {
+        "label": "Weak NIR (0.15, 0.20)",
+        "u": [
+          0.15,
+          0.2
+        ],
+        "k_nongrazing": 0.29,
+        "b_nongrazing": 0.71,
+        "dchi2_nongrazing": 6.84,
+        "sigma_grazing_pref": 2.62,
+        "dchi2_twin_f1": 0.17
+      },
+      {
+        "label": "Default NIR (0.30, 0.25)",
+        "u": [
+          0.3,
+          0.25
+        ],
+        "k_nongrazing": 0.29,
+        "b_nongrazing": 0.71,
+        "dchi2_nongrazing": 6.47,
+        "sigma_grazing_pref": 2.54,
+        "dchi2_twin_f1": 3.29
+      },
+      {
+        "label": "Strong NIR (0.45, 0.30)",
+        "u": [
+          0.45,
+          0.3
+        ],
+        "k_nongrazing": 0.29,
+        "b_nongrazing": 0.71,
+        "dchi2_nongrazing": 4.65,
+        "sigma_grazing_pref": 2.16,
+        "dchi2_twin_f1": 2.97
+      },
+      {
+        "label": "Optical-like (0.60, 0.30)",
+        "u": [
+          0.6,
+          0.3
+        ],
+        "k_nongrazing": 0.29,
+        "b_nongrazing": 0.7,
+        "dchi2_nongrazing": 1.91,
+        "sigma_grazing_pref": 1.38,
+        "dchi2_twin_f1": 0.13
+      }
+    ]
+  }
+}
