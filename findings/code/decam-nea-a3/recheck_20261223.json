@@ -1,0 +1,1068 @@
+{
+ "object": "NEA-A3 (DNEA003)",
+ "date": "2026-12-23",
+ "fields": {
+  "positive": "exposures in which the window on the object is brighter than the same place in the other exposures",
+  "top10": "exposures in which it is among the brightest 10% of those comparisons",
+  "empty_tracks": "tracks of the same shape and motion where nothing is known to move",
+  "planted_tracks": "the same tracks with a trail of the same brightness added",
+  "reorder": "the same measurements with the exposures in a wrong order",
+  "shape": "trail averaged over the exposures; lengths in arcsec, angles in deg from the expected direction",
+  "path": "[offset, rate, bend] along and then [offset, rate, bend] across the reference motion; arcsec, arcsec/h, arcsec/h2",
+  "loss": "squared S/N lost when one orbit replaces the two free paths; about 10 expected from noise",
+  "alone_night": "[distance in au, squared S/N lost against the best distance], from one night only",
+  "signal_in_every_exposure": "S/N of each exposure on the one-orbit track; chip = index into chips",
+  "errors": "second number in each pair of orbit elements and measured lengths"
+ },
+ "method_1": {
+  "what": "Orbit-guided stack of difference images on the second night, repeated on copies of the track set shifted on the sky, object masked to 20 arcsec",
+  "copies": 40,
+  "largest_copy": 7.04,
+  "median_copy": 5.69,
+  "object": 15.75,
+  "rule": "object at least 1.5 times the largest copy, fixed before the run",
+  "first_form": "Without the mask the rule was not met: 13 copies whose tracks can still reach the object found the object itself."
+ },
+ "method_1_one_orbit": {
+  "separate_fits_sn": [
+   20.28,
+   16.59
+  ],
+  "one_orbit_sn": [
+   20.18,
+   16.4
+  ],
+  "loss": 10.2,
+  "rule": "loss at most 20, fixed before the run"
+ },
+ "method_2": {
+  "what": "Trail-shaped window in every calibrated single exposure (no difference images, no stacks), compared with the same place in the other exposures; 8 rules fixed before the run",
+  "night_1": {
+   "name": "A3 night 1 (UTC 2020-10-20)",
+   "rate_arcsec_h": 339.6,
+   "pa_deg": -15.9,
+   "trail_length": 11.3,
+   "track": {
+    "images": 89,
+    "positive": 86,
+    "median_sn": 2.0978,
+    "top10": 67,
+    "mean_rank": 0.9095,
+    "by_chip": {
+     "S15": {
+      "images": 39,
+      "positive": 38,
+      "top10": 32,
+      "median_sn": 2.26
+     },
+     "S20": {
+      "images": 36,
+      "positive": 34,
+      "top10": 26,
+      "median_sn": 1.99
+     },
+     "S9": {
+      "images": 14,
+      "positive": 14,
+      "top10": 9,
+      "median_sn": 2.09
+     }
+    }
+   },
+   "offsets_found": [
+    [
+     0.0,
+     0.0,
+     1.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "reorder": {
+    "median_real": 2.3513,
+    "largest_median_reordered": 0.6035,
+    "reorderings": 100000,
+    "as_large": 0
+   },
+   "shape": {
+    "images": 85,
+    "expected_length": 11.3,
+    "length": [
+     11.1,
+     0.5
+    ],
+    "width_fwhm": [
+     1.77,
+     0.12
+    ],
+    "angle_deg": [
+     -2.7,
+     1.1
+    ],
+    "centre_along": [
+     0.1,
+     0.2
+    ],
+    "centre_across": [
+     -0.04,
+     0.06
+    ],
+    "profile_along_from_m18_step1p5": [
+     0.2,
+     0.2,
+     -0.2,
+     0.5,
+     -0.3,
+     0.3,
+     0.2,
+     0.0,
+     0.9,
+     2.2,
+     2.9,
+     2.4,
+     3.4,
+     2.8,
+     2.8,
+     2.5,
+     0.8,
+     0.2,
+     -0.7,
+     0.1,
+     -0.8,
+     -0.4,
+     -0.4,
+     -0.3,
+     -0.6
+    ],
+    "profile_across_from_m6_step0p5": [
+     -0.5,
+     0.2,
+     -0.1,
+     0.2,
+     0.4,
+     0.1,
+     0.4,
+     -0.1,
+     -0.1,
+     0.3,
+     1.8,
+     2.6,
+     3.3,
+     2.6,
+     1.1,
+     0.6,
+     0.0,
+     0.5,
+     0.1,
+     0.1,
+     -0.1,
+     -0.5,
+     0.4,
+     0.4,
+     0.4
+    ]
+   },
+   "median_flux": 1.0936,
+   "empty_tracks": {
+    "share_top10": {
+     "n": 198,
+     "median": 0.1,
+     "largest": 0.24,
+     "smallest": 0.02
+    },
+    "share_positive": {
+     "n": 198,
+     "median": 0.49,
+     "largest": 0.63,
+     "smallest": 0.34
+    },
+    "median_sn": {
+     "n": 198,
+     "median": -0.02,
+     "largest": 0.41,
+     "smallest": -0.36
+    }
+   },
+   "planted_tracks": {
+    "share_top10": {
+     "n": 198,
+     "median": 0.77,
+     "largest": 0.91,
+     "smallest": 0.59
+    },
+    "share_positive": {
+     "n": 198,
+     "median": 0.97,
+     "largest": 1.0,
+     "smallest": 0.91
+    },
+    "median_sn": {
+     "n": 198,
+     "median": 2.11,
+     "largest": 2.56,
+     "smallest": 1.67
+    }
+   },
+   "rules": {
+    "a_top10_share_at_least_0.40": true,
+    "b_each_chip_with_10_images_top10_at_least_0.30": true,
+    "c_no_reordering_as_large": true,
+    "d_no_empty_track_above_0.35": true,
+    "e_trail_length_within_25pc_or_3sigma": true,
+    "f_trail_angle_within_15deg_or_3sigma": true,
+    "g_trail_width_below_2p5_arcsec": true,
+    "h_valid_at_least_80pc_planted_pass_a": true
+   },
+   "passes": true
+  },
+  "night_2": {
+   "name": "A3 night 2 (UTC 2020-10-21)",
+   "rate_arcsec_h": 311.8,
+   "pa_deg": -15.5,
+   "trail_length": 10.4,
+   "track": {
+    "images": 71,
+    "positive": 70,
+    "median_sn": 1.9529,
+    "top10": 51,
+    "mean_rank": 0.9179,
+    "by_chip": {
+     "N27": {
+      "images": 29,
+      "positive": 29,
+      "top10": 22,
+      "median_sn": 2.27
+     },
+     "N31": {
+      "images": 42,
+      "positive": 41,
+      "top10": 29,
+      "median_sn": 1.92
+     }
+    }
+   },
+   "offsets_found": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     -1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   ],
+   "reorder": {
+    "median_real": 2.0645,
+    "largest_median_reordered": 0.6234,
+    "reorderings": 100000,
+    "as_large": 0
+   },
+   "shape": {
+    "images": 66,
+    "expected_length": 10.4,
+    "length": [
+     11.2,
+     0.6
+    ],
+    "width_fwhm": [
+     1.37,
+     0.15
+    ],
+    "angle_deg": [
+     0.3,
+     1.0
+    ],
+    "centre_along": [
+     0.0,
+     0.2
+    ],
+    "centre_across": [
+     0.15,
+     0.05
+    ],
+    "profile_along_from_m18_step1p5": [
+     -0.4,
+     0.1,
+     -0.0,
+     -0.2,
+     0.4,
+     -0.0,
+     -0.2,
+     -0.1,
+     0.8,
+     2.0,
+     2.8,
+     3.2,
+     2.9,
+     2.3,
+     2.5,
+     2.2,
+     0.8,
+     0.1,
+     -0.1,
+     -0.2,
+     0.1,
+     0.0,
+     0.0,
+     -0.2,
+     0.2
+    ],
+    "profile_across_from_m6_step0p5": [
+     0.3,
+     -0.2,
+     0.1,
+     0.1,
+     -0.1,
+     -0.2,
+     0.4,
+     -0.0,
+     0.1,
+     0.2,
+     0.8,
+     1.8,
+     3.2,
+     2.9,
+     1.1,
+     0.0,
+     0.5,
+     0.1,
+     0.3,
+     0.5,
+     0.3,
+     -0.2,
+     0.4,
+     0.4,
+     0.1
+    ]
+   },
+   "median_flux": 1.0107,
+   "empty_tracks": {
+    "share_top10": {
+     "n": 143,
+     "median": 0.1,
+     "largest": 0.25,
+     "smallest": 0.02
+    },
+    "share_positive": {
+     "n": 143,
+     "median": 0.49,
+     "largest": 0.66,
+     "smallest": 0.3
+    },
+    "median_sn": {
+     "n": 143,
+     "median": -0.04,
+     "largest": 0.47,
+     "smallest": -0.44
+    }
+   },
+   "planted_tracks": {
+    "share_top10": {
+     "n": 143,
+     "median": 0.68,
+     "largest": 0.81,
+     "smallest": 0.49
+    },
+    "share_positive": {
+     "n": 143,
+     "median": 0.95,
+     "largest": 1.0,
+     "smallest": 0.87
+    },
+    "median_sn": {
+     "n": 143,
+     "median": 1.83,
+     "largest": 2.3,
+     "smallest": 1.39
+    }
+   },
+   "rules": {
+    "a_top10_share_at_least_0.40": true,
+    "b_each_chip_with_10_images_top10_at_least_0.30": true,
+    "c_no_reordering_as_large": true,
+    "d_no_empty_track_above_0.35": true,
+    "e_trail_length_within_25pc_or_3sigma": true,
+    "f_trail_angle_within_15deg_or_3sigma": true,
+    "g_trail_width_below_2p5_arcsec": true,
+    "h_valid_at_least_80pc_planted_pass_a": true
+   },
+   "passes": true
+  },
+  "signal_in_every_exposure": {
+   "night1": {
+    "minutes": [
+     0.0,
+     2.5,
+     5.0,
+     7.5,
+     9.9,
+     12.4,
+     14.9,
+     17.4,
+     19.9,
+     22.3,
+     24.8,
+     27.3,
+     29.7,
+     32.2,
+     47.1,
+     49.5,
+     52.0,
+     54.5,
+     57.0,
+     59.4,
+     61.9,
+     64.4,
+     66.9,
+     69.4,
+     71.8,
+     74.3,
+     76.9,
+     79.4,
+     81.8,
+     84.3,
+     86.8,
+     89.2,
+     91.7,
+     94.2,
+     96.7,
+     99.1,
+     101.6,
+     104.1,
+     106.6,
+     109.0,
+     111.6,
+     114.1,
+     116.6,
+     119.1,
+     121.5,
+     124.0,
+     126.5,
+     129.0,
+     131.5,
+     133.9,
+     136.4,
+     138.9,
+     141.4,
+     156.5,
+     158.9,
+     161.4,
+     163.9,
+     166.4,
+     168.8,
+     171.3,
+     173.8,
+     176.2,
+     178.7,
+     181.2,
+     183.7,
+     186.1,
+     188.6,
+     191.1,
+     193.5,
+     196.0,
+     198.5,
+     201.0,
+     203.4,
+     205.9,
+     208.4,
+     210.8,
+     213.3,
+     215.8,
+     218.2,
+     220.7,
+     223.2,
+     225.7,
+     228.2,
+     230.6,
+     233.1,
+     235.6,
+     238.0,
+     240.5,
+     243.0
+    ],
+    "sn": [
+     3.35,
+     3.35,
+     1.57,
+     1.26,
+     2.69,
+     0.36,
+     2.62,
+     0.94,
+     1.94,
+     3.0,
+     3.75,
+     0.55,
+     0.3,
+     1.63,
+     1.34,
+     2.54,
+     1.89,
+     1.32,
+     4.45,
+     2.11,
+     2.1,
+     0.68,
+     2.36,
+     0.59,
+     2.3,
+     1.85,
+     6.02,
+     1.57,
+     1.71,
+     1.83,
+     3.7,
+     2.82,
+     2.04,
+     1.31,
+     0.85,
+     2.69,
+     2.62,
+     2.09,
+     2.27,
+     1.83,
+     3.53,
+     2.21,
+     3.73,
+     1.69,
+     2.85,
+     1.94,
+     2.08,
+     3.17,
+     3.32,
+     3.22,
+     1.24,
+     1.59,
+     -0.43,
+     3.29,
+     1.11,
+     3.43,
+     0.78,
+     0.03,
+     3.73,
+     1.28,
+     2.13,
+     1.94,
+     3.05,
+     3.72,
+     3.22,
+     0.73,
+     -0.22,
+     0.21,
+     2.08,
+     2.01,
+     2.55,
+     3.4,
+     1.95,
+     2.58,
+     3.75,
+     1.76,
+     1.95,
+     2.0,
+     3.19,
+     3.39,
+     -0.09,
+     2.17,
+     1.49,
+     1.83,
+     3.33,
+     3.51,
+     2.41,
+     0.85,
+     1.73
+    ],
+    "chip": "22222222222222000000000000000000000000000000000000000111111111111111111111111111111111111",
+    "chips": [
+     "S15",
+     "S20",
+     "S9"
+    ],
+    "positive": 86,
+    "images": 89
+   },
+   "night2": {
+    "minutes": [
+     0.0,
+     2.5,
+     4.9,
+     7.4,
+     9.9,
+     12.4,
+     14.8,
+     17.3,
+     20.9,
+     23.4,
+     25.8,
+     28.3,
+     30.8,
+     33.3,
+     35.8,
+     38.2,
+     40.7,
+     43.2,
+     45.7,
+     48.1,
+     50.6,
+     53.1,
+     55.6,
+     58.0,
+     60.5,
+     63.0,
+     65.4,
+     67.9,
+     70.4,
+     72.9,
+     75.3,
+     77.8,
+     80.3,
+     82.8,
+     85.3,
+     87.7,
+     90.2,
+     92.7,
+     95.2,
+     97.6,
+     100.1,
+     102.6,
+     147.1,
+     149.6,
+     152.1,
+     154.6,
+     157.1,
+     159.5,
+     162.0,
+     164.5,
+     167.0,
+     169.4,
+     171.9,
+     174.5,
+     177.0,
+     179.5,
+     182.0,
+     184.5,
+     190.0,
+     192.4,
+     194.9,
+     197.4,
+     199.9,
+     202.3,
+     204.8,
+     207.3,
+     209.8,
+     212.2,
+     214.7,
+     217.2,
+     219.7
+    ],
+    "sn": [
+     0.96,
+     3.27,
+     3.0,
+     0.57,
+     4.99,
+     2.76,
+     3.19,
+     1.44,
+     3.08,
+     2.49,
+     2.3,
+     3.3,
+     2.73,
+     2.71,
+     3.21,
+     1.9,
+     1.64,
+     1.8,
+     4.4,
+     1.29,
+     1.98,
+     0.19,
+     1.71,
+     -0.34,
+     1.52,
+     1.07,
+     0.9,
+     2.94,
+     2.09,
+     1.59,
+     1.17,
+     1.27,
+     3.74,
+     5.83,
+     1.63,
+     1.77,
+     3.34,
+     1.69,
+     1.42,
+     1.51,
+     2.33,
+     0.57,
+     0.59,
+     2.84,
+     3.93,
+     1.33,
+     2.2,
+     2.03,
+     2.13,
+     1.48,
+     1.84,
+     0.6,
+     2.75,
+     2.84,
+     3.2,
+     2.58,
+     4.05,
+     2.77,
+     2.94,
+     3.2,
+     1.62,
+     1.01,
+     1.23,
+     2.15,
+     5.9,
+     2.98,
+     3.4,
+     3.0,
+     0.9,
+     2.27,
+     0.7
+    ],
+    "chip": "11111111111111111111111111111111111111111100000000000000000000000000000",
+    "chips": [
+     "N27",
+     "N31"
+    ],
+    "positive": 70,
+    "images": 71
+   }
+  }
+ },
+ "method_2_one_orbit": {
+  "names": [
+   "A3 night 1",
+   "A3 night 2"
+  ],
+  "free_sn": [
+   21.1,
+   19.26
+  ],
+  "one_orbit_sn": [
+   20.94,
+   19.15
+  ],
+  "loss": 10.8,
+  "scale": 0.99,
+  "probability": 0.36,
+  "gain_over_parabolas": 34.7,
+  "chi2_paths": 5.7,
+  "probability_paths": 0.46,
+  "distance_au": [
+   0.1771,
+   0.0004
+  ],
+  "a": 1.2161,
+  "e": 0.3481,
+  "q": 0.7927,
+  "Q": 1.6395,
+  "i": 24.2656,
+  "night1": {
+   "images": 89,
+   "positive": 86,
+   "median_sn": 2.08,
+   "path_measured": [
+    0.68,
+    0.51,
+    -0.97,
+    0.09,
+    -0.06,
+    -0.16
+   ],
+   "error": [
+    0.3,
+    0.17,
+    0.32,
+    0.06,
+    0.03,
+    0.07
+   ],
+   "path_of_orbit": [
+    0.59,
+    0.59,
+    -0.91,
+    0.04,
+    -0.06,
+    -0.04
+   ]
+  },
+  "night2": {
+   "images": 71,
+   "positive": 70,
+   "median_sn": 2.13,
+   "path_measured": [
+    -0.3,
+    0.38,
+    -0.49,
+    0.23,
+    0.2,
+    -0.21
+   ],
+   "error": [
+    0.33,
+    0.23,
+    0.49,
+    0.06,
+    0.05,
+    0.1
+   ],
+   "path_of_orbit": [
+    -0.11,
+    0.57,
+    -0.89,
+    0.21,
+    0.22,
+    -0.14
+   ]
+  },
+  "alone_night1": [
+   [
+    0.05,
+    73.8
+   ],
+   [
+    0.058,
+    48.6
+   ],
+   [
+    0.067,
+    28.1
+   ],
+   [
+    0.078,
+    14.5
+   ],
+   [
+    0.09,
+    6.1
+   ],
+   [
+    0.104,
+    1.6
+   ],
+   [
+    0.121,
+    0.0
+   ],
+   [
+    0.14,
+    0.4
+   ],
+   [
+    0.162,
+    2.0
+   ],
+   [
+    0.187,
+    4.3
+   ],
+   [
+    0.217,
+    7.0
+   ],
+   [
+    0.251,
+    9.7
+   ],
+   [
+    0.29,
+    12.3
+   ],
+   [
+    0.336,
+    14.8
+   ]
+  ],
+  "alone_night2": [
+   [
+    0.05,
+    66.5
+   ],
+   [
+    0.058,
+    43.6
+   ],
+   [
+    0.067,
+    26.3
+   ],
+   [
+    0.078,
+    14.3
+   ],
+   [
+    0.09,
+    6.7
+   ],
+   [
+    0.104,
+    2.3
+   ],
+   [
+    0.121,
+    0.3
+   ],
+   [
+    0.14,
+    0.0
+   ],
+   [
+    0.162,
+    0.8
+   ],
+   [
+    0.187,
+    2.2
+   ],
+   [
+    0.217,
+    4.1
+   ],
+   [
+    0.251,
+    6.0
+   ],
+   [
+    0.29,
+    8.0
+   ],
+   [
+    0.336,
+    9.9
+   ]
+  ]
+ },
+ "orbit": {
+  "names": [
+   "A3 night 1",
+   "A3 night 2"
+  ],
+  "epoch_jd_tdb": 2459143.08231,
+  "probability": 0.36,
+  "distance_error_without_allowance": 0.00039,
+  "elements": {
+   "a": [
+    1.21613,
+    0.00295
+   ],
+   "e": [
+    0.34815,
+    0.00295
+   ],
+   "i": [
+    24.26563,
+    0.08255
+   ],
+   "q": [
+    0.79274,
+    0.0044
+   ],
+   "Q": [
+    1.63952,
+    0.00477
+   ],
+   "node": [
+    22.82493,
+    0.01448
+   ],
+   "peri": [
+    258.3247,
+    0.47261
+   ],
+   "M0": [
+    60.72429,
+    0.28845
+   ],
+   "n": [
+    0.73491,
+    0.00268
+   ],
+   "period_yr": [
+    1.34115,
+    0.00488
+   ]
+  },
+  "closest": {
+   "tdb": "2020-10-07 07:23",
+   "au": 0.11615,
+   "error": 0.00061,
+   "error_hours": 0.3,
+   "moon_distances": 45.2
+  },
+  "moid_au": [
+   0.00327,
+   0.00405
+  ],
+  "night1": {
+   "earth_au": 0.17327,
+   "error": 0.00057,
+   "sun_au": 1.1427,
+   "phase_deg": 29.6,
+   "moon_distances": 67.4
+  },
+  "night2": {
+   "earth_au": 0.18099,
+   "error": 0.00059,
+   "sun_au": 1.1483,
+   "phase_deg": 29.9,
+   "moon_distances": 70.4
+  },
+  "reported_minus_orbit_arcsec": {
+   "night1_ra": [
+    -0.6,
+    -0.29,
+    0.19,
+    0.34,
+    -0.07
+   ],
+   "night1_dec": [
+    2.21,
+    0.26,
+    -0.5,
+    -0.86,
+    0.09
+   ],
+   "night2_ra": [
+    -0.31,
+    -0.68,
+    0.27,
+    0.48,
+    -1.05
+   ],
+   "night2_dec": [
+    2.65,
+    0.95,
+    -0.94,
+    -0.77,
+    1.15
+   ],
+   "rms_ra": 0.51,
+   "rms_dec": 1.29
+  }
+ },
+ "test_of_method_2": {
+  "what": "34 made-up nights with known content",
+  "traps": 18,
+  "traps_rejected": 18,
+  "asteroids": 16,
+  "asteroids_found": 14
+ }
+}
