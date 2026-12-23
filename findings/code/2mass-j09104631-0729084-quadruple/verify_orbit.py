@@ -2,6 +2,8 @@
 """Recompute two Gaia DR4 photocentre fits and the projected 2+2 hierarchy.
 
 The adjacent results.json carries binned Gaia epoch astrometry and catalogue inputs.
+It also tests whether A's orbit depends on the scan directions along which Gaia DR4
+reports an asymmetric image (ipd_gof_harmonic_amplitude and phase).
 All calculations use the Python standard library.
 """
 
@@ -189,6 +191,64 @@ def measure(record):
     return metrics
 
 
+def scan_checks(record):
+    """Test A's orbit against the scan directions flagged by its Gaia DR4 image statistic."""
+    ref = record["reference_day_after_j2010"]
+    data = record["components"]["A"]
+    cat = data["catalogue"]
+    phase = cat["A_ipd_gof_harmonic_phase_deg"]
+    transits = data["transits"]
+
+    def off_axis(row):
+        # Angle between the scan direction and the flagged axis, modulo 180 degrees.
+        return abs((math.degrees(row[3]) - phase + 90) % 180 - 90)
+
+    def semimajor(coeff):
+        a, b, f, g = coeff[-4:]
+        u, v = (a * a + b * b + f * f + g * g) / 2, a * g - b * f
+        return math.sqrt(u + math.sqrt(u * u - v * v))
+
+    shape, coeff, residuals, _ = fit_component(data, "A", ref)
+    kept = [row for row in transits if off_axis(row) > 30]
+    masked_shape, masked_coeff, _, masked_delta = fit_component(
+        dict(data, transits=kept), "A", ref)
+
+    # Long axis of the fitted orbit on the sky, as a position angle modulo 180 degrees.
+    a, b, f, g = coeff[-4:]
+    squash = math.sqrt(1 - shape[1] ** 2)
+    north, east = (a, f * squash), (b, g * squash)
+    axis = math.degrees(0.5 * math.atan2(
+        2 * (north[0] * east[0] + north[1] * east[1]),
+        north[0] ** 2 + north[1] ** 2 - east[0] ** 2 - east[1] ** 2)) % 180
+
+    # Direction from A to B, modulo 180 degrees.
+    other = record["components"]["B"]["catalogue"]
+    to_b = math.degrees(math.atan2(
+        (other["B_ra_deg"] - cat["A_ra_deg"]) * math.cos(math.radians(cat["A_dec_deg"])),
+        other["B_dec_deg"] - cat["A_dec_deg"])) % 180
+
+    # Chi-square gained by adding a scan-angle harmonic to the orbit residuals.
+    sigmas = [math.hypot(row[2], cat["A_jitter_mas"]) for row in transits]
+    base = chi_square(residuals, sigmas)
+
+    def harmonic_gain(order):
+        rows = [[math.cos(order * row[3]), math.sin(order * row[3])] for row in transits]
+        _, left = least_squares(rows, residuals, sigmas)
+        return base - chi_square(left, sigmas)
+
+    return {
+        "A_masked_transits_kept": float(len(kept)),
+        "A_masked_period_d": masked_shape[0],
+        "A_masked_semimajor_mas": semimajor(masked_coeff),
+        "A_masked_delta_bic": masked_delta,
+        "A_full_semimajor_mas": semimajor(coeff),
+        "A_orbit_long_axis_deg": axis,
+        "A_to_B_axis_deg": to_b,
+        "A_residual_2psi_delta_chi2": harmonic_gain(2),
+        "A_residual_3psi_delta_chi2": harmonic_gain(3),
+    }
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--canonical", type=Path)
@@ -197,6 +257,7 @@ def main():
     if args.canonical and json.loads(args.canonical.read_text()) != record:
         raise ValueError("Canonical record differs from results.json")
     measured = measure(record)
+    measured.update(scan_checks(record))
     for name, value in measured.items():
         print(f"{name} = {value:.6f}")
         if not math.isclose(value, record["expected"][name], rel_tol=1e-6):
