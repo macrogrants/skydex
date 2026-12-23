@@ -1,0 +1,1891 @@
+{
+ "object": "NEA-B1 (DNEA011)",
+ "date": "2026-12-23",
+ "notes": {
+  "brightness": "pathflux.py version 2",
+  "positions": "kept on the server; the page lists them"
+ },
+ "checks": [
+  {
+   "name": "night_1_single_exposures",
+   "what": "UTC 2021-09-10: in every calibrated single exposure the place of the object is compared with the same place in the other exposures; empty and planted tracks of the same shape",
+   "result": {
+    "name": "B1 one night (UTC 2021-09-10)",
+    "rate_arcsec_h": 83.5,
+    "pa_deg": -33.5,
+    "trail_length": 2.8,
+    "track": {
+     "images": 65,
+     "positive": 65,
+     "median_sn": 5.727,
+     "top10": 64,
+     "mean_rank": 0.9951,
+     "by_chip": {
+      "S13": {
+       "images": 65,
+       "positive": 65,
+       "top10": 64,
+       "median_sn": 5.73
+      }
+     }
+    },
+    "offsets_found": [
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    ],
+    "reorder": {
+     "median_real": 5.727,
+     "largest_median_reordered": 0.726,
+     "reorderings": 100000,
+     "as_large": 0
+    },
+    "shape": {
+     "images": 65,
+     "expected_length": 2.8,
+     "length": [
+      3.0,
+      0.2
+     ],
+     "width_fwhm": [
+      1.52,
+      0.07
+     ],
+     "angle_deg": [
+      -11.2,
+      2.9
+     ],
+     "centre_along": [
+      0.1,
+      0.1
+     ],
+     "centre_across": [
+      0.02,
+      0.07
+     ],
+     "profile_along_from_m18_step1p5": [
+      -0.1,
+      -0.2,
+      0.0,
+      0.1,
+      -0.5,
+      -0.2,
+      0.0,
+      -0.3,
+      -0.2,
+      -0.0,
+      0.5,
+      5.5,
+      11.8,
+      5.6,
+      0.8,
+      0.6,
+      0.0,
+      0.3,
+      -0.3,
+      0.1,
+      -0.1,
+      -0.1,
+      -0.3,
+      1.0,
+      0.2
+     ],
+     "profile_across_from_m6_step0p5": [
+      0.1,
+      -1.3,
+      -1.1,
+      0.1,
+      -1.1,
+      -0.5,
+      0.8,
+      0.3,
+      0.5,
+      0.9,
+      4.8,
+      8.3,
+      13.7,
+      10.6,
+      4.0,
+      0.9,
+      -0.0,
+      -0.5,
+      0.7,
+      0.8,
+      -0.5,
+      -0.3,
+      0.2,
+      -0.7,
+      0.6
+     ]
+    },
+    "median_flux": 5.3768,
+    "empty_tracks": {
+     "share_top10": {
+      "n": 73,
+      "median": 0.11,
+      "largest": 0.22,
+      "smallest": 0.02
+     },
+     "share_positive": {
+      "n": 73,
+      "median": 0.49,
+      "largest": 0.65,
+      "smallest": 0.31
+     },
+     "median_sn": {
+      "n": 73,
+      "median": -0.01,
+      "largest": 0.4,
+      "smallest": -0.44
+     }
+    },
+    "planted_tracks": {
+     "share_top10": {
+      "n": 73,
+      "median": 1.0,
+      "largest": 1.0,
+      "smallest": 0.92
+     },
+     "share_positive": {
+      "n": 73,
+      "median": 1.0,
+      "largest": 1.0,
+      "smallest": 0.97
+     },
+     "median_sn": {
+      "n": 73,
+      "median": 5.25,
+      "largest": 6.06,
+      "smallest": 4.61
+     }
+    },
+    "rules": {
+     "a_top10_share_at_least_0.40": true,
+     "b_each_chip_with_10_images_top10_at_least_0.30": true,
+     "c_no_reordering_as_large": true,
+     "d_no_empty_track_above_0.35": true,
+     "e_trail_length_within_25pc_or_3sigma": true,
+     "f_trail_angle_within_15deg_or_3sigma": true,
+     "g_trail_width_below_2p5_arcsec": true,
+     "h_valid_at_least_80pc_planted_pass_a": true
+    },
+    "passes": true
+   }
+  },
+  {
+   "name": "night_2_search",
+   "what": "UTC 2021-09-11, all 74 exposures, searched only along the orbits that the first night allows; places in arcsec from the middle of the patch",
+   "result": {
+    "name": "B1_0911_kept",
+    "images": 74,
+    "chips": [
+     "S28"
+    ],
+    "trail": 3.4,
+    "speed_arcsec_h": 103.1,
+    "patch_arcsec_1sigma": [
+     42.6,
+     16.3
+    ],
+    "tracks": 327222,
+    "brightness_change_mag": -0.27,
+    "share_of_patch_covered": 1.0,
+    "best": {
+     "sn": 18.93,
+     "images": 74,
+     "positive": 57,
+     "place": [
+      -36.8,
+      6.5
+     ],
+     "sigma_from_middle": 0.88,
+     "drift": [
+      0.0,
+      0.0
+     ],
+     "each": [
+      1.5,
+      2.2,
+      2.0,
+      5.2,
+      -0.3,
+      0.6,
+      0.5,
+      -0.1,
+      -1.0,
+      -0.1,
+      -0.5,
+      0.4,
+      0.8,
+      0.9,
+      2.4,
+      3.3,
+      8.3,
+      6.8,
+      0.7,
+      0.2,
+      -0.6,
+      0.6,
+      1.2,
+      -1.0,
+      0.7,
+      0.0,
+      -0.8,
+      -0.1,
+      -0.9,
+      0.7,
+      0.9,
+      1.2,
+      0.3,
+      -1.6,
+      -0.0,
+      0.6,
+      1.2,
+      3.2,
+      3.0,
+      7.6,
+      9.6,
+      3.2,
+      0.6,
+      1.7,
+      3.0,
+      1.6,
+      3.2,
+      3.3,
+      2.8,
+      2.9,
+      4.7,
+      2.3,
+      3.5,
+      2.4,
+      4.9,
+      4.0,
+      3.5,
+      0.5,
+      1.4,
+      0.3,
+      1.0,
+      -0.1,
+      -0.8,
+      0.9,
+      0.3,
+      -1.5,
+      -2.1,
+      0.3,
+      1.5,
+      0.8,
+      1.1,
+      -0.7,
+      1.1,
+      0.3
+     ]
+    },
+    "noise": [
+     3.47,
+     5.31,
+     8.04,
+     1.5,
+     30.52,
+     18.66,
+     16.82,
+     8.38,
+     62.17,
+     2434.02,
+     2434.93,
+     2435.76,
+     177.89,
+     39.78,
+     2.56,
+     1.33,
+     1.03,
+     1.46,
+     5.34,
+     14.55,
+     17.85,
+     29.27,
+     30.72,
+     68.67,
+     31.41,
+     13.16,
+     13.0,
+     16.4,
+     18.99,
+     10.34,
+     15.72,
+     11.39,
+     8.67,
+     16.23,
+     33.91,
+     20.9,
+     7.68,
+     3.7,
+     2.28,
+     1.0,
+     1.04,
+     2.3,
+     9.87,
+     3.39,
+     2.85,
+     3.05,
+     2.13,
+     2.97,
+     2.84,
+     2.57,
+     2.72,
+     2.21,
+     2.36,
+     2.51,
+     2.1,
+     2.27,
+     1.94,
+     4.09,
+     11.17,
+     8.82,
+     22.27,
+     51.81,
+     63.12,
+     150.85,
+     34.15,
+     243.98,
+     92.65,
+     21.95,
+     3.98,
+     38.1,
+     10.07,
+     9.61,
+     25.31,
+     64.47
+    ],
+    "light": [
+     0.676,
+     0.516,
+     0.471,
+     0.62,
+     0.997,
+     0.721,
+     0.518,
+     0.59,
+     1.154,
+     0.001,
+     0.001,
+     0.001,
+     0.694,
+     0.531,
+     0.568,
+     0.618,
+     0.592,
+     0.569,
+     0.745,
+     0.481,
+     0.425,
+     0.416,
+     0.516,
+     1.149,
+     0.742,
+     0.642,
+     0.41,
+     0.452,
+     0.489,
+     0.606,
+     0.367,
+     0.558,
+     0.456,
+     1.005,
+     0.507,
+     0.563,
+     0.554,
+     0.566,
+     0.5,
+     0.508,
+     0.545,
+     0.62,
+     0.425,
+     0.642,
+     0.491,
+     0.499,
+     0.502,
+     0.513,
+     0.514,
+     0.509,
+     0.397,
+     0.509,
+     0.448,
+     0.543,
+     0.464,
+     0.513,
+     0.619,
+     0.542,
+     0.604,
+     0.796,
+     0.387,
+     0.462,
+     0.731,
+     0.602,
+     0.521,
+     0.313,
+     0.486,
+     0.634,
+     0.692,
+     0.641,
+     1.291,
+     0.593,
+     0.38,
+     0.279
+    ],
+    "next_best_elsewhere": 5.94,
+    "wrong_speeds": [
+     4.8,
+     5.18,
+     5.33,
+     4.49,
+     5.46,
+     6.86,
+     7.05,
+     6.4,
+     6.27,
+     5.83
+    ],
+    "expected_sn": 10.5,
+    "limit": 8.5,
+    "share_where_it_could_not_be_missed": 0.43,
+    "fwhm_used": 1.16,
+    "module": "patchsearch5",
+    "frames_in_window": 74
+   }
+  },
+  {
+   "name": "night_2_planted_copies",
+   "what": "42 copies with the brightness of the first night, planted in the same 74 exposures on other allowed paths, star light lost to cloud taken into account",
+   "result": {
+    "name": "B1_0911",
+    "planted": 42,
+    "with_enough_images": 42,
+    "seen": 42,
+    "limit": 10.6,
+    "median_sn": 16.04,
+    "median_found_over_expected": 1.55,
+    "copies": [
+     {
+      "sn": 16.16,
+      "images": 74,
+      "positive": 65,
+      "expected": 10.2
+     },
+     {
+      "sn": 14.9,
+      "images": 74,
+      "positive": 58,
+      "expected": 10.0
+     },
+     {
+      "sn": 14.67,
+      "images": 74,
+      "positive": 54,
+      "expected": 10.4
+     },
+     {
+      "sn": 16.54,
+      "images": 74,
+      "positive": 58,
+      "expected": 10.0
+     },
+     {
+      "sn": 15.65,
+      "images": 74,
+      "positive": 54,
+      "expected": 10.0
+     },
+     {
+      "sn": 15.65,
+      "images": 74,
+      "positive": 57,
+      "expected": 10.5
+     },
+     {
+      "sn": 15.12,
+      "images": 74,
+      "positive": 61,
+      "expected": 10.2
+     },
+     {
+      "sn": 18.3,
+      "images": 74,
+      "positive": 49,
+      "expected": 9.9
+     },
+     {
+      "sn": 15.18,
+      "images": 74,
+      "positive": 55,
+      "expected": 10.3
+     },
+     {
+      "sn": 16.12,
+      "images": 74,
+      "positive": 60,
+      "expected": 10.7
+     },
+     {
+      "sn": 17.47,
+      "images": 74,
+      "positive": 58,
+      "expected": 11.0
+     },
+     {
+      "sn": 15.95,
+      "images": 74,
+      "positive": 61,
+      "expected": 10.7
+     },
+     {
+      "sn": 16.59,
+      "images": 74,
+      "positive": 61,
+      "expected": 10.3
+     },
+     {
+      "sn": 14.69,
+      "images": 74,
+      "positive": 55,
+      "expected": 10.0
+     },
+     {
+      "sn": 17.59,
+      "images": 74,
+      "positive": 58,
+      "expected": 10.9
+     },
+     {
+      "sn": 16.51,
+      "images": 74,
+      "positive": 61,
+      "expected": 10.9
+     },
+     {
+      "sn": 15.93,
+      "images": 74,
+      "positive": 58,
+      "expected": 10.6
+     },
+     {
+      "sn": 15.66,
+      "images": 74,
+      "positive": 54,
+      "expected": 10.0
+     },
+     {
+      "sn": 17.19,
+      "images": 74,
+      "positive": 52,
+      "expected": 10.6
+     },
+     {
+      "sn": 16.37,
+      "images": 74,
+      "positive": 58,
+      "expected": 10.6
+     },
+     {
+      "sn": 14.34,
+      "images": 74,
+      "positive": 61,
+      "expected": 9.9
+     },
+     {
+      "sn": 15.34,
+      "images": 74,
+      "positive": 59,
+      "expected": 10.4
+     },
+     {
+      "sn": 16.12,
+      "images": 74,
+      "positive": 54,
+      "expected": 10.5
+     },
+     {
+      "sn": 15.23,
+      "images": 74,
+      "positive": 53,
+      "expected": 10.7
+     },
+     {
+      "sn": 13.98,
+      "images": 74,
+      "positive": 55,
+      "expected": 9.8
+     },
+     {
+      "sn": 15.13,
+      "images": 74,
+      "positive": 52,
+      "expected": 10.2
+     },
+     {
+      "sn": 15.77,
+      "images": 74,
+      "positive": 61,
+      "expected": 9.4
+     },
+     {
+      "sn": 14.75,
+      "images": 74,
+      "positive": 57,
+      "expected": 10.3
+     },
+     {
+      "sn": 16.9,
+      "images": 74,
+      "positive": 57,
+      "expected": 9.3
+     },
+     {
+      "sn": 14.11,
+      "images": 74,
+      "positive": 59,
+      "expected": 9.2
+     },
+     {
+      "sn": 15.75,
+      "images": 74,
+      "positive": 62,
+      "expected": 10.2
+     },
+     {
+      "sn": 16.77,
+      "images": 74,
+      "positive": 60,
+      "expected": 10.7
+     },
+     {
+      "sn": 17.02,
+      "images": 74,
+      "positive": 50,
+      "expected": 10.7
+     },
+     {
+      "sn": 16.65,
+      "images": 74,
+      "positive": 54,
+      "expected": 10.5
+     },
+     {
+      "sn": 16.43,
+      "images": 74,
+      "positive": 56,
+      "expected": 10.6
+     },
+     {
+      "sn": 13.56,
+      "images": 74,
+      "positive": 57,
+      "expected": 9.1
+     },
+     {
+      "sn": 16.5,
+      "images": 74,
+      "positive": 57,
+      "expected": 9.9
+     },
+     {
+      "sn": 17.76,
+      "images": 74,
+      "positive": 59,
+      "expected": 10.7
+     },
+     {
+      "sn": 16.35,
+      "images": 74,
+      "positive": 53,
+      "expected": 9.9
+     },
+     {
+      "sn": 17.28,
+      "images": 74,
+      "positive": 56,
+      "expected": 10.9
+     },
+     {
+      "sn": 15.27,
+      "images": 74,
+      "positive": 54,
+      "expected": 9.7
+     },
+     {
+      "sn": 17.04,
+      "images": 74,
+      "positive": 54,
+      "expected": 10.4
+     }
+    ]
+   }
+  },
+  {
+   "name": "night_2_single_exposures",
+   "what": "The same count as on the first night, in the 21 clearest exposures, chosen by noise alone",
+   "result": {
+    "name": "B1 night 2 (UTC 2021-09-11), noise at most 3x",
+    "rate_arcsec_h": 98.5,
+    "pa_deg": -31.7,
+    "trail_length": 3.3,
+    "track": {
+     "images": 21,
+     "positive": 21,
+     "median_sn": 2.5629,
+     "top10": 18,
+     "mean_rank": 0.963,
+     "by_chip": {
+      "S28": {
+       "images": 21,
+       "positive": 21,
+       "top10": 18,
+       "median_sn": 2.56
+      }
+     }
+    },
+    "offsets_found": [
+     [
+      -1.0,
+      0.0,
+      0.0,
+      -0.5
+     ],
+     [
+      0.0,
+      0.0,
+      0.0,
+      -0.5
+     ]
+    ],
+    "reorder": {
+     "median_real": 2.828,
+     "largest_median_reordered": 1.2405,
+     "reorderings": 100000,
+     "as_large": 0
+    },
+    "shape": {
+     "images": 21,
+     "expected_length": 3.3,
+     "length": [
+      3.0,
+      0.5
+     ],
+     "width_fwhm": [
+      1.24,
+      0.15
+     ],
+     "angle_deg": [
+      -4.9,
+      4.2
+     ],
+     "centre_along": [
+      0.1,
+      0.2
+     ],
+     "centre_across": [
+      0.06,
+      0.07
+     ],
+     "profile_along_from_m18_step1p5": [
+      0.2,
+      -0.2,
+      0.2,
+      -0.3,
+      -0.5,
+      -0.4,
+      -0.0,
+      -0.3,
+      -0.9,
+      0.2,
+      0.1,
+      1.9,
+      4.1,
+      2.5,
+      -0.5,
+      -0.1,
+      1.2,
+      0.1,
+      0.8,
+      0.3,
+      0.3,
+      -0.0,
+      -0.2,
+      -0.3,
+      -0.1
+     ],
+     "profile_across_from_m6_step0p5": [
+      0.6,
+      -0.2,
+      -0.5,
+      -0.3,
+      0.8,
+      0.3,
+      0.7,
+      0.7,
+      -0.9,
+      0.5,
+      0.0,
+      3.0,
+      5.2,
+      4.0,
+      1.3,
+      -0.2,
+      0.9,
+      1.0,
+      0.9,
+      -0.4,
+      0.1,
+      -0.3,
+      -0.9,
+      0.2,
+      -0.1
+     ]
+    },
+    "median_flux": 5.8963,
+    "empty_tracks": {
+     "share_top10": {
+      "n": 192,
+      "median": 0.1,
+      "largest": 0.44,
+      "smallest": 0.0
+     },
+     "share_positive": {
+      "n": 192,
+      "median": 0.48,
+      "largest": 0.81,
+      "smallest": 0.24
+     },
+     "median_sn": {
+      "n": 192,
+      "median": -0.02,
+      "largest": 0.9,
+      "smallest": -0.93
+     }
+    },
+    "planted_tracks": {
+     "share_top10": {
+      "n": 192,
+      "median": 0.75,
+      "largest": 1.0,
+      "smallest": 0.29
+     },
+     "share_positive": {
+      "n": 192,
+      "median": 0.95,
+      "largest": 1.0,
+      "smallest": 0.75
+     },
+     "median_sn": {
+      "n": 192,
+      "median": 2.42,
+      "largest": 3.95,
+      "smallest": 1.22
+     }
+    },
+    "rules": {
+     "a_top10_share_at_least_0.40": true,
+     "b_each_chip_with_10_images_top10_at_least_0.30": true,
+     "c_no_reordering_as_large": true,
+     "d_no_empty_track_above_0.35": false,
+     "e_trail_length_within_25pc_or_3sigma": true,
+     "f_trail_angle_within_15deg_or_3sigma": true,
+     "g_trail_width_below_2p5_arcsec": true,
+     "h_valid_at_least_80pc_planted_pass_a": true
+    },
+    "passes": false
+   }
+  },
+  {
+   "name": "night_2_second_look",
+   "what": "Other code on the 21 clearest exposures: signal, empty tracks beside it, and bunches of exposures as offsets from the path",
+   "result": {
+    "name": "B1_n2_look",
+    "images": 21,
+    "measured": 21,
+    "positive": 21,
+    "sn": 16.51,
+    "rate_arcsec_h": 99.4,
+    "trail": 3.3,
+    "empty_tracks": 288,
+    "empty_median": 1.79,
+    "empty_largest": 6.3,
+    "empty_above": 0,
+    "each": [
+     {
+      "minute": 0.0,
+      "sn": 3.8,
+      "along": 0.44,
+      "across": 0.02,
+      "error": [
+       0.34,
+       0.13
+      ],
+      "used": true
+     },
+     {
+      "minute": 27.2,
+      "sn": 3.0,
+      "along": -0.26,
+      "across": -0.04,
+      "error": [
+       0.7,
+       0.25
+      ],
+      "used": true
+     },
+     {
+      "minute": 29.6,
+      "sn": 5.3,
+      "along": 0.22,
+      "across": -0.32,
+      "error": [
+       0.25,
+       0.1
+      ],
+      "used": true
+     },
+     {
+      "minute": 32.1,
+      "sn": 3.7,
+      "along": -0.52,
+      "across": -0.2,
+      "error": [
+       0.35,
+       0.14
+      ],
+      "used": true
+     },
+     {
+      "minute": 34.6,
+      "sn": 5.6,
+      "along": -0.33,
+      "across": 0.01,
+      "error": [
+       0.29,
+       0.12
+      ],
+      "used": true
+     },
+     {
+      "minute": 86.7,
+      "sn": 3.4,
+      "along": 0.47,
+      "across": -0.05,
+      "error": [
+       0.42,
+       0.17
+      ],
+      "used": true
+     },
+     {
+      "minute": 89.2,
+      "sn": 7.5,
+      "along": -0.24,
+      "across": -0.1,
+      "error": [
+       0.19,
+       0.08
+      ],
+      "used": true
+     },
+     {
+      "minute": 91.7,
+      "sn": 7.3,
+      "along": -0.32,
+      "across": -0.0,
+      "error": [
+       0.22,
+       0.09
+      ],
+      "used": true
+     },
+     {
+      "minute": 94.2,
+      "sn": 2.3,
+      "along": -0.71,
+      "across": 0.06,
+      "error": [
+       0.44,
+       0.19
+      ],
+      "used": true
+     },
+     {
+      "minute": 101.6,
+      "sn": 2.5,
+      "along": 0.36,
+      "across": -0.29,
+      "error": [
+       0.48,
+       0.19
+      ],
+      "used": true
+     },
+     {
+      "minute": 106.5,
+      "sn": 2.7,
+      "along": -1.17,
+      "across": -0.33,
+      "error": [
+       0.42,
+       0.17
+      ],
+      "used": true
+     },
+     {
+      "minute": 109.0,
+      "sn": 2.6,
+      "along": 0.12,
+      "across": 0.26,
+      "error": [
+       0.44,
+       0.17
+      ],
+      "used": true
+     },
+     {
+      "minute": 111.5,
+      "sn": 3.8,
+      "along": -0.04,
+      "across": -0.05,
+      "error": [
+       0.41,
+       0.17
+      ],
+      "used": true
+     },
+     {
+      "minute": 114.0,
+      "sn": 1.0,
+      "along": -0.92,
+      "across": -0.49,
+      "error": [
+       0.66,
+       0.27
+      ],
+      "used": true
+     },
+     {
+      "minute": 116.5,
+      "sn": 5.3,
+      "along": -0.21,
+      "across": -0.06,
+      "error": [
+       0.28,
+       0.11
+      ],
+      "used": true
+     },
+     {
+      "minute": 119.0,
+      "sn": 1.9,
+      "along": -0.45,
+      "across": -0.01,
+      "error": [
+       0.61,
+       0.26
+      ],
+      "used": true
+     },
+     {
+      "minute": 121.4,
+      "sn": 3.1,
+      "along": 0.41,
+      "across": 0.01,
+      "error": [
+       0.37,
+       0.15
+      ],
+      "used": true
+     },
+     {
+      "minute": 123.9,
+      "sn": 2.2,
+      "along": -0.33,
+      "across": 0.34,
+      "error": [
+       0.53,
+       0.22
+      ],
+      "used": true
+     },
+     {
+      "minute": 126.4,
+      "sn": 3.3,
+      "along": -0.89,
+      "across": -0.31,
+      "error": [
+       0.37,
+       0.15
+      ],
+      "used": true
+     },
+     {
+      "minute": 128.9,
+      "sn": 1.0,
+      "along": -0.55,
+      "across": -0.39,
+      "error": [
+       0.55,
+       0.23
+      ],
+      "used": true
+     },
+     {
+      "minute": 131.4,
+      "sn": 4.2,
+      "along": -1.04,
+      "across": -0.09,
+      "error": [
+       0.31,
+       0.13
+      ],
+      "used": true
+     }
+    ],
+    "bunches": [
+     {
+      "minute": 0.0,
+      "images": 1,
+      "sn": 4.3,
+      "flux": 7.94,
+      "along": 0.44,
+      "across": 0.02,
+      "error": [
+       0.35,
+       0.14
+      ],
+      "used": true
+     },
+     {
+      "minute": 30.9,
+      "images": 4,
+      "sn": 9.1,
+      "flux": 7.62,
+      "along": -0.34,
+      "across": -0.13,
+      "error": [
+       0.17,
+       0.07
+      ],
+      "used": true
+     },
+     {
+      "minute": 90.4,
+      "images": 4,
+      "sn": 11.7,
+      "flux": 8.73,
+      "along": -0.24,
+      "across": -0.06,
+      "error": [
+       0.13,
+       0.06
+      ],
+      "used": true
+     },
+     {
+      "minute": 107.2,
+      "images": 4,
+      "sn": 5.7,
+      "flux": 7.87,
+      "along": -0.07,
+      "across": -0.04,
+      "error": [
+       0.26,
+       0.1
+      ],
+      "used": true
+     },
+     {
+      "minute": 119.0,
+      "images": 5,
+      "sn": 6.8,
+      "flux": 7.2,
+      "along": 0.03,
+      "across": -0.03,
+      "error": [
+       0.22,
+       0.09
+      ],
+      "used": true
+     },
+     {
+      "minute": 128.9,
+      "images": 3,
+      "sn": 6.2,
+      "flux": 8.31,
+      "along": -0.86,
+      "across": -0.26,
+      "error": [
+       0.23,
+       0.09
+      ],
+      "used": true
+     }
+    ]
+   }
+  },
+  {
+   "name": "one_orbit_in_the_exposures",
+   "what": "One orbit for both nights against two free paths, fitted straight to the single exposures, the 21 clearest on the second night; loss in squared S/N",
+   "result": {
+    "names": [
+     "B1 night 1",
+     "B1 night 2 (21 images)"
+    ],
+    "free_sn": [
+     44.09,
+     14.86
+    ],
+    "one_orbit_sn": [
+     44.07,
+     14.78
+    ],
+    "loss": 3.6,
+    "scale": 0.89,
+    "probability": 0.95,
+    "gain_over_parabolas": 5.0,
+    "chi2_paths": 2.4,
+    "probability_paths": 0.88,
+    "distance_au": [
+     0.1092,
+     0.0002
+    ],
+    "a": 2.0644,
+    "e": 0.6624,
+    "q": 0.6969,
+    "Q": 3.4319,
+    "i": 4.3868,
+    "night1": {
+     "images": 65,
+     "positive": 65,
+     "median_sn": 5.84,
+     "path_measured": [
+      -0.44,
+      0.22,
+      2.07,
+      0.37,
+      -0.07,
+      -1.35
+     ],
+     "error": [
+      0.05,
+      0.06,
+      0.12,
+      0.03,
+      0.02,
+      0.06
+     ],
+     "path_of_orbit": [
+      -0.41,
+      0.21,
+      1.99,
+      0.38,
+      -0.06,
+      -1.4
+     ]
+    },
+    "night2": {
+     "images": 21,
+     "positive": 21,
+     "median_sn": 3.31,
+     "path_measured": [
+      -1.28,
+      0.23,
+      2.75,
+      0.71,
+      -0.33,
+      -2.25
+     ],
+     "error": [
+      0.2,
+      0.17,
+      0.7,
+      0.08,
+      0.06,
+      0.27
+     ],
+     "path_of_orbit": [
+      -1.28,
+      0.31,
+      2.66,
+      0.77,
+      -0.38,
+      -2.39
+     ]
+    },
+    "alone": [
+     {
+      "night": 1,
+      "alone": [
+       [
+        0.05,
+        521.4
+       ],
+       [
+        0.058,
+        325.3
+       ],
+       [
+        0.067,
+        173.8
+       ],
+       [
+        0.078,
+        75.9
+       ],
+       [
+        0.09,
+        22.1
+       ],
+       [
+        0.104,
+        0.0
+       ],
+       [
+        0.121,
+        0.0
+       ],
+       [
+        0.14,
+        18.0
+       ],
+       [
+        0.162,
+        45.8
+       ],
+       [
+        0.187,
+        87.3
+       ],
+       [
+        0.217,
+        125.0
+       ],
+       [
+        0.251,
+        174.0
+       ],
+       [
+        0.29,
+        210.4
+       ],
+       [
+        0.336,
+        257.9
+       ],
+       [
+        0.389,
+        288.5
+       ],
+       [
+        0.451,
+        316.0
+       ],
+       [
+        0.522,
+        340.4
+       ],
+       [
+        0.605,
+        375.9
+       ],
+       [
+        0.7,
+        394.4
+       ]
+      ]
+     },
+     {
+      "night": 2,
+      "alone": [
+       [
+        0.05,
+        46.1
+       ],
+       [
+        0.058,
+        30.2
+       ],
+       [
+        0.067,
+        16.1
+       ],
+       [
+        0.078,
+        8.7
+       ],
+       [
+        0.09,
+        3.9
+       ],
+       [
+        0.104,
+        0.7
+       ],
+       [
+        0.121,
+        0.0
+       ],
+       [
+        0.14,
+        3.4
+       ],
+       [
+        0.162,
+        8.8
+       ],
+       [
+        0.187,
+        15.9
+       ],
+       [
+        0.217,
+        21.3
+       ],
+       [
+        0.251,
+        26.6
+       ],
+       [
+        0.29,
+        30.5
+       ],
+       [
+        0.336,
+        34.6
+       ],
+       [
+        0.389,
+        37.6
+       ],
+       [
+        0.451,
+        40.3
+       ],
+       [
+        0.522,
+        42.6
+       ],
+       [
+        0.605,
+        45.2
+       ],
+       [
+        0.7,
+        46.9
+       ]
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "name": "one_orbit_all_74",
+   "what": "The same with all 74 exposures, most of them through thick cloud. This run could not judge: planted trails lose more than the object",
+   "result": {
+    "names": [
+     "B1 night 1",
+     "B1 night 2"
+    ],
+    "free_sn": [
+     44.09,
+     11.52
+    ],
+    "one_orbit_sn": [
+     44.03,
+     8.71
+    ],
+    "loss": 61.7,
+    "scale": 6.28,
+    "probability": 0.46,
+    "gain_over_parabolas": -45.9,
+    "chi2_paths": 12.1,
+    "probability_paths": 0.06,
+    "distance_au": [
+     0.1096,
+     0.0002
+    ],
+    "a": 2.0857,
+    "e": 0.6666,
+    "q": 0.6954,
+    "Q": 3.476,
+    "i": 4.4068,
+    "night1": {
+     "images": 65,
+     "positive": 65,
+     "median_sn": 5.81,
+     "path_measured": [
+      -0.44,
+      0.22,
+      2.07,
+      0.37,
+      -0.07,
+      -1.35
+     ],
+     "error": [
+      0.05,
+      0.06,
+      0.12,
+      0.03,
+      0.02,
+      0.06
+     ],
+     "path_of_orbit": [
+      -0.42,
+      0.19,
+      1.98,
+      0.37,
+      -0.02,
+      -1.39
+     ]
+    },
+    "night2": {
+     "images": 74,
+     "positive": 56,
+     "median_sn": 0.61,
+     "path_measured": [
+      -1.03,
+      0.9,
+      2.0,
+      0.22,
+      0.44,
+      -0.69
+     ],
+     "error": [
+      0.63,
+      0.98,
+      1.96,
+      0.24,
+      0.34,
+      0.73
+     ],
+     "path_of_orbit": [
+      -0.48,
+      0.3,
+      2.55,
+      0.49,
+      -0.26,
+      -2.19
+     ]
+    },
+    "planted_loss_night_2": {
+     "loss_median": 85.63,
+     "loss_95": 125.93
+    }
+   }
+  },
+  {
+   "name": "one_orbit_to_positions",
+   "what": "One orbit fitted to 11 positions of both nights",
+   "result": {
+    "nights": 2,
+    "positions": 11,
+    "chi2": 14.4,
+    "dof": 16,
+    "probability": 0.57,
+    "start_chi2_best": 165.2,
+    "rest": [
+     {
+      "positions": 5,
+      "along": [
+       -0.0,
+       0.08,
+       -0.07,
+       -0.06,
+       0.02
+      ],
+      "across": [
+       0.03,
+       -0.03,
+       0.05,
+       -0.09,
+       0.04
+      ]
+     },
+     {
+      "positions": 6,
+      "along": [
+       0.54,
+       -0.19,
+       0.02,
+       0.22,
+       0.35,
+       -0.53
+      ],
+      "across": [
+       0.08,
+       -0.05,
+       0.03,
+       0.05,
+       0.07,
+       -0.14
+      ]
+     }
+    ],
+    "elements": {
+     "a": [
+      2.0525,
+      0.0268
+     ],
+     "e": [
+      0.6599,
+      0.00574
+     ],
+     "i": [
+      4.382,
+      0.0157
+     ],
+     "q": [
+      0.698,
+      0.00274
+     ],
+     "Q": [
+      3.407,
+      0.0562
+     ],
+     "period_yr": [
+      2.9405,
+      0.0576
+     ]
+    },
+    "distance_at_T0": [
+     0.1142,
+     0.00037
+    ],
+    "closest": {
+     "tdb": "2021-09-21 04:58",
+     "au": 0.0114,
+     "error": 0.00012,
+     "moon_distances": 4.4
+    },
+    "moid_au": 0.0114
+   }
+  },
+  {
+   "name": "orbit",
+   "what": "Orbit, closest approach and distances with errors",
+   "result": {
+    "names": [
+     "B1 night 1",
+     "B1 night 2 (21 images)"
+    ],
+    "epoch_jd_tdb": 2459468.1218,
+    "probability": 0.95,
+    "distance_error_without_allowance": 0.00017,
+    "elements": {
+     "a": [
+      2.0644,
+      0.0204
+     ],
+     "e": [
+      0.6624,
+      0.00433
+     ],
+     "i": [
+      4.3868,
+      0.0121
+     ],
+     "q": [
+      0.6969,
+      0.00202
+     ],
+     "Q": [
+      3.4319,
+      0.0428
+     ],
+     "node": [
+      349.7196,
+      0.00191
+     ],
+     "peri": [
+      85.1202,
+      0.0597
+     ],
+     "M0": [
+      341.2557,
+      0.3309
+     ],
+     "n": [
+      0.3323,
+      0.00497
+     ],
+     "period_yr": [
+      2.9661,
+      0.0439
+     ]
+    },
+    "closest": {
+     "tdb": "2021-09-21 04:03",
+     "au": 0.0113,
+     "error": 0.0001,
+     "error_hours": 1.9,
+     "moon_distances": 4.4
+    },
+    "moid_au": [
+     0.0113,
+     0.0001
+    ],
+    "night1": {
+     "earth_au": 0.1142,
+     "error": 0.00029,
+     "sun_au": 1.121,
+     "phase_deg": 3.6,
+     "moon_distances": 44.5
+    },
+    "night2": {
+     "earth_au": 0.1042,
+     "error": 0.00027,
+     "sun_au": 1.1108,
+     "phase_deg": 2.7,
+     "moon_distances": 40.5
+    },
+    "reported_minus_orbit_arcsec": {
+     "night1_ra": [
+      0.19,
+      0.13,
+      0.26,
+      -0.02,
+      0.37
+     ],
+     "night1_dec": [
+      -0.14,
+      -0.14,
+      0.02,
+      0.04,
+      -0.51
+     ],
+     "night2_ra": [
+      -0.09,
+      -0.1,
+      -0.15,
+      -0.16,
+      -0.17
+     ],
+     "night2_dec": [
+      0.24,
+      0.28,
+      0.36,
+      0.39,
+      0.41
+     ],
+     "rms_ra": 0.19,
+     "rms_dec": 0.3
+    }
+   }
+  },
+  {
+   "name": "brightness_night_1",
+   "what": "Brightness along the measured path, UTC 2021-09-10",
+   "result": {
+    "name": "B1 night 1",
+    "images": 65,
+    "positive": 65,
+    "path_change": [
+     -0.0,
+     -0.01,
+     -0.03,
+     0.0,
+     0.03,
+     -0.02
+    ],
+    "length_expected": 2.78,
+    "length": [
+     2.75,
+     0.08
+    ],
+    "width": [
+     1.22,
+     0.04
+    ],
+    "centre": [
+     0.03,
+     0.01
+    ],
+    "template": {
+     "width": 1.19,
+     "flux": 6.039,
+     "error": 0.175,
+     "median": 6.015
+    },
+    "measured_width": {
+     "width": 1.22,
+     "flux": 5.967,
+     "error": 0.173,
+     "median": 5.94
+    },
+    "VR": 23.539,
+    "VR_range": [
+     23.508,
+     23.571
+    ],
+    "VR_with_template_width": 23.557,
+    "empty": [
+     38,
+     0.147
+    ]
+   }
+  },
+  {
+   "name": "brightness_night_2",
+   "what": "Brightness along the measured path, UTC 2021-09-11, the 21 clearest exposures",
+   "result": {
+    "name": "B1 night 2 (21 images)",
+    "images": 21,
+    "positive": 21,
+    "path_change": [
+     -0.08,
+     0.15,
+     0.45,
+     0.02,
+     -0.01,
+     -0.21
+    ],
+    "length_expected": 3.28,
+    "length": [
+     3.43,
+     0.19
+    ],
+    "width": [
+     0.98,
+     0.06
+    ],
+    "centre": [
+     0.05,
+     -0.04
+    ],
+    "template": {
+     "width": 0.98,
+     "flux": 7.788,
+     "error": 0.316,
+     "median": 8.042
+    },
+    "measured_width": {
+     "width": 0.98,
+     "flux": 7.786,
+     "error": 0.316,
+     "median": 8.041
+    },
+    "VR": 23.312,
+    "VR_range": [
+     23.269,
+     23.357
+    ],
+    "VR_with_template_width": 23.313,
+    "empty": [
+     40,
+     0.494
+    ]
+   }
+  }
+ ]
+}
