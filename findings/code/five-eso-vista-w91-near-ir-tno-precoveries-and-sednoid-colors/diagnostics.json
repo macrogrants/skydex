@@ -1,0 +1,601 @@
+{
+  "slug": "five-eso-vista-w91-near-ir-tno-precoveries-and-sednoid-colors",
+  "audit_date_utc": "2026-12-23",
+  "observatory": {
+    "mpc_code": "W91",
+    "official_name": "VHS-VISTA, Cerro Paranal",
+    "telescope": "4.1m ESO VISTA / VIRCAM",
+    "surveys": [
+      "ESO VHS (PI R. G. McMahon)",
+      "ESO VIKING (PI W. Sutherland)"
+    ]
+  },
+  "batch_count": 5,
+  "n_w91_detections": 9,
+  "n_psvs": 5,
+  "mpc_live_submitted": false,
+  "combined_arc_gain_days": 2994.78,
+  "combined_arc_gain_years": 8.2,
+  "new_opposition_arc_gain_days": 2848.91,
+  "opposition_novelty_breakdown": {
+    "new_opposition_added": [
+      "2025 PA2",
+      "2013 SP102",
+      "2014 FA70"
+    ],
+    "intra_opposition_pre_discovery_extension": [
+      "2014 VP43"
+    ],
+    "intra_opposition_first_nir_photometry": [
+      "2014 ST373"
+    ]
+  },
+  "methodology": {
+    "correlated_noise_calibration": "80 random blank-sky positions per resampled 0.341\"/px VISTA Phase 3 ADP tile; k_corr = 1.08-1.97 (ap r=2.4 px) and 1.42-2.39 (PSF matched filter)",
+    "pawprint_coverage_timing": "Single-night OB verification via ESO TAP dbo.raw VCAM.* progenitors plus exact covering-pawprint midpoint computation (eliminating +/-7-10 min tile-edge systematic)",
+    "wcs_registration": "100% deg=2 proper-motion-propagated Gaia DR3 local tangent-plane WCS across all 9/9 detections (N = 16-170 stars, LOO = 0.017\"-0.036\")",
+    "photometry": "Aperture-corrected r=2.4 px (0.82\") photometry calibrated to 2MASS Vega (J/Y) and Gaia DR3 Riello et al. (2021) AB (Z), with explicit field-star aperture corrections (0.260-0.470 mag)",
+    "orbit_determination": "10-body JPL DE441 barycentric least-squares with UTC->TDB conversion, 3-step light-travel-time, W91 topocenter, and cold-start leave-one-opposition-out (LOOO) validation"
+  },
+  "anti_scoop_audit": {
+    "date_utc": "2026-12-23",
+    "existing_w91_mpc_obs": 0,
+    "other_known_sso_within_15as": 0,
+    "other_known_sso_within_60as": 0,
+    "skybot_live_ok": "9/9 HTTP 200 (-loc=W91)",
+    "mpchecker_live_ok": "9/9 HTTP 200 (oc=W91, V<=26.0, 9/9 self at 0.0\")",
+    "horizons_live_ok": "9/9 HTTP 200 (CENTER=W91@399)",
+    "itf_lines_streamed": 8935202,
+    "itf_w91_obs_total": 0,
+    "itf_tno_matches_within_60as": 0,
+    "skydex_psvs_scanned": 630,
+    "skydex_psv_obs_scanned": 13379,
+    "skydex_prior_w91_claims": 0,
+    "gct509_matches": 0,
+    "orbitsift_arxiv_2611_38833_matches": 0,
+    "movis_2016_2018_hits": 0,
+    "col_ossos_and_mboss2_hits": 0
+  },
+  "objects": {
+    "2014 ST373": {
+      "packed": "K14Sb3T",
+      "dynamical_class": "Detached Sedna-class ETNO (q = 50.2 AU)",
+      "novelty_class": "Intra-opposition first Near-IR Y & J photometry (6->6 opp, +0.0 d)",
+      "opps_before": 6,
+      "opps_after": 6,
+      "arc_before_d": 2202.74,
+      "arc_after_d": 2202.74,
+      "arc_gain_d": 0.0,
+      "H_ref": 5.47,
+      "elems": {
+        "epoch_mjd_tdb": 57009.248884,
+        "a": 104.929204,
+        "e": 0.52189303,
+        "q": 50.167384,
+        "Q": 159.691025,
+        "i": 43.149119,
+        "node": 130.380879,
+        "peri": 297.233454,
+        "M0": 351.865431,
+        "n": 0.00091759,
+        "sigma_a": 0.012671,
+        "sigma_q": 0.001874,
+        "rms_1d_as": 0.0784,
+        "chi2_dof": 0.437,
+        "rms_1d_tile_mjd_as": 0.0905,
+        "max_w91_oc2d_tile_as": 0.3638,
+        "max_w91_oc2d_paw_as": 0.2477
+      },
+      "cold_start_mpc_to_w91": {
+        "max_sig": 2.064,
+        "emp_sig": 2.064,
+        "max_sep_as": 0.2716
+      },
+      "looo_max_sig": 2.099,
+      "looo_table": [
+        {
+          "hold_year": 2012,
+          "is_w91_year": false,
+          "max_sig": 1.941,
+          "emp_sig": 1.941,
+          "med_sep_as": 0.2524
+        },
+        {
+          "hold_year": 2014,
+          "is_w91_year": true,
+          "max_sig": 2.099,
+          "emp_sig": 2.099,
+          "med_sep_as": 0.1673
+        },
+        {
+          "hold_year": 2015,
+          "is_w91_year": false,
+          "max_sig": 1.325,
+          "emp_sig": 1.325,
+          "med_sep_as": 0.067
+        },
+        {
+          "hold_year": 2016,
+          "is_w91_year": false,
+          "max_sig": 1.762,
+          "emp_sig": 1.762,
+          "med_sep_as": 0.0787
+        },
+        {
+          "hold_year": 2017,
+          "is_w91_year": false,
+          "max_sig": 1.028,
+          "emp_sig": 1.028,
+          "med_sep_as": 0.0569
+        },
+        {
+          "hold_year": 2018,
+          "is_w91_year": false,
+          "max_sig": 1.189,
+          "emp_sig": 1.189,
+          "med_sep_as": 0.0999
+        }
+      ],
+      "attribution": {
+        "orig_discoverer": "P. H. Bernardinelli / Dark Energy Survey (DES)",
+        "disc_date_utc": "2014-09-25",
+        "disc_stn": "W84 (Cerro Tololo-DECam)",
+        "program_code": "W84 note1='(' / ADES prog='0H' (P. H. Bernardinelli, trksub 'des021'); DES Y6 re-reduction W84 '^'/'0S' (P. Bernardinelli); 2012-11-06 precovery 309 '-'/'0M' (Cerro Paranal, 3 obs)",
+        "survey": "Dark Energy Survey (DES)",
+        "mpc_pub_refs": "MPS 1124147 (~3cnr), MPS 1186018 (~3stm), MPS 1445845 (~4yUX)"
+      },
+      "ades_validation": {
+        "psv_file": "psvs/2014_ST373_W91_ades2022.psv",
+        "psv_sha256": "919dd6cba1879dd9f2affe69b386c33992041d9e67b7561ad2abb0964b542501",
+        "n_rows": 5,
+        "archcheck_strict_public": "0E/0W",
+        "submitted_live_to_mpc": false
+      },
+      "sednoid_nir_photometry": {
+        "Z_AB_epochs": [
+          22.223,
+          22.502
+        ],
+        "Z_AB_mean": 22.363,
+        "Y_Vega_epochs": [
+          21.576,
+          21.497
+        ],
+        "Y_Vega_mean": 21.537,
+        "Y_AB_mean": 22.137,
+        "J_Vega": 20.522,
+        "J_AB": 21.44,
+        "Y_minus_J_Vega": 1.015,
+        "Z_minus_J_AB": 0.923,
+        "note": "First Near-IR Y and J photometry (DES previously reported optical g,r,i,z including 10 z-band obs in MPC)."
+      }
+    },
+    "2025 PA2": {
+      "packed": "K25P02A",
+      "dynamical_class": "Scattered/Detached Dwarf Planet (H = 5.76)",
+      "novelty_class": "New opposition precovery + first Near-IR J (3->4 opp, +981.2 d)",
+      "opps_before": 3,
+      "opps_after": 4,
+      "arc_before_d": 3719.15,
+      "arc_after_d": 4700.35,
+      "arc_gain_d": 981.2,
+      "H_ref": 5.76,
+      "elems": {
+        "epoch_mjd_tdb": 56592.020442,
+        "a": 42.96627,
+        "e": 0.2036872,
+        "q": 34.214591,
+        "Q": 51.717949,
+        "i": 8.881034,
+        "node": 244.771283,
+        "peri": 55.476529,
+        "M0": 353.45515,
+        "n": 0.0035019,
+        "sigma_a": 0.000968,
+        "sigma_q": 0.000136,
+        "rms_1d_as": 0.0859,
+        "chi2_dof": 0.523,
+        "rms_1d_tile_mjd_as": 0.0859,
+        "max_w91_oc2d_tile_as": 0.0295,
+        "max_w91_oc2d_paw_as": 0.028
+      },
+      "cold_start_mpc_to_w91": {
+        "max_sig": 0.288,
+        "emp_sig": 0.288,
+        "max_sep_as": 0.0572
+      },
+      "looo_max_sig": 2.794,
+      "looo_table": [
+        {
+          "hold_year": 2013,
+          "is_w91_year": true,
+          "max_sig": 0.288,
+          "emp_sig": 0.288,
+          "med_sep_as": 0.0572
+        },
+        {
+          "hold_year": 2016,
+          "is_w91_year": false,
+          "max_sig": 0.767,
+          "emp_sig": 0.767,
+          "med_sep_as": 0.0776
+        },
+        {
+          "hold_year": 2025,
+          "is_w91_year": false,
+          "max_sig": 2.794,
+          "emp_sig": 2.794,
+          "med_sep_as": 0.0645
+        },
+        {
+          "hold_year": 2026,
+          "is_w91_year": false,
+          "max_sig": 2.321,
+          "emp_sig": 2.321,
+          "med_sep_as": 0.1038
+        }
+      ],
+      "attribution": {
+        "orig_discoverer": "Pan-STARRS 2 (Haleakala)",
+        "disc_date_utc": "2025-08-15",
+        "disc_stn": "F52 (Pan-STARRS 2, Haleakala)",
+        "program_code": "F52 default prog (trksub 'P22cRKY'); 2026 F51/F52 prog '0'/'00' (C. Gregg, R. Wainscoat, R. Weryk et al.); 2025 X05 Rubin PreopsLSSTCam '00' & LSST '02' (34 obs); 2016-07-04 W84 precovery 'K'/'0q' (W. Robledo, 5 obs)",
+        "survey": "Pan-STARRS 2 (F52 disc; F51/X05 follow-up; W. Robledo W84 2016 precovery)",
+        "mpc_pub_refs": "MPS 2424531 (~955n), MPS 2437636 (~98VA), MPS 2456217 (~9DKr)"
+      },
+      "ades_validation": {
+        "psv_file": "psvs/2025_PA2_W91_ades2022.psv",
+        "psv_sha256": "6a4ef8ffeb7d1becffa2b8ebb996492aa39ea5719164a3e152699e248ae79a5f",
+        "n_rows": 1,
+        "archcheck_strict_public": "0E/0W",
+        "submitted_live_to_mpc": false
+      },
+      "two_pawprint_detector_split": {
+        "paw1": {
+          "dp_id": "ADP.2016-10-06T13:39:41.528",
+          "chip": "DET1.CHIP15",
+          "exptime_s": 30.0,
+          "forced_snr20_emp": 1.85,
+          "forced_snr24_emp": 1.67,
+          "recenter_snr24_emp": 2.67,
+          "halo_sub_snr20": 1.85,
+          "halo_sub_snr24": 1.61
+        },
+        "paw2": {
+          "dp_id": "ADP.2016-10-06T13:39:41.539",
+          "chip": "DET1.CHIP16",
+          "exptime_s": 30.0,
+          "forced_snr20_emp": 4.21,
+          "forced_snr24_emp": 3.35,
+          "recenter_snr24_emp": 4.03,
+          "halo_sub_snr20": 4.33,
+          "halo_sub_snr24": 3.41
+        },
+        "tile_halo_subtracted": {
+          "forced_snr20_emp": 5.25,
+          "forced_snr24_emp": 4.76,
+          "recenter_shift_px": 0.1
+        }
+      }
+    },
+    "2013 SP102": {
+      "packed": "K13SA2P",
+      "dynamical_class": "Resonant 3:2 Plutino (H = 6.10)",
+      "novelty_class": "New opposition precovery + first Near-IR J (6->7 opp, +736.0 d)",
+      "opps_before": 6,
+      "opps_after": 7,
+      "arc_before_d": 1807.99,
+      "arc_after_d": 2543.97,
+      "arc_gain_d": 735.98,
+      "H_ref": 6.1,
+      "elems": {
+        "epoch_mjd_tdb": 55828.360621,
+        "a": 39.3577,
+        "e": 0.15295122,
+        "q": 33.337892,
+        "Q": 45.377508,
+        "i": 11.599978,
+        "node": 146.688288,
+        "peri": 75.513589,
+        "M0": 155.992786,
+        "n": 0.00399439,
+        "sigma_a": 0.00097,
+        "sigma_q": 0.002143,
+        "rms_1d_as": 0.1016,
+        "chi2_dof": 0.759,
+        "rms_1d_tile_mjd_as": 0.102,
+        "max_w91_oc2d_tile_as": 0.1327,
+        "max_w91_oc2d_paw_as": 0.1178
+      },
+      "cold_start_mpc_to_w91": {
+        "max_sig": 1.03,
+        "emp_sig": 1.03,
+        "max_sep_as": 0.2414
+      },
+      "looo_max_sig": 2.999,
+      "looo_table": [
+        {
+          "hold_year": 2011,
+          "is_w91_year": true,
+          "max_sig": 1.03,
+          "emp_sig": 1.03,
+          "med_sep_as": 0.2414
+        },
+        {
+          "hold_year": 2013,
+          "is_w91_year": false,
+          "max_sig": 1.699,
+          "emp_sig": 1.699,
+          "med_sep_as": 0.1893
+        },
+        {
+          "hold_year": 2014,
+          "is_w91_year": false,
+          "max_sig": 2.062,
+          "emp_sig": 2.062,
+          "med_sep_as": 0.0788
+        },
+        {
+          "hold_year": 2015,
+          "is_w91_year": false,
+          "max_sig": 1.132,
+          "emp_sig": 1.132,
+          "med_sep_as": 0.1313
+        },
+        {
+          "hold_year": 2016,
+          "is_w91_year": false,
+          "max_sig": 2.999,
+          "emp_sig": 2.999,
+          "med_sep_as": 0.1418
+        },
+        {
+          "hold_year": 2017,
+          "is_w91_year": false,
+          "max_sig": 2.836,
+          "emp_sig": 2.836,
+          "med_sep_as": 0.1221
+        },
+        {
+          "hold_year": 2018,
+          "is_w91_year": false,
+          "max_sig": 1.373,
+          "emp_sig": 1.373,
+          "med_sep_as": 0.1054
+        }
+      ],
+      "attribution": {
+        "orig_discoverer": "Dark Energy Survey (DES) \u2014 P. H. Bernardinelli & D. Gerdes",
+        "disc_date_utc": "2013-09-29 (earliest MPC W84 DES obs; discovery '*' stripped in MPC re-reduction)",
+        "disc_stn": "W84 (Cerro Tololo-DECam)",
+        "program_code": "W84 '^'/'0S' (P. Bernardinelli), W84 '('/'0H' (P. H. Bernardinelli, trksub 'des253'), W84 '7'/'07' (D. Gerdes, trksub 'D68289'); 2017 T09 '4'/'04' (S. Urakawa / COIAS, 4 y-band obs)",
+        "survey": "Dark Energy Survey (DES; + COIAS/Subaru HSC T09 follow-up)",
+        "mpc_pub_refs": "MPS 996532 (~35bY), MPS 1123985 (~3clF), MPS 1445627 (~4yR1), MPS 2165782 (~7zmQ)"
+      },
+      "ades_validation": {
+        "psv_file": "psvs/2013_SP102_W91_ades2022.psv",
+        "psv_sha256": "e02d96978170c1d3079c6ab62cb720dcb55496746c8e361814d10020d970485c",
+        "n_rows": 1,
+        "archcheck_strict_public": "0E/0W",
+        "submitted_live_to_mpc": false
+      },
+      "two_pawprint_detector_split": {
+        "paw1": {
+          "dp_id": "ADP.2014-10-22T14:06:33.040",
+          "chip": "DET1.CHIP15",
+          "exptime_s": 60.0,
+          "forced_snr20_emp": 2.01,
+          "forced_snr24_emp": 2.23,
+          "recenter_snr24_emp": 2.38,
+          "shift_px": 0.46
+        },
+        "paw2": {
+          "dp_id": "ADP.2014-10-22T14:13:09.367",
+          "chip": "DET1.CHIP16",
+          "exptime_s": 60.0,
+          "forced_snr20_emp": 3.42,
+          "forced_snr24_emp": 3.07,
+          "recenter_snr24_emp": 2.63,
+          "shift_px": 0.14
+        }
+      }
+    },
+    "2014 FA70": {
+      "packed": "K14F70A",
+      "dynamical_class": "High-i 19:9 Resonant Dwarf (i = 30.6 deg)",
+      "novelty_class": "New opposition precovery + first Near-IR J (3->4 opp, +1,131.7 d)",
+      "opps_before": 3,
+      "opps_after": 4,
+      "arc_before_d": 4464.01,
+      "arc_after_d": 5595.74,
+      "arc_gain_d": 1131.73,
+      "H_ref": 6.13,
+      "elems": {
+        "epoch_mjd_tdb": 55609.278587,
+        "a": 49.385133,
+        "e": 0.26714545,
+        "q": 36.19212,
+        "Q": 62.578147,
+        "i": 30.592314,
+        "node": 293.562027,
+        "peri": 218.020121,
+        "M0": 5.512016,
+        "n": 0.00284185,
+        "sigma_a": 0.006382,
+        "sigma_q": 0.000969,
+        "rms_1d_as": 0.1316,
+        "chi2_dof": 0.442,
+        "rms_1d_tile_mjd_as": 0.1309,
+        "max_w91_oc2d_tile_as": 0.149,
+        "max_w91_oc2d_paw_as": 0.1427
+      },
+      "cold_start_mpc_to_w91": {
+        "max_sig": 1.054,
+        "emp_sig": 1.054,
+        "max_sep_as": 0.5929
+      },
+      "looo_max_sig": 2.878,
+      "looo_table": [
+        {
+          "hold_year": 2011,
+          "is_w91_year": true,
+          "max_sig": 1.054,
+          "emp_sig": 1.054,
+          "med_sep_as": 0.5929
+        },
+        {
+          "hold_year": 2014,
+          "is_w91_year": false,
+          "max_sig": 2.121,
+          "emp_sig": 2.121,
+          "med_sep_as": 0.6092
+        },
+        {
+          "hold_year": 2017,
+          "is_w91_year": false,
+          "max_sig": 1.832,
+          "emp_sig": 1.832,
+          "med_sep_as": 0.4192
+        },
+        {
+          "hold_year": 2026,
+          "is_w91_year": false,
+          "max_sig": 2.878,
+          "emp_sig": 2.878,
+          "med_sep_as": 2.8802
+        }
+      ],
+      "attribution": {
+        "orig_discoverer": "S. S. Sheppard",
+        "disc_date_utc": "2014-03-25",
+        "disc_stn": "807 (Cerro Tololo Observatory, La Serena)",
+        "program_code": "807 note1='.' / ADES prog='0N' (S. S. Sheppard, trksub 'D404c18'); 2017 W84 '!'/'0A' (F. Valdes, NOIRLab DECam CP, trksub 'GrjC1KP', 6 obs); 2026 X05 '0'/'00' (V. Rubin PreopsLSSTCam, trksub 'RL00jyt', 16 obs)",
+        "survey": "Sheppard/Trujillo Deep Outer-SS Survey (807 disc; F. Valdes W84 & Rubin X05 follow-up)",
+        "mpc_pub_refs": "MPS 585716 (~1MjU)"
+      },
+      "ades_validation": {
+        "psv_file": "psvs/2014_FA70_W91_ades2022.psv",
+        "psv_sha256": "7466a808ea6a76b9bfd95f7db29e39a740aa46ce119e24b52cb3cb6291d3a378",
+        "n_rows": 1,
+        "archcheck_strict_public": "0E/0W",
+        "submitted_live_to_mpc": false
+      },
+      "two_pawprint_detector_split": {
+        "paw1": {
+          "dp_id": "ADP.2014-10-22T14:11:13.243",
+          "chip": "DET1.CHIP5",
+          "exptime_s": 30.0,
+          "forced_snr20_emp": 2.18,
+          "forced_snr24_emp": 2.32,
+          "recenter_snr24_emp": 2.25,
+          "shift_px": 0.76
+        },
+        "paw2": {
+          "dp_id": "ADP.2014-10-22T14:12:21.190",
+          "chip": "DET1.CHIP6",
+          "exptime_s": 30.0,
+          "forced_snr20_emp": 3.44,
+          "forced_snr24_emp": 3.59,
+          "recenter_snr24_emp": 3.59,
+          "shift_px": 0.13
+        }
+      },
+      "caveats": [
+        "Zero off-epoch VISTA near-IR image exists at this sky position; static-sky blankness relies on Legacy DR10 g/r/i/z (-0.85, -0.30, -1.56, +0.36) and unWISE W1/W2 (-1.61, +0.57).",
+        "Target sits near a confidence-map seam (center/median = 0.773) with empirical r=2.4 px SNR = 4.81 sigma (r=2.0 px SNR = 6.55 sigma; 0/80 blank-sky FAP; confirmed independently on CHIP5 2.32 sigma and CHIP6 3.59 sigma)."
+      ]
+    },
+    "2014 VP43": {
+      "packed": "K14V43P",
+      "dynamical_class": "Extreme Detached ETNO (a = 133.3 AU)",
+      "novelty_class": "Intra-opposition pre-discovery extension + sole non-W84 facility (5->5 opp, +145.9 d)",
+      "opps_before": 5,
+      "opps_after": 5,
+      "arc_before_d": 1475.94,
+      "arc_after_d": 1621.81,
+      "arc_gain_d": 145.87,
+      "H_ref": 7.23,
+      "elems": {
+        "epoch_mjd_tdb": 56830.319989,
+        "a": 133.280621,
+        "e": 0.69274328,
+        "q": 40.951367,
+        "Q": 225.609875,
+        "i": 35.858023,
+        "node": 59.255532,
+        "peri": 314.444334,
+        "M0": 356.077936,
+        "n": 0.00064098,
+        "sigma_a": 0.024366,
+        "sigma_q": 0.002274,
+        "rms_1d_as": 0.0861,
+        "chi2_dof": 0.541,
+        "rms_1d_tile_mjd_as": 0.0946,
+        "max_w91_oc2d_tile_as": 0.3341,
+        "max_w91_oc2d_paw_as": 0.211
+      },
+      "cold_start_mpc_to_w91": {
+        "max_sig": 1.096,
+        "emp_sig": 1.096,
+        "max_sep_as": 0.2525
+      },
+      "looo_max_sig": 2.185,
+      "looo_table": [
+        {
+          "hold_year": 2014,
+          "is_w91_year": true,
+          "max_sig": 1.694,
+          "emp_sig": 1.694,
+          "med_sep_as": 0.5043
+        },
+        {
+          "hold_year": 2015,
+          "is_w91_year": false,
+          "max_sig": 1.253,
+          "emp_sig": 1.253,
+          "med_sep_as": 0.1176
+        },
+        {
+          "hold_year": 2016,
+          "is_w91_year": false,
+          "max_sig": 2.185,
+          "emp_sig": 2.185,
+          "med_sep_as": 0.1315
+        },
+        {
+          "hold_year": 2017,
+          "is_w91_year": false,
+          "max_sig": 1.254,
+          "emp_sig": 1.254,
+          "med_sep_as": 0.1633
+        },
+        {
+          "hold_year": 2018,
+          "is_w91_year": false,
+          "max_sig": 1.173,
+          "emp_sig": 1.173,
+          "med_sep_as": 0.207
+        }
+      ],
+      "attribution": {
+        "orig_discoverer": "P. Bernardinelli / Dark Energy Survey (DES)",
+        "disc_date_utc": "2014-11-15",
+        "disc_stn": "W84 (Cerro Tololo-DECam)",
+        "program_code": "W84 note1='^' / ADES prog='0S' (P. Bernardinelli, trksub 'DES0697', all 21 MPC obs)",
+        "survey": "Dark Energy Survey (DES)",
+        "mpc_pub_refs": "MPS 1472643 (~55Sl), MPS 1472644 (~55Sm)"
+      },
+      "ades_validation": {
+        "psv_file": "psvs/2014_VP43_W91_ades2022.psv",
+        "psv_sha256": "d47b73d9e2e00aefc0c12c356ac890cff8312c9923bf607928a18b3de27a37f4",
+        "n_rows": 1,
+        "archcheck_strict_public": "0E/0W",
+        "submitted_live_to_mpc": false
+      },
+      "caveats": [
+        "Correlated noise on the resampled VIKING Z tile (k_corr = 1.84-2.06) yields empirical SNR = 4.89 sigma (r=2.0 px) / 4.05 sigma (r=2.4 px) / 4.19 sigma (matched filter; 0/80 MF blank-sky FAP).",
+        "A faint DES DR2 background galaxy (z = 24.45, 3.5x fainter than the Z = 23.11 TNO) sits 1.064\" ESE and may impart a minor (~0.05-0.10\") eastern wing bias; off-epoch VIKING Z (-225 d, +0.57 sigma), Y (-1.01 sigma), Ks (-0.22 sigma), and DR10 z (-0.36 sigma) confirm disappearance."
+      ]
+    }
+  }
+}
