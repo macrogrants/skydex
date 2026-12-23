@@ -30,6 +30,7 @@ from scipy.optimize import least_squares, minimize
 
 HERE = pathlib.Path(__file__).resolve().parent
 ASSETS = HERE.parents[1] / "assets/roman-j110406-714003"
+OWN_PAGE = "roman-j110406-714003.md"                                 # left out of the Skydex duplicate search
 UA = {"User-Agent": "python-requests"}
 S3 = "https://stpubdata.s3.amazonaws.com/roman/public/1009/L3/"
 CELL, X0, Y0, HALF = "162p72x47y67", 3801, 2344, 64           # skycell, galaxy pixel, half stamp size
@@ -308,6 +309,18 @@ def known(ra, dec):
         if not any(math.hypot(*offset(a, d, 316.3086, -7.3386)) < 2 for a, d in P): raise RuntimeError(f"known listed object not found among {len(P)} positions")
         return dict(positions_in_paper=len(P), nearest_arcsec=round(min(sep(a, d) for a, d in P), 1), note="grade A table only; the grade B and C positions are not in the e-print", names_program_1009=bool(re.search(r"\b1009\b", t)))
 
+    def eclipse():
+        """Euclid DR1 strong-lens catalogue (arXiv:2611.15883), as served by its public gallery: grades A and B only."""
+        site = "https://euclid-eclipse-lenses.org"; L = http(site + "/data/index.json", 120).json(); out = near(L, "ra", "dec", "name", 15000)
+        grades = {q: sum(x["grade"] == q for x in L) for q in sorted({x["grade"] for x in L})}
+        if not any(math.hypot(*offset(x["ra"], x["dec"], 72.536783, -57.255528)) < 1 for x in L): raise RuntimeError("control lens J045008.828-571519.90 (named in the paper) not found")
+        x = min(L, key=lambda x: sep(x["ra"], x["dec"])); s = sep(x["ra"], x["dec"]); out.update(grades=grades, match=None)
+        if s < 1:
+            m = http(f"{site}/files/_site/lenses/{x['id']}.json").json()["master"]
+            if m["unique_identifier"] != x["name"]: raise RuntimeError("lens record does not belong to the matched entry")
+            out["match"] = dict(name=x["name"], sep_arcsec=s, grade=m["grade"], score=m["score"], einstein_radius_arcsec=m["mass_einstein_radius"], einstein_radius_lo=m["mass_einstein_radius_lower_1_sigma"], einstein_radius_hi=m["mass_einstein_radius_upper_1_sigma"], model_votes=m["inspection_votes"], model_success_votes=m["success_votes"], model_failure_votes=m["failure_votes"], unsure_if_lens_votes=m["unsure_if_lens_votes"])
+        return out
+
     def fibre():
         t = fits.open(io.BytesIO(zen(20616755, ".fits")))[1].data; return near([dict(a=a, d=d, n=n) for a, d, n in zip(t["TARGET_RA"], t["TARGET_DEC"], t["DESINAME"])], "a", "d", "n", 4000)
 
@@ -335,10 +348,11 @@ def known(ra, dec):
     def scan_text(T):
         h = set()
         for n, t in T.items():
+            if n == OWN_PAGE: continue
             for m in re.finditer(r"(16[56]\.\d{2,})\D{1,40}?(7[12]\.\d{2,})", t):
                 if sep(m[1], m[2]) < 60: h.add(n)
             if re.search(r"J11040[67]|J1104\+7140", t): h.add(n)
-        return dict(files=len(T), within_60as_or_named=sorted(h))
+        return dict(files=len(T.keys() - {OWN_PAGE}), within_60as_or_named=sorted(h))
 
     def prs():
         P = http("https://api.github.com/repos/macrogrants/skydex/pulls", params=dict(state="open", per_page=100)).json()
@@ -355,7 +369,7 @@ def known(ra, dec):
     jobs = {"DESI DR1 spectra": desi_spectra, "SIMBAD (CDS)": simbad("https://simbad.cds.unistra.fr/simbad/sim-tap/sync"), "SIMBAD (CfA mirror)": simbad("https://simbad.cfa.harvard.edu/simbad/sim-tap/sync"), "NED": ned, "VizieR lens catalogues": vizier,
             "lenscat": lambda: near(csvd(http("https://raw.githubusercontent.com/lenscat/lenscat/main/lenscat/data/catalog.csv").text), "RA [deg]", "DEC [deg]", "name", 30000),
             "Lines et al. 2026": lambda: near(csvd(zen(25235257, "roman_lens_candidates.csv").decode()), "ra", "dec", "name", 500), "Nagam & Kelly 2026": rivals, "DESI single-fibre lenses": fibre, "DESI pairwise lenses": pairwise,
-            "UNIONS and Euclid lenses": lambda: near(csvd(zen(20601415, ".csv").decode()), "ra", "dec", "sys_name", 1000), "arXiv": arxiv, "Skydex main": skydex, "Skydex open PRs": prs}
+            "Euclid DR1 ECLIPSE lenses": eclipse, "UNIONS and Euclid lenses": lambda: near(csvd(zen(20601415, ".csv").decode()), "ra", "dec", "sys_name", 1000), "arXiv": arxiv, "Skydex main": skydex, "Skydex open PRs": prs}
 
     def run(kv):
         try: return kv[0], dict(status="OK", **kv[1]())
