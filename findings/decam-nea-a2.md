@@ -85,6 +85,8 @@ reproduce:
   files:
     - path: findings/code/decam-nea-a2/astrometry_20261223.psv
       label: "ADES PSV: the 8 positions of three nights, measured on 23 Dec 2026"
+    - path: findings/code/decam-nea-a2/astrometry_two_nights_for_mpc_20261223.psv
+      label: "ADES PSV for the MPC: two nights with at least three positions each (8 positions)"
     - path: findings/code/decam-nea-onenight-2020/astrometry_nea.psv
       label: "ADES PSV as reported to the MPC on 20 Dec 2026 (first night, five positions under DNEA002)"
     - path: findings/code/decam-nea-a2/orbit.json
