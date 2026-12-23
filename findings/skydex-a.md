@@ -15,24 +15,24 @@ discovered_date: '2026-12-22'
 viewer: solar-orbit
 images:
   cutout: findings/assets/skydex-a/full.png
-  cutout_label: DECam · 16 May 2021 UTC · 101 exposures aligned on motion
+  cutout_label: Blanco 4 m · DECam VR · 16 May 2021 UTC · 101 exposures aligned on motion
   fov_arcsec: 13.939
   crosshair:
   - 0.5
   - 0.5
   cutouts:
   - src: findings/assets/skydex-a/full.png
-    label: 16 May 2021 UTC · 101 exposures
+    label: DECam VR · 16 May 2021 UTC · 101 exposures
     crosshair:
     - 0.5
     - 0.5
-  - src: findings/assets/skydex-a/last2_33_1015.png
-    label: 16 May 2021 · reserved subset A
+  - src: findings/assets/skydex-a/fdr0001-20210516-decam-vr-a.png
+    label: DECam VR · 16 May 2021 UTC · reserved subset A
     crosshair:
     - 0.5
     - 0.5
-  - src: findings/assets/skydex-a/last4_33_1015.png
-    label: 16 May 2021 · reserved subset B
+  - src: findings/assets/skydex-a/fdr0001-20210516-decam-vr-b.png
+    label: DECam VR · 16 May 2021 UTC · reserved subset B
     crosshair:
     - 0.5
     - 0.5
@@ -56,7 +56,6 @@ coords:
   dec_deg: -8.295648545154934
   epoch_mjd: 56771.17515523273
 identifiers:
-- '33_1015'
 - SKYDEX-A
 viewer_data:
   el:
@@ -152,3 +151,4 @@ An independent recovery at the predicted position during a future opposition wou
 ## Corrections
 
 - 2026-12-23: Renamed SKYDEX-A to FDR0001, an internal candidate identifier. The observations, orbital solution and discovery credit are unchanged. The original URL is retained.
+- 2026-12-23: Removed an internal search identifier and clarified discovery image metadata. The images and measurements are unchanged.

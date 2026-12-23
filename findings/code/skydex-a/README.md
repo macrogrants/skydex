@@ -10,7 +10,7 @@ The CSV lists nightly measurements with the tangent offsets converted back to sk
 
 The 2014 and 2016 images track the fitted orbit. The 2014 control shows the median of other nights fixed on the same patch of sky. Image filenames use observing nights while captions use UTC. The 2021 grayscale cutouts show the full stack and two subsets of that stack. North is up and east is left. The native scale is 0.263 arcsec per pixel. Each 53 by 53 image uses its own outer-sky median and MAD scale, clipped from −2.5 to +6 and enlarged by nearest neighbour. Use the numbers for quantitative comparisons. The full image includes the subsets. The 2021 test vectors give the combined score, two halves and reverse motion. Per-exposure flux24 samples are relative fluxes with time offsets in hours. The 2014 controls compare the fixed predicted position separately from peaks found by searching nearby pixels. Six controls cannot quantify a survey-wide false alarm rate.
 
-The discovery date records the earliest archived search lock containing 33_1015 in UTC. This is an internal identifier. No official designation or independent discovery priority is implied.
+FDR0001 is the observer-assigned candidate identifier. The discovery date is the UTC date of the earliest archived search record for this candidate. The discovery stack uses 101 VR exposures from 16 May 2021 UTC with DECam on the Victor M. Blanco 4 m telescope at Cerro Tololo (W84), program 2019A-0337. The two reserved subsets each contain 20 of those exposures. No official designation or independent discovery priority is implied.
 
 ## Catalog checks
 
