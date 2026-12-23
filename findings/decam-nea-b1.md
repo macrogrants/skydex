@@ -120,7 +120,7 @@ known_check:
     - "MPCORB orbit similarity (D_SH)"
     - "MPC Isolated Tracklet File (ITF) of 23 Dec 2026, all stations"
   result: "No known object lies within 100 arcsec of any position. The nearest, (196708) 2003 SC92, is 103-114 arcsec away on the first night, moves at 35 arcsec/h against 84, and in a direction 73 deg off. On the second night nothing known is within 150 arcsec. The catalogued orbits most like it are those of 2018 RN7 and 2022 SB (D_SH 0.040 and 0.044), tiny asteroids seen for about a day each. They are other objects: their inclinations are 5.2 and 6.4 deg against 4.39 +- 0.01, and both were more than 40 deg away on the sky. No ITF tracklet matches in position and motion (0 of 80,729 tested, and 0 in 12 shifted copies)."
-reported_to: "IAU Minor Planet Center, 2026-12-21, submission 2026-12-21T18:08:46.700_0000CRP0 (first night only, as a one-night NEO candidate)"
+reported_to: "IAU Minor Planet Center, 2026-12-21, submission 2026-12-21T18:08:46.700_0000CRP0 (first night, as a one-night NEO candidate); a file with both nights followed on 2026-12-23 in ticket MPCHLP-7646"
 ---
 
 ## Evidence
@@ -146,7 +146,7 @@ Nine positions, measured on 2026-12-23: single exposures close in time are lined
 | 2021-09-11T03:08:23.258Z | 352.2018357 | -4.3793933 | 0.17 | 0.23 | 7 |
 | 2021-09-11T03:25:47.053Z | 352.1974217 | -4.3726386 | 0.19 | 0.24 | 4 |
 
-The report sent to the MPC on 2026-12-21 (`astrometry.psv`) holds the first five times of this table. Its positions agree with the new ones within 1.3 of their stated errors. The second night has not been reported yet.
+The report sent to the MPC on 2026-12-21 (`astrometry.psv`) holds the first five times of this table. Its positions agree with the new ones within 1.3 of their stated errors. On 2026-12-23 the MPC was asked in helpdesk ticket MPCHLP-7646 to use `astrometry_20261223.psv`, with both nights, in place of the first report.
 
 ## Inferred
 - Orbit (heliocentric osculating, epoch 2021-09-10.62 TT): a = 2.064 +- 0.024 AU, e = 0.662 +- 0.005, i = 4.39 +- 0.01 deg; perihelion 0.697 AU, aphelion 3.43 AU, period about 3.0 years. Apollo type: an orbit larger than Earth's that crosses it. Earth MOID about 0.011 AU (4.4 lunar distances). Fitted with our own n-body code straight to the single exposures of both nights (1.1-day arc).
@@ -162,7 +162,7 @@ Real: 99%, a judgment based on the count of single exposures on both nights, the
 - Magnitudes are not in the MPC report.
 
 ## Open questions
-- Whether the MPC will designate an object with a 1.1-day arc. So far it has only the five positions of the first night.
+- Whether the MPC will designate an object with a 1.1-day arc. It has the positions of both nights (see Measured).
 - **Later recovery.** Images from 12 to 20 September 2021 are the best chance for a third night. By this orbit the object stood near opposition and brightened from V 22.8 to 20.2, while it sped up from 0.9 to 34 deg/day. No public DECam exposure covers it then, and no ITF tracklet fits. Three of four allowed orbits come back within 0.35 AU in September or October 2024, but the best one only reaches about V 27 then, and the orbit is too loose to say where. For later years up to 2062 the orbits do not agree on a return.
 
 ## Reproduce
@@ -172,4 +172,4 @@ Real: 99%, a judgment based on the count of single exposures on both nights, the
 - 2026-12-23: The second night is now claimed. This page said that a possible detection on that night had failed a planted-fake test. Two things had misled that test. The linked track ran at a speed 10% too high and caught only part of the light, so the object looked about 1 magnitude too faint. And the blind search of that day lost most planted copies under the clouds (6 of 20 were found). Searched along the orbits that the first night allows, the object stands at 18.9 sigma, as bright as planted copies (13.6 to 18.3 sigma), and all 42 copies are found.
 - 2026-12-23: The size was given as 5-10 m. That was too small for the H ~ 28 on this page, which means about 7-15 m. With distance and brightness measured again it is 8-17 m.
 - 2026-12-23: The share of near-Earth orbits was given as 92%. The object was only about 1.13 AU from the Sun, so every allowed orbit is one, and the orbit is now known.
-- 2026-12-23: The five reported positions were measured again and agree with the report within 1.3 of its stated errors. The report to the MPC is unchanged.
+- 2026-12-23: The five reported positions were measured again and agree with the report within 1.3 of its stated errors. A file with both nights was sent to the MPC the same day.

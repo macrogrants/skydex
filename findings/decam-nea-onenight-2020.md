@@ -2,9 +2,9 @@
 id: decam-nea-onenight-2020
 name: DNEA one-night batch
 batch_count: 14
-short_description: "8 near-Earth asteroid candidates and 6 unidentified minor planets, each seen on one night in archival DECam DEEP images"
-subtitle: "8 NEA candidates (V 23.2-24.6, 0.6-1.75 deg/day) · 6 unidentified asteroids (V 22.3-23.0) · DECam 2020-2021 · one night each"
-claim: "An AI-run search of public CTIO DECam (W84) images from the DEEP survey found 14 moving objects that are in neither MPCORB nor the MPC Isolated Tracklet File (20 Dec 2026). Eight are near-Earth asteroid candidates seen only in shift-and-stack images of one night (UTC 2020-10-20 and 2020-10-22; mag 23.2-24.6, 0.59-1.75 deg/day, 26-81 sigma; 93-100% of bound one-night orbits have q < 1.3 au). Six are unidentified minor planets in single exposures (UTC 2020-10-16, 2020-10-20, 2021-09-05, 2021-09-09; mag 22.3-23.0). None has a second night, so no orbits can be fixed."
+short_description: "8 near-Earth asteroid candidates and 6 unidentified minor planets, each found in one night of archival DECam DEEP images"
+subtitle: "8 NEA candidates (VR 22.7-24.4, 0.6-1.75 deg/day) · 6 unidentified asteroids (V 22.3-23.0) · DECam 2020-2021 · each found in one night"
+claim: "An AI-run search of public CTIO DECam (W84) images from the DEEP survey found 14 moving objects that are in neither MPCORB nor the MPC Isolated Tracklet File (20 Dec 2026). Eight are near-Earth asteroid candidates found by shift-and-stack in images of one night (UTC 2020-10-20 and 2020-10-22; VR 22.7-24.4, 0.59-1.75 deg/day, 26-81 sigma, and seen again image by image in the calibrated single exposures; 94-100% (A1: 73%) of the closed orbits that fit the night have q < 1.3 au). Six are unidentified minor planets in single exposures (UTC 2020-10-16, 2020-10-20, 2021-09-05, 2021-09-09; mag 22.3-23.0). One of the eight, NEA-A2, has since been found on the next two nights as well and has its own page (decam-nea-a2). The others have one night each, so their orbits cannot be fixed."
 claim_type: new discovery (candidates)
 status: reported
 kind: near-earth-asteroid
@@ -27,8 +27,8 @@ images:
   figure_caption: "Top row and first panel of the second row: the eight NEA candidates, each in the stack of its whole night along its own motion (difference images, 4x4 binned, 1.05\"/px, about 19\" across). The faster ones trail within each 120 s exposure. Rest of the second row: the six unidentified minor planets, each in one 120 s VR exposure (0.27\"/px, 10.8\" across; red circle marks the reported position)."
 summary_rows:
   - label: NEA candidates
-    value: "8 · mag 23.2-24.6 · 0.59-1.75 deg/day"
-    dim: "26-81 sigma per night · 93-100% of bound one-night orbits are NEAs · real 65-90% (estimate)"
+    value: "8 · VR 22.7-24.4 · 0.59-1.75 deg/day"
+    dim: "26-81 sigma per night · 94-100% (A1: 73%) of the closed orbits that fit are NEAs · brighter at the right moment in 91-100% of single exposures (empty sky: about 50%) · real ~99%"
   - label: unidentified
     value: "6 · mag 22.3-23.0 · 0.09-0.25 deg/day"
     dim: "single 120 s exposures, 6-16 detections each · main-belt-like digest2 classes · real ~99%"
@@ -75,17 +75,18 @@ reported_to: "IAU Minor Planet Center, 2026-12-20: submissions 2026-12-20T15:07:
   - fixed sky points: at most 2.0 sigma;
   - detector-fixed points: at most 2.6 sigma.
 - **Unidentified minor planets.** Clean point sources in every reported exposure (stamps in the Zenodo package), linked within one night with residuals below 0.1".
+- **Image by image (added 2026-12-23).** In the calibrated single exposures (no difference images, no stacking), the place where a candidate should be is compared with the same place at other moments of the night. All eight are brighter at the right moment in 91-100% of the exposures. On 51 or more empty tracks of the same shape per candidate the share is typically 50%, at most 69%.
 
 | trkSub | name | night (UTC) | mag | rate (deg/day) | PA (deg) | S/N | NEA share of orbits | real (estimate) |
 |---|---|---|---|---|---|---|---|---|
-| DNEA001 | A1 | 2020-10-20 | 24.5 | 0.73 | 322 | 29 | 94% | 85% |
-| DNEA002 | A2 | 2020-10-20 | 23.2 | 1.42 | 303 | 81 | 97% | 65% |
-| DNEA004 | A4 | 2020-10-20 | 23.9 | 1.04 | 325 | 44 | 95% | 90% |
-| DNEA006 | A6 | 2020-10-20 | 23.7 | 1.16 | 306 | 47 | 96% | 90% |
-| DNEA007 | A7 | 2020-10-20 | 24.3 | 1.16 | 58 | 29 | 100% | 88% |
-| DNEA008 | A8 | 2020-10-22 | 24.0 | 0.59 | 325 | 46 | 93% | 90% |
-| DNEA009 | A9 | 2020-10-22 | 24.6 | 1.75 | 152 | 27 | 99% | 85% |
-| DNEA010 | A10 | 2020-10-22 | 23.8 | 1.75 | 14 | 52 | 100% | 90% |
+| DNEA001 | A1 | 2020-10-20 | 24.4 | 0.73 | 322 | 29 | 73% | 99% |
+| DNEA002 | A2 | 2020-10-20 | 22.7 | 1.42 | 303 | 81 | 100% | 99% |
+| DNEA004 | A4 | 2020-10-20 | 23.6 | 1.04 | 325 | 44 | 94% | 99% |
+| DNEA006 | A6 | 2020-10-20 | 23.2 | 1.16 | 306 | 47 | 100% | 99% |
+| DNEA007 | A7 | 2020-10-20 | 24.1 | 1.16 | 58 | 29 | 100% | 99% |
+| DNEA008 | A8 | 2020-10-22 | 23.8 | 0.59 | 325 | 46 | 100% | 99% |
+| DNEA009 | A9 | 2020-10-22 | 23.9 | 1.75 | 152 | 27 | 100% | 99% |
+| DNEA010 | A10 | 2020-10-22 | 23.1 | 1.75 | 14 | 52 | 100% | 99% |
 | DMBA003 | | 2020-10-16 | 23.0 | 0.14 | 263 | 35 | | 99% |
 | DMBA004 | | 2020-10-16 | 23.0 | 0.17 | 213 | 37 | | 99% |
 | DMBA005 | | 2020-10-16 | 23.0 | 0.14 | 256 | 37 | | 99% |
@@ -101,12 +102,25 @@ Reported positions:
 All times are mid-exposure UTC. The positions are in the two PSV files.
 
 ## Inferred
-"NEA share of orbits" is the fraction of bound orbits with perihelion below 1.3 au on a one-night grid of distance and radial velocity. A single night cannot fix the orbit. H ranges from 23 to 34 across those orbits, so the sizes are unknown (about 1 m to 150 m).
+"NEA share of orbits" is the fraction with perihelion below 1.3 au among 1,400 or more closed orbits per candidate, drawn at random from those that fit the five reported positions and the distance measured below. A single night cannot fix the orbit, but the Earth's rotation carries the telescope along and bends a near object's path, which gives its distance. Fitted on 2026-12-23 straight to the single exposures, with sizes for albedo 0.25 to 0.05:
+
+| name | single exposures | distance (AU, 2 sigma) | H (from VR) | size (m) |
+|---|---|---|---|---|
+| A1 | 88 of 89 | 0.24-1.07 | 21.8-25.8 | 18-254 |
+| A2 | 99 of 99 | 0.18-0.32 | 23.5-24.9 | 28-118 |
+| A4 | 87 of 88 | 0.21-0.57 | 22.9-25.4 | 22-158 |
+| A6 | 75 of 75 | 0.066-0.097 | 26.8-27.6 | 8-26 |
+| A7 | 96 of 97 | 0.12-0.21 | 25.9-27.2 | 10-39 |
+| A8 | 98 of 98 | 0.13-0.21 | 25.5-26.6 | 13-47 |
+| A9 | 79 of 87 | 0.051-0.069 | 28.2-28.8 | 5-14 |
+| A10 | 86 of 87 | 0.14-0.20 | 25.0-25.9 | 17-60 |
+
+Two ranges made in this way have since been tested. The orbit of A2 from three nights puts it at 0.253 AU on its first night. NEA-B1 (decam-nea-b1) had a range of 0.108-0.131 AU from its first night, and its orbit from two nights gives 0.114 AU.
 
 ## Confidence
 Real:
-- NEA candidates 85-90% each, except A2 at 65%. This is a judgment from the controls, a planted-fake test in side fields and the expected number of real objects.
-- A2 was lowered from 92% on 20 Dec 2026. It should fall inside DEEP side-field frames on the next two nights for 84-96% of its allowed orbits, at S/N 5 or more, and planted copies of it there were found 2 of 2 times. The real A2 is not there.
+- NEA candidates about 99% each. This is a judgment from the controls and from the count of single exposures, two methods that share no detection code.
+- A2 is no longer a one-night object. On 2026-12-23 it was found on the next two nights as well, in neighbouring fields of the same survey, and it has a page of its own (decam-nea-a2).
 - Unidentified minor planets about 99%.
 
 First to find: about 90%, a judgment. These objects are not in MPCORB or the ITF, but the DEEP team's private lists cannot be checked.
@@ -116,12 +130,18 @@ Four further tracklets were not reported:
 - three already in the ITF as W84 tracklets;
 - one extended source, probably an artefact.
 
-Magnitudes are diagnostic and not in the MPC reports.
+Magnitudes are not in the MPC reports.
 
 ## Open questions
-- **Second night.** No other DECam exposure from 8-31 Oct 2020 covers more than 3% of any NEA candidate's possible orbits on a chip, except faint side fields. Unless another survey imaged these objects, they cannot be recovered. A further check: the companion two-night object NEA-A3 falls on a chip for 68% of its orbits on the adjacent DEEP night.
+- **Second night.** A2 is settled (see its own page). For A6 a trace on UTC 2020-10-19 fits (8.5 sigma in three exposures), and there is one more at the place it predicts on 2020-10-22. But the fields are too shallow to judge (only 11 and 9 of 40 planted copies passed the same test on 2020-10-21 and 22), so neither is claimed. For A4 nothing stands out in a neighbouring field of UTC 2020-10-21, which does not exclude it. For A1 neighbouring fields of UTC 2020-10-19 and 2020-10-21 cover the possible places, but they are too shallow: none of 42 planted copies was found on the first of these nights, and in two of the six exposures of the second something bright spoils the place, so it could not be judged. For A7, A8 and A10 no other archived DECam exposure within ten nights covers more than 2% of their possible places. A9 falls on up to six exposures of 2020-10-21, at about 2 sigma each, too faint to search. A further check: the companion two-night object NEA-A3 falls on a chip for 68% of its orbits on the adjacent DEEP night.
 
 ## Reproduce
 The PSV files are the exact MPC reports. The images are public in the NOIRLab Astro Data Archive under program 2019A-0337. The stamps, checks (ranging, controls, frame screens, known-object checks) and code are in the Zenodo package (doi:10.5281/zenodo.25455523).
 
 ## Corrections
+- 2026-12-23: Real raised from 65-90% to about 99% for the eight NEA candidates, after a second method found each of them image by image in the calibrated single exposures.
+- 2026-12-23: A2 had been lowered to 65% because it was missing in neighbouring fields of the next two nights. That search had followed orbits at about 0.4 AU from Earth. With the distance measured again (0.18-0.32 AU) the object appears on both nights, and one orbit fits all three.
+- 2026-12-23: The magnitudes of the NEA candidates were measured again with a trail-shaped fit in the single exposures. They were 23.2-24.6 and are now 22.7-24.4. All eight came out brighter, by up to 0.7 mag, because the first values missed part of the light of trailed objects.
+- 2026-12-23: Distances and sizes of the NEA candidates were added. The page said that the sizes were unknown.
+- 2026-12-23: The share of near-Earth orbits was worked out again with the measured distances. It was 93-100% and is now 94-100% (A1: 73%).
+- 2026-12-23: The 40 reported positions of the NEA candidates were measured again and agree within their stated errors. For A2 a file with a second night was sent to the MPC the same day; the reports of the others are unchanged.

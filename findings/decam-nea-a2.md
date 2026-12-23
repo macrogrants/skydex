@@ -124,7 +124,7 @@ known_check:
     - "MPCORB orbit similarity (D_SH)"
     - "MPC Isolated Tracklet File (ITF) of 23 Dec 2026, all stations"
   result: "No known object lies within 60 arcsec of any position. The nearest is a distant object, 2021 RN238, 62 arcsec away on the evening of 21 October 2020: it moves at 2 arcsec/h against 213. All others are 89 arcsec or more away and move at 24 arcsec/h or less. The catalogued orbits most like it are those of 2022 UP1 and 2017 UA1 (D_SH 0.041 and 0.048). They are other objects: carried back with n-body to 20 October 2020 both are more than 40 deg away on the sky, and more than 35 deg when their orbits are changed within their uncertainty. No ITF tracklet matches in position and motion (0 of 58,175 tested within 60 days, 0 of 45,583 from February to May 2021, and 0 in the shifted copies)."
-reported_to: "IAU Minor Planet Center, 2026-12-20, submission 2026-12-20T15:07:39.389_0000CRDO (first night only, as a one-night NEO candidate)"
+reported_to: "IAU Minor Planet Center, 2026-12-20, submission 2026-12-20T15:07:39.389_0000CRDO (first night, as a one-night NEO candidate); a file with two nights followed on 2026-12-23 in ticket MPCHLP-7646"
 ---
 
 ## Evidence
@@ -148,7 +148,7 @@ Eight positions, measured on 2026-12-23 with a trail-shaped template: five on th
 | 2020-10-21T23:52:33.344Z | 353.0441069 | -3.7854518 | 0.48 | 0.36 | 1 |
 | 2020-10-22T04:20:33.024Z | 352.8203008 | -3.6340424 | 0.24 | 0.19 | 3 |
 
-The report sent to the MPC on 2026-12-20 (`astrometry_nea.psv` in the folder of the one-night page) holds the first five times of this table. Its positions agree with the new ones within 1.2 of their stated errors. The other two nights have not been reported yet.
+The report sent to the MPC on 2026-12-20 (`astrometry_nea.psv` in the folder of the one-night page) holds the first five times of this table. Its positions agree with the new ones within 1.2 of their stated errors. On 2026-12-23 the MPC was asked in helpdesk ticket MPCHLP-7646 to use `astrometry_two_nights_for_mpc_20261223.psv` in place of the first report: the same five times and three single-exposure positions of the second night. The third night has fewer than the three good positions that the MPC wants, so it is only mentioned there.
 
 ## Inferred
 - Orbit (heliocentric osculating, epoch 2020-10-20 TT): a = 1.4581 +- 0.0036 AU, e = 0.3639 +- 0.0016, i = 18.97 +- 0.10 deg; perihelion 0.927 AU, aphelion 1.989 AU, period about 1.76 years. Apollo type: an orbit larger than Earth's that crosses it. Earth MOID about 0.14 AU (55 lunar distances). Fitted with our own n-body code to positions of three nights (2.2-day arc).
@@ -165,7 +165,7 @@ Real: 99%, a judgment based on the count of single exposures on the first night,
 - **A fourth night.** There is none in the public DECam archive. Of all exposures between 1 August 2020 and 31 May 2021, only those of these three nights cover the object's place deep enough. One i-band exposure of 1 May 2021 would show it at about 3 sigma, which proves nothing.
 
 ## Open questions
-- Whether the MPC will designate an object with a 2.2-day arc. So far it has only the five positions of the first night.
+- Whether the MPC will designate an object with a 2.2-day arc. It has positions of two nights (see Measured).
 - **Later recovery.** By this orbit the object was at its brightest for a second time in late March and early April 2021 (V about 22.1, 0.23 AU from Earth). Images of other telescopes from those weeks could give a fourth night. The next chance is March 2028: about seven of ten allowed orbits come back within 0.35 AU then, at V 23.4 for the best one.
 
 ## Reproduce

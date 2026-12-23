@@ -115,7 +115,7 @@ known_check:
     - "MPCORB orbit similarity (D_SH)"
     - "MPC Isolated Tracklet File (ITF) of 23 Dec 2026, all stations"
   result: "No known object lies within 80 arcsec of any position. The nearest, 81-319 arcsec away, move at 3-31 arcsec/h in directions 45-80 deg off, while NEA-C1 moves at 342 and 287 arcsec/h. The six catalogued orbits most like it (D_SH 0.094-0.12) were 77-173 deg away on the sky. No ITF tracklet matches (0 of 95,735 tested, and 0 in 12 shifted copies)."
-reported_to: "IAU Minor Planet Center, 2026-12-22, submission 2026-12-22T06:18:54.799_0000CRTS (new NEO candidate)"
+reported_to: "IAU Minor Planet Center, 2026-12-22, submission 2026-12-22T06:18:54.799_0000CRTS (new NEO candidate); corrected positions followed on 2026-12-23 in ticket MPCHLP-7646"
 ---
 
 ## Evidence
@@ -143,7 +143,7 @@ Ten positions, five per night, measured again on 2026-12-23: the single exposure
 | 2021-10-07T02:57:00.511Z | 354.1549165 | -3.3652017 | 0.41 | 0.32 | 19 | 0.1 |
 | 2021-10-07T03:36:45.626Z | 354.1125753 | -3.3340250 | 0.47 | 0.36 | 14 | 0.5 |
 
-The report sent to the MPC on 2026-12-22 (`astrometry.psv`) has the same ten times. Its first three positions lie 3.1", 2.0" and 1.4" ahead of these along the motion, far more than their stated errors, because the window that measured them was shorter than the 11" trail. The other seven moved by 0.1" to 1.0". For orbit work use the ten positions above.
+The report sent to the MPC on 2026-12-22 (`astrometry.psv`) has the same ten times. Its first three positions lie 3.1", 2.0" and 1.4" ahead of these along the motion, far more than their stated errors, because the window that measured them was shorter than the 11" trail. The other seven moved by 0.1" to 1.0". For orbit work use the ten positions above. On 2026-12-23 the MPC was asked in helpdesk ticket MPCHLP-7646 to use them (`astrometry_20261223.psv`) in place of the first report.
 
 ## Inferred
 - Orbit (heliocentric osculating, epoch 2021-10-06.58 TT): a = 0.9319 +- 0.0008 AU, e = 0.476 +- 0.002, i = 11.21 +- 0.05 deg; perihelion 0.488 AU, aphelion 1.375 AU, period about 0.90 years. Aten type: an orbit a little smaller than Earth's that crosses it. Earth MOID about 0.031 AU (12 lunar distances). Fitted with our own n-body code straight to the single exposures of both nights (1.1-day arc).
