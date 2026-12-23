@@ -1,0 +1,32 @@
+"""White dwarf candidates with a short cycle: check of each period.
+  python check_cycles.py                every star: size of the wave and time of its peak, in Gaia and in ZTF separately (seconds)
+  python check_cycles.py J0202+1711     blind search of one star, 2 to 90 minutes: both surveys together, 8 shuffled copies, then each survey alone (about two minutes, needs finufft)
+Times are barycentric (TDB). Magnitudes are relative to the star's median in each band."""
+import sys,glob,numpy as np,pandas as pd
+P={'J0202+1711':227.315251,'J2034+2956':428.573971,'J2051+3041':647.409860,'J1352+3918':736.431756,'J2105+3057':922.928071,'J0217+7132':1029.031455,'J0118+4016':1703.117051,'J1059+2349':2072.310194,'J0018+4405':2120.796858,'J1959+5430':2684.588783,'J1750+0727':3360.451869}
+D=pd.concat([pd.read_csv(f) for f in sorted(glob.glob(sys.path[0]+'/epochs_*.csv'))]); T0=58600.
+def bands(d):
+    B={}
+    for b,g in d.groupby('band'):
+        y=g.mag.values; k=abs(y-np.median(y))<5*1.4826*np.median(abs(y-np.median(y))); B[b]=(g.mjd_tdb.values[k]-T0,y[k],1/(g.err.values[k]**2+.01**2))
+    return B
+def fit(t,y,w,f):
+    X=np.c_[np.ones(len(t)),np.cos(2*np.pi*f*t),np.sin(2*np.pi*f*t)]; W=np.sqrt(w)[:,None]; c=np.linalg.lstsq(X*W,y*W[:,0],rcond=None)[0]; r=y-X@c; s=(w*r*r).sum(); C=np.linalg.inv((X*W).T@(X*W))*s/(len(t)-3); A=np.hypot(c[1],c[2]); e=np.sqrt((C[1,1]+C[2,2])/2)
+    return A,e,(np.arctan2(-c[2],-c[1])/2/np.pi)%1,len(t)*np.log((w*(y-np.average(y,weights=w))**2).sum()/s)
+def peaks(B,f):
+    R={b:fit(*v,f) for b,v in B.items()}; z=sum(np.exp(2j*np.pi*R[b][2])*(R[b][0]/R[b][1])**2 for b in 'gr' if b in R); return R,(R['G'][2]-np.angle(z)/2/np.pi+.5)%1-.5,np.hypot(R['G'][1]/R['G'][0],1/np.sqrt(sum((R[b][0]/R[b][1])**2 for b in 'gr' if b in R)))/2/np.pi
+def search(B,seed=0):
+    import finufft; df=6e-5; F0=16.; NF=int(704/df); F=F0+df*np.arange(NF); rng=np.random.default_rng(seed)
+    nu=lambda t,c,m: finufft.nufft1d1((2*np.pi*m*((df*t)%1))%(2*np.pi),(c*np.exp(-2j*np.pi*((m*(F0+df*(NF//2))*t)%1))).astype(complex),NF,isign=-1,eps=1e-7)
+    Q={}
+    for b,(t,y,w) in B.items(): w=w/w.sum(); W1=nu(t,w,1); W2=nu(t,w,2); c,s=W1.real,-W1.imag; CC=.5*(1+W2.real)-c*c; SS=.5*(1-W2.real)-s*s; CS=-.5*W2.imag-c*s; Q[b]=(w,CC,SS,CS,np.maximum(CC*SS-CS**2,1e-9))
+    def gain(b,y): t=B[b][0]; w,CC,SS,CS,D=Q[b]; y=y-(w*y).sum(); y=y/np.sqrt((w*y*y).sum()); A=nu(t,w*y,1); a,q=A.real,-A.imag; return -len(t)*np.log(1-np.clip((SS*a*a+CC*q*q-2*CS*a*q)/D,0,.9999))
+    S=sum(gain(b,B[b][1]) for b in B); j=S.argmax(); day=np.zeros(NF,bool)
+    for s in (-3,-2,-1,1,2,3): day|=abs(F-F[j]-s*1.0027379)<.05
+    far=(abs(F-F[j])>.05)&~day; return 86400/F[j],S[j],S[day].max(),S[far].max(),max(sum(gain(b,rng.permutation(B[b][1])) for b in B).max() for _ in range(8)),[(86400/F[Q_.argmax()],Q_.max()) for Q_ in (gain('G',B['G'][1]),sum(gain(b,B[b][1]) for b in B if b!='G'))]  # alone= Gaia, ZTF
+if __name__=='__main__':
+    if len(sys.argv)>1:
+        r=search(bands(D[D.star==sys.argv[1]])); print('%s: best period %.4f s, strength %.0f; best copy a few cycles a day away %.0f; best elsewhere %.0f; highest in 8 shuffled copies %.0f'%((sys.argv[1],)+r[:5])); print('Gaia alone: %.4f s (strength %.0f); ZTF alone: %.4f s (strength %.0f)'%(r[5][0]+r[5][1])); sys.exit()
+    print('star         period_s   half size, 0.001 mag: Gaia        ZTF g        ZTF r     Gaia peak minus ZTF peak (cycles)')
+    for s,p in P.items():
+        R,d,e=peaks(bands(D[D.star==s]),86400/p); print(f'{s} {p:10.4f}'+' '*22+'   '.join(f'{1000*R[b][0]:5.1f} +- {1000*R[b][1]:3.1f}' for b in 'Ggr' if b in R)+f'      {d:+.3f} +- {e:.3f}')
