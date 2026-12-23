@@ -23,6 +23,7 @@ identifiers:
   - NEA-C1
   - DNEA012
   - "MPC submission 2026-12-22T06:18:54.799_0000CRTS"
+  - "Zenodo doi:10.5281/zenodo.25561346"
 images:
   crosshair: false
   cutouts:
@@ -97,6 +98,7 @@ reproduce:
       label: "One orbit fitted straight to the single exposures of both nights"
     - path: findings/code/decam-nea-c1/positions.py
       label: "Positions measured with a trail template"
+  repo: "https://doi.org/10.5281/zenodo.25561346"
   data_inputs: "DECam InstCal images from the NOIRLab Astro Data Archive, program 2019A-0337 (DEEP)"
 credit:
   observed_by: "CTIO 4-m Blanco DECam: DEEP program 2019A-0337 (PI D. Trilling)"
@@ -162,6 +164,6 @@ Real: 99%, a judgment based on the count of single exposures on both nights, the
 - When it can be seen again. The fitted orbit brings it back near Earth around 26-29 Sep 2030: the best orbit passes at 0.046 AU, and the 2 sigma range runs from 0.03 to more than 0.12 AU. It would be V 22.4 or fainter. A sighting then would fix the orbit.
 
 ## Reproduce
-`astrometry_20261223.psv` holds the best positions, `astrometry.psv` is the exact MPC report of 2026-12-22, `orbit.json` holds the fitted state vector and covariance, and `recheck_20261223.json` the checks on single exposures. The three scripts made those checks and positions. The images are public in the NOIRLab Astro Data Archive under program 2019A-0337.
+`astrometry_20261223.psv` holds the best positions, `astrometry.psv` is the exact MPC report of 2026-12-22, `orbit.json` holds the fitted state vector and covariance, and `recheck_20261223.json` the checks on single exposures. The three scripts made those checks and positions. The images are public in the NOIRLab Astro Data Archive under program 2019A-0337. Stacks, check tables and code are in the Zenodo package (doi:10.5281/zenodo.25561346).
 
 ## Corrections
