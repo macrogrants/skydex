@@ -1,0 +1,144 @@
+---
+id: cool-fast-cycles
+name: '16 cool white dwarfs whose light repeats every 6 to 83 minutes'
+short_description: 16 cool white dwarfs brighten and fade on a steady cycle of 6 to 83 minutes, probably as they spin
+claim: 'Candidate periods for 16 cool white dwarfs (7,400 to 10,000 K by catalogue estimates). Each varies by about 0.7 to 5 per cent either way with one steady period between 5.95 and 54.5 minutes; in one star (J1112+3943) alternate cycles differ, so its full cycle is 83.4 minutes. Gaia DR4 (2014-2020) and ZTF (2018-2025), searched separately over 2 to 90 minutes, give the same strongest period in all 16. We found no earlier report of a period for these stars. They are too cool for the known kinds of pulsation, with one or two borderline cases, so fast rotation of a spotted star is the likeliest reason.'
+claim_type: 'candidate: periods of catalogued stars (no prior report found as of 2026-12-22)'
+kind: periodic cool white dwarfs, probable fast rotators
+uat:
+- White dwarf stars
+- Stellar rotation
+- Magnetic variable stars
+moving: false
+discoverer: Haden Wasserbaech (@spartanhaden)
+discovered_date: '2026-12-22'
+batch_count: 16
+viewer: figure
+images:
+  cutout: null
+  fov_arcsec: 36
+  survey: auto
+  figure: findings/assets/cool-fast-cycles/figure.webp
+  figure_caption: 'Brightness folded on each period, two cycles shown, brighter upwards. Blue: Gaia. Orange: ZTF. Points are averages in eighths of a cycle, lines are one fitted wave. Both surveys use the same clock and the same period, so the match in timing is a test, not a choice.'
+coords:
+  ra_deg: 210.919828
+  dec_deg: 33.140667
+  epoch_mjd: null
+identifiers:
+- WDJ140340.75+330826.58
+- Gaia DR4 1481704760106729856
+- WDJ130534.09+471237.21
+- Gaia DR4 1554238511398834688
+- WDJ095154.66+054845.10
+- Gaia DR4 3850371557331991168
+- WDJ074914.29+703232.33
+- Gaia DR4 1098303505015560832
+- WDJ122205.26+302319.17
+- Gaia DR4 4014980817515382016
+- WDJ141904.67+110306.27
+- Gaia DR4 1225189552042779904
+- WDJ034110.53+190800.40
+- Gaia DR4 57021123989934464
+- WDJ063422.43-133030.80
+- Gaia DR4 2951667930026825216
+- WDJ102353.87+331940.15
+- Gaia DR4 749177746806827264
+- WDJ083443.94-040111.21
+- Gaia DR4 3071743052273962240
+- WDJ113341.37+240221.91
+- Gaia DR4 3993055975837259136
+- WDJ012500.61+181140.39
+- Gaia DR4 2593884960855727872
+- WDJ111214.30+394351.26
+- Gaia DR4 765337883380031744
+- WDJ031449.26+543927.24
+- Gaia DR4 447553390590937984
+- WDJ044515.83+015103.75
+- Gaia DR4 3232556557800474752
+- WDJ113136.70+242122.92
+- Gaia DR4 3993131253729057408
+summary_rows:
+- label: Shortest period
+  value: 357.1969 s (5.95 min), J1403+3308
+- label: Longest cycle
+  value: 83.4 min, J1112+3943
+- label: Same strongest period in Gaia alone and in ZTF alone
+  value: 16 of 16
+- label: Found again in a blind test
+  value: 16 of 16
+  dim: none of 20 decoy stars passed
+reproduce:
+  command: cd findings/code/cool-fast-cycles/ && uv run --with numpy,pandas python check_cycles.py
+  files:
+  - path: findings/code/cool-fast-cycles/check_cycles.py
+    label: Size and timing of each wave in Gaia and ZTF (seconds); full search of one star, also with each survey alone (two minutes)
+  - path: findings/code/cool-fast-cycles/epochs_1.csv
+    label: Measurements of the first eight stars, barycentric times
+  - path: findings/code/cool-fast-cycles/epochs_2.csv
+    label: Measurements of the other eight
+credit:
+  observed_by: ESA Gaia (DPAC); ZTF; DESI; SDSS
+  measured_by: Haden Wasserbaech, working with Claude AI agents
+  found_by: 'Haden Wasserbaech, working with Claude AI agents. All 16 are catalogued as white dwarf candidates by Gentile Fusillo et al. (2021), the source of the temperatures and masses.'
+data:
+  survey: Gaia DR4; ZTF; DESI; SDSS
+  release: Gaia DR4 epoch photometry; ZTF public light curves (through the SNAD viewer); public DESI and SDSS spectra (through SPARCL)
+  usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; read through the SNAD mirror (Malanchev et al. 2023). DESI DR1. SDSS.'
+known_check:
+  date: '2026-12-22'
+  sources:
+  - Texts and tables of about 70 papers on magnetic, spinning and short-period white dwarfs, scanned by short name; among them Manser et al. 2023, Oliveira da Rosa et al. 2024, Hernandez et al. 2024, Moss et al. 2025, Lin et al. 2026, Swan et al. 2026, Burdge & Householder 2026
+  - ADS full text by name; period tables on Zenodo (Flanagan, Sharma, van Roestel) and Gaia DR3 and DR4 variability tables, by Gaia number or position
+  - AAVSO VSX, Skydex (entries and data files), and GitHub code search by Gaia number
+  result: 'No period found for these 16. Eight more stars of the same kind came out of the search but have public periods and are not claimed: see the text. SIMBAD answered for only a few stars on the day, so its reference lists are mostly unchecked.'
+reported_to: not yet
+---
+
+## Plain-language summary
+White dwarfs are burnt-out stellar cores. Most turn once in hours or days. These 16 brighten and fade every 6 to 83 minutes, like clockwork, for over ten years. They are too cool to pulsate the way hotter white dwarfs do, so the likeliest reason is fast spin with one side darker than the other. That can happen when two white dwarfs merge, or when a star swallows a close companion.
+
+## Methods
+We searched the Gaia DR4 brightness measurements of 359,000 white dwarf candidates for periods of 2 to 72 minutes. The best peaks were tested in ZTF. For this list we took the clear cases with a catalogue temperature below about 10,000 K.
+
+A fast wave can be fitted to a few dozen random points, so three tests guard against that:
+- **Each survey alone.** Gaia and ZTF were each searched from 2 to 90 minutes, about 12 million trial periods. In all 16 stars both give the same strongest period.
+- **Timing.** At that period, Gaia and ZTF put the peak at the same moment, within 0.07 of a cycle in 14 stars. In J0749+7032 and J0445+0151 it differs by 0.10 ± 0.03 and 0.12 ± 0.03; the surveys use different colours, which may be the reason.
+- **Blind test.** A second analysis with its own code got the light curves of these stars and of 20 decoys, unlabelled, with rules written beforehand. It found all 16 at the same period and passed none of the decoys.
+
+## Results
+- "Strength" says how much better a wave fits than a constant star (twice the gain in log-likelihood, all bands together). "Shuffled" is the highest strength in eight searches of the same measurements in random order, so it shows what noise alone reaches.
+- "Size" is from the middle to the top of the wave, in thousandths of a magnitude (about 0.1 per cent each), in Gaia G, ZTF green and ZTF red.
+- The error of a period includes half of the difference between Gaia alone and ZTF alone.
+
+| Star | RA, Dec (deg) | G | Period (s) | Size in G, g, r | Strength: here, next best, shuffled | Temperature (K) | Mass | Spectrum |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| J1403+3308 | 210.91983, +33.14067 | 19.6 | 357.19686 ± 0.00010 | 24 ± 3, 34 ± 6, 21 ± 5 | 115, 50, 55 | 8,800 ± 900 | 0.87 ± 0.17 | no lines |
+| J1305+4712 | 196.39218, +47.21035 | 19.2 | 396.52731 ± 0.00004 | 28 ± 2, 33 ± 5, 19 ± 4 | 171, 59, 60 | 8,200 ± 600 | 0.76 ± 0.13 | no lines |
+| J0951+0548 | 147.97740, +5.81248 | 19.1 | 398.04871 ± 0.00003 | 32 ± 3, 27 ± 5, 26 ± 3 | 171, 90, 49 | 7,400 ± 500 | 0.65 ± 0.13 | no lines |
+| J0749+7032 | 117.31018, +70.54217 | 19.1 | 463.9533 ± 0.0001 | 16 ± 2, 28 ± 5, 20 ± 4 | 102, 49, 50 | 7,700 ± 500 | 0.80 ± 0.12 | no lines |
+| J1222+3023 | 185.52176, +30.38851 | 19.0 | 581.98380 ± 0.00007 | 48 ± 3, 58 ± 4, 37 ± 5 | 345, 150, 50 | 8,400 ± 600 | 0.80 ± 0.14 | hydrogen, noisy |
+| J1419+1103 | 214.76940, +11.05172 | 17.6 | 1066.9962 ± 0.0003 | 13 ± 1, 14 ± 1, 10 ± 1 | 198, 105, 49 | 8,600 ± 200 | 0.79 ± 0.04 | no lines |
+| J0341+1908 | 55.29395, +19.13329 | 15.9 | 1402.6574 ± 0.0003 | 8 ± 1, 9 ± 1, 7 ± 1 | 287, 144, 53 | 9,300 ± 100 | 0.39 ± 0.01 | none found |
+| J0634-1330 | 98.59331, -13.50861 | 18.9 | 1427.2525 ± 0.0005 | 22 ± 2, 21 ± 5, 18 ± 4 | 122, 47, 50 | 8,800 ± 500 | 0.76 ± 0.11 | none found |
+| J1023+3319 | 155.97419, +33.32755 | 17.8 | 1567.4165 ± 0.0004 | 29 ± 2, 36 ± 5, 17 ± 4 | 185, 59, 52 | 8,600 ± 300 | 0.80 ± 0.06 | no lines |
+| J0834-0401 | 128.68284, -4.01976 | 18.9 | 1772.0848 ± 0.0007 | 28 ± 2, 33 ± 6, 24 ± 4 | 143, 71, 54 | 9,100 ± 1,000 | 0.91 ± 0.16 | hydrogen |
+| J1133+2402 | 173.42203, +24.03933 | 19.2 | 2190.593 ± 0.001 | 30 ± 3, 28 ± 4, 13 ± 5 | 102, 50, 51 | 7,400 ± 700 | 0.50 ± 0.17 | none found |
+| J0125+1811 | 21.25235, +18.19465 | 17.2 | 2240.594 ± 0.007 | 14 ± 1, 19 ± 3, 10 ± 3 | 170, 60, 45 | 8,700 ± 200 | 0.83 ± 0.04 | none found |
+| J1112+3943 | 168.05954, +39.73079 | 18.7 | 2500.934 ± 0.002 | 23 ± 2, 34 ± 5, 17 ± 4 | 125, 83, 49 | 8,700 ± 500 | 0.79 ± 0.10 | no lines |
+| J0314+5439 | 48.70527, +54.65773 | 17.9 | 2663.645 ± 0.002 | 10 ± 1, 7 ± 2, 10 ± 1 | 137, 64, 45 | 9,300 ± 300 | 0.88 ± 0.05 | none found |
+| J0445+0151 | 71.31619, +1.85099 | 19.1 | 3111.931 ± 0.004 | 28 ± 3, 37 ± 6, 31 ± 5 | 124, 63, 48 | 7,800 ± 500 | 0.78 ± 0.12 | none found |
+| J1131+2421 | 172.90291, +24.35623 | 18.0 | 3270.265 ± 0.002 | 17 ± 2, 16 ± 2, 13 ± 2 | 186, 92, 47 | 10,000 ± 500 | 0.82 ± 0.08 | hydrogen, field of 78 ± 15 MG (Amorim et al. 2023) |
+
+- **J1112+3943:** alternate cycles differ, so the full cycle is 5,001.87 s (83.4 minutes). J0749+7032 and J0125+1811 show weaker signs of the same.
+- **Spectra:** seven stars have public spectra without any lines we can see, two show narrow hydrogen lines without clear splitting. J1131+2421 is a known magnetic white dwarf.
+
+**Not claimed.** Eight more cool stars came out of the same search, but periods for them are public: J1616+5410, J0752+4724 and J1446+2826 (Manser et al. 2023), J2223+2319 and J1852+1833 (Moss et al. 2025; the second at its true period in Burdge & Householder 2026), and J1620+1256, J0002+0935 and J1003+3543 (Lin et al. 2026).
+
+## Discussion
+We know of about ten published white dwarfs this cool that repeat within 30 minutes. Most are magnetic, and magnetic spots are the usual explanation. Only one of our 16 has a measured field.
+
+Limits:
+- Light curves alone do not prove rotation. If two opposite sides look alike, the true rotation is twice as long.
+- J1131+2421 (10,000 ± 500 K) and J0341+1908 lie nearest to the pulsating white dwarfs. J0341+1908 also has a low catalogue mass, 0.39, which may mean that it is a close pair; Gaia lists a 5.8-day orbit for it.
+- Temperatures and masses are estimates from colours and distance. They assume hydrogen atmospheres and single stars.
+- Spectra taken through one cycle would show whether these stars are magnetic.
