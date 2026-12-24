@@ -13,7 +13,7 @@ uat:
 - Irregular satellites
 - Orbit determination
 - Astrometry
-discoverer: Maia K (@thunkii), Sam Deen, K Ly, Aditya Singh (@adonis-singh)
+discoverer: Sam Deen, Maia K (@thunkii), K Ly (@klyastra), Aditya Singh (@adonis-singh)
 discovered_date: '2026-12-15'
 viewer: data-plot
 images:
@@ -364,7 +364,7 @@ reproduce:
 credit:
   observed_by: Scott Sheppard, Brett J. Gladman, and archival observers at Subaru (T09, 568, 269), CFHT/MegaCam (T14), CTIO Blanco/DECam (W84, 807), and Magellan (304).
   measured_by: Sam Deen, K Ly, Maia K, Aditya Singh, and original MPC ITF contributors; all AI-assisted detections manually vetted by Sam Deen.
-  found_by: Sam Deen, K Ly, Maia K (@thunkii), and Aditya Singh (@adonis-singh). Independent JMRD258 recovery previously posted by Aditya Singh (skydex.org/jmrd258).
+  found_by: Sam Deen, K Ly (@klyastra), Maia K (@thunkii), and Aditya Singh (@adonis-singh). Independent JMRD258 recovery previously posted by Aditya Singh (skydex.org/jmrd258).
 data:
   survey: Subaru (T09/568/269), CFHT MegaCam (T14), CTIO Blanco DECam (W84/807), and MPC Isolated Tracklet File
   release: Public archival imagery (2001–2026) and MPC ITF astrometry through February 2026.
