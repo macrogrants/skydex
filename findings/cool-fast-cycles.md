@@ -68,7 +68,7 @@ summary_rows:
   value: 16 of 16
   dim: none of 20 decoy stars passed
 reproduce:
-  command: cd findings/code/cool-fast-cycles/ && uv run --with numpy,pandas python check_cycles.py
+  command: cd findings/code/cool-fast-cycles/ && uv run --with numpy,pandas python check_cycles.py && uv run --with numpy python check_spin.py
   files:
   - path: findings/code/cool-fast-cycles/check_cycles.py
     label: Size and timing of each wave in Gaia and ZTF (seconds); full search of one star, also with each survey alone (two minutes)
@@ -76,14 +76,20 @@ reproduce:
     label: Measurements of the first eight stars, barycentric times
   - path: findings/code/cool-fast-cycles/epochs_2.csv
     label: Measurements of the other eight
+  - path: findings/code/cool-fast-cycles/check_spin.py
+    label: 'J1131+2421: search for the period in the spectra alone, with shifted nights and a control star (under a minute)'
+  - path: findings/code/cool-fast-cycles/spectra_J1131+2421.csv
+    label: '15 SDSS exposures of J1131+2421, 20 Å bins with errors, vacuum wavelengths, barycentric times'
+  - path: findings/code/cool-fast-cycles/spectra_J1133+2402.csv
+    label: 'The same 15 exposures for the control star J1133+2402'
 credit:
-  observed_by: ESA Gaia (DPAC); ZTF; DESI; SDSS
+  observed_by: ESA Gaia (DPAC); ZTF; DESI; SDSS; LAMOST
   measured_by: Haden Wasserbaech, working with Claude AI agents
   found_by: 'Haden Wasserbaech, working with Claude AI agents. All 16 are catalogued as white dwarf candidates by Gentile Fusillo et al. (2021), the source of the temperatures and masses.'
 data:
-  survey: Gaia DR4; ZTF; DESI; SDSS
-  release: Gaia DR4 epoch photometry; ZTF public light curves (through the SNAD viewer); public DESI and SDSS spectra (through SPARCL)
-  usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; read through the SNAD mirror (Malanchev et al. 2023). DESI DR1. SDSS.'
+  survey: Gaia DR4; ZTF; DESI; SDSS; LAMOST
+  release: Gaia DR4 epoch photometry; ZTF public light curves (through the SNAD viewer); public DESI and SDSS DR17 spectra (through SPARCL); SDSS DR20 spectra; one LAMOST spectrum (number 470108248)
+  usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; read through the SNAD mirror (Malanchev et al. 2023). DESI DR1. SDSS and SDSS-V (www.sdss.org). LAMOST: Guoshoujing Telescope (the Large Sky Area Multi-Object Fiber Spectroscopic Telescope, LAMOST) is a National Major Scientific Project built by the Chinese Academy of Sciences, funded by the National Development and Reform Commission, and operated by the National Astronomical Observatories, Chinese Academy of Sciences.'
 known_check:
   date: '2026-12-22'
   sources:
@@ -122,15 +128,16 @@ A fast wave can be fitted to a few dozen random points, so three tests guard aga
 | J0634-1330 | 98.59331, -13.50861 | 18.9 | 1427.2525 ± 0.0005 | 22 ± 2, 21 ± 5, 18 ± 4 | 122, 47, 50 | 8,800 ± 500 | 0.76 ± 0.11 | none found |
 | J1023+3319 | 155.97419, +33.32755 | 17.8 | 1567.4165 ± 0.0004 | 29 ± 2, 36 ± 5, 17 ± 4 | 185, 59, 52 | 8,600 ± 300 | 0.80 ± 0.06 | no lines |
 | J0834-0401 | 128.68284, -4.01976 | 18.9 | 1772.0848 ± 0.0007 | 28 ± 2, 33 ± 6, 24 ± 4 | 143, 71, 54 | 9,100 ± 1,000 | 0.91 ± 0.16 | hydrogen |
-| J1133+2402 | 173.42203, +24.03933 | 19.2 | 2190.593 ± 0.001 | 30 ± 3, 28 ± 4, 13 ± 5 | 102, 50, 51 | 7,400 ± 700 | 0.50 ± 0.17 | none found |
-| J0125+1811 | 21.25235, +18.19465 | 17.2 | 2240.594 ± 0.007 | 14 ± 1, 19 ± 3, 10 ± 3 | 170, 60, 45 | 8,700 ± 200 | 0.83 ± 0.04 | none found |
+| J1133+2402 | 173.42203, +24.03933 | 19.2 | 2190.593 ± 0.001 | 30 ± 3, 28 ± 4, 13 ± 5 | 102, 50, 51 | 7,400 ± 700 | 0.50 ± 0.17 | hydrogen |
+| J0125+1811 | 21.25235, +18.19465 | 17.2 | 2240.594 ± 0.007 | 14 ± 1, 19 ± 3, 10 ± 3 | 170, 60, 45 | 8,700 ± 200 | 0.83 ± 0.04 | hydrogen |
 | J1112+3943 | 168.05954, +39.73079 | 18.7 | 2500.934 ± 0.002 | 23 ± 2, 34 ± 5, 17 ± 4 | 125, 83, 49 | 8,700 ± 500 | 0.79 ± 0.10 | no lines |
 | J0314+5439 | 48.70527, +54.65773 | 17.9 | 2663.645 ± 0.002 | 10 ± 1, 7 ± 2, 10 ± 1 | 137, 64, 45 | 9,300 ± 300 | 0.88 ± 0.05 | none found |
-| J0445+0151 | 71.31619, +1.85099 | 19.1 | 3111.931 ± 0.004 | 28 ± 3, 37 ± 6, 31 ± 5 | 124, 63, 48 | 7,800 ± 500 | 0.78 ± 0.12 | none found |
+| J0445+0151 | 71.31619, +1.85099 | 19.1 | 3111.931 ± 0.004 | 28 ± 3, 37 ± 6, 31 ± 5 | 124, 63, 48 | 7,800 ± 500 | 0.78 ± 0.12 | hydrogen |
 | J1131+2421 | 172.90291, +24.35623 | 18.0 | 3270.265 ± 0.002 | 17 ± 2, 16 ± 2, 13 ± 2 | 186, 92, 47 | 10,000 ± 500 | 0.82 ± 0.08 | hydrogen, field of 78 ± 15 MG (Amorim et al. 2023) |
 
 - **J1112+3943:** alternate cycles differ, so the full cycle is 5,001.87 s (83.4 minutes). J0749+7032 and J0125+1811 show weaker signs of the same.
-- **Spectra:** seven stars have public spectra without any lines we can see, two show narrow hydrogen lines without clear splitting. J1131+2421 is a known magnetic white dwarf.
+- **Spectra:** seven stars show no lines and five show hydrogen lines without clear splitting. J1131+2421 is a known magnetic white dwarf. For three stars we found no spectrum in SDSS, DESI or LAMOST. Kilic et al. (2026, arXiv:2606.25377) had already published types for seven of the 16. From Gaia's own low-resolution spectra, Vincent et al. (2024, arXiv:2308.05572) had given hydrogen types to J0125+1811, J0445+0151 and the three stars for which we found no other spectrum. SDSS spectra give about 9,200 K for J1133+2402, hotter than the catalogue value.
+- **J1131+2421 rotates:** in 15 public SDSS exposures from five nights in 2021 (DR20, field 15294) its magnetic lines change in step with the 54.5-minute light cycle. The best period in the spectra alone is 3,270.3 s, the period of the light (`check_spin.py`). A one-day alias at 3,150.7 s fits worse, but only by a little if one of the nights is left out. J1133+2402, taken in the same exposures, shows nothing at that period. If two opposite sides look alike, a full turn is two cycles.
 
 **Not claimed.** Eight more cool stars came out of the same search, but periods for them are public: J1616+5410, J0752+4724 and J1446+2826 (Manser et al. 2023), J2223+2319 and J1852+1833 (Moss et al. 2025; the second at its true period in Burdge & Householder 2026), and J1620+1256, J0002+0935 and J1003+3543 (Lin et al. 2026).
 
@@ -138,7 +145,10 @@ A fast wave can be fitted to a few dozen random points, so three tests guard aga
 We know of about ten published white dwarfs this cool that repeat within 30 minutes. Most are magnetic, and magnetic spots are the usual explanation. Only one of our 16 has a measured field.
 
 Limits:
-- Light curves alone do not prove rotation. If two opposite sides look alike, the true rotation is twice as long.
-- J1131+2421 (10,000 ± 500 K) and J0341+1908 lie nearest to the pulsating white dwarfs. J0341+1908 also has a low catalogue mass, 0.39, which may mean that it is a close pair; Gaia lists a 5.8-day orbit for it.
+- Light curves alone do not prove rotation; of these 16, only J1131+2421 has spectra that show it. If two opposite sides look alike, the true rotation is twice as long.
+- By temperature, J1131+2421 (10,000 ± 500 K) lies nearest to the pulsating white dwarfs, but its spectra show rotation (see above). J0341+1908 is the next nearest. J0341+1908 also has a low catalogue mass, 0.39, which may mean that it is a close pair; Gaia lists a 5.8-day orbit for it.
 - Temperatures and masses are estimates from colours and distance. They assume hydrogen atmospheres and single stars.
-- Spectra taken through one cycle would show whether these stars are magnetic.
+- Spectra taken through one cycle would show whether the others are magnetic.
+
+## Corrections
+- 2026-12-23: The entry gave "none found" for the spectra of J1133+2402, J0445+0151 and J0125+1811. Public spectra exist: SDSS DR20 for the first two and LAMOST for the third, all with hydrogen lines. Added the test on SDSS exposures that shows the rotation of J1131+2421.
