@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Standalone pure-stdlib verifier for Roman Program 1018 LMC variable stars bundle.
 
-Verifies all 4 targets in results.json and live SIMBAD clearances in owed_checks.json:
+Verifies all 4 targets in results.json and the SIMBAD cone results in owed_checks.json:
   1. WFI13-083136 (unconfirmed 52.20 min delta Scuti / SX Phe candidate)
   2. WFI08-060166 (unconfirmed 62.75 min delta Scuti candidate)
   3. WFI05-017523 (eclipsing-binary period-ladder refinement, P = 19.760 d / N)
@@ -89,7 +89,50 @@ def check_close(label, got, exp, tol):
         raise AssertionError(f"{label}: got {got:.6f}, expected {exp:.6f} (tol {tol})")
 
 
-def verify_pulsator(data, expected_id, expected_n_main, expected_n_nov17, p1006_tol_frac):
+SIMBAD_CONE_ARCSEC = 10.0
+SIMBAD_NO_MATCH_WITHIN_ARCSEC = 8.2
+
+
+def simbad_cone_results(owed, expected_targets):
+    """Return a per-target SIMBAD note and every in-cone separation, read from owed_checks.json.
+
+    The cones are not empty: unrelated catalogued stars can lie inside 10 arcsec. The statement
+    checked here is that no SIMBAD object lies within 8.2 arcsec of any target.
+    """
+    done = {
+        c["target_id"]: c
+        for c in owed["owed_checks_done"]
+        if c["check"].startswith("SIMBAD") and c["status"] == "DONE"
+    }
+    missing = set(expected_targets) - set(done)
+    assert not missing, f"Missing SIMBAD cone result: {missing}"
+    notes = {}
+    seps = []
+    for target in expected_targets:
+        rec = done[target]
+        assert rec["search_radius_arcsec"] == SIMBAD_CONE_ARCSEC, f"{target}: unexpected SIMBAD cone radius"
+        assert rec["matches_within_2_arcsec"] == 0, f"{target}: SIMBAD object within 2 arcsec"
+        assert rec["matches_within_10_arcsec"] == len(rec["matches"]), f"{target}: SIMBAD match count mismatch"
+        target_seps = sorted(m["sep_arcsec"] for m in rec["matches"])
+        for match in rec["matches"]:
+            assert 0.0 <= match["sep_arcsec"] <= SIMBAD_CONE_ARCSEC, f"{target}: SIMBAD match outside the cone"
+            assert match["otype"] == "LP*" and match["main_id"].startswith("OGLE LMC-LPV-"), (
+                f"{target}: SIMBAD match {match['main_id']} is not an OGLE long-period variable"
+            )
+        seps.extend(target_seps)
+        if target_seps:
+            floor_tenth = math.floor(target_seps[0] * 10.0) / 10.0
+            notes[target] = f"SIMBAD: none within {floor_tenth:.1f} arcsec ({len(target_seps)} OGLE LPV in cone)"
+        else:
+            notes[target] = f"SIMBAD: none within {SIMBAD_CONE_ARCSEC:.0f} arcsec"
+    seps.sort()
+    assert all(s >= SIMBAD_NO_MATCH_WITHIN_ARCSEC for s in seps), (
+        f"A SIMBAD object lies within {SIMBAD_NO_MATCH_WITHIN_ARCSEC} arcsec of a target"
+    )
+    return notes, seps
+
+
+def verify_pulsator(data, expected_id, expected_n_main, expected_n_nov17, p1006_tol_frac, simbad_note):
     assert data["target_id"] == expected_id
     mlc = data["main_light_curve"]
     t_m = mlc["hours"]
@@ -150,11 +193,11 @@ def verify_pulsator(data, expected_id, expected_n_main, expected_n_nov17, p1006_
         f"PASS {expected_id} | Main: P={msum['best_period_min']:.2f} min, "
         f"A={fit_m['semi_amplitude']:.4f}+/-{fit_m['semi_amplitude_err']:.4f} (S/N {fit_m['snr']:.1f}, N={len(t_m)}) | "
         f"Nov17: P={esum['best_period_min']:.2f} min, A={fit_e['semi_amplitude']:.4f} (N={len(t_e)}) | "
-        f"Prog1006: P={p1006:.2f} min | SIMBAD=CLEAR"
+        f"Prog1006: P={p1006:.2f} min | {simbad_note}"
     )
 
 
-def verify_wfi05_017523(data):
+def verify_wfi05_017523(data, simbad_note):
     assert data["target_id"] == "WFI05-017523"
     assert data["prior_claim"]["doi"] == "10.5281/zenodo.25406915"
     assert data["prior_claim"]["author"] == "Prashanth BN"
@@ -196,11 +239,11 @@ def verify_wfi05_017523(data):
 
     print(
         f"PASS WFI05-017523 | L4 depth={depth_frac*100:.2f}%+/-{depth_err*100:.2f}% (S/N {snr:.1f}, N={len(t)}) | "
-        f"Baseline={baseline:.4f} d ({len(ladder['N_allowed'])} allowed N) | Prior: {data['prior_claim']['doi']} | SIMBAD=CLEAR"
+        f"Baseline={baseline:.4f} d ({len(ladder['N_allowed'])} allowed N) | Prior: {data['prior_claim']['doi']} | {simbad_note}"
     )
 
 
-def verify_wfi08_039894(data):
+def verify_wfi08_039894(data, simbad_note):
     assert data["target_id"] == "WFI08-039894"
     assert data["prior_claim"]["doi"] == "10.5281/zenodo.25322565"
     assert data["prior_claim"]["author"] == "Prashanth BN"
@@ -261,7 +304,7 @@ def verify_wfi08_039894(data):
     print(
         f"PASS WFI08-039894 | True P={orb['true_orbital_period_h']:.2f} h ({orb['true_orbital_period_d']:.4f} d) vs published 8.73 h | "
         f"L4 odd-even diff={diff_frac*100:.2f}%+/-{diff_err*100:.2f}% ({diff_sigma:.1f} sigma; L2: 22 sigma) | "
-        f"Prior: {data['prior_claim']['doi']} | SIMBAD=CLEAR"
+        f"Prior: {data['prior_claim']['doi']} | {simbad_note}"
     )
 
 
@@ -277,20 +320,24 @@ def main():
     assert owed["owed_checks"] == []
 
     expected_targets = ["WFI13-083136", "WFI08-060166", "WFI05-017523", "WFI08-039894"]
-    simbad_done_ids = {
-        c["target_id"]
-        for c in owed["owed_checks_done"]
-        if c["check"].startswith("SIMBAD") and c["status"] == "DONE"
-    }
-    assert set(expected_targets).issubset(simbad_done_ids), f"Missing SIMBAD clearance: {set(expected_targets) - simbad_done_ids}"
+    simbad_notes, simbad_seps = simbad_cone_results(owed, expected_targets)
 
     targets = bundle["targets"]
-    verify_pulsator(targets["WFI13-083136"], "WFI13-083136", 638, 214, 0.01)
-    verify_pulsator(targets["WFI08-060166"], "WFI08-060166", 646, 171, 0.03)
-    verify_wfi05_017523(targets["WFI05-017523"])
-    verify_wfi08_039894(targets["WFI08-039894"])
+    verify_pulsator(targets["WFI13-083136"], "WFI13-083136", 638, 214, 0.01, simbad_notes["WFI13-083136"])
+    verify_pulsator(targets["WFI08-060166"], "WFI08-060166", 646, 171, 0.03, simbad_notes["WFI08-060166"])
+    verify_wfi05_017523(targets["WFI05-017523"], simbad_notes["WFI05-017523"])
+    verify_wfi08_039894(targets["WFI08-039894"], simbad_notes["WFI08-039894"])
 
-    print("ALL 4 TARGETS VERIFIED | ZERO DRIFT | SIMBAD CLEAR (IDIA TAP 10 arcsec cone)")
+    in_cone = "no SIMBAD object inside the cones"
+    if simbad_seps:
+        in_cone = (
+            f"{len(simbad_seps)} unrelated OGLE long-period variables at "
+            f"{simbad_seps[0]:.2f} to {simbad_seps[-1]:.2f} arcsec"
+        )
+    print(
+        f"ALL 4 TARGETS VERIFIED | ZERO DRIFT | no SIMBAD match within {SIMBAD_NO_MATCH_WITHIN_ARCSEC} arcsec "
+        f"(IDIA TAP {SIMBAD_CONE_ARCSEC:.0f} arcsec cone; {in_cone})"
+    )
     return 0
 
 

@@ -619,7 +619,7 @@ reproduce:
 credit:
   observed_by: ESA Gaia DR3 and DR4, 2MASS
   measured_by: Rohan Bhatt
-  found_by: 'Ricardo Pinho (@rpinho), Skydex findings/gaia-dr4-exotic-multiples.md (CAND_5EX_059, PR #184); ESA Gaia DR4 nss_two_body_orbit and nss_multiple_orbits'
+  found_by: 'Ricardo Pinho (@rpinho), Skydex findings/gaia-dr4-exotic-multiples.md (CAND_5EX_059, PR #184); ESA Gaia DR4 nss_two_body_orbit and nss_multiple_orbits; Kervella et al. 2022 (wide pair listed as a bound candidate, table A2)'
 data:
   survey: Gaia DR4 epoch astrometry and velocities, Gaia DR3 and DR4 non-single-star tables, 2MASS
   release: DR4
@@ -639,10 +639,13 @@ known_check:
   - Hipparcos
   - Geneva-Copenhagen survey
   - Gaia-Hipparcos proper-motion anomaly (Kervella et al. 2022; Brandt EDR3)
+  - Kervella et al. 2022 table A2 (common proper motion companions)
+  - El-Badry et al. 2021 (checked 2026-12-23)
+  - Tokovinin MSC June 2026 edition and Tokovinin 2023 SOAR survey (checked 2026-12-23)
   - Zenodo
   - arXiv
   - Skydex
-  result: 'Already listed on Skydex: findings/gaia-dr4-exotic-multiples.md, CAND_5EX_059 (Ricardo Pinho, PR #184, merged 2026-12-10), lists HD 439 as 4 robust / 5 upper stars. HD 439 was a known accelerating star (proper-motion anomaly S/N 53) with no published orbit before Gaia DR4. SIMBAD gives it no multiplicity type; no entry in WDS, the 2018 MSC, SB9 or Hipparcos multiplicity flags; no Zenodo or arXiv hit. Not checked: the El-Badry et al. 2021 table and Tokovinin''s live MSC (CDS was unreachable). The velocity test disfavours the proposed short orbit under the stated assumptions.'
+  result: 'Already listed on Skydex: findings/gaia-dr4-exotic-multiples.md, CAND_5EX_059 (Ricardo Pinho, PR #184, merged 2026-12-10), lists HD 439 as 4 robust / 5 upper stars. HD 439 was a known accelerating star (proper-motion anomaly S/N 53) with no published orbit before Gaia DR4. SIMBAD gives it no multiplicity type; no entry in WDS, the 2018 MSC, SB9 or Hipparcos multiplicity flags; no Zenodo or arXiv hit. Kervella et al. 2022 (table A2) had already listed star B as a candidate bound common-proper-motion companion of HD 439 at 7.25 arcsec. Checked on 2026-12-23: no El-Badry et al. 2021 pair, no entry within 20 arcsec in the June 2026 edition of Tokovinin''s MSC, and no match in his 2023 SOAR survey. The velocity test disfavours the proposed short orbit under the stated assumptions.'
 reported_to: not yet
 ---
 ## Credit and prior listing
@@ -650,6 +653,8 @@ reported_to: not yet
 [Skydex PR #184](https://github.com/macrogrants/skydex/pull/184) listed HD 439 and its neighbour as `CAND_5EX_059`, with **four robust components and a possible fifth**. It left the 4.58-day signal on B open pending a velocity test. That listing called the long-period companion Bc. Here Ba+Bb denotes the candidate long-period pair on B.
 
 The orbits themselves are ESA's. Gaia DR4 `nss_two_body_orbit` published the 915-day orbit of HD 439 (`Orbital`, `OrbitalAlternative` and `SB1` rows), the ~1,973-day orbit of B, and `nss_multiple_orbits` published B's `OrbitalAlternativeMultiple` solution with the 2,022-day outer and 4.58-day inner periods. `nss_masses` published the companion masses. What this page adds is an independent refit of both stars' epoch data and a radial-velocity test of the 4.58-day orbit.
+
+The wide pair was also already in the literature. [Kervella et al. (2022)](https://doi.org/10.1051/0004-6361/202142146) list star B (Gaia EDR3 4978130467754999168) in their table A2 as a candidate gravitationally bound companion of HD 439 at 7.25″. From Gaia EDR3 they give a tangential velocity difference of 2.24 ± 0.70 km/s against an escape velocity of 1.82 km/s, the same to within the error. El-Badry et al. (2021) do not list the pair. The June 2026 edition of Tokovinin's Multiple Star Catalog and his 2023 SOAR survey have no entry for it (checked 23 December 2026).
 
 ## Evidence
 
@@ -693,3 +698,4 @@ The image is a 40″ 2MASS Ks-band field from the Atlas imaging (CDS hips2fits r
 ## Corrections
 
 - **2026-12-11:** The earlier claim of exactly four bound stars assumed that the photocentre followed the velocity source for every flux ratio. The velocity test disfavours one proposed orbit under specific assumptions. The published 8.8 km/s fit used a nearby period of 4.5840 days. At the catalogue period the amplitudes are 8.6 km/s after clipping and 12.4 km/s before clipping. B’s long orbit exceeds the observed span, and binding and stability remain conditional.
+- **2026-12-24:** Credited Kervella et al. (2022), who had already listed the wide pair as a bound candidate. Completed the two owed catalogue checks (El-Badry et al. 2021 and Tokovinin's current catalogue): no entry in either. No measurement changed.

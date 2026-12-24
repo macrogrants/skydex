@@ -70,7 +70,7 @@
           ]
         }
       ],
-      "result": "CLEAR: 0 matches within 8.8 arcsec; 2 distant unrelated OGLE long-period variables (LP*) at 8.885 and 9.653 arcsec.",
+      "result": "No SIMBAD match within 8.8 arcsec; 2 unrelated OGLE long-period variables (LP*) at 8.885 and 9.653 arcsec.",
       "prior_outage_note": "Previously owed during 2026-12-22 05:00 to 06:31 UTC CDS/mirror outage; resolved via IDIA South Africa mirror.",
       "target_id": "WFI13-083136"
     },
@@ -84,7 +84,7 @@
       "matches_within_2_arcsec": 0,
       "matches_within_10_arcsec": 0,
       "matches": [],
-      "result": "CLEAR: 0 objects within 10.0 arcsec.",
+      "result": "No SIMBAD object within 10.0 arcsec.",
       "prior_outage_note": "Previously owed during 2026-12-22 05:00 to 06:31 UTC CDS/mirror outage; resolved via IDIA South Africa mirror.",
       "target_id": "WFI08-060166"
     },
@@ -114,7 +114,7 @@
           ]
         }
       ],
-      "result": "CLEAR: 0 matches within 8.2 arcsec; 1 distant unrelated OGLE long-period variable (LP*) at 8.203 arcsec.",
+      "result": "No SIMBAD match within 8.2 arcsec; 1 unrelated OGLE long-period variable (LP*) at 8.203 arcsec.",
       "prior_outage_note": "Previously owed during 2026-12-22 05:00 to 06:31 UTC CDS/mirror outage; resolved via IDIA South Africa mirror.",
       "target_id": "WFI05-017523"
     },
@@ -128,7 +128,7 @@
       "matches_within_2_arcsec": 0,
       "matches_within_10_arcsec": 0,
       "matches": [],
-      "result": "CLEAR: 0 objects within 10.0 arcsec.",
+      "result": "No SIMBAD object within 10.0 arcsec.",
       "prior_outage_note": "Previously owed during 2026-12-22 05:00 to 06:31 UTC CDS/mirror outage; resolved via IDIA South Africa mirror.",
       "target_id": "WFI08-039894"
     }
@@ -148,38 +148,44 @@
     },
     {
       "check": "Gaia DR4 vari_summary table",
-      "status": "NOT_DONE",
+      "status": "DONE",
+      "completed_utc": "2026-12-24T02:50:58Z",
+      "result": "No vari_summary row for the Gaia DR4 source of WFI05-017523 (4658270646812932992, 0.01 arcsec). No Gaia DR4 source within 1.6 arcsec of the other three targets. The 6 neighbors within 3 arcsec that have a row carry only general classifier flags (classifier_result, classifier_feature, gvd_classifier_feature, unsupervised); none is in a type-specific variability table. All 17 in_vari flags were read by named column.",
       "targets": [
         "WFI13-083136",
         "WFI08-060166",
         "WFI05-017523",
         "WFI08-039894"
       ],
-      "reason": "HTTP 503 on archive queries; all other Gaia DR4 variability tables (classifier, eclipsing, short-timescale, LPV, RR Lyrae, Cepheid) were retrieved.",
+      "reason": "HTTP 503 on archive queries at publication; all other Gaia DR4 variability tables (classifier, eclipsing, short-timescale, LPV, RR Lyrae, Cepheid) were retrieved then. Rerun on 2026-12-24.",
       "impact": "low"
     },
     {
       "check": "NED cone search",
-      "status": "NOT_DONE",
+      "status": "DONE",
+      "completed_utc": "2026-12-24T02:30:36Z",
+      "result": "10 arcsec cones on NEDTAP.objdir return 14 objects (5, 1, 3 and 5 for WFI13-083136, WFI08-060166, WFI05-017523 and WFI08-039894), all 2MASS, WISE or Spitzer infrared survey sources. One is typed as a star and none has another classification. No NED object lies within 2.5 arcsec of a target; the nearest are 2MASS J05215053-6946202 at 2.54 arcsec from WFI13-083136 and 2MASS J05222751-6913086 at 2.86 arcsec from WFI08-039894.",
       "targets": [
         "WFI13-083136",
         "WFI08-060166",
         "WFI05-017523",
         "WFI08-039894"
       ],
-      "reason": "HTTP 503 during catalog cross-check.",
+      "reason": "HTTP 503 during catalog cross-check at publication. Rerun on 2026-12-24.",
       "impact": "low"
     },
     {
       "check": "MAST CAOM HST/JWST imaging footprint query",
-      "status": "NOT_DONE",
+      "status": "DONE",
+      "completed_utc": "2026-12-24T02:59:55Z",
+      "result": "Mast.Caom.Filtered.Position, obs_collection HST or JWST, dataproduct_type image, 2 arcsec cone: 0 observations for each of the 4 targets. Positive control at R136 (84.67665, -69.10093) returned 496.",
       "targets": [
         "WFI13-083136",
         "WFI08-060166",
         "WFI05-017523",
         "WFI08-039894"
       ],
-      "reason": "Position query timed out; Hubble Source Catalog v3 returned 0 sources within 2.2 arcsec.",
+      "reason": "Position query timed out at publication; Hubble Source Catalog v3 returned 0 sources within 2.2 arcsec. Rerun on 2026-12-24.",
       "impact": "low"
     },
     {

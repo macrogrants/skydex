@@ -497,8 +497,9 @@ reproduce:
     velocities, gaia_source, nss_two_body_orbit, nss_masses, and 2MASS Ks Atlas imaging via CDS HiPS.
 credit:
   observed_by: ESA Gaia DR4 (DPAC), ESA Hipparcos and 2MASS
-  measured_by: Gaia DPAC (inner orbits and masses), Kervella et al. (2022, proper-motion anomaly S/N ≈ 21), Brandt
-    (2021, HGCA EDR3 χ² = 373) and Rohan Bhatt (epoch refits and hierarchy analysis)
+  measured_by: Gaia DPAC (inner orbits and masses), Kervella et al. (2022, proper-motion anomaly S/N ≈ 21 and the
+    wide pair as a bound candidate, table A2), Brandt (2021, HGCA EDR3 χ² = 373) and Rohan Bhatt (epoch refits and
+    hierarchy analysis)
   found_by: Rohan Bhatt
 data:
   survey: Gaia DR4 and 2MASS
@@ -515,6 +516,9 @@ known_check:
   - TDSC
   - Hipparcos DMSA/C
   - Kervella et al. 2022
+  - El-Badry et al. 2021 (checked 2026-12-23)
+  - Tokovinin Multiple Star Catalog (June 2026 edition, checked 2026-12-23)
+  - Tokovinin 2023 SOAR survey (checked 2026-12-23)
   - HGCA EDR3
   - Gaia DR3 and DR4 NSS
   - arXiv
@@ -522,7 +526,9 @@ known_check:
   - Skydex
   result: HD 34855 was previously identified as accelerating. Gaia DR4 publishes both inner orbits and companion-mass
     constraints. The catalogues and literature searched showed no earlier description of the wide pair as a linked
-    2+2 hierarchy. The El-Badry et al. (2021) catalogue and Tokovinin’s live catalogue were unavailable or unchecked.
+    2+2 hierarchy. Kervella et al. (2022, table A2) had already listed the two stars as a bound common-proper-motion
+    candidate pair. Checks completed on 2026-12-23 found the pair absent from El-Badry et al. (2021), from the June 2026
+    edition of Tokovinin’s Multiple Star Catalog and from his 2023 SOAR survey.
 reported_to: not yet
 ---
 
@@ -546,6 +552,8 @@ The viewer shows a closed photocentre curve for each orbit in east-left, north-u
 
 ## Wide-pair evidence
 
+**Kervella et al. (2022) had already flagged this pair.** Their table A2 lists B as a candidate bound companion of HD 34855 at 9.48″, with a tangential velocity difference of 0.83 ± 0.58 km/s against an escape velocity of 2.15 km/s. The test below repeats theirs with Gaia DR4 orbit solutions.
+
 Bias-corrected parallaxes of **11.215 ± 0.025 mas** and **11.287 ± 0.040 mas** agree within **1.5σ**. The orbit-solution proper motions differ by **3.146 mas/yr**, giving **Δvₜₐₙ = 1.33 km/s**. The escape speed at the projected separation is **2.56 km/s** for a total mass of about **3.12 M☉**. This comparison supports binding. The actual separation and relative line-of-sight speed remain uncertain. Among 124 Gaia field sources with parallax above 8 mas within 1°, none other than the pair matches the adopted parallax and proper-motion windows. The one-match surface-density estimate gives a local chance-alignment bound of about **7 × 10⁻⁶**.
 
 Setting the outer semimajor axis to the projected separation, the prograde coplanar Mardling–Aarseth test gives margins of **5.08× (A)** and **6.56× (B)** at outer eccentricity **0.9**. The wide orbit and its phase remain unmeasured, so the margins are conditional on the adopted outer semimajor axis. [Mardling & Aarseth (2001)](https://doi.org/10.1046/j.1365-8711.2001.03974.x)
@@ -554,7 +562,12 @@ Setting the outer semimajor axis to the projected separation, the prograde copla
 
 Gaia DR4’s `nss_two_body_orbit` and `nss_masses` tables provide the two inner orbits and the catalogue mass constraints. HD 34855’s acceleration was already known from the proper-motion anomaly measured by Kervella et al. (2022, **S/N ≈ 21**) and the Hipparcos–Gaia Catalog of Accelerations (HGCA EDR3, **χ² = 373**). The addition here is the analysis of the pair as a common 2+2 system. [Gaia DR4 NSS documentation](https://gea.esac.esa.int/archive/documentation/GDR4/Data_analysis/chap_cu4nss/sec_cu4nss_masses/ssec_cu4nss_masses_intro.html) · [Kervella et al. (2022)](https://www.aanda.org/articles/aa/pdf/2022/01/aa42146-21.pdf) · [Brandt (2021)](https://doi.org/10.3847/1538-4365/abf93c)
 
-- **Wide-binary catalogue.** The El-Badry et al. (2021) catalogue was not queried because CDS was down during vetting. The DR3 proper-motion difference of **10.2 mas/yr** exceeds the approximate **6 mas/yr** selection limit for this pair, and the DR3 parallax difference was **1.66 ± 0.43 mas**. Those offsets offer a reason the pair may have been omitted. Its catalogue status remains unverified. The prior-work search covered Tokovinin’s 2018 VizieR edition. The live catalogue was unchecked. [El-Badry et al. (2021)](https://arxiv.org/abs/2101.05282)
+- **Wide-binary catalogues.** Checked on 23 December 2026. El-Badry et al. (2021) do not list the pair. The DR3 proper-motion difference of **10.2 mas/yr** exceeds the approximate **6 mas/yr** selection limit for this pair, and the DR3 parallax difference was **1.66 ± 0.43 mas**, which may explain the omission. Tokovinin’s Multiple Star Catalog (June 2026 edition) has no entry within 20″, and his 2023 SOAR survey has no match. [El-Badry et al. (2021)](https://arxiv.org/abs/2101.05282)
+- **Fast rotator.** HD 34855 is an A star with a Gaia line broadening of 86 km/s. Epoch velocities of such stars are less reliable, and no control star was tested. The 1.86 km/s semiamplitude, the 171.7° inclination and the 0.81 M☉ minimum mass are provisional. The companion count rests on the astrometry.
 - **Glare detections.** Two faint Gaia DR4 detections **1.55″** and **1.62″** from A lack parallaxes and have only four to five visibility periods. They are likely glare artifacts and remain unconfirmed.
 - **X-rays.** The ROSAT source **1RXS J052052.0+094310**, **24.7″** from A, has an untested association with the pair.
 - **Cutout.** The 2MASS Ks Atlas image was resampled to a 40″ square. A is bright enough to saturate the Atlas core. The markers locate the two 2MASS sources. The milliarcsecond inner orbits are below the image resolution. [2MASS Atlas image notes](https://www.ipac.caltech.edu/2mass/releases/allsky/cautionary.html)
+
+## Corrections
+
+- **2026-12-24.** Credited Kervella et al. (2022), whose table A2 already listed the wide pair as a bound candidate. Completed the two owed catalogue checks and added a caution on the velocities of a fast-rotating A star. No measurement changed.
