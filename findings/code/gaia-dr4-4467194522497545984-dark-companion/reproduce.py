@@ -24,6 +24,7 @@ CONTROLS = [4562515897092480640, 4562521527791107328, 4563275281667987712, 45632
             4467201016488329984, 4467205212672829312, 4467218612970800256, 4467218750409756672, 4563289987636042496,
             4563291121507418112, 4563293556751651712, 4467161472725785472, 4467161747605655040, 4467198817464982272,
             4467208751725884800, 4467211225627038592, 4467215383155390208]
+MIX = [(.6, .3), (1., .2), (1.2, .2)]   # white dwarf plus ordinary dwarf
 CAPS = [0.6, 0.9, 1.1, 1.2, 1.35, 1.6, 2.0, 3.0, 5.0, 10.0]
 
 
@@ -179,6 +180,7 @@ class Star:
         """singles, and pairs of any mass ratio (up to twice m1 in total)"""
         q = np.linspace(.08, m1, 40); a, b = np.meshgrid(q, np.r_[0, q]); M = a + b; L = s.L(a) + np.where(b > 0, s.L(np.maximum(b, .08)), 0)
         return float(((m1 + M)**(1 / 3) * (M / (m1 + M) - L / (L + s.L(m1)))).max())
+    def mixed(s, m1, wd, dw): M = wd + dw; l = s.L(dw); return (m1 + M)**(1 / 3) * (M / (m1 + M) - l / (l + s.L(m1)))
     def ordinary(s, m1): return np.interp(m1, s.x, s.lim)
 
 
@@ -189,15 +191,16 @@ def m2dark(f, m1):
 
 
 def capped(D, S, P, e, tp, cap, starts, rng):
-    """least chi2 when the companion mass is at most `cap` (0 = must be ordinary stars)"""
+    """least chi2 when the companion mass is at most `cap` (0 = must be ordinary stars; a pair (w, d) = white dwarf w plus ordinary dwarf d)"""
+    mix = isinstance(cap, tuple); top = sum(cap) if mix else cap
     def res(q):
-        PP = np.exp(q[0]); p = np.exp(q[3]); m1 = S.m1(p); a = q[7] * S.ordinary(m1) if cap == 0 else cap * q[7] / (m1 + cap * q[7])**(2 / 3)
+        PP = np.exp(q[0]); p = np.exp(q[3]); m1 = S.m1(p); a = q[7] * S.mixed(m1, *cap) if mix else q[7] * S.ordinary(m1) if cap == 0 else cap * q[7] / (m1 + cap * q[7])**(2 / 3)
         ci = np.cos(q[4]); c, s, C, Z = np.cos(q[5]), np.sin(q[5]), np.cos(q[6]), np.sin(q[6]); a = a * PP**(2 / 3) * p
         return D.yr - D.pr(D.cols(PP, q[1], q[2])) @ (a * np.array([c * C - s * Z * ci, c * Z + s * C * ci, -s * C - c * Z * ci, -s * Z + c * C * ci])) - (p + S.bias) * D.pl
     b = (np.inf, 0)
     for _ in range(starts):
         x = [np.log(P * np.exp(.02 * rng.normal())), np.clip(e + .15 * rng.normal(), .02, .93), tp + .04 * P * rng.normal(), np.log(rng.uniform(.75, 1.4)), np.arccos(rng.uniform(-1, 1)), rng.uniform(0, 6.3), rng.uniform(0, 6.3), .95]
-        m = least_squares(res, x, bounds=([np.log(P) - .3, 0, tp - P, -2, -9, -20, -20, .02], [np.log(P) + .3, .95, tp + P, 2, 9, 20, 20, 1]), max_nfev=80); b = min(b, (2 * m.cost, cap * m.x[7]))
+        m = least_squares(res, x, bounds=([np.log(P) - .3, 0, tp - P, -2, -9, -20, -20, .02], [np.log(P) + .3, .95, tp + P, 2, 9, 20, 20, 1]), max_nfev=80); b = min(b, (2 * m.cost, top * m.x[7]))
     return b
 
 
@@ -245,7 +248,7 @@ def inject(a):
 def control(i):
     d, left = reduce(epochs(i))
     if len(d) < 40: return dict(source_id=str(i), transits=len(d), skipped=True)
-    D = Data(d); b, _ = D.search(lo=.1, top=2); return dict(source_id=str(i), transits=D.n, chi2_single=D.line, chi2_orbit=b[0], period_yr=b[1], transits_flagged_or_unusable=left)
+    D = Data(d); b, _ = D.search(top=3); return dict(source_id=str(i), transits=D.n, chi2_single=D.line, chi2_orbit=b[0], period_yr=b[1], transits_flagged_or_unusable=left)
 
 
 def bootstrap(d, P0, n=1000, seed=3):
@@ -277,19 +280,21 @@ def main():
     def vel(t):
         E = kepler(2 * np.pi * (t - T0 - tp) / P, e) if np.ndim(e) == 0 else np.array([kepler(np.array([2 * np.pi * (t - T0 - x) / y]), z)[0] for x, y, z in zip(tp, P, e)])
         nu = 2 * np.arctan2(np.sqrt(1 + e) * np.sin(E / 2), np.sqrt(1 - e) * np.cos(E / 2)); return K * np.cos(nu + W[:, 6])
-    ts = np.arange(2027.0, 2027.75, .05); V = np.array([vel(t) for t in ts]); R["swing_2027_jan_sep_kms_pct"] = pct(np.ptp(V, 0), w, q); R["distance_ly_pct"] = [3261.56 / x for x in R["plx_pct"][::-1]]
+    ts = np.arange(2027.0, 2027.75, .05); V = np.array([vel(t) for t in ts]); R["swing_2027_jan_sep_kms_pct"] = pct(np.ptp(V, 0), w, q); sw = np.ptp(V, 0); lo, hi = W[:, 1] < 1.4, W[:, 1] > 1.8
+    R["swing_below_1p4_pct"], R["swing_above_1p8_pct"] = (pct(sw[k], w[k] / w[k].sum(), q) for k in (lo, hi)); R["p_above_3"], R["p_below_1p4"] = float(w[W[:, 1] > 3].sum()), float(w[lo].sum()); R["openorbit_implied_m2"] = float(m2dark(oo["mass_function_msun"], S.m1(oo["parallax_fitted_mas"] - oo["parallax_bias_mas"]))); R["distance_ly_pct"] = [3261.56 / x for x in R["plx_pct"][::-1]]
     R["posterior_draws"] = len(w); R["effective_draws"] = float(1 / (w @ w)); print("posterior", R["m2_pct"], round(time.time() - t_start), "s", flush=True)
     J = [("adopted", 0, A_G, 1, -1), ("extra error 0.15 mas", .15, A_G, 1, -1), ("no dust", 0, 0, 1, -1), ("dust 0.6 mag", 0, .6, 1, -1), ("star 15% lighter", 0, A_G, .85, -1), ("star 15% heavier", 0, A_G, 1.15, -1), ("no parallax correction", 0, A_G, 1, -1), ("without closest approach (phase 0.05)", 0, A_G, 1, .05)]
     inj = [0, .6, .9, 1.1, 1.35, 2.2]; NI = 120
     with ProcessPoolExecutor(6) as ex:
         R["variants"] = list(ex.map(variant, [(*j, d, g, 0. if j[0] == "no parallax correction" else bias, ref) for j in J]))
-        C = dict(ex.map(cap_job, [(d, g, bias, ref, m) for m in [0, 60.] + CAPS])); c0 = C[60.]; R["best_mass"] = c0[1]; R["d_ordinary"] = C[0][0] - c0[0]; R["d_cap"] = {str(m): C[m][0] - c0[0] for m in CAPS}
+        C = dict(ex.map(cap_job, [(d, g, bias, ref, m) for m in [0, 60.] + CAPS + MIX])); R["d_wd_plus_dwarf"] = [dict(white_dwarf=m[0], dwarf=m[1], dchi2=C[m][0] - C[60.][0]) for m in MIX]; c0 = C[60.]; R["best_mass"] = c0[1]; R["d_ordinary"] = C[0][0] - c0[0]; R["d_cap"] = {str(m): C[m][0] - c0[0] for m in CAPS}
         print("caps", R["d_ordinary"], R["d_cap"], round(time.time() - t_start), "s", flush=True)
         I = np.array(list(ex.map(inject, [(d, g, bias, ref, m, 1000 * j + k) for j, m in enumerate(inj) for k in range(NI)], chunksize=10))); th = R["d_cap"]["1.35"]
         R["injections"] = [dict(mass=m, n=NI, best_above_2=int((x[:, 1] >= 2).sum()), cap_as_strong=int((x[:, 2] >= th).sum()), ordinary_as_strong=int((x[:, 3] >= R["d_ordinary"]).sum())) for m in inj for x in [I[I[:, 0] == m]]]
         R["controls"] = list(ex.map(control, ids))
     R["controls_skipped"] = sum("skipped" in c for c in R["controls"]); used = [c for c in R["controls"] if "skipped" not in c]
     gain = np.array([c["chi2_single"] - c["chi2_orbit"] for c in used]); R["control_gain_median"], R["control_gain_max"], R["n_controls"] = float(np.median(gain)), float(gain.max()), len(gain); R["control_gains_top"] = sorted(map(float, gain))[::-1][:3]; R["controls_beating_target"] = int((gain >= D.line - b[0]).sum())
+    worst = max(used, key=lambda c: c["chi2_single"] - c["chi2_orbit"])["source_id"]; x = tap(f"outlier_{worst}.csv", f"SELECT source_id,ruwe,ipd_gof_harmonic_amplitude FROM gaiadr4.gaia_source WHERE source_id IN ({worst},{SID})"); R["image_shape"] = {("target" if z["source_id"] == str(SID) else "outlier"): dict(source_id=z["source_id"], ruwe=float(z["ruwe"]), harmonic_amplitude=float(z["ipd_gof_harmonic_amplitude"])) for z in x}; assert len(x) == 2
     R["visits"], R["bootstrap_same_period"] = bootstrap(d, b[1]); R["bootstrap_n"] = 1000
     lo = [v["m2_lo95"] for v in R["variants"]]; hi = [v["m2_hi95"] for v in R["variants"]]; full = [v for v in R["variants"] if not v["name"].startswith("without")]; R["m2_lo95_range"] = [min(lo), max(lo)]; R["m2_hi95_range"] = [min(hi), max(hi)]; R["d_1p35_range_full"] = [min(v["d_1p35"] for v in full), max(v["d_1p35"] for v in full)]; R["d_ordinary_min"] = min(v["d_ordinary"] for v in R["variants"])
     with open(os.path.join(HERE, "gaia_transits.csv"), "w") as f:
