@@ -5,7 +5,7 @@ title: 'Correction: eclipse depths of 16 stars, and which star is eclipsed in fo
 kind: correction
 author: Danielius Stasiulis (@xndanius)
 date: '2026-12-24'
-summary: 'Depths of 16 of our eclipsing binaries were off, mostly because one TESS light curve had a wrong brightness scale; largest change 33% to about 50%. Periods stand. In Gaia DR3 1088049670029080832 the eclipses are not on the named star. Zenodo ZENODO_DOI.'
+summary: 'Depths of 16 of our eclipsing binaries were off, mostly because one TESS light curve had a wrong brightness scale; largest change 33% to about 50%. Periods stand. In Gaia DR3 1088049670029080832 the eclipses are not on the named star. Zenodo 10.5281/zenodo.25601534.'
 repo: https://github.com/xndanius/star-discovery-catalogue/tree/4681b8f2e2df3aa236f3d35c0185dbd3f26896d3
 ---
 
