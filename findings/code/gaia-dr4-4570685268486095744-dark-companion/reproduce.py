@@ -3,6 +3,7 @@
 Downloads into ./cache (not committed): Gaia DR4 source rows, binary tables, epoch astrometry of the star and eight
 neighbours, epoch photometry (ESA), and E. Mamajek's dwarf table. Positions from SDSS, Pan-STARRS1 and ZTF come from
 ground_yearly.csv, which `--ground` rebuilds from the public archives with ground.py. Needs numpy and scipy.
+`--offline` needs no archive: it refits the committed gaia_transits.csv and ground_yearly.csv and compares with results.json.
 Units: mas, yr, solar masses. fm is the mass function M2^3/(M1+M2)^2 of a dark companion."""
 import csv, io, json, os, re, sys, time, urllib.parse, urllib.request
 for v in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
@@ -12,15 +13,17 @@ import numpy as np
 from scipy.optimize import brentq, least_squares, minimize
 
 HERE = os.path.dirname(os.path.abspath(__file__)); CACHE = os.path.join(HERE, "cache")
-SID = "4570685268486095744"; T0 = 2017.5; YR = 365.25; M1 = 0.85; M1S = (0.6, 0.85, 1.1)
+SID = "4570685268486095744"; T0 = 2017.5; YR = 365.25; M1 = 0.85; M1S = (0.6, 0.85, 1.1, 1.35)
 ERR = 1.05                                    # Gaia transit errors enlarged by 5 per cent
-PER = [4.8, 5.2, 5.6, 6, 6.5, 7, 7.7, 8.5, 9.5, 11, 13, 16, 20, 30, 60]
+PER = [2, 2.4, 2.8, 3.2, 3.6, 3.9, 4.1, 4.4, 4.8, 5.2, 5.6, 6, 6.5, 7, 7.7, 8.5, 9.5, 11, 13, 16, 20, 30, 60]
 ECC = (0, .08, .15, .3, .45, .6, .75, .9)
 # the eight nearest stars with G 14.8-17.3 and RUWE below 1.25, chosen before any fit
 NEIGH = ["4570685337205571584", "4570685405925050624", "4570685302845831936", "4570685715162696320",
          "4570684031534924160", "4570684031534923904", "4570680801719514624", "4570684031534924288"]
 OFF, DRIFT = 10., 1.5                         # ground errors allowed per survey and axis: offset (mas), drift (mas/yr)
 OFF_SDSS = 25.
+BIAS_SHIFT = .015                            # trial shift of the parallax correction (mas)
+OFFLINE = "--offline" in sys.argv or os.environ.get("REPRODUCE_OFFLINE") == "1"
 
 
 # ---------- downloads ----------
@@ -143,14 +146,15 @@ def m2(f, m1=M1): return brentq(lambda m: m**3 / (m + m1)**2 - f, 1e-6, 1e7)
 
 class Fit:
     """Star path (position, proper motion, parallax) plus orbit; linear parameters are projected out."""
-    def __init__(s, d, use=(), G=None, dr=None, off=OFF, drift=DRIFT):
+    def __init__(s, d, use=(), G=None, dr=None, loose=1.):
+        """loose multiplies every survey error: yearly errors, offsets and drifts"""
         t, S, C, pf, y, V = [d[:, 0] - T0], [np.sin(d[:, 1])], [np.cos(d[:, 1])], [d[:, 2]], [d[:, 3]], [d[:, 4]**2]; blk = []
         for k in use:
             g = G[k]["target"]
             for ax in (1, 2):
                 n = len(g); u = g[:, 0] - g[:, 0].mean(); c = dr[k]["mean"][ax - 1] if k in dr else 0.
                 t.append(g[:, 0] - T0); S.append(np.full(n, ax == 1) * 1.); C.append(np.full(n, ax == 2) * 1.); pf.append(np.zeros(n))  # parallax averages out over a season
-                y.append(g[:, ax] - c * u); V.append(g[:, 3]**2); blk.append((len(t) - 1, OFF_SDSS if k == "sdss" else off, 0 if k == "sdss" else drift, u))
+                y.append(g[:, ax] - c * u); V.append((loose * g[:, 3])**2); blk.append((len(t) - 1, loose * (OFF_SDSS if k == "sdss" else OFF), 0 if k == "sdss" else loose * DRIFT, u))
         ed = np.r_[0, np.cumsum([len(x) for x in t])]; s.t, s.S, s.C, pf, y, V = map(np.concatenate, (t, S, C, pf, y, V)); K = np.diag(V)
         for i, o, q, u in blk:
             m = slice(ed[i], ed[i + 1]); K[m, m] += o**2 + q**2 * np.outer(u, u)
@@ -193,12 +197,15 @@ class Fit:
                     if (s.res(P, z.x)**2).sum() < cut + .05: v.append((mfun(P, z.x[2], z.x[3:]), z.x.tolist()))
                 L[P] = min(v, key=lambda a: a[0])
             P = min(L, key=lambda p: L[p][0]); out[f"fm{lim}"] = float(L[P][0]); out[f"P{lim}"] = P; out[f"m2_{lim}"] = m2(L[P][0]); out[f"shortest{lim}"] = min(L); out[f"orbit{lim}"] = [P, *L[P][1]]
-        if len(limits) == 2: assert out["fm16"] <= out["fm9"] * 1.001, "minimiser stuck"
+        if len(limits) == 2: 
+            assert out["fm16"] <= out["fm9"] * 1.001, "minimiser stuck"
+            if per is PER: assert out["shortest16"] > per[0] and out["P16"] > per[0], "limit stopped at the shortest period of the grid"
         return out
 
 
 # ---------- jobs (run in parallel) ----------
 def load():
+    if OFFLINE: return np.loadtxt(os.path.join(HERE, "gaia_transits.csv"), delimiter=",", skiprows=1), None
     bias = float(json.loads(open(os.path.join(CACHE, "bias.json")).read())[SID]); d, n = reduce(datalink("EPOCH_ASTROMETRY", SID)); d[:, 3] -= bias * d[:, 2]; return d, n
 
 
@@ -211,11 +218,13 @@ def job(a):
         cut = dict(all=d[:, 0] > 0, first_months=d[:, 0] > 2015.3, last_months=d[:, 0] < 2019.6, both=(d[:, 0] > 2015.3) & (d[:, 0] < 2019.6), odd=np.arange(len(d)) % 2 == 0, even=np.arange(len(d)) % 2 == 1)[k]
         return a, Fit(d[cut]).floor()
     if kind == "jitter": d[:, 4] = np.hypot(d[:, 4], k); return a, Fit(d).floor()
-    if kind == "visit": return a, Fit(d[visits(d) != k]).floor((16,), PER[:11], (3,), 24)
+    if kind == "err": d[:, 4] *= k / ERR; return a, Fit(d).floor()
+    if kind == "bias": d[:, 3] -= k * d[:, 2]; return a, Fit(d).floor()
+    if kind == "visit": return a, Fit(d[visits(d) != k]).floor((16,), [p for p in PER if 3 < p < 14], (3,), 24)
     if kind == "ground":
-        G = ground(); use, off, dr, cut = dict(ps1=(("ps1",), 1, 1, 0), ztf=(("ztf",), 1, 1, 0), all=(("sdss", "ps1", "ztf"), 1, 1, 0), all_loose=(("sdss", "ps1", "ztf"), 2, 2, 0), ps1_loose=(("ps1",), 2, 2, 0), ztf_loose=(("ztf",), 2, 2, 0), all_gaia_cut=(("sdss", "ps1", "ztf"), 1, 1, 1), no_ps1=(("sdss", "ztf"), 1, 1, 0), no_ps1_loose=(("sdss", "ztf"), 2, 2, 0), no_ps1_gaia_cut=(("sdss", "ztf"), 1, 1, 1))[k]
-        if cut: d = d[(d[:, 0] > 2015.3) & (d[:, 0] < 2019.6)]
-        return a, Fit(d, use, G, drifts(G), off * OFF, dr * DRIFT).floor()
+        G = ground(); name, *opt = k.split("+"); use = dict(sdss=("sdss",), ps1=("ps1",), ztf=("ztf",), sdss_ztf=("sdss", "ztf"), all=("sdss", "ps1", "ztf"))[name]
+        if "cut" in opt: d = d[(d[:, 0] > 2015.3) & (d[:, 0] < 2019.6)]
+        return a, Fit(d, use, G, drifts(G), 2. if "loose" in opt else 1.).floor()
     if kind == "short":                       # all shorter periods, in four parts
         f = Fit(d); fr = np.linspace(1 / 4, YR / 20, 480)[k::4]; g = f.grid(1 / fr, (0, .3, .6, .85), 10); r = g[g[:, 0].argmin()]; return a, [float(r[0]), float(r[1])]
     if kind == "fake":                        # lighter dark companions in this star's real sampling and noise
@@ -223,7 +232,7 @@ def job(a):
         c, s = np.cos, np.sin; ci = r.uniform(-1, 1); O, w = r.uniform(0, 2 * np.pi, 2); A0 = plx * m * (P / (m + p1))**(2 / 3)
         ti = A0 * np.array([c(w) * c(O) - s(w) * s(O) * ci, c(w) * s(O) + s(w) * c(O) * ci, -s(w) * c(O) - c(w) * s(O) * ci, -s(w) * s(O) + c(w) * c(O) * ci])
         x, y = xy(d[:, 0] - T0, P, e, r.uniform(0, P), ti); d[:, 3] = plx * d[:, 2] + x * np.sin(d[:, 1]) + y * np.cos(d[:, 1]) + r.normal(0, d[:, 4] / ERR)
-        f = Fit(d); z = f.floor((16,), [3, 3.6, 4.2, *PER[:12]], (3,), 24); return a, dict(m2=m, fm_true=m**3 / (m + p1)**2, P=P, gain=f.line - z["chi2"], fm16=z["fm16"], m2_16=z["m2_16"])
+        f = Fit(d); z = f.floor((16,), [p for p in PER if p < 17], (3,), 24); return a, dict(m2=m, fm_true=m**3 / (m + p1)**2, P=P, gain=f.line - z["chi2"], fm16=z["fm16"], m2_16=z["m2_16"])
     if kind == "neigh":
         b = float(json.loads(open(os.path.join(CACHE, "bias.json")).read())[k]); d, _ = reduce(datalink("EPOCH_ASTROMETRY", k)); d[:, 3] -= b * d[:, 2]; f = Fit(d); return a, dict(n=f.n, red5=f.line / (f.n - 5))
     if kind == "lens": return a, lens(Fit(d), *k)
@@ -253,13 +262,27 @@ def lens(f, seed, limited):
     return best
 
 
+GROUND = ("sdss", "ztf", "ps1", "sdss_ztf", "all", "ztf+loose", "ps1+loose", "sdss_ztf+loose", "all+loose", "sdss_ztf+cut", "all+cut")
+
+
+def offline():
+    """refit the committed tables and compare with results.json; writes nothing"""
+    os.environ["REPRODUCE_OFFLINE"] = "1"; R = json.load(open(os.path.join(HERE, "results.json"))); d, _ = load(); worst = 0
+    J = [("gaia", k) for k in ("all", "first_months", "last_months", "both", "odd", "even")] + [("ground", k) for k in GROUND] + [("jitter", .1), ("jitter", .2)]
+    with ProcessPoolExecutor(max(1, min(6, (os.cpu_count() or 2) - 2))) as ex:
+        for a, z in ex.map(job, J):
+            c = R[a[0]][str(a[1])]; worst = max(worst, abs(z["m2_16"] / c["m2_16"] - 1), abs(z["m2_9"] / c["m2_9"] - 1)); print(*a, "lightest companion %.2f (9) %.2f (16); committed %.2f %.2f" % (z["m2_9"], z["m2_16"], c["m2_9"], c["m2_16"]), flush=True)
+    print("largest difference %.2f per cent" % (100 * worst)); assert worst < .02
+
+
 def main():
+    if OFFLINE: return offline()
     os.makedirs(CACHE, exist_ok=True); t_start = time.time()
     if "--ground" in sys.argv:
         sys.path.insert(0, HERE); import ground as gr; gr.build()
     src = tap("sources.csv", "SELECT source_id,ra,dec,pmra,pmdec,parallax,parallax_error,tentative_parallax_bias,phot_g_mean_mag,bp_rp,ruwe,ipd_frac_multi_peak,ipd_gof_harmonic_amplitude,astrometric_excess_noise,radial_velocity FROM gaiadr4.gaia_source WHERE source_id IN (%s)" % ",".join([SID, *NEIGH]))
     src = {r["source_id"]: r for r in src}; assert len(src) == 9; q = src[SID]; json.dump({"ra": float(q["ra"]), "dec": float(q["dec"]), **{k: float(v["tentative_parallax_bias"]) for k, v in src.items()}}, open(os.path.join(CACHE, "bias.json"), "w"))
-    ap = tap("ap.csv", f"SELECT source_id,teff_gspphot,ag_gspphot,mass_gspphot,logg_gspphot FROM gaiadr4.ap_xp WHERE source_id={SID}")[0]
+    ap = tap("ap2.csv", f"SELECT source_id,teff_gspphot,ag_gspphot,mass_gspphot,logg_gspphot,mh_gspphot,mh_gspphot_lower,mh_gspphot_upper FROM gaiadr4.ap_xp WHERE source_id={SID}")[0]
     cone = tap("cone.csv", f"SELECT source_id,phot_g_mean_mag,DISTANCE(POINT(ra,dec),POINT({q['ra']},{q['dec']}))*3600 AS sep FROM gaiadr4.gaia_source WHERE 1=CONTAINS(POINT(ra,dec),CIRCLE({q['ra']},{q['dec']},0.01))")
     names = ("bh_two_body_orbit nss_two_body_orbit nss_two_body_orbit_supp nss_acceleration_astro nss_acceleration_astro_supp nss_non_linear_spectro nss_multiple_orbits "
              "nss_multiple_orbits_supp nss_resolved_pair nss_resolved_pair_supp nss_vim_fl").split()
@@ -267,29 +290,29 @@ def main():
     with ThreadPoolExecutor(3) as ex: list(ex.map(lambda a: datalink(*a), [("EPOCH_ASTROMETRY", i) for i in (SID, *NEIGH)] + [("EPOCH_PHOTOMETRY", SID)]))
     dw = dwarfs(); d, total = load(); nv = visits(d).max() + 1; f = Fit(d)
     print("data ready", len(d), "transits", nv, "visits", round(time.time() - t_start), "s", flush=True)
-    nf = 200; J = [("gaia", k) for k in ("all", "first_months", "last_months", "both", "odd", "even")] + [("ground", k) for k in ("ps1", "ztf", "all", "all_loose", "ps1_loose", "ztf_loose", "all_gaia_cut", "no_ps1", "no_ps1_loose", "no_ps1_gaia_cut")] + [("jitter", .1), ("jitter", .2), *[("lens", (i, j)) for i in range(10) for j in (0, 1)]] + [("short", k) for k in range(4)] + [("neigh", k) for k in NEIGH] + [("visit", k) for k in range(nv)] + [("fake", k) for k in range(nf)]
+    nf = 200; J = [("gaia", k) for k in ("all", "first_months", "last_months", "both", "odd", "even")] + [("ground", k) for k in GROUND] + [("jitter", .1), ("jitter", .2), ("err", 1.), ("bias", BIAS_SHIFT), ("bias", -BIAS_SHIFT), *[("lens", (i, j)) for i in range(10) for j in (0, 1)]] + [("short", k) for k in range(4)] + [("neigh", k) for k in NEIGH] + [("visit", k) for k in range(nv)] + [("fake", k) for k in range(nf)]
     O = {}
     with ProcessPoolExecutor(max(1, min(6, (os.cpu_count() or 2) - 2))) as ex:
         for n, (a, r) in enumerate(ex.map(job, J)):
             O.setdefault(a[0], {})[str(a[1])] = r
             if n % 40 == 0: print(n, "of", len(J), round(time.time() - t_start), "s", flush=True)
     g0 = O["gaia"]["all"]; R = dict(source_id=SID, ra=float(q["ra"]), dec=float(q["dec"]), g_mag=float(q["phot_g_mean_mag"]), bp_rp=float(q["bp_rp"]), ruwe=float(q["ruwe"]), parallax=float(q["parallax"]), parallax_bias=float(q["tentative_parallax_bias"]), multi_peak=q["ipd_frac_multi_peak"], radial_velocity=q["radial_velocity"] or None,
-        teff=float(ap["teff_gspphot"]), ag=float(ap["ag_gspphot"]), mass_gaia=float(ap["mass_gspphot"]), nearest_gaia_arcsec=min([float(r["sep"]) for r in cone if r["source_id"] != SID], default=None), gaia_tables=tabs, transits=len(d), transits_total=total, visits=int(nv), first=float(d[0, 0]), last=float(d[-1, 0]), chi2_line=f.line, chi2_orbit=g0["chi2"])
+        teff=float(ap["teff_gspphot"]), ag=float(ap["ag_gspphot"]), mass_gaia=float(ap["mass_gspphot"]), logg=float(ap["logg_gspphot"]), metallicity=[float(ap[k]) for k in ("mh_gspphot", "mh_gspphot_lower", "mh_gspphot_upper")], pm=[float(q["pmra"]), float(q["pmdec"])], nearest_gaia_arcsec=min([float(r["sep"]) for r in cone if r["source_id"] != SID], default=None), gaia_tables=tabs, transits=len(d), transits_total=total, visits=int(nv), first=float(d[0, 0]), last=float(d[-1, 0]), chi2_line=f.line, chi2_orbit=g0["chi2"])
     H = np.column_stack([f.S, f.C, f.t * f.S, f.t * f.C, f.pf0, np.ones(f.n), *[fn(k * d[:, 1]) for k in (2, 3, 4, 5, 6) for fn in (np.sin, np.cos)]]) / d[:, 4:5]; r = f.y0 / d[:, 4]; r = r - H @ np.linalg.lstsq(H, r, rcond=None)[0]; R["chi2_scan_angle"] = float(r @ r)
     R["short_period"] = min(O["short"].values()); R["lens"] = {n: dict(zip(("chi2", "mass", "motion_mas_yr", "relative_parallax"), min(O["lens"][str((i, j))] for i in range(10)))) for j, n in ((0, "free"), (1, "limited"))}; E, N = earth(d[:, 0]); R["parallax_factor_check"] = float(np.corrcoef(E * f.S + N * f.C, f.pf0)[0, 1]); assert R["parallax_factor_check"] > .999; R["neighbours_red5"] = {k: v["red5"] for k, v in O["neigh"].items()}; R["target_red5"] = f.line / (f.n - 5)
-    R["gaia"] = O["gaia"]; R["ground"] = O["ground"]; R["jitter"] = O["jitter"]
+    R["gaia"] = O["gaia"]; R["ground"] = O["ground"]; R["jitter"] = O["jitter"]; R["errors_not_enlarged"] = O["err"]["1.0"]["m2_16"]; R["bias_shift"] = dict(shift_mas=BIAS_SHIFT, m2_16=sorted(z["m2_16"] for z in O["bias"].values()))
     v = np.array([O["visit"][str(k)]["fm16"] for k in range(nv)]); R["visit_m2_16"] = [m2(v.min()), m2(v.max())]
-    R["m2_vs_m1"] = {str(m): [m2(g0["fm9"], m), m2(g0["fm16"], m)] for m in M1S}; R["m2_ground_vs_m1"] = {str(m): m2(O["ground"]["all"]["fm16"], m) for m in M1S}
+    R["m2_vs_m1"] = {str(m): [m2(g0["fm9"], m), m2(g0["fm16"], m)] for m in M1S}; R["m2_ground_vs_m1"] = {str(m): m2(O["ground"]["sdss_ztf"]["fm16"], m) for m in M1S}
     F = list(O["fake"].values()); det = [x for x in F if x["gain"] > 100]; R["fakes"] = dict(total=nf, detected=len(det), floor_above_truth=sum(x["fm16"] > x["fm_true"] for x in det), as_heavy=sum(x["fm16"] >= g0["fm16"] for x in det), strong=sum(x["gain"] > (f.line - g0["chi2"]) / 2 for x in det), largest_floor=max(x["m2_16"] for x in det))
     # companion made of 1-6 equal ordinary stars: largest mass function its shared light would show
-    plx = g0["best"][3]; MG = R["g_mag"] + 5 * np.log10(plx / 100) - R["ag"]; R["abs_mag"] = MG; R["fit_parallax"] = plx; R["distance_pc"] = 1000 / plx; L = {}
+    plx = g0["best"][3]; MG = R["g_mag"] + 5 * np.log10(plx / 100) - R["ag"]; R["abs_mag"] = MG; R["fit_parallax"] = plx; R["distance_pc"] = 1000 / plx; R["tangential_km_s"] = 4.7405 * float(np.hypot(*R["pm"])) / plx; L = {}
     for n in (1, 2, 3, 4, 6):
         o = []
         for m in np.linspace(.1, 3, 300):
             l = n * 10**(-.4 * (np.interp(m, dw[:, 0], dw[:, 1]) - MG))
             if l < 1: o.append((M1 + n * m) * max(n * m / (M1 + n * m) - l, 0)**3)      # companion light as a fraction of all light
         L[str(n)] = max(o)
-    R["ordinary_fm"] = L; R["two_white_dwarfs_fm"] = {str(m): (2 * m)**3 / (2 * m + M1)**2 for m in (1.3, 1.4)}
+    R["ordinary_fm"] = L; R["two_white_dwarfs_fm"] = {str(m): {str(a): (2 * m)**3 / (2 * m + a)**2 for a in M1S} for m in (1.3, 1.4)}
     # comparison-star drift, and the drift the lightest Gaia-only orbit would need
     G = ground(); dr = drifts(G); R["survey_drift"] = {k: {x: y for x, y in v.items() if x != "all"} for k, v in dr.items()}; o9 = g0["orbit9"]; P, e, tp, p = o9[:4]; c = o9[4:]
     x, y = xy(f.t, P, e, tp, c); M = np.column_stack([f.S, f.C, f.t * f.S, f.t * f.C]) / d[:, 4:5]; k5 = np.linalg.lstsq(M, (f.y0 - p * f.pf0 - x * f.S - y * f.C) / d[:, 4], rcond=None)[0]; R["light_orbit_test"] = {}
@@ -297,7 +320,7 @@ def main():
         w = G[k]["target"].copy(); t = w[:, 0] - T0; x, y = xy(t, P, e, tp, c); w[:, 1] -= k5[0] + k5[2] * t + x; w[:, 2] -= k5[1] + k5[3] * t + y; md = np.array(dr[k]["mean"]); dev = np.array([line(w, 1)[1], line(w, 2)[1]]) - md; al = np.hypot(*(np.array(dr[k]["all"]) - md).T)
         R["light_orbit_test"][k] = dict(target=float(np.hypot(*dev)), largest_comparison=float(al.max()), stars=len(al))
     # drift left in each survey after subtracting the best orbit of the fit without Pan-STARRS1 (East, North), and its formal error
-    P, e, tp, p, *c = O["ground"]["no_ps1"]["best"]; x, y = xy(f.t, P, e, tp, c); k5 = np.linalg.lstsq(M, (f.y0 - p * f.pf0 - x * f.S - y * f.C) / d[:, 4], rcond=None)[0]; R["leftover_drift"] = {}
+    P, e, tp, p, *c = O["ground"]["sdss_ztf"]["best"]; x, y = xy(f.t, P, e, tp, c); k5 = np.linalg.lstsq(M, (f.y0 - p * f.pf0 - x * f.S - y * f.C) / d[:, 4], rcond=None)[0]; R["leftover_drift"] = {}
     for k in ("ps1", "ztf"):
         w = G[k]["target"].copy(); t = w[:, 0] - T0; x, y = xy(t, P, e, tp, c); w[:, 1] -= k5[0] + k5[2] * t + x; w[:, 2] -= k5[1] + k5[3] * t + y; X = np.column_stack([np.ones(len(w)), w[:, 0] - w[:, 0].mean()]) / w[:, 3:4]
         R["leftover_drift"][k] = dict(east=float(line(w, 1)[1] - dr[k]["mean"][0]), north=float(line(w, 2)[1] - dr[k]["mean"][1]), err=float(np.linalg.inv(X.T @ X)[1, 1]**.5))

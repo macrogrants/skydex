@@ -33,7 +33,9 @@ def build(work=None):
                 g = v[np.round(v[:, 0]) == y].copy()
                 g[:, 1:3] = np.clip(g[:, 1:3], np.median(g[:, 1:3], 0) - 60, np.median(g[:, 1:3], 0) + 60)   # tame outliers
                 w = 1 / g[:, 3] ** 2; m = (g[:, :3] * w[:, None]).sum(0) / w.sum()
-                out.append([k, s, len(g), "%.4f" % m[0], "%.3f" % m[1], "%.3f" % m[2], "%.3f" % w.sum() ** -.5])
+                # enlarge the error where the exposures of that year scatter more than their formal errors say
+                q = np.sqrt((w[:, None] * (g[:, 1:3] - m[1:3]) ** 2).sum() / (2 * len(g) - 2)) if len(g) > 2 else 1.
+                out.append([k, s, len(g), "%.4f" % m[0], "%.3f" % m[1], "%.3f" % m[2], "%.3f" % (max(1., q) * w.sum() ** -.5)])
     with open(os.path.join(HERE, "ground_yearly.csv"), "w", newline="") as f:
         csv.writer(f, lineterminator="\n").writerows([["survey", "star", "exposures", "year", "x_mas", "y_mas", "err_mas"], *out])
     print("ground_yearly.csv", len(out), "rows")
