@@ -50,13 +50,13 @@ reproduce:
   - path: findings/code/warm-side-pairs/glow.py
     label: Colour of the varying light, and a test of alternate cycles
 credit:
-  observed_by: ESA Gaia (DPAC); ZTF; Pan-STARRS1; DESI
+  observed_by: ESA Gaia (DPAC); ZTF; Pan-STARRS1; DESI; SDSS
   measured_by: Haden Wasserbaech, working with Claude AI agents
   found_by: Haden Wasserbaech, working with Claude AI agents. Catalogued as white dwarf candidates by Gentile Fusillo et al. (2021).
 data:
   survey: Gaia DR4; ZTF; Pan-STARRS1; DESI
-  release: Gaia DR4 epoch photometry; ZTF public light curves (through the SNAD viewer); Pan-STARRS1 DR2 detections; one DESI DR1 spectrum (through SPARCL)
-  usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; read through the SNAD mirror (Malanchev et al. 2023). Pan-STARRS1: Chambers et al. 2016; via MAST at STScI. DESI DR1.'
+  release: Gaia DR4 epoch photometry; ZTF public light curves (through the SNAD viewer); Pan-STARRS1 DR2 detections; one DESI DR1 spectrum (through SPARCL); three SDSS DR20 spectra
+  usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; read through the SNAD mirror (Malanchev et al. 2023). Pan-STARRS1: Chambers et al. 2016; via MAST at STScI. DESI DR1. SDSS and SDSS-V (www.sdss.org).'
 known_check:
   date: '2026-12-22'
   sources:
@@ -68,7 +68,7 @@ reported_to: not yet
 ---
 
 ## Plain-language summary
-These three faint blue stars get brighter and dimmer every 70 to 72 minutes, and have kept time for more than ten years. The change is larger in red light than in green. The simplest explanation is a small, cool object circling a hot white dwarf. The side facing the white dwarf is warmed and glows, and we see that side come and go once per orbit. In such a tight orbit the object cannot be much larger than Jupiter. Spectra are needed to confirm this.
+These three faint blue stars get brighter and dimmer every 70 to 72 minutes, and have kept time for more than ten years. The change is larger in red light than in green. The simplest explanation is a small, cool object circling a hot white dwarf. The side facing the white dwarf is warmed and glows, and we see that side come and go once per orbit. In such a tight orbit the object cannot be much larger than Jupiter. Better spectra, taken through a whole orbit, are needed to confirm this.
 
 ## Methods
 We searched the Gaia DR4 brightness measurements of 359,000 white dwarf candidates for short periods and tested the best in ZTF. For these stars, Gaia and ZTF were each searched alone from 5 to 60 cycles per day. One period and one peak time were then fitted to all bands, with a free size per band. Pan-STARRS was not used to find any period.
@@ -96,6 +96,10 @@ If the period is the orbit, anything that fits beside a white dwarf must be dens
 
 Limits:
 - The companions are inferred from colour alone. A magnetic white dwarf slowly drawing gas from a companion can also vary most in red light.
-- The stars are catalogued as white dwarfs from colour, brightness and distance. The distance of WDJ1502-2113 is so uncertain that it could be a larger, more distant kind of hot star. It and WDJ1835+2126 have no public spectrum that we could find.
-- WDJ1618+1028 has one short, noisy DESI spectrum with weak hydrogen lines. They may be shifted by about 260 km/s towards us. A brown dwarf would swing the white dwarf by only about 60 km/s, so either the pair as a whole moves fast, or the companion is heavier. We do not rely on one spectrum this noisy.
+- The stars are catalogued as white dwarfs from colour, brightness and distance. The distance of WDJ1502-2113 is so uncertain that it could be a larger, more distant kind of hot star. We found no public spectrum of it.
+- WDJ1835+2126 has two short, noisy SDSS DR20 spectra (August 2024). They show weak, broad hydrogen absorption lines and no clear emission lines, and are too noisy to measure an orbit.
+- WDJ1618+1028 has a short, noisy DESI spectrum with weak hydrogen lines. They may be shifted by about 260 km/s towards us. A brown dwarf would swing the white dwarf by only about 60 km/s, so either the pair as a whole moves fast, or the companion is heavier. We do not rely on one spectrum this noisy. A second short spectrum, from SDSS in May 2023, also shows hydrogen lines, but its velocity is too uncertain to confirm or exclude the shift.
 - Spectra through one orbit would settle all three.
+
+## Corrections
+- 2026-12-23: The entry said that we could find no public spectrum of WDJ1835+2126. SDSS DR20 has two, and we had not looked there. It also has one of WDJ1618+1028, now added. The periods and colours are unchanged.
