@@ -5,6 +5,10 @@ Usage:
   python3 -I findings/code/tyc-8586-3216-1/reproduce.py            # full live archive run
   python3 -I findings/code/tyc-8586-3216-1/reproduce.py --offline  # offline verification from data_bundle.json
 
+Dependencies:
+  Offline mode: numpy, scipy, astropy, matplotlib, pillow
+  Live mode:    also duckdb, requests
+
 Outputs:
   findings/code/tyc-8586-3216-1/data_bundle.json
   findings/code/tyc-8586-3216-1/results.json
@@ -26,13 +30,21 @@ import numpy as np
 from scipy.optimize import least_squares
 
 SID = 5317110899047503232
-UA = {"User-Agent": "skydex-tyc-8586-3216-1-reproduce/1.0"}
+UA = {"User-Agent": "skydex-tyc-8586-3216-1-reproduce/1.1"}
 S3 = "https://gaia-dr4.eu-1.cdn77-storage.com/"
 
 CODE_DIR = Path(__file__).resolve().parent
 REPO_ROOT = CODE_DIR.parents[2]
 ASSET_DIR = REPO_ROOT / "findings" / "assets" / "tyc-8586-3216-1"
 ASSET_DIR.mkdir(parents=True, exist_ok=True)
+
+# Pecaut & Mamajek (2013; v2022.04.16) empirical main-sequence Gaia M_G vs mass (Msun)
+PM_MASS = np.array([0.40, 0.50, 0.60, 0.70, 0.80, 0.90, 1.00, 1.10, 1.20, 1.25, 1.35, 1.45, 1.55, 1.65, 1.80, 2.00, 2.20, 2.50])
+PM_MG = np.array([9.40, 8.40, 7.45, 6.55, 5.73, 5.03, 4.71, 4.17, 3.63, 3.48, 3.19, 2.90, 2.61, 2.32, 1.84, 1.26, 0.82, 0.30])
+
+
+def ms_mg(mass_msun: float) -> float:
+    return float(np.interp(mass_msun, PM_MASS, PM_MG))
 
 
 def sid_to_quat(s: int) -> str:
@@ -84,14 +96,17 @@ def fetch_live_bundle() -> tuple[dict, dict]:
     def fetch_table(pref: str, cols: str = "*"):
         for L in range(7, 0, -1):
             r = requests.get(S3 + f"?prefix={pref}region={qstr[:L]}/", timeout=20, headers=UA)
+            if r.status_code != 200:
+                continue
             ks = [S3 + k for k in re.findall(r"<Key>([^<]+)</Key>", r.text) if k.endswith(".parquet")]
             if ks:
                 rel = con.execute(f"SELECT {cols} FROM read_parquet({ks}) WHERE source_id = {SID}")
                 return [d[0] for d in rel.description], rel.fetchall(), ks
-        return [], [], []
+        return None, None, []
 
     print("[1/7] Fetching Gaia DR4 astrometry, spectroscopy, photometry, and catalog audit...", flush=True)
-    orbit_table_counts = {}
+    # Query all 10 Gaia DR4 orbital/binary tables + exoplanet table; never turn missing tables into 0
+    orbit_table_counts: dict[str, int | str] = {}
     for pref in [
         "Gaia/gdr4/Non-single_stars/NssTwoBodyOrbit/data/",
         "Gaia/gdr4/Non-single_stars/NssTwoBodyOrbitSupp/data/",
@@ -103,12 +118,25 @@ def fetch_live_bundle() -> tuple[dict, dict]:
         "Gaia/gdr4/Spectroscopy/RvsTwoBodyOrbit/data/",
         "Gaia/gdr4/Spectroscopy/RvsEpochParametersDouble/data/",
     ]:
-        _, rows, _ = fetch_table(pref, "count(*)")
-        orbit_table_counts[pref.split("/")[3]] = int(rows[0][0]) if rows else 0
+        tname = pref.split("/")[3]
+        cols_t, rows_t, ks_t = fetch_table(pref, "count(*)")
+        if not ks_t or rows_t is None:
+            raise RuntimeError(f"Failed to locate regional parquet shard for {tname} (region {qstr})")
+        orbit_table_counts[tname] = int(rows_t[0][0])
+
     bh_cnt = con.execute(
         f"SELECT count(*) FROM read_parquet('{S3}Gaia/gdr4/Performance_verification/BhTwoBodyOrbit/data/BhTwoBodyOrbit.parquet') WHERE source_id={SID}"
     ).fetchall()[0][0]
     orbit_table_counts["BhTwoBodyOrbit"] = int(bh_cnt)
+
+    # Also check GaiaExoplanetCandidates directly on CDN77
+    r_ex = requests.get(S3 + "?prefix=Gaia/gdr4/Performance_verification/GaiaExoplanetCandidates/data/", timeout=20, headers=UA)
+    ex_ks = [S3 + k for k in re.findall(r"<Key>([^<]+)</Key>", r_ex.text) if k.endswith(".parquet")]
+    if ex_ks:
+        ex_cnt = con.execute(f"SELECT count(*) FROM read_parquet({ex_ks}) WHERE source_id={SID}").fetchall()[0][0]
+        orbit_table_counts["GaiaExoplanetCandidates"] = int(ex_cnt)
+    else:
+        orbit_table_counts["GaiaExoplanetCandidates"] = "not_checked"
 
     asa_cols, asa_rows, _ = fetch_table(
         "Gaia/gdr4/All-source/AllSourceAstrometry/data/",
@@ -172,7 +200,7 @@ def fetch_live_bundle() -> tuple[dict, dict]:
         "teff_gspphot, logg_gspphot, mh_gspphot, ag_gspphot, ebpminrp_gspphot",
     )
     ap_xp = dict(zip(ap_xp_c, ap_xp_r[0]))
-    mc_c, mc_r, _ = fetch_table("Gaia/gdr4/Astrophysical_parameters/McmcSamplesGspPhot/data/", "mass, radius, logage, absmag_g")
+    _, mc_r, _ = fetch_table("Gaia/gdr4/Astrophysical_parameters/McmcSamplesGspPhot/data/", "mass, radius, logage, absmag_g")
     mc_mass = np.asarray(mc_r[0][0], float)
     mc_rad = np.asarray(mc_r[0][1], float)
     mc_absmag = np.asarray(mc_r[0][3], float)
@@ -255,47 +283,79 @@ def fetch_live_bundle() -> tuple[dict, dict]:
         "g_ptp_mmag": round(float(np.ptp(g_mags) * 1000.0), 2),
     }
 
-    print("[2/7] Fetching 2MASS (1998.91) & AllWISE from IRSA TAP...", flush=True)
-    def irsa_csv_retry(query: str, expected_col: str) -> dict:
-        last_err = ""
-        for attempt in range(4):
+    print("[2/7] Fetching 2MASS (1998.91) & AllWISE (IRSA TAP with Harvard VizieR fallback)...", flush=True)
+    def irsa_csv_try(query: str, expected_col: str) -> dict | None:
+        for attempt in range(2):
             try:
                 resp = requests.post(
                     "https://irsa.ipac.caltech.edu/TAP/sync",
                     data={"REQUEST": "doQuery", "LANG": "ADQL", "FORMAT": "csv", "QUERY": query},
-                    timeout=35,
+                    timeout=12,
                     headers=UA,
                 )
                 if resp.status_code == 200 and resp.text.startswith(expected_col):
                     rows = list(csv.DictReader(io.StringIO(resp.text)))
                     if rows:
                         return rows[0]
-                last_err = f"HTTP {resp.status_code}: {resp.text[:160]}"
-            except Exception as exc:
-                last_err = str(exc)
-            time.sleep(2.0 * (attempt + 1))
-        raise RuntimeError(f"IRSA TAP query failed after 4 retries: {last_err}")
+            except Exception:
+                pass
+            time.sleep(1.0)
+        return None
+
+    def vizier_cfa_row(source: str, out_cols: str) -> dict:
+        resp = requests.get(
+            "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+            params={"-source": source, "-c": f"{ra0_ref:.6f} {dec0_ref:+.6f}", "-c.rs": "6", "-out": out_cols},
+            timeout=20,
+            headers=UA,
+        )
+        resp.raise_for_status()
+        lines = [l for l in resp.text.splitlines() if l and not l.startswith("#")]
+        if len(lines) < 4:
+            raise RuntimeError(f"VizieR CfA {source} returned no rows")
+        hdr = [c.strip() for c in lines[0].split("\t")]
+        vals = [c.strip() for c in lines[3].split("\t")]
+        return dict(zip(hdr, vals))
 
     q2m = f"SELECT TOP 1 designation, ra, dec, jdate, j_m, j_cmsig, h_m, h_cmsig, k_m, k_cmsig FROM fp_psc WHERE CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',{ra0_ref:.6f},{dec0_ref:.6f},0.0015))=1"
-    tm = irsa_csv_retry(q2m, "designation")
-    twomass = {
-        "designation": "2MASS J" + tm["designation"],
-        "ra": float(tm["ra"]),
-        "dec": float(tm["dec"]),
-        "mjd": round(float(tm["jdate"]) - 2400000.5, 4),
-        "j_mag": float(tm["j_m"]), "j_err": float(tm["j_cmsig"]),
-        "h_mag": float(tm["h_m"]), "h_err": float(tm["h_cmsig"]),
-        "k_mag": float(tm["k_m"]), "k_err": float(tm["k_cmsig"]),
-    }
+    tm = irsa_csv_try(q2m, "designation")
+    if tm is not None:
+        twomass = {
+            "designation": "2MASS J" + tm["designation"],
+            "ra": float(tm["ra"]), "dec": float(tm["dec"]),
+            "mjd": round(float(tm["jdate"]) - 2400000.5, 4),
+            "j_mag": float(tm["j_m"]), "j_err": float(tm["j_cmsig"]),
+            "h_mag": float(tm["h_m"]), "h_err": float(tm["h_cmsig"]),
+            "k_mag": float(tm["k_m"]), "k_err": float(tm["k_cmsig"]),
+        }
+    else:
+        vz = vizier_cfa_row("II/246/out", "RAJ2000,DEJ2000,2MASS,JD,Jmag,e_Jmag,Hmag,e_Hmag,Kmag,e_Kmag")
+        twomass = {
+            "designation": "2MASS J" + vz["2MASS"],
+            "ra": float(vz["RAJ2000"]), "dec": float(vz["DEJ2000"]),
+            "mjd": round(float(vz["JD"]) - 2400000.5, 4),
+            "j_mag": float(vz["Jmag"]), "j_err": float(vz["e_Jmag"]),
+            "h_mag": float(vz["Hmag"]), "h_err": float(vz["e_Hmag"]),
+            "k_mag": float(vz["Kmag"]), "k_err": float(vz["e_Kmag"]),
+        }
 
     qaw = f"SELECT TOP 1 designation, ra, dec, w1mpro, w1sigmpro, w2mpro, w2sigmpro, w3mpro, w3sigmpro, w4mpro FROM allwise_p3as_psd WHERE CONTAINS(POINT('ICRS',ra,dec), CIRCLE('ICRS',{ra0_ref:.6f},{dec0_ref:.6f},0.0015))=1"
-    aw = irsa_csv_retry(qaw, "designation")
-    allwise = {
-        "designation": "WISEA " + aw["designation"],
-        "w1": float(aw["w1mpro"]), "w1_err": float(aw["w1sigmpro"]),
-        "w2": float(aw["w2mpro"]), "w2_err": float(aw["w2sigmpro"]),
-        "w3": float(aw["w3mpro"]), "w3_err": float(aw["w3sigmpro"]),
-    }
+    aw = irsa_csv_try(qaw, "designation")
+    if aw is not None:
+        allwise = {
+            "designation": "WISEA " + aw["designation"],
+            "w1": float(aw["w1mpro"]), "w1_err": float(aw["w1sigmpro"]),
+            "w2": float(aw["w2mpro"]), "w2_err": float(aw["w2sigmpro"]),
+            "w3": float(aw["w3mpro"]), "w3_err": float(aw["w3sigmpro"]),
+        }
+    else:
+        vz = vizier_cfa_row("II/328/allwise", "AllWISE,W1mag,e_W1mag,W2mag,e_W2mag,W3mag,e_W3mag")
+        allwise = {
+            "designation": "WISEA " + vz["AllWISE"],
+            "w1": float(vz["W1mag"]), "w1_err": float(vz["e_W1mag"]),
+            "w2": float(vz["W2mag"]), "w2_err": float(vz["e_W2mag"]),
+            "w3": float(vz["W3mag"]), "w3_err": float(vz["e_W3mag"]),
+        }
 
     print("[3/7] Fetching SkyMapper DR4 u,v,g,r,i,z photometry + FITS cutouts...", flush=True)
     qsm = (
@@ -347,7 +407,7 @@ def fetch_live_bundle() -> tuple[dict, dict]:
                     "exptime_s": float(chosen.get("exptime") or 0),
                 }
 
-    print("[4/7] Fetching ASAS-SN V3 8.5-yr light curve + MAST GALEX/TIC...", flush=True)
+    print("[4/7] Fetching ASAS-SN V3 8.5-yr light curve + prior-art checks (SB9, Paliwal)...", flush=True)
     rlc = requests.get("https://asassn-v3.ifa.hawaii.edu/v3/stars/102454597/lc?format=csv", timeout=35, headers=UA)
     lc_lines = [l for l in rlc.text.splitlines() if l and not l.startswith("#")]
     asassn_pts = []
@@ -376,18 +436,56 @@ def fetch_live_bundle() -> tuple[dict, dict]:
         "nightly_mjd_mag": asassn_nightly,
     }
 
-    galex_hits = -1
+    # Live prior-art checks with explicit status handling (non-complete status -> "not_run")
+    prior_checks: dict[str, dict] = {}
+    # SB9 via Harvard VizieR mirror + Capella control
     try:
-        rg = requests.post(
-            "https://mast.stsci.edu/api/v0/invoke",
-            data={"request": json.dumps({"service": "Mast.Catalogs.Galex.Cone", "params": {"ra": ra0_ref, "dec": dec0_ref, "radius": 0.002}, "format": "json"})},
-            timeout=20,
+        r_sb9 = requests.get(
+            "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+            params={"-source": "B/sb9/main", "-c": f"{ra0_ref:.5f} {dec0_ref:+.5f}", "-c.rm": "5"},
+            timeout=15,
             headers=UA,
         )
-        if rg.status_code == 200:
-            galex_hits = len(rg.json().get("data", []))
+        r_ctrl = requests.get(
+            "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv",
+            params={"-source": "B/sb9/main", "-c": "79.1723 +45.9980", "-c.rm": "5"},
+            timeout=15,
+            headers=UA,
+        )
+        if r_sb9.status_code == 200 and r_ctrl.status_code == 200:
+            t_rows = [l for l in r_sb9.text.splitlines() if l and not l.startswith("#") and not l.startswith("-")]
+            c_rows = [l for l in r_ctrl.text.splitlines() if l and not l.startswith("#") and not l.startswith("-")]
+            # Header + units = 2 lines when rows exist; 0 lines when empty
+            n_t = max(0, len(t_rows) - 2) if t_rows else 0
+            n_c = max(0, len(c_rows) - 2) if c_rows else 0
+            prior_checks["sb9_cfa"] = {"status": "checked" if n_c > 0 else "not_run", "target_rows": n_t, "capella_ctrl_rows": n_c}
+        else:
+            prior_checks["sb9_cfa"] = {"status": "not_run"}
     except Exception:
-        galex_hits = -1
+        prior_checks["sb9_cfa"] = {"status": "not_run"}
+
+    # Paliwal Zenodo 24764959 live check
+    try:
+        rz = requests.get("https://zenodo.org/api/records/24764959", timeout=15, headers=UA)
+        if rz.status_code == 200:
+            csv_files = [f for f in rz.json().get("files", []) if f["key"].endswith(".csv")]
+            if csv_files:
+                rf = requests.get(csv_files[0]["links"]["self"], timeout=20, headers=UA)
+                if rf.status_code == 200:
+                    prior_checks["paliwal_zenodo_24764959"] = {
+                        "status": "checked",
+                        "file": csv_files[0]["key"],
+                        "n_rows": max(0, len(rf.text.splitlines()) - 1),
+                        "matched": str(SID) in rf.text,
+                    }
+                else:
+                    prior_checks["paliwal_zenodo_24764959"] = {"status": "not_run"}
+            else:
+                prior_checks["paliwal_zenodo_24764959"] = {"status": "not_run"}
+        else:
+            prior_checks["paliwal_zenodo_24764959"] = {"status": "not_run"}
+    except Exception:
+        prior_checks["paliwal_zenodo_24764959"] = {"status": "not_run"}
 
     bundle = {
         "source_id": SID,
@@ -412,7 +510,8 @@ def fetch_live_bundle() -> tuple[dict, dict]:
         "skymapper": skymapper,
         "wcs_check": wcs_check,
         "asassn_summary": asassn_summary,
-        "galex_hits": galex_hits,
+        "prior_checks": prior_checks,
+        "galex_status": "not_run_no_ais_coverage",
     }
     return bundle, fits_imgs
 
@@ -434,32 +533,22 @@ def collapse_visits(transits: list[dict], gap_d: float = 1.5) -> list[dict]:
 
 
 def run_orbit_analysis(bundle: dict) -> dict:
-    """Full coupled 3D Campbell analysis addressing every referee check:
-      - Calibrated jit_ast = 0.018 mas (rchi2 ~ 1.0)
-      - Reconciled dual host mass: M1_spec = g*R^2/G from ApRvs (1.445 Msun) AND M1_gspphot = 1.81 Msun
-      - True M2-fixed profile likelihood (fixing M2, optimizing over P and all other elements!)
-      - Unconstrained fdil in [0.1, 1.5] testing both rho > 1 and rho < 1
-      - Truly leak-free calendar-blocked 5-fold CV (shared MJD cuts, intact visits, blind init)
-      - N = 500 visit-block bootstrap with 2MASS ±80 mas jitter, ZP ±0.015 mas systematic, and M1 draws
-      - Exact F_obs = F_giant + F_comp SkyMapper u,g SED decomposition (including F3V, A8V, A5V, and G5V+G5V)
-      - Exact vacuum rest-frame Ca II 866.452 nm wing asymmetry (dv = 0)
+    """Coupled 3D Campbell analysis with calibrated jitter, self-consistent luminous-companion
+    joint fits, true M2 profile likelihood, leak-free CV, and 500-draw visit-block bootstrap.
     """
-    print("[5/7] Running calibrated coupled 3D Campbell suite, true M2 profile, leak-free CV, and 500-draw visit bootstrap...", flush=True)
+    print("[5/7] Running coupled 3D Campbell suite, luminous-companion joint grid, CV, and 500-draw bootstrap...", flush=True)
     transits = bundle["transits"]
     visits = collapse_visits(transits, gap_d=1.5)
     rv_ep = bundle["rv_epochs"]
     ra0_ref, dec0_ref = bundle["ra0_ref"], bundle["dec0_ref"]
     cosd = math.cos(math.radians(dec0_ref))
     tm = bundle["twomass"]
-    zp_bias = float(bundle["asa"]["tentative_parallax_bias"])  # -0.0609 mas
+    zp_bias = float(bundle["asa"]["tentative_parallax_bias"])
 
-    # Exact spectroscopic host mass from Gaia DR4 ApRvs (logg = 2.517, R_FLAME = 10.975 R_sun):
-    # M1_spec = 10^(logg) * R^2 / G_cgs / Msun_g
     logg_spec = float(bundle["ap_rvs"]["logg_gspspec_calib"])
     rad_spec = float(bundle["ap_rvs"]["radius_flame_spec"])
-    # g_sun_cgs = 27420.0 cm/s^2 -> M1/Msun = (10^logg / 27420.0) * (R/Rsun)^2
-    m1_spec = round((10.0 ** logg_spec / 27420.0) * (rad_spec ** 2), 3)  # ~1.445 Msun
-    m1_gsp = float(bundle["gsp_mcmc"]["mass_p50"])  # ~1.81 Msun
+    m1_spec = round((10.0 ** logg_spec / 27420.0) * (rad_spec ** 2), 3)
+    m1_gsp = float(bundle["gsp_mcmc"]["mass_p50"])
 
     t_a = np.array([x["mjd"] for x in transits], float)
     psi_r = np.radians(np.array([x["psi_deg"] for x in transits], float))
@@ -468,7 +557,7 @@ def run_orbit_analysis(bundle: dict) -> dict:
     eal = np.array([x["err_al"] for x in transits], float)
     dt_yr = (t_a - 57936.0) / 365.25
     s_p, c_p = np.sin(psi_r), np.cos(psi_r)
-    # Calibrated astrometric jitter (median formal err_al = 0.0273 mas, RMS = 0.0295 mas -> jit_ast = 0.018 mas gives rchi2 ~ 1.0!)
+    # Astrometric per-transit jitter tuned so reduced chi2 ~ 1
     jit_ast = 0.018
     W = 1.0 / np.sqrt(eal**2 + jit_ast**2)
 
@@ -574,7 +663,6 @@ def run_orbit_analysis(bundle: dict) -> dict:
         def res_only(p):
             return eval_model(p)[0]
 
-        # Unconstrained fdil upper bound = 1.50 (tests both rho > 1 and rho < 1 per orbits.md Rule 15!)
         lo = ([57936.0 - 15000, 0.01, 0.15, -np.pi, -np.pi, 1.0, -300.0] if P_fixed_yr is not None else [1000.0, 57936.0 - 15000, 0.01, 0.15, -np.pi, -np.pi, 1.0, -300.0]) + ([] if fix_dark else [0.10])
         hi = ([57936.0 + 15000, 0.88, np.pi - 0.15, np.pi, np.pi, 120.0, 300.0] if P_fixed_yr is not None else [15000.0, 57936.0 + 15000, 0.88, np.pi - 0.15, np.pi, np.pi, 120.0, 300.0]) + ([] if fix_dark else [1.50])
 
@@ -647,7 +735,7 @@ def run_orbit_analysis(bundle: dict) -> dict:
 
     all_a, all_r = np.arange(len(t_a)), np.arange(len(t_rv))
 
-    # Main calibrated models (jit_ast = 0.018 mas -> rchi2 ~ 0.96!)
+    # Main models
     c_zp, p_zp, b_zp, ra_zp, vm_zp = fit_coupled(all_a, all_r, fix_dark=True, use_2m=True, zp_val=zp_bias)
     m_zp = extract_metrics(c_zp, p_zp, b_zp, ra_zp, vm_zp, fix_dark=True, zp_val=zp_bias, use_2m=True)
 
@@ -657,11 +745,72 @@ def run_orbit_analysis(bundle: dict) -> dict:
     c_free, p_free, b_free, ra_free, vm_free = fit_coupled(all_a, all_r, fix_dark=False, use_2m=True, zp_val=zp_bias)
     m_free = extract_metrics(c_free, p_free, b_free, ra_free, vm_free, fix_dark=False, zp_val=zp_bias, use_2m=True)
 
-    # Photocenter-dilution alpha profile (testing rho = 1/alpha across 0.3..1.2 -> honest astrometry-only light limit!)
+    # Photocenter-dilution alpha profile
     alpha_profile = []
     for alp in [0.30, 0.50, 0.70, 0.80, 0.90, 1.00, 1.10, 1.20]:
-        ca, pa, _, _, _ = fit_coupled(all_a, all_r, fix_dark=True, fdil_fixed=alp, use_2m=True, zp_val=zp_bias, p_init=p_zp)
+        ca, _, _, _, _ = fit_coupled(all_a, all_r, fix_dark=True, fdil_fixed=alp, use_2m=True, zp_val=zp_bias, p_init=p_zp)
         alpha_profile.append({"alpha": alp, "rho": round(1.0 / alp, 3), "chi2": round(ca, 2), "dchi2_vs_free": round(ca - c_free, 2)})
+
+    # Self-consistent luminous-companion joint fit: alpha = 1 - beta*(M1+M2)/M2
+    # where beta = F_comp,G / F_tot,G from Pecaut & Mamajek (2013; v2022.04.16) M_G(M)
+    dm = 5.0 * math.log10(m_zp["d_pc"]) - 5.0
+    mg_tot_system = float(bundle["gs_phot"]["phot_g_mean_mag"]) - dm - float(bundle["ap_xp"]["ag_gspphot"])
+    luminous_joint = {"mg_tot_system": round(mg_tot_system, 3), "by_m1": {}}
+    m2_lum_grid = [1.15, 1.25, 1.35, 1.45, 1.55, 1.65, 1.80, 2.00, 2.20]
+    for m1_lbl, m1_val in [("1.20", 1.20), ("1.45", m1_spec), ("1.81", m1_gsp)]:
+        single_rows, pair_rows = [], []
+        for mode, out_list in [("single_ms", single_rows), ("equal_pair", pair_rows)]:
+            for m2_v in m2_lum_grid:
+                mg_c = ms_mg(m2_v) if mode == "single_ms" else (ms_mg(0.5 * m2_v) - 0.7526)
+                beta = 10.0 ** (-0.4 * (mg_c - mg_tot_system))
+                if beta >= 0.99:
+                    continue
+                alpha = 1.0 - beta * (m1_val + m2_v) / m2_v
+                if alpha <= 0.02:
+                    continue
+                best_c = 1e18
+                best_p = None
+                for pmul in (0.85, 1.0, 1.30):
+                    p_try = p_zp.copy()
+                    p_try[0] *= pmul
+                    cl, pl, _, _, _ = fit_coupled(
+                        all_a, all_r, fix_dark=True, fdil_fixed=alpha, use_2m=True, zp_val=zp_bias,
+                        M2_fixed=(m1_val, m2_v), p_init=p_try,
+                    )
+                    if cl < best_c:
+                        best_c, best_p = cl, pl
+                out_list.append({
+                    "M2": m2_v, "beta_G": round(beta, 4), "alpha": round(alpha, 3),
+                    "P_yr": round(float(best_p[0] / 365.25), 2),
+                    "chi2": round(float(best_c), 2),
+                    "dchi2_vs_unseen": round(float(best_c - c_zp), 2),
+                })
+        # Also test conservative +0.35 mag fainter ZAMS offset for single MS stars at M2 in [1.25, 1.65]
+        zams_min_dchi2 = 1e18
+        for m2_v in [1.25, 1.35, 1.45, 1.55, 1.65]:
+            beta_z = 10.0 ** (-0.4 * ((ms_mg(m2_v) + 0.35) - mg_tot_system))
+            alpha_z = 1.0 - beta_z * (m1_val + m2_v) / m2_v
+            if alpha_z <= 0.02:
+                continue
+            cl, _, _, _, _ = fit_coupled(
+                all_a, all_r, fix_dark=True, fdil_fixed=alpha_z, use_2m=True, zp_val=zp_bias,
+                M2_fixed=(m1_val, m2_v), p_init=p_zp,
+            )
+            zams_min_dchi2 = min(zams_min_dchi2, float(cl - c_zp))
+
+        best_single_all = min(single_rows, key=lambda r: r["chi2"])
+        single_125_165 = [r for r in single_rows if 1.25 <= r["M2"] <= 1.65]
+        best_single_125_165 = min(single_125_165, key=lambda r: r["chi2"])
+        best_pair = min(pair_rows, key=lambda r: r["chi2"])
+        luminous_joint["by_m1"][m1_lbl] = {
+            "m1_msun": m1_val,
+            "best_single_ms_1p25_1p65": best_single_125_165,
+            "best_single_ms_all": best_single_all,
+            "zams_fainter_0p35mag_min_dchi2_1p25_1p65": round(zams_min_dchi2, 2),
+            "best_equal_pair": best_pair,
+            "single_ms_grid": single_rows,
+            "equal_pair_grid": pair_rows,
+        }
 
     # Robustness suite
     c_no2m, p_no2m, b_no2m, ra_no2m, vm_no2m = fit_coupled(all_a, all_r, fix_dark=True, use_2m=False, zp_val=zp_bias, p_init=p_zp)
@@ -678,7 +827,7 @@ def run_orbit_analysis(bundle: dict) -> dict:
     _, p_d2, _, _, _ = fit_coupled(ia_d2, ir_d2, fix_dark=True, use_2m=True, zp_val=zp_bias, p_init=p_zp)
     fM_d2 = float(((1 - p_d2[2]**2)**1.5) * (p_d2[0]*86400) * ((p_d2[6]*1000)**3) / (2*np.pi*1.3271244e20))
 
-    # TRUE M2-fixed profile likelihood (fixes M2, optimizes over P & all elements — fixes BLOCKER #2!)
+    # True M2-fixed profile likelihood (minimized over P and all other parameters at each fixed M2)
     m2_grid = [1.10, 1.20, 1.30, 1.40, 1.50, 1.65, 1.80, 2.00, 2.25, 2.50]
     m2_profile = {"M1_spec": [], "M1_gsp": []}
     for key, m1_v in [("M1_spec", m1_spec), ("M1_gsp", m1_gsp)]:
@@ -690,20 +839,20 @@ def run_orbit_analysis(bundle: dict) -> dict:
                 "chi2": round(float(cm), 2), "dchi2": round(dchi2, 2),
             })
 
-    # Exact dark-WD (M2 = 1.40 Msun) exclusion from the true M2-fixed fits
+    # White-dwarf comparison at M2 = 1.40 Msun
     wd_excl = {}
     for label_m1, m1_t in [("M1_spec", m1_spec), ("M1_gsp", m1_gsp), ("1.30", 1.30)]:
         c_wd, _, _, _, _ = fit_coupled(all_a, all_r, fix_dark=True, use_2m=True, zp_val=zp_bias, M2_fixed=(m1_t, 1.40), p_init=p_zp)
         dchi2 = max(0.0, float(c_wd - c_zp))
         wd_excl[label_m1] = {"m1_msun": m1_t, "chi2_wd140": round(float(c_wd), 2), "delta_chi2": round(dchi2, 2), "sigma": round(math.sqrt(dchi2), 2)}
 
-    # Period uniqueness profile (P = 4..20 yr)
+    # Period uniqueness profile
     period_profile = []
     for Py in [4.0, 5.0, 6.0, 7.0, 8.0, 8.85, 10.0, 12.0, 15.0, 20.0]:
-        cp, pp, _, _, _ = fit_coupled(all_a, all_r, fix_dark=True, use_2m=True, zp_val=zp_bias, P_fixed_yr=Py)
+        cp, _, _, _, _ = fit_coupled(all_a, all_r, fix_dark=True, use_2m=True, zp_val=zp_bias, P_fixed_yr=Py)
         period_profile.append({"P_yr": Py, "chi2": round(float(cp), 2), "dchi2": round(float(cp - c_zp), 2)})
 
-    # Truly LEAK-FREE calendar-blocked 5-fold CV (shared MJD cuts across ast+RV, intact visits, blind init!)
+    # Calendar-blocked 5-fold CV (shared MJD cuts, intact visits, blind multi-start init)
     v_mjds = np.array([v["mjd_mean"] for v in visits])
     cut_mjds = np.percentile(v_mjds, [0, 20, 40, 60, 80, 100])
     cut_mjds[0] -= 10.0; cut_mjds[-1] += 10.0
@@ -718,7 +867,6 @@ def run_orbit_analysis(bundle: dict) -> dict:
         tr_r = np.where(~((t_rv >= lo_m) & (t_rv < hi_m)))[0]
         if len(te_a) == 0 or len(te_r) == 0:
             continue
-        # Blind multi-start initialization (p_init=None -> zero leakage from full-data fit!)
         _, pk, bk, _, _ = fit_coupled(tr_a, tr_r, fix_dark=True, use_2m=True, zp_val=zp_bias, p_init=None)
         P_d, Tp, e, inc, w, Om, K, gam = pk[:8]
         Mt = 2.0 * np.pi * ((t_a[te_a] - Tp) / P_d)
@@ -747,7 +895,7 @@ def run_orbit_analysis(bundle: dict) -> dict:
         "rv_improvement_factor": round(float(np.std(v_rv)) / rv_cv_rms, 1),
     }
 
-    # N = 500 Visit-Block Bootstrap with 2MASS ±80 mas jitter, ZP ±0.015 mas systematic, and M1 uncertainty!
+    # 500-draw visit-block bootstrap with 2MASS ±80 mas jitter, ZP ±0.015 mas systematic, and assumed M1 range
     visit_idx_lists = [np.where(visit_ids_per_tr == v["visit_id"])[0] for v in visits]
     rng = np.random.default_rng(20261224)
     boot_rows = []
@@ -759,7 +907,6 @@ def run_orbit_analysis(bundle: dict) -> dict:
         dx2_j = dx_2m + float(rng.normal(0.0, sig_2m))
         dy2_j = dy_2m + float(rng.normal(0.0, sig_2m))
         zp_j = zp_bias + float(rng.normal(0.0, 0.015))
-        # Combined realistic host-mass draw spanning ApRvs (1.45) and GSP-Phot (1.81): Uniform[1.30, 1.85]
         m1_draw = float(rng.uniform(1.30, 1.85))
         try:
             _, pb, _, _, _ = fit_coupled(
@@ -786,28 +933,22 @@ def run_orbit_analysis(bundle: dict) -> dict:
         p5, p16, p50, p84, p95 = np.percentile(B[:, j], [5, 16, 50, 84, 95])
         boot_stats[nm] = {"p05": round(float(p5), 3), "p16": round(float(p16), 3), "p50": round(float(p50), 3), "p84": round(float(p84), 3), "p95": round(float(p95), 3)}
 
-    # EXACT SED Flux-Budget Decomposition: F_obs = F_giant + F_comp (fixes BLOCKER #1!)
-    # Includes SkyMapper u (350 nm, blueward of Balmer jump) offset vs SDSS u (+0.25 mag for A5-A8V, +0.15 mag for F3V)
-    # Extinction: Ag = 0.462 -> E(B-V) ~ 0.177 -> A_u(SM350) = 0.88, A_g(SM510) = 0.62
-    dm = 5.0 * math.log10(m_zp["d_pc"]) - 5.0
+    # Approximate SkyMapper u/g flux decomposition (F_obs = F_giant + F_comp)
+    # Uses Pecaut & Mamajek (2013) MS magnitudes plus approximate SkyMapper u (350 nm) Balmer-jump offsets
     sm = bundle["skymapper"]
     u_obs, v_obs, g_obs = sm["u"], sm["v"], sm["g"]
     Au_sm, Ag_sm = 0.88, 0.62
-    # Single-star K-giant template expectation at Teff=4657 K, logg=2.52, [M/H]=+0.23, E(B-V)=0.177:
-    # Intrinsic SkyMapper (u-g)_0 ~ +2.45 +/- 0.12 -> reddened (u-g)_model ~ +2.71 +/- 0.12 (matches observed +2.75!)
     sed_models = {}
     for nm, Mg_c, Mu_sm_c in [
-        ("single_MS_1.85Msun_A5V", 1.70, 3.10),   # SDSS Mu=2.85 + 0.25 SM Balmer-jump offset
-        ("single_MS_1.65Msun_A8V", 2.25, 3.70),   # SDSS Mu=3.45 + 0.25 SM offset
-        ("single_MS_1.45Msun_F3V", 3.15, 4.40),   # SDSS Mu=4.25 + 0.15 SM offset (key test for M1_spec=1.45!)
-        ("inner_binary_0.80+0.80Msun_G7V", 4.75, 6.25),  # two 0.80 Msun G7V stars (Mg=5.50 each -> 4.75 combined)
+        ("single_MS_1.85Msun_A5V", 1.70, 3.10),
+        ("single_MS_1.65Msun_A8V", 2.25, 3.70),
+        ("single_MS_1.45Msun_F3V", 3.15, 4.40),
+        ("inner_binary_0.80+0.80Msun_K0V", 4.98, 6.45),  # two 0.80 Msun K0V dwarfs (M_g ~ 5.73 each -> 4.98 combined)
     ]:
         g_c = dm + Mg_c + Ag_sm
         u_c = dm + Mu_sm_c + Au_sm
-        # Exact fraction of TOTAL OBSERVED flux: f = F_comp / F_obs = 10^(-0.4 * (m_comp - m_obs))
         fg_obs = 10.0 ** (-0.4 * (g_c - g_obs))
         fu_obs = 10.0 ** (-0.4 * (u_c - u_obs))
-        # Remaining giant color if companion is subtracted from F_obs (undefined if fu_obs >= 1.0 -> companion alone exceeds F_obs!)
         if fu_obs < 0.99 and fg_obs < 0.99:
             u_giant_req = u_obs - 2.5 * math.log10(1.0 - fu_obs)
             g_giant_req = g_obs - 2.5 * math.log10(1.0 - fg_obs)
@@ -827,16 +968,17 @@ def run_orbit_analysis(bundle: dict) -> dict:
             "verdict": verdict_sed,
         }
 
-    # Exact vacuum rest-frame Ca II 866.452 nm wing symmetry (dv = 0 — fixes BLOCKER #3!)
+    # Vacuum rest-frame Ca II 866.452 nm wing asymmetry (Gaia DR4 RvsMeanSpectrum is already rest-frame)
     wl = np.array(bundle["rvs_spec"]["wl_nm_ds"])
     fl = np.array(bundle["rvs_spec"]["flux_ds"])
-    wl_c = 866.452  # Gaia DR4 RvsMeanSpectrum is already shifted to vacuum rest frame
+    wl_c = 866.452
     m_l = (wl >= wl_c - 0.35) & (wl <= wl_c - 0.08)
     m_r = (wl >= wl_c + 0.08) & (wl <= wl_c + 0.35)
     wing_asym = round(float(np.mean(fl[m_r]) - np.mean(fl[m_l])), 4)
 
     return {
         "jit_ast_mas": jit_ast,
+        "jit_ast_note": "tuned so reduced chi2 is near 1",
         "m1_ap_rvs_spec_msun": m1_spec,
         "m1_gspphot_mcmc_msun": m1_gsp,
         "n_raw_transits": len(t_a),
@@ -853,17 +995,18 @@ def run_orbit_analysis(bundle: dict) -> dict:
         "baseline_5param_ast_rms_mas": round(rms_5p_ast, 4),
         "baseline_5param_ast_chi2": round(chi2_5p_ast, 1),
         "delta_chi2_vs_5param": round(chi2_5p_ast - m_zp["chi2_ast"], 1),
-        "model_dark_zp": m_zp,
-        "model_dark_raw_plx": m_raw,
+        "model_unseen_zp": m_zp,
+        "model_unseen_raw_plx": m_raw,
         "model_free_fdil_zp": m_free,
         "alpha_profile": alpha_profile,
+        "luminous_companion_joint_fit": luminous_joint,
         "robustness": {
             "gaia_only_no_2mass": {"P_yr": float(m_no2m["P_yr"]), "M2_m1_spec": float(m_no2m["M2_m1_spec"]), "M2_m1_gsp": float(m_no2m["M2_m1_gsp"]), "chi2": float(m_no2m["chi2"])},
             "with_H8_scan_harmonics": {"P_yr": float(m_h8["P_yr"]), "M2_m1_spec": float(m_h8["M2_m1_spec"]), "M2_m1_gsp": float(m_h8["M2_m1_gsp"]), "chi2": float(m_h8["chi2"]), "delta_chi2_8param": round(float(m_zp["chi2"] - m_h8["chi2"]), 2)},
             "drop_first_year": {"P_yr": round(float(p_d1[0] / 365.25), 2), "M2_m1_spec": round(float(solve_m2(m1_spec, fM_d1 / (math.sin(p_d1[3])**3))), 3), "M2_m1_gsp": round(float(solve_m2(m1_gsp, fM_d1 / (math.sin(p_d1[3])**3))), 3)},
             "drop_last_year": {"P_yr": round(float(p_d2[0] / 365.25), 2), "M2_m1_spec": round(float(solve_m2(m1_spec, fM_d2 / (math.sin(p_d2[3])**3))), 3), "M2_m1_gsp": round(float(solve_m2(m1_gsp, fM_d2 / (math.sin(p_d2[3])**3))), 3)},
         },
-        "dark_wd_1p40_exclusion": wd_excl,
+        "wd_1p40_comparison": wd_excl,
         "m2_profile_exact": m2_profile,
         "period_profile": period_profile,
         "blocked_5fold_cv": cv_summary,
@@ -872,7 +1015,7 @@ def run_orbit_analysis(bundle: dict) -> dict:
             "dm_mag": round(dm, 2),
             "u_minus_g_obs": round(u_obs - g_obs, 2),
             "v_minus_g_obs": round(v_obs - g_obs, 2),
-            "template_giant_u_minus_g_reddened": 2.71,
+            "approx_giant_u_minus_g_note": "approximate K1-K2III reddened u-g (~+2.7 mag for Teff~4657 K, E(B-V)~0.18; not a fitted model)",
             "models": sed_models,
         },
         "rvs_ca2_866_rest_wing_asym": wing_asym,
@@ -931,8 +1074,8 @@ def make_visuals(bundle: dict, fits_imgs: dict, results: dict) -> None:
         Image.open(tmp_png).convert("RGB").save(ASSET_DIR / "cutout.webp", format="WEBP", quality=86)
         tmp_png.unlink()
 
-    # --- 4-panel verification figure (all referee fixes applied!) ---
-    m = results["model_dark_zp"]
+    # 4-panel verification figure
+    m = results["model_unseen_zp"]
     p = results["fit_params_zp"]
     P_d, Tp, e, inc, w, Om, K, gam = p[:8]
     plx_true = m["plx_true_mas"]
@@ -946,7 +1089,7 @@ def make_visuals(bundle: dict, fits_imgs: dict, results: dict) -> None:
     fig, axes = plt.subplots(2, 2, figsize=(11.2, 8.3), dpi=130)
     fig.patch.set_facecolor("white")
 
-    # Panel A: Sky-plane orbit with legend clear of orbit curve (upper-right open space)
+    # Panel A: Sky-plane orbit
     ax = axes[0, 0]
     t_orb = np.linspace(0, P_d, 400) + Tp
     E_orb = solve_E(2 * np.pi * (t_orb - Tp) / P_d, e)
@@ -982,13 +1125,13 @@ def make_visuals(bundle: dict, fits_imgs: dict, results: dict) -> None:
     ax.legend(fontsize=7.3, loc="lower left", frameon=True)
     ax.grid(alpha=0.25)
 
-    # Panel B: Radial velocity curve + 2027 forecast
+    # Panel B: Radial velocity curve + 2027 plateau note
     ax = axes[0, 1]
     rv_ep = bundle["rv_epochs"]
     yr_rv = np.array([mjd_to_jyear(x["mjd"]) for x in rv_ep])
     v_rv = np.array([x["rv"] for x in rv_ep])
     e_rv = np.array([x["err"] for x in rv_ep])
-    mjd_line = np.linspace(56800.0, 62200.0, 450)
+    mjd_line = np.linspace(56800.0, 63600.0, 500)  # extend to ~2033 to show next ~2032 dip!
     yr_line = np.array([mjd_to_jyear(x) for x in mjd_line])
     E_l = solve_E(2 * np.pi * (mjd_line - Tp) / P_d, e)
     nu_l = 2 * np.arctan2(np.sqrt(1 + e) * np.sin(0.5 * E_l), np.sqrt(1 - e) * np.cos(0.5 * E_l))
@@ -999,33 +1142,37 @@ def make_visuals(bundle: dict, fits_imgs: dict, results: dict) -> None:
     rv27 = results["visit_bootstrap"]["stats"]["RV_2027_0"]
     ax.errorbar([2027.0], [rv27["p50"]], yerr=[[rv27["p50"] - rv27["p05"]], [rv27["p95"] - rv27["p50"]]],
                 fmt="s", color="#dc2626", ms=6, elinewidth=2.0, capsize=4, zorder=6,
-                label=f"2027.0 forecast: {rv27['p50']:+.1f} [{rv27['p05']:+.1f}, {rv27['p95']:+.1f}] km/s")
-    ax.set_ylim(11.0, 45.5)
+                label=f"2027.0 plateau: {rv27['p50']:+.1f} [{rv27['p05']:+.1f}, {rv27['p95']:+.1f}] km/s")
+    ax.set_ylim(10.5, 45.5)
     ax.set_xlabel("Year (UTC)", fontsize=9.5)
     ax.set_ylabel("Radial Velocity (km/s)", fontsize=9.5)
-    ax.set_title("(B) Gaia DR4 RVS Velocities & 2027 Forecast", fontsize=10, fontweight="bold")
-    ax.legend(fontsize=7.5, loc="lower right", frameon=True)
+    ax.set_title("(B) Gaia DR4 RVS Velocities & Next Dip (~2032)", fontsize=10, fontweight="bold")
+    ax.legend(fontsize=7.3, loc="lower left", frameon=True)
     ax.grid(alpha=0.25)
 
-    # Panel C: TRUE M2-fixed profile likelihood (fixes BLOCKER #2!)
+    # Panel C: True M2-fixed profile likelihood (unseen vs equal-mass pair vs single MS)
     ax = axes[1, 0]
     p_spec = results["m2_profile_exact"]["M1_spec"]
     p_gsp = results["m2_profile_exact"]["M1_gsp"]
     ax.plot([x["M2"] for x in p_spec], [x["dchi2"] for x in p_spec], "s-", color="#059669", lw=2.0,
-            label=f"M₁ = {results['m1_ap_rvs_spec_msun']:.2f} M☉ (ApRvs g·R²/G)")
+            label=f"Unseen, M₁ = {results['m1_ap_rvs_spec_msun']:.2f} M☉ (ApRvs)")
     ax.plot([x["M2"] for x in p_gsp], [x["dchi2"] for x in p_gsp], "o-", color="#2563eb", lw=2.0,
-            label=f"M₁ = {results['m1_gspphot_mcmc_msun']:.2f} M☉ (GSP-Phot MCMC)")
+            label=f"Unseen, M₁ = {results['m1_gspphot_mcmc_msun']:.2f} M☉ (GSP-Phot)")
+    eq_spec = results["luminous_companion_joint_fit"]["by_m1"]["1.45"]["equal_pair_grid"]
+    ax.plot([x["M2"] for x in eq_spec], [x["dchi2_vs_unseen"] for x in eq_spec], "^:", color="#d97706", lw=1.6, ms=5,
+            label=f"Equal-mass pair, M₁ = {results['m1_ap_rvs_spec_msun']:.2f} M☉")
     ax.axvline(1.40, color="#dc2626", ls=":", lw=1.8, label="1.40 M☉ WD Chandrasekhar limit")
     ax.axhline(9.0, color="#64748b", ls="--", lw=1.0, label="Δχ² = 9 (3σ)")
-    ax.set_ylim(-1, 35)
+    ax.set_ylim(-3, 35)
     ax.set_xlim(1.05, 2.55)
-    ax.set_xlabel(r"Fixed Dark Companion Mass $M_2$ ($M_\odot$)", fontsize=9.5)
+    ax.set_xlabel(r"Fixed Companion Mass $M_2$ ($M_\odot$)", fontsize=9.5)
     ax.set_ylabel(r"True Profiled $\Delta\chi^2$ (minimized over $P$)", fontsize=9.5)
-    ax.set_title("(C) True Dark Companion Mass Profile Likelihood", fontsize=10, fontweight="bold")
-    ax.legend(fontsize=7.5, loc="upper right", frameon=True)
+    s_min_145 = results["luminous_companion_joint_fit"]["by_m1"]["1.45"]["best_single_ms_1p25_1p65"]["dchi2_vs_unseen"]
+    ax.set_title(f"(C) Unseen vs. Pair Mass Profile (Single MS Δχ² ≥ +{s_min_145:.0f})", fontsize=9.8, fontweight="bold")
+    ax.legend(fontsize=7.0, loc="upper right", frameon=True)
     ax.grid(alpha=0.25)
 
-    # Panel D: RvsMeanSpectrum Ca II triplet + ASAS-SN V3 inset
+    # Panel D: Rest-frame Ca II triplet + ASAS-SN V3 inset
     ax = axes[1, 1]
     wl = np.array(bundle["rvs_spec"]["wl_nm_ds"])
     fl = np.array(bundle["rvs_spec"]["flux_ds"])
@@ -1036,7 +1183,7 @@ def make_visuals(bundle: dict, fits_imgs: dict, results: dict) -> None:
     ax.set_xlabel("Vacuum Rest Wavelength (nm)  [Ca II Triplet]", fontsize=9.5)
     ax.set_ylabel("Normalized Flux", fontsize=9.5)
     ax.set_title("(D) Single-Lined Ca II Triplet & 8.5-yr ASAS-SN V3", fontsize=10, fontweight="bold")
-    ax.legend(fontsize=7.3, loc="lower left", frameon=True)
+    ax.legend(fontsize=7.2, loc="lower left", frameon=True)
     ax.grid(alpha=0.25)
     ax_in = ax.inset_axes([0.11, 0.74, 0.85, 0.20])
     as_n = bundle["asassn_summary"]["nightly_mjd_mag"]
@@ -1048,10 +1195,10 @@ def make_visuals(bundle: dict, fits_imgs: dict, results: dict) -> None:
     ax_in.set_title(f"ASAS-SN V3 g-band (n={bundle['asassn_summary']['n_clean_g']}, σ={bundle['asassn_summary']['g_std_mmag']} mmag, non-eclipsing)", fontsize=7.2, pad=2)
 
     fig.suptitle(
-        f"TYC 8586-3216-1 (Gaia DR4 {SID}) · P = {m['P_yr']:.2f} yr · "
-        f"M₂ = {m['M2_m1_spec']:.2f} M☉ (ApRvs M₁={results['m1_ap_rvs_spec_msun']:.2f}) / "
-        f"{m['M2_m1_gsp']:.2f} M☉ (GSP-Phot M₁={results['m1_gspphot_mcmc_msun']:.2f})",
-        fontsize=10.5,
+        f"TYC 8586-3216-1 (Gaia DR4 {SID}) · P = {m['P_yr']:.2f} yr · Unseen Companion "
+        f"M₂ = {m['M2_m1_spec']:.2f} M☉ (M₁={results['m1_ap_rvs_spec_msun']:.2f}) / "
+        f"{m['M2_m1_gsp']:.2f} M☉ (M₁={results['m1_gspphot_mcmc_msun']:.2f})",
+        fontsize=10.2,
         fontweight="bold",
         y=0.985,
     )
@@ -1103,7 +1250,8 @@ def main() -> None:
         "allwise": bundle["allwise"],
         "skymapper": bundle["skymapper"],
         "wcs_check": bundle["wcs_check"],
-        "galex_hits": bundle["galex_hits"],
+        "prior_checks": bundle.get("prior_checks", {}),
+        "galex_status": bundle.get("galex_status", "not_run"),
         "gaia_phot_summary": bundle["gaia_phot_summary"],
         "asassn_summary": {k: v for k, v in bundle["asassn_summary"].items() if k != "nightly_mjd_mag"},
         "rvs_spec_summary": {k: v for k, v in bundle["rvs_spec"].items() if not k.endswith("_ds")},
@@ -1112,18 +1260,19 @@ def main() -> None:
     }
     (CODE_DIR / "results.json").write_text(json.dumps(full_out, indent=2, default=str))
 
-    m = results["model_dark_zp"]
+    m = results["model_unseen_zp"]
     bs = results["visit_bootstrap"]["stats"]
-    print("\n[7/7] === CALIBRATED SUMMARY (jit_ast=0.018 mas, ZP-CORRECTED) ===", flush=True)
-    print(f"  P = {m['P_yr']:.3f} yr (boot p50={bs['P_yr']['p50']:.2f}, 90%=[{bs['P_yr']['p05']:.2f}, {bs['P_yr']['p95']:.2f}])")
+    lj = results["luminous_companion_joint_fit"]["by_m1"]
+    print("\n[7/7] === CALIBRATED SUMMARY ===", flush=True)
+    print(f"  P = {m['P_yr']:.3f} yr (boot 90%=[{bs['P_yr']['p05']:.2f}, {bs['P_yr']['p95']:.2f}]; drop-1st={results['robustness']['drop_first_year']['P_yr']}y, drop-last={results['robustness']['drop_last_year']['P_yr']}y)")
     print(f"  e = {m['e']:.3f} | i = {m['i_deg']:.1f} deg | K1 = {m['K_kms']:.2f} km/s | a0 = {m['a0_mas']:.3f} mas | d={m['d_pc']:.0f} pc")
-    print(f"  chi2 = {m['chi2']:.2f} / {m['dof']} dof (rchi2 = {m['rchi2']:.3f}) | rms_ast = {m['rms_ast_mas']:.4f} mas | rms_rv = {m['rms_rv_kms']:.3f} km/s")
-    print(f"  M2(ApRvs M1={results['m1_ap_rvs_spec_msun']:.2f}) = {m['M2_m1_spec']:.3f} Msun (90%=[{bs['M2_m1_spec']['p05']:.2f}, {bs['M2_m1_spec']['p95']:.2f}]) | WD<=1.40: {results['dark_wd_1p40_exclusion']['M1_spec']}")
-    print(f"  M2(GSP   M1={results['m1_gspphot_mcmc_msun']:.2f}) = {m['M2_m1_gsp']:.3f} Msun (90%=[{bs['M2_m1_gsp']['p05']:.2f}, {bs['M2_m1_gsp']['p95']:.2f}]) | WD<=1.40: {results['dark_wd_1p40_exclusion']['M1_gsp']}")
-    print(f"  M2(marginalized M1=1.30-1.85 + ZP + 2MASS): p50={bs['M2_m1_marg_1p3_1p85']['p50']:.2f}, 90%=[{bs['M2_m1_marg_1p3_1p85']['p05']:.2f}, {bs['M2_m1_marg_1p3_1p85']['p95']:.2f}]")
-    print(f"  Ca II 866.452 nm rest-frame wing asym = {results['rvs_ca2_866_rest_wing_asym']:+.4f}")
-    print(f"  Leak-free calendar-blocked 5-fold CV: {results['blocked_5fold_cv']}")
-    print(f"  Exact SED decomposition: {results['sed_flux_budget']['models']}")
+    print(f"  chi2 = {m['chi2']:.2f} / {m['dof']} dof (rchi2 = {m['rchi2']:.3f}, jit_ast={results['jit_ast_mas']} tuned) | rms_ast = {m['rms_ast_mas']:.4f} mas | rms_rv = {m['rms_rv_kms']:.3f} km/s")
+    print(f"  M2(ApRvs M1={results['m1_ap_rvs_spec_msun']:.2f}) = {m['M2_m1_spec']:.3f} [90%: {bs['M2_m1_spec']['p05']:.2f}-{bs['M2_m1_spec']['p95']:.2f}] | WD1.40: {results['wd_1p40_comparison']['M1_spec']}")
+    print(f"  M2(GSP   M1={results['m1_gspphot_mcmc_msun']:.2f}) = {m['M2_m1_gsp']:.3f} [90%: {bs['M2_m1_gsp']['p05']:.2f}-{bs['M2_m1_gsp']['p95']:.2f}] | WD1.40: {results['wd_1p40_comparison']['M1_gsp']}")
+    print(f"  M2(1.30) WD1.40: {results['wd_1p40_comparison']['1.30']}")
+    print(f"  Free fdil: alpha={results['model_free_fdil_zp']['fdil']}, dchi2={round(m['chi2']-results['model_free_fdil_zp']['chi2'],2)}, M2={results['model_free_fdil_zp']['M2_m1_spec']}/{results['model_free_fdil_zp']['M2_m1_gsp']}")
+    for k in ("1.20", "1.45", "1.81"):
+        print(f"  Luminous joint M1={k}: best single MS(1.25-1.65) dchi2={lj[k]['best_single_ms_1p25_1p65']['dchi2_vs_unseen']:+.1f} (ZAMS+0.35: {lj[k]['zams_fainter_0p35mag_min_dchi2_1p25_1p65']:+.1f}) | best equal pair M2={lj[k]['best_equal_pair']['M2']} dchi2={lj[k]['best_equal_pair']['dchi2_vs_unseen']:+.2f}")
 
 
 if __name__ == "__main__":

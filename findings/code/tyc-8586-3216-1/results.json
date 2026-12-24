@@ -20,7 +20,8 @@
     "NssResolvedPair": 0,
     "RvsTwoBodyOrbit": 0,
     "RvsEpochParametersDouble": 0,
-    "BhTwoBodyOrbit": 0
+    "BhTwoBodyOrbit": 0,
+    "GaiaExoplanetCandidates": 0
   },
   "asa": {
     "ra": 133.68874,
@@ -161,7 +162,20 @@
       "exptime_s": 10.0
     }
   },
-  "galex_hits": 0,
+  "prior_checks": {
+    "sb9_cfa": {
+      "status": "checked",
+      "target_rows": 0,
+      "capella_ctrl_rows": 1
+    },
+    "paliwal_zenodo_24764959": {
+      "status": "checked",
+      "file": "table1_neutron_stars.csv",
+      "n_rows": 6,
+      "matched": false
+    }
+  },
+  "galex_status": "not_run_no_ais_coverage",
   "gaia_phot_summary": {
     "n_g_epochs": 102,
     "g_median": 11.4382,
@@ -198,6 +212,7 @@
   },
   "orbit_analysis": {
     "jit_ast_mas": 0.018,
+    "jit_ast_note": "tuned so reduced chi2 is near 1",
     "m1_ap_rvs_spec_msun": 1.445,
     "m1_gspphot_mcmc_msun": 1.812,
     "n_raw_transits": 84,
@@ -214,7 +229,7 @@
     "baseline_5param_ast_rms_mas": 0.4842,
     "baseline_5param_ast_chi2": 17390.7,
     "delta_chi2_vs_5param": 17323.4,
-    "model_dark_zp": {
+    "model_unseen_zp": {
       "chi2": 104.8,
       "chi2_ast": 67.29,
       "chi2_rv": 36.75,
@@ -251,7 +266,7 @@
         10.04135
       ]
     },
-    "model_dark_raw_plx": {
+    "model_unseen_raw_plx": {
       "chi2": 102.43,
       "chi2_ast": 65.29,
       "chi2_rv": 36.39,
@@ -375,6 +390,515 @@
         "dchi2_vs_free": 15.57
       }
     ],
+    "luminous_companion_joint_fit": {
+      "mg_tot_system": 0.528,
+      "by_m1": {
+        "1.20": {
+          "m1_msun": 1.2,
+          "best_single_ms_1p25_1p65": {
+            "M2": 1.35,
+            "beta_G": 0.0861,
+            "alpha": 0.837,
+            "P_yr": 7.5,
+            "chi2": 134.11,
+            "dchi2_vs_unseen": 29.3
+          },
+          "best_single_ms_all": {
+            "M2": 1.35,
+            "beta_G": 0.0861,
+            "alpha": 0.837,
+            "P_yr": 7.5,
+            "chi2": 134.11,
+            "dchi2_vs_unseen": 29.3
+          },
+          "zams_fainter_0p35mag_min_dchi2_1p25_1p65": 10.7,
+          "best_equal_pair": {
+            "M2": 1.35,
+            "beta_G": 0.0063,
+            "alpha": 0.988,
+            "P_yr": 8.74,
+            "chi2": 104.44,
+            "dchi2_vs_unseen": -0.36
+          },
+          "single_ms_grid": [
+            {
+              "M2": 1.15,
+              "beta_G": 0.0448,
+              "alpha": 0.908,
+              "P_yr": 7.1,
+              "chi2": 135.89,
+              "dchi2_vs_unseen": 31.09
+            },
+            {
+              "M2": 1.25,
+              "beta_G": 0.0659,
+              "alpha": 0.871,
+              "P_yr": 7.33,
+              "chi2": 134.56,
+              "dchi2_vs_unseen": 29.76
+            },
+            {
+              "M2": 1.35,
+              "beta_G": 0.0861,
+              "alpha": 0.837,
+              "P_yr": 7.5,
+              "chi2": 134.11,
+              "dchi2_vs_unseen": 29.3
+            },
+            {
+              "M2": 1.45,
+              "beta_G": 0.1125,
+              "alpha": 0.794,
+              "P_yr": 7.53,
+              "chi2": 142.18,
+              "dchi2_vs_unseen": 37.38
+            },
+            {
+              "M2": 1.55,
+              "beta_G": 0.1469,
+              "alpha": 0.739,
+              "P_yr": 7.39,
+              "chi2": 166.38,
+              "dchi2_vs_unseen": 61.57
+            },
+            {
+              "M2": 1.65,
+              "beta_G": 0.1919,
+              "alpha": 0.669,
+              "P_yr": 7.03,
+              "chi2": 228.18,
+              "dchi2_vs_unseen": 123.38
+            },
+            {
+              "M2": 1.8,
+              "beta_G": 0.2986,
+              "alpha": 0.502,
+              "P_yr": 6.29,
+              "chi2": 664.94,
+              "dchi2_vs_unseen": 560.14
+            },
+            {
+              "M2": 2.0,
+              "beta_G": 0.5095,
+              "alpha": 0.185,
+              "P_yr": 5.96,
+              "chi2": 6153.71,
+              "dchi2_vs_unseen": 6048.91
+            }
+          ],
+          "equal_pair_grid": [
+            {
+              "M2": 1.15,
+              "beta_G": 0.0027,
+              "alpha": 0.994,
+              "P_yr": 7.7,
+              "chi2": 111.63,
+              "dchi2_vs_unseen": 6.83
+            },
+            {
+              "M2": 1.25,
+              "beta_G": 0.0042,
+              "alpha": 0.992,
+              "P_yr": 8.23,
+              "chi2": 106.3,
+              "dchi2_vs_unseen": 1.49
+            },
+            {
+              "M2": 1.35,
+              "beta_G": 0.0063,
+              "alpha": 0.988,
+              "P_yr": 8.74,
+              "chi2": 104.44,
+              "dchi2_vs_unseen": -0.36
+            },
+            {
+              "M2": 1.45,
+              "beta_G": 0.0094,
+              "alpha": 0.983,
+              "P_yr": 9.22,
+              "chi2": 104.55,
+              "dchi2_vs_unseen": -0.25
+            },
+            {
+              "M2": 1.55,
+              "beta_G": 0.0137,
+              "alpha": 0.976,
+              "P_yr": 9.71,
+              "chi2": 105.64,
+              "dchi2_vs_unseen": 0.84
+            },
+            {
+              "M2": 1.65,
+              "beta_G": 0.0195,
+              "alpha": 0.966,
+              "P_yr": 10.08,
+              "chi2": 107.08,
+              "dchi2_vs_unseen": 2.28
+            },
+            {
+              "M2": 1.8,
+              "beta_G": 0.0316,
+              "alpha": 0.947,
+              "P_yr": 10.66,
+              "chi2": 108.88,
+              "dchi2_vs_unseen": 4.08
+            },
+            {
+              "M2": 2.0,
+              "beta_G": 0.0425,
+              "alpha": 0.932,
+              "P_yr": 11.61,
+              "chi2": 112.82,
+              "dchi2_vs_unseen": 8.02
+            },
+            {
+              "M2": 2.2,
+              "beta_G": 0.0698,
+              "alpha": 0.892,
+              "P_yr": 11.96,
+              "chi2": 111.87,
+              "dchi2_vs_unseen": 7.07
+            }
+          ]
+        },
+        "1.45": {
+          "m1_msun": 1.445,
+          "best_single_ms_1p25_1p65": {
+            "M2": 1.25,
+            "beta_G": 0.0659,
+            "alpha": 0.858,
+            "P_yr": 6.71,
+            "chi2": 172.71,
+            "dchi2_vs_unseen": 67.91
+          },
+          "best_single_ms_all": {
+            "M2": 1.25,
+            "beta_G": 0.0659,
+            "alpha": 0.858,
+            "P_yr": 6.71,
+            "chi2": 172.71,
+            "dchi2_vs_unseen": 67.91
+          },
+          "zams_fainter_0p35mag_min_dchi2_1p25_1p65": 34.19,
+          "best_equal_pair": {
+            "M2": 1.55,
+            "beta_G": 0.0137,
+            "alpha": 0.973,
+            "P_yr": 8.95,
+            "chi2": 103.87,
+            "dchi2_vs_unseen": -0.93
+          },
+          "single_ms_grid": [
+            {
+              "M2": 1.15,
+              "beta_G": 0.0448,
+              "alpha": 0.899,
+              "P_yr": 6.61,
+              "chi2": 175.29,
+              "dchi2_vs_unseen": 70.48
+            },
+            {
+              "M2": 1.25,
+              "beta_G": 0.0659,
+              "alpha": 0.858,
+              "P_yr": 6.71,
+              "chi2": 172.71,
+              "dchi2_vs_unseen": 67.91
+            },
+            {
+              "M2": 1.35,
+              "beta_G": 0.0861,
+              "alpha": 0.822,
+              "P_yr": 6.86,
+              "chi2": 173.43,
+              "dchi2_vs_unseen": 68.63
+            },
+            {
+              "M2": 1.45,
+              "beta_G": 0.1125,
+              "alpha": 0.775,
+              "P_yr": 6.89,
+              "chi2": 189.9,
+              "dchi2_vs_unseen": 85.1
+            },
+            {
+              "M2": 1.55,
+              "beta_G": 0.1469,
+              "alpha": 0.716,
+              "P_yr": 6.78,
+              "chi2": 234.23,
+              "dchi2_vs_unseen": 129.42
+            },
+            {
+              "M2": 1.65,
+              "beta_G": 0.1919,
+              "alpha": 0.64,
+              "P_yr": 6.54,
+              "chi2": 342.56,
+              "dchi2_vs_unseen": 237.76
+            },
+            {
+              "M2": 1.8,
+              "beta_G": 0.2986,
+              "alpha": 0.462,
+              "P_yr": 6.17,
+              "chi2": 1103.7,
+              "dchi2_vs_unseen": 998.9
+            },
+            {
+              "M2": 2.0,
+              "beta_G": 0.5095,
+              "alpha": 0.122,
+              "P_yr": 5.91,
+              "chi2": 9633.99,
+              "dchi2_vs_unseen": 9529.19
+            }
+          ],
+          "equal_pair_grid": [
+            {
+              "M2": 1.15,
+              "beta_G": 0.0027,
+              "alpha": 0.994,
+              "P_yr": 7.07,
+              "chi2": 124.93,
+              "dchi2_vs_unseen": 20.13
+            },
+            {
+              "M2": 1.25,
+              "beta_G": 0.0042,
+              "alpha": 0.991,
+              "P_yr": 7.6,
+              "chi2": 113.29,
+              "dchi2_vs_unseen": 8.48
+            },
+            {
+              "M2": 1.35,
+              "beta_G": 0.0063,
+              "alpha": 0.987,
+              "P_yr": 8.09,
+              "chi2": 107.39,
+              "dchi2_vs_unseen": 2.59
+            },
+            {
+              "M2": 1.45,
+              "beta_G": 0.0094,
+              "alpha": 0.981,
+              "P_yr": 8.53,
+              "chi2": 104.71,
+              "dchi2_vs_unseen": -0.09
+            },
+            {
+              "M2": 1.55,
+              "beta_G": 0.0137,
+              "alpha": 0.973,
+              "P_yr": 8.95,
+              "chi2": 103.87,
+              "dchi2_vs_unseen": -0.93
+            },
+            {
+              "M2": 1.65,
+              "beta_G": 0.0195,
+              "alpha": 0.963,
+              "P_yr": 9.36,
+              "chi2": 103.96,
+              "dchi2_vs_unseen": -0.84
+            },
+            {
+              "M2": 1.8,
+              "beta_G": 0.0316,
+              "alpha": 0.943,
+              "P_yr": 9.82,
+              "chi2": 104.53,
+              "dchi2_vs_unseen": -0.27
+            },
+            {
+              "M2": 2.0,
+              "beta_G": 0.0425,
+              "alpha": 0.927,
+              "P_yr": 10.63,
+              "chi2": 107.12,
+              "dchi2_vs_unseen": 2.32
+            },
+            {
+              "M2": 2.2,
+              "beta_G": 0.0698,
+              "alpha": 0.884,
+              "P_yr": 10.88,
+              "chi2": 106.05,
+              "dchi2_vs_unseen": 1.25
+            }
+          ]
+        },
+        "1.81": {
+          "m1_msun": 1.812,
+          "best_single_ms_1p25_1p65": {
+            "M2": 1.35,
+            "beta_G": 0.0861,
+            "alpha": 0.798,
+            "P_yr": 6.37,
+            "chi2": 277.57,
+            "dchi2_vs_unseen": 172.77
+          },
+          "best_single_ms_all": {
+            "M2": 1.35,
+            "beta_G": 0.0861,
+            "alpha": 0.798,
+            "P_yr": 6.37,
+            "chi2": 277.57,
+            "dchi2_vs_unseen": 172.77
+          },
+          "zams_fainter_0p35mag_min_dchi2_1p25_1p65": 92.77,
+          "best_equal_pair": {
+            "M2": 2.2,
+            "beta_G": 0.0698,
+            "alpha": 0.873,
+            "P_yr": 9.68,
+            "chi2": 101.46,
+            "dchi2_vs_unseen": -3.34
+          },
+          "single_ms_grid": [
+            {
+              "M2": 1.15,
+              "beta_G": 0.0448,
+              "alpha": 0.885,
+              "P_yr": 6.34,
+              "chi2": 286.31,
+              "dchi2_vs_unseen": 181.5
+            },
+            {
+              "M2": 1.25,
+              "beta_G": 0.0659,
+              "alpha": 0.838,
+              "P_yr": 6.34,
+              "chi2": 279.36,
+              "dchi2_vs_unseen": 174.56
+            },
+            {
+              "M2": 1.35,
+              "beta_G": 0.0861,
+              "alpha": 0.798,
+              "P_yr": 6.37,
+              "chi2": 277.57,
+              "dchi2_vs_unseen": 172.77
+            },
+            {
+              "M2": 1.45,
+              "beta_G": 0.1125,
+              "alpha": 0.747,
+              "P_yr": 6.37,
+              "chi2": 312.1,
+              "dchi2_vs_unseen": 207.3
+            },
+            {
+              "M2": 1.55,
+              "beta_G": 0.1469,
+              "alpha": 0.681,
+              "P_yr": 6.31,
+              "chi2": 407.38,
+              "dchi2_vs_unseen": 302.57
+            },
+            {
+              "M2": 1.65,
+              "beta_G": 0.1919,
+              "alpha": 0.597,
+              "P_yr": 6.21,
+              "chi2": 636.77,
+              "dchi2_vs_unseen": 531.97
+            },
+            {
+              "M2": 1.8,
+              "beta_G": 0.2986,
+              "alpha": 0.401,
+              "P_yr": 6.04,
+              "chi2": 2095.82,
+              "dchi2_vs_unseen": 1991.02
+            },
+            {
+              "M2": 2.0,
+              "beta_G": 0.5095,
+              "alpha": 0.029,
+              "P_yr": 7.4,
+              "chi2": 15832.67,
+              "dchi2_vs_unseen": 15727.87
+            }
+          ],
+          "equal_pair_grid": [
+            {
+              "M2": 1.15,
+              "beta_G": 0.0027,
+              "alpha": 0.993,
+              "P_yr": 6.59,
+              "chi2": 166.71,
+              "dchi2_vs_unseen": 61.9
+            },
+            {
+              "M2": 1.25,
+              "beta_G": 0.0042,
+              "alpha": 0.99,
+              "P_yr": 6.86,
+              "chi2": 135.17,
+              "dchi2_vs_unseen": 30.37
+            },
+            {
+              "M2": 1.35,
+              "beta_G": 0.0063,
+              "alpha": 0.985,
+              "P_yr": 7.28,
+              "chi2": 120.05,
+              "dchi2_vs_unseen": 15.25
+            },
+            {
+              "M2": 1.45,
+              "beta_G": 0.0094,
+              "alpha": 0.979,
+              "P_yr": 7.71,
+              "chi2": 111.93,
+              "dchi2_vs_unseen": 7.13
+            },
+            {
+              "M2": 1.55,
+              "beta_G": 0.0137,
+              "alpha": 0.97,
+              "P_yr": 8.11,
+              "chi2": 107.34,
+              "dchi2_vs_unseen": 2.54
+            },
+            {
+              "M2": 1.65,
+              "beta_G": 0.0195,
+              "alpha": 0.959,
+              "P_yr": 8.45,
+              "chi2": 104.8,
+              "dchi2_vs_unseen": 0.0
+            },
+            {
+              "M2": 1.8,
+              "beta_G": 0.0316,
+              "alpha": 0.937,
+              "P_yr": 8.88,
+              "chi2": 102.97,
+              "dchi2_vs_unseen": -1.83
+            },
+            {
+              "M2": 2.0,
+              "beta_G": 0.0425,
+              "alpha": 0.919,
+              "P_yr": 9.49,
+              "chi2": 102.58,
+              "dchi2_vs_unseen": -2.22
+            },
+            {
+              "M2": 2.2,
+              "beta_G": 0.0698,
+              "alpha": 0.873,
+              "P_yr": 9.68,
+              "chi2": 101.46,
+              "dchi2_vs_unseen": -3.34
+            }
+          ]
+        }
+      }
+    },
     "robustness": {
       "gaia_only_no_2mass": {
         "P_yr": 8.803,
@@ -400,7 +924,7 @@
         "M2_m1_gsp": 1.882
       }
     },
-    "dark_wd_1p40_exclusion": {
+    "wd_1p40_comparison": {
       "M1_spec": {
         "m1_msun": 1.445,
         "chi2_wd140": 105.42,
@@ -687,7 +1211,7 @@
       "dm_mag": 10.45,
       "u_minus_g_obs": 2.75,
       "v_minus_g_obs": 2.31,
-      "template_giant_u_minus_g_reddened": 2.71,
+      "approx_giant_u_minus_g_note": "approximate K1-K2III reddened u-g (~+2.7 mag for Teff~4657 K, E(B-V)~0.18; not a fitted model)",
       "models": {
         "single_MS_1.85Msun_A5V": {
           "comp_g_mag": 12.77,
@@ -713,12 +1237,12 @@
           "implied_giant_u_minus_g": 3.22,
           "verdict": "DISFAVORED_TENSION"
         },
-        "inner_binary_0.80+0.80Msun_G7V": {
-          "comp_g_mag": 15.82,
-          "comp_u_sm_mag": 17.58,
-          "frac_of_obs_g_pct": 3.3,
-          "frac_of_obs_u_pct": 8.1,
-          "implied_giant_u_minus_g": 2.8,
+        "inner_binary_0.80+0.80Msun_K0V": {
+          "comp_g_mag": 16.05,
+          "comp_u_sm_mag": 17.78,
+          "frac_of_obs_g_pct": 2.6,
+          "frac_of_obs_u_pct": 6.7,
+          "implied_giant_u_minus_g": 2.79,
           "verdict": "PHOTOMETRICALLY_VIABLE"
         }
       }
