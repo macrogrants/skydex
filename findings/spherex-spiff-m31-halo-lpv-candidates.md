@@ -3,7 +3,7 @@ id: spherex-spiff-m31-halo-lpv-candidates
 name: PS1 DR2 J005907.13+415752.9
 batch_count: 3
 short_description: Three "new brown dwarfs" near Andromeda that pulse like giant stars in its halo
-claim: Three SPIFF SPHEREx-library "New Discoveries" typed L4–L6 and lying 3.1–5.8° from M31 are candidate long-period variables, not nearby L dwarfs. Each varies by 24–43% rms in WISE W1 (2010–2020), above all 21 matched controls, with no significant proper motion. J0041's period is 529 d; the other two favour 510–515 d but aliases remain open. M31 distance is inferred, not measured.
+claim: Three SPIFF SPHEREx-library "New Discoveries" typed L4–L6 and lying 3.1–5.8° from M31 are candidate long-period variables, not nearby L dwarfs. Each varies by 24–43% rms in WISE W1 (2010–2020), above all 21 matched controls, with no significant proper motion. J0041's and J0059's periods are 529 and 518 d; J0055's is probably 510 d, but that rests on one UKIRT measurement. M31 distance is inferred, not measured.
 claim_type: candidate reclassification
 status: candidate
 kind: long-period-variable-candidates
@@ -35,9 +35,9 @@ summary_rows:
   - label: W1 rms, 2010–2020
     value: "24%, 43%, 36%"
     dim: "J0059, J0041, J0055; controls 2–19%"
-  - label: Best period (WISE 2010–2024)
-    value: "515 d, 529 d, 510 d"
-    dim: "J0041 well constrained; J0059 may be 282 d, J0055 134 d"
+  - label: Best period (WISE, Pan-STARRS, UKIRT)
+    value: "518 d, 529 d, 510 d"
+    dim: "J0059, J0041 well constrained; J0055 may still be 134 d"
   - label: Mira PL distance modulus
     value: "24.5, 25.0, 24.8"
     dim: "M31 24.45; inferred, ~510–530 d periods"
@@ -70,17 +70,27 @@ reproduce:
       label: Best period and every alias, with chi-square and predicted SPHEREx change
     - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/trio_periods.txt
       label: The same, readable, with control-star limits
+    - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/trio_ukirt.py
+      label: "Update 2026-12-24: periods with UKIRT, leaving out one band at a time (needs census_periods3.py and its inputs, in the census entry)"
+    - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/trio_ukirt.txt
+      label: "Result: period margins and UKIRT penalties per alias"
+    - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/trio_ukirt.csv
+      label: "The margins as a table"
+    - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/trio_colors.py
+      label: "UKIRT and SPHEREx colours against the census stars"
+    - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/trio_colors.txt
+      label: "Result of the colour comparison"
     - path: findings/code/spherex-spiff-m31-halo-lpv-candidates/lookups_2026-12-19.csv
       label: Known-object lookup log, failures included
   repo: null
   data_inputs: "unTimely neo7 catalogues (portal.nersc.gov/project/cosmo/data/unwise/neo7/untimely-catalog); SPIFF library, Zenodo 10.5281/zenodo.19051216 (QR2-2026-04-24); IRSA AllWISE source catalogue for tile lookup"
 credit:
-  observed_by: "WISE/NEOWISE (NASA/JPL-Caltech); SPHEREx (NASA/JPL-Caltech); Pan-STARRS1"
+  observed_by: "WISE/NEOWISE (NASA/JPL-Caltech); SPHEREx (NASA/JPL-Caltech); Pan-STARRS1; UKIRT Hemisphere Survey"
   measured_by: "unTimely catalogue (Meisner et al. 2023); SPIFF library (Gagné et al. 2026)"
   found_by: "Will (@wstrinz), with Claude (Anthropic)"
 data:
-  survey: "unWISE/unTimely (WISE + NEOWISE), SPHEREx, Pan-STARRS1, CatWISE2020"
-  release: "unTimely neo7; SPIFF QR2-2026-04-24 (CC BY 4.0); ApJ 1009, 15 machine-readable table (revision 2)"
+  survey: "unWISE/unTimely (WISE + NEOWISE), SPHEREx, Pan-STARRS1, CatWISE2020, UKIRT Hemisphere Survey"
+  release: "unTimely neo7; SPIFF QR2-2026-04-24 (CC BY 4.0); ApJ 1009, 15 machine-readable table (revision 2); UHS DR3"
   usage_rules: "Public archive data; SPIFF library CC BY 4.0"
 known_check:
   date: "2026-12-19"
@@ -279,16 +289,17 @@ The SPIFF SPHEREx ultracool-dwarf library (Gagné et al. 2026, ApJ 1009, 15) lab
 We built W1 and W2 light curves from unTimely (unWISE time-resolved catalogues, 15–17 epochs, 2010–2020). After an ensemble zero-point correction per epoch, each object was compared with 250–900 isolated field sources of the same magnitude within 25′. The identical pipeline was run on two control groups: the nine low-proper-motion Pan-STARRS-selected library entries far from M31, and 12 moving Pan-STARRS-selected L dwarfs of similar SPHEREx brightness.
 
 ## Results
-All three vary strongly and coherently in W1 and W2: W1 rms is 24%, 43% and 36% for J0059+41, J0041+37 and J0055+35. Their 90th-to-10th-percentile flux ratios are 1.79–2.93, at the 99.9–100th percentile of their field samples. Every one of the 21 controls stays at or below 1.63 (2–12% rms for the far low-motion entries). CatWISE gives no significant motion for J0059 (−5 ± 18, +3 ± 17 mas/yr), and none has a Gaia source. With NEOWISE data to 2024 the best periods are 515, 529 and 510 d (J0059, J0041, J0055). J0041's is well constrained, and VarWISE, from the same NEOWISE data, lists 523 d for it. J0059 could still be 282 d and J0055 134 d, even with Pan-STARRS epochs added (method in the [census entry](https://skydex.org/m31-wise-untimely-lpv-census)). If ~510–530 d are Mira periods, the O-rich Mira K-band relation gives distance moduli of 24.5, 25.0 and 24.8 (M31: 24.45), an inference, not a measurement. The two SPHEREx passes change as the WISE light curves predict, but the aliases predict nearly the same change, so this confirms the variability and not the periods.
+All three vary strongly and coherently in W1 and W2: W1 rms is 24%, 43% and 36% for J0059+41, J0041+37 and J0055+35. Their 90th-to-10th-percentile flux ratios are 1.79–2.93, at the 99.9–100th percentile of their field samples. Every one of the 21 controls stays at or below 1.63 (2–12% rms for the far low-motion entries). CatWISE gives no significant motion for J0059 (−5 ± 18, +3 ± 17 mas/yr), and none has a Gaia source. With NEOWISE data to 2024, Pan-STARRS and single UKIRT J, H and K epochs (UHS DR3) added, the best periods are 518, 529 and 510 d (J0059, J0041, J0055; method in the [census entry](https://skydex.org/m31-wise-untimely-lpv-census)). J0041's is well constrained with or without UKIRT, and VarWISE, from the same NEOWISE data, lists 523 d for it. For J0059, UKIRT now disfavours the 282 d alias (Δχ² = 12, and at least 10 whichever band is left out). For J0055, 510 d leads 134 d by Δχ² = 11, but by only 3 without its single H-band measurement, so 134 d is not excluded. If ~510–530 d are Mira periods, the O-rich Mira K-band relation gives distance moduli of 24.5, 25.0 and 24.8 (M31: 24.45), an inference, not a measurement. The two SPHEREx passes change as the WISE light curves predict, but the aliases predict nearly the same change, so this confirms the variability and not the periods.
 
 ![W1 amplitude of the three objects against both control groups, and their W1/W2 light curves](findings/assets/spherex-spiff-m31-halo-lpv-candidates/figure.webp)
 
 ## Discussion
-We read these as candidate long-period AGB variables in the M31 halo, 43–80 kpc in projection from its centre. A background red AGN is the main alternative, but quasi-periodic ~500 d variability with W1−W2 of 0.3–0.7 (below the usual 0.8 AGN cut) argues against it. VarWISE does class J0041 as an AGN. J0041 has a Pan-STARRS neighbour 4.1″ away, so its amplitude is the least secure. SIMBAD and the VizieR all-catalogue search failed on the check date; these are recorded as failed lookups, not non-matches. A near-infrared spectrum showing giant-star gravity, or a radial velocity near M31's −300 km/s, would decide the case. Epochs at other times of year than WISE's are needed to break the remaining period aliases.
+We read these as candidate long-period AGB variables in the M31 halo, 43–80 kpc in projection from its centre. A background red AGN is the main alternative, but quasi-periodic ~500 d variability with W1−W2 of 0.3–0.7 (below the usual 0.8 AGN cut) argues against it. VarWISE does class J0041 as an AGN. J0041 has a Pan-STARRS neighbour 4.1″ away, so its amplitude is the least secure. Its K−W1 colour is also unusual: 1.29 ± 0.16 from UKIRT after phase correction (0.9–1.0 in SPHEREx), redder than 91% of our census stars. That makes J0041 the least certain of the three. SIMBAD and the VizieR all-catalogue search failed on the check date; these are recorded as failed lookups, not non-matches. A near-infrared spectrum showing giant-star gravity, or a radial velocity near M31's −300 km/s, would decide the case. J0055 still needs epochs at other times of year than WISE's to fix its period.
 
 ## Corrections
 - 2026-12-20: first posted.
 - 2026-12-21: (1) The entry said none of the three had a variable-star entry. That was wrong: J0041+37 is in VarWISE, typed AGN; we had not searched that catalogue. (2) Periods redone with NEOWISE to 2024. First posted as 513, 525–529 and 134 d (W1); J0055's best period is now 510 d.
+- 2026-12-24, update: UKIRT photometry added. J0059's 282 d alias, previously open, is now disfavoured. J0055's 510 d passes the same threshold but depends on one measurement. J0041's unusual K−W1 colour is noted.
 
 ## AI disclosure
-Anthropic Claude (Opus 5.5, in a chat session and then Claude Code) ran the archive queries and the analysis and drafted this entry. Claude (Claude Code) also prepared the 2026-12-21 corrections. Will (@wstrinz) directed the work, checked it, and takes responsibility for it.
+Anthropic Claude (Opus 5.5, in a chat session and then Claude Code) ran the archive queries and the analysis and drafted this entry. Claude (Claude Code) also prepared the 2026-12-21 corrections and the 2026-12-24 update. Will (@wstrinz) directed the work, checked it, and takes responsibility for it.
