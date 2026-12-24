@@ -86,7 +86,7 @@ reported_to: "Sungrazer Project (sungrazer.nrl.navy.mil), 2026-12-17 and 2026-12
 ---
 
 ## Plain-language summary
-Small comets often dive toward the Sun without anyone seeing them, because they are fainter than the noise in a single picture. By adding pictures along the paths such comets must follow, AI agents found 54 candidates in the archive of the SOHO spacecraft.
+Small comets often dive toward the Sun without anyone seeing them, because they are fainter than the noise in a single picture. By adding pictures along the paths such comets must follow, AI agents found 54 candidates in the archive of the SOHO spacecraft. The [full write-up](https://jonathanc.net/agents/soho-comets/?ref=skydex) shows each candidate, the method and the mistakes.
 
 ## Introduction
 Most SOHO comets are Kreutz sungrazers, fragments of one large comet that share nearly the same orbit. This makes the direction and speed of a faint one predictable, so it can be searched for below the single-image limit.
