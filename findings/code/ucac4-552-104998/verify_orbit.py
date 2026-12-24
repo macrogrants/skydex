@@ -1,6 +1,6 @@
 """Gaia DR4 1823363391258033792. Run with Python 3.9 or newer."""
 import json
-from math import atan2, cos, degrees, hypot, log10, radians, sin, sqrt, tau
+from math import atan2, cos, degrees, hypot, log, log10, radians, sin, sqrt, tau
 from pathlib import Path
 from statistics import mean, median, variance
 
@@ -90,8 +90,58 @@ def calculate():
         if key == "mean":
             check("standard error", sqrt(variance(on)/len(on)+variance(off)/len(off)),
                   data["eclipse"]["se_mmag"])
+
+    # Tide of the eccentric orbit: phase fixed by the velocities, amplitude free.
+    # Positive means faintest at the two conjunctions. After Joshua Wolk's audit.
+    def anomaly(t):
+        m = tau * (t - epoch) / period
+        E = m
+        for _ in range(30):
+            E -= (E - e*sin(E) - m) / (1 - e*cos(E))
+        return atan2(sqrt(1-e*e)*sin(E), cos(E)-e)
+
+    shape = [((1 + e*cos(v)) / (1-e*e))**3 * (3*sin(v+omega)**2 - 1) / 1.5
+             for v in (anomaly(t) for t, y, s in kept)]
+    (_, _, tide), tide_resid, tide_chi = fit([(x[:2]+[g], y, s) for (x, y, s), g in zip(rows, shape)])
+    _, free, _ = fit([(x[:2], g, s) for (x, y, s), g in zip(rows, shape)])
+    tide_err = 1 / sqrt(sum((g/row[2])**2 for g, row in zip(free, rows)))
+    on, off = [[r for r, flag in zip(tide_resid, inside) if flag == state] for state in (True, False)]
+    audit = data["eccentric_tide"]
+    check("tide amplitude", tide, audit["amplitude_mmag"])
+    check("tide error", tide_err, audit["error_mmag"])
+    check("tide delta chi squared", null-tide_chi, audit["delta_chi2"])
+    check("tide residual", mean(on)-mean(off), audit["resid_in_minus_out_mmag"])
+
+    # A sinusoid with a free period, the pulsation alternative. Two more free parameters.
+    def sinusoid(p):
+        return fit([(x[:2]+[cos(tau*(t-center)/p), sin(tau*(t-center)/p)], y, s)
+                    for (x, y, s), (t, _, _) in zip(rows, kept)])[2]
+
+    coarse = min((100 + i/2 for i in range(1201)), key=sinusoid)
+    best = min((round(coarse - 0.5 + i/10, 1) for i in range(11)), key=sinusoid)
+    gain = null - sinusoid(best)
+    bic = (null - gain + 5*log(len(rows))) - (tide_chi + 3*log(len(rows)))
+    check("free period", best, data["free_period"]["period_d"])
+    check("free-period delta chi squared", gain, data["free_period"]["delta_chi2"])
+    check("BIC difference", bic, data["free_period"]["bic_minus_tide"])
+
+    # Where the companion sits on the sky during the one visit near conjunction,
+    # for an edge-on orbit and the adopted masses. 1 au = 215.032 solar radii.
+    axis = K * period * 86400 * sqrt(1-e*e) / tau / 1.495978707e8
+    axis *= (data["primary_mass"] + mass) / mass * 215.032
+    days = [((p-conjunction+0.5) % 1 - 0.5) * period for p, flag in zip(phases, inside) if flag]
+    gaps = [axis * (1-e*e) / (1 + e*cos(v)) * abs(cos(v+omega))
+            for v in (anomaly(t) for (t, y, s), flag in zip(kept, inside) if flag)]
+    visit = data["visit_geometry"]
+    check("earliest scan", min(days), visit["days_from_conjunction"][0])
+    check("latest scan", max(days), visit["days_from_conjunction"][1])
+    check("smallest separation", min(gaps), visit["separation_rsun"][0])
+    check("largest separation", max(gaps), visit["separation_rsun"][1])
     print(f"K = {K:.5f} km/s, f = {f:.6f}, M2 = {mass:.2f} solar masses")
     print(f"P/2 = {period/2:.4f} d, semi-amplitude = {amp:.1f} mmag, delta chi2 = {null-chi:.4f}")
+    print(f"Eccentric tide = {tide:.2f} +/- {tide_err:.2f} mmag, delta chi2 = {null-tide_chi:.2f}")
+    print(f"Free-period sinusoid: {best:.1f} d, delta chi2 = {gain:.2f}, BIC {bic:+.2f} against the tide")
+    print(f"Visit {-max(days):.1f} to {-min(days):.1f} d before conjunction, companion {min(gaps):.1f} to {max(gaps):.1f} Rsun from the giant's centre")
     print(f"Residual dip = {dip:.4f} mmag. All values agree within 1e-8.")
     points = sorted((p, y-offset-slope*x[1]) for p, (x, y, s) in zip(phases, rows))
     curve = [(j/200, c*cos(2*tau*j/200)+d*sin(2*tau*j/200)) for j in range(201)]

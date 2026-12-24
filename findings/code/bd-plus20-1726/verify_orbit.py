@@ -8,6 +8,9 @@ the single-star versus Keplerian astrometric fits, the period profile and bootst
 the radial-velocity amplitude, the photocentre-to-primary orbit ratio a0/a1, the companion masses,
 the single-dwarf and dwarf-pair light budgets, the white-dwarf temperature limits, the 2MASS
 long-baseline position and the 2027 observing ephemeris.
+
+It also checks the arithmetic of the TESS eclipse search summarised in tess_check.json. The search
+itself needs the MAST light curves named there and is not rerun here.
 """
 
 import argparse
@@ -548,6 +551,42 @@ def verify_ephemeris(data, orb, k1, gamma, b):
           f"{rows[2027.0]['plan_companion_sep_mas']:.0f} -> {rows[2028.0]['plan_companion_sep_mas']:.0f} mas (if dark)")
 
 
+def verify_tess_check(data, tess, m2):
+    lum = data["mass_and_light"]["luminous_companion_exclusion"]
+    pair = tess["pair_eclipse"]
+    require(tess["tic_id"] == data["tess"]["tic_id"], "TESS check is for another star")
+    depth = lum["pair_g_fraction"] * 1e6 / 2
+    blended = depth / (1 + 10 ** (-0.4 * (tess["neighbour"]["g_mag"] - data["photometry"]["phot_g_mean_mag"])))
+    check("pair eclipse depth", depth, pair["depth_ppm"])
+    check("pair eclipse depth, fully blended", blended, pair["depth_fully_blended_ppm"])
+    for key in ("qlp", "tess_spoc"):
+        lc = tess[key]
+        n, rms = lc["n_10min_bins_total"], lc["robust_rms_10min_ppm"]
+        require(len(lc["files"]) == len(lc["sectors"]) == len(lc["per_sector"]), f"{key}: sector list mismatch")
+        require(sum(p["n_10min_bins"] for p in lc["per_sector"]) == n, f"{key}: bin count mismatch")
+        for period, limit in lc["depth_limit_7sigma_2h_ppm"].items():
+            check(f"{key} depth limit at {period} d", 7 * rms / math.sqrt(n * (2 / 24) / float(period)), limit)
+    qlp, spoc = tess["qlp"], tess["tess_spoc"]
+    require(qlp["sectors"] == data["tess"]["tesscut_sectors"], "QLP sectors differ from the TESS coverage")
+    dip, rise = qlp["strongest_dip"], qlp["strongest_brightening"]
+    require(dip["snr"] < 1.25 * rise["snr"], "QLP dip stands above the inverted light curve")
+    require(10 * dip["depth_ppm"] < blended, "QLP dip is not far below a pair eclipse")
+    require(spoc["strongest_dip"]["snr"] < spoc["strongest_brightening"]["snr"], "TESS-SPOC dip stands above the inverted light curve")
+    for inj in qlp["injections"]:
+        require(abs(inj["recovered_period_days"] / inj["injected_period_days"] - 1) < 1e-3, "Test eclipse recovered at the wrong period")
+        require(inj["recovered_snr"] > 2 * dip["snr"], "Test eclipse not clearly recovered")
+        require(abs(inj["recovered_depth_ppm"] / inj["injected_depth_ppm"] - 1) < 0.1, "Test eclipse depth not recovered")
+    require(min(inj["injected_depth_ppm"] for inj in qlp["injections"]) < 0.1 * blended, "No test eclipse far below the pair depth")
+    chance = {}
+    for period in (1, 5):
+        axis = (GM_SUN * m2 * (period * DAY_SECONDS) ** 2 / (4 * math.pi ** 2)) ** (1 / 3) / R_SUN_M
+        chance[period] = 2 * pair["assumed_radius_rsun"] / axis
+    print(f"TESS QLP sectors {', '.join(str(s) for s in qlp['sectors'])}: strongest dip {dip['depth_ppm']:.0f} ppm (S/N {dip['snr']:.1f}), "
+          f"strongest brightening S/N {rise['snr']:.1f}; a full pair eclipse is {depth:.0f} ppm ({blended:.0f} if fully blended)")
+    print(f"Test eclipses of {', '.join(str(inj['injected_depth_ppm']) for inj in qlp['injections'])} ppm recovered; "
+          f"a pair eclipses for {100 * chance[1]:.0f}% of orientations at 1 d and {100 * chance[5]:.0f}% at 5 d")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--canonical", type=Path, help="canonical physics JSON to compare byte-for-byte (after the documented field mapping)")
@@ -562,6 +601,7 @@ def main():
     verify_white_dwarf(results, m2, beta3)
     verify_long_baseline(results, orb)
     verify_ephemeris(results, orb, k1, gamma, b)
+    verify_tess_check(results, json.loads((here / "tess_check.json").read_text(encoding="utf-8")), m2)
     checked = f"{args.canonical.name} and the canonical snapshot" if args.canonical else "the canonical snapshot"
     print(f"results.json matches {checked}.")
 

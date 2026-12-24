@@ -1,0 +1,169 @@
+{
+  "checked_utc_date": "2026-12-24",
+  "tic_id": "47203810",
+  "archive": "MAST high-level science products",
+  "recipe": "QUALITY = 0 cadences, 1-day running-median detrend, 10-minute bins. Box search over periods of 0.3 to 15 d, stepped so that a 1-hour box drifts by at most a quarter of its width across the whole time span. Box durations 1, 2, 4 and 6 h, 30-minute phase bins. The same search on the inverted light curve gives the noise reference. Test eclipses are multiplied into the unbinned light curves before detrending.",
+  "neighbour": {
+    "g_mag": 10.4,
+    "separation_arcsec": 52.0
+  },
+  "pair_eclipse": {
+    "assumed_radius_rsun": 0.2,
+    "depth_ppm": 4238.692960669768,
+    "depth_fully_blended_ppm": 3038.873658069272
+  },
+  "qlp": {
+    "files": [
+      "hlsp_qlp_tess_ffi_s0044-0000000047203810_tess_v01_llc.fits",
+      "hlsp_qlp_tess_ffi_s0045-0000000047203810_tess_v01_llc.fits",
+      "hlsp_qlp_tess_ffi_s0071-0000000047203810_tess_v01_llc.fits",
+      "hlsp_qlp_tess_ffi_s0072-0000000047203810_tess_v01_llc.fits"
+    ],
+    "flux_column": "SAP_FLUX",
+    "sectors": [
+      44,
+      45,
+      71,
+      72
+    ],
+    "per_sector": [
+      {
+        "sector": 44,
+        "n_10min_bins": 2792,
+        "robust_rms_ppm": 297.23344795164445
+      },
+      {
+        "sector": 45,
+        "n_10min_bins": 2733,
+        "robust_rms_ppm": 303.8725243212779
+      },
+      {
+        "sector": 71,
+        "n_10min_bins": 2684,
+        "robust_rms_ppm": 320.4302852423669
+      },
+      {
+        "sector": 72,
+        "n_10min_bins": 2895,
+        "robust_rms_ppm": 298.5007369265866
+      }
+    ],
+    "n_10min_bins_total": 11104,
+    "robust_rms_10min_ppm": 304.19827308726286,
+    "time_span_days": 784.9890632884913,
+    "n_periods": 294809,
+    "strongest_dip": {
+      "snr": 7.774666563051138,
+      "period_days": 13.122553196793225,
+      "duration_h": 4,
+      "depth_ppm": 191.83008645836927,
+      "n_bins_in_box": 152
+    },
+    "strongest_brightening": {
+      "snr": 7.375766158882557,
+      "period_days": 12.983466886059944,
+      "duration_h": 2,
+      "height_ppm": 709.5187612678134
+    },
+    "depth_limit_7sigma_2h_ppm": {
+      "1": 70.0012315513913,
+      "5": 156.527512257614,
+      "15": 271.1136040125477
+    },
+    "injections": [
+      {
+        "injected_depth_ppm": 4239,
+        "injected_period_days": 3.7,
+        "injected_duration_h": 2,
+        "recovered_snr": 209.70890066482892,
+        "recovered_period_days": 3.6999523633442752,
+        "recovered_depth_ppm": 4011.6848325974447,
+        "recovered_duration_h": 2
+      },
+      {
+        "injected_depth_ppm": 3040,
+        "injected_period_days": 12.3,
+        "injected_duration_h": 2,
+        "recovered_snr": 80.26313816747965,
+        "recovered_period_days": 12.299877789855884,
+        "recovered_depth_ppm": 2962.9794769690416,
+        "recovered_duration_h": 2
+      },
+      {
+        "injected_depth_ppm": 1000,
+        "injected_period_days": 7.1,
+        "injected_duration_h": 2,
+        "recovered_snr": 33.60392464979848,
+        "recovered_period_days": 7.099962930362115,
+        "recovered_depth_ppm": 944.6598397457003,
+        "recovered_duration_h": 2
+      },
+      {
+        "injected_depth_ppm": 300,
+        "injected_period_days": 2.3,
+        "injected_duration_h": 2,
+        "recovered_snr": 19.428384631233055,
+        "recovered_period_days": 2.2999907857555155,
+        "recovered_depth_ppm": 300.60146725805146,
+        "recovered_duration_h": 2
+      }
+    ]
+  },
+  "tess_spoc": {
+    "files": [
+      "hlsp_tess-spoc_tess_phot_0000000047203810-s0071_tess_v1_lc.fits",
+      "hlsp_tess-spoc_tess_phot_0000000047203810-s0072_tess_v1_lc.fits"
+    ],
+    "flux_column": "PDCSAP_FLUX",
+    "sectors": [
+      71,
+      72
+    ],
+    "per_sector": [
+      {
+        "sector": 71,
+        "n_10min_bins": 2938,
+        "robust_rms_ppm": 290.48397101172156
+      },
+      {
+        "sector": 72,
+        "n_10min_bins": 3004,
+        "robust_rms_ppm": 260.9473404690024
+      }
+    ],
+    "n_10min_bins_total": 5942,
+    "robust_rms_10min_ppm": 275.84870445803716,
+    "time_span_days": 49.72043754872902,
+    "n_periods": 18676,
+    "strongest_dip": {
+      "snr": 19.986722941201993,
+      "period_days": 13.893866400292618,
+      "duration_h": 1,
+      "depth_ppm": 1837.7705432307669,
+      "n_bins_in_box": 9
+    },
+    "strongest_brightening": {
+      "snr": 21.726746509181893,
+      "period_days": 13.879321389918275,
+      "duration_h": 6,
+      "height_ppm": 1094.2209325730535
+    },
+    "depth_limit_7sigma_2h_ppm": {
+      "1": 86.77473337142358,
+      "5": 194.03420254792266,
+      "15": 336.0770972191126
+    },
+    "crowdsap": [
+      0.96907109,
+      0.95858574
+    ],
+    "sector_71_last_half_hour": {
+      "start_btjd": 3259.402,
+      "end_btjd": 3259.423,
+      "tess_spoc_pdcsap_ppm": -4260,
+      "qlp_sap_ppm": -1394,
+      "qlp_sap_previous_hour_ppm": -1169,
+      "note": "Both extremes of the TESS-SPOC search fall where scattered light rises at the end of sector 71. QLP shows no dip there."
+    }
+  }
+}
