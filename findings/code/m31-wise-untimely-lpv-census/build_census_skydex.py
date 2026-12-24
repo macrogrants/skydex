@@ -30,11 +30,15 @@ P2 = pd.read_csv(RES / "census_periods2.csv")[["field", "src", "P_all", "sec_all
     columns=dict(P_all="period2_d", sec_all="period2_ratio", alt_all="period2_alias_d", n_ps1="n_ps1_epochs"))
 n0 = len(X); X = X.merge(P2, on=["field", "src"], how="left"); assert len(X) == n0
 cols += ["period2_d", "period2_ratio", "period2_alias_d", "n_ps1_epochs"]
+# 2026-12-24 update: periods that also use UKIRT (UHS DR3) J/H/K single epochs (census_periods3.py); same >= 9 threshold.
+P3 = pd.read_csv(RES / "census_periods3.csv")[["field", "src", "P3", "sec3", "alt3"]].rename(columns=dict(P3="period3_d", sec3="period3_ratio", alt3="period3_alias_d"))
+X = X.merge(P3, on=["field", "src"], how="left"); assert len(X) == n0
+cols += ["period3_d", "period3_ratio", "period3_alias_d"]
 cat = X[cols].copy()
 for c, nd in (("ra", 6), ("dec", 6), ("xi", 4), ("eta", 4), ("proj_kpc", 2), ("w1", 3), ("w2", 3), ("ratio1", 3), ("ratio2", 3),
               ("corr12", 3), ("rms1", 3), ("nn", 1), ("period_d", 1), ("ls_power", 3), ("scan_r2", 3), ("gaia_G", 3),
               ("gaia_plx_snr", 2), ("gaia_pm_snr", 2), ("vw_period1", 1), ("lorenz_per", 1), ("period2_d", 1), ("period2_ratio", 2),
-              ("period2_alias_d", 1), ("n_ps1_epochs", 0)):
+              ("period2_alias_d", 1), ("n_ps1_epochs", 0), ("period3_d", 1), ("period3_ratio", 2), ("period3_alias_d", 1)):
     cat[c] = pd.to_numeric(cat[c], errors="coerce").round(nd)
 cat = cat.sort_values(["kind", "final", "proj_kpc"], ascending=[False, False, True])
 cat.to_csv(CODE / "census_candidates.csv", index=False)
@@ -75,6 +79,15 @@ nums |= {"p2_n": len(g), "p2_250_700": len(o), "p2_med": g.period2_d.median(), "
          "p2_126d_group": len(b), "p2_126d_moved": int(b.period2_d.between(250, 700).sum()), "p2_126d_secure": int((b.period2_ratio >= 9).sum()),
          "p2_126d_secure_moved": int(b[b.period2_ratio >= 9].period2_d.between(250, 700).sum()), "p2_yearly_rejected": len(ya),
          "p2_yearly_real": int(((ya.period2_ratio >= 9) & ya.period2_d.between(250, 700)).sum()), "p2_pl_offset": float((o.w1 - rel(o.period2_d)).median())}
+# --- 2026-12-24 update: UKIRT periods and photometry
+g3 = h[h.period3_ratio >= 9]; both = g3[g3.period2_ratio >= 9]; lost = g[~(g.period3_ratio >= 9)]
+nums |= {"p3_n": len(g3), "p3_med": g3.period3_d.median(), "p3_250_700": int(g3.period3_d.between(250, 700).sum()), "p3_changed_5pc_vs_first": int((abs(g3.period3_d / g3.period_d - 1) > .05).sum()),
+         "p3_both": len(both), "p3_both_agree_5pc": int((abs(both.period3_d / both.period2_d - 1) < .05).sum()), "p3_lost": len(lost), "p3_lost_same_period": int((abs(lost.period3_d / lost.period2_d - 1) < .05).sum()),
+         "p3_126d_moved": int(b.period3_d.between(250, 700).sum()), "p3_yearly_real": int(((ya.period3_ratio >= 9) & ya.period3_d.between(250, 700)).sum()), "p3_not_constrained": int((~(h.period3_ratio >= 9)).sum())}
+UK = pd.read_csv(RES / "uhs_phase.csv").merge(X[["field", "src", "final"]].rename(columns=dict(final="in_final")), on=["field", "src"], how="left"); UK = UK[UK.usep.notna()]
+uf = UK[(UK.kind == "halo") & UK.in_final.astype(bool)]; nums |= {"ukirt_K": int(uf.K.notna().sum()), "ukirt_JHK": int(uf[["J", "H", "K"]].notna().all(axis=1).sum())}
+UK.rename(columns=dict(in_final="final_", usep="sep_arcsec", tJ="mjd_J", tH="mjd_H", tK="mjd_K")).drop(columns=["final"], errors="ignore").rename(columns=dict(final_="final"))[
+    ["field", "src", "ra", "dec", "final", "sep_arcsec", "J", "H", "K", "eK", "mjd_J", "mjd_H", "mjd_K"]].round({"ra": 6, "dec": 6, "sep_arcsec": 2, "J": 3, "H": 3, "K": 3, "eK": 3, "mjd_J": 2, "mjd_H": 2, "mjd_K": 2}).to_csv(CODE / "ukirt_photometry.csv", index=False)
 D = pd.read_csv(RES / "census_desi_match.csv", dtype={"targetid": str}); CV = pd.read_csv(RES / "cstar_velocities.csv", dtype={"targetid": str})
 RL = pd.read_csv(RES / "cstar_reliability.csv", dtype={"targetid": str}).set_index("targetid").sim_success
 tid = [c for c in D.columns if "targetid" in c.lower()][0]; D[tid] = D[tid].astype(str); CV = CV.set_index("targetid")
@@ -98,7 +111,8 @@ for n, (ra, dec) in known.items():
 for s in ["census_tiles.py", "tile_pilot.py", "pilot_summary.py", "pilot_validate.py", "census_scan_test.py",
           "census_profile.py", "census_completeness.py", "census_xmatch.py", "census_xmatch2.py", "build_census_skydex.py",
           "census_fetch_epochs.py", "census_periods2.py", "census_desi.py", "census_desi_spectra.py", "cstar_gaia_refs.py",
-          "cstar_desi_find.py", "cstar_velocities.py", "cstar_reliability.py"]:
+          "cstar_desi_find.py", "cstar_velocities.py", "cstar_reliability.py",
+          "uhs_match.py", "uhs_epochs.py", "uhs_colors.py", "uhs_phase.py", "census_periods3.py"]:
     shutil.copy(ROOT / "scripts" / s, CODE / s)
 pd.read_csv(RES / "census_fields.csv").to_csv(CODE / "census_fields.csv", index=False, float_format="%.5f")
 S.to_csv(CODE / "census_tile_summary.csv", index=False, float_format="%.4g")
@@ -108,7 +122,7 @@ pd.read_csv(RES / "census_profile_corrected.csv").to_csv(CODE / "census_profile_
 (CODE / "census_checks.txt").write_text(
     "== completeness (census_completeness.py)\n" + (RES / "census_completeness.txt").read_text()
     + "\n== catalogue cross-matches (census_xmatch.py, census_xmatch2.py)\n" + (RES / "census_xmatch.txt").read_text())
-shutil.copy(RES / "census_periods2.txt", CODE / "census_periods2.txt")
+for t in ("census_periods2.txt", "census_periods3.txt", "uhs_phase.txt"): shutil.copy(RES / t, CODE / t)
 lk = pd.read_csv(RES / "census_lookups.csv"); lk.to_csv(CODE / "lookups_2026-12-21.csv", index=False)
 
 # viewer: tangent-plane map of the final sample, lead object, the three SPHEREx-library objects
@@ -143,12 +157,12 @@ ax[1].errorbar(P1.R_mid * 1.03, P1.dens, yerr=P1.err, fmt="s", color="#dc2626", 
 ax[1].set_xscale("log"); ax[1].set_yscale("log"); ax[1].set_xlabel("projected radius (kpc)")
 ax[1].set_ylabel(r"candidates per deg$^2$"); ax[1].legend(fontsize=7); ax[1].grid(alpha=0.3, which="both")
 ax[1].set_title("radial profile (control background 0.04/deg²)", fontsize=10)
-r2 = h[~(h.period2_ratio >= 9)]
-ax[2].scatter(np.log10(r2.period2_d), r2.w1, s=3, c="#cbd5e1", lw=0, label=f"best guess, alias possible ({len(r2)})")
-ax[2].scatter(np.log10(g.period2_d), g.w1, s=5, c="#334155", alpha=0.7, lw=0, label=f"well-constrained period ({len(g)})")
+r2 = h[~(h.period3_ratio >= 9)]
+ax[2].scatter(np.log10(r2.period3_d), r2.w1, s=3, c="#cbd5e1", lw=0, label=f"best guess, alias possible ({len(r2)})")
+ax[2].scatter(np.log10(g3.period3_d), g3.w1, s=5, c="#334155", alpha=0.7, lw=0, label=f"well-constrained period ({len(g3)})")
 xx = np.linspace(2.0, 3.1, 20); ax[2].plot(xx, -3.51 * (xx - 2.38) - 7.15 + 24.45 - 0.5, "--", color="#dc2626",
                                          label="O-rich Mira K-band PL at M31 (W1 = K − 0.5)")
-ax[2].invert_yaxis(); ax[2].set_xlabel("log period (d; WISE 2010–2024 + Pan-STARRS)"); ax[2].set_ylabel("median W1 (Vega)")
+ax[2].invert_yaxis(); ax[2].set_xlabel("log period (d; WISE 2010–2024 + Pan-STARRS + UKIRT)"); ax[2].set_ylabel("median W1 (Vega)")
 ax[2].legend(fontsize=7); ax[2].set_title("period–magnitude", fontsize=10); ax[2].set_xlim(2.0, 3.3)
 fig.tight_layout(); fig.savefig(RES / "fig_census_skydex.png", dpi=110)
 im = Image.open(RES / "fig_census_skydex.png").convert("RGB"); im.save(ASSETS / "figure.webp", "WEBP", quality=80)
