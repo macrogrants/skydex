@@ -5,7 +5,7 @@ Optional: reproduce.py uses the committed table unless it is run with --ground. 
 It downloads about 260 MB (Gaia, SDSS, Pan-STARRS1 and up to 300 ZTF exposure catalogues), ties each exposure to
 Gaia with neighbouring stars, and writes positions in mas (x east, y north) from the star's Gaia catalogue position.
 Usage: python ground.py [existing longarc work folder]"""
-import csv, os, subprocess, sys
+import csv, json, os, subprocess, sys, time
 import numpy as np
 
 SID, RA, DEC = 4570685268486095744, 261.04611887422476, 25.31279727125846
@@ -18,7 +18,15 @@ def build(work=None):
         work = os.path.join(HERE, "cache", "longarc"); os.makedirs(work, exist_ok=True)
         t = os.path.join(work, "target.csv"); open(t, "w").write(f"source_id,ra,dec\n{SID},{RA},{DEC}\n")
         exe = os.path.join(os.path.dirname(sys.executable), "longarc")
-        subprocess.run([exe, "run", t, "--workdir", work, "--jobs", "2"], check=True, env={**os.environ, "SSL_CERT_FILE": certifi.where()})
+        go = lambda *c: subprocess.run([exe, c[0], t, "--workdir", work, *c[1:]], check=True, env={**os.environ, "SSL_CERT_FILE": certifi.where()})
+        go("download")
+        # the ZTF server refuses some requests and longarc carries on without them: ask again until the set is complete
+        lost = lambda: (lambda i: i["ztf_selected"] - i["ztf_read"])(json.load(open(os.path.join(work, f"s{SID}_dl.json"))))
+        for _ in range(8):
+            if not lost(): break
+            go("topup", "--min-gap", "0", "--irsa-connections", "3"); time.sleep(5)
+        if lost(): raise RuntimeError(f"{lost()} ZTF exposures still missing; run again later")
+        go("run", "--no-download", "--force")
     out = []
     for k in ("sdss", "ps1", "ztf"):
         star = {}

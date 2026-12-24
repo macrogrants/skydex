@@ -225,6 +225,8 @@ def job(a):
         G = ground(); name, *opt = k.split("+"); use = dict(sdss=("sdss",), ps1=("ps1",), ztf=("ztf",), sdss_ztf=("sdss", "ztf"), all=("sdss", "ps1", "ztf"))[name]
         if "cut" in opt: d = d[(d[:, 0] > 2015.3) & (d[:, 0] < 2019.6)]
         return a, Fit(d, use, G, drifts(G), 2. if "loose" in opt else 1.).floor()
+    if kind == "ztf_year":                    # SDSS and ZTF, without one ZTF year
+        G = ground(); G["ztf"] = {i: v[np.round(v[:, 0]) != k] for i, v in G["ztf"].items()}; return a, Fit(d, ("sdss", "ztf"), G, drifts(G)).floor()
     if kind == "short":                       # all shorter periods, in four parts
         f = Fit(d); fr = np.linspace(1 / 4, YR / 20, 480)[k::4]; g = f.grid(1 / fr, (0, .3, .6, .85), 10); r = g[g[:, 0].argmin()]; return a, [float(r[0]), float(r[1])]
     if kind == "fake":                        # lighter dark companions in this star's real sampling and noise
@@ -290,7 +292,7 @@ def main():
     with ThreadPoolExecutor(3) as ex: list(ex.map(lambda a: datalink(*a), [("EPOCH_ASTROMETRY", i) for i in (SID, *NEIGH)] + [("EPOCH_PHOTOMETRY", SID)]))
     dw = dwarfs(); d, total = load(); nv = visits(d).max() + 1; f = Fit(d)
     print("data ready", len(d), "transits", nv, "visits", round(time.time() - t_start), "s", flush=True)
-    nf = 200; J = [("gaia", k) for k in ("all", "first_months", "last_months", "both", "odd", "even")] + [("ground", k) for k in GROUND] + [("jitter", .1), ("jitter", .2), ("err", 1.), ("bias", BIAS_SHIFT), ("bias", -BIAS_SHIFT), *[("lens", (i, j)) for i in range(10) for j in (0, 1)]] + [("short", k) for k in range(4)] + [("neigh", k) for k in NEIGH] + [("visit", k) for k in range(nv)] + [("fake", k) for k in range(nf)]
+    nf = 200; J = [("gaia", k) for k in ("all", "first_months", "last_months", "both", "odd", "even")] + [("ground", k) for k in GROUND] + [("ztf_year", int(y)) for y in np.unique(np.round(ground()["ztf"]["target"][:, 0]))] + [("jitter", .1), ("jitter", .2), ("err", 1.), ("bias", BIAS_SHIFT), ("bias", -BIAS_SHIFT), *[("lens", (i, j)) for i in range(10) for j in (0, 1)]] + [("short", k) for k in range(4)] + [("neigh", k) for k in NEIGH] + [("visit", k) for k in range(nv)] + [("fake", k) for k in range(nf)]
     O = {}
     with ProcessPoolExecutor(max(1, min(6, (os.cpu_count() or 2) - 2))) as ex:
         for n, (a, r) in enumerate(ex.map(job, J)):
@@ -300,7 +302,7 @@ def main():
         teff=float(ap["teff_gspphot"]), ag=float(ap["ag_gspphot"]), mass_gaia=float(ap["mass_gspphot"]), logg=float(ap["logg_gspphot"]), metallicity=[float(ap[k]) for k in ("mh_gspphot", "mh_gspphot_lower", "mh_gspphot_upper")], pm=[float(q["pmra"]), float(q["pmdec"])], nearest_gaia_arcsec=min([float(r["sep"]) for r in cone if r["source_id"] != SID], default=None), gaia_tables=tabs, transits=len(d), transits_total=total, visits=int(nv), first=float(d[0, 0]), last=float(d[-1, 0]), chi2_line=f.line, chi2_orbit=g0["chi2"])
     H = np.column_stack([f.S, f.C, f.t * f.S, f.t * f.C, f.pf0, np.ones(f.n), *[fn(k * d[:, 1]) for k in (2, 3, 4, 5, 6) for fn in (np.sin, np.cos)]]) / d[:, 4:5]; r = f.y0 / d[:, 4]; r = r - H @ np.linalg.lstsq(H, r, rcond=None)[0]; R["chi2_scan_angle"] = float(r @ r)
     R["short_period"] = min(O["short"].values()); R["lens"] = {n: dict(zip(("chi2", "mass", "motion_mas_yr", "relative_parallax"), min(O["lens"][str((i, j))] for i in range(10)))) for j, n in ((0, "free"), (1, "limited"))}; E, N = earth(d[:, 0]); R["parallax_factor_check"] = float(np.corrcoef(E * f.S + N * f.C, f.pf0)[0, 1]); assert R["parallax_factor_check"] > .999; R["neighbours_red5"] = {k: v["red5"] for k, v in O["neigh"].items()}; R["target_red5"] = f.line / (f.n - 5)
-    R["gaia"] = O["gaia"]; R["ground"] = O["ground"]; R["jitter"] = O["jitter"]; R["errors_not_enlarged"] = O["err"]["1.0"]["m2_16"]; R["bias_shift"] = dict(shift_mas=BIAS_SHIFT, m2_16=sorted(z["m2_16"] for z in O["bias"].values()))
+    R["gaia"] = O["gaia"]; R["ground"] = O["ground"]; R["jitter"] = O["jitter"]; R["ztf_year_dropped_m2_16"] = {k: z["m2_16"] for k, z in O["ztf_year"].items()}; R["errors_not_enlarged"] = O["err"]["1.0"]["m2_16"]; R["bias_shift"] = dict(shift_mas=BIAS_SHIFT, m2_16=sorted(z["m2_16"] for z in O["bias"].values()))
     v = np.array([O["visit"][str(k)]["fm16"] for k in range(nv)]); R["visit_m2_16"] = [m2(v.min()), m2(v.max())]
     R["m2_vs_m1"] = {str(m): [m2(g0["fm9"], m), m2(g0["fm16"], m)] for m in M1S}; R["m2_ground_vs_m1"] = {str(m): m2(O["ground"]["sdss_ztf"]["fm16"], m) for m in M1S}
     F = list(O["fake"].values()); det = [x for x in F if x["gain"] > 100]; R["fakes"] = dict(total=nf, detected=len(det), floor_above_truth=sum(x["fm16"] > x["fm_true"] for x in det), as_heavy=sum(x["fm16"] >= g0["fm16"] for x in det), strong=sum(x["gain"] > (f.line - g0["chi2"]) / 2 for x in det), largest_floor=max(x["m2_16"] for x in det))
