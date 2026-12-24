@@ -107,6 +107,8 @@ reproduce:
       label: "Dated fingerprint list of 2026-12-18"
     - path: "findings/code/sfjc-archival-tno-precoveries/timestamps/2026-12-23_list.txt"
       label: "Dated fingerprint list of 2026-12-23"
+    - path: "findings/code/sfjc-archival-tno-precoveries/timestamps/2026-12-24_list.txt"
+      label: "Dated fingerprint list of 2026-12-24"
   repo: null
   data_inputs: "NOIRLab Astro Data Archive (DECam InstCal images) and NOIRLab Source Catalog DR2"
 credit:
@@ -118,7 +120,7 @@ data:
   release: "Public archive data as of 2026"
   usage_rules: "Public archival data; credit to the original programmes and NOIRLab"
 known_check:
-  date: "2026-12-23"
+  date: "2026-12-24"
   sources:
     - "MPC orbits (MPCORB) of the designated bodies"
     - "Skydex positions"
@@ -153,3 +155,4 @@ The link chances come from one orbit fitted through our positions and the publis
 - 2026-12-20: catalogue values recomputed for 2026 EY139, 2026 GE27, 2026 GZ25.
 - 2026-12-21: added 1 objects (2026GZ131); 2026 GZ131's positions were first posted as SFJC0004 in the SDO Hunter Phoenix discoveries entry, withdrawn there today.
 - 2026-12-23: added 8 objects (2026FE35, 2025NA562, 2025NO563, 2025NT668, 2025NT560, 2025OY697, 2006QC181, 2026DB67); the 2014 precovery of 2026 EY139 corrected: its two 9 Mar 2014 positions are removed because a frame-by-frame check found that night too faint to stand; the 4 remaining positions still match its published orbit, and the same correction is being asked of the MPC; catalog.csv gains a column 'credit': another searcher's earlier posting of a body we list, credited to them.
+- 2026-12-24: Bitcoin dating updated for 2006 QC181, 2025 NA562, 2025 NO563, 2025 NT560, 2025 NT668, 2025 OY697, 2026 DB67, 2026 FE35; catalogue values recomputed for 2006 QC181, 2025 NO563, 2025 NP549, 2025 NT560, 2025 NT668, 2025 OY697, 2026 DB67, 2026 EY139, 2026 FE35, 2026 GE27, 2026 GZ131, 2026 GZ25, 2026 HS21.
