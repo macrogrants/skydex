@@ -2,7 +2,7 @@
 id: heavy-fast-spinners
 name: 'Five heavy white dwarf candidates whose light repeats every 6 to 34 minutes'
 short_description: Five white dwarf candidates of about 1.0 to 1.3 solar masses vary every 6.4, 7.1, 10.7, 19.6 and 33.7 minutes
-claim: 'Candidates. WDJ0724+2102, WDJ0224+7030, WDJ0411+6709 and WDJ1948+2045 each vary with one steady period: 6.3782, 10.7420, 19.5618 and 33.7077 minutes. Gaia DR4 and ZTF, searched separately, give the same strongest period. In a fifth star, WDJ0630-0135, the period (7.1209 minutes) comes from Gaia and ZTF searched together, and ATLAS confirms it. Catalogue estimates put the masses at about 1.0 to 1.3 solar masses. Fast rotation is the likeliest reason, but there are no spectra; pulsation is not excluded, least of all for WDJ0724+2102.'
+claim: 'Candidates. WDJ0724+2102, WDJ0224+7030, WDJ0411+6709 and WDJ1948+2045 each vary with one steady period: 6.3782, 10.7420, 19.5618 and 33.7077 minutes. Gaia DR4 and ZTF, searched separately, give the same strongest period. In a fifth star, WDJ0630-0135, the period (7.1209 minutes) comes from Gaia and ZTF searched together, and ATLAS confirms it. Catalogue estimates put the masses at about 1.0 to 1.3 solar masses. Fast rotation is the likeliest reason. Two public SDSS spectra show that WDJ0724+2102 is a magnetic white dwarf, with about 12 to 14 million gauss averaged over its visible surface. That makes rotation much the likelier cause there, but does not prove it. For the other four pulsation is not excluded.'
 claim_type: 'candidate: new periods of five catalogued white dwarf candidates (none found published as of 2026-12-22)'
 kind: periodic heavy white dwarf candidates, possible fast rotators
 uat:
@@ -51,7 +51,7 @@ summary_rows:
   value: 427.2553 s (7.1209 min)
   dim: about 1.32 ± 0.08 solar masses, 146 pc
 reproduce:
-  command: 'cd findings/code/heavy-fast-spinners/ && uv run --with numpy,pandas,scipy python check_periods.py epochs.csv'
+  command: 'cd findings/code/heavy-fast-spinners/ && uv run --with numpy,pandas,scipy python check_periods.py epochs.csv && uv run --with numpy python measure_field.py'
   files:
   - path: findings/code/heavy-fast-spinners/epochs.csv
     label: All measurements used, barycentric times
@@ -69,14 +69,20 @@ reproduce:
     label: ATLAS measurements of WDJ0630-0135
   - path: findings/code/heavy-fast-spinners/atlas_J1948+2045.csv
     label: ATLAS measurements of WDJ1948+2045
+  - path: findings/code/heavy-fast-spinners/measure_field.py
+    label: 'Field of WDJ0724+2102 from two SDSS spectra: scan from 1 to 60 million gauss, each night and each line alone, scrambled spectra as control (about ten seconds)'
+  - path: findings/code/heavy-fast-spinners/spectrum_J0724+2102.csv
+    label: 'SDSS DR20 spectra of WDJ0724+2102 from 2025-01-01 and 2025-01-02, original sampling, 3800 to 9200 A, observed wavelengths in vacuum'
+  - path: findings/code/heavy-fast-spinners/hydrogen_lines.csv
+    label: 'Hydrogen line positions and strengths from 0 to 60 million gauss, our own calculation (vacuum wavelengths)'
 credit:
-  observed_by: ESA Gaia (DPAC); ZTF; ATLAS
+  observed_by: ESA Gaia (DPAC); ZTF; ATLAS; SDSS; W. M. Keck Observatory (public archive)
   measured_by: Haden Wasserbaech, working with Claude AI agents
   found_by: 'Haden Wasserbaech, working with Claude AI agents. All five are catalogued as white dwarf candidates by Gentile Fusillo et al. (2021), the source of the masses, temperatures and distances.'
 data:
-  survey: Gaia DR4; ZTF; ATLAS
-  release: Gaia DR4 epoch photometry; ZTF public light curves (through the SNAD viewer); ATLAS forced photometry on difference images
-  usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; read through the SNAD mirror (Malanchev et al. 2023). ATLAS: Tonry et al. 2018, Smith et al. 2020, Shingles et al. 2021.'
+  survey: Gaia DR4; ZTF; ATLAS; SDSS; Keck
+  release: Gaia DR4 epoch photometry; ZTF public light curves (through the SNAD viewer); ATLAS forced photometry on difference images; two SDSS DR20 spectra (field 100907, MJD 60676 and 60677); Keck LRIS spectra of 2021-09-01 (Keck Observatory Archive, programme C297)
+  usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; read through the SNAD mirror (Malanchev et al. 2023). ATLAS: Tonry et al. 2018, Smith et al. 2020, Shingles et al. 2021. SDSS and SDSS-V (www.sdss.org). This research has made use of the Keck Observatory Archive (KOA), which is operated by the W. M. Keck Observatory and the NASA Exoplanet Science Institute (NExScI), under contract with the National Aeronautics and Space Administration; principal investigator of the Keck programme: Prince.'
 known_check:
   date: '2026-12-22'
   sources:
@@ -84,12 +90,12 @@ known_check:
   - ADS full text, arXiv and Zenodo by Gaia number and name; 44 period tables of Flanagan (Zenodo, December 2026), the census of Sharma (Zenodo 25110421) and the 1,349 eclipsing white dwarf binaries of van Roestel (Zenodo 15007293), by Gaia number or position
   - Texts of Burdge & Householder 2026 (arXiv:2612.20959), Xiang & Li 2026 (arXiv:2612.07689), Jewett et al. 2026 (arXiv:2611.08736), Lin et al. 2026 and Steen et al. 2024
   - VizieR copies of AAVSO VSX, Chen et al. 2020, Heinze et al. 2018 and the Gaia DR3 variable tables; spectra in SDSS DR17, DESI DR1 and LAMOST DR4, DR5 and DR7; X-rays in eRASS1 (which covers only WDJ0724+2102 and WDJ0630-0135), 2RXS, 4XMM-DR13, 2SXPS and Chandra CSC 2.1
-  result: 'No published period, spectrum or X-ray source found for any of the five. The few ADS hits are, by their titles, about other objects. Burdge & Householder (13,724 candidates) and Xiang & Li both searched Gaia DR4 for such periods and mention more candidates than they name, so they may have some of these stars. Not checked: SIMBAD (unreachable on 2026-12-22), TESS, and the newer Swift catalogue LSXPS.'
+  result: 'No published period or X-ray source found for any of the five. Public spectra were found for two (checked on 2026-12-23: SDSS DR20 for WDJ0724+2102, Keck archive for WDJ0224+7030). LAMOST also lists a noisy one of WDJ0724+2102, which we could not download. Vincent et al. 2024 give types for four of the five, from the low-resolution Gaia spectra. The few ADS hits are, by their titles, about other objects. Burdge & Householder (13,724 candidates) and Xiang & Li both searched Gaia DR4 for such periods and mention more candidates than they name, so they may have some of these stars. Not checked: SIMBAD (unreachable on 2026-12-22), TESS, and the newer Swift catalogue LSXPS.'
 reported_to: not yet
 ---
 
 ## Plain-language summary
-Most white dwarfs weigh about 0.6 Suns and turn once in hours or days. These five seem to be much heavier, and their light goes up and down by a few percent every 6 to 34 minutes. The likeliest reason is fast spin with one side brighter than the other. Such stars can form when two white dwarfs merge. Spectra are needed to test this. Three surveys were compared. ATLAS clearly confirms the periods of three stars and agrees with the other two.
+Most white dwarfs weigh about 0.6 Suns and turn once in hours or days. These five seem to be much heavier, and their light goes up and down by a few percent every 6 to 34 minutes. The likeliest reason is fast spin with one side brighter than the other. Such stars can form when two white dwarfs merge. Public spectra show that one of the five has a strong magnetic field, the usual cause of such spots. For the other four this is untested. Three surveys were compared. ATLAS clearly confirms the periods of three stars and agrees with the other two.
 
 ## Methods
 We searched the Gaia DR4 brightness measurements of white dwarfs that vary more than they should. Gaia and ZTF (g and r together) were then each searched for periods from 2 to 72 minutes. For four stars each survey gives the period clearly on its own. For WDJ0630-0135 it does not, so we also searched Gaia, ZTF g and ZTF r together. ATLAS was added last, only to test the periods already found. "Strength" is twice the gain in log-likelihood over a constant star. "Shuffled" is the highest strength in ten searches of the same data in random order.
@@ -131,13 +137,17 @@ After the wave is removed, no second period clearly stands out from shuffled dat
 
 ## Discussion
 A spinning star keeps one steady period. A pulsating star usually shows several, and their sizes change, but some show only one. So temperature matters:
-- **WDJ0724+2102 and WDJ0224+7030.** White dwarfs with hydrogen atmospheres pulsate between about 10,500 and 13,000 K, with periods like these. Both catalogue temperatures are higher, but for WDJ0724+2102 by only about one error bar. Pulsation is a real possibility there, and less likely for WDJ0224+7030 (two error bars).
-- **WDJ0411+6709 and WDJ1948+2045.** Both are far too hot for that. White dwarfs with helium atmospheres pulsate between about 22,000 and 32,000 K, which covers both if they are of that type. Their periods, 20 and 34 minutes, would be long for it.
+- **WDJ0724+2102.** Two public SDSS DR20 spectra, of 1 and 2 January 2025, show the red hydrogen line (H-alpha) split into three by a magnetic field (`measure_field.py`). The field is about 12 to 14 million gauss averaged over the visible surface, and roughly 15 to 30 million gauss at the pole, depending on the unknown tilt. The automatic SDSS label for both spectra is also a magnetic white dwarf. The strongest field we know of in a white dwarf reported to pulsate is about 1.2 million gauss (SDSS J1426+5752, Dufour et al. 2008), so rotation is much the likelier cause of the cycle. It is not proven: each exposure lasted more than two cycles, so these spectra cannot show whether the lines change with the light.
+- **WDJ0224+7030.** White dwarfs with hydrogen atmospheres pulsate between about 10,500 and 13,000 K, with periods like this. The catalogue temperature is two error bars higher, so this is less likely here. The Keck archive has a public spectrum of 1 September 2021, taken in a programme on variable compact stars found by ZTF, so the observers probably knew that this star varies. We found no publication. In our rough reduction the spectrum does not show normal hydrogen lines, and we have not identified what it does show.
+- **WDJ0411+6709 and WDJ1948+2045.** Both are far too hot for a pulsating hydrogen atmosphere. White dwarfs with helium atmospheres pulsate between about 22,000 and 32,000 K, which covers both if they are of that type. Their periods, 20 and 34 minutes, would be long for it.
 - **WDJ0630-0135.** Also too hot for a pulsating hydrogen atmosphere. With a helium atmosphere it could pulsate, and 7 minutes would be an ordinary period for that.
 
 Limits:
-- No spectra, so no measured mass, atmosphere or magnetic field. The masses come from Gaia colours and distances and assume a single star.
+- Apart from Gaia's own low-resolution spectra, we found no public spectra of WDJ0411+6709, WDJ1948+2045 and WDJ0630-0135. From the Gaia spectra an automatic study had already given types for four of the five stars (Vincent et al. 2024, arXiv:2308.05572): helium for WDJ0224+7030 and WDJ0724+2102, and carbon, marked uncertain, for WDJ0411+6709 and WDJ1948+2045. For WDJ0724+2102 the SDSS spectra show hydrogen instead. All masses and temperatures come from Gaia colours and distances. They assume a single star with a hydrogen or a helium atmosphere and no strong magnetic field, so they are uncertain for WDJ0724+2102 and WDJ0224+7030.
 - If two opposite sides look alike, the true rotation is twice as long.
 - ZTF r alone does not find the period of WDJ0724+2102 (it prefers a one-day copy) or of WDJ0411+6709.
 - In WDJ0224+7030 the wave is almost three times larger in g than in r, and peaks 0.09 of a cycle later. ATLAS shows the same: 10 sigma in its bluer filter (cyan), 1 sigma in orange. Gaia's wide band shows it no larger than r does. We cannot explain that yet.
 - A close pair of stars is not excluded.
+
+## Corrections
+- 2026-12-23: The entry said that there are no spectra. That was wrong for two of the five stars: SDSS DR20 has two of WDJ0724+2102 and the Keck archive has one of WDJ0224+7030. WDJ0724+2102 is magnetic, which makes pulsation unlikely there; the entry had called it the star where pulsation was most likely. The periods are unchanged.
