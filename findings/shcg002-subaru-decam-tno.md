@@ -1,8 +1,8 @@
 ---
 id: shcg002-subaru-decam-tno
 name: "SHCG002"
-short_description: "A candidate Kuiper belt object tracked for 98 days with Subaru and DECam"
-claim: "SHCG002 is a candidate trans-Neptunian object with a = 42.28 au, e = 0.12 and perihelion 37.3 au, seen 39.0 au from the Sun in November 2019. 32 positions from Subaru HSC and DECam on 15 nights, 2019-09-21 to 2019-12-28, fit one orbit to 0.07 arcsec rms. COIAS previously reported detections from images taken on 27 October and 2 November 2019. We propose the linkage."
+short_description: "A candidate Kuiper belt object tracked for six years with Subaru, DECam and CFHT"
+claim: "SHCG002 is a candidate trans-Neptunian object with a = 42.19 au, e = 0.106 and perihelion 37.70 au, seen 39.0 au from the Sun in November 2019. 44 positions from Subaru HSC, DECam and CFHT on 20 nights, 2015-09-10 to 2021-10-14, fit one orbit to 0.08 arcsec rms. COIAS previously reported detections from images taken on 27 October and 2 November 2019. We propose the linkage."
 claim_type: link
 status: candidate
 kind: trans-neptunian-object
@@ -39,28 +39,34 @@ identifiers:
   - "SHCG002"
 summary_rows:
   - label: "Orbit"
-    value: "a 42.28 au · e 0.118 · i 12.25°"
-    dim: "formal 95% range of a: 42.16 to 42.45 au"
+    value: "a 42.190 au · e 0.1064 · i 12.247°"
+    dim: "formal 95% range of a: 42.187 to 42.194 au"
   - label: "Nearest and farthest"
-    value: "37.3 and 47.3 au"
-    dim: "formal 95% ranges: 36.6 to 37.9 and 46.4 to 48.3 au"
+    value: "37.70 and 46.68 au"
+    dim: "formal 95% ranges: 37.697 to 37.704 and 46.676 to 46.684 au"
   - label: "Data"
-    value: "30 Subaru HSC + 2 DECam positions"
-    dim: "2019-09-21 to 2019-12-28 · χ² 55.6 for 58 degrees of freedom"
+    value: "30 Subaru HSC + 8 DECam + 6 CFHT positions"
+    dim: "2015-09-10 to 2021-10-14 · χ² 69.0 for 82 degrees of freedom"
   - label: "Brightness"
     value: "r ≈ 23.8"
     dim: "median of 5 Subaru exposures · about 98 km across if it reflects 10% of sunlight (69 to 155 km for 20% to 4%)"
 viewer_data:
   el:
-    a: 42.281402
-    e: 0.118279
-    i: 12.251635
-    node: 341.466121
-    peri: 316.932107
-    M0: 44.106958
-    n: 0.00358732
+    a: 42.190268
+    e: 0.106413
+    i: 12.246803
+    node: 341.461522
+    peri: 322.052223
+    M0: 40.679088
+    n: 0.00359895
     epoch: 2458803.887299
   obs_jd:
+    - 2457275.848067
+    - 2457275.849372
+    - 2457275.850682
+    - 2457277.013222
+    - 2457277.015220
+    - 2457277.017221
     - 2458747.620334
     - 2458748.607558
     - 2458760.761164
@@ -93,59 +99,81 @@ viewer_data:
     - 2458845.703782
     - 2458845.748585
     - 2458845.774933
+    - 2459471.759082
+    - 2459471.766355
+    - 2459471.788181
+    - 2459471.795458
+    - 2459499.592443
+    - 2459501.556184
 reproduce:
   command: null
   files:
     - path: findings/code/shcg002-subaru-decam-tno/subaru_T09.psv
       label: "30 Subaru HSC positions (ADES)"
     - path: findings/code/shcg002-subaru-decam-tno/decam_W84.psv
-      label: "2 DECam positions (ADES)"
+      label: "8 DECam positions (ADES)"
+    - path: findings/code/shcg002-subaru-decam-tno/cfht_T14.psv
+      label: "6 CFHT positions (ADES)"
     - path: findings/code/shcg002-subaru-decam-tno/residuals.csv
-      label: "Offsets of all 32 positions from the orbit"
+      label: "Offsets of all 44 positions from the orbit"
     - path: findings/code/shcg002-subaru-decam-tno/orbit.csv
       label: "Barycentric elements, ecliptic J2000"
     - path: findings/code/shcg002-subaru-decam-tno/exposures.csv
-      label: "Input images, detector IDs, midpoint weights and DECam registration offsets in arcseconds"
+      label: "Input images, detector IDs, midpoint weights and star registration offsets in arcseconds (CFHT: Gaia DR3 minus Legacy Surveys)"
   repo: null
-  data_inputs: "HSC-SSP Public Data Release 3; NOIRLab Astro Data Archive (DECam); MPC Isolated Tracklet File. Subaru visits are in ADES. See exposures.csv for the other frames."
+  data_inputs: "HSC-SSP Public Data Release 3; NOIRLab Astro Data Archive (DECam); Canadian Astronomy Data Centre (CFHT); MPC Isolated Tracklet File. Subaru visits are in ADES. See exposures.csv for the other frames."
 credit:
-  observed_by: "Subaru HSC-SSP; DECam at Cerro Tololo"
-  measured_by: "HSC-SSP pipeline source lists (T09); Ba Cong Vu (W84)"
+  observed_by: "Subaru HSC-SSP; DECam at Cerro Tololo (2021: programmes 2020B-0288 and 2020B-0201); CFHT MegaCam (2015: programme 15BH98)"
+  measured_by: "HSC-SSP pipeline source lists (T09); Ba Cong Vu (W84, T14)"
   found_by: "First reported by COIAS (unlinked tracklets H471227 and H471225); linked and followed by Ba Cong Vu, with AI tools"
 data:
-  survey: "HSC-SSP, DECam archive"
-  release: "HSC-SSP PDR3; NOIRLab public images"
+  survey: "HSC-SSP, DECam archive, CFHT archive"
+  release: "HSC-SSP PDR3; NOIRLab and CADC public images"
   usage_rules: "Public data. HSC cutouts are from PDR3; credit NAOJ / HSC Collaboration."
 known_check:
   date: "2026-12-24"
-  sources: ["MPC orbit catalogue (MPCORB, 23 December)", "MPC isolated tracklet file (23 December)", "Skydex at commit 7e8458ca", "SkyBoT"]
-  result: "No independent orbit match. The COIAS identifiers appear above. SkyBoT lists one distant object within 10 arcmin, 2019 UO211, whose measured positions are at least 205 arcsec away."
-reported_to: "MPC, 2026-12-24, submission 2026-12-24T11:01:56.152_0000CRor, pending review. 24 of the 32 measurements correspond to submitted exposures. The revised astrometry here is proposed for correction of the existing records. MPC application is unconfirmed."
+  sources: ["MPC orbit catalogue (MPCORB, 23 December)", "MPC isolated tracklet file (23 December)", "Skydex at commit db8e4dee", "SkyBoT"]
+  result: "No independent orbit match. The COIAS identifiers appear above. SkyBoT lists one distant object within 10 arcmin, 2019 UO211, whose measured positions are at least 205 arcsec away. No dated position on Skydex lies within 1,000 arcsec of the refitted orbit."
+reported_to: "MPC, 2026-12-24, submission 2026-12-24T11:01:56.152_0000CRor, pending review. 24 of the 44 measurements correspond to submitted exposures. The 12 positions of 2015 and 2021 have not been sent. The revised astrometry here is proposed for correction of the existing records. MPC application is unconfirmed."
 ---
 
 ## Plain-language summary
-SHCG002 appears to be a small icy body beyond Neptune, about 39 times farther from the Sun than Earth, on a modestly stretched orbit of about 275 years. It was followed for 98 days in late 2019 and has not been found in other years, so its orbit is only roughly known.
+SHCG002 appears to be a small icy body beyond Neptune, about 39 times farther from the Sun than Earth, on a modestly stretched orbit of about 274 years. It is now seen in images from 2015, 2019 and 2021, so its orbit is well known.
 
 ## Introduction
 The Minor Planet Center keeps many Subaru detections that were never linked to an orbit. COIAS previously reported detections from exposures taken on 27 October and 2 November 2019 (tracklets H471227 and H471225). These detections remained in the Isolated Tracklet File on 24 December 2026.
 
 ## Methods
-Source lists of 56 public Subaru exposures on five nights from 23 November to 2 December 2019 were linked with an orbit model at 35 to 400 au and joined with unlinked reports. The same search on ten artificially shifted skies gave no link of four or more nights. We then tested the orbit on DECam images taken on 21 and 22 September 2019 UTC.
+Source lists of 56 public Subaru exposures on five nights from 23 November to 2 December 2019 were linked with an orbit model at 35 to 400 au and joined with unlinked reports. The same search on ten artificially shifted skies gave no link of four or more nights. We then tested the orbit on DECam images of 21 and 22 September 2019 UTC, on DECam narrow-band images of September and October 2021 and, after refitting, on CFHT images of 10 and 11 September 2015. The rules for 2021 and 2015 were fixed before those images were downloaded. One fault in the CFHT star matching was corrected after a run on empty sky and before the object's place was examined.
 
-We converted Subaru DATE-AVG from TAI to UTC and registered DECam to Gaia DR3 at each exposure epoch. The exposure table gives shifts and leave-one-star-out RMS in arcseconds. Scores come from the original searches.
+We converted Subaru DATE-AVG from TAI to UTC and registered DECam and CFHT to Gaia DR3 at each exposure epoch. The exposure table gives shifts and leave-one-star-out RMS in arcseconds. Scores come from the original searches.
 
 ## Results
-We scored each trial orbit by its weaker DECam night. The winning orbit scored 5.10 and 4.07. The ADES remarks give the local stack peaks after centering, 5.1 on each night. None of 2,000 displaced searches matched its weaker-night score. In the Subaru lists of other nights, 19 of 24 exposures have a source at the predicted place, where about one is expected by chance. Find_Orb with DE421 independently supports this orbit. COIAS's own positions are not used in the fit.
+Each score below is compared with 2,000 searches at displaced places, and none of them did as well.
+
+| Images | Score | Best displaced |
+|---|---|---|
+| DECam, 21 and 22 September 2019, weaker night | 4.07 | below 4.07 |
+| DECam N708, 14 September 2021, without the best exposure | 13.2 | 3.4 |
+| DECam N673, 12 to 15 October 2021, without the best exposure | 4.7 | 2.7 |
+| CFHT r and gri, 10 and 11 September 2015, weaker night | 14.5 | 5.1 |
+
+On 14 September 2021 it moved 3.2″ per hour, as predicted, while nearby stars stayed still. The two CFHT nights are 91″ apart along the orbit. In the Subaru lists of other nights, 19 of 24 exposures have a source at the predicted place, where about one is expected by chance. COIAS's own positions are not used in the fit. Find_Orb with DE421 keeps 43 of the 44 positions and gives a = 42.190 au for the same date and centre.
 
 | Element | Value (95% range, formal) |
 |---|---|
-| Semi-major axis | 42.28 au (42.16 to 42.45) |
-| Eccentricity | 0.118 (0.102 to 0.137) |
-| Perihelion | 37.3 au (36.6 to 37.9) |
-| Aphelion | 47.3 au (46.4 to 48.3) |
-| Inclination | 12.25° (12.24 to 12.26) |
+| Semi-major axis | 42.190 au (42.187 to 42.194) |
+| Eccentricity | 0.1064 (0.1064 to 0.1065) |
+| Perihelion | 37.701 au (37.697 to 37.704) |
+| Aphelion | 46.680 au (46.676 to 46.684) |
+| Inclination | 12.2468° (12.2466 to 12.2470) |
 
 The elements are barycentric for 16 November 2019. Subaru positions agree with the Legacy Surveys catalogue to about 0.02″.
 
 ## Discussion
-Independent confirmation is pending. A Subaru recovery test failed. It required matches on most nights but could only count nights with at least three exposures. The 2017 DECam and 2020 VST searches missed SHCG002. Those searches recover 73% and 29% of artificial copies, so they do not rule it out. A second season would constrain the orbit.
+Confirmation by others is pending. The October 2021 images are shallow: that search finds 57 to 69% of artificial copies, and SHCG002 is clear only in their sum. In 2015 it is 0.3 mag (r) and about 0.7 mag (gri) brighter than expected from 2019, which is unexplained. A source of about r = 25 may lie under it on 11 September. Only one CFHT image of that night covers its place of 10 September, and it is empty there.
+
+A Subaru recovery test failed. It required matches on most nights but could only count nights with at least three exposures. The 2017 DECam and 2020 VST searches missed SHCG002. Those searches recover 73% and 29% of artificial copies, so they do not rule it out.
+
+## Corrections
+- 2026-12-24: added six CFHT positions of September 2015 and six DECam positions of September and October 2021, and refitted the orbit. From the 32 positions of 2019 it was a = 42.28 au (42.16 to 42.45), e = 0.118, perihelion 37.3 au. The 32 earlier positions are unchanged.
