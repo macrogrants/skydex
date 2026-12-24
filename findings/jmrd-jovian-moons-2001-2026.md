@@ -3,7 +3,7 @@ id: jmrd-jovian-moons-2001-2026
 name: 25 Candidate Irregular Moons of Jupiter (JMRD)
 batch_count: 25
 short_description: 25 candidate irregular moons of Jupiter (22 multi-year, 3 single-opposition), including Carpo-group JMRD210
-claim: Archival Subaru, CFHT, DECam, and MPC ITF astrometry identifies 25 new irregular satellite candidates of Jupiter — 22 linked across 3–7 oppositions (16.3–24.0 yr, 2D RMS 0.12″–0.39″) and 3 single-opposition 2003 arcs — including prograde Carpo-group member JMRD210.
+claim: Archival Subaru, CFHT, DECam, and MPC ITF astrometry identifies 25 new irregular satellite candidates of Jupiter — 22 linked across 4–7 oppositions (16.3–24.0 yr, 2D RMS 0.12″–0.39″) and 3 single-opposition 2003 arcs — including prograde Carpo-group member JMRD210.
 claim_type: new discovery
 status: candidate
 kind: Jovian irregular satellite candidates
@@ -55,7 +55,7 @@ identifiers:
 summary_rows:
 - label: Multi-opposition
   value: 22 moons
-  dim: 3–7 opp · 16.3–24.0 yr · 2D RMS 0.12″–0.39″
+  dim: 4–7 opp · 16.3–24.0 yr · 2D RMS 0.12″–0.39″
 - label: Single-opposition
   value: 3 moons
   dim: 2003 arcs (7–30 d; fixed e=0.26 for JMRD237/239)
@@ -66,7 +66,7 @@ summary_rows:
   value: a=17.384 Mkm · i=46.36°
   dim: 7 opp · 28 obs · 22.9 yr · 0.226″ RMS · H_V=17.00
 - label: Fitted astrometry
-  value: 578 positions
+  value: 582 positions
   dim: 2001-12 to 2026-02 (Subaru, CFHT, DECam, ITF)
 - label: Interactive explorer
   value: 3D orbits & polar atlas
@@ -117,7 +117,7 @@ viewer_data:
       points:
       - - 21.1274
         - 145.21
-      - - 21.3168
+      - - 21.3169
         - 148.5
       - - 21.136
         - 150.45
@@ -390,7 +390,7 @@ Wide-field 2002–2005 commissioning and survey images of Jupiter's Hill sphere 
 Sam Deen manually searched archival Subaru Suprime-Cam (`T09`) and CFHT MegaCam (`T14`) frames with assistance from K Ly and Asteroid Hunters Discord members, identifying over 60 `JMRD*` moving-object candidates. Follow-up linkages combined AI-assisted archival recovery (Maia K, Aditya Singh) with `DOP853` N-body orbit fitting including explicit Galilean satellites, Jupiter `J2`/`J4`, and planetary tides; every automated candidate was manually vetted against raw frames and stationary/shifted controls. We checked all 72 designations against the 115 published Jovian moons (`SatObs.txt.gz` and JPL Horizons/JUP365), Skydex, and MoonSearch.
 
 ## Results
-Of 72 `JMRD*` designations, 22 are recovered across 3–7 oppositions (`553` fitted positions, 2D RMS `0.12″–0.39″`) and 3 remain single-opposition 2003 arcs (`25` positions). The plot compares 1,000-year N-body mean semi-major axis and inclination to Jupiter's orbital plane for the 22 multi-opposition JMRDs against the 105 known irregular moons.
+Of 72 `JMRD*` designations, 22 are recovered across 4–7 oppositions (`557` fitted positions, 2D RMS `0.12″–0.39″`) and 3 remain single-opposition 2003 arcs (`25` positions). The plot compares 1,000-year N-body mean semi-major axis and inclination to Jupiter's orbital plane for the 22 multi-opposition JMRDs against the 105 known irregular moons.
 
 | Family | Multi-opp | Single-opp | Representative members |
 | :--- | ---: | ---: | :--- |
