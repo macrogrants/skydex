@@ -1,6 +1,6 @@
 """Verify Gaia DR4 5242285490629566592 (L 64-33) from the epoch data in results.json.
 
-Run with Python 3.10 or later. The verifier needs no dependencies or network access.
+Run with Python 3.9 or later. The verifier needs no dependencies or network access.
 Pass --canonical to compare with a separate canonical physics file.
 
 It recomputes, from the stored Gaia DR4 transits and epoch velocities: the single-star, orbital, catalogue-orbit,
@@ -29,6 +29,14 @@ AS_OF_JD = 2461385.5
 def require(condition, label):
     if not condition:
         raise ValueError(label)
+
+
+def zip_strict(*columns):
+    """zip() that rejects unequal lengths, like zip(strict=True), which needs Python 3.10."""
+    columns = [list(column) for column in columns]
+    if len({len(column) for column in columns}) > 1:
+        raise ValueError("zip_strict() arguments have different lengths")
+    return zip(*columns)
 
 
 def check(label, calculated, expected, *, rel_tol=1e-7, abs_tol=1e-9):
@@ -275,8 +283,8 @@ def verify_astrometry(data):
 def rv_epochs(data):
     val = data["rv_validation"]
     ep = val["epochs"]
-    valid = [(t, v, e) for t, v, e, flag in zip(ep["obs_time_rv"], ep["radial_velocity"], ep["radial_velocity_error"],
-                                                 ep["rv_validity_flag"], strict=True)
+    valid = [(t, v, e) for t, v, e, flag in zip_strict(ep["obs_time_rv"], ep["radial_velocity"], ep["radial_velocity_error"],
+                                                        ep["rv_validity_flag"])
              if flag and all(x is not None and math.isfinite(x) for x in (t, v, e)) and e > 0]
     require(len(ep["obs_time_rv"]) == val["n_archive_epochs"], "Archive RV count mismatch")
     require(len(valid) == val["n_used_epochs"], "Used RV count mismatch")
@@ -388,7 +396,7 @@ def verify_masses(data):
     dr = mc["mc_draws"]
     boot = orbit["bootstrap"]["boot_draws"]
     m2_rv, m2_dark, ratio = [], [], []
-    for idx, k, m1d, plx in zip(dr["mc_boot_index"], dr["mc_k1_kms"], dr["mc_m1_msun"], dr["mc_parallax_mas"], strict=True):
+    for idx, k, m1d, plx in zip_strict(dr["mc_boot_index"], dr["mc_k1_kms"], dr["mc_m1_msun"], dr["mc_parallax_mas"]):
         pj, ej, ij, aj = boot["boot_period_days"][idx], boot["boot_eccentricity"][idx], boot["boot_inclination_deg"][idx], boot["boot_a0_mas"][idx]
         a1j = a1_au(k, pj, ej, ij)
         pp = (pj / YEAR_DAYS) ** 2

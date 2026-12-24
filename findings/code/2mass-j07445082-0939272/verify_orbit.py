@@ -22,6 +22,14 @@ def require(condition, label):
         raise ValueError(label)
 
 
+def zip_strict(*columns):
+    """zip() that rejects unequal lengths, like zip(strict=True), which needs Python 3.10."""
+    columns = [list(column) for column in columns]
+    if len({len(column) for column in columns}) > 1:
+        raise ValueError("zip_strict() arguments have different lengths")
+    return zip(*columns)
+
+
 def check(label, calculated, expected, *, abs_tol=1e-8):
     require(
         math.isclose(calculated, expected, rel_tol=1e-8, abs_tol=abs_tol),
@@ -198,9 +206,9 @@ def verify_masses(data):
 def verify_rv(data):
     orbit, validation = data["orbit"], data["rv_validation"]
     epochs = validation["epochs"]
-    valid = [(t, v, err) for t, v, err, flag in zip(
+    valid = [(t, v, err) for t, v, err, flag in zip_strict(
         epochs["obs_time_rv"], epochs["radial_velocity"], epochs["radial_velocity_error"],
-        epochs["rv_validity_flag"], strict=True
+        epochs["rv_validity_flag"]
     ) if flag and all(x is not None and math.isfinite(x) for x in (t, v, err)) and err > 0]
     require(len(epochs["obs_time_rv"]) == validation["n_archive_epochs"], "Archive RV count mismatch")
     require(len(valid) == validation["n_used_epochs"], "Used RV count mismatch")

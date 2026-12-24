@@ -28,9 +28,10 @@ def panel_a(ax):
     d = r.load('include_dropped_flagged')
     a1 = r.a1sini_mas()
     M0 = r.m0_from_tp(r.TP_JD, r.P_DAYS)
-    Mb = r.background(d, 3, True)
-    B = r.orbit_basis(d, r.P_DAYS, r.E, M0)
+    Mb = np.array(r.background(d, 3, True))       # the reproduce script returns plain lists
+    B = np.array(r.orbit_basis(d, r.P_DAYS, r.E, M0))
     ti, cov, _ = r.ti_fit(d, 3, True)
+    d = {key: np.array(value) for key, value in d.items()}
     q, best = r.q_to_claim(ti, np.linalg.inv(cov), a1, omega=r.OMEGA_DEG, return_params=True)
     claim_ti = r.thiele(best['a0'], best['inc'], math.radians(r.OMEGA_DEG), best['Omega'])
     # fit background + one free scale k on the claimed signal: k = 1 if the orbit is there, 0 if not

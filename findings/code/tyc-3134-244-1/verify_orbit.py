@@ -23,6 +23,14 @@ def require(condition, label):
         raise ValueError(label)
 
 
+def zip_strict(*columns):
+    """zip() that rejects unequal lengths, like zip(strict=True), which needs Python 3.10."""
+    columns = [list(column) for column in columns]
+    if len({len(column) for column in columns}) > 1:
+        raise ValueError("zip_strict() arguments have different lengths")
+    return zip(*columns)
+
+
 def check(label, calculated, expected):
     require(
         math.isclose(calculated, expected, rel_tol=1e-8, abs_tol=1e-8),
@@ -52,20 +60,20 @@ def verify_canonical(results, canonical_path):
 
 
 def dot(left, right):
-    return math.fsum(a * b for a, b in zip(left, right, strict=True))
+    return math.fsum(a * b for a, b in zip_strict(left, right))
 
 
 def weighted_fit(design, observations, sigma):
     """Solve weighted least squares with modified Gram-Schmidt QR."""
     orthonormal, triangular, projected = [], [], []
-    weighted = [y / s for y, s in zip(observations, sigma, strict=True)]
+    weighted = [y / s for y, s in zip_strict(observations, sigma)]
     for column in design:
-        basis = [c / s for c, s in zip(column, sigma, strict=True)]
+        basis = [c / s for c, s in zip_strict(column, sigma)]
         factors = []
         for unit in orthonormal:
             projection = dot(basis, unit)
             factors.append(projection)
-            basis = [x - projection * u for x, u in zip(basis, unit, strict=True)]
+            basis = [x - projection * u for x, u in zip_strict(basis, unit)]
         norm = math.sqrt(dot(basis, basis))
         require(norm > 1e-12, "Rank-deficient design")
         unit = [x / norm for x in basis]
@@ -77,7 +85,7 @@ def weighted_fit(design, observations, sigma):
     for i in reversed(range(len(design))):
         tail = math.fsum(triangular[j][i] * coefficients[j] for j in range(i + 1, len(design)))
         coefficients[i] = (projected[i] - tail) / triangular[i][i]
-    residuals = [y - dot(coefficients, row) for y, row in zip(observations, zip(*design), strict=True)]
+    residuals = [y - dot(coefficients, row) for y, row in zip_strict(observations, zip(*design))]
     return coefficients, residuals
 
 
@@ -98,7 +106,7 @@ def orbital_columns(times, cos_scan, sin_scan, period, e, peri):
     x = [math.cos(E) - e for E in anomalies]
     y = [math.sqrt(1 - e**2) * math.sin(E) for E in anomalies]
     # A and F are north. B and G are east. Scan angles are measured from north.
-    return [[a * b for a, b in zip(basis, projection, strict=True)]
+    return [[a * b for a, b in zip_strict(basis, projection)]
             for basis in (x, y) for projection in (cos_scan, sin_scan)]
 
 
@@ -121,7 +129,7 @@ def rms(values):
 
 
 def chi2(values, sigma):
-    return math.fsum((value / error)**2 for value, error in zip(values, sigma, strict=True))
+    return math.fsum((value / error)**2 for value, error in zip_strict(values, sigma))
 
 
 def verify_astrometry(data):
@@ -165,7 +173,7 @@ def verify_astrometry(data):
     joint_peri = orbit["t_peri_tcb_days"] + (data["ref_epoch_jd_tcb"] - ref)
     columns = orbital_columns(times, c, s, orbit["period_days"], orbit["eccentricity"], joint_peri)
     coefficients, joint_residuals = weighted_fit(design + columns, observed, errors)
-    for key, value in zip("ABFG", coefficients[5:], strict=True):
+    for key, value in zip_strict("ABFG", coefficients[5:]):
         check(f"joint Thiele-Innes {key}", value, orbit["thiele_innes_mas"][key])
     check("joint raw parallax", coefficients[4], data["photocenter_dilution"]["joint_parallax_raw_mas"])
     return chi2(joint_residuals, errors)
@@ -174,9 +182,9 @@ def verify_astrometry(data):
 def verify_rv(data, astrometry_chi2):
     orbit, validation = data["orbit"], data["rv_validation"]
     epochs = validation["epochs"]
-    valid = [(t, v, err, "Gaia") for t, v, err, flag in zip(
+    valid = [(t, v, err, "Gaia") for t, v, err, flag in zip_strict(
         epochs["obs_time_rv"], epochs["radial_velocity"], epochs["radial_velocity_error"],
-        epochs["rv_validity_flag"], strict=True,
+        epochs["rv_validity_flag"]
     ) if flag and all(x is not None and math.isfinite(x) for x in (t, v, err)) and err > 0]
     require(len(epochs["obs_time_rv"]) == validation["n_archive_epochs"], "Archive RV count mismatch")
     require(len(valid) == validation["n_used_epochs"], "Used RV count mismatch")

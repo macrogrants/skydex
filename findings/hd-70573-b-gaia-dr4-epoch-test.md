@@ -67,7 +67,7 @@ reproduce:
   command: "python3 findings/code/hd-70573-b-gaia-dr4-epoch-test/hd70573_reproduce.py"
   files:
     - path: "findings/code/hd-70573-b-gaia-dr4-epoch-test/hd70573_reproduce.py"
-      label: "numpy-only script: predicted amplitude, claim-manifold exclusion for 36 fits (18 background × binning, two noise treatments), adverse cases at e = 0.3–0.5, injection calibration"
+      label: "Standard-library script (Python 3.9 or later, no packages): predicted amplitude, claim-manifold exclusion for 36 fits (18 background × binning, two noise treatments), adverse cases at e = 0.3–0.5, injection calibration"
     - path: "findings/code/hd-70573-b-gaia-dr4-epoch-test/hd70573_make_figure.py"
       label: "Regenerates figure.webp (numpy, matplotlib, Pillow)"
     - path: "findings/code/hd-70573-b-gaia-dr4-epoch-test/transits_include_dropped_flagged.csv"
@@ -133,3 +133,7 @@ The claimed orbit is excluded at 7.0–9.6σ at the published elements. The lowe
 ## Discussion
 
 DR4 astrometry independently supports Soto et al. (2015): the 852-day companion is not present at the published amplitude. A smaller companion is not excluded, and the source of ESA's acceleration is unknown. Credit: Setiawan et al. (2007); Soto, Jenkins & Jones (2015); Gaia Collaboration/DPAC (arXiv:2612.02820, 2612.04623); Henry et al. (1995) for the rotation period.
+
+## Corrections
+
+- **2026-12-23.** The reproduce script no longer needs numpy. It runs on Python 3.9 or later with no packages and rewrites results.json byte for byte. No number changed.

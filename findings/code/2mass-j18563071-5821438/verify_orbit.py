@@ -1,6 +1,6 @@
 """Verify Gaia DR4 2153770522346281344 using the epochs in results.json.
 
-Run with Python 3.10 or later. The script uses only the standard library.
+Run with Python 3.9 or later. The script uses only the standard library.
 Pass --canonical to verify a local copy of the canonical physics file.
 """
 
@@ -21,6 +21,14 @@ YEAR_DAYS = 365.25
 def require(condition, label):
     if not condition:
         raise ValueError(label)
+
+
+def zip_strict(*columns):
+    """zip() that rejects unequal lengths, like zip(strict=True), which needs Python 3.10."""
+    columns = [list(column) for column in columns]
+    if len({len(column) for column in columns}) > 1:
+        raise ValueError("zip_strict() arguments have different lengths")
+    return zip(*columns)
 
 
 def check(label, calculated, expected):
@@ -44,20 +52,20 @@ def verify_canonical(results, canonical_path):
 
 
 def dot(left, right):
-    return math.fsum(a * b for a, b in zip(left, right, strict=True))
+    return math.fsum(a * b for a, b in zip_strict(left, right))
 
 
 def weighted_fit(design, observations, sigma):
     """Solve weighted least squares with modified Gram-Schmidt QR."""
     orthonormal, triangular, projected = [], [], []
-    weighted = [y / s for y, s in zip(observations, sigma, strict=True)]
+    weighted = [y / s for y, s in zip_strict(observations, sigma)]
     for column in design:
-        basis = [c / s for c, s in zip(column, sigma, strict=True)]
+        basis = [c / s for c, s in zip_strict(column, sigma)]
         factors = []
         for unit in orthonormal:
             projection = dot(basis, unit)
             factors.append(projection)
-            basis = [x - projection * u for x, u in zip(basis, unit, strict=True)]
+            basis = [x - projection * u for x, u in zip_strict(basis, unit)]
         norm = math.sqrt(dot(basis, basis))
         require(norm > 1e-12, "Rank-deficient design")
         unit = [x / norm for x in basis]
@@ -69,7 +77,7 @@ def weighted_fit(design, observations, sigma):
     for i in reversed(range(len(design))):
         tail = math.fsum(triangular[j][i] * coefficients[j] for j in range(i + 1, len(design)))
         coefficients[i] = (projected[i] - tail) / triangular[i][i]
-    residuals = [y - dot(coefficients, row) for y, row in zip(observations, zip(*design), strict=True)]
+    residuals = [y - dot(coefficients, row) for y, row in zip_strict(observations, zip(*design))]
     return coefficients, residuals
 
 
@@ -90,7 +98,7 @@ def orbital_columns(times, cos_scan, sin_scan, period, e, peri):
     x = [math.cos(E) - e for E in anomalies]
     y = [math.sqrt(1 - e**2) * math.sin(E) for E in anomalies]
     # A and F are north. B and G are east. Scan angles are measured from north.
-    return [[a * b for a, b in zip(basis, projection, strict=True)]
+    return [[a * b for a, b in zip_strict(basis, projection)]
             for basis in (x, y) for projection in (cos_scan, sin_scan)]
 
 
@@ -113,7 +121,7 @@ def rms(values):
 
 
 def chi2(values, sigma):
-    return math.fsum((value / error)**2 for value, error in zip(values, sigma, strict=True))
+    return math.fsum((value / error)**2 for value, error in zip_strict(values, sigma))
 
 
 def companion_mass(mass_function, primary):
@@ -135,8 +143,8 @@ def astrometric_design(transits):
     sin_scan = list(map(math.sin, transits["scan_angle_rad"]))
     design = [
         cos_scan, sin_scan,
-        [t * c for t, c in zip(dt, cos_scan, strict=True)],
-        [t * s for t, s in zip(dt, sin_scan, strict=True)],
+        [t * c for t, c in zip_strict(dt, cos_scan)],
+        [t * s for t, s in zip_strict(dt, sin_scan)],
         transits["parallax_factor_al"],
     ]
     return design, cos_scan, sin_scan
@@ -156,9 +164,9 @@ def verify_astrometry(data):
     columns = orbital_columns(times, c, s, free["fit_period_days"], free["fit_eccentricity"],
                               free["fit_periastron_jd_tcb"] - ref)
     coefficients, fitted = weighted_fit(design + columns, observed, errors)
-    for key, value, expected in zip("ABFG", coefficients[5:], free["free_ti_mas"], strict=True):
+    for key, value, expected in zip_strict("ABFG", coefficients[5:], free["free_ti_mas"]):
         check(f"Free Thiele-Innes {key}", value, expected)
-    for value, expected in zip(fitted, free["free_orbit_details"][0]["al_residuals_mas"], strict=True):
+    for value, expected in zip_strict(fitted, free["free_orbit_details"][0]["al_residuals_mas"]):
         check("Free orbit along-scan residual", value, expected)
 
     catalogue = data["orbit"]["catalogue"]
@@ -166,7 +174,7 @@ def verify_astrometry(data):
     columns = orbital_columns(times, c, s, catalogue["catalogue_period_days"],
                               catalogue["catalogue_eccentricity"], peri)
     ti = catalogue_thiele_innes(catalogue)
-    _, fixed = weighted_fit(design, [w - dot(ti, row) for w, row in zip(observed, zip(*columns), strict=True)], errors)
+    _, fixed = weighted_fit(design, [w - dot(ti, row) for w, row in zip_strict(observed, zip(*columns))], errors)
 
     single_rms, free_rms = rms(single), rms(fitted)
     collapse = single_rms / free_rms
@@ -190,8 +198,8 @@ def rv_design(times, period, e, peri):
 def verify_joint_fits(data, al_design):
     validation = data["rv_validation"]
     epochs = validation["epochs"]
-    all_rv = list(zip(epochs["obs_time_rv"], epochs["radial_velocity"], epochs["radial_velocity_error"],
-                      epochs["rv_validity_flag"], strict=True))
+    all_rv = list(zip_strict(epochs["obs_time_rv"], epochs["radial_velocity"], epochs["radial_velocity_error"],
+                             epochs["rv_validity_flag"]))
     valid = [index for index, row in enumerate(all_rv) if row[3]]
     require(len(all_rv) == validation["n_archive_epochs"] == 39, "Archive RV count mismatch")
     require(len(valid) == validation["n_used_epochs"] == 38, "Valid RV count mismatch")
@@ -210,7 +218,7 @@ def verify_joint_fits(data, al_design):
     orbit = data["orbit"]
     bias = data["coords"]["tentative_zero_point_mas"]
     for case, name in ((nominal, "Floored"), (clipped, "Native clipped")):
-        times, rv, native_err, _ = zip(*(all_rv[i] for i in case["indices"]), strict=True)
+        times, rv, native_err, _ = zip_strict(*(all_rv[i] for i in case["indices"]))
         errors = [math.hypot(err, case["rv_quadrature_floor_kms"]) for err in native_err]
         period, ecc, peri_jd = (case[k] for k in ("period_days", "eccentricity", "t_peri_jd_tcb"))
         terms = rv_design(times, period, ecc, peri_jd - ref)
@@ -240,7 +248,7 @@ def verify_joint_fits(data, al_design):
         check("Raw ratio", a0 / (raw * a1), case["a0_over_a1_raw"])
         check("Joint chi-square", chi2(al_residuals, al_errors) + chi2(rv_residuals, errors), case["chi2"])
         if case is nominal:
-            for key, value in zip("ABFG", coeffs[5:], strict=True):
+            for key, value in zip_strict("ABFG", coeffs[5:]):
                 check(f"Joint Thiele-Innes {key}", value, orbit["thiele_innes_mas"][key])
         print(f"{name} ({len(times)} RVs): K1 = {k:.4f} km/s, "
               f"a0/a1 = {a0 / ((raw - bias) * a1):.4f} corrected / {a0 / (raw * a1):.4f} raw")
