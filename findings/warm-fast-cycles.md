@@ -69,13 +69,13 @@ reproduce:
   - path: findings/code/warm-fast-cycles/atlas_J2034+2956.csv
     label: ATLAS measurements of J2034+2956
 credit:
-  observed_by: ESA Gaia (DPAC); ZTF; ATLAS; SDSS
+  observed_by: ESA Gaia (DPAC); ZTF; ATLAS; SDSS; W. M. Keck Observatory (Keck Observatory Archive)
   measured_by: Haden Wasserbaech, working with Claude AI agents
   found_by: 'Haden Wasserbaech, working with Claude AI agents. All are catalogued as white dwarf candidates by Gentile Fusillo et al. (2021), the source of the temperatures and masses.'
 data:
   survey: Gaia DR4; ZTF; ATLAS; SDSS
-  release: Gaia DR4 epoch photometry; ZTF public light curves (through the SNAD viewer); ATLAS forced photometry (difference images) for J2034+2956; one SDSS spectrum (through SPARCL)
-  usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; read through the SNAD mirror (Malanchev et al. 2023). ATLAS: Tonry et al. 2018, Smith et al. 2020, Shingles et al. 2021. SDSS.'
+  release: Gaia DR4 epoch photometry; ZTF public light curves (through the SNAD viewer); ATLAS forced photometry (difference images) for J2034+2956; two SDSS spectra (J1059+2349 through SPARCL, J1750+0727 from DR20); raw Keck spectra of five stars (Keck Observatory Archive), first look only
+  usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; read through the SNAD mirror (Malanchev et al. 2023). ATLAS: Tonry et al. 2018, Smith et al. 2020, Shingles et al. 2021. SDSS. This research has made use of the Keck Observatory Archive (KOA), which is operated by the W. M. Keck Observatory and the NASA Exoplanet Science Institute (NExScI), under contract with the National Aeronautics and Space Administration; principal investigators of the Keck programmes: Prince and Caiazzo.'
 known_check:
   date: '2026-12-22'
   sources:
@@ -114,9 +114,9 @@ We searched the Gaia DR4 brightness measurements of 359,000 white dwarf candidat
 | J1959+5430 | 299.95333, +54.50439 | 20.2 | 2684.589 ± 0.002 | 54 ± 6, 89 ± 7, 24 ± 7 | 233, 129, 52 | 11,100 ± 2,800 | 1.00 ± 0.31 |
 | J1750+0727 | 267.58284, +7.46474 | 19.4 | 3360.452 ± 0.002 | 109 ± 4, 109 ± 22, 74 ± 16 | 226, 84, 57 | 15,800 ± 3,100 | 0.95 ± 0.16 |
 
-- **J2034+2956** is the best measured: 1.16 ± 0.03 solar masses, 110 parsecs away. Such a heavy, fast star is what a merger of two white dwarfs could leave behind. ATLAS, a third survey not used to find the period, shows the wave at the predicted period and time (4.0 sigma; only 1 of 4,000 random periods and times did as well).
+- **J2034+2956** is the best measured. It is 110 parsecs away and, if it has an ordinary hydrogen atmosphere, has 1.16 ± 0.03 solar masses. Such a heavy, fast star is what a merger of two white dwarfs could leave behind. ATLAS, a third survey not used to find the period, shows the wave at the predicted period and time (4.0 sigma; only 1 of 4,000 random periods and times did as well).
 - **J1959+5430** varies nearly four times more in green than in red. The others change by similar amounts in both.
-- **J1059+2349** has an SDSS spectrum with hydrogen lines. We found no public spectra for the others.
+- **Spectra.** J1059+2349 has an SDSS spectrum with hydrogen lines, which fits a temperature of about 27,000 K. J1750+0727 has a short one (SDSS DR20, August 2022) with no clear hydrogen or helium lines, but a broad dip near 4,480 angstroms and a weaker one near 4,200. A very strong magnetic field moves a star's lines away from their usual colours and can cause dips like these. Other causes are possible, and a better spectrum is needed. The Keck archive holds public raw spectra of five more: J0118+4016, J1352+3918, J1959+5430, J2034+2956 and J2051+3041. They were taken in 2021 and 2022 in programmes on variable compact stars found by ZTF and on possible remnants of white dwarf mergers, so other teams were studying these stars before us. We found no publication by them on these five. We have only taken a rough first look: four stars show dips that are not at the usual places of hydrogen lines, and J1352+3918 shows no clear lines. For J0018+4405, J0202+1711, J0217+7132 and J2105+3057 we found none. From Gaia's own very coarse spectra, Vincent et al. (2024, arXiv:2308.05572) had given types to two stars: hydrogen for J2034+2956 and, marked uncertain, helium for J1750+0727.
 
 **Not claimed.** J1843+1850 and J1318+3947 (Lin et al. 2026) and J0758+3544 (Xiang & Li 2026) came out of the same search but have public periods.
 
@@ -124,5 +124,8 @@ We searched the Gaia DR4 brightness measurements of 359,000 white dwarf candidat
 Limits:
 - Light curves alone do not separate spin from a close pair. If two opposite sides look alike, the true cycle is twice as long.
 - Pulsation is not excluded for the stars with periods below about 20 minutes. J2034+2956 is the least likely case, at 15,100 ± 900 K. J2105+3057 and J0217+7132 have no catalogue temperature.
-- The masses and temperatures are estimates from colours and distance, many with large errors. They assume single stars with hydrogen atmospheres, and would be wrong for close pairs.
+- The masses and temperatures are estimates from colours and distance, many with large errors. They assume single, non-magnetic stars with hydrogen atmospheres. In the spectra we have seen, J1750+0727, J0118+4016, J1352+3918, J1959+5430, J2034+2956 and J2051+3041 do not show the normal hydrogen lines, so the values for these six may be wrong. They would also be wrong for close pairs.
 - Spectra taken through one cycle would show a magnetic field or a companion.
+
+## Corrections
+- 2026-12-23: The entry said that we found public spectra only for J1059+2349. SDSS DR20 also has one of J1750+0727, and the Keck archive has raw spectra of five more; we had not looked there. The periods are unchanged.
