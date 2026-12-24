@@ -1,8 +1,8 @@
 ---
 id: warm-pulsator-candidates
 name: '23 probable pulsating white dwarfs with periods of 3.5 to 9.5 minutes'
-short_description: 23 white dwarfs with a main period of 207 to 570 s, at the temperatures where such stars pulsate
-claim: 'Candidates. 23 catalogued white dwarfs brighten and fade with a main period between 207 and 570 seconds, mostly by 1 to 3 per cent either way. The periods come from Gaia DR4 and ZTF. 22 have catalogue temperatures close to the range where hydrogen white dwarfs pulsate (about 10,500 to 13,000 K). One, J0021+0831, shows helium lines at about 26,600 K, where helium white dwarfs pulsate. We found no published period for any of them.'
+short_description: 23 white dwarfs with a main period of 207 to 570 s, most at the temperatures where such stars pulsate
+claim: 'Candidates. 23 catalogued white dwarfs brighten and fade with a main period between 207 and 570 seconds, mostly by 1 to 3 per cent either way. The periods come from Gaia DR4 and ZTF. 22 have catalogue temperatures close to the range where hydrogen white dwarfs pulsate (about 10,500 to 13,000 K). One, J0021+0831, shows helium lines; published fits give it about 31,500 K (from colours) or 38,200 K (from its spectrum), at or above the hot end of the range where helium white dwarfs pulsate. We found no published period for any of them.'
 claim_type: 'candidate: periods of catalogued stars (no prior period found as of 2026-12-22)'
 kind: probable pulsating white dwarfs
 uat:
@@ -94,13 +94,13 @@ reproduce:
   - path: findings/code/warm-pulsator-candidates/epochs_4.csv
     label: Measurements, part 4 of 4, barycentric times
 credit:
-  observed_by: ESA Gaia (DPAC); ZTF; DESI; SDSS; Kepler K2
+  observed_by: ESA Gaia (DPAC); ZTF; DESI; SDSS; Kepler K2; W. M. Keck Observatory (Keck Observatory Archive)
   measured_by: Haden Wasserbaech, working with Claude AI agents
-  found_by: 'Haden Wasserbaech, working with Claude AI agents. All are catalogued as white dwarf candidates by Gentile Fusillo et al. (2021), the source of the temperatures and masses.'
+  found_by: 'Haden Wasserbaech, working with Claude AI agents. All are catalogued as white dwarf candidates by Gentile Fusillo et al. (2021), the source of the temperatures, except that of J0021+0831 (Kilic et al. 2026).'
 data:
   survey: Gaia DR4; ZTF; DESI; SDSS; Kepler K2
-  release: Gaia DR4 epoch photometry; ZTF public light curves (through the SNAD viewer); public DESI and SDSS spectra (through SPARCL); K2 campaign 18 short-cadence data
-  usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; read through the SNAD mirror (Malanchev et al. 2023). DESI DR1. SDSS. K2: NASA, via MAST at STScI.'
+  release: Gaia DR4 epoch photometry; ZTF public light curves (through the SNAD viewer); public DESI DR1 and SDSS spectra (through SPARCL) and SDSS DR20 spectra; raw Keck spectra of J2338+5046 (Keck Observatory Archive); K2 campaign 18 short-cadence data
+  usage_rules: 'Public data. Gaia: ESA Gaia mission, processed by the Gaia DPAC (CC BY-NC 3.0 IGO, credit required). ZTF: Bellm et al. 2019, Masci et al. 2019; Samuel Oschin 48-inch Telescope, Palomar Observatory, supported by the U.S. National Science Foundation; read through the SNAD mirror (Malanchev et al. 2023). DESI DR1. SDSS. K2: NASA, via MAST at STScI. This research has made use of the Keck Observatory Archive (KOA), which is operated by the W. M. Keck Observatory and the NASA Exoplanet Science Institute (NExScI), under contract with the National Aeronautics and Space Administration; principal investigator of the Keck programmes: Prince.'
 known_check:
   date: '2026-12-22'
   sources:
@@ -112,7 +112,7 @@ reported_to: not yet
 ---
 
 ## Plain-language summary
-White dwarfs are burnt-out stellar cores. In a narrow range of temperature they ring like bells, and their light flickers every few minutes. These 23 have about the right temperature and the right periods. Such ringing lets astronomers study the inside of a star.
+White dwarfs are burnt-out stellar cores. In a narrow range of temperature they ring like bells, and their light flickers every few minutes. All 23 have the right periods, and 22 of them have about the right temperature; one may be too hot. Such ringing lets astronomers study the inside of a star.
 
 ## Methods
 We searched the Gaia DR4 brightness measurements of 359,000 white dwarf candidates for periods of 2 to 72 minutes and tested the best peaks in ZTF. A fast wave can be fitted to a few dozen random points, so three tests guard against that:
@@ -149,12 +149,13 @@ We searched the Gaia DR4 brightness measurements of 359,000 white dwarf candidat
 | J0841+2331 | 130.44717, +23.52855 | 18.7 | 363.0407 ± 0.0009 | 31 ± 3, 20 ± 3, 16 ± 4 | 138, 63, 60 | 11,400 ± 1,000 | 196.145, 314.470 s and more (K2) |
 | J0411+5102 | 62.87058, +51.03584 | 17.1 | 414.69486 ± 0.00007 | 16 ± 2, 20 ± 1, 13 ± 1 | 373, 210, 49 | 12,000 ± 300 | 387.243 and 284.236 s |
 | J0131+0222 | 22.77001, +2.37137 | 18.0 | 462.141 ± 0.002 | 32 ± 4, 19 ± 3, 36 ± 7 | 126, 107, 50 | 11,100 ± 500 | 313.168 s |
-| J0021+0831 | 5.47222, +8.52829 | 19.0 | 569.63909 ± 0.00007 | 28 ± 3, 17 ± 3, 21 ± 4 | 109, 48, 51 | 26,600 ± 7,000 | none seen; helium lines |
+| J0021+0831 | 5.47222, +8.52829 | 19.0 | 569.63909 ± 0.00007 | 28 ± 3, 17 ± 3, 21 ± 4 | 109, 48, 51 | 31,500 ± 900 (Kilic et al. 2026) | none seen; helium lines |
 
 **Independent support**
 - **J0841+2331 (EPIC 212171731):** 363.04 s is also the strongest cycle in 51 days of one-minute Kepler K2 data, at 38 times the noise. K2 shows several more periods.
 - **Second periods.** J0323-0659, J0909-0927, J0411+5102, J1828+3918 and J0131+0222 show further periods, mainly in ZTF; Gaia sees them weakly or, in J0411+5102, not at all. Several periods at once are typical of pulsation.
-- **Spectra:** nine of the 22 cooler stars have public spectra, all with broad hydrogen lines. J0021+0831 has three, with helium lines.
+- **Spectra:** 13 of the 22 cooler stars have public SDSS or DESI spectra, all with broad hydrogen lines. In all 13 the lines are consistent with the range where such stars pulsate, but three are less clear. For J1912+1908 and J1716+1807 a hotter solution fits equally well. J0131+0222 fits the range only when the light of a neighbour is allowed for; without that, its lines suggest about 18,000 K. J2338+5046 also shows broad hydrogen lines, in our rough reduction of raw Keck spectra. From Gaia's own very coarse spectra, Vincent et al. (2024, arXiv:2308.05572) had already classed 20 of the 22 as hydrogen white dwarfs, at 10,500 to 13,600 K. J0021+0831 has three spectra, with helium lines.
+- **Neighbour.** A star of magnitude 16.2 lies 3.1 arcseconds from J0131+0222 and adds some light to its spectra, and perhaps to its ZTF measurements.
 
 **Not quite steady.** In J0913+7047, J0131+0222 and J0841+2331 Gaia alone and ZTF alone prefer periods that differ by 0.0004, 0.0034 and 0.0018 seconds. The likely reason is two or more waves very close in period, which these data cannot separate. At the listed period of J0913+7047 Gaia therefore shows almost no wave.
 
@@ -163,5 +164,9 @@ We searched the Gaia DR4 brightness measurements of 359,000 white dwarf candidat
 ## Discussion
 Limits:
 - For most stars we see one period only. Fast spin with a spot could look the same.
-- Temperatures are estimates from colours and distance, with errors of 300 to 1,800 K for the 22 and 7,000 K for J0021+0831. J1111+5105, at 9,700 ± 1,200 K, lies below the usual range.
+- The temperatures of the 22 cooler stars are estimates from colours and distance, with errors of 300 to 1,800 K. J1111+5105, at 9,700 ± 1,200 K, seems to lie below the usual range. Its DESI spectrum puts it inside, at about 11,300 K (our fit) to 11,600 K (Kilic et al. 2026, arXiv:2606.25377); their fit to its colours gives 12,900 ± 400 K.
+- For J0021+0831 we list the published fit to its colours and distance (Kilic et al. 2026, arXiv:2602.07246). The same paper gets about 38,200 K from its spectrum, well above the range where helium white dwarfs are known to pulsate, so pulsation is less sure for this star.
 - An hour or two of fast photometry would confirm each star and show its other periods.
+
+## Corrections
+- 2026-12-23: The entry said that nine of the 22 cooler stars have public spectra. With SDSS DR20, where we had not looked, it is 13. The temperature of J0021+0831 (26,600 ± 7,000 K) came from a hydrogen model and is replaced by a published one for helium. Added the DESI temperature of J1111+5105 and the neighbour of J0131+0222. The periods are unchanged.
