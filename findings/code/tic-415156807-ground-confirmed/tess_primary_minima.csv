@@ -1,0 +1,41 @@
+# TIC 415156807 - TESS primary-eclipse minima (Kwee-van Woerden), 21 minima, sectors 16, 17, 56, 57, 76, 77, 83, 84
+# Table accompanying the RNAAS manuscript on TIC 415156807 (ground-based minimum of 2026 Dec 3-4)
+# Time standard: BJD_TDB (TESS TIME column is BTJD = BJD_TDB - 2457000; QLP header TIMESYS=TDB, TIMEREF=SOLARSYSTEM, BJDREFI=2457000). Column bjd_tdb = BTJD + 2457000.
+# Linear ephemeris refit to these 21 minima (weighted least squares on the per-minimum sigma below, un-inflated weights):
+#   T0 = BJD_TDB 2458754.405362 +/- 0.000359 d   (E = 0 is the first TESS minimum, sector 16; T0 unrounded 2458754.4053616)
+#   P  = 8.3303663 +/- 0.0000024 d   (unrounded 8.330366310)
+#   correlation(T0,P) = -0.812;  reduced chi2 = 2.55 (dof 19);  rms residual = 1.29 min;  max |residual| = 2.49 min
+#   Quoted T0 and P uncertainties are the formal weighted-LSQ errors multiplied by sqrt(reduced chi2) = 1.596.
+#   Formal (un-inflated) errors: T0 +/- 0.000225 d, P +/- 0.0000015 d.
+#   Predicted cycle E=315 (the 2026 Dec 3-4 minimum): BJD_TDB 2461378.470749 +/- 0.73 min (inflated errors, with the T0-P covariance)
+# Column sigma_d / sigma_min: per-minimum 1-sigma timing error from the KvW parabola (delta chi2 = 1), NOT inflated by sqrt(chi2r). Errors only enter the fit as weights.
+# oc_refit_min = (bjd_tdb - (T0 + P*E)) * 1440, against the refit above. oc_site_min = O-C against the previously published site ephemeris BJD 2458754.40505 + 8.330376 E.
+# Provenance: TESS Quick-Look Pipeline (QLP) FFI light curves, HLSP, retrieved from MAST (hlsp_qlp_tess_ffi_sXXXX-0000000415156807_tess_v0{1,2}_llc.fits), QUALITY==0 cadences only.
+#   S16, S17: QLP SAP_FLUX (these files have no SYS_RM_FLUX column), 30-min FFI cadence. S56, S57, S76, S77, S83, S84: QLP SYS_RM_FLUX, 200-s FFI cadence, binned to 10 min before timing.
+#   Each sector light curve normalised by its median; 0.25 d trimmed at segment edges. The photometric aperture is QLP's own and is not recorded in the QLP FITS headers; it was not re-extracted here.
+#   TESS magnitude 11.4551 (TIC v8). TESS pixel scale 21 arcsec.
+# Method: Kwee-van Woerden mirror-symmetry minimum (template-free), half-width D = 0.15443 d; eclipses kept only if a depth of >3 sigma is present. 0 events dropped as outliers. Code: etv_kvw.py
+# depth_frac = median(out-of-eclipse) - median(in-eclipse), normalised flux (blended TESS-aperture depth, not an intrinsic depth).
+# Cycle numbers E are counted from the first TESS minimum (sector 16); E=315 is the ground-based minimum. Cycles with no row (e.g. E=1, 5-128) had no usable minimum: not observed, or removed by the QUALITY mask or the KvW/depth criteria.
+E,sector,bjd_tdb,sigma_d,sigma_min,oc_refit_min,oc_site_min,depth_frac,lightcurve_source,cadence_s,method
+0,16,2458754.4066352,0.000582,0.838,+1.834,+2.283,0.0601,QLP SAP_FLUX,1800,Kwee-van Woerden
+2,17,2458771.0664777,0.000458,0.660,+0.552,+0.973,0.0627,QLP SAP_FLUX,1800,Kwee-van Woerden
+3,17,2458779.3968349,0.000432,0.622,+0.539,+0.946,0.0609,QLP SAP_FLUX,1800,Kwee-van Woerden
+4,17,2458787.7250988,0.000435,0.626,-2.488,-2.096,0.0580,QLP SAP_FLUX,1800,Kwee-van Woerden
+129,56,2459829.0223896,0.000647,0.931,-0.325,-1.677,0.0584,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+130,56,2459837.3521118,0.000652,0.938,-1.253,-2.618,0.0568,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+131,56,2459845.6840555,0.000671,0.966,+1.019,-0.361,0.0622,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+132,57,2459854.0132999,0.000666,0.958,-0.597,-1.990,0.0589,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+133,57,2459862.3452722,0.000615,0.886,+1.716,+0.308,0.0606,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+134,57,2459870.6744924,0.000625,0.900,+0.065,-1.356,0.0606,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+135,57,2459879.0053438,0.000606,0.872,+0.764,-0.671,0.0612,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+194,76,2460370.4977671,0.000774,1.114,+1.932,-0.327,0.0584,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+195,76,2460378.8281948,0.000840,1.210,+2.020,-0.252,0.0558,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+196,76,2460387.1556663,0.000691,0.996,-2.148,-4.435,0.0556,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+198,77,2460403.8187127,0.000668,0.962,+1.183,-1.131,0.0594,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+200,77,2460420.4787404,0.000806,1.161,+0.168,-2.174,0.0565,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+217,83,2460562.0944418,0.000678,0.976,-0.589,-3.168,0.0623,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+218,83,2460570.4250050,0.000584,0.841,-0.305,-2.899,0.0589,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+219,83,2460578.7559170,0.000571,0.822,+0.480,-2.127,0.0587,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+220,84,2460587.0859970,0.000621,0.894,+0.068,-2.553,0.0585,QLP SYS_RM_FLUX,200,Kwee-van Woerden
+222,84,2460603.7452678,0.000597,0.859,-2.037,-4.686,0.0625,QLP SYS_RM_FLUX,200,Kwee-van Woerden
