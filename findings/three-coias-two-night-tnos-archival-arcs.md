@@ -1,6 +1,6 @@
 ---
 id: three-coias-two-night-tnos-archival-arcs
-name: "Three COIAS trans-Neptunian objects"
+name: "SHCG005"
 batch_count: 3
 short_description: "Archive images turn three two-night finds by COIAS volunteers into arcs of three to seven years"
 claim: "Three trans-Neptunian candidates known from two nights of COIAS measurements in 2016 are followed through public images from five telescopes. 50 new positions give arcs of 3.1, 7.2 and 3.7 years and barycentric semimajor axes of 55.99, 43.81 and 43.19 au."
