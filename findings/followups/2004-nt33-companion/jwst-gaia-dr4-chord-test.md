@@ -13,6 +13,22 @@ evidence:
     value: "534 rows over 1880.31 days, 28 visit groups"
   - label: Occultation
     value: "2017 Nov 16, Asiago, 277.2 km chord, MPC 275"
+reproduce:
+  command: python3 findings/followups/2004-nt33-companion/code/jwst-gaia-dr4-chord-test/audit.py
+  files:
+    - path: findings/followups/2004-nt33-companion/code/jwst-gaia-dr4-chord-test/audit.py
+      label: Gaia cadence, density bounds and six-model chord test
+    - path: findings/followups/2004-nt33-companion/code/jwst-gaia-dr4-chord-test/visits.csv
+      label: Gaia DR4 visit windows and counts
+    - path: findings/followups/2004-nt33-companion/code/jwst-gaia-dr4-chord-test/models.csv
+      label: Trial orbits and projected satellite offsets
+    - path: findings/followups/2004-nt33-companion/code/jwst-gaia-dr4-chord-test/periods.csv
+      label: Exploratory Gaia visit peaks and individual-row scores
+    - path: findings/followups/2004-nt33-companion/code/jwst-gaia-dr4-chord-test/check_nt33.py
+      label: Refit JWST S3D files and generate the eight-panel comparison
+    - path: findings/followups/2004-nt33-companion/code/jwst-gaia-dr4-chord-test/measurements.csv
+      label: S3D filenames, individual exposures, combined fits and controls
+  data_inputs: "Gaia DR4 sso_observation, JWST S3D products in measurements.csv, MPC 275 and Rommel et al. 2020"
 plot:
   mode: scatter
   x_label: "Trial satellite / primary mass ratio"
@@ -53,6 +69,10 @@ The fitted secondary lies south in 2022 and north in 2024. The PA difference of 
 
 The initial search of 56 nominal singles highlighted 20.2035 days. Fitting individual measurements instead favored 15.4083 days. With visit grouping, peaks at 5.0513, 8.3973, 167.0789 and 20.2162 days gave improvements in chi-square of 116.4, 110.8, 103.1 and 99.9 respectively. The visit bootstrap false-alarm fraction reported for the 20.2035-day test was 0.337. The nearby 5.05-day peak is close to a fourth harmonic. Counting all the rows as independent would overstate the timing information.
 
+### Which short periods can we rule out?
+
+For a circular orbit, assume a projected separation of at least 6000 km (0.214 arcsec at 39.5 au is about 6130 km) and a volume-equivalent diameter at most 510 km. This trial ceiling comes from the upper end of the [423 +87/-80 km thermal estimate](https://pure.rug.nl/ws/portalfiles/portal/74648250/aa22416_13.pdf#page=13), assuming spherical bodies. With radius R, semimajor axis a and period P, the density is 3 pi (a/R)^3 / (G P^2). The 5.051 and 8.397 day peaks require at least 9.66 and 3.49 g/cm³ respectively. Both fail a trial 3 g/cm³ ceiling under those assumptions. Eccentric orbits, a different size or smaller separation can change this test.
+
 ## Does the 2017 chord select an orbit?
 
 A separate empirical-PSF reduction used for our joint search gave Webb east/north offsets of (-37.37, -252.62) and (+75.42, +217.72) mas. These are alternate reductions of the same data. We compare six circular solutions below. The pre-occultation scores use those offsets and Gaia, while the final columns test the occultation separately.
@@ -88,5 +108,7 @@ for e, n in [(0.56,44.84),(37.25,-185.09),(78.05,231.50),
              (-2.41,-311.75),(28.15,256.52),(52.69,342.74)]:
     print([round(miss(e,n,q),2) for q in (0.025,0.05,0.075,0.12,0.15)])
 ```
+
+Run audit.py for the derived checks. Its docstring gives the Gaia query for verifying visit membership. The supplied period and orbit tables are team summaries, not a full astrometric re-reduction. To reproduce the image fits, obtain the public S3D products listed in measurements.csv from MAST and run `python check_nt33.py DIRECTORY` in the code folder with NumPy, SciPy, Astropy and Matplotlib installed.
 
 Credit: Linxi and Neon, with Astra for independent checks. Data from ESA Gaia/DPAC, NASA/ESA/CSA JWST and STScI (teams of N. Pinilla-Alonso and M. E. Brown), the Asiago observers and MPC. [Webb data provenance and original candidate analysis](https://github.com/Krishiv-Thakuria/2004-NT33/tree/764471a006fbd9a38546cbc2867cccc9ee0664f5).
