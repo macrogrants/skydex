@@ -165,7 +165,7 @@ reproduce:
     label: 'All 48 candidates: positions, periods, transit times, sizes, mass limits, odds and grade'
   - path: findings/code/ogiebo-survey-giant-planets/README.md
     label: What the columns mean
-  repo: null
+  repo: https://github.com/ogienet/ogiebo-survey/tree/f25b8c7b14c58903fefb029e26efd2a631e96074
   data_inputs: 'Public archives: TGLC light curves and TESScut images (MAST), Gaia DR4 epoch photometry and RVS spectra (ESA), ZTF DR23 (IRSA), LAMOST (VizieR). The paper lists every step.'
 credit:
   observed_by: NASA TESS; TGLC light curves by Han and Brandt (2023); ESA Gaia; ZTF; LAMOST
