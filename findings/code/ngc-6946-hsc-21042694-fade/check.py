@@ -94,3 +94,36 @@ assert len(tests)==2 and all(int(r["controls"])==100 for r in tests)
 for r in tests:
     assert abs(float(r["centered45_uJy"])) < float(r["scatter45_uJy"])
     print("Thermal comparison", r["reference"], r["any_day"], "of",r["controls"],"matched October on some date")
+
+# Follow-up checks using the original detector responses.
+core, *controls = read("cores")
+assert len(controls) == 27
+rat = float(core["actual"])/float(core["pred"])
+radius = hypot(float(core["dE"]),float(core["dN"]))
+assert .299 < rat < .301 and .018 < radius < .020
+assert min(values(controls,"ratio")) > .66
+print(f"Old camera response {rat:.1%} at {radius:.4f} arcsec, controls {median(values(controls,'ratio')):.1%}")
+errors = read("exchange")
+variants = sorted(set(r["variant"] for r in errors))
+assert len(variants) == 5
+for variant in variants:
+    folds = [r for r in errors if r["variant"]==variant]
+    cost = sum(values(folds,"change"))
+    assert cost > 0
+    print(variant, "additional held-out error", round(cost,2))
+ground = read("ground")
+assert [len(r["exposures"].split()) for r in ground[:3]] == [4,10,10]
+# The paired result recenters the two-night mean on the same 141 controls.
+joint = float(ground[-1]["contrast_uJy"])
+assert .118 < joint < .120 and int(ground[-1]["controls"]) == 141
+print("2023 mean increase",round(joint,3),"full returns as faint",ground[-1]["full_return_as_faint"],"/",ground[-1]["controls"])
+for r in read("depth"):
+    added = float(r["F"])*float(r["transfer"])-float(r["faint"])
+    assert abs(added-float(r["plant"]))<1e-6
+    if r["year"]=="2014":
+        print(f"Added {added:.3f} uJy, recovered above threshold {float(r['detect']):.1%}")
+for r in read("schedule"):
+    inc = float(r["trial_uJy"])*float(r["transfer_min"])-float(r["March_uJy"])
+    assert abs(inc-float(r["increase_uJy"]))<1e-6
+    assert 0 <= float(r["bound_uJy"])-float(r["trial_uJy"]) < .001
+    print("Adopted four-date floor",r["trial_uJy"],"minimum response",r["transfer_min"],"change",round(inc,3))

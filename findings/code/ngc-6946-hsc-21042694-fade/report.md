@@ -77,6 +77,54 @@ We compared six dates with observations in both bands. The reference for October
 
 In thermal.csv, original and older label the two references in that order. The October increase at 3.6 µm was 8.55 or 7.57 µJy. The centered 4.5 µm increase remained below one local scatter in both reductions. The counts here concern both bands over six dates. The earlier 4 of 103 comparison uses only 3.6 µm over eleven dates. The patches overlap and the comparison dates share data. Neither count gives the probability that the signal is real.
 
+## Follow-up on the 2001 low and the search for a return
+
+The strongest new evidence for earlier variability comes from the **original camera pixels**. The 2001 source falls on chip 3 of Hubble's WFPC2 camera. Each pixel spans about 0.10″. We used surrounding light outside 0.65″ to predict how the 2010 image would have looked on that detector. The target retained 30% of the predicted central response, compared with a median of nearly 100% among 27 peaks of similar brightness. The earlier matched aperture gives 34%. Both measurements use the same four old exposures.
+
+Call the point that faded in 2018–19 A and a possible neighbor 0.098″ northwest B. The deficit in 2001 peaks 0.004″ east and 0.019″ north of A. To test that distinction we added artificial deficits at each of the 27 comparison peaks, varying the width, position and photon noise 150 times per peak. A won 3,993 of 4,050 trials planted at A, just 24 planted at B and **3,843 planted 0.020″ north of A**. The last result shows how easily a very close neighbor could fool us. The 2001 and 2019 lows need not have reached identical depths.
+
+We tried putting two sources only 0.010″ apart and letting them take turns dominating the light. At the fitted fluxes, explaining the 2001–10 rise and the 2018–19 decline with separate stars would require one group to lose at least 0.199 µJy while the other gained at least 0.217 between 2010 and 2018. The net change was about +0.019. The extra point improves the fit on the images used to choose it. When we refitted the model without each exposure in turn, the simpler model gave smaller total prediction errors under all five reductions. Three 2010 images account for most of the difference in the main test. The same exposures recur in these tests.
+
+The faint March 2019 light also admits two explanations. A could still supply it, or an unseen steady source about 0.020″ away could supply it all. Inserting a surviving A into 58 nearby backgrounds still produced an apparent preference for an offset at least as large as observed in 40 cases when the offset could move freely. The result depends on the assumed image profile. The observations cannot establish survival or death.
+
+### How early had the light changed?
+
+An additional calibration used measured stellar spectra from the X-shooter Spectral Library. Among 377 matches to the December colors, the lowest predicted January green response was 0.0299 µJy. The two-source fit measured essentially zero, with local scatter of 0.0110. Fitting all five December and January bands with mixtures of measured and synthetic spectra and emission lines allows up to 53% of the December level in January if every residual must stay within one local scatter and the spectrum scales uniformly. At two scatters a steady source also fits. Larger apertures weaken the constraint. Strong emission in the gaps between the January filters remains possible. We detected no such line. Day 46 is a clue to a color or brightness change. The direct red interval remains 106 days.
+
+The October Spitzer excursion is also hard to explain with one smoothly repeating signal. The field-corrected September 20 to October 13 difference at 3.6 µm was +8.86 µJy. This uses a different reference from the +8.55 above. Fitting simple waves of the candidate optical periods to ten infrared dates with October omitted predicted at most +0.66 in the tested grid, even with independent infrared phase. Adding a second harmonic raised that to +4.51. A brief event, another source or measurement noise could explain the mismatch.
+
+### Earlier ground images and later recovery
+
+Subaru's Suprime-Cam observed this field through its Ic filter on three nights. We matched the Hubble scene to each original detector image, fitting the blur and alignment on the surrounding field. Two additional usable central patches brought the December 2013 total to 1,140 seconds. The following values are approximate differences from March 2019 in µJy. A full return in the Large Binocular Telescope comparison would add about 0.30.
+
+| Date | Instrument | Change | Field scatter |
+|---|---|---:|---:|
+| August 30, 2008 | Subaru | +0.239 | 0.070 |
+| December 4, 2013 | Subaru | +0.108 | 0.087 |
+| April 29, 2014 | Subaru | +0.096 | 0.053 |
+| June 19, 2023 | Large Binocular Telescope | +0.067 | 0.181 |
+| November 3, 2023 | Large Binocular Telescope | +0.146 | 0.140 |
+
+Subaru alone also favors a 2008 excess over 2014. A fits that change almost as well as B. Compared with the bright Hubble scenes, the 2014 deficit is larger than the estimated light of B alone. A was likely fainter then, assuming the other neighbors were steady and the color correction was modest. The 2013 result is less secure.
+
+The November 2023 estimate is an update to the two reductions above. We used other detector pixels to estimate which errors the six exposures share. A separate analysis that explicitly removes the response proportional to sky brightness gives about +0.149 under three detector corrections. Averaging June and November equally and centering on the same comparison locations gives +0.119 with scatter 0.123. At 10 of 141 common comparison locations a simulated full return on both dates still looked this faint. Neither a sustained full return nor persistent faintness is established.
+
+### A four-visit test of a repeating star
+
+Consider **April 26, August 23, October 18 and November 29, 2027**, each within 1.5 days. We tested nonnegative light curves with a constant baseline, one sinusoid of period 100–4,000 days and a second sinusoid at twice the frequency. Their semiamplitudes can reach 0.50 and 0.04 µJy respectively. We allow 0.030 µJy error per Hubble red visit and 1.5 field scatters per Subaru contrast. The two Subaru differences used for this model come from separate same-filter comparisons of 2008 with 2014 and 2013, +0.200 and +0.257 µJy, with scatter 0.071 and 0.104. The forecast assumes one source drives both differences.
+
+For each frequency interval we allowed errors for every phase shift within that interval and the full exposure windows. We imposed necessary amplitude and positivity constraints at 24 angles and minimized the brightest future visit by linear programming, checking dual bounds and subdividing limiting intervals. On the original Hubble red aperture scale, one visit must reach at least **0.240 µJy** if the filters give equal response, or **0.236** if each historical Subaru response can range from 0.95 to 1.03 of the red response. That range covers the tested stellar atmosphere models matching the December colors with the published filter transmission. Four secure limits below the applicable floor would challenge this model. A two-visit schedule can miss a modest second harmonic.
+
+The conclusion depends on color. Allowing independent factors of 0.88–1.05 lowers the certified bound to 0.156. An explicit 185.91-day example peaks at only 0.190 across the four dates, though it requires large color changes and strains the direct 2014 measurement. Larger harmonics and irregular cycles can also evade the test.
+
+In the best Subaru data we added simulated changes to real detector pixels at 435 field positions. A return to 0.220 with a 0.95 response cleared the unplanted 95th percentile in 84% of trials. With a redder 0.88 response and a higher March baseline that fell to 57%. A December-like return cleared it in 99%. A second fit putting the first change on B instead still triggered at A in 78–82% of locations. The trials share backgrounds and calibration. Resolved imaging is essential to identify which star returns.
+
+### Reading the additional tables
+
+In cores.csv, row 0 is the target. The predicted and actual core responses and the signed joint changes are on the old camera scale. Offsets are in arcseconds. In exchange.csv positive change means a larger withheld prediction error for two sources, with change10 fixing the separation at 10 milliarcseconds. The counts in ground.csv refer to local comparisons and include a final paired average. In depth.csv, F is the trial level, faint the reference and plant the added difference. The recovery fraction uses detect_from as the cutoff. The field scatter is 1.4826 times the median absolute deviation. In schedule.csv each bound appears twice for different March baselines. Recovery there uses a separate direct profile fit at the rounded-down bound without additional photon draws. The script checks reduced values and recovery arithmetic. The continuous interval search and original image fits are separate analyses.
+
+We also thank the Subaru Telescope and Suprime-Cam teams, the X-shooter Spectral Library, the PHOENIX atmosphere model team and the Spanish Virtual Observatory Filter Profile Service.
+
 ## Archive guide
 
 The red visits span Hubble programs 9073, 12331, 12450, 15216 and 15645. January 25 is program 15216, visit 02. The [MAST archive](https://mast.stsci.edu/portal/Mashup/Clients/Mast/Portal.html) provides the Hubble images. The [Spitzer Heritage Archive](https://irsa.ipac.caltech.edu/Missions/spitzer.html) provides the IRAC exposures. The later optical checks use the [Large Binocular Telescope archive](https://archive.lbto.org/). Search by the coordinates above and the observation dates in the tables.
@@ -104,6 +152,11 @@ Download this directory and run [check.py](check.py) with Python 3. The script u
 - [R band measurements relative to September 16, 2018](red.csv)
 - [R band recovery fractions across nights](sensitivity.csv)
 - [October infrared measurements with each date excluded from its own reference](thermal.csv)
+- [Old camera response at the target and 27 similar peaks](cores.csv)
+- [Prediction errors on withheld Hubble images for one and two changing sources](exchange.csv)
+- [Subaru and Large Binocular Telescope differences from March 2019](ground.csv)
+- [Recovery of artificial changes on real Subaru backgrounds](depth.csv)
+- [Conditional four-visit bounds and simulated recovery at those bounds](schedule.csv)
 
 Analysis by Will DePue with OpenAI Codex. We thank the Hubble, Spitzer, Large Binocular Telescope, Swift and ZTF observing and archive teams for the public data. NASA/ESA Hubble and NASA/ESA/CSA Webb observations are available from MAST at STScI. Infrared archive data are available from NASA/IPAC IRSA.
 

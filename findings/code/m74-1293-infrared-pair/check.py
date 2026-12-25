@@ -125,3 +125,46 @@ for sample in ("full","old","late"):
     assert len(group)==16
     winners = [min("ABCDEF",key=lambda k:float(r[k])) for r in group]
     print("Alignment test",sample,{k:winners.count(k) for k in "ABCDEF" if k in winners})
+
+# Revised F position and empirical stellar profiles.
+prof = read("profiles")
+for code,site in (("200","B"),("335","A"),("405","A"),("444","A")):
+    rows = sorted([r for r in prof if r["band"]==code and r["donor"]=="-1"], key=lambda r:r["epoch"])
+    first,last = rows
+    drop = {s:float(first[s])-float(last[s]) for s in "ABCDEF"}
+    assert max(drop,key=drop.get)==site
+    print(code, "largest loss",site,round(drop[site],3))
+for r in read("spitzer_models"):
+    assert abs(float(r["score"])/float(r["free"])-float(r["fraction"])) < 1e-6
+    if r["mode"]=="best":
+        print(r["case"],"period in days",r["P"],"extrapolated loss",round(float(r["predict"]),2))
+
+from collections import defaultdict
+from math import sqrt
+groups = defaultdict(list)
+for r in read("third"):
+    key = tuple(r[s] for s in "tie kind width rad degree mask drift".split())
+    groups[key].append((float(r["mjd"]),float(r["A"])))
+assert len(groups)==216
+def tolerance(visits,period):
+    (t0,t1,t2),(y0,y1,y2) = zip(*sorted(visits))
+    L = [sqrt(y)*abs(sin(pi*dt/period)) for y,dt in [(y0,t2-t1),(y1,t2-t0),(y2,t1-t0)]]
+    a,b=max(L),sum(L)-max(L)
+    return max(0,(a*a-b*b)/(a*a+b*b))
+for period in (165.379175,214.598334,1429.6):
+    trial = [tolerance(s,period) for s in groups.values()]
+    if period==165.379175:
+        assert min(trial)>.154 and max(trial)<.203
+    print("Trial period",period,"fractional adjustments",round(min(trial),4),round(max(trial),4))
+from statistics import mean
+miri=read("early_miri")
+def average(wave,first):
+    return mean(float(r["flux_uJy"]) for r in miri if float(r["wave_um"])==wave and (float(r["MJD"])<59800)==first)
+d7 = average(7.7,True)-average(7.7,False)
+d11 = average(11.3,True)-average(11.3,False)
+s = next(r for r in read("spectrum") if r["which"]=="both" and r["lo"]=="150")
+limit = float(s["a"])*d7+float(s["b"])*d11
+assert abs(limit-float(s["mixture"]))<1e-5
+assert abs(average(10,True)-float(s["bright10"]))<1e-5
+print("11.3 microns",round(average(11.3,True),2),"to",round(average(11.3,False),2))
+print("10 micron observed",round(average(10,True),2),"grey mixture minimum",round(limit,2))

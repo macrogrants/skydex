@@ -90,3 +90,101 @@ dt = 1440 * (float(b['MJD']) - float(a['MJD']))
 miss = math.hypot(*(float(b[k]) - float(a[k])/factor for k in ('east_as', 'north_as')))
 check(miss, 1.91, 0.005)
 print(f'Siding Spring {factor:.2f}x in {dt:.1f} minutes, fixed-blend mismatch {miss:.2f} arcsec')
+
+# December update. Verify derived tables without downloading anything.
+import json
+from statistics import pstdev
+
+def bundle(name):
+    return json.loads(Path(__file__).with_name(name+'.json').read_text(encoding='utf-8'))
+
+def select(rows, **wanted):
+    return [r for r in rows if all(r[k] == str(v) for k,v in wanted.items())]
+
+def get(rows, **wanted):
+    r, = select(rows, **wanted)
+    return r
+
+screens = bundle('screens')
+for row in screens['ceiling']:
+    launch, c, e, l = (float(row[k]) for k in ('launch','C','e','l'))
+    for yr in (26,27):
+        p = ((2023.99-launch)/(2000.99+yr-launch))**2
+        check(c+(e-c)*((l-c)/(e-c))**p, float(row['max'+str(yr)]), 1e-8)
+    if launch == 2008 and c in (0,.05):
+        print('Steady light',c,'maximum 2026 flux',row['max26'])
+        if not c:
+            check(float(row['max27'])-float(row['max26']),.071,.0005)
+
+for row in screens['future']:
+    p, q = [(15.99/t)**2 for t in (18.99,19.99)]
+    c, x, y = (float(row[k]) for k in ('Cmax','lowX','highX'))
+    for a, col, col2 in ((p,'F26','F26'),(q,'F27low','F27high')):
+        check(.10*x**(a-1),float(row[col]),1e-8)
+        check(c+(3-c)*y**a,float(row[col2]),1e-8)
+    if row['F26']=='0.2':
+        print('At 0.200, 2027 range',row['F27low'],row['F27high'])
+for label, expected in [('repeat',.44),('long',.75)]:
+    rows = select(screens['repeats'],label=label,test='fast27')
+    check(mean(float(r['fraction']) for r in rows),expected,.005)
+
+sky = table('february')
+check(len(sky),285)
+for field, ref in [('Jloss',5.31),('Hloss',6.63),('J',-.31),('H',-1.07),('dK',.54)]:
+    check(float(sky[0][field]),ref,.005)
+for tag, keys, scatter, count in [('K',['dK'],.98,0),('JHK',['J','H','dK'],3.71,1)]:
+    target, *background = [sum(float(r[k]) for k in keys) for r in sky]
+    check(pstdev(background),scatter,.005)
+    for r in table('minima',tag=tag):
+        floor = .15*float(r['lower'])
+        check(floor,float(r['min015']),1e-7)
+        check(target,float(r['observed']),1e-7)
+        rank = sum(v+floor<=target for v in background)
+        check(rank,int(r['aslow015']))
+        if r['launch']=='2008' and r['av']=='2.1' and r['s']=='1.5':
+            check(rank,count)
+            print(tag,'s=1.5 floor',round(floor,3),'measured',round(target,3),
+                  'field SD',round(pstdev(background),3),'as low',rank,len(background))
+for r in screens['alternate']:
+    check(float(r['ratio']),float(r['minimum'])*float(r['gain'])/float(r['assumedKloss']),1e-7)
+for r in screens['fitted']:
+    check(float(r['optical'])+float(r['infrared']),float(r['cost']),1e-5)
+    check(float(r['Y'])/float(r['L']),float(r['R']),1e-6)
+for tag,s,expected in [('nominal',0,.41),('nominal',1.5,20.12),('alllow',1.5,9.27)]:
+    forced, free = [float(get(screens['fitted'],tag=tag,s=s,test=t)['cost']) for t in ('D0.15','free')]
+    check(forced-free,expected,.01)
+    print(tag,'s',s,'increase in fit cost',round(forced-free,2))
+
+positions = bundle('positions')
+check(max(int(r['exceed']) for r in positions['injected']),1)
+for r in positions['spitzer']:
+    check(float(r['qH'])-float(r['qnorth']),float(r['split']),2e-5)
+for r in positions['colors']:
+    check(float(r['Y26'])/.1,float(r['direct']),1e-7)
+for rad,jitter,n in [(10,5,520),(40,5,25),(40,12,86)]:
+    check(int(get(positions['trials'],kind='old_giant',r=rad,jitter=jitter)['as_faint']),n)
+shells = bundle('shells')
+for growth,expected in [(0,12.89),(70,8.47)]:
+    rows = select(shells['predicted'],E=growth,yr=2026.99)
+    check(mean(float(r['F1000']) for r in rows),expected,.005)
+check(float(get(shells['growth'],T=1400)['E']),69,.1)
+
+cycle = bundle('cadence')
+for model in cycle['proposed']:
+    worst = max(abs(float(model[r['night']+r['ref']])-float(r['tgt']))/float(r['sd'])
+                for r in cycle['measured'] if r['night'].startswith('S2025'))
+    check(worst,float(model['worst25']),1e-5)
+for r in cycle['windows']:
+    term=(2*math.pi*7*float(r['gap'])/float(r['minPeriod']))**2
+    check(1-term*(float(r['peak'])+.2)/16-1e-7,float(r['bound']),1e-8)
+
+archives = bundle('archives')
+check(sum(float(r['mflux'])>0 for r in archives['comparisons']),40)
+check(len(archives['comparisons']),41)
+first,last = archives['south']
+for key,ratio in [('pA',1.03),('fA',1.48)]:
+    check(float(last[key])/float(first[key]),ratio,.005)
+check(float(get(archives['release'],key='hst')['lateF814W']),0)
+check(int(get(archives['release'],key='S33072')['status']),404)
+check(sum(int(r['hits']) for r in archives['index']),4)
+print('Archive snapshot and update checks passed.')

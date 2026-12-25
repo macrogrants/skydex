@@ -66,3 +66,8 @@ check((len(set(r["nova"] for r in a)), len(covered), len(detected), over, median
       (20, 17, 15, 14, 0.93))
 print(f"M87 analogues above 0.5 mag including limits: {over}/{len(covered)}")
 print("Median decline among detections:", median(detected), "mag")
+
+# Replay the additional reduced measurements without network requests.
+import runpy
+from pathlib import Path
+runpy.run_path(str(Path(__file__).resolve().with_name('update.py')),run_name='__main__')

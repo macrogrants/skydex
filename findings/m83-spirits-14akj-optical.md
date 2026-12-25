@@ -55,6 +55,8 @@ reproduce:
     label: Webb comparison with Spitzer
   - path: findings/code/m83-spirits-14akj-optical/spitzer.csv
     label: Spitzer measurements
+  - path: findings/code/m83-spirits-14akj-optical/timing.csv
+    label: Paired Spitzer survey signals for the shorter cycle test
   data_inputs: MAST HST F814W j8ph0f, ib6w62 and ict401 from programs 9774, 11360 and 14059. IRSA Spitzer 2004–19, NOIRLab DECam i 2017–21 and MAST JWST F444W on 2023-03-06 at the listed coordinates.
 credit:
   observed_by: HST, Spitzer/SPIRITS, DECam and JWST teams
@@ -95,6 +97,8 @@ We matched the published chart to the surrounding Hubble field with the center m
 Fitted F814W flux densities were 23.44, 5.92 and 2.80 µJy in 2004, 2009 and 2016. Most of the change came before 2009. Even within 2009–16 a separate small aperture retained 55.7% of its earlier flux after correction against 18 controls. The published aperture choices are unknown.
 
 Nine DECam dates in 2017–21 show no sampled return to the 2004 brightness. Webb's 2023 peak at 4.44 µm falls within 0.014″ of the early optical peak after local alignment.
+
+A search for shorter cycles in the blended Spitzer light gave a best fit near 173 days. Fitting only the early dates favored 159 days and predicted later observations less accurately than the early average. The infrared light could still vary irregularly.
 
 ## Discussion
 

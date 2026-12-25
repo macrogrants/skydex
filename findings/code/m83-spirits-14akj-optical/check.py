@@ -1,7 +1,7 @@
-"""M83, HSC 1304885. Run with Python 3 and all four CSV files together.
+"""M83, HSC 1304885. Run with Python 3 and all five CSV files together.
 
 These tests start from measurements. They do not repeat image extraction.
-Fluxes are in microjanskys. The observations are not independent replicates.
+Point source fluxes are in microjanskys. Timing uses relative pixel signals. The observations are not independent replicates.
 E denotes the eastern peak. W1 and W2 are its western neighbours. Blank
 DECam recovery marks the reference exposure. The offset table uses routes
 0 ACS F814W, 1 UVIS F814W, 2 F150W, 3 F200W, 4 F444W. Spitzer offsets
@@ -164,3 +164,50 @@ for model, expected in [('plane', 146), ('curve', 149)]:
         withheld.append(amplitude(grouped[held], minimum(trials)))
 print('Withheld-date excess, uJy', span(withheld))
 check(tuple(map(round, (min(withheld), max(withheld)))) == (131, 157), 'Withheld projections')
+
+
+# A distinct survey extraction of the same field. Residuals are relative
+# central pixel signals on a common survey scale, not isolated star fluxes.
+def timing():
+    records = rows('timing')
+    t = [int(r['MJD']) for r in records]
+    y = [(float(r['residual36']) + float(r['residual45'])) / 2 for r in records]
+    group = [0]
+    for a, b in zip(t, t[1:]):
+        group.append(group[-1] + int(b - a > 55))
+    check(len(t) == 20 and group[-1] == 12 and t == sorted(set(t)), 'Timing groups')
+    weight = [1 / group.count(i) for i in group]
+
+    def fit(count):
+        train = [i for i, g in enumerate(group) if g < count]
+        def avg(z):
+            return sum(weight[i] * z[i] for i in train) / count
+        center = avg(y)
+        best = float('inf')
+        for j in range(4000):
+            freq = 1/1600 + j * (1/90 - 1/1600) / 3999
+            phase = [2 * pi * freq * (day - t[0]) for day in t]
+            c, s = [cos(p) for p in phase], [sin(p) for p in phase]
+            dc, ds = avg(c), avg(s)
+            u = [x - dc for x in c]
+            v = [x - ds for x in s]
+            def dot(a, b):
+                return sum(weight[i] * a[i] * b[i] for i in train)
+            a, b, h = dot(u, u), dot(v, v), dot(u, v)
+            det = a*b - h*h
+            f = (b * dot(u, y) - h * dot(v, y)) / det
+            g = (a * dot(v, y) - h * dot(u, y)) / det
+            residual = [z - center - f*x - g*w for z, x, w in zip(y, u, v)]
+            loss = dot(residual, residual)
+            if loss < best:
+                best, period, errors = loss, 1/freq, residual
+        return period, errors, center
+
+    full, _, _ = fit(13)
+    early, errors, baseline = fit(8)
+    test = [i for i, g in enumerate(group) if g >= 8]
+    ratio = sum(weight[i] * errors[i]**2 for i in test) / sum(weight[i] * (y[i]-baseline)**2 for i in test)
+    check((round(full, 2), round(early, 2), round(ratio, 4)) == (172.85, 158.68, 1.0852), 'Short period test')
+    print('Survey periods in days, full and early', round(full, 2), round(early, 2), 'later error ratio', round(ratio, 4))
+
+timing()

@@ -1,5 +1,7 @@
 # How often does a fading star come back?
 
+**[Read the December 25 update and illustrated review of all seven investigations](returns.md)** · The new work tests false disappearances on individual exposures, uses Webb to select variables in M74 and NGC 4258 and records predictions for NGC 300. The original survey and its selection criteria follow.
+
 In M83, Hubble saw a bright red source in 1995, 2004 and 2010. In 2012 the source was faint. It was faint again in 2026. In the fourteen years between those last two observations, **the source brightened at least twice**.
 
 We found the missing chapters by looking through images taken for other purposes. The case illustrates the central problem in searching for stars that disappear. A second faint image, even many years later, can catch a variable star at another minimum. The most informative observation may be buried in the interval between them.

@@ -71,3 +71,8 @@ a, b = float(w[0]["2023_F770W_uJy"]), float(w[0]["2023_F2100W_uJy"])
 bounds = [round(0.78 * a * x - 0.15 * b * y, 2) for x, y in [(1, 1), (0.9, 1.1)]]
 check(bounds, [18.96, 15.91])
 print("Conditional repeat F770W floor in uJy, nominal and adverse 10% shifts:", bounds)
+
+# Replay the additional reduced measurements without network requests.
+import runpy
+from pathlib import Path
+runpy.run_path(str(Path(__file__).resolve().with_name('update.py')),run_name='__main__')

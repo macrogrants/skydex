@@ -60,7 +60,17 @@ reproduce:
     label: Free daily brightness fits with one time interval omitted, higher scores fit better
   - path: findings/code/m74-1293-infrared-pair/alignments.csv
     label: Spitzer residual sums at six positions for alternative field alignments, lower scores fit better
-  data_inputs: MAST JWST NIRCam 1783 observations 004 and 904, 2107 observation 040. MIRI programs 1783, 2666 and 8564. Spitzer IRAC 4.5 µm on the dates in spitzer.csv. IRSA WISE and NEOWISE W1 and W2, 2010–24.
+  - path: findings/code/m74-1293-infrared-pair/profiles.csv
+    label: Six positions fitted together using local Webb star profiles
+  - path: findings/code/m74-1293-infrared-pair/spitzer_models.csv
+    label: Fits to individual 4.5 micron images with nearby sources allowed to change
+  - path: findings/code/m74-1293-infrared-pair/third.csv
+    label: The third 3.35 micron visit and 216 fits to the same three images
+  - path: findings/code/m74-1293-infrared-pair/early_miri.csv
+    label: Individual early Webb mid-infrared measurements
+  - path: findings/code/m74-1293-infrared-pair/spectrum.csv
+    label: Predicted minimum 10 micron light for one or several temperatures
+  data_inputs: MAST JWST NIRCam 1783 observations 004 and 904, 2107 observation 040. MIRI programs 1783, 2107, 2666 and 8564. Spitzer IRAC 4.5 µm on the dates in spitzer.csv. IRSA WISE and NEOWISE W1 and W2, 2010–24.
 credit:
   observed_by: Webb, Hubble, Spitzer, WISE and NEOWISE observing and archive teams
   measured_by: Will DePue with OpenAI Codex, using public archival data
@@ -101,10 +111,16 @@ At a wavelength of 2 microns, most of the lost light came from B. At 4.44 micron
 
 The field brightened again between July 2023 and December 2025. At 5.6 microns its measured light more than doubled. The increase favors A, the redder source, although these longer wavelengths blur the two positions together.
 
+### What the additional images tell us
+
+A second Webb pointing confirms a large decline in this same patch at 11.3 microns from July 2022 to July 2023. The combined images favor A. Taken separately, one early exposure favors A and the other favors a third nearby point, F. In the older Spitzer images A and F are almost indistinguishable.
+
+An extra Webb image on July 17, 2022 tests the timing. A barely changed at 3.35 microns over the next twelve days, then lost about **41%** of its fitted central light by January. That is difficult to reproduce with a simple 165-day wave. The roughly four-year pattern in Spitzer survives allowing four other nearby sources to vary, but its exact timing and amplitude do not explain all the Webb colors. A low sometime around late 2027 or early 2028 remains a prediction to test.
+
 ## Discussion
 
 The two sources could be unrelated. A fits the older Spitzer changes better than B overall, but the 2006 brightening alone could belong to either. We cannot assign the apparent four-year rhythm to a single star. Using only data through 2017, we would have picked a much longer cycle and forecast 2018 poorly.
 
-Webb can test the idea directly. Repeat the same two colors several months apart, then check whether A fades toward a predicted low in 2028. Even if that prediction fails, the images can tell us which source changed.
+Repeat the same two Webb colors within a month to distinguish faster changes from a slow decline. Later images could show which source changes around the predicted low.
 
 [Full investigation and figures](https://github.com/macrogrants/skydex/blob/main/findings/code/m74-1293-infrared-pair/report.md) · [Measurements and checks](https://github.com/macrogrants/skydex/tree/main/findings/code/m74-1293-infrared-pair) · [Companion · NGC 6946 and the 2001 image](https://skydex.org/ngc-6946-hsc-21042694-fade) · [Earlier search](https://skydex.org/hst-f814w-faders-infrared-219)
