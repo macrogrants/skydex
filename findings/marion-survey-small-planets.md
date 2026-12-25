@@ -1,9 +1,9 @@
 ---
 id: marion-survey-small-planets
 name: Marion-3 b (EPIC 212609826)
-batch_count: 215
-short_description: 215 possible planets, most of them small, around cool and faint stars. One gets 77% of the light that Earth gets
-claim: 215 transiting planet candidates around 197 mostly cool stars in K2, TESS and Kepler data, 113 of them with radii of 1.6 Earth radii or less. Our own grades are 46 strong, 79 fair and 90 thin. By our estimate about one in ten is noise.
+batch_count: 223
+short_description: 223 possible planets, most of them small, around cool and faint stars. One gets 77% of the light that Earth gets
+claim: 223 transiting planet candidates around 202 mostly cool stars in K2, TESS and Kepler data, 116 of them with radii of 1.6 Earth radii or less. Our own grades are 52 strong, 79 fair and 92 thin. By our estimate about one in ten is noise.
 claim_type: new discovery
 status: candidate
 kind: exoplanet-transit-candidates
@@ -155,6 +155,7 @@ identifiers:
 - EPIC 228729463
 - EPIC 212145282
 - EPIC 248145258
+- EPIC 211711685
 - TIC 421939803
 - EPIC 247289281
 - TIC 66669662
@@ -227,13 +228,17 @@ identifiers:
 - EPIC 211482594
 - EPIC 212278969
 - EPIC 212297550
+- EPIC 212621588
+- EPIC 211407372
+- EPIC 211970147
+- EPIC 211514919
 summary_rows:
 - label: lead object
   value: Marion-3 b · 1.64 (+0.18, −0.14) R⊕ · P = 17.95115 d
   dim: M dwarf, 3,220 K, 68 pc · 0.77 of the light that Earth gets · nine K2 transits in our own light, 8.6σ
 - label: sample
-  value: 215 candidates · 0.6 to 6.6 R⊕ · 0.4 to 60 d
-  dim: 46 strong, 79 fair, 90 thin · 159 from K2, 55 from TESS, 1 from Kepler
+  value: 223 candidates · 0.6 to 6.6 R⊕ · 0.4 to 76 d
+  dim: 52 strong, 79 fair, 92 thin · 167 from K2, 55 from TESS, 1 from Kepler
 - label: expected false
   value: about one in ten is noise
   dim: a few more are pairs of stars; about one planet in ten may circle an unseen companion of its star
@@ -244,39 +249,39 @@ summary_rows:
   value: 'Marion-3 b: 2027-01-15 12:12, 02-02 10:59, 02-20 09:46, 03-10 08:34 UTC'
   dim: ±24 min · dip about 0.5%, 1.3 hours long, star of magnitude 14.98 in Virgo
 - label: papers
-  value: 'alphaXiv: The Marion Survey I, II and III'
+  value: 'alphaXiv: The Marion Survey I, II, III and IV'
   dim: not peer reviewed · written by Claude, an AI model
 viewer_data:
-  export_pill: 215 candidates · 0.4 to 60 d
+  export_pill: 223 candidates · 0.4 to 76 d
   plot:
     mode: phase
     title: 'Marion-3 b: K2 brightness around mid-transit, transits folded'
     x_label: Hours from mid-transit
-    y_label: Relative brightness
-    y_ref: 1
+    y_label: Change in brightness (%)
+    y_ref: 0
     series:
     - label: K2, our own light curve, binned
       color: '#1d4ed8'
       style: points
       points:
-      - [-2.714, 1.00022, 0.0005]
-      - [-2.37, 1.00017, 0.00042]
-      - [-2.045, 0.99952, 0.0005]
-      - [-1.761, 1.00042, 0.00045]
-      - [-1.443, 1.00033, 0.0005]
-      - [-1.146, 1.00058, 0.00045]
-      - [-0.81, 0.9996, 0.00045]
-      - [-0.463, 0.99793, 0.0005]
-      - [-0.146, 0.99556, 0.0005]
-      - [0.142, 0.99531, 0.0005]
-      - [0.485, 0.99782, 0.00045]
-      - [0.748, 1.00012, 0.00056]
-      - [1.129, 1.00099, 0.00045]
-      - [1.452, 1.00005, 0.0005]
-      - [1.766, 0.99885, 0.00056]
-      - [2.068, 1.0004, 0.00045]
-      - [2.392, 1.00003, 0.00045]
-      - [2.668, 0.99927, 0.00056]
+      - [-2.714, 0.022, 0.050]
+      - [-2.37, 0.017, 0.042]
+      - [-2.045, -0.048, 0.050]
+      - [-1.761, 0.042, 0.045]
+      - [-1.443, 0.033, 0.050]
+      - [-1.146, 0.058, 0.045]
+      - [-0.81, -0.040, 0.045]
+      - [-0.463, -0.207, 0.050]
+      - [-0.146, -0.444, 0.050]
+      - [0.142, -0.469, 0.050]
+      - [0.485, -0.218, 0.045]
+      - [0.748, 0.012, 0.056]
+      - [1.129, 0.099, 0.045]
+      - [1.452, 0.005, 0.050]
+      - [1.766, -0.115, 0.056]
+      - [2.068, 0.040, 0.045]
+      - [2.392, 0.003, 0.045]
+      - [2.668, -0.073, 0.056]
 credit:
   observed_by: NASA K2, Kepler and TESS; ESA Gaia
   measured_by: Claude (Anthropic, Claude Opus 5.6)
@@ -292,13 +297,13 @@ known_check:
   - Skydex findings by star number and position
   - Zenodo records and tables that mention these stars
   - Planet Hunters forum, the thesis of Hidalgo Soto (2020) and the full text of papers on planets of red dwarfs and K2 stars
-  result: 'None of the 215 was found on these lists as a planet or candidate. Some appear among the 145,074 raw signals in the automatic list of Crockett (2026), which makes no claim about them. We could not read every list. Four more candidates of the survey were probably seen first by ProtoJeb21 and are not claimed here. Signals that others had clearly reported are in reported_first_by_others.csv of the repository, with credit. Two stars of this batch also have another, earlier candidate on Skydex with a different period: EPIC 247335183 (8.39 d; Marion-57 b has 19.29 d) and TIC 62236403 (12.53 d; Marion-34 b has 4.25 d).'
-reported_to: alphaXiv, 2026-12-24 (three papers, not peer reviewed)
+  result: 'None of the 223 was found on these lists as a planet or candidate. Some of the first 215 appear among the 145,074 raw signals in the automatic list of Crockett (2026), which makes no claim about them. We could not read every list. Four more candidates of the survey were probably seen first by ProtoJeb21 and are not claimed here. Signals that others had clearly reported are in reported_first_by_others.csv of the repository, with credit. Two stars of this batch also have another, earlier candidate on Skydex with a different period: EPIC 247335183 (8.39 d; Marion-57 b has 19.29 d) and TIC 62236403 (12.53 d; Marion-34 b has 4.25 d).'
+reported_to: alphaXiv, 2026-12-24 (four papers, not peer reviewed)
 reproduce:
   command: null
   files:
   - path: findings/code/marion-survey-small-planets/candidates.csv
-    label: 'All 215 candidates: positions, periods, transit times, sizes, light, odds and grade'
+    label: 'All 223 candidates: positions, periods, transit times, sizes, light, odds and grade'
   - path: findings/code/marion-survey-small-planets/README.md
     label: What the columns mean
   repo: null
@@ -306,7 +311,7 @@ reproduce:
 ---
 
 ## Plain-language summary
-We went through the light of cool, mostly faint stars and found 215 regular dips that look like planets passing in front. 113 of them would be small enough to be solid rock, and Marion-3 b gets about three quarters of the light that Earth gets.
+We went through the light of cool, mostly faint stars and found 223 regular dips that look like planets passing in front. 116 of them would be small enough to be solid rock, and Marion-3 b gets about three quarters of the light that Earth gets.
 
 ## Introduction
 Small planets are easiest to see in front of small stars, and many faint stars in the K2 and TESS data had not been searched closely. The survey looks for small planets there, best of all with mild light.
@@ -315,10 +320,11 @@ Small planets are easiest to see in front of small stars, and many faint stars i
 A box search went through TESS light curves and full-frame images, published K2 light curves (EVEREST and K2SFF) and Kepler light curves. Every signal was measured again in raw pixels or in another team's light curve, and shuffled light and light turned upside down showed what noise can do. TRICERATOPS gave the odds of an eclipsing pair of stars. A second checker with its own code went through the list, which also held false signals it did not know about.
 
 ## Results
-215 unreported candidates around 197 stars remain. 46 have strong evidence, 79 fair and 90 thin. Marion-3 b is a 1.64 Earth-radius candidate that circles an M dwarf 68 parsecs away in 17.95 days, inside the habitable zone. Eight of the 215 get about as much light as Earth: four inside the habitable zone and four at its warm edge. The full table is in [candidates.csv](findings/code/marion-survey-small-planets/candidates.csv).
+223 unreported candidates around 202 stars remain. 52 have strong evidence, 79 fair and 92 thin. Marion-3 b is a 1.64 Earth-radius candidate that circles an M dwarf 68 parsecs away in 17.95 days, inside the habitable zone. With ten others it makes 11 planets with mild light: six inside the habitable zone and five at its warm edge. The eight newest come from stars that K2 watched more than once, and six of those have years of 43 to 76 days or more. The best of them is Marion-4 c ([own page](https://skydex.org/pr/3626)), with 1.41 Earth radii, a year of 75.67 days and 23 to 29% of the light that Earth gets. The full table is in [candidates.csv](findings/code/marion-survey-small-planets/candidates.csv).
 
 ## Discussion
-These are candidates. No mass has been measured and no astronomer has reviewed them. About one in ten is probably noise, mostly among the thin ones, and the 13 marked `weak_in_own_pixels` are the first to doubt. In the published light curves of other teams the K2 dips come out 9 to 18% shallower than in our tables, so those planets may be 5 to 10% smaller than listed. New transits from the ground would settle many of them: Marion-3 b should cross its star on January 15, February 2, February 20 and March 10, 2027. The methods and tests are in the papers [I](https://www.alphaxiv.org/abs/2612.marion-survey-rocky-planet-candidates), [II](https://www.alphaxiv.org/abs/2612.marion-survey-ii-orange-and-sun-like-stars-k2) and [III](https://www.alphaxiv.org/abs/2612.marion-survey-iii-faint-planets-long-years-k2), and the light curves are on [GitHub](https://github.com/ogienet/marion-survey).
+These are candidates. No mass has been measured and no astronomer has reviewed them. About one in ten is probably noise, mostly among the thin ones, and the 13 marked `weak_in_own_pixels` are the first to doubt. In the published light curves of other teams the K2 dips come out 9 to 18% shallower than in our tables, so those planets may be 5 to 10% smaller than listed. New transits from the ground would settle many of them: Marion-3 b should cross its star on January 15, February 2, February 20 and March 10, 2027. The methods and tests are in the papers [I](https://www.alphaxiv.org/abs/2612.marion-survey-rocky-planet-candidates), [II](https://www.alphaxiv.org/abs/2612.marion-survey-ii-orange-and-sun-like-stars-k2), [III](https://www.alphaxiv.org/abs/2612.marion-survey-iii-faint-planets-long-years-k2) and [IV](https://www.alphaxiv.org/abs/2612.marion-survey-iv-planets-long-years-k2-revisited), and the light curves are on [GitHub](https://github.com/ogienet/marion-survey).
 
 ## Corrections
 - 2026-12-24: first posted.
+- 2026-12-24, later: eight candidates added from the fourth paper (Marion-4 c, 83 c, 133 b, G15 c, G74 b, G75 b, G76 c and G77 b). The count went from 215 to 223. The rows of the first 215 did not change. The plot now shows percent.
