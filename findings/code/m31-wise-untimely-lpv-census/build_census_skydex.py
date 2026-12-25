@@ -34,11 +34,16 @@ cols += ["period2_d", "period2_ratio", "period2_alias_d", "n_ps1_epochs"]
 P3 = pd.read_csv(RES / "census_periods3.csv")[["field", "src", "P3", "sec3", "alt3"]].rename(columns=dict(P3="period3_d", sec3="period3_ratio", alt3="period3_alias_d"))
 X = X.merge(P3, on=["field", "src"], how="left"); assert len(X) == n0
 cols += ["period3_d", "period3_ratio", "period3_alias_d"]
+# 2026-12-25 update: periods that also use the 2005-2013 UKIRT open-time epochs (census_periods4.py); same >= 9 threshold.
+P4 = pd.read_csv(RES / "census_periods4.csv")[["field", "src", "P4", "sec4", "alt4", "robust", "n_new"]].rename(columns=dict(P4="period4_d", sec4="period4_ratio", alt4="period4_alias_d", robust="period4_robust", n_new="n_ukirt_2005_13"))
+X = X.merge(P4, on=["field", "src"], how="left"); assert len(X) == n0
+cols += ["period4_d", "period4_ratio", "period4_alias_d", "period4_robust", "n_ukirt_2005_13"]
 cat = X[cols].copy()
 for c, nd in (("ra", 6), ("dec", 6), ("xi", 4), ("eta", 4), ("proj_kpc", 2), ("w1", 3), ("w2", 3), ("ratio1", 3), ("ratio2", 3),
               ("corr12", 3), ("rms1", 3), ("nn", 1), ("period_d", 1), ("ls_power", 3), ("scan_r2", 3), ("gaia_G", 3),
               ("gaia_plx_snr", 2), ("gaia_pm_snr", 2), ("vw_period1", 1), ("lorenz_per", 1), ("period2_d", 1), ("period2_ratio", 2),
-              ("period2_alias_d", 1), ("n_ps1_epochs", 0), ("period3_d", 1), ("period3_ratio", 2), ("period3_alias_d", 1)):
+              ("period2_alias_d", 1), ("n_ps1_epochs", 0), ("period3_d", 1), ("period3_ratio", 2), ("period3_alias_d", 1),
+              ("period4_d", 1), ("period4_ratio", 2), ("period4_alias_d", 1), ("n_ukirt_2005_13", 0)):
     cat[c] = pd.to_numeric(cat[c], errors="coerce").round(nd)
 cat = cat.sort_values(["kind", "final", "proj_kpc"], ascending=[False, False, True])
 cat.to_csv(CODE / "census_candidates.csv", index=False)
@@ -84,6 +89,14 @@ g3 = h[h.period3_ratio >= 9]; both = g3[g3.period2_ratio >= 9]; lost = g[~(g.per
 nums |= {"p3_n": len(g3), "p3_med": g3.period3_d.median(), "p3_250_700": int(g3.period3_d.between(250, 700).sum()), "p3_changed_5pc_vs_first": int((abs(g3.period3_d / g3.period_d - 1) > .05).sum()),
          "p3_both": len(both), "p3_both_agree_5pc": int((abs(both.period3_d / both.period2_d - 1) < .05).sum()), "p3_lost": len(lost), "p3_lost_same_period": int((abs(lost.period3_d / lost.period2_d - 1) < .05).sum()),
          "p3_126d_moved": int(b.period3_d.between(250, 700).sum()), "p3_yearly_real": int(((ya.period3_ratio >= 9) & ya.period3_d.between(250, 700)).sum()), "p3_not_constrained": int((~(h.period3_ratio >= 9)).sum())}
+g4 = h[h.period4_ratio >= 9]; l4 = g3[~(g3.period4_ratio >= 9)]; b4 = g4[g4.period3_ratio >= 9]; L4 = h[h.lorenz_id.fillna("").astype(str).ne("") & (h.period4_ratio >= 9)]
+nums |= {"p4_n": len(g4), "p4_med": g4.period4_d.median(), "p4_250_700": int(g4.period4_d.between(250, 700).sum()), "p4_robust": int(g4.period4_robust.astype(bool).sum()), "p4_new": int((~(g4.period3_ratio >= 9)).sum()),
+         "p4_both": len(b4), "p4_both_agree_5pc": int((abs(b4.period4_d / b4.period3_d - 1) < .05).sum()), "p4_lost": len(l4), "p4_lost_same_period": int((abs(l4.period4_d / l4.period3_d - 1) < .05).sum()),
+         "p4_126d_moved": int(b.period4_d.between(250, 700).sum()), "p4_yearly_real": int(((ya.period4_ratio >= 9) & ya.period4_d.between(250, 700)).sum()), "p4_not_constrained": int((~(h.period4_ratio >= 9)).sum()),
+         "p4_covered": int((h.n_ukirt_2005_13 > 0).sum()), "p4_pl_offset": float((g4.w1 - rel(g4.period4_d))[g4.period4_d.between(250, 700)].median()), "p4_lorenz": L4[["period4_d", "lorenz_per"]].round(0).values.tolist()}
+import pickle
+N4 = pickle.load(open(ROOT / "periods4/nir.pkl", "rb")); fs = pd.read_csv(RES / "census_periods4.csv").set_index("cid")[["field", "src"]]
+pd.DataFrame([(*fs.loc[c], round(t, 3), *np.round(m, 3), *np.round(e, 3)) for c, v in N4.items() for t, m, e, new in v if new], columns=["field", "src", "mjd", "J", "H", "K", "eJ", "eH", "eK"]).to_csv(CODE / "ukirt_2005_2013_epochs.csv", index=False)
 UK = pd.read_csv(RES / "uhs_phase.csv").merge(X[["field", "src", "final"]].rename(columns=dict(final="in_final")), on=["field", "src"], how="left"); UK = UK[UK.usep.notna()]
 uf = UK[(UK.kind == "halo") & UK.in_final.astype(bool)]; nums |= {"ukirt_K": int(uf.K.notna().sum()), "ukirt_JHK": int(uf[["J", "H", "K"]].notna().all(axis=1).sum())}
 UK.rename(columns=dict(in_final="final_", usep="sep_arcsec", tJ="mjd_J", tH="mjd_H", tK="mjd_K")).drop(columns=["final"], errors="ignore").rename(columns=dict(final_="final"))[
@@ -112,7 +125,9 @@ for s in ["census_tiles.py", "tile_pilot.py", "pilot_summary.py", "pilot_validat
           "census_profile.py", "census_completeness.py", "census_xmatch.py", "census_xmatch2.py", "build_census_skydex.py",
           "census_fetch_epochs.py", "census_periods2.py", "census_desi.py", "census_desi_spectra.py", "cstar_gaia_refs.py",
           "cstar_desi_find.py", "cstar_velocities.py", "cstar_reliability.py",
-          "uhs_match.py", "uhs_epochs.py", "uhs_colors.py", "uhs_phase.py", "census_periods3.py"]:
+          "uhs_match.py", "uhs_epochs.py", "uhs_colors.py", "uhs_phase.py", "census_periods3.py",
+          "wsa_open.py", "open_list.py", "open_fetch.py", "open_2mass.py", "open_targets.py", "open_measure.py",
+          "census_periods4.py", "periods4_run.py", "periods4_report.py", "periods4_check.py", "periods4_check4.py"]:
     shutil.copy(ROOT / "scripts" / s, CODE / s)
 pd.read_csv(RES / "census_fields.csv").to_csv(CODE / "census_fields.csv", index=False, float_format="%.5f")
 S.to_csv(CODE / "census_tile_summary.csv", index=False, float_format="%.4g")
@@ -123,6 +138,9 @@ pd.read_csv(RES / "census_profile_corrected.csv").to_csv(CODE / "census_profile_
     "== completeness (census_completeness.py)\n" + (RES / "census_completeness.txt").read_text()
     + "\n== catalogue cross-matches (census_xmatch.py, census_xmatch2.py)\n" + (RES / "census_xmatch.txt").read_text())
 for t in ("census_periods2.txt", "census_periods3.txt", "uhs_phase.txt"): shutil.copy(RES / t, CODE / t)
+ck = (ROOT / "periods4/checks.txt").read_text().splitlines()
+(CODE / "census_periods4.txt").write_text((ROOT / "periods4/result.txt").read_text() + "\n== checks made after the result was known; not among the pre-set marks\n" + "\n".join(("(superseded: its groups were defined using Pan-STARRS; see CLEAN) " if l.startswith("HELD-OUT PS1") else "") + l for l in ck) + "\n")
+shutil.copy(ROOT / "periods4/PREREG.md", CODE / "periods4_marks.txt")
 lk = pd.read_csv(RES / "census_lookups.csv"); lk.to_csv(CODE / "lookups_2026-12-21.csv", index=False)
 
 # viewer: tangent-plane map of the final sample, lead object, the three SPHEREx-library objects
@@ -157,9 +175,9 @@ ax[1].errorbar(P1.R_mid * 1.03, P1.dens, yerr=P1.err, fmt="s", color="#dc2626", 
 ax[1].set_xscale("log"); ax[1].set_yscale("log"); ax[1].set_xlabel("projected radius (kpc)")
 ax[1].set_ylabel(r"candidates per deg$^2$"); ax[1].legend(fontsize=7); ax[1].grid(alpha=0.3, which="both")
 ax[1].set_title("radial profile (control background 0.04/deg²)", fontsize=10)
-r2 = h[~(h.period3_ratio >= 9)]
-ax[2].scatter(np.log10(r2.period3_d), r2.w1, s=3, c="#cbd5e1", lw=0, label=f"best guess, alias possible ({len(r2)})")
-ax[2].scatter(np.log10(g3.period3_d), g3.w1, s=5, c="#334155", alpha=0.7, lw=0, label=f"well-constrained period ({len(g3)})")
+r2 = h[~(h.period4_ratio >= 9)]
+ax[2].scatter(np.log10(r2.period4_d), r2.w1, s=3, c="#cbd5e1", lw=0, label=f"best guess, alias possible ({len(r2)})")
+ax[2].scatter(np.log10(g4.period4_d), g4.w1, s=5, c="#334155", alpha=0.7, lw=0, label=f"well-constrained period ({len(g4)})")
 xx = np.linspace(2.0, 3.1, 20); ax[2].plot(xx, -3.51 * (xx - 2.38) - 7.15 + 24.45 - 0.5, "--", color="#dc2626",
                                          label="O-rich Mira K-band PL at M31 (W1 = K − 0.5)")
 ax[2].invert_yaxis(); ax[2].set_xlabel("log period (d; WISE 2010–2024 + Pan-STARRS + UKIRT)"); ax[2].set_ylabel("median W1 (Vega)")

@@ -1,0 +1,16 @@
+# Periods v4 (adds the 2005-2013 UKIRT open-time epochs): fixed 2026-12-25 before any period fit used them
+(Seen so far: the same magnitudes were used for the same-night distance tests, at the published periods P3. No phase, period or period-preference test has been made with them.)
+
+DATA. As v3 (unTimely + NEOWISE W1/W2, Pan-STARRS, UHS J/H/K) plus samenight/measurements.csv, err < 0.15, no neighbour < 1.5", averaged per band within dates < 14 d apart.
+MODEL. At each trial period the WISE sinusoid (with its covariance) predicts every J/H/K point. Residuals: star's own colour offset X-W1 (Gaussian over stars, 3x3), a per-date scatter (3x3), a phase random walk
+growing with time outside the WISE span, and measurement error; multivariate Student-t (nu=5). One common phase lag and three amplitude ratios. All parameters by maximum likelihood on training stars only
+(secure WISE+PS1 stars, security >= 15, 200-700 d, as in v3). Nothing is tuned by hand on test results.
+FIRM = delta >= 9 between best period and best alias (> 5% away), as before. ROBUST = firm, and the best period stays within 5% when any one J/H/K date, or all of Pan-STARRS, is left out.
+
+PASS MARKS
+ A. HOLD-OUT (as v3: secure stars, two halves, truth WISE+PS1, test uses WISE+JHK only): right-if-firm >= 0.97 AND firm fraction above v3's 0.46.
+ B. INJECTION at the real dates and errors, scatter and phase drift as fitted: right-if-firm >= 0.95 for 250-700 d and >= 0.90 for 90-250 d. Stress version with 4x the phase drift is reported, not a mark.
+ C. PROSPECTIVE. For the 860 published firm periods: does the new data alone (likelihood with minus without it) prefer the published period over its published alias? Where decisive (|delta| > 6): >= 95% for the published one.
+    Control: the same with each star's new magnitudes given to random other dates; must be clearly worse.
+ D. STABILITY. <= 2% of published firm periods become a DIFFERENT firm period.
+USE. A, C, D all needed to adopt v4. If only the 90-250 d part of B fails, short periods are labelled probable, never firm. If A, C or D fails, v3 stays.

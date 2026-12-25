@@ -1,0 +1,88 @@
+A HOLD-OUT 281 stars: right | firm | right if firm (wrong firm)
+  WISE alone     0.683 | 0.160 | 0.911 (4 of 45)
+  +UHS           0.900 | 0.530 | 0.993 (1 of 149)
+  +UHS+2005-13   0.957 | 0.751 | 0.995 (1 of 211)
+B INJECTION 1200 stars: firm | right if firm
+  as fitted       P 90-250 n=400:  WISE+PS1 0.67 | 1.000 (n 269)  +UHS 0.83 | 1.000 (n 331)  +all 0.92 | 1.000 (n 369)
+  as fitted       P 250-700 n=800:  WISE+PS1 0.55 | 0.995 (n 442)  +UHS 0.77 | 1.000 (n 617)  +all 0.91 | 1.000 (n 724)
+  stress 4x drift P 90-250 n=400:  WISE+PS1 0.53 | 0.986 (n 213)  +UHS 0.66 | 0.992 (n 265)  +all 0.76 | 0.997 (n 305)
+  stress 4x drift P 250-700 n=800:  WISE+PS1 0.38 | 0.843 (n 306)  +UHS 0.57 | 0.858 (n 458)  +all 0.71 | 0.882 (n 567)
+  measured firm P in 90-250: 369, right 1.000; measured 250-700: right 1.000
+C PROSPECTIVE 741 published firm periods with new data: prefer published 0.888; decisive (|d|>6) 440, of those prefer published 0.955
+  control (random dates): prefer published 0.514; decisive 310, prefer published 0.461; median d 6.9 vs 0.3
+D STABILITY: published firm 860; still firm same P 819; firm at a DIFFERENT P 0 (0.000%); no longer firm 41 (same P 36)
+RESULT: published 1580; firm v3 860 -> v4 1169 (new model without the new data: 916); newly firm 350; robust 1132; by new-data dates 0/1/2+: 121/204 107/152 941/1224
+  firm P histogram [90, 145, 250, 340, 390, 550, 700, 1001]: v3 [ 18  16  73  24 667  62   0] v4 [  6  13  75  48 945  81   1] newly firm [  2   2   9  22 295  19   1] robust [  4  13  66  43 925  80   1]; median v4 442
+
+== checks made after the result was known; not among the pre-set marks
+DRIFT secure      n=253: -2lnL vs drift x[0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0]: [35.0, 7.0, 0.0, 4.0, 28.0, 80.0, 160.0, 269.0] best x0.5 (bootstrap 16-84% x0.5-1.0); per-date variance x[.5,1,1.5,2,3]: [54.0, 0.0, 42.0, 111.0, 267.0]
+DRIFT firm in v3  n=456: -2lnL vs drift x[0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0]: [18.0, 0.0, 2.0, 25.0, 84.0, 192.0, 354.0, 568.0] best x0.25 (bootstrap 16-84% x0.25-0.5); per-date variance x[.5,1,1.5,2,3]: [62.0, 0.0, 106.0, 255.0, 572.0]
+DRIFT newly firm  n=340: -2lnL vs drift x[0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0]: [14.0, 0.0, 0.0, 13.0, 53.0, 130.0, 248.0, 406.0] best x0.5 (bootstrap 16-84% x0.25-0.5); per-date variance x[.5,1,1.5,2,3]: [17.0, 0.0, 99.0, 224.0, 477.0]
+P-L Kmean secure      n=248: at P4 median +0.01 scatter 0.26, |res|>1 0.008; if the alias were right: median -0.73, |res|>1 0.278
+P-L Kmean firm in v3  n=454: at P4 median +0.12 scatter 0.22, |res|>1 0.007; if the alias were right: median -0.69, |res|>1 0.196
+P-L Kmean newly firm  n=333: at P4 median +0.16 scatter 0.30, |res|>1 0.030; if the alias were right: median -0.64, |res|>1 0.192
+P-L W1mean secure      n=249: at P4 median +0.05 scatter 0.24, |res|>1 0.000; if the alias were right: median -1.15, |res|>1 0.590
+P-L W1mean firm in v3  n=455: at P4 median +0.12 scatter 0.23, |res|>1 0.000; if the alias were right: median -1.18, |res|>1 0.624
+P-L W1mean newly firm  n=336: at P4 median +0.04 scatter 0.38, |res|>1 0.000; if the alias were right: median -1.19, |res|>1 0.643
+OUTSIDE VarWISE (same WISE data) v3: 41 firm, within 10%: 22, ratios off: [0.23, 0.23, 0.25, 0.4, 0.44, 0.49, 0.5, 0.5, 0.5, 0.5, 0.51, 0.52]
+OUTSIDE VarWISE (same WISE data) v4: 43 firm, within 10%: 23, ratios off: [0.23, 0.25, 0.44, 0.49, 0.5, 0.5, 0.5, 0.5, 0.51, 0.52, 1.14, 1.16]
+OUTSIDE Lorenz (NGC 147/185, independent) v3: 2 firm, within 10%: 2, ratios off: []
+OUTSIDE Lorenz (NGC 147/185, independent) v4: 4 firm, within 10%: 4, ratios off: []
+OUTSIDE Gaia LPV v3: 0 firm, within 10%: 0, ratios off: []
+OUTSIDE Gaia LPV v4: 0 firm, within 10%: 0, ratios off: []
+OUTSIDE VSX v3: 1 firm, within 10%: 1, ratios off: []
+OUTSIDE VSX v4: 1 firm, within 10%: 1, ratios off: []
+DEMOTED 41: with new data 33; sec4 median 6.0; due to model alone (sec4old<9) 17; different P: 276->540 (2.2); 130->454 (5.8); 285->506 (3.7); 137->548 (8.1); 111->284 (0.7)
+W1mean secure     n=294 own slope -2.30 (relation -2.30; shuffled 0+-0.24); scatter 0.245 vs shuffled 0.389+-0.021; spread of log P 0.084
+W1mean firm in v3 n=517 own slope -2.63 (relation -2.30; shuffled 0+-0.23); scatter 0.225 vs shuffled 0.328+-0.013; spread of log P 0.061
+W1mean newly firm n=345 own slope -3.25 (relation -2.30; shuffled 0+-0.36); scatter 0.371 vs shuffled 0.414+-0.017; spread of log P 0.056
+W1mean not firm   n=332 own slope -0.80 (relation -2.30; shuffled 0+-0.32); scatter 0.427 vs shuffled 0.474+-0.022; spread of log P 0.089
+Kmean secure     n=291 own slope -1.53 (relation -1.53; shuffled 0+-0.25); scatter 0.267 vs shuffled 0.353+-0.016; spread of log P 0.083
+Kmean firm in v3 n=514 own slope -2.21 (relation -1.53; shuffled 0+-0.24); scatter 0.229 vs shuffled 0.272+-0.010; spread of log P 0.059
+Kmean newly firm n=342 own slope -1.81 (relation -1.53; shuffled 0+-0.40); scatter 0.314 vs shuffled 0.332+-0.013; spread of log P 0.056
+Kmean not firm   n=324 own slope -1.05 (relation -1.53; shuffled 0+-0.37); scatter 0.441 vs shuffled 0.473+-0.019; spread of log P 0.089
+robust secure: 286 of 299; median sec4 38.5
+robust firm in v3: 510 of 521; median sec4 21.8
+robust newly firm: 337 of 350; median sec4 14.8
+robust not firm: 0 of 411; median sec4 4.3
+published firm periods: |P4/P3-1| median 0.0013, 95% 0.0050
+J0059+41 cid 1525: v3 518 (12.2, alias 282) -> v4 518 (11.2, alias 282); without new data 518 (11.2); new dates 0; robust True, weakest leave-one-out 7.3
+J0041+37 cid 1660: v3 529 (20.4, alias 278) -> v4 529 (23.4, alias 278); without new data 529 (23.4); new dates 0; robust True, weakest leave-one-out 16.5
+J0055+35 cid 1807: v3 510 (11.3, alias 134) -> v4 510 (16.3, alias 134); without new data 510 (16.3); new dates 0; robust True, weakest leave-one-out 2.9
+NGC 147: 25 stars, firm v3 9 -> v4 9
+NGC 185: 14 stars, firm v3 4 -> v4 6
+south of M31's centre firm v3 278 -> v4 370 of 511
+(superseded: its groups were defined using Pan-STARRS; see CLEAN) HELD-OUT PS1 firm in v3: 564 stars firm without PS1; PS1 prefers the period over its alias 0.894; decisive (>4) 367: 0.989; shuffled dates 0.374, decisive 63: 0.460
+(superseded: its groups were defined using Pan-STARRS; see CLEAN) HELD-OUT PS1 newly firm: 194 stars firm without PS1; PS1 prefers the period over its alias 0.655; decisive (>4) 36: 0.750; shuffled dates 0.479, decisive 12: 0.500
+firm in v3: W1 amplitude 0.37, WISE points 38, neighbours 2, mean W1 15.93 sd 0.32, unWISE w1 residual same relation; P-L residual quantiles 5/25/50/75/95 [-0.47 -0.11  0.11  0.24  0.41]
+    sec4 (9.133000000000001, 21.348]: n=270 scatter 0.29 median +0.13
+    sec4 (21.348, 31.463]: n=270 scatter 0.19 median +0.13
+    sec4 (31.463, 143.548]: n=270 scatter 0.22 median +0.07
+    P (200, 340]: n=72 scatter 0.27 median +0.06
+    P (340, 390]: n=26 scatter 0.21 median +0.19
+    P (390, 450]: n=360 scatter 0.21 median +0.16
+    P (450, 550]: n=290 scatter 0.26 median +0.06
+    P (550, 700]: n=62 scatter 0.30 median -0.01
+newly firm: W1 amplitude 0.34, WISE points 36, neighbours 3, mean W1 15.87 sd 0.36, unWISE w1 residual same relation; P-L residual quantiles 5/25/50/75/95 [-0.51 -0.25  0.05  0.26  0.44]
+    sec4 (9.006, 12.518]: n=115 scatter 0.40 median -0.10
+    sec4 (12.518, 17.807]: n=115 scatter 0.35 median +0.10
+    sec4 (17.807, 38.636]: n=115 scatter 0.28 median +0.10
+    P (200, 340]: n=9 scatter 0.32 median -0.03
+    P (340, 390]: n=22 scatter 0.27 median +0.19
+    P (390, 450]: n=155 scatter 0.30 median +0.13
+    P (450, 550]: n=140 scatter 0.37 median +0.00
+    P (550, 700]: n=19 scatter 0.25 median -0.29
+CLEAN HELD-OUT PS1 (groups and periods without PS1), 1153 stars
+  firm already without new data      n= 468 prefers period 0.791; decisive 239: for 222, against 17 (0.929) | implied wrong 0.052 (0.040-0.072) | shuffled decisive 46: 0.61
+    ... still firm                   n= 451 prefers period 0.803; decisive 234: for 218, against 16 (0.932) | implied wrong 0.048 (0.037-0.067) | shuffled decisive 44: 0.61
+  made firm by the new data          n= 333 prefers period 0.817; decisive 185: for 173, against 12 (0.935) | implied wrong 0.031 (0.021-0.052) | shuffled decisive 42: 0.45
+  not firm                           n= 369 prefers period 0.659; decisive 173: for 131, against 42 (0.757) | implied wrong 0.226 (0.198-0.260) | shuffled decisive 42: 0.60
+  all firm, margin 9-12              n= 168 prefers period 0.762; decisive 103: for 93, against 10 (0.903) | implied wrong 0.064 (0.045-0.100) | shuffled decisive 24: 0.33
+  all firm, margin 12-16             n= 165 prefers period 0.818; decisive  80: for 72, against 8 (0.900) | implied wrong 0.077 (0.057-0.116) | shuffled decisive 14: 0.57
+  all firm, margin 16-25             n= 277 prefers period 0.819; decisive 140: for 136, against 4 (0.971) | implied wrong 0.000 (0.002-0.020) | shuffled decisive 28: 0.54
+  all firm, margin 25-999            n= 174 prefers period 0.828; decisive  96: for 90, against 6 (0.938) | implied wrong 0.043 (0.029-0.076) | shuffled decisive 20: 0.75
+  made firm by new, margin 9-12      n= 110 prefers period 0.791; decisive  67: for 61, against 6 (0.910) | implied wrong 0.045 (0.027-0.091) | shuffled decisive 16: 0.38
+  made firm by new, margin 12-16     n=  95 prefers period 0.832; decisive  48: for 44, against 4 (0.917) | implied wrong 0.063 (0.042-0.116) | shuffled decisive 10: 0.60
+  made firm by new, margin 16-999    n= 128 prefers period 0.828; decisive  70: for 68, against 2 (0.971) | implied wrong 0.000 (0.003-0.031) | shuffled decisive 16: 0.44
+  made firm, old best period same    n= 311 prefers period 0.810; decisive 173: for 161, against 12 (0.931) | implied wrong 0.035 (0.024-0.058) | shuffled decisive 39: 0.41
+  made firm, old best period differs n=  22 prefers period 0.909; decisive  12: for 12, against 0 (1.000) | implied wrong 0.000 (0.010-0.103) | shuffled decisive 3: 1.00
