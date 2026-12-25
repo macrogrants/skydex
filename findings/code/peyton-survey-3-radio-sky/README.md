@@ -9,7 +9,7 @@ Columns of `catalog.csv`:
 | Column | Meaning |
 |---|---|
 | `number`, `kind`, `object`, `constellation` | Name of the find, what kind of light it is, and the object it belongs to |
-| `ra_deg`, `dec_deg` | Position in degrees, J2000. For Peyton-R30 to R37 it is that of the likely home galaxy |
+| `ra_deg`, `dec_deg` | Position in degrees, J2000. For Peyton-R30 to R37 it is that of the likely home galaxy, and for Peyton-R35, which has none, that of the middle of the glow |
 | `magnitude`, `magnitude_band` | Not used in this round |
 | `when`, `what`, `seen_by` | The data, what was seen, and the surveys that show it |
 | `listed_before`, `first_report`, `first_report_link` | What others had reported, who was first, and where |
