@@ -3,7 +3,7 @@ id: marion-survey-small-planets
 name: Marion-3 b (EPIC 212609826)
 batch_count: 223
 short_description: 223 possible planets, most of them small, around cool and faint stars. One gets 77% of the light that Earth gets
-claim: 223 transiting planet candidates around 202 mostly cool stars in K2, TESS and Kepler data, 116 of them with radii of 1.6 Earth radii or less. Our own grades are 52 strong, 79 fair and 92 thin. By our estimate about one in ten is noise.
+claim: 223 transiting planet candidates around 202 mostly cool stars in K2, TESS and Kepler data, 115 of them with radii of 1.6 Earth radii or less. Our own grades are 52 strong, 79 fair and 92 thin. By our estimate about one in ten is noise.
 claim_type: new discovery
 status: candidate
 kind: exoplanet-transit-candidates
@@ -311,7 +311,7 @@ reproduce:
 ---
 
 ## Plain-language summary
-We went through the light of cool, mostly faint stars and found 223 regular dips that look like planets passing in front. 116 of them would be small enough to be solid rock, and Marion-3 b gets about three quarters of the light that Earth gets.
+We went through the light of cool, mostly faint stars and found 223 regular dips that look like planets passing in front. 115 of them would be small enough to be solid rock, and Marion-3 b gets about three quarters of the light that Earth gets.
 
 ## Introduction
 Small planets are easiest to see in front of small stars, and many faint stars in the K2 and TESS data had not been searched closely. The survey looks for small planets there, best of all with mild light.
@@ -320,11 +320,12 @@ Small planets are easiest to see in front of small stars, and many faint stars i
 A box search went through TESS light curves and full-frame images, published K2 light curves (EVEREST and K2SFF) and Kepler light curves. Every signal was measured again in raw pixels or in another team's light curve, and shuffled light and light turned upside down showed what noise can do. TRICERATOPS gave the odds of an eclipsing pair of stars. A second checker with its own code went through the list, which also held false signals it did not know about.
 
 ## Results
-223 unreported candidates around 202 stars remain. 52 have strong evidence, 79 fair and 92 thin. Marion-3 b is a 1.64 Earth-radius candidate that circles an M dwarf 68 parsecs away in 17.95 days, inside the habitable zone. With ten others it makes 11 planets with mild light: six inside the habitable zone and five at its warm edge. The eight newest come from stars that K2 watched more than once, and six of those have years of 43 to 76 days or more. The best of them is Marion-4 c ([own page](https://skydex.org/pr/3626)), with 1.41 Earth radii, a year of 75.67 days and 23 to 29% of the light that Earth gets. The full table is in [candidates.csv](findings/code/marion-survey-small-planets/candidates.csv).
+223 unreported candidates around 202 stars remain. 52 have strong evidence, 79 fair and 92 thin. Marion-3 b is a 1.64 Earth-radius candidate that circles an M dwarf 68 parsecs away in 17.95 days, inside the habitable zone. With ten others it makes 11 planets with mild light: six inside the habitable zone and five at its warm edge. The eight newest come from stars that K2 watched more than once, and six of those have years of 43 to 76 days or more. The best of them is Marion-4 c ([own page](https://skydex.org/marion-4-habitable-zone-planets)), with 1.41 Earth radii, a year of 75.67 days and 23 to 29% of the light that Earth gets. The full table is in [candidates.csv](findings/code/marion-survey-small-planets/candidates.csv).
 
 ## Discussion
-These are candidates. No mass has been measured and no astronomer has reviewed them. About one in ten is probably noise, mostly among the thin ones, and the 13 marked `weak_in_own_pixels` are the first to doubt. In the published light curves of other teams the K2 dips come out 9 to 18% shallower than in our tables, so those planets may be 5 to 10% smaller than listed. New transits from the ground would settle many of them: Marion-3 b should cross its star on January 15, February 2, February 20 and March 10, 2027. The methods and tests are in the papers [I](https://www.alphaxiv.org/abs/2612.marion-survey-rocky-planet-candidates), [II](https://www.alphaxiv.org/abs/2612.marion-survey-ii-orange-and-sun-like-stars-k2), [III](https://www.alphaxiv.org/abs/2612.marion-survey-iii-faint-planets-long-years-k2) and [IV](https://www.alphaxiv.org/abs/2612.marion-survey-iv-planets-long-years-k2-revisited), and the light curves are on [GitHub](https://github.com/ogienet/marion-survey).
+These are candidates. No mass has been measured and no professional astronomer has reviewed them. About one in ten is probably noise, mostly among the thin ones, and the 13 marked `weak_in_own_pixels` are the first to doubt. In the published EVEREST light curves the K2 dips come out 10 to 15% shallower than in our tables, so those planets may be 5 to 8% smaller than listed. Around ten TESS stars (Marion-9, 12, 33, 34, 35, 42, 51, G9, G13 and G20) the light of neighbor stars makes the sizes less certain than the errors say. New transits from the ground would settle many of them: Marion-3 b should cross its star on January 15, February 2, February 20 and March 10, 2027. The methods and tests are in the papers [I](https://www.alphaxiv.org/abs/2612.marion-survey-rocky-planet-candidates), [II](https://www.alphaxiv.org/abs/2612.marion-survey-ii-orange-and-sun-like-stars-k2), [III](https://www.alphaxiv.org/abs/2612.marion-survey-iii-faint-planets-long-years-k2) and [IV](https://www.alphaxiv.org/abs/2612.marion-survey-iv-planets-long-years-k2-revisited), and the light curves are on [GitHub](https://github.com/ogienet/marion-survey).
 
 ## Corrections
 - 2026-12-24: first posted.
 - 2026-12-24, later: eight candidates added from the fourth paper (Marion-4 c, 83 c, 133 b, G15 c, G74 b, G75 b, G76 c and G77 b). The count went from 215 to 223. The rows of the first 215 did not change. The plot now shows percent.
+- 2026-12-24, last: a second analysis makes the two candidates of Marion-1 larger, 1.56 and 1.75 Earth radii instead of 1.33 and 1.56, so 115 instead of 116 of the batch measure 1.6 or less. A third dip of Marion-G67 b, on March 12, 2014, makes its period 18.670 days instead of 18.653. New versions of all four papers have these corrections. No candidate was added or removed.
