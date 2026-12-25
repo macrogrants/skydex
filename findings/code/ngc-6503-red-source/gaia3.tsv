@@ -1,0 +1,106 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-25T22:55:07 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-25T22:55:07	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=I%2F355%2Fgaiadr3&-c=267.3330641+70.15238187&-c.rs=15&-out.max=100&-out.add=_r%2C_RAJ2000%2C_DEJ2000	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=267.333064+70.152382,rs=15.	
+#Constraint -out.add=_r,_RAJ2000,_DEJ2000
+
+#RESOURCE=yCat_1355
+#Name: I/355
+#Title: Gaia DR3 Part 1. Main source (Gaia Collaboration, 2022)
+#INFO	ivoid=ivo://cds.vizier/i/355	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/i/355	    IVOID of underlying data collection
+#INFO	creator=Gaia collaboration	    First author or institution
+#INFO	cites=bibcode:2022yCat.1355....0G	    Bibcode of the dataset
+#INFO	journal=yCat	    Journal name
+#INFO	original_date=2022	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/I/355	    Dataset landing page
+#INFO	citation=doi:10.26093/cds/vizier.1355	    Dataset identifier that can be used for citation
+#INFO	publication_date=2024-12-12	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	H_2016.000:	ICRS
+#Table	I_355_gaiadr3:
+#Name: I/355/gaiadr3
+#Title: Gaia DR3 source catalog (1811709771 sources)
+#Column	_r	(F6.3)	Distance from center (267.33306410000+70.15238187000)[ICRS], at Epoch=J2016.0	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F17.13)	Right ascension (FK5, Equinox=J2000.0) at Epoch=J2000, proper motions taken into account 	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F17.13)	Declination (FK5, Equinox=J2000.0) at Epoch=J2000, proper motions taken into account 	[ucd=pos.eq.dec]
+#Column	RA_ICRS	(F15.11)	Right ascension (ICRS) at Ep=2016.0 (ra)	[ucd=pos.eq.ra;meta.main]
+#Column	DE_ICRS	(F15.11)	Declination (ICRS) at Ep=2016.0 (dec)	[ucd=pos.eq.dec;meta.main]
+#Column	Source	(I19)	Unique source identifier (unique within a particular Data Release) (source_id)	[ucd=meta.id;meta.main]
+#Column	e_RA_ICRS	(F7.4)	Standard error of right ascension (ra_error)	[ucd=stat.error;pos.eq.ra]
+#Column	e_DE_ICRS	(F7.4)	Standard error of declination (dec_error)	[ucd=stat.error;pos.eq.dec]
+#Column	Plx	(F9.4)	? Parallax (parallax)	[ucd=pos.parallax.trig]
+#Column	e_Plx	(F7.4)	? Standard error of parallax (parallax_error)	[ucd=stat.error;pos.parallax.trig]
+#Column	PM	(F9.3)	? Total proper motion (pm)	[ucd=pos.pm;pos.eq]
+#Column	pmRA	(F9.3)	? Proper motion in right ascension direction, pmRA*cosDE (pmra)	[ucd=pos.pm;pos.eq.ra]
+#Column	e_pmRA	(F6.3)	? Standard error of proper motion in right ascension direction (pmra_error)	[ucd=stat.error;pos.pm;pos.eq.ra]
+#Column	pmDE	(F9.3)	? Proper motion in declination direction (pmdec)	[ucd=pos.pm;pos.eq.dec]
+#Column	e_pmDE	(F6.3)	? Standard error of proper motion in declination direction (pmdec_error)	[ucd=stat.error;pos.pm;pos.eq.dec]
+#Column	RUWE	(F7.3)	? Renormalised unit weight error (ruwe)	[ucd=stat.error]
+#Column	FG	(F16.5)	? G-band mean flux (phot_g_mean_flux)	[ucd=phot.flux;em.opt]
+#Column	e_FG	(E11.4)	? Error on G-band mean flux (phot_g_mean_flux_error)	[ucd=stat.error;phot.flux;em.opt]
+#Column	Gmag	(F9.6)	? G-band mean magnitude (phot_g_mean_mag)	[ucd=phot.mag;em.opt]
+#Column	FBP	(E11.4)	? Integrated BP mean flux (phot_bp_mean_flux)	[ucd=phot.flux;em.opt.B]
+#Column	e_FBP	(E11.4)	? Error on the integrated BP mean flux (phot_bp_mean_flux_error)	[ucd=stat.error;phot.flux;em.opt.B]
+#Column	BPmag	(F9.6)	? Integrated BP mean magnitude (phot_bp_mean_mag)	[ucd=phot.mag;em.opt.B]
+#Column	FRP	(E11.4)	? Integrated RP mean flux (phot_rp_mean_flux)	[ucd=phot.flux;em.opt.R]
+#Column	e_FRP	(E11.4)	? Error on the integrated RP mean flux (phot_rp_mean_flux_error)	[ucd=stat.error;phot.flux;em.opt.R]
+#Column	RPmag	(F9.6)	? Integrated RP mean magnitude (phot_rp_mean_mag)	[ucd=phot.mag;em.opt.R]
+#Column	BP-RP	(F9.6)	? BP-RP colour (bp_rp)	[ucd=phot.color;em.opt.B;em.opt.R]
+#Column	RV	(F7.2)	? Radial velocity (radial_velocity)	[ucd=spect.dopplerVeloc.opt;em.opt.I]
+#Column	e_RV	(F5.2)	? Radial velocity error (radial_velocity_error)	[ucd=stat.error;spect.dopplerVeloc.opt;em.opt.I]
+#Column	Vbroad	(F8.4)	? Spectral line broadening parameter (vbroad)	[ucd=spect.dopplerVeloc.opt;em.opt.I]
+#Column	GRVSmag	(F9.6)	? Integrated Grvs magnitude (grvs_mag)	[ucd=phot.mag;em.opt]
+#Column	QSO	(I1)	[0/1] Flag indicating the availability of additional information in the QSO candidates table (in_qso_candidates)	[ucd=meta.code.status]
+#Column	Gal	(I1)	[0/1] Flag indicating the availability of additional information in the galaxy candidates table (in_galaxy_candidates)	[ucd=meta.code.status]
+#Column	NSS	(I1)	[0/7] Flag indicating the availability of additional information in the various Non-Single Star tables (non_single_star)	[ucd=meta.code.status]
+#Column	XPcont	(I1)	[0/1] Flag indicating the availability of mean BP/RP spectrum in continuous representation for this source (has_xp_continuous)	[ucd=meta.code.status]
+#Column	XPsamp	(I1)	[0/1] Flag indicating the availability of mean BP/RP spectrum in sampled form for this source (has_xp_sampled)	[ucd=meta.code.status]
+#Column	RVS	(I1)	[0/1] Flag indicating the availability of mean RVS spectrum for this source (has_rvs)	[ucd=meta.code.status]
+#Column	EpochPh	(I1)	[0/1] Flag indicating the availability of epoch photometry for this source (has_epoch_photometry)	[ucd=meta.code.status]
+#Column	EpochRV	(I1)	[0/1] Flag indicating the availability of epoch radial velocity for this source (has_epoch_rv)	[ucd=meta.code.status]
+#Column	MCMCGSP	(I1)	[0/1] Flag indicating the availability of GSP-Phot MCMC samples for this source (has_mcmc_gspphot)	[ucd=meta.code.status]
+#Column	MCMCMSC	(I1)	[0/1] Flag indicating the availability of MSC MCMC samples for this source (has_mcmc_msc)	[ucd=meta.code.status]
+#Column	And	(I1)	[0/1] Flag indicating that the source is present in the Gaia Andromeda Photometric Survey (GAPS) (in_andromeda_survey)	[ucd=meta.code.status]
+#Column	Teff	(F7.1)	? Effective temperature from GSP-Phot Aeneas best library using BP/RP spectra (teff_gspphot)	[ucd=phys.temperature.effective]
+#Column	logg	(F7.4)	? Surface gravity from GSP-Phot Aeneas best library using BP/RP spectra (logg_gspphot)	[ucd=phys.gravity]
+#Column	[Fe/H]	(F7.4)	? Iron abundance from GSP-Phot Aeneas best library using BP/RP spectra (mh_gspphot)	[ucd=phys.abund.Z]
+#Column	Dist	(F10.4)	? Distance from GSP-Phot Aeneas best library using BP/RP spectra (distance_gspphot)	[ucd=pos.distance;pos.eq]
+#Column	A0	(F7.4)	? Monochromatic extinction A_0 at 547.7nm from GSP-Phot Aeneas best library using BP/RP spectra (azero_gspphot)	[ucd=phys.absorption;em.opt]
+#Column	HIP	(I6)	? HIP cross-id number, van Leeuwen, Cat. I/311 (hip_original_ext_source_id)	[ucd=meta.number;phys.atmol.number]
+#Column	PS1	(I18)	? PS1 cross-id name, Chambers et al., Cat. II/349 (ps1_original_ext_source_id)	[ucd=meta.id.cross]
+#Column	SDSS13	(I19)	? SDSS name, Albareti et al., 2017ApJS..233...25A (sdss13_ext_source_id)	[ucd=meta.id.cross]
+#Column	SKYM2	(I9)	? SkyMapperDR2 cross-id name, Onken et al., 2019PASA...36...33O (skym2_original_ext_source_id)	[ucd=meta.id.cross]
+#Column	TYC2	(a12)	Tycho-2 cross-id name, Hog et al., Cat. I/259 (tyc2_original_ext_source_id)	[ucd=meta.id.cross]
+#Column	URAT1	(a15)	URAT1 name, Zacharias et al., Cat. I/329 (urat1_original_ext_source_id)	[ucd=meta.id.cross]
+#Column	AllWISE	(a19)	ALLWISE cross-id name, Cutri et al., Cat. II/328 (allwise_original_ext_source_id)	[ucd=meta.id.cross]
+#Column	APASS9	(I8)	? APASS9 identification, Henden et al., Cat. II/336 (apass9_original_ext_source_id)	[ucd=meta.id.cross]
+#Column	GSC23	(a10)	GSC2.3 cross-id name, Lasker et al., Cat. I/305 (gsc23_original_ext_source_id)	[ucd=meta.id.cross]
+#Column	RAVE5	(a16)	RAVE DR5 cross-id name, Kunder et al., Cat. III/279 (rave5_original_ext_source_id)	[ucd=meta.id.cross]
+#Column	2MASS	(a17)	2MASS cross-id name, Cutri et al., Cat. II/246 (twomass_original_ext_source_id)	[ucd=meta.id.cross]
+#Column	RAVE6	(a21)	RAVE DR6 cross-id name, Steinmetz et al., Cat. III/283 (rave6_original_ext_source_id)	[ucd=meta.id.cross]
+#Column	RAJ2000	(F15.11)	Barycentric right ascension (ICRS) at Ep=2000.0 (added by CDS) (ra2000)	[ucd=pos.eq.ra]
+#Column	DEJ2000	(F15.11)	Barycentric declination (ICRS) at Ep=2000.0 (added by CDS) (dec2000)	[ucd=pos.eq.dec]
+_r	_RAJ2000	_DEJ2000	RA_ICRS	DE_ICRS	Source	e_RA_ICRS	e_DE_ICRS	Plx	e_Plx	PM	pmRA	e_pmRA	pmDE	e_pmDE	RUWE	FG	e_FG	Gmag	FBP	e_FBP	BPmag	FRP	e_FRP	RPmag	BP-RP	RV	e_RV	Vbroad	GRVSmag	QSO	Gal	NSS	XPcont	XPsamp	RVS	EpochPh	EpochRV	MCMCGSP	MCMCMSC	And	Teff	logg	[Fe/H]	Dist	A0	HIP	PS1	SDSS13	SKYM2	TYC2	URAT1	AllWISE	APASS9	GSC23	RAVE5	2MASS	RAVE6	RAJ2000	DEJ2000
+arcsec	deg	deg	deg	deg	 	mas	mas	mas	mas	mas/yr	mas/yr	mas/yr	mas/yr	mas/yr	 	e-/s	e-/s	mag	e-/s	e-/s	mag	e-/s	e-/s	mag	mag	km/s	km/s	km/s	mag	 	 	 	 	 	 	 	 	 	 	 	K	[cm/s2]	[-]	pc	mag	 	 	 	 	 	 	 	 	 	 	 	 	deg	deg
+------	-----------------	-----------------	---------------	---------------	-------------------	-------	-------	---------	-------	---------	---------	------	---------	------	-------	----------------	-----------	---------	-----------	-----------	---------	-----------	-----------	---------	---------	-------	-----	--------	---------	-	-	-	-	-	-	-	-	-	-	-	-------	-------	-------	----------	-------	------	------------------	-------------------	---------	------------	---------------	-------------------	--------	----------	----------------	-----------------	---------------------	---------------	---------------
+13.485	267.3360071321164	+70.1487717072635	267.33600713212	+70.14877170726	1638134409692169216	12.4942	 5.5865	         	       	         	         	      	         	      	       	        61.59138	 1.9311e+00	21.213568	 3.9409e+02	 1.0215e+02	18.849566	 8.5906e+02	 1.0532e+02	17.412834	 1.436731	       	     	        	         	0	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	                  	                   	         	            	               	                   	        	          	                	                 	                     	267.33600713212	 70.14877170726
+11.232	267.3365244958118	+70.1494915733622	267.33652449581	+70.14949157336	1638134409692169472	 2.2437	 1.7199	         	       	         	         	      	         	      	       	        96.40724	 2.0211e+00	20.727093	 6.3905e+02	 8.2814e+01	18.324697	 9.4698e+02	 1.1524e+02	17.307047	 1.017651	       	     	        	         	0	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	192182673360020353	                   	         	            	               	                   	        	          	                	                 	                     	267.33652449581	 70.14949157336
+11.441	267.3292443595165	+70.1494803557072	267.32924435952	+70.14948035571	1638134409692765184	 2.5409	 2.2858	         	       	         	         	      	         	      	       	        96.55026	 1.7279e+00	20.725483	 9.1155e+02	 8.9402e+01	17.939096	 1.0664e+03	 1.4204e+02	17.178118	 0.760979	       	     	        	         	0	1	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	192172673293829999	                   	         	            	               	                   	        	          	                	                 	                     	267.32924435952	 70.14948035571
+10.295	267.3360301460731	+70.1497052734233	267.33603014607	+70.14970527342	1638134409692956672	 2.4680	 2.9713	         	       	         	         	      	         	      	       	        72.12757	 2.0117e+00	21.042114	 1.4917e+03	 2.0395e+02	17.404354	 1.5437e+03	 3.0181e+01	16.776503	 0.627852	       	     	        	         	0	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	                  	                   	         	            	               	                   	        	          	                	17492044+7008593 	                     	267.33603014607	 70.14970527342
+11.474	267.3240382240423	+70.1515710563361	267.32398032538	+70.15157851223	1638134611556075136	 0.0987	 0.0933	   0.4578	 0.1005	    4.731	   -4.423	 0.119	    1.678	 0.118	  0.999	      1076.42910	 2.3804e+00	18.107403	 1.0918e+03	 4.6419e+01	17.743220	 1.6492e+03	 7.7041e+01	16.704683	 1.038536	       	     	        	         	0	1	0	0	0	0	0	0	0	1	0	       	       	       	          	       	      	192182673239892631	                   	         	            	               	                   	        	          	                	17491769+7009053 	                     	267.32403822404	 70.15157105634
+ 4.039	267.3357418011115	+70.1517244835091	267.33574180111	+70.15172448351	1638134611556075392	14.6288	 9.3034	         	       	         	         	      	         	      	       	        48.79862	 1.6307e+00	21.466349	 7.2968e+02	 1.2005e+02	18.180714	 9.0596e+02	 1.0752e+02	17.355118	 0.825596	       	     	        	         	0	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	                  	                   	         	            	               	                   	        	          	                	17492038+7009072 	                     	267.33574180111	 70.15172448351
+ 7.733	267.3272212631194	+70.1515580186483	267.32722126312	+70.15155801865	1638134615850600704	 2.0740	 2.0174	         	       	         	         	      	         	      	       	        77.25724	 1.8575e+00	20.967520	 7.7375e+02	 8.8916e+01	18.117035	 1.2111e+03	 1.4025e+02	17.039972	 1.077063	       	     	        	         	0	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	192182673271032405	                   	         	            	               	                   	        	          	                	                 	                     	267.32722126312	 70.15155801865
+ 9.075	267.3265526528819	+70.1511705926542	267.32655265288	+70.15117059265	1638134615850600832	 1.7566	 1.4543	         	       	         	         	      	         	      	       	        79.22558	 1.8235e+00	20.940203	 6.9050e+02	 2.4976e+01	18.240640	 1.2973e+03	 3.1865e+02	16.965288	 1.275352	       	     	        	         	0	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	                  	                   	         	            	               	                   	        	          	                	                 	                     	267.32655265288	 70.15117059265
+11.953	267.3233124503905	+70.1523187717489	267.32328606901	+70.15232004778	1638134615851358208	 0.4587	 0.4431	  -0.5119	 0.4667	    2.036	   -2.015	 0.553	    0.287	 0.553	  1.918	       306.30849	 1.6676e+00	19.471970	 3.4340e+02	 3.6211e+01	18.999037	 2.7535e+02	 6.2226e+01	18.648170	 0.350866	       	     	        	         	1	0	0	0	0	0	0	0	0	0	0	       	       	       	          	       	      	192182673231803601	                   	         	            	               	                   	        	          	                	                 	                     	267.32331245039	 70.15231877175
+

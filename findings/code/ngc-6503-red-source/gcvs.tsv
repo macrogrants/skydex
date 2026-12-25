@@ -1,0 +1,80 @@
+#
+#   VizieR Astronomical Server vizier.cfa.harvard.edu
+#    Date: 2026-12-25T22:55:05 [V7.6.1]
+#   In case of problem, please report to:	cds-question@unistra.fr
+#
+#
+#Coosys	J2000:	eq_FK5 J2000
+#INFO	service_protocol=ASU	  IVOID of the protocol through which the data was retrieved
+#INFO	request_date=2026-12-25T22:55:05	  Query execution date
+#INFO	request=https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=B%2Fgcvs&-c=267.3330641+70.15238187&-c.rs=15&-out.max=100&-out.add=_r%2C_RAJ2000%2C_DEJ2000	  Full request URL
+#INFO	contact=cds-question@unistra.fr	  Email or URL to contact publisher
+#INFO	server_software=VizieR/7.6.1	  Software version
+#INFO	publisher=CDS	  Data centre that produced the VOTable
+#INFO	-c=267.333064+70.152382,rs=15.	
+#Constraint -out.add=_r,_RAJ2000,_DEJ2000
+
+#RESOURCE=yCat_102025
+#Name: B/gcvs
+#Title: General Catalogue of Variable Stars (Samus+, 2007-2017)
+#INFO	ivoid=ivo://cds.vizier/b/gcvs	    IVOID of underlying data collection
+#INFO	data_ivoid=ivo://cds.vizier/b/gcvs	    IVOID of underlying data collection
+#INFO	creator=Samus N.N.	    First author or institution
+#INFO	cites=bibcode:2017ARep...61...80S	    Article or Data origin sources
+#INFO	journal=ARep	    Journal name
+#INFO	original_date=2017	    Year of the article publication
+#INFO	reference_url=https://cdsarc.cds.unistra.fr/viz-bin/cat/B/gcvs	    Dataset landing page
+#INFO	publication_date=2025-04-23	    Date of first publication in the data centre
+#INFO	rights_uri=https://cds.unistra.fr/vizier-org/licences_vizier.html	    Licence URI
+#Coosys	B1950:	eq_FK4 B1950
+#Table	B_gcvs_gcvs_cat:
+#Name: B/gcvs/gcvs_cat
+#Title: GCVS catalog (GCVS 5.1, version Oct, 2020)
+#Column	_r	(F5.2)	Distance from center (17 49 19.94+70 09 08.6)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	GCVS	(A10)	Variable star designation (2)	[ucd=meta.id;meta.main]
+#Column	n_GCVS	(A1)	[*] indicates a remark in "gcvs_rem.dat" file	[ucd=meta.note]
+#Column	RAJ2000	(A11)	? Hours RA, equinox J2000.0 (G1)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A11)	? Degrees Dec, equinox J2000.0 (G1)	[ucd=pos.eq.dec;meta.main]
+#Column	VarType	(a10)	Type of variability (see file "vartype.txt")	[ucd=meta.code;src.var]
+#Column	magMax	(F6.3)	? Magnitude at maximum brightness	[ucd=phot.mag]
+#Column	Period	(F16.10)	? Period of the variable star	[ucd=time.period]
+#Column	SpType	(a17)	Spectral type	[ucd=src.spType]
+#Column	Exists	(A12)	Cases of non-existence of the variable etc. (12)	[ucd=meta.note]
+#Column	VarName	(A11)	Variable star designation (17)	[ucd=meta.id]
+#Column	Simbad	(a6)	Simbad column added by the CDS	[ucd=meta.ref.url]
+#Table	B_gcvs_nsv_cat:
+#Name: B/gcvs/nsv_cat
+#Title: NSV and supplement
+#Column	_r	(F4.1)	Distance from center (17 49 19.9+70 09 09)[FK5/J2000]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F10.6)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F10.6)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	f_NSV	(A1)	[=|] '=' for named variables	[ucd=meta.code]
+#Column	NSV	(A5)	NSV number (above 15000 for the Supplement)	[ucd=meta.id;meta.main]
+#Column	u_NSV	(A1)	[-] Dubitancy flag if a star's variability seems doubtful or erroneous to the catalog compilers	[ucd=meta.code.error]
+#Column	n_NSV	(A1)	[*] Notes in published catalog or remark in file "nsv.rem.dat" (2)	[ucd=meta.note]
+#Column	RAJ2000	(A10)	? Hours RA, equinox J2000.0 (G1)	[ucd=pos.eq.ra;meta.main]
+#Column	DEJ2000	(A9)	? Degrees Dec, equinox J2000.0 (G1)	[ucd=pos.eq.dec;meta.main]
+#Column	VarType	(a6)	? Type of variability (3)	[ucd=meta.code;src.var]
+#Column	magMax	(F5.2)	? Magnitude at maximum brightness (4)	[ucd=phot.mag]
+#Column	SpType	(a15)	Spectral type (9)	[ucd=src.spType]
+#Column	VarName	(a12)	Designation in GCVS (G8)	[ucd=meta.id]
+#Table	B_gcvs_evs_cat:
+#Name: B/gcvs/evs_cat
+#Title: Extragalactic Variable Stars. Catalogue (Vol. V)
+#Column	_r	(F5.2)	Distance from center (17 49 51.09+70 09 54.0)[FK4/B1950]	[ucd=pos.angDistance]
+#Column	_RAJ2000	(F11.7)	Right ascension (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DEJ2000	(F11.7)	Declination (FK5, Equinox=J2000.0) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
+#Column	Name	(a12)	Variable star designation (3)	[ucd=meta.id;meta.main]
+#Column	n_Name	(A1)	[*] indicates a remark in file evs_rem.dat	[ucd=meta.note]
+#Column	RAB1950	(A11)	Right ascension, equinox B1950.0	[ucd=pos.eq.ra;meta.main]
+#Column	DEB1950	(A11)	Declination, equinox B1950.0	[ucd=pos.eq.dec;meta.main]
+#Column	VarType	(a8)	Type of variability (see file "vartype.txt")	[ucd=meta.code;src.var]
+#Column	magMax	(F5.2)	? Magnitude at maximum brightness	[ucd=phot.mag]
+#Column	P	(F13.8)	? Period (mean for U Gem-type)	[ucd=time.period]
+#Column	SpType	(a6)	Spectral type (4)	[ucd=src.spType]
+#Column	VarName	(a9)	Designation in GCVS (G8)	[ucd=meta.id]
+#Column	Mm	(A2)	[n: ] Non-member note (5)	[ucd=meta.code.member]
+#Column	_RA.icrs	(A11)	Right ascension (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.ra]
+#Column	_DE.icrs	(A11)	Declination (ICRS) (computed by VizieR, not part of the original data. The format may include more digits than the original data because of internal accuracy requirements in VizieR and across other CDS services)	[ucd=pos.eq.dec]
