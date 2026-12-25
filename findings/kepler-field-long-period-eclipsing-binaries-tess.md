@@ -8,7 +8,7 @@ claim_type: new discovery
 kind: "long-period eclipsing binaries"
 uat: ["Eclipsing binary stars", "Detached binary stars", "Ephemerides"]
 moving: false
-discoverer: "Sean Russell (@slopdealer)"
+discoverer: "Space Dealer (@slopdealer)"
 discovered_date: "2026-12-11"
 viewer: data-plot
 viewer_data:
@@ -54,8 +54,8 @@ reproduce:
   data_inputs: "ZTF light curves (IRSA), Gaia DR4 epoch photometry (ESA), TESS full-frame image cutouts (MAST TESScut)"
 credit:
   observed_by: "Zwicky Transient Facility; ESA Gaia; NASA TESS"
-  measured_by: "Sean Russell"
-  found_by: "Sean Russell; the systems were first listed in Space Dealer Study AS-049 (doi:10.5281/zenodo.25618859)"
+  measured_by: "Space Dealer"
+  found_by: "Space Dealer; the systems were first listed in Space Dealer Study AS-049 (doi:10.5281/zenodo.25618859)"
 data:
   survey: "ZTF; Gaia; TESS"
   release: "Public ZTF light curves; Gaia DR4; TESS full-frame images"
