@@ -123,4 +123,10 @@ The two sources could be unrelated. A fits the older Spitzer changes better than
 
 Repeat the same two Webb colors within a month to distinguish faster changes from a slow decline. Later images could show which source changes around the predicted low.
 
+We withheld 16 intervals of Spitzer data one at a time. A repeating wave predicted the blended light better than a single drop in 15 of them. It also beat [three models with thinning dust](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/comparisons.md) in 13 or 14 intervals. Webb resolves two changing sources, so neither star has a secure period.
+
 [Full investigation and figures](https://github.com/macrogrants/skydex/blob/main/findings/code/m74-1293-infrared-pair/report.md) · [Measurements and checks](https://github.com/macrogrants/skydex/tree/main/findings/code/m74-1293-infrared-pair) · [Companion · NGC 6946 and the 2001 image](https://skydex.org/ngc-6946-hsc-21042694-fade) · [Earlier search](https://skydex.org/hst-f814w-faders-infrared-219)
+
+## Corrections
+
+2026-12-25 · Compared predictions for 16 omitted intervals under a single decline, a recurring wave and three dust models.

@@ -1,8 +1,8 @@
 ---
 id: hst-f814w-faders-infrared-219
 name: Hubble red-light declines
-short_description: Some stars returned. Five apparent disappearances in M33 came from the way Hubble images were combined.
-claim: A search of repeated Hubble F814W images identified 219 time-ordered optical declines with infrared flags, including two optical returns among eight sites passing stricter timing cuts.
+short_description: Hubble caught the light returning at 35 of 110 places it could check after a large decline. Eight faded again.
+claim: Of 219 infrared-flagged optical declines, 110 had usable Hubble F814W visits at least 120 days after a first low. At 35 all three flux estimates recovered above half the bright reference. Eight declined again.
 claim_type: candidate catalog
 kind: variable-star-catalog
 uat:
@@ -15,23 +15,55 @@ discovered_date: '2026-12-24'
 status: candidate
 viewer: figure
 images:
-  figure: findings/assets/hst-f814w-faders-infrared-219/failure.webp
-  figure_caption: The same star is visible in three long exposures on the date it appears to vanish. Only the 15-second image contributed at its center.
+  figure: findings/assets/hst-f814w-faders-infrared-219/again.webp
+  figure_caption: The eight positions with another low after a return. Each row uses one brightness scale. These are different from the original eight sites selected on timing.
 batch_count: 219
 summary_rows:
-- label: Hubble positions
-  value: 11,169 after grouping
-- label: Optical declines
-  value: 3,063 with bright visit first
-- label: Infrared flags
-  value: 219 of 3,063
-- label: Repeat faint check
-  value: 215 of 219
-- label: Stricter timing
-  value: 8 of 219
+- label: Selected sites
+  value: '219'
+- label: Testable after first low
+  value: '110'
+- label: Above half again
+  value: 35 of 110
+- label: Above original level
+  value: 15 of 35
+- label: Another low
+  value: 8 with later coverage
 reproduce:
-  command: python3 findings/code/hst-f814w-faders-infrared-219/check.py
+  command: python3 findings/code/hst-f814w-faders-infrared-219/check.py && python3 findings/code/hst-f814w-faders-infrared-219/recovery.py && python3 findings/code/hst-f814w-faders-infrared-219/forecasts.py && python3 findings/code/hst-f814w-faders-infrared-219/comparisons.py
   files:
+  - path: findings/code/hst-f814w-faders-infrared-219/recovery.md
+    label: Return criteria, nine cases outside M31 and ZTF sources
+  - path: findings/code/hst-f814w-faders-infrared-219/forecasts.md
+    label: Model assumptions, baselines and the two time origins
+  - path: findings/code/hst-f814w-faders-infrared-219/comparisons.md
+    label: Three cases outside the 219 and what their light curves can tell us
+  - path: findings/code/hst-f814w-faders-infrared-219/recovery.py
+    label: Recount Hubble returns and optionally refit ZTF
+  - path: findings/code/hst-f814w-faders-infrared-219/recovery-census.csv
+    label: All 219 positions and first-low outcomes
+  - path: findings/code/hst-f814w-faders-infrared-219/recovery-visits.csv
+    label: Hubble timing and fluxes for 1,058 visits
+  - path: findings/code/hst-f814w-faders-infrared-219/recovery-tests.csv
+    label: Seasonal ZTF scores for targets and offset controls
+  - path: findings/code/hst-f814w-faders-infrared-219/recovery-periods.csv
+    label: Checks at candidate periods from earlier observations
+  - path: findings/code/hst-f814w-faders-infrared-219/recovery-dense.csv
+    label: Monthly ZTF measurements at 26 returns and controls
+  - path: findings/code/hst-f814w-faders-infrared-219/recovery-wide.csv
+    label: Monthly ZTF measurements at all 110 M31 sites and controls
+  - path: findings/code/hst-f814w-faders-infrared-219/recovery-images.csv
+    label: ZTF archive exposure identifiers and image selection
+  - path: findings/code/hst-f814w-faders-infrared-219/forecasts.py
+    label: Reproduce the forecast comparisons from site scores
+  - path: findings/code/hst-f814w-faders-infrared-219/forecasts.csv
+    label: Optical and infrared forecast errors for 219 positions
+  - path: findings/code/hst-f814w-faders-infrared-219/comparisons.py
+    label: Refit the NGC 6946, NGC 4395 and M74 comparisons with Python 3
+  - path: findings/code/hst-f814w-faders-infrared-219/colors4395.csv
+    label: NGC 4395 blackbody flux density ratios to F555W by temperature
+  - path: findings/code/hst-f814w-faders-infrared-219/tracks74.csv
+    label: M74 single-event templates by omitted interval
   - path: findings/code/hst-f814w-faders-infrared-219/report.md
     label: Full illustrated analysis, caveats and observing tests
   - path: findings/code/hst-f814w-faders-infrared-219/check.py
@@ -80,7 +112,7 @@ reproduce:
     label: NGC 300 · forecast directions for 221 sites in 2027
   - path: findings/code/hst-f814w-faders-infrared-219/observations.csv
     label: Archive exposure identifiers for the M74 and NGC 4258 position tests
-  data_inputs: See observations.csv for Webb and Hubble exposure IDs at two comparison sites. MAST HST ACS/WFC and WFC3/UVIS F814W. Search by survey-sites.csv sky position and reference dates, then inspect individual detector images. Spitzer IRAC 3.6 and 4.5 µm from IRSA. Case studies also use public optical and JWST imaging.
+  data_inputs: See observations.csv for Webb and Hubble exposure IDs at two comparison sites. MAST HST ACS/WFC and WFC3/UVIS F814W. Search by survey-sites.csv sky position and reference dates, then inspect individual detector images. Spitzer IRAC 3.6 and 4.5 µm from IRSA. Case studies also use public optical and JWST imaging. See recovery-visits.csv for 1,058 Hubble visits and recovery-images.csv for ZTF image keys.
 credit:
   observed_by: HST, Spitzer, JWST, DECam, ZTF and Pan-STARRS teams
   measured_by: Will DePue with OpenAI Codex, using public archival data
@@ -96,42 +128,47 @@ known_check:
   - SPIRITS long-period variables
   - SIMBAD for IC 10
   - Skydex
+  - POINT-AGAPE
+  - Goldman et al. (2022)
+  - Konchady et al. (2024)
   result: Includes previously reported variables and HSC 44261340. This is a selected list for follow-up. No claim that these are all new stars, members of their projected galaxies or permanent disappearances.
 reported_to: not yet
 ---
 
 ## Plain-language summary
 
-A star can look faint in two Hubble images taken fourteen years apart and still have brightened twice in between. We found just that in M83 by looking at what other telescopes saw during the gap.
+Of 219 places where the red light faded and the infrared light also changed, Hubble looked again late enough to test 110. At **35, the red light came back above half its old level**. Fifteen even exceeded the original brightness. Eight went faint again.
 
-**[What happened to the stars that faded?](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/returns.md)** Our illustrated review brings together all seven investigations. We found real declines and several returns. No case establishes that a star collapsed into a black hole.
+[In Andromeda](https://skydex.org/m31-hsc-31470216-pulsation), a star looked faint twice almost ten years apart. In between, Hubble saw its red light rise nearly tenfold. Older images even predicted which months it would look bright years later. A pulsating red giant is the leading explanation.
 
-In M33, five of the 27 most extreme apparent fades failed a simple test. We opened the individual exposures. The stars were still bright in the pictures used to make the combined image in which they looked faint.
+[What still looks strange?](https://github.com/macrogrants/skydex/blob/main/findings/code/m31-hsc-31470216-pulsation/report.md) The [Sculptor source](https://skydex.org/ngc-253-hsc-73317313-fade) lost an unusual amount of infrared light. A surviving star behind a patch of dust could explain it. We have no confirmed stellar collapse.
 
 ## Introduction
 
-[Craig Vander Galien’s NGC 3621 finding](https://skydex.org/ngc-3621-hsc-44261340-fade) prompted a wider search. How many apparent disappearances survive checks of individual exposures and observations between the Hubble visits?
+[Craig Vander Galien’s finding in NGC 3621](https://skydex.org/ngc-3621-hsc-44261340-fade) prompted a wider search. How often does a star that seems to disappear come back?
 
 ## Methods
 
-We measured about 10.13 million peaks in one time direction and 9.98 million in reverse. These overlap. We grouped the selected changes by location, checked the bright and faint exposures individually and looked for infrared changes in Spitzer data.
+We measured 10.13 million Hubble peaks in one time direction and 9.98 million in reverse. These overlap. Of 11,169 positions checked in detail, 3,063 showed a large decline with the bright visit first. Spitzer flagged 219 in the infrared. At 215 the faint state held up in individual optical exposures. Four were inconclusive.
+
+We went back through 1,058 visits. Starting at the first usable low after the bright reference, we required three brightness estimates to agree on a drop below half, then a return above half at least 120 days later.
 
 ## Results
 
-Of 11,169 positions checked in detail, 3,063 showed large optical changes with the bright visit first. Of those, 219 had infrared flags. At refined coordinates, 215 passed the repeated faint-exposure test. Eight of the 219 passed stricter timing requirements on the high and low states. Two of those eight brightened again in M31.
+Of the 215, **105 lacked an eligible later visit**. At 75 the light failed the return test on the dates checked. Of the 35 returns, 26 were in Andromeda. Six of those 26 showed cycles that predicted withheld observing seasons better than a constant and a yearly wave. Three of 312 nearby control positions also passed. Stricter treatment of annual sampling reduced the six to three.
 
-In a separate 1,297-position comparison, optically bright sources ranked 13.3 percentile points higher in their own infrared histories than optically faint ones. Spitzer measurements of HSC 69672763 in M83 predicted which seasons should be bright in withheld ground-based images. Both optical bands showed the predicted bright seasons in 2019 and 2021. The report also covers M74, NGC 6946, M33, M101, NGC 300, NGC 4258, IC 10 and rejected candidates.
+Only eight returns had another qualifying visit. All eight faded again. Our selection can favor that pattern. A separate original test picked eight well-ordered declines. Those are different positions.
 
-In a separate search, we used Webb to find other stars like HSC 50340583 in M74, where the red light returned and faded again. Of 80 infrared risers with usable Hubble histories, 16 had large red changes, compared with 45 of 1,763 quiet positions. Matching the stars by longer-wavelength color can remove this difference. In NGC 4258, a single pair selected before our local Hubble measurements gave the expected result. The Webb variable had the larger swings in the older images.
-
-[NGC 300 predictions for 2027](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/forecast.csv) cover 221 sites. A year-scale archival test correctly ranked some changes but did worse at guessing the direction than predicting a decline everywhere.
+[All 219 outcomes](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/recovery-census.csv) · [Dates, controls and nine returns outside Andromeda](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/recovery.md) · [Predictions from competing models](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/forecasts.md)
 
 ## Discussion
 
-Crowding can put a real infrared change at the wrong star. Uneven coverage, foreground objects and the deliberate selection of large changes prevent a stellar death rate estimate. A single optical return can resolve a case, while another faint image can simply catch the next minimum.
+Two images can catch different lows in a cycle. Nearby stars can supply the infrared light. Even combining exposures can make a bright star look faint, as happened in five extreme M33 cases. The 75 without observed returns could include ordinary variables. This search cannot measure the rate of stellar death.
 
-[Full analysis and figures](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/report.md) · [Tables and numerical checks](https://github.com/macrogrants/skydex/tree/main/findings/code/hst-f814w-faders-infrared-219) · [219 positions (CSV)](https://raw.githubusercontent.com/macrogrants/skydex/main/findings/code/hst-f814w-faders-infrared-219/survey-sites.csv)
+[Earlier illustrated review of seven investigations](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/returns.md) · [Original survey](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/report.md) · [NGC 300 predictions for 2027](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/forecast.csv)
 
-[NGC 3621 recovery test](https://skydex.org/ngc-3621-hsc-44261340-fade#followup-recovery-and-infrared-astrometry) · [NGC 253 infrared decline](https://skydex.org/ngc-253-hsc-73317313-fade) · [NGC 4395 nova candidate](https://skydex.org/ngc-4395-hsc-23257348-nova) · [M83 and SPIRITS 14akj](https://skydex.org/m83-spirits-14akj-optical)
+[NGC 3621 recovery test](https://skydex.org/ngc-3621-hsc-44261340-fade#followup-recovery-and-infrared-astrometry) · [NGC 4395 nova candidate](https://skydex.org/ngc-4395-hsc-23257348-nova) · [M83 and SPIRITS 14akj](https://skydex.org/m83-spirits-14akj-optical) · [NGC 6946](https://skydex.org/ngc-6946-hsc-21042694-fade) · [M74](https://skydex.org/m74-1293-infrared-pair) · [Comparing three light curves](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/comparisons.md)
 
-[NGC 6946 and the earlier low state](https://skydex.org/ngc-6946-hsc-21042694-fade) · [M74 and the blended infrared pair](https://skydex.org/m74-1293-infrared-pair)
+## Corrections
+
+2026-12-25 · Added the first-low census, held-out predictions, control tests and individual cases. The earlier counts used the originally selected faint dates or different timing rules.

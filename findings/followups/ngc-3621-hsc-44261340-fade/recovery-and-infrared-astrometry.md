@@ -19,8 +19,22 @@ evidence:
 - label: Siding Spring
   value: 1.91″ mismatch for a simple flash
 reproduce:
-  command: python3 findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/check.py
+  command: python3 findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/check.py && python3 findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/hidden.py
   files:
+  - path: findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/hidden.md
+    label: Can a luminous star stay hidden? Energy limits and alternatives
+  - path: findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/flux.csv
+    label: Photometric inputs in microjanskys and adopted comparison scales
+  - path: findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/heating.csv
+    label: Shared dust models with competing power histories
+  - path: findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/hidden.py
+    label: Check the energy tests and competing fits with Python 3
+  - path: findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/limits.csv
+    label: Initial enclosed-star luminosity limits by absorption slope
+  - path: findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/stress.csv
+    label: Luminosity bounds with alternative photometric allowances
+  - path: findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/thresholds.csv
+    label: H and Kₛ allowances required for the illustrative survivor
   - path: findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/report.md
     label: Full illustrated analysis, caveats and observing tests
   - path: findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/check.py
@@ -76,4 +90,10 @@ Compared with 2004, Gemini also finds about 5–7 µJy missing at the original s
 
 Four red images from February 2008 favor a source already faint, challenging the assumed launch date. The Siding Spring catalog positions from February 2009 miss the path predicted for a flash at this star by 1.91″. Those images remain missing. The key test is a repeat Hubble F814W image compared directly with December 2023 on the same brightness scale.
 
+**Could an unchanged star still be hidden?** A complete dust shell would absorb the star’s light and radiate it as heat. Our [energy test](https://github.com/macrogrants/skydex/blob/main/findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/hidden.md) allows about 60,000 Suns against roughly 65,000 in one early fit. The gap disappears if we measure the Gemini J and H allowances from zero instead of the slightly negative readings after background subtraction. Even a fully covered survivor remains plausible.
+
 [Full analysis and figures](https://github.com/macrogrants/skydex/blob/main/findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/report.md) · [87 initial tests](https://github.com/macrogrants/skydex/blob/main/findings/followups/ngc-3621-hsc-44261340-fade/code/recovery-and-infrared-astrometry/initial-tests.csv) · [Wider survey](https://skydex.org/hst-f814w-faders-infrared-219)
+
+## Corrections
+
+2026-12-25 · Added the test of a complete dust shell, sensitivity to the infrared background and comparison of heating histories.
