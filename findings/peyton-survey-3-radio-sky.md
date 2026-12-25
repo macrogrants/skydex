@@ -2,8 +2,8 @@
 id: peyton-survey-3-radio-sky
 name: Peyton-R30 (UGC 3911)
 batch_count: 37
-short_description: Two faint radio clouds wider than the full Moon that meet at a galaxy, and 36 more oddities in LOFAR's sky
-claim: 37 faint, extended radio features in LoTSS DR3 at 144 MHz, 31 of them without an earlier report that we could find. The lead, Peyton-R30, is a pair of diffuse lobes 42 arcmin long (2.0 Jy) that meet at UGC 3911 (z = 0.0294), 1.49 Mpc if that galaxy is the host. All are candidates.
+short_description: Two faint radio clouds, together wider than the full Moon, and 36 more oddities in LOFAR's radio sky
+claim: 37 faint, extended radio features in LoTSS DR3 at 144 MHz, 29 of them without an earlier report that we could find. The lead, Peyton-R30, is a pair of diffuse lobes 42 arcmin long (2.0 Jy). UGC 3911 (z = 0.0294) lies 1.7 arcmin from the center of their light, and the pair is 1.49 Mpc long if that galaxy is the host. All are candidates.
 claim_type: new discovery
 status: candidate
 kind: diffuse-radio-sources
@@ -40,7 +40,7 @@ identifiers:
 summary_rows:
 - label: lead object
   value: Peyton-R30 · 42' long · 1.49 Mpc if UGC 3911 is the host
-  dim: 2.04 Jy at 144 MHz (about 20% uncertain) · 1.30 ± 0.22 Jy at 200 MHz in GLEAM (6.1σ) · no clear core
+  dim: 2.04 Jy at 144 MHz (2.27 Jy in the second check) · 1.30 ± 0.22 Jy at 200 MHz in GLEAM (6.1σ) · no clear core
 - label: sample
   value: 7 in our galaxy · 22 odd shapes · 8 widest glows
   dim: evidence that the light is real is strong for 27, fair for 8, thin for 2
@@ -110,7 +110,7 @@ reproduce:
     label: The program behind the graph (it needs the programs in the repository)
   - path: findings/code/peyton-survey-3-radio-sky/README.md
     label: What the files and columns mean
-  repo: https://github.com/ogienet/peyton-survey/tree/b303a3c61cdd9d8364aa4454440e57a1f44bdf4b/data_release_3
+  repo: https://github.com/ogienet/peyton-survey/tree/ba2b0c17ac48bfde797df2c16e4818f484df591f/data_release_3
   data_inputs: 'Public archives: LoTSS DR3 maps and source list, GLEAM, WENSS, NVSS, TGSS and RACS maps, and the Northern Sky Narrowband Survey DR0.2. The paper and the repository list every step.'
 credit:
   observed_by: LOFAR surveys collaboration (LoTSS DR3, Shimwell et al. 2026); Murchison Widefield Array (GLEAM); Westerbork (WENSS); VLA (NVSS); GMRT (TGSS); ASKAP (RACS); Stefan Ziegenbalg (NSNS)
@@ -129,13 +129,14 @@ known_check:
   - Radio catalogs on VizieR, and NED
   - Skydex findings up to 2026-12-25 04:40 UTC, by position, with the tables of its radio entries
   - arXiv and alphaXiv papers
+  - 'Shapes of radio galaxies: Horton et al. (2025), Lao et al. (2025), Bera et al. (2025), and 14 more lists on VizieR'
   - 'Not checked: Zenodo (it turned our program away), SIMBAD (down on that day) and the giant radio source candidates of Lao et al. (2026)'
-  result: 'For 31 of the 37 no earlier report of the light described here was found, though some of their galaxies are in radio catalogs. The other six were known before in other light or in part: the Silk Nebula (SWONS, 2023), G159.6+7.3 (Fesen and Milisavljevic, 2010), G70.0-21.5 (Fesen et al., 2015), a filament beside G190.4+12.5 (B. Falls; Fesen et al., 2026), NGC 4335, and the inner part of Peyton-R33 (Proctor, 2016). What is new there is their radio light, or its faint outer part. The catalog says for each find what others had listed.'
-reported_to: alphaXiv, 2026-12-24 (paper, not peer reviewed)
+  result: 'For 29 of the 37 no earlier report of the light described here was found, though some of their galaxies are in radio catalogs. Others had listed three odd shapes: Horton et al. (2025) list Peyton-R9, R15 and R29 (NGC 4335) as C-shaped, and Lao et al. (2025) list R15 as a bent tail. Five more were known before in other light or in part: the Silk Nebula (SWONS, 2023), G159.6+7.3 (Fesen and Milisavljevic, 2010), G70.0-21.5 (Fesen et al., 2015), a filament beside G190.4+12.5 (B. Falls; Fesen et al., 2026), and the inner part of Peyton-R33 (Proctor, 2016). What is new in those five is their radio light, or its faint outer part. The catalog says for each find what others had listed.'
+reported_to: alphaXiv, 2026-12-24 (paper, version 2, not peer reviewed)
 ---
 
 ## Plain-language summary
-We searched LOFAR's radio map of the northern sky for faint, spread-out light and picked out 37 odd shapes. The lead is a pair of radio clouds, together wider than the full Moon, that meet at the galaxy UGC 3911. If that galaxy made them, they reach 4.8 million light-years from end to end, and its jets have probably switched off.
+We searched LOFAR's radio map of the northern sky for faint, spread-out light and picked out 37 odd shapes. The lead is a pair of radio clouds, together wider than the full Moon, with the galaxy UGC 3911 close to the center of their light. If that galaxy made them, they reach 4.8 million light-years from end to end, and its jets have probably switched off.
 
 ## Introduction
 Light that is spread over many arcminutes is easy to miss in lists of radio sources. Old jets, old supernova remnants and gas stirred up in galaxy clusters look like that.
@@ -144,10 +145,11 @@ Light that is spread over many arcminutes is easy to miss in lists of radio sour
 We masked the compact sources in the 20" maps of LoTSS DR3 and searched what was left for threads, rings and glows, by program and by eye. We also looked at all 257 patches above 50 square arcminutes in the glow map of the LOFAR team (Stuardi et al. 2026). Each thread was compared with 300 copies of its path, moved and turned to nearby sky, and with other radio surveys. For Peyton-R30, LOFAR's own picture of the glow was fitted to GLEAM's map at 200 MHz and compared with 200 moved copies.
 
 ## Results
-Peyton-R30 has 2.04 Jy at 144 MHz, uncertain by about 20%, and 1.30 ± 0.22 Jy at 200 MHz (6.1σ, no copy as high). The light runs along the lobes in the same way in both telescopes (graph: χ² = 11.4 for 12 degrees of freedom). At the redshift of UGC 3911 the pair is 1.49 Mpc long. In our galaxy, a radio arc 8.1° long follows an arc of sulfur light in Auriga (Peyton-R2), and the northern half of the Silk Nebula shines in radio light, too (Peyton-R1). All 37 are in [catalog.csv](findings/code/peyton-survey-3-radio-sky/catalog.csv), with credit to those who were first.
+Peyton-R30 has 2.04 Jy at 144 MHz, or 2.27 Jy in the second check, and 1.30 ± 0.22 Jy at 200 MHz (6.1σ, no copy as high). The light runs along the lobes in the same way in both telescopes (graph: χ² = 11.4 for 12 degrees of freedom). At the redshift of UGC 3911 the pair is 1.49 Mpc long. In our galaxy, a radio arc 8.1° long follows an arc of sulfur light in Auriga (Peyton-R2), and the northern half of the Silk Nebula shines in radio light, too (Peyton-R1). All 37 are in [catalog.csv](findings/code/peyton-survey-3-radio-sky/catalog.csv), with credit to those who were first.
 
 ## Discussion
-UGC 3911 shows no clear radio core, so it is the likely home of the lobes and not a proven one. The eight widest glows were found last and have not had the second check that the others went through. Two finds, Peyton-R7 and R22, are close to the noise and may not be real. No astronomer has reviewed any of this, and some finds may be known in places we could not search. A deep map near 1 GHz that keeps wide light would show whether jets once ran from UGC 3911 into the lobes. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-3-ugc-3911-lobes-silk-nebula) has the method, all tests and what did not work out.
+UGC 3911 shows no clear radio core, so it is the likely home of the lobes and not a proven one. A second instance of the AI, which did not know our results, found all eight widest glows in a mix with empty places, but corrected three statements about them (see below). Two finds, Peyton-R7 and R22, are close to the noise and may not be real. No professional astronomer has reviewed any of this, and some finds may be known in places we could not search. A deep map near 1 GHz that keeps wide light would show whether jets once ran from UGC 3911 into the lobes. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-3-ugc-3911-lobes-silk-nebula) has the method, all tests and what did not work out.
 
 ## Corrections
 - 2026-12-24: first posted.
+- 2026-12-24, after the second check of the eight widest glows (paper version 2, data release version 1.1): Peyton-R35 is not one giant radio galaxy but holds several radio galaxies in one glow, at an unknown distance. Peyton-R36 has about 600 mJy at 144 MHz, not 344. UGC 3911 lies 1.7 arcmin from the center of the light of Peyton-R30, not where its lobes touch. Peyton-R31 is an oval without separate lobes. Peyton-R9, R15 and R29 are now credited to Horton et al. (2025) and Lao et al. (2025), so 29 finds and not 31 have no earlier report that we could find.
