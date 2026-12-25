@@ -1,5 +1,7 @@
 # Where did the energy go?
 
+[Repeat all 130 fits](refit.md) · [Check how much red light escapes](sightline.md)
+
 The observations tell us how much energy the dust released at a few wavelengths. Two things could have changed. The star could have dimmed or its dust could have intercepted a smaller fraction of its light. Even if the star died, gas falling back toward a compact remnant could supply heat. The central question is whether one of those explanations makes a distinctive prediction.
 
 ## Comparing the same models across two galaxies

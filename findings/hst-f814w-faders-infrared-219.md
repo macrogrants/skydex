@@ -30,8 +30,32 @@ summary_rows:
 - label: Another low
   value: 8 with later coverage
 reproduce:
-  command: python3 findings/code/hst-f814w-faders-infrared-219/check.py && python3 findings/code/hst-f814w-faders-infrared-219/recovery.py && python3 findings/code/hst-f814w-faders-infrared-219/forecasts.py && python3 findings/code/hst-f814w-faders-infrared-219/comparisons.py
+  command: python3 findings/code/hst-f814w-faders-infrared-219/check.py && python3 findings/code/hst-f814w-faders-infrared-219/recovery.py && python3 findings/code/hst-f814w-faders-infrared-219/forecasts.py && python3 findings/code/hst-f814w-faders-infrared-219/comparisons.py && python3 findings/code/hst-f814w-faders-infrared-219/webb.py
   files:
+  - path: findings/code/hst-f814w-faders-infrared-219/guide.md
+    label: All eight investigations, conclusions and measurements
+  - path: findings/code/hst-f814w-faders-infrared-219/webb.md
+    label: What repeated Webb images show at 23 positions
+  - path: findings/code/hst-f814w-faders-infrared-219/webb.py
+    label: Check all 46 Webb comparisons with Python 3
+  - path: findings/code/hst-f814w-faders-infrared-219/webb-visits.csv
+    label: 378 Webb measurements, product IDs and registration checks
+  - path: findings/code/hst-f814w-faders-infrared-219/webb-ratios.csv
+    label: 46 pairs of profile and aperture ratios in repeated filters
+  - path: findings/code/hst-f814w-faders-infrared-219/cadence.md
+    label: Sampling, false positives and infrared model predictions
+  - path: findings/code/hst-f814w-faders-infrared-219/cadence.py
+    label: Refit Spitzer waves and cooling histories with NumPy
+  - path: findings/code/hst-f814w-faders-infrared-219/spitzer-days.csv
+    label: 3,176 paired measurements in two Spitzer channels
+  - path: findings/code/hst-f814w-faders-infrared-219/spitzer-response.csv
+    label: IRAC responses for 1,001 blackbody temperatures
+  - path: findings/code/hst-f814w-faders-infrared-219/optical.md
+    label: Three optical histories and two simple prediction tests
+  - path: findings/code/hst-f814w-faders-infrared-219/optical.py
+    label: Refit Hubble forecasts with NumPy and SciPy
+  - path: findings/code/hst-f814w-faders-infrared-219/optical-errors.csv
+    label: Hubble measurement uncertainties and flux ratios for 1,058 visits
   - path: findings/code/hst-f814w-faders-infrared-219/recovery.md
     label: Return criteria, nine cases outside M31 and ZTF sources
   - path: findings/code/hst-f814w-faders-infrared-219/forecasts.md
@@ -143,6 +167,8 @@ Of 219 places where the red light faded and the infrared light also changed, Hub
 
 [What still looks strange?](https://github.com/macrogrants/skydex/blob/main/findings/code/m31-hsc-31470216-pulsation/report.md) The [Sculptor source](https://skydex.org/ngc-253-hsc-73317313-fade) lost an unusual amount of infrared light. A surviving star behind a patch of dust could explain it. We have no confirmed stellar collapse.
 
+[Read the full story, starting in NGC 253](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/guide.md) · [Find a position in the census](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/recovery-census.csv)
+
 ## Introduction
 
 [Craig Vander Galien’s finding in NGC 3621](https://skydex.org/ngc-3621-hsc-44261340-fade) prompted a wider search. How often does a star that seems to disappear come back?
@@ -161,6 +187,14 @@ Only eight returns had another qualifying visit. All eight faded again. Our sele
 
 [All 219 outcomes](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/recovery-census.csv) · [Dates, controls and nine returns outside Andromeda](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/recovery.md) · [Predictions from competing models](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/forecasts.md)
 
+### Could we predict which stars would brighten again?
+
+Using the originally selected faint dates gave us 45 positions where we could test a prediction in red light. [Three models of a single fading event](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/optical.md) all made larger errors on average than simply guessing half the original brightness. We added that simple comparison after seeing the errors.
+
+We also tested [3,176 pairs of Spitzer measurements](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/cadence.md). At 29 of 69 positions with enough dates, a repeating wave predicted later light better than either a constant or a straight line in both infrared bands. When we restricted the test to observations after the selected faint date, six of 21 passed that comparison.
+
+[Webb observed 23 positions](https://github.com/macrogrants/skydex/blob/main/findings/code/hst-f814w-faders-infrared-219/webb.md) in the same filter at least 150 days apart after the selected faint date. In NGC 300, two positions that faded in the same Hubble images changed in opposite directions in Webb’s 1.5 micron images. One grew about 2.7 times as bright. The other lost more than four fifths of its light.
+
 ## Discussion
 
 Two images can catch different lows in a cycle. Nearby stars can supply the infrared light. Even combining exposures can make a bright star look faint, as happened in five extreme M33 cases. The 75 without observed returns could include ordinary variables. This search cannot measure the rate of stellar death.
@@ -172,3 +206,5 @@ Two images can catch different lows in a cycle. Nearby stars can supply the infr
 ## Corrections
 
 2026-12-25 · Added the first-low census, held-out predictions, control tests and individual cases. The earlier counts used the originally selected faint dates or different timing rules.
+
+2026-12-25 · Added the illustrated guide to all eight investigations, the Spitzer and Webb measurements, and code to repeat the optical and infrared fits. The 219 outcomes are unchanged.

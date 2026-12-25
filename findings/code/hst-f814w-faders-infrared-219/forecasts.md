@@ -1,5 +1,7 @@
 # Can a single fade predict the next measurement?
 
+[Refit the Hubble histories](optical.md) · [Refit the Spitzer data](cadence.md) · [Repeat the Webb comparison](webb.md)
+
 Run `python3 forecasts.py` beside [forecasts.csv](forecasts.csv) and [recovery-census.csv](recovery-census.csv). The standard-library script reproduces the summary from site-level scores. It reads the precomputed model errors and per-band win flags. It does not refit the physical models.
 
 ## Why the two Hubble counts differ
