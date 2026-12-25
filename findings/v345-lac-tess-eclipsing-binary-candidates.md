@@ -333,7 +333,9 @@ reproduce:
   command: null
   files:
     - path: findings/code/v345-lac-tess-eclipsing-binary-candidates/catalog.csv
-      label: "Master catalog of the 27 systems: aliases, position, V, type, T0 (BJD_TDB), period, secondary phase, next predicted eclipse after 2026-12-24 10:00 UTC with uncertainty window, research-note date, status, notes, and links to each star page and research note"
+      label: "Master catalog of the 27 systems: aliases, position, V, type, T0 (BJD_TDB), period, secondary phase, next predicted eclipse after 2026-12-24 10:00 UTC with uncertainty window, research-note date, status, notes, links to each star page and research note, plus Gaia DR3, Tmag, eclipse depth and duration, sectors, pixel/host, blend, spectroscopy, VSX, and cross-match columns"
+    - path: findings/code/v345-lac-tess-eclipsing-binary-candidates/star_notes.md
+      label: "Star-by-star notes for all 27 systems: identifiers, Gaia DR3 and TIC v8.2 parameters, eclipse depths and durations, sectors, pixel and blend checks, spectroscopy, timing, VSX status, cross-matches, and ground-observing notes"
     - path: findings/code/v345-lac-tess-eclipsing-binary-candidates/folded/tic326807892_folded_sap.csv
       label: "TIC 326807892: phase-binned median TESS QLP SAP flux (sector-median normalized, QUALITY = 0)"
     - path: findings/code/v345-lac-tess-eclipsing-binary-candidates/folded/tic328038154_folded_sap.csv
@@ -431,3 +433,7 @@ The 27 systems have periods from 1.288 d (TIC 328409385) to 100.85 d (TIC 330615
 
 ## Discussion
 These are candidates: TESS pixels are 21 arcsec wide, so a neighbor can supply the fade, and several apertures are blended. TIC 330247030 is already in VSX as an unspecified Gaia variable, so only its eclipses are new. Predicted times, including the approximate windows, are listed in the attached catalog and are updated on the [TESS eclipses index](https://seansastronomyshop.com/tess-eclipses/); each row links the star's page, and the papers are on the [TESS papers page](https://seansastronomyshop.com/tess-papers/). Ground-based photometry that resolves each target from its neighbors, as done for the three confirmed systems, is the decisive next test.
+
+## Corrections
+
+- 2026-12-24: expanded catalog.csv with verified per-star columns (Gaia DR3 source, G, BP-RP, parallax, RUWE, Tmag, spectral type, TIC v8.2 Teff, radius and contamination ratio, primary and secondary depths and durations, eclipse counts, TESS sectors, pixel/host check, neighbor and blend notes, Gaia RV/NSS notes, spectroscopy, timing, alias, residual-signal, VSX, cross-match, and ground-observing notes, and a short summary), keeping all earlier columns unchanged, and added star_notes.md with detailed notes for each of the 27 stars.
