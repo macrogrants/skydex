@@ -1,6 +1,6 @@
 ---
 id: decam-archival-kbo-east0001
-name: "EAST0001"
+name: "EAST0001 (~210–530 km)"
 short_description: "Uncatalogued Kuiper Belt object on a tilted, near-circular path, followed for seven years"
 claim: "A candidate hot classical Kuiper Belt object, not matched to any known body, is measured in 19 public DECam exposures on 13 nights from 2015 to 2022. Its barycentric orbit has a = 41.478 ± 0.001 au, e = 0.018 and i = 22.71°."
 claim_type: new discovery
@@ -141,7 +141,7 @@ A source of the right brightness was there on six of the eight nights. None of 2
 | 2021 | 2 | 2 | 0.07″ |
 | 2022 | 3 | 3 | 0.19″ |
 
-Median magnitudes are g 22.45, i 21.40 and z 21.56. For g − r between 0.5 and 1.0, H_V is 5.5 to 5.8.
+Median magnitudes are g 22.45, i 21.40 and z 21.56. For g − r between 0.5 and 1.0, H_V is 5.5 to 5.8. That is about 210 to 530 km across for assumed albedos of 0.20 to 0.04. The size itself is not measured.
 
 ## Discussion
 Eight of the 13 nights have a single exposure, including every night of 2021 and 2022. The glow test was added after our first repeat of the 2015 check missed the object, and the star may pull those two positions north by 0.1″ to 0.2″. Their r magnitudes are unreliable, so we did not use them for the size. On both 2015 nights the second exposure shares the calibration of the first. Two i exposures of 17 July 2017 differ by 0.38 mag, which we cannot explain. We left out the two cloudy exposures. New images near opposition in August 2027, at RA 341.10°, Dec −33.17°, would give independent confirmation.
