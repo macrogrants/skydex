@@ -1,0 +1,52 @@
+# H15S001 · checking the proposed linkage
+
+H15S001 is a local tracking label for HSC15SX_001. The 36-position archival astrometry package (`H15S001.psv`, identical optical records to the submitted ADES 2022 XML) has been submitted to the Minor Planet Center (2026-12-25 UTC; archival verification pending). Candidature, designation and discovery credit remain open.
+
+## Reproduce the fits
+
+Run in a fresh Python 3.11 or newer environment from the repository root.
+
+```bash
+python3 -m pip install numpy scipy astropy jplephem
+python3 findings/code/h15s001/verify_h15s001.py
+```
+
+The check uses NumPy, SciPy, Astropy and jplephem. The first run may download the JPL DE440s kernel via Astropy. For offline use, install the packages in advance and add `--kernel /path/to/de440s.bsp` using a local copy of [JPL DE440s](https://ssd.jpl.nasa.gov/ftp/eph/planets/bsp/de440s.bsp). Astropy uses its packaged Earth orientation tables.
+
+The default command verifies `H15S001.psv` against `positions.csv`, confirms all 96 distinct input exposures and stack time weights in `input_exposures.csv`, checks the DECam stack diagnostics in `stack_tests.csv`, refits the 36 positions four ways plus four leave-one-night-out holdouts, and compares the outputs against `orbit_summary.json`. Run with `--write` in a scratch copy to regenerate `positions.csv` and `orbit_summary.json`. Small numerical differences are possible across software versions.
+
+- `H15S001.psv` is the validated IAU ADES 2022 PSV record (36 positions across 11 nights from 2014 to 2017).
+- `positions.csv` contains the 36 optical positions (26 individual Subaru HSC exposures and 10 disjoint DECam stacks carrying flag `K`), PS1 DR2 photometry, adopted uncertainties, and observed minus calculated offsets in arcseconds, positive east and north. The RA residual includes the cosine of declination.
+- `input_exposures.csv` links all 36 positions to the 96 distinct archival exposures (`26` Subaru HSC-SSP PDR3 + `35` 2016 DECam + `35` 2017 DECam). Times are UTC. Weight fractions refer to the squared-expected-S/N effective times of the stacks.
+- `orbit_summary.json` contains the 4-opposition, +30 mas/night sensitivity, 3-opposition (2014–2016), and Subaru-only (2014–2015) solutions, leave-one-night-out W84 holdouts, state vectors, covariances, nightly displacements and 2026–2028 ephemeris.
+- `stack_tests.csv` records fixed-track scores, HSC template-subtracted scores, centroid shifts, leave-one-exposure-out minima, joint multi-band blank-sky controls and the two held-out r-band groups (`160825r` and `171014r`).
+- `catalogue_checks.json` records dated comparison results across MPC, JPL and SkyDex, with scope and limitations.
+
+The script starts from measured positions. It does not repeat the pixel extraction, injection tests or external catalogue searches. The released cutouts are display images; use original archive frames for new measurements.
+
+## Orbit and sensitivity to the stacks
+
+The integrator uses the Sun, eight planets and Moon with DE440s positions, separate topocentric locations for Subaru (`T09`) and Cerro Tololo-DECam (`W84`), TDB dynamics, iterative light time and a six-component barycentric ICRS state at `MJD 57254.594003 TDB` (`JD 2457255.094003`). Elements refer to the J2000 ecliptic using the total adopted gravitational parameter. The SkyDex orbit viewer uses these fitted elements and TDB Julian dates; its Keplerian animation is illustrative.
+
+Formal uncertainties come from the linearized covariance without shrinking them for `χ² < dof` (`35.19 / 66`). Conservative per-observation errors, selection of clean frames and correlated systematics can all produce low reduced `χ²`. Adding a shared `0.030″` correlated systematic error per coordinate per UTC night shifts barycentric semimajor axis from `199.514 ± 0.133 AU` to `199.536 ± 0.175 AU` and expands the October 2027 recovery major axis from `2.82″` to `3.77″`.
+
+Fitting the 26 individual Subaru exposures (2014–2015) predicts all ten 2016 and 2017 DECam stacks within `0.613″`. Fitting the 31 positions through 2016 predicts all five 2017 stacks within `0.149″–0.233″` (joint holdout `χ² = 5.65` for 10 coordinates, `p = 0.84`). Holding out each of the four DECam nights individually yields joint holdout `χ² / dof` of `3.55 / 4` (`2016-08-25`), `5.99 / 6` (`2016-09-22`), `0.95 / 4` (`2017-10-14`) and `3.99 / 6` (`2017-11-14`), with worst radial offset `0.237″`. These confirm internal consistency of the selected positions rather than blind survey-wide discovery significance.
+
+## Image checks, display cutouts and exclusions
+
+- All 26 Subaru detections are individual exposures (`150–300 s`, seeing `0.38″–0.92″`) tied directly to Gaia DR3 on native CORR pixels. Intra-night displacement reaches `8.10″` on 18 November 2014, `6.40″` on 23 November 2014 and `1.81″` on 20 August 2015.
+- All 10 DECam positions (`2016-08-25 i/z`, `2016-09-22 r/i/z`, `2017-10-14 i/z`, `2017-11-14 r/i/z`) are independent same-filter shift-and-stack measurements (`3×400 s r`, `5×360 s i`, `11×330 s z`) using 70 distinct InstCal CCDs (`35` in 2016, `35` in 2017; zero exposures reused). Every exposure passes byte-level FITS `CHECKSUM` and `DATASUM` verification (`70` 2016 HDUs and `76` 2017 HDUs).
+- Of the 70 stacked DECam exposures, 68 are individually positive at the predicted track (`34/35` in 2016, `34/35` in 2017). Same-filter deep HSC PDR3 template subtraction shifts the ten stack centroids by `0.005″–0.167″` and yields fixed-position S/N of `3.32–8.71σ` (rising in 8 of 10 stacks and dipping slightly in `160922i` and `160922z`). Applying identical sky shifts across accepted-filter blank-sky control tracks within `70″` gives zero matches equal to or above the target on both fixed and dropped-exposure multi-band thresholds in native images (`0/1,341` on `2016-08-25 i,z`; `0/1,075` on `2016-09-22 r,i,z`; `0/1,420` on `2017-10-14 i,z`; `0/1,656` on `2017-11-14 r,i,z`). Template-subtracted controls within `30″` likewise yield zero matches on all four nights (`0/407`, `0/301`, `0/416` and `0/517`, respectively; on `2016-09-22`, the wider `70″` difference field intersects a bright-star halo where `12` fixed / `11` dropped-frame controls match out of `1,075`, whereas `2016-08-25`, `2017-10-14` and `2017-11-14` remain `0` out to `70″`). Controls share images and background structure, so these fractions are local contrast tests, not global false-alarm probabilities.
+- Display cutouts are resampled to `12″ × 12″` north up and east left, smoothed and asinh-stretched in `magma`. For the 2016 and 2017 DECam nights, exposures within each filter are aligned to that filter's midpoint after HSC template subtraction to avoid 60-minute trailing in `z`, then placed at each band's sky coordinates on a common fixed-sky frame so intra-night motion (`1.24″` SSW on `2016-08-25`, `3.25″` WSW across `r → i → z` on `2017-11-14`) remains directly visible.
+- Exclusions: `160825r` (weaker 3-exposure r group) and `171014r` (`1.19″` seeing, `0.63″` offset) were withheld from the orbit fit; weaker or single-band 2016 DES nights (`Aug 14, 24, 26`, `Sep 2, 12, 24`, `Oct 20`), short-arc 2014/2015 HSC-Z nights (`2014-10-01`, `2015-11-06`), marginal 2018-01-14 Subaru visits and the shallow 2018-12-03 DECam pair (`90 s r/g`, `0.31″–0.63″` off the 4-opposition orbit) are excluded. A full 2012–2026 NOIRLab DECam sweep found no additional deep (`≥ 150 s` or `VR`) archival exposures along the track outside 2014–2017.
+
+## What was compared
+
+The 24 December 2026 search compared nominal positions against live downloads of [MPC Distant](https://minorplanetcenter.net/iau/MPCORB/Distant.txt) (`10,382` orbits), [MPCORB](https://www.minorplanetcenter.net/iau/MPCORB/MPCORB.DAT.gz) (`1,603,515` orbits) and the [MPC Isolated Tracklet File](https://www.minorplanetcenter.net/iau/ITF/itf.txt.gz) (`8,932,429` lines across a 32-year geocentric track), plus live `±1.0°` JPL `sb_ident` (`a > 5 AU, V ≤ 28`) and IAU `MPChecker` (`V ≤ 28`) queries at all four oppositions (`2014-09-22`, `2015-08-11`, `2016-08-25`, `2016-09-22`, `2017-10-14`, `2017-11-14`; all returned HTTP 200 with zero outer Solar System matches; foreground main-belt asteroids returned on `2014-09-22` and `2016-09-22` are listed in `catalogue_checks.json`). An offline SkyDex check on 25 December 2026 scanned all `2,544` published entries (git `4e434285`) and individually inspected all thirteen nearby XMM-LSS / DES-X3 moving and TNO findings; every one has a distinct orbit or multi-degree separation at epoch. Nominal comparisons cannot exclude uncatalogued arcs, unpublished survey queues or pending submissions, and do not establish discovery priority.
+
+## Observations and analysis credits
+
+- **Subaru Telescope (NAOJ), Hyper Suprime-Cam:** [HSC-SSP PDR3](https://hsc-release.mtk.nao.ac.jp/doc/index.php/acknowledging-hsc__pdr3/) Wide (`pdr3_wide`, `o14421`, 2014) and Deep/UltraDeep (`pdr3_dud_rev`, `o15426`, 2015). FITS headers record observers Yasuda, Nishizawa, Kawanomoto (`2014-09-22`); Tanaka, Komiyama, Furusawa (`2014-11-18`); Bickerton (`2014-11-23`); Ohyama, Oi, Malkan (`2015-08-11`); Imanishi (`2015-08-20`); Utsumi, Sakurai (`2015-10-10`); and Hamana, Ono (`2015-10-14`). Twelve initials are matched from published HSC team records; for `Tanaka` and `Furusawa` (`2014-11-18`) and `Sakurai` (`2015-10-10`), multiple HSC members share those surnames, so `H15S001.psv` keeps the verbatim FITS observer strings in comments and omits ambiguous personal initials. We thank the HSC collaboration, survey and archive teams and recognize the cultural, historical and natural significance of Maunakea to Hawai‘i.
+- **Cerro Tololo Inter-American Observatory, Blanco 4-m Dark Energy Camera:** Archival Dark Energy Survey Supernova field X3 (`PROPID 2012B-0001`), InstCal products via the [NOIRLab Astro Data Archive](https://astroarchive.noirlab.edu/). FITS headers record observers M. Manera and A. K. Vivas (`2016-08-25`), C. Wethers and N. Sevilla (`2016-09-22`), D. L. Hollowood and N. Weaverdyck (`2017-10-14`), and M. S. S. Gill, K. E. Furnell and R. Wilkinson (`2017-11-14`).
+- **Reference catalogues and ephemerides:** ESA Gaia DR3 / DPAC for astrometry, Pan-STARRS1 DR2 via MAST for photometry, and NASA/JPL DE440s planetary ephemerides and small-body tools.
+- **Analysis:** Álvaro Menjón (@alvaromenjon) directed the search, verification and packaging; AI assistance supported code, image reduction, orbit fitting, catalogue screening and drafting.
