@@ -20,20 +20,14 @@ images:
   fov_arcsec: 10
   cutout_label: "Matched-filter S/N maps centred on the measured place, north up, east left. Black −3, white +9."
   cutouts:
-    - src: findings/assets/three-coias-two-night-tnos-archival-arcs/shcg005-2016-04-29.webp
-      label: "SHCG005 · VST · 2016-04-29 · S/N 7.0 · 10″ wide"
+    - src: findings/assets/three-coias-two-night-tnos-archival-arcs/shcg005-2019-03-30.webp
+      label: "SHCG005 · Subaru HSC · 2019-03-30 · S/N 20.0 · 10″ wide"
       crosshair: [0.5, 0.5]
     - src: findings/assets/three-coias-two-night-tnos-archival-arcs/shcg005-2017-03-26.webp
       label: "SHCG005 · DECam · 2017-03-26 · S/N 14.9 · 10″ wide"
       crosshair: [0.5, 0.5]
     - src: findings/assets/three-coias-two-night-tnos-archival-arcs/shcg005-2017-03-26-control.webp
       label: "SHCG005 · same place at another time (c4d_170325_031524) · empty"
-      crosshair: [0.5, 0.5]
-    - src: findings/assets/three-coias-two-night-tnos-archival-arcs/shcg005-2019-03-30.webp
-      label: "SHCG005 · Subaru HSC · 2019-03-30 · S/N 22.6 · 10″ wide"
-      crosshair: [0.5, 0.5]
-    - src: findings/assets/three-coias-two-night-tnos-archival-arcs/shcg006-2016-02-12.webp
-      label: "SHCG006 · Subaru HSC · 2016-02-12 · S/N 7.3 · 10″ wide"
       crosshair: [0.5, 0.5]
     - src: findings/assets/three-coias-two-night-tnos-archival-arcs/shcg006-2012-01-31.webp
       label: "SHCG006 · Hubble · 2012-01-31 · S/N 25.3 · 10″ wide"
@@ -45,16 +39,13 @@ images:
       label: "SHCG006 · same place at another time (c4d_190402_015139) · empty"
       crosshair: [0.5, 0.5]
     - src: findings/assets/three-coias-two-night-tnos-archival-arcs/shcg007-2016-06-05.webp
-      label: "SHCG007 · Subaru HSC · 2016-06-05 · S/N 25.5 · 10″ wide"
+      label: "SHCG007 · Subaru HSC · 2016-06-05 · S/N 20.4 · 10″ wide"
       crosshair: [0.5, 0.5]
     - src: findings/assets/three-coias-two-night-tnos-archival-arcs/shcg007-2016-06-05-control.webp
       label: "SHCG007 · same place at another time (HSC visit 71260) · empty"
       crosshair: [0.5, 0.5]
     - src: findings/assets/three-coias-two-night-tnos-archival-arcs/shcg007-2018-05-12.webp
       label: "SHCG007 · DECam · 2018-05-12 · S/N 10.5 · 10″ wide"
-      crosshair: [0.5, 0.5]
-    - src: findings/assets/three-coias-two-night-tnos-archival-arcs/shcg007-2019-04-08.webp
-      label: "SHCG007 · VST · 2019-04-08 · S/N 7.2 · 10″ wide"
       crosshair: [0.5, 0.5]
 coords:
   ra_deg: 172.563499
@@ -138,7 +129,7 @@ reported_to: "MPC submission 2026-12-25T18:42:44.439_0000CS5H (received, not rev
 Volunteers of the COIAS project spotted three faint, slow objects in Subaru images from 2016. We found the same three in public images taken up to seven years apart, so their paths beyond Neptune are now well known.
 
 ## Introduction
-The tracklets sit unlinked in the MPC's file. All three objects come from [Mira-Ao's public list of two-night COIAS candidates](https://github.com/Mira-Ao/COIAS_TNO/blob/main/TNO%20Candidate%202-nights): entry 123 (H339081 = H362493), entry 116 (H358212 = H358215) and entry 309 (H370003). Two nights alone leave the orbit nearly free.
+This work builds on the COIAS volunteers, who measured and reported the first positions, and on Mira-Ao, who picked out all three as candidates. We thank them. The volunteers' tracklets sit unlinked in the MPC's file. The objects are in [Mira-Ao's public list of two-night COIAS candidates](https://github.com/Mira-Ao/COIAS_TNO/blob/main/TNO%20Candidate%202-nights): entry 123 (H339081 = H362493), entry 116 (H358212 = H358215) and entry 309 (H370003). Two nights alone leave the orbit nearly free.
 
 ## Methods
 We predicted each object's place, searched public images inside the prediction error, and refitted after each find. To test a season we left it out, predicted it from the others, and repeated the same search at shifted positions. The pass rules were written first, but part of the images had been seen before, so these are not blind tests. Positions are peaks of matched-filter maps, set against Gaia DR3 stars measured in the same map. Hubble images hold few Gaia stars, so there we used Legacy Surveys sources, which are on the Gaia DR3 frame. We report positions at S/N 5 or more, or 4 or more when the same telescope has another at 5 that night.
