@@ -1,0 +1,46 @@
+# Files for the 72-minute cycle of J0509-2054
+
+- `measurements.csv`: every measurement used for the cycle. Times are BJD (TDB). Gaia, Pan-STARRS (partner subtracted), DECam and ATLAS (difference images) give the star alone; WISE sees both stars as one.
+- `period.py`: recomputes the period, the shuffle tests, the wave in each survey and the alternate-cycle test from that table (about five minutes); writes `numbers.json`.
+- `numbers.json`: its output with the default 200 shuffles.
+- `drift.py`: tests whether the cycle keeps perfect time, from the same table (seconds).
+- `atlas.csv`: 5,003 ATLAS exposures, 2015 to 23 December 2026. Zero is the level after the switch-off, set separately for each colour and each of ATLAS's three generations of reference image (changes at MJD 58417 and 58882).
+- `atlas_check.py`: dates the switch-off and looks for a return, from `atlas.csv` (a few seconds).
+- `decam.csv`: brightness of the star in 48 DECam frames, 2014 to 2026, in microJy (23.9 mag = 1 microJy). Two independent measurements of the frames after the switch-off, with controls. The first needs its control bias subtracted; the second does not use one.
+- `later_looks.csv`: WISE and SPHEREx after the switch-off.
+- `make_figure.py`: draws the figure from the tables.
+- `prepare.py`, `fit_pair.py`: how the tables were made (need the raw data, which are not attached).
+
+## How some numbers were obtained
+
+**Period, each survey alone.** Fits to the attached table give Gaia 72.28521 +/- 0.00020 min, Pan-STARRS 72.28580 +/- 0.00008, WISE 72.28551 +/- 0.00006, ATLAS 72.28521 +/- 0.00017 and DECam 72.2856 +/- 0.0003 (DECam is too sparse to find the period by itself; this is the best value near the others). They scatter by 2.1 times these errors. All together: 72.28555 +/- 0.00005, or +/- 0.00011 after allowing for that scatter; the text quotes 72.2855 +/- 0.0001. The highest peaks of the blind searches are 72.2853 (Gaia), 72.2859 (Pan-STARRS), 72.2855 (WISE) and 72.2849 (ATLAS); their shares of the variance are 0.575, 0.539, 0.460 and 0.383, and the best of 200 shuffles reached 0.396, 0.454, 0.293 and 0.099.
+
+**Alternate cycles.** A wave of 144.57 min fitted beside the main one has 0.12 +/- 0.05 of its size in `period.py`, and 0.08 +/- 0.04 when the ATLAS points are weighted by their errors. Neither is significant.
+
+**Drift.** `drift.py` measures the time of maximum in 16 blocks. About the best constant period they run from -0.08 cycle (2010) through +0.09 (early 2014) to -0.06 (September 2017), which is why surveys from different years prefer slightly different periods. A parabola fits better by 18.6 in -2 ln(likelihood) with one more free number, and none of 1,000 random orders of the blocks does as well. It means -0.0090 +/- 0.0018 seconds a year: -0.013 +/- 0.003 from WISE alone, -0.007 +/- 0.002 without WISE, -0.008 +/- 0.002 without Pan-STARRS. It rests on the four blocks of 2010 and 2011: the other twelve alone give +0.0015 +/- 0.0079, which is no measurement of a change. The 5 sigma assumes that any other wander is independent from block to block. If the maxima wander like a random walk instead, the parabola is only about 2 sigma, and such walks alone give one this strong in a few percent of trials (a separate check on the 16 blocks printed by `drift.py`; its code is not attached). We do not know the cause. A bright spot that moves slowly on the white dwarf would shift the maxima too. If the period itself changes, it does so roughly a thousand times faster than gravitational waves would shrink a 72-minute orbit of usual masses (0.8 and 0.1 Suns).
+
+**How independent the analyses are.** `period.py` uses the Pan-STARRS and WISE tables prepared by our second, blind analysis. The first analysis prepared its own. There, with PSF fluxes instead of aperture fluxes and looser cuts (83 points), the Pan-STARRS peak was barely above chance: share of the variance 0.384, best of 200 shuffles 0.370. Its weight comes from falling at the same period as the others. A third program, written on 26 December from the raw archive files, gave the same peaks for Gaia, Pan-STARRS, WISE and ATLAS.
+
+**Search window.** Our first window was 75 min to 10 h, where the best answers were 181.46 min (one wave) and 144.57 min (two waves). It was widened to 12 min afterwards. The shuffles use the wide window, and Gaia's own automatic search gives the same period (19.921078 cycles a day in `vari_classifier_feature`). ATLAS was looked at last, after the period was known, and its highest peak in the wide window is the same.
+
+**Aliases.** In Pan-STARRS alone the one-day aliases at 68.82 and 76.12 min are nearly as strong as the main peak, and in ATLAS alone they are close behind; Gaia and WISE do not show them. In WISE alone the half-yearly neighbours at 72.266 and 72.305 min are nearly as strong (0.43 against 0.46); in Gaia they are much weaker than the main peak.
+
+**A failed control.** The same kind of search on Gaia data of the polar UZ For (138 visits) returned 63.263 min, half of its known 126.53-minute orbit, and the alternate-cycle test did not notice (p = 0.23). So equal alternate cycles do not prove that 72.29 min is the whole orbit.
+
+**A second cycle.** None was found. The search would reliably notice only one at least half as strong as the main wave, so a second clock, such as a longer orbit beside a spin of 72.29 min, is not excluded.
+
+**Switch-off date.** ATLAS exposures start at the times given; the flux is compared with exposures at the same phase when the star was on. On 27 September 2017 (13:35 to 14:08 UT) four exposures average 154 +/- 35 microJy. On 5 October (12:02 to 12:37 UT) four average 5 +/- 19, where about 190 was usual at those phases, and in no earlier exposure at such a phase was the star as faint. One exposure on 1 October (16 +/- 15, phase 0.36) and a Gaia visit the same day that recorded only the partner (phase 0.48) fell near the faint phase, where the star was often that faint, so they do not narrow the date. The other surveys agree: WISE saw the star on 5 and 6 September and, at about half brightness, on 13 September; Gaia recorded the partner 32 times from 20 to 25 November and never the star.
+
+**After the switch-off.** `atlas_check.py` averages the ATLAS exposures by month and colour (at least 6 exposures): 144 averages, the most significant at 2.4 sigma. Nine in ten put a return below 15 percent of the old average light (2 sigma). ATLAS has gaps of about four months in the springs of 2018 to 2021 and up to about two months in later years.
+
+**DECam gap.** We measured no DECam frame between 8 December 2018 and 19 October 2025. The archive has more from February 2025 on.
+
+**Spectra.** The nearest spectrum in the SDSS DR20 table `spAll` (8,656,670 rows) is 3.1 degrees away. Gaia's low-resolution spectra of the star exist but are too noisy to use.
+
+**What is left.** Weighted means of the frames after the switch-off: g 23.2 to 23.3, r 23.6 to 23.7 (two measurements). In i the two disagree: 1.3 +/- 0.2 microJy (four frames, scatter of the mean 0.5) in the second, 0.5 +/- 0.4 in the first. In z the second gives 0.52 +/- 0.28 microJy from six frames. The frames scatter more than that (0.39 microJy on the mean), and we use the larger error: fainter than 23.6 at 2 sigma. The first gives 24.15 after its bias correction, so 23.6 is the cautious value. A planted star of 12 microJy (magnitude 21.2) comes back as 10.8 to 12.3 microJy in every frame tested.
+
+**SPHEREx.** Image fits of the pair at 2.9 to 3.8 micron. The partner alone is 165 microJy and both stars were 486 (from WISE), so the star's old share is 321. Four field stars measured the same way give 1.028 +/- 0.014 times their WISE flux; `later_looks.csv` is not divided by this. The last visit (23 to 28 August 2026) is 27 +/- 6 microJy above the partner as tabulated and 22 +/- 7 after dividing by 1.028, about 3 sigma. The excess stays when all WISE neighbours within 45 arcsec are added to the fit. ATLAS saw nothing in orange light around that visit (18 August to 8 September: 0.4 +/- 4.3 percent of the old light).
+
+**Donor on a 144.57-minute orbit.** A star that fills its share of such an orbit has (mass)/(radius)^3 of about 13.5 in solar units. In the table of Pecaut & Mamajek (2013, updated online) that is a dwarf of type M4 to M4.5. Dwarfs of type M6 have a median absolute z of 12.4 to 12.5 (Best et al. 2018, those with parallaxes), and an M4.5 dwarf is 1.4 (J) to 2.2 (G) mag brighter than an M6. At 1.5 kpc that is z 21.1 to 22.0, about 2 mag brighter than the limit. The parallaxes allow about 1.3 to 1.7 kpc (1 sigma).
+
+**1955.** Palomar plates of 24 October 1955 (red, 50 minutes; then blue, 8 minutes) give blue 20.3 +/- 0.3 and red 18.9 +/- 0.2; the partner alone is 19.9 and 18.7, both stars together were typically 18.6 and 17.8 and never measured fainter than 19.4 and 18.3. In a second measurement, none of the comparison stars as bright as both stars together (17 in blue, 10 in red) looks as faint on these plates as the pair does. USNO-B1.0 has B 20.28 and R 18.72 on the first plates and B 17.97 and R 17.68 on the later ones. Its first values were measured on the same 1955 plates, so this is one observation measured twice.
