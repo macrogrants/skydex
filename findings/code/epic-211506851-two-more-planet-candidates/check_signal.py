@@ -1,4 +1,4 @@
-"""Recover two further transit signals of EPIC 211506851 (3.388 and 6.855 days) from public K2 Campaign 18 light curves.
+"""Recover two further transit signals of EPIC 211506851 (3.388 and 6.859 days) from public K2 Campaign 18 light curves.
 
 Downloads the EVEREST v2 and K2SFF light curves from MAST, removes slow trends, cuts out the transits of the known
 candidate EPIC 211506851.01 (10.544 days), and runs a Box Least Squares search on the average of both reductions
