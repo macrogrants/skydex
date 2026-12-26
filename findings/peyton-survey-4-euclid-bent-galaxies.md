@@ -3,7 +3,7 @@ id: peyton-survey-4-euclid-bent-galaxies
 name: Peyton-1051 (EUCL J062016.44-435936.3)
 batch_count: 504
 short_description: A question mark made of galaxies, and 503 more galaxies bent into hooks, loops, bows and S shapes
-claim: '504 candidate interacting or disturbed galaxies in Euclid DR1, alone, in pairs or in small groups, picked by an AI model for their bent light: hooks, S shapes, corners, loops, bows, fans and chains. The shapes are 56 kpc long at the median, at a median redshift of 0.28 (mostly photometric), and 36 are longer than 100 kpc. 20 of the 504 were on a list of interacting or peculiar galaxies before; the catalog credits each.'
+claim: '504 candidate interacting or disturbed galaxies in Euclid DR1, alone, in pairs or in small groups, picked by an AI model for their bent light: hooks, S shapes, corners, loops, bows, fans and chains. The shapes are 56 kpc long at the median, at a median redshift of 0.28 (mostly photometric), and 36 are longer than 100 kpc. 480 of the 504 are on no list of interacting or peculiar galaxies that we could find; the other 24 are credited in the catalog.'
 claim_type: new discovery
 status: candidate
 kind: interacting-galaxies
@@ -11,7 +11,7 @@ uat:
 - Interacting galaxies
 - Galaxy mergers
 - Tidal tails
-- Peculiar galaxies
+- Galaxy interactions
 moving: false
 discoverer: Jason Peyton (@ogiebo-survey), with Claude (Anthropic)
 discovered_date: '2026-12-24'
@@ -70,10 +70,10 @@ summary_rows:
   value: redshifts of two pieces agree in 61% of 274 shapes
   dim: 33% for unrelated galaxies, so roughly four to eight in ten of the pairs belong together
 - label: already listed
-  value: 20 of the 504
+  value: 24 of the 504
   dim: credited one by one in the catalog, columns listed_before and listed_by
 - label: paper
-  value: alphaXiv 2612.peyton-survey-4-euclid-bent-galaxies
+  value: alphaXiv 2612.peyton-survey-4-euclid-bent-galaxies, version 2
   dim: not peer reviewed · written by Claude, an AI model
 viewer_data:
   export_pill: 504 galaxies · Euclid DR1
@@ -133,7 +133,7 @@ viewer_data:
       - [0.72, 65.0]
       - [0.23, 33.0]
       - [0.2, 43.0]
-      - [0.17, 69.0]
+      - [0.1699, 69.0]
       - [0.14, 34.0]
       - [0.27, 40.0]
       - [0.41, 78.0]
@@ -144,7 +144,7 @@ viewer_data:
       - [0.36, 48.0]
       - [0.27, 86.0]
       - [0.69, 66.0]
-      - [0.049, 70.0]
+      - [0.0486, 68.0]
       - [0.58, 51.0]
       - [0.21, 81.0]
       - [0.32, 55.0]
@@ -160,7 +160,7 @@ viewer_data:
       - [0.8, 56.0]
       - [0.1, 46.0]
       - [0.59, 50.0]
-      - [0.07, 70.0]
+      - [0.0697, 70.0]
       - [0.23, 121.0]
       - [0.21, 81.0]
       - [0.27, 65.0]
@@ -171,18 +171,18 @@ viewer_data:
       - [0.26, 36.0]
       - [0.17, 54.0]
       - [0.41, 63.0]
-      - [0.093, 103.0]
+      - [0.0931, 106.0]
       - [0.17, 45.0]
       - [0.19, 41.0]
       - [0.19, 24.0]
-      - [0.148, 63.0]
+      - [0.1479, 63.0]
       - [0.75, 52.0]
       - [0.51, 100.0]
       - [0.83, 60.0]
       - [0.4, 97.0]
       - [0.28, 65.0]
       - [0.7, 62.0]
-      - [0.08, 89.0]
+      - [0.0801, 89.0]
       - [0.29, 97.0]
       - [0.32, 50.0]
       - [0.2, 52.0]
@@ -198,7 +198,7 @@ viewer_data:
       - [0.27, 47.0]
       - [0.35, 45.0]
       - [0.22, 82.0]
-      - [0.117, 41.0]
+      - [0.1171, 41.0]
       - [0.23, 32.0]
       - [0.37, 54.0]
       - [0.19, 63.0]
@@ -212,15 +212,15 @@ viewer_data:
       - [0.26, 40.0]
       - [0.38, 61.0]
       - [0.46, 55.0]
-      - [0.191, 51.0]
-      - [0.062, 45.0]
+      - [0.1912, 51.0]
+      - [0.0622, 46.0]
       - [0.23, 60.0]
       - [0.31, 35.0]
       - [0.26, 20.0]
-      - [0.063, 71.0]
+      - [0.0628, 75.0]
       - [0.49, 106.0]
       - [0.99, 52.0]
-      - [0.072, 27.0]
+      - [0.0717, 28.0]
       - [0.47, 68.0]
       - [0.22, 31.0]
       - [0.08, 13.0]
@@ -244,7 +244,7 @@ viewer_data:
       - [0.52, 51.0]
       - [0.21, 35.0]
       - [0.18, 59.0]
-      - [0.101, 100.0]
+      - [0.1008, 100.0]
       - [0.37, 72.0]
       - [0.14, 19.0]
       - [0.25, 37.0]
@@ -258,7 +258,7 @@ viewer_data:
       - [0.25, 23.0]
       - [0.23, 30.0]
       - [0.07, 11.0]
-      - [0.191, 89.0]
+      - [0.1911, 90.0]
       - [0.33, 51.0]
       - [0.44, 170.0]
       - [0.22, 98.0]
@@ -270,15 +270,15 @@ viewer_data:
       - [0.41, 76.0]
       - [0.36, 88.0]
       - [0.34, 43.0]
-      - [0.29, 104.0]
+      - [0.24, 91.0]
       - [0.43, 69.0]
       - [0.73, 49.0]
       - [0.32, 79.0]
       - [0.27, 61.0]
       - [0.22, 47.0]
       - [0.4, 92.0]
-      - [0.191, 45.0]
-      - [0.229, 52.0]
+      - [0.1911, 46.0]
+      - [0.2291, 51.0]
       - [0.49, 139.0]
       - [0.7, 57.0]
       - [0.2, 64.0]
@@ -304,19 +304,19 @@ viewer_data:
       - [0.59, 39.0]
       - [0.42, 83.0]
       - [0.18, 55.0]
-      - [0.099, 55.0]
+      - [0.0989, 54.0]
       - [0.07, 22.0]
       - [0.25, 43.0]
       - [0.32, 60.0]
       - [0.5, 59.0]
       - [0.85, 50.0]
-      - [0.097, 40.0]
+      - [0.0971, 39.0]
       - [0.54, 102.0]
       - [0.27, 46.0]
       - [0.17, 54.0]
       - [0.22, 60.0]
       - [0.22, 89.0]
-      - [0.183, 63.0]
+      - [0.1828, 64.0]
       - [0.53, 50.0]
       - [0.23, 89.0]
       - [0.39, 109.0]
@@ -329,9 +329,9 @@ viewer_data:
       - [0.42, 107.0]
       - [0.23, 45.0]
       - [0.17, 29.0]
-      - [0.058, 58.0]
-      - [0.266, 57.0]
-      - [0.071, 76.0]
+      - [0.0582, 56.0]
+      - [0.2656, 56.0]
+      - [0.0709, 77.0]
       - [0.07, 61.0]
       - [0.39, 49.0]
       - [0.17, 74.0]
@@ -361,7 +361,7 @@ viewer_data:
       - [0.42, 170.0]
       - [0.16, 33.0]
       - [0.26, 67.0]
-      - [0.099, 52.0]
+      - [0.0986, 52.0]
       - [0.18, 41.0]
       - [0.33, 45.0]
       - [0.18, 51.0]
@@ -391,7 +391,7 @@ viewer_data:
       - [0.38, 66.0]
       - [0.2, 110.0]
       - [0.33, 53.0]
-      - [0.205, 88.0]
+      - [0.2053, 87.0]
       - [0.4, 44.0]
       - [0.44, 53.0]
       - [0.17, 31.0]
@@ -412,7 +412,7 @@ viewer_data:
       - [0.26, 30.0]
       - [0.42, 54.0]
       - [0.7, 63.0]
-      - [0.122, 43.0]
+      - [0.1218, 44.0]
       - [0.39, 59.0]
       - [0.86, 72.0]
       - [0.17, 35.0]
@@ -426,7 +426,7 @@ viewer_data:
       - [0.84, 85.0]
       - [0.35, 27.0]
       - [0.76, 55.0]
-      - [0.053, 40.0]
+      - [0.0526, 42.0]
       - [0.07, 40.0]
       - [0.33, 56.0]
       - [0.26, 60.0]
@@ -436,7 +436,7 @@ viewer_data:
       - [0.27, 72.0]
       - [0.36, 99.0]
       - [0.21, 64.0]
-      - [0.09, 32.0]
+      - [0.0897, 32.0]
       - [0.14, 38.0]
       - [0.45, 77.0]
       - [0.22, 55.0]
@@ -466,12 +466,12 @@ viewer_data:
       - [0.54, 70.0]
       - [0.31, 56.0]
       - [0.53, 65.0]
-      - [0.071, 75.0]
-      - [0.24, 43.0]
+      - [0.0706, 75.0]
+      - [0.5386, 71.0]
       - [0.11, 65.0]
-      - [0.119, 28.0]
-      - [0.119, 50.0]
-      - [0.148, 65.0]
+      - [0.1194, 28.0]
+      - [0.1191, 50.0]
+      - [0.1481, 64.0]
       - [0.28, 65.0]
       - [0.22, 120.0]
       - [0.37, 27.0]
@@ -479,18 +479,18 @@ viewer_data:
       - [0.42, 51.0]
       - [0.46, 63.0]
       - [0.36, 57.0]
-      - [0.19, 34.0]
-      - [0.13, 31.0]
-      - [0.11, 28.0]
+      - [0.2223, 39.0]
+      - [0.1464, 35.0]
+      - [0.1162, 29.0]
       - [0.21, 53.0]
-      - [0.184, 108.0]
+      - [0.25, 139.0]
       - [0.32, 68.0]
       - [0.33, 46.0]
       - [0.14, 39.0]
       - [0.49, 40.0]
       - [0.07, 45.0]
-      - [0.17, 38.0]
-      - [0.06, 18.0]
+      - [0.2092, 45.0]
+      - [0.078, 23.0]
       - [0.33, 48.0]
       - [0.14, 26.0]
       - [0.76, 53.0]
@@ -501,9 +501,9 @@ viewer_data:
       - [0.38, 47.0]
       - [0.29, 61.0]
       - [0.45, 95.0]
-      - [0.15, 38.0]
-      - [0.27, 32.0]
-      - [0.069, 66.0]
+      - [0.1465, 37.0]
+      - [0.334, 37.0]
+      - [0.0686, 65.0]
       - [0.26, 33.0]
       - [0.24, 39.0]
       - [0.5, 56.0]
@@ -516,13 +516,13 @@ viewer_data:
       - [0.43, 51.0]
       - [0.43, 97.0]
       - [0.85, 42.0]
-      - [0.183, 61.0]
+      - [0.183, 62.0]
       - [0.21, 35.0]
       - [0.61, 86.0]
       - [0.69, 99.0]
       - [0.17, 41.0]
       - [0.29, 85.0]
-      - [0.071, 56.0]
+      - [0.0715, 57.0]
       - [0.54, 60.0]
       - [0.58, 72.0]
       - [0.41, 41.0]
@@ -557,14 +557,14 @@ viewer_data:
       color: '#f59e0b'
       style: points
       points:
-      - [0.39, 62]
-      - [0.14, 135]
-      - [0.2, 54]
-      - [0.22, 142]
-      - [0.22, 98]
-      - [0.108, 139]
-      - [0.19, 84]
-      - [0.37, 66]
+      - [0.39, 62.0]
+      - [0.1399, 135.0]
+      - [0.2, 54.0]
+      - [0.22, 142.0]
+      - [0.22, 98.0]
+      - [0.1078, 137.0]
+      - [0.19, 84.0]
+      - [0.37, 66.0]
 reproduce:
   command: 'See data_release_4/README.md in the repository: the notebook holds every step, and the search itself is in data_release_2/code'
   files:
@@ -580,8 +580,8 @@ reproduce:
     label: Colors, pictures and the rule that settles the shape
   - path: findings/code/peyton-survey-4-euclid-bent-galaxies/README.md
     label: What the files and columns mean
-  repo: https://github.com/ogienet/peyton-survey/tree/61b46319a0cef04040163d6dbd18b5b753b0ce0f/data_release_4
-  data_inputs: 'Public archive: Euclid Data Release 1 mosaics, shape scores, merged catalog and photometric redshifts at the NASA/IPAC Infrared Science Archive (also on Amazon S3, bucket nasa-irsa-euclid-dr1)'
+  repo: https://github.com/ogienet/peyton-survey/tree/adc0fb9b85f80476d8d125e8396e89f34cba4526/data_release_4
+  data_inputs: 'Public archive: Euclid Data Release 1 mosaics, shape scores, merged catalog and photometric redshifts at the NASA/IPAC Infrared Science Archive (also on Amazon S3, bucket nasa-irsa-euclid-dr1); other redshifts from NED and DESI Data Release 1'
 credit:
   observed_by: Euclid (ESA and the Euclid Consortium), Data Release 1, served by the NASA/IPAC Infrared Science Archive
   measured_by: Claude (Anthropic, Claude Opus 5.6)
@@ -591,16 +591,17 @@ data:
   release: Euclid Data Release 1 (November 2026)
   usage_rules: Public archive data; please acknowledge the Euclid mission of ESA and the Euclid Consortium
 known_check:
-  date: '2026-12-24'
+  date: '2026-12-25'
   sources:
   - Arp's atlas, Arp and Madore (1987), the VV catalog (Vorontsov-Velyaminov et al. 2001), Madore et al. (2009) and catalogs of pairs, mergers, tails and rings, 66 catalogs on VizieR in all, and NED
   - JHMW atlas of rings and related objects (Jacquart et al. 2026)
   - O'Ryan and Gomez (2025), anomalies in Hubble pictures; Simon (2026), odd objects in Euclid DR1; La Marca et al. (2025), mergers in Euclid Q1
   - Two collections of known and suspected gravitational lenses with 29,246 and 32,838 entries, and the cluster lenses of Ma et al. (2026)
   - All Skydex findings up to 2026-12-24
+  - The forum of Space Warps, whose volunteers look for lenses in Euclid's pictures
   - 'Not checked: SIMBAD (it did not answer), 11 catalogs missing from the VizieR mirror, and the tables of Guerrette et al. (2026) and Li et al. (2026), which we could not open'
-  result: 484 of the 504 are on no list of interacting, peculiar or otherwise special galaxies that we could read. Most of these are in older catalogs under a plain name; as far as we could check, nobody had noted their shape. The other 20 are credited in the catalog, for example ESO 202-IG 045 (Peyton-906) and VII Zw 574 (Peyton-1111). A blue arc that we found in the same round, Peyton-757, is left out of this batch because Jacobs et al. (2019) and Ma et al. (2026) had listed it first.
-reported_to: alphaXiv, 2026-12-24 (paper, not peer reviewed)
+  result: 480 of the 504 are on no list of interacting, peculiar or otherwise special galaxies that we could read. Most of these are in older catalogs under a plain name; as far as we could check, nobody had noted their shape. The other 24 are credited in the catalog, for example ESO 202-IG 045 (Peyton-906), VII Zw 574 (Peyton-1111), Peyton-838 (Derek Gathright, December 23, 2026) and Peyton-665, 770 and 1114 (volunteers of Space Warps). A blue arc that we found in the same round, Peyton-757, is left out of this batch because Jacobs et al. (2019) and Ma et al. (2026) had listed it first.
+reported_to: alphaXiv, 2026-12-24, version 2 on 2026-12-25 (paper, not peer reviewed)
 ---
 
 ## Plain-language summary
@@ -616,7 +617,8 @@ The search is the one behind our [ring galaxies](https://skydex.org/peyton-surve
 The shapes are 12.4 arcseconds long at the median, which is 56 kiloparsecs for those with a redshift (graph), and 36 are longer than 100. Hooks are the most common shape (242), then S shapes (85). In 197 galaxies both copies counted two or more bright cores, as in a merger that is still under way. The faint half of a shape is bluer than its bright middle in about nine of ten. All are in [strange_galaxies.csv](findings/code/peyton-survey-4-euclid-bent-galaxies/strange_galaxies.csv), with credit to those who were first.
 
 ## Discussion
-A bent shape is no proof of an encounter: gas from outside or a lopsided spiral arm can look the same, and some pairs are two galaxies on one line of sight. The copies of the model called 90% of our candidates strange, but also 69% of 59 galaxies that we had not picked, so this list holds the most striking cases and not all of them, and the model may see strangeness too easily. No astronomer has reviewed any of this. Spectra of the two cores of a pair would show whether they belong together. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-4-euclid-bent-galaxies) shows every galaxy and what did not work out.
+A bent shape is no proof of an encounter: gas from outside or a lopsided spiral arm can look the same, and some pairs are two galaxies on one line of sight. The copies of the model called 90% of our candidates strange, but also 69% of 59 galaxies that we had not picked, so this list holds the most striking cases and not all of them, and the model may see strangeness too easily. No professional astronomer has reviewed any of this. Spectra of the two cores of a pair would show whether they belong together. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-4-euclid-bent-galaxies) shows every galaxy and what did not work out.
 
 ## Corrections
 - 2026-12-24: first posted.
+- 2026-12-25: credit added for four galaxies that others had noted first (Peyton-665, 770 and 1114 in the forum of Space Warps, Peyton-838 by Derek Gathright), so 24 and not 20 are credited; ten redshifts from spectra or from SPHEREx, and exact lengths for 22 galaxies. The largest change is Peyton-1072, from 108 to 139 kpc.

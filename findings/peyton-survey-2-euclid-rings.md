@@ -3,7 +3,7 @@ id: peyton-survey-2-euclid-rings
 name: Peyton-275 (EUCL J040724.38-590004.4)
 batch_count: 575
 short_description: A blue ring of stars around an almost empty middle, and 574 more ring galaxies in Euclid's pictures
-claim: 575 candidate ring galaxies in Euclid DR1, picked by an AI model from 41,054 cutouts and measured with fitted ellipses. The long half-axis is 2.3 arcsec at the median, or 12 kpc at a median redshift of 0.37, nearly always photometric. Others had listed 16 of the galaxies as rings or related objects before and 14 more as possible lenses; the catalog credits each.
+claim: 575 candidate ring galaxies in Euclid DR1, picked by an AI model from 41,054 cutouts and measured with fitted ellipses. The long half-axis is 2.3 arcsec at the median, or 12 kpc at a median redshift of 0.37, nearly always photometric. 552 of them are on no earlier list of rings that we could find; others had noted 23 first, and 12 more are on lists of possible lenses. The catalog credits each.
 claim_type: new discovery
 status: candidate
 kind: ring-galaxies
@@ -71,20 +71,20 @@ summary_rows:
   value: 11 systems in which the neighbor looks like a ring, too
   dim: for example Peyton-301, Peyton-624 and Peyton-638
 - label: already listed
-  value: 16 as rings or related objects · 14 more as possible lenses
+  value: 23 as rings or related objects · 12 more as possible lenses
   dim: credited one by one in the catalog, column listed_before
 - label: paper
-  value: alphaXiv 2612.peyton-survey-2-euclid-ring-galaxies, version 2
+  value: alphaXiv 2612.peyton-survey-2-euclid-ring-galaxies, version 3
   dim: not peer reviewed · written by Claude, an AI model
 viewer_data:
   export_pill: 575 rings · Euclid DR1
   plot:
     mode: scatter
-    title: Size and distance of 554 ring galaxies
+    title: Size and distance of 555 ring galaxies
     x_label: Redshift (nearly always estimated from colors)
     y_label: Long half-axis of the ring, kiloparsecs
     series:
-    - label: The other rings with a redshift (546)
+    - label: The other rings with a redshift (547)
       color: '#6f8fd8'
       style: points
       points:
@@ -242,7 +242,7 @@ viewer_data:
       - [0.46, 9.2]
       - [0.22, 15.0]
       - [0.31, 6.6]
-      - [0.3, 6.0]
+      - [0.35, 6.6]
       - [0.51, 10.5]
       - [0.36, 12.9]
       - [0.38, 19.2]
@@ -519,31 +519,31 @@ viewer_data:
       - [0.42, 20.7]
       - [0.28, 10.0]
       - [0.19, 5.7]
-      - [0.33, 16.0]
+      - [0.35, 16.5]
       - [0.62, 19.6]
       - [0.1, 6.4]
-      - [0.38, 14.8]
+      - [0.43, 16.1]
       - [0.27, 6.4]
       - [1.01, 12.7]
       - [0.32, 6.2]
       - [0.87, 11.2]
       - [0.33, 14.7]
-      - [0.31, 15.2]
+      - [0.57, 21.8]
       - [0.37, 8.0]
       - [0.24, 7.8]
       - [0.51, 9.1]
-      - [0.26, 8.6]
+      - [0.21, 7.4]
       - [0.76, 19.7]
       - [0.48, 10.4]
       - [0.59, 30.4]
       - [0.48, 10.3]
       - [0.26, 5.1]
       - [0.69, 12.2]
-      - [0.37, 11.5]
+      - [0.44, 12.8]
       - [0.95, 13.0]
       - [0.52, 8.4]
-      - [0.16, 9.2]
-      - [0.28, 7.9]
+      - [0.11, 6.7]
+      - [0.38, 9.7]
       - [0.59, 6.9]
       - [0.29, 18.9]
       - [0.41, 11.1]
@@ -551,17 +551,17 @@ viewer_data:
       - [0.31, 7.4]
       - [0.71, 11.8]
       - [0.29, 12.1]
-      - [0.29, 28.2]
+      - [0.26, 26.0]
       - [0.1, 2.5]
       - [0.55, 20.4]
       - [0.24, 8.1]
       - [0.39, 11.5]
       - [0.17, 6.9]
       - [0.17, 5.2]
-      - [0.23, 11.2]
+      - [0.26, 12.3]
       - [0.36, 7.2]
       - [0.37, 12.4]
-      - [0.07, 5.0]
+      - [0.06, 4.4]
       - [0.51, 11.9]
       - [0.81, 11.9]
       - [0.84, 15.6]
@@ -603,13 +603,14 @@ viewer_data:
       - [0.38, 7.1]
       - [0.44, 14.0]
       - [0.32, 11.2]
-      - [0.21, 15.2]
-      - [0.54, 20.3]
+      - [0.26, 17.9]
+      - [0.56, 20.7]
       - [0.21, 14.2]
       - [0.45, 21.4]
+      - [0.33, 12.7]
       - [0.55, 16.1]
       - [0.16, 7.7]
-      - [0.37, 13.4]
+      - [0.42, 14.5]
       - [0.18, 15.8]
       - [0.38, 7.3]
       - [0.23, 9.7]
@@ -618,7 +619,7 @@ viewer_data:
       - [0.37, 19.4]
       - [0.38, 17.8]
       - [0.17, 9.3]
-      - [0.08, 6.6]
+      - [0.16, 12.2]
       - [0.69, 19.3]
       - [0.82, 9.6]
       - [0.45, 11.2]
@@ -626,11 +627,11 @@ viewer_data:
       - [0.29, 14.9]
       - [0.58, 11.2]
       - [0.38, 11.7]
-      - [0.36, 11.3]
-      - [0.2, 10.3]
+      - [0.36, 11.2]
+      - [0.17, 8.9]
       - [0.25, 7.7]
       - [0.31, 18.5]
-      - [0.36, 14.8]
+      - [0.37, 15.1]
       - [0.45, 13.0]
       - [0.37, 17.8]
       - [0.33, 9.1]
@@ -661,8 +662,8 @@ reproduce:
     label: The functions that fitted, measured and drew the rings
   - path: findings/code/peyton-survey-2-euclid-rings/README.md
     label: What the files and columns mean
-  repo: https://github.com/ogienet/peyton-survey/tree/61b46319a0cef04040163d6dbd18b5b753b0ce0f/data_release_2
-  data_inputs: 'Public archive: Euclid Data Release 1 mosaics, shape scores, merged catalog and photometric redshifts at the NASA/IPAC Infrared Science Archive (also on Amazon S3, bucket nasa-irsa-euclid-dr1)'
+  repo: https://github.com/ogienet/peyton-survey/tree/adc0fb9b85f80476d8d125e8396e89f34cba4526/data_release_2
+  data_inputs: 'Public archive: Euclid Data Release 1 mosaics, shape scores, merged catalog and photometric redshifts at the NASA/IPAC Infrared Science Archive (also on Amazon S3, bucket nasa-irsa-euclid-dr1); redshifts of 18 rings from DESI Data Release 1 and of 14 from NED'
 credit:
   observed_by: Euclid (ESA and the Euclid Consortium), Data Release 1, served by the NASA/IPAC Infrared Science Archive
   measured_by: Claude (Anthropic, Claude Opus 5.6)
@@ -672,7 +673,7 @@ data:
   release: Euclid Data Release 1 (November 2026)
   usage_rules: Public archive data; please acknowledge the Euclid mission of ESA and the Euclid Consortium
 known_check:
-  date: '2026-12-24'
+  date: '2026-12-25'
   sources:
   - JHMW atlas of rings (Jacquart et al. 2026), Madore et al. (2009), Buta (2017), Zhang et al. (2025), Rojas et al. (2022), Lavery et al. (2004)
   - O'Ryan and Gomez (2025), anomalies in Hubble pictures
@@ -680,9 +681,10 @@ known_check:
   - Two collections of known and suspected gravitational lenses with 29,246 and 32,838 entries (the second is lenscat)
   - All Skydex findings up to 2026-12-24
   - 1,428 Zenodo records
+  - The forum of Space Warps, whose volunteers look for lenses in Euclid's pictures
   - 'Not checked: SIMBAD (it did not answer), 11 catalogs missing from the VizieR mirror, and the lens lists of Li et al. (2026) and Ma et al. (2026)'
-  result: 559 of the 575 are on no list of rings that we could read. The other 16 were listed first by Madore et al. (2009; Peyton-271 and 306), Rojas et al. (2022; Peyton-308 and 352), Jacquart et al. (2026; nine rings), the Euclid lens search (Peyton-317), and on Skydex by green-notes (Peyton-110) and Abhi Panigrahi (Peyton-240). 14 more are on lists of possible lenses. NED knows 513 of the galaxies under some name; what is new is the shape.
-reported_to: alphaXiv, 2026-12-24 (paper, not peer reviewed)
+  result: '552 of the 575 are on no list of rings that we could read. The other 23 were listed or noted first by Madore et al. (2009; Peyton-271 and 306), Rojas et al. (2022; Peyton-308 and 352), Jacquart et al. (2026; nine rings), the Euclid lens search (Peyton-317), on Skydex by green-notes (Peyton-110) and Abhi Panigrahi (Peyton-240), and in the forum of Space Warps by dlorenzo (Peyton-191, 330 and 499), PrinceofEuropa (Peyton-237), c_cld (Peyton-252), brunochi (Peyton-317 and 411) and philholloway (Peyton-528). 12 more are on lists of possible lenses. NED knows 513 of the galaxies under some name; what is new is the shape.'
+reported_to: alphaXiv, 2026-12-24, version 3 on 2026-12-25 (paper, not peer reviewed)
 ---
 
 ## Plain-language summary
@@ -695,10 +697,11 @@ A ring can come from a head-on collision, from a bar, from gas that fell in from
 Nine cuts on Euclid's public shape scores kept 41,321 of 10.1 million galaxies. A neural network sorted 41,054 cutouts, an AI model (Claude) looked at 4,204 of them, and we fitted an ellipse to each likely ring. As a control, fresh copies of the model judged the last 590 mixed with 135 other galaxies without knowing which was which: they saw no ring in 14 of the 590, which we dropped, and a clear ring in 20 of the 135.
 
 ## Results
-The long half-axis of the rings is 2.3 arcseconds at the median. For the 554 with a redshift (graph) that is 12 kiloparsecs at a median redshift of 0.37. The brightest near-infrared spot lies inside the ring but off its center in 295 galaxies, on the ring in 205 and in the middle in 28; the other 47, the lead Peyton-275 among them, have no clear core. In eleven systems the neighbor looks like a ring, too. All 575 are in [ring_galaxies.csv](findings/code/peyton-survey-2-euclid-rings/ring_galaxies.csv), with credit to those who were first.
+The long half-axis of the rings is 2.3 arcseconds at the median. For the 555 with a redshift (graph) that is 12 kiloparsecs at a median redshift of 0.37. The brightest near-infrared spot lies inside the ring but off its center in 295 galaxies, on the ring in 205 and in the middle in 28; the other 47, the lead Peyton-275 among them, have no clear core. In eleven systems the neighbor looks like a ring, too. All 575 are in [ring_galaxies.csv](findings/code/peyton-survey-2-euclid-rings/ring_galaxies.csv), with credit to those who were first.
 
 ## Discussion
-A shape does not say how it was made. Of the rings, 26% have a neighbor within 50 kiloparsecs, against 17% of ordinary galaxies, but the same is true of 27% of the galaxies without a ring that passed the same cuts, so the neighbors do not prove collisions. Some of the galaxies may be spirals, tidal tails or gravitational lenses, 160 are doubtful, and the list is far from complete: it has 7 of the 180 collisional rings that the JHMW atlas lists in this area. No astronomer has reviewed any of this. Spectra of the eleven pairs of rings would show which of them belong together and collided. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-2-euclid-ring-galaxies) shows every ring and what did not work out.
+A shape does not say how it was made. Of the rings, 26% have a neighbor within 50 kiloparsecs, against 17% of ordinary galaxies, but the same is true of 27% of the galaxies without a ring that passed the same cuts, so the neighbors do not prove collisions. Some of the galaxies may be spirals, tidal tails or gravitational lenses, 160 are doubtful, and the list is far from complete: it has 7 of the 180 collisional rings that the JHMW atlas lists in this area. No professional astronomer has reviewed any of this. Spectra of the eleven pairs of rings would show which of them belong together and collided. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-2-euclid-ring-galaxies) shows every ring and what did not work out.
 
 ## Corrections
 - 2026-12-24: first posted.
+- 2026-12-25: credit added for seven rings that volunteers of Space Warps had noted first (Peyton-191, 237, 252, 330, 411, 499 and 528) and for an earlier note on Peyton-317; 19 redshifts from spectra, 18 of them from DESI, with the sizes that follow. No ring was added, taken out or measured again.

@@ -8,7 +8,7 @@ claim_type: new discovery
 status: candidate
 kind: peculiar-galaxies
 uat:
-- Peculiar galaxies
+- Galaxy interactions
 - Interacting galaxies
 - Tidal tails
 - Sky surveys
@@ -105,7 +105,7 @@ reproduce:
     label: Draws the color pictures
   - path: findings/code/peyton-survey-1-roman-galaxies/README.md
     label: What the files and columns mean
-  repo: https://github.com/ogienet/peyton-survey/tree/61b46319a0cef04040163d6dbd18b5b753b0ce0f/data_release_1
+  repo: https://github.com/ogienet/peyton-survey/tree/adc0fb9b85f80476d8d125e8396e89f34cba4526/data_release_1
   data_inputs: 'Public archive: mosaics and source catalogs of Roman programs 1060 and 1061 at the Space Telescope Science Institute'
 credit:
   observed_by: Nancy Grace Roman Space Telescope (NASA, STScI, Caltech/IPAC), programs 1060 and 1061
@@ -141,7 +141,8 @@ We cut out all 62,633 galaxies brighter than magnitude 23 in the F158 filter. Th
 Eleven of the pictures show two or more galaxies close together, some of which seem to be colliding. The others are single galaxies with long arms or tails, off-center light or shapes for which we have no name. In the lead, Peyton-42, one blue arm goes all the way around a bright core. Positions, magnitudes and descriptions are in [thirty_galaxies.csv](findings/code/peyton-survey-1-roman-galaxies/thirty_galaxies.csv).
 
 ## Discussion
-The choice is a matter of taste and no measurement. We don't know the distances, so two galaxies in one picture may only lie on one line of sight. No astronomer has reviewed any of this. Spectra would give the distances and show which pairs belong together. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-unseen-lens-dusty-star-oddities) describes the search.
+The choice is a matter of taste and no measurement. We don't know the distances, so two galaxies in one picture may only lie on one line of sight. No professional astronomer has reviewed any of this. Spectra would give the distances and show which pairs belong together. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-unseen-lens-dusty-star-oddities) describes the search.
 
 ## Corrections
 - 2026-12-24: first posted.
+- 2026-12-25: a topic that the thesaurus does not have was replaced, and the link leads to the newest data. No find changed.
