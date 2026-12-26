@@ -1,0 +1,7 @@
+# zpcheck.py: the 0.36 mag of new.py (0.6 arcsec circles minus catalogue total): zero point, or galaxy light outside the circle? same circles on the old mosaic, same objects
+import sys; sys.path.insert(0,'WORK/blind/scripts')
+from phot import *
+C=cat(); X0,Y0,NX,NY=G['x0'],G['y0'],G['nx'],G['ny']; Zn=float(np.load(B+'out/new.npz')['Z']); s=(C['MAG_F336W']<25.5)&(C['MAG_F336W']>20); X,Y=C['X'][s]-1,C['Y'][s]-1; m=C['MAG_F336W'][s]; k=(X-X0>99)&(Y-Y0>99)&(X-X0<NX-99)&(Y-Y0<NY-99); X,Y,m=X[k],Y[k],m[k]
+im=np.load(B+'work/final.npy'); w=np.load(B+'work/final_wht.npy',mmap_mode='r'); ok=np.array(w>30438); mk=np.load(B+'work/newmask.npy'); a=circ(im,ok,X-X0,Y-Y0,20.); fn=njy(a[0]-ring(im,ok&~mk,X-X0,Y-Y0,40.,80.)[0]*np.pi*400,Zn); an=a[1]/np.pi/400; del im,ok,mk
+hd=fits.getheader(B+'data/uvudf/f336w_drz.fits'); Zo=zp(hd['PHOTFLAM'],hd['PHOTPLAM']); io=fits.getdata(B+'data/uvudf/f336w_drz.fits').astype(np.float32); r=fits.getdata(B+'data/uvudf/f336w_rms.fits'); ok=np.isfinite(r)&(r>0)&(r<1e3)&np.isfinite(io); mo=np.load(B+'work/oldmask.npy'); x,y=(X-.5)/2,(Y-.5)/2; a=circ(io,ok,x,y,10.); fo=njy(a[0]-ring(io,ok&~mo,x,y,20.,40.)[0]*np.pi*100,Zo); ao=a[1]/np.pi/100
+g=(an>.98)&(ao>.98)&(fn>0)&(fo>0); q=lambda v:np.round(np.percentile(v,[16,50,84]),3); print('n',g.sum(),'new - catalogue',q(31.4-2.5*np.log10(fn[g])-m[g]),'old - catalogue',q(31.4-2.5*np.log10(fo[g])-m[g]),'new - old',q(-2.5*np.log10(fn[g]/fo[g])))
