@@ -1,13 +1,14 @@
 ---
 id: shcg004-subaru-decam-tno
-name: "SHCG004"
-short_description: "Candidate Kuiper belt object on a 337-year orbit, seen by Subaru and DECam from 2016 to 2019"
-claim: "SHCG004 is a candidate trans-Neptunian object with a = 48.44 au, e = 0.22 and perihelion 37.990 au, seen 38.2 au from the Sun in November 2019. 55 positions from Subaru HSC and DECam on 22 nights, 2016-07-03 to 2019-12-28, fit one orbit to 0.07 arcsec rms. COIAS previously reported detections from images taken on 1 November 2019. We propose the linkage."
+name: "SHCG004 (outer classical KBO candidate)"
+short_description: "Outer classical Kuiper belt object candidate with a 3.5-year observation arc"
+claim: "SHCG004 is a candidate outer classical Kuiper belt object, just beyond Neptune's 2:1 resonance, with barycentric a = 48.443 ± 0.003 au, e = 0.216, i = 4.7°, q = 38.0 au and H_r ≈ 8.2. We linked a COIAS tracklet of November 2019 to Subaru HSC and DECam archive images: 55 positions on 22 nights over 3.5 years fit one orbit with 0.07″ RMS per axis."
 claim_type: link
 status: candidate
 kind: trans-neptunian-object
 uat:
   - "Trans-Neptunian objects"
+  - "Classical Kuiper belt objects"
   - "Orbit determination"
 moving: true
 discoverer: "Ba Cong Vu (@souhhcong)"
@@ -41,18 +42,24 @@ coords:
 identifiers:
   - "SHCG004"
 summary_rows:
+  - label: "Class"
+    value: "outer classical (candidate)"
+    dim: "stable, with no lasting resonance, in all 11 test orbits over 10 Myr"
   - label: "Orbit"
-    value: "a 48.44 au · e 0.2158 · i 4.7226°"
-    dim: "formal 95% range of a: 48.44 to 48.45 au"
-  - label: "Nearest and farthest"
-    value: "37.990 and 58.90 au"
-    dim: "formal 95% ranges: 37.988 to 37.991 and 58.89 to 58.90 au"
-  - label: "Data"
-    value: "47 Subaru HSC + 8 DECam positions"
-    dim: "2016-07-03 to 2019-12-28 · χ² 104.1 for 104 degrees of freedom"
-  - label: "Brightness"
-    value: "r ≈ 24.0"
-    dim: "median of 13 Subaru exposures · about 87 km across if it reflects 10% of sunlight (61 to 137 km for 20% to 4%)"
+    value: "a 48.443 ± 0.003 au · e 0.216 · i 4.72°"
+    dim: "barycentric · formal 1σ error"
+  - label: "Perihelion and aphelion"
+    value: "q 37.99 au · Q 58.90 au"
+    dim: "38.2 au from the Sun in November 2019"
+  - label: "Orbital period"
+    value: "337 years"
+    dim: "barycentric"
+  - label: "Observation arc"
+    value: "3.5 years, July 2016 to December 2019"
+    dim: "55 positions on 22 nights: 47 Subaru HSC, 8 DECam"
+  - label: "Brightness and size"
+    value: "r ≈ 24.0 · H_r ≈ 8.2"
+    dim: "estimated 60 to 135 km across, for albedos of 0.20 to 0.04 and V − r = 0.25"
 viewer_data:
   el:
     a: 48.443108
@@ -132,6 +139,10 @@ reproduce:
       label: "Barycentric elements, ecliptic J2000"
     - path: findings/code/shcg004-subaru-decam-tno/exposures.csv
       label: "Input images, detector IDs, midpoint weights and DECam registration offsets in arcseconds"
+    - path: findings/code/shcg004-subaru-decam-tno/notes.md
+      label: "Detailed checks, failed tests and left-out data"
+    - path: findings/code/shcg004-subaru-decam-tno/dynamics.csv
+      label: "10 Myr integrations of the test orbits"
   repo: null
   data_inputs: "HSC-SSP Public Data Release 3; NOIRLab Astro Data Archive (DECam); MPC Isolated Tracklet File. Subaru visits are in ADES. See exposures.csv for the other frames."
 credit:
@@ -150,28 +161,23 @@ reported_to: "MPC, 2026-12-24, submissions 2026-12-24T11:01:56.152_0000CRor and 
 ---
 
 ## Plain-language summary
-SHCG004 appears to be a small icy body beyond Neptune that circles the Sun once in about 337 years, between 38 and 59 times Earth's distance. It appears in Subaru and DECam images over three and a half years, so its orbit is well known.
+SHCG004 is a candidate Kuiper belt object (KBO), an icy body perhaps 60 to 135 km across that moves between 38 and 59 times Earth's distance from the Sun. It belongs to the outer classical belt: its orbit is stable and is not locked to Neptune's.
 
 ## Introduction
-The Minor Planet Center keeps many Subaru detections that were never linked to an orbit. COIAS previously reported detections from exposures taken on 1 November 2019 (tracklet H229357). These detections remained in the Isolated Tracklet File on 24 December 2026.
+COIAS volunteers reported this object from Subaru images of 1 November 2019 (tracklet H229357). The tracklet was still in the MPC's Isolated Tracklet File, without an orbit, on 24 December 2026.
 
 ## Methods
-Source lists of 56 public Subaru exposures on five nights from 23 November to 2 December 2019 were linked with an orbit model at 35 to 400 au and joined with unlinked reports. The same search on ten artificially shifted skies gave no link of four or more nights. The orbit was then followed back one season at a time through DECam and Subaru data of 2018, 2017 and 2016, refitting after each, with rules fixed in advance.
-
-We converted Subaru DATE-AVG from TAI to UTC and registered DECam to Gaia DR3 at each exposure epoch. The exposure table gives shifts and leave-one-star-out RMS in arcseconds. Scores come from the original searches.
+We linked source lists from 56 Subaru HSC exposures of November and December 2019 with unlinked MPC reports. We then followed the orbit back one season at a time through DECam and Subaru data of 2018, 2017 and 2016, refitting after each season, with rules fixed in advance. To find the dynamical class, we integrated the fitted orbit and 10 others with slightly different speeds for 10 Myr with the giant planets.
 
 ## Results
-In DECam images of September 2018 the object scores 7.6 even without its best exposure, against 3.9 for the best of 2,000 searches at displaced places. It is also there in DECam images of 2016 and 2017, and in Subaru data of July 2016 and June 2017 at S/N 7 to 28. Our fit uses all 55 positions. Find_Orb with DE421 retained 54, excluding Subaru visit 187590, and obtained a consistent orbit. The original MPC submission omitted that visit. COIAS's own positions are not used in the fit.
+In DECam images of September 2018 the object scores 7.6 without its best exposure, against 3.9 for the best of 2,000 searches at displaced positions. Subaru images of July 2016 and June 2017 show it at S/N 7 to 28. The same linking on ten artificially shifted skies gave no link of four or more nights.
 
-| Element | Value (95% range, formal) |
-|---|---|
-| Semi-major axis | 48.44 au (48.44 to 48.45) |
-| Eccentricity | 0.2158 (0.2157 to 0.2159) |
-| Perihelion | 37.990 au (37.988 to 37.991) |
-| Aphelion | 58.90 au (58.89 to 58.90) |
-| Inclination | 4.7226° (4.7226 to 4.7227) |
-
-The elements are barycentric for 24 November 2019. Subaru positions agree with the Legacy Surveys catalogue to about 0.05″.
+No test orbit stays in a resonance with Neptune, and a stays between 48.4 and 48.6 au. With a beyond the 2:1 resonance and e below 0.24, SHCG004 is an outer classical object.
 
 ## Discussion
-Independent confirmation is pending. In November 2017 it was about 0.4 mag fainter than expected. It was not found in DECam images of 2019, 2023 or 2025, but those searches recover only 33%, 16% and 25% of artificial copies, so they do not count against it.
+Independent confirmation is pending. In November 2017 SHCG004 is about 0.4 mag fainter than expected, which is unexplained. An independent fit with Find_Orb kept 54 of the 55 positions and gave a consistent orbit. It rejected Subaru visit 187590, which we did not send to the MPC.
+
+Searches of DECam images of 2019, 2023 and 2025 did not find the object, but they recover only 33%, 16% and 25% of artificial copies, so they say little either way. Two of the eight DECam positions, both of 29 September 2016, are below S/N 4. Deeper images from 2023 or later would extend the arc.
+
+## Corrections
+- 2026-12-26: rewrote the page to be shorter and clearer and moved the detailed checks to notes.md. Added the dynamical class and the absolute magnitude. No position or orbit has changed.

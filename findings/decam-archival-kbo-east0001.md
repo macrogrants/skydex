@@ -1,15 +1,15 @@
 ---
 id: decam-archival-kbo-east0001
-name: "EAST0001 (~210–530 km)"
-short_description: "Uncatalogued Kuiper Belt object on a tilted, near-circular path, followed for seven years"
-claim: "A candidate hot classical Kuiper Belt object, not matched to any known body, is measured in 19 public DECam exposures on 13 nights from 2015 to 2022. Its barycentric orbit has a = 41.478 ± 0.001 au, e = 0.018 and i = 22.71°."
+name: "EAST0001 (~210–530 km hot classical KBO candidate)"
+short_description: "Bright hot classical KBO candidate in public DECam images, with a 7.3-year observation arc"
+claim: "EAST0001 is a candidate hot classical Kuiper belt object, found in no catalogue we searched, with barycentric a = 41.478 ± 0.001 au, e = 0.018, i = 22.7°, q = 40.7 au and H_V of 5.5 to 5.8. We measured it in 19 public DECam exposures on 13 nights in five oppositions, from 2015 to 2022, and they fit one orbit with 0.07″ RMS per axis."
 claim_type: new discovery
 status: candidate
-kind: trans-neptunian-object-candidate
+kind: trans-neptunian-object
 uat:
-  - Trans-Neptunian objects
-  - Classical Kuiper belt objects
-  - Astrometry
+  - "Trans-Neptunian objects"
+  - "Classical Kuiper belt objects"
+  - "Orbit determination"
 moving: true
 discoverer: "Ba Cong Vu (@souhhcong)"
 discovered_date: "2026-12-25"
@@ -41,21 +41,24 @@ images:
       label: "2021-11-19 · DECam z, 90 s · S/N 21"
       crosshair: [0.5, 0.5]
 summary_rows:
-  - label: arc
-    value: "7.3 years, 5 oppositions"
-    dim: "19 DECam positions on 13 nights, 2015 to 2022"
-  - label: orbit
-    value: "a 41.478 au · e 0.018 · i 22.71°"
-    dim: "barycentric · q 40.72 au · period 267 years"
-  - label: fit
-    value: "RMS 0.073″ per axis"
-    dim: "χ² = 38.1 for 32 degrees of freedom"
-  - label: prediction test
-    value: "found on 6 of 8 predicted nights"
-    dim: "at most 5 at any of 2,000 random places"
-  - label: size
-    value: "about 210 to 530 km"
-    dim: "H_V 5.5 to 5.8, albedo 0.20 to 0.04 assumed"
+  - label: "Class"
+    value: "hot classical (candidate)"
+    dim: "stable, with no lasting resonance, in all 11 test orbits over 10 Myr"
+  - label: "Orbit"
+    value: "a 41.478 ± 0.001 au · e 0.018 · i 22.71°"
+    dim: "barycentric · formal 1σ error"
+  - label: "Perihelion and aphelion"
+    value: "q 40.72 au · Q 42.24 au"
+    dim: "42.2 au from the Sun in September 2022"
+  - label: "Orbital period"
+    value: "267 years"
+    dim: "barycentric"
+  - label: "Observation arc"
+    value: "7.3 years, June 2015 to September 2022"
+    dim: "19 DECam positions on 13 nights in 5 oppositions"
+  - label: "Brightness and size"
+    value: "g 22.45, i 21.40, z 21.56 · H_V 5.5 to 5.8"
+    dim: "estimated 210 to 530 km across, for albedos of 0.20 to 0.04"
 viewer_data:
   export_pill: "Candidate · hot classical KBO · a 41.48 au · i 22.71° · DECam 2015–2022"
   el:
@@ -100,6 +103,10 @@ reproduce:
       label: "Orbits, prediction and random-place tests, brightness, places for 2027"
     - path: findings/code/decam-archival-kbo-east0001/acknowledgements.md
       label: "Acknowledgements"
+    - path: findings/code/decam-archival-kbo-east0001/notes.md
+      label: "Detailed checks, failed tests and left-out data"
+    - path: findings/code/decam-archival-kbo-east0001/dynamics.csv
+      label: "10 Myr integrations of the test orbits"
   repo: null
   data_inputs: "Public DECam InstCal images from the NOIRLab Astro Data Archive, named in exposures_and_astrometry.csv. NOIRLab Source Catalog DR2."
 credit:
@@ -122,26 +129,25 @@ reported_to: "MPC submission 2026-12-25T21:52:59.503_0000CS6g, 16 of the 19 posi
 ---
 
 ## Plain-language summary
-We found a distant icy world candidate, probably a few hundred kilometres across, in public images taken over seven years. It circles the Sun every 267 years beyond Neptune, on a nearly round path tilted by 23 degrees.
+EAST0001 is a candidate Kuiper belt object (KBO), an icy body probably 210 to 530 km across, about 42 times farther from the Sun than Earth. Its orbit is almost circular but tilted by 23°, which puts it in the hot classical population.
 
 ## Introduction
-We looked for bright Kuiper Belt objects in the far south, outside the Dark Energy Survey. The search linked catalogued DECam detections over 305 square degrees.
+We searched for bright KBOs in the far south, outside the Dark Energy Survey, by linking catalogued DECam detections over 305 square degrees.
 
 ## Methods
-The search gave one unknown link, of five nights in 2015 and 2017. That alone proves little: the same search on scrambled data gave 0.85 five-night links on average. So we wrote down the predicted places for eight other nights and the pass rule, then fetched those images. Positions were measured again against the NOIRLab Source Catalog DR2, which is tied to Gaia DR2 (without proper motions of single stars), and fitted with the Sun and four giant planets.
+The search gave one unknown link, of five nights in 2015 and 2017. That alone proves little, because the same search on scrambled data gave 0.85 five-night links on average. We therefore wrote down the predicted places for eight other nights and the pass rule, and only then fetched those images. To find the dynamical class, we integrated the fitted orbit and 10 others with slightly different speeds for 10 Myr with the giant planets.
 
 ## Results
-A source of the right brightness was there on six of the eight nights. None of 2,000 shifted searches matched more than five. The other two nights are explained: cloud on 14 April 2017, and a saturated star 5.4″ away on 6 June 2015. With the star's glow removed, the object stands out there at 9 and 11 times the scatter, and the place is empty three nights later.
+A source of the right brightness was there on six of the eight nights, and none of 2,000 searches at shifted positions matched more than five. The two misses are explained: cloud on 14 April 2017, and a saturated star 5.4″ away on 6 June 2015. With any one season left out of the fit, the others predict its positions to within 0.3″.
 
-| Season | Nights | Positions | Largest miss when left out of the fit |
-|---|---:|---:|---:|
-| 2015 | 2 | 4 | 0.27″ |
-| 2017 | 5 | 7 | 0.29″ |
-| 2020 | 1 | 3 | 0.09″ |
-| 2021 | 2 | 2 | 0.07″ |
-| 2022 | 3 | 3 | 0.19″ |
+No test orbit stays in a resonance with Neptune, and i stays between 19° and 23°.
 
-Median magnitudes are g 22.45, i 21.40 and z 21.56. For g − r between 0.5 and 1.0, H_V is 5.5 to 5.8. That is about 210 to 530 km across for assumed albedos of 0.20 to 0.04. The size itself is not measured.
+The size is not measured. It follows from H_V for assumed albedos of 0.20 to 0.04 and g − r between 0.5 and 1.0.
 
 ## Discussion
-Eight of the 13 nights have a single exposure, including every night of 2021 and 2022. The glow test was added after our first repeat of the 2015 check missed the object, and the star may pull those two positions north by 0.1″ to 0.2″. Their r magnitudes are unreliable, so we did not use them for the size. On both 2015 nights the second exposure shares the calibration of the first. Two i exposures of 17 July 2017 differ by 0.38 mag, which we cannot explain. We left out the two cloudy exposures. New images near opposition in August 2027, at RA 341.10°, Dec −33.17°, would give independent confirmation.
+EAST0001 stays a candidate until someone independent confirms it. Eight of the 13 nights have a single exposure, including every night of 2021 and 2022. On 6 June 2015 the object shows only after the star's glow is removed, a step we added after our first repeat of that check missed it. The star may shift those two positions by 0.1″ to 0.2″. On both 2015 nights the second exposure shares the calibration of the first. The brightness is uneven, which we cannot explain: two i exposures of 17 July 2017 differ by 0.38 mag, and one z exposure of August 2017 is about 0.6 to 0.8 mag brighter than the other three.
+
+We left out the two cloudy exposures. New images near opposition would give independent confirmation: on 15 August 2027 at 04:00 UTC it should be at RA 341.10°, Dec −33.17°.
+
+## Corrections
+- 2026-12-26: rewrote the page to be shorter and clearer and moved the detailed checks to notes.md. Added the dynamical class test. No position or orbit has changed.

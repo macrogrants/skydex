@@ -2,14 +2,15 @@
 id: three-coias-two-night-tnos-archival-arcs
 name: "SHCG005"
 batch_count: 3
-short_description: "Archive images turn three two-night finds by COIAS volunteers into arcs of three to seven years"
-claim: "Three trans-Neptunian candidates known from two nights of COIAS measurements in 2016 are followed through public images from five telescopes. 50 new positions give arcs of 3.1, 7.2 and 3.7 years and barycentric semimajor axes of 55.99, 43.81 and 43.19 au."
-claim_type: "link of existing observations"
+short_description: "Three COIAS TNO candidates, one detached and two classical KBOs: observation arcs grow from 2 nights to 3–7 years"
+claim: "Three trans-Neptunian candidates, each known from two nights of COIAS measurements in 2016, are linked to 50 new positions in public images, for observation arcs of 3.1, 7.2 and 3.7 years. If the links hold, SHCG005 is a detached object (a = 55.99 au, e = 0.306, q = 38.9 au), SHCG006 a hot classical KBO (a = 43.81 au, i = 9.3°) and SHCG007 a cold classical KBO (a = 43.19 au, i = 1.2°)."
+claim_type: link
 status: candidate
 kind: trans-neptunian-object
 uat:
   - "Trans-Neptunian objects"
   - "Classical Kuiper belt objects"
+  - "Detached objects"
   - "Orbit determination"
 moving: true
 discoverer: "COIAS volunteers (first measurements), Mira-Ao (@Mira-Ao) (two-night candidates), Ba Cong Vu (@souhhcong) (archival arcs)"
@@ -53,15 +54,15 @@ coords:
   epoch_mjd: 58576.069303
 identifiers: ["SHCG005", "SHCG006", "SHCG007", "H339081", "H362493", "H358212", "H358215", "H370003"]
 summary_rows:
-  - label: "SHCG005"
-    value: "a 55.99 au · e 0.306 · i 5.50°"
-    dim: "H339081 = H362493 · q 38.87 au · 3.1-year arc · 19 new positions"
-  - label: "SHCG006"
-    value: "a 43.81 au · e 0.051 · i 9.31°"
-    dim: "H358212 = H358215 · q 41.58 au · 7.2-year arc · 13 new positions"
-  - label: "SHCG007"
-    value: "a 43.19 au · e 0.055 · i 1.20°"
-    dim: "H370003 · q 40.80 au · 3.7-year arc · 18 new positions"
+  - label: "SHCG005: detached (candidate)"
+    value: "a 55.995 ± 0.003 au · e 0.306 · i 5.50°"
+    dim: "H339081 = H362493 · q 38.87 au · Q 73.1 au · period 419 years · arc 3.1 years · 29 positions on 12 nights · r ≈ 23.9, H_r ≈ 8.0"
+  - label: "SHCG006: hot classical (candidate)"
+    value: "a 43.811 ± 0.004 au · e 0.051 · i 9.31°"
+    dim: "H358212 = H358215 · q 41.58 au · Q 46.0 au · period 290 years · arc 7.2 years · 23 positions on 8 nights · r ≈ 24.6, H_r ≈ 8.3"
+  - label: "SHCG007: cold classical (candidate)"
+    value: "a 43.190 ± 0.002 au · e 0.055 · i 1.20°"
+    dim: "H370003 · q 40.80 au · Q 45.6 au · period 284 years · arc 3.7 years · 24 positions on 11 nights · r ≈ 23.9, H_r ≈ 7.8"
 viewer_data:
   el:
     a: 55.994705
@@ -109,6 +110,10 @@ reproduce:
       label: "Left out of the final measuring run, with the reason"
     - path: findings/code/three-coias-two-night-tnos-archival-arcs/all_telescopes.psv
       label: "ADES file exactly as sent to the MPC"
+    - path: findings/code/three-coias-two-night-tnos-archival-arcs/notes.md
+      label: "Detailed checks, failed tests and left-out data"
+    - path: findings/code/three-coias-two-night-tnos-archival-arcs/dynamics.csv
+      label: "10 Myr integrations of the test orbits"
   data_inputs: "Public images from the HSC-SSP and HSC Legacy archives, NOIRLab, ESO, CADC and MAST. MPC Isolated Tracklet File of 23 December 2026. Gaia DR3 and Legacy Surveys DR10. Hubble positions from JPL Horizons."
 credit:
   observed_by: "Subaru/HSC, Blanco/DECam, VST/OmegaCAM (KiDS), CFHT/MegaCam and the Hubble Space Telescope (programme 12453, PI M. Postman). Subaru programmes include o19317, the CFHT run is 19BH05, and the DECam programmes are 2013B-0536, 2016A-0189, 2017A-0367, 2018A-0393 and 2019A-0332"
@@ -126,33 +131,28 @@ reported_to: "MPC submission 2026-12-25T18:42:44.439_0000CS5H (received, not rev
 ---
 
 ## Plain-language summary
-Volunteers of the COIAS project spotted three faint, slow objects in Subaru images from 2016. We found the same three in public images taken up to seven years apart, so their paths beyond Neptune are now well known.
+COIAS volunteers spotted three faint, slow-moving objects in Subaru images from 2016, each on only two nights. We found all three in public images from other years, which gives them orbits of three kinds: one detached, one hot classical and one cold classical.
 
 ## Introduction
-This work builds on the COIAS volunteers, who measured and reported the first positions, and on Mira-Ao, who picked out all three as candidates. We thank them. The volunteers' tracklets sit unlinked in the MPC's file. The objects are in [Mira-Ao's public list of two-night COIAS candidates](https://github.com/Mira-Ao/COIAS_TNO/blob/main/TNO%20Candidate%202-nights): entry 123 (H339081 = H362493), entry 116 (H358212 = H358215) and entry 309 (H370003). Two nights alone leave the orbit nearly free.
+This work builds on the COIAS volunteers, who measured and reported the first positions, and on Mira-Ao, who picked out all three as candidates. We thank them. The objects are entries 123, 116 and 309 in [Mira-Ao's public list of two-night COIAS candidates](https://github.com/Mira-Ao/COIAS_TNO/blob/main/TNO%20Candidate%202-nights). Two nights leave an orbit almost unconstrained.
 
 ## Methods
-We predicted each object's place, searched public images inside the prediction error, and refitted after each find. To test a season we left it out, predicted it from the others, and repeated the same search at shifted positions. The pass rules were written first, but part of the images had been seen before, so these are not blind tests. Positions are peaks of matched-filter maps, set against Gaia DR3 stars measured in the same map. Hubble images hold few Gaia stars, so there we used Legacy Surveys sources, which are on the Gaia DR3 frame. We report positions at S/N 5 or more, or 4 or more when the same telescope has another at 5 that night.
-
-| Object | Season tested | Shifted searches as strong |
-|---|---|---:|
-| SHCG005 | February to March 2019 | 18 of 2,261 |
-| SHCG006 | January 2012 (Hubble) | 10 of 1,308 |
-| SHCG007 | May 2018 | 1 of 3,000 |
-| SHCG007 | November to December 2019 | 0 of 2,719 |
-
-First versions of the 2019 tests of SHCG005 and SHCG007 failed (21% and 3 to 5% of shifted searches as strong). They passed after we added images and required the nights to agree in brightness. The Hubble test was rerun after a bad-pixel mask was repaired (1.2% before, 0.8% after). The 2017 season of SHCG005 failed its first version (5%) and had no second full test. We keep it because the other seasons predict its five positions within 0.2 arcsec. The 2014 season of SHCG006 also failed (23%) and is not used.
+We predicted each object's place, searched public images from Subaru HSC, DECam, VST, CFHT and Hubble, and refitted after each find. To test a season, we predicted it from the other seasons and repeated the search at shifted positions. To find the dynamical classes, we integrated each fitted orbit and 10 others with slightly different speeds for 10 Myr with the giant planets.
 
 ## Results
-The orbits use the 50 new positions and the volunteers' 26.
+| Object | Class | Season tested | Shifted searches as strong | χ² / dof |
+|---|---|---|---:|---:|
+| SHCG005 | detached | February to March 2019 | 18 of 2,261 | 45.5 / 52 |
+| SHCG006 | hot classical | January 2012 (Hubble) | 10 of 1,308 | 28.3 / 40 |
+| SHCG007 | cold classical | May 2018 | 1 of 3,000 | 48.1 / 42 |
+| SHCG007 | cold classical | November to December 2019 | 0 of 2,719 | |
 
-| Object | a (au) | e | q (au) | i | χ² / dof |
-|---|---:|---:|---:|---:|---:|
-| SHCG005 | 55.995 ± 0.003 | 0.3058 | 38.87 | 5.50° | 45.5 / 52 |
-| SHCG006 | 43.811 ± 0.004 | 0.0508 | 41.58 | 9.31° | 28.3 / 40 |
-| SHCG007 | 43.190 ± 0.002 | 0.0554 | 40.80 | 1.20° | 48.1 / 42 |
-
-Elements are barycentric and the errors are formal. SHCG006 and SHCG007 have orbits typical of the classical Kuiper belt. SHCG005 is more eccentric, reaching about 73 au.
+The fits use the 50 new positions and the volunteers' 26. No test orbit scatters or stays in a resonance with Neptune. The estimated diameters are 65 to 150 km for SHCG005, 60 to 130 km for SHCG006 and 70 to 160 km for SHCG007, for albedos of 0.20 to 0.04 and V − r = 0.25.
 
 ## Discussion
-Find_Orb with DE421 keeps all 76 positions of the three fits. One position of SHCG007, on 11 May 2018, lies 0.28 arcsec from the orbit, 3.2 times its error, and the other seasons predict the 2018 pair poorly (chance 0.003). Its image shows one clean peak, so we kept it. We left out measurements below our S/N limit, one Hubble exposure hit by a cosmic ray, and two positions of 2014, one of them blended with a catalogued source. They are in left_out.csv. Hubble's blue images, some Subaru and CFHT images of late 2019 and images from 2025 gave nothing we could use. Exposures the volunteers had already reported are not repeated. Independent measurements, or new images in the coming season, would confirm the links.
+All three stay candidates until someone independent confirms them. These are not blind tests: part of the images had been seen before the rules were written. The 2019 tests of SHCG005 and SHCG007 failed at first, with 21% and 3 to 5% of shifted searches as strong. They passed after we added images and required the nights to agree in brightness, and the final rates do not account for those changes. The Hubble test gave 1.2% before a bad-pixel mask was repaired and 0.8% after.
+
+The 2017 season of SHCG005 also failed its first test (5%) and had no second full test. We keep it because the other seasons predict its five positions to 0.2″. The 2014 season of SHCG006 failed (23%) and is not used. The 2018 positions of SHCG007 are poorly predicted by the other seasons (chance 0.003), and one lies 3.2 times its error from the orbit. New images in the coming season would test all three links.
+
+## Corrections
+- 2026-12-26: rewrote the page to be shorter and clearer and moved the detailed checks to notes.md. Added the dynamical classes, magnitudes and size ranges. No position or orbit has changed.

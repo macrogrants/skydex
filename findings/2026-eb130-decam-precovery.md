@@ -1,13 +1,14 @@
 ---
 id: 2026-eb130-decam-precovery
-name: "2026 EB130"
-short_description: "DECam images from 2013 extend Rubin’s 13-day arc to nearly 13 years"
-claim: "Five proposed DECam precovery positions from 2013, 2016 and 2021 link to the 28 published Rubin observations of 2026 EB130 and give a barycentric semimajor axis of 46.72 au."
+name: "2026 EB130 (hot classical KBO, candidate precoveries to 2013)"
+short_description: "Candidate DECam precoveries extend the observation arc from 13 days to 12.9 years and give a hot classical KBO orbit"
+claim: "Five candidate DECam precovery positions from 2013, 2016 and 2021 extend the observation arc of the Rubin discovery 2026 EB130 from 13 days to 12.9 years. If they hold, it is a hot classical Kuiper belt object with barycentric a = 46.72 ± 0.01 au, e = 0.200, i = 9.1° and q = 37.4 au, not the a ≈ 2,350 au of the JPL orbit from the 13-day arc."
 claim_type: precovery
 status: candidate
 kind: trans-neptunian-object
 uat:
   - "Trans-Neptunian objects"
+  - "Classical Kuiper belt objects"
   - "Orbit determination"
 moving: true
 discoverer: "Rubin Observatory (discovery), Ba Cong Vu (@souhhcong) (precovery)"
@@ -43,15 +44,24 @@ coords:
   epoch_mjd: 56419.978395498
 identifiers: ["2026 EB130", "K26ED0B"]
 summary_rows:
-  - label: "Observed arc"
-    value: "7 May 2013 to 25 March 2026"
-    dim: "5 DECam precoveries and 28 published Rubin positions"
-  - label: "Barycentric orbit"
-    value: "a 46.724 au · e 0.2004 · i 9.112°"
-    dim: "Perihelion 37.36 au · aphelion 56.09 au"
-  - label: "Fit"
-    value: "χ² 23.34 for 60 degrees of freedom"
-    dim: "Formal uncertainty in a is 0.013 au"
+  - label: "Class"
+    value: "hot classical (if the precoveries hold)"
+    dim: "stable, with no lasting resonance, in all 11 test orbits over 10 Myr"
+  - label: "Orbit"
+    value: "a 46.72 ± 0.01 au · e 0.200 · i 9.11°"
+    dim: "barycentric · formal 1σ error"
+  - label: "Perihelion and aphelion"
+    value: "q 37.36 au · Q 56.09 au"
+    dim: "41.1 au from the Sun in March 2026"
+  - label: "Orbital period"
+    value: "319 years"
+    dim: "barycentric"
+  - label: "Observation arc"
+    value: "12.9 years, May 2013 to March 2026"
+    dim: "5 DECam precoveries and 28 published Rubin positions · was 13 days"
+  - label: "Brightness and size"
+    value: "i ≈ 23.4 · H_i ≈ 7.3"
+    dim: "estimated 70 to 190 km across, for albedos of 0.20 to 0.04 and V − i of 0.4 to 0.9"
 viewer_data:
   el:
     a: 46.7242345133
@@ -107,6 +117,10 @@ reproduce:
       label: "33 input positions in degrees, uncertainties and observed minus computed offsets in arcseconds"
     - path: findings/code/2026-eb130-decam-precovery/orbit.csv
       label: "Barycentric orbit in the J2000 ecliptic at the last Rubin observation"
+    - path: findings/code/2026-eb130-decam-precovery/notes.md
+      label: "Detailed checks, failed tests and left-out data"
+    - path: findings/code/2026-eb130-decam-precovery/dynamics.csv
+      label: "10 Myr integrations of the test orbits"
   repo: null
   data_inputs: "NOIRLab Astro Data Archive DECam images and masks. MPC observations of 2026 EB130. Gaia DR3 and DESI Legacy Imaging Surveys."
 credit:
@@ -125,28 +139,29 @@ reported_to: "MPC, 24 December 2026, submission 2026-12-24T11:54:41.889_0000CRpK
 ---
 
 ## Plain-language summary
-Rubin Observatory tracked 2026 EB130 for 13 days. We found a moving source in images taken nearly 13 years earlier. If the link holds, this object stays between about 37 and 56 times Earth’s distance from the Sun.
+2026 EB130 is a Kuiper belt object (KBO) that Rubin Observatory discovered in March 2026 and followed for 13 days, too short to know its orbit. We found what appears to be the same object in archive images going back to 2013, called precoveries. They give an ordinary Kuiper belt orbit between 37 and 56 times Earth's distance from the Sun.
 
 ## Introduction
-The [JPL short-arc solution](https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2026%20EB130&full-prec=true) E2026O11 gave a poorly constrained semimajor axis near 2,353 au. We tested the identification using earlier images from the Dark Energy Camera.
+The [JPL orbit](https://ssd-api.jpl.nasa.gov/sbdb.api?sstr=2026%20EB130&full-prec=true) (solution E2026O11) uses only the 13-day arc. It gives a ≈ 2,350 au and e ≈ 0.99, with very large uncertainties.
 
 ## Methods
-Four of 500 displaced searches matched or exceeded the initial score in 2023–25 images. We fixed predictions and test rules before opening older images. The 2021 result informed the 2013 and 2016 predictions. We tested those two years separately.
-
-We registered the images against Gaia DR3, subtracted and masked catalogued sources in 2013 and 2016, and combined matched-filter maps along the predicted motion. We searched for a common shift inside the three-sigma prediction region. The control counts below compare the same search at displaced positions.
+A lead in DECam and VST images of 2023 to 2025 gave a first orbit. We used it to predict the object's place in DECam images of 2021, then 2013 and 2016, with the predictions and pass rules fixed before opening the images. The search was repeated at about 2,000 displaced positions for each year. To find the dynamical class, we integrated the fitted orbit and 10 others with slightly different speeds for 10 Myr with the giant planets.
 
 ## Results
-The source moved 33″ between 7 and 9 May 2013. Each position was empty on the other night, despite a galaxy near the first position. We measured all three exposures separately. For each later year we report one stack at the mean UTC midpoint.
+The object moved 33″ between 7 and 9 May 2013, and each position is empty on the other night.
 
-| Year | Combined S/N | Controls as high |
+| Year | Combined S/N | Displaced searches as strong |
 |---|---:|---:|
 | 2013 | 14.3 | 1 of 1,899 |
 | 2016 | 6.9 | 4 of 1,979 |
 | 2021 | 5.65 | 1 of 2,000 |
 
-The 2021 pair moved 1.52″ against 1.46″ predicted. Fixed-sky stacking gave S/N 2.69. In 2016 the fixed-sky score was 6.1, so that stack alone gives little evidence of motion.
+The 5 DECam and 28 Rubin positions fit one orbit with χ² = 23.3 for 60 degrees of freedom. The RMS is 0.07″ per axis. No test orbit stays in a resonance with Neptune, and i stays between 8° and 12°, so this is a hot classical orbit.
 
 ## Discussion
-Fitting the five DECam and 28 Rubin positions gives barycentric a = 46.724 ± 0.013 au. We used a Sun and four giant planet model, a broad velocity prior and a shared 0.03″ nightly error. The uncertainty is formal. Omitting each stack in turn predicts its position within 0.31″. The 2023–25 measurements are excluded.
+The precoveries stay candidates until someone independent confirms them. The 2013 images carry most of the weight. The 2016 stack scores almost as well when it is not shifted along the motion (6.1 against 6.9), so alone it says little about motion.
 
-To check the linkage, combine the attached ADES with the 28 published MPC 80-column positions in Find_Orb using DE421. It retained all 33 with mean residual 0.08″. The heliocentric semimajor axis was 46.82 au with both stacks and 46.88 au without them at 25 March 2026. Independent confirmation is pending.
+The 2023 to 2025 lead is weak, with 4 of 500 displaced searches as strong, and its positions are not in the fit. A separate Find_Orb fit keeps all 33 positions and gives a heliocentric a of 46.82 au. New images in the 2027 season would test the orbit.
+
+## Corrections
+- 2026-12-26: rewrote the page to be shorter and clearer and moved the detailed checks to notes.md. Added the dynamical class, the magnitudes and the size range. No position or orbit has changed. Corrected residuals.csv: the east offsets of the 28 Rubin positions were wrong by a full turn in right ascension. The fit was not affected.

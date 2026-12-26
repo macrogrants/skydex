@@ -1,13 +1,14 @@
 ---
 id: shcg003-subaru-decam-vst-extreme-tno
-name: "SHCG003"
-short_description: "A distant candidate on a 2,200-year orbit that takes it 300 times farther from the Sun than Earth"
-claim: "SHCG003 is a candidate trans-Neptunian object with a = 168.4 au, e = 0.79 and perihelion 35.567 au, seen 36.1 au from the Sun in November 2019. 40 positions from Subaru HSC, DECam and VST on 21 nights, 2017-07-27 to 2020-12-03, fit one orbit to 0.08 arcsec rms. COIAS previously reported detections from images taken on 23 October 2019. We propose the linkage."
+name: "SHCG003 (scattering TNO candidate)"
+short_description: "Scattering TNO candidate on an orbit reaching 301 au, with a 3.4-year observation arc"
+claim: "SHCG003 is a candidate scattering trans-Neptunian object with barycentric a = 168.36 ± 0.03 au, e = 0.789, i = 21.7°, q = 35.6 au, Q = 301 au and H_r ≈ 7.7. We linked a COIAS tracklet of October 2019 to Subaru HSC, DECam and VST archive images: 40 positions on 21 nights over 3.4 years fit one orbit with 0.08″ RMS per axis."
 claim_type: link
 status: candidate
 kind: trans-neptunian-object
 uat:
   - "Trans-Neptunian objects"
+  - "Scattered disk objects"
   - "Orbit determination"
 moving: true
 discoverer: "Ba Cong Vu (@souhhcong)"
@@ -38,18 +39,24 @@ coords:
 identifiers:
   - "SHCG003"
 summary_rows:
+  - label: "Class"
+    value: "scattering (candidate)"
+    dim: "a changes by 3 to 24 au within 10 Myr in all 11 test orbits"
   - label: "Orbit"
-    value: "a 168.4 au · e 0.7887 · i 21.695°"
-    dim: "formal 95% range of a: 168.3 to 168.4 au"
-  - label: "Nearest and farthest"
-    value: "35.567 and 301.1 au"
-    dim: "formal 95% ranges: 35.565 to 35.569 and 301.0 to 301.3 au"
-  - label: "Data"
-    value: "32 Subaru HSC + 7 DECam + 1 VST positions"
-    dim: "2017-07-27 to 2020-12-03 · χ² 52.7 for 74 degrees of freedom"
-  - label: "Brightness"
-    value: "r ≈ 23.3"
-    dim: "median of 6 Subaru exposures · about 107 km across if it reflects 10% of sunlight (75 to 169 km for 20% to 4%)"
+    value: "a 168.36 ± 0.03 au · e 0.789 · i 21.70°"
+    dim: "barycentric · formal 1σ error"
+  - label: "Perihelion and aphelion"
+    value: "q 35.57 au · Q 301.1 au"
+    dim: "36.1 au from the Sun in November 2019, near perihelion"
+  - label: "Orbital period"
+    value: "2,180 years"
+    dim: "barycentric"
+  - label: "Observation arc"
+    value: "3.4 years, July 2017 to December 2020"
+    dim: "40 positions on 21 nights: 32 Subaru HSC, 7 DECam, 1 VST"
+  - label: "Brightness and size"
+    value: "r ≈ 23.3 · H_r ≈ 7.7"
+    dim: "estimated 75 to 170 km across, for albedos of 0.20 to 0.04 and V − r = 0.25"
 viewer_data:
   el:
     a: 168.357389
@@ -116,6 +123,10 @@ reproduce:
       label: "Barycentric elements, ecliptic J2000"
     - path: findings/code/shcg003-subaru-decam-vst-extreme-tno/exposures.csv
       label: "Input images, detector IDs, midpoint weights and DECam registration offsets in arcseconds"
+    - path: findings/code/shcg003-subaru-decam-vst-extreme-tno/notes.md
+      label: "Detailed checks, failed tests and left-out data"
+    - path: findings/code/shcg003-subaru-decam-vst-extreme-tno/dynamics.csv
+      label: "10 Myr integrations of the test orbits"
   repo: null
   data_inputs: "HSC-SSP Public Data Release 3; NOIRLab Astro Data Archive (DECam); ESO Science Archive Facility (VST); MPC Isolated Tracklet File. Subaru visits are in ADES. See exposures.csv for the other frames."
 credit:
@@ -134,28 +145,21 @@ reported_to: "MPC, 2026-12-24, submissions 2026-12-24T11:01:56.152_0000CRor and 
 ---
 
 ## Plain-language summary
-SHCG003 appears to follow a very eccentric orbit. It was 36 times farther from the Sun than Earth in 2019, close to its nearest point, and travels out to about 300 times. One trip around the Sun takes about 2,200 years.
+SHCG003 is a candidate trans-Neptunian object (TNO), an icy body perhaps 75 to 170 km across on a very elongated orbit. It was near its closest point in 2019, 36 times farther from the Sun than Earth. At its farthest it is about 300 times farther than Earth, and one orbit takes about 2,180 years.
 
 ## Introduction
-The Minor Planet Center keeps many Subaru detections that were never linked to an orbit. COIAS previously reported detections from exposures taken on 23 October 2019 (tracklet H214665). These detections remained in the Isolated Tracklet File on 24 December 2026.
+COIAS volunteers reported this object from Subaru images of 23 October 2019 (tracklet H214665). The tracklet was still in the MPC's Isolated Tracklet File, without an orbit, on 24 December 2026. Its perihelion lies only about 5.5 au beyond Neptune's orbit, close enough for Neptune to change it.
 
 ## Methods
-Source lists of 56 public Subaru exposures on five nights from 23 November to 2 December 2019 were linked with an orbit model at 35 to 400 au and joined with unlinked reports. The same search on ten artificially shifted skies gave no link of four or more nights. We tested the orbit on DECam images from 2017–19 and VST images from 2020. We fixed the DECam rules before examining the predicted positions.
-
-We converted Subaru DATE-AVG from TAI to UTC and registered DECam to Gaia DR3 at each exposure epoch. The exposure table gives shifts and leave-one-star-out RMS in arcseconds. Scores come from the original searches.
+We linked source lists from 56 Subaru HSC exposures of November and December 2019 with unlinked MPC reports. We then tested the orbit on DECam images of 2017 to 2019 and VST images of 2020, with the DECam rules fixed in advance. To find the dynamical class, we integrated the fitted orbit and 10 others with slightly different speeds for 10 Myr with the giant planets.
 
 ## Results
-Seven usable DECam images from July 2017 to September 2018 scored 13.8 together. The best of 2,000 displaced searches scored 4.6. On 21 and 22 September 2019 UTC the scores were 8.22 and 7.02. None of 2,000 displaced searches matched the weaker-night score on a common orbit. A separate VST test also had zero matches in 2,000 trials. Find_Orb with DE421 independently supports this orbit. COIAS's own positions are not used in the fit.
+Seven DECam images of 2017 and 2018 score 13.8 together, against 4.6 for the best of 2,000 searches at displaced positions. Five of them give positions for the fit. In DECam images of September 2019 and in VST images of 2020, none of 2,000 displaced searches did as well. The same linking on ten artificially shifted skies gave no link of four or more nights.
 
-| Element | Value (95% range, formal) |
-|---|---|
-| Semi-major axis | 168.4 au (168.3 to 168.4) |
-| Eccentricity | 0.7887 (0.7886 to 0.7888) |
-| Perihelion | 35.567 au (35.565 to 35.569) |
-| Aphelion | 301.1 au (301.0 to 301.3) |
-| Inclination | 21.695° (21.695 to 21.696) |
-
-The elements are barycentric for 20 November 2019. Subaru positions agree with the Legacy Surveys catalogue to about 0.02″.
+In every test orbit a changes by 3 to 24 au within 10 Myr. The usual limit is 1.5 au, so SHCG003 is a scattering object. One of the 11 also spends most of its time in the distant 13:1 resonance.
 
 ## Discussion
-Independent confirmation is pending. An earlier trial had revealed the VST source. The independent 2017–18 DECam test supports the orbit. The object is not seen in a single short DECam exposure of November 2023, which was probably too shallow. Its nearest point is only about 5.5 au beyond Neptune's orbit, so Neptune has probably shaped its orbit.
+Independent confirmation is pending. An earlier trial had already revealed the VST source, so the 2017 and 2018 DECam images are the stronger test. The object is not seen in a single short DECam exposure of November 2023, which was probably too shallow. Deeper images from 2023 or later would extend the arc and test the orbit.
+
+## Corrections
+- 2026-12-26: rewrote the page to be shorter and clearer and moved the detailed checks to notes.md. Added the dynamical class and the absolute magnitude. No position or orbit has changed.

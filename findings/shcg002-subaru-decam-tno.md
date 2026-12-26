@@ -1,8 +1,8 @@
 ---
 id: shcg002-subaru-decam-tno
-name: "SHCG002"
-short_description: "A candidate Kuiper belt object tracked for six years with Subaru, DECam and CFHT"
-claim: "SHCG002 is a candidate trans-Neptunian object with a = 42.19 au, e = 0.106 and perihelion 37.70 au, seen 39.0 au from the Sun in November 2019. 44 positions from Subaru HSC, DECam and CFHT on 20 nights, 2015-09-10 to 2021-10-14, fit one orbit to 0.08 arcsec rms. COIAS previously reported detections from images taken on 27 October and 2 November 2019. We propose the linkage."
+name: "SHCG002 (TNO candidate near the 5:3 resonance)"
+short_description: "TNO candidate in or near Neptune's 5:3 resonance, with a 6.1-year observation arc"
+claim: "SHCG002 is a candidate trans-Neptunian object in or near Neptune's 5:3 mean-motion resonance, with barycentric a = 42.190 ± 0.002 au, e = 0.106, i = 12.2°, q = 37.7 au and H_r ≈ 7.9. We linked two COIAS tracklets of October and November 2019 to Subaru HSC, DECam and CFHT archive images: 44 positions on 20 nights over 6.1 years fit one orbit with 0.08″ RMS per axis."
 claim_type: link
 status: candidate
 kind: trans-neptunian-object
@@ -38,18 +38,24 @@ coords:
 identifiers:
   - "SHCG002"
 summary_rows:
+  - label: "Class"
+    value: "undecided: 5:3 resonant or hot classical (candidate)"
+    dim: "6 of 41 test orbits stay in the resonance for 10 Myr, 27 more for over half of it"
   - label: "Orbit"
-    value: "a 42.190 au · e 0.1064 · i 12.247°"
-    dim: "formal 95% range of a: 42.187 to 42.194 au"
-  - label: "Nearest and farthest"
-    value: "37.70 and 46.68 au"
-    dim: "formal 95% ranges: 37.697 to 37.704 and 46.676 to 46.684 au"
-  - label: "Data"
-    value: "30 Subaru HSC + 8 DECam + 6 CFHT positions"
-    dim: "2015-09-10 to 2021-10-14 · χ² 69.0 for 82 degrees of freedom"
-  - label: "Brightness"
-    value: "r ≈ 23.8"
-    dim: "median of 5 Subaru exposures · about 98 km across if it reflects 10% of sunlight (69 to 155 km for 20% to 4%)"
+    value: "a 42.190 ± 0.002 au · e 0.106 · i 12.25°"
+    dim: "barycentric · formal 1σ error"
+  - label: "Perihelion and aphelion"
+    value: "q 37.70 au · Q 46.68 au"
+    dim: "39.0 au from the Sun in November 2019"
+  - label: "Orbital period"
+    value: "274 years"
+    dim: "barycentric"
+  - label: "Observation arc"
+    value: "6.1 years, September 2015 to October 2021"
+    dim: "44 positions on 20 nights: 30 Subaru HSC, 8 DECam, 6 CFHT"
+  - label: "Brightness and size"
+    value: "r ≈ 23.8 · H_r ≈ 7.9"
+    dim: "estimated 70 to 155 km across, for albedos of 0.20 to 0.04 and V − r = 0.25"
 viewer_data:
   el:
     a: 42.190268
@@ -120,6 +126,10 @@ reproduce:
       label: "Barycentric elements, ecliptic J2000"
     - path: findings/code/shcg002-subaru-decam-tno/exposures.csv
       label: "Input images, detector IDs, midpoint weights and star registration offsets in arcseconds (CFHT: Gaia DR3 minus Legacy Surveys)"
+    - path: findings/code/shcg002-subaru-decam-tno/notes.md
+      label: "Detailed checks, failed tests and left-out data"
+    - path: findings/code/shcg002-subaru-decam-tno/dynamics.csv
+      label: "10 Myr integrations of the test orbits"
   repo: null
   data_inputs: "HSC-SSP Public Data Release 3; NOIRLab Astro Data Archive (DECam); Canadian Astronomy Data Centre (CFHT); MPC Isolated Tracklet File. Subaru visits are in ADES. See exposures.csv for the other frames."
 credit:
@@ -138,42 +148,24 @@ reported_to: "MPC, 2026-12-24, submission 2026-12-24T11:01:56.152_0000CRor, pend
 ---
 
 ## Plain-language summary
-SHCG002 appears to be a small icy body beyond Neptune, about 39 times farther from the Sun than Earth, on a modestly stretched orbit of about 274 years. It is now seen in images from 2015, 2019 and 2021, so its orbit is well known.
+SHCG002 is a candidate trans-Neptunian object (TNO), an icy body perhaps 70 to 155 km across that was 39 times farther from the Sun than Earth in 2019. Its orbit is in or near the 5:3 resonance, in which an object circles the Sun three times for every five orbits of Neptune.
 
 ## Introduction
-The Minor Planet Center keeps many Subaru detections that were never linked to an orbit. COIAS previously reported detections from exposures taken on 27 October and 2 November 2019 (tracklets H471227 and H471225). These detections remained in the Isolated Tracklet File on 24 December 2026.
+COIAS volunteers reported this object from Subaru images of 27 October and 2 November 2019 (tracklets H471227 and H471225). Both were still in the MPC's Isolated Tracklet File, without an orbit, on 24 December 2026.
 
 ## Methods
-Source lists of 56 public Subaru exposures on five nights from 23 November to 2 December 2019 were linked with an orbit model at 35 to 400 au and joined with unlinked reports. The same search on ten artificially shifted skies gave no link of four or more nights. We then tested the orbit on DECam images of 21 and 22 September 2019 UTC, on DECam narrow-band images of September and October 2021 and, after refitting, on CFHT images of 10 and 11 September 2015. The rules for 2021 and 2015 were fixed before those images were downloaded. One fault in the CFHT star matching was corrected after a run on empty sky and before the object's place was examined.
-
-We converted Subaru DATE-AVG from TAI to UTC and registered DECam and CFHT to Gaia DR3 at each exposure epoch. The exposure table gives shifts and leave-one-star-out RMS in arcseconds. Scores come from the original searches.
+We linked source lists from 56 Subaru HSC exposures of November and December 2019 with unlinked MPC reports. We then predicted the object's place in DECam images of 2019 and 2021 and CFHT images of 2015. The rules for 2021 and 2015 were fixed before those images were downloaded. To find the dynamical class, we integrated the fitted orbit and 40 others drawn from its full uncertainties for 10 Myr with the giant planets.
 
 ## Results
-Each score below is compared with 2,000 searches at displaced places, and none of them did as well.
+SHCG002 is found in the DECam images of 2019 and 2021 and the CFHT images of 2015. In each case none of 2,000 searches at displaced positions did as well. The same linking on ten artificially shifted skies gave no link of four or more nights.
 
-| Images | Score | Best displaced |
-|---|---|---|
-| DECam, 21 and 22 September 2019, weaker night | 4.07 | below 4.07 |
-| DECam N708, 14 September 2021, without the best exposure | 13.2 | 3.4 |
-| DECam N673, 12 to 15 October 2021, without the best exposure | 4.7 | 2.7 |
-| CFHT r and gri, 10 and 11 September 2015, weaker night | 14.5 | 5.1 |
-
-On 14 September 2021 it moved 3.2″ per hour, as predicted, while nearby stars stayed still. The two CFHT nights are 91″ apart along the orbit. In the Subaru lists of other nights, 19 of 24 exposures have a source at the predicted place, where about one is expected by chance. COIAS's own positions are not used in the fit. Find_Orb with DE421 keeps 43 of the 44 positions and gives a = 42.190 au for the same date and centre.
-
-| Element | Value (95% range, formal) |
-|---|---|
-| Semi-major axis | 42.190 au (42.187 to 42.194) |
-| Eccentricity | 0.1064 (0.1064 to 0.1065) |
-| Perihelion | 37.701 au (37.697 to 37.704) |
-| Aphelion | 46.680 au (46.676 to 46.684) |
-| Inclination | 12.2468° (12.2466 to 12.2470) |
-
-The elements are barycentric for 16 November 2019. Subaru positions agree with the Legacy Surveys catalogue to about 0.02″.
+All 41 test orbits librate in the 5:3 resonance for part of the 10 Myr, 33 of them for more than half of it, but only 6 throughout. The amplitude is large, typically about 140°, so the orbit lies near the edge of the resonance. If it is not resonant, SHCG002 is a hot classical object.
 
 ## Discussion
-Confirmation by others is pending. The October 2021 images are shallow: that search finds 57 to 69% of artificial copies, and SHCG002 is clear only in their sum. In 2015 it is 0.3 mag (r) and about 0.7 mag (gri) brighter than expected from 2019, which is unexplained. A source of about r = 25 may lie under it on 11 September. Only one CFHT image of that night covers its place of 10 September, and it is empty there.
+Independent confirmation is pending. In September 2015 SHCG002 is 0.3 mag (r) and about 0.7 mag (gri) brighter than the 2019 data predict, which is unexplained. A source of about r = 25 may lie under it on 11 September. The October 2021 images are shallow and show it clearly only when summed.
 
-A Subaru recovery test failed. It required matches on most nights but could only count nights with at least three exposures. The 2017 DECam and 2020 VST searches missed SHCG002. Those searches recover 73% and 29% of artificial copies, so they do not rule it out.
+Find_Orb keeps 43 of the 44 positions and gives the same a. One Subaru recovery test failed. It required matches on most nights but could only count nights with at least three exposures. Searches of DECam images of 2017 and VST images of 2020 missed the object, but they recover only 73% and 29% of artificial copies, so they do not rule it out. An independent measurement of the archive images, or new ones, would test the link.
 
 ## Corrections
 - 2026-12-24: added six CFHT positions of September 2015 and six DECam positions of September and October 2021, and refitted the orbit. From the 32 positions of 2019 it was a = 42.28 au (42.16 to 42.45), e = 0.118, perihelion 37.3 au. The 32 earlier positions are unchanged.
+- 2026-12-26: rewrote the page to be shorter and clearer and moved the detailed checks to notes.md. Added the dynamical class and the absolute magnitude. No position or orbit has changed.
