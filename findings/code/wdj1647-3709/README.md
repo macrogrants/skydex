@@ -1,0 +1,23 @@
+# Files for wdj1647-3709
+
+- `light.csv`: brightness. `survey`, `band`, `mjd_tdb` (barycentric, TDB, modified Julian date), `dmag` (magnitude minus the mean of the set), `err`. ZTF times come from the SNAD mirror, which gives mid-exposure times already corrected to the Sun; they were moved to TDB and to the barycentre. Gaia times were moved from TCB to TDB.
+- `atlas.csv`: ATLAS forced photometry on difference images, 30-second exposures, bad ones removed (error flag, error over 60 microjansky, chi/N over 3, limit brighter than 17.5). `mjd_tdb` barycentric mid-exposure, `filter` (c cyan, o orange), `set` (telescope and reference image), `flux_ujy` and `err_ujy` in microjansky; the star itself has about 280 in c and 220 in o.
+- `exposures.csv`: 16 DESI DR1 exposures (February to April 2021; survey validation, HEALPix 9602, target 39633025813709909), 3 of SDSS (1 May 2002, plate 818, fibre 26) and 4 of BOSS (September 2011, plate 5198, fibre 511). Middle of the exposure, barycentric; length in seconds.
+- `spectra_target.csv`: those 23 exposures around the hydrogen lines, averaged in steps of 5 angstroms (vacuum wavelength), flux and error (-1 = no data).
+- `spectra_wd.csv`: the same for WDJ164858.30+364825.40 (Gaia DR4 1351385556740038528), a white dwarf in 15 of the 16 DESI exposures.
+- `gemini.csv`: middle of the four Gemini exposures of this star (programme GN-2012A-Q-30), barycentric, from the catalogue of the Canadian Astronomy Data Centre. The spectra themselves were not used.
+- `check_cycle.py`: computes the numbers (one to two minutes). `uv run --with numpy,pandas,scipy python check_cycle.py`. Writes `numbers.json`, `splitting.csv` (splitting in each exposure) and `aliases.csv`.
+- `read_gemini_figure.py`: measures the splitting in the two Gemini spectra of figure 2 of Nitta et al. (2017). The figure is not attached; the script says where to get it. Result: 2.33 ± 0.07 (upper) and 4.13 ± 0.09 (lower); 0.1 was added to the errors, as for the other exposures. The paper does not say which of the two pairs of exposures it shows, nor which spectrum was taken first.
+- `make_figure.py`: draws the figure. `uv run --with numpy,pandas,matplotlib,pillow python make_figure.py`
+
+**How the splitting is measured.** H beta and H gamma are each described by a middle part and two outer parts at a distance of 4.67e-7 x wavelength² x B (angstroms, B in million gauss), on a broad shallow dip. The shape is the same in all 23 exposures; only B is free in each. Chi-square is 2,328 for 1,711, so the shape is only roughly right, and the errors were enlarged. B is a way to express the splitting, not a fitted magnetic model. Read by eye from averaged spectra, the outer parts of H beta lie about 18 and 47 angstroms from the middle, which is 1.6 and 4.3 million gauss.
+
+**Second measure.** The mean distance of the missing light from the line centre, for both lines, without any line shape. It gives the same cycle and is used only to check the choice between the cycle and its one-day copies.
+
+**How strong the test with the older spectra is.** `check_cycle.py` prints it, and `numbers.json` keeps it (`period_desi_ztf`, `old_seven_chi2`). DESI and ZTF alone give 109.63216 ± 0.00021 minutes. At that period the 7 exposures of 2002 and 2011 have chi-square 12.5; a constant splitting gives 246. Inside the error of the period (0.17 of a cycle by 2002) chi-square runs from 12 to 196, so the agreement supports the cycle but is not a clean forecast.
+
+**Columns of `aliases.csv`** (the cycle and its copies one and two cycles a day away): `period_min` best period from DESI and ZTF g and r; `score_desi_ztf` gain in ZTF minus the chi-square left in DESI; `left_desi` chi-square left in the 16 DESI exposures (11 degrees of freedom); `miss_of_7_old` chi-square of the 7 exposures of 2002 and 2011 against the forecast of exactly that period, nothing fitted; `corr_old` correlation of forecast and measurement; `period_all`, `err_all`, `score_all`, `left_all` the same with all 23 exposures; `score_all_second_measure` as `score_all`, with the second measure. The fair comparison is `score_all`: from DESI and ZTF alone the period is known to 0.0002 minutes, which is up to 0.2 of a cycle by 2002, so each copy must be allowed its own best period.
+
+**The earlier period range.** Lawrie (2013) gives 84 to 190 minutes, most likely 89.1 minutes (16.15 cycles a day). The cycle found here, miscounted by three cycles a day, would be 89.2 minutes.
+
+**The earlier table.** `c012_full_48k_metrics.csv` in Zenodo 25558495 (L. Bustabad Alonso, 23 December 2026) gives `bls_period_d` 0.07613316 (109.6317 minutes) for this star, with `final_bucket` QUIET_NO_ULTRASHORT_DETECTION. It was not used here.
