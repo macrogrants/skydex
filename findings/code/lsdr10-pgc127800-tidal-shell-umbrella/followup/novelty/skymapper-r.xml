@@ -1,0 +1,291 @@
+<?xml version="1.0" encoding="utf-8"?><?xml-stylesheet type="text/xsl" href="votable_sia.xsl"?>
+<!-- Produced with astropy.io.votable version 7.2.0
+     http://www.astropy.org/ -->
+<VOTABLE version="1.2" xmlns="http://www.ivoa.net/xml/VOTable/v1.2" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.ivoa.net/xml/VOTable/v1.2">
+ <DESCRIPTION>
+  SkyMapper DR4 Image Access
+ </DESCRIPTION>
+ <RESOURCE type="results">
+  <DESCRIPTION>
+   By downloading SkyMapper data you agree to observe the policies
+   published at http://skymapper.anu.edu.au/policies/
+  </DESCRIPTION>
+  <INFO name="QUERY_STATUS" value="OK"/>
+  <PARAM ID="Service_Name" arraysize="*" datatype="char" name="Service Name" value="SkyMapper DR4 Simple Image Access Service (Public Access)"/>
+  <PARAM ID="Service_Identifier" arraysize="*" datatype="char" name="Service Identifier" value="ivo://nci.org.au/skymapper/siap"/>
+  <PARAM ID="Service_URL" arraysize="*" datatype="char" name="Service URL" value="https://api.skymapper.nci.org.au/public/siap/dr4/query?"/>
+  <PARAM ID="Service_Publisher" arraysize="*" datatype="char" name="Service Publisher" value="National Computational Infrastructure Australia (ivo://nci.org.au)"/>
+  <PARAM ID="Service_Contact" arraysize="*" datatype="char" name="Service Contact" value="SkyMapper Helpdesk (skymapper@anu.edu.au)"/>
+  <PARAM ID="INPUT_POS" arraysize="*" datatype="char" name="INPUT:POS" value="12.113283,-59.124091"/>
+  <PARAM ID="INPUT_SIZE" arraysize="*" datatype="char" name="INPUT:SIZE" value="0.09"/>
+  <PARAM ID="INPUT_INTERSECT" arraysize="*" datatype="char" name="INPUT:INTERSECT" value="covers"/>
+  <PARAM ID="INPUT_BAND" arraysize="*" datatype="char" name="INPUT:BAND" value="r"/>
+  <PARAM ID="INPUT_FORMAT" arraysize="*" datatype="char" name="INPUT:FORMAT" value="image/fits"/>
+  <PARAM ID="INPUT_VERB" arraysize="*" datatype="char" name="INPUT:VERB" value="3"/>
+  <TABLE nrows="4">
+   <FIELD ID="image_name" arraysize="*" datatype="char" name="image_name" ucd="VOX:Image_Title">
+    <DESCRIPTION>
+     Image name
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="format" arraysize="*" datatype="char" name="format" ucd="VOX_Image_Format">
+    <DESCRIPTION>
+     MIME-type of the requested image
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="band" arraysize="*" datatype="char" name="band" ucd="VOX:BandPass_ID">
+    <DESCRIPTION>
+     SkyMapper filter (u,v,g,r,i,z)
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="get_image" arraysize="*" datatype="char" name="get_image" ucd="VOX:Image_AccessReference">
+    <DESCRIPTION>
+     Image download URL
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="preview" arraysize="*" datatype="char" name="preview" ucd="meta.ref.url">
+    <DESCRIPTION>
+     Download PNG preview
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="get_fits" arraysize="*" datatype="char" name="get_fits" ucd="meta.ref.url">
+    <DESCRIPTION>
+     Download FITS
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="get_mask" arraysize="*" datatype="char" name="get_mask" ucd="meta.ref.url">
+    <DESCRIPTION>
+     Download FITS bitmask
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="ra_cntr" datatype="double" name="ra_cntr" precision="F5" ucd="POS_EQ_RA_MAIN" unit="deg">
+    <DESCRIPTION>
+     ICRS Right Ascension of the image centre
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="dec_cntr" datatype="double" name="dec_cntr" precision="F5" ucd="POS_EQ_DEC_MAIN" unit="deg">
+    <DESCRIPTION>
+     ICRS Declination of the image centre
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="exptime" datatype="float" name="exptime" precision="F1" ucd="time.duration;obs.exposure" unit="s">
+    <DESCRIPTION>
+     On-sky exposure time
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="mjd_obs" datatype="double" name="mjd_obs" precision="F5" ucd="VOX:Image_MJDateObs" unit="d">
+    <DESCRIPTION>
+     Modified Julian Date of exposure start
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="size" arraysize="2" datatype="int" name="size" ucd="phys.angsize" unit="arcsec">
+    <DESCRIPTION>
+     Angular size of image
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="naxis" arraysize="2" datatype="short" name="naxis" ucd="VOX:Image_Naxis" unit="pix">
+    <DESCRIPTION>
+     Image size in pixels
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="scale" arraysize="2" datatype="float" name="scale" precision="F4" ucd="VOX:Image_Scale" unit="arcsec.pix-1">
+    <DESCRIPTION>
+     WCS pixel scale of each image axis
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="unique_image_id" arraysize="*" datatype="char" name="unique_image_id" ucd="meta.id;meta.main">
+    <DESCRIPTION>
+     Unique image identifier [image_id]-[ccd]
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="image_type" arraysize="*" datatype="char" name="image_type" ucd="meta.note">
+    <DESCRIPTION>
+     Type of image
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="filesize" datatype="int" name="filesize" ucd="VOX:Image_Filesize" unit="kbyte">
+    <DESCRIPTION>
+     Estimated FITS filesize in kB
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="pixflags" arraysize="*" datatype="char" name="pixflags" ucd="VOX:Image_PixFlags">
+    <DESCRIPTION>
+     Pixel flags of source image (C=raw cutout, V=suitable for
+     visualisation only)
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="airmass" datatype="float" name="airmass" precision="F2" ucd="obs.airmass">
+    <DESCRIPTION>
+     Airmass of exposure
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="mean_fwhm" datatype="float" name="mean_fwhm" precision="F2" ucd="instr.obsty.seeing;stat.mean" unit="arcsec">
+    <DESCRIPTION>
+     Mean image seeing FWHM as calculated by Science Data Pipeline
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="mean_elong" datatype="float" name="mean_elong" precision="F2" ucd="phys.size.axisratio;stat.mean">
+    <DESCRIPTION>
+     Mean image source elongation as calculated by Science Data
+     Pipeline
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="zpapprox" datatype="float" name="zpapprox" precision="F3" ucd="arith.zp;phot.mag" unit="mag">
+    <DESCRIPTION>
+     Approximate frame zeropoint. Refer to docs for more info.
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="crpix" arraysize="2" datatype="float" name="crpix" precision="F3" ucd="VOX:WCS_CoordRefPixel" unit="pix">
+    <DESCRIPTION>
+     Pixel coordinates of the WCS reference pixel
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="crval" arraysize="2" datatype="double" name="crval" precision="F5" ucd="VOX:WCS_CoordRefValue" unit="deg">
+    <DESCRIPTION>
+     World coordinates of the WCS reference pixel
+    </DESCRIPTION>
+   </FIELD>
+   <FIELD ID="cdmatrix" arraysize="4" datatype="double" name="cdmatrix" precision="E6" ucd="VOX:WCS_CDMatrix">
+    <DESCRIPTION>
+     WCS CD matrix. Elements are ordered as CD[i,j] = [1,1], [1,2],
+     [2,1], [2,2]
+    </DESCRIPTION>
+   </FIELD>
+   <PARAM ID="instrument" arraysize="16" datatype="char" name="instrument" ucd="INST_ID" value="SkyMapper.Imager">
+    <DESCRIPTION>
+     Instrument name
+    </DESCRIPTION>
+   </PARAM>
+   <PARAM ID="naxes" arraysize="1" datatype="short" name="naxes" ucd="VOX:Image_Naxes" value="2">
+    <DESCRIPTION>
+     Number of image axes
+    </DESCRIPTION>
+   </PARAM>
+   <PARAM ID="crefframe" arraysize="4" datatype="char" name="crefframe" ucd="VOX:STC_CoordRefFrame" value="ICRS">
+    <DESCRIPTION>
+     Coordinate system reference frame
+    </DESCRIPTION>
+   </PARAM>
+   <PARAM ID="proj" arraysize="3" datatype="char" name="proj" ucd="VOX:WCS_CoordProjection" value="TPV">
+    <DESCRIPTION>
+     Tangent plane projection with a polynomial distortion function
+     described by coefficients provided in a set of PVi_j keywords.
+     The first image axis represents Right Ascension and the second
+     represents Declination
+    </DESCRIPTION>
+   </PARAM>
+   <DATA>
+    <TABLEDATA>
+     <TR>
+      <TD>SkyMapper_r_20141010133300-27_12.113-59.124_324x324</TD>
+      <TD>image/fits</TD>
+      <TD>r</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20141010133300-27&amp;format=fits&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20141010133300-27&amp;format=png&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20141010133300-27&amp;format=fits&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20141010133300-27&amp;format=mask&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>12.11348</TD>
+      <TD>-59.12405</TD>
+      <TD>5.0</TD>
+      <TD>56940.56461</TD>
+      <TD>324 324</TD>
+      <TD>653 653</TD>
+      <TD>0.4973 0.4974</TD>
+      <TD>20141010133300-27</TD>
+      <TD>short</TD>
+      <TD>1679</TD>
+      <TD>C</TD>
+      <TD>1.14</TD>
+      <TD>1.75</TD>
+      <TD>1.10</TD>
+      <TD>24.594</TD>
+      <TD>286.000 -1219.000</TD>
+      <TD>12.11932 -59.33766</TD>
+      <TD>-0.000138132 1.71227e-06 1.62357e-06 0.000138163</TD>
+     </TR>
+     <TR>
+      <TD>SkyMapper_r_20141011122950-27_12.113-59.124_324x324</TD>
+      <TD>image/fits</TD>
+      <TD>r</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20141011122950-27&amp;format=fits&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20141011122950-27&amp;format=png&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20141011122950-27&amp;format=fits&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20141011122950-27&amp;format=mask&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>12.11331</TD>
+      <TD>-59.12417</TD>
+      <TD>5.0</TD>
+      <TD>56941.52074</TD>
+      <TD>324 324</TD>
+      <TD>653 653</TD>
+      <TD>0.4973 0.4974</TD>
+      <TD>20141011122950-27</TD>
+      <TD>short</TD>
+      <TD>1679</TD>
+      <TD>C</TD>
+      <TD>1.16</TD>
+      <TD>1.30</TD>
+      <TD>1.10</TD>
+      <TD>24.920</TD>
+      <TD>-99.000 -406.000</TD>
+      <TD>12.22545 -59.22618</TD>
+      <TD>-0.000138125 1.74285e-06 1.66331e-06 0.000138159</TD>
+     </TR>
+     <TR>
+      <TD>SkyMapper_r_20180714164546-27_12.113-59.124_324x324</TD>
+      <TD>image/fits</TD>
+      <TD>r</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20180714164546-27&amp;format=fits&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20180714164546-27&amp;format=png&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20180714164546-27&amp;format=fits&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20180714164546-27&amp;format=mask&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>12.11342</TD>
+      <TD>-59.12412</TD>
+      <TD>100.0</TD>
+      <TD>58313.69847</TD>
+      <TD>324 324</TD>
+      <TD>653 653</TD>
+      <TD>0.4974 0.4974</TD>
+      <TD>20180714164546-27</TD>
+      <TD>main</TD>
+      <TD>1679</TD>
+      <TD>C</TD>
+      <TD>1.28</TD>
+      <TD>2.67</TD>
+      <TD>1.22</TD>
+      <TD>28.815</TD>
+      <TD>-249.000 -596.000</TD>
+      <TD>12.26521 -59.25269</TD>
+      <TD>-0.000138149 1.78874e-06 1.71599e-06 0.000138167</TD>
+     </TR>
+     <TR>
+      <TD>SkyMapper_r_20210825162241-27_12.113-59.124_324x324</TD>
+      <TD>image/fits</TD>
+      <TD>r</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20210825162241-27&amp;format=fits&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20210825162241-27&amp;format=png&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20210825162241-27&amp;format=fits&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>https://api.skymapper.nci.org.au/public/siap/dr4/get_image?image=20210825162241-27&amp;format=mask&amp;pos=12.113283,-59.124091&amp;size=0.09,0.09</TD>
+      <TD>12.11344</TD>
+      <TD>-59.12412</TD>
+      <TD>5.0</TD>
+      <TD>59451.68245</TD>
+      <TD>324 324</TD>
+      <TD>653 653</TD>
+      <TD>0.4973 0.4975</TD>
+      <TD>20210825162241-27</TD>
+      <TD>short</TD>
+      <TD>1679</TD>
+      <TD>C</TD>
+      <TD>1.14</TD>
+      <TD>2.80</TD>
+      <TD>1.27</TD>
+      <TD>25.271</TD>
+      <TD>644.000 -1280.000</TD>
+      <TD>12.02152 -59.34550</TD>
+      <TD>-0.000138126 2.09706e-06 2.01931e-06 0.000138168</TD>
+     </TR>
+    </TABLEDATA>
+   </DATA>
+  </TABLE>
+ </RESOURCE>
+</VOTABLE>
