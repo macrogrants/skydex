@@ -1,8 +1,8 @@
 ---
 id: u1-jovian-link
 name: JML001 · Candidate irregular satellite of Jupiter
-short_description: JML001 — A candidate irregular satellite of Jupiter, 2003–2022
-claim: A retrograde orbit about Jupiter fits 28 archival positions from 2003 to 2022 and predicts all nine positions of j005c5 and jw35003 within 0.88 arcsec.
+short_description: JML001 · A Jupiter moon candidate recovered in four held-out CFHT images
+claim: A retrograde orbit fitted to 28 positions predicts four held-out CFHT positions in 2009 within 0.17 arcsec and all nine reports of j005c5 and jw35003 within 0.88 arcsec.
 claim_type: link
 status: candidate
 kind: jovian-satellite-linkage
@@ -26,6 +26,26 @@ coords:
 viewer: data-plot
 images:
   cutouts:
+  - src: findings/assets/u1-jovian-link/1110583p.webp
+    label: Held out · 22 Aug 2009 · 07:43:27 UTC
+    crosshair:
+    - 0.349418
+    - 0.444358
+  - src: findings/assets/u1-jovian-link/1110584p.webp
+    label: Held out · 22 Aug 2009 · 07:47:27 UTC
+    crosshair:
+    - 0.451153
+    - 0.481964
+  - src: findings/assets/u1-jovian-link/1110585p.webp
+    label: Held out · 22 Aug 2009 · 07:51:20 UTC
+    crosshair:
+    - 0.550172
+    - 0.518546
+  - src: findings/assets/u1-jovian-link/1110586p.webp
+    label: Held out · 22 Aug 2009 · 07:55:14 UTC
+    crosshair:
+    - 0.649258
+    - 0.555132
   - src: findings/assets/u1-jovian-link/2003-02-25.webp
     label: 25 Feb 2003 · CFHT · 3 exposures
     crosshair:
@@ -76,9 +96,9 @@ images:
     crosshair:
     - 0.5
     - 0.5
-  cutout_label: JML001 across 10 nights. Each crosshair marks the position predicted without that night.
+  cutout_label: First four frames show one sky field on 22 August 2009. The crosshair follows the frozen prediction. Ten nightly stacks follow.
   fov_arcsec: 12.1
-  scale_label: Prediction at center · 12.1″ wide · N up, E left
+  scale_label: Crosshair = prediction · 12.1″ · N up, E left
 viewer_data:
   plot:
     mode: scatter
@@ -86,7 +106,7 @@ viewer_data:
     y_label: Prediction error (arcsec) · 0 = exact
     y_ref: 0
     series:
-    - label: Image positions (28)
+    - label: Night omitted (28)
       points:
       - - 2003.1519316
         - 0.05472
@@ -164,6 +184,16 @@ viewer_data:
         - 0.045386
       - - 2018.3790112
         - 0.416864
+    - label: Held out · 2009 (4)
+      points:
+      - - 2009.6392379
+        - 0.163483
+      - - 2009.6392455
+        - 0.115204
+      - - 2009.6392529
+        - 0.090634
+      - - 2009.6392604
+        - 0.109154
 reproduce:
   command: python3 findings/code/u1-jovian-link/fit.py
   files:
@@ -180,18 +210,27 @@ reproduce:
   - path: findings/code/u1-jovian-link/prediction_errors.py
     label: Refit without each night and reproduce the chart as CSV
   - path: findings/code/u1-jovian-link/prediction_errors.csv
-    label: All 37 chart points with UTC dates, angular errors and source IDs
-  data_inputs: Use Python 3.13 with numpy, scipy, astropy, jplephem and requests. The fit downloads the JPL DE440s kernel. Run python3 findings/code/u1-jovian-link/prediction_errors.py
-    to reproduce the plot. The first five MPC rows are j005c5 and the last four are jw35003.
+    label: All 41 chart points with UTC dates, angular errors and source IDs
+  - path: findings/code/u1-jovian-link/test_y.csv
+    label: Four held-out CFHT positions, midpoint times (UTC MJD), detector URLs and SHA-256 hashes
+  - path: findings/code/u1-jovian-link/calibration_2009.csv
+    label: Frozen predictions, local Gaia DR3 calibration and trail parameters for each exposure
+  - path: findings/code/u1-jovian-link/recovery_2009.py
+    label: Download the four CADC detectors, check the source centers and render the sequence
+  data_inputs: >-
+    Use Python 3.13 with numpy, scipy, astropy, jplephem and requests. The fit downloads JPL DE440s.
+    Run python3 findings/code/u1-jovian-link/prediction_errors.py for the chart.
+    For the images, also install fitsio, sep and Pillow and run python3 findings/code/u1-jovian-link/recovery_2009.py.
+    This uses the saved Gaia calibrations. The first five MPC rows are j005c5 and the last four are jw35003.
 credit:
-  observed_by: Original CFHT MegaCam teams and Blanco DECam observers including Scott S. Sheppard and collaborators. Archive products are listed in images.csv.
+  observed_by: CFHT MegaCam teams including Brett Gladman’s program 09BD94 for the four 2009 images, and Blanco DECam observers including Scott S. Sheppard and collaborators.
   measured_by: Matthew Lee with Codex for the archival remeasurements. The original observers separately reported j005c5 and jw35003 to the MPC.
   found_by: Matthew Lee (@matthewlee626) with OpenAI Codex for the image search, orbit fitting and proposed linkage. The date refers to the linkage recorded
     in the project history, in UTC.
 data:
   survey: CFHT MegaCam, Blanco DECam, MPC Isolated Tracklet File
-  release: Public CFHT programs 03AC17, 03AH55, 10AD95 and 16BP06 and DECam programs 2021B-0332 and 2022A-246202.
-  usage_rules: The stacks use public CFHT MegaCam exposures from CADC and Blanco DECam exposures from the NOIRLab Astro Data Archive. The comparison positions
+  release: Public CFHT programs 03AC17, 03AH55, 09BD94, 10AD95 and 16BP06 and DECam programs 2021B-0332 and 2022A-246202.
+  usage_rules: The images use public CFHT MegaCam exposures from CADC and Blanco DECam exposures from the NOIRLab Astro Data Archive. The comparison positions
     come from prior MPC reports.
 known_check:
   date: '2026-12-26'
@@ -201,34 +240,40 @@ known_check:
   - thunkii/jovian-moon-hunt JMRD and additional candidate tables
   - Skydex findings and open PRs
   result: No matching orbit found in the comparisons performed. Nine earlier MPC positions match the proposed track. Of 43 candidate tracks checked, the
-    nearest individual position was about 435 arcsec from this prediction.
+    nearest individual position was about 435 arcsec from this prediction. At the four CFHT times JMRD252 was 435 arcsec from the measured source.
 reported_to: Earlier tracklets were reported to the MPC in 2011 and 2018. No separate MPC submission of this linkage is documented here.
 ---
 
 ## Plain-language summary
 
-Could two short tracks recorded seven years apart belong to the same moon of Jupiter? I traced a faint source through 19 years of archival images. One orbit passes within one arcsecond of all nine reported positions. I use **JML001** as a working label. I originally called it U1.
+Could two short tracks recorded seven years apart belong to the same moon of Jupiter? I fitted one orbit to 28 positions spanning 2003–2022. Then I tested it on images I had never measured. **The first four frames show the same patch of sky on August 22, 2009.** Watch the bright spot move down and to the right. The crosshair shows where the orbit predicted it would be.
 
 ## Introduction
 
-I started with Canada–France–Hawaii Telescope images from February 2003. Over three nights a Sun-centered orbit fit the measurements about as well as a Jupiter-centered one. To tell the two apart, I followed the source through 2022 using images from [CADC](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/cfht/) and [NOIRLab](https://astroarchive.noirlab.edu/).
+I use **JML001** as a working label for the object I originally called U1. I started with three nights of Canada–France–Hawaii Telescope images from February 2003. A Sun-centered orbit fit those data about as well as a Jupiter-centered one. I followed the source through 2022 using [CADC](https://www.cadc-ccda.hia-iha.nrc-cnrc.gc.ca/en/cfht/) and [NOIRLab](https://astroarchive.noirlab.edu/) images.
 
 ## Methods
 
-I measured 28 positions on 11 nights using 47 exposures. The model includes Jupiter’s gravity, solar and Saturnian tides, observatory locations and light travel time.
+I used 47 exposures from 11 nights to fit the orbit. The model includes Jupiter’s gravity, tidal forces from the Sun and Saturn, observatory locations and light travel time.
 
-**The crosshair marks a prediction.** I left out one night at a time, refit the orbit and shifted that night’s filtered exposures to follow the predicted motion. Each frame shows a different patch of sky on the same contrast scale. The ten stacks use 45 exposures. I kept the two 2017 measurements in the plot but omitted the images because the source was near the detector edge.
+**Held-out test.** I saved the predictions before measuring the source. I registered four 185-second CFHT exposures against Gaia DR3 stars, checked the brightness at the predicted positions and then fitted a trailed source to measure each center. The orbit stayed fixed. Each image shows 12.1″ of sky, north up and east left. The next ten frames are nightly stacks centered on predictions from fits that omitted the displayed night.
 
-**Each dot shows how far the prediction missed.** Zero means an exact match. For the 28 image measurements, I used the orbit fitted without that night. For the nine positions from the [MPC Isolated Tracklet File](https://minorplanetcenter.net/iau/ITF/itf.txt.gz), I used the fit to all 28 image measurements. The nine reports were excluded from every fit shown here.
+**How to read the plot.** Each dot shows the distance between the predicted and measured positions. Lower is better. For the 28 original positions I omitted one night at a time. For the four 2009 measurements and nine [MPC reports](https://minorplanetcenter.net/iau/ITF/itf.txt.gz) I used the same frozen 28-position orbit.
 
 ## Results
 
-The root mean square error was **0.127″** when each night was left out and **0.111″** when fitting all 28 positions together. The largest miss among the five October 2011 positions of j005c5 and four May 2018 positions of jw35003 was **0.879″**.
+In **11 minutes 47 seconds**, the source moved **3.82″** southwest. The orbit predicted **3.87″**. The four position errors were 0.163″, 0.115″, 0.091″ and 0.109″ in time order, giving **0.123″ RMS**. A separate check that located the brightest smoothed peak in each fixed field also recovered 3.82″ of motion.
+
+The original fit had 0.111″ RMS error, rising to 0.127″ when each night was omitted. The largest miss among the five 2011 positions of j005c5 and four 2018 positions of jw35003 was 0.879″.
 
 ## Discussion
 
-I found the two tracks with an earlier orbit. They guided later work, and I knew where to select the cutouts. These are retrospective tests. I found no match in the [JMRD and other candidate tables](https://github.com/thunkii/jovian-moon-hunt/tree/b4fade6e5bb8a3e226aeae74723f3823259581b3/data/astrometry) checked. A useful next test would be a recovery in a new observing season with the prediction saved before inspecting the images.
+The 2009 recovery tests one new night within the fitted time span. The planned two-night test remains incomplete. After star registration, all four September 15 predictions fell outside the detector. Separate 2007 and 2015 searches did not meet the detection threshold.
+
+The earlier MPC tracks guided the search. Their agreement is a retrospective check. At the four August exposure times, [JMRD252](https://github.com/thunkii/jovian-moon-hunt/blob/b4fade6e5bb8a3e226aeae74723f3823259581b3/data/astrometry/jmrd_all_combined.txt#L562-L565) was about 435″ away.
 
 ## Corrections
 
 2026-12-26 — I changed the working label from U1 to JML001 and replaced the [single-night comparison](https://github.com/macrogrants/skydex/tree/36e41e4d1a8c60d0115b024e379dba03b6872385/findings/assets/u1-jovian-link) and east–north plot with dated stacks and prediction errors by year. The underlying measurements and full orbit fit are unchanged.
+
+2026-12-26 — Added the four held-out August 2009 CFHT images, measurements, chart points and replay code. The original 28-position fit and all earlier chart values are unchanged.

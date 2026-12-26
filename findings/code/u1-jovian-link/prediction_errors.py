@@ -1,6 +1,7 @@
 """Print the plotted prediction errors as CSV. Run next to fit.py and its inputs."""
 
 import csv
+import json
 import sys
 
 import numpy as np
@@ -36,3 +37,16 @@ if __name__ == "__main__":
         image = row["sample"] == "fit"
         out.writerow([t.isot, round(t.decimalyear, 7), round(error, 5 if image else 6),
                       "night omitted" if image else "MPC report", row["source"]])
+
+    # These CFHT exposures were opened after the 28-position orbit was frozen.
+    with (ROOT / "test_y.csv").open() as stream:
+        test = list(csv.DictReader(stream))
+    assert {int(float(r["mjd"])) for r in test}.isdisjoint(
+        int(float(r["mjd"])) for r in records
+    )
+    state = np.array(json.loads((ROOT / "orbit.json").read_text())["state"])
+    errors = np.linalg.norm(Directions(test).evaluate(state)[0], axis=1)
+    for row, error in zip(test, errors, strict=True):
+        t = Time(float(row["mjd"]), format="mjd", scale="utc")
+        out.writerow([t.isot, round(t.decimalyear, 7), round(error, 6),
+                      "2009 held out", row["source"]])
