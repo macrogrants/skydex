@@ -1,0 +1,26 @@
+"""make_figure.py: the entry's figure from the tables in this folder.
+Run: uv run --with numpy,pandas,matplotlib,pillow python make_figure.py out.webp"""
+import sys, io, numpy as np, pandas as pd, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt; from PIL import Image
+BLUE, ORANGE, AQUA, INK, SOFT = '#257de0', '#f47230', '#00b894', '#191919', '#666666'
+plt.rcParams.update({'font.size': 11, 'text.color': INK, 'axes.labelcolor': INK, 'axes.edgecolor': '#bbbbbb', 'xtick.color': SOFT, 'ytick.color': SOFT, 'axes.spines.top': False, 'axes.spines.right': False})
+f = plt.figure(figsize=(10, 12.6)); G = f.add_gridspec(3, 2, height_ratios=[1.05, 1.1, 1], hspace=.3, wspace=.06, left=.085, right=.97, top=.965, bottom=.05)
+for i, (n, x, y, t) in enumerate((('decam_2013-02-20_i.csv', 62.64, 61.80, '20 February 2013: i about 21.4, barely there'), ('decam_2014-05-09_i.csv', 63.54, 63.88, '9 May 2014: i = 14.9'))):
+    a = f.add_subplot(G[0, i]); d = np.loadtxt(n, delimiter=','); m = np.median(d); s = 1.4826*np.median(abs(d-m)); a.imshow(np.arcsinh((d-m)/s/2), origin='lower', cmap='gray_r', vmin=-.7, vmax=4.5, interpolation='nearest')
+    a.set_xlim(x-57, x+57); a.set_ylim(y-57, y+57); [a.plot(u, v, c=ORANGE, lw=2) for u, v in (([x-17, x-7], [y, y]), ([x+7, x+17], [y, y]), ([x, x], [y+7, y+17]))]
+    a.plot([x-52, x-52+5/.2624], [y-51, y-51], c=INK, lw=3); a.text(x-52, y-48, '5 arcsec', fontsize=10, bbox=dict(fc='white', ec='none', alpha=.8, pad=1.5)); a.set_xticks([]); a.set_yticks([]); a.set_title(t, fontsize=12, loc='left')
+q = pd.read_csv('spherex_frames.csv'); q = q[(q.src == 0) & q.um.between(4.2, 5.0)].sort_values('mjd'); q = q.assign(v=(q.mjd.diff() > 25).cumsum()).groupby('v').agg(mjd=('mjd', 'mean'), u=('uJy', 'median')); sx = (2000+(q.mjd-51544.5)/365.25, -2.5*np.log10(q.u/171.787e6)); print('SPHEREx 4.2-5.0 um visits (year, magnitude):', *[f'{x:.2f} {y:.2f}' for x, y in zip(*sx)])
+a = f.add_subplot(G[1, :]); w = pd.read_csv('neowise_exposures.csv'); v = w.groupby('visit').median(); vy = 2000+(v.mjd-51544.5)/365.25; g = pd.read_csv('gaia_epochs.csv'); D = pd.read_csv('decam_catalogue.csv'); I = D[D['filter'] == 'i']
+a.plot(vy, v.w2, 'o-', c=ORANGE, lw=2, ms=6); a.errorbar(2008.55, 13.93, .17, fmt='s', c=ORANGE, ms=8); a.plot(g.year, g.G, 'o', c=BLUE, ms=4); a.errorbar(2013.139, 21.4, .2, fmt='D', c=INK, ms=8); a.plot(2000+(I.mjd-51544.5)/365.25, I.mag_auto, 'D', c=INK, ms=8)
+a.text(2008.3, 13.2, 'Spitzer 4.5 µm, 2008'); a.text(2018.2, 9.1, 'WISE 4.6 µm', ha='center'); a.plot(*sx, 'o', mfc='white', mec=ORANGE, mew=2, ms=7); a.text(2026.8, 8.45, 'SPHEREx 4.6 µm', ha='right'); a.text(2018, 17.15, 'visible light, Gaia G', ha='center'); a.text(2012.85, 21.4, 'DECam i, February 2013', ha='right', va='center'); a.text(2014.05, 14.65, 'DECam i, May 2014', ha='right', va='center'); a.text(2016.45, 15.05, 'DECam i, 2016')
+a.set_ylim(22.4, 7.6); a.set_xticks(range(2008, 2027, 2)); a.set_xlim(2007.5, 2027); a.grid(axis='y', c='#eeeeee'); a.set_axisbelow(True); a.set_ylabel('magnitude (brighter upwards)'); a.set_title('Twelve years bright', fontsize=12, loc='left')
+a = f.add_subplot(G[2, :]); S = pd.read_csv('spherex_frames.csv'); S = S[(S.uJy > 0) & (S.err > 0) & (S.err < .3*S.uJy) & (S.chi2 < 25) & (S.um < 2.45)]
+def line(q, k):   # medians in steps of 2.5 percent in wavelength, after taking out the brightening (percent a year / 100)
+    y = q.uJy*np.exp(-k*(q.mjd-61050)/365.25)/1e3; j = np.round(np.log(q.um)/.025); o = pd.DataFrame(dict(j=j, um=q.um, y=y)).groupby('j').agg(um=('um', 'mean'), y=('y', 'median'), n=('y', 'size')); return o[o.n > 1]
+s = S[S.src == 0]; o = line(s, .094); x = np.exp(np.arange(np.log(.76), np.log(2.41), .025)); Q = [line(q, 0.) for k, q in S[S.src > 0].groupby('src') if len(q) >= 100]; n3 = np.median([np.interp(x, q.um, q.y)/np.interp(1.6, q.um, q.y) for q in Q], 0)*np.interp(1.6, o.um, o.y); print(len(Q), 'field stars')
+for lo, hi in ((1.33, 1.50), (1.78, 2.05)): a.axvspan(lo, hi, color='#e9eef5', lw=0); a.text((lo+hi)/2, 48.5, 'water', ha='center', color=SOFT)
+a.plot(s.um, s.uJy*np.exp(-.094*(s.mjd-61050)/365.25)/1e3, '.', c='#b5b5b5', ms=4); a.plot(x, n3, c=AQUA, lw=2); a.plot(o.um, o.y, c=ORANGE, lw=2)
+for c1, c2 in (((1.22, 1.31), (1.55, 1.70)), ((1.65, 1.76), (2.10, 2.25))):
+    p = [(np.log(z.um).mean(), np.log(z.uJy*np.exp(-.094*(z.mjd-61050)/365.25)/1e3).median()) for z in (s[s.um.between(*c1)], s[s.um.between(*c2)])]; l = np.linspace(p[0][0], p[1][0], 40); a.plot(np.exp(l), np.exp(np.interp(l, *zip(*p))), '--', c=INK, lw=1.3)
+a.text(2.28, 37.5, 'the star', ha='center'); a.text(1.13, 28, 'typical field star,\nscaled to match at 1.6 µm', ha='right', va='center'); a.annotate('', (1.2, 21.3), (1.09, 25.2), arrowprops=dict(arrowstyle='-', color=SOFT)); a.annotate('dashed: light expected\nwithout water', (1.42, 27.7), (1.6, 13), arrowprops=dict(arrowstyle='-', color=SOFT), color=INK)
+a.set_xlim(.74, 2.42); a.set_ylim(0, 52); a.grid(axis='y', c='#eeeeee'); a.set_axisbelow(True); a.set_xlabel('wavelength (µm)'); a.set_ylabel('light received (mJy)'); a.set_title('SPHEREx infrared spectrum, 2025 to 2026', fontsize=12, loc='left')
+b = io.BytesIO(); f.savefig(b, dpi=110); Image.open(b).convert('RGB').save(sys.argv[1], quality=82, method=6)
