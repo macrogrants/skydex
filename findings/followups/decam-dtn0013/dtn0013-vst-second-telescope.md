@@ -1,6 +1,6 @@
 ---
 parent: decam-dtn0013
-id: vst-second-telescope
+id: dtn0013-vst-second-telescope
 title: "A second telescope: ESO's VST shows DTN0013 where its orbit puts it"
 kind: follow-up
 author: Danielius Stasiulis (@xndanius)

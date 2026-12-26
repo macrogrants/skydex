@@ -5,7 +5,7 @@ title: "DTN0004: six more positions from 2021 and 2023"
 kind: follow-up
 author: Danielius Stasiulis (@xndanius)
 date: 2026-12-26
-summary: "Six more positions of DTN0004, measured in public archive images of 6 October 2021 and 15 September 2023 (nights by their date in Chile), extend its orbit. The orbit fitted to the 9 earlier positions alone puts the object within 44.4 arcsec of the new places. All 15 positions together give a = 45.4929 +/- 0.0055 AU, e = 0.04473 +/- 0.00017, i = 1.531974 +/- 0.000081 deg."
+summary: "Six more positions of DTN0004, measured in public archive images of 6 October 2021 and 15 September 2023 (nights by their date in Chile), extend its orbit. The orbit fitted to the 9 earlier positions alone puts the object within 44.4 arcsec of the new places."
 evidence:
   - label: "New positions"
     value: "2021-10-06: 3 (97 exposures, VR); 2023-09-15: 3 (105 exposures, g+r+i); programs 2019A-0337 (PI Trilling) and 2022B-563562 (PI Pena)"

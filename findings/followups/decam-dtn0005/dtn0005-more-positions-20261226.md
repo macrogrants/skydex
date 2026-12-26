@@ -5,7 +5,7 @@ title: "DTN0005: three more positions from 2025"
 kind: follow-up
 author: Danielius Stasiulis (@xndanius)
 date: 2026-12-26
-summary: "Three more positions of DTN0005, measured in public archive images of 13 October 2025 (nights by their date in Chile), extend its orbit. The orbit fitted to the 9 earlier positions alone puts the object within 1.1 arcsec of the new places. All 12 positions together give a = 44.0424 +/- 0.0028 AU, e = 0.120548 +/- 0.000081, i = 8.23527 +/- 0.00019 deg."
+summary: "Three more positions of DTN0005, measured in public archive images of 13 October 2025 (nights by their date in Chile), extend its orbit. The orbit fitted to the 9 earlier positions alone puts the object within 1.1 arcsec of the new places."
 evidence:
   - label: "New positions"
     value: "2025-10-13: 3 (159 exposures, VR); program 2025B-213846 (PI Pandey)"

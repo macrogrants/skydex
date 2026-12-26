@@ -5,7 +5,7 @@ title: "DTN0021: three more positions from 2019"
 kind: follow-up
 author: Danielius Stasiulis (@xndanius)
 date: 2026-12-26
-summary: "Three more positions of DTN0021, measured in public archive images of 28 August 2019 (nights by their date in Chile), extend its orbit. The orbit fitted to the 15 earlier positions alone puts the object within 0.2 arcsec of the new places. All 18 positions together give a = 43.8362 +/- 0.0033 AU, e = 0.067808 +/- 0.000060, i = 2.73736 +/- 0.00015 deg."
+summary: "Three more positions of DTN0021, measured in public archive images of 28 August 2019 (nights by their date in Chile), extend its orbit. The orbit fitted to the 15 earlier positions alone puts the object within 0.2 arcsec of the new places."
 evidence:
   - label: "New positions"
     value: "2019-08-28: 3 (101 exposures, VR); program 2019A-0337 (PI Trilling)"
