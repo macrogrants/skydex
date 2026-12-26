@@ -932,7 +932,7 @@ reproduce:
     label: The search for lines in Euclid's spectra
   - path: findings/code/peyton-survey-5-euclid-rings/README.md
     label: What the files and columns mean
-  repo: https://github.com/ogienet/peyton-survey/tree/35c0c37e70d546715f077f2e3619a8411a9e19c1/data_release_5
+  repo: https://github.com/ogienet/peyton-survey/tree/91f9f906c80a1294e5eaf218547c985372fc1523/data_release_5
   data_inputs: 'Public archives: Euclid Data Release 1 mosaics, shape scores, merged catalog and photometric redshifts at the NASA/IPAC Infrared Science Archive (also on Amazon S3, bucket nasa-irsa-euclid-dr1), and spectra from ESA''s Euclid archive; redshifts from NED and DESI Data Release 1'
 credit:
   observed_by: Euclid (ESA and the Euclid Consortium), Data Release 1, served by the NASA/IPAC Infrared Science Archive and by ESA
@@ -947,13 +947,14 @@ known_check:
   sources:
   - JHMW atlas of rings (Jacquart et al. 2026), the Catalog of Southern Ringed Galaxies (Buta 1995), Buta (2017), Madore et al. (2009) and other lists of rings, pairs and mergers, 56 catalogs on VizieR in all, and NED
   - Two collections of known and suspected gravitational lenses with 29,246 and 32,838 entries (the second is lenscat)
+  - Simon (2026), 236 odd objects in small parts of Euclid DR1, 48 of them rings
   - All Skydex findings up to 2026-12-24
   - 1,375 records posted on Zenodo in December 2026
   - Nine public projects on GitHub that search new survey data
   - 23,765 remarks in the forum of Space Warps, whose volunteers look for lenses in Euclid's pictures
-  - 'Not checked: SIMBAD (down since December 20), five catalogs missing from the VizieR mirror, and the lens lists of Li et al. (2026) and Ma et al. (2026)'
+  - 'Not checked: SIMBAD (it did not answer), five catalogs on VizieR (four are missing in the copy that we could read, one gives no positions), and the lens lists of Li et al. (2026) and Ma et al. (2026)'
   result: 809 of the 853 are on no list of rings that we could read. The other 44 were listed or noted first by Jacquart et al. (2026), volunteers of Space Warps, Buta (1995 and 2017), Faundez-Abans and de Oliveira-Abans (1998) and others, and on Skydex by green-notes (Peyton-1255); the best-known one is VII Zw 466 (Peyton-1867). J. West-Roberts also reported Peyton-1509 on Skydex. NED knows 781 of the galaxies under some name; for most of them what is new is the shape.
-reported_to: alphaXiv, 2026-12-26 (paper, not peer reviewed)
+reported_to: alphaXiv, 2026-12-26, version 2 of the same day (paper, not peer reviewed)
 ---
 
 ## Plain-language summary
@@ -973,3 +974,4 @@ The neighbors fit the old idea that collisions make rings with a displaced core,
 
 ## Corrections
 - 2026-12-26: first posted.
+- 2026-12-26: compared with the list of Simon (2026), too; none of the 853 is on it. The entry says more exactly which catalogs could not be read. No ring and no number changed.

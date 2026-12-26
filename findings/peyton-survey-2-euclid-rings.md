@@ -74,7 +74,7 @@ summary_rows:
   value: 23 as rings or related objects · 12 more as possible lenses
   dim: credited one by one in the catalog, column listed_before
 - label: paper
-  value: alphaXiv 2612.peyton-survey-2-euclid-ring-galaxies, version 3
+  value: alphaXiv 2612.peyton-survey-2-euclid-ring-galaxies, version 6
   dim: not peer reviewed · written by Claude, an AI model
 viewer_data:
   export_pill: 575 rings · Euclid DR1
@@ -663,7 +663,7 @@ reproduce:
     label: The functions that fitted, measured and drew the rings
   - path: findings/code/peyton-survey-2-euclid-rings/README.md
     label: What the files and columns mean
-  repo: https://github.com/ogienet/peyton-survey/tree/35c0c37e70d546715f077f2e3619a8411a9e19c1/data_release_2
+  repo: https://github.com/ogienet/peyton-survey/tree/91f9f906c80a1294e5eaf218547c985372fc1523/data_release_2
   data_inputs: 'Public archive: Euclid Data Release 1 mosaics, shape scores, merged catalog and photometric redshifts at the NASA/IPAC Infrared Science Archive (also on Amazon S3, bucket nasa-irsa-euclid-dr1); redshifts of 18 rings from DESI Data Release 1 and of 14 from NED'
 credit:
   observed_by: Euclid (ESA and the Euclid Consortium), Data Release 1, served by the NASA/IPAC Infrared Science Archive
@@ -683,16 +683,16 @@ known_check:
   - All Skydex findings up to 2026-12-24
   - 1,428 Zenodo records
   - The forum of Space Warps, whose volunteers look for lenses in Euclid's pictures
-  - 'Not checked: SIMBAD (it did not answer), 11 catalogs missing from the VizieR mirror, and the lens lists of Li et al. (2026) and Ma et al. (2026)'
+  - 'Not checked: SIMBAD (it did not answer), 11 catalogs on VizieR (eight are missing in the copies that we could read, three give no positions), and the lens lists of Li et al. (2026) and Ma et al. (2026)'
   result: '552 of the 575 are on no list of rings that we could read. The other 23 were listed or noted first by Madore et al. (2009; Peyton-271 and 306), Rojas et al. (2022; Peyton-308 and 352), Jacquart et al. (2026; nine rings), the Euclid lens search (Peyton-317), on Skydex by green-notes (Peyton-110) and Abhi Panigrahi (Peyton-240), and in the forum of Space Warps by dlorenzo (Peyton-191, 330 and 499), PrinceofEuropa (Peyton-237), c_cld (Peyton-252), brunochi (Peyton-317 and 411) and philholloway (Peyton-528). 12 more are on lists of possible lenses. NED knows 513 of the galaxies under some name; what is new is the shape.'
-reported_to: alphaXiv, 2026-12-24, version 3 on 2026-12-25 (paper, not peer reviewed)
+reported_to: alphaXiv, 2026-12-24, version 6 on 2026-12-26 (paper, not peer reviewed)
 ---
 
 ## Plain-language summary
 Most galaxies are balls or disks of stars, but a few look like a ring, and some of those were made when one galaxy fell straight through another. We searched the first large picture release of the Euclid space telescope and list 575 galaxies that look like a ring, half of them so small on the sky that pictures from the ground would blur the hole.
 
 ## Introduction
-A ring can come from a head-on collision, from a bar, from gas that fell in from outside or from a spiral arm that closes on itself. Single ring galaxies in Euclid Data Release 1 had been reported before, some of them here on Skydex, but we found no list of them.
+A ring can come from a head-on collision, from a bar, from gas that fell in from outside or from a spiral arm that closes on itself. Single ring galaxies in Euclid Data Release 1 had been reported before, some of them here on Skydex. The longest list of others that we found is that of Simon (2026, doi:10.5281/zenodo.24531470), who marks 48 odd objects from small parts of the release as rings. None of them is on our list.
 
 ## Methods
 Nine cuts on Euclid's public shape scores kept 41,321 of 10.1 million galaxies. A neural network sorted 41,054 cutouts, an AI model (Claude) looked at 4,204 of them, and we fitted an ellipse to each likely ring. As a control, fresh copies of the model judged the last 590 mixed with 135 other galaxies without knowing which was which: they saw no ring in 14 of the 590, which we dropped, and a clear ring in 20 of the 135.
@@ -707,3 +707,4 @@ A shape does not say how it was made. Of the rings, 26% have a neighbor within 5
 - 2026-12-24: first posted.
 - 2026-12-25: credit added for seven rings that volunteers of Space Warps had noted first (Peyton-191, 237, 252, 330, 411, 499 and 528) and for an earlier note on Peyton-317; 19 redshifts from spectra, 18 of them from DESI, with the sizes that follow. No ring was added, taken out or measured again.
 - 2026-12-26: redshifts from Euclid's own spectra for eleven rings (Peyton-74, 143, 226, 230, 233, 312, 380, 392, 434, 437 and 489), with the sizes that follow. Peyton-380 grows from 4 to 7 kpc and Peyton-434 from 15 to 19.
+- 2026-12-26: we had said that we found no list of the ring galaxies in this release. Simon (2026) has one, of 48. The entry also says more exactly which catalogs could not be read. No ring and no number changed by this.

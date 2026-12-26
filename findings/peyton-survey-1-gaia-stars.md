@@ -75,7 +75,7 @@ summary_rows:
   dim: probably too faint for an ordinary star of that mass
 - label: paper
   value: alphaXiv 2612.peyton-survey-unseen-lens-dusty-star-oddities
-  dim: version 2 of December 25 · not peer reviewed · written by Claude, an AI model
+  dim: version 3 of December 26 · not peer reviewed · written by Claude, an AI model
 viewer_data:
   export_pill: Peyton-1 · Sep 2017
   plot:
@@ -242,7 +242,7 @@ reproduce:
     label: The joint fit
   - path: findings/code/peyton-survey-1-gaia-stars/README.md
     label: What the files and columns mean
-  repo: https://github.com/ogienet/peyton-survey/tree/adc0fb9b85f80476d8d125e8396e89f34cba4526/data_release_1
+  repo: https://github.com/ogienet/peyton-survey/tree/91f9f906c80a1294e5eaf218547c985372fc1523/data_release_1
   data_inputs: 'Public archives: Gaia DR4 epoch photometry and epoch astrometry (ESA), ASAS-SN Sky Patrol V3, ZTF, NEOWISE and unTimely (IRSA), ASAS-3; the ATLAS measurements of Peyton-1 are from Kim (2026), Zenodo 25308510, CC BY 4.0'
 credit:
   observed_by: ESA Gaia; ASAS-SN; ATLAS; Zwicky Transient Facility; NASA WISE and NEOWISE; NASA TESS; ASAS-3
@@ -262,9 +262,9 @@ known_check:
   - 2,847 Zenodo records on such topics, 1,018 of them with their files
   - The full text of 48 recent papers
   - Projects on GitHub that search the same data, as far as we know of them
-  - 'Not checked: SIMBAD, which has been down since December 20, and the alerts of MOA, which did not answer; one of three ZTF lists was read only in part'
+  - 'Not checked: SIMBAD and the alerts of MOA, which did not answer; one of three ZTF lists was read only in part'
   result: Peyton-1 was first listed by J. J. Kim (Zenodo, December 13, 2026) as a lensing event from its light, with the position record named as the next test; B. Jordan (Skydex, December 22, 2026) tested its positions for an unseen companion and flagged the orbit as a runaway of the fit; Exploring the Universe (GitHub, December 22, 2026) made a full study of the lens. Two volunteers of Planet Hunters TESS noticed dips of Peyton-2 in 2021, Carson Olafson and Yuriy Kochenin had it in lists of December 2026, and J. J. Kim (Zenodo, December 19, 2026) studied it first. Peyton-17 and 21 are among 50 infrared events of Alan Shortz (October 31, 2026), Peyton-20 is ZTF19aacmpke of Medford et al. (posted in January 2022), and Peyton-33 and 36 are in a list of Yuriy Kochenin (December 12, 2026). For the other eight we found no earlier report, though Gaia's classifier marks Peyton-16 and 25 as possible lensing, VSX lists Peyton-16 as a variable of unknown type, and a ZTF catalog lists Peyton-30 as semiregular.
-reported_to: alphaXiv, 2026-12-24, version 2 on 2026-12-25 (paper, not peer reviewed)
+reported_to: alphaXiv, 2026-12-24, version 3 on 2026-12-26 (paper, not peer reviewed)
 ---
 
 ## Plain-language summary
@@ -282,8 +282,9 @@ Steady motion fits the positions of Peyton-1 badly, with a chi-square of 525 for
 ![The other thirteen stars. Others had listed Peyton-17, 20, 21, 33 and 36 first](findings/assets/peyton-survey-1-gaia-stars/thirteen-stars.webp)
 
 ## Discussion
-The mass of Peyton-1 assumes a single lens, and because the parallax is not clearly seen it has a lower limit and no firm upper one. Some of the nine other rises rest on a few measurements, and for Peyton-21, 25 and 28 the shape of the curve can't tell a lens from an outburst. No professional astronomer has reviewed any of this. In 2027 the lens and Peyton-1 will be about 0.13 arcseconds apart, and a picture by Hubble or with adaptive optics would show whether the lens shines at all. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-unseen-lens-dusty-star-oddities) has every test, and 22 more stars that others listed first. Of the 37 stars in all, 29 had been listed by others.
+The mass of Peyton-1 assumes a single lens, and because the parallax is not clearly seen it has a lower limit and no firm upper one. The best value also leans on the light of ZTF: without it a second fit gives 3.0 (2.0 to 5.3) solar masses. Some of the nine other rises rest on a few measurements, for Peyton-21, 25 and 28 the shape of the curve can't tell a lens from an outburst, and the colors of Peyton-29 would also fit an outburst. No professional astronomer has reviewed any of this. In 2027 the lens and Peyton-1 will be about 0.13 arcseconds apart, and a picture by Hubble or with adaptive optics would show whether the lens shines at all. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-unseen-lens-dusty-star-oddities) has every test, and 22 more stars that others listed first. Of the 37 stars in all, 29 had been listed by others.
 
 ## Corrections
 - 2026-12-24: first posted.
 - 2026-12-25: credit added for Peyton-1 (Exploring the Universe), Peyton-2 (volunteers of Planet Hunters TESS, C. Olafson, Y. Kochenin), Peyton-17 and 21 (A. Shortz), Peyton-20 (Medford et al.), and Peyton-33 and 36 (Y. Kochenin), so eight stars and not 13 are on no earlier list. Peyton-2: version 1 had set aside real low nights as bad data; its dips since 2018 and the forecast are corrected. Grades: Peyton-17 and 25 are strong now, Peyton-16, 23 and 29 fair. The list of MOA that was read is the catalog of 2013, not its alerts.
+- 2026-12-26: the table says that Peyton-36 stands in a second list of Y. Kochenin, of 5,229 stars, that Peyton-29 may be an outburst, and that a table of Kochenin's project has the infrared rise of Peyton-2, too. The mass of the lens of Peyton-1 leans on the light of ZTF, and the discussion says so now. SIMBAD was not down since December 20: its home has given only limited access since a security incident before that day. No find and no grade changed.

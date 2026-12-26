@@ -73,7 +73,7 @@ summary_rows:
   value: 24 of the 504
   dim: credited one by one in the catalog, columns listed_before and listed_by
 - label: paper
-  value: alphaXiv 2612.peyton-survey-4-euclid-bent-galaxies, version 2
+  value: alphaXiv 2612.peyton-survey-4-euclid-bent-galaxies, version 5
   dim: not peer reviewed · written by Claude, an AI model
 viewer_data:
   export_pill: 504 galaxies · Euclid DR1
@@ -580,7 +580,7 @@ reproduce:
     label: Colors, pictures and the rule that settles the shape
   - path: findings/code/peyton-survey-4-euclid-bent-galaxies/README.md
     label: What the files and columns mean
-  repo: https://github.com/ogienet/peyton-survey/tree/35c0c37e70d546715f077f2e3619a8411a9e19c1/data_release_4
+  repo: https://github.com/ogienet/peyton-survey/tree/91f9f906c80a1294e5eaf218547c985372fc1523/data_release_4
   data_inputs: 'Public archive: Euclid Data Release 1 mosaics, shape scores, merged catalog and photometric redshifts at the NASA/IPAC Infrared Science Archive (also on Amazon S3, bucket nasa-irsa-euclid-dr1); other redshifts from NED and DESI Data Release 1'
 credit:
   observed_by: Euclid (ESA and the Euclid Consortium), Data Release 1, served by the NASA/IPAC Infrared Science Archive
@@ -596,19 +596,19 @@ known_check:
   - Arp's atlas, Arp and Madore (1987), the VV catalog (Vorontsov-Velyaminov et al. 2001), Madore et al. (2009) and catalogs of pairs, mergers, tails and rings, 66 catalogs on VizieR in all, and NED
   - JHMW atlas of rings and related objects (Jacquart et al. 2026)
   - O'Ryan and Gomez (2025), anomalies in Hubble pictures; Simon (2026), odd objects in Euclid DR1; La Marca et al. (2025), mergers in Euclid Q1
-  - Two collections of known and suspected gravitational lenses with 29,246 and 32,838 entries, and the cluster lenses of Ma et al. (2026)
+  - Two collections of known and suspected gravitational lenses with 29,246 and 32,838 entries
   - All Skydex findings up to 2026-12-24
   - The forum of Space Warps, whose volunteers look for lenses in Euclid's pictures
-  - 'Not checked: SIMBAD (it did not answer), 11 catalogs missing from the VizieR mirror, and the tables of Guerrette et al. (2026) and Li et al. (2026), which we could not open'
+  - 'Not checked: SIMBAD (it did not answer), 11 catalogs on VizieR (eight are missing in the copies that we could read, three give no positions), and the tables of Guerrette et al. (2026), Li et al. (2026) and Ma et al. (2026), which we could not open'
   result: 480 of the 504 are on no list of interacting, peculiar or otherwise special galaxies that we could read. Most of these are in older catalogs under a plain name; as far as we could check, nobody had noted their shape. The other 24 are credited in the catalog, for example ESO 202-IG 045 (Peyton-906), VII Zw 574 (Peyton-1111), Peyton-838 (Derek Gathright, December 23, 2026) and Peyton-665, 770 and 1114 (volunteers of Space Warps). A blue arc that we found in the same round, Peyton-757, is left out of this batch because Jacobs et al. (2019) and Ma et al. (2026) had listed it first.
-reported_to: alphaXiv, 2026-12-24, version 2 on 2026-12-25 (paper, not peer reviewed)
+reported_to: alphaXiv, 2026-12-24, version 5 on 2026-12-26 (paper, not peer reviewed)
 ---
 
 ## Plain-language summary
 When two galaxies pass close to each other, gravity can pull long tails of stars out of them, and the pair ends up looking like a hook, a loop or a letter. We searched the first large picture release of the Euclid space telescope for galaxies that look bent, and list the 504 most striking ones.
 
 ## Introduction
-Tails, loops and shells fade with time, so each one shows an encounter at one moment. Euclid's pictures are sharp enough to show them in small and distant galaxies, but we found no list of the strangely shaped galaxies in Data Release 1.
+Tails, loops and shells fade with time, so each one shows an encounter at one moment. Euclid's pictures are sharp enough to show them in small and distant galaxies, and the only list of others of strangely shaped galaxies in Data Release 1 that we found is that of Simon (2026, doi:10.5281/zenodo.24531470), with 236 odd objects from small parts of the release.
 
 ## Methods
 The search is the one behind our [ring galaxies](https://skydex.org/peyton-survey-2-euclid-rings): nine cuts on Euclid's public shape scores, a neural network that sorted 41,054 cutouts, and an AI model (Claude) that looked at 4,204 of them. Two fresh copies of the model then judged the 560 candidates mixed with 40 rings and 60 galaxies that we had not picked, without knowing which was which, and we kept a galaxy only if both called its shape strange.
@@ -623,3 +623,4 @@ A bent shape is no proof of an encounter: gas from outside or a lopsided spiral 
 - 2026-12-24: first posted.
 - 2026-12-25: credit added for four galaxies that others had noted first (Peyton-665, 770 and 1114 in the forum of Space Warps, Peyton-838 by Derek Gathright), so 24 and not 20 are credited; ten redshifts from spectra or from SPHEREx, and exact lengths for 22 galaxies. The largest change is Peyton-1072, from 108 to 139 kpc.
 - 2026-12-26: redshifts from Euclid's own spectra for eleven galaxies (Peyton-648, 655, 676, 691, 696, 790, 795, 830, 849, 886 and 985), with the lengths that follow. The largest change is Peyton-849, from 139 to 71 kpc.
+- 2026-12-26: we had said that we found no list of the strangely shaped galaxies in this release. Simon (2026) has one, of 236 odd objects; none of our finds is on it. We had also named the cluster lenses of Ma et al. (2026) among the lists that we compared with. Our records do not show how, so that is gone. The entry says more exactly which catalogs could not be read. No galaxy and no number changed by this.
