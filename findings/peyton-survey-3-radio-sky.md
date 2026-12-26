@@ -110,7 +110,7 @@ reproduce:
     label: The program behind the graph (it needs the programs in the repository)
   - path: findings/code/peyton-survey-3-radio-sky/README.md
     label: What the files and columns mean
-  repo: https://github.com/ogienet/peyton-survey/tree/cffa6752bb2940af0817d9483cfd2d365869b5bd/data_release_3
+  repo: https://github.com/ogienet/peyton-survey/tree/002682bf2f206ca460637b681311be1b564012db/data_release_3
   data_inputs: 'Public archives: LoTSS DR3 maps and source list, GLEAM, WENSS, NVSS, TGSS and RACS maps, and the Northern Sky Narrowband Survey DR0.2. The paper and the repository list every step.'
 credit:
   observed_by: LOFAR surveys collaboration (LoTSS DR3, Shimwell et al. 2026); Murchison Widefield Array (GLEAM); Westerbork (WENSS); VLA (NVSS); GMRT (TGSS); ASKAP (RACS); Stefan Ziegenbalg (NSNS)
@@ -121,7 +121,7 @@ data:
   release: Data Release 3 (144 MHz, 88% of the northern sky)
   usage_rules: Public archive data. LoTSS DR3 is under CC BY-SA 4.0, so LOFAR's pictures of the finds are in the survey's repository and not here
 known_check:
-  date: '2026-12-24'
+  date: '2026-12-25'
   sources:
   - 'Supernova remnants and gas clouds: Green (2024), Anderson et al. (2014)'
   - 'Giant radio galaxies: Oei et al. (2023), Mostert et al. (2024), Manik et al. (2026)'
@@ -130,9 +130,10 @@ known_check:
   - Skydex findings up to 2026-12-25 04:40 UTC, by position, with the tables of its radio entries
   - arXiv and alphaXiv papers
   - 'Shapes of radio galaxies: Horton et al. (2025), Lao et al. (2025), Bera et al. (2025), and 14 more lists on VizieR'
-  - 'Not checked: Zenodo (it turned our program away), SIMBAD (down on that day) and the table of Lao et al. (2026). By its limits, that list of giant radio sources could hold 13 of the finds'
-  result: 'For 29 of the 37 no earlier report of the light described here was found, though some of their galaxies are in radio catalogs. Others had listed three odd shapes: Horton et al. (2025) list Peyton-R9, R15 and R29 (NGC 4335) as C-shaped, and Lao et al. (2025) list R15 as a bent tail. Five more were known before in other light or in part: the Silk Nebula (SWONS, 2023), G159.6+7.3 (Fesen and Milisavljevic, 2010), G70.0-21.5 (Fesen et al., 2015), a filament beside G190.4+12.5 (B. Falls; Fesen et al., 2026), and the inner part of Peyton-R33 (Proctor, 2016). What is new in those five is their radio light, or its faint outer part. The catalog says for each find what others had listed.'
-reported_to: alphaXiv, 2026-12-24 (paper, version 3, not peer reviewed)
+  - 'Zenodo: 359 files of up to 25 MB from 148 deposits with radio data, by position'
+  - 'Not checked: SIMBAD (down since December 20), larger files on Zenodo, and the table of Lao et al. (2026). By its limits, that list of giant radio sources could hold 13 of the finds'
+  result: 'For 29 of the 37 no earlier report of the light described here was found, though some of their galaxies are in radio catalogs. Others had listed three odd shapes: Horton et al. (2025) list Peyton-R9, R15 and R29 (NGC 4335) as C-shaped, and Lao et al. (2025) list R15 as a bent tail. Five more were known before in other light or in part: the Silk Nebula (SWONS, 2023), G159.6+7.3 (Fesen and Milisavljevic, 2010), G70.0-21.5 (Fesen et al., 2015), a filament beside G190.4+12.5 (B. Falls; Fesen et al., 2026), and the inner part of Peyton-R33 (Proctor, 2016). What is new in those five is their radio light, or its faint outer part. On Zenodo, Peyton-R9, R15, R23 and R29 are in a list of ordinary radio galaxies (Wong et al., 2025), which says nothing of their shapes. The catalog says for each find what others had listed.'
+reported_to: alphaXiv, 2026-12-24 (paper, version 4 of 2026-12-25, not peer reviewed)
 ---
 
 ## Plain-language summary
@@ -154,3 +155,4 @@ UGC 3911 shows no clear radio core, so it is the likely home of the lobes and no
 - 2026-12-24: first posted.
 - 2026-12-24, after the second check of the eight wide glows (paper version 2, data release version 1.1): Peyton-R35 is not one giant radio galaxy but holds several radio galaxies in one glow, at an unknown distance. Peyton-R36 has about 600 mJy at 144 MHz, not 344. UGC 3911 lies 1.7 arcmin from the center of the light of Peyton-R30, not where its lobes touch. Peyton-R31 is an oval without separate lobes. Peyton-R9, R15 and R29 are now credited to Horton et al. (2025) and Lao et al. (2025), so 29 finds and not 31 have no earlier report that we could find.
 - 2026-12-24 (paper version 3, data release version 1.2): Peyton-R30 to R37 are no longer called the eight widest glows, because Peyton-R29 (35 arcmin) and R19 (17 arcmin) are wider than some of them. Nine finds have no known home galaxy, so that they lie beyond our galaxy is only probable: Peyton-R12, R16, R19, R20, R21, R22, R25, R27 and R28.
+- 2026-12-25 (paper version 4, data release version 1.3): We have now searched Zenodo as far as its smaller files go. Nobody there describes one of the shapes or wide glows. The catalog names the LOFAR team's glow map (Stuardi et al. 2026) at Peyton-R30 to R37, which come from it, and Capetti et al. (2022) at Peyton-R29. No measurement changed.
