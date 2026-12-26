@@ -1,7 +1,7 @@
 """Cool white dwarfs with a short cycle: check of each period.
   python check_cycles.py                every star: size of the wave and time of its peak, in Gaia and in ZTF separately (seconds)
   python check_cycles.py J1403+3308     blind search of one star, 2 to 90 minutes: both surveys together, 8 shuffled copies, then each survey alone (about two minutes, needs finufft)
-Times are barycentric (TDB). Magnitudes are relative to the star's median in each band."""
+Times are TDB, corrected to the barycentre (Gaia) or to the Sun (ZTF; at most 5 seconds different). Magnitudes are relative to the star's median in each band."""
 import sys,glob,numpy as np,pandas as pd
 P={'J1403+3308':357.196856,'J1305+4712':396.527309,'J0951+0548':398.048706,'J0749+7032':463.953259,'J1222+3023':581.983802,'J1419+1103':1066.996197,'J0341+1908':1402.657425,'J0634-1330':1427.252542,'J1023+3319':1567.416545,'J0834-0401':1772.084791,'J1133+2402':2190.592945,'J0125+1811':2240.593708,'J1112+3943':2500.933798,'J0314+5439':2663.644581,'J0445+0151':3111.930970,'J1131+2421':3270.265159}
 D=pd.concat([pd.read_csv(f) for f in sorted(glob.glob(sys.path[0]+'/epochs_*.csv'))]); T0=58600.
