@@ -11,7 +11,7 @@ uat:
   - Super Earths
   - Transit photometry
 moving: false
-discoverer: "obergnick (@obergnick), with Claude (Anthropic)"
+discoverer: "Nickolas Oberg (@obergnick), with Claude (Anthropic)"
 discovered_date: "2026-12-26"
 viewer: data-plot
 images:
@@ -76,8 +76,8 @@ reproduce:
   data_inputs: "EVEREST v2 and K2SFF light curves of Campaigns 6 and 17 (MAST)"
 credit:
   observed_by: "NASA Kepler/K2"
-  measured_by: "EVEREST (Luger et al. 2018) and K2SFF (Vanderburg & Johnson 2014) light curves; transit fit by obergnick with Claude (Anthropic)"
-  found_by: "obergnick, with Claude (Anthropic)"
+  measured_by: "EVEREST (Luger et al. 2018) and K2SFF (Vanderburg & Johnson 2014) light curves; transit fit by Nickolas Oberg with Claude (Anthropic)"
+  found_by: "Nickolas Oberg, with Claude (Anthropic)"
 data:
   survey: "K2"
   release: "EVEREST v2, K2SFF v1, Gaia DR4"
