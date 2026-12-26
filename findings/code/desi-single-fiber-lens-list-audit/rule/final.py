@@ -1,0 +1,16 @@
+"""Rule v2 (TEST.md 01:25) on the DR1 rows: LINE, ONE, PAIR -> data/dr1_v2.csv and the fractions with 95% ranges. usage: final.py"""
+import pandas as pd,numpy as np,glob
+from scipy.stats import beta
+ci=lambda k,n:(round(float(beta.ppf(.025,k,n-k+1)),3) if k else 0.,round(float(beta.ppf(.975,k+1,n-k)),3) if k<n else 1.)
+r=lambda n:pd.concat([pd.read_csv(f).assign(share=f[-5]) for f in sorted(glob.glob(f'data/shards/{n}_[0-9].csv'))],ignore_index=True)
+c=r('class'); f=r('refit')[['TARGETID','dchi','line','zt','dself','rchi']].rename(columns=dict(line='rl')); b=r('both'); b=b[b.kind=='flag'][['TARGETID','gain','rmax','rank']]; pp=r('pair'); re=pp[pp.draw==0][['TARGETID','n4','n3','score','rd','zt','ln','npub','pub','sc']].rename(columns=dict(zt='zp'))
+d=c.drop(columns=['zt','rchi','line'],errors='ignore').assign(fgline=c['line']).merge(f,on='TARGETID').merge(b,on='TARGETID',how='left').merge(re,on='TARGETID'); k=pd.read_parquet('data/cat.parquet'); k['w12v']=-2.5*np.log10((k.FLUX_W1/k.FLUX_W2).where(lambda x:x>0))-2.699+3.339; d=d.merge(k[['TARGETID','TARGET_RA','TARGET_DEC','SURVEY','PROGRAM','HEALPIX','w12v','MORPHTYPE','VDISP','VDISP_IVAR','EINSTEIN_RAD','FLUX_R','FLUX_Z']],on='TARGETID')
+d['fg_proven']=(d['rank']==0)&(d.gain>25)&(d.gain>1.5*d.rmax); P=(d.n4>=1)&(d.n3>=2)&(d.npub==0); L=d.cls=='FALSE-LINE'; O=(d.dchi>25)&~d.fg_proven
+d['v1']=np.where(L,'LINE',np.where(d.dchi>25,'REDSHIFT','')); d['v2']=np.where(L,'LINE',np.where(O,'ONE',np.where(P,'PAIR',''))); d['znew']=np.where(L,d.Z,np.where(O,d.zt,np.where(P,d.zp,np.nan))); d['test']=np.where(d.blind,np.where(d.share.isin(['0','1']),'dev','blind'),'pilot'); d['both_pair']=O&P; d.to_csv('data/dr1_v2.csv',index=False)
+for s in ('pilot','dev','blind','all untouched','all'):
+    q=d if s=='all' else d[d.blind] if s=='all untouched' else d[d.test==s]; print(f'== {s}: {len(q)} rows')
+    for a,g in (('all',q),('P>.9',q[q.P>.9]),('P<=.9',q[q.P<=.9]),('zfg<.3',q[q.Z<.3]),('.3-.5',q[(q.Z>=.3)&(q.Z<.5)]),('>.5',q[q.Z>=.5])): n=len(g); j=(g.v2!='').sum(); o=(g.v1!='').sum(); print(f'   {a:7s} v2 {j:4d}/{n:4d} = {j/max(n,1):.3f} {ci(j,n)}  ONE {(g.v2=="ONE").sum()} PAIR {(g.v2=="PAIR").sum()} LINE {(g.v2=="LINE").sum()}   | v1 {o} = {o/max(n,1):.3f} {ci(o,n)}')
+    x=q[q.v2=='ONE']; y=q[q.v2==''];  print('   W1-W2>0.6: ONE',round((x.w12v>.6).mean(),3),' unflagged',round((y.w12v>.6).mean(),3),'| literature lenses',q.known.sum(),'flagged',q[q.known].v2.value_counts().to_dict(),'| two confirmed background lines',(q.npub>=2).sum(),'flagged',(q[q.npub>=2].v2!='').sum(),'| v1 flags kept because the foreground is proven',((q.dchi>25)&q.fg_proven&(q.v2=='')).sum())
+    s2=pp[(pp.draw>0)&pp.TARGETID.isin(q.TARGETID)]; h=set(q[q.P>.9].TARGETID); t=(s2.n4>=1)&(s2.n3>=2); print('   scrambled partner patterns passing PAIR:',round(t.mean(),4),' P>.9:',round(t[s2.TARGETID.isin(h)].mean(),4))
+for sd in ('11','12'):
+    x=d[d.blind&(d.cls!='FALSE-LINE')]['sh'+sd].dropna(); x=x[x!='']; g=glob.glob(f'data/shards/ctl{sd}_[0-9].csv'); z=pd.concat([pd.read_csv(q) for q in g]).merge(d[['TARGETID','v1']],on='TARGETID'); z=z[z.v1=='']; print('shuffled claims',sd,'LINE',(x=='FALSE-LINE').sum(),'of',len(x),'; v1 refit',(z.dchi>25).sum(),'of',len(z),round((z.dchi>25).mean(),4))
