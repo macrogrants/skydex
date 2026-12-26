@@ -1,0 +1,49 @@
+"""Recomputes the numbers of the page from the tables in this folder. uv run --with numpy,scipy python check.py"""
+import csv,numpy as np; np.seterr(invalid='ignore')
+from scipy.stats import chi2,beta,fisher_exact,mannwhitneyu; from scipy.interpolate import RegularGridInterpolator
+def T(n):
+    L=list(csv.DictReader(open(n))); f=lambda x:float(x) if x not in('','nan') else np.nan
+    return {k:np.array([r[k] for r in L]) if k in('gaia_dr4','number_in_dr3','group','lamost_obsid','twin_of','reason','earlier_list') else np.array([f(r[k]) for r in L]) for k in L[0]}
+F,C,H,E,S,B,U=[T(n+'.csv') for n in('faint_stars','comparison_stars','brightness_counts','edge_map','colour_sequence','dropped_by_colour','left_out_gaia_fit')]
+W=lambda d:d['g']-1.9*d['bp_rp']+5*np.log10((d['parallax']+.03)/100)      # absolute magnitude, free of ordinary reddening; Gaia parallaxes are 0.03 mas too small
+rng=lambda k,n:f'{k} of {n} = {k/n:.1%} (95% range {beta.ppf(.025,k,n-k+1) if k else 0:.1%} to {beta.ppf(.975,k+1,n-k):.1%})'
+print('1. BRIGHTNESS'); x=np.round(H['beyond_edge_from']*100).astype(int); n=H['stars']; N=n.sum()
+print(f'  clean stars {N:.0f}; beyond the faint edge by more than',{t:int(n[x>=round(t*100)].sum()) for t in(.3,.45,.5,.75,1.,1.5)})
+t,m=np.unique(E['teff']),np.unique(E['feh']); grid=RegularGridInterpolator((t,m),E['edge'].reshape(len(t),len(m)),bounds_error=False,fill_value=None); edge=lambda te,fe:grid(np.column_stack([np.clip(te,t[0],t[-1]),np.clip(fe,m[0],m[-1])])); e=edge(F['teff'],F['feh'])
+print(f"  distance beyond the edge of the 196 faint stars, recomputed from the edge map: largest difference {abs(W(F)-e-F['beyond_edge']).max():.3f} mag")
+k=np.isfinite(F['second_beyond_edge']); q=(F['second_beyond_edge']-F['beyond_edge'])[k]; print(f'  second analysis, own code: {k.sum()} of 196 stars, median difference {np.median(q):+.3f}, scatter {q.std():.3f} mag')
+print('  95% limits. A star hiding a share h looks dm = -2.5 log10(1-h) fainter, so at a given brightness it is nearer and 10^(-0.6 dm) times as many are seen')
+for h,cut in((.5,.5),(.6,.75),(.7,1.),(.8,1.5),(.9,1.5),(.99,1.5)):
+    dm=-2.5*np.log10(1-h); found=n[(x+.5)/100+dm>cut].sum()/N; k=n[x>=round(cut*100)].sum(); print(f'  hides {h:.0%}: looks {dm:.2f} mag fainter; found beyond {cut} mag {found:.1%} of the time; stars there {k:.0f}; fewer than 1 in {N*10**(-.6*dm)*found/(chi2.ppf(.95,2*(k+1))/2):,.0f}')
+b=B['redder_by']; print(f"  left out by the colour rule: {len(b)} stars beyond 1.5 mag, {(b>0).sum()} too red and {(b<0).sum()} too blue, all by at least {abs(b).min():.2f} mag; smallest distance beyond the edge {B['beyond_edge'].min():.2f}")
+b=U['beyond_edge']; q=b>1.5; u=np.isfinite(U['dr3_parallax']); w=U['reason']; d=b-5*np.log10((U['parallax']+.03)/(U['dr3_parallax']+.03)); k=q.sum(); M=933822; dm=2.5; found=n[(x+.5)/100+dm>1.5].sum()/N   # M: all stars in the map whose colour agrees, whatever their Gaia fit
+print(f"  left out for the Gaia fit, colour agrees: {len(b)} beyond 0.75 mag, {k} beyond 1.5 ({(q&(w=='no RUWE')).sum()} without RUWE, {(q&(w=='poor fit')).sum()} with a poor fit); of these {k}, {(q&~u).sum()} have no parallax in Gaia DR3; the others with the DR3 parallax:",{str(a):round(float(v),2) for a,v in zip(U['gaia_dr4'][q&u],d[q&u])},'DR3 RUWE',U['dr3_ruwe'][q&u])
+print(f'  counting these {k} as covered, among {M} stars: 90% hidden, fewer than 1 in {M*10**(-.6*dm)*found/(chi2.ppf(.95,2*(k+1))/2):,.0f}')
+print('2. CN AND SODIUM (both more than 4 times the scatter of ordinary stars)'); odd=(F['cn']>4)&(F['na']>4); od=(C['cn']>4)&(C['na']>4); tw=C['group']=='twin'; cool=F['teff']<5600
+print('  all faint stars',rng(odd.sum(),len(odd))); print('  below 5,600 K  ',rng(odd[cool].sum(),cool.sum())); print('  5,600-6,000 K  ',rng(odd[~cool].sum(),(~cool).sum()))
+print('  twins          ',rng(od[tw].sum(),tw.sum()),'; one-sided 95% limit',f'{1-.05**(1/tw.sum()):.1%}')
+print('  Fisher test, faint stars against twins: p =',f'{fisher_exact([[odd.sum(),(~odd).sum()],[od[tw].sum(),(~od[tw]).sum()]])[1]:.0e}')
+for g in('too bright','0.0-0.1','0.1-0.2','0.2-0.3'): b=C['group']==g; print(f'  {g:10s}',od[b].sum(),'of',b.sum())
+for a,b in((.3,.45),(.45,2)): k=(F['beyond_edge']>a)&(F['beyond_edge']<=b); print(f'  {a}-{b}:',odd[k].sum(),'of',k.sum(),'| below 5,600 K',odd[k&cool].sum(),'of',(k&cool).sum())
+new=F['first_set']==0; hi=F['beyond_edge']>.45; print('  stars in which the pattern was first noticed:',odd[~new].sum(),'of',(~new).sum(),'| all others:',rng(odd[new].sum(),new.sum()),f'Fisher test against twins: p = {fisher_exact([[odd[new].sum(),(new&~odd).sum()],[0,tw.sum()]])[1]:.0e}')
+for nm,q in(('0.3-0.45 first',~hi&~new),('0.3-0.45 others',~hi&new),('over 0.45 first',hi&~new),('over 0.45 others',hi&new)): print(f'  {nm:17s}',odd[q].sum(),'of',q.sum(),'| below 5,600 K',odd[q&cool].sum(),'of',(q&cool).sum(),'| above',odd[q&~cool].sum(),'of',(q&~cool).sum())
+print(f"  without a dividing line: median temperature {np.median(F['teff'][odd]):.0f} K with the pattern, {np.median(F['teff'][~odd]):.0f} K without; rank test p = {mannwhitneyu(F['teff'][odd],F['teff'][~odd])[1]:.0e}")
+fe=F['feh']; print('  below 5,600 K, more iron than the Sun:',odd[cool&(fe>0)].sum(),'of',(cool&(fe>0)).sum(),'| less:',odd[cool&(fe<=0)].sum(),'of',(cool&(fe<=0)).sum(),'| [Fe/H] above +0.2:',(odd&(fe>.2)).sum(),'of the',odd.sum())
+print('3. CHECKS'); k=odd&np.isfinite(F['dr3_parallax']); d=5*np.log10(F['parallax']/F['dr3_parallax']); print(f'  CN and sodium stars with a DR3 parallax: {k.sum()}; change in brightness between DR3 and DR4 at most {abs(d[k]).max():.2f} mag; others more than 0.25 mag less faint in DR3: {((d>.25)&~odd).sum()} of {(np.isfinite(d)&~odd).sum()}')
+y=F['g']-1.9*F['bp_rp']+5*np.log10((F['dr3_parallax']+.03)/100)-e; print(f'  with the DR3 parallax {(y[k]>.3).sum()} of the {k.sum()} are still more than 0.3 mag beyond the edge; largest move towards normal {(F["beyond_edge"]-y)[k].max():.2f} mag')
+b=W(F)-np.interp(F['bp_rp'],S['bp_rp'],S['sunlike']); print(f'  at their own colour, whatever the spectrum says, the {odd.sum()} lie {b[odd].min():.2f} to {b[odd].max():.2f} mag (median {np.median(b[odd]):.2f}) below stars with iron like the Sun, {(b[odd]>=.3).sum()} of them by 0.30 or more; iron-poor stars ([Fe/H] about -0.5) lie {np.nanmin((S["iron_poor"]-S["sunlike"])):.2f} to {np.nanmax((S["iron_poor"]-S["sunlike"])):.2f} below')
+def own(d,rich): s,p=[np.interp(d['bp_rp'],S['bp_rp'],S[c]) for c in('sunlike','iron_poor')]; return W(d)-s-(p-s)*np.clip(-d['feh']/.5,None if rich else 0,1)
+for r,nm in((0,'iron-rich stars compared with iron like the Sun'),(1,'line continued to iron-rich stars')): a,c=own(F,r)[odd]>=.3,own(C,r)[tw]>=.3; print(f'  0.30 mag or more below stars of the same colour and iron ({nm}): {a.sum()} of {odd.sum()}; twins {c.sum()} of {tw.sum()}')
+print('  if the iron content were wrong: stars still more than 0.3 mag beyond the edge with [Fe/H] lowered by',{h:int((W(F)-edge(F['teff'],fe-h)>.3)[odd].sum()) for h in(.1,.2,.3,.4)},'; the edge at 5,000 K moves by',f"{edge(np.array([5000.]),np.array([0.]))[0]-edge(np.array([5000.]),np.array([.4]))[0]:.2f} mag from [Fe/H] 0 to +0.4")
+i=F['iron_lines'][odd]; j=C['iron_lines'][tw]; print(f'  iron from four iron lines minus pipeline iron: the {odd.sum()} stars median {np.median(i):+.3f}, range {i.min():+.2f} to {i.max():+.2f} dex; twins median {np.nanmedian(j):+.3f}, 90% between {np.nanpercentile(j,5):+.2f} and {np.nanpercentile(j,95):+.2f}; with the iron of the lines {(W(F)-edge(F["teff"],fe+F["iron_lines"])>.3)[odd].sum()} of {odd.sum()} are still more than 0.3 mag beyond the edge')
+u=tw&np.isfinite(C['ks']); v=odd&np.isfinite(F['ks']); mk=lambda d:d['ks']+5*np.log10((d['parallax']+.03)/100)
+for nm,yt,yf in(('G-Ks',C['g']-C['ks'],F['g']-F['ks']),('absolute Ks',mk(C),mk(F))):
+    w=u.copy()
+    for _ in range(4): p=np.polyfit(C['bp_rp'][w],yt[w],2); r=yt-np.polyval(p,C['bp_rp']); z=1.4826*np.median(abs(r[w]-np.median(r[w]))); w=u&(abs(r)<4*z)
+    r=(yf-np.polyval(p,F['bp_rp']))[v]; print(f'  {nm}: {v.sum()} CN and sodium stars minus twins of the same colour: median {np.median(r):+.2f} mag')
+k=np.isfinite(F['desi_beyond_edge']); print(f"  in DESI DR1: {k.sum()} faint stars ({(k&odd).sum()} with CN and sodium); with the temperature and iron of DESI they lie {F['desi_beyond_edge'][k].min():.2f} to {F['desi_beyond_edge'][k].max():.2f} mag beyond the faint edge of similar DESI stars, {(F['desi_beyond_edge'][k]>=.3).sum()} of them by 0.3 or more; with CN and sodium: {F['desi_beyond_edge'][k&odd]}")
+L=F['earlier_list']; print(f"  on the lists of DreamScale123 or Zer0codestuff: {(odd&(L!='')).sum()} of the {odd.sum()} ({sum('Dream' in a for a in L[odd])} and {sum('Zer0' in a for a in L[odd])}), {(L!='').sum()} of all {len(L)}; not listed: {(odd&(L=='')).sum()}, median {np.median(F['teff'][odd&(L=='')]):.0f} K")
+R=T('ratio_spectrum.csv'); w,p,c=R['angstrom_air'],R['cn_na_over_twins'],R['twin_over_twin']
+for nm,a,b in(('CN 3,850-3,884',3850,3884),('CN 4,142-4,177',4142,4177),('CH 4,285-4,315',4285,4315),('Mg, MgH 5,160-5,200',5160,5200),('sodium 5,680-5,692',5680,5692),('sodium 5,877-5,909',5877,5909),('sodium 8,175-8,200',8175,8200),('iron 5,262-5,278',5262,5278),('iron 5,326-5,340',5326,5340)): q=(w>=a)&(w<=b); print(f'  ratio to twins, {nm}: mean {p[q].mean()-1:+.1%}, extreme {(p[q]-1)[np.argmax(abs(p[q]-1))]:+.1%} (twin over twin {c[q].mean()-1:+.1%})')
+A=T('apogee_stars.csv'); i=np.argmax(A['beyond_edge']); r=(A['n_fe']>.3)&(A['na_fe']>.35)
+print(f"  APOGEE DR17: the faintest dwarf is Gaia DR4 {A['gaia_dr4'][i]}, {A['beyond_edge'][i]:.2f} mag beyond the edge, nitrogen {A['n_fe'][i]:+.2f} and sodium {A['na_fe'][i]:+.2f} dex above similar dwarfs; but the {r.sum()} dwarfs rich in both lie at a median of {np.median(A['below_median'][r]):+.2f} mag from normal brightness (minus: brighter)")
