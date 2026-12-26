@@ -1,10 +1,11 @@
 ---
 id: epic-212229602-second-planet-candidate
 name: "EPIC 212229602"
-short_description: "A second transit candidate of 2.1 Earth radii (6.46 d) beside a listed 2.941 d candidate (K2)."
+short_description: "Withdrawn: this 6.46 d transit candidate was already listed by Hidalgo Soto (2020)."
 claim: "K2 Campaign 16 shows a second transit signal of EPIC 212229602 (TIC 117354658) beside the listed 2.941-day candidate, every 6.4619 days, which makes it a planet candidate of 2.05 ± 0.17 Earth radii."
 claim_type: candidate detection
-status: candidate
+status: withdrawn
+withdrawn: true
 kind: exoplanet-candidate
 uat:
   - Exoplanets
@@ -77,7 +78,7 @@ reproduce:
 credit:
   observed_by: "NASA Kepler/K2"
   measured_by: "EVEREST (Luger et al. 2018) and K2SFF (Vanderburg & Johnson 2014) light curves; transit fits by Nickolas Oberg with Claude (Anthropic)"
-  found_by: "Nickolas Oberg, with Claude (Anthropic)"
+  found_by: "Diego Hidalgo Soto (2020, PhD thesis, Universidad de La Laguna)"
 data:
   survey: "K2"
   release: "EVEREST v2, K2SFF v1, Gaia DR4"
@@ -85,7 +86,7 @@ data:
 known_check:
   date: "2026-12-26"
   sources: ["NASA Exoplanet Archive", "ADS full-text search", "ExoFOP (including follow-up records)", "arXiv source files of 50 K2 papers, including the Campaign 16 and 18 searches, the triage tables of Dattilo et al. 2019 and the ephemeris-matching tables of arXiv:2402.07903", "Planet Hunters Talk", "Zenodo", "GitHub", "Skydex"]
-  result: "Only the 2.941-day signal was found in earlier work. SIMBAD was not searched."
+  result: "Not new: Hidalgo Soto (2020), Table A.1, lists both signals of this star, at 2.941 and 6.462 d."
 reported_to: "not yet"
 ---
 
@@ -116,3 +117,7 @@ The nearest Gaia star lies 50" away.
 ## Discussion
 
 The false-positive probability lies above the usual 1.5% validation threshold. Nearly all of it is the chance that the planet orbits an unresolved companion star, which would make it larger; a high-resolution image would settle it. Stars with several transit candidates host few false positives (Lissauer et al. 2012), and this is not included in the number.
+
+## Corrections
+
+- **2026-12-26:** Withdrawn, not a new detection. The 6.462-day signal is planet c of this star in [Hidalgo Soto (2020)](https://riull.ull.es/xmlui/handle/915/24297), Table A.1. Our first check had missed it.

@@ -1,10 +1,11 @@
 ---
 id: epic-211506851-two-more-planet-candidates
 name: "EPIC 211506851"
-short_description: "Two more transit candidates, 1.3 and 1.5 Earth radii (3.39 and 6.86 d), beside a listed 10.54 d candidate (K2)."
+short_description: "Withdrawn: these 3.39 and 6.86 d transit candidates were already listed by Hidalgo Soto (2020)."
 claim: "K2 Campaign 18 shows two transit signals of EPIC 211506851 (TIC 21245633) beside the listed 10.54-day candidate, every 3.3876 and 6.8587 days, which makes them planet candidates of 1.34 ± 0.09 and 1.48 ± 0.10 Earth radii."
 claim_type: candidate detection
-status: candidate
+status: withdrawn
+withdrawn: true
 kind: exoplanet-candidate
 uat:
   - Exoplanets
@@ -79,7 +80,7 @@ reproduce:
 credit:
   observed_by: "NASA Kepler/K2"
   measured_by: "EVEREST (Luger et al. 2018) and K2SFF (Vanderburg & Johnson 2014) light curves; transit fits by Nickolas Oberg with Claude (Anthropic)"
-  found_by: "Nickolas Oberg, with Claude (Anthropic)"
+  found_by: "Diego Hidalgo Soto (2020, PhD thesis, Universidad de La Laguna)"
 data:
   survey: "K2"
   release: "EVEREST v2, K2SFF v1, Gaia DR4"
@@ -87,7 +88,7 @@ data:
 known_check:
   date: "2026-12-26"
   sources: ["NASA Exoplanet Archive", "ADS full-text search", "ExoFOP (including follow-up records)", "arXiv source files of 50 K2 papers, including the Campaign 16 and 18 searches, the triage tables of Dattilo et al. 2019 and the ephemeris-matching tables of arXiv:2402.07903", "Planet Hunters Talk", "Zenodo", "GitHub", "Skydex"]
-  result: "Only the 10.54-day signal was found in earlier work; one isolated dip reported on Planet Hunters Talk (BJD 2458282.43) matches neither new signal. SIMBAD was not searched."
+  result: "Not new: Hidalgo Soto (2020), Table A.1, lists all three signals of this star, at 3.387, 6.858 and 10.541 d."
 reported_to: "not yet"
 ---
 
@@ -118,3 +119,7 @@ The nearest Gaia star lies 30" away and is 7 magnitudes fainter.
 ## Discussion
 
 The false-positive probabilities lie above the usual 1.5% validation threshold. Nearly all of this is the chance that the planets orbit an unresolved companion star, which would make them larger; a high-resolution image would settle it. Stars with several transit candidates host few false positives (Lissauer et al. 2012), and this is not included in the numbers. The periods lie just outside the 2:1 and 3:2 resonances (ratios 2.02 and 1.54).
+
+## Corrections
+
+- **2026-12-26:** Withdrawn, not a new detection. The 3.387- and 6.858-day signals are planets b and c of this star in [Hidalgo Soto (2020)](https://riull.ull.es/xmlui/handle/915/24297), Table A.1. Our first check had missed it.
