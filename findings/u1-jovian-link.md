@@ -1,7 +1,7 @@
 ---
 id: u1-jovian-link
 name: JML001 · Candidate irregular satellite of Jupiter
-short_description: JML001 — A candidate moon of Jupiter tracked in archival images from 2003 to 2022
+short_description: JML001 — A candidate irregular satellite of Jupiter, 2003–2022
 claim: A retrograde orbit about Jupiter fits 28 archival positions from 2003 to 2022 and predicts all nine positions of j005c5 and jw35003 within 0.88 arcsec.
 claim_type: link
 status: candidate
@@ -86,7 +86,7 @@ viewer_data:
     y_label: Prediction error (arcsec) · 0 = exact
     y_ref: 0
     series:
-    - label: Night left out (28)
+    - label: Image positions (28)
       points:
       - - 2003.1519316
         - 0.05472
