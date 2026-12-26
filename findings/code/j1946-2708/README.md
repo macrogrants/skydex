@@ -1,0 +1,65 @@
+# J1946+2708 and 41 more close pairs: what each file is, and details left out of the page
+
+| file | content |
+|---|---|
+| `pairs.csv` | the 42 pairs, nearest first |
+| `check_list.py` | prints every count quoted for the list, from the tables here |
+| `queries.adql` | the archive queries |
+| `select_pairs.py` | makes the list from the archive answers, step by step, and writes `all_pairs.csv` |
+| `all_pairs.csv` | the 134 pairs that pass the quality, colour and brightness cuts, each with its fate |
+| `visits.csv` | Gaia DR4 epoch astrometry of the nearest pair, one row per visit and star: mean of the CCDs, along the scan direction, in mas from the place of star A at 2017.5. A = 2027883793984421504 (brighter), B = 2027883793984421376. Times are years of TCB from 2017.5 |
+| `positions.csv` | the nearest pair on plates and in other surveys (none of them splits it), J2000 axes, place at the epoch given |
+| `fit_pair.py` | distance, motion, limit on the bend, limits on the true separation, which visits were dropped, and the comparison with plates and surveys |
+| `measure_plates.py`, `plate_stars.csv` | measure the nearest pair on six Palomar plates (images from STScI, not attached) |
+| `gaia_flags.csv` | Gaia DR4 variability flag and automatic temperature of the stars in 117 close pairs and of 328 single white dwarfs |
+| `pseudocolours.csv` | Gaia DR4 pseudocolours of stars within 50 parsecs with absolute G 14.7 to 15.1 |
+| `spectra_check.csv` | two measurements on Gaia DR3 low-resolution spectra |
+| `desi_lines.py`, `desi_lines.csv` | fetches DESI DR1 spectra of three pairs and of one known white dwarf (control) and measures a few lines |
+| `single_white_dwarfs.csv` | one in three of 9,289 single white dwarfs in Gaia DR4 closer than 83 pc: colour and absolute G |
+| `make_figure.py` | the figure |
+
+## How the pairs were chosen
+Start: the 18,478 rows of Gaia DR4 `nss_resolved_pair` with a parallax of 9 mas or more, a separation under 1.5 arcsec and both stars fainter than absolute G 9.5. Then:
+
+1. **Quality:** parallax at least 20 times its error, error 0.6 mas or less, at least 9 visits of each star, extra jitter of 1 mas or less, motion of 25 mas/yr or more.
+2. **Colour and brightness.** Single white dwarfs fill a band in absolute G at each BP-RP; its edges are taken here as the 1st and 99th percentile. At the BP-RP of the blended light, the brighter star may lie from 0.8 mag above the band to 0.5 mag below it, the fainter star from 0.3 mag above to 2.5 mag below. This is loose and one-sided on purpose: the blend has the colour of the brighter star more than that of the fainter one. Without usable BP and RP, a Gaia pseudocolour between 1.30 and 2.1 (each with a margin of two errors) was accepted instead. All 42 came in through BP-RP. **134 pairs** are left.
+3. **Speed:** relative speed below escape speed for 1.2 suns at the separation on the sky; 17 pairs fail. A pair without a measured relative motion was kept (one: 3331804460212395136). **117 pairs.**
+4. **For the page:** the three pairs left with an orbit published by the Gaia team are taken out (the fourth fell at step 3), then 63 pairs wider than 0.7 arcsec, six for which DR3 had both distances, and three with signs of a red star: 527734318266378496 (the second star has the pseudocolour of a red dwarf and the light is too red), 2560009007605193984 (an M dwarf in SIMBAD) and 1546167683732138368 (the light of a K8 star). **42 pairs.**
+
+**"Nearest" means nearest of these 42.** Three of the four white dwarf pairs with published orbits are nearer: 975968340910692608 (11.3 pc), 4938213694541826304 (17.3 pc) and 4485114023716013440 (G 141-2, 31.0 pc). At practically the same distance as J1946+2708, 4110515669211359744 (36.2 pc, 0.61 arcsec) fell at the speed cut with 6.9 times escape speed.
+
+**False pairs.** None of 893 pairs with negative parallax passes the same cuts. Under 0.7 arcsec, eight pairs are faster than escape speed, seven of them by 1.5 to 10 times. If these were unrelated stars spread evenly over relative velocity, 0.06 to 0.22 false pairs would be expected among the slow ones. This is only a guide: all the fast pairs have "Diverse" solutions (each star solved alone), and one of them, 975968340910692608, is a real pair with a short orbit. The Gaia team had also removed straight-line solutions that would need more than 100 suns (Dsilva et al. 2026, Appendix C).
+
+**Columns of `pairs.csv` that need a word.** `g_expected_from_bp_rp`: BP and RP collect the light of both stars, so this is the G magnitude of the two together (single white dwarfs scatter by 0.01 mag around the relation used). `pull_towards`, `pull_sideways`: relative acceleration along and across the line between the stars, only where Gaia gives one joint solution. `stars_with_dr3_distance`: 0 or 1; counted only when the DR3 parallax is over five times its error and within 30% of the DR4 value. Of the 20 pairs with 0, DR3 has no parallax at all for 18 and a wrong one for two (3331804460212395136 and 5764051414963993856). SIMBAD types are from the light of both stars. `sdss_dr20_spectra`: number of public SDSS DR20 spectra within 6 arcsec and their automatic labels, which are often wrong for white dwarfs ("QSO" for two known ones).
+
+**Spectra.** Thirteen of the pairs have public spectra: nine in SDSS DR20 and six in the Milky Way Survey table of DESI DR1, two of them in both (searched within 6 and 8 arcsec; the DESI positions all lie within 0.6 arcsec). Five of these pairs have no type in SIMBAD, and we looked at those. All spectra hold the light of both stars.
+- 4816850803659294464 (SDSS field 109169, MJD 60645): broad H-alpha to H-delta, a DA white dwarf.
+- 1478714225920112640 (DESI): H-alpha with an equivalent width of 6.4 +- 0.6 angstrom and weaker H-beta and H-gamma, no metal lines: a cool DA white dwarf.
+- 5764051414963993856 (DESI, two spectra) and 1343370151335463936 (DESI): smooth, none of the five lines we measured is above twice its error (`desi_lines.csv`). An ordinary star of this colour would show strong lines of hydrogen, calcium and magnesium. This is what a white dwarf without lines (DC) looks like; the second spectrum is noisy (11 per angstrom), so weak lines are possible.
+- 6460149099772545664 (SDSS field 106232, MJD 60492 and 60493, signal-to-noise 5, labelled a galaxy): smooth, without the bands of a red dwarf: no type, but nothing against white dwarfs. Its motion of 0.19 arcsec a year rules out a galaxy.
+
+The spectral types from Gaia spectra of Vincent et al. 2024, Jiménez-Esteban et al. 2023 and García-Zamora et al. 2023 (by Gaia DR3 number, each with a star known to be in the list as a control) and the Montreal White Dwarf Database (by position) hold no type for any of the 29.
+
+**Light of two read as one.** The Montreal White Dwarf Database gives a mass, worked out for a single star, for nine of the pairs. Seven of the nine are only 0.37 to 0.48 suns, as expected when two stars are taken for one; the other two are 0.80 and 0.82. It lists CSO 20 (793334408657430272) as DQA, carbon and hydrogen lines in one spectrum, which a DQ and a DA star together would also give. An ADS full-text search by four of its names (CSO 20, KUV 09471+3252, KUV 0947+325, WD 0947+325) together with "white dwarf" returned nothing; that is weak evidence, since names in tables are often missed.
+
+**Marked pairs.** In six pairs the sum of both G magnitudes is 0.33 to 0.52 mag brighter than BP and RP allow. The likely reason is that each G holds some light of the neighbour. Their total light is still that of more than one white dwarf. One of the six, 4816850803659294464, is also the pair whose bend points 37 degrees off. For 6405737430413681792 and 2140742026816727936 Gaia fitted a separate curved path to each star, and the two do not fit two white dwarfs pulling on each other: poor solutions or a third body. The second star of 2140742026816727936 also has a pseudocolour (1.33 +- 0.04) between those of white dwarfs and red dwarfs, although the light of both fits two white dwarfs. 3331804460212395136 is the weakest entry: no relative motion fitted, only 10 visits of its second star, 1.4 degrees from the Galactic plane, and not called a white dwarf in SIMBAD or the Montreal table. 5308293503017277312 has a 360-day orbit of low significance in Gaia; it is in Russell's list of white dwarf orbits (Zenodo 25089048) as a single star with an orbit.
+
+## The nearest pair
+**Distance.** Gaia's joint solution gives 27.67 +- 0.07 mas. The separate solutions of the two stars run from 27.5 to 28.0 mas (less certain variants from 26.4 to 29.6), and our own fits give 27.55 +- 0.10 and 27.90 +- 0.12. The page therefore says "about 36 parsecs".
+
+**Visits.** The fit kept 92 of 127 visits of star A and 92 of 126 of star B. In 33 visits the two stars lay less than 100 mas apart along the scan; Gaia then measures one merged image between them, and all 33 were dropped for both stars. Of the other visits, two of star A and one of star B were dropped as outliers.
+
+**Bend.** Gaia's joint solution is a straight line, and so is ours: relative acceleration along the line between the stars +0.05 +- 0.07 mas/yr2 (minus would be towards each other). At a true separation of 7 AU it would be 26. The lower limit of 35 AU uses three times the formal error; with errors three times larger it would be 24 AU. The upper limit of 155 AU is where 3.7 km/s would be escape speed. Both are for 1.2 suns in total; for 1.0 and 1.4 suns the range is 33 to 130 and 37 to 182 AU.
+
+**Colour of one star alone.** Gaia's pseudocolour comes from the position measurements. DR4 gives it for the fainter star only: 1.504 +- 0.014. Within 50 parsecs, 162 white dwarfs of the list of O'Brien et al. 2024 with the same brightness (absolute G 14.7 to 15.1) all lie above 1.40, and 399 of 404 stars on the red side lie below.
+
+**Older surveys.** On six Palomar plates of 1950 to 1996 a star sits within 0.3 arcsec of the place that Gaia predicts, 14.8 arcsec from the 2017.5 place on the plates of 1950. We measured the plates against Gaia stars around it; the five surveys of 2003 to 2013 are published catalogue places. The USNO-A2.0 place from a 1950 plate is 0.87 arcsec (2.5 times its error) off the path; our measurements of the red and the blue plate of that night are not (0.12 and 0.08), so the figure shows ours. USNO-B1.0 gives a motion of (108, 168) and PPMXL of (99, 173) mas/yr for the unsplit star.
+
+**Gaia's low-resolution spectrum** (DR3 source 2027883793979503360, both stars together, read in GAVO's version with steps of 10 nm) shows no feature that we can tie to the stars. Ordinary stars of this colour have a dip of 9 to 15% at 510 to 520 nm; here it is -5 +- 4%, like single white dwarfs. That is weak support only: in ordinary close pairs the dip is small too (4% in the median). A drop of 23 +- 3% at 630 to 640 nm looks striking, but it is an artefact: 76 ordinary pairs of the same spacing and brightness show 18% there in the median, single stars none. The likely reason is that the light of the second star falls on shifted pixels, just where BP hands over to RP.
+
+**What Gaia DR4 says about the two stars.** Both are flagged VARIABLE (scores 0.998 and 0.999), and the automatic temperatures are 2,500 and 2,600 K. We use neither. The flag is set for 24 of 30 stars in pairs closer than 0.3 arcsec, but for only 12 of 328 single white dwarfs of the same colour and brightness: a sign of blending. The temperatures are not a matter of blending: 317 of the 328 single white dwarfs also get less than 3,500 K, although white dwarfs of this colour are near 5,000 K. Gaia also lists a radial velocity for the fainter star, with an expected signal-to-noise of 0.5; we do not use it.
+
+**Surroundings.** The field is crowded (galactic latitude +1 degree); the nearest unrelated Gaia stars of good quality are 3.8 and 4.6 arcsec away. The 2MASS source J19462784+2708130 of 1999.9 lies 0.7 arcsec from the place of the pair at that time. It is 0.7 mag brighter in J than UKIDSS measures for the pair, so it probably also holds light of a neighbour; we do not use it.
+
+## Checks
+Four further analyses by separate AI agents were made: one tried to break the claim, one measured the nearest pair again without seeing the first result, and one read the draft cold. They changed the count from 43 to 42, widened the distance error, raised the lower limit of the separation from 28 to 35 AU, corrected the statement that no spectrum exists, and added the marks in the table, the exact cuts and the list of what was left out. The fourth, on 2026-12-26, asked the Gaia archive again for all 42 pairs, selected them again and fitted the visits and the plates again with separate code, and got the same 42 pairs and the same numbers within the errors (lower limit of the separation 33 to 35 AU). It added the DESI spectra and the two wrong DR3 parallaxes.

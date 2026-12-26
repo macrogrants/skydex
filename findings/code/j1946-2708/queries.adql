@@ -1,0 +1,29 @@
+-- Queries behind select_pairs.py. Run on 2026-12-23 at Gaia@AIP (https://gaia.aip.de/tap); the tables are those of Gaia DR4 and DR3.
+
+-- 1. resolved_pairs.parquet: every resolved pair with parallax of 9 mas or more, separation under 1.5 arcsec, both stars fainter than absolute G 9.5
+select
+r.source_id,r.source_id_secondary,r.solution_type,r.parallax,r.parallax_error,r.pmra_primary,r.pmdec_primary,r.pmra_diff,r.pmra_diff_error,r.pmdec_diff,r.pmdec_diff_error,r.acceleration_ra_diff,r.acceleration_ra_diff_error,r.acceleration_dec_diff,r.acceleration_dec_diff_error,r.acceleration_ra_primary,r.acceleration_dec_primary,r.fractional_mass_from_acceleration,r.separation,r.separation_au,r.position_angle,r.astrometric_jitter,r.num_used_primary,r.num_used_secondary,r.n_outliers,r.flags,r.tuwe_primary,r.tuwe_secondary,g.ra,g.dec,g.b,g.phot_g_mean_mag
+as g1,g.phot_bp_mean_mag as bp1,g.phot_rp_mean_mag as rp1,g.phot_bp_n_obs as nbp1,g.pseudocolour as pc1,g.pseudocolour_error as epc1,g.ruwe as
+ruwe1,h.phot_g_mean_mag as g2,h.phot_bp_mean_mag as bp2,h.phot_rp_mean_mag as rp2,h.phot_bp_n_obs as nbp2,h.pseudocolour as pc2,h.pseudocolour_error
+as epc2,h.ruwe as ruwe2 from gaiadr4.nss_resolved_pair as r join gaiadr4.gaia_source as g on g.source_id=r.source_id join gaiadr4.gaia_source as h on
+h.source_id=r.source_id_secondary where r.parallax>=9 and r.separation<1500 and g.phot_g_mean_mag+5*log10(r.parallax)-10>9.5 and
+h.phot_g_mean_mag+5*log10(r.parallax)-10>9.5;
+-- control: the same with r.parallax<=-9 and log10(-r.parallax); none of its 893 rows passes the cuts
+
+-- 2. comparison.parquet: moving stars below the main sequence, from which select_pairs.py takes the single white dwarfs
+select
+source_id,ra,dec,parallax,parallax_error,pmra,pmdec,phot_g_mean_mag,phot_bp_mean_mag,phot_rp_mean_mag,phot_bp_n_obs,phot_rp_n_obs,bp_rp,pseudocolour,pseudocolour_error,ruwe,visibility_periods_used,astrometric_sigma5d_max,unreliable_astrometry,astrometry_origin,b,ipd_frac_multi_peak,ipd_gof_harmonic_amplitude
+from gaiadr4.gaia_source where parallax>=9 and parallax_over_error>15 and pm>15 and phot_g_mean_mag+5*log10(parallax)-10>10 and (unreliable_astrometry
+is null or unreliable_astrometry='false' or astrometric_sigma5d_max<2) and astrometry_origin!='gaia_source_environment' and (pseudocolour>1.36 or
+phot_g_mean_mag+5*log10(parallax)-10>9.5+3.0*bp_rp);
+
+-- 3. dr3.parquet: DR3 sources near the pairs that pass; LIST = the Gaia DR4 numbers of both stars of each pair
+select n.source_id as
+dr4_source_id,n.dr3_source_id,n.angular_distance,n.magnitude_difference,d.ra,d.dec,d.parallax,d.parallax_error,d.pmra,d.pmdec,d.phot_g_mean_mag,d.phot_bp_mean_mag,d.phot_rp_mean_mag,d.phot_bp_n_obs,d.bp_rp,d.ruwe,d.ipd_frac_multi_peak,d.ipd_gof_harmonic_amplitude,d.astrometric_params_solved
+from gaiadr4.dr3_neighbourhood as n join gaiadr3.gaia_source as d on d.source_id=n.dr3_source_id where n.source_id in (LIST);
+
+-- 4. gaia_flags.csv: both stars of the pairs under 1.5 arcsec, and single white dwarfs with G 17 to 18.5 and BP-RP 0.9 to 1.2
+select source_id,phot_g_mean_mag,phot_variable_flag,phot_variable_score,teff from gaiadr4.gaia_source where source_id in (LIST);
+
+-- 5. spectra_check.csv: Gaia DR3 low-resolution spectra in steps of 10 nm, at GAVO (https://dc.g-vo.org/tap); LIST = Gaia DR3 numbers
+select * from gdr3spec.spectra where source_id in (LIST);
