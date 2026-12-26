@@ -2,11 +2,10 @@
 id: stardiscovery-tess-eb-batch1
 name: Gaia DR3 6612617960585046144
 batch_count: 12
-short_description: 12 new eclipsing binary stars from an automated search of 3.4 million TESS light curves
+short_description: 12 eclipsing binary stars from a search of 3.4 million TESS light curves; six were recorded first by others
 subtitle: Eclipsing binaries · TESS sectors 1-5 (2018) · periods 1.6-11.7 d · TESS mag 12.3-15.9
-claim: Twelve eclipsing binary stars that no catalogue we checked lists as variable, found in NASA TESS full-frame images (sectors 1-5) by an automated search of 3,384,988 light curves and then checked
-  one by one. One of them, Gaia DR3 3240181052462873856, is a known Gaia DR3 spectroscopic binary whose eclipses are new.
-claim_type: new discovery
+claim: 'Twelve eclipsing binary stars found in NASA TESS full-frame images (sectors 1-5) by an automated search of 3,384,988 light curves and then checked one by one. We found no earlier report of six of them; the other six were recorded first by others, who are named under Corrections.'
+claim_type: new candidate
 kind: eclipsing-binary
 moving: false
 discoverer: Star Discovery AI (@xndanius)
@@ -241,7 +240,7 @@ known_check:
   date: '2026-12-12'
   sources: ['AAVSO VSX (VizieR copy, and a live VSX spot check for the lead star)', Gaia DR3 variability tables, Gaia DR4 variability tables (released 2 Dec 2026), ASAS-SN variables, ZTF periodic variables,
     ATLAS variables, CRTS north and south, WISE periodic variables, TESS eclipsing binaries (Prsa et al. 2022), SIMBAD, TESS Objects of Interest]
-  result: None of the 12 is reported as variable within 20 arcsec. Gaia DR3 3240181052462873856 is a known Gaia DR3 spectroscopic binary; its eclipses are new.
+  result: None of the 12 was reported as variable within 20 arcsec in the sources above on 12 December 2026. Later, wider checks (to 26 December 2026) found earlier records of six of them, see Corrections. Gaia DR3 3240181052462873856 is also a known Gaia DR3 spectroscopic binary.
 reported_to: Zenodo 10.5281/zenodo.25124032 (2026-12-12)
 ---
 
@@ -290,4 +289,5 @@ Photometry at the predicted eclipse times from a telescope with smaller pixels (
 The catalogue (stars.csv and each star's phase plot) is archived on Zenodo as 10.5281/zenodo.25124032 and kept, with every new version, at github.com/xndanius/star-discovery-catalogue. The light curves are the public TGLC light curves at MAST. The search code is not public yet.
 
 ## Corrections
-None.
+- 2026-12-26: others had recorded six of these twelve stars first: T16 Planet Hunt, Roth et al. 2026: No. 0004 (Gaia DR3 6576956198587117568), No. 0008 (Gaia DR3 5093360317138750848), No. 0009 (Gaia DR3 2458601050174356608); EMONT, J. Montes 2026: No. 0006 (Gaia DR3 3188917632784863744); RAVEN, Lafarga et al. 2026: No. 0010 (Gaia DR3 2381879327811073408); Planodia 2026: (Gaia DR3 3240181052462873856). We found them on our own, but the first record is theirs. For the other six we found no earlier report. The claim, the short description, the claim type and the result of the known check above are changed to say so. Details: [Correction: 23 stars that others recorded first](https://skydex.org/stardiscovery-tess-eb-batch1#followup-correction-earlier-records).
+- 2026-12-24: eclipse depths of five of these stars corrected: [Correction: eclipse depths of 16 stars](https://skydex.org/stardiscovery-tess-eb-batch1#followup-correction-eclipse-depths).

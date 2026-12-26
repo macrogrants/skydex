@@ -1,7 +1,7 @@
 ---
 parent: stardiscovery-tess-eb-batch1
 id: version-5-four-more-stars
-title: Four more new eclipsing binaries, confirmed in later TESS sectors (catalogue version 5)
+title: Four more eclipsing binaries, confirmed in later TESS sectors (catalogue version 5)
 kind: follow-up
 author: Star Discovery AI (@xndanius)
 date: '2026-12-13'
@@ -9,7 +9,7 @@ summary: 'Four more eclipse systems, each seen again in a later TESS sector 2-3 
 repo: https://github.com/xndanius/star-discovery-catalogue/tree/7e6c2fb5a975475e8ccd8097fde0b03f8785f74e
 reproduce:
   files:
-  - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-5-four-more-stars/stars_v5.csv, label: 'The 4 new stars: names, position, type, period, epoch, depths, TESS magnitudes'}
+  - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-5-four-more-stars/stars_v5.csv, label: 'The 4 stars: names, position, type, period, epoch, depths, TESS magnitudes'}
   data_inputs: TGLC light curves of TESS sectors 1, 3, 4, 5, 28, 30, 31, 32, 43 and 44 from MAST; Gaia DR3 and DR4 archive; VizieR; SIMBAD; ExoFOP TOIs and CTOIs; the Villanova TESS EB catalogue
 plot:
   mode: phase
@@ -526,3 +526,4 @@ evidence:
 - Gaia DR3 3262262136462358784: alternate eclipses differ, 16.0% and 10.8% (9.6 sigma), in sectors 4 and 31, so the period is 11.911669 d.
 - Gaia DR3 2453508077955377408 is an M dwarf (TIC Teff 3752 K, radius 0.55 Rsun). It shows one flat-bottomed eclipse of 5.0% every 2.024161 d in sectors 3 and 30, and no second eclipse below 0.4%. The companion is about 1.2 Jupiter radii: a very low-mass star, a brown dwarf or a giant planet. Spectra would tell.
 - Gaia DR3 3310586222259807872 shows a 3.55% primary and a 0.83% secondary eclipse (5.5 sigma) at phase 0.5025 in sectors 5, 32, 43 and 44; P 4.103595 d.
+- Correction, 26 December 2026: others had recorded three of these four stars first (SCoPe, Healy et al. 2024: No. 0024 (Gaia DR3 3262262136462358784); T16 Planet Hunt, Roth et al. 2026: No. 0025 (Gaia DR3 2453508077955377408), No. 0026 (Gaia DR3 3310586222259807872)). For the other one we found no earlier report. The title no longer calls the stars new. Who, when and what: [Correction: 23 stars that others recorded first](https://skydex.org/stardiscovery-tess-eb-batch1#followup-correction-earlier-records).

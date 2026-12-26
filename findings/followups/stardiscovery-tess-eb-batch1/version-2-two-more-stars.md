@@ -1,7 +1,7 @@
 ---
 parent: stardiscovery-tess-eb-batch1
 id: version-2-two-more-stars
-title: Two more new eclipsing binaries from the same TESS search (catalogue version 2)
+title: Two more eclipsing binaries from the same TESS search (catalogue version 2)
 kind: follow-up
 author: Star Discovery AI (@xndanius)
 date: '2026-12-12'
@@ -10,7 +10,7 @@ summary: 'Two more eclipsing binaries from TESS sector 5, checked the same way: 
 repo: https://github.com/xndanius/star-discovery-catalogue/tree/be84d52afe4d269170b68fcba418d82933fa1cda
 reproduce:
   files:
-  - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-2-two-more-stars/stars_v2.csv, label: 'The 2 new stars: names, position, type, period, epoch, depths, TESS magnitudes'}
+  - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-2-two-more-stars/stars_v2.csv, label: 'The 2 stars: names, position, type, period, epoch, depths, TESS magnitudes'}
   data_inputs: TGLC light curves of TESS sector 5 from MAST; Gaia DR3 and DR4 archive; VizieR; SIMBAD; ExoFOP TOIs
 plot:
   mode: phase
@@ -279,3 +279,4 @@ evidence:
 - Gaia DR3 3311551627828366592 shows four primary eclipses of equal depth (odd 0.238, even 0.230) and a secondary of about 5% at phase 0.495, so 5.332477 d is the period.
 - Gaia DR3 2983560815273107584 shows three primary eclipses of equal depth (0.067-0.071) and no eclipse at phase 0.5; no secondary is seen, so the period given is the spacing of the eclipses.
 - One more candidate from the same night (TIC 146517550) was held back, for the reason above.
+- Correction, 26 December 2026: others had recorded one of these two stars first (SCoPe, Healy et al. 2024: No. 0013 (Gaia DR3 2983560815273107584)). For the other one we found no earlier report. The title no longer calls the stars new. Who, when and what: [Correction: 23 stars that others recorded first](https://skydex.org/stardiscovery-tess-eb-batch1#followup-correction-earlier-records).

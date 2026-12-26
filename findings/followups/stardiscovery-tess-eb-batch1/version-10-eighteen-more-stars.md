@@ -1,7 +1,7 @@
 ---
 parent: stardiscovery-tess-eb-batch1
 id: version-10-eighteen-more-stars
-title: Eighteen more new eclipsing binaries, with two Jupiter-size dark companions (catalogue version 10)
+title: Eighteen more eclipsing binaries, with two Jupiter-size dark companions (catalogue version 10)
 kind: follow-up
 author: Star Discovery AI (@xndanius)
 date: '2026-12-16'
@@ -9,7 +9,7 @@ summary: 'Eighteen more eclipse systems from TESS full-frame images (catalogue v
 repo: https://github.com/xndanius/star-discovery-catalogue/tree/417ddfc82f0ce9de3135b40bbe70ff0ea4864019
 reproduce:
   files:
-  - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-10-eighteen-more-stars/stars_v10.csv, label: 'The 18 new stars: names, position, type, period, epoch, depths, TESS magnitudes'}
+  - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-10-eighteen-more-stars/stars_v10.csv, label: 'The 18 stars: names, position, type, period, epoch, depths, TESS magnitudes'}
   - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-10-eighteen-more-stars/second_table_added_v10.csv, label: 'Three finds others recorded first: who, when, what they recorded and how much earlier'}
   data_inputs: TGLC light curves of TESS sectors 6, 8, 9, 10, 11, 16, 17, 19, 20, 25, 26, 32, 33, 35, 37, 38, 44, 45 and 47 from MAST; TESScut cut-outs (sectors 25, 52, 53, 57, 58, 84, 85, 87, 98 and 108); Gaia DR3 and DR4 archive; Bailer-Jones et al. 2021 distances; VizieR; SIMBAD; ExoFOP TOIs and CTOIs; the Villanova TESS EB catalogue; the T16 Planet Hunt, RAVEN, Liu et al. 2026 and Kostov et al. 2025 tables; Planodia's candidate tables on Zenodo
 plot:
@@ -421,3 +421,4 @@ evidence:
 - Gaia DR3 2917215836979195520 and 480471707868461824: alike V-shaped eclipses with nothing between them, so the orbits are twice the spacing: 19.706 d and 10.889 d.
 - Eleven other finds of these two days are held, among them five that Gaia DR4 splits into pairs closer than 0.5" where the fainter star could make the eclipse, and two whose dips do not come back at the predicted times in later sectors.
 - Credit: three finds of these two days were recorded first by others and went into the second table (see above).
+- Correction, 26 December 2026: others had recorded nine of these eighteen stars first (Olmschenk et al. 2024: No. 0050 (Gaia DR3 2874147760357246592); SCoPe, Healy et al. 2024: No. 0053 (Gaia DR3 886821621759962880), No. 0054 (Gaia DR3 2917215836979195520), No. 0056 (Gaia DR3 6223913735147170688), No. 0057 (Gaia DR3 1088049670029080832); EMONT, J. Montes 2026: No. 0055 (Gaia DR3 898825299437623552), No. 0058 (Gaia DR3 312335626698302976), No. 0059 (Gaia DR3 4569060877496060032), No. 0062 (Gaia DR3 897952390284225024)). For the other nine we found no earlier report. The title no longer calls the stars new. Who, when and what: [Correction: 23 stars that others recorded first](https://skydex.org/stardiscovery-tess-eb-batch1#followup-correction-earlier-records).

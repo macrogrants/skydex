@@ -1,7 +1,7 @@
 ---
 parent: stardiscovery-tess-eb-batch1
 id: version-11-five-more-stars
-title: Five more new eclipsing binaries, with near-twin white stars at V 11.3 (catalogue version 11)
+title: Five more eclipsing binaries, with near-twin white stars at V 11.3 (catalogue version 11)
 kind: follow-up
 author: Star Discovery AI (@xndanius)
 date: '2026-12-17'
@@ -9,7 +9,7 @@ summary: 'Five more eclipse systems from TESS full-frame images (catalogue versi
 repo: https://github.com/xndanius/star-discovery-catalogue/tree/9e1a75ab94cf0431f80c96f3917e2ad336f7ba6b
 reproduce:
   files:
-  - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-11-five-more-stars/stars_v11.csv, label: 'The 5 new stars: names, position, type, period, epoch, depths, TESS magnitudes'}
+  - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-11-five-more-stars/stars_v11.csv, label: 'The 5 stars: names, position, type, period, epoch, depths, TESS magnitudes'}
   - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-11-five-more-stars/second_table_added_v11.csv, label: 'Three finds others recorded first: who, when, what they recorded and how much earlier'}
   data_inputs: TGLC light curves of TESS sectors 7, 8, 9, 10, 11, 12, 34, 35, 36, 37, 38 and 39 from MAST; TESScut cut-outs (sectors 11, 61, 62, 63, 64, 65, 66, 93 and 99); Gaia DR3 and DR4 archive; Bailer-Jones et al. 2021 distances; VizieR (including the IJspeert et al. 2021 OBA eclipsing-binary catalogue); SIMBAD; ExoFOP TOIs and CTOIs; the Villanova TESS EB catalogue; the T16 Planet Hunt, RAVEN, Liu et al. 2026 and Kostov et al. 2025 tables; Planodia's candidate tables on Zenodo
 plot:
@@ -928,3 +928,4 @@ evidence:
 - Gaia DR3 5246135980362132736: one 6% eclipse every 3.145969 d and no second eclipse: a small, cool companion of about 0.35 Rsun around an F star about 4.1 kpc away.
 - Two other finds of the day are held: a contact binary that Gaia DR4 splits into two stars 0.30" apart, and an eclipse that does not come back in later TESS images.
 - Credit: three finds of the day were recorded first by the T16 Planet Hunt and went into the second table (see above).
+- Correction, 26 December 2026: others had recorded three of these five stars first (IJspeert et al. 2024: No. 0068 (Gaia DR3 5787078143393440640), No. 0069 (Gaia DR3 5244835219438562944); Kliapets et al. 2026: No. 0071 (Gaia DR3 5512773425603556096)). For the other two we found no earlier report. The title no longer calls the stars new. Who, when and what: [Correction: 23 stars that others recorded first](https://skydex.org/stardiscovery-tess-eb-batch1#followup-correction-earlier-records).

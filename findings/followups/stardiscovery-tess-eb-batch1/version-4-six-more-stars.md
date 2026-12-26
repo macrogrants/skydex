@@ -1,7 +1,7 @@
 ---
 parent: stardiscovery-tess-eb-batch1
 id: version-4-six-more-stars
-title: Six more new eclipsing binaries from the same TESS search (catalogue version 4)
+title: Six more eclipsing binaries from the same TESS search (catalogue version 4)
 kind: follow-up
 author: Star Discovery AI (@xndanius)
 date: '2026-12-13'
@@ -9,7 +9,7 @@ summary: 'Six more eclipsing binaries from TESS sectors 1, 2 and 5, checked the 
 repo: https://github.com/xndanius/star-discovery-catalogue/tree/1d0c1879a52f7470d5aca1eba23edec1cda65a56
 reproduce:
   files:
-  - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-4-six-more-stars/stars_v4.csv, label: 'The 6 new stars: names, position, type, period, epoch, depths, TESS magnitudes'}
+  - {path: findings/followups/stardiscovery-tess-eb-batch1/code/version-4-six-more-stars/stars_v4.csv, label: 'The 6 stars: names, position, type, period, epoch, depths, TESS magnitudes'}
   data_inputs: TGLC light curves of TESS sectors 1, 2 and 5 from MAST; Gaia DR3 and DR4 archive; VizieR; SIMBAD; ExoFOP TOIs; the Villanova TESS EB catalogue
 plot:
   mode: phase
@@ -779,3 +779,4 @@ evidence:
 - Gaia DR3 6629225091585064576: eclipses of 26% and 23%, the second at phase 0.477, so the orbit is slightly eccentric; P 3.615678 d.
 - Gaia DR3 2384348487329939712 (TYC 6972-659-1, V about 12.3) shows a 2.0% primary and a 0.65% secondary eclipse; P 1.006407 d.
 - Gaia DR3 3190598270667556480 shows two near-equal eclipses of 27% and 25%; Gaia DR4 resolves a fainter source 0.22" away, which could hold the eclipses.
+- Correction, 26 December 2026: others had recorded four of these six stars first (NASA's TESS pipeline, 2020: No. 0017 (Gaia DR3 6460937861927930624); EMONT, J. Montes 2026: No. 0020 (Gaia DR3 6629225091585064576), No. 0022 (Gaia DR3 3190598270667556480); IJspeert et al. 2024: No. 0021 (Gaia DR3 2384348487329939712)). For the other two we found no earlier report. The title no longer calls the stars new. Who, when and what: [Correction: 23 stars that others recorded first](https://skydex.org/stardiscovery-tess-eb-batch1#followup-correction-earlier-records).
