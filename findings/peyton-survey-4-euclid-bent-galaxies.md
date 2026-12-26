@@ -89,13 +89,13 @@ viewer_data:
       points:
       - [0.57, 32.0]
       - [0.36, 61.0]
-      - [0.17, 60.0]
+      - [0.185, 64.0]
       - [0.31, 115.0]
       - [0.33, 74.0]
       - [0.41, 49.0]
       - [0.47, 67.0]
       - [0.27, 68.0]
-      - [0.26, 23.0]
+      - [0.486, 34.0]
       - [0.29, 93.0]
       - [0.19, 38.0]
       - [0.68, 73.0]
@@ -116,7 +116,7 @@ viewer_data:
       - [0.17, 50.0]
       - [0.78, 48.0]
       - [0.58, 49.0]
-      - [0.18, 55.0]
+      - [0.174, 54.0]
       - [0.38, 76.0]
       - [0.4, 68.0]
       - [0.44, 60.0]
@@ -131,11 +131,11 @@ viewer_data:
       - [0.31, 66.0]
       - [0.2, 23.0]
       - [0.72, 65.0]
-      - [0.23, 33.0]
+      - [0.304, 40.0]
       - [0.2, 43.0]
       - [0.1699, 69.0]
       - [0.14, 34.0]
-      - [0.27, 40.0]
+      - [0.373, 50.0]
       - [0.41, 78.0]
       - [0.14, 13.0]
       - [0.24, 53.0]
@@ -169,7 +169,7 @@ viewer_data:
       - [0.31, 35.0]
       - [0.33, 52.0]
       - [0.26, 36.0]
-      - [0.17, 54.0]
+      - [0.137, 45.0]
       - [0.41, 63.0]
       - [0.0931, 106.0]
       - [0.17, 45.0]
@@ -226,7 +226,7 @@ viewer_data:
       - [0.08, 13.0]
       - [0.34, 102.0]
       - [0.38, 71.0]
-      - [0.08, 24.0]
+      - [0.126, 36.0]
       - [0.21, 114.0]
       - [0.23, 46.0]
       - [0.47, 105.0]
@@ -262,7 +262,7 @@ viewer_data:
       - [0.33, 51.0]
       - [0.44, 170.0]
       - [0.22, 98.0]
-      - [0.21, 55.0]
+      - [0.29, 70.0]
       - [0.9, 56.0]
       - [0.21, 45.0]
       - [0.89, 69.0]
@@ -279,7 +279,7 @@ viewer_data:
       - [0.4, 92.0]
       - [0.1911, 46.0]
       - [0.2291, 51.0]
-      - [0.49, 139.0]
+      - [0.184, 71.0]
       - [0.7, 57.0]
       - [0.2, 64.0]
       - [0.58, 96.0]
@@ -403,7 +403,7 @@ viewer_data:
       - [0.21, 59.0]
       - [0.26, 30.0]
       - [0.33, 52.0]
-      - [0.31, 43.0]
+      - [0.391, 50.0]
       - [0.06, 17.0]
       - [0.26, 65.0]
       - [0.23, 35.0]
@@ -559,7 +559,7 @@ viewer_data:
       points:
       - [0.39, 62.0]
       - [0.1399, 135.0]
-      - [0.2, 54.0]
+      - [0.157, 44.0]
       - [0.22, 142.0]
       - [0.22, 98.0]
       - [0.1078, 137.0]
@@ -580,7 +580,7 @@ reproduce:
     label: Colors, pictures and the rule that settles the shape
   - path: findings/code/peyton-survey-4-euclid-bent-galaxies/README.md
     label: What the files and columns mean
-  repo: https://github.com/ogienet/peyton-survey/tree/adc0fb9b85f80476d8d125e8396e89f34cba4526/data_release_4
+  repo: https://github.com/ogienet/peyton-survey/tree/35c0c37e70d546715f077f2e3619a8411a9e19c1/data_release_4
   data_inputs: 'Public archive: Euclid Data Release 1 mosaics, shape scores, merged catalog and photometric redshifts at the NASA/IPAC Infrared Science Archive (also on Amazon S3, bucket nasa-irsa-euclid-dr1); other redshifts from NED and DESI Data Release 1'
 credit:
   observed_by: Euclid (ESA and the Euclid Consortium), Data Release 1, served by the NASA/IPAC Infrared Science Archive
@@ -614,7 +614,7 @@ Tails, loops and shells fade with time, so each one shows an encounter at one mo
 The search is the one behind our [ring galaxies](https://skydex.org/peyton-survey-2-euclid-rings): nine cuts on Euclid's public shape scores, a neural network that sorted 41,054 cutouts, and an AI model (Claude) that looked at 4,204 of them. Two fresh copies of the model then judged the 560 candidates mixed with 40 rings and 60 galaxies that we had not picked, without knowing which was which, and we kept a galaxy only if both called its shape strange.
 
 ## Results
-The shapes are 12.4 arcseconds long at the median, which is 56 kiloparsecs for those with a redshift (graph), and 36 are longer than 100. Hooks are the most common shape (242), then S shapes (85). In 197 galaxies both copies counted two or more bright cores, as in a merger that is still under way. The faint half of a shape is bluer than its bright middle in about nine of ten. All are in [strange_galaxies.csv](findings/code/peyton-survey-4-euclid-bent-galaxies/strange_galaxies.csv), with credit to those who were first.
+The shapes are 12.4 arcseconds long at the median, which is 56 kiloparsecs for those with a redshift (graph), and 35 are 100 or longer. Hooks are the most common shape (242), then S shapes (85). In 197 galaxies both copies counted two or more bright cores, as in a merger that is still under way. The faint half of a shape is bluer than its bright middle in about nine of ten. All are in [strange_galaxies.csv](https://github.com/macrogrants/skydex/blob/main/findings/code/peyton-survey-4-euclid-bent-galaxies/strange_galaxies.csv), with credit to those who were first.
 
 ## Discussion
 A bent shape is no proof of an encounter: gas from outside or a lopsided spiral arm can look the same, and some pairs are two galaxies on one line of sight. The copies of the model called 90% of our candidates strange, but also 69% of 59 galaxies that we had not picked, so this list holds the most striking cases and not all of them, and the model may see strangeness too easily. No professional astronomer has reviewed any of this. Spectra of the two cores of a pair would show whether they belong together. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-4-euclid-bent-galaxies) shows every galaxy and what did not work out.
@@ -622,3 +622,4 @@ A bent shape is no proof of an encounter: gas from outside or a lopsided spiral 
 ## Corrections
 - 2026-12-24: first posted.
 - 2026-12-25: credit added for four galaxies that others had noted first (Peyton-665, 770 and 1114 in the forum of Space Warps, Peyton-838 by Derek Gathright), so 24 and not 20 are credited; ten redshifts from spectra or from SPHEREx, and exact lengths for 22 galaxies. The largest change is Peyton-1072, from 108 to 139 kpc.
+- 2026-12-26: redshifts from Euclid's own spectra for eleven galaxies (Peyton-648, 655, 676, 691, 696, 790, 795, 830, 849, 886 and 985), with the lengths that follow. The largest change is Peyton-849, from 139 to 71 kpc.

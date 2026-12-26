@@ -138,7 +138,7 @@ A strange shape often means that a galaxy has met another one. NED has an entry 
 We cut out all 62,633 galaxies brighter than magnitude 23 in the F158 filter. The Zoobot network turned each picture into 640 numbers that describe its shape, and we ranked the pictures by their distance to the nearest neighbors in those numbers. We threw out groups made of glare and other camera effects, and an AI model (Claude) chose 30 by eye from the upper part of the list. There was no blind second look.
 
 ## Results
-Eleven of the pictures show two or more galaxies close together, some of which seem to be colliding. The others are single galaxies with long arms or tails, off-center light or shapes for which we have no name. In the lead, Peyton-42, one blue arm goes all the way around a bright core. Positions, magnitudes and descriptions are in [thirty_galaxies.csv](findings/code/peyton-survey-1-roman-galaxies/thirty_galaxies.csv).
+Eleven of the pictures show two or more galaxies close together, some of which seem to be colliding. The others are single galaxies with long arms or tails, off-center light or shapes for which we have no name. In the lead, Peyton-42, one blue arm goes all the way around a bright core. Positions, magnitudes and descriptions are in [thirty_galaxies.csv](https://github.com/macrogrants/skydex/blob/main/findings/code/peyton-survey-1-roman-galaxies/thirty_galaxies.csv).
 
 ## Discussion
 The choice is a matter of taste and no measurement. We don't know the distances, so two galaxies in one picture may only lie on one line of sight. No professional astronomer has reviewed any of this. Spectra would give the distances and show which pairs belong together. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-unseen-lens-dusty-star-oddities) describes the search.
@@ -146,3 +146,4 @@ The choice is a matter of taste and no measurement. We don't know the distances,
 ## Corrections
 - 2026-12-24: first posted.
 - 2026-12-25: a topic that the thesaurus does not have was replaced, and the link leads to the newest data. No find changed.
+- 2026-12-26: the links to the tables work now; nothing else changed.

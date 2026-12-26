@@ -80,7 +80,7 @@ viewer_data:
   export_pill: 575 rings · Euclid DR1
   plot:
     mode: scatter
-    title: Size and distance of 555 ring galaxies
+    title: Size and distance of 556 ring galaxies
     x_label: Redshift (nearly always estimated from colors)
     y_label: Long half-axis of the ring, kiloparsecs
     series:
@@ -90,7 +90,7 @@ viewer_data:
       points:
       - [0.33, 11.3]
       - [0.38, 9.2]
-      - [0.34, 11.7]
+      - [0.403, 13.1]
       - [0.9, 21.1]
       - [0.44, 15.3]
       - [0.38, 13.4]
@@ -159,7 +159,7 @@ viewer_data:
       - [0.09, 9.0]
       - [0.72, 12.9]
       - [0.21, 6.6]
-      - [0.88, 14.5]
+      - [0.885, 14.5]
       - [0.47, 12.7]
       - [0.43, 19.5]
       - [0.38, 11.7]
@@ -237,14 +237,14 @@ viewer_data:
       - [0.44, 17.5]
       - [0.62, 13.0]
       - [0.37, 7.1]
-      - [0.26, 5.6]
+      - [0.364, 7.0]
       - [0.36, 5.6]
       - [0.46, 9.2]
       - [0.22, 15.0]
-      - [0.31, 6.6]
+      - [0.307, 6.6]
       - [0.35, 6.6]
       - [0.51, 10.5]
-      - [0.36, 12.9]
+      - [0.354, 12.8]
       - [0.38, 19.2]
       - [0.08, 4.0]
       - [0.13, 6.6]
@@ -320,7 +320,7 @@ viewer_data:
       - [0.34, 13.4]
       - [0.96, 12.8]
       - [0.49, 16.1]
-      - [0.33, 17.8]
+      - [0.416, 20.6]
       - [0.17, 11.8]
       - [0.23, 4.2]
       - [0.68, 14.1]
@@ -385,7 +385,7 @@ viewer_data:
       - [0.65, 10.9]
       - [0.48, 10.5]
       - [0.7, 15.9]
-      - [0.22, 3.9]
+      - [0.606, 7.3]
       - [0.42, 14.5]
       - [0.43, 14.7]
       - [0.16, 4.5]
@@ -434,10 +434,10 @@ viewer_data:
       - [0.66, 13.4]
       - [0.08, 2.8]
       - [0.83, 15.6]
-      - [0.19, 14.6]
+      - [0.262, 18.7]
       - [0.47, 15.7]
       - [0.22, 13.3]
-      - [0.22, 11.1]
+      - [0.302, 14.0]
       - [0.37, 6.3]
       - [0.41, 14.6]
       - [0.24, 8.6]
@@ -488,7 +488,7 @@ viewer_data:
       - [0.45, 8.7]
       - [0.22, 4.3]
       - [0.31, 9.5]
-      - [0.17, 15.3]
+      - [0.133, 12.4]
       - [0.87, 12.4]
       - [0.23, 7.2]
       - [0.34, 10.6]
@@ -635,6 +635,7 @@ viewer_data:
       - [0.45, 13.0]
       - [0.37, 17.8]
       - [0.33, 9.1]
+      - [0.236, 6.6]
     - label: The eight rings in the pictures
       color: '#f59e0b'
       style: points
@@ -662,7 +663,7 @@ reproduce:
     label: The functions that fitted, measured and drew the rings
   - path: findings/code/peyton-survey-2-euclid-rings/README.md
     label: What the files and columns mean
-  repo: https://github.com/ogienet/peyton-survey/tree/adc0fb9b85f80476d8d125e8396e89f34cba4526/data_release_2
+  repo: https://github.com/ogienet/peyton-survey/tree/35c0c37e70d546715f077f2e3619a8411a9e19c1/data_release_2
   data_inputs: 'Public archive: Euclid Data Release 1 mosaics, shape scores, merged catalog and photometric redshifts at the NASA/IPAC Infrared Science Archive (also on Amazon S3, bucket nasa-irsa-euclid-dr1); redshifts of 18 rings from DESI Data Release 1 and of 14 from NED'
 credit:
   observed_by: Euclid (ESA and the Euclid Consortium), Data Release 1, served by the NASA/IPAC Infrared Science Archive
@@ -697,7 +698,7 @@ A ring can come from a head-on collision, from a bar, from gas that fell in from
 Nine cuts on Euclid's public shape scores kept 41,321 of 10.1 million galaxies. A neural network sorted 41,054 cutouts, an AI model (Claude) looked at 4,204 of them, and we fitted an ellipse to each likely ring. As a control, fresh copies of the model judged the last 590 mixed with 135 other galaxies without knowing which was which: they saw no ring in 14 of the 590, which we dropped, and a clear ring in 20 of the 135.
 
 ## Results
-The long half-axis of the rings is 2.3 arcseconds at the median. For the 555 with a redshift (graph) that is 12 kiloparsecs at a median redshift of 0.37. The brightest near-infrared spot lies inside the ring but off its center in 295 galaxies, on the ring in 205 and in the middle in 28; the other 47, the lead Peyton-275 among them, have no clear core. In eleven systems the neighbor looks like a ring, too. All 575 are in [ring_galaxies.csv](findings/code/peyton-survey-2-euclid-rings/ring_galaxies.csv), with credit to those who were first.
+The long half-axis of the rings is 2.3 arcseconds at the median. For the 556 with a redshift (graph) that is 12 kiloparsecs at a median redshift of 0.37. The brightest near-infrared spot lies inside the ring but off its center in 295 galaxies, on the ring in 205 and in the middle in 28; the other 47, the lead Peyton-275 among them, have no clear core. In eleven systems the neighbor looks like a ring, too. All 575 are in [ring_galaxies.csv](https://github.com/macrogrants/skydex/blob/main/findings/code/peyton-survey-2-euclid-rings/ring_galaxies.csv), with credit to those who were first.
 
 ## Discussion
 A shape does not say how it was made. Of the rings, 26% have a neighbor within 50 kiloparsecs, against 17% of ordinary galaxies, but the same is true of 27% of the galaxies without a ring that passed the same cuts, so the neighbors do not prove collisions. Some of the galaxies may be spirals, tidal tails or gravitational lenses, 160 are doubtful, and the list is far from complete: it has 7 of the 180 collisional rings that the JHMW atlas lists in this area. No professional astronomer has reviewed any of this. Spectra of the eleven pairs of rings would show which of them belong together and collided. The [paper](https://www.alphaxiv.org/abs/2612.peyton-survey-2-euclid-ring-galaxies) shows every ring and what did not work out.
@@ -705,3 +706,4 @@ A shape does not say how it was made. Of the rings, 26% have a neighbor within 5
 ## Corrections
 - 2026-12-24: first posted.
 - 2026-12-25: credit added for seven rings that volunteers of Space Warps had noted first (Peyton-191, 237, 252, 330, 411, 499 and 528) and for an earlier note on Peyton-317; 19 redshifts from spectra, 18 of them from DESI, with the sizes that follow. No ring was added, taken out or measured again.
+- 2026-12-26: redshifts from Euclid's own spectra for eleven rings (Peyton-74, 143, 226, 230, 233, 312, 380, 392, 434, 437 and 489), with the sizes that follow. Peyton-380 grows from 4 to 7 kpc and Peyton-434 from 15 to 19.
