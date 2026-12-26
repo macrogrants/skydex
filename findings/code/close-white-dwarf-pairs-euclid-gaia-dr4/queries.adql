@@ -1,0 +1,11 @@
+-- 1. White-dwarf-like stars more than 15 degrees from the plane of the Milky Way (Gaia DR4 at gaia.aip.de/tap, run in four strips of galactic latitude; 296,107 stars)
+SELECT source_id, ra, dec, parallax, parallax_error, pmra, pmra_error, pmdec, pmdec_error, ruwe, phot_g_mean_mag, phot_bp_mean_mag, phot_rp_mean_mag, bp_rp, ipd_gof_harmonic_amplitude, ipd_gof_harmonic_phase, astrometry_origin
+FROM gaiadr4.gaia_source
+WHERE (b > 15 OR b < -15) AND phot_g_mean_mag BETWEEN 17.3 AND 20.8 AND parallax_over_error > 4
+  AND phot_g_mean_mag + 5*log10(parallax) - 10 > 9.0 + 3.25*bp_rp AND pm > 3
+
+-- 2. Every other source within 0.7 arcsec of them (stars of query 1 uploaded as "wd" in blocks of 50,000: sid, r0, d0 = source_id, ra, dec)
+SELECT w.sid, g.source_id, g.ra, g.dec, g.parallax, g.parallax_error, g.pmra, g.pmra_error, g.pmdec, g.pmdec_error, g.phot_g_mean_mag, g.bp_rp, g.phot_bp_n_obs, g.astrometry_origin, g.unreliable_astrometry
+FROM tap_upload.wd AS w JOIN gaiadr4.gaia_source AS g
+  ON 1 = CONTAINS(POINT('ICRS', g.ra, g.dec), CIRCLE('ICRS', w.r0, w.d0, 0.000195))
+WHERE g.source_id <> w.sid

@@ -1,0 +1,1 @@
+Written and run without access to the first analysis. `PLAN.md` came first. `s3_pairs.py` finds and tests the pairs, `s4c_clean.py` fits speed against separation outside crowded fields, `s7_fit.py` fits one or two stars in the Euclid mosaic. The limit for crowded fields and the cuts of the speed sample were chosen after the plan was written.
