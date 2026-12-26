@@ -139,6 +139,10 @@ The ten brightest:
 Periods run from {q['0.1']:.2f} to {q['0.9']:.2f} d (10th to 90th percentile). {S['claimed_close_neighbour']} claimed stars have a near neighbour within 3 arcsec, {S['claimed_tess_crowded']} TESS-arm stars sit in a pixel where neighbours outshine them (at this brightness TESS sees the star only through the phase match with Gaia), and {S['claimed_pdm_differs']} have a second period method preferring another period; all are flagged, not removed.
 
 As in the parent entry, Gaia DR4's classifier-feature table already lists a matching Lomb-Scargle frequency for {S['claimed_feature_match']} of the {len(cl)} claimed stars, from the same Gaia photometry; the new part is the second survey. Caveats are those of the parent entry: these are periodic variables, not confirmed binaries. Fewer of these faint stars are in ATLAS or other period catalogues, so the literature check rests more on VSX, the Gaia tables and full-text search. OpenAlex full-text search by Gaia id was run for every star with no published period (lookups still missing for claimed stars: {oa_cl}); three stars named in papers on close white dwarf binary searches were moved to the reported-variable group. SIMBAD reference lists were not read.
+
+## Corrections
+
+- 2026-12-26: the OpenAlex searches by star name, which had been cut short by the service's daily limit, are finished. One claimed star, GALEX J033833.9-332802 (Gaia DR4 4862847803157741184, 0.0681 d), is named in a 2026 paper on period-bounce cataclysmic variables and is moved to the reported-variable group. The claimed list goes from 71 to {len(cl)}.
 """
 p = OUT / "findings" / "followups" / PARENT / f"{SLUG}.md"
 p.write_text("---\n" + yaml.safe_dump(meta, sort_keys=False, allow_unicode=True, width=1000, default_flow_style=None) + "---\n\n" + body.strip() + "\n", encoding="utf-8")

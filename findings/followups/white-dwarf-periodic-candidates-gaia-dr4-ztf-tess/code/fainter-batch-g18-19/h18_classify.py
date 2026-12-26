@@ -43,7 +43,7 @@ OA_VAR = ("Measuring White Dwarf Variability from Sparsely Sampled Gaia", "Gaia 
           "Magnetism, Rotation, Pulsations", "eclipsing white dwarf M dwarf", "Blue Short-period ATLAS Variable", "Short-Period Variable White Dwarfs",
           "Spurious Parallaxes Dominate", "symmetric about the stellar rotation", "search for close binary systems in the SALT survey", "DAe white dwarfs",
           "ultra-high excitation lines", "GW Vir Instability Strip", "Paradigma",
-          "ELM Survey", "Redback and Black Widow", "Short-period Close White Dwarf Binary")   # titles of variability papers that name the star (OpenAlex or Zenodo full text)
+          "ELM Survey", "Redback and Black Widow", "Short-period Close White Dwarf Binary", "period-bounce population of cataclysmic")   # titles of variability papers that name the star (OpenAlex or Zenodo full text)
 TARGET_LISTS = ("J/A+A/650/A205", "J/A+A/652/A120/oba-cat", "J/A+A/691/A242/tessobaf", "J/A+A/691/A223", "J/A+A/707/A6", "J/A+A/686/A25", "J/A+A/699/A153")  # input or spectroscopic lists, no variability claim
 unhandled = set()
 D4 = pd.read_csv(ROOT / "results/dr4_periods.csv", dtype={"source_id": "int64"}).set_index("source_id")   # from w14_dr4_periods.py

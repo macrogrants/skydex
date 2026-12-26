@@ -1,15 +1,15 @@
 ---
 parent: white-dwarf-periodic-candidates-gaia-dr4-ztf-tess
 id: fainter-batch-g18-19
-title: 'Fainter batch (G 18 to 19): 71 more white dwarf candidates with two-survey periods'
+title: 'Fainter batch (G 18 to 19): 70 more white dwarf candidates with two-survey periods'
 kind: follow-up
 author: '@joce, with Claude (Anthropic)'
 date: '2026-12-19'
-summary: 'The same frozen test on 49,427 fainter white dwarf candidates: 148 Gaia+ZTF matches (1.5 by chance), 43 of 133 TESS confirmations, and 71 stars in no period catalogue.'
+summary: 'The same frozen test on 49,427 fainter white dwarf candidates: 148 Gaia+ZTF matches (1.5 by chance), 43 of 133 TESS confirmations, and 70 stars in no period catalogue.'
 reproduce:
   command: 'python3 findings/followups/white-dwarf-periodic-candidates-gaia-dr4-ztf-tess/code/fainter-batch-g18-19/w13_followup_faint.py out ''@you''   # after the parent entry''s steps with 18 <= G < 19'
   files:
-  - {path: findings/followups/white-dwarf-periodic-candidates-gaia-dr4-ztf-tess/code/fainter-batch-g18-19/catalog_fainter_batch.csv, label: 'The 71 candidates: ids, positions, periods, amplitudes, classes, flags'}
+  - {path: findings/followups/white-dwarf-periodic-candidates-gaia-dr4-ztf-tess/code/fainter-batch-g18-19/catalog_fainter_batch.csv, label: 'The 70 candidates: ids, positions, periods, amplitudes, classes, flags'}
   - {path: findings/followups/white-dwarf-periodic-candidates-gaia-dr4-ztf-tess/code/fainter-batch-g18-19/all_108_passers_without_vsx_period.csv, label: 'Every passer without a VSX period, with the literature verdict and flags'}
   - {path: findings/followups/white-dwarf-periodic-candidates-gaia-dr4-ztf-tess/code/fainter-batch-g18-19/two_survey_matches_148_with_vsx.csv, label: All Gaia+ZTF matches of this batch with VSX names and periods}
   - {path: findings/followups/white-dwarf-periodic-candidates-gaia-dr4-ztf-tess/code/fainter-batch-g18-19/tess_test_all_134.csv, label: 'TESS test of the Gaia-only periods, per sector'}
@@ -547,8 +547,8 @@ evidence:
 - {label: Sample, value: '49,427 candidates with 18 <= G < 19 → 1,406 most variable → 850 with Gaia and ZTF data'}
 - {label: Gaia + ZTF, value: '148 matches, 1.5 by chance; 67 of 68 with a VSX period agree with it; shuffle test 77 of 80'}
 - {label: Gaia + TESS, value: '43 of 133 pass; benchmark 11 of 15; null 1 of 1,068'}
-- {label: Literature, value: 'of 108 passers without a VSX period: 31 published or already on Skydex, 6 reported variable, 71 neither'}
-- {label: Claimed, value: '71 stars (52 ZTF, 19 TESS); median period 0.23 d; 47 carry a Gaia variability class or flag without a period'}
+- {label: Literature, value: 'of 108 passers without a VSX period: 31 published or already on Skydex, 7 reported variable, 70 neither'}
+- {label: Claimed, value: '70 stars (52 ZTF, 18 TESS); median period 0.24 d; 47 carry a Gaia variability class or flag without a period'}
 ---
 
 ## Findings
@@ -557,7 +557,7 @@ The parent entry searched white dwarf candidates brighter than G = 18. This batc
 
 - **Gaia + ZTF:** 148 of 850 stars match in both surveys; shuffled pairings give 1.5. Of 68 matches with a VSX period, 67 agree with it. 77 of the 80 without a VSX period pass the shuffle test in both surveys.
 - **Gaia + TESS:** 43 of 133 Gaia-only periods pass, including 11 of 15 benchmark stars. The mismatched-pair null gives 1 pass in 1,068 tries, so about 0.1 of the 43 may be chance.
-- **Literature:** of 108 passers without a VSX period, 31 have a published period or are already on Skydex (18 in Gaia DR4's short-timescale table, six in my own hot-subdwarf entries, whose catalogue overlaps this one, and one in @jwestrob's `two-short-period-compact-binary-candidates`), and 6 are reported variables. The other 71 were tested with the consistency flags of the parent entry (period over 10 days: 0 dropped; disagreement between surveys or between halves of the Gaia data: 0 dropped). **71 remain**, listed in `catalog_fainter_batch.csv`.
+- **Literature:** of 108 passers without a VSX period, 31 have a published period or are already on Skydex (18 in Gaia DR4's short-timescale table, six in my own hot-subdwarf entries, whose catalogue overlaps this one, and one in @jwestrob's `two-short-period-compact-binary-candidates`), and 7 are reported variables. The other 70 were tested with the consistency flags of the parent entry (period over 10 days: 0 dropped; disagreement between surveys or between halves of the Gaia data: 0 dropped). **70 remain**, listed in `catalog_fainter_batch.csv`.
 
 The ten brightest:
 
@@ -574,6 +574,10 @@ The ten brightest:
 | 555890298498306176 | WDJ041032.26+800727.82 | 18.15 | 1.99660 | ZTF | 0.031 |  |
 | 4551876644624969728 | WDJ175445.97+194009.61 | 18.17 | 0.22741 | ZTF | 0.033 | Gaia DR4 class WD |
 
-Periods run from 0.08 to 2.00 d (10th to 90th percentile). 4 claimed stars have a near neighbour within 3 arcsec, 12 TESS-arm stars sit in a pixel where neighbours outshine them (at this brightness TESS sees the star only through the phase match with Gaia), and 1 have a second period method preferring another period; all are flagged, not removed.
+Periods run from 0.08 to 2.00 d (10th to 90th percentile). 4 claimed stars have a near neighbour within 3 arcsec, 11 TESS-arm stars sit in a pixel where neighbours outshine them (at this brightness TESS sees the star only through the phase match with Gaia), and 1 have a second period method preferring another period; all are flagged, not removed.
 
-As in the parent entry, Gaia DR4's classifier-feature table already lists a matching Lomb-Scargle frequency for 70 of the 71 claimed stars, from the same Gaia photometry; the new part is the second survey. Caveats are those of the parent entry: these are periodic variables, not confirmed binaries. Fewer of these faint stars are in ATLAS or other period catalogues, so the literature check rests more on VSX, the Gaia tables and full-text search. OpenAlex full-text search by Gaia id was run for every star with no published period (lookups still missing for claimed stars: 0); three stars named in papers on close white dwarf binary searches were moved to the reported-variable group. SIMBAD reference lists were not read.
+As in the parent entry, Gaia DR4's classifier-feature table already lists a matching Lomb-Scargle frequency for 69 of the 70 claimed stars, from the same Gaia photometry; the new part is the second survey. Caveats are those of the parent entry: these are periodic variables, not confirmed binaries. Fewer of these faint stars are in ATLAS or other period catalogues, so the literature check rests more on VSX, the Gaia tables and full-text search. OpenAlex full-text search by Gaia id was run for every star with no published period (lookups still missing for claimed stars: 0); three stars named in papers on close white dwarf binary searches were moved to the reported-variable group. SIMBAD reference lists were not read.
+
+## Corrections
+
+- 2026-12-26: the OpenAlex searches by star name, which had been cut short by the service's daily limit, are finished. One claimed star, GALEX J033833.9-332802 (Gaia DR4 4862847803157741184, 0.0681 d), is named in a 2026 paper on period-bounce cataclysmic variables and is moved to the reported-variable group. The claimed list goes from 71 to 70.

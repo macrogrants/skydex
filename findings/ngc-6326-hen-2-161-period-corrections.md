@@ -4,7 +4,7 @@ name: NGC 6326
 batch_count: 2
 short_description: Two known binary stars inside planetary nebulae had the wrong orbital period on record
 subtitle: 'NGC 6326: 0.586 d, not 0.372 d · Hen 2-161: 0.336 d, not about 1 d'
-claim: Gaia DR4 epoch photometry, confirmed by TESS, shows that the binary central stars of NGC 6326 and Hen 2-161 vary with periods of 0.5859859 d and 0.3361126 d; the published values (0.372 d and about 1 d) are one-day aliases from ground-based runs.
+claim: 'Gaia DR4 epoch photometry, confirmed by TESS, shows that the binary central stars of NGC 6326 and Hen 2-161 vary with periods of 0.5859859 d and 0.3361126 d; the published values (0.372 d and about 1 d) are one-day aliases from ground-based runs. Corrected 2026-12-26: Gaia DR4''s short-timescale table already lists both periods; see Corrections.'
 claim_type: correction
 status: confirmed in two space missions
 kind: binary-central-stars-of-planetary-nebulae
@@ -123,7 +123,7 @@ data: {survey: Gaia DR4 epoch photometry; TESS full-frame images, release: 'Gaia
 known_check:
   date: '2026-12-14'
   sources: ['Miszalski et al. 2011 (arXiv:1105.5731) full text', 'Jones et al. 2015 (arXiv:1506.01563) full text', 'Wesson et al. 2018 (arXiv:1807.09272)', 'D. Jones list of binary central stars (drdjones.net/bcspn), read 2026-12-14', 'TESS central-star surveys: Aller et al. 2020 (arXiv:1911.09991) and 2024 (arXiv:2409.06332), full text', 'Chornay & Walton 2022 (arXiv:2209.00352)', web search for a revised period, skydex.org/llms.txt]
-  result: Both stars are known binaries; the binarity is not new. The current list still gives 0.37 d and 1.0 d. Neither TESS survey paper names either star, and I found no published revision. ADS full-text search was not available to me.
+  result: 'Both stars are known binaries; the binarity is not new. The current list still gives 0.37 d and 1.0 d. Neither TESS survey paper names either star, and I found no published revision. ADS full-text search was not available to me. Corrected 2026-12-26: both periods are in Gaia DR4''s vari_short_timescale table; see Corrections.'
 reported_to: not yet
 ---
 
@@ -177,4 +177,4 @@ Files in `findings/code/ngc-6326-hen-2-161-period-corrections/`. `21_tess.py` re
 
 ## Corrections
 
-None yet.
+- 2026-12-26: Gaia DR4's own tables already hold both corrected periods, which this entry did not say. `vari_short_timescale` gives 0.585985 d for NGC 6326 and 0.336114 d for Hen 2-161, and `vari_eclipsing_binary` gives Hen 2-161 twice that, 0.672225 d. I had not checked those tables. The periods are therefore Gaia DR4's; what this entry adds is the comparison with the published values (0.372 d and about 1 d, which are one-day aliases), the TESS confirmation, and the link to the two nebulae.
