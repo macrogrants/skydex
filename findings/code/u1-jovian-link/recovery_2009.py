@@ -1,4 +1,4 @@
-"""Recheck the CFHT centers and render the fixed-sky sequence from four CADC files.
+"""Recheck the CFHT centers, estimate r magnitudes and render the 2009 sequence.
 
 Run with Python, numpy, scipy, requests, fitsio, sep and Pillow. Optional argument
 is a directory containing 1110583p.fits through 1110586p.fits. By default cache
@@ -49,10 +49,10 @@ def load(row, folder):
     bad[:, :32] = bad[:, 2080:] = bad[4612:] = True
     image[bad] = np.nanmedian(image)
     sep.Background(image, bw=64, bh=64).subfrom(image)
-    return image
+    return image, header
 
 
-def center(image, pixel, sigma, trail):
+def fit_trail(image, pixel, sigma, trail):
     x, y = np.rint(pixel).astype(int)
     yy, xx = np.mgrid[y-9:y+10, x-9:x+10]
     stamp = image[yy, xx]
@@ -69,7 +69,17 @@ def center(image, pixel, sigma, trail):
     fit = least_squares(residual, [0, 0, stamp.max()*25., 0], bounds=bounds)
     if not fit.success:
         raise RuntimeError(fit.message)
-    return fit.x[:2]
+    return fit.x[:2], fit.x[2]
+
+
+def r_magnitude(flux, header):
+    # CFHT Elixir calibration for the original MegaCam r filter.
+    if header["FILTER"] != "r.MP9601" or header["PHOT_X"] != 0:
+        raise ValueError("Expected the 2009 CFHT r filter with zero color term")
+    if not np.isfinite(flux) or flux <= 0:
+        raise ValueError("Expected a positive fitted flux")
+    instrumental = -2.5 * np.log10(flux / header["EXPTIME"])
+    return instrumental + header["PHOT_C"] + header["PHOT_K"] * (header["AIRMASS"] - 1)
 
 
 def replay(folder):
@@ -86,10 +96,11 @@ def replay(folder):
     out.mkdir(exist_ok=True)
     for row, c, forecast in zip(rows, cal, predictions, strict=True):
         assert row["source"] == c["source"]
-        image = load(row, folder)
+        image, header = load(row, folder)
         pixel = np.array([c["x"], c["y"]], float)
         mat = np.array([[c["dx_e"], c["dx_n"]], [c["dy_e"], c["dy_n"]]], float)
-        offset = center(image, pixel, float(c["sigma"]), np.array([c["trail_x"], c["trail_y"]], float))
+        trail = np.array([c["trail_x"], c["trail_y"]], float)
+        offset, flux = fit_trail(image, pixel, float(c["sigma"]), trail)
         error = np.linalg.solve(mat, offset)
         measured = np.array([row["ra"], row["dec"]], float)
         np.testing.assert_allclose(error, (measured - forecast) * scale, atol=0.001)
@@ -102,7 +113,8 @@ def replay(folder):
         gray = np.clip((stamp / noise + 1.65) * (255 / 5.95), 0, 255).astype("uint8")
         Image.fromarray(gray).save(out / (row["source"] + ".webp"), lossless=True)
         print(row["source"], "error (arcsec)", round(np.linalg.norm(error), 4),
-              "crosshair", np.round(0.5 - pos / FOV, 6))
+              "crosshair", np.round(0.5 - pos / FOV, 6),
+              f"approximate r {r_magnitude(flux, header):.2f}")
 
 
 if __name__ == "__main__":

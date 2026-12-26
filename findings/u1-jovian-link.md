@@ -216,7 +216,7 @@ reproduce:
   - path: findings/code/u1-jovian-link/calibration_2009.csv
     label: Frozen predictions, local Gaia DR3 calibration and trail parameters for each exposure
   - path: findings/code/u1-jovian-link/recovery_2009.py
-    label: Download the four CADC detectors, check the source centers and render the sequence
+    label: Check the four CFHT positions, estimate r-band magnitudes and render the sequence
   data_inputs: >-
     Use Python 3.13 with numpy, scipy, astropy, jplephem and requests. The fit downloads JPL DE440s.
     Run python3 findings/code/u1-jovian-link/prediction_errors.py for the chart.
@@ -266,6 +266,12 @@ In **11 minutes 47 seconds**, the source moved **3.82″** southwest. The orbit 
 
 The original fit had 0.111″ RMS error, rising to 0.127″ when each night was omitted. The largest miss among the five 2011 positions of j005c5 and four 2018 positions of jw35003 was 0.879″.
 
+## Orbital and physical properties
+
+The 28-position fit places JML001 on a **retrograde orbit** around Jupiter. At the fit epoch (25 February 2003, MJD 52695.4427444 TDB), the [osculating elements](https://github.com/macrogrants/skydex/blob/main/findings/code/u1-jovian-link/orbit.json) give a semimajor axis of **24.23 million km**, an eccentricity of **0.1586** and an inclination of **165.72°** to the J2000 ecliptic. The corresponding Keplerian period is **770 days**. The Sun’s gravity perturbs the orbit, so the duration of a revolution varies.
+
+I estimate an apparent magnitude of **r ≈ 23.2** from the four CFHT images taken on 22 August 2009. Applying the [CFHT image calibration](https://www.cfht.hawaii.edu/Instruments/Imaging/MegaPrime/specsinformation.html) to the fitted trail fluxes gives individual magnitudes of 23.28, 23.20, 23.14 and 23.25 in time order. A smaller, more reflective body could appear as bright as a larger, darker one, so these measurements alone cannot determine JML001’s diameter or albedo.
+
 ## Discussion
 
 The 2009 recovery tests one new night within the fitted time span. The planned two-night test remains incomplete. After star registration, all four September 15 predictions fell outside the detector. Separate 2007 and 2015 searches did not meet the detection threshold.
@@ -279,3 +285,5 @@ The earlier MPC tracks guided the search. Their agreement is a retrospective che
 2026-12-26 — Added the four held-out August 2009 CFHT images, measurements, chart points and replay code. The original 28-position fit and all earlier chart values are unchanged.
 
 2026-12-26 — Pinned the viewer to the [same 14 image files](https://github.com/macrogrants/skydex/tree/4a34cb8834ca843ab195361af724064835feff10/findings/assets/u1-jovian-link) via jsDelivr after intermittent loading failures.
+
+2026-12-26 — Added the orbital elements and a preliminary brightness estimate. The 2009 replay now prints the four magnitudes. The orbit fit and all 41 chart points are unchanged.
