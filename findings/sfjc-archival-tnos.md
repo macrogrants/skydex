@@ -3,7 +3,7 @@ id: "sfjc-archival-tnos"
 name: "SDO Hunter Phoenix (lead: SFJC0010)"
 batch_count: 18
 short_description: "18 faint worlds beyond Neptune found by one amateur in public telescope archives"
-claim: "18 trans-Neptunian object candidates found in archival DECam images (plus CFHT MegaCam and VST where available), each measured on 3-5 nights over 7-58 days, at 32-54 AU, none identified with a known or posted object (an identification needs a chance coincidence below 1%); 14 of 18 submitted to the MPC."
+claim: "18 trans-Neptunian object candidates found in archival DECam images (plus CFHT MegaCam and VST where available), each measured on 3-5 nights over 7-58 days, at 32-54 AU, none identified with a known or posted object (an identification needs a chance coincidence below 1%); 15 of 18 submitted to the MPC."
 claim_type: "new discovery"
 status: "candidate"
 kind: "trans-neptunian-object-candidates"
@@ -33,7 +33,7 @@ identifiers:
   - "SFJC0020 (MPC trkSub S02320A)"
   - "SFJC0021 (MPC trkSub S02349B)"
   - "SFJC0023 (MPC trkSub S01533A)"
-  - "SFJC0024"
+  - "SFJC0024 (MPC trkSub S15018B)"
   - "SFJC0029 (MPC trkSub S15020C)"
   - "SFJC0030"
   - "SFJC0031"
@@ -50,7 +50,7 @@ summary_rows:
     value: "SFJC0010: 54.4 AU, i 15.1 deg"
     dim: "4 nights over 58 days, 2021"
   - label: "MPC"
-    value: "14 of 18 submitted (Dec 2026)"
+    value: "15 of 18 submitted (Dec 2026)"
     dim: "14 waiting for the MPC to verify our archival station code; the rest not yet"
 viewer_data:
   export_pill: "18 TNO candidates · archival DECam · SDO Hunter Phoenix"
@@ -103,7 +103,7 @@ reproduce:
     - path: "findings/code/sfjc-archival-tnos/ades/SFJC0023.psv"
       label: "SFJC0023: ADES 2022 positions as submitted to the MPC (2026-12-16T06:53:39.161_0000CQ1m)"
     - path: "findings/code/sfjc-archival-tnos/ades/SFJC0024.psv"
-      label: "SFJC0024: ADES 2022 positions (not yet submitted)"
+      label: "SFJC0024: ADES 2022 positions as submitted to the MPC (2026-12-26T09:23:52.383_0000CSDE)"
     - path: "findings/code/sfjc-archival-tnos/ades/SFJC0029.psv"
       label: "SFJC0029: ADES 2022 positions as submitted to the MPC (2026-12-21T09:06:33.376_0000CRMG)"
     - path: "findings/code/sfjc-archival-tnos/ades/SFJC0030.psv"
@@ -135,13 +135,13 @@ data:
   release: "Public archive data as of 2026"
   usage_rules: "Public archival data; credit to the original programmes and to NOIRLab, CADC and ESO"
 known_check:
-  date: "2026-12-25"
+  date: "2026-12-26"
   sources:
     - "MPC orbit file (MPCORB) and unlinked-observation file (ITF), JPL"
     - "Skydex positions and orbits, including Cerati's GCT catalogue and web list"
     - "GitHub, Zenodo, Hugging Face and arXiv postings"
   result: "No identification with a known or posted object at a chance below 1%. Objects matched to another searcher's posting are left out."
-reported_to: "MPC: 14 of 18 submitted in December 2026 (submission IDs and states in catalog.csv); 14 held by the MPC pending verification of our archival station code. The other 4: not yet."
+reported_to: "MPC: 15 of 18 submitted in December 2026 (submission IDs and states in catalog.csv); 14 held by the MPC pending verification of our archival station code. The other 3: not yet."
 ---
 
 ## Plain-language summary
@@ -154,7 +154,7 @@ Public archives of large survey cameras hold many faint trans-Neptunian objects 
 Archival DECam images (and CFHT MegaCam and VST images where available) are shifted and stacked along trial motions of distant bodies, night by night. A candidate must recur on several nights along one orbit and look like a point source on each night's stack. Positions and magnitudes are measured on the stacks against Gaia DR3. A match to a known or posted body counts only when chance gives it under 1%.
 
 ## Results
-The 18 candidates were seen in 2003-2023 on 3-5 nights over 7-58 days. They lie 32-54 AU from the Sun, with H_r 7.0-9.8 (about 40-240 km across for albedos 0.15-0.05). The lead object, SFJC0010, is 54 AU away. 14 have been submitted to the MPC. Orbits with their ranges are in catalog.csv, and positions in ades/.
+The 18 candidates were seen in 2003-2023 on 3-5 nights over 7-58 days. They lie 32-54 AU from the Sun, with H_r 7.0-9.8 (about 40-240 km across for albedos 0.15-0.05). The lead object, SFJC0010, is 54 AU away. 15 have been submitted to the MPC. Orbits with their ranges are in catalog.csv, and positions in ades/.
 
 ## Discussion
 These are candidates until someone confirms them independently. Arcs of weeks fix distance and inclination well but leave a and e loose: catalog.csv gives 10-90% ranges, and the orbit view shows one typical orbit for each. Some candidates are not listed yet: those still being compared with other searchers or observing teams, and those waiting to be measured. New images at the predicted places would confirm each orbit.
@@ -171,3 +171,4 @@ Every number in catalog.csv comes from the attached report files alone (two-body
 - 2026-12-22: MPC state updated for SFJC0033; SFJC0002 withdrawn as a reported discovery: likely a real body (its whole nights agree in brightness), but a frame-by-frame check after posting found its 8 Mar, 6 Apr and 7 Apr 2019 positions too faint to stand, leaving one night; its row and positions stay here marked withdrawn, its MPC submission (S20410C) is being withdrawn too, and it can return if more images strengthen it.
 - 2026-12-23: SFJC0007 corrected: its two 13 Oct 2021 positions are removed because a frame-by-frame check found them too faint to stand; 6 positions on 3 nights over 56 days remain, and the same correction is being asked of the MPC (S02343A); SFJC0009 corrected: its two 13 Oct 2021 positions are removed because a frame-by-frame check found that night too faint to stand; 8 positions on 4 nights over 56 days remain, and the same correction is being asked of the MPC (S02310A); SFJC0017 corrected: its two 27 Oct 2021 positions are removed because a frame-by-frame check found that night too faint to stand; 6 positions on 3 nights over 56 days remain, and the same correction is being asked of the MPC (S02436D); SFJC0029 corrected: its two 8 Apr 2023 positions are removed because a frame-by-frame check found that night too faint to stand; 6 positions on 3 nights over 27 days remain, and the same correction is being asked of the MPC (S15020C); Bitcoin dating updated for SFJC0024, SFJC0030, SFJC0031, SFJC0032, SFJC0033; SFJC0011 withdrawn as a reported discovery: too faint to stand; a frame-by-frame check after posting found its 13 and 16 Oct 2021 positions too faint, leaving two nights, and its nights do not agree in brightness; its row and positions stay here marked withdrawn, its MPC submission (S02318A) is being withdrawn too, and it can return if more images strengthen it; SFJC0003 withdrawn as a reported discovery: likely real but too faint to report; a frame-by-frame check after posting found its 6 Apr and 10 May 2019 positions too faint, leaving one night; its row and positions stay here marked withdrawn, its MPC submission (S20444D) is being withdrawn too, and it can return if more images strengthen it; SFJC0008 withdrawn as a reported discovery: likely real but too faint to report; a frame-by-frame check after posting found its 13 Oct 2021 positions too faint, leaving two nights (15 Oct and 10 Dec 2021); its row and positions stay here marked withdrawn, its MPC submission (S02304A) is being withdrawn too, and it can return if more images strengthen it; SFJC0016 withdrawn as a reported discovery: likely real but too faint to report; a frame-by-frame check after posting found its 27 Oct 2021 positions too faint, leaving three nights spanning only two days; its row and positions stay here marked withdrawn, its MPC submission (S02434B) is being withdrawn too, and it can return if more images strengthen it; SFJC0018 withdrawn as a reported discovery: likely real but too faint to report; a frame-by-frame check after posting found its 14 Oct and 9 Dec 2021 positions too faint, leaving one night; its row and positions stay here marked withdrawn, its MPC submission (S02454F) is being withdrawn too, and it can return if more images strengthen it; SFJC0015 withdrawn as a reported discovery: likely real but too faint to report; a frame-by-frame check after posting found its 13 and 16 Oct 2021 positions too faint, leaving two nights; its row and positions stay here marked withdrawn, its MPC submission (S02359A) is being withdrawn too, and it can return if more images strengthen it.
 - 2026-12-25: H_r and size corrected for SFJC0030 (our page's brightness for H037-e was re-measured after the per-frame S/N cap correction of 23 December: H 8.6 -> 8.5, within the errors; its positions are unchanged).
+- 2026-12-26: MPC state updated for SFJC0024.
