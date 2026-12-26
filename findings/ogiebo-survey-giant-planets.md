@@ -183,7 +183,8 @@ known_check:
   - Skydex findings up to 2026-12-24 23:59 UTC, by TIC number and position
   - 'Zenodo: the text of all records that mention TESS planets, and 2,035 of their 2,055 data files (the other 20 could not be opened)'
   - arXiv and alphaXiv papers by TIC number
-  - AAVSO VSX and SIMBAD
+  - AAVSO VSX, and VizieR tables by star number and position
+  - Planet Hunters TESS forum (Zooniverse Talk), by TIC number, on 2026-12-25
   result: 'None of the 48 is on any of these lists as a planet, candidate or eclipsing star. Seven other finds of the survey were already reported and are not claimed here: TIC 137479581, 308025598, 129864050, 405610537 and 154488592 (dhillonv10, Skydex) and TIC 233500698 and 233954563 (jonathanbreitg, LessWrong).'
 reported_to: alphaXiv, 2026-12-24 (paper, not peer reviewed)
 ---
@@ -195,13 +196,14 @@ We searched 21 million recordings of starlight and found 48 stars that dim at re
 Giant planets with years this short are rare, and the known ones mostly circle bright stars. TESS has watched millions of fainter stars that few have searched, so they are a good place to look for more, and for planets that tides have stretched.
 
 ## Methods
-A box search of TGLC light curves from 43 camera fields (sectors 14 to 26, 42 and 46) flagged 16,701 stars. Every signal had to repeat in at least two sectors, come from the star itself in Gaia DR4 and ZTF brightness histories, and pass fixed tests on odd and even dips, second eclipses, color, shape, tides and Gaia spectra. Two more rounds of checks with separate code followed, plus a test on made-up planets and look-alikes.
+A box search of TGLC light curves from 43 camera fields (sectors 14 to 26, 42 and 46) flagged 16,701 stars. Every signal had to repeat in at least two sectors, come from the star itself in Gaia DR4 and ZTF brightness histories (in TESS pictures for Ogiebo-22, 28 and 37, where Gaia and ZTF have too few points in the dip), and pass fixed tests on odd and even dips, second eclipses, color, shape, tides and Gaia spectra. Two more rounds of checks with separate code followed, plus a test on made-up planets and look-alikes.
 
 ## Results
 48 unreported candidates remain, with radii of 0.86 to 1.63 Jupiters and periods of 0.80 to 2.20 days. The best is Ogiebo-2: a 1.26 Jupiter-radius companion on a 1.12-day orbit, seen as a 27.5σ dip on the star itself, with published LAMOST velocities that rule out a star as the companion. Ogiebo-41 has the shortest year, 19.1 hours. The full table is in [candidates.csv](findings/code/ogiebo-survey-giant-planets/candidates.csv).
 
 ## Discussion
-These are candidates. No astronomer has reviewed them, none has a measured mass, and we expect about 7 to 14 of the 48 to be false. For the 11 weak ones, a pair of eclipsing stars hidden in the light could also explain the dip. Two or three spectra per star, taken at opposite points of the orbit, would expose a star or a brown dwarf. The search also missed 9 of 17 candidates that others had found in the same fields, so the list is far from complete. The method, all tests and the signals we set aside are in the [paper](https://www.alphaxiv.org/abs/2612.ogiebo-survey-55-giant-planet-candidates).
+These are candidates. No professional astronomer has reviewed them, none has a measured mass, and we expect about 7 to 14 of the 48 to be false. For the 11 weak ones, a pair of eclipsing stars hidden in the light could also explain the dip. Two or three spectra per star, taken at opposite points of the orbit, would expose a star or a brown dwarf. The search also missed 9 of 17 candidates that others had found in the same fields, so the list is far from complete. The method, all tests and the signals we set aside are in the [paper](https://www.alphaxiv.org/abs/2612.ogiebo-survey-55-giant-planet-candidates).
 
 ## Corrections
+- 2026-12-25: wording only. For Ogiebo-22, 28 and 37 the test that the dip comes from the star itself used TESS pictures, not Gaia and ZTF. SIMBAD is no longer among the lists checked, because it was down on December 24. The Planet Hunters TESS forum was searched as well, and none of the 48 is there. "No astronomer" now says "no professional astronomer". No number has changed.
 - 2026-12-24: first posted.
